@@ -1,0 +1,114 @@
+import {
+  PUBLIC_PROPOSALS,
+  type PublicProposal,
+} from "./propostePubbliche";
+import { findCouncilSessionV0ReviewedRecord } from "./councilSessionV0Reviewed";
+import type { CouncilSessionV0 } from "./councilSessionV0";
+import {
+  SCORDOVILLO_DISCUSSION_IDS,
+  SCORDOVILLO_20261119_SOURCE,
+} from "./proposalScoutingUpdates20261120Scordovillo";
+import { assessCivicRelationEvidence } from "@/lib/civicGraphEvidence";
+import type { CivicEvidenceSource } from "@/lib/civicGraphEvidence";
+
+export const MICROFOREST_PROPOSAL_ID =
+  "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026";
+export const MICROFOREST_SESSION_ID =
+  "albo-2026-287714-commissione-iii-2026-11-30";
+export const SCORDOVILLO_SESSION_ID =
+  "editorial-consiglio-aperto-scordovillo-2026-11";
+
+export type ProposalSessionRelationKind =
+  | "official_agenda_topic"
+  | "editorial_discussion";
+
+export interface ProposalSessionRelation {
+  proposal: PublicProposal;
+  session: CouncilSessionV0;
+  kind: ProposalSessionRelationKind;
+  source: CivicEvidenceSource & { url: string; label: string };
+  checkedAt: string;
+  limitation: string;
+  verificationStatus: "partial";
+}
+
+export function proposalDossierHref(id: string): string {
+  return `/proposte-civiche?proposta=${encodeURIComponent(id)}`;
+}
+
+function resolveRelation(
+  proposalId: string,
+  sessionId: string,
+  kind: ProposalSessionRelationKind,
+): ProposalSessionRelation | null {
+  const proposal = PUBLIC_PROPOSALS.find((p) => p.id === proposalId);
+  const session = findCouncilSessionV0ReviewedRecord(sessionId);
+  if (!proposal || !session || session.isDemoFixture) return null;
+
+  let source: ProposalSessionRelation["source"];
+  let checkedAt: string;
+  let limitation: string;
+
+  if (kind === "official_agenda_topic") {
+    const agenda = session.agenda;
+    const provenance = session.provenance;
+    if (
+      !provenance ||
+      provenance.sourceReviewStatus === "official_metadata_only" ||
+      agenda.sourceStatus !== "verificato" ||
+      !agenda.sourceUrl ||
+      !agenda.value?.some(
+        (item) => item.includes("Lamezia Respira") && item.includes("microforesta"),
+      )
+    ) return null;
+
+    source = {
+      type: "primary",
+      url: agenda.sourceUrl,
+      label: "Convocazione ufficiale della III Commissione",
+    };
+    checkedAt = provenance.reviewedAt;
+    limitation =
+      "L’ordine del giorno cita la prima microforesta e Lamezia Respira. Il collegamento riguarda il tema; non dimostra l’identità documentale della mozione originaria, il suo deposito, la discussione, l’approvazione o l’attuazione.";
+  } else {
+    const event = proposal.events.find(
+      (item) =>
+        item.type === "discussione" &&
+        item.sourceUrl === SCORDOVILLO_20261119_SOURCE,
+    );
+    const article = session.contextResearch.articles.find(
+      (item) =>
+        item.url === SCORDOVILLO_20261119_SOURCE &&
+        item.relationship === "same_session",
+    );
+    if (!event || !article) return null;
+    source = { type: "secondary", url: article.url, label: article.publisher };
+    checkedAt = article.reviewedAt;
+    limitation =
+      "Il collegamento deriva dalla cronaca del Consiglio aperto condivisa dai due dossier. Non certifica lo svolgimento istituzionale, l’attribuzione della convocazione a un promotore, una votazione o l’attuazione.";
+  }
+
+  const evidence = assessCivicRelationEvidence({
+    verificationStatus: "partial",
+    sources: [source],
+    quality: "partial_document",
+  });
+  if (evidence.effectiveStatus !== "partial") return null;
+  return { proposal, session, kind, source, checkedAt, limitation, verificationStatus: "partial" };
+}
+
+/** One reviewed relation registry, read in both directions. No text matching across the archive. */
+const RELATIONS = [
+  resolveRelation(MICROFOREST_PROPOSAL_ID, MICROFOREST_SESSION_ID, "official_agenda_topic"),
+  ...SCORDOVILLO_DISCUSSION_IDS.map((id) =>
+    resolveRelation(id, SCORDOVILLO_SESSION_ID, "editorial_discussion"),
+  ),
+].filter((relation): relation is ProposalSessionRelation => relation !== null);
+
+export function getProposalSessionRelations(proposalId: string) {
+  return RELATIONS.filter((relation) => relation.proposal.id === proposalId);
+}
+
+export function getSessionProposalRelations(sessionId: string) {
+  return RELATIONS.filter((relation) => relation.session.id === sessionId);
+}

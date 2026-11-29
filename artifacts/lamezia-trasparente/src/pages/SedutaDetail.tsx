@@ -38,6 +38,7 @@ import {
   macrotemaLabel,
 } from "@/lib/macrotema";
 import { CouncilSessionV0Detail } from "@/components/launch/CouncilSessionV0Card";
+import { SessionProposalLinks } from "@/components/ProposalSessionLinks";
 import { councilSessionV0DemoFixture } from "@/data/councilSessionV0";
 import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
 
@@ -147,6 +148,7 @@ export function SedutaDetail() {
             type="article"
           />
           <CouncilSessionV0Detail session={staticSession} />
+          <SessionProposalLinks sessionId={staticSession.id} />
         </>
       ) : isLoading ? (
         <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8 space-y-4">

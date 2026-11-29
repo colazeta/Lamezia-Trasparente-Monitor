@@ -1,3 +1,6 @@
+import { Link } from "wouter";
+import { ProposalSessionLinks } from "@/components/ProposalSessionLinks";
+import { proposalDossierHref } from "@/data/proposalSessionRelations";
 import {
   CalendarDays,
   ExternalLink,
@@ -284,7 +287,13 @@ function SemanticAudit({ proposal }: { proposal: PublicProposal }) {
   );
 }
 
-export function ProposalDossierCard({ proposal }: { proposal: PublicProposal }) {
+export function ProposalDossierCard({
+  proposal,
+  focused = false,
+}: {
+  proposal: PublicProposal;
+  focused?: boolean;
+}) {
   const orderedEvents = [...proposal.events].sort((a, b) => a.date.localeCompare(b.date));
   const latestEvent = orderedEvents[orderedEvents.length - 1];
   const georeferenced = isProposalGeoreferenced(proposal.id);
@@ -339,7 +348,18 @@ export function ProposalDossierCard({ proposal }: { proposal: PublicProposal }) 
           </div>
         ) : null}
 
-        <details className="mt-2 border-t border-border pt-2">
+        {!focused && (
+          <Link
+            href={proposalDossierHref(proposal.id)}
+            aria-label={`Apri scheda: ${canonical.title}`}
+            className="mt-2 inline-block text-sm font-semibold text-primary hover:underline"
+          >
+            Apri scheda
+          </Link>
+        )}
+        <ProposalSessionLinks proposalId={proposal.id} />
+
+        <details open={focused || undefined} className="mt-2 border-t border-border pt-2">
           <summary className="cursor-pointer text-xs font-semibold text-primary">
             Apri dossier · {canonical.measures.length} misure · {orderedEvents.length}{" "}
             {orderedEvents.length === 1 ? "evento" : "eventi"}
