@@ -1,6 +1,13 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HomeInstitutionalSessions } from "@/pages/Home";
+import {
+  HomeCivicJourneys,
+  HomeInstitutionalSessions,
+  HomeUpcomingSessions,
+  selectUpcomingHomeSessions,
+} from "@/pages/Home";
+import type { CouncilSessionV0 } from "@/data/councilSessionV0";
+import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 
 describe("HomeInstitutionalSessions", () => {
   it("shows three archive examples and links to the complete archive", () => {
@@ -37,5 +44,103 @@ describe("HomeInstitutionalSessions", () => {
       screen.getByText(/non calendario delle prossime sedute/),
     ).toBeInTheDocument();
     expect(screen.queryByText(/articoli ·/)).not.toBeInTheDocument();
+  });
+});
+
+describe("Home civic navigation", () => {
+  it("offers direct access to proposals and documented programme commitments", () => {
+    render(<HomeCivicJourneys />);
+    const region = screen.getByRole("region", {
+      name: "Segui le questioni della città",
+    });
+    expect(
+      within(region).getByRole("link", { name: /Proposte civiche/ }),
+    ).toHaveAttribute("href", "/proposte-civiche");
+    expect(
+      within(region).getByRole("link", { name: /Impegni programmatici/ }),
+    ).toHaveAttribute("href", "/promessometro");
+  });
+});
+
+describe("HomeUpcomingSessions", () => {
+  const now = Date.parse("2026-11-29T18:00:00+01:00");
+  const firstId = "albo-2026-287733-commissione-v-2026-11-30";
+  const secondId = "albo-2026-287714-commissione-iii-2026-11-30";
+  const thirdId = "albo-2026-287718-commissione-iv-2026-11-30";
+  const official = councilSessionV0ReviewedRecords.find(
+    (session) => session.id === firstId,
+  )!;
+
+  it("selects the earliest three verified future convocations, not dataset order", () => {
+    expect(
+      selectUpcomingHomeSessions(councilSessionV0ReviewedRecords, now).map(
+        (session) => session.id,
+      ),
+    ).toEqual([firstId, secondId, thirdId]);
+  });
+
+  it("excludes fixtures, editorial-only or unverified notices, past or date-only records and non-upcoming statuses", () => {
+    const variants: CouncilSessionV0[] = [
+      { ...official, id: "fixture", isDemoFixture: true },
+      { ...official, id: "editorial", provenance: undefined },
+      {
+        ...official,
+        id: "unverified",
+        scheduledAt: { ...official.scheduledAt, sourceStatus: "da_verificare" },
+      },
+      {
+        ...official,
+        id: "metadata-only",
+        provenance: {
+          ...official.provenance!,
+          sourceReviewStatus: "official_metadata_only",
+        },
+      },
+      {
+        ...official,
+        id: "past",
+        scheduledAt: { ...official.scheduledAt, value: "2026-11-28T10:00:00+01:00" },
+      },
+      {
+        ...official,
+        id: "date-only",
+        scheduledAt: { ...official.scheduledAt, value: "2026-12-01" },
+      },
+      {
+        ...official,
+        id: "no-zone",
+        scheduledAt: { ...official.scheduledAt, value: "2026-12-01T10:00:00" },
+      },
+      ...(["sospesa", "rinviata", "svolta"] as const).map((value) => ({
+        ...official,
+        id: value,
+        sessionStatus: { ...official.sessionStatus, value },
+      })),
+      official,
+    ];
+    expect(selectUpcomingHomeSessions(variants, now).map((s) => s.id)).toEqual([
+      firstId,
+    ]);
+  });
+
+  it("links the documented convocations to the existing detail pages without certifying occurrence", () => {
+    render(<HomeUpcomingSessions now={now} />);
+    const region = screen.getByRole("region", {
+      name: "Prossime convocazioni documentate",
+    });
+    expect(within(region).getAllByRole("listitem")).toHaveLength(3);
+    expect(
+      within(region).getByText(/30 novembre 2026 alle ore 09:00/).closest("a"),
+    ).toHaveAttribute("href", `/convocazioni/${firstId}`);
+    expect(within(region).getByText(/La convocazione non prova lo svolgimento/)).toBeInTheDocument();
+  });
+
+  it("does not turn an empty source result into a claim of no scheduled meetings", () => {
+    render(<HomeUpcomingSessions records={[]} now={now} />);
+    expect(screen.getByText(/Questo non significa che non siano previste altre sedute/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Consulta l’archivio delle convocazioni" })).toHaveAttribute(
+      "href",
+      "/convocazioni",
+    );
   });
 });
