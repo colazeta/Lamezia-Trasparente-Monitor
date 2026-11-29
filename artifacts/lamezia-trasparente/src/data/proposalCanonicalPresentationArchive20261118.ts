@@ -56,10 +56,12 @@ const CANONICAL_20261118: Record<string, CanonicalProposalPresentation> = {
       "Raccogliere e organizzare le esigenze delle società sportive rispetto agli spazi disponibili e alle condizioni d'uso.",
       "Presentare un'istanza di accesso agli atti per conoscere procedure di assegnazione, interventi previsti e informazioni sugli impianti.",
       "Richiedere un incontro con Sindaco, assessore e uffici comunali per discutere soluzioni verificabili.",
-      "Valutare il coinvolgimento di Provincia, scuole e organismi sportivi in base alle rispettive funzioni documentate."
+      "Valutare il coinvolgimento di Provincia, scuole e organismi sportivi in base alle rispettive funzioni documentate.",
+      "Pubblicare entro Natale una mappatura ufficiale degli impianti, indicando le strutture chiuse e le cause tecniche o amministrative.",
+      "Aggiornare il regolamento per i bandi sportivi e avviare un confronto con la IV Commissione sui criteri di assegnazione."
     ],
-    "expectedOutcome": "Avere informazioni confrontabili e un percorso di interlocuzione verificabile, senza presumere la costituzione del coordinamento o modifiche già approvate.",
-    "editorialNote": "Il nome del coordinamento indica il progetto annunciato; la fonte non identifica tutte le associazioni aderenti né documenta l'effettiva costituzione o l'invio dell'accesso agli atti."
+    "expectedOutcome": "Disporre di una ricognizione pubblica degli impianti e di criteri trasparenti per il loro utilizzo, senza presumere riaperture o modifiche approvate.",
+    "editorialNote": "Il nome del coordinamento indica il progetto annunciato; la fonte non identifica tutte le associazioni aderenti né documenta l'effettiva costituzione o l'invio dell'accesso agli atti. Il comunicato del 27 novembre riferisce l’incontro del 25 e rassicurazioni sui bandi; non sono acquisiti verbale, PEC, ricognizione pubblicata o regolamento approvato."
   },
   "teatro-costabile-cronoprogramma-progetto-civico-2026": {
     "proposalId": "teatro-costabile-cronoprogramma-progetto-civico-2026",
