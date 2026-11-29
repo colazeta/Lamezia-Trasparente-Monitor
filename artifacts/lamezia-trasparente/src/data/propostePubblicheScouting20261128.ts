@@ -35,7 +35,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261128 = [
         "evidenceLevel": "fonte_stampa"
       },
       {
-        "id": "sfere-terina-valorizzazione-costruttori-nautici-2026-20261120",
+        "id": "sfere-terina-valorizzazione-costruttori-nautici-2026-2026-11-20",
         "date": "2026-11-20",
         "type": "aggiornamento",
         "title": "Proposta di donazione della scultura a SACAL",
@@ -45,7 +45,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261128 = [
         "evidenceLevel": "fonte_stampa"
       },
       {
-        "id": "sfere-terina-valorizzazione-costruttori-nautici-2026-20261127",
+        "id": "sfere-terina-valorizzazione-costruttori-nautici-2026-2026-11-27",
         "date": "2026-11-27",
         "type": "aggiornamento",
         "title": "Annuncio del confronto pubblico a Falerna",
@@ -96,7 +96,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261128 = [
         "evidenceLevel": "fonte_stampa"
       },
       {
-        "id": "beni-confiscati-fug-libera-lamezia-2026-20261127",
+        "id": "beni-confiscati-fug-libera-lamezia-2026-2026-11-27",
         "date": "2026-11-27",
         "type": "aggiornamento",
         "title": "Conferma pubblica della mobilitazione",
