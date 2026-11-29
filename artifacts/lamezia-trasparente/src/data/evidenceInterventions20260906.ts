@@ -17,7 +17,7 @@ export const EVIDENCE_INTERVENTIONS_2026_09_06 = [
     population:
       "Comuni aderenti alle Unioni e residenti che utilizzano i servizi e le funzioni comunali gestiti in forma associata.",
     primaryArea: "capacita_amministrativa_personale",
-    secondaryAreas: ["procurement_spesa_pubblica", "digitalizzazione_servizi_online"],
+    secondaryAreas: ["procurement_spesa_pubblica", "digitalizzazione_servizi_online", "welfare_inclusione_servizi_sociali"],
     interventionTypes: ["modifica_organizzativa_processo", "formazione_capacity_building"],
     tools: [
       "conferimento di funzioni comunali",
@@ -30,21 +30,22 @@ export const EVIDENCE_INTERVENTIONS_2026_09_06 = [
     interventionStatus:
       "Modello istituzionale tuttora operativo in Emilia-Romagna; la Regione continua a supportare le Unioni e pubblica nel 2026 mappe e dati aggiornati sulle forme associative.",
     evaluationMethod:
-      "La valutazione positiva principale utilizza dati amministrativi dei comuni emiliano-romagnoli e metodologie quasi-sperimentali, combinando differenze nelle differenze e matching per confrontare l'evoluzione della spesa dei comuni entrati in Unione con comuni comparabili non aderenti. Un successivo studio usa nearest-neighbour matching e fuzzy regression discontinuity su un indice più ampio di efficienza tecnica e non trova un effetto significativo, rendendo l'evidenza complessiva eterogenea. Un nuovo studio nazionale peer-reviewed, Gori et al. (2025), confronta nel tempo le funzioni gestite in forma associata e quelle rimaste individuali, con panel comune-servizio e differenze-nelle-differenze basate sull'entrata scaglionata in cooperazione. La verifica sugli output fisici è circoscritta ai servizi osservati; il disegno non è randomizzato.",
+      "La valutazione positiva principale utilizza dati amministrativi dei comuni emiliano-romagnoli e metodologie quasi-sperimentali, combinando differenze nelle differenze e matching per confrontare l'evoluzione della spesa dei comuni entrati in Unione con comuni comparabili non aderenti. Un successivo studio usa nearest-neighbour matching e fuzzy regression discontinuity su un indice più ampio di efficienza tecnica e non trova un effetto significativo, rendendo l'evidenza complessiva eterogenea. Un nuovo studio nazionale peer-reviewed, Gori et al. (2025), confronta nel tempo le funzioni gestite in forma associata e quelle rimaste individuali, con panel comune-servizio e differenze-nelle-differenze basate sull'entrata scaglionata in cooperazione. La verifica sugli output fisici è circoscritta ai servizi osservati; il disegno non è randomizzato. Vidoli et al. (2024, online 2023) combinano matching pre-intervento 2004–2009, confronto controfattuale post-2010 fino al 2016 e frontiera stocastica di costo per i servizi sociali, strumentando l'output; 5.589 osservazioni comune-periodo nel modello, effetti distinti per tipologia associativa.",
     comparator:
-      "Comuni comparabili non aderenti a un'Unione nello stesso periodo; nel successivo studio, comuni prossimi alle soglie istituzionali utilizzate nel fuzzy regression discontinuity design. La valutazione 2025 sfrutta variazioni tra servizi e nel tempo all'interno dei comuni, con gruppi non ancora associati o servizi gestiti autonomamente; i due tipi di servizio differiscono strutturalmente e richiedono cautele di identificazione.",
+      "Comuni comparabili non aderenti a un'Unione nello stesso periodo; nel successivo studio, comuni prossimi alle soglie istituzionali utilizzate nel fuzzy regression discontinuity design. La valutazione 2025 sfrutta variazioni tra servizi e nel tempo all'interno dei comuni, con gruppi non ancora associati o servizi gestiti autonomamente; i due tipi di servizio differiscono strutturalmente e richiedono cautele di identificazione. Nello studio Vidoli, comuni non associati con andamenti pregressi comparabili.",
     outcomes: [
       "spesa corrente pro capite",
       "livello degli output dei servizi locali",
       "efficienza tecnica amministrativa",
       "persistenza dei risparmi nel tempo",
+      "inefficienza di costo dei servizi sociali per tipologia di Unione",
       "spesa pro capite delle singole funzioni condivise e non condivise",
       "output fisici dei servizi comunali, inclusa eterogeneità per dimensione comunale",
     ],
     results:
-      "Lo studio sull'Emilia-Romagna stima che l'adesione a un'Unione riduca la spesa corrente totale pro capite senza evidenza di riduzione degli output dei servizi, con risparmi che persistono nel tempo. Tuttavia, uno studio successivo su un diverso indice di efficienza tecnica non rileva un effetto statisticamente significativo: il record documenta quindi un risultato positivo specifico sulla spesa, non una prova generale che ogni forma di cooperazione intercomunale migliori l'efficienza. Gori, Lattarulo, Porcelli, Rizzo e Secomandi (Regional Studies, 2025) trovano, usando un diverso panel nazionale per servizi, una riduzione della spesa pro capite nelle funzioni gestite insieme, parzialmente controbilanciata da maggior spesa nelle funzioni rimaste autonome: il differenziale medio è favorevole alla cooperazione. Gli output fisici misurati non si riducono in media; tra i comuni più piccoli migliorano per i servizi condivisi. Questo è un risultato specifico per servizio, NON equivale a un risparmio addizionale del 7% sull'intero bilancio e non annulla il risultato contrastante dello studio sull'efficienza tecnica.",
+      "Lo studio sull'Emilia-Romagna stima che l'adesione a un'Unione riduca la spesa corrente totale pro capite senza evidenza di riduzione degli output dei servizi, con risparmi che persistono nel tempo. Tuttavia, uno studio successivo su un diverso indice di efficienza tecnica non rileva un effetto statisticamente significativo: il record documenta quindi un risultato positivo specifico sulla spesa, non una prova generale che ogni forma di cooperazione intercomunale migliori l'efficienza. Gori, Lattarulo, Porcelli, Rizzo e Secomandi (Regional Studies, 2025) trovano, usando un diverso panel nazionale per servizi, una riduzione della spesa pro capite nelle funzioni gestite insieme, parzialmente controbilanciata da maggior spesa nelle funzioni rimaste autonome: il differenziale medio è favorevole alla cooperazione. Gli output fisici misurati non si riducono in media; tra i comuni più piccoli migliorano per i servizi condivisi. Questo è un risultato specifico per servizio, NON equivale a un risparmio addizionale del 7% sull'intero bilancio e non annulla il risultato contrastante dello studio sull'efficienza tecnica. Vidoli et al. (2024) trovano in media maggiore inefficienza di costo nel breve periodo; disaggregando, le Unioni di soli comuni grandi mostrano minore inefficienza, mentre quelle con piccoli comuni satelliti attorno a un centro maggiore mostrano inefficienza inizialmente più alta. Le Unioni di soli piccoli comuni non mostrano un vantaggio significativo. Le stime dinamiche per i satelliti si attenuano ma non dimostrano risparmi significativi.",
     effectSize:
-      "Circa −5% di spesa corrente totale pro capite nello studio quasi-sperimentale sull'Emilia-Romagna, senza riduzione rilevata del livello dei servizi; lo studio successivo sull'indice composito di efficienza tecnica trova invece un effetto non significativo. Gori et al. (2025) riportano, nel confronto tra effetti sulle funzioni condivise e rimaste autonome, un differenziale di spesa di circa −5,114 euro per abitante (−1,511 contro +3,602 euro, circa −7,111% della spesa media dei servizi analizzati, pari a 71,92 euro per abitante): NON è una stima del risparmio sul totale della spesa comunale. Nel sottogruppo di piccoli comuni, l'output dei servizi condivisi può aumentare; risultati non trasferibili meccanicamente a una città delle dimensioni di Lamezia.",
+      "Circa −5% di spesa corrente totale pro capite nello studio quasi-sperimentale sull'Emilia-Romagna, senza riduzione rilevata del livello dei servizi; lo studio successivo sull'indice composito di efficienza tecnica trova invece un effetto non significativo. Gori et al. (2025) riportano, nel confronto tra effetti sulle funzioni condivise e rimaste autonome, un differenziale di spesa di circa −5,114 euro per abitante (−1,511 contro +3,602 euro, circa −7,111% della spesa media dei servizi analizzati, pari a 71,92 euro per abitante): NON è una stima del risparmio sul totale della spesa comunale. Nel sottogruppo di piccoli comuni, l'output dei servizi condivisi può aumentare; risultati non trasferibili meccanicamente a una città delle dimensioni di Lamezia. Vidoli et al., Tabella 8: coefficiente del termine di inefficienza −1,0324 per Unioni di soli comuni grandi (p=0,001; IC95% −1,6347/−0,4300); +0,6154 per satelliti (p<0,001); +0,1099 per soli piccoli comuni (p=0,433). Non sono percentuali di spesa né risparmi monetari. Tabella 9: per soli grandi, coefficienti negativi significativi agli anni 3 e 4; per satelliti al quinto anno −0,037 (p=0,943), non significativo.",
     evidenceStrength: "moderata",
     costsRequirements:
       "Richiede accordi istituzionali stabili, definizione precisa delle funzioni conferite, governance e responsabilità condivise, armonizzazione di processi e sistemi informativi e capacità di misurare separatamente costi e output. I costi di transizione possono precedere eventuali economie di scala.",
@@ -56,9 +57,10 @@ export const EVIDENCE_INTERVENTIONS_2026_09_06 = [
       "Il lavoro del 2025 riguarda un panel nazionale per sei tipologie di servizi e un orizzonte limitato; non copre omogeneamente tutte le funzioni comunali, soprattutto dove gli output fisici non sono misurabili.",
       "La differenza di circa −5,114 euro per abitante nel lavoro 2025 riguarda il contrasto tra effetti di servizi condivisi e non condivisi; non costituisce prova di una riduzione del 7,111% della spesa complessiva dei comuni associati.",
       "L'organizzazione in forma associata non è assegnata casualmente; rimangono potenziali trend divergenti, scelte endogene delle funzioni e costi di transizione. Le valutazioni Ferraresi 2018, Luca e Modrego 2021 e Gori 2025 non sono repliche indipendenti su campioni e outcome identici.",
+      "Vidoli et al.: risultati dipendenti dalle ipotesi del modello e degli strumenti, gruppi piccoli e breve follow-up; le stime dinamiche per coppie e satelliti non provano un risparmio statisticamente significativo. Output quantitativi non equivalgono a qualità o accessibilità. Non estrapolare all’ATS di Lamezia.",
     ],
     unintendedEffects:
-      "Una gestione associata mal progettata può aumentare livelli di coordinamento, allungare responsabilità decisionali o allontanare il servizio dall'utente. Devono quindi essere osservati tempi, qualità, accessibilità e accountability oltre alla sola spesa.",
+      "Una gestione associata mal progettata può aumentare livelli di coordinamento, allungare responsabilità decisionali o allontanare il servizio dall'utente. Devono quindi essere osservati tempi, qualità, accessibilità e accountability oltre alla sola spesa. Vidoli et al. rilevano maggiore inefficienza per alcune configurazioni nel breve termine; monitorare gli oneri di coordinamento e non interpretare la convergenza delle stime come risparmio dimostrato.",
     primarySource: {
       label: "Regione Emilia-Romagna — Unioni di Comuni",
       url: "https://www.regione.emilia-romagna.it/autonomie-locali/unioni-di-comuni",
@@ -89,12 +91,18 @@ export const EVIDENCE_INTERVENTIONS_2026_09_06 = [
         url: "https://www.irpet.it/does-inter-municipal-cooperation-affect-spending-vs-output-evidence-from-italy/",
         citation: "IRPET (24 novembre 2025), scheda della ricerca di Gori, Lattarulo, Porcelli, Rizzo e Secomandi; medesima valutazione, non prova indipendente.",
       },
+      {
+        label: "Journal of Regional Science — Vidoli et al. (2024; online 2023)",
+        url: "https://doi.org/10.1111/jors.12673",
+        citation: "Vidoli F, Quintiliani F, Ivaldi G, Marinuzzi G, Porcelli F, Tortorella W (2024), Do municipal unions improve cost efficiency for the social function? A quasi-experimental endogenous stochastic frontier approach. Journal of Regional Science, 64, 308–332.",
+        doi: "10.1111/jors.12673",
+      },
     ],
-    lastVerifiedAt: "2026-11-08",
+    lastVerifiedAt: "2026-11-29",
     transferabilityItaly:
       "Diretta sul piano giuridico-istituzionale, perché le Unioni di Comuni sono uno strumento italiano consolidato; più limitata sul piano dell'effetto causale per un comune medio-grande. Il principio trasferibile a Lamezia è soprattutto la condivisione selettiva di funzioni specialistiche dove esistono costi fissi elevati o competenze rare.",
     lameziaAdaptation:
-      "Prima di ipotizzare una nuova struttura associativa, mappare 3–5 funzioni con elevati costi fissi o carenze di competenze — per esempio data engineering, cybersecurity, procurement specialistico, progettazione europea o servizi tecnici — e confrontare costo/qualità attuali con scenari di gestione condivisa con comuni limitrofi. Avviare eventualmente un solo servizio condiviso con SLA, costi e output predefiniti.",
+      "Prima di ipotizzare una nuova struttura associativa, mappare 3–5 funzioni con elevati costi fissi o carenze di competenze — per esempio data engineering, cybersecurity, procurement specialistico, progettazione europea o servizi tecnici — e confrontare costo/qualità attuali con scenari di gestione condivisa con comuni limitrofi. Avviare eventualmente un solo servizio condiviso con SLA, costi e output predefiniti. Per l'ATS già operativo, misurare costo per utente/ora o prestazione, accesso, tempi, copertura per comune e costi di coordinamento; distinguere gestione associata ATS da Unione di Comuni e valutare le riorganizzazioni su più anni. Fonte locale: https://comune.lamezia-terme.cz.it/it/unita_organizzative/ufficio-di-piano-ats",
     implementability: "strutturale",
     capacityDataNeeds: [
       "contabilità analitica per funzione",
@@ -112,6 +120,10 @@ export const EVIDENCE_INTERVENTIONS_2026_09_06 = [
       {
         date: "2026-11-08",
         note: "Nuova evidenza su programma già censito: discovery Parallel Search; verifica diretta dell'articolo Regional Studies 2025 e della scheda originale IRPET, oltre alla fonte regionale. Aggiunta stima per funzioni condivise vs autonome e output misurati; mantenuta forza moderata per eterogeneità delle valutazioni, selezione non randomizzata e trasferibilità limitata. Nessuna duplicazione del record.",
+      },
+      {
+        date: "2026-11-29",
+        note: "Discovery Parallel Search; verifica diretta articolo originale Wiley, Tabelle 7–9, fonte regionale e Ufficio di Piano ATS Lamezia. Aggiunta evidenza eterogenea sui servizi sociali, distinguendo coefficienti di inefficienza e risparmi monetari e conservando le revisioni precedenti. Forza moderata invariata.",
       },
     ],
   },
