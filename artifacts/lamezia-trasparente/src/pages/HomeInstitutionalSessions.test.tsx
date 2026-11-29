@@ -70,10 +70,18 @@ describe("HomeUpcomingSessions", () => {
   const official = councilSessionV0ReviewedRecords.find(
     (session) => session.id === firstId,
   )!;
+  const sample = [
+    "albo-2026-287720-commissione-vi-2026-11-30",
+    thirdId,
+    firstId,
+    secondId,
+  ].map(
+    (id) => councilSessionV0ReviewedRecords.find((session) => session.id === id)!,
+  );
 
   it("selects the earliest three verified future convocations, not dataset order", () => {
     expect(
-      selectUpcomingHomeSessions(councilSessionV0ReviewedRecords, now).map(
+      selectUpcomingHomeSessions(sample, now).map(
         (session) => session.id,
       ),
     ).toEqual([firstId, secondId, thirdId]);
@@ -99,7 +107,10 @@ describe("HomeUpcomingSessions", () => {
       {
         ...official,
         id: "past",
-        scheduledAt: { ...official.scheduledAt, value: "2026-11-28T10:00:00+01:00" },
+        scheduledAt: {
+          ...official.scheduledAt,
+          value: "2026-11-28T10:00:00+01:00",
+        },
       },
       {
         ...official,
@@ -109,7 +120,10 @@ describe("HomeUpcomingSessions", () => {
       {
         ...official,
         id: "no-zone",
-        scheduledAt: { ...official.scheduledAt, value: "2026-12-01T10:00:00" },
+        scheduledAt: {
+          ...official.scheduledAt,
+          value: "2026-12-01T10:00:00",
+        },
       },
       ...(["sospesa", "rinviata", "svolta"] as const).map((value) => ({
         ...official,
@@ -124,7 +138,7 @@ describe("HomeUpcomingSessions", () => {
   });
 
   it("links the documented convocations to the existing detail pages without certifying occurrence", () => {
-    render(<HomeUpcomingSessions now={now} />);
+    render(<HomeUpcomingSessions records={sample} now={now} />);
     const region = screen.getByRole("region", {
       name: "Prossime convocazioni documentate",
     });
@@ -132,15 +146,18 @@ describe("HomeUpcomingSessions", () => {
     expect(
       within(region).getByText(/30 novembre 2026 alle ore 09:00/).closest("a"),
     ).toHaveAttribute("href", `/convocazioni/${firstId}`);
-    expect(within(region).getByText(/La convocazione non prova lo svolgimento/)).toBeInTheDocument();
+    expect(
+      within(region).getByText(/La convocazione non prova lo svolgimento/),
+    ).toBeInTheDocument();
   });
 
   it("does not turn an empty source result into a claim of no scheduled meetings", () => {
     render(<HomeUpcomingSessions records={[]} now={now} />);
-    expect(screen.getByText(/Questo non significa che non siano previste altre sedute/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Consulta l’archivio delle convocazioni" })).toHaveAttribute(
-      "href",
-      "/convocazioni",
-    );
+    expect(
+      screen.getByText(/Questo non significa che non siano previste altre sedute/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Consulta l’archivio delle convocazioni" }),
+    ).toHaveAttribute("href", "/convocazioni");
   });
 });
