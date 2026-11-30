@@ -73,3 +73,22 @@ describe("Scouting 30 novembre — gate congiunto", () => {
  });
 });
 
+
+describe("Scouting 30 novembre — emodinamica permanente", () => {
+ it("verifica l’intero gate sul nuovo proposal ID senza confondere competenza, contesto e attuazione", () => {
+   const id = "emodinamica-permanente-stasi-2026";
+   const matches = PUBLIC_PROPOSALS.filter(p=>p.id===id); expect(matches).toHaveLength(1);
+   const p=matches[0]!; expect(p.threadId).toBe("ospedale-emodinamica-h24"); expect(p.institutionalRecipient).toBe("Regione Calabria — Giunta regionale");
+   expect(p.sourceUrl).toMatch(/^https:\/\//); expect(getCanonicalProposalPresentationIds()).toContain(id);
+   const c=getCanonicalProposalPresentation(p); expect(c.proposalId).toBe(id); expect(c.request).toBeTruthy(); expect(c.measures).toHaveLength(3);
+   const subjects=getAllPaPublicServiceSubjects(); expect(subjects).toHaveLength(15); expect(new Set(subjects.map(s=>s.code)).size).toBe(15); subjects.forEach(s=>expect(s.label && s.uri && s.schemeUri && s.authority).toBeTruthy());
+   const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe("2"); expect(primary.source).toBe("schema.gov.it / AgID"); expect(getProposalSecondaryPaSubjects(p)).toEqual([]);
+   const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("partially_verified"); expect(competence.primaryAuthority?.sourceUrl).toBe("https://www.regione.calabria.it/wp-content/uploads/2026/08/REGSED_21_07_2026.pdf");
+   const unrelated=getProposalInstitutionalCompetence({id:"unknown-proposal",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined();
+   expect(p.firstSeen).toBe("2026-11-29"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events.map(e=>e.date)).toEqual(["2026-11-29"]); expect(p.linkedActs).toHaveLength(0);
+   const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none");
+   expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+   expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
+   const geo=getProposalGeography(id)!; expect(geo.scope).toBe("area"); expect(geo.areas).toEqual(["nicastro"]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(id)).toBe(false);
+ });
+});
