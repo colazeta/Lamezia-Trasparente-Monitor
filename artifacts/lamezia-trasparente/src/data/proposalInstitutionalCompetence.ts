@@ -248,6 +248,26 @@ const REGION_CALABRIA_LA_MIA_ESTATE: ProposalCompetentAuthority = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "emodinamica-permanente-stasi-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "regione-calabria",
+      "label": "Regione Calabria — Giunta regionale",
+      "level": "regional",
+      "sourceLabel": "Regione Calabria — registro seduta 21 luglio 2026, DGR 400 e 440",
+      "sourceUrl": "https://www.regione.calabria.it/wp-content/uploads/2026/08/REGSED_21_07_2026.pdf"
+    },
+    "involvedAuthorities": [
+      {
+        "id": "azienda-zero-calabria",
+        "label": "Azienda Zero Calabria",
+        "level": "health_authority",
+        "sourceLabel": "Regione Calabria — nota del 13 agosto 2026",
+        "sourceUrl": "https://www.regione.calabria.it/giunta-ha-gia-approvato-emodinamica-itinerante-cardiologi-calabresi-aggiorneranno-rete-sca/"
+      }
+    ],
+    "note": "Il registro ufficiale documenta gli atti della Giunta sulla programmazione e il comunicato regionale attesta il mandato al Dipartimento Salute e ad Azienda Zero per aggiornare la rete. Non sono acquisiti i testi integrali degli atti né la verifica delle condizioni giuridiche per la revoca, del dimensionamento o delle competenze operative sui singoli organici."
+  },
   "emodinamica-h24-vescio-2026": {
     status: "partially_verified",
     primaryAuthority: REGION_CALABRIA_EMODINAMICA,

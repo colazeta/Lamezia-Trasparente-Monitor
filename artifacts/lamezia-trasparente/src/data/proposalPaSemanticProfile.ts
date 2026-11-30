@@ -154,6 +154,8 @@ const eu = (code: OfficialFallbackDataThemeCode): ProposalPaSubjectRef => ({
 });
 
 const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
+  "Ricollocazione della postazione territoriale di ambulanza": { primary: ps("2"), secondary: [], mappingNote: "Organizzazione del servizio sanitario di emergenza; nessuna inferenza di competenza o efficacia." },
+  "Rafforzamento degli organici del reparto di Oncologia": { primary: ps("2"), secondary: [ps("3")], mappingNote: "Primaria salute per la continuità assistenziale; vita lavorativa per organici e mansioni. Nessuna inferenza di competenza o attuazione." },
   "Valorizzazione culturale delle sfere di Terina": { primary: ps("10"), secondary: [ps("7"), ps("4")], mappingNote: "Patrimonio culturale come materia primaria; promozione turistica e contesto aeroportuale come secondarie. Nessuna attribuzione di competenza o prova di installazione." },
   "Risorse per il riutilizzo sociale dei beni confiscati": { primary: ps("8"), secondary: [ps("9")], mappingNote: "Riuso dei beni confiscati come misura di giustizia e legalità; destinazione di risorse pubbliche come secondaria. La petizione non costituisce deposito formale né attuazione." },
   "Illuminazione pubblica e manutenzione di via Settembrini": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Ripristino dell’illuminazione stradale; sicurezza come materia secondaria, non attribuzione di competenza." },

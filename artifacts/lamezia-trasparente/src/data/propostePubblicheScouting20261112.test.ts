@@ -13,7 +13,7 @@ import { getProposalGeography, isProposalGeoreferenced } from "./proposalGeograp
 
 const cases = [
   { id: "nuovo-cimitero-monumentale-studio-de-biase-2026", promoter: "salvatore-de-biase", first: "2026-11-11", last: "2026-11-11", primary: "5", secondary: ["2"], events: 1 },
-  { id: "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026", promoter: "lidia-vescio", first: "2026-09-29", last: "2026-10-03", primary: "11", secondary: ["5"], events: 2 },
+  { id: "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026", promoter: "lidia-vescio", first: "2026-09-29", last: "2026-11-27", primary: "11", secondary: ["5"], events: 3 },
   { id: "reu-verifica-adeguamento-v-commissione-vescio-2026", promoter: "quinta-commissione-consiliare-lamezia-terme", first: "2026-09-28", last: "2026-09-28", primary: "5", secondary: [], events: 1 },
 ] as const;
 
@@ -39,7 +39,8 @@ describe("Scouting 12 novembre: gate end-to-end sugli stessi tre proposal ID", (
       expect(p.promoterId).toBe(row.promoter);
       expect(p.firstSeen).toBe(row.first);
       expect(p.lastUpdated).toBe(row.last);
-      expect(p.status).toBe("proposta_emersa");
+      const calendarized = row.id === "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026";
+      expect(p.status).toBe(calendarized ? "presentata_formalmente" : "proposta_emersa");
       expect(p.institutionalRecipient?.trim()).toBeTruthy();
       expect(p.verificationNote).toContain("not_assessed");
       expect(p.sourceUrl).toMatch(/^https:\/\//);
@@ -48,7 +49,13 @@ describe("Scouting 12 novembre: gate end-to-end sugli stessi tre proposal ID", (
       expect(p.events[0]!.date).toBe(row.first);
       expect(p.events.every(e => e.type !== "deposito" && e.type !== "petizione" && e.type !== "recepimento")).toBe(true);
       expect(new Set(p.events.map(e => e.id)).size).toBe(row.events);
-      expect(p.linkedActs).toHaveLength(0);
+      expect(p.linkedActs).toHaveLength(calendarized ? 1 : 0);
+      if (calendarized) {
+        expect(p.linkedActs[0]).toContain("76026/26");
+        expect(p.events.map(e=>e.type)).toEqual(["emersione","aggiornamento","calendarizzazione"]);
+        expect(p.events[2]?.date).toBe("2026-11-27");
+        expect(p.events[2]?.evidenceLevel).toBe("fonte_ufficiale");
+      }
 
       const canonical = getCanonicalProposalPresentation(p);
       expect(getCanonicalProposalPresentationIds()).toContain(row.id);
@@ -78,9 +85,10 @@ describe("Scouting 12 novembre: gate end-to-end sugli stessi tre proposal ID", (
       expect(competence.involvedAuthorities).toEqual([]);
 
       const institutionalState = getProposalInstitutionalState(p);
-      expect(institutionalState.publicState).toBe("segnalata");
-      expect(institutionalState.hasFormalization).toBe(false);
-      expect(institutionalState.hasInstitutionalFollowUp).toBe(false);
+      expect(institutionalState.publicState).toBe(calendarized ? "con_seguito" : "segnalata");
+      expect(institutionalState.hasFormalization).toBe(calendarized);
+      expect(institutionalState.hasInstitutionalFollowUp).toBe(calendarized);
+      if (calendarized) expect(institutionalState.progressStage).toBe("calendarizzata");
       expect(institutionalState.implementation).toBe("none");
 
       const geography = getProposalGeography(p.id)!;
