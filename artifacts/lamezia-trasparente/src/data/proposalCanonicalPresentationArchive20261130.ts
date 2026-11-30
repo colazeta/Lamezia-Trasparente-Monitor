@@ -50,6 +50,23 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
     ],
     "expectedOutcome": "Sostenere le attività assistenziali del reparto e condizioni di lavoro coerenti con i profili professionali.",
     "editorialNote": "Iniziativa pubblica distinta per promotore e richiesta esplicita di assunzioni, collegata allo stesso filone della richiesta degli infermieri, non risposta istituzionale né adesione formale all’istanza. La fonte non documenta specifici bandi, autorizzazioni, risposta o assunzioni. Il bando ASP per la direzione oncologica non prova la competenza sulle assunzioni qui richieste: not_assessed."
+  },
+  "emodinamica-permanente-stasi-2026": {
+    "proposalId": "emodinamica-permanente-stasi-2026",
+    "version": "1.0",
+    "title": "Ripristino della programmazione dell’emodinamica permanente",
+    "request": "Revocare le deliberazioni regionali contestate e ripristinare la programmazione dell’emodinamica permanente anche per Lamezia Terme.",
+    "actionTypes": [
+      "organizzazione",
+      "rafforzamento_servizio"
+    ],
+    "measures": [
+      "Revocare gli atti regionali del 21 luglio 2026 contestati dal promotore.",
+      "Ripristinare la programmazione di servizi di emodinamica permanente nei quattro presidi indicati.",
+      "Dimensionare i servizi e dotarli del personale necessario."
+    ],
+    "expectedOutcome": "Disporre di una programmazione per servizi permanenti nei presidi indicati, inclusa Lamezia Terme.",
+    "editorialNote": "La nota del sindaco di Corigliano-Rossano del 29 novembre riguarda esplicitamente quattro presidi, incluso Lamezia Terme. Il registro ufficiale della seduta regionale del 21 luglio (https://www.regione.calabria.it/wp-content/uploads/2026/08/REGSED_21_07_2026.pdf, p. 1) conferma numero e oggetto delle DGR 400 e 440; la nota regionale del 13 agosto (https://www.regione.calabria.it/giunta-ha-gia-approvato-emodinamica-itinerante-cardiologi-calabresi-aggiorneranno-rete-sca/) conferma l'indirizzo sulle équipe itineranti. Non acquisiti i testi integrali delle delibere e dei decreti citati; la soppressione dei servizi permanenti è la lettura del promotore, non un accertamento qui effettuato. Nessuna revoca, deposito, risposta o attuazione verificata. Competenza parziale limitata alla programmazione regionale documentata; non è accertata la fattibilità giuridica e tecnica della revoca o del ripristino."
   }
 };
 export function getCanonicalProposalPresentation(proposal: Pick<PublicProposal,"id"|"title"|"summary">): CanonicalProposalPresentation { return CANONICAL[proposal.id] ?? previousPresentation(proposal); }

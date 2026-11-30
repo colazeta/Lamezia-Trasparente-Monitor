@@ -110,5 +110,42 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "evidenceLevel": "fonte_stampa"
       }
     ]
+  },
+  {
+    "id": "emodinamica-permanente-stasi-2026",
+    "title": "Flavio Stasi attacca la Regione: «Tagliate le emodinamiche permanenti, così si mette a rischio la vita dei calabresi»",
+    "summary": "Il sindaco di Corigliano-Rossano chiede alla Giunta regionale di revocare le deliberazioni del 21 luglio sul modello di emodinamica e sulla rete SCA e di ripristinare la programmazione di servizi permanenti, dimensionati e dotati di personale, anche per il presidio di Lamezia Terme.",
+    "promoterId": "flavio-stasi",
+    "promoter": "Flavio Stasi — sindaco di Corigliano-Rossano",
+    "promoterType": "amministrazione",
+    "coPromoters": [],
+    "periodLabel": "29 novembre 2026",
+    "year": "2026",
+    "theme": "Sanità e rete ospedaliera",
+    "threadId": "ospedale-emodinamica-h24",
+    "threadLabel": "Ospedale Giovanni Paolo II: emodinamica H24 e rete cardiologica",
+    "territorialArea": "Presidio ospedaliero Giovanni Paolo II, Lamezia Terme (misura sovracomunale)",
+    "institutionalRecipient": "Regione Calabria — Giunta regionale",
+    "channel": "comunicato",
+    "sourceLabel": "LaC News24 — nota del sindaco di Corigliano-Rossano",
+    "sourceUrl": "https://www.lacnews24.it/politica/flavio-stasi-attacca-la-regione-tagliate-le-emodinamiche-permanenti-cosi-si-mette-a-rischio-la-vita-dei-calabresi-duw2uh02",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "verificationNote": "La nota del sindaco di Corigliano-Rossano del 29 novembre riguarda esplicitamente quattro presidi, incluso Lamezia Terme. Il registro ufficiale della seduta regionale del 21 luglio (https://www.regione.calabria.it/wp-content/uploads/2026/08/REGSED_21_07_2026.pdf, p. 1) conferma numero e oggetto delle DGR 400 e 440; la nota regionale del 13 agosto (https://www.regione.calabria.it/giunta-ha-gia-approvato-emodinamica-itinerante-cardiologi-calabresi-aggiorneranno-rete-sca/) conferma l'indirizzo sulle équipe itineranti. Non acquisiti i testi integrali delle delibere e dei decreti citati; la soppressione dei servizi permanenti è la lettura del promotore, non un accertamento qui effettuato. Nessuna revoca, deposito, risposta o attuazione verificata. Competenza parziale limitata alla programmazione regionale documentata; non è accertata la fattibilità giuridica e tecnica della revoca o del ripristino.",
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-11-29",
+    "lastUpdated": "2026-11-29",
+    "events": [
+      {
+        "id": "emodinamica-permanente-stasi-2026-emersione",
+        "date": "2026-11-29",
+        "type": "emersione",
+        "title": "Richiesta di revoca delle delibere e di emodinamica permanente",
+        "summary": "Il sindaco di Corigliano-Rossano chiede alla Giunta regionale di revocare le deliberazioni del 21 luglio sul modello di emodinamica e sulla rete SCA e di ripristinare la programmazione di servizi permanenti, dimensionati e dotati di personale, anche per il presidio di Lamezia Terme.",
+        "sourceLabel": "LaC News24 — nota del sindaco",
+        "sourceUrl": "https://www.lacnews24.it/politica/flavio-stasi-attacca-la-regione-tagliate-le-emodinamiche-permanenti-cosi-si-mette-a-rischio-la-vita-dei-calabresi-duw2uh02",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
   }
 ] as const satisfies readonly PublicProposal[];
