@@ -84,6 +84,13 @@ const CIVIC_RESULT_ICONS: Record<CivicSearchResult["kind"], React.ElementType> =
     persona: UserRound,
   };
 
+const CIVIC_RESULT_KIND_LABELS: Record<CivicSearchResult["kind"], string> = {
+  seduta: "Seduta",
+  dataset: "Dataset",
+  organo: "Organo istituzionale",
+  persona: "Profilo pubblico",
+};
+
 interface RecentEntry {
   href: string;
   visitedAt: number;
@@ -234,7 +241,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       <DialogDescription className="sr-only">
         Cerca nelle sedute pubblicate, nelle sezioni, negli organi, nei profili
         istituzionali e nei dataset. La ricerca non copre tutti i documenti
-        ufficiali.
+        ufficiali né i singoli dossier delle proposte civiche.
       </DialogDescription>
       <CommandInput
         onValueChange={setQuery}
@@ -299,20 +306,23 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   forceMount
                   key={result.id}
                   onSelect={() => runCommand(result.href)}
-                  value={`${result.label} ${result.detail} ${result.keywords}`}
+                  value={`${result.label} ${result.detail} ${result.keywords} ${result.id}`}
                 >
-                  <Icon className="h-4 w-4 text-primary" />
-                  <span className="flex min-w-0 flex-1 items-start justify-between gap-3">
-                    <span className="min-w-0">
-                      <span className="block whitespace-normal font-medium">
-                        {result.label}
-                      </span>
-                      <span className="block truncate text-xs text-muted-foreground">
-                        {result.detail}
-                      </span>
+                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block break-words whitespace-normal font-medium">
+                      {result.label}
                     </span>
-                    <span className="max-w-[35%] shrink-0 whitespace-normal pt-0.5 text-[10px] font-semibold text-muted-foreground">
-                      {result.statusLabel}
+                    <span className="block break-words whitespace-normal text-xs text-muted-foreground">
+                      {result.detail}
+                    </span>
+                    <span className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                      <span className="font-semibold">
+                        {CIVIC_RESULT_KIND_LABELS[result.kind]}
+                      </span>
+                      <span className="break-words whitespace-normal">
+                        {result.statusLabel}
+                      </span>
                     </span>
                   </span>
                 </CommandItem>
@@ -321,8 +331,8 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           </CommandGroup>
         ) : null}
         {hasCivicQuery &&
-        civicSearchStatus === "ready" &&
-        civicResults.length === 0 ? (
+        ((civicSearchStatus === "ready" && civicResults.length === 0) ||
+          civicSearchStatus === "error") ? (
           <CommandGroup heading="Continua la ricerca" forceMount>
             <CommandItem
               forceMount
@@ -339,6 +349,14 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             >
               <Search className="h-4 w-4" />
               Cerca un atto nell’Albo civico
+            </CommandItem>
+            <CommandItem
+              forceMount
+              value="consulta archivio proposte civiche"
+              onSelect={() => runCommand("/proposte-civiche")}
+            >
+              <BookOpen className="h-4 w-4" />
+              Consulta l’archivio delle proposte civiche
             </CommandItem>
           </CommandGroup>
         ) : null}

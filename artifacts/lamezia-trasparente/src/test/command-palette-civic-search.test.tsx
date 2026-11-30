@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { CommandPalette } from "@/components/search/CommandPalette";
@@ -26,6 +26,8 @@ describe("CommandPalette civic search", () => {
     expect(
       screen.getByText("Sedute, dati e profili pubblici"),
     ).toBeInTheDocument();
+    const profile = screen.getByRole("option", { name: /Paolo Mascaro/ });
+    expect(within(profile).getByText("Profilo pubblico")).toBeInTheDocument();
     expect(
       screen.queryByText("Nessun risultato trovato."),
     ).not.toBeInTheDocument();
@@ -37,9 +39,12 @@ describe("CommandPalette civic search", () => {
     expect(
       await screen.findByText(/Consiglio comunale aperto su Scordovillo/),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Contesto da fonti editoriali/),
-    ).toBeInTheDocument();
+    const session = screen.getByRole("option", {
+      name: /Consiglio comunale aperto su Scordovillo/,
+    });
+    expect(within(session).getByText(/Contesto da fonti editoriali/)).toBeInTheDocument();
+    expect(within(session).getByText("Seduta")).toBeInTheDocument();
+    expect(within(session).getByText("Stato della seduta non verificato")).toBeInTheDocument();
     fireEvent.change(input, { target: { value: "zzzzinesistente" } });
     expect(
       screen.queryByText(/Consiglio comunale aperto su Scordovillo/),
@@ -56,7 +61,34 @@ describe("CommandPalette civic search", () => {
     expect(
       screen.getByText("Cerca un atto nell’Albo civico"),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("option", { name: "Consulta l’archivio delle proposte civiche" }),
+    ).toBeInTheDocument();
   });
+  it("opens the proposal archive from a no-match result without inventing a dossier", async () => {
+    const onOpenChange = vi.fn();
+    const previousUrl = window.location.href;
+    const storageKey = "lt-command-palette-recents";
+    const previousRecents = window.localStorage.getItem(storageKey);
+    try {
+      render(<CommandPalette onOpenChange={onOpenChange} open />);
+      fireEvent.change(screen.getByRole("combobox"), {
+        target: { value: "zzzzinesistente" },
+      });
+      const fallback = await screen.findByRole("option", {
+        name: "Consulta l’archivio delle proposte civiche",
+      });
+      fireEvent.click(fallback);
+      expect(onOpenChange).toHaveBeenCalledWith(false);
+      expect(window.location.pathname).toBe("/proposte-civiche");
+      expect(window.location.search).toBe("");
+    } finally {
+      window.history.replaceState({}, "", previousUrl);
+      if (previousRecents === null) window.localStorage.removeItem(storageKey);
+      else window.localStorage.setItem(storageKey, previousRecents);
+    }
+  });
+
   it("starts with three shortcuts instead of listing every section", () => {
     render(<CommandPalette onOpenChange={vi.fn()} open />);
     expect(screen.getAllByRole("option")).toHaveLength(3);
