@@ -39,7 +39,7 @@ const CANONICAL_20261112: Record<string, CanonicalProposalPresentation> = {
       "Riferire gli esiti della ricognizione alla commissione consiliare e valutare successivi ampliamenti solo su evidenze.",
     ],
     expectedOutcome: "Disporre di un progetto pilota tecnicamente valutato e di elementi per decidere eventuali nuovi interventi, senza presumere benefici ecologici misurati.",
-    editorialNote: "Una mozione è riferita dalla stampa il 29 settembre; deposito protocollato non verificato. Criteri di inclusione ulteriormente illustrati il 3 ottobre. Nessuna area selezionata.",
+    editorialNote: "Una mozione è riferita dalla stampa il 29 settembre; criteri di inclusione illustrati il 3 ottobre. La convocazione ufficiale del 27 novembre identifica la mozione prot. n. 76026/26 e programma la III Commissione per il 30 novembre alle 10. La registrazione è documentata, non la data esatta di deposito né il testo originale. Nessuna seduta svolta, approvazione, area selezionata o attuazione verificata.",
   },
   "reu-verifica-adeguamento-v-commissione-vescio-2026": {
     proposalId: "reu-verifica-adeguamento-v-commissione-vescio-2026",
