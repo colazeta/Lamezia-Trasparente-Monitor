@@ -1,3 +1,4 @@
+import { SCOUTED_PROPOSAL_GEOGRAPHY_20261130 } from "./proposalGeographyScouting20261130";
 import { SCOUTED_PROPOSAL_GEOGRAPHY_20261128 } from "./proposalGeographyScouting20261128";
 import { SCOUTED_PROPOSAL_GEOGRAPHY_20261126 } from "./proposalGeographyScouting20261126";
 import { SCOUTED_PROPOSAL_GEOGRAPHY_20261125 } from "./proposalGeographyScouting20261125";
@@ -105,6 +106,7 @@ export const PROPOSAL_GEOGRAPHY: Record<string, core.ProposalGeography> = {
   ...SCOUTED_PROPOSAL_GEOGRAPHY_20261125,
   ...SCOUTED_PROPOSAL_GEOGRAPHY_20261126,
   ...SCOUTED_PROPOSAL_GEOGRAPHY_20261128,
+  ...SCOUTED_PROPOSAL_GEOGRAPHY_20261130,
 };
 
 export function getProposalGeography(
