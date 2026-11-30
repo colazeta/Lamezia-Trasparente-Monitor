@@ -6,6 +6,7 @@ import {
   getSessionProposalRelations,
   MICROFOREST_PROPOSAL_ID,
   MICROFOREST_SESSION_ID,
+  MICROFOREST_CALENDAR_EVENT_ID,
   SCORDOVILLO_SESSION_ID,
   proposalDossierHref,
 } from "@/data/proposalSessionRelations";
@@ -24,7 +25,9 @@ describe("reviewed proposal-session relations", () => {
       verificationStatus: "partial",
       source: { type: "primary" },
     });
-    expect(relations[0].limitation).toContain("non dimostra");
+    expect(relations[0].limitation).toContain("non prova discussione");
+    expect(relations[0].proposal.events.filter((event) => event.id === MICROFOREST_CALENDAR_EVENT_ID)).toHaveLength(1);
+    expect(relations[0].proposal.events.find((event) => event.id === MICROFOREST_CALENDAR_EVENT_ID)?.sourceUrl).toBe(relations[0].session.provenance?.sourceUrl);
   });
 
   it("keeps the two separate Scordovillo promoters and editorial limits", () => {
@@ -53,12 +56,13 @@ describe("reviewed proposal-session relations", () => {
     );
     const fromProposal = screen.getByRole("region", { name: "Sedute collegate" });
     const fromSession = screen.getByRole("region", { name: "Proposte civiche collegate" });
-    expect(within(fromProposal).getByRole("link", { name: /III Commissione/ })).toHaveAttribute(
+    expect(within(fromProposal).getByRole("link", { name: /^III Commissione consiliare permanente/ })).toHaveAttribute(
       "href", `/convocazioni/${MICROFOREST_SESSION_ID}`,
     );
     expect(within(fromSession).getByRole("link", { name: /microforesta/i })).toHaveAttribute(
       "href", proposalDossierHref(MICROFOREST_PROPOSAL_ID),
     );
-    expect(within(fromSession).getByText(/non dimostra l’identità documentale/)).toBeInTheDocument();
+    expect(within(fromSession).getByText(/Non sono acquisiti il testo originale/)).toBeInTheDocument();
+    expect(within(fromProposal).getByRole("link", { name: "Fonte: Convocazione ufficiale della III Commissione" })).toHaveAttribute("href", getProposalSessionRelations(MICROFOREST_PROPOSAL_ID)[0].source.url);
   });
 });

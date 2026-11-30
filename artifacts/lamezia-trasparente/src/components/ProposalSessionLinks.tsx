@@ -12,7 +12,7 @@ function RelationEvidence({ relation }: { relation: ProposalSessionRelation }) {
     <div className="mt-1 space-y-1 text-xs leading-relaxed text-muted-foreground">
       <p>
         {relation.kind === "official_agenda_topic"
-          ? "Ordine del giorno ufficiale · collegamento tematico"
+          ? "Calendarizzazione documentata · ordine del giorno ufficiale"
           : "Cronaca della seduta · fonte editoriale"}
       </p>
       <p>{relation.limitation}</p>

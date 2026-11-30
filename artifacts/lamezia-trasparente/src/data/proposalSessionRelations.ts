@@ -15,6 +15,8 @@ export const MICROFOREST_PROPOSAL_ID =
   "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026";
 export const MICROFOREST_SESSION_ID =
   "albo-2026-287714-commissione-iii-2026-11-30";
+export const MICROFOREST_CALENDAR_EVENT_ID =
+  "lamezia-respira-calendarizzazione-terza-commissione-2026-11-27";
 export const SCORDOVILLO_SESSION_ID =
   "editorial-consiglio-aperto-scordovillo-2026-11";
 
@@ -52,13 +54,24 @@ function resolveRelation(
   if (kind === "official_agenda_topic") {
     const agenda = session.agenda;
     const provenance = session.provenance;
+    const calendarEvent = proposal.events.find(
+      (event) =>
+        event.id === MICROFOREST_CALENDAR_EVENT_ID &&
+        event.type === "calendarizzazione" &&
+        event.evidenceLevel === "fonte_ufficiale",
+    );
     if (
       !provenance ||
+      !calendarEvent ||
+      calendarEvent.sourceUrl !== provenance.sourceUrl ||
       provenance.sourceReviewStatus === "official_metadata_only" ||
       agenda.sourceStatus !== "verificato" ||
       !agenda.sourceUrl ||
       !agenda.value?.some(
-        (item) => item.includes("Lamezia Respira") && item.includes("microforesta"),
+        (item) =>
+          item.includes("Lamezia Respira") &&
+          item.includes("microforesta") &&
+          item.includes("76026/26"),
       )
     ) return null;
 
@@ -69,7 +82,7 @@ function resolveRelation(
     };
     checkedAt = provenance.reviewedAt;
     limitation =
-      "L’ordine del giorno cita la prima microforesta e Lamezia Respira. Il collegamento riguarda il tema; non dimostra l’identità documentale della mozione originaria, il suo deposito, la discussione, l’approvazione o l’attuazione.";
+      "La convocazione ufficiale cita la mozione prot. 76026/26 relativa a Lamezia Respira. La calendarizzazione è già registrata nel dossier sulla stessa fonte. Non sono acquisiti il testo originale o la data esatta del deposito; il collegamento non prova discussione, approvazione o attuazione.";
   } else {
     const event = proposal.events.find(
       (item) =>
