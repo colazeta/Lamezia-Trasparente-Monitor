@@ -147,5 +147,120 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "evidenceLevel": "fonte_stampa"
       }
     ]
+  },
+  {
+    "id": "via-del-progresso-illuminazione-residenti-2026",
+    "title": "Lamezia, l’allarme dei residenti: \"Senza illuminazione tratto via del Progresso nuovo palazzetto, pronti a lanciare petizione\"",
+    "summary": "I residenti del tratto di via del Progresso tra la rotatoria per Feroleto e Pianopoli e il collegamento al palazzetto chiedono di potenziare la linea di illuminazione e chiarire il passaggio della strada al Comune, la disponibilità dei fondi annunciati e i tempi dei lavori.",
+    "promoterId": "residenti-via-del-progresso-lamezia",
+    "promoter": "Residenti di via del Progresso",
+    "promoterType": "cittadino_comitato",
+    "coPromoters": [],
+    "periodLabel": "30 novembre 2026",
+    "theme": "Illuminazione pubblica e sicurezza di via del Progresso",
+    "threadId": "via-del-progresso-illuminazione",
+    "threadLabel": "Via del Progresso: illuminazione e sicurezza",
+    "territorialArea": "Via del Progresso, tratto verso il nuovo palazzetto di via Pietro Mennea",
+    "institutionalRecipient": "Comune di Lamezia Terme",
+    "channel": "altro",
+    "sourceLabel": "Il Lametino — appello dei residenti",
+    "sourceUrl": "https://www.lametino.it/ultimora/lamezia-lallarme-dei-residenti-senza-illuminazione-tratto-via-del-progresso-nuovo-palazzetto-pronti-a-lanciare-petizione.html",
+    "verificationNote": "La petizione è soltanto annunciata; non sono documentati raccolta firme o deposito. Il passaggio della strada dalla Provincia al Comune e la disponibilità dei circa 300 mila euro sono riferiti dagli interessati e da verificare; competenza not_assessed. Un appello di residenti e utenti della stessa strada del 19 febbraio 2024 costituisce antecedente tematico, non prova dell'identità dei promotori o del medesimo tratto (https://www.lametino.it/ultimora/lamezia-via-del-progresso-al-buio-e-piena-di-pericoli-l-appello-dei-residenti-alle-istituzioni.html). Nessun atto di trasferimento, finanziamento o intervento acquisito.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-11-30",
+    "lastUpdated": "2026-11-30",
+    "events": [
+      {
+        "id": "via-del-progresso-illuminazione-residenti-2026-emersione",
+        "date": "2026-11-30",
+        "type": "emersione",
+        "title": "Illuminazione di via del Progresso verso il palazzetto",
+        "summary": "I residenti del tratto di via del Progresso tra la rotatoria per Feroleto e Pianopoli e il collegamento al palazzetto chiedono di potenziare la linea di illuminazione e chiarire il passaggio della strada al Comune, la disponibilità dei fondi annunciati e i tempi dei lavori.",
+        "sourceLabel": "Il Lametino — appello dei residenti",
+        "sourceUrl": "https://www.lametino.it/ultimora/lamezia-lallarme-dei-residenti-senza-illuminazione-tratto-via-del-progresso-nuovo-palazzetto-pronti-a-lanciare-petizione.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "litorale-piano-spiaggia-rifondazione-addunati-2026",
+    "title": "Rifondazione Comunista e Collettivo Addùnati: il solito miraggio del porto a Lamezia",
+    "summary": "Rifondazione Comunista e Collettivo Addùnati propongono di dare priorità alla qualità delle acque, alla protezione delle dune e a un Piano Spiaggia con strutture stagionali rimovibili, chiedendo studi preliminari prima di progettare un approdo e investimenti nel turismo termale e del benessere.",
+    "promoterId": "rifondazione-comunista-collettivo-addunati-lamezia",
+    "promoter": "Partito della Rifondazione Comunista e Collettivo Addùnati",
+    "promoterType": "forza_politica",
+    "coPromoters": [
+      "Collettivo Addùnati"
+    ],
+    "periodLabel": "30 novembre 2026",
+    "theme": "Tutela del litorale e alternativa alla portualità turistica",
+    "threadId": "costa-marinella-cafarone-ginepri-proposta-porto-turistico",
+    "threadLabel": "Portualità turistica sulla costa lametina",
+    "territorialArea": "Litorale lametino, Ginepri–Cafarone–foce del Bagni",
+    "institutionalRecipient": "Istituzioni pubbliche (appello sulla pianificazione del litorale; destinatario non nominato)",
+    "channel": "comunicato",
+    "sourceLabel": "LameziaTerme.it — comunicato congiunto firmato",
+    "sourceUrl": "https://www.lameziaterme.it/rifondazione-comunista-collettivo-addunati-il-solito-miraggio-del-porto-lamezia/",
+    "verificationNote": "Nota firmata congiuntamente dai due promotori. È un’alternativa operativa al porto, non un mero dissenso né una risposta istituzionale. L’interlocutore è espresso solo contestualmente come pubblico decisore della pianificazione, senza autorità nominata o trasmissione documentata. Non si presume competenza del Comune o di altri enti: not_assessed. Le valutazioni su erosione, dune, qualità delle acque e necessità di VIA/VIncA sono posizioni dei promotori, non accertamenti tecnici né determinazioni sulla procedura applicabile a un progetto specifico. Nessun deposito, recepimento o attuazione documentato.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-11-30",
+    "lastUpdated": "2026-11-30",
+    "events": [
+      {
+        "id": "litorale-piano-spiaggia-rifondazione-addunati-2026-emersione",
+        "date": "2026-11-30",
+        "type": "emersione",
+        "title": "Tutela del litorale e Piano Spiaggia sostenibile",
+        "summary": "Rifondazione Comunista e Collettivo Addùnati propongono di dare priorità alla qualità delle acque, alla protezione delle dune e a un Piano Spiaggia con strutture stagionali rimovibili, chiedendo studi preliminari prima di progettare un approdo e investimenti nel turismo termale e del benessere.",
+        "sourceLabel": "LameziaTerme.it — comunicato congiunto firmato",
+        "sourceUrl": "https://www.lameziaterme.it/rifondazione-comunista-collettivo-addunati-il-solito-miraggio-del-porto-lamezia/",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026",
+    "title": "Lamezia, Corso Numistrano, Branca e Raso: “Isola pedonale nel periodo natalizio”",
+    "summary": "Oscar Branca e Maria Lucia Raso chiedono una sperimentazione di pedonalizzazione serale di corso Numistrano durante le festività, con programmazione delle chiusure, viabilità alternativa, confronto con commercianti e residenti ed eventi.",
+    "promoterId": "oscar-branca-maria-lucia-raso",
+    "promoter": "Oscar Branca e Maria Lucia Raso",
+    "promoterType": "consigliere",
+    "coPromoters": [
+      "Gruppo Gianpaolo Bevilacqua sindaco"
+    ],
+    "periodLabel": "5 ottobre 2026",
+    "theme": "Pedonalizzazione natalizia di corso Numistrano",
+    "threadId": "corso-numistrano-pedonalizzazione",
+    "threadLabel": "Corso Numistrano: pedonalizzazione e vivibilità",
+    "territorialArea": "Corso Numistrano, Nicastro",
+    "institutionalRecipient": "Amministrazione comunale di Lamezia Terme",
+    "channel": "comunicato",
+    "sourceLabel": "Corriere di Lamezia — dichiarazione dei consiglieri del 5 ottobre",
+    "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_10_05/lamezia-corso-numistrano-branca-e-raso-isola-pedonale-nel-periodo-natalizio_67179/",
+    "verificationNote": "Recupero retrospettivo della proposta natalizia pubblicata il 5 ottobre, confermata dal comunicato firmato (https://www.lameziaterme.it/corso-numistrano-branca-raso-la-precedente-sperimentazione-ha-funzionato/). Le precedenti sperimentazioni sono riferite dai promotori. Il calendario della VI Commissione per il 1 dicembre menziona una proposta di isola pedonale nello stesso periodo, prot. 88625/2026; non è accertata l'identità dei proponenti dell'atto, quindi non si collega come formalizzazione o calendarizzazione di questa scheda. Nessun esito o attuazione accertato. Competenza not_assessed.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-10-05",
+    "lastUpdated": "2026-10-05",
+    "events": [
+      {
+        "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026-emersione",
+        "date": "2026-10-05",
+        "type": "emersione",
+        "title": "Sperimentazione dell’isola pedonale natalizia di corso Numistrano",
+        "summary": "Oscar Branca e Maria Lucia Raso chiedono una sperimentazione di pedonalizzazione serale di corso Numistrano durante le festività, con programmazione delle chiusure, viabilità alternativa, confronto con commercianti e residenti ed eventi.",
+        "sourceLabel": "Corriere di Lamezia — dichiarazione dei consiglieri del 5 ottobre",
+        "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_10_05/lamezia-corso-numistrano-branca-e-raso-isola-pedonale-nel-periodo-natalizio_67179/",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
   }
 ] as const satisfies readonly PublicProposal[];
