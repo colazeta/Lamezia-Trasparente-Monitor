@@ -47,6 +47,57 @@ const cases = [
     "events": [
       "emersione"
     ]
+  },
+  {
+    "id": "via-del-progresso-illuminazione-residenti-2026",
+    "primary": "4",
+    "secondary": [
+      "8"
+    ],
+    "count": 4,
+    "area": "nicastro",
+    "scope": "area",
+    "dates": [
+      "2026-11-30"
+    ],
+    "events": [
+      "emersione"
+    ]
+  },
+  {
+    "id": "litorale-piano-spiaggia-rifondazione-addunati-2026",
+    "primary": "11",
+    "secondary": [
+      "7",
+      "5",
+      "4"
+    ],
+    "count": 6,
+    "area": "costa",
+    "scope": "area",
+    "dates": [
+      "2026-11-30"
+    ],
+    "events": [
+      "emersione"
+    ]
+  },
+  {
+    "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026",
+    "primary": "4",
+    "secondary": [
+      "12",
+      "10"
+    ],
+    "count": 5,
+    "area": "nicastro",
+    "scope": "area",
+    "dates": [
+      "2026-10-05"
+    ],
+    "events": [
+      "emersione"
+    ]
   }
 ] as const;
 describe("Scouting 30 novembre — gate congiunto", () => {
