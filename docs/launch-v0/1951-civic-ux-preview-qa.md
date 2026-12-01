@@ -1,0 +1,96 @@
+# #1951 — Civic UX: protocollo di QA su preview e artefatti CI
+
+Riferimenti: #1951 (P0/P2), #296, #343, #342; integra, senza sostituirlo, il [post-merge smoke handoff #363](363-post-merge-smoke-handoff.md) e il [production smoke plan](../production-smoke-tests.md).
+
+## 1. Separare i livelli di verifica
+
+- **CI:** typecheck, build, suite test, static smoke e hook guard sullo head corrente; code review ordinaria. Non bastano a provare interazioni reali, layout o URL.
+- **Preflight artefatto:** scaricare lo ZIP `v0-static-fallback-public` dal run pull_request; verificare integrità, provenienza e asset. È il bundle del merge di test di GitHub, non una copia certificata del deployment Cloudflare.
+- **QA browser:** su preview immutabile corrispondente allo head, oppure su artefatto CI in un ambiente locale autorizzato (annotando la differenza). La QA locale non verifica redirect, Worker, API o configurazione del provider in esercizio. Non aggirare restrizioni di rete/browser. Se la preview è raggiungibile, verificarla direttamente.
+- **Promozione:** solo dopo i gate e la QA richiesta, review e decisione di merge secondo #394. Controllare che head/base non siano cambiati. Un eventuale merge va verificato su main; produzione e post-merge smoke sono un esito separato. Non riutilizzare una QA di un bundle obsoleto.
+
+## 2. Candidati verificati il 1 dicembre 2026
+
+Base comune: `ac38d31164dc9ce79f5fe904c3e170703ec33b58`. I tre run hanno conclusion success e il relativo head; il commit nel file `deploy-provenance.json` è il merge di test di GitHub (due genitori verificati tramite API GitHub: base e head indicati).
+
+| PR | Head | Run static smoke / artifact ID | Merge di test nel bundle | Preview segnalata dal provider |
+| --- | --- | --- | --- | --- |
+| #1952 | `c3eb0162f01b6b34a22e7c3a6489077db82d26b4` | [46466387830](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46466387830) / 15400927252 | `732cdb61c95cb0c1e09b547009487da25ce26d84` | [7024125f](https://7024125f.lamezia-trasparente.pages.dev) |
+| #1953 | `11789066a07bb47e38f5947ce6e574db700ea040` | [46466526384](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46466526384) / 15401771135 | `d9ce7ac9efd26f9017e3b469c00e1d809119bc7b` | [daab5854](https://daab5854.lamezia-trasparente.pages.dev) |
+| #1958 | `40b636f23a9ae2ecd13e01856ea330812c460989` | [46531494916](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46531494916) / 15432646486 | `08d1c905a708d1da51bb7608d4ae13072294a4ff` | [be5d4720](https://be5d4720.lamezia-trasparente.pages.dev) |
+
+Preflight effettivamente svolto sulle tre copie ZIP scaricate: tutti i CRC validi, nessun percorso assoluto o con segmento `..`, file index e shell delle route `/convocazioni`, `/proposte-civiche`, `/promessometro`, `/organi` presenti; riferimenti locali JS/CSS sotto `/assets/` nelle cinque shell presenti. I redirect dichiarano canonicalizzazione delle route e fallback SPA per i percorsi interni; non si è verificata la loro esecuzione sul provider.
+
+SHA-256 delle copie scaricate (non promessa di riproducibilità byte-per-byte dello ZIP su un nuovo download):
+
+- #1952: `1db2ee4b5ef4d1a1eeb7518871b10772d89318c58e3a2f610c59e7da914950ee`
+- #1953: `d571d5e2b33331b2e43264a7ead58b7ee7e914d89e2b4db1535288ac6ac7e747`
+- #1958: `865740870b612987ca3d6f8362b47744c02bf35a4c51683f5511b3ad12afcf6b`
+
+**QA browser: non eseguita**. DNS non risolve la preview nel runtime; tentativo di navigare con Chromium/Playwright su artefatto servito in locale ha restituito `net::ERR_BLOCKED_BY_ADMINISTRATOR` prima del rendering. Nessuna schermata o esito di interazione acquisito. Nessun bypass o modifica di policy. I run CI restano verdi; nessuna promozione di produzione certificata. La durata di conservazione degli artefatti nel workflow è sette giorni: usare un run nuovo se scaduti e ricontrollare head/base.
+
+## 3. Ripetere il preflight senza nuovo workflow o dipendenze
+
+In un ambiente autorizzato, aprire il run GitHub e scaricare l'artefatto per lo SHA attuale. Controllare dalla scheda run la conclusion e lo head; confrontare i due genitori di `deploy-provenance.json.commitSha` tramite pagina commit/API. Non confondere SHA del merge di test con lo head. Per lo ZIP già scaricato, usare questo controllo locale in Python 3 (sola libreria standard; nessuna estrazione o chiamata esterna):
+
+```bash
+python3 - "<percorso ZIP>" "<SHA merge di test verificato>" <<'PY'
+import hashlib, json, pathlib, re, sys, zipfile
+
+archive, merge_sha = sys.argv[1:]
+with open(archive, "rb") as stream:
+    print("ZIP sha256:", hashlib.sha256(stream.read()).hexdigest())
+with zipfile.ZipFile(archive) as z:
+    names = z.namelist()
+    assert len(names) == len(set(names)), "duplicate archive entry"
+    assert all(not n.startswith("/") and ".." not in pathlib.PurePosixPath(n).parts
+               for n in names), "unsafe archive path"
+    assert z.testzip() is None, "corrupt ZIP"
+    provenance = json.loads(z.read("deploy-provenance.json"))
+    assert provenance["repository"] == "colazeta/Lamezia-Trasparente-Monitor"
+    assert provenance["commitSha"] == merge_sha, "wrong build provenance"
+    for page in ("index.html", "convocazioni/index.html", "proposte-civiche/index.html",
+                 "promessometro/index.html", "organi/index.html"):
+        html = z.read(page).decode()
+        assets = re.findall(r"""(?:src|href)=["'](/assets/[^"'?#]+)""", html)
+        assert any(p.endswith(".js") for p in assets), f"missing JS: {page}"
+        assert any(p.endswith(".css") for p in assets), f"missing CSS: {page}"
+        assert all(p.lstrip("/") in names for p in assets), f"missing asset: {page}"
+    print("PASS — preflight statico soltanto, QA browser non attestata")
+PY
+```
+
+Per una build estratta da archivio fidato, il controllo statico esteso già disponibile nel repository è `node scripts/check-v0-static-fallback.mjs --dist <directory>` (usare il checkout corrispondente). Per un'anteprima locale utilizzare un server statico autorizzato con fallback SPA e conservazione della query string; non trattare un semplice server di file come implementazione del Worker Cloudflare. Non effettuare autenticazione, operazioni di scrittura o accesso a servizi a pagamento.
+
+## 4. Journey browser: matrice ripetibile
+
+Usare un profilo pulito, desktop 1440×900 e mobile 390×844, lingua italiana, fuso Europe/Rome. Annotare timestamp e viewport effettivi. Per ogni riga registrare pass/fail/not_run/blocked, URL finale, step effettuati, eventuale evidenza visiva e difetto riproducibile. Tutte le righe sotto sono **not_run** al 1 dicembre 2026; non estrapolare i test DOM a risultati browser.
+
+| ID | PR | Percorso e azione | Risultato atteso |
+| --- | --- | --- | --- |
+| H1 | #1952 | / → sezione “Segui le questioni della città” → Proposte civiche; ritorno browser; Impegni programmatici | Due link visibili senza aprire disclosure; route /proposte-civiche e /promessometro corrette; ritorno utilizzabile |
+| H2 | #1952 | / → “Prossime convocazioni documentate” → prima scheda disponibile → archivio e ritorno | Al massimo tre convocazioni future rispetto all'orario di prova, ordine cronologico, link e limite visibili; nessun record demo/editoriale/trascorso o già svolto; stato vuoto prudente se nessun record |
+| H3 | #1952 | / → sedute, contratti, organi; ispezione “Dall’archivio delle sedute” | I tre percorsi precedenti restano raggiungibili, esempi distinti dal calendario |
+| R1 | #1953 | Aprire direttamente /proposte-civiche?proposta=microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026; ricaricare; seguire “Sedute collegate” | Dossier corretto e query preservata anche con redirect; destinazione /convocazioni/albo-2026-287714-commissione-iii-2026-11-30; protocollo e fonte/limiti leggibili, non prova di discussione/esito |
+| R2 | #1953 | Dalla stessa seduta seguire “Proposte civiche collegate” → microforesta; usare back/forward e “Torna all’archivio delle proposte” | Navigazione inversa e URL univoco funzionanti; ritorno all'archivio senza query residua; fonte primaria distinta dal link interno |
+| R3 | #1953 | /convocazioni/editorial-consiglio-aperto-scordovillo-2026-11 → due dossier distinti; ricarica e ritorno | Entrambi i dossier apribili senza confondere i promotori; fonte editoriale e limiti espliciti, nessuna attribuzione aggiuntiva |
+| R4 | #1953 | /proposte-civiche?proposta=qa-id-inesistente | “Proposta non trovata” e accesso all'archivio; nessun dossier sintetizzato |
+| S1 | #1958 | Aprire ricerca globale; query “Paolo Mascaro” e “Scordovillo” | Profilo pubblico e Seduta etichettati; stato non verificato per la seduta editoriale; titolo, descrizione e stato leggibili, nessun troncamento/overflow |
+| S2 | #1958 | Sostituire query con “zzzzinesistente”; selezionare “Consulta l’archivio delle proposte civiche” | Risultati precedenti rimossi; fallback apre /proposte-civiche senza query; nessuna proposta inventata |
+| A1 | tutte | Tab/Shift+Tab, attivazione link con Enter, apertura/chiusura ricerca con Escape; scorrimento e ritorno su mobile | Focus percepibile, nessun focus trap imprevisto, nessun elemento essenziale fuori viewport, azioni leggibili senza scorrimento orizzontale indesiderato |
+
+Non è un audit WCAG. Per H2 non usare come atteso un calendario congelato a novembre: il componente dipende dall'orologio. Per R1–R3 contare i passaggi interni e quelli verso la fonte separatamente; obiettivo #1951 ≤3, non risultato misurato. Verificare che un collegamento esterno sia effettivamente distinguibile e puntuale; se la fonte esterna non si apre, distinguere problema di accesso da assenza di evidenza. Non attribuire nuovi fatti civici a partire da QA.
+
+## 5. Registro minimo e decisione
+
+```text
+PR / head / base / run / artifact-merge-SHA / preview:
+Ambiente (preview | static local) / browser e versione / timestamp:
+Journey ID / viewport / esito / URL finale / passaggi / difetto o evidenza:
+Gate CI e review sullo head attuale:
+Limiti (rete, fonti, API, worker, redirect, responsive):
+Decisione (hold | eligible for ordinary review) e motivazione:
+Merge SHA / production deployment (non verificati se assenti):
+```
+
+Non segnare pass se il browser non ha renderizzato e percorso il sito. Tenere separati #1952, #1953, #1958 e rieseguire la verifica sull'head/base successivi a ciascun eventuale merge; non accumulare nuove feature UI finché questo batch non è revisionabile. Il presente protocollo non autorizza automaticamente merge, deploy, spesa o modifica dei controlli protetti.
