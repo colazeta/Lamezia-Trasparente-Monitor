@@ -18,7 +18,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
       "Accompagnare l’opera con contenuti informativi sul patrimonio archeologico."
     ],
     "expectedOutcome": "Rendere riconoscibile il patrimonio di Terina ai visitatori dello scalo.",
-    "editorialNote": "La nota del 27 settembre è attribuita all’ufficio comunicazione dell’associazione; il 20 novembre viene annunciata la scultura e il 27 novembre il confronto del 28 a Falerna. L'autorizzazione museale e la commissione dell’opera sono riferite dal promotore, senza atto originale. Nessuna accettazione di SACAL, installazione o inserimento ufficiale nei MID verificati. Competenza non valutata."
+    "editorialNote": "La nota del 27 settembre è attribuita all’ufficio comunicazione dell’associazione; il 20 novembre viene annunciata la scultura e il 27 novembre il confronto del 28 a Falerna. L'autorizzazione museale e la commissione dell’opera sono riferite dal promotore, senza atto originale. Il comunicato del 30 novembre documenta il confronto svoltosi a Falerna e la presentazione della scultura, commissionata ad Antonio Pujia Veneziano. L’esposizione temporanea a Falerna precede la consegna programmata a SACAL. Ornella Fado ha proposto un’ulteriore riproduzione al JFK; è un contributo di un soggetto distinto, non una nuova misura assunta dall’associazione. I rappresentanti istituzionali intervenuti hanno espresso apprezzamento per il metodo dei MID, non un provvedimento di accettazione, riconoscimento o collocazione. Nessuna consegna, accettazione di SACAL, installazione nello scalo lametino o inserimento ufficiale nei MID verificati. Competenza non valutata."
   },
   "beni-confiscati-fug-libera-lamezia-2026": {
     "proposalId": "beni-confiscati-fug-libera-lamezia-2026",
