@@ -154,6 +154,10 @@ const eu = (code: OfficialFallbackDataThemeCode): ProposalPaSubjectRef => ({
 });
 
 const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
+  "Manutenzione e sicurezza stradale di via Cassiodoro": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Classificazione della richiesta principale e delle dimensioni complementari; nessuna inferenza di competenza." },
+  "Illuminazione pubblica della zona industriale di San Pietro Lametino": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Classificazione della richiesta principale e delle dimensioni complementari; nessuna inferenza di competenza." },
+  "Esenzioni dall’imposta di soggiorno per disabilità": { primary: ps("9"), secondary: [ps("2"), ps("7")], mappingNote: "Classificazione della richiesta principale e delle dimensioni complementari; nessuna inferenza di competenza." },
+  "Integrazione e prolungamento del trasporto pubblico serale": { primary: ps("4"), secondary: [ps("7")], mappingNote: "Classificazione della richiesta principale e delle dimensioni complementari; nessuna inferenza di competenza." },
   "Illuminazione pubblica e sicurezza di via del Progresso": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie per le misure complementari. Nessuna inferenza di competenza o attuazione." },
   "Tutela del litorale e alternativa alla portualità turistica": { primary: ps("11"), secondary: [ps("7"), ps("5"), ps("4")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie per le misure complementari. Nessuna inferenza di competenza o attuazione." },
   "Pedonalizzazione natalizia di corso Numistrano": { primary: ps("4"), secondary: [ps("12"), ps("10")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie per le misure complementari. Nessuna inferenza di competenza o attuazione." },

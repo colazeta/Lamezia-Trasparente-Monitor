@@ -129,6 +129,92 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
     ],
     "expectedOutcome": "Disporre di una sperimentazione temporanea, organizzata e valutabile.",
     "editorialNote": "Recupero retrospettivo della proposta natalizia pubblicata il 5 ottobre, confermata dal comunicato firmato (https://www.lameziaterme.it/corso-numistrano-branca-raso-la-precedente-sperimentazione-ha-funzionato/). Le precedenti sperimentazioni sono riferite dai promotori. Il calendario della VI Commissione per il 1 dicembre menziona una proposta di isola pedonale nello stesso periodo, prot. 88625/2026; non è accertata l'identità dei proponenti dell'atto, quindi non si collega come formalizzazione o calendarizzazione di questa scheda. Nessun esito o attuazione accertato. Competenza not_assessed."
+  },
+  "via-cassiodoro-manutenzione-cristiano-villella-2026": {
+    "proposalId": "via-cassiodoro-manutenzione-cristiano-villella-2026",
+    "version": "1.0",
+    "title": "Manutenzione e ripristino di via Cassiodoro",
+    "request": "Ripristinare la pavimentazione di via Cassiodoro e chiarire la programmazione degli interventi.",
+    "actionTypes": [
+      "manutenzione",
+      "messa_in_sicurezza",
+      "trasparenza"
+    ],
+    "measures": [
+      "Chiarire lo stato della programmazione manutentiva della strada.",
+      "Comunicare i tempi previsti per gli interventi.",
+      "Ripristinare la pavimentazione stradale."
+    ],
+    "expectedOutcome": "Disporre di una pavimentazione ripristinata e di tempi di intervento conoscibili.",
+    "editorialNote": "L'interrogazione e la precedente programmazione sono riferite dai promotori; non sono acquisiti l'atto protocollato, gli atti di programmazione o prove di esecuzione. La durata del degrado è riferita, non accertata. Competenza non valutata: titolarità della strada non verificata."
+  },
+  "zona-industriale-san-pietro-lametino-illuminazione-lavoratori-2026": {
+    "proposalId": "zona-industriale-san-pietro-lametino-illuminazione-lavoratori-2026",
+    "version": "1.0",
+    "title": "Ripristino dell’illuminazione nella zona industriale di San Pietro Lametino",
+    "request": "Ripristinare urgentemente l’illuminazione pubblica lungo il percorso di accesso ai luoghi di lavoro indicati nell’appello.",
+    "actionTypes": [
+      "manutenzione",
+      "messa_in_sicurezza"
+    ],
+    "measures": [
+      "Ripristinare l’illuminazione pubblica nel tratto segnalato della zona industriale."
+    ],
+    "expectedOutcome": "Disporre di un percorso di accesso ai luoghi di lavoro illuminato.",
+    "editorialNote": "Appello di lavoratori non nominati. Durata del disservizio riferita, non verificata tecnicamente. Distinto dalle richieste per via del Progresso e contrada Rotoli; nessun deposito o intervento documentato. Titolarità delle infrastrutture non verificata."
+  },
+  "imposta-soggiorno-esenzione-disabilita-nicotera-2026": {
+    "proposalId": "imposta-soggiorno-esenzione-disabilita-nicotera-2026",
+    "version": "1.0",
+    "title": "Esenzione dall’imposta di soggiorno per persone con disabilità e accompagnatori",
+    "request": "Prevedere nel regolamento dell’imposta di soggiorno un’esenzione per le persone con disabilità e per i loro accompagnatori.",
+    "actionTypes": [
+      "regolazione"
+    ],
+    "measures": [
+      "Prevedere l’esenzione dall’imposta di soggiorno per le persone con disabilità.",
+      "Estendere l’esenzione agli accompagnatori."
+    ],
+    "expectedOutcome": "Introdurre nel regolamento le esenzioni richieste.",
+    "editorialNote": "Il contenuto dell’art. 5 dello schema è riferito dal consigliere: il testo originale non è acquisito. L’annuncio di una modifica in commissione non prova deposito, discussione, approvazione o attuazione. Distinta dalle richieste Federalberghi e ACU. L’art. 4 del d.lgs. 23/2011 documenta la potestà regolamentare comunale in materia di esenzioni; non sono accertati i requisiti della specifica misura."
+  },
+  "trasporto-pubblico-serale-progetto-civico-italia-2026": {
+    "proposalId": "trasporto-pubblico-serale-progetto-civico-italia-2026",
+    "version": "1.0",
+    "title": "Riorganizzazione dei collegamenti serali e notturni del trasporto pubblico",
+    "request": "Adeguare i collegamenti del trasporto pubblico agli arrivi serali e alle esigenze di mobilità notturna.",
+    "actionTypes": [
+      "organizzazione",
+      "coordinamento",
+      "rafforzamento_servizio"
+    ],
+    "measures": [
+      "Coordinare gli orari dei collegamenti con aeroporto e stazione ferroviaria con gli arrivi di voli e treni.",
+      "Integrare gli orari delle linee verso Nicastro e Sambiase.",
+      "Aumentare la frequenza delle corse serali e festive.",
+      "Istituire una linea notturna nel fine settimana.",
+      "Rendere disponibili informazioni chiare e multilingue sugli itinerari."
+    ],
+    "expectedOutcome": "Disporre di collegamenti e informazioni adeguati alle fasce serali e notturne.",
+    "editorialNote": "Gli orari e i disagi denunciati sono attribuiti alla promotrice. Il prospetto ufficiale Lamezia Multiservizi https://www.lameziamultiservizi.it/wp-content/uploads/ORARIO_NUOVO_trasporti_2026.pdf documenta il servizio esistente, non conferma integralmente gli orari citati né il riparto delle competenze per la riorganizzazione. Nessun deposito, risposta o modifica del servizio verificati."
+  },
+  "via-settembrini-illuminazione-pagliaro-2026": {
+    "proposalId": "via-settembrini-illuminazione-pagliaro-2026",
+    "version": "1.0",
+    "title": "Ripristino dell’illuminazione di via Settembrini e chiarimenti sull’autorizzazione",
+    "request": "Ripristinare l’illuminazione di via Settembrini e chiarire lo stato dell’autorizzazione all’intervento.",
+    "actionTypes": [
+      "manutenzione",
+      "messa_in_sicurezza",
+      "trasparenza"
+    ],
+    "measures": [
+      "Chiarire se l’intervento sia stato autorizzato.",
+      "Spiegare i motivi del ritardo o dell’eventuale mancata autorizzazione.",
+      "Ripristinare il funzionamento dell’illuminazione pubblica."
+    ],
+    "expectedOutcome": "Disporre di illuminazione funzionante e di chiarimenti sulla procedura.",
+    "editorialNote": "La residente richiama una segnalazione del 17 marzo e una risposta di City Green Light sul circuito e sull’autorizzazione; la risposta originale non è stata acquisita. Non costituisce prova di guasto accertato o di risposta all’interrogazione Cristiano–Villella del 25 novembre. Promotore distinto, stesso filone; nessun deposito o attuazione verificati."
   }
 };
 export function getCanonicalProposalPresentation(proposal: Pick<PublicProposal,"id"|"title"|"summary">): CanonicalProposalPresentation { return CANONICAL[proposal.id] ?? previousPresentation(proposal); }
