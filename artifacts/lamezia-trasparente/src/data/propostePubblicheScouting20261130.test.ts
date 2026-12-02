@@ -47,6 +47,57 @@ const cases = [
     "events": [
       "emersione"
     ]
+  },
+  {
+    "id": "via-del-progresso-illuminazione-residenti-2026",
+    "primary": "4",
+    "secondary": [
+      "8"
+    ],
+    "count": 4,
+    "area": "nicastro",
+    "scope": "area",
+    "dates": [
+      "2026-11-30"
+    ],
+    "events": [
+      "emersione"
+    ]
+  },
+  {
+    "id": "litorale-piano-spiaggia-rifondazione-addunati-2026",
+    "primary": "11",
+    "secondary": [
+      "7",
+      "5",
+      "4"
+    ],
+    "count": 6,
+    "area": "costa",
+    "scope": "area",
+    "dates": [
+      "2026-11-30"
+    ],
+    "events": [
+      "emersione"
+    ]
+  },
+  {
+    "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026",
+    "primary": "4",
+    "secondary": [
+      "12",
+      "10"
+    ],
+    "count": 5,
+    "area": "nicastro",
+    "scope": "area",
+    "dates": [
+      "2026-10-05"
+    ],
+    "events": [
+      "emersione"
+    ]
   }
 ] as const;
 describe("Scouting 30 novembre — gate congiunto", () => {
@@ -90,5 +141,97 @@ describe("Scouting 30 novembre — emodinamica permanente", () => {
    expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
    expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
    const geo=getProposalGeography(id)!; expect(geo.scope).toBe("area"); expect(geo.areas).toEqual(["nicastro"]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(id)).toBe(false);
+ });
+});
+
+describe("Scouting 2 dicembre — gate end-to-end congiunto", () => {
+ const rows = [
+  {
+    "id": "via-cassiodoro-manutenzione-cristiano-villella-2026",
+    "primary": "4",
+    "secondary": [
+      "8"
+    ],
+    "count": 3,
+    "scope": "area",
+    "area": "nicastro",
+    "assessment": "not_assessed"
+  },
+  {
+    "id": "zona-industriale-san-pietro-lametino-illuminazione-lavoratori-2026",
+    "primary": "4",
+    "secondary": [
+      "8"
+    ],
+    "count": 1,
+    "scope": "area",
+    "area": "sant_eufemia",
+    "assessment": "not_assessed"
+  },
+  {
+    "id": "imposta-soggiorno-esenzione-disabilita-nicotera-2026",
+    "primary": "9",
+    "secondary": [
+      "2",
+      "7"
+    ],
+    "count": 2,
+    "scope": "citywide",
+    "area": "intera_citta",
+    "assessment": "partially_verified",
+    "authority": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=011G0066&art.dataPubblicazioneGazzetta=2011-03-23&art.flagTipoArticolo=0&art.idArticolo=4&art.idGruppo=0&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1"
+  },
+  {
+    "id": "trasporto-pubblico-serale-progetto-civico-italia-2026",
+    "primary": "4",
+    "secondary": [
+      "7"
+    ],
+    "count": 5,
+    "scope": "citywide",
+    "area": "intera_citta",
+    "assessment": "not_assessed"
+  },
+  {
+    "id": "via-settembrini-illuminazione-pagliaro-2026",
+    "primary": "4",
+    "secondary": [
+      "8"
+    ],
+    "count": 3,
+    "scope": "area",
+    "area": "sambiase",
+    "assessment": "partially_verified",
+    "involved": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/servizio-controllo-di-gestione-delle-manutenzioni"
+  }
+] as const;
+ it("preserva il catalogo ufficiale integrale e l’unicità degli ID", () => {
+   const subjects=getAllPaPublicServiceSubjects();
+   expect(subjects).toHaveLength(15);
+   expect(new Set(subjects.map(s=>s.code)).size).toBe(15);
+   subjects.forEach(s=>expect(s.label && s.uri && s.schemeUri && s.authority).toBeTruthy());
+   expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+ });
+ for(const row of rows) it("verifica il record completo: "+row.id, () => {
+   const matches=PUBLIC_PROPOSALS.filter(p=>p.id===row.id); expect(matches).toHaveLength(1);
+   const p=matches[0]!; expect(p.sourceUrl).toMatch(/^https:\/\//); expect(p.institutionalRecipient).toBeTruthy();
+   expect(getCanonicalProposalPresentationIds()).toContain(row.id);
+   const canonical=getCanonicalProposalPresentation(p); expect(canonical.proposalId).toBe(row.id); expect(canonical.request).toBeTruthy(); expect(canonical.measures).toHaveLength(row.count);
+   const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe(row.primary); expect(primary.source).toBe("schema.gov.it / AgID");
+   const secondaries=getProposalSecondaryPaSubjects(p); expect(secondaries.map(s=>s.code)).toEqual([...row.secondary]); expect(secondaries.every(s=>s.uri!==primary.uri)).toBe(true);
+   const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe(row.assessment);
+   if ("authority" in row) expect(competence.primaryAuthority?.sourceUrl).toBe(row.authority); else expect(competence.primaryAuthority).toBeUndefined();
+   if ("involved" in row) expect(competence.involvedAuthorities.map(a=>a.sourceUrl)).toContain(row.involved); else expect(competence.involvedAuthorities).toEqual([]);
+   const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined(); expect(unrelated.involvedAuthorities).toEqual([]);
+   expect(p.firstSeen).toBe("2026-12-01"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events.map(e=>e.date)).toEqual(["2026-12-01"]); expect(p.linkedActs).toHaveLength(0);
+   const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none");
+   expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+   expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
+   const geo=getProposalGeography(row.id)!; expect(geo.scope).toBe(row.scope); expect(geo.areas).toEqual([row.area]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
+ });
+ it("mantiene distinti i promotori dello stesso filone Settembrini", () => {
+   const a=PUBLIC_PROPOSALS.find(p=>p.id==="via-settembrini-illuminazione-cristiano-villella-2026")!;
+   const b=PUBLIC_PROPOSALS.find(p=>p.id==="via-settembrini-illuminazione-pagliaro-2026")!;
+   expect(a).toBeTruthy(); expect(b).toBeTruthy(); expect(a.threadId).toBe(b.threadId); expect(a.promoterId).not.toBe(b.promoterId);
  });
 });

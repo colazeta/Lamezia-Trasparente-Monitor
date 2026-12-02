@@ -81,6 +81,30 @@ export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
   ...baseline.PROPOSAL_COMPETENCE_ASSESSMENTS,
+  "imposta-soggiorno-esenzione-disabilita-nicotera-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "comune-lamezia-terme",
+      "label": "Comune di Lamezia Terme — Consiglio comunale",
+      "level": "municipal",
+      "sourceLabel": "Gazzetta Ufficiale — d.lgs. 14 marzo 2011 n. 23, art. 4, commi 1 e 3",
+      "sourceUrl": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=011G0066&art.dataPubblicazioneGazzetta=2011-03-23&art.flagTipoArticolo=0&art.idArticolo=4&art.idGruppo=0&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1"
+    },
+    "note": "La norma istitutiva documenta la potestà regolamentare comunale sull’imposta e la possibilità di prevedere esenzioni e riduzioni. Non accertati i requisiti della specifica misura, il testo dello schema locale o l’approvazione della modifica; assessment parziale indipendente dal destinatario."
+  },
+  "via-settembrini-illuminazione-pagliaro-2026": {
+    "status": "partially_verified",
+    "involvedAuthorities": [
+      {
+        "id": "comune-lamezia-terme",
+        "label": "Comune di Lamezia Terme — Ufficio Controllo di gestione delle manutenzioni",
+        "level": "municipal",
+        "sourceLabel": "Comune di Lamezia Terme — competenze dell’Ufficio Controllo di gestione delle manutenzioni",
+        "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/servizio-controllo-di-gestione-delle-manutenzioni"
+      }
+    ],
+    "note": "La fonte istituzionale attribuisce all’ufficio la gestione del servizio esternalizzato di illuminazione pubblica. Documenta il coinvolgimento del Comune sulla misura, non la responsabilità per il guasto o il riparto degli interventi straordinari con il gestore. Nessuna autorità primaria inferita."
+  },
   "via-settembrini-illuminazione-cristiano-villella-2026": {
     status: "partially_verified",
     involvedAuthorities: [{ id: "comune-lamezia-terme", label: "Comune di Lamezia Terme — Ufficio Controllo di gestione delle manutenzioni", level: "municipal", sourceLabel: "Comune di Lamezia Terme — competenze dell'Ufficio Controllo di gestione delle manutenzioni", sourceUrl: "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/servizio-controllo-di-gestione-delle-manutenzioni" }],

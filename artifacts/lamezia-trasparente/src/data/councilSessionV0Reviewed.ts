@@ -398,6 +398,7 @@ const MULTI_YEAR_REBALANCING_CONTEXT_RESEARCHED_AT = "2026-10-07T15:48:24Z";
 const MUNICIPAL_NURSERIES_CONTEXT_RESEARCHED_AT = "2026-09-12T21:51:17Z";
 const SCHOOL_TRANSPORT_CONTEXT_RESEARCHED_AT = "2026-09-14T10:13:39Z";
 const LATE_NOVEMBER_COMMISSION_RESEARCHED_AT = "2026-11-28T00:14:04+01:00";
+const DECEMBER_2_COMMISSION_CONTEXT_RESEARCHED_AT = "2026-12-02T11:55:31+01:00";
 const COMMISSION_V_NOVEMBER_27_RESEARCHED_AT =
   LATE_NOVEMBER_COMMISSION_RESEARCHED_AT;
 
@@ -412,10 +413,31 @@ const commissionVNovember27ContextResearch: CouncilSessionV0ContextResearch = {
 
 const lateNovemberCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
-  checkedAt: LATE_NOVEMBER_COMMISSION_RESEARCHED_AT,
+  checkedAt: DECEMBER_2_COMMISSION_CONTEXT_RESEARCHED_AT,
   searchNote:
-    "Parallel Search è stato usato per discovery ed espansione e i risultati sono stati verificati direttamente su Comune, nuovo Albo, Delibo, City One, LameziaInforma, LameziaTermeNews, il Lametino, altre testate locali e pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste associabili con precisione alle nove sedute delle Commissioni III, IV, V e VI programmate dal 30 novembre al 3 dicembre 2026. Le quattro pubblicazioni e i relativi allegati sono stati risolti sul portale istituzionale; il portale ha poi bloccato l'accesso automatizzato con MDAWAF001, mentre le copie immutabili degli atti ufficiali sono state acquisite tramite Delibo, verificate visivamente e conservate con hash SHA-256. Le finestre di ricerca restano aperte per i controlli in prossimità, durante, circa 24 ore dopo e alla chiusura dei sette giorni.",
+    "Parallel Search è stato usato per discovery ed espansione e i risultati sono stati verificati direttamente su Comune, nuovo Albo, Delibo, City One, LameziaInforma, LameziaTermeNews, LameziaTerme.it, il Lametino, altre testate locali e pagine YouTube e Facebook indicizzate. Il controllo del 2 dicembre ha individuato un articolo associabile con precisione soltanto alla VI Commissione del 1° dicembre sull'isola pedonale natalizia di Corso Numistrano; il collegamento è registrato esclusivamente nella scheda di quella seduta. Per le altre otto sedute programmate dal 30 novembre al 3 dicembre non sono emersi articoli, dirette, registrazioni, clip o interviste associabili con sufficiente precisione. Le quattro pubblicazioni e i relativi allegati restano le fonti dei campi ufficiali; l'accesso automatizzato al nuovo Albo ha restituito un errore, mentre le copie immutabili già acquisite tramite Delibo restano conservate con hash SHA-256. Le finestre di ricerca restano aperte per i controlli in prossimità, durante, circa 24 ore dopo e alla chiusura dei sette giorni.",
   articles: [],
+  media: [],
+};
+
+const commissionViDecember1ContextResearch: CouncilSessionV0ContextResearch = {
+  status: "reviewed_matches",
+  checkedAt: DECEMBER_2_COMMISSION_CONTEXT_RESEARCHED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta del calendario ufficiale della VI Commissione e dell'articolo originale di LameziaTerme.it. La pagina, pubblicata il 2 dicembre alle 10:37, identifica la Sesta Commissione, la proposta di isola pedonale natalizia su Corso Numistrano e l'assessore Paradiso, gli stessi elementi distintivi della seduta ufficialmente programmata il 1° dicembre alle 15:30; il collegamento è quindi classificato `same_session`. La fonte editoriale descrive il confronto ma non certifica costituzione, svolgimento, completezza, presenze, votazioni, decisioni o risultati ufficiali e non modifica i campi istituzionali. Non sono emersi contenuti audiovisivi collegabili con sufficiente precisione. La finestra di ricerca resta aperta fino alla chiusura dei sette giorni.",
+  articles: [
+    {
+      title:
+        "Lamezia, Natale in centro: proposta l’isola pedonale su Corso Numistrano",
+      url: "https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/",
+      publisher: "LameziaTerme.it",
+      publishedAt: "2026-12-02T10:37:00+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        "Identifica la Sesta Commissione, la proposta di isola pedonale natalizia su Corso Numistrano e la partecipazione dell'assessore Paradiso, coincidenti con organo, punto distintivo e audizione riportati nel calendario ufficiale del 1° dicembre. Resta una fonte editoriale e non certifica lo stato o gli esiti della seduta.",
+      reviewedAt: DECEMBER_2_COMMISSION_CONTEXT_RESEARCHED_AT,
+    },
+  ],
   media: [],
 };
 
@@ -5166,7 +5188,7 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
     agenda: commissionVIDecember1Agenda,
     candidate: commissionVINovemberDecemberNotice.candidate,
     provenance: commissionVINovemberDecemberNotice.provenance,
-    contextResearch: lateNovemberCommissionContextResearch,
+    contextResearch: commissionViDecember1ContextResearch,
     sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
     calendarSummary:
       "La stessa convocazione programma quattro sedute della VI Commissione, dal 30 novembre al 3 dicembre 2026.",
