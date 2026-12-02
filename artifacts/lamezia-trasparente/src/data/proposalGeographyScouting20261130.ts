@@ -62,5 +62,50 @@ export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeograp
     ],
     "points": [],
     "note": "Corso Numistrano esplicitamente indicato nella proposta; area stradale descrittiva nel centro storico di Nicastro, senza coordinate o perimetro verificato. Fonte: https://www.corrieredilamezia.it/politica/2026_10_05/lamezia-corso-numistrano-branca-e-raso-isola-pedonale-nel-periodo-natalizio_67179/"
+  },
+  "via-cassiodoro-manutenzione-cristiano-villella-2026": {
+    "label": "Via Aurelio Cassiodoro, contrada Scinà Lagani",
+    "scope": "area",
+    "areas": [
+      "nicastro"
+    ],
+    "points": [],
+    "note": "Tag territoriale indicativo per il settore Scinà Lagani, non catastale; localizzazione descrittiva dalla fonte e dallo stradario https://www.italiamappe.it/stradario/lamezia-terme/via-aurelio-cassiodoro/. Fonte: https://www.lametino.it/ultime/lamezia-via-cassiodoro-senza-manutenzione-da-tempo-cristiano-e-villella-presentano-interrogazione.html Nessuna coordinata o perimetro verificato."
+  },
+  "zona-industriale-san-pietro-lametino-illuminazione-lavoratori-2026": {
+    "label": "Zona industriale di San Pietro Lametino, contrada Ficarelli",
+    "scope": "area",
+    "areas": [
+      "sant_eufemia"
+    ],
+    "points": [],
+    "note": "Localizzazione descrittiva dalla fonte: contrada Ficarelli, area ex Fondazione Terina e INAIL. Tag territoriale ampio indicativo, non catastale; collegamento con Sant’Eufemia documentato dalla navetta comunale https://comune.lamezia-terme.cz.it/it/news/1905016. Fonte: https://www.lametino.it/ultimora/lamezia-lappello-zona-industriale-al-buio-da-mesi-percorrere-strada-per-andare-al-lavoro-ci-fa-paura.html Nessuna coordinata o perimetro verificato."
+  },
+  "imposta-soggiorno-esenzione-disabilita-nicotera-2026": {
+    "label": "Intero territorio comunale",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "points": [],
+    "note": "Misura regolamentare cittadina, non georeferenziabile. Fonte: https://www.corrieredilamezia.it/politica/2026_12_01/lamezia-nicotera-udc-nessuna-esenzione-sulla-tassa-di-soggiorno-per-le-persone-con-disabilita_68817/ Nessuna coordinata o perimetro verificato."
+  },
+  "trasporto-pubblico-serale-progetto-civico-italia-2026": {
+    "label": "Intero territorio comunale",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "points": [],
+    "note": "Riorganizzazione della rete urbana e connessioni con i nodi di trasporto; ambito cittadino, senza coordinate. Fonte: https://www.corrieredilamezia.it/politica/2026_12_01/rita-dagostino-progetto-civico-lamezia-chi-arriva-di-sera-resta-a-piedi-serve-una-mobilita-che-sappia-accogliere_68818/ Nessuna coordinata o perimetro verificato."
+  },
+  "via-settembrini-illuminazione-pagliaro-2026": {
+    "label": "Via Luigi Settembrini, Sambiase",
+    "scope": "area",
+    "areas": [
+      "sambiase"
+    ],
+    "points": [],
+    "note": "Via Settembrini a Sambiase, stessa localizzazione descrittiva della proposta Cristiano–Villella. Fonte: https://www.lameziaterme.it/lamezia-via-settembrini-ancora-al-buio/ Nessuna coordinata o perimetro verificato."
   }
 };
