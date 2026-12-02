@@ -7,7 +7,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261128 = [
     "promoter": "Associazione Costruttori Nautici dei Due Mari",
     "promoterType": "associazione",
     "coPromoters": [],
-    "periodLabel": "27 settembre 2026",
+    "periodLabel": "27 settembre – 30 novembre 2026",
     "year": "2026",
     "theme": "Valorizzazione culturale delle sfere di Terina",
     "threadId": "valorizzazione-sfere-terina",
@@ -19,10 +19,10 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261128 = [
     "sourceUrl": "https://cityonelamezia.it/2026/09/27/le-sfere-di-terina-2-500-anni-di-identita-la-calabria-riscopre-i-suoi-marcatori-identitari/",
     "status": "proposta_emersa",
     "linkedActs": [],
-    "verificationNote": "La nota del 27 settembre è attribuita all’ufficio comunicazione dell’associazione; il 20 novembre viene annunciata la scultura e il 27 novembre il confronto del 28 a Falerna. L'autorizzazione museale e la commissione dell’opera sono riferite dal promotore, senza atto originale. Nessuna accettazione di SACAL, installazione o inserimento ufficiale nei MID verificati. Competenza non valutata.",
+    "verificationNote": "La nota del 27 settembre è attribuita all’ufficio comunicazione dell’associazione; il 20 novembre viene annunciata la scultura e il 27 novembre il confronto del 28 a Falerna. L'autorizzazione museale e la commissione dell’opera sono riferite dal promotore, senza atto originale. Il comunicato del 30 novembre documenta il confronto svoltosi a Falerna e la presentazione della scultura, commissionata ad Antonio Pujia Veneziano. L’esposizione temporanea a Falerna precede la consegna programmata a SACAL. Ornella Fado ha proposto un’ulteriore riproduzione al JFK; è un contributo di un soggetto distinto, non una nuova misura assunta dall’associazione. I rappresentanti istituzionali intervenuti hanno espresso apprezzamento per il metodo dei MID, non un provvedimento di accettazione, riconoscimento o collocazione. Nessuna consegna, accettazione di SACAL, installazione nello scalo lametino o inserimento ufficiale nei MID verificati. Competenza non valutata.",
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-09-27",
-    "lastUpdated": "2026-11-27",
+    "lastUpdated": "2026-11-30",
     "events": [
       {
         "id": "sfere-terina-valorizzazione-costruttori-nautici-2026-emersione",
@@ -52,6 +52,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261128 = [
         "summary": "Incontro del 28 novembre annunciato con Casa Calabria International; nessuna discussione istituzionale o accettazione della donazione verificata.",
         "sourceLabel": "LameziaInforma",
         "sourceUrl": "https://www.lameziainforma.it/arte-e-cultura/2026/11/27/la-sfera-di-terina-tra-i-marcatori-identitari-distintivi-metodi-e-prospettive-per-calabria-straordinaria-a-falerna/70465/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "sfere-terina-valorizzazione-costruttori-nautici-2026-2026-11-30",
+        "date": "2026-11-30",
+        "type": "aggiornamento",
+        "title": "Presentata la scultura a Falerna; consegna a SACAL programmata",
+        "summary": "Il comunicato del 30 novembre riferisce che la scultura è stata svelata al convegno di Falerna e che sarà trasferita a SACAL dopo una breve esposizione temporanea. Ornella Fado propone una riproduzione anche al JFK. La partecipazione di rappresentanti istituzionali non prova un’accettazione della donazione, un riconoscimento ufficiale o l’installazione nello scalo.",
+        "sourceLabel": "LameziaTerme.it — comunicato stampa sul convegno di Falerna, 30 novembre",
+        "sourceUrl": "https://www.lameziaterme.it/sfera-di-terina-da-new-york-proposta-di-portarla-anche-al-jfk/",
         "evidenceLevel": "fonte_stampa"
       }
     ],

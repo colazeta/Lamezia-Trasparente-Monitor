@@ -8,6 +8,7 @@ import {
   SCORDOVILLO_DISCUSSION_IDS,
   SCORDOVILLO_20261119_SOURCE,
 } from "./proposalScoutingUpdates20261120Scordovillo";
+import { normalizeCivicId } from "@/lib/civicGraph";
 import { assessCivicRelationEvidence } from "@/lib/civicGraphEvidence";
 import type { CivicEvidenceSource } from "@/lib/civicGraphEvidence";
 
@@ -25,6 +26,8 @@ export type ProposalSessionRelationKind =
   | "editorial_discussion";
 
 export interface ProposalSessionRelation {
+  /** Stable identity of the directional proposal-to-session relation. */
+  id: string;
   proposal: PublicProposal;
   session: CouncilSessionV0;
   kind: ProposalSessionRelationKind;
@@ -107,7 +110,10 @@ function resolveRelation(
     quality: "partial_document",
   });
   if (evidence.effectiveStatus !== "partial") return null;
-  return { proposal, session, kind, source, checkedAt, limitation, verificationStatus: "partial" };
+  return {
+    id: normalizeCivicId("proposal-session", kind, proposal.id, session.id),
+    proposal, session, kind, source, checkedAt, limitation, verificationStatus: "partial",
+  };
 }
 
 /** One reviewed relation registry, read in both directions. No text matching across the archive. */

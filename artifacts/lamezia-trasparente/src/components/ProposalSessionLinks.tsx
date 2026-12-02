@@ -37,7 +37,7 @@ export function ProposalSessionLinks({ proposalId }: { proposalId: string }) {
       <h4 className="text-sm font-semibold">Sedute collegate</h4>
       <ul className="mt-2 space-y-3">
         {relations.map((relation) => (
-          <li key={relation.session.id}>
+          <li key={relation.id}>
             <Link
               href={`/convocazioni/${relation.session.id}`}
               className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
@@ -64,7 +64,7 @@ export function SessionProposalLinks({ sessionId }: { sessionId: string }) {
       </p>
       <ul className="mt-3 space-y-4">
         {relations.map((relation) => (
-          <li key={relation.proposal.id}>
+          <li key={relation.id}>
             <Link
               href={proposalDossierHref(relation.proposal.id)}
               className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"

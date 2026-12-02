@@ -1,6 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Router } from "wouter";
+import { PUBLIC_PROPOSALS } from "@/data/propostePubbliche";
+import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
 import {
   getProposalSessionRelations,
   getSessionProposalRelations,
@@ -39,6 +41,37 @@ describe("reviewed proposal-session relations", () => {
       expect(relation.source.type).toBe("secondary");
       expect(relation.verificationStatus).toBe("partial");
       expect(getProposalSessionRelations(relation.proposal.id)).toContain(relation);
+    }
+  });
+
+  it("preserves unique canonical relation IDs in both projections", () => {
+    const relations = [
+      ...getSessionProposalRelations(MICROFOREST_SESSION_ID),
+      ...getSessionProposalRelations(SCORDOVILLO_SESSION_ID),
+    ];
+    expect(relations).toHaveLength(3);
+    expect(new Set(relations.map((relation) => relation.id)).size).toBe(3);
+    expect(relations[0].id).toBe(
+      `proposal-session:official-agenda-topic:${MICROFOREST_PROPOSAL_ID}:${MICROFOREST_SESSION_ID}`,
+    );
+    for (const relation of relations) {
+      expect(getProposalSessionRelations(relation.proposal.id).map((item) => item.id)).toContain(relation.id);
+      expect(getSessionProposalRelations(relation.session.id).map((item) => item.id)).toContain(relation.id);
+    }
+  });
+
+  it("does not promote reviewed HOLD candidates merely because both records exist", () => {
+    // #1963: N1/N2/S3 remain unproven identities, despite related subject matter.
+    const candidates = [
+      ["corso-numistrano-isola-pedonale-natalizia-branca-raso-2026", "albo-2026-287720-commissione-vi-2026-12-01"],
+      ["corso-numistrano-isola-pedonale-natalizia-branca-raso-2026", "editorial-commissione-isola-pedonale-2026-11"],
+      ["polo-sportivo-paralimpico-stretto-iona-2026", "albo-2026-2861-commissioni-iii-iv-2026-09-07"],
+    ] as const;
+    for (const [proposalId, sessionId] of candidates) {
+      expect(PUBLIC_PROPOSALS.some((proposal) => proposal.id === proposalId)).toBe(true);
+      expect(findCouncilSessionV0ReviewedRecord(sessionId)).toBeTruthy();
+      expect(getProposalSessionRelations(proposalId).some((relation) => relation.session.id === sessionId)).toBe(false);
+      expect(getSessionProposalRelations(sessionId).some((relation) => relation.proposal.id === proposalId)).toBe(false);
     }
   });
 
