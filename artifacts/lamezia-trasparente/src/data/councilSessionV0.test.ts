@@ -384,17 +384,6 @@ describe("councilSessionV0", () => {
       expect(session.provenance?.sourceReviewStatus).toBe(
         "reviewed_against_official_attachment",
       );
-      expect(session.contextResearch).toEqual(
-        expect.objectContaining({
-          status: "checked_no_match",
-          checkedAt: "2026-11-28T00:14:04+01:00",
-          articles: [],
-          media: [],
-        }),
-      );
-      expect(session.contextResearch.searchNote).toMatch(
-        /Parallel Search.*Comune.*Albo.*Delibo.*finestr[ae] di ricerca restano aperte/is,
-      );
       expect(session.scheduledAt.sourceStatus).toBe("verificato");
       expect(session.agenda.sourceStatus).toBe("verificato");
       expect(session.sessionStatus.value).toBe("non_verificata");
@@ -402,6 +391,46 @@ describe("councilSessionV0", () => {
       expect(session.recording.value).toBeNull();
       expect(session.dataLimits.value?.join(" ")).toMatch(
         /sede non è indicata.*non viene inferita/i,
+      );
+    }
+
+    const matchedSession = sessions.find(
+      (session) => session.id === "albo-2026-287720-commissione-vi-2026-12-01",
+    );
+    expect(matchedSession?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "reviewed_matches",
+        checkedAt: "2026-12-02T11:55:31+01:00",
+        media: [],
+        articles: [
+          expect.objectContaining({
+            publisher: "LameziaTerme.it",
+            publishedAt: "2026-12-02T10:37:00+01:00",
+            relationship: "same_session",
+            url: "https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/",
+          }),
+        ],
+      }),
+    );
+    expect(matchedSession?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*calendario ufficiale.*articolo originale.*non certifica/is,
+    );
+
+    const unmatchedSessions = sessions.filter(
+      (session) => session.id !== matchedSession?.id,
+    );
+    expect(unmatchedSessions).toHaveLength(8);
+    for (const session of unmatchedSessions) {
+      expect(session.contextResearch).toEqual(
+        expect.objectContaining({
+          status: "checked_no_match",
+          checkedAt: "2026-12-02T11:55:31+01:00",
+          articles: [],
+          media: [],
+        }),
+      );
+      expect(session.contextResearch.searchNote).toMatch(
+        /Parallel Search.*Comune.*Albo.*Delibo.*altre otto sedute.*finestre di ricerca restano aperte/is,
       );
     }
   });
