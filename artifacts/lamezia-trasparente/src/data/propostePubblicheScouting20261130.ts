@@ -262,5 +262,192 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "evidenceLevel": "fonte_stampa"
       }
     ]
+  },
+  {
+    "id": "via-cassiodoro-manutenzione-cristiano-villella-2026",
+    "title": "Lamezia, via Cassiodoro senza manutenzione da tempo: Cristiano e Villella presentano interrogazione",
+    "summary": "Ripristinare la pavimentazione di via Cassiodoro e chiarire la programmazione degli interventi.",
+    "promoterId": "massimo-cristiano-carmine-villella-futuro-nazionale",
+    "promoter": "Massimo Cristiano e Carmine Villella (Futuro Nazionale)",
+    "promoterType": "consigliere",
+    "coPromoters": [],
+    "periodLabel": "1 dicembre 2026",
+    "theme": "Manutenzione e sicurezza stradale di via Cassiodoro",
+    "threadId": "via-cassiodoro-manutenzione",
+    "threadLabel": "Via Cassiodoro: manutenzione stradale",
+    "territorialArea": "Via Aurelio Cassiodoro, contrada Scinà Lagani",
+    "institutionalRecipient": "Amministrazione comunale di Lamezia Terme",
+    "channel": "interrogazione",
+    "sourceLabel": "Il Lametino — dichiarazione dei consiglieri",
+    "sourceUrl": "https://www.lametino.it/ultime/lamezia-via-cassiodoro-senza-manutenzione-da-tempo-cristiano-e-villella-presentano-interrogazione.html",
+    "verificationNote": "L'interrogazione e la precedente programmazione sono riferite dai promotori; non sono acquisiti l'atto protocollato, gli atti di programmazione o prove di esecuzione. La durata del degrado è riferita, non accertata. Competenza non valutata: titolarità della strada non verificata.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-01",
+    "lastUpdated": "2026-12-01",
+    "events": [
+      {
+        "id": "via-cassiodoro-manutenzione-cristiano-villella-2026-emersione",
+        "date": "2026-12-01",
+        "type": "emersione",
+        "title": "Manutenzione e ripristino di via Cassiodoro",
+        "summary": "Ripristinare la pavimentazione di via Cassiodoro e chiarire la programmazione degli interventi.",
+        "sourceLabel": "Il Lametino — dichiarazione dei consiglieri",
+        "sourceUrl": "https://www.lametino.it/ultime/lamezia-via-cassiodoro-senza-manutenzione-da-tempo-cristiano-e-villella-presentano-interrogazione.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "zona-industriale-san-pietro-lametino-illuminazione-lavoratori-2026",
+    "title": "Lamezia, l’appello: zona industriale al buio da mesi, percorrere strada per andare al lavoro ci fa paura",
+    "summary": "Ripristinare urgentemente l’illuminazione pubblica lungo il percorso di accesso ai luoghi di lavoro indicati nell’appello.",
+    "promoterId": "lavoratori-zona-industriale-san-pietro-lametino",
+    "promoter": "Lavoratori della zona industriale di San Pietro Lametino",
+    "promoterType": "cittadino_comitato",
+    "coPromoters": [],
+    "periodLabel": "1 dicembre 2026",
+    "theme": "Illuminazione pubblica della zona industriale di San Pietro Lametino",
+    "threadId": "san-pietro-lametino-zona-industriale-illuminazione",
+    "threadLabel": "Zona industriale di San Pietro Lametino: illuminazione",
+    "territorialArea": "Zona industriale di San Pietro Lametino, contrada Ficarelli",
+    "institutionalRecipient": "Sindaco di Lamezia Terme e altri enti competenti non nominati",
+    "channel": "altro",
+    "sourceLabel": "Il Lametino — appello dei lavoratori",
+    "sourceUrl": "https://www.lametino.it/ultimora/lamezia-lappello-zona-industriale-al-buio-da-mesi-percorrere-strada-per-andare-al-lavoro-ci-fa-paura.html",
+    "verificationNote": "Appello di lavoratori non nominati. Durata del disservizio riferita, non verificata tecnicamente. Distinto dalle richieste per via del Progresso e contrada Rotoli; nessun deposito o intervento documentato. Titolarità delle infrastrutture non verificata.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-01",
+    "lastUpdated": "2026-12-01",
+    "events": [
+      {
+        "id": "zona-industriale-san-pietro-lametino-illuminazione-lavoratori-2026-emersione",
+        "date": "2026-12-01",
+        "type": "emersione",
+        "title": "Ripristino dell’illuminazione nella zona industriale di San Pietro Lametino",
+        "summary": "Ripristinare urgentemente l’illuminazione pubblica lungo il percorso di accesso ai luoghi di lavoro indicati nell’appello.",
+        "sourceLabel": "Il Lametino — appello dei lavoratori",
+        "sourceUrl": "https://www.lametino.it/ultimora/lamezia-lappello-zona-industriale-al-buio-da-mesi-percorrere-strada-per-andare-al-lavoro-ci-fa-paura.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "imposta-soggiorno-esenzione-disabilita-nicotera-2026",
+    "title": "Lamezia, Nicotera (UDC): nessuna esenzione sulla tassa di soggiorno per le persone con disabilità",
+    "summary": "Prevedere nel regolamento dell’imposta di soggiorno un’esenzione per le persone con disabilità e per i loro accompagnatori.",
+    "promoterId": "giancarlo-nicotera",
+    "promoter": "Giancarlo Nicotera (UDC)",
+    "promoterType": "consigliere",
+    "coPromoters": [],
+    "periodLabel": "1 dicembre 2026",
+    "theme": "Esenzioni dall’imposta di soggiorno per disabilità",
+    "threadId": "turismo-accoglienza-lamezia-2026",
+    "threadLabel": "Coordinamento dell'accoglienza e destinazione turistica",
+    "territorialArea": "Intero territorio comunale",
+    "institutionalRecipient": "Amministrazione comunale di Lamezia Terme e Commissione consiliare competente",
+    "channel": "comunicato",
+    "sourceLabel": "Corriere di Lamezia — dichiarazione di Giancarlo Nicotera",
+    "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_12_01/lamezia-nicotera-udc-nessuna-esenzione-sulla-tassa-di-soggiorno-per-le-persone-con-disabilita_68817/",
+    "verificationNote": "Il contenuto dell’art. 5 dello schema è riferito dal consigliere: il testo originale non è acquisito. L’annuncio di una modifica in commissione non prova deposito, discussione, approvazione o attuazione. Distinta dalle richieste Federalberghi e ACU. L’art. 4 del d.lgs. 23/2011 documenta la potestà regolamentare comunale in materia di esenzioni; non sono accertati i requisiti della specifica misura.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-01",
+    "lastUpdated": "2026-12-01",
+    "events": [
+      {
+        "id": "imposta-soggiorno-esenzione-disabilita-nicotera-2026-emersione",
+        "date": "2026-12-01",
+        "type": "emersione",
+        "title": "Esenzione dall’imposta di soggiorno per persone con disabilità e accompagnatori",
+        "summary": "Prevedere nel regolamento dell’imposta di soggiorno un’esenzione per le persone con disabilità e per i loro accompagnatori.",
+        "sourceLabel": "Corriere di Lamezia — dichiarazione di Giancarlo Nicotera",
+        "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_12_01/lamezia-nicotera-udc-nessuna-esenzione-sulla-tassa-di-soggiorno-per-le-persone-con-disabilita_68817/",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "trasporto-pubblico-serale-progetto-civico-italia-2026",
+    "title": "Rita D’Agostino (Progetto Civico Lamezia): chi arriva di sera resta a piedi, serve una mobilità che sappia accogliere",
+    "summary": "Adeguare i collegamenti del trasporto pubblico agli arrivi serali e alle esigenze di mobilità notturna.",
+    "promoterId": "progetto-civico-italia-lamezia",
+    "promoter": "Progetto Civico Italia Lamezia Terme",
+    "promoterType": "cittadino_comitato",
+    "coPromoters": [
+      "Rita D’Agostino"
+    ],
+    "periodLabel": "1 dicembre 2026",
+    "theme": "Integrazione e prolungamento del trasporto pubblico serale",
+    "threadId": "mobilita-trasporto-pubblico-serale",
+    "threadLabel": "Trasporto pubblico serale e collegamenti con i nodi di arrivo",
+    "territorialArea": "Intero territorio comunale",
+    "institutionalRecipient": "Amministrazione comunale di Lamezia Terme",
+    "channel": "comunicato",
+    "sourceLabel": "Corriere di Lamezia — nota di Rita D’Agostino",
+    "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_12_01/rita-dagostino-progetto-civico-lamezia-chi-arriva-di-sera-resta-a-piedi-serve-una-mobilita-che-sappia-accogliere_68818/",
+    "verificationNote": "Gli orari e i disagi denunciati sono attribuiti alla promotrice. Il prospetto ufficiale Lamezia Multiservizi https://www.lameziamultiservizi.it/wp-content/uploads/ORARIO_NUOVO_trasporti_2026.pdf documenta il servizio esistente, non conferma integralmente gli orari citati né il riparto delle competenze per la riorganizzazione. Nessun deposito, risposta o modifica del servizio verificati.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-01",
+    "lastUpdated": "2026-12-01",
+    "events": [
+      {
+        "id": "trasporto-pubblico-serale-progetto-civico-italia-2026-emersione",
+        "date": "2026-12-01",
+        "type": "emersione",
+        "title": "Riorganizzazione dei collegamenti serali e notturni del trasporto pubblico",
+        "summary": "Adeguare i collegamenti del trasporto pubblico agli arrivi serali e alle esigenze di mobilità notturna.",
+        "sourceLabel": "Corriere di Lamezia — nota di Rita D’Agostino",
+        "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_12_01/rita-dagostino-progetto-civico-lamezia-chi-arriva-di-sera-resta-a-piedi-serve-una-mobilita-che-sappia-accogliere_68818/",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "via-settembrini-illuminazione-pagliaro-2026",
+    "title": "Lamezia, via Settembrini ancora al buio",
+    "summary": "Ripristinare l’illuminazione di via Settembrini e chiarire lo stato dell’autorizzazione all’intervento.",
+    "promoterId": "francesca-pagliaro",
+    "promoter": "Francesca Pagliaro (residente di via Settembrini)",
+    "promoterType": "cittadino_comitato",
+    "coPromoters": [],
+    "periodLabel": "1 dicembre 2026",
+    "theme": "Illuminazione pubblica e manutenzione di via Settembrini",
+    "threadId": "via-settembrini-illuminazione",
+    "threadLabel": "Via Settembrini: illuminazione pubblica",
+    "territorialArea": "Via Luigi Settembrini, Sambiase",
+    "institutionalRecipient": "Amministrazione comunale di Lamezia Terme",
+    "channel": "comunicato",
+    "sourceLabel": "LameziaTerme.it — nota firmata Francesca Pagliaro",
+    "sourceUrl": "https://www.lameziaterme.it/lamezia-via-settembrini-ancora-al-buio/",
+    "verificationNote": "La residente richiama una segnalazione del 17 marzo e una risposta di City Green Light sul circuito e sull’autorizzazione; la risposta originale non è stata acquisita. Non costituisce prova di guasto accertato o di risposta all’interrogazione Cristiano–Villella del 25 novembre. Promotore distinto, stesso filone; nessun deposito o attuazione verificati.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-01",
+    "lastUpdated": "2026-12-01",
+    "events": [
+      {
+        "id": "via-settembrini-illuminazione-pagliaro-2026-emersione",
+        "date": "2026-12-01",
+        "type": "emersione",
+        "title": "Ripristino dell’illuminazione di via Settembrini e chiarimenti sull’autorizzazione",
+        "summary": "Ripristinare l’illuminazione di via Settembrini e chiarire lo stato dell’autorizzazione all’intervento.",
+        "sourceLabel": "LameziaTerme.it — nota firmata Francesca Pagliaro",
+        "sourceUrl": "https://www.lameziaterme.it/lamezia-via-settembrini-ancora-al-buio/",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
   }
 ] as const satisfies readonly PublicProposal[];

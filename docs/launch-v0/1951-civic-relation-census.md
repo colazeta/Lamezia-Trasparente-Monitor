@@ -60,3 +60,10 @@ Verifica mirata delle tre lacune N1, S2, S3. Non è un'acquisizione canonica: le
 - Non ripetere a ogni ciclo le stesse ricerche senza nuove pubblicazioni o nuovi identificativi; le prossime acquisizioni istituzionali/scouting possono sbloccare le righe. Nel frattempo procedere su attività documentali o testabili di copertura P5 o prerequisiti P4; la QA browser rimane un gate separato.
 
 **Validazione del follow-up:** confrontati contenuti e date delle fonti riportate; mantenuti i sei esiti originali, aggiunto il controllo storico anti-conflazione senza creare un settimo edge candidato. Nessuna modifica applicativa, pubblicazione dati, fonte binaria acquisita o verifica runtime. CI del vecchio head verde; i gate del nuovo head devono essere verificati separatamente.
+
+
+## Controllo incrementale del 2 dicembre 2026
+
+Verificato il delta da `f854b9df` a [`6ac25d1d`](https://github.com/colazeta/Lamezia-Trasparente-Monitor/commit/6ac25d1d7a490fe4038b94044bb9b0ac28a14d35): merge #1964 (inventario documentale) e scouting #1966. Le cinque nuove schede riguardano manutenzione di via Cassiodoro, illuminazione della zona industriale di San Pietro Lametino, esenzioni dall'imposta di soggiorno, trasporto pubblico serale e illuminazione di via Settembrini. Il diff di scouting aggiunge queste schede senza modificare i record Numistrano e impianti sportivi già censiti. Nessuna delle cinque aggiunte documenta l'identità di N1/N2/N3 o S2/S3; non costituisce motivo di riapertura delle verifiche. La conclusione S1 sul thread preesistente resta circoscritta al raggruppamento tematico. Controllo limitato al delta di repository, non nuova ricerca delle fonti esterne e non accertamento dell'assenza di atti. Tutte le sei decisioni istruttorie rimangono invariate. Nessun edge pubblicato.
+
+Il riallineamento della presente PR conserva integralmente i dati dello scouting e l'inventario già integrato; i gate precedenti non valgono per il nuovo head. QA browser non applicabile a questo documento non collegato all'interfaccia. Le PR UI mantengono il proprio gate QA separato.
