@@ -101,3 +101,24 @@ test("Albo public output commits are eligible for frontend rebuilds", () => {
     );
   }
 });
+
+test("JCityGov refresh branches stay manual even when shared auto-merge scans main pushes", () => {
+  const trustWorkflow = readFileSync(
+    new URL("../.github/workflows/trusted-auto-merge.yml", import.meta.url),
+    "utf8",
+  );
+  const [eventJob, refreshJob] = trustWorkflow.split("  refresh-open-trusted-prs:");
+  assert.ok(eventJob && refreshJob);
+  for (const [definition, ref, exit] of [
+    [eventJob, '$HEAD_REF', "exit 0"],
+    [refreshJob, '$branch', "continue"],
+  ] as const) {
+    const precondition = 'if [[ "' + ref + '" == data/refresh-jcitygov-* ]]; then';
+    const start = definition.indexOf(precondition);
+    const trusted = definition.indexOf("if ! trusted_branch");
+    assert.ok(start >= 0 && trusted > start, "branch exclusion must take precedence over trusted families and labels");
+    const block = definition.slice(start).split("\n          fi")[0].split("\n              fi")[0];
+    assert.match(block, /--disable-auto/);
+    assert.ok(block.includes(exit));
+  }
+});

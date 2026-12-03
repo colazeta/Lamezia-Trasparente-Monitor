@@ -62,6 +62,12 @@ jobs:
             esac
           }
 
+          if [[ "$HEAD_REF" == data/refresh-jcitygov-* ]]; then
+            echo "JCityGov current Albo proposals require manual review."
+            gh pr merge "$PR_NUMBER" --repo "$REPO" --disable-auto >/dev/null 2>&1 || true
+            exit 0
+          fi
+
           labels="$(gh pr view "$PR_NUMBER" --repo "$REPO" --json labels --jq '.labels[].name')"
 
           if grep -Eq '^(manual-review|automerge:off|needs-human-review)$' <<<"$labels"; then
@@ -206,6 +212,12 @@ jobs:
           | while IFS=$'\t' read -r pr branch head_repo; do
               [ -n "$pr" ] || continue
               [ "$head_repo" = "$REPO" ] || continue
+
+              if [[ "$branch" == data/refresh-jcitygov-* ]]; then
+                echo "PR #$pr: JCityGov current Albo proposal; leaving merge manual."
+                gh pr merge "$pr" --repo "$REPO" --disable-auto >/dev/null 2>&1 || true
+                continue
+              fi
 
               labels="$(gh pr view "$pr" --repo "$REPO" --json labels --jq '.labels[].name')"
               if grep -Eq '^(manual-review|automerge:off|needs-human-review)$' <<<"$labels"; then
