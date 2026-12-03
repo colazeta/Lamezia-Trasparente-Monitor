@@ -53,7 +53,7 @@ describe("Albo public run surface", () => {
     }
 
     expect(
-      screen.getByRole("heading", { name: /Oggi nell'Albo/i }),
+      screen.getByRole("heading", { name: /In evidenza nell’archivio del monitor/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /Cerca negli atti disponibili/i }),
@@ -65,7 +65,7 @@ describe("Albo public run surface", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Fonte e metodo")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /Fonte ufficiale/i }),
+      screen.getByRole("link", { name: "Fonte dell’archivio del monitor" }),
     ).toHaveAttribute("href", ALBO_PUBLIC_RUN_SUMMARY.source_url);
 
     expect(screen.queryByText("Sintesi documento")).toBeNull();
@@ -86,6 +86,31 @@ describe("Albo public run surface", () => {
         ?.getAttribute("href"),
     ).toMatch(/\/albo$/);
   }, 15000);
+
+  it("links to the Comune's current Albo entry before the monitored archive", () => {
+    renderPage(Albo);
+
+    const officialLink = screen.getByRole("link", {
+      name: "Albo Pretorio corrente del Comune",
+    });
+    const archiveLink = screen.getByRole("link", {
+      name: "Fonte dell’archivio del monitor",
+    });
+    expect(officialLink).toHaveAttribute(
+      "href",
+      "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio",
+    );
+    expect(archiveLink).toHaveAttribute("href", ALBO_PUBLIC_RUN_SUMMARY.source_url);
+    expect(officialLink.getAttribute("href")).not.toBe(
+      archiveLink.getAttribute("href"),
+    );
+    expect(screen.getByText(/non l’elenco corrente/i)).toBeInTheDocument();
+    expect(
+      officialLink.compareDocumentPosition(
+        screen.getByLabelText("Cerca atti Albo"),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
 
   it("places search and a real result before the contextual digest", () => {
     renderPage(Albo);
