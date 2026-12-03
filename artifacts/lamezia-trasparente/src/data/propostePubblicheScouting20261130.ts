@@ -234,7 +234,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "coPromoters": [
       "Gruppo Gianpaolo Bevilacqua sindaco"
     ],
-    "periodLabel": "5 ottobre 2026",
+    "periodLabel": "5 ottobre – 2 dicembre 2026",
     "theme": "Pedonalizzazione natalizia di corso Numistrano",
     "threadId": "corso-numistrano-pedonalizzazione",
     "threadLabel": "Corso Numistrano: pedonalizzazione e vivibilità",
@@ -243,13 +243,13 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "channel": "comunicato",
     "sourceLabel": "Corriere di Lamezia — dichiarazione dei consiglieri del 5 ottobre",
     "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_10_05/lamezia-corso-numistrano-branca-e-raso-isola-pedonale-nel-periodo-natalizio_67179/",
-    "verificationNote": "Recupero retrospettivo della proposta natalizia pubblicata il 5 ottobre, confermata dal comunicato firmato (https://www.lameziaterme.it/corso-numistrano-branca-raso-la-precedente-sperimentazione-ha-funzionato/). Le precedenti sperimentazioni sono riferite dai promotori. Il calendario della VI Commissione per il 1 dicembre menziona una proposta di isola pedonale nello stesso periodo, prot. 88625/2026; non è accertata l'identità dei proponenti dell'atto, quindi non si collega come formalizzazione o calendarizzazione di questa scheda. Nessun esito o attuazione accertato. Competenza not_assessed.",
+    "verificationNote": "Proposta pubblicata il 5 ottobre dai consiglieri Branca e Raso del gruppo Bevilacqua. City One del 2 dicembre riferisce, sulla base del resoconto social di Oscar Branca, che la VI Commissione del 1 dicembre ha discusso la proposta natalizia con il presidente Antonio Lorena, l’assessore Paradiso e rappresentanti degli operatori commerciali; conferma anche LameziaTerme.it (https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/). Il gruppo sollecita una decisione della Giunta sulle giornate da destinare alla pedonalizzazione. La corrispondenza di gruppo, oggetto e seduta giustifica il collegamento alla proposta di ottobre. Non acquisiti il verbale, l’atto prot. 88625/2026 né i firmatari: nessun deposito formale attestato e nessuna decisione, recepimento, ordinanza o attuazione accertati. Il calendario specifico di ottobre resta una richiesta originaria, non un calendario approvato. Competenza not_assessed.",
     "year": "2026",
-    "status": "proposta_emersa",
+    "status": "discussa",
     "linkedActs": [],
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-10-05",
-    "lastUpdated": "2026-10-05",
+    "lastUpdated": "2026-12-02",
     "events": [
       {
         "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026-emersione",
@@ -259,6 +259,26 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "summary": "Oscar Branca e Maria Lucia Raso chiedono una sperimentazione di pedonalizzazione serale di corso Numistrano durante le festività, con programmazione delle chiusure, viabilità alternativa, confronto con commercianti e residenti ed eventi.",
         "sourceLabel": "Corriere di Lamezia — dichiarazione dei consiglieri del 5 ottobre",
         "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_10_05/lamezia-corso-numistrano-branca-e-raso-isola-pedonale-nel-periodo-natalizio_67179/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026-discussione-2026-12-01",
+        "date": "2026-12-01",
+        "type": "discussione",
+        "title": "Discussione in VI Commissione consiliare",
+        "summary": "Nel resoconto pubblicato il 2 dicembre, Oscar Branca riferisce che la VI Commissione ha discusso la proposta con l’assessore Paradiso e rappresentanti degli operatori commerciali. Non è documentata una deliberazione.",
+        "sourceLabel": "City One — resoconto attribuito a Oscar Branca, 2 dicembre",
+        "sourceUrl": "https://cityonelamezia.it/2026/12/02/natale-a-lamezia-gruppo-consiliare-bevilacqua-presenta-proposta-per-isola-pedonale-su-corso-numistrano/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026-aggiornamento-2026-12-02",
+        "date": "2026-12-02",
+        "type": "aggiornamento",
+        "title": "Sollecitata una decisione sul calendario natalizio",
+        "summary": "Il gruppo consiliare chiede alla Giunta di decidere quali giornate destinare alla pedonalizzazione. Nessun calendario approvato o chiusura effettiva verificati.",
+        "sourceLabel": "LameziaTerme.it — dichiarazioni del gruppo Bevilacqua, 2 dicembre",
+        "sourceUrl": "https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/",
         "evidenceLevel": "fonte_stampa"
       }
     ]
