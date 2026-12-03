@@ -30,7 +30,7 @@ export const EVIDENCE_INTERVENTIONS_2026_12_03_NYC_TURN_CALMING: readonly Eviden
     ],
     "territorialScale": "Comunale; singole intersezioni",
     "interventionStatus": "Programma operativo: NYC DOT riporta 1.236 intersezioni migliorate al 31 dicembre 2025 e pianificazione della fase 11.",
-    "evaluationMethod": "Esperimento naturale, staggered difference-in-differences con regressione logistica a effetti fissi di sito e tempo. Outcome binario per sito-mese entro 100 piedi (circa 30,5 m). Analisi separate per tre tipologie di intervento e verifiche di sensibilità.",
+    "evaluationMethod": "Esperimento naturale, staggered difference-in-differences con regressione logistica a effetti fissi di sito e tempo. Outcome binario per sito-mese entro 100 piedi (circa 30,5 m). Analisi separate per tre tipologie di intervento e verifiche di sensibilità. Analisi di sensibilità spaziale bayesiana e stime group-time ATT di Callaway–Sant’Anna, con risultati sostanzialmente simili secondo gli autori.",
     "comparator": "Intersezioni identificate per la stessa tipologia di intervento e trattate soltanto nel 2020–2023, dunque non ancora trattate nel periodo di osservazione 2015–2019.",
     "outcomes": [
       "presenza mensile di incidenti con lesioni a pedoni",
@@ -39,7 +39,7 @@ export const EVIDENCE_INTERVENTIONS_2026_12_03_NYC_TURN_CALMING: readonly Eviden
       "eterogeneità per lunghezza dei tratti stradali"
     ],
     "results": "Associazione favorevole per il turn calming sugli incidenti con pedoni feriti o deceduti; per ciclisti e per le altre due misure studiate (attraversamenti ad alta visibilità e speed humps) gli intervalli includono il valore nullo. Associazione più marcata nel quartile di tratti stradali più lunghi. I dati amministrativi DOT sul programma sono separati dalle stime della ricerca.",
-    "effectSize": "Roberts et al., Tab. 2: OR 0,82 (IC95% 0,72–0,92) per incidenti con pedoni feriti o deceduti; OR 0,84 (0,74–0,95) per lesioni; OR 0,20 (0,08–0,47) per decessi. Tab. 3: quartile tratti più lunghi OR 0,70 (0,55–0,88) per lesioni o decessi. Si tratta di odds di almeno un evento per sito-mese, non percentuali di riduzione del conteggio cittadino degli incidenti o dei decessi. Eventi mortali rari.",
+    "effectSize": "Roberts et al., Tab. 2: OR 0,82 (IC95% 0,72–0,92) per incidenti con pedoni feriti o deceduti; OR 0,84 (0,74–0,95) per lesioni; OR 0,20 (0,08–0,47) per decessi. Tab. 3: quartile tratti più lunghi OR 0,70 (0,55–0,88) per lesioni o decessi. Si tratta di odds di almeno un evento per sito-mese, non percentuali di riduzione del conteggio cittadino degli incidenti o dei decessi. Eventi mortali rari. Per ciclisti feriti o deceduti OR 0,89 (0,74–1,07); per pedoni feriti o deceduti: attraversamenti ad alta visibilità OR 0,94 (0,49–1,80), speed humps OR 0,91 (0,80–1,02). Tab. 1: 112 sito-mese con decessi pedonali su 58.680 (0,19%), non 112 persone distinte.",
     "evidenceStrength": "moderata",
     "costsRequirements": "Interventi fisici relativamente leggeri secondo gli autori, ma costo unitario e beneficio monetario netto non quantificati nella valutazione citata; servono progettazione, installazione, manutenzione, verifica di accessibilità e transito dei mezzi di soccorso.",
     "limitations": [
@@ -83,7 +83,7 @@ export const EVIDENCE_INTERVENTIONS_2026_12_03_NYC_TURN_CALMING: readonly Eviden
     "revisionHistory": [
       {
         "date": "2026-12-03",
-        "note": "Parallel Search discovery ed espansione; verifica dei risultati e del metodo nel testo originale indicizzato dall'editore BMJ e fonte NYC DOT; accesso diretto HTML/PDF BMJ non riuscito, nessuna verifica visiva. Deduplica mediante ricerche PR per trattamento/autori/DOI e lettura dei moduli NYC e Pasos Seguros pertinenti; scansione totale non completata. Distinto dalle speed cameras e da Safe Routes to School."
+        "note": "Parallel Search discovery ed espansione; verifica dei risultati e del metodo nel testo originale indicizzato dall'editore BMJ e fonte NYC DOT; accesso diretto HTML/PDF BMJ non riuscito, nessuna verifica visiva. Deduplica mediante ricerche PR per trattamento/autori/DOI e lettura dei moduli NYC e Pasos Seguros pertinenti; scansione totale non completata. Distinto dalle speed cameras e da Safe Routes to School. Successiva estrazione diretta riuscita dai testi originali BMJ e manoscritto PMC via Parallel Fetch; Tabelle 1–3 verificate testualmente, incluse analisi di sensibilità e risultati nulli; nessun controllo visivo."
       }
     ]
   }
