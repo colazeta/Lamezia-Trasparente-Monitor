@@ -29,6 +29,20 @@ SHA-256 delle copie scaricate (non promessa di riproducibilità byte-per-byte de
 
 **QA browser: non eseguita**. DNS non risolve la preview nel runtime; tentativo di navigare con Chromium/Playwright su artefatto servito in locale ha restituito `net::ERR_BLOCKED_BY_ADMINISTRATOR` prima del rendering. Nessuna schermata o esito di interazione acquisito. Nessun bypass o modifica di policy. I run CI restano verdi; nessuna promozione di produzione certificata. La durata di conservazione degli artefatti nel workflow è sette giorni: usare un run nuovo se scaduti e ricontrollare head/base.
 
+### Aggiornamento operativo — 3 dicembre 2026 (non è una QA)
+
+La tabella del 1 dicembre è **storica**: non usare quei bundle per autorizzare merge o attestare produzione. Main osservato: `570cfd6a2aefe36e40edc39ea3caf1d0daf00f02`; CI push [47039070882](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47039070882) success dopo l'integrazione documentale #1963.
+
+| PR | Head osservato | Preview segnalata | Esito e prossima verifica |
+| --- | --- | --- | --- |
+| #1952 | `b15042d5d3cd3531de4d6d58e0a9b1ee52492ada` | [8f73afdb](https://8f73afdb.lamezia-trasparente.pages.dev) | Integrata separatamente nel commit `30637e57b910489750b51811aaa1d7e05a3061b9`; H1–H3 e A1 da verificare retrospettivamente su build identificata. Nessuna attestazione di produzione. |
+| #1953 | `799346a48f03599d9c3f4af428dce4bdff033f4b` | [b0c9a4ae](https://b0c9a4ae.lamezia-trasparente.pages.dev) | [CI](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46989397529), [smoke](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46989397555), [hook](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46989397539) success sullo head; base arretrata. R1–R4 e A1 in HOLD: riallineare prima della QA sul nuovo head. |
+| #1958 | `40b636f23a9ae2ecd13e01856ea330812c460989` | [be5d4720](https://be5d4720.lamezia-trasparente.pages.dev) | Gate storici success; base arretrata. S1–S2 e A1 in HOLD fino a riallineamento e QA. |
+
+Il controllo HTTPS del 3 dicembre ha restituito curl exit 6 / HTTP 000 per tutti e tre i domini. Il connettore browser non dispone del contesto del browser originario. Nessun rendering o misura di journey effettuati; le preview sono soltanto segnalazioni del provider. Non modificare policy, protezioni o DNS per aggirare il blocco.
+
+Per l'handoff: registrare H1–H3 come QA retrospettiva, non come gate pre-merge eseguito; per R1–R4 e S1–S2 acquisire un head riallineato e i nuovi run, poi documentare separatamente i due viewport. Un'eventuale regressione va riprodotta con URL, viewport e SHA prima di aprire un fix. Mantenere distinti `blocked` (tentativo impedito) e `not_run` (journey non percorso); nessun esito PASS di browser in questa revisione.
+
 ## 3. Ripetere il preflight senza nuovo workflow o dipendenze
 
 In un ambiente autorizzato, aprire il run GitHub e scaricare l'artefatto per lo SHA attuale. Controllare dalla scheda run la conclusion e lo head; confrontare i due genitori di `deploy-provenance.json.commitSha` tramite pagina commit/API. Non confondere SHA del merge di test con lo head. Per lo ZIP già scaricato, usare questo controllo locale in Python 3 (sola libreria standard; nessuna estrazione o chiamata esterna):
