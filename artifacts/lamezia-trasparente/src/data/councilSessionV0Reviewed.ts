@@ -399,6 +399,7 @@ const MUNICIPAL_NURSERIES_CONTEXT_RESEARCHED_AT = "2026-09-12T21:51:17Z";
 const SCHOOL_TRANSPORT_CONTEXT_RESEARCHED_AT = "2026-09-14T10:13:39Z";
 const LATE_NOVEMBER_COMMISSION_RESEARCHED_AT = "2026-11-28T00:14:04+01:00";
 const DECEMBER_3_COMMISSION_CONTEXT_RESEARCHED_AT = "2026-12-03T12:18:43+01:00";
+const DECEMBER_3_EVENING_COMMISSION_RESEARCHED_AT = "2026-12-03T18:15:26+01:00";
 const COMMISSION_V_NOVEMBER_27_RESEARCHED_AT =
   LATE_NOVEMBER_COMMISSION_RESEARCHED_AT;
 
@@ -419,6 +420,16 @@ const lateNovemberCommissionContextResearch: CouncilSessionV0ContextResearch = {
   articles: [],
   media: [],
 };
+
+const december2And3CommissionContextResearch: CouncilSessionV0ContextResearch =
+  {
+    status: "checked_no_match",
+    checkedAt: DECEMBER_3_EVENING_COMMISSION_RESEARCHED_AT,
+    searchNote:
+      "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta delle pubblicazioni originali 2026/3932 e 2026/3933 e dei relativi allegati sul nuovo Albo istituzionale. Sono stati controllati direttamente Comune, City One, LameziaInforma, LameziaTerme.it, il Lametino, LameziaTermeNews (non raggiungibile al controllo), altre testate locali e pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste associabili con sufficiente precisione alle sedute della IV e V Commissione del 2 e 3 dicembre 2026; l'intervista politica di City One pubblicata il 3 dicembre tratta temi diversi e non è stata collegata. Le copie immutabili degli allegati ufficiali sono state acquisite nel repository e verificate con hash SHA-256. Le finestre di ricerca restano aperte fino alla chiusura dei sette giorni.",
+    articles: [],
+    media: [],
+  };
 
 const commissionViDecember1ContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
@@ -1766,6 +1777,60 @@ function currentAlboNotice({
   };
 }
 
+interface DirectAlboNoticeInput {
+  recordId: number;
+  attachmentId: number;
+  publicationNumber: string;
+  subject: string;
+  documentSha256: string;
+}
+
+function directAlboNotice({
+  recordId,
+  attachmentId,
+  publicationNumber,
+  subject,
+  documentSha256,
+}: DirectAlboNoticeInput): {
+  candidate: InstitutionalSessionCandidate;
+  provenance: CouncilSessionV0Provenance;
+} {
+  const candidate = requireCandidate({
+    id: `albo-2026-${recordId}`,
+    source: "Albo Pretorio Comune di Lamezia Terme",
+    source_url: CURRENT_ALBO_RECORD_URL(recordId),
+    retrieved_at: DECEMBER_3_EVENING_COMMISSION_RESEARCHED_AT,
+    publication_number: publicationNumber,
+    publication_start: "2026-12-01",
+    publication_end: "2026-12-04",
+    act_type: "CONVOCAZIONI COMMISSIONI CONSILIARI",
+    subject,
+    document_url: CURRENT_ALBO_ATTACHMENT_URL(attachmentId),
+    content_hash: documentSha256,
+    verification_status: "official_source_acquired",
+    privacy_risk: "low",
+    public_visibility: "publishable",
+  });
+
+  return {
+    candidate,
+    provenance: {
+      noticeId: candidate.id,
+      publicationNumber: candidate.publicationNumber,
+      sourceLabel: candidate.source.label,
+      sourceUrl: candidate.source.url,
+      documentUrl: candidate.source.documentUrl,
+      archivedDocumentUrl: `/data/public/albo/documents/2026/${documentSha256}.pdf`,
+      sourceContentHash: candidate.source.contentHash,
+      documentSha256,
+      embeddedDocumentSha256: null,
+      retrievedAt: candidate.source.retrievedAt,
+      reviewedAt: DECEMBER_3_EVENING_COMMISSION_RESEARCHED_AT,
+      sourceReviewStatus: "reviewed_against_official_attachment",
+    },
+  };
+}
+
 const commissionIIINovember30Notice = currentAlboNotice({
   recordId: 287714,
   attachmentId: 742827,
@@ -1811,6 +1876,26 @@ const commissionVINovemberDecemberNotice = currentAlboNotice({
   documentSha256:
     "b6fbb9ec3ac755ebd6f1ac97e7770feae0ca735bbbbc9f7527f50b37be07f3d7",
   deliboDocumentUrl: "https://www.delibo.it/api/documento/sfPD_BJ5Pmm1bsOA",
+});
+
+const commissionIVDecember2And3Notice = directAlboNotice({
+  recordId: 288718,
+  attachmentId: 745225,
+  publicationNumber: "2026/3933",
+  subject:
+    "Convocazione 4° Commissione Consiliare Permanente. Calendario lavori.",
+  documentSha256:
+    "ef9c0da8898eeae4d17debaff693d01a3323005b6820979bacce9314f7e3580f",
+});
+
+const commissionVDecember2And3Notice = directAlboNotice({
+  recordId: 288717,
+  attachmentId: 745224,
+  publicationNumber: "2026/3932",
+  subject:
+    "Convocazione 5° Commissione Consiliare Permanente. Calendario lavori.",
+  documentSha256:
+    "0ecc0494c20f5efbe0c72f524b6f98b3d57b9bae29262957fc7ebcbea9110f65",
 });
 
 const commissionCandidate = requireCandidate({
@@ -2892,12 +2977,28 @@ const commissionIVDecember1Agenda = [
   "Proposta di Deliberazione di C.C. n. 2209 del 30/07/2026 ad oggetto: ‘Affidamenti in house alla Lamezia Multiservizi dei servizi di trasporto scolastico e complementari’.",
 ] as const;
 
+const commissionIVDecember2Agenda = [
+  "Proposta di deliberazione di C.C. n. 2209 del 30/07/2026 ad oggetto: affidamenti in house alla Lamezia Multiservizi dei servizi di trasporto scolastico e complementari. Audizione della dott.ssa Lucia Molinaro.",
+] as const;
+
+const commissionIVDecember3Agenda = [
+  "Regolamento per la disciplina delle arti di strada.",
+] as const;
+
 const commissionVNovember30Agenda = [
   "Lavori di riqualificazione dell’ex Cinema Teatro Grandinetti di Sambiase. Audizione del Dirigente di settore Ing. Pasqualino Nicotera.",
 ] as const;
 
 const commissionVDecember1Agenda = [
   "Regolamento per la monetizzazione sostitutiva della cessione di aree destinate a standard urbanistici. Audizione del Pian. Ter. Arch. Antonio Ruberto.",
+] as const;
+
+const commissionVDecember2Agenda = [
+  "Regolamento per la monetizzazione sostitutiva della cessione di aree destinate a standard urbanistici.",
+] as const;
+
+const commissionVDecember3Agenda = [
+  "Regolamento per l'applicazione delle sanzioni pecuniarie amministrative in materia edilizia previste dal D.P.R. 380/2001 e ss.mm. e ii.",
 ] as const;
 
 const electricChargingInfrastructureAgenda = [
@@ -5169,6 +5270,18 @@ const commissionIAffariGeneraliNovemberEditorialSignal: CouncilSessionV0 = {
 
 export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
   septemberCommissionSession({
+    id: "albo-2026-288718-commissione-iv-2026-12-03",
+    title: "IV Commissione consiliare permanente — seduta del 3 dicembre 2026",
+    scheduledAt: "2026-12-03T11:00:00+01:00",
+    agenda: commissionIVDecember3Agenda,
+    candidate: commissionIVDecember2And3Notice.candidate,
+    provenance: commissionIVDecember2And3Notice.provenance,
+    contextResearch: december2And3CommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della IV Commissione",
+    calendarSummary:
+      "La stessa convocazione programma due sedute della IV Commissione, il 2 e 3 dicembre 2026.",
+  }),
+  septemberCommissionSession({
     id: "albo-2026-287720-commissione-vi-2026-12-03",
     title: "VI Commissione consiliare permanente — seduta del 3 dicembre 2026",
     scheduledAt: "2026-12-03T10:00:00+01:00",
@@ -5181,6 +5294,30 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
       "La stessa convocazione programma quattro sedute della VI Commissione, dal 30 novembre al 3 dicembre 2026.",
   }),
   septemberCommissionSession({
+    id: "albo-2026-288717-commissione-v-2026-12-03",
+    title: "V Commissione consiliare permanente — seduta del 3 dicembre 2026",
+    scheduledAt: "2026-12-03T09:00:00+01:00",
+    agenda: commissionVDecember3Agenda,
+    candidate: commissionVDecember2And3Notice.candidate,
+    provenance: commissionVDecember2And3Notice.provenance,
+    contextResearch: december2And3CommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della V Commissione",
+    calendarSummary:
+      "La stessa convocazione programma due sedute della V Commissione, il 2 e 3 dicembre 2026.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-288718-commissione-iv-2026-12-02",
+    title: "IV Commissione consiliare permanente — seduta del 2 dicembre 2026",
+    scheduledAt: "2026-12-02T11:00:00+01:00",
+    agenda: commissionIVDecember2Agenda,
+    candidate: commissionIVDecember2And3Notice.candidate,
+    provenance: commissionIVDecember2And3Notice.provenance,
+    contextResearch: december2And3CommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della IV Commissione",
+    calendarSummary:
+      "La stessa convocazione programma due sedute della IV Commissione, il 2 e 3 dicembre 2026.",
+  }),
+  septemberCommissionSession({
     id: "albo-2026-287720-commissione-vi-2026-12-02",
     title: "VI Commissione consiliare permanente — seduta del 2 dicembre 2026",
     scheduledAt: "2026-12-02T10:00:00+01:00",
@@ -5191,6 +5328,18 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
     sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
     calendarSummary:
       "La stessa convocazione programma quattro sedute della VI Commissione, dal 30 novembre al 3 dicembre 2026.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-288717-commissione-v-2026-12-02",
+    title: "V Commissione consiliare permanente — seduta del 2 dicembre 2026",
+    scheduledAt: "2026-12-02T09:00:00+01:00",
+    agenda: commissionVDecember2Agenda,
+    candidate: commissionVDecember2And3Notice.candidate,
+    provenance: commissionVDecember2And3Notice.provenance,
+    contextResearch: december2And3CommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della V Commissione",
+    calendarSummary:
+      "La stessa convocazione programma due sedute della V Commissione, il 2 e 3 dicembre 2026.",
   }),
   septemberCommissionSession({
     id: "albo-2026-287720-commissione-vi-2026-12-01",
