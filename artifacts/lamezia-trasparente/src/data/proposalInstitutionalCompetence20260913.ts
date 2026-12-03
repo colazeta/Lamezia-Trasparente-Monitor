@@ -81,6 +81,30 @@ export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
   ...baseline.PROPOSAL_COMPETENCE_ASSESSMENTS,
+  "illuminazione-bucolia-branca-raso-2026": {
+    "status": "partially_verified",
+    "involvedAuthorities": [
+      {
+        "id": "comune-lamezia-terme",
+        "label": "Comune di Lamezia Terme — Ufficio Controllo di gestione delle manutenzioni",
+        "level": "municipal",
+        "sourceLabel": "Comune di Lamezia Terme — competenze dell’Ufficio Controllo di gestione delle manutenzioni",
+        "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/servizio-controllo-di-gestione-delle-manutenzioni"
+      }
+    ],
+    "note": "La fonte ufficiale documenta la gestione comunale del servizio esternalizzato di illuminazione pubblica. Non dimostra la responsabilità per il guasto, il riparto contrattuale, la necessità dell’autorizzazione specifica o l’avvenuta sostituzione del palo. Nessuna autorità primaria inferita."
+  },
+  "piazza-mazzini-accesso-progetto-cristiano-villella-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "comune-lamezia-terme",
+      "label": "Comune di Lamezia Terme — uffici comunali detentori dei documenti",
+      "level": "municipal",
+      "sourceLabel": "Regolamento del Consiglio comunale, art. 12, comma 1",
+      "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/regolamento-di-funzionamento-del-consiglio-comunale-modificato-con-deliberazione-di-consiglio-comunale-n-1-del-31-01-2025"
+    },
+    "note": "L’art. 12, comma 1, del Regolamento consiliare, verificato nel testo ufficiale a pagina 15, prevede l’accesso dei consiglieri alle informazioni in possesso degli uffici e agli atti utili al mandato. Non prova la disponibilità o consegna degli specifici elaborati né la competenza sulle scelte progettuali o sulle opere."
+  },
   "imposta-soggiorno-esenzione-disabilita-nicotera-2026": {
     "status": "partially_verified",
     "primaryAuthority": {
