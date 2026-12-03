@@ -242,3 +242,63 @@ describe("Scouting 2 dicembre — gate end-to-end congiunto", () => {
    expect(a).toBeTruthy(); expect(b).toBeTruthy(); expect(a.threadId).toBe(b.threadId); expect(a.promoterId).not.toBe(b.promoterId);
  });
 });
+
+
+describe("Scouting 3 dicembre — Bucolia e Piazza Mazzini, gate end-to-end", () => {
+ const rows = [
+  {
+    "id": "illuminazione-bucolia-branca-raso-2026",
+    "primary": "4",
+    "secondary": [
+      "8"
+    ],
+    "count": 6,
+    "scope": "citywide",
+    "area": "intera_citta",
+    "dates": [
+      "2026-11-16",
+      "2026-12-02"
+    ],
+    "authority": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/servizio-controllo-di-gestione-delle-manutenzioni",
+    "authorityRole": "involved"
+  },
+  {
+    "id": "piazza-mazzini-accesso-progetto-cristiano-villella-2026",
+    "primary": "GOVE",
+    "secondary": [
+      "5",
+      "9"
+    ],
+    "count": 2,
+    "scope": "area",
+    "area": "nicastro",
+    "dates": [
+      "2026-09-30",
+      "2026-12-02"
+    ],
+    "authority": "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/regolamento-di-funzionamento-del-consiglio-comunale-modificato-con-deliberazione-di-consiglio-comunale-n-1-del-31-01-2025",
+    "authorityRole": "primary"
+  }
+] as const;
+ it("preserva le 15 materie ufficiali e l'unicità degli ID", () => {
+   const subjects=getAllPaPublicServiceSubjects(); expect(subjects).toHaveLength(15); expect(new Set(subjects.map(s=>s.code)).size).toBe(15);
+   subjects.forEach(s=>expect(s.label && s.uri && s.schemeUri && s.authority).toBeTruthy());
+   expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+ });
+ for (const row of rows) it("verifica il record completo: "+row.id, () => {
+   const matches=PUBLIC_PROPOSALS.filter(p=>p.id===row.id); expect(matches).toHaveLength(1);
+   const p=matches[0]!; expect(p.sourceUrl).toMatch(/^https:\/\//); expect(p.institutionalRecipient).toBeTruthy();
+   expect(getCanonicalProposalPresentationIds()).toContain(row.id);
+   const c=getCanonicalProposalPresentation(p); expect(c.proposalId).toBe(row.id); expect(c.request).toBeTruthy(); expect(c.measures).toHaveLength(row.count);
+   const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe(row.primary); expect(primary.source).toBe(row.primary==="GOVE"?"EU Data Theme":"schema.gov.it / AgID");
+   const secondaries=getProposalSecondaryPaSubjects(p); expect(secondaries.map(s=>s.code)).toEqual([...row.secondary]); expect(secondaries.every(s=>s.uri!==primary.uri)).toBe(true);
+   const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("partially_verified");
+   if (row.authorityRole==="primary") {expect(competence.primaryAuthority?.sourceUrl).toBe(row.authority); expect(competence.involvedAuthorities).toEqual([]);} else {expect(competence.primaryAuthority).toBeUndefined(); expect(competence.involvedAuthorities.map(a=>a.sourceUrl)).toContain(row.authority);}
+   const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-3-dec-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined(); expect(unrelated.involvedAuthorities).toEqual([]);
+   expect(p.events.map(e=>e.type)).toEqual(["emersione","aggiornamento"]); expect(p.events.map(e=>e.date)).toEqual([...row.dates]); expect(p.firstSeen).toBe(row.dates[0]); expect(p.lastUpdated).toBe(row.dates[1]); expect(p.linkedActs).toHaveLength(0);
+   const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.publicState).toBe("segnalata"); expect(state.implementation).toBe("none");
+   expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+   expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
+   const geo=getProposalGeography(row.id)!; expect(geo.scope).toBe(row.scope); expect(geo.areas).toEqual([row.area]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
+ });
+});
