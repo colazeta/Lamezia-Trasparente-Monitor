@@ -107,5 +107,23 @@ export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeograp
     ],
     "points": [],
     "note": "Via Settembrini a Sambiase, stessa localizzazione descrittiva della proposta Cristiano–Villella. Fonte: https://www.lameziaterme.it/lamezia-via-settembrini-ancora-al-buio/ Nessuna coordinata o perimetro verificato."
+  },
+  "illuminazione-bucolia-branca-raso-2026": {
+    "label": "Intero territorio comunale, con criticità localizzate a Bucolia e altre zone",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "points": [],
+    "note": "La verifica degli impianti richiesta il 2 dicembre riguarda l’intero comune. Località citate in modo descrittivo nelle fonti https://www.corrieredilamezia.it/politica/2026_11_16/lamezia-pubblica-illuminazione-branca-e-raso-da-mesi-strade-al-buio-e-segnalazioni-senza-risposte_68362/ e https://www.lametino.it/ultime/lamezia-consigliera-raso-ripristinare-illuminazione-a-bucolia-e-intervenire-anche-in-altre-zone-della-citta.html. Nessuna coordinata: ambito cittadino non georeferenziato."
+  },
+  "piazza-mazzini-accesso-progetto-cristiano-villella-2026": {
+    "label": "Piazza Mazzini, Nicastro",
+    "scope": "area",
+    "areas": [
+      "nicastro"
+    ],
+    "points": [],
+    "note": "Area descrittiva dalla fonte https://cityonelamezia.it/2026/09/30/piazza-mazzini-cristiano-e-villella-bene-il-finanziamento-ora-vogliamo-sapere-il-dettaglio-dellintervento/ e dal riscontro istituzionale sull’ambito Piazza d’Armi https://www.comune.lamezia-terme.cz.it/it/news/115166/avviso-concessione-di-immobile-piazza-s-maria-maggiore. Nessun perimetro o coordinata verificati."
   }
 };
