@@ -111,7 +111,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
   },
   "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026": {
     "proposalId": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026",
-    "version": "1.0",
+    "version": "1.1",
     "title": "Sperimentazione dell’isola pedonale natalizia di corso Numistrano",
     "request": "Sperimentare la pedonalizzazione serale del corso nelle festività, con organizzazione della mobilità e consultazione degli interessati.",
     "actionTypes": [
@@ -128,7 +128,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
       "Valutare gli effetti della sperimentazione e gli eventuali adeguamenti."
     ],
     "expectedOutcome": "Disporre di una sperimentazione temporanea, organizzata e valutabile.",
-    "editorialNote": "Recupero retrospettivo della proposta natalizia pubblicata il 5 ottobre, confermata dal comunicato firmato (https://www.lameziaterme.it/corso-numistrano-branca-raso-la-precedente-sperimentazione-ha-funzionato/). Le precedenti sperimentazioni sono riferite dai promotori. Il calendario della VI Commissione per il 1 dicembre menziona una proposta di isola pedonale nello stesso periodo, prot. 88625/2026; non è accertata l'identità dei proponenti dell'atto, quindi non si collega come formalizzazione o calendarizzazione di questa scheda. Nessun esito o attuazione accertato. Competenza not_assessed."
+    "editorialNote": "Proposta pubblicata il 5 ottobre dai consiglieri Branca e Raso del gruppo Bevilacqua. City One del 2 dicembre riferisce, sulla base del resoconto social di Oscar Branca, che la VI Commissione del 1 dicembre ha discusso la proposta natalizia con il presidente Antonio Lorena, l’assessore Paradiso e rappresentanti degli operatori commerciali; conferma anche LameziaTerme.it (https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/). Il gruppo sollecita una decisione della Giunta sulle giornate da destinare alla pedonalizzazione. La corrispondenza di gruppo, oggetto e seduta giustifica il collegamento alla proposta di ottobre. Non acquisiti il verbale, l’atto prot. 88625/2026 né i firmatari: nessun deposito formale attestato e nessuna decisione, recepimento, ordinanza o attuazione accertati. Il calendario specifico di ottobre resta una richiesta originaria, non un calendario approvato. Competenza not_assessed."
   },
   "via-cassiodoro-manutenzione-cristiano-villella-2026": {
     "proposalId": "via-cassiodoro-manutenzione-cristiano-villella-2026",
