@@ -83,7 +83,7 @@ export const EVIDENCE_INTERVENTIONS_2026_12_03_NYC_TURN_CALMING: readonly Eviden
     "revisionHistory": [
       {
         "date": "2026-12-03",
-        "note": "Parallel Search discovery ed espansione; verifica dei risultati e del metodo nel testo originale indicizzato dall'editore BMJ e fonte NYC DOT; accesso diretto HTML/PDF BMJ non riuscito, nessuna verifica visiva. Deduplica mediante ricerche PR per trattamento/autori/DOI e lettura dei moduli NYC e Pasos Seguros pertinenti; scansione totale non completata. Distinto dalle speed cameras e da Safe Routes to School. Successiva estrazione diretta riuscita dai testi originali BMJ e manoscritto PMC via Parallel Fetch; Tabelle 1–3 verificate testualmente, incluse analisi di sensibilità e risultati nulli; nessun controllo visivo."
+        "note": "Parallel Search discovery ed espansione; verifica dei risultati e del metodo nel testo originale indicizzato dall'editore BMJ e fonte NYC DOT; accesso diretto HTML/PDF BMJ non riuscito, nessuna verifica visiva. Deduplica mediante ricerche PR per trattamento/autori/DOI e lettura dei moduli NYC e Pasos Seguros pertinenti; scansione totale non completata. Distinto dalle speed cameras e da Safe Routes to School. Successiva estrazione diretta riuscita dai testi originali BMJ e manoscritto PMC via Parallel Fetch; Tabelle 1–3 verificate testualmente, incluse analisi di sensibilità e risultati nulli; nessun controllo visivo. Completata successivamente la scansione diretta per termini e DOI su tutti i 77 moduli importati dall'aggregatore di main, senza riscontri equivalenti. Segnalata nella PR una possibile duplicazione preesistente delle speed cameras, separata da questo intervento."
       }
     ]
   }
