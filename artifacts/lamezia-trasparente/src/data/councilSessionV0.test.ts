@@ -400,20 +400,26 @@ describe("councilSessionV0", () => {
     expect(matchedSession?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-02T11:55:31+01:00",
+        checkedAt: "2026-12-03T12:18:43+01:00",
         media: [],
-        articles: [
+        articles: expect.arrayContaining([
           expect.objectContaining({
             publisher: "LameziaTerme.it",
             publishedAt: "2026-12-02T10:37:00+01:00",
             relationship: "same_session",
             url: "https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/",
           }),
-        ],
+          expect.objectContaining({
+            publisher: "City One",
+            publishedAt: "2026-12-02",
+            relationship: "same_session",
+            url: "https://cityonelamezia.it/2026/12/02/natale-a-lamezia-gruppo-consiliare-bevilacqua-presenta-proposta-per-isola-pedonale-su-corso-numistrano/",
+          }),
+        ]),
       }),
     );
     expect(matchedSession?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*calendario ufficiale.*articolo originale.*non certifica/is,
+      /Parallel Search.*calendario ufficiale.*articoli originali.*non certifica/is,
     );
 
     const unmatchedSessions = sessions.filter(
@@ -424,7 +430,7 @@ describe("councilSessionV0", () => {
       expect(session.contextResearch).toEqual(
         expect.objectContaining({
           status: "checked_no_match",
-          checkedAt: "2026-12-02T11:55:31+01:00",
+          checkedAt: "2026-12-03T12:18:43+01:00",
           articles: [],
           media: [],
         }),
