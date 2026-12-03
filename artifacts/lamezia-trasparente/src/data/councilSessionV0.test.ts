@@ -198,7 +198,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(76);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(80);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -304,21 +304,27 @@ describe("councilSessionV0", () => {
     );
   });
 
-  it("materializes the nine official Commission sessions from 30 November to 3 December", () => {
+  it("materializes the thirteen official Commission sessions from 30 November to 3 December", () => {
     const publicationNumbers = [
       "2026/albo-287714",
       "2026/albo-287718",
       "2026/albo-287720",
       "2026/albo-287733",
+      "2026/3932",
+      "2026/3933",
     ];
     const sessions = councilSessionV0ReviewedRecords.filter((session) =>
       publicationNumbers.includes(session.provenance?.publicationNumber ?? ""),
     );
 
-    expect(sessions).toHaveLength(9);
+    expect(sessions).toHaveLength(13);
     expect(sessions.map((session) => session.scheduledAt.value)).toEqual([
+      "2026-12-03T11:00:00+01:00",
       "2026-12-03T10:00:00+01:00",
+      "2026-12-03T09:00:00+01:00",
+      "2026-12-02T11:00:00+01:00",
       "2026-12-02T10:00:00+01:00",
+      "2026-12-02T09:00:00+01:00",
       "2026-12-01T15:30:00+01:00",
       "2026-12-01T10:00:00+01:00",
       "2026-12-01T11:00:00+01:00",
@@ -340,6 +346,21 @@ describe("councilSessionV0", () => {
       )?.agenda.value,
     ).toEqual([
       "Proposta prot. n. 88625/2026: nuova istituzione dell’isola pedonale su Corso Numistrano nel periodo delle festività natalizie, dal 1° dicembre 2026 al 6 gennaio 2027. Audizione dell’assessore Tranquillo Paradiso.",
+    ]);
+    expect(
+      sessions.find(
+        (session) =>
+          session.id === "albo-2026-288718-commissione-iv-2026-12-02",
+      )?.agenda.value,
+    ).toEqual([
+      "Proposta di deliberazione di C.C. n. 2209 del 30/07/2026 ad oggetto: affidamenti in house alla Lamezia Multiservizi dei servizi di trasporto scolastico e complementari. Audizione della dott.ssa Lucia Molinaro.",
+    ]);
+    expect(
+      sessions.find(
+        (session) => session.id === "albo-2026-288717-commissione-v-2026-12-03",
+      )?.agenda.value,
+    ).toEqual([
+      "Regolamento per l'applicazione delle sanzioni pecuniarie amministrative in materia edilizia previste dal D.P.R. 380/2001 e ss.mm. e ii.",
     ]);
 
     const expectedDocuments = new Map([
@@ -371,6 +392,20 @@ describe("councilSessionV0", () => {
           "3a6b9f9e9d6e90a48901d000d0c9b31bf61ac8fac9af822d0f6021b0847246fc",
         ],
       ],
+      [
+        "2026/3932",
+        [
+          "745224",
+          "0ecc0494c20f5efbe0c72f524b6f98b3d57b9bae29262957fc7ebcbea9110f65",
+        ],
+      ],
+      [
+        "2026/3933",
+        [
+          "745225",
+          "ef9c0da8898eeae4d17debaff693d01a3323005b6820979bacce9314f7e3580f",
+        ],
+      ],
     ]);
 
     for (const session of sessions) {
@@ -400,31 +435,58 @@ describe("councilSessionV0", () => {
     expect(matchedSession?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-02T11:55:31+01:00",
+        checkedAt: "2026-12-03T12:18:43+01:00",
         media: [],
-        articles: [
+        articles: expect.arrayContaining([
           expect.objectContaining({
             publisher: "LameziaTerme.it",
             publishedAt: "2026-12-02T10:37:00+01:00",
             relationship: "same_session",
             url: "https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/",
           }),
-        ],
+          expect.objectContaining({
+            publisher: "City One",
+            publishedAt: "2026-12-02",
+            relationship: "same_session",
+            url: "https://cityonelamezia.it/2026/12/02/natale-a-lamezia-gruppo-consiliare-bevilacqua-presenta-proposta-per-isola-pedonale-su-corso-numistrano/",
+          }),
+        ]),
       }),
     );
     expect(matchedSession?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*calendario ufficiale.*articolo originale.*non certifica/is,
+      /Parallel Search.*calendario ufficiale.*articoli originali.*non certifica/is,
     );
 
-    const unmatchedSessions = sessions.filter(
-      (session) => session.id !== matchedSession?.id,
+    const newSessions = sessions.filter(
+      (session) =>
+        session.provenance?.publicationNumber === "2026/3932" ||
+        session.provenance?.publicationNumber === "2026/3933",
     );
-    expect(unmatchedSessions).toHaveLength(8);
-    for (const session of unmatchedSessions) {
+    expect(newSessions).toHaveLength(4);
+    for (const session of newSessions) {
       expect(session.contextResearch).toEqual(
         expect.objectContaining({
           status: "checked_no_match",
-          checkedAt: "2026-12-02T11:55:31+01:00",
+          checkedAt: "2026-12-03T18:15:26+01:00",
+          articles: [],
+          media: [],
+        }),
+      );
+      expect(session.contextResearch.searchNote).toMatch(
+        /Parallel Search.*pubblicazioni originali 2026\/3932 e 2026\/3933.*copie immutabili.*finestre di ricerca restano aperte/is,
+      );
+    }
+
+    const priorUnmatchedSessions = sessions.filter(
+      (session) =>
+        session.id !== matchedSession?.id && !newSessions.includes(session),
+    );
+    expect(priorUnmatchedSessions).toHaveLength(8);
+    for (const session of priorUnmatchedSessions) {
+      expect(session.contextResearch).toEqual(
+        expect.objectContaining({
+          status: "checked_no_match",
+          checkedAt: "2026-12-03T12:18:43+01:00",
           articles: [],
           media: [],
         }),

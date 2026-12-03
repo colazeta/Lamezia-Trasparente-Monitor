@@ -43,6 +43,13 @@ Il controllo HTTPS del 3 dicembre ha restituito curl exit 6 / HTTP 000 per tutti
 
 Per l'handoff: registrare H1–H3 come QA retrospettiva, non come gate pre-merge eseguito; per R1–R4 e S1–S2 acquisire un head riallineato e i nuovi run, poi documentare separatamente i due viewport. Un'eventuale regressione va riprodotta con URL, viewport e SHA prima di aprire un fix. Mantenere distinti `blocked` (tentativo impedito) e `not_run` (journey non percorso); nessun esito PASS di browser in questa revisione.
 
+
+### Controllo della build corrente e separazione della produzione
+
+Prima di riprendere la QA retrospettiva della homepage, controllare anche la revisione corrente del dataset delle convocazioni: main `e1d9f13ffffa98f010ae69358b8979c5a8a416a1` (3 dicembre) include #1973 e modifiche ai test delle sedute in homepage. Il risultato H2 dipende sia dalla data/ora di prova sia dalla revisione dei dati. Non riutilizzare come atteso il numero o l'identità delle convocazioni di una preview storica. Annotare insieme allo SHA l'ora di prova e le schede canoniche attese dal dataset della medesima build; per ogni scheda raggiunta distinguere convocazione da prova di svolgimento. Se il candidato non include gli aggiornamenti di main, non attestare H2 per main sulla base della sola preview storica.
+
+Per attestare la pubblicazione, controllare i **job e step effettivi** e non solo la conclusion del workflow. Sul main sopra indicato [CI 47168593213](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47168593213) e [smoke 47168593124](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47168593124) risultano success; [Cloudflare 47168593208](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47168593208) ha lo step Deploy to Cloudflare Pages skipped, [Pages 47168593044](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47168593044) il job Deploy static fallback skipped. Non attestano produzione. Registrare separatamente il deployment effettivo (provider, URL pubblico, SHA/provenienza e risultato smoke sul pubblico) e gli esiti H1–H3. In assenza di prova di versione sul pubblico, registrare produzione non verificata anche se il sito è raggiungibile.
+
 ## 3. Ripetere il preflight senza nuovo workflow o dipendenze
 
 In un ambiente autorizzato, aprire il run GitHub e scaricare l'artefatto per lo SHA attuale. Controllare dalla scheda run la conclusion e lo head; confrontare i due genitori di `deploy-provenance.json.commitSha` tramite pagina commit/API. Non confondere SHA del merge di test con lo head. Per lo ZIP già scaricato, usare questo controllo locale in Python 3 (sola libreria standard; nessuna estrazione o chiamata esterna):
