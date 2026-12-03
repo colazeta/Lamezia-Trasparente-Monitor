@@ -111,7 +111,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
   },
   "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026": {
     "proposalId": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026",
-    "version": "1.1",
+    "version": "1.0",
     "title": "Sperimentazione dell’isola pedonale natalizia di corso Numistrano",
     "request": "Sperimentare la pedonalizzazione serale del corso nelle festività, con organizzazione della mobilità e consultazione degli interessati.",
     "actionTypes": [
@@ -215,6 +215,44 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
     ],
     "expectedOutcome": "Disporre di illuminazione funzionante e di chiarimenti sulla procedura.",
     "editorialNote": "La residente richiama una segnalazione del 17 marzo e una risposta di City Green Light sul circuito e sull’autorizzazione; la risposta originale non è stata acquisita. Non costituisce prova di guasto accertato o di risposta all’interrogazione Cristiano–Villella del 25 novembre. Promotore distinto, stesso filone; nessun deposito o attuazione verificati."
+  },
+  "illuminazione-bucolia-branca-raso-2026": {
+    "proposalId": "illuminazione-bucolia-branca-raso-2026",
+    "version": "1.0",
+    "title": "Ripristino dell’illuminazione pubblica a Bucolia e nelle zone segnalate",
+    "request": "Completare gli interventi di illuminazione pubblica a Bucolia e risolvere le criticità documentate dai promotori nelle altre zone della città.",
+    "actionTypes": [
+      "manutenzione",
+      "messa_in_sicurezza",
+      "organizzazione",
+      "trasparenza"
+    ],
+    "measures": [
+      "Ripristinare i punti luce segnalati in via del Soccorso.",
+      "Sostituire i lampioni danneggiati segnalati in via dei Bizantini, via dei Latini e via Tommaso Fusco.",
+      "Verificare e mettere in sicurezza pali e cavi nelle contrade Bucolia e Crozzano.",
+      "Sostituire il palo rimosso a Bucolia e ripristinare il collegamento elettrico.",
+      "Chiarire l’eventuale autorizzazione necessaria, rilasciarla se richiesta e comunicare i tempi di ripristino.",
+      "Monitorare gli impianti cittadini e programmare gli interventi sulle criticità residue."
+    ],
+    "expectedOutcome": "Disporre di impianti ripristinati e di una programmazione degli interventi conoscibile.",
+    "editorialNote": "La proposta congiunta di Branca e Raso del 16 novembre è seguita il 2 dicembre da un aggiornamento della sola Raso. La rimozione del palo e la ricerca del guasto sono riferite dalla consigliera; non sono acquisiti l’interrogazione protocollata, il fascicolo del gestore o la prova del ripristino. La rimozione riferita non attesta attuazione della richiesta complessiva. Competenza parzialmente verificata per la gestione del servizio esternalizzato, non per il riparto del singolo intervento."
+  },
+  "piazza-mazzini-accesso-progetto-cristiano-villella-2026": {
+    "proposalId": "piazza-mazzini-accesso-progetto-cristiano-villella-2026",
+    "version": "1.0",
+    "title": "Accesso agli elaborati del progetto di riqualificazione di Piazza Mazzini",
+    "request": "Acquisire e verificare gli elaborati del progetto esecutivo di Piazza Mazzini e chiarire come sono destinate le risorse.",
+    "actionTypes": [
+      "trasparenza",
+      "organizzazione"
+    ],
+    "measures": [
+      "Acquisire la relazione tecnico-illustrativa, le planimetrie e il computo metrico del progetto esecutivo.",
+      "Verificare le opere previste, l’assetto progettuale della piazza e l’impiego del finanziamento."
+    ],
+    "expectedOutcome": "Rendere conoscibili ai consiglieri le scelte progettuali e l’utilizzo delle risorse.",
+    "editorialNote": "Accesso agli atti annunciato il 30 settembre, non verificato come depositato. L’elemento della piazza che i promotori vorrebbero rimuovere non è identificato; nessuna demolizione specifica è attribuita. Il cantiere documentato il 2 dicembre è uno sviluppo del progetto, non prova del soddisfacimento della richiesta di accesso o di attuazione della proposta. L’art. 12 del Regolamento consiliare sostiene la competenza procedurale degli uffici detentori, non la consegna o la competenza sulle opere."
   }
 };
 export function getCanonicalProposalPresentation(proposal: Pick<PublicProposal,"id"|"title"|"summary">): CanonicalProposalPresentation { return CANONICAL[proposal.id] ?? previousPresentation(proposal); }
