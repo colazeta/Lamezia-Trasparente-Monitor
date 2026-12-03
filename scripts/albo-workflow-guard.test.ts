@@ -56,7 +56,7 @@ function stagedPathsFromGitAddBlocks(contents: string) {
 
 test("Albo ingestion workflow stages only public-safe Albo outputs", () => {
   const refreshArguments = workflow.match(
-    /bash scripts\/submit-data-refresh-pr\.sh albo\s*\n\s*"[^"\n]+"\s*\n\s*([^\n]+)/,
+    /bash scripts\/submit-data-refresh-pr\.sh jcitygov\s*\n\s*"[^"\n]+"\s*\n\s*([^\n]+)/,
   );
   const stagedPaths = [
     ...stagedPathsFromGitAddBlocks(workflow),
@@ -65,8 +65,8 @@ test("Albo ingestion workflow stages only public-safe Albo outputs", () => {
   const forbiddenPrefixes = ["data/snapshots/albo", "data/processed/albo"];
 
   assert.ok(
-    stagedPaths.some((path) => path === "data/public/albo"),
-    "workflow should stage the generated public Albo directory",
+    stagedPaths.some((path) => path === "data/public/albo/jcitygov-current.json"),
+    "workflow should stage only the isolated public aggregate snapshot",
   );
 
   for (const path of stagedPaths) {
@@ -78,7 +78,9 @@ test("Albo ingestion workflow stages only public-safe Albo outputs", () => {
     );
   }
   assert.ok(refreshArguments, "Albo refresh should use the protected-main PR delivery helper");
-  assert.deepEqual(stagedPaths, ["data/public/albo"]);
+  assert.deepEqual(stagedPaths, ["data/public/albo/jcitygov-current.json"]);
+  assert.match(workflow, /node scripts\/albo-jcitygov-current\.mjs/);
+  assert.doesNotMatch(workflow, /albo:fetch|sanitise:albo|tinnvision|data\/albo\/latest/);
   assert.doesNotMatch(workflow, /git push/, "Albo workflow must not write directly to protected main");
 });
 

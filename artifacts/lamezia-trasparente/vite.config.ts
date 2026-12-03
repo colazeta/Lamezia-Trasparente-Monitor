@@ -21,6 +21,10 @@ import {
   buildCanonicalAlboCorpus,
   CANONICAL_ALBO_CORPUS_DATA_PATH,
 } from "./src/lib/canonicalAlboCorpus";
+import {
+  JCITYGOV_ALBO_SNAPSHOT_PATH,
+  parseJCityGovAlboSnapshot,
+} from "./src/lib/jcitygovAlboSnapshot";
 import { validateAnacBdncpSyncSnapshot } from "./src/lib/anacBdncpSync";
 import { validateAnacAuthorityDiscoverySnapshot } from "./src/lib/anacAuthorityDiscovery";
 
@@ -61,6 +65,22 @@ const repoPublicDataAliases = [
   },
 ] as const;
 
+function readValidatedCurrentAlboSnapshot(): string | null {
+  const source = readRepoFile(JCITYGOV_ALBO_SNAPSHOT_PATH);
+  if (!source) return null;
+  let parsed: ReturnType<typeof parseJCityGovAlboSnapshot>;
+  try {
+    parsed = parseJCityGovAlboSnapshot(JSON.parse(source.toString("utf8")));
+  } catch {
+    parsed = null;
+  }
+  if (!parsed) {
+    throw new Error("Invalid aggregate from the current municipal Albo");
+  }
+  return `${JSON.stringify(parsed)}
+`;
+}
+
 function repoPublicDataPlugin(): Plugin {
   return {
     name: "repo-public-data",
@@ -84,6 +104,15 @@ function repoPublicDataPlugin(): Plugin {
           /\.pdf$/i.test(requestPath)
             ? requestPath.slice(1)
             : null);
+
+        if (requestPath === `/${JCITYGOV_ALBO_SNAPSHOT_PATH}`) {
+          const source = readValidatedCurrentAlboSnapshot();
+          response.statusCode = source ? 200 : 404;
+          response.setHeader("Cache-Control", "no-store");
+          response.setHeader("Content-Type", "application/json; charset=utf-8");
+          response.end(source ?? "null");
+          return;
+        }
 
         if (requestPath === `/${STATIC_CONTRACTS_DATA_PATH}`) {
           response.statusCode = 200;
@@ -141,6 +170,15 @@ function repoPublicDataPlugin(): Plugin {
           type: "asset",
           fileName: relativePath,
           source,
+        });
+      }
+
+      const currentAlboSnapshot = readValidatedCurrentAlboSnapshot();
+      if (currentAlboSnapshot) {
+        this.emitFile({
+          type: "asset",
+          fileName: JCITYGOV_ALBO_SNAPSHOT_PATH,
+          source: currentAlboSnapshot,
         });
       }
 
