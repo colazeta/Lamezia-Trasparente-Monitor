@@ -93,10 +93,14 @@ const cases = [
     "area": "nicastro",
     "scope": "area",
     "dates": [
-      "2026-10-05"
+      "2026-10-05",
+      "2026-12-01",
+      "2026-12-02"
     ],
     "events": [
-      "emersione"
+      "emersione",
+      "discussione",
+      "aggiornamento"
     ]
   }
 ] as const;
@@ -117,7 +121,10 @@ describe("Scouting 30 novembre — gate congiunto", () => {
    const second=getProposalSecondaryPaSubjects(p); expect(second.map(s=>s.code)).toEqual([...row.secondary]); expect(second.every(s=>s.uri!==primary.uri)).toBe(true);
    const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("not_assessed"); expect(competence.primaryAuthority).toBeUndefined(); expect(competence.involvedAuthorities).toEqual([]);
    expect(p.events.map(e=>e.type)).toEqual([...row.events]); expect(p.events.map(e=>e.date)).toEqual([...row.dates]); expect(p.firstSeen).toBe(row.dates[0]); expect(p.lastUpdated).toBe(row.dates[row.dates.length-1]); expect(p.linkedActs).toHaveLength(0);
-   const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.publicState).toBe("segnalata"); expect(state.implementation).toBe("none");
+   const discussed = row.id === "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026";
+   const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(discussed); expect(state.publicState).toBe(discussed ? "con_seguito" : "segnalata"); expect(state.implementation).toBe("none");
+   if (discussed) { expect(p.status).toBe("discussa"); expect(state.progressStage).toBe("discussa"); expect(p.events[1]?.sourceUrl).toBe("https://cityonelamezia.it/2026/12/02/natale-a-lamezia-gruppo-consiliare-bevilacqua-presenta-proposta-per-isola-pedonale-su-corso-numistrano/"); } 
+   const unrelated=getProposalInstitutionalCompetence({id:"unrelated-numistrano-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined();
    expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
    expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
    const geo=getProposalGeography(row.id)!; expect(geo.scope).toBe(row.scope); expect(geo.areas).toEqual([row.area]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
