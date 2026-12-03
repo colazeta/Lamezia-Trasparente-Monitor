@@ -469,5 +469,99 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "evidenceLevel": "fonte_stampa"
       }
     ]
+  },
+  {
+    "id": "illuminazione-bucolia-branca-raso-2026",
+    "title": "Lamezia, pubblica illuminazione, Branca e Raso: da mesi strade al buio e segnalazioni senza risposte",
+    "summary": "Branca e Raso chiedono verifiche e ripristino dell’illuminazione in diverse vie e contrade. Il 2 dicembre Raso chiede di completare l’intervento a Bucolia di Sopra, chiarire l’autorizzazione e programmare la risoluzione delle criticità cittadine.",
+    "promoterId": "oscar-branca-maria-lucia-raso",
+    "promoter": "Oscar Branca e Maria Lucia Raso",
+    "promoterType": "consigliere",
+    "coPromoters": [],
+    "periodLabel": "16 novembre – 2 dicembre 2026",
+    "theme": "Ripristino e verifica dell’illuminazione pubblica a Bucolia e in città",
+    "threadId": "illuminazione-pubblica-bucolia-e-citta",
+    "threadLabel": "Bucolia e altre zone: illuminazione pubblica",
+    "territorialArea": "Bucolia di Sopra, Crozzano, Magolà e altre vie cittadine; verifica comunale",
+    "institutionalRecipient": "Amministrazione comunale di Lamezia Terme — Sindaco, assessore e Settore Servizi Manutentivi",
+    "channel": "comunicato",
+    "sourceLabel": "Corriere di Lamezia — nota dei consiglieri, 16 novembre",
+    "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_11_16/lamezia-pubblica-illuminazione-branca-e-raso-da-mesi-strade-al-buio-e-segnalazioni-senza-risposte_68362/",
+    "verificationNote": "Il comunicato del 16 novembre è firmato da Branca e Raso. Il 2 dicembre la sola Raso riferisce la rimozione del palo pericolante a Bucolia e chiede completamento e verifica generale degli impianti: sviluppo dello stesso oggetto, con attribuzione del nuovo evento alla consigliera. Non acquisiti la segnalazione originale sulla piattaforma, l’interrogazione protocollata né documenti tecnici; la rimozione riferita non prova il ripristino dell’illuminazione o l’attuazione della proposta complessiva. La scheda ufficiale dell’Ufficio Controllo di gestione delle manutenzioni documenta il coinvolgimento nella gestione del servizio esternalizzato, non la responsabilità per il guasto o l’autorizzazione specifica.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-11-16",
+    "lastUpdated": "2026-12-02",
+    "events": [
+      {
+        "id": "illuminazione-bucolia-branca-raso-2026-emersione-2026-11-16",
+        "date": "2026-11-16",
+        "type": "emersione",
+        "title": "Richiesta di ripristino e messa in sicurezza dell’illuminazione",
+        "summary": "Branca e Raso chiedono interventi in via del Soccorso, via dei Bizantini, via dei Latini, via Tommaso Fusco, Bucolia e Crozzano.",
+        "sourceLabel": "Corriere di Lamezia — nota Branca e Raso",
+        "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_11_16/lamezia-pubblica-illuminazione-branca-e-raso-da-mesi-strade-al-buio-e-segnalazioni-senza-risposte_68362/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "illuminazione-bucolia-branca-raso-2026-aggiornamento-2026-12-02",
+        "date": "2026-12-02",
+        "type": "aggiornamento",
+        "title": "Raso sollecita il completamento dell’intervento a Bucolia",
+        "summary": "La consigliera riferisce la rimozione del palo e la mancata riattivazione del servizio. Chiede sostituzione, ripristino dei collegamenti, eventuale autorizzazione e tempi certi, oltre a una verifica cittadina. Interrogazione riferita, non acquisita.",
+        "sourceLabel": "Il Lametino — nota Maria Lucia Raso",
+        "sourceUrl": "https://www.lametino.it/ultime/lamezia-consigliera-raso-ripristinare-illuminazione-a-bucolia-e-intervenire-anche-in-altre-zone-della-citta.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "piazza-mazzini-accesso-progetto-cristiano-villella-2026",
+    "title": "Piazza Mazzini, Cristiano e Villella: bene il finanziamento, ora vogliamo sapere il dettaglio dell’intervento",
+    "summary": "I consiglieri annunciano la richiesta di accesso all’intero progetto esecutivo per verificare interventi, assetto della piazza e utilizzo delle risorse. Il 2 dicembre è documentato l’avvio dei lavori, senza prova della risposta all’accesso.",
+    "promoterId": "massimo-cristiano-carmine-villella-futuro-nazionale",
+    "promoter": "Massimo Cristiano e Carmine Villella (Futuro Nazionale)",
+    "promoterType": "consigliere",
+    "coPromoters": [],
+    "periodLabel": "30 settembre – 2 dicembre 2026",
+    "theme": "Accesso agli elaborati del progetto di Piazza Mazzini",
+    "threadId": "piazza-mazzini-riqualificazione",
+    "threadLabel": "Piazza Mazzini: riqualificazione e trasparenza progettuale",
+    "territorialArea": "Piazza Mazzini, Nicastro",
+    "institutionalRecipient": "Comune di Lamezia Terme — uffici detentori del progetto",
+    "channel": "comunicato",
+    "sourceLabel": "City One — nota di Massimo Cristiano e Carmine Villella, 30 settembre",
+    "sourceUrl": "https://cityonelamezia.it/2026/09/30/piazza-mazzini-cristiano-e-villella-bene-il-finanziamento-ora-vogliamo-sapere-il-dettaglio-dellintervento/",
+    "verificationNote": "Il 30 settembre i consiglieri annunciano l’accesso agli elaborati del progetto esecutivo e la valutazione delle scelte progettuali; non è acquisita un’istanza protocollata. La fonte menziona un elemento da eliminare senza identificarlo: non si attribuisce al promotore una misura specifica di demolizione. Il 2 dicembre il Lametino documenta l’avvio dei lavori presso la Fontana Grande e riporta il quadro economico; il comunicato dei consiglieri esprime soddisfazione. Non acquisiti la delibera e la determina originali, gli elaborati o una risposta alla richiesta di accesso; il cantiere non prova il soddisfacimento o il recepimento della richiesta, né la sua attuazione. L’art. 12, comma 1, del Regolamento consiliare documenta il diritto di accesso alle informazioni detenute dagli uffici, non la consegna o la detenzione dei singoli documenti.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-09-30",
+    "lastUpdated": "2026-12-02",
+    "events": [
+      {
+        "id": "piazza-mazzini-accesso-progetto-cristiano-villella-2026-emersione-2026-09-30",
+        "date": "2026-09-30",
+        "type": "emersione",
+        "title": "Richiesta di accesso al progetto esecutivo",
+        "summary": "I consiglieri intendono acquisire gli elaborati tecnici per verificare le opere e l’impiego delle risorse; l’accesso formale è annunciato.",
+        "sourceLabel": "City One — nota dei consiglieri",
+        "sourceUrl": "https://cityonelamezia.it/2026/09/30/piazza-mazzini-cristiano-e-villella-bene-il-finanziamento-ora-vogliamo-sapere-il-dettaglio-dellintervento/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "piazza-mazzini-accesso-progetto-cristiano-villella-2026-aggiornamento-2026-12-02",
+        "date": "2026-12-02",
+        "type": "aggiornamento",
+        "title": "Avvio dei lavori di riqualificazione della piazza",
+        "summary": "Il Lametino documenta il cantiere con fotografie e riferisce l’affidamento. Cristiano e Villella esprimono soddisfazione; non è accertato l’accesso agli elaborati o il recepimento delle richieste.",
+        "sourceLabel": "Il Lametino — cronaca e reazioni",
+        "sourceUrl": "https://www.lametino.it/ultimora/lamezia-partiti-i-lavori-di-riqualificazione-di-piazza-mazzini.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
   }
 ] as const satisfies readonly PublicProposal[];
