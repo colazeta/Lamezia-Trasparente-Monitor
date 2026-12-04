@@ -34,7 +34,13 @@ describe("dated ISTAT population reference", () => {
     expect(screen.queryByRole("heading", { name: "Lamezia nel tempo" })).not.toBeInTheDocument();
   });
 
-  it("does not show the extract in place of valid canonical observations", () => {
+  it("shows the dated extract immediately, then replaces it only with valid canonical observations", () => {
+    query({ data: undefined, isLoading: true, isError: false });
+    const { rerender } = render(<PopulationHistoryPanel />);
+    expect(screen.getByText(/verifica dell’archivio delle revisioni in corso/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "ISTAT, IstatData" })).toHaveAttribute("href", istatReference.sourceUrl);
+    expect(screen.queryByText(/non è raggiungibile/i)).not.toBeInTheDocument();
+
     query({
       isLoading: false, isError: false,
       data: {
@@ -44,7 +50,7 @@ describe("dated ISTAT population reference", () => {
         methodology: { breaks: [], versioning: "", referencePeriod: "" },
       },
     });
-    render(<PopulationHistoryPanel />);
+    rerender(<PopulationHistoryPanel />);
     expect(screen.getByRole("heading", { name: "Lamezia nel tempo" })).toBeInTheDocument();
     expect(screen.queryByText(/non include la cronologia delle revisioni/i)).not.toBeInTheDocument();
   });
