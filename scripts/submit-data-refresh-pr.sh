@@ -38,7 +38,11 @@ if [[ "$kind" == "opendata" || "$kind" == "climate" ]]; then
       if [[ "$staged_path" == "$snapshot_path" ]]; then allowed=true; break; fi
     done
     if [[ "$allowed" != "true" ]]; then
-      echo "Unexpected staged path in isolated $kind refresh" >&2
+      if [[ "$kind" == "opendata" ]]; then
+        echo "Unexpected staged path in isolated Open Data refresh" >&2
+      else
+        echo "Unexpected staged path in isolated $kind refresh" >&2
+      fi
       exit 1
     fi
   done < <(git diff --cached --name-only -z)
@@ -100,7 +104,11 @@ while IFS= read -r candidate; do
     candidate_base="$(git rev-parse FETCH_HEAD^ 2>/dev/null || true)"
     candidate_tree="$(git rev-parse 'FETCH_HEAD^{tree}')"
     if [[ "$candidate_base" != "$reviewed_base" || "$candidate_tree" != "$reviewed_tree" ]]; then
-      echo "::notice::Preserving a different $kind orphan without proposing it: $candidate"
+      if [[ "$kind" == "opendata" ]]; then
+        echo "::notice::Preserving a different Open Data orphan without proposing it: $candidate"
+      else
+        echo "::notice::Preserving a different $kind orphan without proposing it: $candidate"
+      fi
       continue
     fi
   fi
