@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
@@ -79,7 +79,15 @@ async function main() {
   const csv = await readFile(csvFile, "utf8");
   if (Buffer.byteLength(csv, "utf8") > 128_000) throw new Error("Unexpected ISTAT response size");
   const next = materialiseIstatReference(csv, retrievedAt, prior);
-  if (next !== prior) await writeFile(outputUrl, JSON.stringify(next, null, 2) + "\n", "utf8");
+  if (next !== prior) {
+    const temporary = new URL(`./.lameziaIstatResidentsReference-${process.pid}.tmp`, outputUrl);
+    try {
+      await writeFile(temporary, JSON.stringify(next, null, 2) + "\n", { encoding: "utf8", flag: "wx" });
+      await rename(temporary, outputUrl);
+    } finally {
+      await rm(temporary, { force: true });
+    }
+  }
   console.log(`ISTAT reference: ${next.observations.length} years, latest ${next.observations.at(-1).year}`);
 }
 
