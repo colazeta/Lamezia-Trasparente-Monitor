@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
+import { JCityGovAlboSnapshot } from "@/components/JCityGovAlboSnapshot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -932,7 +933,7 @@ export function Albo() {
               Cosa è successo nell&apos;Albo
             </h1>
             <p className="mt-3 text-base leading-7 text-muted-foreground md:text-lg">
-              Qui trovi gli atti acquisiti dal monitor all’ultimo aggiornamento,
+              L’archivio qui sotto raccoglie gli atti acquisiti dal monitor,
               non l’elenco corrente. Per gli atti in pubblicazione, gli allegati
               e il valore legale, consulta la fonte ufficiale del Comune.
             </p>
@@ -951,6 +952,8 @@ export function Albo() {
             />
           </div>
         </header>
+
+        <JCityGovAlboSnapshot />
 
         <AlboArchive
           query={query}
@@ -999,9 +1002,9 @@ export function Albo() {
         <section className="mt-8 rounded-2xl border border-primary/20 bg-primary/5 p-5 md:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <span className="eyebrow text-primary">Ultimo controllo</span>
+              <span className="eyebrow text-primary">Ultimo controllo dell’archivio</span>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl">
-                Cosa è cambiato dall&apos;ultimo controllo
+                Cosa è cambiato dall&apos;ultimo controllo dell’archivio
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Controllo del{" "}

@@ -85,3 +85,79 @@ test("blocked PR creation preserves one orphan branch and a retry recovers it wi
     assert.equal(git("ls-remote","--heads","origin","refs/heads/data/refresh-climate-*"),preserved);
   } finally {rmSync(root,{recursive:true,force:true});}
 });
+
+test("JCityGov proposes only a fresh safe aggregate and never recovers legacy branches", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "lamezia-jcitygov-refresh-"));
+  try {
+    const cwd = path.join(root, "work"), bin = path.join(root, "bin");
+    mkdirSync(cwd); mkdirSync(bin);
+    const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: "pipe" }).trim();
+    git("init", "--bare", path.join(root, "remote.git"));
+    git("init", "-b", "main");
+    git("config", "user.name", "Test"); git("config", "user.email", "test@example.invalid");
+    mkdirSync(path.join(cwd, "data/public/albo"), { recursive: true });
+    mkdirSync(path.join(cwd, "scripts"));
+    writeFileSync(path.join(cwd, "scripts/albo-jcitygov-current.mjs"),
+      readFileSync(new URL("./albo-jcitygov-current.mjs", import.meta.url)));
+    const legacy = "data/public/albo/latest.json";
+    const snapshot = "data/public/albo/jcitygov-current.json";
+    writeFileSync(path.join(cwd, legacy), "{}\n");
+    git("add", "."); git("commit", "-m", "baseline");
+    git("remote", "add", "origin", path.join(root, "remote.git")); git("push", "origin", "main");
+    const sha = git("rev-parse", "HEAD");
+    git("push", "origin", "HEAD:refs/heads/data/refresh-albo-100-1");
+    const log = path.join(root, "calls");
+    writeFileSync(path.join(bin, "gh"), '#!/bin/sh\nprintf "%s\\n" "$*" >> "$TEST_GH_LOG"\nif [ "$1 $2" = "pr create" ]; then echo "https://github.com/test/project/pull/345"; fi\n', { mode: 0o755 });
+    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, TEST_GH_LOG: log, GH_TOKEN: "fixture", GITHUB_REPOSITORY: "test/project", GITHUB_RUN_ID: "44" };
+    const invoke = (...paths) => execFileSync("bash", [script, "jcitygov", "Refresh", ...paths], { cwd, env, stdio: "pipe" });
+    assert.throws(() => invoke(legacy));
+    assert.throws(() => invoke(snapshot)); // missing
+    const candidate = {
+      schemaVersion: 1, provider: "jcitygov", observedAt: new Date().toISOString(),
+      officialUrl: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+      total: 14, categoryCounts: [{ category: "Pubblicazioni", count: 14 }],
+    };
+    writeFileSync(path.join(cwd, snapshot), JSON.stringify({ ...candidate, records: [{ name: "Do not publish" }] }));
+    assert.throws(() => invoke(snapshot));
+    writeFileSync(path.join(cwd, snapshot), JSON.stringify({ ...candidate, observedAt: "2020-01-01T00:00:00.000Z" }));
+    assert.throws(() => invoke(snapshot));
+    writeFileSync(path.join(cwd, snapshot), JSON.stringify(candidate));
+    writeFileSync(path.join(cwd, legacy), '{"changed":true}');
+    git("add", "--", legacy);
+    assert.throws(() => invoke(snapshot));
+    git("restore", "--staged", "--worktree", "--", legacy);
+    invoke(snapshot);
+    assert.equal(git("rev-parse", "main"), sha);
+    assert.equal(git("branch", "--show-current"), "data/refresh-jcitygov-44-1");
+    assert.equal(git("diff", "--name-only", "HEAD^", "HEAD"), snapshot);
+    const calls = readFileSync(log, "utf8");
+    assert.match(calls, /pr create.*--head data\/refresh-jcitygov-44-1/);
+    assert.doesNotMatch(calls, /refresh-albo-|pr merge/);
+
+    // Reproduce a shallow Actions checkout after main advances. The previous
+    // valid proposal still changes just the aggregate and must be reused.
+    git("switch", "main");
+    writeFileSync(path.join(cwd, "main-advanced.txt"), "advance\n");
+    git("add", "main-advanced.txt"); git("commit", "-m", "advance main");
+    git("push", "origin", "main");
+    const advanced = git("rev-parse", "HEAD");
+    const shallow = path.join(root, "shallow");
+    git("clone", "--depth", "1", "--branch", "main",
+      new URL("file://" + path.join(root, "remote.git")).href, shallow);
+    const shallowGit = (...args) => execFileSync("git", args, {
+      cwd: shallow, encoding: "utf8", stdio: "pipe",
+    }).trim();
+    assert.equal(shallowGit("rev-parse", "--is-shallow-repository"), "true");
+    shallowGit("fetch", "--no-tags", "origin", "refs/heads/data/refresh-jcitygov-44-1");
+    assert.throws(() => shallowGit("diff", "--name-only", "HEAD...FETCH_HEAD"), /no merge base/);
+    writeFileSync(path.join(bin, "gh"), '#!/bin/sh\ncase "$*" in\n *"--state all"*) echo 0;;\n "pr create"*) echo "https://github.com/test/project/pull/345";;\nesac\n', { mode: 0o755 });
+    writeFileSync(path.join(shallow, snapshot), JSON.stringify(candidate));
+    const retry = execFileSync("bash", [script, "jcitygov", "Refresh", snapshot], {
+      cwd: shallow, env: { ...env, GITHUB_RUN_ID: "45" }, encoding: "utf8", stdio: "pipe",
+    });
+    assert.match(retry, /Recovering preserved jcitygov proposal branch: data\/refresh-jcitygov-44-1/);
+    assert.equal(shallowGit("rev-parse", "HEAD"), advanced);
+    assert.equal(shallowGit("ls-remote", "--heads", "origin", "refs/heads/data/refresh-jcitygov-*")
+      .split("\n").length, 1);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

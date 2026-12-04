@@ -56,7 +56,7 @@ function stagedPathsFromGitAddBlocks(contents: string) {
 
 test("Albo ingestion workflow stages only public-safe Albo outputs", () => {
   const refreshArguments = workflow.match(
-    /bash scripts\/submit-data-refresh-pr\.sh albo\s*\n\s*"[^"\n]+"\s*\n\s*([^\n]+)/,
+    /bash scripts\/submit-data-refresh-pr\.sh jcitygov\s*\n\s*"[^"\n]+"\s*\n\s*([^\n]+)/,
   );
   const stagedPaths = [
     ...stagedPathsFromGitAddBlocks(workflow),
@@ -65,8 +65,8 @@ test("Albo ingestion workflow stages only public-safe Albo outputs", () => {
   const forbiddenPrefixes = ["data/snapshots/albo", "data/processed/albo"];
 
   assert.ok(
-    stagedPaths.some((path) => path === "data/public/albo"),
-    "workflow should stage the generated public Albo directory",
+    stagedPaths.some((path) => path === "data/public/albo/jcitygov-current.json"),
+    "workflow should stage only the isolated public aggregate snapshot",
   );
 
   for (const path of stagedPaths) {
@@ -78,7 +78,9 @@ test("Albo ingestion workflow stages only public-safe Albo outputs", () => {
     );
   }
   assert.ok(refreshArguments, "Albo refresh should use the protected-main PR delivery helper");
-  assert.deepEqual(stagedPaths, ["data/public/albo"]);
+  assert.deepEqual(stagedPaths, ["data/public/albo/jcitygov-current.json"]);
+  assert.match(workflow, /node scripts\/albo-jcitygov-current\.mjs/);
+  assert.doesNotMatch(workflow, /albo:fetch|sanitise:albo|tinnvision|data\/albo\/latest/);
   assert.doesNotMatch(workflow, /git push/, "Albo workflow must not write directly to protected main");
 });
 
@@ -97,5 +99,26 @@ test("Albo public output commits are eligible for frontend rebuilds", () => {
       /data\/public\/albo\/\*\*/,
       `${name} workflow should rebuild when public Albo outputs change`,
     );
+  }
+});
+
+test("JCityGov refresh branches stay manual even when shared auto-merge scans main pushes", () => {
+  const trustWorkflow = readFileSync(
+    new URL("../.github/workflows/trusted-auto-merge.yml", import.meta.url),
+    "utf8",
+  );
+  const [eventJob, refreshJob] = trustWorkflow.split("  refresh-open-trusted-prs:");
+  assert.ok(eventJob && refreshJob);
+  for (const [definition, ref, exit] of [
+    [eventJob, '$HEAD_REF', "exit 0"],
+    [refreshJob, '$branch', "continue"],
+  ] as const) {
+    const precondition = 'if [[ "' + ref + '" == data/refresh-jcitygov-* ]]; then';
+    const start = definition.indexOf(precondition);
+    const trusted = definition.indexOf("if ! trusted_branch");
+    assert.ok(start >= 0 && trusted > start, "branch exclusion must take precedence over trusted families and labels");
+    const block = definition.slice(start).split("\n          fi")[0].split("\n              fi")[0];
+    assert.match(block, /--disable-auto/);
+    assert.ok(block.includes(exit));
   }
 });
