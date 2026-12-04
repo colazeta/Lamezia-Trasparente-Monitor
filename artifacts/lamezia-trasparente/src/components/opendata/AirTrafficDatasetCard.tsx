@@ -103,6 +103,17 @@ export function AirTrafficDatasetCard() {
               Passeggeri, movimenti e cargo dello scalo SUF secondo i file
               mensili Assaeroporti.
             </p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              Per consultare i mesi più recenti, apri la{" "}
+              <a
+                className="font-medium text-primary underline underline-offset-2"
+                href="https://www.enac.gov.it/aeroporti/statistiche/dashboarddatiditraffico/"
+              >
+                dashboard ufficiale ENAC
+              </a>
+              {" "}e seleziona Lamezia Terme. Le statistiche ENAC sono una fonte
+              distinta: non sono usate per prolungare il grafico Assaeroporti.
+            </p>
           </div>
           <label className="grid gap-1 text-sm font-medium text-foreground">
             <span>Anno</span>
