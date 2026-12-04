@@ -29,16 +29,20 @@ if [[ "$kind" == "jcitygov" ]]; then
     exit 1
   fi
 fi
-if [[ "$kind" == "opendata" ]]; then
-  # The proposal can stage only the caller's validated Open Data paths, not
-  # airport data or an unrelated change already present in Git's index.
+if [[ "$kind" == "opendata" || "$kind" == "climate" ]]; then
+  # Stage only the caller's verified files. Reject unrelated changes already
+  # in Git's index, including airport data which may need separate review.
   while IFS= read -r -d '' staged_path; do
     allowed=false
     for snapshot_path in "$@"; do
       if [[ "$staged_path" == "$snapshot_path" ]]; then allowed=true; break; fi
     done
     if [[ "$allowed" != "true" ]]; then
-      echo "Unexpected staged path in isolated Open Data refresh" >&2
+      if [[ "$kind" == "opendata" ]]; then
+        echo "Unexpected staged path in isolated Open Data refresh" >&2
+      else
+        echo "Unexpected staged path in isolated $kind refresh" >&2
+      fi
       exit 1
     fi
   done < <(git diff --cached --name-only -z)
@@ -68,9 +72,9 @@ if [[ "$kind" == "jcitygov" && -n "$remote_refs" &&
 fi
 branch=""
 # Path checks on this run do not validate older preserved snapshots.
-# For Open Data only, recover an orphan on the same base with the exact
-# staged tree. Preserve nonmatching candidates without reproposing them.
-if [[ "$kind" == "opendata" ]]; then
+# For Open Data and climate, recover an orphan only on the same base with
+# the exact fresh tree. Preserve different candidates without reproposing them.
+if [[ "$kind" == "opendata" || "$kind" == "climate" ]]; then
   reviewed_base="$(git rev-parse HEAD)"
   reviewed_tree="$(git write-tree)"
 fi
@@ -95,12 +99,16 @@ while IFS= read -r candidate; do
   fi
   prior_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --head "$candidate" --json number --jq 'length')"
   if [[ "$prior_prs" != "0" ]]; then continue; fi
-  if [[ "$kind" == "opendata" ]]; then
+  if [[ "$kind" == "opendata" || "$kind" == "climate" ]]; then
     git fetch --no-tags --depth=2 origin "refs/heads/$candidate"
     candidate_base="$(git rev-parse FETCH_HEAD^ 2>/dev/null || true)"
     candidate_tree="$(git rev-parse 'FETCH_HEAD^{tree}')"
     if [[ "$candidate_base" != "$reviewed_base" || "$candidate_tree" != "$reviewed_tree" ]]; then
-      echo "::notice::Preserving a different Open Data orphan without proposing it: $candidate"
+      if [[ "$kind" == "opendata" ]]; then
+        echo "::notice::Preserving a different Open Data orphan without proposing it: $candidate"
+      else
+        echo "::notice::Preserving a different $kind orphan without proposing it: $candidate"
+      fi
       continue
     fi
   fi
