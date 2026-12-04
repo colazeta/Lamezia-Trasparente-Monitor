@@ -84,7 +84,11 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
     const period = screen.getByRole("region", {
       name: "Ultimo mese dell’anno selezionato",
     });
-    expect(within(period).getByText(/^2[.]?362$/)).toBeInTheDocument();
+    const passengers = within(period).getByText("Passeggeri totali");
+    expect(passengers.nextElementSibling).toHaveTextContent("316.447");
+    const movements = within(period).getByText("Movimenti totali");
+    expect(movements.nextElementSibling).toHaveTextContent(/^2[.]?362$/);
+    expect(within(period).queryByText("316.397")).not.toBeInTheDocument();
     expect(within(period).getByText("141,576")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Grafico" }));
