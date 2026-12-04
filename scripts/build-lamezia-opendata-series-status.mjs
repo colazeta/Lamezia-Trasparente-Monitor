@@ -51,7 +51,11 @@ async function main() {
         materialisedAt: airport.generated_at,
         sourceCadence: "monthly",
         sourceCadenceLabel: "Fonte mensile",
-        updatePolicy: airport.update_policy,
+        monitoringCadence: "paused",
+        monitoringCadenceLabel: "Verifica periodica della fonte non attiva",
+        automationStatus: "paused",
+        automationStatusLabel: "Aggiornamento sospeso in attesa di autorizzazione al riuso",
+        updatePolicy: "La serie già pubblicata resta consultabile. Il controllo tecnico dello snapshot non verifica nuovi dati alla fonte.",
       }),
       buildSeries({
         id: "lamezia-demographic-trend",

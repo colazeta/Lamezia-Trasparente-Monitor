@@ -37,11 +37,11 @@
       "cadence_label": "Fonte mensile",
       "source_cadence": "monthly",
       "source_cadence_label": "Fonte mensile",
-      "monitoring_cadence": "daily",
-      "monitoring_cadence_label": "Controllo giornaliero",
-      "automation_status": "active",
+      "monitoring_cadence": "paused",
+      "monitoring_cadence_label": "Verifica periodica della fonte non attiva",
+      "automation_status": "paused",
       "automation_status_label": "Nuovi dati in attesa di verifica del riuso",
-      "update_policy": "Aggiornamento mensile quando Assaeroporti pubblica un nuovo file Excel di traffico aeroportuale.",
+      "update_policy": "La serie già pubblicata resta consultabile. Il controllo tecnico dello snapshot non verifica nuovi dati alla fonte.",
       "source_check_status": "review_required"
     },
     {

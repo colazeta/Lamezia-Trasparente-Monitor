@@ -14,15 +14,15 @@ describe("Lamezia Open Data monitored series freshness", () => {
 
     expect(LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY).toEqual({
       total: 6,
-      automated: 5,
-      monitoredDaily: 5,
+      automated: 4,
+      monitoredDaily: 4,
     });
     expect(new Set(ids).size).toBe(6);
 
     for (const series of LAMEZIA_OPEN_DATA_SERIES) {
       expect(series.source_url.startsWith("https://")).toBe(true);
-      expect(["active", "manual"]).toContain(series.automation_status);
-      expect(["daily", "release-driven"]).toContain(series.monitoring_cadence);
+      expect(["active", "manual", "paused"]).toContain(series.automation_status);
+      expect(["daily", "release-driven", "paused"]).toContain(series.monitoring_cadence);
       expect(["daily", "weekly", "monthly", "release-driven"]).toContain(
         series.source_cadence,
       );
@@ -97,6 +97,13 @@ describe("Lamezia Open Data monitored series freshness", () => {
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-air-traffic-monthly")
         ?.source_cadence,
     ).toBe("monthly");
+    expect(
+      LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-air-traffic-monthly"),
+    ).toMatchObject({
+      monitoring_cadence: "paused",
+      automation_status: "paused",
+      automation_status_label: "Nuovi dati in attesa di verifica del riuso",
+    });
     expect(
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-demographic-trend")
         ?.source_cadence,

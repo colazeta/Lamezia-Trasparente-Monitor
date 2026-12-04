@@ -90,8 +90,8 @@ jobs:
           const ids = new Set(manifest.series.map((series) => series.id));
           if (ids.size !== 6) throw new Error('Open Data series IDs must be unique.');
           const automated = manifest.series.filter((series) => series.automation_status === 'active');
-          if (automated.length !== 5 || !automated.every((series) => series.monitoring_cadence === 'daily')) {
-            throw new Error('The five automated Open Data series must declare daily source checking.');
+          if (automated.length !== 4 || !automated.every((series) => series.monitoring_cadence === 'daily')) {
+            throw new Error('The four automated Open Data series must declare daily source checking.');
           }
           const plannedChecks = [
             'lamezia-air-traffic-monthly',
@@ -134,8 +134,9 @@ jobs:
           const airMetadata = JSON.parse(readFileSync(`${dir}/lameziaAirTrafficMonthly.metadata.json`, 'utf8'));
           const airDelta = JSON.parse(readFileSync(`${dir}/lameziaAirTrafficMonthly.delta.json`, 'utf8'));
           const airBase = JSON.parse(readFileSync(`${dir}/lameziaAirTrafficMonthly.json`, 'utf8'));
-          if (!air || air.latest_observation !== airMetadata.latest_data_point) {
-            throw new Error('Airport freshness manifest must match airport metadata.');
+          if (!air || air.latest_observation !== airMetadata.latest_data_point ||
+              air.monitoring_cadence !== 'paused' || air.automation_status !== 'paused') {
+            throw new Error('Airport freshness manifest must match airport metadata and report the reuse hold.');
           }
           if (airDelta.base_latest_month !== airBase.metadata.latest_complete_month) {
             throw new Error('Airport delta must start exactly after the immutable historical snapshot.');
