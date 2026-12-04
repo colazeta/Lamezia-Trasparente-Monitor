@@ -27,6 +27,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import istatReference from "@/data/generated/lameziaIstatResidentsReference.json";
 
 const SERIES_KEY = "population-resident-jan1";
 
@@ -126,6 +127,71 @@ function statusLabel(status: PopulationPoint["sourceStatus"]) {
   }
 }
 
+function referenceStatus(flag: string | null) {
+  if (flag === "e") return "Stima ISTAT";
+  if (flag === "p") return "Provvisorio";
+  return "Stato non indicato nella fonte";
+}
+
+function IstatPopulationReference({ unavailable }: { unavailable: boolean }) {
+  const { observations, retrievedAt } = istatReference;
+  const latest = observations[observations.length - 1]!;
+  const date = new Intl.DateTimeFormat("it-IT", {
+    dateStyle: "long", timeZone: "Europe/Rome",
+  }).format(new Date(retrievedAt));
+  return (
+    <Card className="mb-8 border-dashed">
+      <CardHeader>
+        <CardTitle>Popolazione residente al 1° gennaio</CardTitle>
+        <CardDescription>
+          {unavailable
+            ? "L’archivio delle revisioni non è raggiungibile."
+            : "L’archivio delle revisioni non contiene ancora osservazioni per questa serie."}{" "}
+          Qui è disponibile un estratto della fonte ISTAT; non include la cronologia delle revisioni.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <p className="text-sm text-muted-foreground">
+          <strong className="text-xl tabular-nums text-foreground">
+            {formatPopulation(latest.residents)}
+          </strong>{" "}
+          residenti al 1° gennaio {latest.year} · {referenceStatus(latest.observationStatus)}.
+        </p>
+        <details className="text-sm">
+          <summary className="cursor-pointer font-medium">
+            Mostra gli anni {observations[0]!.year}–{latest.year}
+          </summary>
+          <table className="mt-2 w-full table-fixed text-left">
+            <caption className="sr-only">Residenti al 1° gennaio, Comune di Lamezia Terme</caption>
+            <thead>
+              <tr className="border-b">
+                <th scope="col" className="py-2 pr-2">Anno</th>
+                <th scope="col" className="py-2 pr-2">Residenti</th>
+                <th scope="col" className="w-1/2 py-2">Stato del dato</th>
+              </tr>
+            </thead>
+            <tbody>
+              {observations.map((point) => (
+                <tr key={point.year} className="border-b">
+                  <th scope="row" className="py-2 pr-2">{point.year}</th>
+                  <td className="py-2 pr-2 tabular-nums">{formatPopulation(point.residents)}</td>
+                  <td className="py-2">{referenceStatus(point.observationStatus)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          Fonte: <a className="underline" href={istatReference.sourceUrl}>ISTAT, IstatData</a>.{" "}
+          Estratto consultato il <time dateTime={retrievedAt}>{date}</time>.{" "}
+          {istatReference.transformation}.{" "}
+          <a className="underline" href={istatReference.licenceUrl}>{istatReference.licence}</a>.
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
 export function PopulationHistoryPanel() {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["demographics", SERIES_KEY],
@@ -151,16 +217,8 @@ export function PopulationHistoryPanel() {
     );
   }
 
-  if (isError || !data || points.length === 0) {
-    return (
-      <Card className="mb-8 border-dashed">
-        <CardContent className="p-6 text-sm text-muted-foreground">
-          L'archivio demografico versionato non contiene ancora una release. Il
-          dato sintetico sopra resta disponibile; il pannello storico comparirà
-          dopo il primo ciclo di acquisizione ISTAT con il nuovo modello.
-        </CardContent>
-      </Card>
-    );
+  if (!data || points.length === 0) {
+    return <IstatPopulationReference unavailable={isError} />;
   }
 
   return (
