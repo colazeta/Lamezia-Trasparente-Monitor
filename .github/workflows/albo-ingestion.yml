@@ -3,10 +3,10 @@ name: Albo Pretorio ingestion
 on:
   workflow_dispatch:
   schedule:
-    # GitHub cron is UTC. This hourly window covers both CET and CEST cases;
-    # the first step checks TZ=Europe/Rome and skips scheduled runs outside
-    # the civic monitoring window 08:00-20:00 Europe/Rome.
-    - cron: "10 6-19 * * *"
+    # Schedule within the existing Rome monitoring window in both CET and CEST.
+    # The runtime check still rejects executions delayed beyond the local window.
+    - cron: "10 8-20 * * *"
+      timezone: "Europe/Rome"
 
 permissions:
   contents: write
