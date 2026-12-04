@@ -8,5 +8,5 @@
   "record_count": 322,
   "update_policy": "Nuovi mesi inseriti dopo verifica della fonte Assaeroporti. Prelievo automatico non attivo.",
   "caveat": "La fonte misura traffico aeroportuale mensile dello scalo, non soli arrivi a Lamezia Terme: passeggeri e movimenti sono conteggi complessivi di aeroporto secondo le tabelle Assaeroporti.",
-  "licence_or_terms_note": "Riuso autorizzato per gli aggregati mensili dell’aeroporto di Lamezia Terme con attribuzione. L’autorizzazione non riguarda il prelievo automatizzato."
+  "licence_or_terms_note": "Riuso autorizzato per gli aggregati mensili dell’aeroporto di Lamezia Terme con attribuzione. Il consenso scritto non specifica il prelievo automatizzato."
 }

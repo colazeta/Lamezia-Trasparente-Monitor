@@ -86,6 +86,24 @@ function fixture(t) {
   return { root, read, source, getJson, change, materialize, buildManifest, run };
 }
 
+test("rejects stale airport credit during the actual integrity check", (t) => {
+  const f = fixture(t);
+  const publication = "scripts/lamezia-air-traffic-publication.mjs";
+  for (const script of [airportGate, publication]) {
+    copyFileSync(join(rootRepo, script), join(f.root, script));
+  }
+  const check = () => spawnSync(process.execPath, [join(f.root, airportGate)],
+    { cwd: f.root, encoding: "utf8" });
+  assert.equal(check().status, 0);
+  const file = "lameziaAirTrafficMonthly.metadata.json";
+  const metadata = JSON.parse(f.read(file));
+  metadata.source = "Assaeroporti";
+  writeFileSync(join(f.root, dirPath, file), JSON.stringify(metadata));
+  const failed = check();
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /match the generated release and source attribution/);
+});
+
 test("permits verified municipal output while checking only stored airport data", async (t) => {
   const f = fixture(t);
   const airportBytes = f.read("lameziaAirTrafficMonthly.delta.json");

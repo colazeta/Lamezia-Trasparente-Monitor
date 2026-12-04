@@ -16,6 +16,7 @@ on:
       - "scripts/check-lamezia-air-traffic-delta.mjs"
       - "scripts/build-lamezia-opendata-series-status.mjs"
       - "scripts/build-lamezia-air-traffic-data.mjs"
+      - "scripts/lamezia-air-traffic-publication.mjs"
       - "scripts/build-lamezia-demographic-trend-data.mjs"
       - "scripts/build-lamezia-istat-resident-reference.mjs"
       - "scripts/build-lamezia-istat-resident-reference.test.mjs"
