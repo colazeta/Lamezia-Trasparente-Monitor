@@ -284,8 +284,10 @@ describe("OpenData climate territory card", () => {
     expect(
       screen.getAllByRole("heading", {
         name: /Traffico aeroportuale mensile - Lamezia Terme/i,
-      }).length,
-    ).toBeGreaterThan(0);
+      }),
+    ).toHaveLength(1);
+    expect(window.location.search).toContain("dataset=lamezia-air-traffic-monthly");
+    expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute("download");
     expect(
       screen.getByLabelText("Anno del dataset sul traffico aeroportuale"),
     ).toHaveValue(String(LAMEZIA_AIR_TRAFFIC_LATEST_YEAR));
@@ -306,6 +308,21 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByRole("link", { name: /Scarica JSON/i })).toHaveAttribute(
       "download",
     );
+  });
+
+  it("opens the airport detail from the shared legacy hash and clears it on return", async () => {
+    window.history.replaceState({}, "", "/opendata/#trasporto-aereo-lamezia");
+    render(<Opendata />);
+
+    expect(await screen.findByRole("heading", {
+      name: "Traffico aeroportuale mensile - Lamezia Terme",
+    })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Scarica JSON" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
+    expect(screen.getByRole("heading", { name: "Famiglie di dataset" })).toBeInTheDocument();
+    expect(window.location.hash).toBe("");
+    expect(window.location.search).toBe("?tema=mobility-connections");
   });
 
   it("opens the canonical demographic observatory from the OpenData archive", async () => {
