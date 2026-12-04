@@ -36,6 +36,8 @@ import { apiUrl } from "@/lib/apiBaseUrl";
 import { formatPublicTimeField } from "@/lib/time";
 
 const PORTAL_URL = "https://opendata.comune.lamezia-terme.cz.it";
+const AIR_TRAFFIC_DATASET_ID = "lamezia-air-traffic-monthly";
+const LEGACY_AIR_TRAFFIC_HASH = "#trasporto-aereo-lamezia";
 
 const AirTrafficDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/AirTrafficDatasetCard"))
@@ -116,7 +118,11 @@ function readOpenDataArchiveSelection(): OpenDataArchiveSelection {
   }
 
   const params = new URLSearchParams(window.location.search);
-  const requestedDatasetId = params.get("dataset");
+  const requestedDatasetId =
+    params.get("dataset") ??
+    (window.location.hash === LEGACY_AIR_TRAFFIC_HASH
+      ? AIR_TRAFFIC_DATASET_ID
+      : null);
   const requestedThemeId = params.get("tema");
   const archiveItems = getArchiveItems();
   const datasetMatch = archiveItems.find(
@@ -146,6 +152,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
+  if (url.hash === LEGACY_AIR_TRAFFIC_HASH) url.hash = "";
   if (themeId) url.searchParams.set("tema", themeId);
   else url.searchParams.delete("tema");
   if (datasetId) url.searchParams.set("dataset", datasetId);
@@ -398,52 +405,60 @@ function DatasetDetailView({
   onBack: () => void;
 }) {
   const status = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(item.dataset.id);
-  const primaryDownload = getOpenDataPrimaryDownload(item.dataset);
+  const isAirport = item.dataset.detailKind === "air-traffic-monthly";
+  const primaryDownload = isAirport
+    ? null
+    : getOpenDataPrimaryDownload(item.dataset);
 
   return (
-    <section aria-labelledby="opendata-dataset-detail-title" className="space-y-5">
+    <section
+      aria-labelledby={isAirport ? undefined : "opendata-dataset-detail-title"}
+      className="space-y-5"
+    >
       <Button onClick={onBack} type="button" variant="ghost">
         <ArrowLeft className="h-4 w-4" />
         Torna ai dataset
       </Button>
 
-      <header className="border-b border-border pb-4">
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-          <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              {item.theme.shortLabel} / {item.dataset.familyLabel}
-            </p>
-            <h2
-              className="mt-1 font-display text-2xl font-bold text-foreground"
-              id="opendata-dataset-detail-title"
-            >
-              {item.dataset.label}
-            </h2>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-              {item.dataset.description}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              <span>{item.dataset.sourceLabel}</span>
-              {status ? (
-                <span>Ultimo dato: {status.latest_observation_label}</span>
-              ) : null}
-              <span>{item.dataset.updateCadence}</span>
-            </div>
-          </div>
-
-          {primaryDownload ? (
-            <Button asChild className="w-full shrink-0 md:w-auto" size="lg">
-              <a
-                download={primaryDownload.downloadName}
-                href={primaryDownload.url}
+      {!isAirport ? (
+        <header className="border-b border-border pb-4">
+          <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+                {item.theme.shortLabel} / {item.dataset.familyLabel}
+              </p>
+              <h2
+                className="mt-1 font-display text-2xl font-bold text-foreground"
+                id="opendata-dataset-detail-title"
               >
-                <Download className="h-4 w-4" />
-                Scarica dati
-              </a>
-            </Button>
-          ) : null}
-        </div>
-      </header>
+                {item.dataset.label}
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+                {item.dataset.description}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                <span>{item.dataset.sourceLabel}</span>
+                {status ? (
+                  <span>Ultimo dato: {status.latest_observation_label}</span>
+                ) : null}
+                <span>{item.dataset.updateCadence}</span>
+              </div>
+            </div>
+
+            {primaryDownload ? (
+              <Button asChild className="w-full shrink-0 md:w-auto" size="lg">
+                <a
+                  download={primaryDownload.downloadName}
+                  href={primaryDownload.url}
+                >
+                  <Download className="h-4 w-4" />
+                  Scarica dati
+                </a>
+              </Button>
+            ) : null}
+          </div>
+        </header>
+      ) : null}
 
       <Suspense
         fallback={
@@ -457,7 +472,7 @@ function DatasetDetailView({
       >
         {item.dataset.detailKind === "climate-daily" ? (
           <ClimateTerritoryDatasetCard />
-        ) : item.dataset.detailKind === "air-traffic-monthly" ? (
+        ) : isAirport ? (
           <AirTrafficDatasetCard />
         ) : item.dataset.detailKind === "demographic-trend" ? (
           <DemographicTrendDatasetCard />
