@@ -5,6 +5,7 @@ import { Opendata } from "../pages/Opendata";
 import { LAMEZIA_CLIMATE_LATEST_YEAR } from "../data/lameziaClimate";
 import { LAMEZIA_AIR_TRAFFIC_LATEST_YEAR } from "../data/lameziaAirTraffic";
 import { LAMEZIA_FOREIGN_RESIDENTS_LATEST_YEAR } from "../data/lameziaForeignResidents";
+import { LAMEZIA_FAMILIES_CHILDREN_SUMMARY } from "../data/lameziaFamiliesChildren";
 
 vi.mock("@workspace/api-client-react", () => ({
   useListOpendataDatasets: vi.fn(() => ({
@@ -333,7 +334,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByTestId("population-history-panel")).toBeInTheDocument();
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
     expect(
-      screen.getByText(/non esiste più una copia statica separata/i),
+      screen.getByText(/il relativo pannello mostra un estratto ISTAT datato/i),
     ).toBeInTheDocument();
     expect(screen.getByText("Fonte canonica: ISTAT")).toBeInTheDocument();
     expect(
@@ -437,7 +438,7 @@ describe("OpenData climate territory card", () => {
       screen.getByRole("heading", { name: /ISTAT è il riferimento/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("13.358 famiglie classificate"),
+      screen.getByText(`${LAMEZIA_FAMILIES_CHILDREN_SUMMARY.total.toLocaleString("it-IT")} famiglie classificate`),
     ).toBeInTheDocument();
     expect(screen.getByText("27.591 famiglie totali")).toBeInTheDocument();
     expect(

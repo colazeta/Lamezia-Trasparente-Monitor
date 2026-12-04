@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   ingest-albo:
-    name: Fetch and publish Albo public outputs
+    name: Validate and propose current Albo aggregates
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -47,33 +47,26 @@ jobs:
         if: steps.rome_window.outputs.should_run == 'true'
         uses: actions/checkout@v4
 
-      - name: Setup pnpm
-        if: steps.rome_window.outputs.should_run == 'true'
-        uses: pnpm/action-setup@v4
-        with:
-          run_install: false
-
       - name: Setup Node.js
         if: steps.rome_window.outputs.should_run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: pnpm
 
-      - name: Install dependencies
+      - name: Validate the isolated current Albo reader
         if: steps.rome_window.outputs.should_run == 'true'
-        run: pnpm install --frozen-lockfile
+        run: node --test scripts/albo-jcitygov-current.test.mjs scripts/albo-workflow-guard.test.ts
 
-      - name: Fetch Albo Pretorio
+      - name: Fetch current aggregate counts from the official Albo
         if: steps.rome_window.outputs.should_run == 'true'
-        run: pnpm albo:fetch
+        run: node scripts/albo-jcitygov-current.mjs
 
-      - name: Commit generated Albo outputs
+      - name: Propose the public current Albo snapshot
         if: steps.rome_window.outputs.should_run == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
-          bash scripts/submit-data-refresh-pr.sh albo
-          "Update Albo Pretorio public outputs"
-          data/public/albo
+          bash scripts/submit-data-refresh-pr.sh jcitygov
+          "Update current Albo Pretorio aggregate"
+          data/public/albo/jcitygov-current.json

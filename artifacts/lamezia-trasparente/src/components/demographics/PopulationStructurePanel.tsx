@@ -24,6 +24,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import structureReference from "@/data/generated/lameziaIstatPopulationStructureReference.json";
 
 type SourceStatus =
   | "final"
@@ -163,12 +164,62 @@ export function PopulationStructurePanel() {
   }
 
   if (isError || !data) {
+    if (selectedPeriod !== "latest") {
+      return (
+        <Card className="border-dashed">
+          <CardContent className="space-y-2 p-6 text-sm text-muted-foreground">
+            <p>La struttura per il periodo richiesto non è disponibile nell’archivio.</p>
+            <button type="button" className="text-primary underline" onClick={() => setSelectedPeriod("latest")}>
+              Torna all’ultimo periodo disponibile
+            </button>
+          </CardContent>
+        </Card>
+      );
+    }
+    const { counts, bands, year, retrievedDate } = structureReference;
+    const retrievedLabel = new Intl.DateTimeFormat("it-IT", {
+      dateStyle: "long", timeZone: "UTC",
+    }).format(new Date(retrievedDate));
     return (
       <Card className="border-dashed">
-        <CardContent className="p-6 text-sm text-muted-foreground">
-          La struttura per età e sesso non è ancora disponibile nell'archivio
-          demografico versionato. Il pannello comparirà dopo il primo ciclo di
-          acquisizione ISTAT della nuova serie.
+        <CardHeader>
+          <CardTitle>Residenti per età e sesso al 1° gennaio {year}</CardTitle>
+          <CardDescription>
+            Stima ISTAT per Lamezia Terme. L’archivio delle revisioni non fornisce
+            questa serie; l’estratto non include altri anni.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm">Totale: <strong>{formatPeople(counts.total)} residenti</strong></p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm tabular-nums">
+              <caption className="sr-only">Residenti per fascia d’età e sesso, stima ISTAT {year}</caption>
+              <thead>
+                <tr className="border-b">
+                  <th scope="col" className="py-2 pr-2">Età</th>
+                  <th scope="col" className="py-2 pr-2">Maschi</th>
+                  <th scope="col" className="py-2 pr-2">Femmine</th>
+                  <th scope="col" className="py-2">Totale</th>
+                </tr>
+              </thead>
+              <tbody>
+                {bands.map((band) => (
+                  <tr className="border-b" key={band.label}>
+                    <th scope="row" className="py-2 pr-2">{band.label}</th>
+                    <td className="py-2 pr-2">{formatPeople(band.male)}</td>
+                    <td className="py-2 pr-2">{formatPeople(band.female)}</td>
+                    <td className="py-2">{formatPeople(band.total)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Fonte: <a className="underline" href={structureReference.metadataUrl}>{structureReference.dataSource}</a>.{" "}
+            Estratto consultato il <time dateTime={retrievedDate}>{retrievedLabel}</time>.{" "}
+            {structureReference.methodology}{" "}
+            <a className="underline" href={structureReference.licenceUrl}>{structureReference.licence}</a>.
+          </p>
         </CardContent>
       </Card>
     );

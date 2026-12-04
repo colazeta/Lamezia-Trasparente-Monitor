@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "source": "ISTAT – IstatData",
+  "sourceUrl": "https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99",
+  "sourceDataset": "22_289",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "reusePolicyUrl": "https://www.istat.it/dati/open-data/",
+  "geography": {
+    "code": "079160",
+    "name": "Lamezia Terme"
+  },
+  "reference": "Popolazione residente al 1° gennaio; tutte le età, entrambi i sessi, tutti gli stati civili",
+  "transformation": "Selezione dei soli totali annuali, ordinati per anno; nessuna stima o revisione calcolata dal portale",
+  "retrievedAt": "2026-12-04T02:01:54.000Z",
+  "sourceSha256": "6c5ebc594be7c6f133d66d7ce1dc6514f00aaedf14d6e3112fb5335183d85015",
+  "observations": [
+    {
+      "year": 2019,
+      "residents": 68432,
+      "observationStatus": null
+    },
+    {
+      "year": 2020,
+      "residents": 68206,
+      "observationStatus": null
+    },
+    {
+      "year": 2021,
+      "residents": 67569,
+      "observationStatus": null
+    },
+    {
+      "year": 2022,
+      "residents": 67413,
+      "observationStatus": null
+    },
+    {
+      "year": 2023,
+      "residents": 67253,
+      "observationStatus": null
+    },
+    {
+      "year": 2024,
+      "residents": 67246,
+      "observationStatus": null
+    },
+    {
+      "year": 2025,
+      "residents": 67269,
+      "observationStatus": null
+    },
+    {
+      "year": 2026,
+      "residents": 67005,
+      "observationStatus": "e"
+    }
+  ]
+}

@@ -125,5 +125,15 @@ export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeograp
     ],
     "points": [],
     "note": "Area descrittiva dalla fonte https://cityonelamezia.it/2026/09/30/piazza-mazzini-cristiano-e-villella-bene-il-finanziamento-ora-vogliamo-sapere-il-dettaglio-dellintervento/ e dal riscontro istituzionale sull’ambito Piazza d’Armi https://www.comune.lamezia-terme.cz.it/it/news/115166/avviso-concessione-di-immobile-piazza-s-maria-maggiore. Nessun perimetro o coordinata verificati."
+  },
+  "via-cerasolo-ripristino-idrico-residenti-2026": {
+    "label": "Via Cerasolo, area Savutano–Sambiase",
+    "scope": "area",
+    "areas": [
+      "sambiase"
+    ],
+    "points": [],
+    "note": "Riferimento stradale nella fonte https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html; area Savutano documentata da https://www.lametino.it/ultimora/lamezia-residenti-puliscono-via-cerasolo.html e ambito della rete dalla fonte https://www.soricalspa.com/avvisi/lamezia-terme-irregolarita-nella-fornitura-idrica-canneto-sambiase-e-caronte/. Nessuna coordinata o perimetro verificato."
   }
+
 };

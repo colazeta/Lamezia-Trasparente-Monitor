@@ -199,8 +199,8 @@ export function OpenDataThemeLibrary({
                 {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.total} dataset con
                 stato documentato
               </strong>{" "}
-              · {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.automated} aggiornati
-              automaticamente
+              · {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.automated} con controllo
+              automatico previsto
             </span>
           </p>
           <details className="group">
@@ -236,8 +236,8 @@ export function OpenDataThemeLibrary({
               ))}
             </div>
             <p className="mt-2 text-xs leading-5 text-muted-foreground">
-              “Ultimo dato” indica l’ultima osservazione disponibile nella fonte,
-              non un dato in tempo reale. Se la fonte non pubblica un periodo di
+              “Ultimo dato” indica il periodo mostrato sul portale, che
+              può essere precedente a quello disponibile nella fonte. Se la fonte non pubblica un periodo di
               riferimento, il monitor non lo attribuisce.
             </p>
           </details>

@@ -563,5 +563,43 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "evidenceLevel": "fonte_stampa"
       }
     ]
+  },
+  {
+    "id": "via-cerasolo-ripristino-idrico-residenti-2026",
+    "title": "Lamezia, perdita d'acqua in via Cerasolo: \"Disagi insostenibili\"",
+    "summary": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
+    "promoterId": "residenti-via-cerasolo",
+    "promoter": "Residenti di via Cerasolo",
+    "promoterType": "cittadino_comitato",
+    "coPromoters": [],
+    "periodLabel": "3 dicembre 2026",
+    "theme": "Ambiente e servizi idrici",
+    "threadId": "via-cerasolo-servizio-idrico",
+    "threadLabel": "Via Cerasolo: ripristino del servizio idrico",
+    "territorialArea": "Via Cerasolo, area Savutano–Sambiase",
+    "institutionalRecipient": "Amministrazione comunale, Sorical e Aterp",
+    "channel": "altro",
+    "sourceLabel": "Il Lametino — appello dei residenti",
+    "sourceUrl": "https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html",
+    "verificationNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-03",
+    "lastUpdated": "2026-12-03",
+    "events": [
+      {
+        "id": "via-cerasolo-ripristino-idrico-residenti-2026-emersione",
+        "date": "2026-12-03",
+        "type": "emersione",
+        "title": "Riparazione della perdita idrica in via Cerasolo",
+        "summary": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
+        "sourceLabel": "Il Lametino — appello dei residenti",
+        "sourceUrl": "https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
   }
+
 ] as const satisfies readonly PublicProposal[];

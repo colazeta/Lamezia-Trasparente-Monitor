@@ -10,11 +10,15 @@ on:
     paths: &refresh_paths
       - ".github/workflows/lamezia-opendata-series.yml"
       - "scripts/refresh-lamezia-opendata-series.mjs"
+      - "scripts/refresh-lamezia-opendata-series.test.mjs"
+      - "scripts/submit-data-refresh-pr.sh"
       - "scripts/refresh-lamezia-air-traffic-data.mjs"
       - "scripts/check-lamezia-air-traffic-delta.mjs"
       - "scripts/build-lamezia-opendata-series-status.mjs"
       - "scripts/build-lamezia-air-traffic-data.mjs"
       - "scripts/build-lamezia-demographic-trend-data.mjs"
+      - "scripts/build-lamezia-istat-resident-reference.mjs"
+      - "scripts/build-lamezia-istat-resident-reference.test.mjs"
       - "scripts/build-lamezia-foreign-residents-data.mjs"
       - "scripts/build-lamezia-families-children-data.mjs"
       - "artifacts/api-server/src/data/lameziaHouseholdComposition2023.json"
@@ -51,9 +55,28 @@ jobs:
           node --check scripts/refresh-lamezia-air-traffic-data.mjs
           node --check scripts/refresh-lamezia-opendata-series.mjs
           node --check scripts/build-lamezia-opendata-series-status.mjs
+          node --test scripts/refresh-lamezia-opendata-series.test.mjs scripts/build-lamezia-istat-resident-reference.test.mjs
 
       - name: Check official sources and refresh changed series
-        run: node scripts/refresh-lamezia-opendata-series.mjs
+        id: source_refresh
+        run: node scripts/refresh-lamezia-opendata-series.mjs --workflow-report
+
+      - name: Check the independent ISTAT population reference
+        id: istat_reference
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp="$(mktemp -d)"
+          trap 'rm -rf "$temp"' EXIT
+          status="$(curl --disable -fsS --proto '=https' --max-time 25 --max-filesize 128000 \
+            -H 'Accept: application/vnd.sdmx.data+csv;version=1.0.0' \
+            -D "$temp/headers" \
+            'https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99' \
+            -o "$temp/istat" -w '%{http_code}')"
+          test "$status" = 200
+          grep -Eiq '^content-type: application/vnd.sdmx.data[+]csv([;[:space:]]|$)' "$temp/headers"
+          node scripts/build-lamezia-istat-resident-reference.mjs "$temp/istat" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
       - name: Validate freshness manifest
         run: |
@@ -69,6 +92,22 @@ jobs:
           const automated = manifest.series.filter((series) => series.automation_status === 'active');
           if (automated.length !== 5 || !automated.every((series) => series.monitoring_cadence === 'daily')) {
             throw new Error('The five automated Open Data series must declare daily source checking.');
+          }
+          const plannedChecks = [
+            'lamezia-air-traffic-monthly',
+            'lamezia-foreign-residents-age-sex',
+            'lamezia-families-children',
+          ];
+          const validOutcomes = new Set(['checked', 'failed', 'review_required']);
+          if (plannedChecks.some((id) => !validOutcomes.has(
+            manifest.series.find((series) => series.id === id)?.source_check_status,
+          ))) {
+            throw new Error('All three eligible Open Data card outcomes must be recorded.');
+          }
+          const istatTrend = manifest.series.find((series) => series.id === 'lamezia-demographic-trend');
+          if (istatTrend?.source_url !== 'https://demo.istat.it/' ||
+              Object.hasOwn(istatTrend, 'source_check_status')) {
+            throw new Error('The municipal refresh must not assign a status to the canonical ISTAT series.');
           }
           const household = manifest.series.find((series) => series.id === 'lamezia-household-composition-2023');
           const householdData = JSON.parse(
@@ -116,9 +155,18 @@ jobs:
         run: >-
           bash scripts/submit-data-refresh-pr.sh opendata
           "Refresh Lamezia Open Data series"
-          artifacts/lamezia-trasparente/src/data/generated/lameziaAirTrafficMonthly.delta.json
-          artifacts/lamezia-trasparente/src/data/generated/lameziaAirTrafficMonthly.metadata.json
           artifacts/lamezia-trasparente/src/data/generated/lameziaDemographicTrend.json
           artifacts/lamezia-trasparente/src/data/generated/lameziaForeignResidentsAgeSex.json
           artifacts/lamezia-trasparente/src/data/generated/lameziaFamiliesChildren.json
           artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json
+          artifacts/lamezia-trasparente/src/data/generated/lameziaIstatResidentsReference.json
+
+      - name: Report unsuccessful source checks after staging verified results
+        if: >-
+          always() && (
+            steps.istat_reference.outcome == 'failure' ||
+            (steps.source_refresh.outcome == 'success' && steps.source_refresh.outputs.failed_sources != '0')
+          )
+        run: |
+          echo "::error::At least one independent source check failed; its prior published data were retained."
+          exit 1

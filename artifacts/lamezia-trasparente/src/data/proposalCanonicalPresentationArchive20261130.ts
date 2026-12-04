@@ -253,7 +253,24 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
     ],
     "expectedOutcome": "Rendere conoscibili ai consiglieri le scelte progettuali e l’utilizzo delle risorse.",
     "editorialNote": "Accesso agli atti annunciato il 30 settembre, non verificato come depositato. L’elemento della piazza che i promotori vorrebbero rimuovere non è identificato; nessuna demolizione specifica è attribuita. Il cantiere documentato il 2 dicembre è uno sviluppo del progetto, non prova del soddisfacimento della richiesta di accesso o di attuazione della proposta. L’art. 12 del Regolamento consiliare sostiene la competenza procedurale degli uffici detentori, non la consegna o la competenza sulle opere."
+  },
+  "via-cerasolo-ripristino-idrico-residenti-2026": {
+    "proposalId": "via-cerasolo-ripristino-idrico-residenti-2026",
+    "version": "1.0",
+    "title": "Riparazione della perdita idrica in via Cerasolo",
+    "request": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
+    "actionTypes": [
+      "manutenzione",
+      "rafforzamento_servizio"
+    ],
+    "measures": [
+      "Riparare la perdita idrica segnalata in via Cerasolo.",
+      "Ripristinare la fornitura d’acqua alle abitazioni interessate."
+    ],
+    "expectedOutcome": "Disporre nuovamente di una fornitura idrica regolare nelle abitazioni interessate.",
+    "editorialNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata. Fonte istituzionale: https://www.soricalspa.com/avvisi/lamezia-terme-irregolarita-nella-fornitura-idrica-canneto-sambiase-e-caronte/"
   }
+
 };
 export function getCanonicalProposalPresentation(proposal: Pick<PublicProposal,"id"|"title"|"summary">): CanonicalProposalPresentation { return CANONICAL[proposal.id] ?? previousPresentation(proposal); }
 export function hasCanonicalProposalPresentation(id: string): boolean { return Boolean(CANONICAL[id]) || previousHas(id); }

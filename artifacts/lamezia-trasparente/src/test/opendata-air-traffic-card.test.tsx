@@ -5,6 +5,19 @@ import { AirTrafficDatasetCard } from "../components/opendata/AirTrafficDatasetC
 import { LAMEZIA_AIR_TRAFFIC_LATEST_YEAR } from "../data/lameziaAirTraffic";
 
 describe("AirTrafficDatasetCard year-over-year comparison", () => {
+  it("links to current ENAC figures separately from the Assaeroporti series", () => {
+    render(<AirTrafficDatasetCard />);
+
+    expect(
+      screen.getByRole("link", { name: "dashboard ufficiale ENAC" }),
+    ).toHaveAttribute(
+      "href",
+      "https://www.enac.gov.it/aeroporti/statistiche/dashboarddatiditraffico/",
+    );
+    expect(screen.getByText(/non sono usate per prolungare il grafico Assaeroporti/))
+      .toBeInTheDocument();
+  });
+
   it("shows only comparable previous-year months for the partial latest year", () => {
     render(<AirTrafficDatasetCard />);
 
