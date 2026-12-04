@@ -133,5 +133,31 @@ test("JCityGov proposes only a fresh safe aggregate and never recovers legacy br
     const calls = readFileSync(log, "utf8");
     assert.match(calls, /pr create.*--head data\/refresh-jcitygov-44-1/);
     assert.doesNotMatch(calls, /refresh-albo-|pr merge/);
+
+    // Reproduce a shallow Actions checkout after main advances. The previous
+    // valid proposal still changes just the aggregate and must be reused.
+    git("switch", "main");
+    writeFileSync(path.join(cwd, "main-advanced.txt"), "advance\n");
+    git("add", "main-advanced.txt"); git("commit", "-m", "advance main");
+    git("push", "origin", "main");
+    const advanced = git("rev-parse", "HEAD");
+    const shallow = path.join(root, "shallow");
+    git("clone", "--depth", "1", "--branch", "main",
+      new URL("file://" + path.join(root, "remote.git")).href, shallow);
+    const shallowGit = (...args) => execFileSync("git", args, {
+      cwd: shallow, encoding: "utf8", stdio: "pipe",
+    }).trim();
+    assert.equal(shallowGit("rev-parse", "--is-shallow-repository"), "true");
+    shallowGit("fetch", "--no-tags", "origin", "refs/heads/data/refresh-jcitygov-44-1");
+    assert.throws(() => shallowGit("diff", "--name-only", "HEAD...FETCH_HEAD"), /no merge base/);
+    writeFileSync(path.join(bin, "gh"), '#!/bin/sh\ncase "$*" in\n *"--state all"*) echo 0;;\n "pr create"*) echo "https://github.com/test/project/pull/345";;\nesac\n', { mode: 0o755 });
+    writeFileSync(path.join(shallow, snapshot), JSON.stringify(candidate));
+    const retry = execFileSync("bash", [script, "jcitygov", "Refresh", snapshot], {
+      cwd: shallow, env: { ...env, GITHUB_RUN_ID: "45" }, encoding: "utf8", stdio: "pipe",
+    });
+    assert.match(retry, /Recovering preserved jcitygov proposal branch: data\/refresh-jcitygov-44-1/);
+    assert.equal(shallowGit("rev-parse", "HEAD"), advanced);
+    assert.equal(shallowGit("ls-remote", "--heads", "origin", "refs/heads/data/refresh-jcitygov-*")
+      .split("\n").length, 1);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

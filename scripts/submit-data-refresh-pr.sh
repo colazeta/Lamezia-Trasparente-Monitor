@@ -46,13 +46,22 @@ fi
 # A pushed branch can survive a failed PR-creation attempt. Recover that exact
 # proposal before writing another branch, without overwriting its source evidence.
 remote_refs="$(git ls-remote --heads origin "refs/heads/data/refresh-${kind}-*")"
+# Three-dot recovery needs main's history if Actions checked out one commit.
+# Fetch only when a JCityGov candidate exists, not for successful no-op checks.
+if [[ "$kind" == "jcitygov" && -n "$remote_refs" &&
+      "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
+  git fetch --no-tags --unshallow origin main
+fi
 branch=""
 while IFS= read -r candidate; do
   [[ -n "$candidate" ]] || continue
   candidate="${candidate#refs/heads/}"
   if [[ "$kind" == "jcitygov" ]]; then
     git fetch --no-tags origin "refs/heads/$candidate"
-    candidate_paths="$(git diff --name-only HEAD...FETCH_HEAD 2>/dev/null || true)"
+    if ! candidate_paths="$(git diff --name-only HEAD...FETCH_HEAD)"; then
+      echo "::error::JCityGov recovery could not verify the candidate's changed paths; no new branch was created." >&2
+      exit 1
+    fi
     if [[ "$candidate_paths" != "data/public/albo/jcitygov-current.json" ]]; then
       echo "::warning::JCityGov proposal not eligible for recovery; unexpected paths"
       continue
