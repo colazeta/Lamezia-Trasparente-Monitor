@@ -56,7 +56,7 @@ test("refresh proposes a branch and dispatches checks without changing protected
   }
 });
 
-test("blocked PR creation preserves one orphan branch and a retry recovers it without another commit", () => {
+test("climate recovers an exact orphan and never proposes a different observation", () => {
   const root=mkdtempSync(path.join(tmpdir(),"lamezia-blocked-refresh-"));
   try {
     const cwd=path.join(root,"work"),bin=path.join(root,"bin");mkdirSync(cwd);mkdirSync(bin);
@@ -73,7 +73,7 @@ test("blocked PR creation preserves one orphan branch and a retry recovers it wi
     assert.throws(()=>execFileSync("bash",[script,"climate","Refresh",snapshot],{cwd,env,stdio:"pipe"}));
     const preserved=git("ls-remote","--heads","origin","refs/heads/data/refresh-climate-*");
     assert.equal(preserved.split("\n").length,1);const head=preserved.split(/\s+/)[0];
-    git("switch","main");writeFileSync(path.join(cwd,snapshot),'{"second":true}\n');
+    git("switch","main");writeFileSync(path.join(cwd,snapshot),'{"first":true}\n');
     assert.throws(()=>execFileSync("bash",[script,"climate","Refresh",snapshot],{cwd,env:{...env,GITHUB_RUN_ID:"101"},stdio:"pipe"}));
     assert.equal(git("ls-remote","--heads","origin","refs/heads/data/refresh-climate-*"),preserved);
     assert.equal(git("rev-parse","HEAD"),base);assert.equal(git("rev-parse","data/refresh-climate-100-1"),head);
@@ -83,6 +83,21 @@ test("blocked PR creation preserves one orphan branch and a retry recovers it wi
     const result=execFileSync("bash",[script,"climate","Refresh",snapshot],{cwd,env:{...env,GITHUB_RUN_ID:"102"},encoding:"utf8",stdio:["ignore","pipe","pipe"]});
     assert.match(result,/Recovering preserved climate proposal/);
     assert.equal(git("ls-remote","--heads","origin","refs/heads/data/refresh-climate-*"),preserved);
+    writeFileSync(path.join(cwd,snapshot),'{"newer":true}\n');
+    writeFileSync(path.join(cwd,"unrelated.txt"),"not a climate observation\n");
+    git("add", "unrelated.txt");
+    assert.throws(() => execFileSync("bash",[script,"climate","Refresh",snapshot],
+      {cwd,env:{...env,GITHUB_RUN_ID:"103"},stdio:"pipe"}), (error) =>
+        /Unexpected staged path/.test(String(error.stderr)));
+    git("reset", "--", "unrelated.txt");
+    const fresh = execFileSync("bash",[script,"climate","Refresh",snapshot],
+      {cwd,env:{...env,GITHUB_RUN_ID:"104"},encoding:"utf8",stdio:["ignore","pipe","pipe"]});
+    assert.doesNotMatch(fresh, /Recovering preserved climate proposal/);
+    assert.equal(git("branch", "--show-current"), "data/refresh-climate-104-1");
+    assert.equal(git("show", `HEAD:${snapshot}`), '{"newer":true}');
+    assert.equal(git("diff", "--name-only", "HEAD^", "HEAD"), snapshot);
+    assert.equal(git("rev-parse","main"),base);
+    assert.equal(git("rev-parse","data/refresh-climate-100-1"),head);
   } finally {rmSync(root,{recursive:true,force:true});}
 });
 
