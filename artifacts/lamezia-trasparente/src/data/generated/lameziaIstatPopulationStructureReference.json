@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "municipalityCode": "079160",
+  "observationStatus": "estimated",
+  "dataSource": "ISTAT, Demo – POSAS",
+  "sourceUrl": "https://demo.istat.it/data/posas/POSAS_2026_it_079_Catanzaro.zip",
+  "metadataUrl": "https://demo.istat.it/app/?a=2026&i=POS&l=it",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "retrievedDate": "2026-12-04",
+  "sourceArchiveSha256": "9a18862b261f6355ad952b25722022f00a499c4c092614b515dc9a4739920048",
+  "sourceCsvSha256": "94b093c25f9fb17c78f20f80211d8080f2a64679d2c92c5451d9dd6e46b623e8",
+  "methodology": "Raggruppamento delle singole età in tre fasce; quadratura esatta con i totali ISTAT.",
+  "counts": {
+    "male": 33242,
+    "female": 33763,
+    "total": 67005
+  },
+  "bands": [
+    {
+      "label": "0–14",
+      "male": 4488,
+      "female": 4107,
+      "total": 8595
+    },
+    {
+      "label": "15–64",
+      "male": 21778,
+      "female": 21244,
+      "total": 43022
+    },
+    {
+      "label": "65+",
+      "male": 6976,
+      "female": 8412,
+      "total": 15388
+    }
+  ]
+}
