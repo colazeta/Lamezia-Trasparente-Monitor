@@ -50,9 +50,9 @@
       "label": "Osservatorio demografico - Lamezia Terme",
       "source": "ISTAT - Demo e servizi SDMX",
       "source_url": "https://demo.istat.it/",
-      "latest_observation": null,
-      "latest_observation_label": "Serie corrente via API",
-      "latest_observation_note": "Il periodo più recente è letto dall'API demografica canonica; questo manifest statico non duplica il valore.",
+      "latest_observation": "2026-01-01",
+      "latest_observation_label": "1 gen 2026 (stima ISTAT)",
+      "latest_observation_note": "La data si riferisce all’estratto ISTAT pubblicato, non alla disponibilità dell’API demografica canonica.",
       "source_modified_at": null,
       "materialised_at": null,
       "cadence": "release-driven",
@@ -63,7 +63,7 @@
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
       "automation_status_label": "Controllo automatico previsto",
-      "update_policy": "Aggiornamento automatico sulle fonti ISTAT: le nuove release vengono acquisite nel layer demografico versionato e le versioni precedenti restano conservate."
+      "update_policy": "Controllo ISTAT previsto; la serie versionata è consultabile nella scheda quando disponibile, separatamente dall’estratto pubblicato."
     },
     {
       "id": "lamezia-household-composition-2023",

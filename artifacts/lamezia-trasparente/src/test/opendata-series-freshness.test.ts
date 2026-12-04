@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import airTrafficMetadata from "../data/generated/lameziaAirTrafficMonthly.metadata.json";
+import residentsReference from "../data/generated/lameziaIstatResidentsReference.json";
 import climateMetadata from "../data/generated/lameziaClimateDaily.metadata.json";
 import foreignResidentsData from "../data/generated/lameziaForeignResidentsAgeSex.json";
 import {
@@ -36,7 +37,7 @@ describe("Lamezia Open Data monitored series freshness", () => {
     }
   });
 
-  it("tracks static observations without duplicating the canonical demographic period", () => {
+  it("dates the published ISTAT reference without implying canonical API availability", () => {
     expect(
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-climate-daily")
         ?.latest_observation,
@@ -49,12 +50,15 @@ describe("Lamezia Open Data monitored series freshness", () => {
     const demographic = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(
       "lamezia-demographic-trend",
     );
-    expect(demographic?.latest_observation).toBeNull();
+    const latestReference = [...residentsReference.observations].sort(
+      (a, b) => b.year - a.year,
+    )[0]!;
+    expect(demographic?.latest_observation).toBe(`${latestReference.year}-01-01`);
     expect(demographic?.latest_observation_label).toBe(
-      "Serie corrente via API",
+      `1 gen ${latestReference.year} (${latestReference.observationStatus === "e" ? "stima ISTAT" : "estratto ISTAT"})`,
     );
     expect(demographic?.latest_observation_note).toContain(
-      "API demografica canonica",
+      "non alla disponibilità dell’API demografica canonica",
     );
     expect(demographic?.source).toContain("ISTAT");
 
