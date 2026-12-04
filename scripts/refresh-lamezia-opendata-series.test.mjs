@@ -10,6 +10,7 @@ import { refreshOpenData } from "./refresh-lamezia-opendata-series.mjs";
 const rootRepo = fileURLToPath(new URL("../", import.meta.url));
 const dirPath = "artifacts/lamezia-trasparente/src/data/generated";
 const household = "artifacts/api-server/src/data/lameziaHouseholdComposition2023.json";
+const residentsReference = "lameziaIstatResidentsReference.json";
 const status = "lameziaOpenDataSeriesStatus.json";
 const statusBuilder = "scripts/build-lamezia-opendata-series-status.mjs";
 const airportGate = "scripts/check-lamezia-air-traffic-delta.mjs";
@@ -25,7 +26,7 @@ const [demographic, foreign, families] = Object.keys(municipal);
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "opendata-series-test-"));
   t.after(() => rmSync(root, { force: true, recursive: true }));
-  const files = [status, ...Object.values(municipal).map(([name]) => name),
+  const files = [status, residentsReference, ...Object.values(municipal).map(([name]) => name),
     "lameziaClimateDaily.metadata.json", "lameziaAirTrafficMonthly.metadata.json",
     "lameziaAirTrafficMonthly.delta.json", "lameziaAirTrafficMonthly.json"];
   mkdirSync(join(root, dirPath), { recursive: true });
@@ -118,6 +119,12 @@ test("permits verified municipal output while checking only stored airport data"
   assert.match(independentBuild.get(airport).automation_status_label, /nessun controllo automatico della fonte/);
   assert.equal(result.states[demographic], "checked");
   assert.equal(independentBuild.get(istatTrend).source_url, "https://demo.istat.it/");
+  const latest = JSON.parse(f.read(residentsReference)).observations.reduce(
+    (newest, observation) => observation.year > newest.year ? observation : newest,
+  );
+  assert.equal(independentBuild.get(istatTrend).latest_observation, `${latest.year}-01-01`);
+  assert.equal(independentBuild.get(istatTrend).latest_observation_label,
+    `1 gen ${latest.year} (${latest.observationStatus === "e" ? "stima ISTAT" : "estratto ISTAT"})`);
   assert.ok(!Object.hasOwn(independentBuild.get(istatTrend), "source_check_status"));
   assert.equal(independentBuild.get(foreign).source_check_status, "checked");
 });
