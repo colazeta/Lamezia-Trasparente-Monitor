@@ -29,5 +29,9 @@ node --test scripts/build-lamezia-istat-resident-reference.test.mjs
 
 Il generatore rifiuta input non coerenti, doppioni, buchi o perdita di
 copertura e mantiene la data originale se i byte e i valori non sono cambiati.
-L'estratto iniziale copre 2019–2026. Non è ancora attiva una pubblicazione
-periodica del fallback. Il ripristino dell'archivio canonico è separato.
+L'estratto iniziale copre 2019–2026. Il controllo giornaliero Open Data
+verifica questa fonte in un passaggio indipendente. Se la fonte non risponde
+oppure l'estratto non supera i controlli, resta disponibile la versione
+precedente; il risultato delle altre fonti non viene scartato. Se ISTAT
+modifica i dati, l'estratto deve ancora passare la revisione e le verifiche di
+pubblicazione ordinarie. Il ripristino dell'archivio canonico è separato.
