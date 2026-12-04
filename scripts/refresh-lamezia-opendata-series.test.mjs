@@ -15,10 +15,11 @@ const statusBuilder = "scripts/build-lamezia-opendata-series-status.mjs";
 const airportGate = "scripts/check-lamezia-air-traffic-delta.mjs";
 const airport = "lamezia-air-traffic-monthly";
 const municipal = {
-  "lamezia-demographic-trend": ["lameziaDemographicTrend.json", "trend-demografico", "demographic-trend"],
+  "lamezia-municipal-demographic-trend": ["lameziaDemographicTrend.json", "trend-demografico", "demographic-trend"],
   "lamezia-foreign-residents-age-sex": ["lameziaForeignResidentsAgeSex.json", "stranieri-sesso-eta", "foreign-residents"],
   "lamezia-families-children": ["lameziaFamiliesChildren.json", "famiglie-per-numero-figli", "families-children"],
 };
+const istatTrend = "lamezia-demographic-trend";
 const [demographic, foreign, families] = Object.keys(municipal);
 
 function fixture(t) {
@@ -97,7 +98,10 @@ test("permits verified municipal output while airport is held without downloadin
   const independentBuild = f.buildManifest();
   assert.equal(independentBuild.get(airport).source_check_status, "review_required");
   assert.match(independentBuild.get(airport).automation_status_label, /verifica del riuso/);
-  assert.equal(independentBuild.get(demographic).source_check_status, "checked");
+  assert.equal(result.states[demographic], "checked");
+  assert.equal(independentBuild.get(istatTrend).source_url, "https://demo.istat.it/");
+  assert.ok(!Object.hasOwn(independentBuild.get(istatTrend), "source_check_status"));
+  assert.equal(independentBuild.get(foreign).source_check_status, "checked");
 });
 
 test("rolls back failed municipal JSON and raw cache while checking remaining sources", async (t) => {
@@ -127,7 +131,9 @@ test("rolls back failed municipal JSON and raw cache while checking remaining so
   assert.equal(result.states[foreign], "checked");
   assert.equal(result.states[families], "checked");
   assert.notEqual(f.read(municipal[families][0]).indexOf("verified-source-hash"), -1);
-  assert.match(f.buildManifest().get(demographic).automation_status_label, /Controllo non riuscito/);
+  const card = f.buildManifest().get(istatTrend);
+  assert.equal(card.automation_status_label, "Controllo automatico previsto");
+  assert.ok(!Object.hasOwn(card, "source_check_status"));
 });
 
 test("rolls back post-build source mismatch, rejects withdrawn licence and stale remote without invoking the builders", async (t) => {
@@ -152,6 +158,24 @@ test("rolls back post-build source mismatch, rejects withdrawn licence and stale
   assert.deepEqual(result.failures, [demographic, foreign, families]);
   assert.equal(f.read(municipal[demographic][0]), before);
   assert.equal(f.buildManifest().get(foreign).source_check_status, "failed");
+});
+
+test("rejects foreign ISTAT statuses and drops any previously misattributed municipal badge", (t) => {
+  const f = fixture(t);
+  const manifest = JSON.parse(f.read(status));
+  const card = manifest.series.find(({ id }) => id === istatTrend);
+  card.source_check_status = "checked";
+  writeFileSync(join(f.root, dirPath, status), JSON.stringify(manifest));
+  const bad = spawnSync(process.execPath, [join(f.root, statusBuilder)], {
+    cwd: f.root, encoding: "utf8", env: {
+      ...process.env, LAMEZIA_OPENDATA_CHECK_RESULTS: JSON.stringify({ [istatTrend]: "checked" }),
+    },
+  });
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /Unrecognised Open Data source check state/);
+  const rebuilt = f.buildManifest().get(istatTrend);
+  assert.ok(!Object.hasOwn(rebuilt, "source_check_status"));
+  assert.equal(rebuilt.source_url, "https://demo.istat.it/");
 });
 
 test("refuses publication when restoration itself cannot be verified", async (t) => {

@@ -124,6 +124,12 @@ async function main() {
     ],
   };
 
+  // Only cards backed by the checked files may receive these check outcomes.
+  const independentlyCheckedCards = new Set([
+    "lamezia-air-traffic-monthly",
+    "lamezia-foreign-residents-age-sex",
+    "lamezia-families-children",
+  ]);
   const reports = JSON.parse(process.env.LAMEZIA_OPENDATA_CHECK_RESULTS ?? "{}");
   const checkLabels = {
     checked: "Fonte verificata; aggiornamento automatico previsto",
@@ -132,7 +138,7 @@ async function main() {
   };
   if (!reports || typeof reports !== "object" || Array.isArray(reports) ||
       Object.entries(reports).some(([id, state]) =>
-        !manifest.series.some((series) => series.id === id && series.automation_status === "active") ||
+        !independentlyCheckedCards.has(id) ||
         !Object.hasOwn(checkLabels, state)
       )) {
     throw new Error("Unrecognised Open Data source check state.");
@@ -146,7 +152,7 @@ async function main() {
   const lastChecks = new Map((previous?.series ?? [])
     .map((series) => [series.id, series.source_check_status]));
   for (const series of manifest.series) {
-    if (series.automation_status !== "active") continue;
+    if (!independentlyCheckedCards.has(series.id)) continue;
     const state = reports[series.id] ?? lastChecks.get(series.id);
     // The independent climate materializer must retain other source outcomes.
     if (Object.hasOwn(checkLabels, state)) {

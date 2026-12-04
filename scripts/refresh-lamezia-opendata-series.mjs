@@ -13,7 +13,7 @@ const USER_AGENT = "Lamezia-Trasparente-Monitor source refresh";
 
 const MUNICIPAL_SERIES = [
   {
-    id: "lamezia-demographic-trend",
+    id: "lamezia-municipal-demographic-trend",
     output: "lameziaDemographicTrend.json",
     builder: "scripts/build-lamezia-demographic-trend-data.mjs",
     cacheName: "trend-demografico",
@@ -122,9 +122,12 @@ export async function refreshOpenData({
     }
   }
 
+  // The municipal copy is checked and reported here, but the public trend
+  // card describes the independent canonical ISTAT API, not this copy.
+  const { "lamezia-municipal-demographic-trend": _municipalTrend, ...publicStates } = states;
   run("scripts/build-lamezia-opendata-series-status.mjs", {
     root,
-    env: { ...process.env, LAMEZIA_OPENDATA_CHECK_RESULTS: JSON.stringify(states) },
+    env: { ...process.env, LAMEZIA_OPENDATA_CHECK_RESULTS: JSON.stringify(publicStates) },
   });
   return { states, failures };
 }

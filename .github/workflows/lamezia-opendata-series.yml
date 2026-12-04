@@ -76,7 +76,6 @@ jobs:
           }
           const plannedChecks = [
             'lamezia-air-traffic-monthly',
-            'lamezia-demographic-trend',
             'lamezia-foreign-residents-age-sex',
             'lamezia-families-children',
           ];
@@ -84,7 +83,12 @@ jobs:
           if (plannedChecks.some((id) => !validOutcomes.has(
             manifest.series.find((series) => series.id === id)?.source_check_status,
           ))) {
-            throw new Error('All four independent Open Data source outcomes must be recorded.');
+            throw new Error('All three eligible Open Data card outcomes must be recorded.');
+          }
+          const istatTrend = manifest.series.find((series) => series.id === 'lamezia-demographic-trend');
+          if (istatTrend?.source_url !== 'https://demo.istat.it/' ||
+              Object.hasOwn(istatTrend, 'source_check_status')) {
+            throw new Error('The municipal refresh must not assign a status to the canonical ISTAT series.');
           }
           const household = manifest.series.find((series) => series.id === 'lamezia-household-composition-2023');
           const householdData = JSON.parse(
@@ -136,7 +140,6 @@ jobs:
           artifacts/lamezia-trasparente/src/data/generated/lameziaForeignResidentsAgeSex.json
           artifacts/lamezia-trasparente/src/data/generated/lameziaFamiliesChildren.json
           artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json
-
 
       - name: Report unsuccessful source checks after staging verified results
         if: always() && steps.source_refresh.outcome == 'success' && steps.source_refresh.outputs.failed_sources != '0'
