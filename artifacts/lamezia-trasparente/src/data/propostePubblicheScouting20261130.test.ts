@@ -223,7 +223,21 @@ describe("Scouting 2 dicembre — gate end-to-end congiunto", () => {
    if ("authority" in row) expect(competence.primaryAuthority?.sourceUrl).toBe(row.authority); else expect(competence.primaryAuthority).toBeUndefined();
    if ("involved" in row) expect(competence.involvedAuthorities.map(a=>a.sourceUrl)).toContain(row.involved); else expect(competence.involvedAuthorities).toEqual([]);
    const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined(); expect(unrelated.involvedAuthorities).toEqual([]);
-   expect(p.firstSeen).toBe("2026-12-01"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events.map(e=>e.date)).toEqual(["2026-12-01"]); expect(p.linkedActs).toHaveLength(0);
+   expect(p.firstSeen).toBe("2026-12-01");
+   const hasTaxContext = p.id === "imposta-soggiorno-esenzione-disabilita-nicotera-2026";
+   expect(p.lastUpdated).toBe(hasTaxContext ? "2026-12-04" : p.firstSeen);
+   expect(p.events.map(e=>e.type)).toEqual(hasTaxContext ? ["emersione", "aggiornamento"] : ["emersione"]);
+   expect(p.events.map(e=>e.date)).toEqual(hasTaxContext ? ["2026-12-01", "2026-12-04"] : ["2026-12-01"]);
+   expect(p.linkedActs).toHaveLength(0);
+   if (hasTaxContext) {
+     expect(p.evidenceLevel).toBe("fonte_stampa");
+     expect(p.events[1]?.evidenceLevel).toBe("fonte_ufficiale");
+     expect(p.events[1]?.sourceUrl).toContain("/papca/display/288049");
+     expect(p.events[1]?.summary).toContain("non è una data di avvio confermata");
+     expect(p.events[1]?.summary).toContain("dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1");
+     expect(p.events[1]?.summary).toContain("non consente di indicare quale limite si applicherebbe");
+     expect(canonical.editorialNote).toContain("schede MEF 2026 e 2027");
+   }
    const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none");
    expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
    expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
