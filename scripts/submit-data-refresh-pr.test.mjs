@@ -68,7 +68,7 @@ test("climate recovers an exact orphan and never proposes a different observatio
     git("add",".");git("commit","-m","baseline");git("remote","add","origin",path.join(root,"remote.git"));git("push","origin","main");
     const base=git("rev-parse","HEAD"),summary=path.join(root,"summary");
     writeFileSync(path.join(bin,"gh"),'#!/bin/sh\ncase "$*" in\n *"--state all"*) echo 0;;\n "pr create"*) echo "GitHub Actions is not permitted to create pull requests" >&2; exit 1;;\nesac\n',{mode:0o755});
-    const env={...process.env,PATH:`${bin}:${process.env.PATH}`,GH_TOKEN:"fixture",GITHUB_REPOSITORY:"test/project",GITHUB_RUN_ID:"100",GITHUB_STEP_SUMMARY:summary};
+    const env={...process.env,PATH:`${bin}:${process.env.PATH}`,GH_TOKEN:"fixture",GITHUB_REPOSITORY:"test/project",GITHUB_RUN_ID:"100",GITHUB_RUN_ATTEMPT:"1",GITHUB_STEP_SUMMARY:summary};
     writeFileSync(path.join(cwd,snapshot),'{"first":true}\n');
     assert.throws(()=>execFileSync("bash",[script,"climate","Refresh",snapshot],{cwd,env,stdio:"pipe"}));
     const preserved=git("ls-remote","--heads","origin","refs/heads/data/refresh-climate-*");
@@ -123,7 +123,7 @@ test("JCityGov proposes only a fresh safe aggregate and never recovers legacy br
     git("push", "origin", "HEAD:refs/heads/data/refresh-albo-100-1");
     const log = path.join(root, "calls");
     writeFileSync(path.join(bin, "gh"), '#!/bin/sh\nprintf "%s\\n" "$*" >> "$TEST_GH_LOG"\nif [ "$1 $2" = "pr create" ]; then echo "https://github.com/test/project/pull/345"; fi\n', { mode: 0o755 });
-    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, TEST_GH_LOG: log, GH_TOKEN: "fixture", GITHUB_REPOSITORY: "test/project", GITHUB_RUN_ID: "44" };
+    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, TEST_GH_LOG: log, GH_TOKEN: "fixture", GITHUB_REPOSITORY: "test/project", GITHUB_RUN_ID: "44", GITHUB_RUN_ATTEMPT: "1" };
     const invoke = (...paths) => execFileSync("bash", [script, "jcitygov", "Refresh", ...paths], { cwd, env, stdio: "pipe" });
     assert.throws(() => invoke(legacy));
     assert.throws(() => invoke(snapshot)); // missing
