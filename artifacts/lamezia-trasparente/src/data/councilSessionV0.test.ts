@@ -1575,6 +1575,18 @@ describe("councilSessionV0", () => {
         documentSha256:
           "e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5",
       }),
+      expect.objectContaining({
+        publicationNumber: "2026/2829",
+        sourceUrl: "https://albo.tinnvision.cloud/allegati/2026_2829_19_ALLEG?ente=00301390795",
+        archivedDocumentUrl: "/data/public/albo/documents/2026/c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02.pdf",
+        documentSha256: "c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02",
+      }),
+      expect.objectContaining({
+        publicationNumber: "2026/2830",
+        sourceUrl: "https://albo.tinnvision.cloud/allegati/2026_2830_13_ALLEG?ente=00301390795",
+        archivedDocumentUrl: "/data/public/albo/documents/2026/4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c.pdf",
+        documentSha256: "4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c",
+      }),
     ]);
     expect(council?.dataLimits.value?.join(" ")).toMatch(
       /ordine del giorno completo/i,

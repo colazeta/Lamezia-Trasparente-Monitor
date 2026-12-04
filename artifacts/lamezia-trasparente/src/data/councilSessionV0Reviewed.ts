@@ -2591,6 +2591,30 @@ const councilProvenance: CouncilSessionV0Provenance = {
       verificationNote:
         "La determinazione conferma la seduta del 13 agosto 2026 e l'approvazione di uno specifico debito fuori bilancio; non documenta orario, ordine del giorno completo, presenze o tutte le votazioni.",
     },
+    {
+      publicationNumber: "2026/2829",
+      sourceLabel: "Albo Pretorio Comune di Lamezia Terme",
+      sourceUrl: "https://albo.tinnvision.cloud/allegati/2026_2829_19_ALLEG?ente=00301390795",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02.pdf",
+      documentSha256: "c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02",
+      retrievedAt: "2026-09-03T18:34:57.880Z",
+      reviewedAt: "2026-12-04T09:23:15Z",
+      verificationNote:
+        "Delibera del Consiglio n. 66 del 13 agosto 2026: approva il ripiano parziale delle perdite di SA.CAL. e l’utilizzo del fondo per le società partecipate. La delibera non attesta un pagamento.",
+    },
+    {
+      publicationNumber: "2026/2830",
+      sourceLabel: "Albo Pretorio Comune di Lamezia Terme",
+      sourceUrl: "https://albo.tinnvision.cloud/allegati/2026_2830_13_ALLEG?ente=00301390795",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c.pdf",
+      documentSha256: "4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c",
+      retrievedAt: "2026-09-03T18:34:57.880Z",
+      reviewedAt: "2026-12-04T09:23:15Z",
+      verificationNote:
+        "Delibera del Consiglio n. 67 del 13 agosto 2026: approva l’assestamento generale di bilancio 2026 e la salvaguardia degli equilibri. Non sostituisce il verbale della seduta.",
+    },
   ],
 };
 
@@ -3313,6 +3337,7 @@ const councilVerifiedSession: CouncilSessionV0 = {
     value: [
       "Data e svolgimento sono confermati dalla pubblicazione istituzionale 2026/2755; l'orario resta da verificare.",
       "La fonte successiva documenta l'approvazione di un debito fuori bilancio, non l'ordine del giorno completo, le presenze o tutte le votazioni.",
+      "Le delibere n. 66 e 67 documentano due decisioni specifiche; non sono l’ordine del giorno completo e non sostituiscono il verbale.",
       "L'avviso originario 2026/2673 non espone un allegato nell'export acquisito.",
       "La registrazione City One è copertura editoriale esterna e non una registrazione istituzionale.",
     ],
