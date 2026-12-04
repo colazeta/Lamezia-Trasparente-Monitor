@@ -629,13 +629,13 @@ function AirTrafficPeriodSummary({
       </h3>
       <dl className="grid grid-cols-3 gap-2 text-sm">
         <div>
-          <dt className="text-xs text-muted-foreground">Passeggeri</dt>
+          <dt className="text-xs text-muted-foreground">Passeggeri totali</dt>
           <dd className="font-semibold tabular-nums">
             {formatInteger(record.passengers.total)}
           </dd>
         </div>
         <div>
-          <dt className="text-xs text-muted-foreground">Movimenti</dt>
+          <dt className="text-xs text-muted-foreground">Movimenti totali</dt>
           <dd className="font-semibold tabular-nums">
             {formatInteger(record.movements.total)}
           </dd>
