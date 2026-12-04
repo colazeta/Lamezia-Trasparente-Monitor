@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Router as WouterRouter } from "wouter";
 
@@ -83,7 +83,35 @@ describe("proposte civiche", () => {
     expect(
       screen.getByText("Sottoscrizione digitale di iniziative, istanze e petizioni"),
     ).toBeInTheDocument();
-  }, 60_000); // Rendering dell’archivio completo in CI concorrente: si mantengono tutte le assertion.
+
+    const update = screen.getByRole("complementary", {
+      name: "Scordovillo: tre demolizioni e 15 persone ricollocate",
+    });
+    expect(within(update).getByText("3 dicembre 2026")).toHaveAttribute("datetime", "2026-12-03");
+    expect(
+      within(update).getByText(/62 dei 97 nuclei censiti, pari a 270 persone su 403/),
+    ).toBeInTheDocument();
+    expect(within(update).getByText(/non un esito della seduta/)).toBeInTheDocument();
+    expect(
+      within(update).getByRole("link", { name: "ANSA: nota della Prefettura" }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringContaining("701b9dd3-38f3-47da-82dd-11b84d76ef69"),
+    );
+    expect(
+      within(update).getByRole("link", { name: /La stessa nota ripubblicata/ }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringContaining("/435700/"),
+    );
+    expect(
+      within(update).getByRole("link", { name: "Contesto del Consiglio aperto del 19 novembre" }),
+    ).toHaveAttribute(
+      "href",
+      "/convocazioni/editorial-consiglio-aperto-scordovillo-2026-11",
+    );
+    expect(update.closest("details")).toBeNull();
+  }, 60_000); // Rendering dell’archivio completo in CI concorrente.
 
   it("mostra solo materie primarie effettivamente utilizzate, conservando le altre nel backend", () => {
     renderProposteCiviche();
@@ -151,6 +179,9 @@ describe("proposte civiche", () => {
     ).toBeInTheDocument();
     expect(
       screen.queryByText(/Continuità e avvio dei tre asili nido comunali/i),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: /Scordovillo: tre demolizioni/ }),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByText(/Sicurezza e vivibilità di Piazza Italia/i),
