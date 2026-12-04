@@ -354,13 +354,13 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "channel": "comunicato",
     "sourceLabel": "Corriere di Lamezia — dichiarazione di Giancarlo Nicotera",
     "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_12_01/lamezia-nicotera-udc-nessuna-esenzione-sulla-tassa-di-soggiorno-per-le-persone-con-disabilita_68817/",
-    "verificationNote": "Il contenuto dell’art. 5 dello schema è riferito dal consigliere: il testo originale non è acquisito. L’annuncio di una modifica in commissione non prova deposito, discussione, approvazione o attuazione. Distinta dalle richieste Federalberghi e ACU. L’art. 4 del d.lgs. 23/2011 documenta la potestà regolamentare comunale in materia di esenzioni; non sono accertati i requisiti della specifica misura.",
+    "verificationNote": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 3 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. L’annuncio del consigliere non prova deposito, discussione, approvazione o attuazione della richiesta, distinta da quelle di Federalberghi e ACU.",
     "year": "2026",
     "status": "proposta_emersa",
     "linkedActs": [],
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-12-01",
-    "lastUpdated": "2026-12-01",
+    "lastUpdated": "2026-12-04",
     "events": [
       {
         "id": "imposta-soggiorno-esenzione-disabilita-nicotera-2026-emersione",
@@ -371,6 +371,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "sourceLabel": "Corriere di Lamezia — dichiarazione di Giancarlo Nicotera",
         "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_12_01/lamezia-nicotera-udc-nessuna-esenzione-sulla-tassa-di-soggiorno-per-le-persone-con-disabilita_68817/",
         "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "imposta-soggiorno-esenzione-disabilita-nicotera-2026-contesto-2026-12-04",
+        "date": "2026-12-04",
+        "type": "aggiornamento",
+        "title": "Verifica documentale: limiti discordanti e data proposta",
+        "summary": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 3 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno.",
+        "sourceLabel": "Albo pretorio del Comune di Lamezia Terme — Delibera di Giunta n. 285 e schema di regolamento",
+        "sourceUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/288049?p_p_state=pop_up",
+        "evidenceLevel": "fonte_ufficiale"
       }
     ]
   },

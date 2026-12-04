@@ -92,7 +92,7 @@ describe("OpenData canonical dataset registry", () => {
     expect(stats.totalSources).toBe(6);
     expect(stats.totalFormats).toBe(3);
     expect(stats.documentedStatusDatasets).toBe(6);
-    expect(stats.automatedDatasets).toBe(5);
+    expect(stats.automatedDatasets).toBe(4);
     expect(stats.temporalCoverage).toMatchObject({
       from: "1991",
       to: "2026",

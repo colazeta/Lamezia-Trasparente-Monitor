@@ -16,6 +16,9 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=900
 
+/data/public/albo/jcitygov-current.json
+  Cache-Control: no-store
+
 /data/public/albo/documents/*
   Cache-Control: public, max-age=86400
 

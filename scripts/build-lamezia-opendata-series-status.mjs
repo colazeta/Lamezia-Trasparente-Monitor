@@ -11,7 +11,7 @@ const GENERATED_DIR = path.join(
 const OUTPUT_PATH = path.join(GENERATED_DIR, "lameziaOpenDataSeriesStatus.json");
 
 async function main() {
-  const [climate, airport, foreignResidents, families, householdComposition] =
+  const [climate, airport, foreignResidents, families, householdComposition, residentsReference] =
     await Promise.all([
       readJson("lameziaClimateDaily.metadata.json"),
       readJson("lameziaAirTrafficMonthly.metadata.json"),
@@ -20,7 +20,15 @@ async function main() {
       readRepoJson(
         "artifacts/api-server/src/data/lameziaHouseholdComposition2023.json",
       ),
+      readJson("lameziaIstatResidentsReference.json"),
     ]);
+  const latestReference = [...residentsReference.observations].sort(
+    (a, b) => b.year - a.year,
+  )[0];
+  const residentsReferenceDate = latestReference ? `${latestReference.year}-01-01` : null;
+  const residentsReferenceLabel = residentsReferenceDate
+    ? `${formatObservation(residentsReferenceDate)} (${latestReference.observationStatus === "e" ? "stima ISTAT" : "estratto ISTAT"})`
+    : "Consulta la scheda";
 
   const manifest = {
     schema_version: 1,
@@ -51,6 +59,10 @@ async function main() {
         materialisedAt: airport.generated_at,
         sourceCadence: "monthly",
         sourceCadenceLabel: "Fonte mensile",
+        monitoringCadence: "paused",
+        monitoringCadenceLabel: "Verifica periodica della fonte non attiva",
+        automationStatus: "paused",
+        automationStatusLabel: "Aggiornamento manuale dopo verifica della fonte",
         updatePolicy: airport.update_policy,
       }),
       buildSeries({
@@ -59,16 +71,16 @@ async function main() {
         label: "Osservatorio demografico - Lamezia Terme",
         source: "ISTAT - Demo e servizi SDMX",
         sourceUrl: "https://demo.istat.it/",
-        latestObservation: null,
-        latestObservationLabel: "Serie corrente via API",
+        latestObservation: residentsReferenceDate,
+        latestObservationLabel: residentsReferenceLabel,
         latestObservationNote:
-          "Il periodo più recente è letto dall'API demografica canonica; questo manifest statico non duplica il valore.",
+          "La data si riferisce all’estratto ISTAT pubblicato, non alla disponibilità dell’API demografica canonica.",
         sourceModifiedAt: null,
         materialisedAt: null,
         sourceCadence: "release-driven",
         sourceCadenceLabel: "Rilascio ISTAT",
         updatePolicy:
-          "Aggiornamento automatico sulle fonti ISTAT: le nuove release vengono acquisite nel layer demografico versionato e le versioni precedenti restano conservate.",
+          "Controllo ISTAT previsto; la serie versionata è consultabile nella scheda quando disponibile, separatamente dall’estratto pubblicato.",
       }),
       buildSeries({
         id: "lamezia-household-composition-2023",
@@ -124,6 +136,43 @@ async function main() {
     ],
   };
 
+  // Only cards backed by the checked files may receive these check outcomes.
+  const independentlyCheckedCards = new Set([
+    "lamezia-air-traffic-monthly",
+    "lamezia-foreign-residents-age-sex",
+    "lamezia-families-children",
+  ]);
+  const reports = JSON.parse(process.env.LAMEZIA_OPENDATA_CHECK_RESULTS ?? "{}");
+  const checkLabels = {
+    checked: "Fonte verificata; aggiornamento automatico previsto",
+    failed: "Controllo non riuscito; ultimo dato verificato conservato",
+    integrity_only: "Integrità della copia verificata; nessun controllo automatico della fonte",
+  };
+  if (!reports || typeof reports !== "object" || Array.isArray(reports) ||
+      Object.entries(reports).some(([id, state]) =>
+        !independentlyCheckedCards.has(id) ||
+        !Object.hasOwn(checkLabels, state)
+      )) {
+    throw new Error("Unrecognised Open Data source check state.");
+  }
+  let previous;
+  try {
+    previous = JSON.parse(await readFile(OUTPUT_PATH, "utf8"));
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+  const lastChecks = new Map((previous?.series ?? [])
+    .map((series) => [series.id, series.source_check_status]));
+  for (const series of manifest.series) {
+    if (!independentlyCheckedCards.has(series.id)) continue;
+    const state = reports[series.id] ?? lastChecks.get(series.id);
+    // The independent climate materializer must retain other source outcomes.
+    if (Object.hasOwn(checkLabels, state)) {
+      series.source_check_status = state;
+      series.automation_status_label = checkLabels[state];
+    }
+  }
+
   await writeFile(OUTPUT_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
   console.log(`Wrote ${manifest.series.length} Open Data series states.`);
 }
@@ -144,7 +193,7 @@ function buildSeries({
   monitoringCadence = "daily",
   monitoringCadenceLabel = "Controllo giornaliero",
   automationStatus = "active",
-  automationStatusLabel = "Aggiornamento automatico",
+  automationStatusLabel = "Controllo automatico previsto",
   updatePolicy,
 }) {
   return {

@@ -4,19 +4,49 @@ set -euo pipefail
 kind="$1"
 title="$2"
 shift 2
-case "$kind" in albo|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsupported refresh kind" >&2; exit 1 ;; esac
+case "$kind" in albo|jcitygov|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsupported refresh kind" >&2; exit 1 ;; esac
 : "${GH_TOKEN:?GitHub token required}"
 : "${GITHUB_REPOSITORY:?Repository required}"
 : "${GITHUB_RUN_ID:?Workflow run required}"
 
 for snapshot_path in "$@"; do
   case "$kind:$snapshot_path" in
-    opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaAirTrafficMonthly.delta.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaAirTrafficMonthly.metadata.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaDemographicTrend.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaForeignResidentsAgeSex.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaFamiliesChildren.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.metadata.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|albo:data/public/albo|albo:data/public/albo/*|pnrr:artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json|anac:data/public/contracts/anac-bdncp/latest.json|anac:data/public/contracts/anac-authority/latest.json|civic:data/public/canonical/civic-snapshot.json|civic:artifacts/lamezia-trasparente/src/data/generated/canonicalAlboSupport.json|civic:architecture/current-data-inventory.json) ;;
+    jcitygov:data/public/albo/jcitygov-current.json) ;;
+    opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaDemographicTrend.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaForeignResidentsAgeSex.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaFamiliesChildren.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaIstatResidentsReference.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.metadata.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|albo:data/public/albo|albo:data/public/albo/*|pnrr:artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json|anac:data/public/contracts/anac-bdncp/latest.json|anac:data/public/contracts/anac-authority/latest.json|civic:data/public/canonical/civic-snapshot.json|civic:artifacts/lamezia-trasparente/src/data/generated/canonicalAlboSupport.json|civic:architecture/current-data-inventory.json) ;;
     *) echo "Unexpected refresh path: $snapshot_path" >&2; exit 1 ;;
   esac
 done
 
+if [[ "$kind" == "jcitygov" ]]; then
+  node --input-type=module -e 'import { requireSafeSnapshot } from "./scripts/albo-jcitygov-current.mjs"; import { readFileSync } from "node:fs"; try { const snapshot = JSON.parse(readFileSync("./data/public/albo/jcitygov-current.json", "utf8")); requireSafeSnapshot(snapshot); const elapsed = Date.now() - Date.parse(snapshot.observedAt); if (elapsed < 0 || elapsed >= 86400000) process.exit(1); } catch { process.exit(1); }' ||
+    { echo "Invalid or stale JCityGov current aggregate" >&2; exit 1; }
+fi
 git add -- "$@"
+if [[ "$kind" == "jcitygov" ]]; then
+  staged_paths="$(git diff --cached --name-only)"
+  if [[ -n "$staged_paths" && "$staged_paths" != "data/public/albo/jcitygov-current.json" ]]; then
+    echo "Unexpected staged paths in isolated JCityGov refresh" >&2
+    exit 1
+  fi
+fi
+if [[ "$kind" == "opendata" || "$kind" == "climate" ]]; then
+  # Stage only the caller's verified files. Reject unrelated changes already
+  # in Git's index, including airport data which may need separate review.
+  while IFS= read -r -d '' staged_path; do
+    allowed=false
+    for snapshot_path in "$@"; do
+      if [[ "$staged_path" == "$snapshot_path" ]]; then allowed=true; break; fi
+    done
+    if [[ "$allowed" != "true" ]]; then
+      if [[ "$kind" == "opendata" ]]; then
+        echo "Unexpected staged path in isolated Open Data refresh" >&2
+      else
+        echo "Unexpected staged path in isolated $kind refresh" >&2
+      fi
+      exit 1
+    fi
+  done < <(git diff --cached --name-only -z)
+fi
 if git diff --cached --quiet; then
   echo "No $kind snapshot changes to propose."
   exit 0
@@ -34,12 +64,56 @@ fi
 # A pushed branch can survive a failed PR-creation attempt. Recover that exact
 # proposal before writing another branch, without overwriting its source evidence.
 remote_refs="$(git ls-remote --heads origin "refs/heads/data/refresh-${kind}-*")"
+# Three-dot recovery needs main's history if Actions checked out one commit.
+# Fetch only when a JCityGov candidate exists, not for successful no-op checks.
+if [[ "$kind" == "jcitygov" && -n "$remote_refs" &&
+      "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
+  git fetch --no-tags --unshallow origin main
+fi
 branch=""
+# Path checks on this run do not validate older preserved snapshots.
+# For Open Data and climate, recover an orphan only on the same base with
+# the exact fresh tree. Preserve different candidates without reproposing them.
+if [[ "$kind" == "opendata" || "$kind" == "climate" ]]; then
+  reviewed_base="$(git rev-parse HEAD)"
+  reviewed_tree="$(git write-tree)"
+fi
 while IFS= read -r candidate; do
   [[ -n "$candidate" ]] || continue
   candidate="${candidate#refs/heads/}"
+  if [[ "$kind" == "jcitygov" ]]; then
+    git fetch --no-tags origin "refs/heads/$candidate"
+    if ! candidate_paths="$(git diff --name-only HEAD...FETCH_HEAD)"; then
+      echo "::error::JCityGov recovery could not verify the candidate's changed paths; no new branch was created." >&2
+      exit 1
+    fi
+    if [[ "$candidate_paths" != "data/public/albo/jcitygov-current.json" ]]; then
+      echo "::warning::JCityGov proposal not eligible for recovery; unexpected paths"
+      continue
+    fi
+    if ! git show "FETCH_HEAD:data/public/albo/jcitygov-current.json" |
+       node --input-type=module -e 'import { sameRecentObservedSnapshot } from "./scripts/albo-jcitygov-current.mjs"; import { readFileSync } from "node:fs"; try { const recovered = JSON.parse(readFileSync(0, "utf8")); const fresh = JSON.parse(readFileSync("./data/public/albo/jcitygov-current.json", "utf8")); if (!sameRecentObservedSnapshot(fresh, recovered)) process.exit(1); } catch { process.exit(1); }'; then
+      echo "::warning::JCityGov proposal not eligible for recovery; invalid, stale or changed aggregate snapshot"
+      continue
+    fi
+  fi
   prior_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --head "$candidate" --json number --jq 'length')"
-  if [[ "$prior_prs" == "0" ]]; then branch="$candidate"; break; fi
+  if [[ "$prior_prs" != "0" ]]; then continue; fi
+  if [[ "$kind" == "opendata" || "$kind" == "climate" ]]; then
+    git fetch --no-tags --depth=2 origin "refs/heads/$candidate"
+    candidate_base="$(git rev-parse FETCH_HEAD^ 2>/dev/null || true)"
+    candidate_tree="$(git rev-parse 'FETCH_HEAD^{tree}')"
+    if [[ "$candidate_base" != "$reviewed_base" || "$candidate_tree" != "$reviewed_tree" ]]; then
+      if [[ "$kind" == "opendata" ]]; then
+        echo "::notice::Preserving a different Open Data orphan without proposing it: $candidate"
+      else
+        echo "::notice::Preserving a different $kind orphan without proposing it: $candidate"
+      fi
+      continue
+    fi
+  fi
+  branch="$candidate"
+  break
 done < <(printf '%s\n' "$remote_refs" | awk '{print $2}' | sort -r)
 if [[ -n "$branch" ]]; then
   echo "::notice::Recovering preserved $kind proposal branch: $branch"
@@ -82,9 +156,9 @@ pr_number="${pr_url##*/}"
 gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
 gh workflow run hook-guard.yml --repo "$GITHUB_REPOSITORY" --ref "$branch" -f "pr_number=$pr_number"
 gh workflow run v0-static-fallback-smoke.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
-# These are the data/* families already eligible under trusted-auto-merge.
-# GitHub still enforces all checks and any applicable required review.
-if ! gh pr merge "$pr_number" --repo "$GITHUB_REPOSITORY" --auto --squash; then
+# Keep JCityGov aggregate proposals in ordinary review. The established paths
+# for other sources still rely on GitHub required checks and reviews.
+if [[ "$kind" != "jcitygov" ]] && ! gh pr merge "$pr_number" --repo "$GITHUB_REPOSITORY" --auto --squash; then
   echo "::warning::Auto-merge could not be armed; proposal remains open for review: $pr_url"
 fi
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then

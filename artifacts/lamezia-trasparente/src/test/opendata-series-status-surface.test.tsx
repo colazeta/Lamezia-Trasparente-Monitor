@@ -50,7 +50,7 @@ describe("Open Data discovery surface", () => {
       screen.getByText(/6\/9 con stato documentato/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/5 aggiornati automaticamente/i),
+      screen.getByText(/4 con controllo automatico previsto/i),
     ).toBeInTheDocument();
     const disclosure = screen
       .getByText("Aggiornamento e fonti")
@@ -88,6 +88,9 @@ describe("Open Data discovery surface", () => {
       scope.getByText(`Ultimo dato: ${airTraffic!.latest_observation_label}`),
     ).toBeInTheDocument();
     expect(
+      scope.getByText(/Fonte mensile · Integrità della copia verificata; nessun controllo automatico della fonte/i),
+    ).toBeInTheDocument();
+    expect(
       scope.getByText("Ultimo dato: Risorsa corrente"),
     ).toBeInTheDocument();
     expect(scope.getByText("Ultimo dato: 2023")).toBeInTheDocument();
@@ -97,6 +100,6 @@ describe("Open Data discovery surface", () => {
     expect(
       scope.getAllByRole("link", { name: "Fonte ufficiale" }),
     ).toHaveLength(6);
-    expect(scope.getByText(/non un dato in tempo reale/i)).toBeInTheDocument();
+    expect(scope.getByText(/può essere precedente a quello disponibile nella fonte/i)).toBeInTheDocument();
   });
 });

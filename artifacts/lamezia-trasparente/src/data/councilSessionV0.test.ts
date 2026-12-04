@@ -198,7 +198,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(80);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(84);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -304,7 +304,7 @@ describe("councilSessionV0", () => {
     );
   });
 
-  it("materializes the thirteen official Commission sessions from 30 November to 3 December", () => {
+  it("materializes the seventeen official Commission sessions from 30 November to 11 December", () => {
     const publicationNumbers = [
       "2026/albo-287714",
       "2026/albo-287718",
@@ -312,13 +312,19 @@ describe("councilSessionV0", () => {
       "2026/albo-287733",
       "2026/3932",
       "2026/3933",
+      "2026/3995",
+      "2026/3996",
     ];
     const sessions = councilSessionV0ReviewedRecords.filter((session) =>
       publicationNumbers.includes(session.provenance?.publicationNumber ?? ""),
     );
 
-    expect(sessions).toHaveLength(13);
+    expect(sessions).toHaveLength(17);
     expect(sessions.map((session) => session.scheduledAt.value)).toEqual([
+      "2026-12-11T11:00:00+01:00",
+      "2026-12-10T11:00:00+01:00",
+      "2026-12-09T11:00:00+01:00",
+      "2026-12-09T10:00:00+01:00",
       "2026-12-03T11:00:00+01:00",
       "2026-12-03T10:00:00+01:00",
       "2026-12-03T09:00:00+01:00",
@@ -358,6 +364,23 @@ describe("councilSessionV0", () => {
     expect(
       sessions.find(
         (session) => session.id === "albo-2026-288717-commissione-v-2026-12-03",
+      )?.agenda.value,
+    ).toEqual([
+      "Regolamento per l'applicazione delle sanzioni pecuniarie amministrative in materia edilizia previste dal D.P.R. 380/2001 e ss.mm. e ii.",
+    ]);
+
+    expect(
+      sessions.find(
+        (session) => session.id === "albo-2026-289929-commissione-iv-2026-12-11",
+      )?.agenda.value,
+    ).toEqual([
+      "Regolamento per la disciplina delle arti di strada.",
+      "Eventi sportivi del cartellone natalizio. Audizione dell'assessore allo Sport dott. Salvatore Pirelli.",
+      "Avviso pubblico per l'assegnazione d'uso delle palestre scolastiche comunali: stato dell'arte. Audizione del dirigente di Settore ing. Pasqualino Nicotera.",
+    ]);
+    expect(
+      sessions.find(
+        (session) => session.id === "albo-2026-289930-commissione-v-2026-12-09",
       )?.agenda.value,
     ).toEqual([
       "Regolamento per l'applicazione delle sanzioni pecuniarie amministrative in materia edilizia previste dal D.P.R. 380/2001 e ss.mm. e ii.",
@@ -404,6 +427,20 @@ describe("councilSessionV0", () => {
         [
           "745225",
           "ef9c0da8898eeae4d17debaff693d01a3323005b6820979bacce9314f7e3580f",
+        ],
+      ],
+      [
+        "2026/3995",
+        [
+          "748053",
+          "0ecdef15481e6417284c33a135ca9f4a3b421502ac25651b11d548779613726e",
+        ],
+      ],
+      [
+        "2026/3996",
+        [
+          "748054",
+          "db4752f72727de9ed845cb27c0ca2d098e5fedf95aa475b9430caa99f36d8037",
         ],
       ],
     ]);
@@ -477,9 +514,31 @@ describe("councilSessionV0", () => {
       );
     }
 
+    const latestSessions = sessions.filter(
+      (session) =>
+        session.provenance?.publicationNumber === "2026/3995" ||
+        session.provenance?.publicationNumber === "2026/3996",
+    );
+    expect(latestSessions).toHaveLength(4);
+    for (const session of latestSessions) {
+      expect(session.contextResearch).toEqual(
+        expect.objectContaining({
+          status: "checked_no_match",
+          checkedAt: "2026-12-04T18:17:00+01:00",
+          articles: [],
+          media: [],
+        }),
+      );
+      expect(session.contextResearch.searchNote).toMatch(
+        /Parallel Search.*pubblicazioni originali 2026\/3995 e 2026\/3996.*copie immutabili.*finestre di ricerca restano aperte/is,
+      );
+    }
+
     const priorUnmatchedSessions = sessions.filter(
       (session) =>
-        session.id !== matchedSession?.id && !newSessions.includes(session),
+        session.id !== matchedSession?.id &&
+        !newSessions.includes(session) &&
+        !latestSessions.includes(session),
     );
     expect(priorUnmatchedSessions).toHaveLength(8);
     for (const session of priorUnmatchedSessions) {
@@ -1574,6 +1633,18 @@ describe("councilSessionV0", () => {
         ),
         documentSha256:
           "e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5",
+      }),
+      expect.objectContaining({
+        publicationNumber: "2026/2829",
+        sourceUrl: "https://albo.tinnvision.cloud/allegati/2026_2829_19_ALLEG?ente=00301390795",
+        archivedDocumentUrl: "/data/public/albo/documents/2026/c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02.pdf",
+        documentSha256: "c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02",
+      }),
+      expect.objectContaining({
+        publicationNumber: "2026/2830",
+        sourceUrl: "https://albo.tinnvision.cloud/allegati/2026_2830_13_ALLEG?ente=00301390795",
+        archivedDocumentUrl: "/data/public/albo/documents/2026/4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c.pdf",
+        documentSha256: "4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c",
       }),
     ]);
     expect(council?.dataLimits.value?.join(" ")).toMatch(
