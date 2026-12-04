@@ -124,6 +124,37 @@ async function main() {
     ],
   };
 
+  const reports = JSON.parse(process.env.LAMEZIA_OPENDATA_CHECK_RESULTS ?? "{}");
+  const checkLabels = {
+    checked: "Fonte verificata; aggiornamento automatico previsto",
+    failed: "Controllo non riuscito; ultimo dato verificato conservato",
+    review_required: "Nuovi dati in attesa di verifica del riuso",
+  };
+  if (!reports || typeof reports !== "object" || Array.isArray(reports) ||
+      Object.entries(reports).some(([id, state]) =>
+        !manifest.series.some((series) => series.id === id && series.automation_status === "active") ||
+        !Object.hasOwn(checkLabels, state)
+      )) {
+    throw new Error("Unrecognised Open Data source check state.");
+  }
+  let previous;
+  try {
+    previous = JSON.parse(await readFile(OUTPUT_PATH, "utf8"));
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+  const lastChecks = new Map((previous?.series ?? [])
+    .map((series) => [series.id, series.source_check_status]));
+  for (const series of manifest.series) {
+    if (series.automation_status !== "active") continue;
+    const state = reports[series.id] ?? lastChecks.get(series.id);
+    // The independent climate materializer must retain other source outcomes.
+    if (Object.hasOwn(checkLabels, state)) {
+      series.source_check_status = state;
+      series.automation_status_label = checkLabels[state];
+    }
+  }
+
   await writeFile(OUTPUT_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
   console.log(`Wrote ${manifest.series.length} Open Data series states.`);
 }
@@ -144,7 +175,7 @@ function buildSeries({
   monitoringCadence = "daily",
   monitoringCadenceLabel = "Controllo giornaliero",
   automationStatus = "active",
-  automationStatusLabel = "Aggiornamento automatico",
+  automationStatusLabel = "Controllo automatico previsto",
   updatePolicy,
 }) {
   return {

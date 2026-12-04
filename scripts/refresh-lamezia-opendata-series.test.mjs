@@ -1,0 +1,238 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { refreshOpenData } from "./refresh-lamezia-opendata-series.mjs";
+
+const rootRepo = fileURLToPath(new URL("../", import.meta.url));
+const dirPath = "artifacts/lamezia-trasparente/src/data/generated";
+const household = "artifacts/api-server/src/data/lameziaHouseholdComposition2023.json";
+const status = "lameziaOpenDataSeriesStatus.json";
+const statusBuilder = "scripts/build-lamezia-opendata-series-status.mjs";
+const airportGate = "scripts/check-lamezia-air-traffic-delta.mjs";
+const airport = "lamezia-air-traffic-monthly";
+const municipal = {
+  "lamezia-demographic-trend": ["lameziaDemographicTrend.json", "trend-demografico", "demographic-trend"],
+  "lamezia-foreign-residents-age-sex": ["lameziaForeignResidentsAgeSex.json", "stranieri-sesso-eta", "foreign-residents"],
+  "lamezia-families-children": ["lameziaFamiliesChildren.json", "famiglie-per-numero-figli", "families-children"],
+};
+const [demographic, foreign, families] = Object.keys(municipal);
+
+function fixture(t) {
+  const root = mkdtempSync(join(tmpdir(), "opendata-series-test-"));
+  t.after(() => rmSync(root, { force: true, recursive: true }));
+  const files = [status, ...Object.values(municipal).map(([name]) => name),
+    "lameziaClimateDaily.metadata.json", "lameziaAirTrafficMonthly.metadata.json",
+    "lameziaAirTrafficMonthly.delta.json", "lameziaAirTrafficMonthly.json"];
+  mkdirSync(join(root, dirPath), { recursive: true });
+  for (const filename of files) {
+    copyFileSync(join(rootRepo, dirPath, filename), join(root, dirPath, filename));
+  }
+  mkdirSync(join(root, "artifacts/api-server/src/data"), { recursive: true });
+  copyFileSync(join(rootRepo, household), join(root, household));
+  mkdirSync(join(root, "scripts"));
+  copyFileSync(join(rootRepo, statusBuilder), join(root, statusBuilder));
+  const read = (file) => readFileSync(join(root, dirPath, file), "utf8");
+  const source = new Map(Object.entries(municipal).map(([id, [file]]) => {
+    const m = JSON.parse(read(file)).metadata;
+    return [id, {
+      id: m.dataset_id, metadataModified: m.metadata_modified,
+      licenseId: m.license_id, licenseTitle: m.license_title,
+      resources: [{ id: m.resource_id, hash: m.resource_hash,
+        lastModified: m.resource_last_modified, licenseType: m.license_type }],
+    }];
+  }));
+  function getJson(url) {
+    const id = basename(new URL(url).pathname);
+    return [...source.values()].find((item) => item.id === id);
+  }
+  function change(id) {
+    const item = source.get(id);
+    const firstNewTime = Math.max(
+      Date.parse(item.metadataModified), Date.parse(item.resources[0].lastModified),
+    ) + 1_000;
+    item.resources[0].lastModified = new Date(firstNewTime).toISOString();
+    item.metadataModified = new Date(firstNewTime + 1_000).toISOString();
+    item.resources[0].hash = "verified-source-hash";
+  }
+  function materialize(id) {
+    const [file] = municipal[id];
+    const value = JSON.parse(read(file));
+    const { metadataModified, resources: [resource] } = source.get(id);
+    Object.assign(value.metadata, { metadata_modified: metadataModified,
+      resource_last_modified: resource.lastModified, resource_hash: resource.hash });
+    writeFileSync(join(root, dirPath, file), JSON.stringify(value));
+  }
+  function buildManifest(options = {}) {
+    const child = spawnSync(process.execPath, [join(root, statusBuilder)],
+      { cwd: root, env: options.env ?? process.env, encoding: "utf8" });
+    assert.equal(child.status, 0, child.stderr);
+    return new Map(JSON.parse(read(status)).series.map((series) => [series.id, series]));
+  }
+  const run = (script, options) => {
+    if (script === airportGate) return;
+    if (script === statusBuilder) return buildManifest(options);
+    if (script.includes("airport") || script.includes("air-traffic")) {
+      assert.fail("Restricted airport content must not be fetched or refreshed");
+    }
+    const match = Object.keys(municipal).find((id) => script.endsWith(`-${municipal[id][2]}-data.mjs`));
+    assert.ok(match, script);
+    materialize(match);
+  };
+  return { root, read, source, getJson, change, materialize, buildManifest, run };
+}
+
+test("permits verified municipal output while airport is held without downloading fresh airport observations", async (t) => {
+  const f = fixture(t);
+  const airportBytes = f.read("lameziaAirTrafficMonthly.delta.json");
+  f.change(demographic);
+  const result = await refreshOpenData({ root: f.root, getJson: f.getJson, run: f.run });
+  assert.equal(result.states[airport], "review_required");
+  assert.deepEqual(result.failures, []);
+  assert.equal(JSON.parse(f.read(municipal[demographic][0])).metadata.resource_hash, "verified-source-hash");
+  assert.equal(f.read("lameziaAirTrafficMonthly.delta.json"), airportBytes);
+  const independentBuild = f.buildManifest();
+  assert.equal(independentBuild.get(airport).source_check_status, "review_required");
+  assert.match(independentBuild.get(airport).automation_status_label, /verifica del riuso/);
+  assert.equal(independentBuild.get(demographic).source_check_status, "checked");
+});
+
+test("rolls back failed municipal JSON and raw cache while checking remaining sources", async (t) => {
+  const f = fixture(t);
+  f.change(demographic);
+  f.change(families);
+  const demographyBefore = f.read(municipal[demographic][0]);
+  const cache = join(f.root, "data/raw/comune-lamezia-opendata");
+  mkdirSync(cache, { recursive: true });
+  const retained = join(cache, "trend-demografico.csv");
+  const created = join(cache, "trend-demografico-detail.json");
+  writeFileSync(retained, "prior");
+  const run = (script, options) => {
+    if (script.includes("demographic-trend-data")) {
+      f.materialize(demographic);
+      writeFileSync(retained, "new;invalid");
+      writeFileSync(created, "new;invalid");
+      throw new Error("fictional builder exit after writing");
+    }
+    return f.run(script, options);
+  };
+  const result = await refreshOpenData({ root: f.root, getJson: f.getJson, run });
+  assert.equal(f.read(municipal[demographic][0]), demographyBefore);
+  assert.equal(readFileSync(retained, "utf8"), "prior");
+  assert.throws(() => readFileSync(created, "utf8"), { code: "ENOENT" });
+  assert.deepEqual(result.failures, [demographic]);
+  assert.equal(result.states[foreign], "checked");
+  assert.equal(result.states[families], "checked");
+  assert.notEqual(f.read(municipal[families][0]).indexOf("verified-source-hash"), -1);
+  assert.match(f.buildManifest().get(demographic).automation_status_label, /Controllo non riuscito/);
+});
+
+test("rolls back post-build source mismatch, rejects withdrawn licence and stale remote without invoking the builders", async (t) => {
+  const f = fixture(t);
+  for (const id of Object.keys(municipal)) f.change(id);
+  f.source.get(foreign).resources[0].licenseType = "https://example.test/other-terms";
+  f.source.get(families).resources[0].lastModified = "2025-01-01T00:00:00.000Z";
+  const before = f.read(municipal[demographic][0]);
+  const run = (script, options) => {
+    if (script.includes("demographic-trend-data")) {
+      f.materialize(demographic);
+      const p = join(f.root, dirPath, municipal[demographic][0]);
+      const value = JSON.parse(readFileSync(p, "utf8"));
+      value.metadata.resource_hash = "changed-mid-run";
+      writeFileSync(p, JSON.stringify(value));
+      return;
+    }
+    assert.ok(script === airportGate || script === statusBuilder);
+    f.run(script, options);
+  };
+  const result = await refreshOpenData({ root: f.root, getJson: f.getJson, run });
+  assert.deepEqual(result.failures, [demographic, foreign, families]);
+  assert.equal(f.read(municipal[demographic][0]), before);
+  assert.equal(f.buildManifest().get(foreign).source_check_status, "failed");
+});
+
+test("refuses publication when restoration itself cannot be verified", async (t) => {
+  const f = fixture(t);
+  f.change(demographic);
+  const run = (script, options) => {
+    if (script === airportGate) return f.run(script, options);
+    if (!script.includes("demographic-trend-data")) assert.fail("No further builders after rollback failure");
+    const filename = join(f.root, dirPath, municipal[demographic][0]);
+    rmSync(filename);
+    mkdirSync(filename);
+    throw new Error("fictional irrecoverable filesystem failure");
+  };
+  await assert.rejects(refreshOpenData({ root: f.root, getJson: f.getJson, run }),
+    /Could not restore a failed series; publication prohibited/);
+});
+
+test("protected proposal ignores a prior airport orphan and reuses only an exact safe tree", (t) => {
+  const temp = mkdtempSync(join(tmpdir(), "opendata-submit-test-"));
+  t.after(() => rmSync(temp, { force: true, recursive: true }));
+  const bare = join(temp, "origin.git");
+  const work = join(temp, "work");
+  const bin = join(temp, "bin");
+  const log = join(temp, "gh.log");
+  const finance = `${dirPath}/lameziaDemographicTrend.json`;
+  const restricted = `${dirPath}/lameziaAirTrafficMonthly.delta.json`;
+  const unsafe = "data/refresh-opendata-z-old-airport";
+  const safe = "data/refresh-opendata-a-exact-current";
+  mkdirSync(work); mkdirSync(bin);
+  const exec = (command, args, opts = {}) => {
+    const child = spawnSync(command, args, { cwd: work, encoding: "utf8", ...opts });
+    assert.equal(child.status, 0, String(child.stderr) + String(child.stdout));
+    return child.stdout.trim();
+  };
+  const git = (...args) => exec("git", args);
+  git("init", "--bare", bare);
+  git("init", "-b", "main");
+  git("config", "user.email", "tester@example.test");
+  git("config", "user.name", "Test Fixture");
+  git("remote", "add", "origin", bare);
+  mkdirSync(join(work, dirPath), { recursive: true });
+  writeFileSync(join(work, finance), '{"snapshot":"prior"}');
+  writeFileSync(join(work, restricted), '{"snapshot":"prior-airport"}');
+  git("add", ".");
+  git("commit", "-m", "Exact base");
+  git("push", "origin", "main");
+  git("switch", "-c", unsafe);
+  writeFileSync(join(work, restricted), '{"snapshot":"unapproved-airport"}');
+  git("add", restricted);
+  git("commit", "-m", "Old unapproved candidate");
+  const unsafeHash = git("rev-parse", "HEAD");
+  git("push", "origin", unsafe);
+  git("switch", "main");
+  git("switch", "-c", safe);
+  writeFileSync(join(work, finance), '{"snapshot":"new verified"}');
+  git("add", finance);
+  git("commit", "-m", "Previously verified safe candidate");
+  git("push", "origin", safe);
+  git("switch", "main");
+  writeFileSync(join(work, finance), '{"snapshot":"new verified"}');
+  writeFileSync(join(bin, "gh"), `#!/bin/bash\nset -eu\nprintf '%s\\n' "$*" >> "$GH_LOG"\ncase "$1 $2" in\n  'pr list') for arg in "$@"; do if [[ "$arg" == all ]]; then echo 0; break; fi; done ;;\n  'pr create') echo https://example.test/pull/42 ;;\nesac\n`, { mode: 0o700 });
+  const env = {
+    ...process.env, PATH: `${bin}:${process.env.PATH}`, GH_TOKEN: "mock",
+    GH_LOG: log, GITHUB_REPOSITORY: "local/test", GITHUB_RUN_ID: "54321",
+  };
+  delete env.GITHUB_STEP_SUMMARY;
+  const args = [join(rootRepo, "scripts/submit-data-refresh-pr.sh"), "opendata", "Test refresh"];
+  const denied = spawnSync("bash", [...args, restricted], { cwd: work, env, encoding: "utf8" });
+  assert.equal(denied.status, 1);
+  assert.match(denied.stderr, /Unexpected refresh path/);
+  writeFileSync(join(work, restricted), '{"snapshot":"already staged, unapproved-airport"}');
+  git("add", restricted);
+  const contaminated = spawnSync("bash", [...args, finance], { cwd: work, env, encoding: "utf8" });
+  assert.equal(contaminated.status, 1);
+  assert.match(contaminated.stderr, /Unexpected staged path in isolated Open Data refresh/);
+  git("restore", "--source=HEAD", "--staged", "--worktree", restricted);
+  const output = exec("bash", [...args, finance], { env });
+  assert.match(output, /Preserving a different Open Data orphan/);
+  assert.match(output, /Recovering preserved opendata proposal branch/);
+  const ghLog = readFileSync(log, "utf8");
+  assert.match(ghLog, /pr create .*--head data\/refresh-opendata-a-exact-current/);
+  assert.doesNotMatch(ghLog, /pr create .*--head data\/refresh-opendata-z-old-airport/);
+  assert.equal(git("rev-parse", unsafe), unsafeHash);
+});

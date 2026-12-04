@@ -12,7 +12,7 @@ case "$kind" in albo|jcitygov|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsu
 for snapshot_path in "$@"; do
   case "$kind:$snapshot_path" in
     jcitygov:data/public/albo/jcitygov-current.json) ;;
-    opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaAirTrafficMonthly.delta.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaAirTrafficMonthly.metadata.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaDemographicTrend.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaForeignResidentsAgeSex.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaFamiliesChildren.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.metadata.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|albo:data/public/albo|albo:data/public/albo/*|pnrr:artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json|anac:data/public/contracts/anac-bdncp/latest.json|anac:data/public/contracts/anac-authority/latest.json|civic:data/public/canonical/civic-snapshot.json|civic:artifacts/lamezia-trasparente/src/data/generated/canonicalAlboSupport.json|civic:architecture/current-data-inventory.json) ;;
+    opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaDemographicTrend.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaForeignResidentsAgeSex.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaFamiliesChildren.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.metadata.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|albo:data/public/albo|albo:data/public/albo/*|pnrr:artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json|anac:data/public/contracts/anac-bdncp/latest.json|anac:data/public/contracts/anac-authority/latest.json|civic:data/public/canonical/civic-snapshot.json|civic:artifacts/lamezia-trasparente/src/data/generated/canonicalAlboSupport.json|civic:architecture/current-data-inventory.json) ;;
     *) echo "Unexpected refresh path: $snapshot_path" >&2; exit 1 ;;
   esac
 done
@@ -28,6 +28,20 @@ if [[ "$kind" == "jcitygov" ]]; then
     echo "Unexpected staged paths in isolated JCityGov refresh" >&2
     exit 1
   fi
+fi
+if [[ "$kind" == "opendata" ]]; then
+  # The proposal can stage only the caller's validated Open Data paths, not
+  # airport data or an unrelated change already present in Git's index.
+  while IFS= read -r -d '' staged_path; do
+    allowed=false
+    for snapshot_path in "$@"; do
+      if [[ "$staged_path" == "$snapshot_path" ]]; then allowed=true; break; fi
+    done
+    if [[ "$allowed" != "true" ]]; then
+      echo "Unexpected staged path in isolated Open Data refresh" >&2
+      exit 1
+    fi
+  done < <(git diff --cached --name-only -z)
 fi
 if git diff --cached --quiet; then
   echo "No $kind snapshot changes to propose."
@@ -53,6 +67,13 @@ if [[ "$kind" == "jcitygov" && -n "$remote_refs" &&
   git fetch --no-tags --unshallow origin main
 fi
 branch=""
+# Path checks on this run do not validate older preserved snapshots.
+# For Open Data only, recover an orphan on the same base with the exact
+# staged tree. Preserve nonmatching candidates without reproposing them.
+if [[ "$kind" == "opendata" ]]; then
+  reviewed_base="$(git rev-parse HEAD)"
+  reviewed_tree="$(git write-tree)"
+fi
 while IFS= read -r candidate; do
   [[ -n "$candidate" ]] || continue
   candidate="${candidate#refs/heads/}"
@@ -73,7 +94,18 @@ while IFS= read -r candidate; do
     fi
   fi
   prior_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --head "$candidate" --json number --jq 'length')"
-  if [[ "$prior_prs" == "0" ]]; then branch="$candidate"; break; fi
+  if [[ "$prior_prs" != "0" ]]; then continue; fi
+  if [[ "$kind" == "opendata" ]]; then
+    git fetch --no-tags --depth=2 origin "refs/heads/$candidate"
+    candidate_base="$(git rev-parse FETCH_HEAD^ 2>/dev/null || true)"
+    candidate_tree="$(git rev-parse 'FETCH_HEAD^{tree}')"
+    if [[ "$candidate_base" != "$reviewed_base" || "$candidate_tree" != "$reviewed_tree" ]]; then
+      echo "::notice::Preserving a different Open Data orphan without proposing it: $candidate"
+      continue
+    fi
+  fi
+  branch="$candidate"
+  break
 done < <(printf '%s\n' "$remote_refs" | awk '{print $2}' | sort -r)
 if [[ -n "$branch" ]]; then
   echo "::notice::Recovering preserved $kind proposal branch: $branch"
