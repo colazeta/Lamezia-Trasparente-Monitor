@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   LAMEZIA_AIR_TRAFFIC_DATA,
-  LAMEZIA_AIR_TRAFFIC_DATA_URL,
+  LAMEZIA_AIR_TRAFFIC_DOWNLOAD,
   getLameziaAirTrafficYearComparison,
 } from "../data/lameziaAirTraffic";
 
@@ -84,7 +84,7 @@ describe("Lamezia air traffic monthly OpenData dataset", () => {
       [393280, 2886, 112.621, 1213],
       [316447, 2362, 141.576, 521],
     ]);
-    const exportData = JSON.parse(decodeURIComponent(LAMEZIA_AIR_TRAFFIC_DATA_URL.split(",")[1]));
+    const exportData = JSON.parse(JSON.stringify(LAMEZIA_AIR_TRAFFIC_DOWNLOAD));
     expect(exportData.metadata).toEqual(metadata);
     expect(exportData.monthly_rows.split("\n")).toHaveLength(monthly.length);
     expect(exportData.monthly_rows).toContain("2026-10|2026|10|19|2362");

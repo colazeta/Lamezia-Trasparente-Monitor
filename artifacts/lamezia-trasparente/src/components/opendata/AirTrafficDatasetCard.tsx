@@ -18,7 +18,6 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   LAMEZIA_AIR_TRAFFIC_DATA,
-  LAMEZIA_AIR_TRAFFIC_DATA_URL,
   LAMEZIA_AIR_TRAFFIC_LATEST_YEAR,
   LAMEZIA_AIR_TRAFFIC_YEARS,
   getLameziaAirTrafficAnnualMetrics,
@@ -28,6 +27,7 @@ import {
   type LameziaAirTrafficMonthlyRecord,
   type LameziaAirTrafficYearComparison,
 } from "@/data/lameziaAirTraffic";
+import { LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH } from "@/data/lameziaAirTrafficDownloadPath";
 
 const CHART_WIDTH = 1040;
 const CHART_HEIGHT = 340;
@@ -173,7 +173,7 @@ export function AirTrafficDatasetCard() {
                 latestMonth={metadata.latest_complete_month}
                 sourceUrl={metadata.source_url}
               />
-              <a href={LAMEZIA_AIR_TRAFFIC_DATA_URL} download="lamezia-traffico-aeroportuale-mensile.json">
+              <a href={`${import.meta.env.BASE_URL}${LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH}`} download="lamezia-traffico-aeroportuale-mensile.json">
                 <Button variant="outline" size="sm" className="w-full md:w-auto">
                   <FileJson className="h-4 w-4" />
                   Scarica JSON

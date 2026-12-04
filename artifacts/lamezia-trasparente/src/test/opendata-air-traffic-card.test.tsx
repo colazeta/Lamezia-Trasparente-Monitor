@@ -43,6 +43,9 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByText("Dettagli del dataset"));
+    expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute(
+      "href", "/data/public/opendata/lamezia-traffico-aeroportuale-mensile.json",
+    );
     expect(
       screen.getByText(/ottobre 2026 · \+17,8% sullo stesso mese del 2025/i),
     ).toBeInTheDocument();

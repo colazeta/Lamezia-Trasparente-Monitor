@@ -144,15 +144,11 @@ export const LAMEZIA_AIR_TRAFFIC_DATA: LameziaAirTrafficDataset = {
   annual: buildAnnualMetrics(monthlyRecords),
 };
 
-const downloadableAirTrafficData = {
+export const LAMEZIA_AIR_TRAFFIC_DOWNLOAD = {
   ...rawAirTrafficData,
   metadata: LAMEZIA_AIR_TRAFFIC_DATA.metadata,
   monthly_rows: mergedMonthlyRows,
 };
-
-export const LAMEZIA_AIR_TRAFFIC_DATA_URL = `data:application/json;charset=utf-8,${encodeURIComponent(
-  JSON.stringify(downloadableAirTrafficData),
-)}`;
 
 export const LAMEZIA_AIR_TRAFFIC_YEARS = Array.from(
   new Set(LAMEZIA_AIR_TRAFFIC_DATA.monthly.map((record) => record.year)),

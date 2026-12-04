@@ -28,6 +28,13 @@ import {
 import { validateAnacBdncpSyncSnapshot } from "./src/lib/anacBdncpSync";
 import { validateAnacAuthorityDiscoverySnapshot } from "./src/lib/anacAuthorityDiscovery";
 
+import { LAMEZIA_AIR_TRAFFIC_DOWNLOAD } from "./src/data/lameziaAirTraffic";
+import { LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH } from "./src/data/lameziaAirTrafficDownloadPath";
+
+function serialiseAirportDownload() {
+  return `${JSON.stringify(LAMEZIA_AIR_TRAFFIC_DOWNLOAD)}\n`;
+}
+
 const rawPort = process.env.PORT ?? "8081";
 
 const port = Number(rawPort);
@@ -111,6 +118,13 @@ function repoPublicDataPlugin(): Plugin {
           response.setHeader("Cache-Control", "no-store");
           response.setHeader("Content-Type", "application/json; charset=utf-8");
           response.end(source ?? "null");
+          return;
+        }
+
+        if (requestPath === `/${LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH}`) {
+          response.statusCode = 200;
+          response.setHeader("Content-Type", "application/json; charset=utf-8");
+          response.end(serialiseAirportDownload());
           return;
         }
 
@@ -206,6 +220,12 @@ function repoPublicDataPlugin(): Plugin {
         type: "asset",
         fileName: STATIC_CONTRACTS_DATA_PATH,
         source: `${JSON.stringify(readStaticContractsDataset())}\n`,
+      });
+
+      this.emitFile({
+        type: "asset",
+        fileName: LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH,
+        source: serialiseAirportDownload(),
       });
     },
     writeBundle(outputOptions) {
