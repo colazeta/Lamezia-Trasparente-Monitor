@@ -63,28 +63,31 @@ describe("proposte civiche", () => {
 
     expect(screen.getByRole("heading", { name: "Proposte civiche" })).toBeInTheDocument();
     expect(screen.getByText("Stato documentale, non politico.")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Distribuzione temporale" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Nascita" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Sviluppi" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Localizzazione")).toBeInTheDocument();
-    expect(screen.getByLabelText("Area locale")).toBeInTheDocument();
-    expect(screen.getByLabelText("Materia")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Materia PA")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Tema")).not.toBeInTheDocument();
-    expect(screen.getByLabelText("Promotore")).toBeInTheDocument();
-    expect(screen.getByLabelText("Anno")).toBeInTheDocument();
-    expect(screen.getByLabelText("Stato")).toBeInTheDocument();
-    expect(screen.getByLabelText("Canale")).toBeInTheDocument();
-    expect(screen.getAllByText("A chi è rivolta").length).toBeGreaterThan(0);
+    const timeline = within(screen.getByRole("region", { name: "Distribuzione temporale" }));
+    expect(timeline.getByRole("heading", { name: "Distribuzione temporale" })).toBeInTheDocument();
+    expect(timeline.getByRole("button", { name: "Nascita" })).toBeInTheDocument();
+    expect(timeline.getByRole("button", { name: "Sviluppi" })).toBeInTheDocument();
+    const filters = within(screen.getByRole("region", { name: "Filtri" }));
+    expect(filters.getByLabelText("Localizzazione")).toBeInTheDocument();
+    expect(filters.getByLabelText("Area locale")).toBeInTheDocument();
+    expect(filters.getByLabelText("Materia")).toBeInTheDocument();
+    expect(filters.queryByLabelText("Materia PA")).not.toBeInTheDocument();
+    expect(filters.queryByLabelText("Tema")).not.toBeInTheDocument();
+    expect(filters.getByLabelText("Promotore")).toBeInTheDocument();
+    expect(filters.getByLabelText("Anno")).toBeInTheDocument();
+    expect(filters.getByLabelText("Stato")).toBeInTheDocument();
+    expect(filters.getByLabelText("Canale")).toBeInTheDocument();
+    const archive = within(screen.getByRole("region", { name: "Dossier" }));
+    expect(archive.getAllByText("A chi è rivolta").length).toBeGreaterThan(0);
     expect(screen.queryByText(/^Destinatario$/)).not.toBeInTheDocument();
     expect(
-      screen.getByText("Pubblicazione digitale di convocazioni e ordini del giorno"),
+      archive.getByText("Pubblicazione digitale di convocazioni e ordini del giorno"),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Sottoscrizione digitale di iniziative, istanze e petizioni"),
+      archive.getByText("Sottoscrizione digitale di iniziative, istanze e petizioni"),
     ).toBeInTheDocument();
 
-    const update = screen.getByRole("complementary", {
+    const update = archive.getByRole("complementary", {
       name: "Scordovillo: tre demolizioni e 15 persone ricollocate",
     });
     expect(within(update).getByText("3 dicembre 2026")).toHaveAttribute("datetime", "2026-12-03");
