@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   LAMEZIA_AIR_TRAFFIC_DATA,
+  LAMEZIA_AIR_TRAFFIC_DATA_URL,
   getLameziaAirTrafficYearComparison,
 } from "../data/lameziaAirTraffic";
 
@@ -8,7 +9,7 @@ describe("Lamezia air traffic monthly OpenData dataset", () => {
   it("keeps the generated monthly series sorted and source traceable", () => {
     const { metadata, monthly } = LAMEZIA_AIR_TRAFFIC_DATA;
 
-    expect(metadata.source).toContain("Assaeroporti");
+    expect(metadata.source).toBe("Fonte: Assaeroporti, Associazione Italiana Gestori Aeroporti");
     expect(metadata.first_month).toBe("2000-01");
     expect(metadata.latest_complete_month).toBe(monthly.at(-1)?.month);
     expect(monthly[0]?.month).toBe(metadata.first_month);
@@ -73,6 +74,22 @@ describe("Lamezia air traffic monthly OpenData dataset", () => {
     ).toBeCloseTo(550.6, 1);
   });
 
+  it("exports the same attributed dataset and the verified August to October figures", () => {
+    const { metadata, monthly } = LAMEZIA_AIR_TRAFFIC_DATA;
+    const rows = monthly.filter(({ month }) => /^2026-(08|09|10)$/.test(month));
+    expect(rows.map(({ passengers, movements, cargo_tons }) => [
+      passengers.total, movements.total, cargo_tons.total, passengers.direct_transits,
+    ])).toEqual([
+      [433341, 3377, 93.136, 1017],
+      [393280, 2886, 112.621, 1213],
+      [316447, 2362, 141.576, 521],
+    ]);
+    const exportData = JSON.parse(decodeURIComponent(LAMEZIA_AIR_TRAFFIC_DATA_URL.split(",")[1]));
+    expect(exportData.metadata).toEqual(metadata);
+    expect(exportData.monthly_rows.split("\n")).toHaveLength(monthly.length);
+    expect(exportData.monthly_rows).toContain("2026-10|2026|10|19|2362");
+  });
+
   it("reconciles annual summaries with all available months, including new releases", () => {
     const { monthly, annual } = LAMEZIA_AIR_TRAFFIC_DATA;
     expect(annual.map((record) => record.year)).toEqual([
@@ -105,17 +122,17 @@ describe("Lamezia air traffic monthly OpenData dataset", () => {
     expect(getLameziaAirTrafficYearComparison(2026)).toMatchObject({
       year: 2026,
       previous_year: 2025,
-      months: 7,
-      latest_month: "2026-07",
-      passengers_total: 1961184,
-      previous_passengers_total: 1721353,
-      passengers_yoy_pct: 0.1393,
-      movements_total: 15412,
-      previous_movements_total: 15082,
-      movements_yoy_pct: 0.0219,
-      cargo_tons_total: 655.2,
-      previous_cargo_tons_total: 893.2,
-      cargo_tons_yoy_pct: -0.2664,
+      months: 10,
+      latest_month: "2026-10",
+      passengers_total: 3104252,
+      previous_passengers_total: 2655466,
+      passengers_yoy_pct: 0.169,
+      movements_total: 24037,
+      previous_movements_total: 22891,
+      movements_yoy_pct: 0.0501,
+      cargo_tons_total: 1002.6,
+      previous_cargo_tons_total: 1337.8,
+      cargo_tons_yoy_pct: -0.2506,
     });
   });
 

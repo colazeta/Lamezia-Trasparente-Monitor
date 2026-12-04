@@ -101,10 +101,13 @@ export function AirTrafficDatasetCard() {
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               Passeggeri, movimenti e cargo dello scalo SUF secondo i file
-              mensili Assaeroporti.
+              mensili Assaeroporti.{" "}
+              <a className="font-medium text-primary underline underline-offset-2" href={metadata.source_url}>
+                {metadata.source}
+              </a>
             </p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Per consultare i mesi più recenti, apri la{" "}
+              Per consultare la serie distinta di ENAC, apri la{" "}
               <a
                 className="font-medium text-primary underline underline-offset-2"
                 href="https://www.enac.gov.it/aeroporti/statistiche/dashboarddatiditraffico/"
@@ -170,7 +173,7 @@ export function AirTrafficDatasetCard() {
                 latestMonth={metadata.latest_complete_month}
                 sourceUrl={metadata.source_url}
               />
-              <a href={LAMEZIA_AIR_TRAFFIC_DATA_URL} download>
+              <a href={LAMEZIA_AIR_TRAFFIC_DATA_URL} download="lamezia-traffico-aeroportuale-mensile.json">
                 <Button variant="outline" size="sm" className="w-full md:w-auto">
                   <FileJson className="h-4 w-4" />
                   Scarica JSON
@@ -602,9 +605,8 @@ function MethodDisclosure({
           dal portale pubblico Assaeroporti.
         </MethodBox>
         <MethodBox title="Metodo">
-          La pipeline scarica i file `download-export/anno/mese`, seleziona la
-          riga {metadata.airport_name} nei fogli mensili e pubblica una serie
-          JSON statica. Il confronto allinea ogni mese con lo stesso mese
+          La serie JSON riporta solo lo scalo {metadata.airport_name} a partire
+          dai file ufficiali mensili. {metadata.update_policy} Il confronto allinea ogni mese con lo stesso mese
           dell'anno precedente e, per gli anni parziali, usa soltanto il periodo
           disponibile. La variazione mensile riprende il dato della fonte; i
           riepiloghi cumulati sono ricalcolati sui totali dei mesi allineati.

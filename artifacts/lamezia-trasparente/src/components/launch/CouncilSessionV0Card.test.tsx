@@ -285,6 +285,24 @@ describe("CouncilSessionV0Card", () => {
         "e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5.pdf",
       ),
     );
+    expect(
+      screen.getByRole("link", {
+        name: "Copia archiviata 2026/2829",
+        hidden: true,
+      }),
+    ).toHaveAttribute(
+      "href",
+      "/data/public/albo/documents/2026/c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02.pdf",
+    );
+    expect(
+      screen.getByRole("link", {
+        name: "Copia archiviata 2026/2830",
+        hidden: true,
+      }),
+    ).toHaveAttribute(
+      "href",
+      "/data/public/albo/documents/2026/4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c.pdf",
+    );
     expect(screen.getByText("13 agosto 2026")).toBeInTheDocument();
     expect(screen.getByText("Svolta")).toBeInTheDocument();
     expect(

@@ -98,7 +98,7 @@ jobs:
             'lamezia-foreign-residents-age-sex',
             'lamezia-families-children',
           ];
-          const validOutcomes = new Set(['checked', 'failed', 'review_required']);
+          const validOutcomes = new Set(['checked', 'failed', 'integrity_only']);
           if (plannedChecks.some((id) => !validOutcomes.has(
             manifest.series.find((series) => series.id === id)?.source_check_status,
           ))) {
@@ -135,8 +135,10 @@ jobs:
           const airDelta = JSON.parse(readFileSync(`${dir}/lameziaAirTrafficMonthly.delta.json`, 'utf8'));
           const airBase = JSON.parse(readFileSync(`${dir}/lameziaAirTrafficMonthly.json`, 'utf8'));
           if (!air || air.latest_observation !== airMetadata.latest_data_point ||
-              air.monitoring_cadence !== 'paused' || air.automation_status !== 'paused') {
-            throw new Error('Airport freshness manifest must match airport metadata and report the reuse hold.');
+              air.source !== airMetadata.source ||
+              air.monitoring_cadence !== 'paused' || air.automation_status !== 'paused' ||
+              !['integrity_only', 'failed'].includes(air.source_check_status)) {
+            throw new Error('Airport freshness must match metadata and distinguish integrity from source checks.');
           }
           if (airDelta.base_latest_month !== airBase.metadata.latest_complete_month) {
             throw new Error('Airport delta must start exactly after the immutable historical snapshot.');

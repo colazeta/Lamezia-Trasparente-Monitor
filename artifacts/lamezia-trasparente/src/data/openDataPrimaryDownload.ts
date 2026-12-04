@@ -1,4 +1,4 @@
-import airTrafficDataUrl from "./generated/lameziaAirTrafficMonthly.json?url";
+import { LAMEZIA_AIR_TRAFFIC_DATA_URL } from "./lameziaAirTraffic";
 import climateDataUrl from "./generated/lameziaClimateDaily.json?url";
 import familiesChildrenDataUrl from "./generated/lameziaFamiliesChildren.json?url";
 import foreignResidentsDataUrl from "./generated/lameziaForeignResidentsAgeSex.json?url";
@@ -21,7 +21,7 @@ const SPECIALIST_DOWNLOADS: Record<string, OpenDataPrimaryDownload> = {
     format: "JSON",
   },
   "lamezia-air-traffic-monthly": {
-    url: airTrafficDataUrl,
+    url: LAMEZIA_AIR_TRAFFIC_DATA_URL,
     downloadName: "lamezia-traffico-aeroportuale-mensile.json",
     format: "JSON",
   },

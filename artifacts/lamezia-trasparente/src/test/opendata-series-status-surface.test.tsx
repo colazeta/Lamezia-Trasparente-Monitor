@@ -88,7 +88,7 @@ describe("Open Data discovery surface", () => {
       scope.getByText(`Ultimo dato: ${airTraffic!.latest_observation_label}`),
     ).toBeInTheDocument();
     expect(
-      scope.getByText(/Fonte mensile · Nuovi dati in attesa di verifica del riuso/i),
+      scope.getByText(/Fonte mensile · Integrità della copia verificata; nessun controllo automatico della fonte/i),
     ).toBeInTheDocument();
     expect(
       scope.getByText("Ultimo dato: Risorsa corrente"),

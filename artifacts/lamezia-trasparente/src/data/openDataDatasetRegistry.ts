@@ -1,3 +1,4 @@
+import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.json";
 import {
   LAMEZIA_OPEN_DATA_SERIES_BY_ID,
   type LameziaOpenDataSeriesStatusItem,
@@ -123,9 +124,8 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     dataType: "Serie temporale mensile",
     description:
       "Passeggeri, movimenti e cargo dello scalo SUF, estratti dai file mensili Assaeroporti e pubblicati come JSON statico.",
-    updateCadence:
-      "Aggiornamento mensile quando Assaeroporti pubblica il nuovo file Excel di traffico aeroportuale.",
-    sourceLabel: "Assaeroporti - Dati di traffico aeroportuale",
+    updateCadence: airTrafficMetadata.update_policy,
+    sourceLabel: airTrafficMetadata.source,
     detailKind: "air-traffic-monthly",
     themeId: "mobility-connections",
     subtheme: "Trasporto aereo",

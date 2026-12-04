@@ -54,8 +54,8 @@ async function main() {
         monitoringCadence: "paused",
         monitoringCadenceLabel: "Verifica periodica della fonte non attiva",
         automationStatus: "paused",
-        automationStatusLabel: "Aggiornamento sospeso in attesa di autorizzazione al riuso",
-        updatePolicy: "La serie già pubblicata resta consultabile. Il controllo tecnico dello snapshot non verifica nuovi dati alla fonte.",
+        automationStatusLabel: "Aggiornamento manuale dopo verifica della fonte",
+        updatePolicy: airport.update_policy,
       }),
       buildSeries({
         id: "lamezia-demographic-trend",
@@ -138,7 +138,7 @@ async function main() {
   const checkLabels = {
     checked: "Fonte verificata; aggiornamento automatico previsto",
     failed: "Controllo non riuscito; ultimo dato verificato conservato",
-    review_required: "Nuovi dati in attesa di verifica del riuso",
+    integrity_only: "Integrità della copia verificata; nessun controllo automatico della fonte",
   };
   if (!reports || typeof reports !== "object" || Array.isArray(reports) ||
       Object.entries(reports).some(([id, state]) =>

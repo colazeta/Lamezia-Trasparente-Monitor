@@ -1,5 +1,5 @@
 import airTrafficData from "./generated/lameziaAirTrafficMonthly.json";
-import airTrafficDataUrl from "./generated/lameziaAirTrafficMonthly.json?url";
+import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.json";
 import airTrafficDelta from "./generated/lameziaAirTrafficMonthly.delta.json";
 
 type LameziaAirTrafficMonthlyRow = [
@@ -126,6 +126,9 @@ export const LAMEZIA_AIR_TRAFFIC_DATA: LameziaAirTrafficDataset = {
   ...rawAirTrafficData,
   metadata: {
     ...rawAirTrafficData.metadata,
+    source: airTrafficMetadata.source,
+    licence_or_terms_note: airTrafficMetadata.licence_or_terms_note,
+    update_policy: airTrafficMetadata.update_policy,
     generated_at:
       rawAirTrafficDelta.generated_at || rawAirTrafficData.metadata.generated_at,
     latest_complete_month:
@@ -143,23 +146,13 @@ export const LAMEZIA_AIR_TRAFFIC_DATA: LameziaAirTrafficDataset = {
 
 const downloadableAirTrafficData = {
   ...rawAirTrafficData,
-  metadata: {
-    ...rawAirTrafficData.metadata,
-    generated_at: LAMEZIA_AIR_TRAFFIC_DATA.metadata.generated_at,
-    latest_complete_month:
-      LAMEZIA_AIR_TRAFFIC_DATA.metadata.latest_complete_month,
-    months: LAMEZIA_AIR_TRAFFIC_DATA.metadata.months,
-    source_period_end: LAMEZIA_AIR_TRAFFIC_DATA.metadata.source_period_end,
-  },
+  metadata: LAMEZIA_AIR_TRAFFIC_DATA.metadata,
   monthly_rows: mergedMonthlyRows,
 };
 
-export const LAMEZIA_AIR_TRAFFIC_DATA_URL =
-  typeof window === "undefined"
-    ? airTrafficDataUrl
-    : `data:application/json;charset=utf-8,${encodeURIComponent(
-        JSON.stringify(downloadableAirTrafficData),
-      )}`;
+export const LAMEZIA_AIR_TRAFFIC_DATA_URL = `data:application/json;charset=utf-8,${encodeURIComponent(
+  JSON.stringify(downloadableAirTrafficData),
+)}`;
 
 export const LAMEZIA_AIR_TRAFFIC_YEARS = Array.from(
   new Set(LAMEZIA_AIR_TRAFFIC_DATA.monthly.map((record) => record.year)),

@@ -86,18 +86,18 @@ function fixture(t) {
   return { root, read, source, getJson, change, materialize, buildManifest, run };
 }
 
-test("permits verified municipal output while airport is held without downloading fresh airport observations", async (t) => {
+test("permits verified municipal output while checking only stored airport data", async (t) => {
   const f = fixture(t);
   const airportBytes = f.read("lameziaAirTrafficMonthly.delta.json");
   f.change(demographic);
   const result = await refreshOpenData({ root: f.root, getJson: f.getJson, run: f.run });
-  assert.equal(result.states[airport], "review_required");
+  assert.equal(result.states[airport], "integrity_only");
   assert.deepEqual(result.failures, []);
   assert.equal(JSON.parse(f.read(municipal[demographic][0])).metadata.resource_hash, "verified-source-hash");
   assert.equal(f.read("lameziaAirTrafficMonthly.delta.json"), airportBytes);
   const independentBuild = f.buildManifest();
-  assert.equal(independentBuild.get(airport).source_check_status, "review_required");
-  assert.match(independentBuild.get(airport).automation_status_label, /verifica del riuso/);
+  assert.equal(independentBuild.get(airport).source_check_status, "integrity_only");
+  assert.match(independentBuild.get(airport).automation_status_label, /nessun controllo automatico della fonte/);
   assert.equal(result.states[demographic], "checked");
   assert.equal(independentBuild.get(istatTrend).source_url, "https://demo.istat.it/");
   assert.ok(!Object.hasOwn(independentBuild.get(istatTrend), "source_check_status"));

@@ -102,7 +102,8 @@ describe("Lamezia Open Data monitored series freshness", () => {
     ).toMatchObject({
       monitoring_cadence: "paused",
       automation_status: "paused",
-      automation_status_label: "Nuovi dati in attesa di verifica del riuso",
+      automation_status_label: "Integrità della copia verificata; nessun controllo automatico della fonte",
+      source_check_status: "integrity_only",
     });
     expect(
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-demographic-trend")
