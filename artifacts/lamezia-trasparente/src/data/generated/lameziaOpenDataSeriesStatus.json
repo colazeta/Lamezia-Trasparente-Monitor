@@ -19,7 +19,7 @@
       "monitoring_cadence": "daily",
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
-      "automation_status_label": "Aggiornamento automatico",
+      "automation_status_label": "Controllo automatico previsto",
       "update_policy": "Aggiornamento giornaliero pianificato al mattino presto (Europe/Rome): la pipeline richiede il giorno precedente e pubblica il JSON statico solo se la fonte restituisce nuovi dati completi."
     },
     {
@@ -40,8 +40,9 @@
       "monitoring_cadence": "daily",
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
-      "automation_status_label": "Aggiornamento automatico",
-      "update_policy": "Aggiornamento mensile quando Assaeroporti pubblica un nuovo file Excel di traffico aeroportuale."
+      "automation_status_label": "Nuovi dati in attesa di verifica del riuso",
+      "update_policy": "Aggiornamento mensile quando Assaeroporti pubblica un nuovo file Excel di traffico aeroportuale.",
+      "source_check_status": "review_required"
     },
     {
       "id": "lamezia-demographic-trend",
@@ -61,7 +62,7 @@
       "monitoring_cadence": "daily",
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
-      "automation_status_label": "Aggiornamento automatico",
+      "automation_status_label": "Controllo automatico previsto",
       "update_policy": "Aggiornamento automatico sulle fonti ISTAT: le nuove release vengono acquisite nel layer demografico versionato e le versioni precedenti restano conservate."
     },
     {
@@ -103,8 +104,9 @@
       "monitoring_cadence": "daily",
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
-      "automation_status_label": "Aggiornamento automatico",
-      "update_policy": "Aggiornamento settimanale dal Portale OpenData del Comune di Lamezia Terme quando la risorsa CSV pubblica cambia."
+      "automation_status_label": "Fonte verificata; aggiornamento automatico previsto",
+      "update_policy": "Aggiornamento settimanale dal Portale OpenData del Comune di Lamezia Terme quando la risorsa CSV pubblica cambia.",
+      "source_check_status": "checked"
     },
     {
       "id": "lamezia-families-children",
@@ -124,8 +126,9 @@
       "monitoring_cadence": "daily",
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
-      "automation_status_label": "Aggiornamento automatico",
-      "update_policy": "Aggiornamento settimanale dal Portale OpenData del Comune di Lamezia Terme quando la risorsa CSV pubblica cambia."
+      "automation_status_label": "Fonte verificata; aggiornamento automatico previsto",
+      "update_policy": "Aggiornamento settimanale dal Portale OpenData del Comune di Lamezia Terme quando la risorsa CSV pubblica cambia.",
+      "source_check_status": "checked"
     }
   ]
 }
