@@ -86,18 +86,36 @@ function fixture(t) {
   return { root, read, source, getJson, change, materialize, buildManifest, run };
 }
 
-test("permits verified municipal output while airport is held without downloading fresh airport observations", async (t) => {
+test("rejects stale airport credit during the actual integrity check", (t) => {
+  const f = fixture(t);
+  const publication = "scripts/lamezia-air-traffic-publication.mjs";
+  for (const script of [airportGate, publication]) {
+    copyFileSync(join(rootRepo, script), join(f.root, script));
+  }
+  const check = () => spawnSync(process.execPath, [join(f.root, airportGate)],
+    { cwd: f.root, encoding: "utf8" });
+  assert.equal(check().status, 0);
+  const file = "lameziaAirTrafficMonthly.metadata.json";
+  const metadata = JSON.parse(f.read(file));
+  metadata.source = "Assaeroporti";
+  writeFileSync(join(f.root, dirPath, file), JSON.stringify(metadata));
+  const failed = check();
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /match the generated release and source attribution/);
+});
+
+test("permits verified municipal output while checking only stored airport data", async (t) => {
   const f = fixture(t);
   const airportBytes = f.read("lameziaAirTrafficMonthly.delta.json");
   f.change(demographic);
   const result = await refreshOpenData({ root: f.root, getJson: f.getJson, run: f.run });
-  assert.equal(result.states[airport], "review_required");
+  assert.equal(result.states[airport], "integrity_only");
   assert.deepEqual(result.failures, []);
   assert.equal(JSON.parse(f.read(municipal[demographic][0])).metadata.resource_hash, "verified-source-hash");
   assert.equal(f.read("lameziaAirTrafficMonthly.delta.json"), airportBytes);
   const independentBuild = f.buildManifest();
-  assert.equal(independentBuild.get(airport).source_check_status, "review_required");
-  assert.match(independentBuild.get(airport).automation_status_label, /verifica del riuso/);
+  assert.equal(independentBuild.get(airport).source_check_status, "integrity_only");
+  assert.match(independentBuild.get(airport).automation_status_label, /nessun controllo automatico della fonte/);
   assert.equal(result.states[demographic], "checked");
   assert.equal(independentBuild.get(istatTrend).source_url, "https://demo.istat.it/");
   assert.ok(!Object.hasOwn(independentBuild.get(istatTrend), "source_check_status"));

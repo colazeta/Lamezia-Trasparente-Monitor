@@ -24,6 +24,9 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
     const chart = screen.getByRole("img", {
       name: /Grafico del traffico aeroportuale mensile/i,
     });
+    expect(screen.getByRole("link", {
+      name: "Fonte: Assaeroporti, Associazione Italiana Gestori Aeroporti",
+    })).toHaveAttribute("href", "https://assaeroporti.com/dati-di-traffico/");
     const previousYear = LAMEZIA_AIR_TRAFFIC_LATEST_YEAR - 1;
 
     expect(screen.getByText(`Totale ${previousYear}`)).toBeInTheDocument();
@@ -32,16 +35,19 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
         `barre ${LAMEZIA_AIR_TRAFFIC_LATEST_YEAR} · linea ${previousYear}`,
       ),
     ).toBeInTheDocument();
-    expect(chart.querySelectorAll("circle")).toHaveLength(7);
+    expect(chart.querySelectorAll("circle")).toHaveLength(10);
     expect(
       within(chart).getByRole("group", {
-        name: /luglio 2026: 426\.310 passeggeri; 349\.618 nello stesso mese dell'anno precedente; variazione \+21,9%/i,
+        name: /ottobre 2026: 316\.447 passeggeri; 268\.676 nello stesso mese dell'anno precedente; variazione \+17,8%/i,
       }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByText("Dettagli del dataset"));
+    expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute(
+      "href", "/data/public/opendata/lamezia-traffico-aeroportuale-mensile.json",
+    );
     expect(
-      screen.getByText(/luglio 2026 · \+21,9% sullo stesso mese del 2025/i),
+      screen.getByText(/ottobre 2026 · \+17,8% sullo stesso mese del 2025/i),
     ).toBeInTheDocument();
     expect(screen.getAllByText(/sullo stesso periodo del 2025/i)).toHaveLength(
       3,
