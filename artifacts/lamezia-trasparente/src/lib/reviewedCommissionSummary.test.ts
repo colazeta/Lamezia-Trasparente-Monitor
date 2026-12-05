@@ -6,7 +6,7 @@ import { summarizeReviewedCommissions } from "@/lib/reviewedCommissionSummary";
 describe("summarizeReviewedCommissions", () => {
   it("derives the public tranche counts from the reviewed records", () => {
     expect(summarizeReviewedCommissions(councilSessionV0ReviewedRecords)).toBe(
-      "68 sedute di Commissione trascritte dagli allegati ufficiali: 2 della I, 6 della II, 12 della III, 23 della IV, 16 della V, 8 della VI e 1 congiunta III–IV",
+      "76 sedute di Commissione trascritte dagli allegati ufficiali: 2 della I, 6 della II, 12 della III, 28 della IV, 19 della V, 8 della VI e 1 congiunta III–IV",
     );
   });
 

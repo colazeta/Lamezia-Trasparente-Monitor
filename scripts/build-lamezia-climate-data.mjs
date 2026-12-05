@@ -65,7 +65,11 @@ const requestedEndDate =
   });
 
 const sourceUrl = buildOpenMeteoUrl(startDate, requestedEndDate);
-const existingRecords = await readExistingRawRecords(outputPath);
+const existingDataset = await readExistingDataset(outputPath);
+const existingRecords = Array.isArray(existingDataset?.daily)
+  ? existingDataset.daily.map(toRawRecordFromExisting).filter(isCompleteRawRecord)
+      .sort((a, b) => a.date.localeCompare(b.date))
+  : [];
 const canUseExistingRecords =
   process.env.LAMEZIA_CLIMATE_FULL_REFRESH !== "1" &&
   existingRecords.length > 0 &&
@@ -84,6 +88,25 @@ const chunks =
   fetchStartDate <= requestedEndDate
     ? buildMonthChunks(fetchStartDate, requestedEndDate)
     : [];
+// If this exact interval is already covered, neither source was contacted.
+// Preserve the original materialisation time and request provenance, rather
+// than create a metadata-only proposal for data that was only read locally.
+if (canUseExistingRecords && latestBaseDate === requestedEndDate &&
+    baseRecords[0]?.date === startDate && baseRecords.length === existingDataset.daily.length) {
+  const prior = await readExistingDataset(metadataOutputPath);
+  const original = existingDataset.metadata;
+  if (!baseRecords.every((record, i) => i === 0 || record.date === nextIsoDate(baseRecords[i - 1].date)) ||
+      prior?.schema_version !== 1 || prior.dataset_id !== "lamezia-climate-daily" ||
+      original?.latest_complete_date !== requestedEndDate ||
+      prior.latest_data_point !== requestedEndDate || prior.record_count !== baseRecords.length ||
+      !Number.isFinite(Date.parse(original.generated_at)) || prior.generated_at !== original.generated_at ||
+      prior.source_url !== original.source_url) {
+    throw new Error("Existing climate snapshot or metadata is inconsistent; preserve it and verify before rebuilding.");
+  }
+  console.log(`Climate snapshot already covers ${requestedEndDate}; retained unchanged without contacting the source.`);
+  process.exit(0);
+}
+
 const fetchStats = { archiveRequests: 0, recentRequests: 0 };
 const fetchedRecords = [];
 
@@ -212,21 +235,11 @@ function buildOpenMeteoRecentUrl(start, end) {
   return url.toString();
 }
 
-async function readExistingRawRecords(filePath) {
+async function readExistingDataset(filePath) {
   try {
-    const dataset = JSON.parse(await readFile(filePath, "utf8"));
-    if (!Array.isArray(dataset.daily)) {
-      return [];
-    }
-
-    return dataset.daily
-      .map(toRawRecordFromExisting)
-      .filter(isCompleteRawRecord)
-      .sort((a, b) => a.date.localeCompare(b.date));
+    return JSON.parse(await readFile(filePath, "utf8"));
   } catch (error) {
-    if (error?.code === "ENOENT") {
-      return [];
-    }
+    if (error?.code === "ENOENT") return null;
     throw error;
   }
 }

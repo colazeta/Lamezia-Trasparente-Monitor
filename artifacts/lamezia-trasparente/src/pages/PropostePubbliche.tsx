@@ -17,6 +17,7 @@ import { CivicPracticeCard } from "@/components/civic-practices/CivicPracticeCar
 import { ProposalArchiveTimeline } from "@/components/ProposalArchiveTimeline";
 import { ProposalDossierCard } from "@/components/ProposalDossierCard";
 import { ProposalMap } from "@/components/ProposalMap";
+import { ScordovilloProgrammeContext } from "@/components/ScordovilloProgrammeContext";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -393,6 +394,8 @@ function ProposalArchive() {
             </div>
             {timelineRange ? <Badge variant="outline" className="capitalize">Periodo: {timelineRange.label}</Badge> : null}
           </div>
+
+          <ScordovilloProgrammeContext proposals={filteredProposals} />
 
           {filteredProposals.length === 0 ? (
             <Card className="mt-3 p-5 text-center">

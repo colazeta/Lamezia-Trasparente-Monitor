@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
+import { JCityGovAlboSnapshot } from "@/components/JCityGovAlboSnapshot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -77,6 +78,10 @@ type ClassificationStat = {
 const ALL_SECTORS = "all";
 const ALL_ACT_CATEGORIES = "all";
 const CIVIC_TIMEZONE = "Europe/Rome";
+// The Comune maintains the links to the current portal and to the former
+// provider. The snapshot's source_url below remains its historical provenance.
+const MUNICIPAL_ALBO_PAGE =
+  "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio";
 const PULSE_LIMIT = 6;
 const PAGE_SIZE = 25;
 
@@ -572,7 +577,7 @@ function AlboArchive({
     <section className="mt-8" aria-labelledby="archivio-corrente-heading">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <span className="eyebrow text-primary">Archivio corrente</span>
+          <span className="eyebrow text-primary">Archivio del monitor</span>
           <h2
             id="archivio-corrente-heading"
             ref={headingRef}
@@ -595,7 +600,7 @@ function AlboArchive({
           rel="noreferrer"
           className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
         >
-          Fonte ufficiale
+          Fonte dell’archivio del monitor
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
@@ -912,8 +917,8 @@ export function Albo() {
   return (
     <>
       <PageMeta
-        title="Albo Pretorio civico — cosa è cambiato oggi"
-        description="Ultimi atti e variazioni dell'Albo Pretorio di Lamezia Terme, organizzati per capire cosa è cambiato e risalire sempre alla fonte ufficiale."
+        title="Albo Pretorio civico — archivio e fonte comunale"
+        description="Consulta gli atti acquisiti dal monitor civico di Lamezia Terme oppure raggiungi l’Albo Pretorio corrente dalla pagina ufficiale del Comune."
         path="/albo"
       />
 
@@ -922,23 +927,33 @@ export function Albo() {
           <div className="max-w-3xl">
             <span className="eyebrow text-primary">
               <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-              Albo Pretorio · fonte ufficiale acquisita
+              Albo Pretorio · monitor civico
             </span>
             <h1 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-5xl">
               Cosa è successo nell&apos;Albo
             </h1>
             <p className="mt-3 text-base leading-7 text-muted-foreground md:text-lg">
-              Un punto rapido sugli atti pubblicati e sulle variazioni rilevate
-              dal monitor. Per contenuto, allegati e valore legale resta sempre
-              disponibile la fonte istituzionale.
+              L’archivio qui sotto raccoglie gli atti acquisiti dal monitor,
+              non l’elenco corrente. Per gli atti in pubblicazione, gli allegati
+              e il valore legale, consulta la fonte ufficiale del Comune.
             </p>
           </div>
-          <FeedSubscribeButton
-            feedPath="/feeds/albo.xml"
-            title="Albo Pretorio Civico - Lamezia Trasparente"
-            className="w-full justify-center md:w-auto md:shrink-0"
-          />
+          <div className="flex flex-col gap-2 md:shrink-0">
+            <Button asChild className="w-full justify-center md:w-auto">
+              <a href={MUNICIPAL_ALBO_PAGE}>
+                Albo Pretorio corrente del Comune
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Button>
+            <FeedSubscribeButton
+              feedPath="/feeds/albo.xml"
+              title="Albo Pretorio Civico - Lamezia Trasparente"
+              className="w-full justify-center md:w-auto"
+            />
+          </div>
         </header>
+
+        <JCityGovAlboSnapshot />
 
         <AlboArchive
           query={query}
@@ -987,9 +1002,9 @@ export function Albo() {
         <section className="mt-8 rounded-2xl border border-primary/20 bg-primary/5 p-5 md:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <span className="eyebrow text-primary">Ultimo controllo</span>
+              <span className="eyebrow text-primary">Ultimo controllo dell’archivio</span>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl">
-                Cosa è cambiato dall&apos;ultimo controllo
+                Cosa è cambiato dall&apos;ultimo controllo dell’archivio
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Controllo del{" "}
@@ -1046,7 +1061,7 @@ export function Albo() {
             <div>
               <span className="eyebrow text-primary">Digest documentale</span>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight">
-                Oggi nell&apos;Albo
+                In evidenza nell’archivio del monitor
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
                 Aggregazione dei soli metadati degli atti con inizio
@@ -1118,7 +1133,7 @@ export function Albo() {
             <div className="mt-5 grid gap-5 lg:grid-cols-2">
               <div>
                 <h3 className="text-sm font-bold text-foreground">
-                  Stato della fonte
+                  Stato dell’acquisizione del monitor
                 </h3>
                 <dl className="mt-3 space-y-2 text-sm">
                   <MethodRow
@@ -1126,7 +1141,7 @@ export function Albo() {
                     value={ALBO_OPERATIONAL_STATUS.source}
                   />
                   <MethodRow
-                    label="Ultimo aggiornamento"
+                    label="Ultimo aggiornamento del monitor"
                     value={formatCivicDateTime(
                       ALBO_OPERATIONAL_STATUS.last_update,
                     )}

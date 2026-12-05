@@ -1,4 +1,5 @@
 import type { PnrrViewProject } from "@/data/lameziaPnrr";
+import { getRelatedMunicipalAttachment } from "@/lib/pnrrRelatedMunicipalAttachments";
 
 export type PnrrEvidenceDatePrecision = "day" | "year";
 
@@ -133,6 +134,7 @@ export function buildPnrrEvidenceTimeline(
   }
 
   for (const [index, attachment] of project.attachments.entries()) {
+    if (getRelatedMunicipalAttachment(project.cup, attachment.url)) continue;
     const exactDate = parseExactDate(attachment.documentDate);
     const yearDate = exactDate ? null : parseYear(attachment.documentYear);
     const parsedDate = exactDate ?? yearDate;

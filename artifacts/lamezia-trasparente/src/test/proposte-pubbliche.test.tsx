@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Router as WouterRouter } from "wouter";
 
@@ -55,6 +55,7 @@ describe("proposte civiche", () => {
       "scordovillo-consiglio-aperto-trasparenza-futuro-nazionale-2026",
       "scordovillo-consiglio-aperto-pd-azione-per-vivere-bene-2026",
       "centro-fibrosi-cistica-lamezia-tutela-spazi-lifc-2026",
+      "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026",
     ].sort());
   });
 
@@ -63,27 +64,58 @@ describe("proposte civiche", () => {
 
     expect(screen.getByRole("heading", { name: "Proposte civiche" })).toBeInTheDocument();
     expect(screen.getByText("Stato documentale, non politico.")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Distribuzione temporale" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Nascita" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Sviluppi" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Localizzazione")).toBeInTheDocument();
-    expect(screen.getByLabelText("Area locale")).toBeInTheDocument();
-    expect(screen.getByLabelText("Materia")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Materia PA")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("Tema")).not.toBeInTheDocument();
-    expect(screen.getByLabelText("Promotore")).toBeInTheDocument();
-    expect(screen.getByLabelText("Anno")).toBeInTheDocument();
-    expect(screen.getByLabelText("Stato")).toBeInTheDocument();
-    expect(screen.getByLabelText("Canale")).toBeInTheDocument();
-    expect(screen.getAllByText("A chi è rivolta").length).toBeGreaterThan(0);
+    const timeline = within(screen.getByRole("region", { name: "Distribuzione temporale" }));
+    expect(timeline.getByRole("heading", { name: "Distribuzione temporale" })).toBeInTheDocument();
+    expect(timeline.getByRole("button", { name: "Nascita" })).toBeInTheDocument();
+    expect(timeline.getByRole("button", { name: "Sviluppi" })).toBeInTheDocument();
+    const filters = within(screen.getByRole("region", { name: "Filtri" }));
+    expect(filters.getByLabelText("Localizzazione")).toBeInTheDocument();
+    expect(filters.getByLabelText("Area locale")).toBeInTheDocument();
+    expect(filters.getByLabelText("Materia")).toBeInTheDocument();
+    expect(filters.queryByLabelText("Materia PA")).not.toBeInTheDocument();
+    expect(filters.queryByLabelText("Tema")).not.toBeInTheDocument();
+    expect(filters.getByLabelText("Promotore")).toBeInTheDocument();
+    expect(filters.getByLabelText("Anno")).toBeInTheDocument();
+    expect(filters.getByLabelText("Stato")).toBeInTheDocument();
+    expect(filters.getByLabelText("Canale")).toBeInTheDocument();
+    const archive = within(screen.getByRole("region", { name: "Dossier" }));
+    expect(archive.getAllByText("A chi è rivolta").length).toBeGreaterThan(0);
     expect(screen.queryByText(/^Destinatario$/)).not.toBeInTheDocument();
     expect(
-      screen.getByText("Pubblicazione digitale di convocazioni e ordini del giorno"),
+      archive.getByText("Pubblicazione digitale di convocazioni e ordini del giorno"),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Sottoscrizione digitale di iniziative, istanze e petizioni"),
+      archive.getByText("Sottoscrizione digitale di iniziative, istanze e petizioni"),
     ).toBeInTheDocument();
-  }, 60_000); // Rendering dell’archivio completo in CI concorrente: si mantengono tutte le assertion.
+
+    const update = archive.getByRole("complementary", {
+      name: "Scordovillo: tre demolizioni e 15 persone ricollocate",
+    });
+    expect(within(update).getByText("3 dicembre 2026")).toHaveAttribute("datetime", "2026-12-03");
+    expect(
+      within(update).getByText(/62 dei 97 nuclei censiti, pari a 270 persone su 403/),
+    ).toBeInTheDocument();
+    expect(within(update).getByText(/non un esito della seduta/)).toBeInTheDocument();
+    expect(
+      within(update).getByRole("link", { name: "ANSA: nota della Prefettura" }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringContaining("701b9dd3-38f3-47da-82dd-11b84d76ef69"),
+    );
+    expect(
+      within(update).getByRole("link", { name: /La stessa nota ripubblicata/ }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringContaining("/435700/"),
+    );
+    expect(
+      within(update).getByRole("link", { name: "Contesto del Consiglio aperto del 19 novembre" }),
+    ).toHaveAttribute(
+      "href",
+      "/convocazioni/editorial-consiglio-aperto-scordovillo-2026-11",
+    );
+    expect(update.closest("details")).toBeNull();
+  }, 60_000); // Rendering dell’archivio completo in CI concorrente.
 
   it("mostra solo materie primarie effettivamente utilizzate, conservando le altre nel backend", () => {
     renderProposteCiviche();
@@ -151,6 +183,9 @@ describe("proposte civiche", () => {
     ).toBeInTheDocument();
     expect(
       screen.queryByText(/Continuità e avvio dei tre asili nido comunali/i),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: /Scordovillo: tre demolizioni/ }),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByText(/Sicurezza e vivibilità di Piazza Italia/i),
