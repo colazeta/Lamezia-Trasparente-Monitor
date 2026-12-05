@@ -259,6 +259,38 @@ export function Opendata() {
             selectedTheme={selectedTheme}
           />
 
+          {selectedTheme?.id === "mobility-connections" && (
+            <section
+              aria-labelledby="opendata-rail-reference"
+              className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+                Fonte esterna
+              </p>
+              <h2
+                id="opendata-rail-reference"
+                className="mt-1 font-display text-lg font-bold text-foreground"
+              >
+                Frequentazione delle stazioni ferroviarie
+              </h2>
+              <p className="mt-1 max-w-prose text-sm text-muted-foreground">
+                La mappa RFI permette di consultare le fasce di frequentazione
+                del 2025 per Lamezia Terme Centrale, Nicastro e Sambiase.
+                Sono stime dei viaggiatori medi al giorno, non conteggi puntuali.
+                I dati sono consultabili alla fonte e non sono ripubblicati qui.
+              </p>
+              <a
+                className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href="https://www.rfi.it/it/stazioni/pagine-stazioni/le-nostre-stazioni-classificazione-numeri-e-performance-che-le-identificano/i-dati-di-frequentazione-delle-stazioni.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Consulta fonte e mappa RFI
+                <ExternalLink aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </section>
+          )}
+
           <MunicipalCatalog
             debouncedSearch={debouncedCatalogSearch}
             onSearch={setCatalogSearch}
