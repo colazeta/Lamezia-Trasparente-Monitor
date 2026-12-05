@@ -176,7 +176,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
       "Estendere l’esenzione agli accompagnatori."
     ],
     "expectedOutcome": "Introdurre nel regolamento le esenzioni richieste.",
-    "editorialNote": "Il contenuto dell’art. 5 dello schema è riferito dal consigliere: il testo originale non è acquisito. L’annuncio di una modifica in commissione non prova deposito, discussione, approvazione o attuazione. Distinta dalle richieste Federalberghi e ACU. L’art. 4 del d.lgs. 23/2011 documenta la potestà regolamentare comunale in materia di esenzioni; non sono accertati i requisiti della specifica misura."
+    "editorialNote": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 3 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. L’annuncio del consigliere non prova deposito, discussione, approvazione o attuazione della richiesta, distinta da quelle di Federalberghi e ACU."
   },
   "trasporto-pubblico-serale-progetto-civico-italia-2026": {
     "proposalId": "trasporto-pubblico-serale-progetto-civico-italia-2026",

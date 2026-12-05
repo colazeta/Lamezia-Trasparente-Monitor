@@ -26,7 +26,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import istatReference from "@/data/generated/lameziaIstatResidentsReference.json";
 
 const SERIES_KEY = "population-resident-jan1";
@@ -133,7 +132,9 @@ function referenceStatus(flag: string | null) {
   return "Stato non indicato nella fonte";
 }
 
-function IstatPopulationReference({ unavailable }: { unavailable: boolean }) {
+type ArchiveState = "checking" | "unavailable" | "empty";
+
+function IstatPopulationReference({ archiveState }: { archiveState: ArchiveState }) {
   const { observations, retrievedAt } = istatReference;
   const latest = observations[observations.length - 1]!;
   const date = new Intl.DateTimeFormat("it-IT", {
@@ -144,9 +145,11 @@ function IstatPopulationReference({ unavailable }: { unavailable: boolean }) {
       <CardHeader>
         <CardTitle>Popolazione residente al 1° gennaio</CardTitle>
         <CardDescription>
-          {unavailable
-            ? "L’archivio delle revisioni non è raggiungibile."
-            : "L’archivio delle revisioni non contiene ancora osservazioni per questa serie."}{" "}
+          {archiveState === "checking"
+            ? "Verifica dell’archivio delle revisioni in corso."
+            : archiveState === "unavailable"
+              ? "L’archivio delle revisioni non è raggiungibile."
+              : "L’archivio delle revisioni non contiene ancora osservazioni per questa serie."}{" "}
           Qui è disponibile un estratto della fonte ISTAT; non include la cronologia delle revisioni.
         </CardDescription>
       </CardHeader>
@@ -208,17 +211,12 @@ export function PopulationHistoryPanel() {
     [points],
   );
 
-  if (isLoading) {
-    return (
-      <div className="mb-8 space-y-4">
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-72 w-full rounded-xl" />
-      </div>
-    );
-  }
-
   if (!data || points.length === 0) {
-    return <IstatPopulationReference unavailable={isError} />;
+    return (
+      <IstatPopulationReference
+        archiveState={isLoading ? "checking" : isError ? "unavailable" : "empty"}
+      />
+    );
   }
 
   return (

@@ -54,6 +54,13 @@ function stagedPathsFromGitAddBlocks(contents: string) {
   return paths;
 }
 
+test("Albo schedule agrees with the Rome runtime window in winter and summer", () => {
+  assert.match(workflow, /schedule:\s*(?:#[^\n]*\n\s*)*- cron: "10 8-20 \* \* \*"\s+timezone: "Europe\/Rome"/);
+  assert.match(workflow, /rome_hour="\$\(TZ=Europe\/Rome date \+%H\)"/);
+  assert.match(workflow, /"\$rome_hour" -ge 8.*"\$rome_hour" -le 20/);
+  assert.match(workflow, /if: steps\.rome_window\.outputs\.should_run == 'true'/);
+});
+
 test("Albo ingestion workflow stages only public-safe Albo outputs", () => {
   const refreshArguments = workflow.match(
     /bash scripts\/submit-data-refresh-pr\.sh jcitygov\s*\n\s*"[^"\n]+"\s*\n\s*([^\n]+)/,

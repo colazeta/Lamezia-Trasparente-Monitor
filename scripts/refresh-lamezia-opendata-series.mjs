@@ -51,11 +51,10 @@ export async function refreshOpenData({
   const failures = [];
   try {
     run("scripts/check-lamezia-air-traffic-delta.mjs", { root });
-    // The existing snapshot is preserved, but a public source alone does not
-    // authorize redistributing fresh Assaeroporti observations. The existing
-    // standalone acquisition tool remains available for sanctioned private use.
-    states[AIRPORT_ID] = "review_required";
-    console.warn(`${AIRPORT_ID}: new data held for reuse review; keeping the last verified snapshot.`);
+    // A data-reuse authorization is not authorization for scheduled retrieval.
+    // This job validates the published copy only; it does not contact the source.
+    states[AIRPORT_ID] = "integrity_only";
+    console.log(`${AIRPORT_ID}: published copy integrity verified; source not checked.`);
   } catch (error) {
     states[AIRPORT_ID] = "failed";
     failures.push(AIRPORT_ID);

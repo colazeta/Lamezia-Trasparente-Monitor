@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import airTrafficMetadata from "../data/generated/lameziaAirTrafficMonthly.metadata.json";
+import residentsReference from "../data/generated/lameziaIstatResidentsReference.json";
 import climateMetadata from "../data/generated/lameziaClimateDaily.metadata.json";
 import foreignResidentsData from "../data/generated/lameziaForeignResidentsAgeSex.json";
 import {
@@ -14,15 +15,15 @@ describe("Lamezia Open Data monitored series freshness", () => {
 
     expect(LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY).toEqual({
       total: 6,
-      automated: 5,
-      monitoredDaily: 5,
+      automated: 4,
+      monitoredDaily: 4,
     });
     expect(new Set(ids).size).toBe(6);
 
     for (const series of LAMEZIA_OPEN_DATA_SERIES) {
       expect(series.source_url.startsWith("https://")).toBe(true);
-      expect(["active", "manual"]).toContain(series.automation_status);
-      expect(["daily", "release-driven"]).toContain(series.monitoring_cadence);
+      expect(["active", "manual", "paused"]).toContain(series.automation_status);
+      expect(["daily", "release-driven", "paused"]).toContain(series.monitoring_cadence);
       expect(["daily", "weekly", "monthly", "release-driven"]).toContain(
         series.source_cadence,
       );
@@ -36,7 +37,7 @@ describe("Lamezia Open Data monitored series freshness", () => {
     }
   });
 
-  it("tracks static observations without duplicating the canonical demographic period", () => {
+  it("dates the published ISTAT reference without implying canonical API availability", () => {
     expect(
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-climate-daily")
         ?.latest_observation,
@@ -49,12 +50,15 @@ describe("Lamezia Open Data monitored series freshness", () => {
     const demographic = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(
       "lamezia-demographic-trend",
     );
-    expect(demographic?.latest_observation).toBeNull();
+    const latestReference = [...residentsReference.observations].sort(
+      (a, b) => b.year - a.year,
+    )[0]!;
+    expect(demographic?.latest_observation).toBe(`${latestReference.year}-01-01`);
     expect(demographic?.latest_observation_label).toBe(
-      "Serie corrente via API",
+      `1 gen ${latestReference.year} (${latestReference.observationStatus === "e" ? "stima ISTAT" : "estratto ISTAT"})`,
     );
     expect(demographic?.latest_observation_note).toContain(
-      "API demografica canonica",
+      "non alla disponibilità dell’API demografica canonica",
     );
     expect(demographic?.source).toContain("ISTAT");
 
@@ -97,6 +101,14 @@ describe("Lamezia Open Data monitored series freshness", () => {
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-air-traffic-monthly")
         ?.source_cadence,
     ).toBe("monthly");
+    expect(
+      LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-air-traffic-monthly"),
+    ).toMatchObject({
+      monitoring_cadence: "paused",
+      automation_status: "paused",
+      automation_status_label: "Integrità della copia verificata; nessun controllo automatico della fonte",
+      source_check_status: "integrity_only",
+    });
     expect(
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-demographic-trend")
         ?.source_cadence,
