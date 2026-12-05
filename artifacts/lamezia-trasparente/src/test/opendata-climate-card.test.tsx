@@ -338,6 +338,24 @@ describe("OpenData climate territory card", () => {
     expect(window.location.search).toBe("?tema=mobility-connections");
   });
 
+  it("links to railway estimates under mobility without advertising a download", () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+
+    const reference = screen.getByRole("region", {
+      name: "Frequentazione delle stazioni ferroviarie",
+    });
+    expect(within(reference).getByText(/non conteggi puntuali/)).toBeInTheDocument();
+    const source = within(reference).getByRole("link", { name: "Consulta fonte e mappa RFI" });
+    expect(source).toHaveAttribute(
+      "href",
+      "https://www.rfi.it/it/stazioni/pagine-stazioni/le-nostre-stazioni-classificazione-numeri-e-performance-che-le-identificano/i-dati-di-frequentazione-delle-stazioni.html",
+    );
+    expect(source).not.toHaveAttribute("download");
+    expect(within(reference).getAllByRole("link")).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
+  });
+
   it("does not start municipal catalogue queries or move focus on a shared airport entry", async () => {
     window.history.replaceState({}, "", "/opendata/?dataset=lamezia-air-traffic-monthly");
     render(<Opendata />);
