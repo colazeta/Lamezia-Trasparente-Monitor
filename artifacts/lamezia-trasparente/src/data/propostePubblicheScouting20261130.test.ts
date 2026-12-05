@@ -332,3 +332,53 @@ describe("Scouting 4 dicembre — via Cerasolo", () => {
   const geo=getProposalGeography(id)!; expect(geo.scope).toBe("area"); expect(geo.areas).toEqual(["sambiase"]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(id)).toBe(false);
  });
 });
+
+
+describe("Scouting 5 dicembre — regolamento soggiorno e riscaldamento scolastico", () => {
+ const rows=[
+  {
+    "id": "imposta-soggiorno-revisione-regolamento-masi-2026",
+    "primary": "9",
+    "secondary": [
+      "2",
+      "7"
+    ],
+    "count": 5,
+    "scope": "citywide",
+    "area": "intera_citta",
+    "source": "https://www.lametino.it/ultime/lamezia-masi-pd-su-imposta-di-soggiorno-regolamento-pieno-di-contraddizioni-va-riscritto.html",
+    "recipient": "Giunta comunale di Lamezia Terme",
+    "authority": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=011G0066&art.dataPubblicazioneGazzetta=2011-03-23&art.flagTipoArticolo=0&art.idArticolo=4&art.idGruppo=0&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
+    "events": [
+      "emersione"
+    ]
+  },
+  {
+    "id": "campanella-fiorentino-riscaldamento-vescio-2026",
+    "primary": "1",
+    "secondary": [],
+    "count": 3,
+    "scope": "area",
+    "area": "nicastro",
+    "source": "https://www.lameziaterme.it/polo-liceale-freddo-studenti-costretti-portare-coperte/",
+    "recipient": "Provincia di Catanzaro — in coordinamento con la dirigenza scolastica",
+    "authority": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=098A7441&atto.dataPubblicazioneGazzetta=1998-08-20&atto.tipoProvvedimento=CIRCOLARE",
+    "events": [
+      "emersione",
+      "aggiornamento"
+    ]
+  }
+] as const;
+ it("preserva il catalogo ufficiale integrale e gli ID univoci",()=>{const subjects=getAllPaPublicServiceSubjects(); expect(subjects).toHaveLength(15); expect(new Set(subjects.map(s=>s.code)).size).toBe(15); subjects.forEach(s=>expect(s.label && s.uri && s.schemeUri && s.authority).toBeTruthy()); expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);});
+ for(const row of rows) it("verifica il record completo "+row.id,()=>{
+ const matches=PUBLIC_PROPOSALS.filter(p=>p.id===row.id); expect(matches).toHaveLength(1); const p=matches[0]!; expect(p.sourceUrl).toBe(row.source); expect(p.institutionalRecipient).toBe(row.recipient);
+ expect(getCanonicalProposalPresentationIds()).toContain(row.id); const c=getCanonicalProposalPresentation(p); expect(c.proposalId).toBe(row.id); expect(c.request).toBeTruthy(); expect(c.measures).toHaveLength(row.count);
+ const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe(row.primary); expect(primary.source).toBe("schema.gov.it / AgID"); const secondaries=getProposalSecondaryPaSubjects(p); expect(secondaries.map(s=>s.code)).toEqual([...row.secondary]); expect(secondaries.every(s=>s.uri!==primary.uri)).toBe(true);
+ const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(row.recipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("partially_verified"); expect(competence.primaryAuthority?.sourceUrl).toBe(row.authority);
+ const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-5-dec-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined();
+ expect(p.events.map(e=>e.type)).toEqual([...row.events]); expect(p.events.every(e=>e.date==="2026-12-04")).toBe(true); expect(p.firstSeen).toBe("2026-12-04"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.linkedActs).toHaveLength(0);
+ const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.publicState).toBe("segnalata"); expect(state.implementation).toBe("none");
+ expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false); expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
+ const g=getProposalGeography(row.id)!; expect(g.scope).toBe(row.scope); expect(g.areas).toEqual([row.area]); expect(g.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
+ });
+});

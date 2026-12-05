@@ -154,6 +154,8 @@ const eu = (code: OfficialFallbackDataThemeCode): ProposalPaSubjectRef => ({
 });
 
 const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
+  "Revisione del regolamento dell’imposta di soggiorno": { primary: ps("9"), secondary: [ps("2"), ps("7")], mappingNote: "Regolazione tributaria primaria; inclusione e turismo come classificazioni secondarie. Nessuna inferenza di competenza." },
+  "Riscaldamento e continuità didattica al Polo liceale Campanella-Fiorentino": { primary: ps("1"), secondary: [], mappingNote: "Manutenzione del servizio scolastico, materia Educazione e formazione. Nessuna inferenza di competenza o attuazione." },
   "Ripristino e verifica dell’illuminazione pubblica a Bucolia e in città": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Illuminazione stradale come richiesta principale; sicurezza pubblica come secondaria. Nessuna inferenza di competenza o attuazione." },
   "Accesso agli elaborati del progetto di Piazza Mazzini": { primary: eu("GOVE"), secondary: [ps("5"), ps("9")], mappingNote: "Accesso consiliare e trasparenza progettuale non rappresentati specificamente dalle 15 materie di servizio. Riutilizzo del fallback ufficiale EU Data Theme GOVE correlato al vocabolario della trasparenza; urbanistica e risorse pubbliche secondarie. Non prova consegna o attuazione." },
   "Manutenzione e sicurezza stradale di via Cassiodoro": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Classificazione della richiesta principale e delle dimensioni complementari; nessuna inferenza di competenza." },

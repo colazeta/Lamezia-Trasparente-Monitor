@@ -134,6 +134,23 @@ export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeograp
     ],
     "points": [],
     "note": "Riferimento stradale nella fonte https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html; area Savutano documentata da https://www.lametino.it/ultimora/lamezia-residenti-puliscono-via-cerasolo.html e ambito della rete dalla fonte https://www.soricalspa.com/avvisi/lamezia-terme-irregolarita-nella-fornitura-idrica-canneto-sambiase-e-caronte/. Nessuna coordinata o perimetro verificato."
+  },
+  "imposta-soggiorno-revisione-regolamento-masi-2026": {
+    "label": "Intero territorio comunale",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "points": [],
+    "note": "Ambito comunale del regolamento, non georeferenziato. Fonte: https://www.lametino.it/ultime/lamezia-masi-pd-su-imposta-di-soggiorno-regolamento-pieno-di-contraddizioni-va-riscritto.html"
+  },
+  "campanella-fiorentino-riscaldamento-vescio-2026": {
+    "label": "Polo liceale Campanella-Fiorentino, Nicastro",
+    "scope": "area",
+    "areas": [
+      "nicastro"
+    ],
+    "points": [],
+    "note": "Localizzazione descrittiva del polo scolastico; sede in via Bachelet documentata dal sito istituzionale https://www.pololicealecampanellafiorentino.edu.it/struttura/istituto-scolastico/; nessun punto o perimetro del guasto verificato. Fonte della richiesta: https://www.lameziaterme.it/polo-liceale-freddo-studenti-costretti-portare-coperte/"
   }
-
 };

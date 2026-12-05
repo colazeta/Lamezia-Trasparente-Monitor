@@ -269,8 +269,43 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
     ],
     "expectedOutcome": "Disporre nuovamente di una fornitura idrica regolare nelle abitazioni interessate.",
     "editorialNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata. Fonte istituzionale: https://www.soricalspa.com/avvisi/lamezia-terme-irregolarita-nella-fornitura-idrica-canneto-sambiase-e-caronte/"
+  },
+  "imposta-soggiorno-revisione-regolamento-masi-2026": {
+    "proposalId": "imposta-soggiorno-revisione-regolamento-masi-2026",
+    "version": "1.0",
+    "title": "Revisione del regolamento dell’imposta di soggiorno",
+    "request": "Correggere e rendere coerente lo schema di regolamento dell’imposta di soggiorno prima dell’approvazione.",
+    "actionTypes": [
+      "regolazione",
+      "trasparenza"
+    ],
+    "measures": [
+      "Uniformare il limite dei pernottamenti soggetti al tributo.",
+      "Chiarire la decorrenza dell’imposta.",
+      "Rendere coerenti le decisioni tariffarie, le stime di gettito e gli effetti sul bilancio.",
+      "Definire le priorità di destinazione del gettito.",
+      "Prevedere un’esenzione specifica per le persone con disabilità e gli accompagnatori necessari."
+    ],
+    "expectedOutcome": "Disporre di uno schema coerente prima della decisione consiliare.",
+    "editorialNote": "La nota di Masi del 4 dicembre chiede la riscrittura dello schema prima dell’approvazione e contesta, tra l’altro, il limite dei pernottamenti, la decorrenza, le tariffe rinviate, la stima di gettito, i riflessi sul bilancio, le destinazioni e le esenzioni. Distinta dalla proposta Nicotera per promotore e per oggetto più ampio, nel medesimo filone. Gli importi riferiti nella nota non sono acquisiti come dati ufficiali; nessun emendamento depositato, approvazione o attuazione documentati."
+  },
+  "campanella-fiorentino-riscaldamento-vescio-2026": {
+    "proposalId": "campanella-fiorentino-riscaldamento-vescio-2026",
+    "version": "1.0",
+    "title": "Ripristino del riscaldamento al Polo liceale Campanella-Fiorentino",
+    "request": "Verificare il guasto e ripristinare il riscaldamento, garantendo nel frattempo lo svolgimento delle lezioni in ambienti riscaldati.",
+    "actionTypes": [
+      "manutenzione",
+      "coordinamento"
+    ],
+    "measures": [
+      "Verificare con urgenza le cause del mancato funzionamento dei termosifoni insieme alla dirigenza scolastica.",
+      "Comunicare all’istituto i tempi di ripristino.",
+      "Concordare, se il ripristino non è immediato, una soluzione temporanea con locali riscaldati per le classi interessate."
+    ],
+    "expectedOutcome": "Consentire lo svolgimento delle lezioni in ambienti riscaldati.",
+    "editorialNote": "Il 4 dicembre la consigliera provinciale Lidia Vescio e un rappresentante d’istituto esprimono una posizione condivisa; le richieste operative sono attribuite direttamente alla consigliera. Nella replica pubblicata la sera, altri rappresentanti d’istituto e della Consulta riferiscono interventi iniziati il 2 dicembre e conclusione prevista il 5 dicembre. Si tratta di dichiarazioni dei rappresentanti, non di un verbale tecnico o risposta della Provincia. Non è documentata la conclusione effettiva dei lavori, né un nesso causale con la proposta. La replica menziona anche distributori automatici: questione distinta, non acquisita in questo record."
   }
-
 };
 export function getCanonicalProposalPresentation(proposal: Pick<PublicProposal,"id"|"title"|"summary">): CanonicalProposalPresentation { return CANONICAL[proposal.id] ?? previousPresentation(proposal); }
 export function hasCanonicalProposalPresentation(id: string): boolean { return Boolean(CANONICAL[id]) || previousHas(id); }

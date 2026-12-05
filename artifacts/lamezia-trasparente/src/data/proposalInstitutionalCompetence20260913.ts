@@ -80,6 +80,28 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "imposta-soggiorno-revisione-regolamento-masi-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "comune-lamezia-terme",
+      "label": "Comune di Lamezia Terme — Consiglio comunale",
+      "level": "municipal",
+      "sourceLabel": "Gazzetta Ufficiale — d.lgs. 23/2011, art. 4",
+      "sourceUrl": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=011G0066&art.dataPubblicazioneGazzetta=2011-03-23&art.flagTipoArticolo=0&art.idArticolo=4&art.idGruppo=0&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1"
+    },
+    "note": "La potestà comunale di regolamentare il tributo, comprese esenzioni e riduzioni, è documentata dall’art. 4. Non sono accertati tutti i presupposti delle modifiche concrete né la loro approvazione; distinto dalla Giunta destinataria della richiesta."
+  },
+  "campanella-fiorentino-riscaldamento-vescio-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "provincia-catanzaro",
+      "label": "Provincia di Catanzaro",
+      "level": "other",
+      "sourceLabel": "Gazzetta Ufficiale — circolare del 20 agosto 1998, richiamo alla legge 23/1996, art. 3, commi 1 e 2",
+      "sourceUrl": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=098A7441&atto.dataPubblicazioneGazzetta=1998-08-20&atto.tipoProvvedimento=CIRCOLARE"
+    },
+    "note": "La normativa attribuisce alle province manutenzione e riscaldamento degli edifici delle scuole secondarie superiori. Il polo è un istituto di istruzione secondaria superiore (https://www.pololicealecampanellafiorentino.edu.it/struttura/istituto-scolastico/). Non acquisiti eventuali deleghe, contratto di gestione, causa specifica del guasto o riparto operativo dei lavori."
+  },
   ...baseline.PROPOSAL_COMPETENCE_ASSESSMENTS,
   "illuminazione-bucolia-branca-raso-2026": {
     "status": "partially_verified",

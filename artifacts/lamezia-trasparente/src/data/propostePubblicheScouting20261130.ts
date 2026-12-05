@@ -610,5 +610,91 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "evidenceLevel": "fonte_stampa"
       }
     ]
+  },
+  {
+    "id": "imposta-soggiorno-revisione-regolamento-masi-2026",
+    "title": "Lamezia, Masi (Pd) su imposta di soggiorno: \"Regolamento pieno di contraddizioni, va riscritto\"",
+    "summary": "Correggere e rendere coerente lo schema di regolamento dell’imposta di soggiorno prima dell’approvazione.",
+    "promoterId": "gennarino-masi",
+    "promoter": "Gennarino Masi (PD)",
+    "promoterType": "consigliere",
+    "coPromoters": [],
+    "periodLabel": "4 dicembre 2026",
+    "year": "2026",
+    "theme": "Revisione del regolamento dell’imposta di soggiorno",
+    "threadId": "turismo-accoglienza-lamezia-2026",
+    "threadLabel": "Coordinamento dell'accoglienza e destinazione turistica",
+    "territorialArea": "Intero territorio comunale",
+    "institutionalRecipient": "Giunta comunale di Lamezia Terme",
+    "channel": "comunicato",
+    "sourceLabel": "Il Lametino — nota del consigliere Gennarino Masi (PD)",
+    "sourceUrl": "https://www.lametino.it/ultime/lamezia-masi-pd-su-imposta-di-soggiorno-regolamento-pieno-di-contraddizioni-va-riscritto.html",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "verificationNote": "La nota di Masi del 4 dicembre chiede la riscrittura dello schema prima dell’approvazione e contesta, tra l’altro, il limite dei pernottamenti, la decorrenza, le tariffe rinviate, la stima di gettito, i riflessi sul bilancio, le destinazioni e le esenzioni. Distinta dalla proposta Nicotera per promotore e per oggetto più ampio, nel medesimo filone. Gli importi riferiti nella nota non sono acquisiti come dati ufficiali; nessun emendamento depositato, approvazione o attuazione documentati.",
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-04",
+    "lastUpdated": "2026-12-04",
+    "events": [
+      {
+        "id": "imposta-soggiorno-revisione-regolamento-masi-2026-emersione",
+        "date": "2026-12-04",
+        "type": "emersione",
+        "title": "Revisione del regolamento dell’imposta di soggiorno",
+        "summary": "Correggere e rendere coerente lo schema di regolamento dell’imposta di soggiorno prima dell’approvazione.",
+        "sourceLabel": "Il Lametino — nota del consigliere Gennarino Masi (PD)",
+        "sourceUrl": "https://www.lametino.it/ultime/lamezia-masi-pd-su-imposta-di-soggiorno-regolamento-pieno-di-contraddizioni-va-riscritto.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "campanella-fiorentino-riscaldamento-vescio-2026",
+    "title": "Polo liceale al freddo, studenti costretti a portare le coperte",
+    "summary": "Verificare il guasto e ripristinare il riscaldamento, garantendo nel frattempo lo svolgimento delle lezioni in ambienti riscaldati.",
+    "promoterId": "lidia-vescio",
+    "promoter": "Lidia Vescio (consigliera provinciale di Catanzaro)",
+    "promoterType": "consigliere",
+    "coPromoters": [
+      "Rappresentante d’istituto del Polo liceale Campanella-Fiorentino"
+    ],
+    "periodLabel": "4 dicembre 2026",
+    "year": "2026",
+    "theme": "Riscaldamento e continuità didattica al Polo liceale Campanella-Fiorentino",
+    "threadId": "campanella-fiorentino-riscaldamento",
+    "threadLabel": "Polo liceale Campanella-Fiorentino: riscaldamento",
+    "territorialArea": "Polo liceale Campanella-Fiorentino, Nicastro",
+    "institutionalRecipient": "Provincia di Catanzaro — in coordinamento con la dirigenza scolastica",
+    "channel": "comunicato",
+    "sourceLabel": "LameziaTerme.it — nota della consigliera provinciale e di un rappresentante d’istituto",
+    "sourceUrl": "https://www.lameziaterme.it/polo-liceale-freddo-studenti-costretti-portare-coperte/",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "verificationNote": "Il 4 dicembre la consigliera provinciale Lidia Vescio e un rappresentante d’istituto esprimono una posizione condivisa; le richieste operative sono attribuite direttamente alla consigliera. Nella replica pubblicata la sera, altri rappresentanti d’istituto e della Consulta riferiscono interventi iniziati il 2 dicembre e conclusione prevista il 5 dicembre. Si tratta di dichiarazioni dei rappresentanti, non di un verbale tecnico o risposta della Provincia. Non è documentata la conclusione effettiva dei lavori, né un nesso causale con la proposta. La replica menziona anche distributori automatici: questione distinta, non acquisita in questo record.",
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-04",
+    "lastUpdated": "2026-12-04",
+    "events": [
+      {
+        "id": "campanella-fiorentino-riscaldamento-vescio-2026-emersione",
+        "date": "2026-12-04",
+        "type": "emersione",
+        "title": "Ripristino del riscaldamento al Polo liceale Campanella-Fiorentino",
+        "summary": "Verificare il guasto e ripristinare il riscaldamento, garantendo nel frattempo lo svolgimento delle lezioni in ambienti riscaldati.",
+        "sourceLabel": "LameziaTerme.it — nota della consigliera provinciale e di un rappresentante d’istituto",
+        "sourceUrl": "https://www.lameziaterme.it/polo-liceale-freddo-studenti-costretti-portare-coperte/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "campanella-fiorentino-riscaldamento-vescio-2026-aggiornamento-rappresentanti",
+        "date": "2026-12-04",
+        "type": "aggiornamento",
+        "title": "Aggiornamento dei rappresentanti d’istituto e della Consulta",
+        "summary": "I rappresentanti riferiscono che gli interventi erano iniziati il 2 dicembre e che la conclusione era prevista per il 5 dicembre. Non è documentato il completamento né un seguito causale alla richiesta.",
+        "sourceLabel": "LameziaTerme.it — nota dei rappresentanti d’istituto e della Consulta",
+        "sourceUrl": "https://www.lameziaterme.it/polo-liceale-freddo-rappresentanti-del-campanella-fiorentino-fanno-chiarezza/",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
   }
 ] as const satisfies readonly PublicProposal[];
