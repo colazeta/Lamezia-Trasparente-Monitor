@@ -8,6 +8,8 @@ case "$kind" in albo|jcitygov|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsu
 : "${GH_TOKEN:?GitHub token required}"
 : "${GITHUB_REPOSITORY:?Repository required}"
 : "${GITHUB_RUN_ID:?Workflow run required}"
+exact_recovery=false
+case "$kind" in opendata|climate|pnrr) exact_recovery=true ;; esac
 
 for snapshot_path in "$@"; do
   case "$kind:$snapshot_path" in
@@ -29,9 +31,9 @@ if [[ "$kind" == "jcitygov" ]]; then
     exit 1
   fi
 fi
-if [[ "$kind" == "opendata" || "$kind" == "climate" ]]; then
-  # Stage only the caller's verified files. Reject unrelated changes already
-  # in Git's index, including airport data which may need separate review.
+if [[ "$exact_recovery" == "true" ]]; then
+  # Stage only files checked by the current acquisition. Reject unrelated
+  # content already staged, including data requiring a separate review.
   while IFS= read -r -d '' staged_path; do
     allowed=false
     for snapshot_path in "$@"; do
@@ -72,9 +74,9 @@ if [[ "$kind" == "jcitygov" && -n "$remote_refs" &&
 fi
 branch=""
 # Path checks on this run do not validate older preserved snapshots.
-# For Open Data and climate, recover an orphan only on the same base with
-# the exact fresh tree. Preserve different candidates without reproposing them.
-if [[ "$kind" == "opendata" || "$kind" == "climate" ]]; then
+# Recover an orphan only on the same base with the exact tree checked in
+# this run. Preserve different candidates without reproposing them.
+if [[ "$exact_recovery" == "true" ]]; then
   reviewed_base="$(git rev-parse HEAD)"
   reviewed_tree="$(git write-tree)"
 fi
@@ -99,7 +101,7 @@ while IFS= read -r candidate; do
   fi
   prior_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state all --head "$candidate" --json number --jq 'length')"
   if [[ "$prior_prs" != "0" ]]; then continue; fi
-  if [[ "$kind" == "opendata" || "$kind" == "climate" ]]; then
+  if [[ "$exact_recovery" == "true" ]]; then
     git fetch --no-tags --depth=2 origin "refs/heads/$candidate"
     candidate_base="$(git rev-parse FETCH_HEAD^ 2>/dev/null || true)"
     candidate_tree="$(git rev-parse 'FETCH_HEAD^{tree}')"
