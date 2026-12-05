@@ -100,7 +100,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
       "Temperatura media giornaliera rispetto alla normale 1991-2020, con serie JSON statica e ultimo giorno completo disponibile.",
     updateCadence:
       "Aggiornamento giornaliero pianificato al mattino quando la fonte espone il giorno precedente completo.",
-    sourceLabel: "Open-Meteo Historical Weather API",
+    sourceLabel: "Open-Meteo: archivio ERA5 e dati recenti Forecast",
     detailKind: "climate-daily",
     themeId: "climate-territory",
     subtheme: "Clima",
