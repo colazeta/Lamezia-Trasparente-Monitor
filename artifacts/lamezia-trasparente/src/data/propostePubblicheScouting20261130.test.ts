@@ -365,7 +365,8 @@ describe("Scouting 5 dicembre — regolamento soggiorno e riscaldamento scolasti
     "authority": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=098A7441&atto.dataPubblicazioneGazzetta=1998-08-20&atto.tipoProvvedimento=CIRCOLARE",
     "events": [
       "emersione",
-      "aggiornamento"
+      "aggiornamento",
+      "risposta_istituzionale"
     ]
   }
 ] as const;
@@ -377,7 +378,15 @@ describe("Scouting 5 dicembre — regolamento soggiorno e riscaldamento scolasti
  const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(row.recipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("partially_verified"); expect(competence.primaryAuthority?.sourceUrl).toBe(row.authority);
  const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-5-dec-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined();
  expect(p.events.map(e=>e.type)).toEqual([...row.events]); expect(p.events.every(e=>e.date==="2026-12-04")).toBe(true); expect(p.firstSeen).toBe("2026-12-04"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.linkedActs).toHaveLength(0);
- const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.publicState).toBe("segnalata"); expect(state.implementation).toBe("none");
+ const isCampanella=row.id==="campanella-fiorentino-riscaldamento-vescio-2026";
+ const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(isCampanella); expect(state.publicState).toBe(isCampanella ? "con_seguito" : "segnalata"); expect(state.implementation).toBe("none");
+ if (isCampanella) {
+   expect(p.events[1]?.summary).toContain("5 dicembre");
+   expect(p.events[2]).toMatchObject({sourceUrl:"https://www.lametino.it/ultimora/lamezia-provincia-su-riscaldamenti-al-campanella-fiorentino-intervenuti-subito-dopo-la-segnalazione.html",evidenceLevel:"fonte_stampa"});
+   expect(p.events[2]?.summary).toContain("l’effettivo ripristino non è confermato");
+   expect(c.editorialNote).toContain("prima dell’appello");
+   expect(state.progressStage).toBe("risposta_ricevuta");
+ }
  expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false); expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
  const g=getProposalGeography(row.id)!; expect(g.scope).toBe(row.scope); expect(g.areas).toEqual([row.area]); expect(g.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
  });
