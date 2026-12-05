@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useGetOpendataFeedStatus, useListOpendataDatasets } from "@workspace/api-client-react";
 import { Opendata } from "../pages/Opendata";
-import { LAMEZIA_CLIMATE_LATEST_YEAR } from "../data/lameziaClimate";
+import { LAMEZIA_CLIMATE_DATA, LAMEZIA_CLIMATE_LATEST_YEAR } from "../data/lameziaClimate";
 import { LAMEZIA_AIR_TRAFFIC_LATEST_YEAR } from "../data/lameziaAirTraffic";
 import { LAMEZIA_FOREIGN_RESIDENTS_LATEST_YEAR } from "../data/lameziaForeignResidents";
 import { LAMEZIA_FAMILIES_CHILDREN_SUMMARY } from "../data/lameziaFamiliesChildren";
@@ -202,6 +202,18 @@ describe("OpenData climate territory card", () => {
     const climateSection = climateHeading.closest("section");
     expect(climateSection).not.toBeNull();
     const section = within(climateSection as HTMLElement);
+
+    expect(
+      screen.getByText("Open-Meteo: archivio ERA5 e dati recenti Forecast"),
+    ).toBeInTheDocument();
+    const meta = LAMEZIA_CLIMATE_DATA.metadata;
+    const latestForecastNote = section.queryByText(/ultimo giorno disponibile proviene da Open-Meteo Forecast/i);
+    if (meta.source_recent_url && typeof meta.source_recent_fetch_start_date === "string" &&
+        meta.source_recent_fetch_start_date <= meta.latest_complete_date) {
+      expect(latestForecastNote).toBeInTheDocument();
+    } else {
+      expect(latestForecastNote).not.toBeInTheDocument();
+    }
 
     expect(
       section.getByRole("img", {
