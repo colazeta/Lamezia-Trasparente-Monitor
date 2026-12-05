@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { describe, expect, it, vi } from "vitest";
@@ -145,6 +145,35 @@ describe("PNRR page static feed", () => {
         expect.stringMatching(new RegExp(`/pnrr/${source.cup}$`)),
       ),
     );
+  });
+
+  it.each([
+    ["C86F24000150006", "18-05-2026.pdf"],
+    ["C86F24000180006", "14-05-2026.pdf"],
+  ])("separates shared works from the building chronology for %s", (cup, buildingSal) => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
+    const timeline = buildPnrrEvidenceTimeline(source);
+    expect(timeline.events.some((event) => event.href?.endsWith(buildingSal))).toBe(true);
+    const isSharedOriginal = (url: string) =>
+      /(?:26-01-2026|17-02-2026|31-12-2025)\.pdf$/.test(url);
+    expect(timeline.events.some((event) => event.href && isSharedOriginal(event.href))).toBe(false);
+
+    const location = memoryLocation({ path: `/pnrr/${cup}` });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    const archive = screen.getByText("Archivio documentale ufficiale").closest("details")!;
+    archive.open = true;
+    const context = within(archive).getByRole("region", {
+      name: "Opere nell’area comune Nike–Estia · CUP C86F25000170004",
+    });
+    const originals = within(context).getAllByRole("link");
+    expect(originals).toHaveLength(3);
+    expect(originals.every((link) => isSharedOriginal(link.getAttribute("href")!))).toBe(true);
+    expect(within(context).queryByRole("link", { name: /14[.]05|18[.]05/ })).not.toBeInTheDocument();
+
+    const unexpected = { ...source.attachments.find((attachment) => isSharedOriginal(attachment.url))! };
+    expect(buildPnrrEvidenceTimeline({ ...source, attachments: [
+      { ...unexpected, url: `${unexpected.url}?other=1` },
+    ] }).events.some((event) => event.href === `${unexpected.url}?other=1`)).toBe(true);
   });
 
   it("orders only dated evidence and keeps year-only dates explicit", () => {
