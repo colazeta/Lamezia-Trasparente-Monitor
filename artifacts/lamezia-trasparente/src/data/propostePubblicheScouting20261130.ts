@@ -670,7 +670,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "sourceUrl": "https://www.lameziaterme.it/polo-liceale-freddo-studenti-costretti-portare-coperte/",
     "status": "proposta_emersa",
     "linkedActs": [],
-    "verificationNote": "Il 4 dicembre la consigliera provinciale Lidia Vescio e un rappresentante d’istituto esprimono una posizione condivisa; le richieste operative sono attribuite direttamente alla consigliera. Nella replica pubblicata la sera, altri rappresentanti d’istituto e della Consulta riferiscono interventi iniziati il 2 dicembre e conclusione prevista il 5 dicembre. Si tratta di dichiarazioni dei rappresentanti, non di un verbale tecnico o risposta della Provincia. Non è documentata la conclusione effettiva dei lavori, né un nesso causale con la proposta. La replica menziona anche distributori automatici: questione distinta, non acquisita in questo record.",
+    "verificationNote": "Il 4 dicembre le richieste operative sono attribuite alla consigliera provinciale Lidia Vescio. I rappresentanti d’istituto e della Consulta riferiscono un avvio dei lavori il 2 dicembre, prima dell’appello, e indicano il 5 dicembre come data prevista di conclusione. La Provincia, in una nota del 4 dicembre ripresa dalla stampa, informa che le verifiche erano ancora in corso e prevede il pieno ripristino nei primi giorni della settimana seguente. Nessuna delle due previsioni prova che il riscaldamento sia tornato a funzionare. Non risulta documentato un nesso causale tra l’appello e l’avvio dei lavori.",
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-12-04",
     "lastUpdated": "2026-12-04",
@@ -693,6 +693,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "summary": "I rappresentanti riferiscono che gli interventi erano iniziati il 2 dicembre e che la conclusione era prevista per il 5 dicembre. Non è documentato il completamento né un seguito causale alla richiesta.",
         "sourceLabel": "LameziaTerme.it — nota dei rappresentanti d’istituto e della Consulta",
         "sourceUrl": "https://www.lameziaterme.it/polo-liceale-freddo-rappresentanti-del-campanella-fiorentino-fanno-chiarezza/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "campanella-fiorentino-riscaldamento-vescio-2026-risposta-provincia",
+        "date": "2026-12-04",
+        "type": "risposta_istituzionale",
+        "title": "La Provincia di Catanzaro aggiorna sui lavori al riscaldamento",
+        "summary": "La Provincia riferisce di aver ricevuto la segnalazione della scuola il 2 dicembre. Il guasto ha richiesto la sostituzione di circa 15 metri di condotta; al 4 dicembre erano in corso verifiche per eventuali altre perdite. Il pieno ripristino era previsto nei primi giorni della settimana seguente; l’effettivo ripristino non è confermato.",
+        "sourceLabel": "Il Lametino, nota della Provincia di Catanzaro ripresa dalla stampa",
+        "sourceUrl": "https://www.lametino.it/ultimora/lamezia-provincia-su-riscaldamenti-al-campanella-fiorentino-intervenuti-subito-dopo-la-segnalazione.html",
         "evidenceLevel": "fonte_stampa"
       }
     ]
