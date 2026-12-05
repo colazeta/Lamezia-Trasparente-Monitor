@@ -80,7 +80,53 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "imposta-soggiorno-revisione-regolamento-masi-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "comune-lamezia-terme",
+      "label": "Comune di Lamezia Terme — Consiglio comunale",
+      "level": "municipal",
+      "sourceLabel": "Gazzetta Ufficiale — d.lgs. 23/2011, art. 4",
+      "sourceUrl": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=011G0066&art.dataPubblicazioneGazzetta=2011-03-23&art.flagTipoArticolo=0&art.idArticolo=4&art.idGruppo=0&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1"
+    },
+    "note": "La potestà comunale di regolamentare il tributo, comprese esenzioni e riduzioni, è documentata dall’art. 4. Non sono accertati tutti i presupposti delle modifiche concrete né la loro approvazione; distinto dalla Giunta destinataria della richiesta."
+  },
+  "campanella-fiorentino-riscaldamento-vescio-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "provincia-catanzaro",
+      "label": "Provincia di Catanzaro",
+      "level": "other",
+      "sourceLabel": "Gazzetta Ufficiale — circolare del 20 agosto 1998, richiamo alla legge 23/1996, art. 3, commi 1 e 2",
+      "sourceUrl": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=098A7441&atto.dataPubblicazioneGazzetta=1998-08-20&atto.tipoProvvedimento=CIRCOLARE"
+    },
+    "note": "La normativa attribuisce alle province manutenzione e riscaldamento degli edifici delle scuole secondarie superiori. Il polo è un istituto di istruzione secondaria superiore (https://www.pololicealecampanellafiorentino.edu.it/struttura/istituto-scolastico/). Non acquisiti eventuali deleghe, contratto di gestione, causa specifica del guasto o riparto operativo dei lavori."
+  },
   ...baseline.PROPOSAL_COMPETENCE_ASSESSMENTS,
+  "illuminazione-bucolia-branca-raso-2026": {
+    "status": "partially_verified",
+    "involvedAuthorities": [
+      {
+        "id": "comune-lamezia-terme",
+        "label": "Comune di Lamezia Terme — Ufficio Controllo di gestione delle manutenzioni",
+        "level": "municipal",
+        "sourceLabel": "Comune di Lamezia Terme — competenze dell’Ufficio Controllo di gestione delle manutenzioni",
+        "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/servizio-controllo-di-gestione-delle-manutenzioni"
+      }
+    ],
+    "note": "La fonte ufficiale documenta la gestione comunale del servizio esternalizzato di illuminazione pubblica. Non dimostra la responsabilità per il guasto, il riparto contrattuale, la necessità dell’autorizzazione specifica o l’avvenuta sostituzione del palo. Nessuna autorità primaria inferita."
+  },
+  "piazza-mazzini-accesso-progetto-cristiano-villella-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "comune-lamezia-terme",
+      "label": "Comune di Lamezia Terme — uffici comunali detentori dei documenti",
+      "level": "municipal",
+      "sourceLabel": "Regolamento del Consiglio comunale, art. 12, comma 1",
+      "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/regolamento-di-funzionamento-del-consiglio-comunale-modificato-con-deliberazione-di-consiglio-comunale-n-1-del-31-01-2025"
+    },
+    "note": "L’art. 12, comma 1, del Regolamento consiliare, verificato nel testo ufficiale a pagina 15, prevede l’accesso dei consiglieri alle informazioni in possesso degli uffici e agli atti utili al mandato. Non prova la disponibilità o consegna degli specifici elaborati né la competenza sulle scelte progettuali o sulle opere."
+  },
   "imposta-soggiorno-esenzione-disabilita-nicotera-2026": {
     "status": "partially_verified",
     "primaryAuthority": {

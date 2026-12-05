@@ -234,7 +234,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "coPromoters": [
       "Gruppo Gianpaolo Bevilacqua sindaco"
     ],
-    "periodLabel": "5 ottobre 2026",
+    "periodLabel": "5 ottobre – 2 dicembre 2026",
     "theme": "Pedonalizzazione natalizia di corso Numistrano",
     "threadId": "corso-numistrano-pedonalizzazione",
     "threadLabel": "Corso Numistrano: pedonalizzazione e vivibilità",
@@ -243,13 +243,13 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "channel": "comunicato",
     "sourceLabel": "Corriere di Lamezia — dichiarazione dei consiglieri del 5 ottobre",
     "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_10_05/lamezia-corso-numistrano-branca-e-raso-isola-pedonale-nel-periodo-natalizio_67179/",
-    "verificationNote": "Recupero retrospettivo della proposta natalizia pubblicata il 5 ottobre, confermata dal comunicato firmato (https://www.lameziaterme.it/corso-numistrano-branca-raso-la-precedente-sperimentazione-ha-funzionato/). Le precedenti sperimentazioni sono riferite dai promotori. Il calendario della VI Commissione per il 1 dicembre menziona una proposta di isola pedonale nello stesso periodo, prot. 88625/2026; non è accertata l'identità dei proponenti dell'atto, quindi non si collega come formalizzazione o calendarizzazione di questa scheda. Nessun esito o attuazione accertato. Competenza not_assessed.",
+    "verificationNote": "Proposta pubblicata il 5 ottobre dai consiglieri Branca e Raso del gruppo Bevilacqua. City One del 2 dicembre riferisce, sulla base del resoconto social di Oscar Branca, che la VI Commissione del 1 dicembre ha discusso la proposta natalizia con il presidente Antonio Lorena, l’assessore Paradiso e rappresentanti degli operatori commerciali; conferma anche LameziaTerme.it (https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/). Il gruppo sollecita una decisione della Giunta sulle giornate da destinare alla pedonalizzazione. La corrispondenza di gruppo, oggetto e seduta giustifica il collegamento alla proposta di ottobre. Non acquisiti il verbale, l’atto prot. 88625/2026 né i firmatari: nessun deposito formale attestato e nessuna decisione, recepimento, ordinanza o attuazione accertati. Il calendario specifico di ottobre resta una richiesta originaria, non un calendario approvato. Competenza not_assessed.",
     "year": "2026",
-    "status": "proposta_emersa",
+    "status": "discussa",
     "linkedActs": [],
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-10-05",
-    "lastUpdated": "2026-10-05",
+    "lastUpdated": "2026-12-02",
     "events": [
       {
         "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026-emersione",
@@ -259,6 +259,26 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "summary": "Oscar Branca e Maria Lucia Raso chiedono una sperimentazione di pedonalizzazione serale di corso Numistrano durante le festività, con programmazione delle chiusure, viabilità alternativa, confronto con commercianti e residenti ed eventi.",
         "sourceLabel": "Corriere di Lamezia — dichiarazione dei consiglieri del 5 ottobre",
         "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_10_05/lamezia-corso-numistrano-branca-e-raso-isola-pedonale-nel-periodo-natalizio_67179/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026-discussione-2026-12-01",
+        "date": "2026-12-01",
+        "type": "discussione",
+        "title": "Discussione in VI Commissione consiliare",
+        "summary": "Nel resoconto pubblicato il 2 dicembre, Oscar Branca riferisce che la VI Commissione ha discusso la proposta con l’assessore Paradiso e rappresentanti degli operatori commerciali. Non è documentata una deliberazione.",
+        "sourceLabel": "City One — resoconto attribuito a Oscar Branca, 2 dicembre",
+        "sourceUrl": "https://cityonelamezia.it/2026/12/02/natale-a-lamezia-gruppo-consiliare-bevilacqua-presenta-proposta-per-isola-pedonale-su-corso-numistrano/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026-aggiornamento-2026-12-02",
+        "date": "2026-12-02",
+        "type": "aggiornamento",
+        "title": "Sollecitata una decisione sul calendario natalizio",
+        "summary": "Il gruppo consiliare chiede alla Giunta di decidere quali giornate destinare alla pedonalizzazione. Nessun calendario approvato o chiusura effettiva verificati.",
+        "sourceLabel": "LameziaTerme.it — dichiarazioni del gruppo Bevilacqua, 2 dicembre",
+        "sourceUrl": "https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/",
         "evidenceLevel": "fonte_stampa"
       }
     ]
@@ -456,6 +476,223 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "summary": "Ripristinare l’illuminazione di via Settembrini e chiarire lo stato dell’autorizzazione all’intervento.",
         "sourceLabel": "LameziaTerme.it — nota firmata Francesca Pagliaro",
         "sourceUrl": "https://www.lameziaterme.it/lamezia-via-settembrini-ancora-al-buio/",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "illuminazione-bucolia-branca-raso-2026",
+    "title": "Lamezia, pubblica illuminazione, Branca e Raso: da mesi strade al buio e segnalazioni senza risposte",
+    "summary": "Branca e Raso chiedono verifiche e ripristino dell’illuminazione in diverse vie e contrade. Il 2 dicembre Raso chiede di completare l’intervento a Bucolia di Sopra, chiarire l’autorizzazione e programmare la risoluzione delle criticità cittadine.",
+    "promoterId": "oscar-branca-maria-lucia-raso",
+    "promoter": "Oscar Branca e Maria Lucia Raso",
+    "promoterType": "consigliere",
+    "coPromoters": [],
+    "periodLabel": "16 novembre – 2 dicembre 2026",
+    "theme": "Ripristino e verifica dell’illuminazione pubblica a Bucolia e in città",
+    "threadId": "illuminazione-pubblica-bucolia-e-citta",
+    "threadLabel": "Bucolia e altre zone: illuminazione pubblica",
+    "territorialArea": "Bucolia di Sopra, Crozzano, Magolà e altre vie cittadine; verifica comunale",
+    "institutionalRecipient": "Amministrazione comunale di Lamezia Terme — Sindaco, assessore e Settore Servizi Manutentivi",
+    "channel": "comunicato",
+    "sourceLabel": "Corriere di Lamezia — nota dei consiglieri, 16 novembre",
+    "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_11_16/lamezia-pubblica-illuminazione-branca-e-raso-da-mesi-strade-al-buio-e-segnalazioni-senza-risposte_68362/",
+    "verificationNote": "Il comunicato del 16 novembre è firmato da Branca e Raso. Il 2 dicembre la sola Raso riferisce la rimozione del palo pericolante a Bucolia e chiede completamento e verifica generale degli impianti: sviluppo dello stesso oggetto, con attribuzione del nuovo evento alla consigliera. Non acquisiti la segnalazione originale sulla piattaforma, l’interrogazione protocollata né documenti tecnici; la rimozione riferita non prova il ripristino dell’illuminazione o l’attuazione della proposta complessiva. La scheda ufficiale dell’Ufficio Controllo di gestione delle manutenzioni documenta il coinvolgimento nella gestione del servizio esternalizzato, non la responsabilità per il guasto o l’autorizzazione specifica.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-11-16",
+    "lastUpdated": "2026-12-02",
+    "events": [
+      {
+        "id": "illuminazione-bucolia-branca-raso-2026-emersione-2026-11-16",
+        "date": "2026-11-16",
+        "type": "emersione",
+        "title": "Richiesta di ripristino e messa in sicurezza dell’illuminazione",
+        "summary": "Branca e Raso chiedono interventi in via del Soccorso, via dei Bizantini, via dei Latini, via Tommaso Fusco, Bucolia e Crozzano.",
+        "sourceLabel": "Corriere di Lamezia — nota Branca e Raso",
+        "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_11_16/lamezia-pubblica-illuminazione-branca-e-raso-da-mesi-strade-al-buio-e-segnalazioni-senza-risposte_68362/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "illuminazione-bucolia-branca-raso-2026-aggiornamento-2026-12-02",
+        "date": "2026-12-02",
+        "type": "aggiornamento",
+        "title": "Raso sollecita il completamento dell’intervento a Bucolia",
+        "summary": "La consigliera riferisce la rimozione del palo e la mancata riattivazione del servizio. Chiede sostituzione, ripristino dei collegamenti, eventuale autorizzazione e tempi certi, oltre a una verifica cittadina. Interrogazione riferita, non acquisita.",
+        "sourceLabel": "Il Lametino — nota Maria Lucia Raso",
+        "sourceUrl": "https://www.lametino.it/ultime/lamezia-consigliera-raso-ripristinare-illuminazione-a-bucolia-e-intervenire-anche-in-altre-zone-della-citta.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "piazza-mazzini-accesso-progetto-cristiano-villella-2026",
+    "title": "Piazza Mazzini, Cristiano e Villella: bene il finanziamento, ora vogliamo sapere il dettaglio dell’intervento",
+    "summary": "I consiglieri annunciano la richiesta di accesso all’intero progetto esecutivo per verificare interventi, assetto della piazza e utilizzo delle risorse. Il 2 dicembre è documentato l’avvio dei lavori, senza prova della risposta all’accesso.",
+    "promoterId": "massimo-cristiano-carmine-villella-futuro-nazionale",
+    "promoter": "Massimo Cristiano e Carmine Villella (Futuro Nazionale)",
+    "promoterType": "consigliere",
+    "coPromoters": [],
+    "periodLabel": "30 settembre – 2 dicembre 2026",
+    "theme": "Accesso agli elaborati del progetto di Piazza Mazzini",
+    "threadId": "piazza-mazzini-riqualificazione",
+    "threadLabel": "Piazza Mazzini: riqualificazione e trasparenza progettuale",
+    "territorialArea": "Piazza Mazzini, Nicastro",
+    "institutionalRecipient": "Comune di Lamezia Terme — uffici detentori del progetto",
+    "channel": "comunicato",
+    "sourceLabel": "City One — nota di Massimo Cristiano e Carmine Villella, 30 settembre",
+    "sourceUrl": "https://cityonelamezia.it/2026/09/30/piazza-mazzini-cristiano-e-villella-bene-il-finanziamento-ora-vogliamo-sapere-il-dettaglio-dellintervento/",
+    "verificationNote": "Il 30 settembre i consiglieri annunciano l’accesso agli elaborati del progetto esecutivo e la valutazione delle scelte progettuali; non è acquisita un’istanza protocollata. La fonte menziona un elemento da eliminare senza identificarlo: non si attribuisce al promotore una misura specifica di demolizione. Il 2 dicembre il Lametino documenta l’avvio dei lavori presso la Fontana Grande e riporta il quadro economico; il comunicato dei consiglieri esprime soddisfazione. Non acquisiti la delibera e la determina originali, gli elaborati o una risposta alla richiesta di accesso; il cantiere non prova il soddisfacimento o il recepimento della richiesta, né la sua attuazione. L’art. 12, comma 1, del Regolamento consiliare documenta il diritto di accesso alle informazioni detenute dagli uffici, non la consegna o la detenzione dei singoli documenti.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-09-30",
+    "lastUpdated": "2026-12-02",
+    "events": [
+      {
+        "id": "piazza-mazzini-accesso-progetto-cristiano-villella-2026-emersione-2026-09-30",
+        "date": "2026-09-30",
+        "type": "emersione",
+        "title": "Richiesta di accesso al progetto esecutivo",
+        "summary": "I consiglieri intendono acquisire gli elaborati tecnici per verificare le opere e l’impiego delle risorse; l’accesso formale è annunciato.",
+        "sourceLabel": "City One — nota dei consiglieri",
+        "sourceUrl": "https://cityonelamezia.it/2026/09/30/piazza-mazzini-cristiano-e-villella-bene-il-finanziamento-ora-vogliamo-sapere-il-dettaglio-dellintervento/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "piazza-mazzini-accesso-progetto-cristiano-villella-2026-aggiornamento-2026-12-02",
+        "date": "2026-12-02",
+        "type": "aggiornamento",
+        "title": "Avvio dei lavori di riqualificazione della piazza",
+        "summary": "Il Lametino documenta il cantiere con fotografie e riferisce l’affidamento. Cristiano e Villella esprimono soddisfazione; non è accertato l’accesso agli elaborati o il recepimento delle richieste.",
+        "sourceLabel": "Il Lametino — cronaca e reazioni",
+        "sourceUrl": "https://www.lametino.it/ultimora/lamezia-partiti-i-lavori-di-riqualificazione-di-piazza-mazzini.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "via-cerasolo-ripristino-idrico-residenti-2026",
+    "title": "Lamezia, perdita d'acqua in via Cerasolo: \"Disagi insostenibili\"",
+    "summary": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
+    "promoterId": "residenti-via-cerasolo",
+    "promoter": "Residenti di via Cerasolo",
+    "promoterType": "cittadino_comitato",
+    "coPromoters": [],
+    "periodLabel": "3 dicembre 2026",
+    "theme": "Ambiente e servizi idrici",
+    "threadId": "via-cerasolo-servizio-idrico",
+    "threadLabel": "Via Cerasolo: ripristino del servizio idrico",
+    "territorialArea": "Via Cerasolo, area Savutano–Sambiase",
+    "institutionalRecipient": "Amministrazione comunale, Sorical e Aterp",
+    "channel": "altro",
+    "sourceLabel": "Il Lametino — appello dei residenti",
+    "sourceUrl": "https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html",
+    "verificationNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata.",
+    "year": "2026",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-03",
+    "lastUpdated": "2026-12-03",
+    "events": [
+      {
+        "id": "via-cerasolo-ripristino-idrico-residenti-2026-emersione",
+        "date": "2026-12-03",
+        "type": "emersione",
+        "title": "Riparazione della perdita idrica in via Cerasolo",
+        "summary": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
+        "sourceLabel": "Il Lametino — appello dei residenti",
+        "sourceUrl": "https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "imposta-soggiorno-revisione-regolamento-masi-2026",
+    "title": "Lamezia, Masi (Pd) su imposta di soggiorno: \"Regolamento pieno di contraddizioni, va riscritto\"",
+    "summary": "Correggere e rendere coerente lo schema di regolamento dell’imposta di soggiorno prima dell’approvazione.",
+    "promoterId": "gennarino-masi",
+    "promoter": "Gennarino Masi (PD)",
+    "promoterType": "consigliere",
+    "coPromoters": [],
+    "periodLabel": "4 dicembre 2026",
+    "year": "2026",
+    "theme": "Revisione del regolamento dell’imposta di soggiorno",
+    "threadId": "turismo-accoglienza-lamezia-2026",
+    "threadLabel": "Coordinamento dell'accoglienza e destinazione turistica",
+    "territorialArea": "Intero territorio comunale",
+    "institutionalRecipient": "Giunta comunale di Lamezia Terme",
+    "channel": "comunicato",
+    "sourceLabel": "Il Lametino — nota del consigliere Gennarino Masi (PD)",
+    "sourceUrl": "https://www.lametino.it/ultime/lamezia-masi-pd-su-imposta-di-soggiorno-regolamento-pieno-di-contraddizioni-va-riscritto.html",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "verificationNote": "La nota di Masi del 4 dicembre chiede la riscrittura dello schema prima dell’approvazione e contesta, tra l’altro, il limite dei pernottamenti, la decorrenza, le tariffe rinviate, la stima di gettito, i riflessi sul bilancio, le destinazioni e le esenzioni. Distinta dalla proposta Nicotera per promotore e per oggetto più ampio, nel medesimo filone. Gli importi riferiti nella nota non sono acquisiti come dati ufficiali; nessun emendamento depositato, approvazione o attuazione documentati.",
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-04",
+    "lastUpdated": "2026-12-04",
+    "events": [
+      {
+        "id": "imposta-soggiorno-revisione-regolamento-masi-2026-emersione",
+        "date": "2026-12-04",
+        "type": "emersione",
+        "title": "Revisione del regolamento dell’imposta di soggiorno",
+        "summary": "Correggere e rendere coerente lo schema di regolamento dell’imposta di soggiorno prima dell’approvazione.",
+        "sourceLabel": "Il Lametino — nota del consigliere Gennarino Masi (PD)",
+        "sourceUrl": "https://www.lametino.it/ultime/lamezia-masi-pd-su-imposta-di-soggiorno-regolamento-pieno-di-contraddizioni-va-riscritto.html",
+        "evidenceLevel": "fonte_stampa"
+      }
+    ]
+  },
+  {
+    "id": "campanella-fiorentino-riscaldamento-vescio-2026",
+    "title": "Polo liceale al freddo, studenti costretti a portare le coperte",
+    "summary": "Verificare il guasto e ripristinare il riscaldamento, garantendo nel frattempo lo svolgimento delle lezioni in ambienti riscaldati.",
+    "promoterId": "lidia-vescio",
+    "promoter": "Lidia Vescio (consigliera provinciale di Catanzaro)",
+    "promoterType": "consigliere",
+    "coPromoters": [
+      "Rappresentante d’istituto del Polo liceale Campanella-Fiorentino"
+    ],
+    "periodLabel": "4 dicembre 2026",
+    "year": "2026",
+    "theme": "Riscaldamento e continuità didattica al Polo liceale Campanella-Fiorentino",
+    "threadId": "campanella-fiorentino-riscaldamento",
+    "threadLabel": "Polo liceale Campanella-Fiorentino: riscaldamento",
+    "territorialArea": "Polo liceale Campanella-Fiorentino, Nicastro",
+    "institutionalRecipient": "Provincia di Catanzaro — in coordinamento con la dirigenza scolastica",
+    "channel": "comunicato",
+    "sourceLabel": "LameziaTerme.it — nota della consigliera provinciale e di un rappresentante d’istituto",
+    "sourceUrl": "https://www.lameziaterme.it/polo-liceale-freddo-studenti-costretti-portare-coperte/",
+    "status": "proposta_emersa",
+    "linkedActs": [],
+    "verificationNote": "Il 4 dicembre la consigliera provinciale Lidia Vescio e un rappresentante d’istituto esprimono una posizione condivisa; le richieste operative sono attribuite direttamente alla consigliera. Nella replica pubblicata la sera, altri rappresentanti d’istituto e della Consulta riferiscono interventi iniziati il 2 dicembre e conclusione prevista il 5 dicembre. Si tratta di dichiarazioni dei rappresentanti, non di un verbale tecnico o risposta della Provincia. Non è documentata la conclusione effettiva dei lavori, né un nesso causale con la proposta. La replica menziona anche distributori automatici: questione distinta, non acquisita in questo record.",
+    "evidenceLevel": "fonte_stampa",
+    "firstSeen": "2026-12-04",
+    "lastUpdated": "2026-12-04",
+    "events": [
+      {
+        "id": "campanella-fiorentino-riscaldamento-vescio-2026-emersione",
+        "date": "2026-12-04",
+        "type": "emersione",
+        "title": "Ripristino del riscaldamento al Polo liceale Campanella-Fiorentino",
+        "summary": "Verificare il guasto e ripristinare il riscaldamento, garantendo nel frattempo lo svolgimento delle lezioni in ambienti riscaldati.",
+        "sourceLabel": "LameziaTerme.it — nota della consigliera provinciale e di un rappresentante d’istituto",
+        "sourceUrl": "https://www.lameziaterme.it/polo-liceale-freddo-studenti-costretti-portare-coperte/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "campanella-fiorentino-riscaldamento-vescio-2026-aggiornamento-rappresentanti",
+        "date": "2026-12-04",
+        "type": "aggiornamento",
+        "title": "Aggiornamento dei rappresentanti d’istituto e della Consulta",
+        "summary": "I rappresentanti riferiscono che gli interventi erano iniziati il 2 dicembre e che la conclusione era prevista per il 5 dicembre. Non è documentato il completamento né un seguito causale alla richiesta.",
+        "sourceLabel": "LameziaTerme.it — nota dei rappresentanti d’istituto e della Consulta",
+        "sourceUrl": "https://www.lameziaterme.it/polo-liceale-freddo-rappresentanti-del-campanella-fiorentino-fanno-chiarezza/",
         "evidenceLevel": "fonte_stampa"
       }
     ]

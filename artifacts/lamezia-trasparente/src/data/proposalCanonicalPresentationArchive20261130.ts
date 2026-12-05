@@ -128,7 +128,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
       "Valutare gli effetti della sperimentazione e gli eventuali adeguamenti."
     ],
     "expectedOutcome": "Disporre di una sperimentazione temporanea, organizzata e valutabile.",
-    "editorialNote": "Recupero retrospettivo della proposta natalizia pubblicata il 5 ottobre, confermata dal comunicato firmato (https://www.lameziaterme.it/corso-numistrano-branca-raso-la-precedente-sperimentazione-ha-funzionato/). Le precedenti sperimentazioni sono riferite dai promotori. Il calendario della VI Commissione per il 1 dicembre menziona una proposta di isola pedonale nello stesso periodo, prot. 88625/2026; non è accertata l'identità dei proponenti dell'atto, quindi non si collega come formalizzazione o calendarizzazione di questa scheda. Nessun esito o attuazione accertato. Competenza not_assessed."
+    "editorialNote": "Proposta pubblicata il 5 ottobre dai consiglieri Branca e Raso del gruppo Bevilacqua. City One del 2 dicembre riferisce, sulla base del resoconto social di Oscar Branca, che la VI Commissione del 1 dicembre ha discusso la proposta natalizia con il presidente Antonio Lorena, l’assessore Paradiso e rappresentanti degli operatori commerciali; conferma anche LameziaTerme.it (https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/). Il gruppo sollecita una decisione della Giunta sulle giornate da destinare alla pedonalizzazione. La corrispondenza di gruppo, oggetto e seduta giustifica il collegamento alla proposta di ottobre. Non acquisiti il verbale, l’atto prot. 88625/2026 né i firmatari: nessun deposito formale attestato e nessuna decisione, recepimento, ordinanza o attuazione accertati. Il calendario specifico di ottobre resta una richiesta originaria, non un calendario approvato. Competenza not_assessed."
   },
   "via-cassiodoro-manutenzione-cristiano-villella-2026": {
     "proposalId": "via-cassiodoro-manutenzione-cristiano-villella-2026",
@@ -215,6 +215,96 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
     ],
     "expectedOutcome": "Disporre di illuminazione funzionante e di chiarimenti sulla procedura.",
     "editorialNote": "La residente richiama una segnalazione del 17 marzo e una risposta di City Green Light sul circuito e sull’autorizzazione; la risposta originale non è stata acquisita. Non costituisce prova di guasto accertato o di risposta all’interrogazione Cristiano–Villella del 25 novembre. Promotore distinto, stesso filone; nessun deposito o attuazione verificati."
+  },
+  "illuminazione-bucolia-branca-raso-2026": {
+    "proposalId": "illuminazione-bucolia-branca-raso-2026",
+    "version": "1.0",
+    "title": "Ripristino dell’illuminazione pubblica a Bucolia e nelle zone segnalate",
+    "request": "Completare gli interventi di illuminazione pubblica a Bucolia e risolvere le criticità documentate dai promotori nelle altre zone della città.",
+    "actionTypes": [
+      "manutenzione",
+      "messa_in_sicurezza",
+      "organizzazione",
+      "trasparenza"
+    ],
+    "measures": [
+      "Ripristinare i punti luce segnalati in via del Soccorso.",
+      "Sostituire i lampioni danneggiati segnalati in via dei Bizantini, via dei Latini e via Tommaso Fusco.",
+      "Verificare e mettere in sicurezza pali e cavi nelle contrade Bucolia e Crozzano.",
+      "Sostituire il palo rimosso a Bucolia e ripristinare il collegamento elettrico.",
+      "Chiarire l’eventuale autorizzazione necessaria, rilasciarla se richiesta e comunicare i tempi di ripristino.",
+      "Monitorare gli impianti cittadini e programmare gli interventi sulle criticità residue."
+    ],
+    "expectedOutcome": "Disporre di impianti ripristinati e di una programmazione degli interventi conoscibile.",
+    "editorialNote": "La proposta congiunta di Branca e Raso del 16 novembre è seguita il 2 dicembre da un aggiornamento della sola Raso. La rimozione del palo e la ricerca del guasto sono riferite dalla consigliera; non sono acquisiti l’interrogazione protocollata, il fascicolo del gestore o la prova del ripristino. La rimozione riferita non attesta attuazione della richiesta complessiva. Competenza parzialmente verificata per la gestione del servizio esternalizzato, non per il riparto del singolo intervento."
+  },
+  "piazza-mazzini-accesso-progetto-cristiano-villella-2026": {
+    "proposalId": "piazza-mazzini-accesso-progetto-cristiano-villella-2026",
+    "version": "1.0",
+    "title": "Accesso agli elaborati del progetto di riqualificazione di Piazza Mazzini",
+    "request": "Acquisire e verificare gli elaborati del progetto esecutivo di Piazza Mazzini e chiarire come sono destinate le risorse.",
+    "actionTypes": [
+      "trasparenza",
+      "organizzazione"
+    ],
+    "measures": [
+      "Acquisire la relazione tecnico-illustrativa, le planimetrie e il computo metrico del progetto esecutivo.",
+      "Verificare le opere previste, l’assetto progettuale della piazza e l’impiego del finanziamento."
+    ],
+    "expectedOutcome": "Rendere conoscibili ai consiglieri le scelte progettuali e l’utilizzo delle risorse.",
+    "editorialNote": "Accesso agli atti annunciato il 30 settembre, non verificato come depositato. L’elemento della piazza che i promotori vorrebbero rimuovere non è identificato; nessuna demolizione specifica è attribuita. Il cantiere documentato il 2 dicembre è uno sviluppo del progetto, non prova del soddisfacimento della richiesta di accesso o di attuazione della proposta. L’art. 12 del Regolamento consiliare sostiene la competenza procedurale degli uffici detentori, non la consegna o la competenza sulle opere."
+  },
+  "via-cerasolo-ripristino-idrico-residenti-2026": {
+    "proposalId": "via-cerasolo-ripristino-idrico-residenti-2026",
+    "version": "1.0",
+    "title": "Riparazione della perdita idrica in via Cerasolo",
+    "request": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
+    "actionTypes": [
+      "manutenzione",
+      "rafforzamento_servizio"
+    ],
+    "measures": [
+      "Riparare la perdita idrica segnalata in via Cerasolo.",
+      "Ripristinare la fornitura d’acqua alle abitazioni interessate."
+    ],
+    "expectedOutcome": "Disporre nuovamente di una fornitura idrica regolare nelle abitazioni interessate.",
+    "editorialNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata. Fonte istituzionale: https://www.soricalspa.com/avvisi/lamezia-terme-irregolarita-nella-fornitura-idrica-canneto-sambiase-e-caronte/"
+  },
+  "imposta-soggiorno-revisione-regolamento-masi-2026": {
+    "proposalId": "imposta-soggiorno-revisione-regolamento-masi-2026",
+    "version": "1.0",
+    "title": "Revisione del regolamento dell’imposta di soggiorno",
+    "request": "Correggere e rendere coerente lo schema di regolamento dell’imposta di soggiorno prima dell’approvazione.",
+    "actionTypes": [
+      "regolazione",
+      "trasparenza"
+    ],
+    "measures": [
+      "Uniformare il limite dei pernottamenti soggetti al tributo.",
+      "Chiarire la decorrenza dell’imposta.",
+      "Rendere coerenti le decisioni tariffarie, le stime di gettito e gli effetti sul bilancio.",
+      "Definire le priorità di destinazione del gettito.",
+      "Prevedere un’esenzione specifica per le persone con disabilità e gli accompagnatori necessari."
+    ],
+    "expectedOutcome": "Disporre di uno schema coerente prima della decisione consiliare.",
+    "editorialNote": "La nota di Masi del 4 dicembre chiede la riscrittura dello schema prima dell’approvazione e contesta, tra l’altro, il limite dei pernottamenti, la decorrenza, le tariffe rinviate, la stima di gettito, i riflessi sul bilancio, le destinazioni e le esenzioni. Distinta dalla proposta Nicotera per promotore e per oggetto più ampio, nel medesimo filone. Gli importi riferiti nella nota non sono acquisiti come dati ufficiali; nessun emendamento depositato, approvazione o attuazione documentati."
+  },
+  "campanella-fiorentino-riscaldamento-vescio-2026": {
+    "proposalId": "campanella-fiorentino-riscaldamento-vescio-2026",
+    "version": "1.0",
+    "title": "Ripristino del riscaldamento al Polo liceale Campanella-Fiorentino",
+    "request": "Verificare il guasto e ripristinare il riscaldamento, garantendo nel frattempo lo svolgimento delle lezioni in ambienti riscaldati.",
+    "actionTypes": [
+      "manutenzione",
+      "coordinamento"
+    ],
+    "measures": [
+      "Verificare con urgenza le cause del mancato funzionamento dei termosifoni insieme alla dirigenza scolastica.",
+      "Comunicare all’istituto i tempi di ripristino.",
+      "Concordare, se il ripristino non è immediato, una soluzione temporanea con locali riscaldati per le classi interessate."
+    ],
+    "expectedOutcome": "Consentire lo svolgimento delle lezioni in ambienti riscaldati.",
+    "editorialNote": "Il 4 dicembre la consigliera provinciale Lidia Vescio e un rappresentante d’istituto esprimono una posizione condivisa; le richieste operative sono attribuite direttamente alla consigliera. Nella replica pubblicata la sera, altri rappresentanti d’istituto e della Consulta riferiscono interventi iniziati il 2 dicembre e conclusione prevista il 5 dicembre. Si tratta di dichiarazioni dei rappresentanti, non di un verbale tecnico o risposta della Provincia. Non è documentata la conclusione effettiva dei lavori, né un nesso causale con la proposta. La replica menziona anche distributori automatici: questione distinta, non acquisita in questo record."
   }
 };
 export function getCanonicalProposalPresentation(proposal: Pick<PublicProposal,"id"|"title"|"summary">): CanonicalProposalPresentation { return CANONICAL[proposal.id] ?? previousPresentation(proposal); }
