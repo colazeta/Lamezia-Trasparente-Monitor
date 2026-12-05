@@ -93,10 +93,14 @@ const cases = [
     "area": "nicastro",
     "scope": "area",
     "dates": [
-      "2026-10-05"
+      "2026-10-05",
+      "2026-12-01",
+      "2026-12-02"
     ],
     "events": [
-      "emersione"
+      "emersione",
+      "discussione",
+      "aggiornamento"
     ]
   }
 ] as const;
@@ -117,7 +121,10 @@ describe("Scouting 30 novembre — gate congiunto", () => {
    const second=getProposalSecondaryPaSubjects(p); expect(second.map(s=>s.code)).toEqual([...row.secondary]); expect(second.every(s=>s.uri!==primary.uri)).toBe(true);
    const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("not_assessed"); expect(competence.primaryAuthority).toBeUndefined(); expect(competence.involvedAuthorities).toEqual([]);
    expect(p.events.map(e=>e.type)).toEqual([...row.events]); expect(p.events.map(e=>e.date)).toEqual([...row.dates]); expect(p.firstSeen).toBe(row.dates[0]); expect(p.lastUpdated).toBe(row.dates[row.dates.length-1]); expect(p.linkedActs).toHaveLength(0);
-   const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.publicState).toBe("segnalata"); expect(state.implementation).toBe("none");
+   const discussed = row.id === "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026";
+   const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(discussed); expect(state.publicState).toBe(discussed ? "con_seguito" : "segnalata"); expect(state.implementation).toBe("none");
+   if (discussed) { expect(p.status).toBe("discussa"); expect(state.progressStage).toBe("discussa"); expect(p.events[1]?.sourceUrl).toBe("https://cityonelamezia.it/2026/12/02/natale-a-lamezia-gruppo-consiliare-bevilacqua-presenta-proposta-per-isola-pedonale-su-corso-numistrano/"); } 
+   const unrelated=getProposalInstitutionalCompetence({id:"unrelated-numistrano-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined();
    expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
    expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
    const geo=getProposalGeography(row.id)!; expect(geo.scope).toBe(row.scope); expect(geo.areas).toEqual([row.area]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
@@ -247,5 +254,131 @@ describe("Scouting 2 dicembre — gate end-to-end congiunto", () => {
    const a=PUBLIC_PROPOSALS.find(p=>p.id==="via-settembrini-illuminazione-cristiano-villella-2026")!;
    const b=PUBLIC_PROPOSALS.find(p=>p.id==="via-settembrini-illuminazione-pagliaro-2026")!;
    expect(a).toBeTruthy(); expect(b).toBeTruthy(); expect(a.threadId).toBe(b.threadId); expect(a.promoterId).not.toBe(b.promoterId);
+ });
+});
+
+
+describe("Scouting 3 dicembre — Bucolia e Piazza Mazzini, gate end-to-end", () => {
+ const rows = [
+  {
+    "id": "illuminazione-bucolia-branca-raso-2026",
+    "primary": "4",
+    "secondary": [
+      "8"
+    ],
+    "count": 6,
+    "scope": "citywide",
+    "area": "intera_citta",
+    "dates": [
+      "2026-11-16",
+      "2026-12-02"
+    ],
+    "authority": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/servizio-controllo-di-gestione-delle-manutenzioni",
+    "authorityRole": "involved"
+  },
+  {
+    "id": "piazza-mazzini-accesso-progetto-cristiano-villella-2026",
+    "primary": "GOVE",
+    "secondary": [
+      "5",
+      "9"
+    ],
+    "count": 2,
+    "scope": "area",
+    "area": "nicastro",
+    "dates": [
+      "2026-09-30",
+      "2026-12-02"
+    ],
+    "authority": "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/regolamento-di-funzionamento-del-consiglio-comunale-modificato-con-deliberazione-di-consiglio-comunale-n-1-del-31-01-2025",
+    "authorityRole": "primary"
+  }
+] as const;
+ it("preserva le 15 materie ufficiali e l'unicità degli ID", () => {
+   const subjects=getAllPaPublicServiceSubjects(); expect(subjects).toHaveLength(15); expect(new Set(subjects.map(s=>s.code)).size).toBe(15);
+   subjects.forEach(s=>expect(s.label && s.uri && s.schemeUri && s.authority).toBeTruthy());
+   expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+ });
+ for (const row of rows) it("verifica il record completo: "+row.id, () => {
+   const matches=PUBLIC_PROPOSALS.filter(p=>p.id===row.id); expect(matches).toHaveLength(1);
+   const p=matches[0]!; expect(p.sourceUrl).toMatch(/^https:\/\//); expect(p.institutionalRecipient).toBeTruthy();
+   expect(getCanonicalProposalPresentationIds()).toContain(row.id);
+   const c=getCanonicalProposalPresentation(p); expect(c.proposalId).toBe(row.id); expect(c.request).toBeTruthy(); expect(c.measures).toHaveLength(row.count);
+   const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe(row.primary); expect(primary.source).toBe(row.primary==="GOVE"?"EU Data Theme":"schema.gov.it / AgID");
+   const secondaries=getProposalSecondaryPaSubjects(p); expect(secondaries.map(s=>s.code)).toEqual([...row.secondary]); expect(secondaries.every(s=>s.uri!==primary.uri)).toBe(true);
+   const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("partially_verified");
+   if (row.authorityRole==="primary") {expect(competence.primaryAuthority?.sourceUrl).toBe(row.authority); expect(competence.involvedAuthorities).toEqual([]);} else {expect(competence.primaryAuthority).toBeUndefined(); expect(competence.involvedAuthorities.map(a=>a.sourceUrl)).toContain(row.authority);}
+   const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-3-dec-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined(); expect(unrelated.involvedAuthorities).toEqual([]);
+   expect(p.events.map(e=>e.type)).toEqual(["emersione","aggiornamento"]); expect(p.events.map(e=>e.date)).toEqual([...row.dates]); expect(p.firstSeen).toBe(row.dates[0]); expect(p.lastUpdated).toBe(row.dates[1]); expect(p.linkedActs).toHaveLength(0);
+   const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.publicState).toBe("segnalata"); expect(state.implementation).toBe("none");
+   expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+   expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
+   const geo=getProposalGeography(row.id)!; expect(geo.scope).toBe(row.scope); expect(geo.areas).toEqual([row.area]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
+ });
+});
+
+
+describe("Scouting 4 dicembre — via Cerasolo", () => {
+ it("verifica il record completo senza inferire competenza o attuazione", () => {
+  const id="via-cerasolo-ripristino-idrico-residenti-2026"; const matches=PUBLIC_PROPOSALS.filter(p=>p.id===id); expect(matches).toHaveLength(1); const p=matches[0]!;
+  expect(p.institutionalRecipient).toBe("Amministrazione comunale, Sorical e Aterp"); expect(p.sourceUrl).toBe("https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html");
+  expect(getCanonicalProposalPresentationIds()).toContain(id); const c=getCanonicalProposalPresentation(p); expect(c.proposalId).toBe(id); expect(c.request).toBeTruthy(); expect(c.measures).toHaveLength(2);
+  const subjects=getAllPaPublicServiceSubjects(); expect(subjects).toHaveLength(15); expect(new Set(subjects.map(s=>s.code)).size).toBe(15); subjects.forEach(s=>expect(s.label && s.uri && s.schemeUri && s.authority).toBeTruthy());
+  const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe("11"); expect(primary.source).toBe("schema.gov.it / AgID"); expect(getProposalSecondaryPaSubjects(p)).toEqual([]);
+  const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("not_assessed"); expect(competence.primaryAuthority).toBeUndefined(); expect(competence.involvedAuthorities).toEqual([]);
+  expect(p.firstSeen).toBe("2026-12-03"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events.map(e=>e.date)).toEqual(["2026-12-03"]); expect(p.linkedActs).toHaveLength(0);
+  const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none");
+  expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false); expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
+  const geo=getProposalGeography(id)!; expect(geo.scope).toBe("area"); expect(geo.areas).toEqual(["sambiase"]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(id)).toBe(false);
+ });
+});
+
+
+describe("Scouting 5 dicembre — regolamento soggiorno e riscaldamento scolastico", () => {
+ const rows=[
+  {
+    "id": "imposta-soggiorno-revisione-regolamento-masi-2026",
+    "primary": "9",
+    "secondary": [
+      "2",
+      "7"
+    ],
+    "count": 5,
+    "scope": "citywide",
+    "area": "intera_citta",
+    "source": "https://www.lametino.it/ultime/lamezia-masi-pd-su-imposta-di-soggiorno-regolamento-pieno-di-contraddizioni-va-riscritto.html",
+    "recipient": "Giunta comunale di Lamezia Terme",
+    "authority": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=011G0066&art.dataPubblicazioneGazzetta=2011-03-23&art.flagTipoArticolo=0&art.idArticolo=4&art.idGruppo=0&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1",
+    "events": [
+      "emersione"
+    ]
+  },
+  {
+    "id": "campanella-fiorentino-riscaldamento-vescio-2026",
+    "primary": "1",
+    "secondary": [],
+    "count": 3,
+    "scope": "area",
+    "area": "nicastro",
+    "source": "https://www.lameziaterme.it/polo-liceale-freddo-studenti-costretti-portare-coperte/",
+    "recipient": "Provincia di Catanzaro — in coordinamento con la dirigenza scolastica",
+    "authority": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=098A7441&atto.dataPubblicazioneGazzetta=1998-08-20&atto.tipoProvvedimento=CIRCOLARE",
+    "events": [
+      "emersione",
+      "aggiornamento"
+    ]
+  }
+] as const;
+ it("preserva il catalogo ufficiale integrale e gli ID univoci",()=>{const subjects=getAllPaPublicServiceSubjects(); expect(subjects).toHaveLength(15); expect(new Set(subjects.map(s=>s.code)).size).toBe(15); subjects.forEach(s=>expect(s.label && s.uri && s.schemeUri && s.authority).toBeTruthy()); expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);});
+ for(const row of rows) it("verifica il record completo "+row.id,()=>{
+ const matches=PUBLIC_PROPOSALS.filter(p=>p.id===row.id); expect(matches).toHaveLength(1); const p=matches[0]!; expect(p.sourceUrl).toBe(row.source); expect(p.institutionalRecipient).toBe(row.recipient);
+ expect(getCanonicalProposalPresentationIds()).toContain(row.id); const c=getCanonicalProposalPresentation(p); expect(c.proposalId).toBe(row.id); expect(c.request).toBeTruthy(); expect(c.measures).toHaveLength(row.count);
+ const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe(row.primary); expect(primary.source).toBe("schema.gov.it / AgID"); const secondaries=getProposalSecondaryPaSubjects(p); expect(secondaries.map(s=>s.code)).toEqual([...row.secondary]); expect(secondaries.every(s=>s.uri!==primary.uri)).toBe(true);
+ const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(row.recipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("partially_verified"); expect(competence.primaryAuthority?.sourceUrl).toBe(row.authority);
+ const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-5-dec-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined();
+ expect(p.events.map(e=>e.type)).toEqual([...row.events]); expect(p.events.every(e=>e.date==="2026-12-04")).toBe(true); expect(p.firstSeen).toBe("2026-12-04"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.linkedActs).toHaveLength(0);
+ const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.publicState).toBe("segnalata"); expect(state.implementation).toBe("none");
+ expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false); expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
+ const g=getProposalGeography(row.id)!; expect(g.scope).toBe(row.scope); expect(g.areas).toEqual([row.area]); expect(g.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
  });
 });
