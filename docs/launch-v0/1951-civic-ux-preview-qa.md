@@ -1,0 +1,137 @@
+# #1951 — Civic UX: protocollo di QA su preview e artefatti CI
+
+Riferimenti: #1951 (P0/P2), #296, #343, #342; integra, senza sostituirlo, il [post-merge smoke handoff #363](363-post-merge-smoke-handoff.md) e il [production smoke plan](../production-smoke-tests.md).
+
+## 1. Separare i livelli di verifica
+
+- **CI:** typecheck, build, suite test, static smoke e hook guard sullo head corrente; code review ordinaria. Non bastano a provare interazioni reali, layout o URL.
+- **Preflight artefatto:** scaricare lo ZIP `v0-static-fallback-public` dal run pull_request; verificare integrità, provenienza e asset. È il bundle del merge di test di GitHub, non una copia certificata del deployment Cloudflare.
+- **QA browser:** su preview immutabile corrispondente allo head, oppure su artefatto CI in un ambiente locale autorizzato (annotando la differenza). La QA locale non verifica redirect, Worker, API o configurazione del provider in esercizio. Non aggirare restrizioni di rete/browser. Se la preview è raggiungibile, verificarla direttamente.
+- **Promozione:** solo dopo i gate e la QA richiesta, review e decisione di merge secondo #394. Controllare che head/base non siano cambiati. Un eventuale merge va verificato su main; produzione e post-merge smoke sono un esito separato. Non riutilizzare una QA di un bundle obsoleto.
+
+## 2. Candidati verificati il 1 dicembre 2026
+
+Base comune: `ac38d31164dc9ce79f5fe904c3e170703ec33b58`. I tre run hanno conclusion success e il relativo head; il commit nel file `deploy-provenance.json` è il merge di test di GitHub (due genitori verificati tramite API GitHub: base e head indicati).
+
+| PR | Head | Run static smoke / artifact ID | Merge di test nel bundle | Preview segnalata dal provider |
+| --- | --- | --- | --- | --- |
+| #1952 | `c3eb0162f01b6b34a22e7c3a6489077db82d26b4` | [46466387830](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46466387830) / 15400927252 | `732cdb61c95cb0c1e09b547009487da25ce26d84` | [7024125f](https://7024125f.lamezia-trasparente.pages.dev) |
+| #1953 | `11789066a07bb47e38f5947ce6e574db700ea040` | [46466526384](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46466526384) / 15401771135 | `d9ce7ac9efd26f9017e3b469c00e1d809119bc7b` | [daab5854](https://daab5854.lamezia-trasparente.pages.dev) |
+| #1958 | `40b636f23a9ae2ecd13e01856ea330812c460989` | [46531494916](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46531494916) / 15432646486 | `08d1c905a708d1da51bb7608d4ae13072294a4ff` | [be5d4720](https://be5d4720.lamezia-trasparente.pages.dev) |
+
+Preflight effettivamente svolto sulle tre copie ZIP scaricate: tutti i CRC validi, nessun percorso assoluto o con segmento `..`, file index e shell delle route `/convocazioni`, `/proposte-civiche`, `/promessometro`, `/organi` presenti; riferimenti locali JS/CSS sotto `/assets/` nelle cinque shell presenti. I redirect dichiarano canonicalizzazione delle route e fallback SPA per i percorsi interni; non si è verificata la loro esecuzione sul provider.
+
+SHA-256 delle copie scaricate (non promessa di riproducibilità byte-per-byte dello ZIP su un nuovo download):
+
+- #1952: `1db2ee4b5ef4d1a1eeb7518871b10772d89318c58e3a2f610c59e7da914950ee`
+- #1953: `d571d5e2b33331b2e43264a7ead58b7ee7e914d89e2b4db1535288ac6ac7e747`
+- #1958: `865740870b612987ca3d6f8362b47744c02bf35a4c51683f5511b3ad12afcf6b`
+
+**QA browser: non eseguita**. DNS non risolve la preview nel runtime; tentativo di navigare con Chromium/Playwright su artefatto servito in locale ha restituito `net::ERR_BLOCKED_BY_ADMINISTRATOR` prima del rendering. Nessuna schermata o esito di interazione acquisito. Nessun bypass o modifica di policy. I run CI restano verdi; nessuna promozione di produzione certificata. La durata di conservazione degli artefatti nel workflow è sette giorni: usare un run nuovo se scaduti e ricontrollare head/base.
+
+### Aggiornamento operativo — 3 dicembre 2026 (non è una QA)
+
+La tabella del 1 dicembre è **storica**: non usare quei bundle per autorizzare merge o attestare produzione. Main osservato: `570cfd6a2aefe36e40edc39ea3caf1d0daf00f02`; CI push [47039070882](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47039070882) success dopo l'integrazione documentale #1963.
+
+| PR | Head osservato | Preview segnalata | Esito e prossima verifica |
+| --- | --- | --- | --- |
+| #1952 | `b15042d5d3cd3531de4d6d58e0a9b1ee52492ada` | [8f73afdb](https://8f73afdb.lamezia-trasparente.pages.dev) | Integrata separatamente nel commit `30637e57b910489750b51811aaa1d7e05a3061b9`; H1–H3 e A1 da verificare retrospettivamente su build identificata. Nessuna attestazione di produzione. |
+| #1953 | `799346a48f03599d9c3f4af428dce4bdff033f4b` | [b0c9a4ae](https://b0c9a4ae.lamezia-trasparente.pages.dev) | [CI](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46989397529), [smoke](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46989397555), [hook](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/46989397539) success sullo head; base arretrata. R1–R4 e A1 in HOLD: riallineare prima della QA sul nuovo head. |
+| #1958 | `40b636f23a9ae2ecd13e01856ea330812c460989` | [be5d4720](https://be5d4720.lamezia-trasparente.pages.dev) | Gate storici success; base arretrata. S1–S2 e A1 in HOLD fino a riallineamento e QA. |
+
+Il controllo HTTPS del 3 dicembre ha restituito curl exit 6 / HTTP 000 per tutti e tre i domini. Il connettore browser non dispone del contesto del browser originario. Nessun rendering o misura di journey effettuati; le preview sono soltanto segnalazioni del provider. Non modificare policy, protezioni o DNS per aggirare il blocco.
+
+Per l'handoff: registrare H1–H3 come QA retrospettiva, non come gate pre-merge eseguito; per R1–R4 e S1–S2 acquisire un head riallineato e i nuovi run, poi documentare separatamente i due viewport. Un'eventuale regressione va riprodotta con URL, viewport e SHA prima di aprire un fix. Mantenere distinti `blocked` (tentativo impedito) e `not_run` (journey non percorso); nessun esito PASS di browser in questa revisione.
+
+
+### Controllo della build corrente e separazione della produzione
+
+Prima di riprendere la QA retrospettiva della homepage, controllare anche la revisione corrente del dataset delle convocazioni: main `e1d9f13ffffa98f010ae69358b8979c5a8a416a1` (3 dicembre) include #1973 e modifiche ai test delle sedute in homepage. Il risultato H2 dipende sia dalla data/ora di prova sia dalla revisione dei dati. Non riutilizzare come atteso il numero o l'identità delle convocazioni di una preview storica. Annotare insieme allo SHA l'ora di prova e le schede canoniche attese dal dataset della medesima build; per ogni scheda raggiunta distinguere convocazione da prova di svolgimento. Se il candidato non include gli aggiornamenti di main, non attestare H2 per main sulla base della sola preview storica.
+
+Per attestare la pubblicazione, controllare i **job e step effettivi** e non solo la conclusion del workflow. Sul main sopra indicato [CI 47168593213](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47168593213) e [smoke 47168593124](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47168593124) risultano success; [Cloudflare 47168593208](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47168593208) ha lo step Deploy to Cloudflare Pages skipped, [Pages 47168593044](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47168593044) il job Deploy static fallback skipped. Non attestano produzione. Registrare separatamente il deployment effettivo (provider, URL pubblico, SHA/provenienza e risultato smoke sul pubblico) e gli esiti H1–H3. In assenza di prova di versione sul pubblico, registrare produzione non verificata anche se il sito è raggiungibile.
+
+### Verifica della freschezza e della consegna dei dati — 4 dicembre 2026
+
+Il publish Cloudflare può essere delegato all'integrazione Git nativa: lo step Wrangler saltato, da solo, **non** prova mancata pubblicazione. Nel [job 145382154220](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47430486304/job/145382154220) il controllo remoto con `--expected-commit` ha inizialmente riscontrato una versione precedente, poi ha stampato "Public contracts smoke passed" alle 22:40:44 CET per `f3fe3f35b4b8f77a478149a4e15a57a74864be92`. Questo prova la versione pubblica al momento del controllo, non il rendering delle singole schede né la pubblicazione di un commit successivo.
+
+Prima di qualsiasi nuova modifica UX, eseguire il confronto di freschezza richiesto dal titolare usando gli aggiornatori esistenti, senza acquisizioni concorrenti. Per ciascuna serie tenere distinti: periodo ufficiale disponibile, ultimo controllo riuscito (anche invariato), acquisizione/materializzazione effettiva, commit contenente i dati, ultima pubblicazione verificata e prova puntuale sul sito. Una data ignota resta ignota; non dedurre la data di acquisizione dalla data di merge, né il periodo dei dati dalla data del controllo. Registrare URL, ora e SHA della verifica; non memorizzare documenti personali dell'Albo.
+
+| Controllo | Evidenza necessaria | Esito da registrare se manca |
+| --- | --- | --- |
+| Albo JCityGov | Griglia ufficiale e riepilogo aggregato concordanti; timestamp dell'osservazione; versione pubblica e visualizzazione del conteggio con fonte e limite; storico Tinnvision immutato | Fonte non verificabile oppure versione/rendering non verificati, senza cancellare dati storici |
+| Schedulazione Albo | Run naturale in fascia Europe/Rome con lettore e controllo fonte realmente eseguiti, non soltanto guard verde | Non eseguito se il guard salta checkout/lettore. Esempio: [47433791988](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47433791988), ore 22:59 CET, skip previsto; non è prova di ripristino |
+| Open Data | Confronto di ciascuna scheda con il manifest, la fonte e la cadenza; mese/anno di riferimento e controllo invariato separati; rilevare errori senza sovrascrivere l'ultimo estratto valido | Fonte non raggiungibile, parziale, più vecchia, licenza non verificata o periodo ignoto, secondo l'evidenza; non classificare un estratto come nuova osservazione |
+| Demografia ISTAT | Distinguere estratto statico con data e stato di stima dalla serie versionata; in caso di HTTP 503 non nascondere il fallback o indicarlo come risposta API riuscita | API canonica non verificata; riferimento statico distinto |
+| Aeroporto | Verifica manuale del mese disponibile e dell'equivalenza delle definizioni (totali vs commerciali); rispetto dei limiti del consenso | Integrità della copia non equivale a verifica fonte; niente prelievo automatizzato senza autorizzazione |
+| Pubblicazione | Smoke remoto della versione attesa o discendente verificato; poi aprire /albo e /opendata su desktop/mobile e confrontare fonte, periodo e conteggi; registrare esito separato | Versione non verificata o rendering non verificato, senza dedurre indisponibilità al pubblico da un blocco locale |
+
+**Caso di controllo — 5 dicembre 2026.** Le PR #2004 (250 avvisi attivi, griglia e CSV riconciliati alle 09:00 CET) e #2005 (giorno climatico 04/12, Open-Meteo Forecast, non ERA5 né misurazione di stazione) sono aggiornamenti manuali verificati separatamente. Una diminuzione del conteggio corrente dell'Albo non è di per sé regressione, revoca o cancellazione dello storico: non attribuire cause senza evidenza. Per il clima distinguere la finestra recente Forecast dall'archivio storico senza riscrivere le osservazioni precedenti. Il [job pubblico 145642532164](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47509895425/job/145642532164) ha superato il controllo di versione alle 11:33:48 CET per `0ca3cf0e20eb5a1dd3c7e04ca4b07ca33405f9b4` o discendente verificato; non prova il rendering delle schede né che i cron Albo/clima siano ripartiti. Registrare separatamente il ripristino della cadenza solo quando un run naturale ha eseguito davvero il lettore e acquisito/validato la fonte.
+
+
+Esempio di distinzione fra regressione e fonte: [47430486326](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47430486326) falliva nei test per fixture mancante; #2001 l'ha corretta. Il successivo [47435321036](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/47435321036) ha superato i test e controllato le tre risorse comunali, ma l'interrogazione indipendente SDMX è terminata con curl 28; i dati precedenti sono stati conservati. Non indebolire i controlli per ottenere un workflow verde. Questi sono esempi storici, non esiti della QA browser.
+
+## 3. Ripetere il preflight senza nuovo workflow o dipendenze
+
+In un ambiente autorizzato, aprire il run GitHub e scaricare l'artefatto per lo SHA attuale. Controllare dalla scheda run la conclusion e lo head; confrontare i due genitori di `deploy-provenance.json.commitSha` tramite pagina commit/API. Non confondere SHA del merge di test con lo head. Per lo ZIP già scaricato, usare questo controllo locale in Python 3 (sola libreria standard; nessuna estrazione o chiamata esterna):
+
+```bash
+python3 - "<percorso ZIP>" "<SHA merge di test verificato>" <<'PY'
+import hashlib, json, pathlib, re, sys, zipfile
+
+archive, merge_sha = sys.argv[1:]
+with open(archive, "rb") as stream:
+    print("ZIP sha256:", hashlib.sha256(stream.read()).hexdigest())
+with zipfile.ZipFile(archive) as z:
+    names = z.namelist()
+    assert len(names) == len(set(names)), "duplicate archive entry"
+    assert all(not n.startswith("/") and ".." not in pathlib.PurePosixPath(n).parts
+               for n in names), "unsafe archive path"
+    assert z.testzip() is None, "corrupt ZIP"
+    provenance = json.loads(z.read("deploy-provenance.json"))
+    assert provenance["repository"] == "colazeta/Lamezia-Trasparente-Monitor"
+    assert provenance["commitSha"] == merge_sha, "wrong build provenance"
+    for page in ("index.html", "convocazioni/index.html", "proposte-civiche/index.html",
+                 "promessometro/index.html", "organi/index.html"):
+        html = z.read(page).decode()
+        assets = re.findall(r"""(?:src|href)=["'](/assets/[^"'?#]+)""", html)
+        assert any(p.endswith(".js") for p in assets), f"missing JS: {page}"
+        assert any(p.endswith(".css") for p in assets), f"missing CSS: {page}"
+        assert all(p.lstrip("/") in names for p in assets), f"missing asset: {page}"
+    print("PASS — preflight statico soltanto, QA browser non attestata")
+PY
+```
+
+Per una build estratta da archivio fidato, il controllo statico esteso già disponibile nel repository è `node scripts/check-v0-static-fallback.mjs --dist <directory>` (usare il checkout corrispondente). Per un'anteprima locale utilizzare un server statico autorizzato con fallback SPA e conservazione della query string; non trattare un semplice server di file come implementazione del Worker Cloudflare. Non effettuare autenticazione, operazioni di scrittura o accesso a servizi a pagamento.
+
+## 4. Journey browser: matrice ripetibile
+
+Usare un profilo pulito, desktop 1440×900 e mobile 390×844, lingua italiana, fuso Europe/Rome. Annotare timestamp e viewport effettivi. Per ogni riga registrare pass/fail/not_run/blocked, URL finale, step effettuati, eventuale evidenza visiva e difetto riproducibile. Tutte le righe sotto sono **not_run** al 1 dicembre 2026; non estrapolare i test DOM a risultati browser.
+
+| ID | PR | Percorso e azione | Risultato atteso |
+| --- | --- | --- | --- |
+| H1 | #1952 | / → sezione “Segui le questioni della città” → Proposte civiche; ritorno browser; Impegni programmatici | Due link visibili senza aprire disclosure; route /proposte-civiche e /promessometro corrette; ritorno utilizzabile |
+| H2 | #1952 | / → “Prossime convocazioni documentate” → prima scheda disponibile → archivio e ritorno | Al massimo tre convocazioni future rispetto all'orario di prova, ordine cronologico, link e limite visibili; nessun record demo/editoriale/trascorso o già svolto; stato vuoto prudente se nessun record |
+| H3 | #1952 | / → sedute, contratti, organi; ispezione “Dall’archivio delle sedute” | I tre percorsi precedenti restano raggiungibili, esempi distinti dal calendario |
+| R1 | #1953 | Aprire direttamente /proposte-civiche?proposta=microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026; ricaricare; seguire “Sedute collegate” | Dossier corretto e query preservata anche con redirect; destinazione /convocazioni/albo-2026-287714-commissione-iii-2026-11-30; protocollo e fonte/limiti leggibili, non prova di discussione/esito |
+| R2 | #1953 | Dalla stessa seduta seguire “Proposte civiche collegate” → microforesta; usare back/forward e “Torna all’archivio delle proposte” | Navigazione inversa e URL univoco funzionanti; ritorno all'archivio senza query residua; fonte primaria distinta dal link interno |
+| R3 | #1953 | /convocazioni/editorial-consiglio-aperto-scordovillo-2026-11 → due dossier distinti; ricarica e ritorno | Entrambi i dossier apribili senza confondere i promotori; fonte editoriale e limiti espliciti, nessuna attribuzione aggiuntiva |
+| R4 | #1953 | /proposte-civiche?proposta=qa-id-inesistente | “Proposta non trovata” e accesso all'archivio; nessun dossier sintetizzato |
+| S1 | #1958 | Aprire ricerca globale; query “Paolo Mascaro” e “Scordovillo” | Profilo pubblico e Seduta etichettati; stato non verificato per la seduta editoriale; titolo, descrizione e stato leggibili, nessun troncamento/overflow |
+| S2 | #1958 | Sostituire query con “zzzzinesistente”; selezionare “Consulta l’archivio delle proposte civiche” | Risultati precedenti rimossi; fallback apre /proposte-civiche senza query; nessuna proposta inventata |
+| A1 | tutte | Tab/Shift+Tab, attivazione link con Enter, apertura/chiusura ricerca con Escape; scorrimento e ritorno su mobile | Focus percepibile, nessun focus trap imprevisto, nessun elemento essenziale fuori viewport, azioni leggibili senza scorrimento orizzontale indesiderato |
+
+Non è un audit WCAG. Per H2 non usare come atteso un calendario congelato a novembre: il componente dipende dall'orologio. Per R1–R3 contare i passaggi interni e quelli verso la fonte separatamente; obiettivo #1951 ≤3, non risultato misurato. Verificare che un collegamento esterno sia effettivamente distinguibile e puntuale; se la fonte esterna non si apre, distinguere problema di accesso da assenza di evidenza. Non attribuire nuovi fatti civici a partire da QA.
+
+## 5. Registro minimo e decisione
+
+```text
+PR / head / base / run / artifact-merge-SHA / preview:
+Ambiente (preview | static local) / browser e versione / timestamp:
+Journey ID / viewport / esito / URL finale / passaggi / difetto o evidenza:
+Gate CI e review sullo head attuale:
+Limiti (rete, fonti, API, worker, redirect, responsive):
+Decisione (hold | eligible for ordinary review) e motivazione:
+Merge SHA / production deployment (non verificati se assenti):
+```
+
+Non segnare pass se il browser non ha renderizzato e percorso il sito. Tenere separati #1952, #1953, #1958 e rieseguire la verifica sull'head/base successivi a ciascun eventuale merge; non accumulare nuove feature UI finché questo batch non è revisionabile. Il presente protocollo non autorizza automaticamente merge, deploy, spesa o modifica dei controlli protetti.
