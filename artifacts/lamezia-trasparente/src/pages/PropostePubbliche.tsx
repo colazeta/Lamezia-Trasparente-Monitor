@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link, useSearch } from "wouter";
 import {
   AlertTriangle,
   Archive,
@@ -66,6 +67,34 @@ function sortByLatestUpdate<T extends { lastUpdated: string }>(items: readonly T
 }
 
 export function PropostePubbliche() {
+  const search = useSearch();
+  const proposalId = new URLSearchParams(search).get("proposta");
+  if (proposalId === null) return <ProposalArchive />;
+
+  const proposal = PUBLIC_PROPOSALS.find((item) => item.id === proposalId);
+  return (
+    <div className="container mx-auto max-w-4xl px-4 py-7 md:py-9">
+      <PageMeta
+        title={proposal?.title ?? "Proposta non trovata"}
+        description="Dossier civico e fonti documentate."
+        path="/proposte-civiche"
+      />
+      <Link href="/proposte-civiche" className="text-sm font-semibold text-primary hover:underline">
+        Torna all’archivio delle proposte
+      </Link>
+      <h1 className="my-5 font-display text-2xl font-bold">Dossier della proposta</h1>
+      {proposal ? (
+        <ProposalDossierCard key={proposal.id} proposal={proposal} focused />
+      ) : (
+        <p role="status" className="rounded-lg border border-border p-4 text-sm">
+          Proposta non trovata nell’archivio disponibile. Consulta l’archivio completo.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function ProposalArchive() {
   const [paSubject, setPaSubject] = useState<SelectFilter<ProposalPaSubjectCode>>(ALL);
   const [promoter, setPromoter] = useState(ALL);
   const [year, setYear] = useState(ALL);
