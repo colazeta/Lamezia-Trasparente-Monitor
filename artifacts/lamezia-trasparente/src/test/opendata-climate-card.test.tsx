@@ -338,11 +338,11 @@ describe("OpenData climate territory card", () => {
     expect(window.location.search).toBe("?tema=mobility-connections");
   });
 
-  it("shows operational bus timetables only in the mobility topic", () => {
+  it("shows official local bus timetables and rail notices only in the mobility topic", () => {
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     const { unmount } = render(<Opendata />);
 
-    const reference = screen.getByRole("region", { name: "Orari di autobus e navetta" });
+    const reference = screen.getByRole("region", { name: "Orari e avvisi di viaggio" });
     expect(within(reference).getByText(/non bastano per calcolare le coincidenze/))
       .toBeInTheDocument();
     const source = within(reference).getByRole("link", { name: "Consulta gli orari del gestore" });
@@ -350,12 +350,21 @@ describe("OpenData climate territory card", () => {
       "href", "https://www.lameziamultiservizi.it/trasporti/orari-e-linee/",
     );
     expect(source).not.toHaveAttribute("download");
+    expect(within(reference).getByRole("heading", { name: "Treni e bus sostitutivi" }))
+      .toBeInTheDocument();
+    const railNotices = within(reference).getByRole("link", {
+      name: "Avvisi Trenitalia per la Calabria",
+    });
+    expect(railNotices).toHaveAttribute(
+      "href", "https://www.trenitalia.com/it/informazioni/lavori-programmati.html?region-lp=calabria",
+    );
+    expect(railNotices).not.toHaveAttribute("download");
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
     unmount();
 
     window.history.replaceState({}, "", "/opendata/");
     render(<Opendata />);
-    expect(screen.queryByRole("region", { name: "Orari di autobus e navetta" }))
+    expect(screen.queryByRole("region", { name: "Orari e avvisi di viaggio" }))
       .not.toBeInTheDocument();
   });
 
