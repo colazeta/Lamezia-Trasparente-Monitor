@@ -22,6 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { proposalDossierHref } from "@/data/proposalSessionRelations";
 import { CIVIC_PRACTICES } from "@/data/civicPractices";
 import {
   proposalMatchesTimelineRange,
@@ -77,7 +78,7 @@ export function PropostePubbliche() {
       <PageMeta
         title={proposal?.title ?? "Proposta non trovata"}
         description="Dossier civico e fonti documentate."
-        path="/proposte-civiche"
+        path={proposal ? proposalDossierHref(proposal.id) : "/proposte-civiche"}
       />
       <Link href="/proposte-civiche" className="text-sm font-semibold text-primary hover:underline">
         Torna all’archivio delle proposte

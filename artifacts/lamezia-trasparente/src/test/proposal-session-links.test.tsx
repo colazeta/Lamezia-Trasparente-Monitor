@@ -1,6 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Router } from "wouter";
+import { memoryLocation } from "wouter/memory-location";
+import { PropostePubbliche } from "@/pages/PropostePubbliche";
 import { PUBLIC_PROPOSALS } from "@/data/propostePubbliche";
 import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
 import {
@@ -97,5 +99,29 @@ describe("reviewed proposal-session relations", () => {
     );
     expect(within(fromSession).getByText(/Non sono acquisiti il testo originale/)).toBeInTheDocument();
     expect(within(fromProposal).getByRole("link", { name: "Fonte: Convocazione ufficiale della III Commissione" })).toHaveAttribute("href", getProposalSessionRelations(MICROFOREST_PROPOSAL_ID)[0].source.url);
+  });
+});
+
+
+describe("proposal dossier metadata", () => {
+  it.each([
+    [MICROFOREST_PROPOSAL_ID, proposalDossierHref(MICROFOREST_PROPOSAL_ID)],
+    ["unknown-proposal", "/proposte-civiche"],
+  ])("emits clean metadata for %s", (id, canonical) => {
+    const location = memoryLocation({
+      path: proposalDossierHref(id) + "&utm_source=test",
+    });
+    render(
+      <Router hook={location.hook} searchHook={location.searchHook}>
+        <PropostePubbliche />
+      </Router>,
+    );
+    expect(screen.getByRole("heading", { name: "Dossier della proposta" })).toBeVisible();
+    const expected = new URL(canonical, window.location.origin).href;
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute("href", expected);
+    expect(document.head.querySelector('meta[property="og:url"]')).toHaveAttribute("content", expected);
+    if (id === "unknown-proposal") {
+      expect(screen.getByRole("status")).toHaveTextContent(/Proposta non trovata/);
+    }
   });
 });
