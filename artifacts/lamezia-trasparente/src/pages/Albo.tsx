@@ -16,6 +16,7 @@ import {
 
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
 import { JCityGovAlboSnapshot } from "@/components/JCityGovAlboSnapshot";
+import { CivicServiceNotices } from "@/components/CivicServiceNotices";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -954,6 +955,7 @@ export function Albo() {
         </header>
 
         <JCityGovAlboSnapshot />
+        <CivicServiceNotices />
 
         <AlboArchive
           query={query}
