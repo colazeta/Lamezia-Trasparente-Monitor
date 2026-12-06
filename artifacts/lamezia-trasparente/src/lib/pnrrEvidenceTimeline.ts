@@ -9,6 +9,7 @@ export type PnrrEvidenceEventKind =
   | "opencup_generation"
   | "opencup_acquisition"
   | "municipal_attachment"
+  | "municipal_notice"
   | "albo_publication"
   | "contract_award";
 
@@ -28,6 +29,16 @@ export interface PnrrEvidenceTimeline {
   events: PnrrEvidenceEvent[];
   undatedEvidenceCount: number;
 }
+
+// Signed PDFs linked by these official notices identify the exact building
+// or works CUP and acknowledge completion of those contract works. This
+// evidence layer never changes the projects' imported status or funding.
+const creditorNoticeDate = "2026-12-04";
+const creditorNoticeByCup = new Map([
+  ["C86F24000150006", "https://comune.lamezia-terme.cz.it/it/news/2094442"],
+  ["C81B21003510001", "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-riqualificazione-quartiere-anzaro-pnrr-m5c2i2-3-pinqua"],
+  ["C81B21003520001", "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-piu-servizi-al-territorio-pnrr-m5c2i2-3-pinqua"],
+]);
 
 function parseExactDate(value: string | null | undefined) {
   if (!value) return null;
@@ -130,6 +141,22 @@ export function buildPnrrEvidenceTimeline(
       description:
         "Data tecnica di acquisizione dei dati: non indica avanzamento fisico, amministrativo o finanziario.",
       href: project.openCup?.source_url ?? null,
+    });
+  }
+
+  const creditorNoticeHref = creditorNoticeByCup.get(project.cup ?? "");
+  if (creditorNoticeHref) {
+    add({
+      id: `municipal-creditor-notice-${project.cup}`,
+      kind: "municipal_notice",
+      date: creditorNoticeDate,
+      sortTimestamp: Date.parse(creditorNoticeDate),
+      datePrecision: "day",
+      title: "Pubblicazione dell’avviso ai creditori",
+      sourceLabel: "Comune di Lamezia Terme",
+      description:
+        "Il responsabile del progetto prende atto dell’ultimazione dei lavori del contratto. L’avviso indica 15 giorni dalla pubblicazione per presentare richieste documentate. La data qui indicata è quella di pubblicazione: l’avviso non attesta la data esatta di fine lavori, il collaudo, il saldo o l’apertura al pubblico.",
+      href: creditorNoticeHref,
     });
   }
 
