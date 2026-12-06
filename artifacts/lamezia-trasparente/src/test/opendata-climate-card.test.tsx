@@ -1,10 +1,11 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useListOpendataDatasets } from "@workspace/api-client-react";
+import { useGetOpendataFeedStatus, useListOpendataDatasets } from "@workspace/api-client-react";
 import { Opendata } from "../pages/Opendata";
-import { LAMEZIA_CLIMATE_LATEST_YEAR } from "../data/lameziaClimate";
+import { LAMEZIA_CLIMATE_DATA, LAMEZIA_CLIMATE_LATEST_YEAR } from "../data/lameziaClimate";
 import { LAMEZIA_AIR_TRAFFIC_LATEST_YEAR } from "../data/lameziaAirTraffic";
 import { LAMEZIA_FOREIGN_RESIDENTS_LATEST_YEAR } from "../data/lameziaForeignResidents";
+import { LAMEZIA_FAMILIES_CHILDREN_SUMMARY } from "../data/lameziaFamiliesChildren";
 
 vi.mock("@workspace/api-client-react", () => ({
   useListOpendataDatasets: vi.fn(() => ({
@@ -43,6 +44,7 @@ vi.mock("@/components/demographics/ChangeDriversPanel", () => ({
 
 describe("OpenData climate territory card", () => {
   beforeEach(() => {
+    vi.clearAllMocks();
     localStorage.clear();
     window.history.replaceState({}, "", "/opendata");
     vi.mocked(useListOpendataDatasets).mockReturnValue({
@@ -202,6 +204,18 @@ describe("OpenData climate territory card", () => {
     const section = within(climateSection as HTMLElement);
 
     expect(
+      screen.getByText("Open-Meteo: archivio ERA5 e dati recenti Forecast"),
+    ).toBeInTheDocument();
+    const meta = LAMEZIA_CLIMATE_DATA.metadata;
+    const latestForecastNote = section.queryByText(/ultimo giorno disponibile proviene da Open-Meteo Forecast/i);
+    if (meta.source_recent_url && typeof meta.source_recent_fetch_start_date === "string" &&
+        meta.source_recent_fetch_start_date <= meta.latest_complete_date) {
+      expect(latestForecastNote).toBeInTheDocument();
+    } else {
+      expect(latestForecastNote).not.toBeInTheDocument();
+    }
+
+    expect(
       section.getByRole("img", {
         name: /Grafico delle anomalie climatiche giornaliere/i,
       }),
@@ -283,8 +297,10 @@ describe("OpenData climate territory card", () => {
     expect(
       screen.getAllByRole("heading", {
         name: /Traffico aeroportuale mensile - Lamezia Terme/i,
-      }).length,
-    ).toBeGreaterThan(0);
+      }),
+    ).toHaveLength(1);
+    expect(window.location.search).toContain("dataset=lamezia-air-traffic-monthly");
+    expect(screen.getByRole("link", { name: "Scarica JSON" })).toHaveAttribute("download");
     expect(
       screen.getByLabelText("Anno del dataset sul traffico aeroportuale"),
     ).toHaveValue(String(LAMEZIA_AIR_TRAFFIC_LATEST_YEAR));
@@ -305,6 +321,138 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByRole("link", { name: /Scarica JSON/i })).toHaveAttribute(
       "download",
     );
+  });
+
+  it("opens the airport detail from the shared legacy hash and clears it on return", async () => {
+    window.history.replaceState({}, "", "/opendata/#trasporto-aereo-lamezia");
+    render(<Opendata />);
+
+    expect(await screen.findByRole("heading", {
+      name: "Traffico aeroportuale mensile - Lamezia Terme",
+    })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Scarica JSON" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
+    expect(screen.getByRole("heading", { name: "Famiglie di dataset" })).toBeInTheDocument();
+    expect(window.location.hash).toBe("");
+    expect(window.location.search).toBe("?tema=mobility-connections");
+  });
+
+  it("shows official local bus timetables and rail notices only in the mobility topic", () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    const { unmount } = render(<Opendata />);
+
+    const reference = screen.getByRole("region", { name: "Orari e avvisi di viaggio" });
+    expect(within(reference).getByText(/non bastano per calcolare le coincidenze/))
+      .toBeInTheDocument();
+    const source = within(reference).getByRole("link", { name: "Consulta gli orari del gestore" });
+    expect(source).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/trasporti/orari-e-linee/",
+    );
+    expect(source).not.toHaveAttribute("download");
+    expect(within(reference).getByRole("heading", { name: "Treni e bus sostitutivi" }))
+      .toBeInTheDocument();
+    const railNotices = within(reference).getByRole("link", {
+      name: "Avvisi Trenitalia per la Calabria",
+    });
+    expect(railNotices).toHaveAttribute(
+      "href", "https://www.trenitalia.com/it/informazioni/lavori-programmati.html?region-lp=calabria",
+    );
+    expect(railNotices).not.toHaveAttribute("download");
+    expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
+    unmount();
+
+    window.history.replaceState({}, "", "/opendata/");
+    render(<Opendata />);
+    expect(screen.queryByRole("region", { name: "Orari e avvisi di viaggio" }))
+      .not.toBeInTheDocument();
+  });
+
+  it("links to railway estimates under mobility without advertising a download", () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+
+    const reference = screen.getByRole("region", {
+      name: "Frequentazione delle stazioni ferroviarie",
+    });
+    expect(within(reference).getByText(/non conteggi puntuali/)).toBeInTheDocument();
+    const source = within(reference).getByRole("link", { name: "Consulta fonte e mappa RFI" });
+    expect(source).toHaveAttribute(
+      "href",
+      "https://www.rfi.it/it/stazioni/pagine-stazioni/le-nostre-stazioni-classificazione-numeri-e-performance-che-le-identificano/i-dati-di-frequentazione-delle-stazioni.html",
+    );
+    expect(source).not.toHaveAttribute("download");
+    expect(within(reference).getAllByRole("link")).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
+  });
+
+  it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
+    const { unmount } = render(<Opendata />);
+    const section = await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
+    const ispra = within(section).getByRole("link", { name: "Serie comunale nel Catasto ISPRA" });
+    const report = within(section).getByRole("link", { name: "Relazione Multiservizi 2025 (PDF)" });
+    const ispraUrl = new URL(ispra.getAttribute("href")!);
+    expect(ispraUrl.hostname).toBe("www.catasto-rifiuti.isprambiente.it");
+    expect(ispraUrl.searchParams.get("regid")).toBe("18079160");
+    expect(report).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/wp-content/uploads/Relazione-sulla-gestione-2025-.pdf#page=12",
+    );
+    expect(ispra).not.toHaveAttribute("download");
+    expect(report).not.toHaveAttribute("download");
+    expect(within(section).queryByRole("button", { name: /Apri scheda dataset/i })).not.toBeInTheDocument();
+    expect(within(section).getByText(/Non usare il dato del gestore per prolungare la serie ISPRA/))
+      .toBeInTheDocument();
+    unmount();
+
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+    expect(screen.queryByRole("region", { name: "Rifiuti e raccolta differenziata" }))
+      .not.toBeInTheDocument();
+  });
+
+  it("does not start municipal catalogue queries or move focus on a shared airport entry", async () => {
+    window.history.replaceState({}, "", "/opendata/?dataset=lamezia-air-traffic-monthly");
+    render(<Opendata />);
+    await screen.findByRole("heading", {
+      name: "Traffico aeroportuale mensile - Lamezia Terme",
+    });
+    expect(useListOpendataDatasets).not.toHaveBeenCalled();
+    expect(useGetOpendataFeedStatus).not.toHaveBeenCalled();
+    expect(document.body).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
+    expect(useListOpendataDatasets).toHaveBeenCalledWith({});
+    expect(useGetOpendataFeedStatus).toHaveBeenCalled();
+    expect(screen.getByRole("button", {
+      name: /Apri scheda dataset Traffico aeroportuale mensile/i,
+    })).toHaveFocus();
+  });
+
+  it("moves focus when opening a dataset and restores it without losing the municipal search", async () => {
+    render(<Opendata />);
+    fireEvent.click(screen.getByText("Catalogo completo del Comune"));
+    fireEvent.change(screen.getByRole("searchbox", { name: "Cerca nel catalogo comunale" }), {
+      target: { value: "  mobilità  " },
+    });
+    await waitFor(() => expect(useListOpendataDatasets).toHaveBeenLastCalledWith({ search: "mobilità" }));
+
+    const airportName = /Apri scheda dataset Traffico aeroportuale mensile/i;
+    const entryButton = screen.getByRole("button", { name: airportName });
+    entryButton.focus();
+    fireEvent.click(entryButton);
+    const detail = screen.getByRole("region", {
+      name: /Scheda dataset: Traffico aeroportuale mensile/i,
+    });
+    expect(detail).toHaveFocus();
+
+    const back = screen.getByRole("button", { name: /Torna ai dataset/i });
+    back.focus();
+    fireEvent.click(back);
+    expect(screen.getByRole("button", { name: airportName })).toHaveFocus();
+    expect(useListOpendataDatasets).toHaveBeenLastCalledWith({ search: "mobilità" });
+    fireEvent.click(screen.getByText("Catalogo completo del Comune"));
+    expect(screen.getByRole("searchbox", { name: "Cerca nel catalogo comunale" })).toHaveValue("  mobilità  ");
   });
 
   it("opens the canonical demographic observatory from the OpenData archive", async () => {
@@ -333,7 +481,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByTestId("population-history-panel")).toBeInTheDocument();
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
     expect(
-      screen.getByText(/non esiste più una copia statica separata/i),
+      screen.getByText(/il relativo pannello mostra un estratto ISTAT datato/i),
     ).toBeInTheDocument();
     expect(screen.getByText("Fonte canonica: ISTAT")).toBeInTheDocument();
     expect(
@@ -437,7 +585,7 @@ describe("OpenData climate territory card", () => {
       screen.getByRole("heading", { name: /ISTAT è il riferimento/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("13.358 famiglie classificate"),
+      screen.getByText(`${LAMEZIA_FAMILIES_CHILDREN_SUMMARY.total.toLocaleString("it-IT")} famiglie classificate`),
     ).toBeInTheDocument();
     expect(screen.getByText("27.591 famiglie totali")).toBeInTheDocument();
     expect(

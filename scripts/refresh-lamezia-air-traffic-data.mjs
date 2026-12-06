@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import https from "node:https";
+import { AIRPORT_PUBLICATION, makeAirportPublicMetadata } from "./lamezia-air-traffic-publication.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -20,7 +21,7 @@ const METADATA_OUTPUT_PATH = path.join(
 );
 
 const AIRPORT_NAME = "Lamezia Terme";
-const SOURCE_PORTAL_URL = "https://assaeroporti.com/dati-di-traffico/";
+const SOURCE_PORTAL_URL = AIRPORT_PUBLICATION.source_url;
 const SOURCE_DOWNLOAD_BASE_URL =
   "https://data-upload.assaeroporti.com/download-export";
 const USER_AGENT = "Lamezia-Trasparente-Monitor data refresher";
@@ -28,7 +29,6 @@ const USER_AGENT = "Lamezia-Trasparente-Monitor data refresher";
 async function main() {
   const base = JSON.parse(await readFile(BASE_PATH, "utf8"));
   const delta = await readOptionalJson(DELTA_PATH);
-  const metadata = JSON.parse(await readFile(METADATA_OUTPUT_PATH, "utf8"));
   const baseLatest = parsePeriod(base?.metadata?.latest_complete_month);
   const localLatest = parsePeriod(
     delta?.latest_complete_month ?? base.metadata.latest_complete_month,
@@ -75,9 +75,7 @@ async function main() {
   };
   const totalRows = countRows(base.monthly_rows) + countRows(mergedDeltaRows);
 
-  metadata.generated_at = generatedAt;
-  metadata.latest_data_point = sourceLatest.id;
-  metadata.record_count = totalRows;
+  const metadata = makeAirportPublicMetadata({ generatedAt, latestMonth: sourceLatest.id, recordCount: totalRows });
 
   await writeFile(DELTA_PATH, `${JSON.stringify(nextDelta, null, 2)}\n`, "utf8");
   await writeFile(

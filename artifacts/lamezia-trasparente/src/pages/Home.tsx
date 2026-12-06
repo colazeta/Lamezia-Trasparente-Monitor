@@ -4,7 +4,10 @@ import { Button } from "@/components/ui/button";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
-import { councilSessionV0StatusLabels } from "@/data/councilSessionV0";
+import {
+  councilSessionV0StatusLabels,
+  type CouncilSessionV0,
+} from "@/data/councilSessionV0";
 
 export const HOME_PRIMARY_GATEWAYS = [
   {
@@ -71,7 +74,7 @@ export function Home() {
     <div className="civic-service-home mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 md:py-14">
       <PageMeta
         title="Lamezia Trasparente — orientarsi tra decisioni, spesa e amministratori"
-        description="Cerca un argomento o scegli tra sedute del Comune, spesa pubblica e amministratori. Documenti e fonti per capire la città."
+        description="Cerca un argomento o esplora sedute del Comune, spesa pubblica, amministratori e proposte civiche. Documenti e fonti per capire la città."
         path="/"
       />
       <section data-tour="home-hero" aria-labelledby="home-title">
@@ -82,7 +85,7 @@ export function Home() {
           Cosa vuoi sapere su Lamezia?
         </h1>
         <p className="mt-4 max-w-3xl text-lg leading-7 text-muted-foreground sm:text-xl">
-          Informazioni su decisioni, spesa e persone del Comune.
+          Informazioni su decisioni, spesa, persone e proposte per la città.
         </p>
         <Button
           onClick={openGlobalSearch}
@@ -131,6 +134,8 @@ export function Home() {
         </div>
       </section>
 
+      <HomeCivicJourneys />
+      <HomeUpcomingSessions />
       <HomeInstitutionalSessions />
 
       <details className="civic-service-disclosure mt-9 border-y border-border py-4">
@@ -197,6 +202,154 @@ export function Home() {
         </div>
       </details>
     </div>
+  );
+}
+
+const CIVIC_JOURNEYS = [
+  {
+    href: "/proposte-civiche",
+    title: "Proposte civiche",
+    question: "Quali idee e richieste sono emerse?",
+    description: "Esplora le proposte, chi le ha avanzate e il seguito documentato.",
+  },
+  {
+    href: "/promessometro",
+    title: "Impegni programmatici",
+    question: "Che seguito hanno avuto gli impegni?",
+    description: "Consulta gli impegni del programma e gli atti collegati, dove disponibili.",
+  },
+] as const;
+
+export function HomeCivicJourneys() {
+  return (
+    <section aria-labelledby="home-civic-journeys" className="mt-12">
+      <h2
+        id="home-civic-journeys"
+        className="font-display text-2xl font-bold sm:text-3xl"
+      >
+        Segui le questioni della città
+      </h2>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {CIVIC_JOURNEYS.map(({ href, title, question, description }) => (
+          <Link
+            key={href}
+            href={href}
+            className="group block rounded-md border border-border p-4 transition-colors hover:border-primary hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <h3 className="text-base font-semibold leading-6">{question}</h3>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              {description}
+            </p>
+            <span className="mt-3 inline-flex items-center gap-2 font-semibold text-primary">
+              {title}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Only time-specific convocations reviewed against an official document.
+ * No inferred time zone, editorial-only notice, or claim of actual occurrence.
+ */
+export function selectUpcomingHomeSessions(
+  records: readonly CouncilSessionV0[],
+  now: number,
+): CouncilSessionV0[] {
+  return records
+    .filter((session) => {
+      const scheduled = session.scheduledAt.value;
+      const status = session.sessionStatus.value;
+      return (
+        !session.isDemoFixture &&
+        !!session.provenance &&
+        session.provenance.sourceReviewStatus !== "official_metadata_only" &&
+        session.scheduledAt.sourceStatus === "verificato" &&
+        (status === "programmata" || status === "non_verificata") &&
+        scheduled !== null &&
+        /T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/.test(scheduled) &&
+        Date.parse(scheduled) > now
+      );
+    })
+    .sort(
+      (a, b) =>
+        Date.parse(a.scheduledAt.value!) - Date.parse(b.scheduledAt.value!) ||
+        a.id.localeCompare(b.id),
+    )
+    .slice(0, 3);
+}
+
+export function HomeUpcomingSessions({
+  records = councilSessionV0ReviewedRecords,
+  now = Date.now(),
+}: {
+  records?: readonly CouncilSessionV0[];
+  now?: number;
+} = {}) {
+  const sessions = selectUpcomingHomeSessions(records, now);
+
+  return (
+    <section aria-labelledby="home-upcoming-sessions" className="mt-12">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2
+          id="home-upcoming-sessions"
+          className="font-display text-2xl font-bold sm:text-3xl"
+        >
+          Prossime convocazioni documentate
+        </h2>
+        <Link
+          href="/convocazioni"
+          className="text-base font-semibold text-primary hover:underline"
+        >
+          Consulta l’archivio delle convocazioni
+        </Link>
+      </div>
+      {sessions.length > 0 ? (
+        <ul className="mt-4 divide-y divide-border border-y border-border">
+          {sessions.map((session) => (
+            <li key={session.id}>
+              <Link
+                href={`/convocazioni/${session.id}`}
+                className="civic-service-session group block py-4 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <h3 className="text-base font-semibold leading-6 group-hover:text-primary">
+                  {session.title.value ?? "Convocazione"}
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  {formatSessionDate(session.scheduledAt.value)} ·{" "}
+                  {councilSessionV0StatusLabels[
+                    session.sessionStatus.value ?? "non_verificata"
+                  ]}
+                </p>
+                {session.agenda.sourceStatus === "verificato" &&
+                  session.agenda.value?.[0] && (
+                    <p className="mt-1 text-sm leading-6">
+                      Ordine del giorno (primo punto): {session.agenda.value[0]}
+                    </p>
+                  )}
+                <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  Scheda e fonte
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-4 rounded-md border border-border p-4 text-sm leading-6 text-muted-foreground">
+          Nessuna prossima convocazione con data e ora verificate nelle fonti
+          acquisite. Questo non significa che non siano previste altre sedute.
+        </p>
+      )}
+      <p className="mt-2 text-xs leading-5 text-muted-foreground">
+        Fino a tre convocazioni dalle fonti ufficiali acquisite, non un
+        calendario completo. La convocazione non prova lo svolgimento della
+        seduta; eventuali variazioni possono non essere ancora recepite.
+      </p>
+    </section>
   );
 }
 

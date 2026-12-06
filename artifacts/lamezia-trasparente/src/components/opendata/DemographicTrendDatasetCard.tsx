@@ -41,12 +41,11 @@ export function DemographicTrendDatasetCard() {
               Osservatorio demografico · Lamezia Terme
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Questa vista usa direttamente l'archivio demografico versionato di
-              LameziaTrasparente. Popolazione, struttura per età e sesso,
-              cittadinanza, paese di nascita, famiglie, release della fonte e
-              bilancio demografico sono quindi gli stessi dati utilizzati nelle
-              altre sezioni del sito: non esiste più una copia statica separata
-              per Open Data.
+              Questa vista usa l'archivio demografico versionato di
+              LameziaTrasparente per popolazione, struttura, cittadinanza,
+              paese di nascita, famiglie e bilancio. Se l'archivio non fornisce
+              la serie dei residenti, il relativo pannello mostra un estratto
+              ISTAT datato, senza revisioni. L'estratto non sostituisce le altre serie.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

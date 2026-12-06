@@ -2,6 +2,46 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+  "polizia-locale-mobilita-serratore-vescio-2026": {
+  "proposalId": "polizia-locale-mobilita-serratore-vescio-2026",
+  "version": "1.0",
+  "title": "Conclusione della mobilità e rafforzamento dell’organico della Polizia Locale",
+  "request": "Chiarire e completare il percorso di mobilità e definire un piano documentato di rafforzamento della Polizia Locale.",
+  "actionTypes": [
+    "rafforzamento_servizio",
+    "organizzazione",
+    "trasparenza",
+    "coordinamento"
+  ],
+  "measures": [
+    "Chiarire l'esito, gli ostacoli e i tempi della procedura di mobilità per quattro agenti.",
+    "Fornire il prospetto aggiornato degli agenti in servizio e dei posti vacanti.",
+    "Acquisire gli atti delle interlocuzioni COSFEL, delle procedure assunzionali, del PIAO e degli incontri sindacali.",
+    "Definire un piano di rafforzamento e un cronoprogramma delle assunzioni.",
+    "Avviare un confronto immediato con le organizzazioni sindacali."
+  ],
+  "expectedOutcome": "Disporre di un percorso verificabile per il rafforzamento del servizio.",
+  "editorialNote": "City One del 29 settembre documenta l'annuncio della mozione congiunta; la data del 1° ottobre indicata nel comunicato del 5 dicembre non è un protocollo acquisito. Il Lametino e LameziaTerme.it del 12 ottobre riportano discussione e rigetto della mozione (13 contrari, 11 favorevoli) e la risposta del sindaco sui vincoli assunzionali e sull'attesa della COSFEL. Il 5 dicembre le stesse consigliere dichiarano una nuova interrogazione sul medesimo oggetto: nessun originale o protocollo acquisito. La nota riferisce numeri del PIAO, stato di agitazione e mancata presa di servizio, non accertati autonomamente. L'annuncio della variazione PIAO del 4 dicembre non prova assunzioni, autorizzazioni COSFEL o accoglimento della richiesta delle consigliere. Il sito comunale dell'11 marzo verifica la procedura di mobilità per quattro posti e il Settore Economico-Finanziario che la cura. Competenza parziale sulla procedura, non sulla sua conclusione o su tutti gli ulteriori reclutamenti. Il rigetto riguarda la mozione di ottobre, non l'interrogazione successiva, della quale non si conosce l'esito. Distinta per promotore dal dossier DICAPP nello stesso filone."
+},
+  "sicurezza-controlli-prefettura-branca-raso-2026": {
+  "proposalId": "sicurezza-controlli-prefettura-branca-raso-2026",
+  "version": "1.0",
+  "title": "Rafforzamento dei controlli e tavolo sulla sicurezza",
+  "request": "Rafforzare la prevenzione e il coordinamento dei controlli sul territorio comunale.",
+  "actionTypes": [
+    "prevenzione_rischio",
+    "rafforzamento_servizio",
+    "coordinamento"
+  ],
+  "measures": [
+    "Potenziare i servizi di controllo sul territorio cittadino.",
+    "Intensificare i pattugliamenti, anche serali e notturni.",
+    "Convocare un tavolo sulla sicurezza con le istituzioni e le forze dell'ordine interessate."
+  ],
+  "expectedOutcome": "Definire una risposta coordinata alle criticità segnalate.",
+  "editorialNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane."
+},
+
   "postazione-ambulanza-ospedale-commissione-sanita-pd-2026": {
     "proposalId": "postazione-ambulanza-ospedale-commissione-sanita-pd-2026",
     "version": "1.0",
@@ -67,6 +107,244 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
     ],
     "expectedOutcome": "Disporre di una programmazione per servizi permanenti nei presidi indicati, inclusa Lamezia Terme.",
     "editorialNote": "La nota del sindaco di Corigliano-Rossano del 29 novembre riguarda esplicitamente quattro presidi, incluso Lamezia Terme. Il registro ufficiale della seduta regionale del 21 luglio (https://www.regione.calabria.it/wp-content/uploads/2026/08/REGSED_21_07_2026.pdf, p. 1) conferma numero e oggetto delle DGR 400 e 440; la nota regionale del 13 agosto (https://www.regione.calabria.it/giunta-ha-gia-approvato-emodinamica-itinerante-cardiologi-calabresi-aggiorneranno-rete-sca/) conferma l'indirizzo sulle équipe itineranti. Non acquisiti i testi integrali delle delibere e dei decreti citati; la soppressione dei servizi permanenti è la lettura del promotore, non un accertamento qui effettuato. Nessuna revoca, deposito, risposta o attuazione verificata. Competenza parziale limitata alla programmazione regionale documentata; non è accertata la fattibilità giuridica e tecnica della revoca o del ripristino."
+  },
+  "via-del-progresso-illuminazione-residenti-2026": {
+    "proposalId": "via-del-progresso-illuminazione-residenti-2026",
+    "version": "1.0",
+    "title": "Illuminazione di via del Progresso verso il palazzetto",
+    "request": "Potenziare l’illuminazione nel tratto verso il nuovo palazzetto e chiarire condizioni e tempi dell’intervento.",
+    "actionTypes": [
+      "manutenzione",
+      "messa_in_sicurezza",
+      "trasparenza"
+    ],
+    "measures": [
+      "Potenziare la linea elettrica dell’illuminazione fino all’imbocco della complanare di accesso al palazzetto.",
+      "Verificare se il trasferimento della strada al Comune sia effettivamente avvenuto.",
+      "Verificare la disponibilità delle risorse annunciate per l’illuminazione.",
+      "Comunicare i tempi previsti per realizzare l’intervento."
+    ],
+    "expectedOutcome": "Disporre di un percorso illuminato e di informazioni verificabili su risorse e tempi.",
+    "editorialNote": "La petizione è soltanto annunciata; non sono documentati raccolta firme o deposito. Il passaggio della strada dalla Provincia al Comune e la disponibilità dei circa 300 mila euro sono riferiti dagli interessati e da verificare; competenza not_assessed. Un appello di residenti e utenti della stessa strada del 19 febbraio 2024 costituisce antecedente tematico, non prova dell'identità dei promotori o del medesimo tratto (https://www.lametino.it/ultimora/lamezia-via-del-progresso-al-buio-e-piena-di-pericoli-l-appello-dei-residenti-alle-istituzioni.html). Nessun atto di trasferimento, finanziamento o intervento acquisito."
+  },
+  "litorale-piano-spiaggia-rifondazione-addunati-2026": {
+    "proposalId": "litorale-piano-spiaggia-rifondazione-addunati-2026",
+    "version": "1.0",
+    "title": "Tutela del litorale e Piano Spiaggia sostenibile",
+    "request": "Dare priorità alla balneabilità e alla tutela costiera, subordinando la pianificazione di un approdo a dati adeguati e privilegiando strutture stagionali rimovibili.",
+    "actionTypes": [
+      "regolazione",
+      "prevenzione_rischio",
+      "rafforzamento_servizio",
+      "valorizzazione"
+    ],
+    "measures": [
+      "Acquisire dati sulla domanda nautica, sui flussi turistici, sull’erosione, sui sedimenti, sulle dune e sul deflusso del Bagni prima di pianificare l’approdo.",
+      "Non eludere le valutazioni ambientali applicabili a eventuali opere costiere.",
+      "Migliorare la depurazione, intensificare i controlli sugli scarichi e rendere trasparente il monitoraggio delle acque.",
+      "Tutelare foci e dune ed evitare nuovo consumo di suolo sulle coste integre.",
+      "Prevedere nel Piano Spiaggia strutture rimovibili a fine stagione che non alterino arenile e dune.",
+      "Investire nell’offerta termale, nell’accoglienza e nei servizi per il turismo del benessere e della terza età."
+    ],
+    "expectedOutcome": "Orientare le scelte sul litorale a dati, tutela ambientale e servizi turistici compatibili.",
+    "editorialNote": "Nota firmata congiuntamente dai due promotori. È un’alternativa operativa al porto, non un mero dissenso né una risposta istituzionale. L’interlocutore è espresso solo contestualmente come pubblico decisore della pianificazione, senza autorità nominata o trasmissione documentata. Non si presume competenza del Comune o di altri enti: not_assessed. Le valutazioni su erosione, dune, qualità delle acque e necessità di VIA/VIncA sono posizioni dei promotori, non accertamenti tecnici né determinazioni sulla procedura applicabile a un progetto specifico. Nessun deposito, recepimento o attuazione documentato."
+  },
+  "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026": {
+    "proposalId": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026",
+    "version": "1.0",
+    "title": "Sperimentazione dell’isola pedonale natalizia di corso Numistrano",
+    "request": "Sperimentare la pedonalizzazione serale del corso nelle festività, con organizzazione della mobilità e consultazione degli interessati.",
+    "actionTypes": [
+      "regolazione",
+      "organizzazione",
+      "coordinamento",
+      "valorizzazione"
+    ],
+    "measures": [
+      "Programmare le chiusure al traffico ogni venerdì, sabato e domenica dalle 18 alle 24, dal 1 dicembre al 6 gennaio.",
+      "Predisporre la viabilità alternativa e valutare l’impiego di dissuasori idraulici.",
+      "Consultare commercianti, residenti e cittadini.",
+      "Coordinare il calendario delle chiusure con gli eventi natalizi.",
+      "Valutare gli effetti della sperimentazione e gli eventuali adeguamenti."
+    ],
+    "expectedOutcome": "Disporre di una sperimentazione temporanea, organizzata e valutabile.",
+    "editorialNote": "Proposta pubblicata il 5 ottobre dai consiglieri Branca e Raso del gruppo Bevilacqua. City One del 2 dicembre riferisce, sulla base del resoconto social di Oscar Branca, che la VI Commissione del 1 dicembre ha discusso la proposta natalizia con il presidente Antonio Lorena, l’assessore Paradiso e rappresentanti degli operatori commerciali; conferma anche LameziaTerme.it (https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/). Il gruppo sollecita una decisione della Giunta sulle giornate da destinare alla pedonalizzazione. La corrispondenza di gruppo, oggetto e seduta giustifica il collegamento alla proposta di ottobre. Non acquisiti il verbale, l’atto prot. 88625/2026 né i firmatari: nessun deposito formale attestato e nessuna decisione, recepimento, ordinanza o attuazione accertati. Il calendario specifico di ottobre resta una richiesta originaria, non un calendario approvato. Competenza not_assessed."
+  },
+  "via-cassiodoro-manutenzione-cristiano-villella-2026": {
+    "proposalId": "via-cassiodoro-manutenzione-cristiano-villella-2026",
+    "version": "1.0",
+    "title": "Manutenzione e ripristino di via Cassiodoro",
+    "request": "Ripristinare la pavimentazione di via Cassiodoro e chiarire la programmazione degli interventi.",
+    "actionTypes": [
+      "manutenzione",
+      "messa_in_sicurezza",
+      "trasparenza"
+    ],
+    "measures": [
+      "Chiarire lo stato della programmazione manutentiva della strada.",
+      "Comunicare i tempi previsti per gli interventi.",
+      "Ripristinare la pavimentazione stradale."
+    ],
+    "expectedOutcome": "Disporre di una pavimentazione ripristinata e di tempi di intervento conoscibili.",
+    "editorialNote": "L'interrogazione e la precedente programmazione sono riferite dai promotori; non sono acquisiti l'atto protocollato, gli atti di programmazione o prove di esecuzione. La durata del degrado è riferita, non accertata. Competenza non valutata: titolarità della strada non verificata."
+  },
+  "zona-industriale-san-pietro-lametino-illuminazione-lavoratori-2026": {
+    "proposalId": "zona-industriale-san-pietro-lametino-illuminazione-lavoratori-2026",
+    "version": "1.0",
+    "title": "Ripristino dell’illuminazione nella zona industriale di San Pietro Lametino",
+    "request": "Ripristinare urgentemente l’illuminazione pubblica lungo il percorso di accesso ai luoghi di lavoro indicati nell’appello.",
+    "actionTypes": [
+      "manutenzione",
+      "messa_in_sicurezza"
+    ],
+    "measures": [
+      "Ripristinare l’illuminazione pubblica nel tratto segnalato della zona industriale."
+    ],
+    "expectedOutcome": "Disporre di un percorso di accesso ai luoghi di lavoro illuminato.",
+    "editorialNote": "Appello di lavoratori non nominati. Durata del disservizio riferita, non verificata tecnicamente. Distinto dalle richieste per via del Progresso e contrada Rotoli; nessun deposito o intervento documentato. Titolarità delle infrastrutture non verificata."
+  },
+  "imposta-soggiorno-esenzione-disabilita-nicotera-2026": {
+    "proposalId": "imposta-soggiorno-esenzione-disabilita-nicotera-2026",
+    "version": "1.0",
+    "title": "Esenzione dall’imposta di soggiorno per persone con disabilità e accompagnatori",
+    "request": "Prevedere nel regolamento dell’imposta di soggiorno un’esenzione per le persone con disabilità e per i loro accompagnatori.",
+    "actionTypes": [
+      "regolazione"
+    ],
+    "measures": [
+      "Prevedere l’esenzione dall’imposta di soggiorno per le persone con disabilità.",
+      "Estendere l’esenzione agli accompagnatori."
+    ],
+    "expectedOutcome": "Introdurre nel regolamento le esenzioni richieste.",
+    "editorialNote": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 3 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. L’annuncio del consigliere non prova deposito, discussione, approvazione o attuazione della richiesta, distinta da quelle di Federalberghi e ACU."
+  },
+  "trasporto-pubblico-serale-progetto-civico-italia-2026": {
+    "proposalId": "trasporto-pubblico-serale-progetto-civico-italia-2026",
+    "version": "1.0",
+    "title": "Riorganizzazione dei collegamenti serali e notturni del trasporto pubblico",
+    "request": "Adeguare i collegamenti del trasporto pubblico agli arrivi serali e alle esigenze di mobilità notturna.",
+    "actionTypes": [
+      "organizzazione",
+      "coordinamento",
+      "rafforzamento_servizio"
+    ],
+    "measures": [
+      "Coordinare gli orari dei collegamenti con aeroporto e stazione ferroviaria con gli arrivi di voli e treni.",
+      "Integrare gli orari delle linee verso Nicastro e Sambiase.",
+      "Aumentare la frequenza delle corse serali e festive.",
+      "Istituire una linea notturna nel fine settimana.",
+      "Rendere disponibili informazioni chiare e multilingue sugli itinerari."
+    ],
+    "expectedOutcome": "Disporre di collegamenti e informazioni adeguati alle fasce serali e notturne.",
+    "editorialNote": "Gli orari e i disagi denunciati sono attribuiti alla promotrice. Il prospetto ufficiale Lamezia Multiservizi https://www.lameziamultiservizi.it/wp-content/uploads/ORARIO_NUOVO_trasporti_2026.pdf documenta il servizio esistente, non conferma integralmente gli orari citati né il riparto delle competenze per la riorganizzazione. Nessun deposito, risposta o modifica del servizio verificati."
+  },
+  "via-settembrini-illuminazione-pagliaro-2026": {
+    "proposalId": "via-settembrini-illuminazione-pagliaro-2026",
+    "version": "1.0",
+    "title": "Ripristino dell’illuminazione di via Settembrini e chiarimenti sull’autorizzazione",
+    "request": "Ripristinare l’illuminazione di via Settembrini e chiarire lo stato dell’autorizzazione all’intervento.",
+    "actionTypes": [
+      "manutenzione",
+      "messa_in_sicurezza",
+      "trasparenza"
+    ],
+    "measures": [
+      "Chiarire se l’intervento sia stato autorizzato.",
+      "Spiegare i motivi del ritardo o dell’eventuale mancata autorizzazione.",
+      "Ripristinare il funzionamento dell’illuminazione pubblica."
+    ],
+    "expectedOutcome": "Disporre di illuminazione funzionante e di chiarimenti sulla procedura.",
+    "editorialNote": "La residente richiama una segnalazione del 17 marzo e una risposta di City Green Light sul circuito e sull’autorizzazione; la risposta originale non è stata acquisita. Non costituisce prova di guasto accertato o di risposta all’interrogazione Cristiano–Villella del 25 novembre. Promotore distinto, stesso filone; nessun deposito o attuazione verificati."
+  },
+  "illuminazione-bucolia-branca-raso-2026": {
+    "proposalId": "illuminazione-bucolia-branca-raso-2026",
+    "version": "1.0",
+    "title": "Ripristino dell’illuminazione pubblica a Bucolia e nelle zone segnalate",
+    "request": "Completare gli interventi di illuminazione pubblica a Bucolia e risolvere le criticità documentate dai promotori nelle altre zone della città.",
+    "actionTypes": [
+      "manutenzione",
+      "messa_in_sicurezza",
+      "organizzazione",
+      "trasparenza"
+    ],
+    "measures": [
+      "Ripristinare i punti luce segnalati in via del Soccorso.",
+      "Sostituire i lampioni danneggiati segnalati in via dei Bizantini, via dei Latini e via Tommaso Fusco.",
+      "Verificare e mettere in sicurezza pali e cavi nelle contrade Bucolia e Crozzano.",
+      "Sostituire il palo rimosso a Bucolia e ripristinare il collegamento elettrico.",
+      "Chiarire l’eventuale autorizzazione necessaria, rilasciarla se richiesta e comunicare i tempi di ripristino.",
+      "Monitorare gli impianti cittadini e programmare gli interventi sulle criticità residue."
+    ],
+    "expectedOutcome": "Disporre di impianti ripristinati e di una programmazione degli interventi conoscibile.",
+    "editorialNote": "La proposta congiunta di Branca e Raso del 16 novembre è seguita il 2 dicembre da un aggiornamento della sola Raso. La rimozione del palo e la ricerca del guasto sono riferite dalla consigliera; non sono acquisiti l’interrogazione protocollata, il fascicolo del gestore o la prova del ripristino. La rimozione riferita non attesta attuazione della richiesta complessiva. Competenza parzialmente verificata per la gestione del servizio esternalizzato, non per il riparto del singolo intervento."
+  },
+  "piazza-mazzini-accesso-progetto-cristiano-villella-2026": {
+    "proposalId": "piazza-mazzini-accesso-progetto-cristiano-villella-2026",
+    "version": "1.0",
+    "title": "Accesso agli elaborati del progetto di riqualificazione di Piazza Mazzini",
+    "request": "Acquisire e verificare gli elaborati del progetto esecutivo di Piazza Mazzini e chiarire come sono destinate le risorse.",
+    "actionTypes": [
+      "trasparenza",
+      "organizzazione"
+    ],
+    "measures": [
+      "Acquisire la relazione tecnico-illustrativa, le planimetrie e il computo metrico del progetto esecutivo.",
+      "Verificare le opere previste, l’assetto progettuale della piazza e l’impiego del finanziamento."
+    ],
+    "expectedOutcome": "Rendere conoscibili ai consiglieri le scelte progettuali e l’utilizzo delle risorse.",
+    "editorialNote": "Accesso agli atti annunciato il 30 settembre, non verificato come depositato. L’elemento della piazza che i promotori vorrebbero rimuovere non è identificato; nessuna demolizione specifica è attribuita. Il cantiere documentato il 2 dicembre è uno sviluppo del progetto, non prova del soddisfacimento della richiesta di accesso o di attuazione della proposta. L’art. 12 del Regolamento consiliare sostiene la competenza procedurale degli uffici detentori, non la consegna o la competenza sulle opere."
+  },
+  "via-cerasolo-ripristino-idrico-residenti-2026": {
+    "proposalId": "via-cerasolo-ripristino-idrico-residenti-2026",
+    "version": "1.0",
+    "title": "Riparazione della perdita idrica in via Cerasolo",
+    "request": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
+    "actionTypes": [
+      "manutenzione",
+      "rafforzamento_servizio"
+    ],
+    "measures": [
+      "Riparare la perdita idrica segnalata in via Cerasolo.",
+      "Ripristinare la fornitura d’acqua alle abitazioni interessate."
+    ],
+    "expectedOutcome": "Disporre nuovamente di una fornitura idrica regolare nelle abitazioni interessate.",
+    "editorialNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata. Fonte istituzionale: https://www.soricalspa.com/avvisi/lamezia-terme-irregolarita-nella-fornitura-idrica-canneto-sambiase-e-caronte/"
+  },
+  "imposta-soggiorno-revisione-regolamento-masi-2026": {
+    "proposalId": "imposta-soggiorno-revisione-regolamento-masi-2026",
+    "version": "1.0",
+    "title": "Revisione del regolamento dell’imposta di soggiorno",
+    "request": "Correggere e rendere coerente lo schema di regolamento dell’imposta di soggiorno prima dell’approvazione.",
+    "actionTypes": [
+      "regolazione",
+      "trasparenza"
+    ],
+    "measures": [
+      "Uniformare il limite dei pernottamenti soggetti al tributo.",
+      "Chiarire la decorrenza dell’imposta.",
+      "Rendere coerenti le decisioni tariffarie, le stime di gettito e gli effetti sul bilancio.",
+      "Definire le priorità di destinazione del gettito.",
+      "Prevedere un’esenzione specifica per le persone con disabilità e gli accompagnatori necessari."
+    ],
+    "expectedOutcome": "Disporre di uno schema coerente prima della decisione consiliare.",
+    "editorialNote": "La nota di Masi del 4 dicembre chiede la riscrittura dello schema prima dell’approvazione e contesta, tra l’altro, il limite dei pernottamenti, la decorrenza, le tariffe rinviate, la stima di gettito, i riflessi sul bilancio, le destinazioni e le esenzioni. Distinta dalla proposta Nicotera per promotore e per oggetto più ampio, nel medesimo filone. Gli importi riferiti nella nota non sono acquisiti come dati ufficiali; nessun emendamento depositato, approvazione o attuazione documentati."
+  },
+  "campanella-fiorentino-riscaldamento-vescio-2026": {
+    "proposalId": "campanella-fiorentino-riscaldamento-vescio-2026",
+    "version": "1.0",
+    "title": "Ripristino del riscaldamento al Polo liceale Campanella-Fiorentino",
+    "request": "Verificare il guasto e ripristinare il riscaldamento, garantendo nel frattempo lo svolgimento delle lezioni in ambienti riscaldati.",
+    "actionTypes": [
+      "manutenzione",
+      "coordinamento"
+    ],
+    "measures": [
+      "Verificare con urgenza le cause del mancato funzionamento dei termosifoni insieme alla dirigenza scolastica.",
+      "Comunicare all’istituto i tempi di ripristino.",
+      "Concordare, se il ripristino non è immediato, una soluzione temporanea con locali riscaldati per le classi interessate."
+    ],
+    "expectedOutcome": "Consentire lo svolgimento delle lezioni in ambienti riscaldati.",
+    "editorialNote": "Il 4 dicembre le richieste operative sono attribuite alla consigliera provinciale Lidia Vescio. I rappresentanti d’istituto e della Consulta riferiscono un avvio dei lavori il 2 dicembre, prima dell’appello, e indicano il 5 dicembre come data prevista di conclusione. La Provincia, in una nota del 4 dicembre ripresa dalla stampa, informa che le verifiche erano ancora in corso e prevede il pieno ripristino nei primi giorni della settimana seguente. Nessuna delle due previsioni prova che il riscaldamento sia tornato a funzionare. Non risulta documentato un nesso causale tra l’appello e l’avvio dei lavori."
   }
 };
 export function getCanonicalProposalPresentation(proposal: Pick<PublicProposal,"id"|"title"|"summary">): CanonicalProposalPresentation { return CANONICAL[proposal.id] ?? previousPresentation(proposal); }

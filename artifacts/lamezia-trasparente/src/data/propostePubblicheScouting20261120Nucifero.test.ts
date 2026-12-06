@@ -12,7 +12,7 @@ import {
 import { getProposalGeography, isProposalGeoreferenced } from "./proposalGeography";
 
 const id = "aeroporto-caro-voli-accordi-nucifero-2026";
-describe("Scouting Nucifero: stessa proposta, due fonti, gate end-to-end", () => {
+describe("Scouting Nucifero: stessa proposta e contesto istituzionale distinto", () => {
   it("preserva tutte le 15 materie AgID e i rispettivi metadati ufficiali", () => {
     const all = getAllPaPublicServiceSubjects();
     expect(all).toHaveLength(15);
@@ -25,7 +25,7 @@ describe("Scouting Nucifero: stessa proposta, due fonti, gate end-to-end", () =>
       expect(x.authority).toBeTruthy();
     }
   });
-  it("deduplica per promotore e oggetto e mantiene due eventi nello stesso ID", () => {
+  it("deduplica per promotore e distingue i due appelli dall’interrogazione", () => {
     const matches = PUBLIC_PROPOSALS.filter(p => p.id === id);
     expect(matches).toHaveLength(1);
     expect(new Set(PUBLIC_PROPOSALS.map(p => p.id)).size).toBe(PUBLIC_PROPOSALS.length);
@@ -36,10 +36,21 @@ describe("Scouting Nucifero: stessa proposta, due fonti, gate end-to-end", () =>
     expect(p.channel).toBe("comunicato");
     expect(p.firstSeen).toBe("2026-11-03");
     expect(p.lastUpdated).toBe("2026-11-19");
-    expect(p.events.map(e => e.date)).toEqual(["2026-11-03", "2026-11-19"]);
-    expect(p.events.map(e => e.type)).toEqual(["emersione", "aggiornamento"]);
+    expect(p.events.map(e => [e.date, e.type, e.evidenceLevel])).toEqual([
+      ["2026-11-03", "emersione", "fonte_stampa"],
+      ["2026-11-16", "aggiornamento", "fonte_ufficiale"],
+      ["2026-11-19", "aggiornamento", "fonte_stampa"],
+    ]);
+    expect(p.evidenceLevel).toBe("fonte_stampa");
     expect(p.events[0]?.sourceUrl).toBe("https://www.lametino.it/calabria/caro-voli-lappello-di-nucifero-alla-regione-servono-accordi-con-le-compagnie-aeree.html");
-    expect(p.events[1]?.sourceUrl).toBe("https://www.lametino.it/calabria/caro-voli-e-fondi-pubblici-nucifero-udc-regione-pretenda-tariffe-piu-accessibili.html");
+    const official = p.events[1]!;
+    expect(official.title).toContain("interrogazione di Greco");
+    expect(official.summary).toContain("non attesta una risposta o misure attuate");
+    const source = new URL(official.sourceUrl!);
+    expect(source.hostname).toBe("www.consiglioregionale.calabria.it");
+    expect(source.searchParams.get("leg")).toBe("13");
+    expect(source.searchParams.get("numero")).toBe("245");
+    expect(p.events[2]?.sourceUrl).toBe("https://www.lametino.it/calabria/caro-voli-e-fondi-pubblici-nucifero-udc-regione-pretenda-tariffe-piu-accessibili.html");
     expect(p.linkedActs).toHaveLength(0);
     expect(PUBLIC_PROPOSALS.find(x => x.id === "aeroporto-intermodalita-rilancio-taverna-2026")?.promoterId).not.toBe(p.promoterId);
   });

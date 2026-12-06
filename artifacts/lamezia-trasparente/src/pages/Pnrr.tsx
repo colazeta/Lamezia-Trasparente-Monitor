@@ -62,6 +62,7 @@ import {
   buildPnrrEvidenceTimeline,
   type PnrrEvidenceEvent,
 } from "@/lib/pnrrEvidenceTimeline";
+import { getRelatedMunicipalAttachment } from "@/lib/pnrrRelatedMunicipalAttachments";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import {
   LAMEZIA_PNRR_STATIC_DATA,
@@ -1445,9 +1446,14 @@ function MunicipalDocumentArchive({ project }: { project: PnrrViewProject }) {
   const attachments = asApiList<PnrrViewAttachment>(project.attachments);
   if (attachments.length === 0) return null;
 
+  const contextualItems = attachments.flatMap((attachment) => {
+    const relation = getRelatedMunicipalAttachment(project.cup, attachment.url);
+    return relation ? [{ attachment, relation }] : [];
+  }).sort((left, right) => left.attachment.sourceOrder - right.attachment.sourceOrder);
+  const contextualUrls = new Set(contextualItems.map(({ attachment }) => attachment.url));
   const groups = municipalAttachmentPhaseOrder.flatMap((phase) => {
     const items = attachments
-      .filter((attachment) => attachment.phase === phase)
+      .filter((attachment) => attachment.phase === phase && !contextualUrls.has(attachment.url))
       .sort((left, right) => left.sourceOrder - right.sourceOrder);
     return items.length > 0
       ? [
@@ -1516,6 +1522,23 @@ function MunicipalDocumentArchive({ project }: { project: PnrrViewProject }) {
         </p>
 
         <div className="space-y-5">
+          {contextualItems.length > 0 && (
+            <section aria-labelledby={`pnrr-archive-${project.id}-related`}>
+              <h5 id={`pnrr-archive-${project.id}-related`} className="text-sm font-semibold text-foreground">
+                {contextualItems[0].relation.label} · CUP {contextualItems[0].relation.cup}
+              </h5>
+              <p className="mb-2 mt-1 text-xs leading-relaxed text-muted-foreground">
+                Il Comune include questi atti nella scheda del nido, ma i PDF
+                indicano un CUP diverso. Non fanno parte della cronologia
+                dell’edificio.
+              </p>
+              <ol className="space-y-2">
+                {contextualItems.map(({ attachment }) => (
+                  <MunicipalDocumentItem key={attachment.url} attachment={attachment} />
+                ))}
+              </ol>
+            </section>
+          )}
           {groups.map((group) => (
             <section
               key={group.phase}
@@ -2131,7 +2154,7 @@ function EvidenceTimelineList({ events }: { events: PnrrEvidenceEvent[] }) {
         const Icon =
           event.kind === "municipal_attachment"
             ? Paperclip
-            : event.kind === "albo_publication"
+            : event.kind === "albo_publication" || event.kind === "municipal_notice"
               ? FileText
               : event.kind === "contract_award"
                 ? Link2

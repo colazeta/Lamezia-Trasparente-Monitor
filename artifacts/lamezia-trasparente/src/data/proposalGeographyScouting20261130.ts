@@ -1,5 +1,24 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+  "polizia-locale-mobilita-serratore-vescio-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "La richiesta riguarda il servizio sull'intero territorio comunale; nessuna coordinata. Fonte: https://cityonelamezia.it/2026/09/29/polizia-locale-mozione-serratore-vescio-chiarezza-sulla-mobilita-degli-agenti-urgente-rafforzare-lorganico/"
+},
+  "sicurezza-controlli-prefettura-branca-raso-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "La richiesta riguarda il servizio sull'intero territorio comunale; nessuna coordinata. Fonte: https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/"
+},
+
   "postazione-ambulanza-ospedale-commissione-sanita-pd-2026": {
     "label": "Area ospedaliera Giovanni Paolo II, Lamezia Terme",
     "scope": "area",
@@ -35,5 +54,122 @@ export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeograp
     ],
     "points": [],
     "note": "La nota https://www.lacnews24.it/politica/flavio-stasi-attacca-la-regione-tagliate-le-emodinamiche-permanenti-cosi-si-mette-a-rischio-la-vita-dei-calabresi-duw2uh02 include esplicitamente il presidio di Lamezia, senza individuare un punto di intervento; la fonte regionale https://www.regione.calabria.it/giunta-ha-gia-approvato-emodinamica-itinerante-cardiologi-calabresi-aggiorneranno-rete-sca/ conferma il presidio nella rete. Nessuna coordinata o perimetro verificato. La misura è sovracomunale."
+  },
+  "via-del-progresso-illuminazione-residenti-2026": {
+    "label": "Via del Progresso, tratto verso il nuovo palazzetto di via Pietro Mennea",
+    "scope": "area",
+    "areas": [
+      "nicastro"
+    ],
+    "points": [],
+    "note": "Tratto descritto dall’appello dei residenti; l’area adiacente all’accesso al palazzetto è riferita alla sezione catastale Nicastro nella notizia sul permesso di costruire del Borgo antico (https://www.lametino.it/ultimora/lamezia-rilasciato-il-permesso-a-costruire-alla-icom-per-la-realizzazione-del-borgo-antico.html). Tag territoriale indicativo, nessuna coordinata o perimetro verificato. Fonte: https://www.lametino.it/ultimora/lamezia-lallarme-dei-residenti-senza-illuminazione-tratto-via-del-progresso-nuovo-palazzetto-pronti-a-lanciare-petizione.html"
+  },
+  "litorale-piano-spiaggia-rifondazione-addunati-2026": {
+    "label": "Litorale lametino, Ginepri–Cafarone–foce del Bagni",
+    "scope": "area",
+    "areas": [
+      "costa"
+    ],
+    "points": [],
+    "note": "Ambito costiero Ginepri–Cafarone–foce del Bagni esplicitamente indicato nella nota. Ambito descrittivo, senza coordinate o perimetro verificato. Fonte: https://www.lameziaterme.it/rifondazione-comunista-collettivo-addunati-il-solito-miraggio-del-porto-lamezia/"
+  },
+  "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026": {
+    "label": "Corso Numistrano, Nicastro",
+    "scope": "area",
+    "areas": [
+      "nicastro"
+    ],
+    "points": [],
+    "note": "Corso Numistrano esplicitamente indicato nella proposta; area stradale descrittiva nel centro storico di Nicastro, senza coordinate o perimetro verificato. Fonte: https://www.corrieredilamezia.it/politica/2026_10_05/lamezia-corso-numistrano-branca-e-raso-isola-pedonale-nel-periodo-natalizio_67179/"
+  },
+  "via-cassiodoro-manutenzione-cristiano-villella-2026": {
+    "label": "Via Aurelio Cassiodoro, contrada Scinà Lagani",
+    "scope": "area",
+    "areas": [
+      "nicastro"
+    ],
+    "points": [],
+    "note": "Tag territoriale indicativo per il settore Scinà Lagani, non catastale; localizzazione descrittiva dalla fonte e dallo stradario https://www.italiamappe.it/stradario/lamezia-terme/via-aurelio-cassiodoro/. Fonte: https://www.lametino.it/ultime/lamezia-via-cassiodoro-senza-manutenzione-da-tempo-cristiano-e-villella-presentano-interrogazione.html Nessuna coordinata o perimetro verificato."
+  },
+  "zona-industriale-san-pietro-lametino-illuminazione-lavoratori-2026": {
+    "label": "Zona industriale di San Pietro Lametino, contrada Ficarelli",
+    "scope": "area",
+    "areas": [
+      "sant_eufemia"
+    ],
+    "points": [],
+    "note": "Localizzazione descrittiva dalla fonte: contrada Ficarelli, area ex Fondazione Terina e INAIL. Tag territoriale ampio indicativo, non catastale; collegamento con Sant’Eufemia documentato dalla navetta comunale https://comune.lamezia-terme.cz.it/it/news/1905016. Fonte: https://www.lametino.it/ultimora/lamezia-lappello-zona-industriale-al-buio-da-mesi-percorrere-strada-per-andare-al-lavoro-ci-fa-paura.html Nessuna coordinata o perimetro verificato."
+  },
+  "imposta-soggiorno-esenzione-disabilita-nicotera-2026": {
+    "label": "Intero territorio comunale",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "points": [],
+    "note": "Misura regolamentare cittadina, non georeferenziabile. Fonte: https://www.corrieredilamezia.it/politica/2026_12_01/lamezia-nicotera-udc-nessuna-esenzione-sulla-tassa-di-soggiorno-per-le-persone-con-disabilita_68817/ Nessuna coordinata o perimetro verificato."
+  },
+  "trasporto-pubblico-serale-progetto-civico-italia-2026": {
+    "label": "Intero territorio comunale",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "points": [],
+    "note": "Riorganizzazione della rete urbana e connessioni con i nodi di trasporto; ambito cittadino, senza coordinate. Fonte: https://www.corrieredilamezia.it/politica/2026_12_01/rita-dagostino-progetto-civico-lamezia-chi-arriva-di-sera-resta-a-piedi-serve-una-mobilita-che-sappia-accogliere_68818/ Nessuna coordinata o perimetro verificato."
+  },
+  "via-settembrini-illuminazione-pagliaro-2026": {
+    "label": "Via Luigi Settembrini, Sambiase",
+    "scope": "area",
+    "areas": [
+      "sambiase"
+    ],
+    "points": [],
+    "note": "Via Settembrini a Sambiase, stessa localizzazione descrittiva della proposta Cristiano–Villella. Fonte: https://www.lameziaterme.it/lamezia-via-settembrini-ancora-al-buio/ Nessuna coordinata o perimetro verificato."
+  },
+  "illuminazione-bucolia-branca-raso-2026": {
+    "label": "Intero territorio comunale, con criticità localizzate a Bucolia e altre zone",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "points": [],
+    "note": "La verifica degli impianti richiesta il 2 dicembre riguarda l’intero comune. Località citate in modo descrittivo nelle fonti https://www.corrieredilamezia.it/politica/2026_11_16/lamezia-pubblica-illuminazione-branca-e-raso-da-mesi-strade-al-buio-e-segnalazioni-senza-risposte_68362/ e https://www.lametino.it/ultime/lamezia-consigliera-raso-ripristinare-illuminazione-a-bucolia-e-intervenire-anche-in-altre-zone-della-citta.html. Nessuna coordinata: ambito cittadino non georeferenziato."
+  },
+  "piazza-mazzini-accesso-progetto-cristiano-villella-2026": {
+    "label": "Piazza Mazzini, Nicastro",
+    "scope": "area",
+    "areas": [
+      "nicastro"
+    ],
+    "points": [],
+    "note": "Area descrittiva dalla fonte https://cityonelamezia.it/2026/09/30/piazza-mazzini-cristiano-e-villella-bene-il-finanziamento-ora-vogliamo-sapere-il-dettaglio-dellintervento/ e dal riscontro istituzionale sull’ambito Piazza d’Armi https://www.comune.lamezia-terme.cz.it/it/news/115166/avviso-concessione-di-immobile-piazza-s-maria-maggiore. Nessun perimetro o coordinata verificati."
+  },
+  "via-cerasolo-ripristino-idrico-residenti-2026": {
+    "label": "Via Cerasolo, area Savutano–Sambiase",
+    "scope": "area",
+    "areas": [
+      "sambiase"
+    ],
+    "points": [],
+    "note": "Riferimento stradale nella fonte https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html; area Savutano documentata da https://www.lametino.it/ultimora/lamezia-residenti-puliscono-via-cerasolo.html e ambito della rete dalla fonte https://www.soricalspa.com/avvisi/lamezia-terme-irregolarita-nella-fornitura-idrica-canneto-sambiase-e-caronte/. Nessuna coordinata o perimetro verificato."
+  },
+  "imposta-soggiorno-revisione-regolamento-masi-2026": {
+    "label": "Intero territorio comunale",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "points": [],
+    "note": "Ambito comunale del regolamento, non georeferenziato. Fonte: https://www.lametino.it/ultime/lamezia-masi-pd-su-imposta-di-soggiorno-regolamento-pieno-di-contraddizioni-va-riscritto.html"
+  },
+  "campanella-fiorentino-riscaldamento-vescio-2026": {
+    "label": "Polo liceale Campanella-Fiorentino, Nicastro",
+    "scope": "area",
+    "areas": [
+      "nicastro"
+    ],
+    "points": [],
+    "note": "Localizzazione descrittiva del polo scolastico; sede in via Bachelet documentata dal sito istituzionale https://www.pololicealecampanellafiorentino.edu.it/struttura/istituto-scolastico/; nessun punto o perimetro del guasto verificato. Fonte della richiesta: https://www.lameziaterme.it/polo-liceale-freddo-studenti-costretti-portare-coperte/"
   }
 };

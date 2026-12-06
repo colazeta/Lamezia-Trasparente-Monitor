@@ -15,10 +15,14 @@ const cases = [
     "dates": [
       "2026-09-27",
       "2026-11-20",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-04"
     ],
     "events": [
       "emersione",
+      "aggiornamento",
+      "aggiornamento",
       "aggiornamento",
       "aggiornamento"
     ]
@@ -64,4 +68,27 @@ describe("Scouting 28 novembre — gate congiunto", () => {
    expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
    const geo=getProposalGeography(row.id)!; expect(geo.scope).toBe(row.scope); expect(geo.areas).toEqual([row.area]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
  });
+});
+
+
+describe("Scouting 1 dicembre — Terina", () => {
+ it("distingue la presentazione dell’opera dalla consegna o installazione in aeroporto", () => {
+   const p=PUBLIC_PROPOSALS.find(p=>p.id==="sfere-terina-valorizzazione-costruttori-nautici-2026")!;
+   expect(p.events).toHaveLength(5); expect(p.events[3]?.sourceUrl).toBe("https://www.lameziaterme.it/sfera-di-terina-da-new-york-proposta-di-portarla-anche-al-jfk/"); expect(p.events[3]?.type).toBe("aggiornamento");
+   expect(p.events[3]?.summary).toContain("Ornella Fado"); expect(p.status).toBe("proposta_emersa"); expect(getProposalInstitutionalState(p).implementation).toBe("none");
+   expect(getCanonicalProposalPresentation(p).editorialNote).toContain("Nessuna consegna");
+ });
+});
+
+it("registra il nuovo appello senza attribuirlo a SACAL o promuoverlo a prestito", () => {
+  const p = PUBLIC_PROPOSALS.find(p => p.id === "sfere-terina-valorizzazione-costruttori-nautici-2026")!;
+  const e = p.events.at(-1)!;
+  expect(e.date).toBe("2026-12-04");
+  expect(e.evidenceLevel).toBe("fonte_stampa");
+  expect(e.summary).toContain("chiede al sindaco");
+  expect(e.summary).toContain("Non riguarda la scultura moderna");
+  expect(e.sourceUrl).toContain("www.lametino.it/");
+  expect(getCanonicalProposalPresentation(p).editorialNote).toContain("una richiesta formale di prestito");
+  expect(getProposalInstitutionalState(p).hasInstitutionalFollowUp).toBe(false);
+  expect(p.institutionalRecipient).toBe("Regione Calabria e SACAL S.p.A.");
 });
