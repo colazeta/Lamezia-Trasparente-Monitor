@@ -49,6 +49,7 @@ export function NurserySourceReferences() {
       <p className="mt-3 max-w-prose text-sm text-muted-foreground">
         Gli obiettivi non sono iscrizioni effettive e non vanno sommati ai posti
         comunali. Il quadro 2027 non attesta un’erogazione o l’apertura del nido Nike.
+        La scheda è aggiornata a mano dopo la verifica delle fonti.
       </p>
       <ul className="mt-2">
         {[
