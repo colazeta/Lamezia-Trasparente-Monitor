@@ -19,16 +19,30 @@ describe("Scouting 14 novembre: tutti i gate per lo stesso proposal ID", () => {
     expect(p.promoterType).toBe("cittadino_comitato");
     expect(p.institutionalRecipient).toContain("Regione Calabria");
     expect(p.firstSeen).toBe("2026-11-09");
-    expect(p.lastUpdated).toBe(p.firstSeen);
+    expect(p.lastUpdated).toBe("2026-12-06");
     expect(p.status).toBe("proposta_emersa");
     expect(p.channel).toBe("comunicato");
     expect(p.sourceUrl).toMatch(/^https:\/\//);
-    expect(p.events).toHaveLength(1);
+    expect(p.events).toHaveLength(2);
     expect(p.events[0]?.type).toBe("emersione");
     expect(p.events[0]?.date).toBe(p.firstSeen);
     expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl);
     expect(p.events.every(e => !["deposito", "petizione", "calendarizzazione", "discussione", "risposta_istituzionale", "recepimento"].includes(e.type))).toBe(true);
     expect(p.linkedActs.some(a => a.includes("112"))).toBe(true);
+  });
+  it("distingue il resoconto del 6 dicembre da un via libera istituzionale", () => {
+    const p = get();
+    const update = p.events.find(e => e.id === "due-mari-incontro-lamezia-resoconto-2026-12-06");
+    expect(update).toMatchObject({
+      date: "2026-12-06",
+      type: "aggiornamento",
+      evidenceLevel: "fonte_stampa",
+      sourceUrl: "https://www.lanuovacalabria.it/due-mari-un-solo-approdo-a-lamezia-i-giovani-rilanciano-l-area-urbana-catanzaro-lamezia-terme",
+    });
+    expect(update?.summary).toContain("il 5 dicembre");
+    expect(update?.summary).toContain("prima di Natale come orizzonte");
+    expect(update?.summary).toContain("Non sono stati verificati un verbale");
+    expect(getProposalInstitutionalState(p).hasInstitutionalFollowUp).toBe(false);
   });
   it("ha presentazione canonica neutrale, misure atomiche e facet operative", () => {
     const can = getCanonicalProposalPresentation(get());
