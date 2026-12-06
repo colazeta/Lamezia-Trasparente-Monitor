@@ -41,6 +41,10 @@ const LEGACY_AIR_TRAFFIC_HASH = "#trasporto-aereo-lamezia";
 const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
+const WasteSourceReferences = lazy(async () => ({
+  default: (await import("@/components/opendata/WasteSourceReferences")).WasteSourceReferences,
+}));
+
 const AirTrafficDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/AirTrafficDatasetCard"))
     .AirTrafficDatasetCard,
@@ -335,6 +339,10 @@ export function Opendata() {
                 <ExternalLink aria-hidden="true" className="h-4 w-4" />
               </a>
             </section>
+          )}
+
+          {selectedTheme?.id === "climate-territory" && (
+            <Suspense fallback={null}><WasteSourceReferences /></Suspense>
           )}
 
           <MunicipalCatalog
