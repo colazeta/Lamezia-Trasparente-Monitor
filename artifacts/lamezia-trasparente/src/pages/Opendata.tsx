@@ -41,6 +41,10 @@ const LEGACY_AIR_TRAFFIC_HASH = "#trasporto-aereo-lamezia";
 const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
+const TemporaryRoadNotices = lazy(async () => ({
+  default: (await import("@/components/opendata/TemporaryRoadNotices")).TemporaryRoadNotices,
+}));
+
 const WasteSourceReferences = lazy(async () => ({
   default: (await import("@/components/opendata/WasteSourceReferences")).WasteSourceReferences,
 }));
@@ -299,6 +303,7 @@ export function Opendata() {
                   <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
                 </a>
               </div>
+              <Suspense fallback={null}><TemporaryRoadNotices /></Suspense>
             </section>
           )}
 
