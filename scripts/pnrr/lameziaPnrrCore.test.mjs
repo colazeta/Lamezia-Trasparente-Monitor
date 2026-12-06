@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
@@ -13,6 +14,7 @@ import {
   parseOpenCupProject,
   reconcileOpenCupAcquisition,
   stableDatasetPayload,
+  stableStringify,
   validateCoverageRegression,
   validateStaticPnrrDataset,
 } from "./lameziaPnrrCore.mjs";
@@ -294,6 +296,50 @@ test("OpenCUP acquisition tracks fresh, stale and pending transitions", () => {
     }).opencup_acquisition,
     pending.opencup_acquisition,
   );
+});
+
+test("OpenCUP municipality permutation retains exact reviewed payload and timestamps", () => {
+  const attemptedAt = "2026-12-05T20:25:06.016Z";
+  const acquiredAt = "2026-09-03T11:10:38.924Z";
+  const before = "FALERNA, PIANOPOLI, NOCERA TIRINESE, SAN PIETRO A MAIDA, LAMEZIA TERME, CORTALE, CURINGA, PLATANIA, FEROLETO ANTICO, GIZZERIA, JACURSO";
+  const after = "LAMEZIA TERME, CORTALE, CURINGA, FALERNA, FEROLETO ANTICO, SAN PIETRO A MAIDA, JACURSO, NOCERA TIRINESE, PIANOPOLI, PLATANIA, GIZZERIA";
+  const record = (municipality, extra = {}) => {
+    const payload = {
+      cup: "C34H22000300006",
+      location: { province: "CATANZARO", municipality },
+      ...extra,
+    };
+    return {
+      ...payload,
+      source_record_hash: createHash("sha256").update(stableStringify(payload)).digest("hex"),
+    };
+  };
+  const previous = record(before);
+  const incoming = record(after);
+  const acquisition = { status: "fresh", acquired_at: acquiredAt,
+    status_observed_at: acquiredAt, fallback_used: false };
+  const reconcile = (fetchedOpenCup, previousAcquisition = acquisition) =>
+    reconcileOpenCupAcquisition({
+      attemptedAt, previousOpenCup: previous, previousAcquisition, fetchedOpenCup,
+    });
+  assert.notEqual(previous.source_record_hash, incoming.source_record_hash);
+  assert.deepEqual(reconcile(incoming), { opencup: previous, opencup_acquisition: acquisition });
+
+  for (const changed of [
+    record(after.replace("SAN PIETRO A MAIDA", "MAIDA")),
+    record(after + ", GIZZERIA"),
+    record(after + ","),
+    record(after, { planned_cost_eur: 1 }),
+    { ...incoming, source_record_hash: "0".repeat(64) },
+  ]) {
+    const result = reconcile(changed);
+    assert.equal(result.opencup, changed);
+    assert.equal(result.opencup_acquisition.acquired_at, attemptedAt);
+  }
+  const recovered = reconcile(incoming, { ...acquisition, status: "stale", fallback_used: true });
+  assert.equal(recovered.opencup, incoming);
+  assert.equal(recovered.opencup_acquisition.status, "fresh");
+  assert.equal(recovered.opencup_acquisition.acquired_at, attemptedAt);
 });
 
 test("OpenCUP provenance hashes are validated against the acquired payload", () => {

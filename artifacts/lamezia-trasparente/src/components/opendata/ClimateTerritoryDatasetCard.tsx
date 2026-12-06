@@ -65,6 +65,12 @@ export function ClimateTerritoryDatasetCard() {
   const metadata = LAMEZIA_CLIMATE_DATA.metadata;
   const latestAvailableYear = Number(metadata.latest_complete_date.slice(0, 4));
   const isLatestYear = selectedYear === latestAvailableYear;
+  const forecastStart = metadata.source_recent_fetch_start_date;
+  const latestFromForecast =
+    isLatestYear &&
+    Boolean(metadata.source_recent_url) &&
+    typeof forecastStart === "string" &&
+    forecastStart <= metadata.latest_complete_date;
 
   return (
     <section
@@ -88,6 +94,12 @@ export function ClimateTerritoryDatasetCard() {
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               Temperatura media giornaliera rispetto alla normale 1991–2020
             </p>
+            {latestFromForecast ? (
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                L’ultimo giorno disponibile proviene da Open-Meteo Forecast:
+                è un dato su griglia, non una misura di stazione.
+              </p>
+            ) : null}
           </div>
           <label className="grid gap-1 text-sm font-medium text-foreground">
             <span>Anno</span>
@@ -122,7 +134,7 @@ export function ClimateTerritoryDatasetCard() {
           La fascia superiore mette in evidenza lo scarto dalla normale:
           barre sopra lo zero indicano giornate piu calde, barre sotto lo zero
           giornate piu fresche. La parte inferiore conserva il confronto tra
-          temperatura media osservata, normale climatica e intervallo p10-p90
+          temperatura media su griglia, normale climatica e intervallo p10-p90
           del periodo 1991–2020.
         </p>
 
@@ -180,6 +192,14 @@ function ClimateQuickFacts({
       >
         <ExternalLink className="h-3.5 w-3.5" />
         Open-Meteo
+      </a>
+      <a
+        className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1.5 font-medium text-foreground hover:border-primary/50 hover:text-primary"
+        href="https://open-meteo.com/en/license"
+        rel="noreferrer"
+        target="_blank"
+      >
+        Dati elaborati · CC BY 4.0
       </a>
       <span className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1.5">
         <CalendarDays className="h-3.5 w-3.5" />

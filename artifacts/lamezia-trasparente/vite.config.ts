@@ -21,8 +21,19 @@ import {
   buildCanonicalAlboCorpus,
   CANONICAL_ALBO_CORPUS_DATA_PATH,
 } from "./src/lib/canonicalAlboCorpus";
+import {
+  JCITYGOV_ALBO_SNAPSHOT_PATH,
+  parseJCityGovAlboSnapshot,
+} from "./src/lib/jcitygovAlboSnapshot";
 import { validateAnacBdncpSyncSnapshot } from "./src/lib/anacBdncpSync";
 import { validateAnacAuthorityDiscoverySnapshot } from "./src/lib/anacAuthorityDiscovery";
+
+import { LAMEZIA_AIR_TRAFFIC_DOWNLOAD } from "./src/data/lameziaAirTraffic";
+import { LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH } from "./src/data/lameziaAirTrafficDownloadPath";
+
+function serialiseAirportDownload() {
+  return `${JSON.stringify(LAMEZIA_AIR_TRAFFIC_DOWNLOAD)}\n`;
+}
 
 const rawPort = process.env.PORT ?? "8081";
 
@@ -61,6 +72,22 @@ const repoPublicDataAliases = [
   },
 ] as const;
 
+function readValidatedCurrentAlboSnapshot(): string | null {
+  const source = readRepoFile(JCITYGOV_ALBO_SNAPSHOT_PATH);
+  if (!source) return null;
+  let parsed: ReturnType<typeof parseJCityGovAlboSnapshot>;
+  try {
+    parsed = parseJCityGovAlboSnapshot(JSON.parse(source.toString("utf8")));
+  } catch {
+    parsed = null;
+  }
+  if (!parsed) {
+    throw new Error("Invalid aggregate from the current municipal Albo");
+  }
+  return `${JSON.stringify(parsed)}
+`;
+}
+
 function repoPublicDataPlugin(): Plugin {
   return {
     name: "repo-public-data",
@@ -84,6 +111,22 @@ function repoPublicDataPlugin(): Plugin {
           /\.pdf$/i.test(requestPath)
             ? requestPath.slice(1)
             : null);
+
+        if (requestPath === `/${JCITYGOV_ALBO_SNAPSHOT_PATH}`) {
+          const source = readValidatedCurrentAlboSnapshot();
+          response.statusCode = source ? 200 : 404;
+          response.setHeader("Cache-Control", "no-store");
+          response.setHeader("Content-Type", "application/json; charset=utf-8");
+          response.end(source ?? "null");
+          return;
+        }
+
+        if (requestPath === `/${LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH}`) {
+          response.statusCode = 200;
+          response.setHeader("Content-Type", "application/json; charset=utf-8");
+          response.end(serialiseAirportDownload());
+          return;
+        }
 
         if (requestPath === `/${STATIC_CONTRACTS_DATA_PATH}`) {
           response.statusCode = 200;
@@ -144,6 +187,15 @@ function repoPublicDataPlugin(): Plugin {
         });
       }
 
+      const currentAlboSnapshot = readValidatedCurrentAlboSnapshot();
+      if (currentAlboSnapshot) {
+        this.emitFile({
+          type: "asset",
+          fileName: JCITYGOV_ALBO_SNAPSHOT_PATH,
+          source: currentAlboSnapshot,
+        });
+      }
+
       for (const alias of repoPublicDataAliases) {
         const source = readRepoFile(alias.sourcePath);
         if (!source) {
@@ -168,6 +220,12 @@ function repoPublicDataPlugin(): Plugin {
         type: "asset",
         fileName: STATIC_CONTRACTS_DATA_PATH,
         source: `${JSON.stringify(readStaticContractsDataset())}\n`,
+      });
+
+      this.emitFile({
+        type: "asset",
+        fileName: LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH,
+        source: serialiseAirportDownload(),
       });
     },
     writeBundle(outputOptions) {

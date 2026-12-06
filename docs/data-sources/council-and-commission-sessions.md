@@ -78,7 +78,8 @@ Per `2026/2673`:
 - l'avviso originario resta la chiave di deduplicazione della scheda;
 - la [determinazione ufficiale pubblicata come 2026/2755](https://albo.tinnvision.cloud/allegati/2026_2755_6_ALLEG?ente=00301390795), acquisita il 25 agosto 2026, dichiara che il debito fuori bilancio oggetto dell'atto è stato approvato nella seduta del Consiglio comunale del 13 agosto 2026;
 - questa fonte istituzionale successiva consente di verificare la data e lo stato `svolta`, ma non espone l'orario né l'ordine del giorno completo;
-- il riferimento al debito fuori bilancio non viene presentato come ordine del giorno completo o come ricostruzione generale degli esiti.
+- il riferimento al debito fuori bilancio non viene presentato come ordine del giorno completo o come ricostruzione generale degli esiti;
+- le delibere del Consiglio n. 66 (Albo 2026/2829, ripiano parziale SA.CAL.) e n. 67 (Albo 2026/2830, assestamento e salvaguardia degli equilibri) sono collegate dalla scheda alle copie PDF già presenti nel manifest pubblico. Le due copie coincidono per dimensione e SHA-256 e riportano organo, numero e data 13 agosto. Documentano due decisioni, non un verbale completo o l’esecuzione di un pagamento.
 
 Per `2026/2648`:
 

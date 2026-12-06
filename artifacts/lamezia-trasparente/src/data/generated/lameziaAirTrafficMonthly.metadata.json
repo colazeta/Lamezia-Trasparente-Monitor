@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "dataset_id": "lamezia-air-traffic-monthly",
-  "source": "Assaeroporti - Dati di traffico aeroportuale",
+  "source": "Fonte: Assaeroporti, Associazione Italiana Gestori Aeroporti",
   "source_url": "https://assaeroporti.com/dati-di-traffico/",
-  "generated_at": "2026-08-31T13:34:53.416Z",
-  "latest_data_point": "2026-07",
-  "record_count": 319,
-  "update_policy": "Aggiornamento mensile quando Assaeroporti pubblica un nuovo file Excel di traffico aeroportuale.",
+  "generated_at": "2026-12-03T07:23:10.028Z",
+  "latest_data_point": "2026-10",
+  "record_count": 322,
+  "update_policy": "Nuovi mesi inseriti dopo verifica della fonte Assaeroporti. Prelievo automatico non attivo.",
   "caveat": "La fonte misura traffico aeroportuale mensile dello scalo, non soli arrivi a Lamezia Terme: passeggeri e movimenti sono conteggi complessivi di aeroporto secondo le tabelle Assaeroporti.",
-  "licence_or_terms_note": "Dato riusato da file pubblici Assaeroporti; verificare le condizioni del sito sorgente prima di redistribuzioni esterne."
+  "licence_or_terms_note": "Riuso autorizzato per gli aggregati mensili dell’aeroporto di Lamezia Terme con attribuzione. Il consenso scritto non specifica il prelievo automatizzato."
 }

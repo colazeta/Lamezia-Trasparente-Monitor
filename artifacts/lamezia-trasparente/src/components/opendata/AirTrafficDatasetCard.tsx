@@ -2,13 +2,9 @@ import { useMemo, useState, type ReactNode } from "react";
 import {
   Activity,
   BarChart3,
-  CalendarDays,
   Database,
   Download,
-  ExternalLink,
-  FileJson,
   Globe2,
-  Info,
   Package,
   Plane,
   TrendingUp,
@@ -16,9 +12,9 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
 import {
   LAMEZIA_AIR_TRAFFIC_DATA,
-  LAMEZIA_AIR_TRAFFIC_DATA_URL,
   LAMEZIA_AIR_TRAFFIC_LATEST_YEAR,
   LAMEZIA_AIR_TRAFFIC_YEARS,
   getLameziaAirTrafficAnnualMetrics,
@@ -28,6 +24,9 @@ import {
   type LameziaAirTrafficMonthlyRecord,
   type LameziaAirTrafficYearComparison,
 } from "@/data/lameziaAirTraffic";
+import { LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH } from "@/data/lameziaAirTrafficDownloadPath";
+
+type AirTrafficView = "grafico" | "tabella";
 
 const CHART_WIDTH = 1040;
 const CHART_HEIGHT = 340;
@@ -60,6 +59,11 @@ export function AirTrafficDatasetCard() {
   const [selectedYear, setSelectedYear] = useState(
     LAMEZIA_AIR_TRAFFIC_LATEST_YEAR,
   );
+  const isMobile = useIsMobile();
+  const [preferredView, setPreferredView] = useState<AirTrafficView | null>(
+    null,
+  );
+  const view = preferredView ?? (isMobile ? "tabella" : "grafico");
   const records = useMemo(
     () => getLameziaAirTrafficRecordsForYear(selectedYear),
     [selectedYear],
@@ -86,29 +90,63 @@ export function AirTrafficDatasetCard() {
       className="mb-8 overflow-hidden rounded-xl border border-card-border bg-card shadow-sm"
       id="trasporto-aereo-lamezia"
     >
-      <div className="border-b border-border p-5 md:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <span className="eyebrow text-primary">
-              <Plane className="h-3.5 w-3.5" />
-              Mobilita e collegamenti
-            </span>
-            <h2
-              className="mt-2 text-2xl font-display font-bold text-foreground"
-              id="trasporto-aereo-title"
+      <header className="border-b border-border p-4 sm:p-6">
+        <p className="eyebrow text-primary">
+          <Plane aria-hidden="true" className="h-3.5 w-3.5" />
+          Mobilità e collegamenti
+        </p>
+        <h2
+          className="mt-2 font-display text-xl font-bold text-foreground sm:text-2xl"
+          id="trasporto-aereo-title"
+        >
+          Traffico aeroportuale mensile - Lamezia Terme
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Aeroporto di Lamezia Terme (SUF) · Serie da{" "}
+          {formatMonth(metadata.first_month)}
+        </p>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-semibold text-foreground">
+            Dati fino a{" "}
+            <time dateTime={metadata.latest_complete_month}>
+              {formatMonth(metadata.latest_complete_month)}
+            </time>
+          </p>
+          <Button asChild size="sm" variant="outline" className="min-h-10">
+            <a
+              href={`${import.meta.env.BASE_URL}${LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH}`}
+              download="lamezia-traffico-aeroportuale-mensile.json"
             >
-              Traffico aeroportuale mensile - Lamezia Terme
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Passeggeri, movimenti e cargo dello scalo SUF secondo i file
-              mensili Assaeroporti.
-            </p>
-          </div>
+              <Download aria-hidden="true" className="h-4 w-4" />
+              Scarica JSON
+            </a>
+          </Button>
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          <a
+            className="font-medium text-primary underline underline-offset-2"
+            href={metadata.source_url}
+          >
+            {metadata.source}
+          </a>
+          {" · "}
+          <a
+            className="font-medium text-primary underline underline-offset-2"
+            href="https://www.enac.gov.it/aeroporti/statistiche/dashboarddatiditraffico/"
+          >
+            dashboard ufficiale ENAC
+          </a>
+          {" (serie distinta)"}
+        </p>
+      </header>
+
+      <div className="p-4 sm:p-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <label className="grid gap-1 text-sm font-medium text-foreground">
             <span>Anno</span>
             <select
               aria-label="Anno del dataset sul traffico aeroportuale"
-              className="h-10 min-w-36 rounded-md border border-input bg-background px-3 text-sm text-foreground shadow-sm"
+              className="h-10 min-w-28 rounded-md border border-input bg-background px-3 text-sm text-foreground shadow-sm"
               onChange={(event) => setSelectedYear(Number(event.target.value))}
               value={selectedYear}
             >
@@ -121,28 +159,70 @@ export function AirTrafficDatasetCard() {
                 ))}
             </select>
           </label>
+          <div
+            className="flex gap-1"
+            role="group"
+            aria-label="Visualizzazione dei dati mensili"
+          >
+            <Button
+              aria-pressed={view === "grafico"}
+              className="min-h-10"
+              onClick={() => setPreferredView("grafico")}
+              size="sm"
+              type="button"
+              variant={view === "grafico" ? "default" : "outline"}
+            >
+              Grafico
+            </Button>
+            <Button
+              aria-pressed={view === "tabella"}
+              className="min-h-10"
+              onClick={() => setPreferredView("tabella")}
+              size="sm"
+              type="button"
+              variant={view === "tabella" ? "default" : "outline"}
+            >
+              Tabella
+            </Button>
+          </div>
         </div>
-      </div>
 
-      <div className="p-5 md:p-6">
-        <AirTrafficChart
-          isLatestYear={isLatestYear}
-          latestCompleteMonth={metadata.latest_complete_month}
-          previousYearRecords={previousYearRecords}
-          records={records}
-          year={selectedYear}
-        />
+        {latestRecord ? (
+          <AirTrafficPeriodSummary
+            record={latestRecord}
+            hasPreviousYear={previousYearRecords.some(
+              (record) =>
+                record.month_number === latestRecord.month_number &&
+                record.passengers.total !== null,
+            )}
+          />
+        ) : null}
 
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          Le barre impilate distinguono passeggeri nazionali, internazionali e
-          altri conteggi residuali.{" "}
-          {yearComparison
-            ? "La linea tratteggiata mostra il totale dello stesso mese dell'anno precedente. Per gli anni parziali il confronto si ferma all'ultimo mese disponibile."
-            : `Il ${selectedYear} e il primo anno della serie, quindi il confronto con l'anno precedente non e disponibile.`}
-        </p>
+        {view === "grafico" ? (
+          <>
+            <AirTrafficChart
+              isLatestYear={isLatestYear}
+              latestCompleteMonth={metadata.latest_complete_month}
+              previousYearRecords={previousYearRecords}
+              records={records}
+              year={selectedYear}
+            />
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {yearComparison
+                ? "La linea tratteggiata confronta gli stessi mesi dell’anno precedente. I mesi mancanti non sono zeri."
+                : `Il ${selectedYear} è il primo anno della serie: non c’è un confronto con l’anno precedente.`}
+            </p>
+          </>
+        ) : (
+          <AirTrafficMonthlyTable
+            records={records}
+            previousYearRecords={previousYearRecords}
+            year={selectedYear}
+          />
+        )}
 
         <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
-          <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
+          <summary className="cursor-pointer px-4 py-3 font-semibold text-foreground">
             Dettagli del dataset
           </summary>
           <div className="border-t border-border p-4">
@@ -153,23 +233,9 @@ export function AirTrafficDatasetCard() {
               latestRecord={latestRecord}
               year={selectedYear}
             />
-            <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-              <AirTrafficQuickFacts
-                firstMonth={metadata.first_month}
-                latestMonth={metadata.latest_complete_month}
-                sourceUrl={metadata.source_url}
-              />
-              <a href={LAMEZIA_AIR_TRAFFIC_DATA_URL} download>
-                <Button variant="outline" size="sm" className="w-full md:w-auto">
-                  <FileJson className="h-4 w-4" />
-                  Scarica JSON
-                  <Download className="h-4 w-4 opacity-70" />
-                </Button>
-              </a>
-            </div>
-            <MethodDisclosure metadata={metadata} />
           </div>
         </details>
+        <MethodDisclosure metadata={metadata} />
       </div>
     </section>
   );
@@ -230,7 +296,12 @@ function AirTrafficChart({
   const hasPreviousYearComparison = comparisonPoints.length > 0;
 
   return (
-    <div className="mt-5 overflow-x-auto rounded-xl border border-border bg-background p-3 shadow-sm">
+    <div
+      aria-label="Grafico mensile, scorribile orizzontalmente se necessario"
+      className="mt-5 overflow-x-auto rounded-xl border border-border bg-background p-3 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+      role="region"
+      tabIndex={0}
+    >
       <svg
         aria-describedby="air-traffic-chart-desc"
         aria-labelledby="air-traffic-chart-title"
@@ -320,8 +391,7 @@ function AirTrafficChart({
           const international = record?.passengers.international ?? 0;
           const other = Math.max(0, total - national - international);
           const nationalHeight = yForValue(0) - yForValue(national);
-          const internationalHeight =
-            yForValue(0) - yForValue(international);
+          const internationalHeight = yForValue(0) - yForValue(international);
           const otherHeight = yForValue(0) - yForValue(other);
           const baseY = PLOT.top + plotHeight;
           const isLatestMarker =
@@ -529,9 +599,7 @@ function AirTrafficInsightBoard({
       />
       <InsightItem
         className="lg:col-span-2"
-        detail={formatInteger(
-          annualMetrics?.busiest_month_passengers ?? null,
-        )}
+        detail={formatInteger(annualMetrics?.busiest_month_passengers ?? null)}
         icon={<BarChart3 className="h-4 w-4" />}
         label="Mese piu trafficato"
         tone="warm"
@@ -543,34 +611,118 @@ function AirTrafficInsightBoard({
   );
 }
 
-function AirTrafficQuickFacts({
-  firstMonth,
-  latestMonth,
-  sourceUrl,
+function AirTrafficPeriodSummary({
+  record,
+  hasPreviousYear,
 }: {
-  firstMonth: string;
-  latestMonth: string;
-  sourceUrl: string;
+  record: LameziaAirTrafficMonthlyRecord;
+  hasPreviousYear: boolean;
 }) {
+  const cargo = record.cargo_tons.total;
   return (
-    <div className="mt-4 flex flex-wrap gap-2 text-xs text-muted-foreground">
-      <a
-        className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1.5 font-medium text-foreground hover:border-primary/50 hover:text-primary"
-        href={sourceUrl}
-        rel="noreferrer"
-        target="_blank"
-      >
-        <ExternalLink className="h-3.5 w-3.5" />
-        Assaeroporti
-      </a>
-      <span className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1.5">
-        <CalendarDays className="h-3.5 w-3.5" />
-        Serie da {formatMonthShort(firstMonth)}
-      </span>
-      <span className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1.5">
-        <Info className="h-3.5 w-3.5" />
-        Dato fino a {formatMonth(latestMonth)}
-      </span>
+    <section
+      className="mt-4 rounded-lg border border-border bg-muted/20 p-3 sm:p-4"
+      aria-label="Ultimo mese dell’anno selezionato"
+    >
+      <h3 className="mb-2 text-sm font-semibold capitalize text-foreground">
+        <time dateTime={record.month}>{formatMonth(record.month)}</time>
+      </h3>
+      <dl className="grid grid-cols-3 gap-2 text-sm">
+        <div>
+          <dt className="text-xs text-muted-foreground">Passeggeri totali</dt>
+          <dd className="font-semibold tabular-nums">
+            {formatInteger(record.passengers.total)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs text-muted-foreground">Movimenti totali</dt>
+          <dd className="font-semibold tabular-nums">
+            {formatInteger(record.movements.total)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs text-muted-foreground">Merci (t)</dt>
+          <dd className="font-semibold tabular-nums">
+            {cargo === null ? "n.d." : numberFormat.format(cargo)}
+          </dd>
+        </div>
+      </dl>
+      {hasPreviousYear && record.passengers.total_yoy_pct !== null && (
+        <p className="mt-2 text-xs text-muted-foreground">
+          Passeggeri: {formatSignedPercent(record.passengers.total_yoy_pct)}{" "}
+          rispetto allo stesso mese del {record.year - 1}.
+        </p>
+      )}
+    </section>
+  );
+}
+
+function AirTrafficMonthlyTable({
+  records,
+  previousYearRecords,
+  year,
+}: {
+  records: LameziaAirTrafficMonthlyRecord[];
+  previousYearRecords: LameziaAirTrafficMonthlyRecord[];
+  year: number;
+}) {
+  const comparableMonths = new Set(
+    previousYearRecords
+      .filter((row) => row.passengers.total !== null)
+      .map((row) => row.month_number),
+  );
+
+  return (
+    <div className="mt-4 overflow-hidden rounded-lg border border-border">
+      <table className="w-full table-fixed text-xs sm:text-sm">
+        <caption className="p-3 text-left font-semibold text-foreground">
+          Passeggeri per mese · {year}
+        </caption>
+        <thead className="bg-muted/40">
+          <tr>
+            <th scope="col" className="px-2 py-2 text-left sm:px-3">
+              Mese
+            </th>
+            <th scope="col" className="px-2 py-2 text-right sm:px-3">
+              Passeggeri
+            </th>
+            <th scope="col" className="px-2 py-2 text-right sm:px-3">
+              Var. vs {year - 1}
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-border">
+          {records
+            .slice()
+            .reverse()
+            .map((row) => (
+              <tr key={row.month}>
+                <th
+                  scope="row"
+                  className="px-2 py-2 text-left font-medium capitalize sm:px-3"
+                >
+                  <time dateTime={row.month}>
+                    {formatMonthShort(row.month)}
+                  </time>
+                </th>
+                <td className="px-2 py-2 text-right tabular-nums sm:px-3">
+                  {formatInteger(row.passengers.total)}
+                </td>
+                <td className="px-2 py-2 text-right tabular-nums sm:px-3">
+                  {formatSignedPercent(
+                    comparableMonths.has(row.month_number)
+                      ? row.passengers.total_yoy_pct
+                      : null,
+                  )}
+                </td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+      <p className="border-t border-border p-3 text-xs leading-relaxed text-muted-foreground">
+        La variazione confronta lo stesso mese dell’anno precedente. n.d. = dato
+        non disponibile.
+      </p>
     </div>
   );
 }
@@ -582,25 +734,24 @@ function MethodDisclosure({
 }) {
   return (
     <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
-      <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
+      <summary className="cursor-pointer px-4 py-3 font-semibold text-foreground">
         Fonte, metodo e limiti del dato
       </summary>
       <div className="grid border-t border-border md:grid-cols-3 md:divide-x md:divide-border">
         <MethodBox title="Fonte">
           {metadata.source}. Ogni record deriva dal file Excel mensile scaricato
-          dal portale pubblico Assaeroporti.
+          dal portale pubblico Assaeroporti. Le statistiche ENAC sono una fonte
+          distinta: non sono usate per prolungare il grafico Assaeroporti.
         </MethodBox>
         <MethodBox title="Metodo">
-          La pipeline scarica i file `download-export/anno/mese`, seleziona la
-          riga {metadata.airport_name} nei fogli mensili e pubblica una serie
-          JSON statica. Il confronto allinea ogni mese con lo stesso mese
-          dell'anno precedente e, per gli anni parziali, usa soltanto il periodo
-          disponibile. La variazione mensile riprende il dato della fonte; i
-          riepiloghi cumulati sono ricalcolati sui totali dei mesi allineati.
+          La serie JSON riporta solo lo scalo {metadata.airport_name} a partire
+          dai file ufficiali mensili. {metadata.update_policy} Il confronto
+          allinea ogni mese con lo stesso mese dell'anno precedente e, per gli
+          anni parziali, usa soltanto il periodo disponibile. La variazione
+          mensile riprende il dato della fonte; i riepiloghi cumulati sono
+          ricalcolati sui totali dei mesi allineati.
         </MethodBox>
-        <MethodBox title="Limiti">
-          {metadata.caveat}
-        </MethodBox>
+        <MethodBox title="Limiti">{metadata.caveat}</MethodBox>
       </div>
     </details>
   );
@@ -642,9 +793,7 @@ function InsightItem({
       <dd className="mt-2 text-2xl font-display font-bold tabular-nums text-foreground">
         {value}
       </dd>
-      <dd className="mt-1 text-xs leading-5 text-muted-foreground">
-        {detail}
-      </dd>
+      <dd className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</dd>
     </dl>
   );
 }

@@ -278,6 +278,31 @@ export function findNewProjectCups(projects, previousProjects = []) {
     .sort();
 }
 
+// OpenCUP can shuffle a multi-municipality field without adding or removing
+// places. Compare that one field as a multiset, but keep the accepted original
+// payload, hash and timestamps. Do not normalize other source fields or repair
+// invalid/empty tokens; those are substantive changes or input problems.
+function isOpenCupMunicipalityReordering(previous, incoming) {
+  function comparable(record) {
+    if (typeof record?.location?.municipality !== "string") return null;
+    const { source_record_hash: sourceHash, ...payload } = record;
+    if (sourceHash !== sha256(stableStringify(payload))) return null;
+    const municipalities = record.location.municipality
+      .split(",")
+      .map((part) => part.trim());
+    if (municipalities.length < 2 || municipalities.some((part) => !part)) {
+      return null;
+    }
+    return stableStringify({
+      ...payload,
+      location: { ...payload.location, municipality: municipalities.sort() },
+    });
+  }
+
+  const left = comparable(previous);
+  return left != null && left === comparable(incoming);
+}
+
 export function reconcileOpenCupAcquisition({
   fetchedOpenCup,
   previousOpenCup = null,
@@ -290,12 +315,13 @@ export function reconcileOpenCupAcquisition({
 
   if (fetchedOpenCup) {
     const unchangedFreshRecord =
-      previousOpenCup?.source_record_hash ===
-        fetchedOpenCup.source_record_hash &&
       previousAcquisition?.status === "fresh" &&
-      isIsoInstant(previousAcquisition.acquired_at);
+      isIsoInstant(previousAcquisition.acquired_at) &&
+      ((/^[a-f0-9]{64}$/.test(fetchedOpenCup.source_record_hash ?? "") &&
+        previousOpenCup?.source_record_hash === fetchedOpenCup.source_record_hash) ||
+        isOpenCupMunicipalityReordering(previousOpenCup, fetchedOpenCup));
     return {
-      opencup: fetchedOpenCup,
+      opencup: unchangedFreshRecord ? previousOpenCup : fetchedOpenCup,
       opencup_acquisition: {
         status: "fresh",
         acquired_at: unchangedFreshRecord

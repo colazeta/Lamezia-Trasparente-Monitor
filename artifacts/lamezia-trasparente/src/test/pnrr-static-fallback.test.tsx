@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { describe, expect, it, vi } from "vitest";
@@ -145,6 +145,66 @@ describe("PNRR page static feed", () => {
         expect.stringMatching(new RegExp(`/pnrr/${source.cup}$`)),
       ),
     );
+  });
+
+  it.each([
+    ["C86F24000150006", "18-05-2026.pdf"],
+    ["C86F24000180006", "14-05-2026.pdf"],
+  ])("separates shared works from the building chronology for %s", (cup, buildingSal) => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
+    const timeline = buildPnrrEvidenceTimeline(source);
+    expect(timeline.events.some((event) => event.href?.endsWith(buildingSal))).toBe(true);
+    const isSharedOriginal = (url: string) =>
+      /(?:26-01-2026|17-02-2026|31-12-2025)\.pdf$/.test(url);
+    expect(timeline.events.some((event) => event.href && isSharedOriginal(event.href))).toBe(false);
+
+    const location = memoryLocation({ path: `/pnrr/${cup}` });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    const archive = screen.getByText("Archivio documentale ufficiale").closest("details")!;
+    archive.open = true;
+    const context = within(archive).getByRole("region", {
+      name: "Opere nell’area comune Nike–Estia · CUP C86F25000170004",
+    });
+    const originals = within(context).getAllByRole("link");
+    expect(originals).toHaveLength(3);
+    expect(originals.every((link) => isSharedOriginal(link.getAttribute("href")!))).toBe(true);
+    expect(within(context).queryByRole("link", { name: /14[.]05|18[.]05/ })).not.toBeInTheDocument();
+
+    const unexpected = { ...source.attachments.find((attachment) => isSharedOriginal(attachment.url))! };
+    expect(buildPnrrEvidenceTimeline({ ...source, attachments: [
+      { ...unexpected, url: `${unexpected.url}?other=1` },
+    ] }).events.some((event) => event.href === `${unexpected.url}?other=1`)).toBe(true);
+  });
+
+  it.each([
+    ["C86F24000150006", "/2094442"],
+    ["C81B21003510001", "quartiere-anzaro-pnrr-m5c2i2-3-pinqua"],
+    ["C81B21003520001", "piu-servizi-al-territorio-pnrr-m5c2i2-3-pinqua"],
+  ])("labels the official creditor notice as publication evidence for %s", (cup, urlSuffix) => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
+    const notices = buildPnrrEvidenceTimeline(source).events.filter(
+      (event) => event.kind === "municipal_notice",
+    );
+    expect(notices).toHaveLength(1);
+    expect(notices[0]).toMatchObject({
+      date: "2026-12-04",
+      datePrecision: "day",
+      sourceLabel: "Comune di Lamezia Terme",
+    });
+    expect(notices[0].href?.endsWith(urlSuffix)).toBe(true);
+    expect(notices[0].description).toContain("non attesta la data esatta");
+  });
+
+  it("shows the notice on the Nike docket but does not attribute it to Estia", () => {
+    const location = memoryLocation({ path: "/pnrr/C86F24000150006" });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
+    const link = within(timeline).getByRole("link", { name: "Pubblicazione dell’avviso ai creditori" });
+    expect(link).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/2094442");
+    expect(link.closest("li")).toHaveAttribute("data-event-date", "2026-12-04");
+
+    const estia = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000180006")!;
+    expect(buildPnrrEvidenceTimeline(estia).events.some((event) => event.kind === "municipal_notice")).toBe(false);
   });
 
   it("orders only dated evidence and keeps year-only dates explicit", () => {

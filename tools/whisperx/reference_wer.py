@@ -95,12 +95,21 @@ def compare(reference: dict, hypothesis: dict) -> dict:
     }
 
 
+def unique_object(pairs: list[tuple[str, object]]) -> dict:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
 def load(path: Path) -> dict:
     with path.open("rb") as stream:
         raw = stream.read(MAX_INPUT_BYTES + 1)
     if len(raw) > MAX_INPUT_BYTES:
         raise ValueError("packet byte limit exceeded")
-    return json.loads(raw)
+    return json.loads(raw, object_pairs_hook=unique_object)
 
 
 def main() -> int:
@@ -110,7 +119,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         metrics = compare(load(args.reference), load(args.hypothesis))
-    except (ValueError, OSError, UnicodeError):
+    except (ValueError, OSError, UnicodeError, RecursionError):
         # Do not echo paths or transcript excerpts in errors.
         parser.exit(2, "Invalid local review input; check the documented contract.\n")
     print(json.dumps(metrics, sort_keys=True, allow_nan=False))
