@@ -386,10 +386,10 @@ describe("OpenData climate territory card", () => {
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
   });
 
-  it("keeps the municipal waste series and operator report separate in climate and territory", () => {
+  it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
     window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
     const { unmount } = render(<Opendata />);
-    const section = screen.getByRole("region", { name: "Rifiuti e raccolta differenziata" });
+    const section = await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
     const ispra = within(section).getByRole("link", { name: "Serie comunale nel Catasto ISPRA" });
     const report = within(section).getByRole("link", { name: "Relazione Multiservizi 2025 (PDF)" });
     const ispraUrl = new URL(ispra.getAttribute("href")!);
