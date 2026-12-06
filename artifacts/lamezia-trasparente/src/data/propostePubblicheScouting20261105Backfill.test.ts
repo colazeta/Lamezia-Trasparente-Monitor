@@ -77,8 +77,10 @@ describe("Recupero civico 5 novembre — stesso insieme di proposal ID end to en
       expect(proposal.events).toHaveLength(isAcu ? 2 : 1);
       expect(new Set(proposal.events.map(e => e.id)).size).toBe(proposal.events.length);
       if (isAcu) {
-        expect(proposal.events[1]).toMatchObject({ id: "acu-calabria-turismo-giunta-osservatorio-2026-11-26", date: "2026-11-26", type: "aggiornamento", evidenceLevel: "fonte_stampa", sourceUrl: "https://www.lameziaterme.it/lamezia-tasse-invariate-nel-2027-arriva-imposta-soggiorno/" });
-        expect(proposal.events[1]!.summary).toContain("Non sono dimostrati");
+        expect(proposal.events[1]).toMatchObject({ id: "acu-calabria-turismo-giunta-osservatorio-2026-11-26", date: "2026-11-26", type: "aggiornamento", evidenceLevel: "fonte_ufficiale", sourceUrl: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/288051?p_p_state=pop_up" });
+        expect(proposal.events[1]!.summary).toContain("report per il Comune");
+        expect(proposal.events[1]!.summary).toContain("pubblicazione dei report o dei dati");
+        expect(proposal.events[1]!.summary).toContain("partecipazione effettiva di ACU");
       }
       expect(proposal.events[0]!.date).toBe(row.first);
       expect(proposal.events[0]!.sourceUrl).toBe(proposal.sourceUrl);
