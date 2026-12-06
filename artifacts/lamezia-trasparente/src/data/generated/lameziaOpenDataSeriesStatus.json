@@ -38,9 +38,9 @@
       "source_cadence": "monthly",
       "source_cadence_label": "Fonte mensile",
       "monitoring_cadence": "paused",
-      "monitoring_cadence_label": "Verifica periodica della fonte non attiva",
+      "monitoring_cadence_label": "Nessun prelievo automatico dalla fonte",
       "automation_status": "paused",
-      "automation_status_label": "Integrità della copia verificata; nessun controllo automatico della fonte",
+      "automation_status_label": "Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte",
       "update_policy": "Nuovi mesi inseriti dopo verifica della fonte Assaeroporti. Prelievo automatico non attivo.",
       "source_check_status": "integrity_only"
     },

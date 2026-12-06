@@ -116,7 +116,8 @@ test("permits verified municipal output while checking only stored airport data"
   assert.equal(f.read("lameziaAirTrafficMonthly.delta.json"), airportBytes);
   const independentBuild = f.buildManifest();
   assert.equal(independentBuild.get(airport).source_check_status, "integrity_only");
-  assert.match(independentBuild.get(airport).automation_status_label, /nessun controllo automatico della fonte/);
+  assert.equal(independentBuild.get(airport).automation_status_label,
+    "Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte");
   assert.equal(result.states[demographic], "checked");
   assert.equal(independentBuild.get(istatTrend).source_url, "https://demo.istat.it/");
   const latest = JSON.parse(f.read(residentsReference)).observations.reduce(
@@ -127,6 +128,22 @@ test("permits verified municipal output while checking only stored airport data"
     `1 gen ${latest.year} (${latest.observationStatus === "e" ? "stima ISTAT" : "estratto ISTAT"})`);
   assert.ok(!Object.hasOwn(independentBuild.get(istatTrend), "source_check_status"));
   assert.equal(independentBuild.get(foreign).source_check_status, "checked");
+});
+
+test("distinguishes a failed copy integrity check from a failed airport source check", async (t) => {
+  const f = fixture(t);
+  const airportBytes = f.read("lameziaAirTrafficMonthly.delta.json");
+  const result = await refreshOpenData({ root: f.root, getJson: f.getJson, run(script, options) {
+    if (script === airportGate) throw new Error("fictional invalid copy");
+    return f.run(script, options);
+  } });
+  assert.deepEqual(result.failures, [airport]);
+  assert.equal(f.read("lameziaAirTrafficMonthly.delta.json"), airportBytes);
+  const manifest = f.buildManifest();
+  assert.equal(manifest.get(airport).source_check_status, "failed");
+  assert.equal(manifest.get(airport).automation_status_label,
+    "Controllo della copia pubblicata non riuscito; nessun nuovo dato inserito");
+  assert.equal(manifest.get(foreign).source_check_status, "checked");
 });
 
 test("rolls back failed municipal JSON and raw cache while checking remaining sources", async (t) => {
