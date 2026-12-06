@@ -84,6 +84,8 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
     const period = screen.getByRole("region", {
       name: "Ultimo mese dell’anno selezionato",
     });
+    expect(period).toHaveAccessibleDescription("Dati mensili Assaeroporti");
+    expect(within(period).getByText("Dati mensili Assaeroporti")).toBeVisible();
     const passengers = within(period).getByText("Passeggeri totali");
     expect(passengers.nextElementSibling).toHaveTextContent("316.447");
     const movements = within(period).getByText("Movimenti totali");
@@ -107,6 +109,8 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
       screen.getByRole("img", { name: /Grafico del traffico/i }),
     ).toBeInTheDocument();
     expect(screen.getByText("Dati fino a")).toHaveTextContent("ottobre 2026");
+    expect(period).toHaveAccessibleDescription("Dati mensili Assaeroporti");
+    expect(within(period).getByText("Dati mensili Assaeroporti")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Tabella" }));
     const firstYearTable = screen.getByRole("table", {
       name: "Passeggeri per mese · 2000",
