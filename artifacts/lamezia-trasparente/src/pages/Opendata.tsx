@@ -49,6 +49,10 @@ const WasteSourceReferences = lazy(async () => ({
   default: (await import("@/components/opendata/WasteSourceReferences")).WasteSourceReferences,
 }));
 
+const NurserySourceReferences = lazy(async () => ({
+  default: (await import("@/components/opendata/NurserySourceReferences")).NurserySourceReferences,
+}));
+
 const AirTrafficDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/AirTrafficDatasetCard"))
     .AirTrafficDatasetCard,
@@ -348,6 +352,10 @@ export function Opendata() {
 
           {selectedTheme?.id === "climate-territory" && (
             <Suspense fallback={null}><WasteSourceReferences /></Suspense>
+          )}
+
+          {selectedTheme?.id === "population-society" && (
+            <Suspense fallback={null}><NurserySourceReferences /></Suspense>
           )}
 
           <MunicipalCatalog
