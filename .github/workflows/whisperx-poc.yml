@@ -35,10 +35,12 @@ jobs:
           python tools/whisperx/test_extract_media.py
           python tools/whisperx/test_benchmark_metrics.py
           python tools/whisperx/test_prepare_quality_review.py
+          python tools/whisperx/test_reference_wer.py
           python -m py_compile \
             tools/whisperx/extract_media.py \
             tools/whisperx/benchmark_metrics.py \
-            tools/whisperx/prepare_quality_review.py
+            tools/whisperx/prepare_quality_review.py \
+            tools/whisperx/reference_wer.py
 
       - name: Verify pinned upstream and corpus metadata
         shell: bash
