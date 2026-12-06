@@ -1,5 +1,24 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+  "polizia-locale-mobilita-serratore-vescio-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "La richiesta riguarda il servizio sull'intero territorio comunale; nessuna coordinata. Fonte: https://cityonelamezia.it/2026/09/29/polizia-locale-mozione-serratore-vescio-chiarezza-sulla-mobilita-degli-agenti-urgente-rafforzare-lorganico/"
+},
+  "sicurezza-controlli-prefettura-branca-raso-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "La richiesta riguarda il servizio sull'intero territorio comunale; nessuna coordinata. Fonte: https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/"
+},
+
   "postazione-ambulanza-ospedale-commissione-sanita-pd-2026": {
     "label": "Area ospedaliera Giovanni Paolo II, Lamezia Terme",
     "scope": "area",

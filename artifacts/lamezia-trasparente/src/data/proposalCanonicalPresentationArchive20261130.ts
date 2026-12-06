@@ -2,6 +2,46 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+  "polizia-locale-mobilita-serratore-vescio-2026": {
+  "proposalId": "polizia-locale-mobilita-serratore-vescio-2026",
+  "version": "1.0",
+  "title": "Conclusione della mobilità e rafforzamento dell’organico della Polizia Locale",
+  "request": "Chiarire e completare il percorso di mobilità e definire un piano documentato di rafforzamento della Polizia Locale.",
+  "actionTypes": [
+    "rafforzamento_servizio",
+    "organizzazione",
+    "trasparenza",
+    "coordinamento"
+  ],
+  "measures": [
+    "Chiarire l'esito, gli ostacoli e i tempi della procedura di mobilità per quattro agenti.",
+    "Fornire il prospetto aggiornato degli agenti in servizio e dei posti vacanti.",
+    "Acquisire gli atti delle interlocuzioni COSFEL, delle procedure assunzionali, del PIAO e degli incontri sindacali.",
+    "Definire un piano di rafforzamento e un cronoprogramma delle assunzioni.",
+    "Avviare un confronto immediato con le organizzazioni sindacali."
+  ],
+  "expectedOutcome": "Disporre di un percorso verificabile per il rafforzamento del servizio.",
+  "editorialNote": "City One del 29 settembre documenta l'annuncio della mozione congiunta; la data del 1° ottobre indicata nel comunicato del 5 dicembre non è un protocollo acquisito. Il Lametino e LameziaTerme.it del 12 ottobre riportano discussione e rigetto della mozione (13 contrari, 11 favorevoli) e la risposta del sindaco sui vincoli assunzionali e sull'attesa della COSFEL. Il 5 dicembre le stesse consigliere dichiarano una nuova interrogazione sul medesimo oggetto: nessun originale o protocollo acquisito. La nota riferisce numeri del PIAO, stato di agitazione e mancata presa di servizio, non accertati autonomamente. L'annuncio della variazione PIAO del 4 dicembre non prova assunzioni, autorizzazioni COSFEL o accoglimento della richiesta delle consigliere. Il sito comunale dell'11 marzo verifica la procedura di mobilità per quattro posti e il Settore Economico-Finanziario che la cura. Competenza parziale sulla procedura, non sulla sua conclusione o su tutti gli ulteriori reclutamenti. Il rigetto riguarda la mozione di ottobre, non l'interrogazione successiva, della quale non si conosce l'esito. Distinta per promotore dal dossier DICAPP nello stesso filone."
+},
+  "sicurezza-controlli-prefettura-branca-raso-2026": {
+  "proposalId": "sicurezza-controlli-prefettura-branca-raso-2026",
+  "version": "1.0",
+  "title": "Rafforzamento dei controlli e tavolo sulla sicurezza",
+  "request": "Rafforzare la prevenzione e il coordinamento dei controlli sul territorio comunale.",
+  "actionTypes": [
+    "prevenzione_rischio",
+    "rafforzamento_servizio",
+    "coordinamento"
+  ],
+  "measures": [
+    "Potenziare i servizi di controllo sul territorio cittadino.",
+    "Intensificare i pattugliamenti, anche serali e notturni.",
+    "Convocare un tavolo sulla sicurezza con le istituzioni e le forze dell'ordine interessate."
+  ],
+  "expectedOutcome": "Definire una risposta coordinata alle criticità segnalate.",
+  "editorialNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane."
+},
+
   "postazione-ambulanza-ospedale-commissione-sanita-pd-2026": {
     "proposalId": "postazione-ambulanza-ospedale-commissione-sanita-pd-2026",
     "version": "1.0",
