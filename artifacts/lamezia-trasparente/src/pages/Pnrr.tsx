@@ -2154,7 +2154,7 @@ function EvidenceTimelineList({ events }: { events: PnrrEvidenceEvent[] }) {
         const Icon =
           event.kind === "municipal_attachment"
             ? Paperclip
-            : event.kind === "albo_publication"
+            : event.kind === "albo_publication" || event.kind === "municipal_notice"
               ? FileText
               : event.kind === "contract_award"
                 ? Link2

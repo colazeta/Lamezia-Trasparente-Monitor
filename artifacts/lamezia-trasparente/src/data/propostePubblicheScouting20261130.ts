@@ -707,4 +707,109 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       }
     ]
   }
+,
+{
+  "id": "polizia-locale-mobilita-serratore-vescio-2026",
+  "title": "Polizia locale, mozione Serratore-Vescio: “chiarezza sulla mobilità degli agenti urgente rafforzare l’organico”",
+  "summary": "Le consigliere chiedono chiarimenti e tempi per la procedura di mobilità dei quattro agenti, la situazione aggiornata dell'organico e ulteriori assunzioni; dopo il rigetto della mozione sollecitano un piano, un cronoprogramma, gli atti e il confronto sindacale.",
+  "promoterId": "bernadette-serratore-lidia-vescio",
+  "promoter": "Bernadette Serratore e Lidia Vescio",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "29 settembre – 5 dicembre 2026",
+  "year": "2026",
+  "theme": "Polizia locale e sicurezza urbana",
+  "threadId": "polizia-locale-organico-mobilita-reclutamento",
+  "threadLabel": "Polizia Locale: conclusione della mobilità e copertura dei posti",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Sindaco e Amministrazione comunale di Lamezia Terme",
+  "channel": "mozione",
+  "sourceLabel": "City One — nota congiunta Serratore e Vescio",
+  "sourceUrl": "https://cityonelamezia.it/2026/09/29/polizia-locale-mozione-serratore-vescio-chiarezza-sulla-mobilita-degli-agenti-urgente-rafforzare-lorganico/",
+  "status": "respinta",
+  "linkedActs": [],
+  "verificationNote": "City One del 29 settembre documenta l'annuncio della mozione congiunta; la data del 1° ottobre indicata nel comunicato del 5 dicembre non è un protocollo acquisito. Il Lametino e LameziaTerme.it del 12 ottobre riportano discussione e rigetto della mozione (13 contrari, 11 favorevoli) e la risposta del sindaco sui vincoli assunzionali e sull'attesa della COSFEL. Il 5 dicembre le stesse consigliere dichiarano una nuova interrogazione sul medesimo oggetto: nessun originale o protocollo acquisito. La nota riferisce numeri del PIAO, stato di agitazione e mancata presa di servizio, non accertati autonomamente. L'annuncio della variazione PIAO del 4 dicembre non prova assunzioni, autorizzazioni COSFEL o accoglimento della richiesta delle consigliere. Il sito comunale dell'11 marzo verifica la procedura di mobilità per quattro posti e il Settore Economico-Finanziario che la cura. Competenza parziale sulla procedura, non sulla sua conclusione o su tutti gli ulteriori reclutamenti. Il rigetto riguarda la mozione di ottobre, non l'interrogazione successiva, della quale non si conosce l'esito. Distinta per promotore dal dossier DICAPP nello stesso filone.",
+  "evidenceLevel": "ricostruzione_multi_fonte",
+  "firstSeen": "2026-09-29",
+  "lastUpdated": "2026-12-05",
+  "events": [
+    {
+      "id": "polizia-locale-mobilita-serratore-vescio-2026-emersione",
+      "date": "2026-09-29",
+      "type": "emersione",
+      "title": "Mozione su mobilità e rafforzamento della Polizia Locale",
+      "summary": "Chiedere chiarimenti sull'esito e sui tempi della mobilità, sugli agenti in servizio, sulle vacanze e sulle ulteriori assunzioni.",
+      "sourceLabel": "City One — nota congiunta",
+      "sourceUrl": "https://cityonelamezia.it/2026/09/29/polizia-locale-mozione-serratore-vescio-chiarezza-sulla-mobilita-degli-agenti-urgente-rafforzare-lorganico/",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "polizia-locale-mobilita-serratore-vescio-2026-discussione",
+      "date": "2026-10-12",
+      "type": "discussione",
+      "title": "Discussione e rigetto della mozione in Consiglio",
+      "summary": "La cronaca della seduta riferisce che la mozione è stata respinta con 13 contrari e 11 favorevoli. Non acquisito il verbale originale.",
+      "sourceLabel": "Il Lametino — resoconto della seduta",
+      "sourceUrl": "https://www.lametino.it/ultime/lamezia-dal-consiglio-comunale-via-libera-a-quattro-debiti-di-bilancio.html",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "polizia-locale-mobilita-serratore-vescio-2026-risposta",
+      "date": "2026-10-12",
+      "type": "risposta_istituzionale",
+      "title": "Il sindaco richiama la programmazione e la COSFEL",
+      "summary": "Secondo il resoconto della seduta, il sindaco ha richiamato il piano di fabbisogno e l'attesa della decisione della COSFEL. Non è confermata la conclusione della procedura.",
+      "sourceLabel": "Il Lametino — resoconto della seduta",
+      "sourceUrl": "https://www.lametino.it/ultime/lamezia-dal-consiglio-comunale-via-libera-a-quattro-debiti-di-bilancio.html",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "polizia-locale-mobilita-serratore-vescio-2026-interrogazione",
+      "date": "2026-12-05",
+      "type": "aggiornamento",
+      "title": "Nuova interrogazione sulla mobilità e sul piano assunzionale",
+      "summary": "Le consigliere dichiarano di aver depositato una nuova interrogazione e chiedono atti e dati sull'organico, tempi delle assunzioni, un piano concreto e un confronto sindacale. Nessun protocollo acquisito; nessun esito della nuova interrogazione verificato.",
+      "sourceLabel": "Il Lametino — nota delle consigliere",
+      "sourceUrl": "https://www.lametino.it/ultime/polizia-locale-lamezia-interrogazione-consigliere-serratore-e-vescio-agenti-allo-stremo-e-assunzioni-ferme-sindaco-risponda.html",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "sicurezza-controlli-prefettura-branca-raso-2026",
+  "title": "Lamezia, allarme sicurezza dopo l’aggressione durante un furto in casa",
+  "summary": "Oscar Branca e Maria Lucia Raso chiedono di rafforzare i controlli sul territorio cittadino, aumentare i pattugliamenti anche serali e notturni e convocare un tavolo sulla sicurezza in Prefettura.",
+  "promoterId": "oscar-branca-maria-lucia-raso",
+  "promoter": "Oscar Branca e Maria Lucia Raso",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "4 dicembre 2026",
+  "year": "2026",
+  "theme": "Prevenzione dei furti e coordinamento della sicurezza pubblica",
+  "threadId": "sicurezza-pubblica-controllo-territorio",
+  "threadLabel": "Sicurezza pubblica: controlli e coordinamento territoriale",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Prefetto di Catanzaro e forze dell’ordine",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato dei consiglieri",
+  "sourceUrl": "https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-04",
+  "lastUpdated": "2026-12-04",
+  "events": [
+    {
+      "id": "sicurezza-controlli-prefettura-branca-raso-2026-emersione",
+      "date": "2026-12-04",
+      "type": "emersione",
+      "title": "Richiesta di controlli e tavolo sulla sicurezza",
+      "summary": "Rafforzare i controlli territoriali, intensificare i pattugliamenti e convocare un tavolo urgente in Prefettura.",
+      "sourceLabel": "LameziaTerme.it — comunicato dei consiglieri",
+      "sourceUrl": "https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+}
 ] as const satisfies readonly PublicProposal[];

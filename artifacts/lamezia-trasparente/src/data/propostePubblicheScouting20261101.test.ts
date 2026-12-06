@@ -37,7 +37,10 @@ describe("Scouting 1 novembre — gate end-to-end Federalberghi, medesimo propos
     expect(proposal.verificationNote).toContain("not_assessed");
     expect(proposal.linkedActs).toEqual([]);
     expect(proposal.events).toHaveLength(2);
-    expect(proposal.events[1]).toMatchObject({ id: "federalberghi-turismo-giunta-tavolo-2026-11-26", date: "2026-11-26", type: "aggiornamento", evidenceLevel: "fonte_stampa", sourceUrl: "https://www.lameziaterme.it/lamezia-tasse-invariate-nel-2027-arriva-imposta-soggiorno/" });
+    expect(proposal.events[1]).toMatchObject({ id: "federalberghi-turismo-giunta-tavolo-2026-11-26", date: "2026-11-26", type: "aggiornamento", evidenceLevel: "fonte_ufficiale", sourceUrl: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/288051?p_p_state=pop_up" });
+    expect(proposal.events[1]!.summary).toContain("almeno ogni trimestre");
+    expect(proposal.events[1]!.summary).toContain("non decide la spesa");
+    expect(proposal.events[1]!.summary).toContain("prima seduta");
     expect(proposal.events[0]?.type).toBe("emersione");
     expect(proposal.events[0]?.date).toBe("2026-10-31");
     expect(new Set(proposal.events.map((e) => e.id)).size).toBe(2);
