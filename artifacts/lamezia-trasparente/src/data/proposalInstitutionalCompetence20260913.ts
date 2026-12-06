@@ -80,6 +80,18 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "polizia-locale-mobilita-serratore-vescio-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Settore Economico-Finanziario",
+    "level": "municipal",
+    "sourceLabel": "Comune — avviso di mobilità esterna per quattro Istruttori Agenti di Vigilanza, 11 marzo 2026",
+    "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/news/mobilita-volontaria-esterna-istruttore-di-vigilanza"
+  },
+  "note": "L'avviso ufficiale documenta la procedura comunale ex art. 30 d.lgs. 165/2001 per quattro posti e il settore che la cura. Non stabilisce l'esito, l'autorizzazione COSFEL o la fattibilità degli altri reclutamenti. Competenza non inferita dal destinatario."
+},
+
   "imposta-soggiorno-revisione-regolamento-masi-2026": {
     "status": "partially_verified",
     "primaryAuthority": {
