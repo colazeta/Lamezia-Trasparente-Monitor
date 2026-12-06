@@ -386,6 +386,31 @@ describe("OpenData climate territory card", () => {
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
   });
 
+  it("keeps the municipal waste series and operator report separate in climate and territory", () => {
+    window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
+    const { unmount } = render(<Opendata />);
+    const section = screen.getByRole("region", { name: "Rifiuti e raccolta differenziata" });
+    const ispra = within(section).getByRole("link", { name: "Serie comunale nel Catasto ISPRA" });
+    const report = within(section).getByRole("link", { name: "Relazione Multiservizi 2025 (PDF)" });
+    const ispraUrl = new URL(ispra.getAttribute("href")!);
+    expect(ispraUrl.hostname).toBe("www.catasto-rifiuti.isprambiente.it");
+    expect(ispraUrl.searchParams.get("regid")).toBe("18079160");
+    expect(report).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/wp-content/uploads/Relazione-sulla-gestione-2025-.pdf#page=12",
+    );
+    expect(ispra).not.toHaveAttribute("download");
+    expect(report).not.toHaveAttribute("download");
+    expect(within(section).queryByRole("button", { name: /Apri scheda dataset/i })).not.toBeInTheDocument();
+    expect(within(section).getByText(/Non usare il dato del gestore per prolungare la serie ISPRA/))
+      .toBeInTheDocument();
+    unmount();
+
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+    expect(screen.queryByRole("region", { name: "Rifiuti e raccolta differenziata" }))
+      .not.toBeInTheDocument();
+  });
+
   it("does not start municipal catalogue queries or move focus on a shared airport entry", async () => {
     window.history.replaceState({}, "", "/opendata/?dataset=lamezia-air-traffic-monthly");
     render(<Opendata />);
