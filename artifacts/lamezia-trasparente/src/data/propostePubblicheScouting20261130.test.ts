@@ -391,3 +391,34 @@ describe("Scouting 5 dicembre — regolamento soggiorno e riscaldamento scolasti
  const g=getProposalGeography(row.id)!; expect(g.scope).toBe(row.scope); expect(g.areas).toEqual([row.area]); expect(g.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
  });
 });
+
+describe("Scouting 6 dicembre — sicurezza e mobilità, gate congiunto",()=>{
+ const rows=[
+  {id:"polizia-locale-mobilita-serratore-vescio-2026", source:"https://cityonelamezia.it/2026/09/29/polizia-locale-mozione-serratore-vescio-chiarezza-sulla-mobilita-degli-agenti-urgente-rafforzare-lorganico/", recipient:"Sindaco e Amministrazione comunale di Lamezia Terme", status:"respinta", count:5, publicState:"con_seguito", competence:"partially_verified", dates:["2026-09-29","2026-10-12","2026-10-12","2026-12-05"], events:["emersione","discussione","risposta_istituzionale","aggiornamento"]},
+  {id:"sicurezza-controlli-prefettura-branca-raso-2026", source:"https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/", recipient:"Prefetto di Catanzaro e forze dell’ordine", status:"proposta_emersa", count:3, publicState:"segnalata", competence:"not_assessed", dates:["2026-12-04"],events:["emersione"]},
+ ] as const;
+ it("preserva il catalogo ufficiale completo e gli ID univoci",()=>{
+  const subjects=getAllPaPublicServiceSubjects(); expect(subjects).toHaveLength(15);
+  expect(new Set(subjects.map(s=>s.code)).size).toBe(15);
+  subjects.forEach(s=>expect(s.label && s.uri && s.schemeUri && s.authority).toBeTruthy());
+  expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+ });
+ for(const row of rows) it("verifica il record completo "+row.id,()=>{
+  const matches=PUBLIC_PROPOSALS.filter(p=>p.id===row.id); expect(matches).toHaveLength(1); const p=matches[0]!;
+  expect(p.sourceUrl).toBe(row.source); expect(p.institutionalRecipient).toBe(row.recipient); expect(p.status).toBe(row.status);
+  expect(getCanonicalProposalPresentationIds()).toContain(row.id);
+  const c=getCanonicalProposalPresentation(p); expect(c.proposalId).toBe(row.id); expect(c.request).toBeTruthy(); expect(c.measures).toHaveLength(row.count);
+  const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe("8"); expect(primary.source).toBe("schema.gov.it / AgID");
+  expect(getProposalSecondaryPaSubjects(p)).toEqual([]);
+  const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(row.recipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe(row.competence);
+  if(row.competence==="partially_verified") expect(competence.primaryAuthority?.sourceUrl).toBe("https://www.comune.lamezia-terme.cz.it/it/news/mobilita-volontaria-esterna-istruttore-di-vigilanza"); else expect(competence.primaryAuthority).toBeUndefined();
+  const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-6-dec-test",institutionalRecipient:p.institutionalRecipient});
+  expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined();
+  expect(p.events.map(e=>e.type)).toEqual([...row.events]); expect(p.events.map(e=>e.date)).toEqual([...row.dates]);
+  expect(p.firstSeen).toBe(row.dates[0]); expect(p.lastUpdated).toBe(row.dates[row.dates.length-1]); expect(new Set(p.events.map(e=>e.id)).size).toBe(p.events.length);
+  const state=getProposalInstitutionalState(p); expect(state.hasFormalization).toBe(false); expect(state.publicState).toBe(row.publicState); expect(state.implementation).toBe("none");
+  expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+  expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
+  const g=getProposalGeography(row.id)!; expect(g.scope).toBe("citywide"); expect(g.areas).toEqual(["intera_citta"]); expect(g.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
+ });
+});
