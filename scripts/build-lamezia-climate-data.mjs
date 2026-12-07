@@ -45,7 +45,9 @@ const COORDINATES = {
   timezone: DEFAULT_CLIMATE_UPDATE_TIMEZONE,
 };
 const UPDATE_POLICY =
-  "Aggiornamento giornaliero pianificato al mattino presto (Europe/Rome): la pipeline richiede il giorno precedente e pubblica il JSON statico solo se la fonte restituisce nuovi dati completi.";
+  "Aggiornamento giornaliero pianificato (Europe/Rome): la pipeline cerca il giorno precedente e confronta una finestra recente con ERA5-Seamless quando disponibile. Pubblica solo nuovi dati completi o correzioni verificate.";
+const HISTORICAL_DELAY_FROM_TARGET_DAYS = 5;
+const RECONCILE_DAYS = 6;
 
 const dailyVariables = [
   "temperature_2m_mean",
@@ -88,11 +90,10 @@ const chunks =
   fetchStartDate <= requestedEndDate
     ? buildMonthChunks(fetchStartDate, requestedEndDate)
     : [];
-// If this exact interval is already covered, neither source was contacted.
-// Preserve the original materialisation time and request provenance, rather
-// than create a metadata-only proposal for data that was only read locally.
-if (canUseExistingRecords && latestBaseDate === requestedEndDate &&
-    baseRecords[0]?.date === startDate && baseRecords.length === existingDataset.daily.length) {
+const existingCoversRequest = canUseExistingRecords &&
+  latestBaseDate === requestedEndDate &&
+  baseRecords[0]?.date === startDate && baseRecords.length === existingDataset.daily.length;
+if (existingCoversRequest) {
   const prior = await readExistingDataset(metadataOutputPath);
   const original = existingDataset.metadata;
   if (!baseRecords.every((record, i) => i === 0 || record.date === nextIsoDate(baseRecords[i - 1].date)) ||
@@ -103,11 +104,48 @@ if (canUseExistingRecords && latestBaseDate === requestedEndDate &&
       prior.source_url !== original.source_url) {
     throw new Error("Existing climate snapshot or metadata is inconsistent; preserve it and verify before rebuilding.");
   }
-  console.log(`Climate snapshot already covers ${requestedEndDate}; retained unchanged without contacting the source.`);
-  process.exit(0);
 }
 
 const fetchStats = { archiveRequests: 0, recentRequests: 0 };
+const archiveMatureThrough = shiftIsoDate(requestedEndDate, -HISTORICAL_DELAY_FROM_TARGET_DAYS);
+const reconcileEnd = latestBaseDate && latestBaseDate < archiveMatureThrough ? latestBaseDate : archiveMatureThrough;
+const windowStart = shiftIsoDate(archiveMatureThrough, 1 - RECONCILE_DAYS);
+const reconcileStart = windowStart >= startDate ? windowStart : startDate;
+const reconcileDates = baseRecords.filter(({ date }) => date >= reconcileStart && date <= reconcileEnd);
+let reconcileUrl = null;
+let reconciled = [];
+if (reconcileDates.length && reconcileDates.every(({ date }, i) => i === 0 || date === nextIsoDate(reconcileDates[i - 1].date))) {
+  // At most one extra API request. This is independent of the recent-data
+  // request: an unavailable or incomplete reanalysis never deletes records.
+  const url = buildOpenMeteoUrl(reconcileDates[0].date, reconcileDates.at(-1).date);
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(12_000) });
+    if (!response.ok) throw new Error("Archive reconciliation response unavailable");
+    fetchStats.archiveRequests += 1;
+    const candidate = toDailyRecords((await response.json()).daily);
+    if (candidate.length !== reconcileDates.length || candidate.some((row, i) =>
+      row.date !== reconcileDates[i].date || !Number.isFinite(row.precipitation) ||
+      row.precipitation < 0 || row.tMin > row.tMean || row.tMean > row.tMax)) {
+      throw new Error("Archive reconciliation range not complete");
+    }
+    reconcileUrl = url;
+    reconciled = candidate.filter((row, i) => {
+      const was = reconcileDates[i];
+      return row.tMean !== was.tMean || row.tMin !== was.tMin ||
+        row.tMax !== was.tMax || row.precipitation !== was.precipitation;
+    });
+  } catch {
+    console.warn("Mature ERA5 reconciliation not verified; kept the existing values for that window.");
+  }
+}
+
+if (existingCoversRequest && reconciled.length === 0) {
+  console.log(reconcileDates.length
+    ? `Climate snapshot already covers ${requestedEndDate}; no verified data change; files retained unchanged.`
+    : `Climate snapshot already covers ${requestedEndDate}; retained unchanged without contacting the source.`);
+  process.exit(0);
+}
+
 const fetchedRecords = [];
 
 for (const chunk of chunks) {
@@ -116,12 +154,12 @@ for (const chunk of chunks) {
   );
 }
 
-const archiveRecords = mergeDailyRecords(baseRecords, fetchedRecords);
-const latestArchiveDate =
+const archiveRecords = mergeDailyRecords(baseRecords, reconciled, fetchedRecords);
+const latestAfterHistoricalFetch =
   archiveRecords[archiveRecords.length - 1]?.date ?? null;
 const recentFetchStartDate =
-  latestArchiveDate && latestArchiveDate < requestedEndDate
-    ? nextIsoDate(latestArchiveDate)
+  latestAfterHistoricalFetch && latestAfterHistoricalFetch < requestedEndDate
+    ? nextIsoDate(latestAfterHistoricalFetch)
     : null;
 const recentSourceUrl = recentFetchStartDate
   ? buildOpenMeteoRecentUrl(recentFetchStartDate, requestedEndDate)
@@ -143,6 +181,10 @@ const normals = buildClimateNormals(rawRecords);
 const daily = enrichClimateDailyRecords(rawRecords, normals);
 const annual = buildAnnualClimateMetrics(daily);
 const latestCompleteDate = daily[daily.length - 1]?.date ?? requestedEndDate;
+const previousLatest = existingDataset?.metadata?.latest_complete_date;
+const preservesLatestForecast = canUseExistingRecords && latestCompleteDate === previousLatest &&
+  !reconciled.some(({ date }) => date === latestCompleteDate) &&
+  !fetchedRecords.some(({ date }) => date === latestCompleteDate);
 
 const generated = {
   schema_version: 1,
@@ -150,7 +192,13 @@ const generated = {
     source:
       "Open-Meteo Historical Weather API (ERA5 seamless) e Open-Meteo past-days per aggiornamento recente",
     source_url: sourceUrl,
-    source_recent_url: recentSourceUrl,
+    source_recent_url: recentSourceUrl ?? (preservesLatestForecast ? existingDataset.metadata.source_recent_url ?? null : null),
+    ...(reconcileUrl && reconciled.length ? {
+      source_reconciliation_url: reconcileUrl,
+      source_reconciliation_start_date: reconcileDates[0].date,
+      source_reconciliation_end_date: reconcileDates.at(-1).date,
+      source_reconciliation_changed_dates: reconciled.map(({ date }) => date),
+    } : {}),
     source_documentation_url: OPEN_METEO_DOCS_URL,
     source_recent_documentation_url: OPEN_METEO_RECENT_DOCS_URL,
     source_request_count:
@@ -158,10 +206,11 @@ const generated = {
     source_archive_request_count: fetchStats.archiveRequests,
     source_recent_request_count: fetchStats.recentRequests,
     source_query_strategy:
-      "La pipeline riusa il JSON statico esistente, interroga l'API storica per i giorni mancanti e colma il tratto più recente con il parametro past-days della Forecast API quando ERA5-Seamless non ha ancora pubblicato il giorno precedente. Con LAMEZIA_CLIMATE_FULL_REFRESH=1 ricostruisce l'intera serie. Le richieste storiche sono mensili e vengono suddivise automaticamente se ricevono timeout o errori temporanei.",
+      "La pipeline riusa il JSON statico esistente, confronta un massimo di sei giorni recenti con ERA5-Seamless già maturi, interroga l'API storica per i giorni mancanti e colma il tratto più recente con il parametro past-days della Forecast API quando ERA5-Seamless non ha ancora pubblicato il giorno precedente. Con LAMEZIA_CLIMATE_FULL_REFRESH=1 ricostruisce l'intera serie. Le richieste storiche sono mensili e vengono suddivise automaticamente se ricevono timeout o errori temporanei.",
     source_update_mode: canUseExistingRecords ? "incremental" : "full",
     source_fetch_start_date: chunks[0]?.start ?? null,
-    source_recent_fetch_start_date: recentFetchStartDate,
+    source_recent_fetch_start_date: recentFetchStartDate ?? (preservesLatestForecast
+      ? existingDataset.metadata.source_recent_fetch_start_date ?? null : null),
     requested_end_date: requestedEndDate,
     data_lag_days: DATA_LAG_DAYS,
     coordinates: COORDINATES,
@@ -278,9 +327,13 @@ function mergeDailyRecords(...recordSets) {
   );
 }
 
-function nextIsoDate(date) {
+function shiftIsoDate(date, days) {
   const parsed = Date.parse(`${date}T00:00:00Z`);
-  return new Date(parsed + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  return new Date(parsed + days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+function nextIsoDate(date) {
+  return shiftIsoDate(date, 1);
 }
 
 function buildMonthChunks(start, end) {

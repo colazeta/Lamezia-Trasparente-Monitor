@@ -2,6 +2,84 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+  "videosorveglianza-urbana-liberali-2026": {
+    "proposalId": "videosorveglianza-urbana-liberali-2026",
+    "version": "1.0",
+    "title": "Rendicontazione del piano di videosorveglianza e coordinamento dei controlli",
+    "request": "Rendere verificabile lo stato di attuazione del programma cittadino di videosorveglianza e coordinare il rafforzamento dei controlli.",
+    "actionTypes": [
+      "trasparenza",
+      "rafforzamento_servizio",
+      "coordinamento",
+      "prevenzione_rischio"
+    ],
+    "measures": [
+      "Comunicare il numero di telecamere installate e funzionanti e la distribuzione territoriale a livello aggregato.",
+      "Chiarire lo stato di adeguamento della sala di controllo della Polizia Locale.",
+      "Rendere noti i tempi di completamento degli interventi programmati.",
+      "Rafforzare i controlli territoriali, anche serali e notturni.",
+      "Promuovere un confronto urgente con Prefettura e forze dell'ordine."
+    ],
+    "expectedOutcome": "Disporre di informazioni verificabili sul programma e di un confronto sul coordinamento dei controlli.",
+    "editorialNote": "Il comunicato del 6 dicembre formula una richiesta cittadina di rendicontazione del piano di videosorveglianza e di coordinamento dei controlli, distinta dalle precedenti richieste dei Liberali per Piazza Italia e gli accessi scolastici di Sant'Eufemia. Lo schema DUP pubblicato dal Comune il 4 marzo (pp. 92 e 134) conferma 60 telecamere, 250.000 euro e adeguamento della sala di controllo, oltre a circa 100 ulteriori telecamere programmate entro fine 2026. A p. 92 i due interventi ulteriori sono descritti come circa 60 e 45 telecamere, poi accorpati; il totale è indicativo, non un conteggio di installazioni. Fonte: https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/dup/2026-2028/dup-2026-2028.pdf#page=134. La scheda ministeriale https://ponlegalita.interno.gov.it/node/12020 identifica il Comune quale beneficiario del progetto da 250.000 euro. Competenza parziale sul progetto, non sul complesso dei pattugliamenti o sulle attribuzioni delle altre autorità. Non sono acquisiti l'atto finale del DUP, risposte alla nota, collaudi, numeri di impianti funzionanti o prova di attuazione."
+  },
+  "polizia-locale-confronto-sindacale-csa-cisal-2026": {
+    "proposalId": "polizia-locale-confronto-sindacale-csa-cisal-2026",
+    "version": "1.0",
+    "title": "Confronto sindacale sulla riorganizzazione della Polizia Locale",
+    "request": "Avviare il confronto sindacale sulle criticità organizzative e di organico della Polizia Locale.",
+    "actionTypes": [
+      "coordinamento",
+      "organizzazione"
+    ],
+    "measures": [
+      "Convocare un incontro con la federazione sindacale sulle criticità della Polizia Locale.",
+      "Esaminare l'insufficienza dell'organico, le attività aggiuntive e la mancata presa di servizio degli agenti della mobilità segnalate dal sindacato.",
+      "Esperire il tentativo di raffreddamento del conflitto prospettato presso la Prefettura."
+    ],
+    "expectedOutcome": "Consentire un confronto documentato sulle criticità segnalate.",
+    "editorialNote": "La nota originale CSA del 5 dicembre riferisce richieste di incontro via PEC, assemblea dei lavoratori del 9 ottobre e avvio dello stato di agitazione con notifiche al Sindaco e alla Prefettura il 30 novembre. Le PEC e gli atti non sono acquisiti; l'esclusione dalla riunione del 1° dicembre e la mancata presa di servizio dei quattro agenti sono riferite dal sindacato. Il tentativo prefettizio di raffreddamento è prospettato, non verificato come svolto o calendarizzato. Il comunicato documenta la richiesta sindacale di confronto, distinta per promotore e oggetto dalle richieste DICAPP e Serratore-Vescio. Non si presume violazione del CCNL, deposito formale, risposta istituzionale o attuazione. La competenza sulle specifiche relazioni sindacali e sul tentativo di raffreddamento resta not_assessed."
+  },
+  "polizia-locale-mobilita-serratore-vescio-2026": {
+  "proposalId": "polizia-locale-mobilita-serratore-vescio-2026",
+  "version": "1.0",
+  "title": "Conclusione della mobilità e rafforzamento dell’organico della Polizia Locale",
+  "request": "Chiarire e completare il percorso di mobilità e definire un piano documentato di rafforzamento della Polizia Locale.",
+  "actionTypes": [
+    "rafforzamento_servizio",
+    "organizzazione",
+    "trasparenza",
+    "coordinamento"
+  ],
+  "measures": [
+    "Chiarire l'esito, gli ostacoli e i tempi della procedura di mobilità per quattro agenti.",
+    "Fornire il prospetto aggiornato degli agenti in servizio e dei posti vacanti.",
+    "Acquisire gli atti delle interlocuzioni COSFEL, delle procedure assunzionali, del PIAO e degli incontri sindacali.",
+    "Definire un piano di rafforzamento e un cronoprogramma delle assunzioni.",
+    "Avviare un confronto immediato con le organizzazioni sindacali."
+  ],
+  "expectedOutcome": "Disporre di un percorso verificabile per il rafforzamento del servizio.",
+  "editorialNote": "City One del 29 settembre documenta l'annuncio della mozione congiunta; la data del 1° ottobre indicata nel comunicato del 5 dicembre non è un protocollo acquisito. Il Lametino e LameziaTerme.it del 12 ottobre riportano discussione e rigetto della mozione (13 contrari, 11 favorevoli) e la risposta del sindaco sui vincoli assunzionali e sull'attesa della COSFEL. Il 5 dicembre le stesse consigliere dichiarano una nuova interrogazione sul medesimo oggetto: nessun originale o protocollo acquisito. La nota riferisce numeri del PIAO, stato di agitazione e mancata presa di servizio, non accertati autonomamente. L'annuncio della variazione PIAO del 4 dicembre non prova assunzioni, autorizzazioni COSFEL o accoglimento della richiesta delle consigliere. Il sito comunale dell'11 marzo verifica la procedura di mobilità per quattro posti e il Settore Economico-Finanziario che la cura. Competenza parziale sulla procedura, non sulla sua conclusione o su tutti gli ulteriori reclutamenti. Il rigetto riguarda la mozione di ottobre, non l'interrogazione successiva, della quale non si conosce l'esito. Distinta per promotore dal dossier DICAPP nello stesso filone."
+},
+  "sicurezza-controlli-prefettura-branca-raso-2026": {
+  "proposalId": "sicurezza-controlli-prefettura-branca-raso-2026",
+  "version": "1.0",
+  "title": "Rafforzamento dei controlli e tavolo sulla sicurezza",
+  "request": "Rafforzare la prevenzione e il coordinamento dei controlli sul territorio comunale.",
+  "actionTypes": [
+    "prevenzione_rischio",
+    "rafforzamento_servizio",
+    "coordinamento"
+  ],
+  "measures": [
+    "Potenziare i servizi di controllo sul territorio cittadino.",
+    "Intensificare i pattugliamenti, anche serali e notturni.",
+    "Convocare un tavolo sulla sicurezza con le istituzioni e le forze dell'ordine interessate."
+  ],
+  "expectedOutcome": "Definire una risposta coordinata alle criticità segnalate.",
+  "editorialNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane."
+},
+
   "postazione-ambulanza-ospedale-commissione-sanita-pd-2026": {
     "proposalId": "postazione-ambulanza-ospedale-commissione-sanita-pd-2026",
     "version": "1.0",

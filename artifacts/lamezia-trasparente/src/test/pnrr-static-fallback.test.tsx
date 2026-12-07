@@ -176,6 +176,37 @@ describe("PNRR page static feed", () => {
     ] }).events.some((event) => event.href === `${unexpected.url}?other=1`)).toBe(true);
   });
 
+  it.each([
+    ["C86F24000150006", "/2094442"],
+    ["C81B21003510001", "quartiere-anzaro-pnrr-m5c2i2-3-pinqua"],
+    ["C81B21003520001", "piu-servizi-al-territorio-pnrr-m5c2i2-3-pinqua"],
+  ])("labels the official creditor notice as publication evidence for %s", (cup, urlSuffix) => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
+    const notices = buildPnrrEvidenceTimeline(source).events.filter(
+      (event) => event.kind === "municipal_notice",
+    );
+    expect(notices).toHaveLength(1);
+    expect(notices[0]).toMatchObject({
+      date: "2026-12-04",
+      datePrecision: "day",
+      sourceLabel: "Comune di Lamezia Terme",
+    });
+    expect(notices[0].href?.endsWith(urlSuffix)).toBe(true);
+    expect(notices[0].description).toContain("non attesta la data esatta");
+  });
+
+  it("shows the notice on the Nike docket but does not attribute it to Estia", () => {
+    const location = memoryLocation({ path: "/pnrr/C86F24000150006" });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
+    const link = within(timeline).getByRole("link", { name: "Pubblicazione dell’avviso ai creditori" });
+    expect(link).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/2094442");
+    expect(link.closest("li")).toHaveAttribute("data-event-date", "2026-12-04");
+
+    const estia = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000180006")!;
+    expect(buildPnrrEvidenceTimeline(estia).events.some((event) => event.kind === "municipal_notice")).toBe(false);
+  });
+
   it("orders only dated evidence and keeps year-only dates explicit", () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects[0];
     const timeline = buildPnrrEvidenceTimeline({

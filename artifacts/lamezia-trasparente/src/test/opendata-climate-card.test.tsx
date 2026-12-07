@@ -338,11 +338,11 @@ describe("OpenData climate territory card", () => {
     expect(window.location.search).toBe("?tema=mobility-connections");
   });
 
-  it("shows operational bus timetables only in the mobility topic", () => {
+  it("shows official local bus timetables and rail notices only in the mobility topic", () => {
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     const { unmount } = render(<Opendata />);
 
-    const reference = screen.getByRole("region", { name: "Orari di autobus e navetta" });
+    const reference = screen.getByRole("region", { name: "Orari e avvisi di viaggio" });
     expect(within(reference).getByText(/non bastano per calcolare le coincidenze/))
       .toBeInTheDocument();
     const source = within(reference).getByRole("link", { name: "Consulta gli orari del gestore" });
@@ -350,12 +350,21 @@ describe("OpenData climate territory card", () => {
       "href", "https://www.lameziamultiservizi.it/trasporti/orari-e-linee/",
     );
     expect(source).not.toHaveAttribute("download");
+    expect(within(reference).getByRole("heading", { name: "Treni e bus sostitutivi" }))
+      .toBeInTheDocument();
+    const railNotices = within(reference).getByRole("link", {
+      name: "Avvisi Trenitalia per la Calabria",
+    });
+    expect(railNotices).toHaveAttribute(
+      "href", "https://www.trenitalia.com/it/informazioni/lavori-programmati.html?region-lp=calabria",
+    );
+    expect(railNotices).not.toHaveAttribute("download");
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
     unmount();
 
     window.history.replaceState({}, "", "/opendata/");
     render(<Opendata />);
-    expect(screen.queryByRole("region", { name: "Orari di autobus e navetta" }))
+    expect(screen.queryByRole("region", { name: "Orari e avvisi di viaggio" }))
       .not.toBeInTheDocument();
   });
 
@@ -375,6 +384,54 @@ describe("OpenData climate territory card", () => {
     expect(source).not.toHaveAttribute("download");
     expect(within(reference).getAllByRole("link")).toHaveLength(1);
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
+  });
+
+  it("separates nursery capacity, funded 2026 targets and the IFEL 2027 framework", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=population-society");
+    render(<Opendata />);
+    const section = await screen.findByRole("region", { name: "Asili nido: posti, fondi e obiettivi" });
+    const panel = within(section);
+    expect(panel.getByText(/77 posti complessivi/)).toHaveTextContent("Non sono posti liberi");
+    expect(panel.getByText(/162 utenti aggiuntivi/)).toHaveTextContent("1.242.225,44");
+    expect(panel.getByText(/361 utenti aggiuntivi/)).toHaveTextContent("2.768.169,04");
+    expect(panel.getByText(/non sono iscrizioni effettive/)).toHaveTextContent("non attesta");
+    const links = panel.getAllByRole("link");
+    expect(links).toHaveLength(3);
+    expect(links.every((link) => !link.hasAttribute("download"))).toBe(true);
+    expect(links[2]).toHaveAttribute("href", "https://obiettiviincomune.fondazioneifel.it/obs/AsiliNido");
+    expect(panel.queryByRole("button", { name: /Apri scheda dataset/ })).not.toBeInTheDocument();
+  });
+
+  it("does not display nursery references in the mobility theme", () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+    expect(screen.queryByRole("region", { name: "Asili nido: posti, fondi e obiettivi" }))
+      .not.toBeInTheDocument();
+  });
+
+  it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
+    const { unmount } = render(<Opendata />);
+    const section = await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
+    const ispra = within(section).getByRole("link", { name: "Serie comunale nel Catasto ISPRA" });
+    const report = within(section).getByRole("link", { name: "Relazione Multiservizi 2025 (PDF)" });
+    const ispraUrl = new URL(ispra.getAttribute("href")!);
+    expect(ispraUrl.hostname).toBe("www.catasto-rifiuti.isprambiente.it");
+    expect(ispraUrl.searchParams.get("regid")).toBe("18079160");
+    expect(report).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/wp-content/uploads/Relazione-sulla-gestione-2025-.pdf#page=12",
+    );
+    expect(ispra).not.toHaveAttribute("download");
+    expect(report).not.toHaveAttribute("download");
+    expect(within(section).queryByRole("button", { name: /Apri scheda dataset/i })).not.toBeInTheDocument();
+    expect(within(section).getByText(/Non usare il dato del gestore per prolungare la serie ISPRA/))
+      .toBeInTheDocument();
+    unmount();
+
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+    expect(screen.queryByRole("region", { name: "Rifiuti e raccolta differenziata" }))
+      .not.toBeInTheDocument();
   });
 
   it("does not start municipal catalogue queries or move focus on a shared airport entry", async () => {

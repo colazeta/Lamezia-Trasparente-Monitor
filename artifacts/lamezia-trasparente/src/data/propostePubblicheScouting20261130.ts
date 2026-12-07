@@ -707,4 +707,183 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       }
     ]
   }
+,
+{
+  "id": "polizia-locale-mobilita-serratore-vescio-2026",
+  "title": "Polizia locale, mozione Serratore-Vescio: “chiarezza sulla mobilità degli agenti urgente rafforzare l’organico”",
+  "summary": "Le consigliere chiedono chiarimenti e tempi per la procedura di mobilità dei quattro agenti, la situazione aggiornata dell'organico e ulteriori assunzioni; dopo il rigetto della mozione sollecitano un piano, un cronoprogramma, gli atti e il confronto sindacale.",
+  "promoterId": "bernadette-serratore-lidia-vescio",
+  "promoter": "Bernadette Serratore e Lidia Vescio",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "29 settembre – 5 dicembre 2026",
+  "year": "2026",
+  "theme": "Polizia locale e sicurezza urbana",
+  "threadId": "polizia-locale-organico-mobilita-reclutamento",
+  "threadLabel": "Polizia Locale: conclusione della mobilità e copertura dei posti",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Sindaco e Amministrazione comunale di Lamezia Terme",
+  "channel": "mozione",
+  "sourceLabel": "City One — nota congiunta Serratore e Vescio",
+  "sourceUrl": "https://cityonelamezia.it/2026/09/29/polizia-locale-mozione-serratore-vescio-chiarezza-sulla-mobilita-degli-agenti-urgente-rafforzare-lorganico/",
+  "status": "respinta",
+  "linkedActs": [],
+  "verificationNote": "City One del 29 settembre documenta l'annuncio della mozione congiunta; la data del 1° ottobre indicata nel comunicato del 5 dicembre non è un protocollo acquisito. Il Lametino e LameziaTerme.it del 12 ottobre riportano discussione e rigetto della mozione (13 contrari, 11 favorevoli) e la risposta del sindaco sui vincoli assunzionali e sull'attesa della COSFEL. Il 5 dicembre le stesse consigliere dichiarano una nuova interrogazione sul medesimo oggetto: nessun originale o protocollo acquisito. La nota riferisce numeri del PIAO, stato di agitazione e mancata presa di servizio, non accertati autonomamente. L'annuncio della variazione PIAO del 4 dicembre non prova assunzioni, autorizzazioni COSFEL o accoglimento della richiesta delle consigliere. Il sito comunale dell'11 marzo verifica la procedura di mobilità per quattro posti e il Settore Economico-Finanziario che la cura. Competenza parziale sulla procedura, non sulla sua conclusione o su tutti gli ulteriori reclutamenti. Il rigetto riguarda la mozione di ottobre, non l'interrogazione successiva, della quale non si conosce l'esito. Distinta per promotore dal dossier DICAPP nello stesso filone.",
+  "evidenceLevel": "ricostruzione_multi_fonte",
+  "firstSeen": "2026-09-29",
+  "lastUpdated": "2026-12-05",
+  "events": [
+    {
+      "id": "polizia-locale-mobilita-serratore-vescio-2026-emersione",
+      "date": "2026-09-29",
+      "type": "emersione",
+      "title": "Mozione su mobilità e rafforzamento della Polizia Locale",
+      "summary": "Chiedere chiarimenti sull'esito e sui tempi della mobilità, sugli agenti in servizio, sulle vacanze e sulle ulteriori assunzioni.",
+      "sourceLabel": "City One — nota congiunta",
+      "sourceUrl": "https://cityonelamezia.it/2026/09/29/polizia-locale-mozione-serratore-vescio-chiarezza-sulla-mobilita-degli-agenti-urgente-rafforzare-lorganico/",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "polizia-locale-mobilita-serratore-vescio-2026-discussione",
+      "date": "2026-10-12",
+      "type": "discussione",
+      "title": "Discussione e rigetto della mozione in Consiglio",
+      "summary": "La cronaca della seduta riferisce che la mozione è stata respinta con 13 contrari e 11 favorevoli. Non acquisito il verbale originale.",
+      "sourceLabel": "Il Lametino — resoconto della seduta",
+      "sourceUrl": "https://www.lametino.it/ultime/lamezia-dal-consiglio-comunale-via-libera-a-quattro-debiti-di-bilancio.html",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "polizia-locale-mobilita-serratore-vescio-2026-risposta",
+      "date": "2026-10-12",
+      "type": "risposta_istituzionale",
+      "title": "Il sindaco richiama la programmazione e la COSFEL",
+      "summary": "Secondo il resoconto della seduta, il sindaco ha richiamato il piano di fabbisogno e l'attesa della decisione della COSFEL. Non è confermata la conclusione della procedura.",
+      "sourceLabel": "Il Lametino — resoconto della seduta",
+      "sourceUrl": "https://www.lametino.it/ultime/lamezia-dal-consiglio-comunale-via-libera-a-quattro-debiti-di-bilancio.html",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "polizia-locale-mobilita-serratore-vescio-2026-interrogazione",
+      "date": "2026-12-05",
+      "type": "aggiornamento",
+      "title": "Nuova interrogazione sulla mobilità e sul piano assunzionale",
+      "summary": "Le consigliere dichiarano di aver depositato una nuova interrogazione e chiedono atti e dati sull'organico, tempi delle assunzioni, un piano concreto e un confronto sindacale. Nessun protocollo acquisito; nessun esito della nuova interrogazione verificato.",
+      "sourceLabel": "Il Lametino — nota delle consigliere",
+      "sourceUrl": "https://www.lametino.it/ultime/polizia-locale-lamezia-interrogazione-consigliere-serratore-e-vescio-agenti-allo-stremo-e-assunzioni-ferme-sindaco-risponda.html",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "sicurezza-controlli-prefettura-branca-raso-2026",
+  "title": "Lamezia, allarme sicurezza dopo l’aggressione durante un furto in casa",
+  "summary": "Oscar Branca e Maria Lucia Raso chiedono di rafforzare i controlli sul territorio cittadino, aumentare i pattugliamenti anche serali e notturni e convocare un tavolo sulla sicurezza in Prefettura.",
+  "promoterId": "oscar-branca-maria-lucia-raso",
+  "promoter": "Oscar Branca e Maria Lucia Raso",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "4 dicembre 2026",
+  "year": "2026",
+  "theme": "Prevenzione dei furti e coordinamento della sicurezza pubblica",
+  "threadId": "sicurezza-pubblica-controllo-territorio",
+  "threadLabel": "Sicurezza pubblica: controlli e coordinamento territoriale",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Prefetto di Catanzaro e forze dell’ordine",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato dei consiglieri",
+  "sourceUrl": "https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-04",
+  "lastUpdated": "2026-12-04",
+  "events": [
+    {
+      "id": "sicurezza-controlli-prefettura-branca-raso-2026-emersione",
+      "date": "2026-12-04",
+      "type": "emersione",
+      "title": "Richiesta di controlli e tavolo sulla sicurezza",
+      "summary": "Rafforzare i controlli territoriali, intensificare i pattugliamenti e convocare un tavolo urgente in Prefettura.",
+      "sourceLabel": "LameziaTerme.it — comunicato dei consiglieri",
+      "sourceUrl": "https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "videosorveglianza-urbana-liberali-2026",
+  "title": "Sicurezza a Lamezia, i Liberali: «Che fine ha fatto la videosorveglianza?»",
+  "summary": "I Liberali chiedono al Sindaco di rendicontare installazioni, funzionamento, copertura e tempi di completamento del piano di videosorveglianza, nonché di promuovere un confronto urgente con la Prefettura e le forze dell'ordine per rafforzare i controlli.",
+  "promoterId": "i-liberali-lamezia-terme",
+  "promoter": "I Liberali Lamezia Terme",
+  "promoterType": "forza_politica",
+  "coPromoters": [],
+  "periodLabel": "6 dicembre 2026",
+  "year": "2026",
+  "theme": "Prevenzione dei furti e coordinamento della sicurezza pubblica",
+  "threadId": "sicurezza-pubblica-controllo-territorio",
+  "threadLabel": "Sicurezza pubblica: controlli e coordinamento territoriale",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Sindaco e Amministrazione comunale di Lamezia Terme",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato dei Liberali di Lamezia Terme",
+  "sourceUrl": "https://www.lameziaterme.it/sicurezza-lamezia-liberali-che-fine-ha-fatto-videosorveglianza/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del 6 dicembre formula una richiesta cittadina di rendicontazione del piano di videosorveglianza e di coordinamento dei controlli, distinta dalle precedenti richieste dei Liberali per Piazza Italia e gli accessi scolastici di Sant'Eufemia. Lo schema DUP pubblicato dal Comune il 4 marzo (pp. 92 e 134) conferma 60 telecamere, 250.000 euro e adeguamento della sala di controllo, oltre a circa 100 ulteriori telecamere programmate entro fine 2026. A p. 92 i due interventi ulteriori sono descritti come circa 60 e 45 telecamere, poi accorpati; il totale è indicativo, non un conteggio di installazioni. Fonte: https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/dup/2026-2028/dup-2026-2028.pdf#page=134. La scheda ministeriale https://ponlegalita.interno.gov.it/node/12020 identifica il Comune quale beneficiario del progetto da 250.000 euro. Competenza parziale sul progetto, non sul complesso dei pattugliamenti o sulle attribuzioni delle altre autorità. Non sono acquisiti l'atto finale del DUP, risposte alla nota, collaudi, numeri di impianti funzionanti o prova di attuazione.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-06",
+  "lastUpdated": "2026-12-06",
+  "events": [
+    {
+      "id": "videosorveglianza-urbana-liberali-2026-emersione",
+      "date": "2026-12-06",
+      "type": "emersione",
+      "title": "Rendicontazione del piano di videosorveglianza e coordinamento dei controlli",
+      "summary": "I Liberali chiedono al Sindaco di rendicontare installazioni, funzionamento, copertura e tempi di completamento del piano di videosorveglianza, nonché di promuovere un confronto urgente con la Prefettura e le forze dell'ordine per rafforzare i controlli.",
+      "sourceLabel": "LameziaTerme.it — comunicato dei Liberali di Lamezia Terme",
+      "sourceUrl": "https://www.lameziaterme.it/sicurezza-lamezia-liberali-che-fine-ha-fatto-videosorveglianza/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "polizia-locale-confronto-sindacale-csa-cisal-2026",
+  "title": "Lamezia, tensione sulla riorganizzazione della Polizia Locale: il sindacato si rivolge alla Prefettura",
+  "summary": "La segreteria regionale CSA-CISAL chiede un incontro con il Sindaco sulle criticità della Polizia Locale, in particolare organico, mobilità e attività aggiuntive, e rimette al tentativo di raffreddamento prefettizio il conflitto sindacale.",
+  "promoterId": "csa-cisal-calabria",
+  "promoter": "CSA Regioni Autonomie Locali (CISAL) — Segreteria regionale Calabria",
+  "promoterType": "categoria",
+  "coPromoters": [],
+  "periodLabel": "5 dicembre 2026",
+  "year": "2026",
+  "theme": "Relazioni sindacali e organico della Polizia Locale",
+  "threadId": "polizia-locale-organico-mobilita-reclutamento",
+  "threadLabel": "Polizia Locale: conclusione della mobilità e copertura dei posti",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Sindaco di Lamezia Terme e Prefettura di Catanzaro",
+  "channel": "comunicato",
+  "sourceLabel": "City One — nota della Segreteria regionale CSA Regioni Autonomie Locali aderente CISAL",
+  "sourceUrl": "https://cityonelamezia.it/2026/12/05/lamezia-tensione-sulla-riorganizzazione-della-polizia-locale-il-sindacato-si-rivolge-alla-prefettura/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "La nota originale CSA del 5 dicembre riferisce richieste di incontro via PEC, assemblea dei lavoratori del 9 ottobre e avvio dello stato di agitazione con notifiche al Sindaco e alla Prefettura il 30 novembre. Le PEC e gli atti non sono acquisiti; l'esclusione dalla riunione del 1° dicembre e la mancata presa di servizio dei quattro agenti sono riferite dal sindacato. Il tentativo prefettizio di raffreddamento è prospettato, non verificato come svolto o calendarizzato. Il comunicato documenta la richiesta sindacale di confronto, distinta per promotore e oggetto dalle richieste DICAPP e Serratore-Vescio. Non si presume violazione del CCNL, deposito formale, risposta istituzionale o attuazione. La competenza sulle specifiche relazioni sindacali e sul tentativo di raffreddamento resta not_assessed.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-05",
+  "lastUpdated": "2026-12-05",
+  "events": [
+    {
+      "id": "polizia-locale-confronto-sindacale-csa-cisal-2026-emersione",
+      "date": "2026-12-05",
+      "type": "emersione",
+      "title": "Confronto sindacale sulla riorganizzazione della Polizia Locale",
+      "summary": "La segreteria regionale CSA-CISAL chiede un incontro con il Sindaco sulle criticità della Polizia Locale, in particolare organico, mobilità e attività aggiuntive, e rimette al tentativo di raffreddamento prefettizio il conflitto sindacale.",
+      "sourceLabel": "City One — nota della Segreteria regionale CSA Regioni Autonomie Locali aderente CISAL",
+      "sourceUrl": "https://cityonelamezia.it/2026/12/05/lamezia-tensione-sulla-riorganizzazione-della-polizia-locale-il-sindacato-si-rivolge-alla-prefettura/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+}
 ] as const satisfies readonly PublicProposal[];

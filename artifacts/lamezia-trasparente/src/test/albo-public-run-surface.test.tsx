@@ -352,12 +352,11 @@ describe("Albo public run surface", () => {
   it("keeps the full Albo reachable from the simpler Home without copying its digest", () => {
     window.history.replaceState({}, "", "/");
     renderPage(Home);
-    const archiveLink = screen.getByRole("link", {
-      name: "Atti e documenti del Comune",
-      hidden: true,
-    });
+    const utilities = within(screen.getByRole("navigation", { name: "Atti e dati del Comune" }));
+    const archiveLink = utilities.getByRole("link", { name: "Albo pretorio" });
     expect(archiveLink).toHaveAttribute("href", "/albo");
-    expect(archiveLink.closest("details")).not.toHaveAttribute("open");
+    expect(archiveLink).toBeVisible();
+    expect(archiveLink.closest("details")).toBeNull();
     expect(
       screen.queryByRole("heading", { name: /Cosa è cambiato/ }),
     ).not.toBeInTheDocument();
