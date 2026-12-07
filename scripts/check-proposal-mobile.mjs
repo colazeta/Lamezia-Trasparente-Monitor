@@ -162,6 +162,28 @@ try {
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/opendata" &&
       await has("main h1"));
   console.log("Mobile Chrome 390px: the home links directly to the current Albo and to Open Data without opening a disclosure.");
+
+  // Keep the published Dec 9–11 example reproducible after those dates.
+  const cdp = (cmd, params) =>
+    request(`${session}/goog/cdp/execute`, "POST", { cmd, params });
+  const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+    source: 'if (location.pathname === "/") Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
+  });
+  const sharedMeetingPath = "/convocazioni/albo-2026-289929-commissione-iv-2026-12-09";
+  const sharedMeeting = `section[aria-labelledby="home-upcoming-sessions"] a[href="${sharedMeetingPath}"]`;
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await until("Shared official notice is not presented as a per-date agenda", () => run(`
+    const link = document.querySelector(arguments[0]);
+    return Boolean(link?.innerText.includes("L’avviso riguarda più date") &&
+      !link.innerText.includes("Ordine del giorno (primo punto)"));
+  `, [sharedMeeting]));
+  await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: clock.identifier });
+  await checkLayout(sharedMeeting);
+  await tap(sharedMeeting);
+  await until("Open the matching session with the official agenda", async () =>
+    new URL(await request(`${session}/url`)).pathname === sharedMeetingPath &&
+      await run('return Boolean(document.querySelector("main h1")?.textContent.includes("IV Commissione"))'));
+  console.log("Mobile Chrome 390px: a notice covering multiple dates links to the correct session without attributing agenda items to that date.");
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();
