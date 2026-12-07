@@ -151,6 +151,40 @@ describe("HomeUpcomingSessions", () => {
     ).toBeInTheDocument();
   });
 
+  it("does not assign a shared agenda to one date, even if the other dates are outside the visible subset", () => {
+    const dates = ["09", "10", "11"].map((day) =>
+      councilSessionV0ReviewedRecords.find(
+        (session) => session.id === `albo-2026-289929-commissione-iv-2026-12-${day}`,
+      )!,
+    );
+    const oneDay = councilSessionV0ReviewedRecords.find(
+      (session) => session.id === "albo-2026-289930-commissione-v-2026-12-09",
+    )!;
+    render(
+      <HomeUpcomingSessions
+        records={[...dates, oneDay]}
+        now={Date.parse("2026-12-10T12:00:00+01:00")}
+      />,
+    );
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(screen.getByText(/L’avviso riguarda più date/)).toBeInTheDocument();
+    expect(screen.queryByText(/Ordine del giorno \(primo punto\)/)).not.toBeInTheDocument();
+  });
+
+  it("keeps the first verified agenda item for a single-date notice", () => {
+    const oneDay = councilSessionV0ReviewedRecords.find(
+      (session) => session.id === "albo-2026-289930-commissione-v-2026-12-09",
+    )!;
+    render(
+      <HomeUpcomingSessions
+        records={[oneDay]}
+        now={Date.parse("2026-12-07T12:00:00+01:00")}
+      />,
+    );
+    expect(screen.getByText(/Ordine del giorno \(primo punto\)/)).toBeInTheDocument();
+    expect(screen.queryByText(/L’avviso riguarda più date/)).not.toBeInTheDocument();
+  });
+
   it("does not turn an empty source result into a claim of no scheduled meetings", () => {
     render(<HomeUpcomingSessions records={[]} now={now} />);
     expect(

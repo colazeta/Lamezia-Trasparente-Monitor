@@ -297,6 +297,19 @@ export function HomeUpcomingSessions({
   now?: number;
 } = {}) {
   const sessions = selectUpcomingHomeSessions(records, now);
+  // Count dates in the full reviewed collection, not only the visible subset.
+  const datesByNotice = new Map<string, Set<string>>();
+  for (const record of records) {
+    const noticeId = record.provenance?.noticeId;
+    const date = record.scheduledAt.value?.slice(0, 10);
+    if (
+      record.isDemoFixture || !noticeId || !date ||
+      record.scheduledAt.sourceStatus !== "verificato"
+    ) continue;
+    const dates = datesByNotice.get(noticeId) ?? new Set<string>();
+    dates.add(date);
+    datesByNotice.set(noticeId, dates);
+  }
 
   return (
     <section aria-labelledby="home-upcoming-sessions" className="mt-12">
@@ -316,34 +329,45 @@ export function HomeUpcomingSessions({
       </div>
       {sessions.length > 0 ? (
         <ul className="mt-4 divide-y divide-border border-y border-border">
-          {sessions.map((session) => (
-            <li key={session.id}>
-              <Link
-                href={`/convocazioni/${session.id}`}
-                className="civic-service-session group block py-4 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                <h3 className="text-base font-semibold leading-6 group-hover:text-primary">
-                  {session.title.value ?? "Convocazione"}
-                </h3>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  {formatSessionDate(session.scheduledAt.value)} ·{" "}
-                  {councilSessionV0StatusLabels[
-                    session.sessionStatus.value ?? "non_verificata"
-                  ]}
-                </p>
-                {session.agenda.sourceStatus === "verificato" &&
-                  session.agenda.value?.[0] && (
+          {sessions.map((session) => {
+            const noticeId = session.provenance?.noticeId;
+            const hasSharedNotice = noticeId
+              ? (datesByNotice.get(noticeId)?.size ?? 0) > 1
+              : false;
+            return (
+              <li key={session.id}>
+                <Link
+                  href={`/convocazioni/${session.id}`}
+                  className="civic-service-session group block py-4 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <h3 className="text-base font-semibold leading-6 group-hover:text-primary">
+                    {session.title.value ?? "Convocazione"}
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                    {formatSessionDate(session.scheduledAt.value)} ·{" "}
+                    {councilSessionV0StatusLabels[
+                      session.sessionStatus.value ?? "non_verificata"
+                    ]}
+                  </p>
+                  {hasSharedNotice ? (
                     <p className="mt-1 text-sm leading-6">
-                      Ordine del giorno (primo punto): {session.agenda.value[0]}
+                      L’avviso riguarda più date. Consulta l’ordine del giorno
+                      nella scheda.
                     </p>
-                  )}
-                <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                  Scheda e fonte
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </Link>
-            </li>
-          ))}
+                  ) : session.agenda.sourceStatus === "verificato" &&
+                    session.agenda.value?.[0] && (
+                      <p className="mt-1 text-sm leading-6">
+                        Ordine del giorno (primo punto): {session.agenda.value[0]}
+                      </p>
+                    )}
+                  <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                    Scheda e fonte
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p className="mt-4 rounded-md border border-border p-4 text-sm leading-6 text-muted-foreground">
