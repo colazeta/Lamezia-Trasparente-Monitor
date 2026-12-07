@@ -57,5 +57,14 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Verify the civic dossier journey on a mobile browser
+        timeout-minutes: 3
+        run: |
+          command -v chromedriver
+          pnpm --filter @workspace/lamezia-trasparente exec vite preview --configLoader runner --host 127.0.0.1 --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          node scripts/check-proposal-mobile.mjs
+
       - name: Test stable workspace suites
         run: pnpm -r --if-present run test

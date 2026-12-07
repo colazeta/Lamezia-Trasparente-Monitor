@@ -105,8 +105,9 @@ describe("Lamezia Open Data monitored series freshness", () => {
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-air-traffic-monthly"),
     ).toMatchObject({
       monitoring_cadence: "paused",
+      monitoring_cadence_label: "Nessun prelievo automatico dalla fonte",
       automation_status: "paused",
-      automation_status_label: "Integrità della copia verificata; nessun controllo automatico della fonte",
+      automation_status_label: "Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte",
       source_check_status: "integrity_only",
     });
     expect(

@@ -60,7 +60,7 @@ async function main() {
         sourceCadence: "monthly",
         sourceCadenceLabel: "Fonte mensile",
         monitoringCadence: "paused",
-        monitoringCadenceLabel: "Verifica periodica della fonte non attiva",
+        monitoringCadenceLabel: "Nessun prelievo automatico dalla fonte",
         automationStatus: "paused",
         automationStatusLabel: "Aggiornamento manuale dopo verifica della fonte",
         updatePolicy: airport.update_policy,
@@ -146,7 +146,7 @@ async function main() {
   const checkLabels = {
     checked: "Fonte verificata; aggiornamento automatico previsto",
     failed: "Controllo non riuscito; ultimo dato verificato conservato",
-    integrity_only: "Integrità della copia verificata; nessun controllo automatico della fonte",
+    integrity_only: "Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte",
   };
   if (!reports || typeof reports !== "object" || Array.isArray(reports) ||
       Object.entries(reports).some(([id, state]) =>
@@ -169,7 +169,10 @@ async function main() {
     // The independent climate materializer must retain other source outcomes.
     if (Object.hasOwn(checkLabels, state)) {
       series.source_check_status = state;
-      series.automation_status_label = checkLabels[state];
+      series.automation_status_label =
+        series.id === "lamezia-air-traffic-monthly" && state === "failed"
+          ? "Controllo della copia pubblicata non riuscito; nessun nuovo dato inserito"
+          : checkLabels[state];
     }
   }
 

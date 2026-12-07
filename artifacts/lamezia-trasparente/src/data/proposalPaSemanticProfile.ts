@@ -154,6 +154,7 @@ const eu = (code: OfficialFallbackDataThemeCode): ProposalPaSubjectRef => ({
 });
 
 const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
+  "Relazioni sindacali e organico della Polizia Locale": { primary: ps("3"), secondary: [ps("8")], mappingNote: "Il confronto sulle relazioni di lavoro è la misura principale (Vita lavorativa); sicurezza pubblica è secondaria per il servizio interessato. Nessuna inferenza di competenza." },
   "Prevenzione dei furti e coordinamento della sicurezza pubblica": { primary: ps("8"), mappingNote: "Controlli e coordinamento di sicurezza pubblica; nessuna competenza inferita dalla classificazione." },
   "Revisione del regolamento dell’imposta di soggiorno": { primary: ps("9"), secondary: [ps("2"), ps("7")], mappingNote: "Regolazione tributaria primaria; inclusione e turismo come classificazioni secondarie. Nessuna inferenza di competenza." },
   "Riscaldamento e continuità didattica al Polo liceale Campanella-Fiorentino": { primary: ps("1"), secondary: [], mappingNote: "Manutenzione del servizio scolastico, materia Educazione e formazione. Nessuna inferenza di competenza o attuazione." },

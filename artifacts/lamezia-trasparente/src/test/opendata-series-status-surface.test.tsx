@@ -65,7 +65,7 @@ describe("Open Data discovery surface", () => {
     );
 
     const summary = screen.getByText("Aggiornamento e fonti");
-    fireEvent.click(summary);
+    fireEvent.click(summary.closest("summary") as HTMLElement);
 
     const details = summary.closest("details");
     expect(details).not.toBeNull();
@@ -88,12 +88,24 @@ describe("Open Data discovery surface", () => {
       scope.getByText(`Ultimo dato: ${airTraffic!.latest_observation_label}`),
     ).toBeInTheDocument();
     expect(
-      scope.getByText(/Fonte mensile · Integrità della copia verificata; nessun controllo automatico della fonte/i),
+      scope.getByText(/Fonte mensile · Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte/i),
     ).toBeInTheDocument();
     expect(
       scope.getByText("Ultimo dato: Risorsa corrente"),
     ).toBeInTheDocument();
     expect(scope.getByText("Ultimo dato: 2023")).toBeInTheDocument();
+    const families = scope.getByText("Famiglie per numero di figli - Lamezia Terme")
+      .parentElement as HTMLElement;
+    expect(within(families).getByText(/non espone un anno di riferimento/i))
+      .toBeInTheDocument();
+    const familiesModifiedAt = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(
+      "lamezia-families-children",
+    )?.source_modified_at;
+    expect(families.querySelector("time")).toHaveAttribute("datetime", familiesModifiedAt);
+    const airport = scope.getByText(airTraffic!.label).parentElement as HTMLElement;
+    expect(within(airport).queryByText(/ultima modifica della fonte/i)).not.toBeInTheDocument();
+    expect(scope.getByText(/non alla disponibilità dell’API demografica canonica/i))
+      .toBeInTheDocument();
     expect(
       scope.getByText(/Rilascio ISTAT · Materializzazione verificata/i),
     ).toBeInTheDocument();

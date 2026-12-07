@@ -623,10 +623,16 @@ function AirTrafficPeriodSummary({
     <section
       className="mt-4 rounded-lg border border-border bg-muted/20 p-3 sm:p-4"
       aria-label="Ultimo mese dell’anno selezionato"
+      aria-describedby="airport-monthly-summary-source"
     >
-      <h3 className="mb-2 text-sm font-semibold capitalize text-foreground">
-        <time dateTime={record.month}>{formatMonth(record.month)}</time>
-      </h3>
+      <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h3 className="text-sm font-semibold capitalize text-foreground">
+          <time dateTime={record.month}>{formatMonth(record.month)}</time>
+        </h3>
+        <p id="airport-monthly-summary-source" className="text-xs text-muted-foreground">
+          Dati mensili Assaeroporti
+        </p>
+      </div>
       <dl className="grid grid-cols-3 gap-2 text-sm">
         <div>
           <dt className="text-xs text-muted-foreground">Passeggeri totali</dt>

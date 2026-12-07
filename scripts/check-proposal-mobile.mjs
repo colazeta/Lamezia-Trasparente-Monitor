@@ -1,0 +1,114 @@
+/** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { setTimeout as sleep } from "node:timers/promises";
+
+const app = "http://127.0.0.1:4173";
+const driver = "http://127.0.0.1:9515";
+const proposal = "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026";
+const meeting = "albo-2026-287714-commissione-iii-2026-11-30";
+const proposalPath = `/proposte-civiche?proposta=${proposal}`;
+const meetingPath = `/convocazioni/${meeting}`;
+
+async function request(path, method = "GET", data = undefined) {
+  const res = await fetch(driver + path, {
+    method,
+    headers: data === undefined ? undefined : { "Content-Type": "application/json" },
+    body: data === undefined ? undefined : JSON.stringify(data),
+    signal: AbortSignal.timeout(20_000),
+  });
+  const { value } = await res.json();
+  if (!res.ok) throw new Error(`ChromeDriver ${method} ${path.split("/").at(-1)}: ${value?.error ?? res.status}`);
+  return value;
+}
+
+async function until(label, check) {
+  let last;
+  for (let i = 0; i < 80; i++) {
+    try {
+      if (await check()) return;
+    } catch (error) {
+      last = error;
+    }
+    await sleep(250);
+  }
+  throw new Error(`${label}: not reached`, { cause: last });
+}
+
+const service = spawn("chromedriver", ["--port=9515", "--allowed-ips=127.0.0.1"], { stdio: "inherit" });
+let launchError;
+service.on("error", (error) => { launchError = error; });
+let session;
+try {
+  await until("Static app", async () => (await fetch(app, { signal: AbortSignal.timeout(1000) })).ok);
+  await until("ChromeDriver", async () => {
+    if (launchError) throw launchError;
+    return (await request("/status")).ready;
+  });
+  const started = await request("/session", "POST", { capabilities: { alwaysMatch: {
+    browserName: "chrome",
+    "goog:chromeOptions": {
+      args: ["--headless=new", "--disable-background-networking"],
+      mobileEmulation: { deviceMetrics: { width: 390, height: 844, pixelRatio: 2, mobile: true, touch: true } },
+    },
+  } } });
+  assert.ok(started.sessionId, "Requires a live Chrome session");
+  session = `/session/${started.sessionId}`;
+
+  const run = (script, args = []) => request(`${session}/execute/sync`, "POST", { script, args });
+  const first = `section[aria-label="Sedute collegate"] a[href="${meetingPath}"]`;
+  const second = `section[aria-label="Proposte civiche collegate"] a[href="${proposalPath}"]`;
+  const has = (selector) => run("return Boolean(document.querySelector(arguments[0]))", [selector]);
+  async function checkLayout(selector) {
+    const actual = await run(`
+      const el = document.querySelector(arguments[0]);
+      const rect = el.getBoundingClientRect();
+      return { viewport: innerWidth, touches: navigator.maxTouchPoints,
+        horizontalOverflow: document.documentElement.scrollWidth - innerWidth,
+        targetHeight: rect.height, withinHorizontalViewport: rect.left >= 0 && rect.right <= innerWidth + 1 };
+    `, [selector]);
+    assert.equal(actual.viewport, 390, "Must use a 390px mobile layout viewport");
+    assert.ok(actual.touches > 0, "Must emulate a touch device");
+    assert.ok(actual.horizontalOverflow <= 1, "The page must not spill horizontally at 390px");
+    assert.ok(actual.targetHeight >= 44 && actual.withinHorizontalViewport, "Link must be a reachable 44px touch target");
+  }
+  async function tap(selector) {
+    const point = await run(`
+      const el = document.querySelector(arguments[0]);
+      el.scrollIntoView({block:"center"});
+      const r = el.getBoundingClientRect();
+      return {x:Math.floor(r.x + r.width/2),y:Math.floor(r.y + r.height/2)};
+    `, [selector]);
+    await request(`${session}/actions`, "POST", { actions: [{ type: "pointer", id: "finger",
+      parameters: { pointerType: "touch" }, actions: [
+        { type: "pointerMove", duration: 0, origin: "viewport", ...point },
+        { type: "pointerDown", button: 0 }, { type: "pointerUp", button: 0 },
+      ] }] });
+  }
+  async function checkEvidence(section) {
+    assert.equal(await run(`
+      const region = document.querySelector(arguments[0]);
+      return region.textContent.includes("non prova discussione") &&
+        [...region.querySelectorAll("a")].some(a => a.textContent.includes("Convocazione ufficiale"));
+    `, [section]), true, "Source link and limitation must stay visible");
+  }
+
+  await request(`${session}/url`, "POST", { url: app + proposalPath });
+  await until("Shared dossier URL", () => has(first));
+  await checkLayout(first);
+  await checkEvidence('section[aria-label="Sedute collegate"]');
+  await tap(first);
+  await until("Commissione URL and reverse link", async () => (
+    (await request(`${session}/url`)) === app + meetingPath && await has(second)
+  ));
+  await checkLayout(second);
+  await checkEvidence('section[aria-label="Proposte civiche collegate"]');
+  await tap(second);
+  await until("Return to the same dossier", async () => (
+    (await request(`${session}/url`)) === app + proposalPath && await has(first)
+  ));
+  console.log("Mobile Chrome 390px: shared dossier URL, touch navigation in both directions, citation and limitation, no horizontal overflow.");
+} finally {
+  if (session) await request(session, "DELETE").catch(() => {});
+  service.kill();
+}

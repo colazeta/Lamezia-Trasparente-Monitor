@@ -40,7 +40,7 @@ export function ProposalSessionLinks({ proposalId }: { proposalId: string }) {
           <li key={relation.id}>
             <Link
               href={`/convocazioni/${relation.session.id}`}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
             >
               {relation.session.title.value ?? "Consulta la seduta"}
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -67,7 +67,7 @@ export function SessionProposalLinks({ sessionId }: { sessionId: string }) {
           <li key={relation.id}>
             <Link
               href={proposalDossierHref(relation.proposal.id)}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
             >
               {relation.proposal.title}
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
