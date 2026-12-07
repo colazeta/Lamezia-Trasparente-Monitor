@@ -36,14 +36,22 @@ const THEME_ICONS: Record<string, ReactNode> = {
   "population-society": <Users className="h-4 w-4" />,
 };
 
+export const statusDatasetButtonId = (id: string) => `opendata-status-open-${id}`;
+
 interface OpenDataThemeLibraryProps {
   selectedThemeId: string | null;
   onSelectTheme: (themeId: string | null) => void;
+  onOpenStatusDataset?: (datasetId: string) => void;
+  statusOpen?: boolean;
+  onStatusToggle?: (open: boolean) => void;
 }
 
 export function OpenDataThemeLibrary({
   selectedThemeId,
   onSelectTheme,
+  onOpenStatusDataset,
+  statusOpen,
+  onStatusToggle,
 }: OpenDataThemeLibraryProps) {
   const publishedThemes = [...OPEN_DATA_THEME_LIBRARY]
     .filter((theme) => theme.datasets.length > 0)
@@ -195,7 +203,12 @@ export function OpenDataThemeLibrary({
         ))}
       </div>
 
-      <details className="group mt-3 rounded-lg border border-border/70 bg-muted/25 px-3 text-sm">
+      <details
+        className="group mt-3 rounded-lg border border-border/70 bg-muted/25 px-3 text-sm"
+        id="opendata-series-status"
+        open={statusOpen}
+        onToggle={(event) => onStatusToggle?.(event.currentTarget.open)}
+      >
         <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 marker:hidden">
           <span className="font-semibold text-primary group-hover:underline">
             Aggiornamento e fonti
@@ -239,15 +252,30 @@ export function OpenDataThemeLibrary({
                   {series.source_cadence_label} ·{" "}
                   {series.automation_status_label}
                 </p>
-                <a
-                  className="mt-1 inline-flex min-h-11 items-center gap-1 text-xs font-medium text-primary hover:underline"
-                  href={series.source_url}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  Fonte ufficiale
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
+                <div className="mt-1 flex flex-wrap gap-x-3">
+                  {onOpenStatusDataset && publishedThemes.some((theme) =>
+                    theme.datasets.some((dataset) => dataset.id === series.id)
+                  ) && (
+                    <button
+                      aria-label={`Apri dataset: ${series.label}`}
+                      className="inline-flex min-h-11 items-center rounded-sm text-xs font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                      id={statusDatasetButtonId(series.id)}
+                      onClick={() => onOpenStatusDataset(series.id)}
+                      type="button"
+                    >
+                      Apri dataset
+                    </button>
+                  )}
+                  <a
+                    className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-primary hover:underline"
+                    href={series.source_url}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    Fonte ufficiale
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             );
           })}

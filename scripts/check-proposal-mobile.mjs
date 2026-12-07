@@ -163,6 +163,27 @@ try {
       await has("main h1"));
   console.log("Mobile Chrome 390px: the home links directly to the current Albo and to Open Data without opening a disclosure.");
 
+  const dataStatus = "#opendata-series-status";
+  const dataStatusSummary = `${dataStatus} summary`;
+  const airportStatusButton = `${dataStatus} #opendata-status-open-lamezia-air-traffic-monthly`;
+  await until("Open Data status disclosure", () => has(dataStatusSummary));
+  await checkLayout(dataStatusSummary);
+  await tap(dataStatusSummary);
+  await until("Open datasets from the disclosed status cards", () =>
+    run("return Boolean(document.querySelector(arguments[0])?.open)", [dataStatus]));
+  await checkLayout(airportStatusButton);
+  await tap(airportStatusButton);
+  const airportDetail = "#opendata-dataset-navigation";
+  await until("Open the airport detail with focus and a shareable URL", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("dataset") === "lamezia-air-traffic-monthly" &&
+      await run("return document.activeElement?.matches(arguments[0])", [airportDetail]));
+  await tap(`${airportDetail} button`);
+  await until("Return to the same open status card with focus", async () =>
+    new URL(await request(`${session}/url`)).search === "" &&
+      await run("return document.querySelector(arguments[0])?.open && document.activeElement?.matches(arguments[1])",
+        [dataStatus, airportStatusButton]));
+  console.log("Mobile Chrome 390px: Open Data freshness card opens the airport detail and restores the same visible control on return.");
+
   // Keep the published Dec 9–11 example reproducible after those dates.
   const cdp = (cmd, params) =>
     request(`${session}/goog/cdp/execute`, "POST", { cmd, params });

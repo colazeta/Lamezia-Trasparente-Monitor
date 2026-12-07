@@ -53,6 +53,27 @@ describe("OpenData climate territory card", () => {
     } as ReturnType<typeof useListOpendataDatasets>);
   });
 
+  it("opens a dataset from its update card and returns to the same status control and theme", () => {
+    window.history.replaceState({}, "", "/opendata?tema=climate-territory");
+    render(<Opendata />);
+
+    const disclosure = document.getElementById("opendata-series-status")!;
+    expect(disclosure).not.toHaveAttribute("open");
+    fireEvent.click(within(disclosure).getByText("Aggiornamento e fonti"));
+    const control = within(disclosure).getByRole("button", { name: /Apri dataset:.*traffico aeroportuale/i });
+    fireEvent.click(control);
+
+    const detail = document.getElementById("opendata-dataset-navigation")!;
+    expect(detail).toHaveFocus();
+    expect(window.location.search).toContain("dataset=lamezia-air-traffic-monthly");
+    fireEvent.click(within(detail).getByRole("button", { name: "Torna ai dataset" }));
+
+    const restored = document.getElementById("opendata-series-status")!;
+    expect(restored).toHaveAttribute("open");
+    expect(within(restored).getByRole("button", { name: /Apri dataset:.*traffico aeroportuale/i })).toHaveFocus();
+    expect(window.location.search).toBe("?tema=climate-territory");
+  });
+
   it("opens a shared demographic deep-link and preserves its theme on return", async () => {
     window.history.replaceState(
       {},
@@ -338,11 +359,11 @@ describe("OpenData climate territory card", () => {
     expect(window.location.search).toBe("?tema=mobility-connections");
   });
 
-  it("shows official local bus timetables and rail notices only in the mobility topic", () => {
+  it("shows official local bus timetables and rail notices only in the mobility topic", async () => {
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     const { unmount } = render(<Opendata />);
 
-    const reference = screen.getByRole("region", { name: "Orari e avvisi di viaggio" });
+    const reference = await screen.findByRole("region", { name: "Orari e avvisi di viaggio" });
     expect(within(reference).getByText(/non bastano per calcolare le coincidenze/))
       .toBeInTheDocument();
     const source = within(reference).getByRole("link", { name: "Consulta gli orari del gestore" });
