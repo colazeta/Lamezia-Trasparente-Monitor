@@ -31,3 +31,18 @@ describe("temporary municipal road notices", () => {
     expect(screen.queryByRole("heading", { name: "Viabilità temporanea" })).not.toBeInTheDocument();
   });
 });
+
+describe("market date amendment", () => {
+  it("uses the official source and the Rome-local day without suggesting a closure", () => {
+    const { rerender } = render(<TemporaryRoadNotices now={new Date("2026-12-06T22:59:59Z")} />);
+    const link = { name: /avviso del comune sul mercato/i };
+    expect(screen.queryByRole("link", link)).not.toBeInTheDocument();
+    rerender(<TemporaryRoadNotices now={new Date("2026-12-06T23:00:00Z")} />);
+    expect(screen.getByRole("link", link)).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/2090550");
+    expect(screen.getByText("lunedì 7 dicembre 2026")).toHaveAttribute("datetime", "2026-12-07");
+    expect(screen.getByText(/Nuova area Pino Cosentino/)).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Viabilità temporanea" })).toBeVisible();
+    rerender(<TemporaryRoadNotices now={new Date("2026-12-07T23:00:00Z")} />);
+    expect(screen.queryByRole("link", link)).not.toBeInTheDocument();
+  });
+});

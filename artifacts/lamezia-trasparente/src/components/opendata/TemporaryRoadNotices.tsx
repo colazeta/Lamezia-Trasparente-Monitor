@@ -33,12 +33,36 @@ const notices = [
   },
 ] as const;
 
+const marketNoticeUrl = "https://comune.lamezia-terme.cz.it/it/news/2090550";
+
+function MarketScheduleNotice() {
+  return (
+    <section aria-labelledby="market-schedule-notice" className="mt-4 rounded-md border border-card-border p-3">
+      <h3 id="market-schedule-notice" className="break-words text-sm font-bold text-foreground">
+        Mercato di via Cataldi/Vercillo: anticipato a lunedì 7 dicembre
+      </h3>
+      <p className="mt-1 break-words text-sm text-muted-foreground">
+        Il mercato del martedì, nella Nuova area Pino Cosentino, si tiene
+        {" "}<time dateTime="2026-12-07">lunedì 7 dicembre 2026</time> anziché martedì 8.
+      </p>
+      <a className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        href={marketNoticeUrl}>
+        Avviso del Comune sul mercato (ordinanza 308/2026)
+        <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
 export function TemporaryRoadNotices({ now = new Date() }: { now?: Date } = {}) {
   const today = romeDay.format(now);
   const items = notices.filter((item) => item.checked <= today && today <= item.ends);
-  if (!items.length) return null;
+  const showMarket = today === "2026-12-07";
+  if (!items.length && !showMarket) return null;
   return (
     <div className="mt-4 border-t border-card-border pt-3">
+      {showMarket && <MarketScheduleNotice />}
+      {items.length > 0 && <div className={showMarket ? "mt-4" : undefined}>
       <h3 className="text-sm font-bold text-foreground">Viabilità temporanea</h3>
       <p className="mt-1 text-sm text-muted-foreground">
         Avvisi selezionati dall’Albo comunale, non una mappa del traffico in tempo reale. Orari locali.
@@ -66,6 +90,7 @@ export function TemporaryRoadNotices({ now = new Date() }: { now?: Date } = {}) 
           );
         })}
       </ul>
+      </div>}
     </div>
   );
 }
