@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 
 import { GenericDatasetDetail } from "@/components/opendata/GenericDatasetDetail";
-import { OpenDataThemeLibrary } from "@/components/opendata/OpenDataThemeLibrary";
+import { OpenDataThemeLibrary, statusDatasetButtonId } from "@/components/opendata/OpenDataThemeLibrary";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -187,6 +187,8 @@ export function Opendata() {
   const [selectedDatasetId, setSelectedDatasetId] = useState<string | null>(
     initialSelection.datasetId,
   );
+  const [statusOpen, setStatusOpen] = useState(false);
+  const statusOrigin = useRef<{ themeId: string | null } | null>(null);
   const [catalogSearch, setCatalogSearch] = useState("");
   const [debouncedCatalogSearch, setDebouncedCatalogSearch] = useState("");
 
@@ -224,9 +226,11 @@ export function Opendata() {
     writeOpenDataArchiveSelection(themeId, null);
   };
 
-  const selectDataset = (datasetId: string) => {
+  const selectDataset = (datasetId: string, fromStatus = false) => {
     const item = archiveItems.find((entry) => entry.dataset.id === datasetId);
     if (!item) return;
+    statusOrigin.current = fromStatus ? { themeId: selectedThemeId } : null;
+    if (fromStatus) setStatusOpen(true);
     nextFocus.current = DATASET_DETAIL_FOCUS_ID;
     setSelectedThemeId(item.theme.id);
     setSelectedDatasetId(item.dataset.id);
@@ -234,9 +238,17 @@ export function Opendata() {
   };
 
   const closeDataset = () => {
-    if (selectedDatasetId) nextFocus.current = datasetButtonId(selectedDatasetId);
+    const origin = statusOrigin.current;
+    statusOrigin.current = null;
+    const returnTheme = origin ? origin.themeId : selectedThemeId;
+    if (selectedDatasetId) {
+      nextFocus.current = origin
+        ? statusDatasetButtonId(selectedDatasetId)
+        : datasetButtonId(selectedDatasetId);
+    }
+    setSelectedThemeId(returnTheme);
     setSelectedDatasetId(null);
-    writeOpenDataArchiveSelection(selectedThemeId, null);
+    writeOpenDataArchiveSelection(returnTheme, null);
   };
 
   return (
@@ -260,7 +272,10 @@ export function Opendata() {
       ) : (
         <>
           <OpenDataThemeLibrary
+            onOpenStatusDataset={(datasetId) => selectDataset(datasetId, true)}
             onSelectTheme={selectTheme}
+            onStatusToggle={setStatusOpen}
+            statusOpen={statusOpen}
             selectedThemeId={selectedThemeId}
           />
 
