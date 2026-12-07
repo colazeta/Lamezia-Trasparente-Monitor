@@ -114,6 +114,17 @@ describe("proposte civiche", () => {
       "href",
       "/convocazioni/editorial-consiglio-aperto-scordovillo-2026-11",
     );
+    const housingNotice = within(update).getByRole("region", {
+      name: "ATERP: ricerca di immobili in vendita a Lamezia",
+    });
+    expect(within(housingNotice).getByText("18 dicembre 2026 alle 23:59"))
+      .toHaveAttribute("datetime", "2026-12-18T23:59:00+01:00");
+    expect(within(housingNotice).getByText(/non a chi cerca un alloggio da ottenere in assegnazione/))
+      .toBeInTheDocument();
+    expect(within(housingNotice).getByRole("link", { name: "Leggi l’avviso ufficiale ATERP (PDF)" }))
+      .toHaveAttribute("href", "https://www.aterpcalabria.it/wp-content/uploads/2026/11/20261124_avviso_pubblico_UIA3.pdf#page=3");
+    expect(within(update).getByRole("link", { name: "Ministero dell’Interno: stessi dati (4 dicembre)" }))
+      .toHaveAttribute("href", "https://www.interno.gov.it/it/notizie/insediamento-scordovillo-proseguono-attivita-demolizione-dei-manufatti-abusivi-e-bonifica-dellarea");
     expect(update.closest("details")).toBeNull();
   }, 60_000); // Rendering dell’archivio completo in CI concorrente.
 

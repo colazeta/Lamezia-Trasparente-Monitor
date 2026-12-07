@@ -41,6 +41,18 @@ const LEGACY_AIR_TRAFFIC_HASH = "#trasporto-aereo-lamezia";
 const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
+const TemporaryRoadNotices = lazy(async () => ({
+  default: (await import("@/components/opendata/TemporaryRoadNotices")).TemporaryRoadNotices,
+}));
+
+const WasteSourceReferences = lazy(async () => ({
+  default: (await import("@/components/opendata/WasteSourceReferences")).WasteSourceReferences,
+}));
+
+const NurserySourceReferences = lazy(async () => ({
+  default: (await import("@/components/opendata/NurserySourceReferences")).NurserySourceReferences,
+}));
+
 const AirTrafficDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/AirTrafficDatasetCard"))
     .AirTrafficDatasetCard,
@@ -295,6 +307,7 @@ export function Opendata() {
                   <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
                 </a>
               </div>
+              <Suspense fallback={null}><TemporaryRoadNotices /></Suspense>
             </section>
           )}
 
@@ -335,6 +348,14 @@ export function Opendata() {
                 <ExternalLink aria-hidden="true" className="h-4 w-4" />
               </a>
             </section>
+          )}
+
+          {selectedTheme?.id === "climate-territory" && (
+            <Suspense fallback={null}><WasteSourceReferences /></Suspense>
+          )}
+
+          {selectedTheme?.id === "population-society" && (
+            <Suspense fallback={null}><NurserySourceReferences /></Suspense>
           )}
 
           <MunicipalCatalog
