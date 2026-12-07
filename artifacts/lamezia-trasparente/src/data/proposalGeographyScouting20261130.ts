@@ -1,5 +1,23 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+  "videosorveglianza-urbana-liberali-2026": {
+    "label": "Intero territorio comunale di Lamezia Terme",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "points": [],
+    "note": "La richiesta riguarda il servizio sull'intero territorio comunale; nessuna coordinata. Fonte: https://www.lameziaterme.it/sicurezza-lamezia-liberali-che-fine-ha-fatto-videosorveglianza/"
+  },
+  "polizia-locale-confronto-sindacale-csa-cisal-2026": {
+    "label": "Intero territorio comunale di Lamezia Terme",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "points": [],
+    "note": "La richiesta riguarda il servizio sull'intero territorio comunale; nessuna coordinata. Fonte: https://cityonelamezia.it/2026/12/05/lamezia-tensione-sulla-riorganizzazione-della-polizia-locale-il-sindacato-si-rivolge-alla-prefettura/"
+  },
   "polizia-locale-mobilita-serratore-vescio-2026": {
   "label": "Intero territorio comunale di Lamezia Terme",
   "scope": "citywide",

@@ -80,6 +80,17 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "videosorveglianza-urbana-liberali-2026": {
+    "status": "partially_verified",
+    "primaryAuthority": {
+      "id": "comune-lamezia-terme",
+      "label": "Comune di Lamezia Terme",
+      "level": "municipal",
+      "sourceLabel": "Ministero dell'Interno — scheda POC Videosorveglianza urbana, Comune beneficiario",
+      "sourceUrl": "https://ponlegalita.interno.gov.it/node/12020"
+    },
+    "note": "La scheda ministeriale individua il Comune beneficiario del progetto da 250.000 euro; lo schema DUP comunale (pp. 92 e 134, https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/dup/2026-2028/dup-2026-2028.pdf#page=134) documenta il programma e la sala di controllo. Valutazione limitata al progetto comunale, non alle competenze sui pattugliamenti delle altre forze dell'ordine. Nessuna inferenza dal destinatario o prova di completamento."
+  },
   "polizia-locale-mobilita-serratore-vescio-2026": {
   "status": "partially_verified",
   "primaryAuthority": {
