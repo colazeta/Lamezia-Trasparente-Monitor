@@ -141,6 +141,27 @@ try {
       await run('return [...document.querySelectorAll("h1")].some(h => h.textContent.trim() === "Proposte civiche")')
   ));
   console.log("Mobile Chrome 390px: mobile search, session type and caveat, touch fallback to the proposal archive without a dossier.");
+  const utilities = 'nav[aria-label="Atti e dati del Comune"]';
+  const homeAlbo = `${utilities} a[href="/albo"]`;
+  const homeOpenData = `${utilities} a[href="/opendata"]`;
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await until("Home links to acts and data without expanding a disclosure", async () =>
+    await has(homeAlbo) && await has(homeOpenData));
+  await checkLayout(homeAlbo);
+  await checkLayout(homeOpenData);
+  await tap(homeAlbo);
+  await until("Current Albo and link to municipal source", async () =>
+    new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/albo" &&
+      await has("#albo-comune-rilevazione") &&
+      await run(`return Boolean(document.querySelector("#albo-comune-rilevazione")
+        ?.closest("section")?.querySelector("a[href^='https://']"))`));
+  await request(`${session}/back`, "POST", {});
+  await until("Return to the public home", () => has(homeOpenData));
+  await tap(homeOpenData);
+  await until("Open Data page", async () =>
+    new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/opendata" &&
+      await has("main h1"));
+  console.log("Mobile Chrome 390px: the home links directly to the current Albo and to Open Data without opening a disclosure.");
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();
