@@ -359,11 +359,11 @@ describe("OpenData climate territory card", () => {
     expect(window.location.search).toBe("?tema=mobility-connections");
   });
 
-  it("shows official local bus timetables and rail notices only in the mobility topic", () => {
+  it("shows official local bus timetables and rail notices only in the mobility topic", async () => {
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     const { unmount } = render(<Opendata />);
 
-    const reference = screen.getByRole("region", { name: "Orari e avvisi di viaggio" });
+    const reference = await screen.findByRole("region", { name: "Orari e avvisi di viaggio" });
     expect(within(reference).getByText(/non bastano per calcolare le coincidenze/))
       .toBeInTheDocument();
     const source = within(reference).getByRole("link", { name: "Consulta gli orari del gestore" });
