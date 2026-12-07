@@ -70,7 +70,7 @@ try {
     assert.equal(actual.viewport, 390, "Must use a 390px mobile layout viewport");
     assert.ok(actual.touches > 0, "Must emulate a touch device");
     assert.ok(actual.horizontalOverflow <= 1, "The page must not spill horizontally at 390px");
-    assert.ok(actual.targetHeight >= 44 && actual.withinHorizontalViewport, "Link must be a reachable 44px touch target");
+    assert.ok(actual.targetHeight >= 44 && actual.withinHorizontalViewport, "Control must be a reachable 44px touch target");
   }
   async function tap(selector) {
     const point = await run(`
@@ -108,6 +108,39 @@ try {
     (await request(`${session}/url`)) === app + proposalPath && await has(first)
   ));
   console.log("Mobile Chrome 390px: shared dossier URL, touch navigation in both directions, citation and limitation, no horizontal overflow.");
+
+  const menu = 'button[aria-label="Apri menu"]';
+  const trigger = 'button[aria-label="Cerca nel sito"]';
+  const input = '[role="dialog"] input[role="combobox"]';
+  const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
+  await until("Mobile menu button", () => has(menu));
+  await tap(menu);
+  await until("Search in the mobile menu", () => has(trigger));
+  await tap(trigger);
+  await until("Search input", () => has(input));
+  const target = await request(`${session}/element`, "POST", { using: "css selector", value: input });
+  const elementId = target["element-6066-11e4-a52e-4f735466cecf"];
+  assert.ok(elementId, "Input must be a real WebDriver element");
+  const type = (text) => request(`${session}/element/${elementId}/value`, "POST", { text });
+
+  await type("Scordovillo");
+  await until("Editorial session result label and caveat", () => run(`
+    return [...document.querySelectorAll('[role="option"]')].some(option => {
+      const t = option.innerText;
+      return t.includes("Consiglio comunale aperto su Scordovillo") &&
+        t.includes("Seduta") && t.includes("Stato della seduta non verificato");
+    });
+  `));
+  // Control-A followed by WebDriver NULL, which releases the Control key.
+  await type("\uE009a\uE000zzzzinesistente");
+  await until("No-match route to the proposal archive", () => has(archive));
+  await checkLayout(archive);
+  await tap(archive);
+  await until("Proposal archive, without a fabricated dossier", async () => (
+    (await request(`${session}/url`)) === app + "/proposte-civiche" &&
+      await run('return [...document.querySelectorAll("h1")].some(h => h.textContent.trim() === "Proposte civiche")')
+  ));
+  console.log("Mobile Chrome 390px: mobile search, session type and caveat, touch fallback to the proposal archive without a dossier.");
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();
