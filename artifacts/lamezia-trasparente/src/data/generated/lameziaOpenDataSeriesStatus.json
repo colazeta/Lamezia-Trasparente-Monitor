@@ -11,7 +11,7 @@
       "latest_observation_label": "6 dic 2026",
       "latest_observation_note": null,
       "source_modified_at": null,
-      "materialised_at": "2026-12-07T02:31:45.841Z",
+      "materialised_at": "2026-12-07T14:38:42.164Z",
       "cadence": "daily",
       "cadence_label": "Fonte giornaliera",
       "source_cadence": "daily",
@@ -20,7 +20,7 @@
       "monitoring_cadence_label": "Controllo giornaliero",
       "automation_status": "active",
       "automation_status_label": "Controllo automatico previsto",
-      "update_policy": "Aggiornamento giornaliero pianificato al mattino presto (Europe/Rome): la pipeline richiede il giorno precedente e pubblica il JSON statico solo se la fonte restituisce nuovi dati completi."
+      "update_policy": "Aggiornamento giornaliero pianificato (Europe/Rome): la pipeline cerca il giorno precedente e confronta una finestra recente con ERA5-Seamless quando disponibile. Pubblica solo nuovi dati completi o correzioni verificate."
     },
     {
       "id": "lamezia-air-traffic-monthly",

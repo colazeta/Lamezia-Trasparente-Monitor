@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-const runFixture = (callback) => {
+const runFixture = (callback, start = "2026-12-03") => {
   const dir = mkdtempSync(join(tmpdir(), "lamezia-climate-cutoff-"));
   try {
     const script = join(dir, "scripts/build-lamezia-climate-data.mjs");
@@ -19,32 +19,45 @@ const runFixture = (callback) => {
     const meta = join(generated, "lameziaClimateDaily.metadata.json");
     const originalMeta = {
       schema_version: 1, dataset_id: "lamezia-climate-daily", latest_data_point: "2026-12-04",
-      record_count: 2, generated_at: "2026-12-05T08:30:00Z", source_url: "archive-fixture",
+      record_count: (Date.parse("2026-12-04") - Date.parse(start)) / 86_400_000 + 1, generated_at: "2026-12-05T08:30:00Z", source_url: "archive-fixture",
     };
     writeFileSync(meta, JSON.stringify(originalMeta));
     writeFileSync(data, JSON.stringify({
       metadata: {
         generated_at: originalMeta.generated_at, latest_complete_date: originalMeta.latest_data_point,
         source_url: originalMeta.source_url, source_recent_url: "forecast-fixture",
-        source_recent_request_count: 1,
+        source_recent_request_count: 1, source_recent_fetch_start_date: "2026-12-03",
       },
-      daily: ["2026-12-03", "2026-12-04"].map(date => ({
+      daily: Array.from({ length: originalMeta.record_count }, (_, i) =>
+        new Date(Date.parse(start) + i * 86_400_000).toISOString().slice(0, 10)).map(date => ({
         date, tMean: 10, tMin: 5, tMax: 15, precipitation: 0,
       })),
     }));
     const mock = join(dir, "mock-source.mjs");
     writeFileSync(mock, `globalThis.fetch = async (input) => {
+      const url = new URL(input);
+      const date = url.searchParams.get("end_date");
+      if (process.env.FIXTURE_RECONCILIATION && date === "2026-11-29") {
+        if (url.hostname !== "archive-api.open-meteo.com" || url.searchParams.get("start_date") !== "2026-11-24" || url.searchParams.get("models") !== "era5_seamless") throw new Error("Unsafe archive range");
+        if (process.env.FIXTURE_RECONCILIATION === "denied") return Response.json({}, {status: 503});
+        const time = Array.from({length: 6}, (_, i) => "2026-11-" + (24+i));
+        const values = v => time.map(() => v);
+        const temperature_2m_mean = values(10);
+        if (process.env.FIXTURE_RECONCILIATION === "changed") temperature_2m_mean[5] = 11;
+        if (process.env.FIXTURE_RECONCILIATION === "incomplete") time[5] = "2026-11-28";
+        return Response.json({daily: {time, temperature_2m_mean, temperature_2m_min: values(5),
+          temperature_2m_max: values(15), precipitation_sum: values(0)}});
+      }
       if (!process.env.FIXTURE_SOURCE_DAY) throw new Error("Unexpected source fetch");
-      const date = new URL(input).searchParams.get("end_date");
       if (date !== process.env.FIXTURE_SOURCE_DAY) throw new Error("Wrong fixture range");
       return Response.json({daily: {time: [date], temperature_2m_mean: [11],
         temperature_2m_min: [7], temperature_2m_max: [14], precipitation_sum: [0]}});
     };\n`);
-    const run = (requestedEnd, sourceDay = "") => execFileSync(process.execPath,
+    const run = (requestedEnd, sourceDay = "", mode = "") => execFileSync(process.execPath,
       ["--import", mock, script], { encoding: "utf8", stdio: "pipe", env: {
-        ...process.env, LAMEZIA_CLIMATE_START_DATE: "2026-12-03",
+        ...process.env, LAMEZIA_CLIMATE_START_DATE: start,
         LAMEZIA_CLIMATE_END_DATE: requestedEnd, LAMEZIA_CLIMATE_FULL_REFRESH: "0",
-        FIXTURE_SOURCE_DAY: sourceDay,
+        FIXTURE_SOURCE_DAY: sourceDay, FIXTURE_RECONCILIATION: mode,
       } });
     callback({ data, meta, run });
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -78,3 +91,28 @@ test("a genuinely new complete day still builds both files", () => runFixture(
     assert.equal(updated.generated_at, result.metadata.generated_at);
   },
 ));
+
+test("reconciles one verified mature day without relabeling the latest Forecast day", () => runFixture(
+  ({ data, meta, run }) => {
+    const before = JSON.parse(readFileSync(data, "utf8"));
+    assert.match(run("2026-12-04", "", "changed"), /Wrote 17 daily climate records/);
+    const after = JSON.parse(readFileSync(data, "utf8"));
+    assert.equal(after.daily.length, before.daily.length);
+    assert.deepEqual(after.metadata.source_reconciliation_changed_dates, ["2026-11-29"]);
+    assert.equal(after.metadata.source_archive_request_count, 1);
+    assert.equal(after.metadata.source_recent_url, before.metadata.source_recent_url);
+    assert.equal(after.metadata.source_recent_fetch_start_date, "2026-12-03");
+    assert.equal(after.daily.find(x => x.date === "2026-11-29").tMean, 11);
+    assert.equal(after.daily.at(-1).date, JSON.parse(readFileSync(meta, "utf8")).latest_data_point);
+  }, "2026-11-18",
+));
+
+for (const mode of ["unchanged", "incomplete", "denied"]) {
+  test(`an ${mode} archive check never restamps or deletes any published day`, () => runFixture(
+    ({ data, meta, run }) => {
+      const before = [data, meta].map(file => readFileSync(file, "utf8"));
+      assert.match(run("2026-12-04", "", mode), /no verified data change/);
+      assert.deepEqual([data, meta].map(file => readFileSync(file, "utf8")), before);
+    }, "2026-11-18",
+  ));
+}
