@@ -25,6 +25,11 @@ import {
   type OpenDataThemeCategory,
 } from "@/data/opendataThemeCategories";
 
+const sourceDateFormatter = new Intl.DateTimeFormat("it-IT", {
+  dateStyle: "long",
+  timeZone: "Europe/Rome",
+});
+
 const THEME_ICONS: Record<string, ReactNode> = {
   "climate-territory": <CloudSun className="h-4 w-4" />,
   "mobility-connections": <Plane className="h-4 w-4" />,
@@ -190,59 +195,69 @@ export function OpenDataThemeLibrary({
         ))}
       </div>
 
-      <div className="mt-3 rounded-lg border border-border/70 bg-muted/25 px-3 py-2.5 text-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="inline-flex items-center gap-2 text-muted-foreground">
-            <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
-            <span>
-              <strong className="font-semibold text-foreground">
-                {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.total} dataset con
-                stato documentato
-              </strong>{" "}
-              · {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.automated} con controllo
-              automatico previsto
-            </span>
-          </p>
-          <details className="group">
-            <summary className="cursor-pointer list-none font-semibold text-primary marker:hidden hover:underline">
-              Aggiornamento e fonti
-            </summary>
-            <div className="mt-3 grid gap-2 border-t border-border/70 pt-3 sm:grid-cols-2 lg:grid-cols-3">
-              {LAMEZIA_OPEN_DATA_SERIES.map((series) => (
-                <div
-                  className="rounded-md border border-border/70 bg-background px-3 py-2"
-                  key={series.id}
+      <details className="group mt-3 rounded-lg border border-border/70 bg-muted/25 px-3 text-sm">
+        <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 marker:hidden">
+          <span className="font-semibold text-primary group-hover:underline">
+            Aggiornamento e fonti
+          </span>
+          <span className="text-xs text-muted-foreground">
+            {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.total} dataset con stato
+            documentato · {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.automated} con
+            controllo automatico previsto
+          </span>
+        </summary>
+        <div className="grid gap-2 border-t border-border/70 pt-3 sm:grid-cols-2 lg:grid-cols-3">
+          {LAMEZIA_OPEN_DATA_SERIES.map((series) => {
+            const modifiedAt = series.source_modified_at;
+            const parsedDate = modifiedAt ? new Date(modifiedAt) : null;
+            const hasSourceDate = parsedDate && Number.isFinite(parsedDate.getTime());
+            return (
+              <div
+                className="min-w-0 rounded-md border border-border/70 bg-background px-3 py-2"
+                key={series.id}
+              >
+                <p className="text-sm font-semibold text-foreground">
+                  {series.label}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Ultimo dato: {series.latest_observation_label}
+                </p>
+                {series.latest_observation_note && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {series.latest_observation_note}
+                  </p>
+                )}
+                {hasSourceDate && modifiedAt && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Ultima modifica della fonte:{" "}
+                    <time dateTime={modifiedAt}>
+                      {sourceDateFormatter.format(parsedDate)}
+                    </time>
+                  </p>
+                )}
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {series.source_cadence_label} ·{" "}
+                  {series.automation_status_label}
+                </p>
+                <a
+                  className="mt-1 inline-flex min-h-11 items-center gap-1 text-xs font-medium text-primary hover:underline"
+                  href={series.source_url}
+                  rel="noreferrer"
+                  target="_blank"
                 >
-                  <p className="text-xs font-semibold text-foreground">
-                    {series.label}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Ultimo dato: {series.latest_observation_label}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {series.source_cadence_label} ·{" "}
-                    {series.automation_status_label}
-                  </p>
-                  <a
-                    className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
-                    href={series.source_url}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    Fonte ufficiale
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
-                </div>
-              ))}
-            </div>
-            <p className="mt-2 text-xs leading-5 text-muted-foreground">
-              “Ultimo dato” indica il periodo mostrato sul portale, che
-              può essere precedente a quello disponibile nella fonte. Se la fonte non pubblica un periodo di
-              riferimento, il monitor non lo attribuisce.
-            </p>
-          </details>
+                  Fonte ufficiale
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
+            );
+          })}
         </div>
-      </div>
+        <p className="py-2 text-xs leading-5 text-muted-foreground">
+          “Ultimo dato” indica il periodo mostrato sul portale, che può essere
+          precedente a quello disponibile nella fonte. La data di aggiornamento
+          della fonte non è il periodo a cui si riferiscono i dati.
+        </p>
+      </details>
     </section>
   );
 }

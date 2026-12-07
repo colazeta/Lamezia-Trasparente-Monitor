@@ -386,6 +386,29 @@ describe("OpenData climate territory card", () => {
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
   });
 
+  it("separates nursery capacity, funded 2026 targets and the IFEL 2027 framework", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=population-society");
+    render(<Opendata />);
+    const section = await screen.findByRole("region", { name: "Asili nido: posti, fondi e obiettivi" });
+    const panel = within(section);
+    expect(panel.getByText(/77 posti complessivi/)).toHaveTextContent("Non sono posti liberi");
+    expect(panel.getByText(/162 utenti aggiuntivi/)).toHaveTextContent("1.242.225,44");
+    expect(panel.getByText(/361 utenti aggiuntivi/)).toHaveTextContent("2.768.169,04");
+    expect(panel.getByText(/non sono iscrizioni effettive/)).toHaveTextContent("non attesta");
+    const links = panel.getAllByRole("link");
+    expect(links).toHaveLength(3);
+    expect(links.every((link) => !link.hasAttribute("download"))).toBe(true);
+    expect(links[2]).toHaveAttribute("href", "https://obiettiviincomune.fondazioneifel.it/obs/AsiliNido");
+    expect(panel.queryByRole("button", { name: /Apri scheda dataset/ })).not.toBeInTheDocument();
+  });
+
+  it("does not display nursery references in the mobility theme", () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+    expect(screen.queryByRole("region", { name: "Asili nido: posti, fondi e obiettivi" }))
+      .not.toBeInTheDocument();
+  });
+
   it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
     window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
     const { unmount } = render(<Opendata />);

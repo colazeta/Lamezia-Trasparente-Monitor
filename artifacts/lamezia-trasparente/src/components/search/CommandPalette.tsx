@@ -305,6 +305,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 <CommandItem
                   forceMount
                   key={result.id}
+                  className="min-h-11"
                   onSelect={() => runCommand(result.href)}
                   value={`${result.label} ${result.detail} ${result.keywords} ${result.id}`}
                 >
@@ -352,6 +353,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             </CommandItem>
             <CommandItem
               forceMount
+              className="min-h-11"
               value="consulta archivio proposte civiche"
               onSelect={() => runCommand("/proposte-civiche")}
             >

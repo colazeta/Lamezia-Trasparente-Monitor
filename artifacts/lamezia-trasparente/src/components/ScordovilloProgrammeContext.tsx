@@ -9,6 +9,11 @@ const context = {
     "https://www.ansa.it/calabria/notizie/2026/12/03/demolite-altre-tre-abitazioni-nellinsediamento-scordovillo-a-lamezia_701b9dd3-38f3-47da-82dd-11b84d76ef69.html",
   republishedNoteUrl:
     "https://www.catanzaroinforma.it/cronaca/2026/12/03/scordovillo-demolite-tre-abitazioni-abusive-e-ricollocate-15-persone/435700/",
+  ministryNoteUrl:
+    "https://www.interno.gov.it/it/notizie/insediamento-scordovillo-proseguono-attivita-demolizione-dei-manufatti-abusivi-e-bonifica-dellarea",
+  housingNoticeUrl:
+    "https://www.aterpcalabria.it/wp-content/uploads/2026/11/20261124_avviso_pubblico_UIA3.pdf#page=3",
+  housingDeadline: "2026-12-18T23:59:00+01:00",
   editorialArchiveRoute:
     "/convocazioni/editorial-consiglio-aperto-scordovillo-2026-11",
 } as const;
@@ -58,6 +63,11 @@ export function ScordovilloProgrammeContext({
       </p>
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
         <li>
+          <a className="font-semibold text-primary underline" href={context.ministryNoteUrl}>
+            Ministero dell’Interno: stessi dati (4 dicembre)
+          </a>
+        </li>
+        <li>
           <a
             className="font-semibold text-primary underline"
             href={context.sourceUrl}
@@ -82,6 +92,29 @@ export function ScordovilloProgrammeContext({
           </Link>
         </li>
       </ul>
+      <section
+        aria-labelledby="scordovillo-avviso-aterp"
+        className="space-y-1 border-t border-border pt-2"
+      >
+        <h4 id="scordovillo-avviso-aterp" className="text-sm font-semibold">
+          ATERP: ricerca di immobili in vendita a Lamezia
+        </h4>
+        <p className="text-sm leading-relaxed">
+          L’avviso UIA3 si rivolge a chi offre un immobile in vendita, non a chi
+          cerca un alloggio da ottenere in assegnazione. Le offerte devono arrivare
+          entro il{" "}
+          <time dateTime={context.housingDeadline} className="font-semibold">
+            18 dicembre 2026 alle 23:59
+          </time>
+          {" "}(ora italiana).
+        </p>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          L’articolo 2 del PDF indica come inviare l’offerta, anche per chi non ha la PEC.
+        </p>
+        <a className="text-sm font-semibold text-primary underline" href={context.housingNoticeUrl}>
+          Leggi l’avviso ufficiale ATERP (PDF)
+        </a>
+      </section>
     </aside>
   );
 }
