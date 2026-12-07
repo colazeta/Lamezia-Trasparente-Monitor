@@ -2,7 +2,6 @@ import { Link } from "wouter";
 import { ArrowRight, Calendar, Landmark, Search, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageMeta } from "@/components/seo/PageMeta";
-import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import {
   councilSessionV0StatusLabels,
@@ -36,11 +35,9 @@ export const HOME_PRIMARY_GATEWAYS = [
 ] as const;
 
 const OTHER_TOPICS = [
-  ["Atti e documenti del Comune", "/albo"],
   ["Progetti PNRR", "/pnrr"],
   ["Mappe del territorio", "/atlante-territoriale"],
   ["Legalità e memoria", "/legalita"],
-  ["Dati da consultare e scaricare", "/opendata"],
   ["Proposte dei cittadini", "/proposte-civiche"],
   ["Come chiedere un documento", "/accesso-civico"],
   ["Guida al sito", "/guida"],
@@ -65,11 +62,6 @@ function formatSessionDate(value: string | null) {
 }
 
 export function Home() {
-  const lastCheck = ALBO_OPERATIONAL_STATUS.last_update;
-  const parsedCheck = Date.parse(lastCheck ?? "");
-  const stale =
-    !Number.isFinite(parsedCheck) ||
-    Date.now() - parsedCheck > 24 * 60 * 60 * 1000;
   return (
     <div className="civic-service-home mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 md:py-14">
       <PageMeta
@@ -134,6 +126,26 @@ export function Home() {
         </div>
       </section>
 
+      <nav
+        aria-label="Atti e dati del Comune"
+        className="mt-8 flex flex-wrap gap-x-6 gap-y-1 border-t border-border pt-3"
+      >
+        <Link
+          href="/albo"
+          className="inline-flex min-h-11 items-center gap-2 rounded font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Albo pretorio
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+        <Link
+          href="/opendata"
+          className="inline-flex min-h-11 items-center gap-2 rounded font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Open Data
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </nav>
+
       <HomeCivicJourneys />
       <HomeUpcomingSessions />
       <HomeInstitutionalSessions />
@@ -170,14 +182,9 @@ export function Home() {
             non esista.
           </p>
           <p>
-            {stale
-              ? "L’archivio Albo non ha un controllo confermato nelle ultime 24 ore."
-              : "L’archivio Albo ha un controllo confermato nelle ultime 24 ore."}{" "}
-            Ultimo controllo:{" "}
-            {Number.isFinite(parsedCheck)
-              ? formatSessionDate(lastCheck)
-              : "non disponibile"}
-            .
+            L’Albo corrente è distinto dall’archivio storico. Nella pagina
+            dell’Albo trovi la data dell’ultima rilevazione verificata, quando
+            disponibile, e il link al portale ufficiale del Comune.
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-3">
             <Link
