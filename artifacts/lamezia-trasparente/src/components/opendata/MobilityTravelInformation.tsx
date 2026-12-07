@@ -45,6 +45,46 @@ export function MobilityTravelInformation() {
           <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
       </div>
+      <div id="opendata-airport-parking" className="mt-3 border-t border-card-border pt-3">
+        <h3 className="text-sm font-bold text-foreground">Sosta all’aeroporto di Lamezia</h3>
+        <dl className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div className="min-w-0 rounded-lg bg-muted/50 p-3">
+            <dt className="text-sm font-semibold text-foreground">Accompagni o prendi un passeggero?</dt>
+            <dd className="mt-1 text-sm text-muted-foreground">
+              Per una fermata breve usa gli stalli blu Kiss &amp; Fly. Ai varchi:
+              fino a 20 minuti gratuiti, per non più di tre accessi al giorno per veicolo.
+              Se prevedi di superare il limite negli stalli blu, paga in anticipo secondo la segnaletica.
+            </dd>
+          </div>
+          <div className="min-w-0 rounded-lg bg-muted/50 p-3">
+            <dt className="text-sm font-semibold text-foreground">Devi aspettare o entrare in aerostazione?</dt>
+            <dd className="mt-1 text-sm text-muted-foreground">
+              Usa i parcheggi a pagamento P1 o P2. Consulta APCOA per tariffe e assistenza,
+              anche per gli stalli riservati alle persone con disabilità o a mobilità ridotta.
+            </dd>
+          </div>
+        </dl>
+        <p className="mt-2 max-w-prose text-sm text-muted-foreground">
+          Dal quarto transito, verifica subito sul sito APCOA se devi pagare.
+        </p>
+        <ul className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
+          {[
+            ["https://sacal.it/it/services/parcheggio-lamezia-terme/", "Indicazioni SACAL sulla sosta"],
+            ["https://www.apcoa.it/sosta-breve/sedi/lamezia-terme-airport", "Tariffe e assistenza P1/P2"],
+            ["https://pagatransiti.lamezia.apcoa.it/it/", "Verifica il transito su APCOA"],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href={href}
+              >
+                {label}
+                <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
       <TemporaryRoadNotices />
     </section>
   );

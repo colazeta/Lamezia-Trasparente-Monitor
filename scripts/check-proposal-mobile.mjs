@@ -184,6 +184,20 @@ try {
         [dataStatus, airportStatusButton]));
   console.log("Mobile Chrome 390px: Open Data freshness card opens the airport detail and restores the same visible control on return.");
 
+  const parking = "#opendata-airport-parking";
+  assert.equal(await has(parking), false, "Parking guidance is scoped to the mobility theme");
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
+  await until("Airport parking guidance in Mobility", () =>
+    run(`return Boolean(document.querySelector(arguments[0])?.innerText.includes("20 minuti gratuiti"))`, [parking]));
+  for (const url of [
+    "https://sacal.it/it/services/parcheggio-lamezia-terme/",
+    "https://www.apcoa.it/sosta-breve/sedi/lamezia-terme-airport",
+    "https://pagatransiti.lamezia.apcoa.it/it/",
+  ]) {
+    await checkLayout(`${parking} a[href="${url}"]`);
+  }
+  console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
+
   // Keep the published Dec 9–11 example reproducible after those dates.
   const cdp = (cmd, params) =>
     request(`${session}/goog/cdp/execute`, "POST", { cmd, params });
