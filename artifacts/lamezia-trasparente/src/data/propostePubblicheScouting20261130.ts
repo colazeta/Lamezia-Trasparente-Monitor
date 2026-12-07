@@ -811,5 +811,79 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       "evidenceLevel": "fonte_stampa"
     }
   ]
+},
+{
+  "id": "videosorveglianza-urbana-liberali-2026",
+  "title": "Sicurezza a Lamezia, i Liberali: «Che fine ha fatto la videosorveglianza?»",
+  "summary": "I Liberali chiedono al Sindaco di rendicontare installazioni, funzionamento, copertura e tempi di completamento del piano di videosorveglianza, nonché di promuovere un confronto urgente con la Prefettura e le forze dell'ordine per rafforzare i controlli.",
+  "promoterId": "i-liberali-lamezia-terme",
+  "promoter": "I Liberali Lamezia Terme",
+  "promoterType": "forza_politica",
+  "coPromoters": [],
+  "periodLabel": "6 dicembre 2026",
+  "year": "2026",
+  "theme": "Prevenzione dei furti e coordinamento della sicurezza pubblica",
+  "threadId": "sicurezza-pubblica-controllo-territorio",
+  "threadLabel": "Sicurezza pubblica: controlli e coordinamento territoriale",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Sindaco e Amministrazione comunale di Lamezia Terme",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato dei Liberali di Lamezia Terme",
+  "sourceUrl": "https://www.lameziaterme.it/sicurezza-lamezia-liberali-che-fine-ha-fatto-videosorveglianza/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del 6 dicembre formula una richiesta cittadina di rendicontazione del piano di videosorveglianza e di coordinamento dei controlli, distinta dalle precedenti richieste dei Liberali per Piazza Italia e gli accessi scolastici di Sant'Eufemia. Lo schema DUP pubblicato dal Comune il 4 marzo (pp. 92 e 134) conferma 60 telecamere, 250.000 euro e adeguamento della sala di controllo, oltre a circa 100 ulteriori telecamere programmate entro fine 2026. A p. 92 i due interventi ulteriori sono descritti come circa 60 e 45 telecamere, poi accorpati; il totale è indicativo, non un conteggio di installazioni. Fonte: https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/dup/2026-2028/dup-2026-2028.pdf#page=134. La scheda ministeriale https://ponlegalita.interno.gov.it/node/12020 identifica il Comune quale beneficiario del progetto da 250.000 euro. Competenza parziale sul progetto, non sul complesso dei pattugliamenti o sulle attribuzioni delle altre autorità. Non sono acquisiti l'atto finale del DUP, risposte alla nota, collaudi, numeri di impianti funzionanti o prova di attuazione.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-06",
+  "lastUpdated": "2026-12-06",
+  "events": [
+    {
+      "id": "videosorveglianza-urbana-liberali-2026-emersione",
+      "date": "2026-12-06",
+      "type": "emersione",
+      "title": "Rendicontazione del piano di videosorveglianza e coordinamento dei controlli",
+      "summary": "I Liberali chiedono al Sindaco di rendicontare installazioni, funzionamento, copertura e tempi di completamento del piano di videosorveglianza, nonché di promuovere un confronto urgente con la Prefettura e le forze dell'ordine per rafforzare i controlli.",
+      "sourceLabel": "LameziaTerme.it — comunicato dei Liberali di Lamezia Terme",
+      "sourceUrl": "https://www.lameziaterme.it/sicurezza-lamezia-liberali-che-fine-ha-fatto-videosorveglianza/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "polizia-locale-confronto-sindacale-csa-cisal-2026",
+  "title": "Lamezia, tensione sulla riorganizzazione della Polizia Locale: il sindacato si rivolge alla Prefettura",
+  "summary": "La segreteria regionale CSA-CISAL chiede un incontro con il Sindaco sulle criticità della Polizia Locale, in particolare organico, mobilità e attività aggiuntive, e rimette al tentativo di raffreddamento prefettizio il conflitto sindacale.",
+  "promoterId": "csa-cisal-calabria",
+  "promoter": "CSA Regioni Autonomie Locali (CISAL) — Segreteria regionale Calabria",
+  "promoterType": "categoria",
+  "coPromoters": [],
+  "periodLabel": "5 dicembre 2026",
+  "year": "2026",
+  "theme": "Relazioni sindacali e organico della Polizia Locale",
+  "threadId": "polizia-locale-organico-mobilita-reclutamento",
+  "threadLabel": "Polizia Locale: conclusione della mobilità e copertura dei posti",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Sindaco di Lamezia Terme e Prefettura di Catanzaro",
+  "channel": "comunicato",
+  "sourceLabel": "City One — nota della Segreteria regionale CSA Regioni Autonomie Locali aderente CISAL",
+  "sourceUrl": "https://cityonelamezia.it/2026/12/05/lamezia-tensione-sulla-riorganizzazione-della-polizia-locale-il-sindacato-si-rivolge-alla-prefettura/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "La nota originale CSA del 5 dicembre riferisce richieste di incontro via PEC, assemblea dei lavoratori del 9 ottobre e avvio dello stato di agitazione con notifiche al Sindaco e alla Prefettura il 30 novembre. Le PEC e gli atti non sono acquisiti; l'esclusione dalla riunione del 1° dicembre e la mancata presa di servizio dei quattro agenti sono riferite dal sindacato. Il tentativo prefettizio di raffreddamento è prospettato, non verificato come svolto o calendarizzato. Il comunicato documenta la richiesta sindacale di confronto, distinta per promotore e oggetto dalle richieste DICAPP e Serratore-Vescio. Non si presume violazione del CCNL, deposito formale, risposta istituzionale o attuazione. La competenza sulle specifiche relazioni sindacali e sul tentativo di raffreddamento resta not_assessed.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-05",
+  "lastUpdated": "2026-12-05",
+  "events": [
+    {
+      "id": "polizia-locale-confronto-sindacale-csa-cisal-2026-emersione",
+      "date": "2026-12-05",
+      "type": "emersione",
+      "title": "Confronto sindacale sulla riorganizzazione della Polizia Locale",
+      "summary": "La segreteria regionale CSA-CISAL chiede un incontro con il Sindaco sulle criticità della Polizia Locale, in particolare organico, mobilità e attività aggiuntive, e rimette al tentativo di raffreddamento prefettizio il conflitto sindacale.",
+      "sourceLabel": "City One — nota della Segreteria regionale CSA Regioni Autonomie Locali aderente CISAL",
+      "sourceUrl": "https://cityonelamezia.it/2026/12/05/lamezia-tensione-sulla-riorganizzazione-della-polizia-locale-il-sindacato-si-rivolge-alla-prefettura/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
 }
 ] as const satisfies readonly PublicProposal[];
