@@ -7,6 +7,7 @@ import { PUBLIC_PROPOSALS } from "@/data/propostePubbliche";
 import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
 import {
   getProposalSessionRelations,
+  hasPublishableProposalSessionEvidence,
   getSessionProposalRelations,
   MICROFOREST_PROPOSAL_ID,
   MICROFOREST_SESSION_ID,
@@ -60,6 +61,39 @@ describe("reviewed proposal-session relations", () => {
       expect(getProposalSessionRelations(relation.proposal.id).map((item) => item.id)).toContain(relation.id);
       expect(getSessionProposalRelations(relation.session.id).map((item) => item.id)).toContain(relation.id);
     }
+  });
+
+  it("requires complete source metadata on all three published relations", () => {
+    const relations = [
+      ...getSessionProposalRelations(MICROFOREST_SESSION_ID),
+      ...getSessionProposalRelations(SCORDOVILLO_SESSION_ID),
+    ];
+    expect(relations).toHaveLength(3);
+    for (const relation of relations) {
+      expect(hasPublishableProposalSessionEvidence(relation)).toBe(true);
+    }
+  });
+
+  it("rejects incomplete or malformed relation metadata without upgrading the claim", () => {
+    const relation = getProposalSessionRelations(MICROFOREST_PROPOSAL_ID)[0];
+    const valid = { source: relation.source, checkedAt: relation.checkedAt, limitation: relation.limitation };
+    const invalid = [
+      { ...valid, source: { ...valid.source, url: "" } },
+      { ...valid, source: { ...valid.source, url: "/relative-source" } },
+      { ...valid, source: { ...valid.source, url: "javascript:void(0)" } },
+      { ...valid, source: { ...valid.source, url: "https://user@example.invalid/" } },
+      { ...valid, source: { ...valid.source, label: " " } },
+      { ...valid, checkedAt: "" },
+      { ...valid, checkedAt: "2026-02-30" },
+      { ...valid, checkedAt: "2026-12-01Tinvalid" },
+      { ...valid, limitation: " " },
+    ];
+    for (const candidate of invalid) {
+      expect(hasPublishableProposalSessionEvidence(candidate)).toBe(false);
+    }
+    expect(hasPublishableProposalSessionEvidence({ ...valid, checkedAt: "2024-02-29" })).toBe(true);
+    expect(hasPublishableProposalSessionEvidence({ ...valid, checkedAt: "2026-12-01T12:00:00Z" })).toBe(true);
+    expect(relation.verificationStatus).toBe("partial");
   });
 
   it("does not promote reviewed HOLD candidates merely because both records exist", () => {
