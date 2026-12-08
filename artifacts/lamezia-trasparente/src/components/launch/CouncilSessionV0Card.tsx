@@ -315,7 +315,9 @@ export function CouncilSessionV0SummaryCard({
                 ? hasVerifiedScheduledAt && hasVerifiedAgenda
                   ? "Data, ora e ordine del giorno sono stati verificati sull'allegato ufficiale; una fonte istituzionale successiva aggiorna lo stato della seduta."
                   : "Una fonte istituzionale successiva conferma data e svolgimento; orario e ordine del giorno completo non sono disponibili."
-                : "Data, ora e ordine del giorno sono stati confrontati con l'allegato ufficiale archiviato."}
+                : session.provenance.archivedDocumentUrl
+                  ? "Data, ora e ordine del giorno sono stati confrontati con l'allegato ufficiale archiviato."
+                  : "Data, ora e ordine del giorno sono stati confrontati con l'allegato ufficiale. Il documento è consultabile presso il Comune, finché disponibile."}
       </p>
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
         <div>

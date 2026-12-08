@@ -14,6 +14,24 @@ function reviewedRecord(id: string) {
 }
 
 describe("CouncilSessionV0Card", () => {
+  it("does not claim to archive an official-link-only notice", () => {
+    const session = reviewedRecord("albo-2026-290179-commissione-vi-2026-12-10");
+    const { rerender } = render(<CouncilSessionV0SummaryCard session={session} />);
+
+    expect(screen.getByText(/consultabile presso il Comune/i)).toBeInTheDocument();
+    expect(screen.queryByText(/allegato ufficiale archiviato/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Fonte ufficiale" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("id=748650"),
+    );
+
+    rerender(<CouncilSessionV0Detail session={session} />);
+    expect(screen.getByText(/infrastrutture di ricarica/i)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /copia archiviata/i, hidden: true }),
+    ).not.toBeInTheDocument();
+  });
+
   it("labels an editorial-only signal without implying official metadata", () => {
     const session = reviewedRecord(
       "editorial-commissione-i-sfiducia-presidente-2026-10",
