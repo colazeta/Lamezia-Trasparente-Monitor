@@ -495,7 +495,7 @@ const atlanteAssessment = assessSourceHealth({
 const sources: SourceHealthItem[] = [
   {
     id: "albo-pretorio",
-    name: "Albo Pretorio — acquisizione pubblica",
+    name: "Albo Pretorio — acquisizione storica Tinnvision",
     sourceType: "acquisition",
     priority: "alta",
     status: alboAssessment.status,
@@ -506,10 +506,8 @@ const sources: SourceHealthItem[] = [
     freshnessScore: freshnessScore(alboLastChecked, 1),
     metricLabel: `${ALBO_OPERATIONAL_STATUS.counts.acquired} acquisiti; ${ALBO_OPERATIONAL_STATUS.counts.publishable} pubblicabili`,
     evidenceLabel:
-      "Acquisizione XML dalla fonte ufficiale con conteggi pubblici, baseline diff e classificazione prudenziale.",
-    expectedRefresh:
-      ALBO_OPERATIONAL_STATUS.schedule?.monitoring_window ??
-      "Controllo periodico documentato nel manifest pubblico.",
+      "Ultima rilevazione storica in XML: conteggi, confronto e classificazione del periodo Tinnvision, non del portale comunale corrente.",
+    expectedRefresh: "Dati storici; rilevazione corrente nel riquadro dedicato.",
     route: "/albo/",
     sourceUrl: ALBO_OPERATIONAL_STATUS.source_url,
     cautionNote:

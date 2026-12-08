@@ -14,6 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 
+import { JCityGovAlboSnapshot } from "@/components/JCityGovAlboSnapshot";
 import {
   ALBO_OPERATIONAL_STATUS,
   ALBO_VERIFICATION_LABELS,
@@ -212,7 +213,7 @@ function AlboMetric({ label, value }: { label: string; value: number }) {
   );
 }
 
-function AlboStatusPanel() {
+function AlboArchiveStatusPanel() {
   const status = ALBO_OPERATIONAL_STATUS;
   const counts = status.counts;
 
@@ -225,21 +226,25 @@ function AlboStatusPanel() {
         <div>
           <span className="eyebrow text-primary">
             <Database className="h-3.5 w-3.5" aria-hidden="true" />
-            Fonte operativa
+            Archivio storico
           </span>
           <h2
             id="albo-pretorio-stato"
             className="mt-2 font-display text-2xl font-bold"
           >
-            Albo Pretorio — stato fonte
+            Albo Pretorio — archivio storico
           </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Questi dati riguardano il flusso storico. Per il conteggio corrente,
+            consulta la rilevazione del portale comunale qui sopra.
+          </p>
           <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
             <div>
               <dt className="font-semibold text-foreground">Fonte</dt>
               <dd className="mt-1 text-muted-foreground">{status.source}</dd>
             </div>
             <div>
-              <dt className="font-semibold text-foreground">Ultimo aggiornamento</dt>
+              <dt className="font-semibold text-foreground">Data della rilevazione storica</dt>
               <dd className="mt-1 text-muted-foreground">
                 {formatDateTime(status.last_update)}
               </dd>
@@ -253,13 +258,7 @@ function AlboStatusPanel() {
             <div>
               <dt className="font-semibold text-foreground">Metodo</dt>
               <dd className="mt-1 text-muted-foreground">
-                {status.method ?? "In attesa della prima esecuzione"}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-foreground">Prossimo controllo</dt>
-              <dd className="mt-1 text-muted-foreground">
-                {formatDateTime(status.next_scheduled_check)}
+                {status.method ?? "Non documentato"}
               </dd>
             </div>
           </dl>
@@ -270,7 +269,7 @@ function AlboStatusPanel() {
           rel="noreferrer"
           className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-semibold text-primary hover:bg-muted"
         >
-          Fonte ufficiale
+          Fonte Tinnvision (storica)
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
@@ -452,7 +451,9 @@ export function StatoMonitoraggio() {
 
       <OpenDataCoveragePanel coverage={payload.openDataCoverage} />
 
-      <AlboStatusPanel />
+      <JCityGovAlboSnapshot />
+
+      <AlboArchiveStatusPanel />
 
       <section
         aria-labelledby="legenda-stati"
