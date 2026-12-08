@@ -101,9 +101,21 @@ describe("Open Data discovery surface", () => {
     const familiesModifiedAt = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(
       "lamezia-families-children",
     )?.source_modified_at;
-    expect(families.querySelector("time")).toHaveAttribute("datetime", familiesModifiedAt);
+    expect(
+      within(families).getByText(/ultima modifica della fonte/i).querySelector("time"),
+    ).toHaveAttribute("datetime", familiesModifiedAt);
+    expect(
+      within(families).getByText(/copia del portale documentata/i).querySelector("time"),
+    ).toHaveAttribute(
+      "datetime",
+      LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-families-children")?.materialised_at,
+    );
     const airport = scope.getByText(airTraffic!.label).parentElement as HTMLElement;
     expect(within(airport).queryByText(/ultima modifica della fonte/i)).not.toBeInTheDocument();
+    expect(within(airport).getByText(/copia del portale documentata/i)).toBeInTheDocument();
+    const istat = scope.getByText("Osservatorio demografico - Lamezia Terme")
+      .parentElement as HTMLElement;
+    expect(within(istat).queryByText(/copia del portale documentata/i)).not.toBeInTheDocument();
     expect(scope.getByText(/non alla disponibilità dell’API demografica canonica/i))
       .toBeInTheDocument();
     expect(

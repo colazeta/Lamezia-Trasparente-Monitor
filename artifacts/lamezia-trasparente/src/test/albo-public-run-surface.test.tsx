@@ -112,6 +112,28 @@ describe("Albo public run surface", () => {
     ).toBeTruthy();
   });
 
+  it("does not present a frozen archive schedule as the next official check", () => {
+    renderPage(Albo);
+
+    const archive = screen.getByRole("heading", {
+      name: /Cosa è cambiato dall'ultimo controllo/i,
+    }).closest("section") as HTMLElement;
+    expect(within(archive).getByText(/^Controllo del /i)).toBeInTheDocument();
+    expect(within(archive).queryByText(/Prossimo controllo/i)).not.toBeInTheDocument();
+    expect(within(archive).getByText(/non gli avvisi attivi del Comune/i)).toBeInTheDocument();
+
+    const link = within(archive).getByRole("link", {
+      name: "Vai alla rilevazione dell’Albo corrente",
+    });
+    const target = screen.getByRole("heading", {
+      name: "Albo corrente: rilevazione del monitor",
+    });
+    expect(link).toHaveAttribute("href", `#${target.id}`);
+    expect(target).toHaveAttribute("tabindex", "-1");
+    expect(screen.queryByText("Atti del giorno")).not.toBeInTheDocument();
+    expect(screen.getByText(/^Atti del \d{2} \S+ \d{4}$/i)).toBeInTheDocument();
+  });
+
   it("places search and a real result before the contextual digest", () => {
     renderPage(Albo);
 
