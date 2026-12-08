@@ -220,6 +220,32 @@ try {
       await run('return Boolean(document.querySelector("main h1")?.textContent.includes("IV Commissione"))'));
   console.log("Mobile Chrome 390px: a notice covering multiple dates links to the correct session without attributing agenda items to that date.");
 
+  for (const day of ["10", "11"]) {
+    const viMeetingPath = `/convocazioni/albo-2026-290179-commissione-vi-2026-12-${day}`;
+    const viMeeting = `a[href="${viMeetingPath}"]`;
+    await request(`${session}/url`, "POST", { url: app + "/convocazioni/" });
+    await until(`Official-source-only VI Commission card for December ${day}`, () => run(`
+      const card = document.querySelector(arguments[0])?.closest("article");
+      const source = card?.querySelector('a[href*="id=748650"]');
+      return Boolean(card?.innerText.includes("consultabile presso il Comune") &&
+        !card.innerText.includes("allegato ufficiale archiviato") &&
+        source && innerWidth === 390 &&
+        document.documentElement.scrollWidth <= innerWidth + 1);
+    `, [viMeeting]));
+    await tap(viMeeting);
+    await until(`Correct VI Commission agenda for December ${day}`, async () =>
+      new URL(await request(`${session}/url`)).pathname === viMeetingPath &&
+      await run(`
+        const main = document.querySelector("main");
+        return Boolean(main?.querySelector("h1")?.textContent.includes("VI Commissione") &&
+          main.innerText.includes(arguments[0] + " dicembre 2026 alle ore 10:00") &&
+          main.innerText.includes("infrastrutture di ricarica per veicoli elettrici") &&
+          !Array.from(main.querySelectorAll("a")).some(link => link.textContent.trim() === "Copia archiviata") &&
+          innerWidth === 390 && document.documentElement.scrollWidth <= innerWidth + 1);
+      `, [day]));
+  }
+  console.log("Mobile Chrome 390px: both VI Commission notices open the correct agenda and distinguish the official source from an archived copy.");
+
   const voucherDay = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: `if (location.pathname.replace(/\\/$/, "") === "/albo") {
       const actualDate = Date;
