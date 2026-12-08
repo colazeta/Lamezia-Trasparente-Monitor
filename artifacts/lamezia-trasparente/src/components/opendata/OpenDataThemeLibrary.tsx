@@ -120,7 +120,7 @@ export function OpenDataThemeLibrary({
             {catalogStats.automatedDatasets} dataset con controlli automatici previsti
           </span>
           <span>
-            {catalogStats.recentlyUpdated.length} con copia dei dati preparata negli ultimi{" "}
+            {catalogStats.recentlyUpdated.length} con copia documentata negli ultimi{" "}
             {catalogStats.recentWindowDays} giorni
           </span>
           <span>
@@ -253,7 +253,7 @@ export function OpenDataThemeLibrary({
                 )}
                 {hasCopyDate && materialisedAt && (
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Copia dei dati preparata il{" "}
+                    Copia del portale documentata il{" "}
                     <time dateTime={materialisedAt}>
                       {sourceDateFormatter.format(copyDate)}
                     </time>
@@ -299,8 +299,8 @@ export function OpenDataThemeLibrary({
         <p className="py-2 text-xs leading-5 text-muted-foreground">
           “Ultimo dato” indica il periodo mostrato sul portale, che può essere
           precedente a quello disponibile nella fonte. La data della copia indica
-          quando è stato preparato il file, non quando è cambiata la fonte o
-          quando è stato eseguito l’ultimo controllo.
+          quando il file è stato preparato o verificato, non quando è cambiata la fonte o
+          quando la fonte è stata controllata l’ultima volta.
         </p>
       </details>
     </section>

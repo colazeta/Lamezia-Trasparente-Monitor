@@ -105,17 +105,17 @@ describe("Open Data discovery surface", () => {
       within(families).getByText(/ultima modifica della fonte/i).querySelector("time"),
     ).toHaveAttribute("datetime", familiesModifiedAt);
     expect(
-      within(families).getByText(/copia dei dati preparata/i).querySelector("time"),
+      within(families).getByText(/copia del portale documentata/i).querySelector("time"),
     ).toHaveAttribute(
       "datetime",
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-families-children")?.materialised_at,
     );
     const airport = scope.getByText(airTraffic!.label).parentElement as HTMLElement;
     expect(within(airport).queryByText(/ultima modifica della fonte/i)).not.toBeInTheDocument();
-    expect(within(airport).getByText(/copia dei dati preparata/i)).toBeInTheDocument();
+    expect(within(airport).getByText(/copia del portale documentata/i)).toBeInTheDocument();
     const istat = scope.getByText("Osservatorio demografico - Lamezia Terme")
       .parentElement as HTMLElement;
-    expect(within(istat).queryByText(/copia dei dati preparata/i)).not.toBeInTheDocument();
+    expect(within(istat).queryByText(/copia del portale documentata/i)).not.toBeInTheDocument();
     expect(scope.getByText(/non alla disponibilità dell’API demografica canonica/i))
       .toBeInTheDocument();
     expect(
