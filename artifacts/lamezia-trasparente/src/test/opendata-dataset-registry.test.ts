@@ -98,7 +98,9 @@ describe("OpenData canonical dataset registry", () => {
       to: "2026",
       label: "1991–2026",
     });
-    expect(stats.recentlyUpdated).toHaveLength(5);
+    expect(stats.recentlyUpdated.map(({ id }) => id)).toEqual([
+      "lamezia-household-composition-2023",
+    ]);
     expect(stats.byTheme.find((item) => item.id === "population-society"))
       .toMatchObject({ count: 5 });
     expect(stats.byTheme.find((item) => item.id === "investments-pnrr"))
@@ -115,6 +117,14 @@ describe("OpenData canonical dataset registry", () => {
     expect(stats.byFormat.find((item) => item.id === "geojson")).toMatchObject({
       count: 2,
     });
+  });
+
+  it("does not count a source edit as a new portal copy", () => {
+    const stats = buildOpenDataCatalogStatistics(
+      new Date("2026-06-10T12:00:00.000Z"),
+      2,
+    );
+    expect(stats.recentlyUpdated).toEqual([]);
   });
 
   it("makes missing metadata visible in the completeness statistic", () => {
