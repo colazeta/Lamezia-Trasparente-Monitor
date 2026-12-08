@@ -117,10 +117,10 @@ export function OpenDataThemeLibrary({
 
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
           <span>
-            {catalogStats.automatedDatasets} dataset con aggiornamento automatico
+            {catalogStats.automatedDatasets} dataset con controlli automatici previsti
           </span>
           <span>
-            {catalogStats.recentlyUpdated.length} aggiornati negli ultimi{" "}
+            {catalogStats.recentlyUpdated.length} con copia documentata negli ultimi{" "}
             {catalogStats.recentWindowDays} giorni
           </span>
           <span>
@@ -224,6 +224,9 @@ export function OpenDataThemeLibrary({
             const modifiedAt = series.source_modified_at;
             const parsedDate = modifiedAt ? new Date(modifiedAt) : null;
             const hasSourceDate = parsedDate && Number.isFinite(parsedDate.getTime());
+            const materialisedAt = series.materialised_at;
+            const copyDate = materialisedAt ? new Date(materialisedAt) : null;
+            const hasCopyDate = copyDate && Number.isFinite(copyDate.getTime());
             return (
               <div
                 className="min-w-0 rounded-md border border-border/70 bg-background px-3 py-2"
@@ -245,6 +248,14 @@ export function OpenDataThemeLibrary({
                     Ultima modifica della fonte:{" "}
                     <time dateTime={modifiedAt}>
                       {sourceDateFormatter.format(parsedDate)}
+                    </time>
+                  </p>
+                )}
+                {hasCopyDate && materialisedAt && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Copia del portale documentata il{" "}
+                    <time dateTime={materialisedAt}>
+                      {sourceDateFormatter.format(copyDate)}
                     </time>
                   </p>
                 )}
@@ -287,8 +298,9 @@ export function OpenDataThemeLibrary({
         </div>
         <p className="py-2 text-xs leading-5 text-muted-foreground">
           “Ultimo dato” indica il periodo mostrato sul portale, che può essere
-          precedente a quello disponibile nella fonte. La data di aggiornamento
-          della fonte non è il periodo a cui si riferiscono i dati.
+          precedente a quello disponibile nella fonte. La data della copia indica
+          quando il file è stato preparato o verificato, non quando è cambiata la fonte o
+          quando la fonte è stata controllata l’ultima volta.
         </p>
       </details>
     </section>

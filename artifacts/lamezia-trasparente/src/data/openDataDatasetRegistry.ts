@@ -610,14 +610,20 @@ export function buildOpenDataCatalogStatistics(
     .map((dataset) => LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id))
     .filter(isDefined);
 
+  const referenceTimestamp = referenceDate.getTime();
   const recentThreshold =
-    referenceDate.getTime() - recentWindowDays * 24 * 60 * 60 * 1000;
+    referenceTimestamp - recentWindowDays * 24 * 60 * 60 * 1000;
   const recentlyUpdated = operationalStatus
     .flatMap((status) => {
-      const updatedAt = status.materialised_at ?? status.source_modified_at;
+      const updatedAt = status.materialised_at;
       if (!updatedAt) return [];
       const timestamp = new Date(updatedAt).getTime();
-      if (!Number.isFinite(timestamp) || timestamp < recentThreshold) return [];
+      if (
+        !Number.isFinite(timestamp) ||
+        !Number.isFinite(referenceTimestamp) ||
+        timestamp < recentThreshold ||
+        timestamp > referenceTimestamp
+      ) return [];
       return [{ id: status.id, label: status.label, updatedAt }];
     })
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
