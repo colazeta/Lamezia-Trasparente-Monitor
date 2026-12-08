@@ -500,6 +500,12 @@ Poiché l'ordine del giorno ufficiale non è stato acquisito, la scheda espone i
 7. Cercare separatamente eventuali registrazioni, verbali e resoconti istituzionali; “non rilevato” non significa “inesistente”.
 8. Sottoporre il diff e le schede alla review umana prima del merge.
 
+## VI Commissione, 10 e 11 dicembre 2026
+
+- [Albo comunale, pubblicazione 2026/4002](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/290179?p_p_state=pop_up), protocollo 95967, in pubblicazione dal 7 al 10 dicembre. La finestra dell’Albo è distinta dalle date delle sedute.
+- Allegato istituzionale 748650, controllato l’8 dicembre, SHA-256 `f4f5a8764cf319f5e2a636f5c8b9f79cac25ed8c9335165ccd49547a50672aa9`. Il documento non è ripubblicato: il rinvio al Comune può non essere più disponibile dopo la scadenza.
+- L’allegato convoca la VI Commissione il 10 e l’11 dicembre alle 10:00 (ora italiana), con un solo punto comune sulle infrastrutture di ricarica ad accesso pubblico. Sede non indicata. Non attesta svolgimento, presenze, voto o approvazione. Due ricerche mirate non hanno trovato copertura associabile con precisione; ripetere il controllo nelle finestre ordinarie.
+
 ## Limiti residui
 
 - L'export corrente dell'Albo non è un archivio storico completo.
