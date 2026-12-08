@@ -47,7 +47,6 @@ import {
   type SedutaPublication,
 } from "@/lib/convocazioniCoverage";
 import { asApiList } from "@/lib/apiList";
-import { V0SectionLanding } from "@/components/launch/V0SectionLanding";
 
 function MacrotemasRow({ macrotemi }: { macrotemi: string[] }) {
   const unique = Array.from(new Set(macrotemi)).filter((m) => m !== "altro");
@@ -241,34 +240,24 @@ export function Convocazioni() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-      <V0SectionLanding
-        eyebrow="Sedute e ordini del giorno"
-        icon={CalendarClock}
-        title="Sedute di Consiglio e Commissioni"
-        subtitle="Consulta le prossime convocazioni oppure cerca ordini del giorno e documenti delle sedute."
-        stateLabel="Copertura parziale"
-        stateDescription="La selezione delle convocazioni non è un calendario completo."
-        findItems={[
-          "Sedute caricate, filtri per organo e macrotema e copertura documentale disponibile.",
-          "Ordini del giorno, resoconti, votazioni e atti collegati quando rilevati.",
-          "Schede fonte-centriche da avvisi ufficiali e, separatamente, segnali editoriali ancora da verificare.",
-        ]}
-        missingItems={[
-          "Sincronizzazione stabile e verificata con tutte le fonti istituzionali delle sedute.",
-          "Collegamento puntuale e completo alle fonti per ogni documento di seduta.",
-          "Conferma manuale dei campi indicati come da verificare.",
-        ]}
-        sourceLimit="I badge da verificare indicano campi non presenti nella base locale o da controllare sulla fonte originaria: sono segnali di copertura, non valutazioni sulla regolarità degli atti."
-        cta={{ label: "Vai alla ricerca", href: "#archivio-sedute" }}
-        secondaryLink={{ label: "Fonti e limiti", href: "/fonti-dati" }}
-      />
+      <header className="mb-5">
+        <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          Sedute e ordini del giorno
+        </h1>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+          Consiglio comunale e Commissioni. Il portale non è il calendario completo del Comune.
+        </p>
+      </header>
 
-      <UpcomingSessions
-        headingId="prossime-convocazioni"
-        archiveHref="#archivio-sedute"
-        className="mb-8"
+      <ReviewedSessionsArchive
+        upcoming={
+          <UpcomingSessions
+            headingId="prossime-convocazioni"
+            archiveHref={null}
+            className="py-2"
+          />
+        }
       />
-      <ReviewedSessionsArchive />
 
       <section
         id="convocazioni-elenco"

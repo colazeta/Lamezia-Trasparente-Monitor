@@ -55,7 +55,7 @@ export function UpcomingSessions({
   records?: readonly CouncilSessionV0[];
   now?: number;
   headingId?: string;
-  archiveHref?: string;
+  archiveHref?: string | null;
   className?: string;
 } = {}) {
   const sessions = selectUpcomingHomeSessions(records, now);
@@ -85,21 +85,21 @@ export function UpcomingSessions({
         >
           Prossime convocazioni documentate
         </h2>
-        {archiveHref.startsWith("#") ? (
+        {archiveHref?.startsWith("#") ? (
           <a
             href={archiveHref}
             className="inline-flex min-h-11 items-center text-base font-semibold text-primary hover:underline"
           >
             Cerca nell’archivio
           </a>
-        ) : (
+        ) : archiveHref ? (
           <Link
             href={archiveHref}
             className="text-base font-semibold text-primary hover:underline"
           >
             Consulta l’archivio delle convocazioni
           </Link>
-        )}
+        ) : null}
       </div>
       {sessions.length > 0 ? (
         <ul className="mt-4 divide-y divide-border border-y border-border">

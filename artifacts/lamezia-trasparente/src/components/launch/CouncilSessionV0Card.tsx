@@ -268,8 +268,10 @@ export function CouncilSessionV0DemoNotice({
 
 export function CouncilSessionV0SummaryCard({
   session,
+  archiveQuery,
 }: {
   session: CouncilSessionV0;
+  archiveQuery?: string;
 }) {
   const isDemo = session.isDemoFixture;
   const reviewedSourceLabel = sourceReviewLabel(
@@ -364,7 +366,10 @@ export function CouncilSessionV0SummaryCard({
       )}
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <Button asChild className="sm:w-auto">
-          <Link href={`/convocazioni/${session.id}`}>
+          <Link
+            href={`/convocazioni/${session.id}`}
+            state={archiveQuery ? { sessionArchiveQuery: archiveQuery } : undefined}
+          >
             {isDemo ? "Apri scheda demo" : "Apri scheda"}
           </Link>
         </Button>

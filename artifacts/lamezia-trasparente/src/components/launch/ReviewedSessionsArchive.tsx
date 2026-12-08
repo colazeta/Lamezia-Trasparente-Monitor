@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { Link, useSearch } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CouncilSessionV0SummaryCard } from "@/components/launch/CouncilSessionV0Card";
@@ -38,8 +39,9 @@ const searchableRecords = reviewedRecords.map((record) => ({
   ),
 }));
 
-export function ReviewedSessionsArchive() {
-  const [query, setQuery] = useState("");
+export function ReviewedSessionsArchive({ upcoming }: { upcoming?: ReactNode }) {
+  const search = useSearch();
+  const query = (new URLSearchParams(search).get("q") ?? "").slice(0, 160);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const searchInput = useRef<HTMLInputElement>(null);
   const tokens = normalize(query).split(" ").filter(Boolean);
@@ -47,7 +49,11 @@ export function ReviewedSessionsArchive() {
     tokens.every((term) => text.includes(term)),
   );
   function updateQuery(value: string) {
-    setQuery(value);
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set("q", value);
+    else url.searchParams.delete("q");
+    // Search updates one history entry, so Back from a detail restores the results.
+    window.history.replaceState(window.history.state, "", url);
     setVisibleCount(PAGE_SIZE);
   }
 
@@ -57,7 +63,7 @@ export function ReviewedSessionsArchive() {
       className="mb-8 scroll-mt-24 space-y-4"
       aria-labelledby="reviewed-sessions-title"
     >
-      <div>
+      <div className="rounded-xl border border-border bg-card p-3 sm:p-4">
         <h2
           id="reviewed-sessions-title"
           className="font-display text-2xl font-bold tracking-tight"
@@ -72,44 +78,46 @@ export function ReviewedSessionsArchive() {
           Comune. Le segnalazioni senza fonte istituzionale sono indicate come
           editoriali.
         </p>
-      </div>
-      <div
-        role="search"
-        aria-label="Archivio delle sedute"
-        className="space-y-2"
-      >
-        <label
-          htmlFor="archivio-sedute-ricerca"
-          className="block text-sm font-semibold"
+        <div
+          role="search"
+          aria-label="Archivio delle sedute"
+          className="mt-2 space-y-1"
         >
-          Data, commissione o argomento
-        </label>
-        <div className="flex flex-wrap gap-2">
-          <Input
-            ref={searchInput}
-            id="archivio-sedute-ricerca"
-            type="search"
-            className="min-h-11 min-w-0 flex-1 text-base"
-            aria-describedby="archivio-sedute-limiti"
-            placeholder="Es. trasporto scolastico"
-            value={query}
-            onChange={(event) => updateQuery(event.currentTarget.value)}
-          />
-          {query && (
-            <Button
-              type="button"
-              className="min-h-11"
-              variant="outline"
-              onClick={() => {
-                updateQuery("");
-                searchInput.current?.focus();
-              }}
-            >
-              Azzera
-            </Button>
-          )}
+          <label
+            htmlFor="archivio-sedute-ricerca"
+            className="block text-sm font-semibold"
+          >
+            Data, commissione o argomento
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <Input
+              ref={searchInput}
+              id="archivio-sedute-ricerca"
+              type="search"
+              className="min-h-11 min-w-0 flex-1 text-base"
+              aria-describedby="archivio-sedute-limiti"
+              placeholder="Es. trasporto scolastico"
+              value={query}
+              maxLength={160}
+              onChange={(event) => updateQuery(event.currentTarget.value)}
+            />
+            {query && (
+              <Button
+                type="button"
+                className="min-h-11"
+                variant="outline"
+                onClick={() => {
+                  updateQuery("");
+                  searchInput.current?.focus();
+                }}
+              >
+                Azzera
+              </Button>
+            )}
+          </div>
         </div>
       </div>
+      {tokens.length === 0 && upcoming}
       <p className="text-sm text-muted-foreground" role="status">
         {matches.length === 0
           ? "Nessuna scheda trovata. Prova con un’altra parola o una data."
@@ -119,7 +127,11 @@ export function ReviewedSessionsArchive() {
       </p>
       <div className="grid gap-4 lg:grid-cols-2">
         {matches.slice(0, visibleCount).map(({ record }) => (
-          <CouncilSessionV0SummaryCard key={record.id} session={record} />
+          <CouncilSessionV0SummaryCard
+            key={record.id}
+            session={record}
+            archiveQuery={tokens.length > 0 ? query : undefined}
+          />
         ))}
       </div>
       {visibleCount < matches.length && (
@@ -140,14 +152,21 @@ export function ReviewedSessionsArchive() {
           Una seduta del Consiglio risulta confermata da una fonte istituzionale
           successiva; {coverage}. La selezione include {editorialCount}{" "}
           segnalazioni editoriali prive di fonte istituzionale acquisita. La
-          copertura storica non è completa.
+          copertura storica non è completa. Un dato «da verificare» non è una
+          valutazione sulla regolarità di un atto.
         </p>
+        <Link
+          href="/fonti-dati"
+          className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline"
+        >
+          Fonti e limiti
+        </Link>
       </details>
       <a
         href="#convocazioni-elenco"
         className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
       >
-        Vai ai filtri e agli indicatori della base dati
+        Filtri avanzati e copertura dei documenti
       </a>
     </section>
   );

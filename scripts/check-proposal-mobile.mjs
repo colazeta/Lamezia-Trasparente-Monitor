@@ -190,13 +190,14 @@ try {
   await checkLayout(sessionsHome);
   await tap(sessionsHome);
   const sessionsInput = "#archivio-sedute-ricerca";
-  const sessionsJump = 'section[aria-labelledby="prossime-convocazioni"] a[href="#archivio-sedute"]';
-  await until("Upcoming section and archive search are both present", () => has(sessionsJump));
-  await checkLayout(sessionsJump);
-  await tap(sessionsJump);
-  await until("Jump directly to the reviewed archive", async () =>
-    new URL(await request(`${session}/url`)).hash === "#archivio-sedute" &&
-    await has(sessionsInput));
+  await until("Archive search is visible without scrolling or opening a menu", () => run(`
+    const input = document.querySelector(arguments[0]);
+    const box = input?.getBoundingClientRect();
+    return Boolean(box && box.top >= 0 && box.bottom <= innerHeight &&
+      document.querySelector('#prossime-convocazioni') &&
+      input.compareDocumentPosition(document.querySelector('#prossime-convocazioni')) &
+        Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [sessionsInput]));
   await checkLayout(sessionsInput);
   const sessionsField = await request(`${session}/element`, "POST", {
     using: "css selector", value: sessionsInput,
@@ -217,7 +218,21 @@ try {
     new URL(await request(`${session}/url`)).pathname === sessionsResultPath &&
     await run(`return Boolean(document.querySelector("main h1")?.textContent.includes("IV Commissione")) &&
       document.documentElement.scrollWidth <= innerWidth + 1`));
-  console.log("Mobile Chrome 390px: home, upcoming section, direct jump to archive search, one result by date and topic, and correct session detail.");
+  const returnToSessions = 'a[href^="/convocazioni?q="]';
+  const restoredSearch = () => run(`
+    return document.querySelector(arguments[0])?.value === "10 dicembre 2026 arti di strada" &&
+      Boolean(document.querySelector(arguments[1]));
+  `, [sessionsInput, sessionsResult]);
+  await until("Detail offers a return link to the same results", () => has(returnToSessions));
+  await checkLayout(returnToSessions);
+  await tap(returnToSessions);
+  await until("Explicit return restores the original result", restoredSearch);
+  await tap(sessionsResult);
+  await until("Second visit opens the same detail", async () =>
+    new URL(await request(`${session}/url`)).pathname === sessionsResultPath);
+  await request(`${session}/back`, "POST", {});
+  await until("Browser Back restores the original search", restoredSearch);
+  console.log("Mobile Chrome 390px: search visible at entry, correct detail, and both back paths restore the results.");
 
   const parking = "#opendata-airport-parking";
   assert.equal(await has(parking), false, "Parking guidance is scoped to the mobility theme");
