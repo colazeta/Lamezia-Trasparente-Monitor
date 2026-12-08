@@ -574,9 +574,11 @@ function MunicipalCatalog({
     () => (debouncedSearch ? { search: debouncedSearch } : {}),
     [debouncedSearch],
   );
-  const { data: catalogResponse, isLoading } = useListOpendataDatasets(filters);
+  const { data: catalogResponse, isLoading, isError } = useListOpendataDatasets(filters);
   const datasets = Array.isArray(catalogResponse) ? catalogResponse : [];
+  const catalogUnavailable = isError || (!isLoading && !Array.isArray(catalogResponse));
   const { data: feedStatus } = useGetOpendataFeedStatus();
+  const lastSync = formatPublicTimeField(feedStatus?.lastUpdatedAt, "dd MMM yyyy, HH:mm");
   return (
     <details className="rounded-xl border border-border bg-muted/15">
       <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
@@ -585,17 +587,16 @@ function MunicipalCatalog({
       <div className="border-t border-border p-4">
         <div className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>
-            Ultima sincronizzazione:{" "}
-            <strong className="font-semibold text-foreground">
-              {formatPublicTimeField(
-                feedStatus?.lastUpdatedAt,
-                "dd MMM yyyy, HH:mm",
-              )}
-            </strong>
-            {feedStatus?.itemsTotal ? ` · ${feedStatus.itemsTotal} dataset` : ""}
+            {lastSync !== "—" ? (
+              <>
+                Ultima sincronizzazione nota:{" "}
+                <strong className="font-semibold text-foreground">{lastSync}</strong>
+                {feedStatus?.itemsTotal ? ` · ${feedStatus.itemsTotal} dataset` : ""}
+              </>
+            ) : "Data dell’ultima sincronizzazione non disponibile."}
           </span>
           <a
-            className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-md font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             href={feedStatus?.url || PORTAL_URL}
             rel="noopener noreferrer"
             target="_blank"
@@ -610,13 +611,21 @@ function MunicipalCatalog({
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <span className="sr-only">Cerca nel catalogo comunale</span>
           <Input
-            className="h-10 bg-background pl-9"
+            className="h-11 bg-background pl-9"
             onChange={(event) => onSearch(event.target.value)}
             placeholder="Cerca nel catalogo"
             type="search"
             value={search}
           />
         </label>
+
+        {catalogUnavailable && (
+          <p role="status" className="mt-4 rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+            {datasets.length > 0
+              ? "Il catalogo non si è aggiornato. Vedi gli ultimi risultati disponibili."
+              : "Il catalogo non è consultabile da questa pagina. Puoi cercare i dataset sul portale comunale."}
+          </p>
+        )}
 
         {isLoading ? (
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -633,11 +642,11 @@ function MunicipalCatalog({
               <CatalogDatasetLink dataset={dataset} key={dataset.id} />
             ))}
           </div>
-        ) : (
+        ) : !catalogUnavailable ? (
           <p className="mt-4 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
-            Nessun dataset corrisponde alla ricerca.
+            {debouncedSearch ? "Nessun dataset corrisponde alla ricerca." : "Il catalogo non ha restituito dataset."}
           </p>
-        )}
+        ) : null}
 
         <details className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
           <summary className="cursor-pointer font-semibold text-foreground">

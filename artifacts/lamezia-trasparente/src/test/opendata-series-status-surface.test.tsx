@@ -111,7 +111,15 @@ describe("Open Data discovery surface", () => {
     ).toBeInTheDocument();
     expect(
       scope.getAllByRole("link", { name: "Fonte ufficiale" }),
-    ).toHaveLength(6);
+    ).toHaveLength(5);
+    const climate = scope.getByText("Anomalie climatiche · Lamezia Terme")
+      .parentElement as HTMLElement;
+    expect(within(climate).getByRole("link", { name: "Archivio ERA5" }))
+      .toHaveAttribute("href", "https://open-meteo.com/en/docs/historical-weather-api");
+    expect(within(climate).getByRole("link", { name: "Open-Meteo Forecast" }))
+      .toHaveAttribute("href", "https://open-meteo.com/en/docs");
+    expect(within(climate).getByText(/i giorni più recenti possono provenire da Forecast/i))
+      .toBeInTheDocument();
     expect(scope.getByText(/può essere precedente a quello disponibile nella fonte/i)).toBeInTheDocument();
   });
 });
