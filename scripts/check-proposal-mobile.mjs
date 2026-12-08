@@ -268,6 +268,43 @@ try {
   await clickDesktop(second);
   await checkDossier();
   console.log("Desktop Chrome: shared dossier URL, refresh on both routes, browser back/forward, reverse link, source and limitation, no horizontal overflow.");
+
+  // Exercise native sequential focus, not element.focus() or synthetic DOM clicks.
+  async function pressKey(key, reverse = false) {
+    const actions = [
+      ...(reverse ? [{type: "keyDown", value: "\uE008"}] : []),
+      {type: "keyDown", value: key}, {type: "keyUp", value: key},
+      ...(reverse ? [{type: "keyUp", value: "\uE008"}] : []),
+    ];
+    await request(session + "/actions", "POST", { actions: [{type: "key", id: "keyboard", actions}] });
+  }
+  async function tabTo(selector) {
+    for (let i = 0; i < 80; i++) {
+      await pressKey("\uE004");
+      if (await run("return document.activeElement?.matches(arguments[0])", [selector])) {
+        assert.equal(await run("return document.activeElement.matches(':focus-visible')"), true,
+          "The reached link must match the browser keyboard focus-visible state");
+        return;
+      }
+    }
+    assert.fail("Link not reached by sequential keyboard focus: " + selector);
+  }
+
+  await request(session + "/url", "POST", { url: app + proposalPath });
+  await checkDossier();
+  await tabTo(first);
+  await pressKey("\uE004", true);
+  assert.equal(await run("return document.activeElement?.matches(arguments[0])", [first]), false,
+    "Shift+Tab must move focus away from the dossier link");
+  await pressKey("\uE004");
+  assert.equal(await run("return document.activeElement?.matches(arguments[0])", [first]), true,
+    "Tab must return to the same dossier link");
+  await pressKey("\uE007");
+  await checkMeeting();
+  await tabTo(second);
+  await pressKey("\uE007");
+  await checkDossier();
+  console.log("Desktop Chrome keyboard: native Tab, Shift+Tab and Enter on both civic links, with focus-visible state and evidence preserved.");
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();
