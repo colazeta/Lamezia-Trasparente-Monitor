@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useGetOpendataFeedStatus, useListOpendataDatasets } from "@workspace/api-client-react";
 import { Opendata } from "../pages/Opendata";
@@ -72,6 +72,24 @@ describe("OpenData climate territory card", () => {
     expect(restored).toHaveAttribute("open");
     expect(within(restored).getByRole("button", { name: /Apri dataset:.*traffico aeroportuale/i })).toHaveFocus();
     expect(window.location.search).toBe("?tema=climate-territory");
+  });
+
+  it("opens a global-search dataset on the same page and responds to browser history", async () => {
+    render(<Opendata />);
+    expect(screen.queryByRole("button", { name: "Torna ai dataset" })).not.toBeInTheDocument();
+
+    act(() => {
+      window.history.pushState({}, "", "/opendata?tema=mobility-connections&dataset=lamezia-air-traffic-monthly");
+    });
+
+    expect(screen.getByRole("region", { name: /Scheda dataset: Traffico aeroportuale/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Torna ai dataset" })).toBeInTheDocument();
+
+    window.history.back();
+    await waitFor(() => {
+      expect(screen.queryByRole("button", { name: "Torna ai dataset" })).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Tutti i dataset: 9 dataset/i })).toHaveAttribute("aria-pressed", "true");
+    });
   });
 
   it("opens a shared demographic deep-link and preserves its theme on return", async () => {
