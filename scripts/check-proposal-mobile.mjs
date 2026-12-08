@@ -219,6 +219,55 @@ try {
     new URL(await request(`${session}/url`)).pathname === sharedMeetingPath &&
       await run('return Boolean(document.querySelector("main h1")?.textContent.includes("IV Commissione"))'));
   console.log("Mobile Chrome 390px: a notice covering multiple dates links to the correct session without attributing agenda items to that date.");
+
+  // A separate non-emulated session keeps the existing mobile assertions intact.
+  await request(session, "DELETE");
+  session = undefined;
+  const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
+    browserName: "chrome",
+    "goog:chromeOptions": {
+      args: ["--headless=new", "--disable-background-networking", "--window-size=1440,900"],
+    },
+  } } });
+  assert.ok(desktop.sessionId, "Requires a live desktop Chrome session");
+  session = `/session/${desktop.sessionId}`;
+
+  async function checkDesktop(path, selector, section) {
+    await until("Desktop route and evidence link: " + path, async () =>
+      (await request(`${session}/url`)) === app + path && await has(selector));
+    const actual = await run(`
+      return { viewport: innerWidth, touches: navigator.maxTouchPoints,
+        horizontalOverflow: document.documentElement.scrollWidth - innerWidth };
+    `);
+    assert.ok(actual.viewport >= 1200, "Must use a desktop layout viewport");
+    assert.equal(actual.touches, 0, "Must not use mobile touch emulation");
+    assert.ok(actual.horizontalOverflow <= 1, "Desktop page must not spill horizontally");
+    await checkEvidence(section);
+  }
+  const checkDossier = () => checkDesktop(proposalPath, first, 'section[aria-label="Sedute collegate"]');
+  const checkMeeting = () => checkDesktop(meetingPath, second, 'section[aria-label="Proposte civiche collegate"]');
+  async function clickDesktop(selector) {
+    const element = await request(`${session}/element`, "POST", { using: "css selector", value: selector });
+    const id = element["element-6066-11e4-a52e-4f735466cecf"];
+    assert.ok(id, "Requires a real WebDriver link element");
+    await request(`${session}/element/${id}/click`, "POST", {});
+  }
+
+  await request(`${session}/url`, "POST", { url: app + proposalPath });
+  await checkDossier();
+  await request(`${session}/refresh`, "POST", {});
+  await checkDossier();
+  await clickDesktop(first);
+  await checkMeeting();
+  await request(`${session}/back`, "POST", {});
+  await checkDossier();
+  await request(`${session}/forward`, "POST", {});
+  await checkMeeting();
+  await request(`${session}/refresh`, "POST", {});
+  await checkMeeting();
+  await clickDesktop(second);
+  await checkDossier();
+  console.log("Desktop Chrome: shared dossier URL, refresh on both routes, browser back/forward, reverse link, source and limitation, no horizontal overflow.");
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();
