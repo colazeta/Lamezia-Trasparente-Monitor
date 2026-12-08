@@ -198,7 +198,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(84);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(86);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -304,7 +304,7 @@ describe("councilSessionV0", () => {
     );
   });
 
-  it("materializes the seventeen official Commission sessions from 30 November to 11 December", () => {
+  it("materializes the nineteen official Commission sessions from 30 November to 11 December", () => {
     const publicationNumbers = [
       "2026/albo-287714",
       "2026/albo-287718",
@@ -314,15 +314,18 @@ describe("councilSessionV0", () => {
       "2026/3933",
       "2026/3995",
       "2026/3996",
+      "2026/4002",
     ];
     const sessions = councilSessionV0ReviewedRecords.filter((session) =>
       publicationNumbers.includes(session.provenance?.publicationNumber ?? ""),
     );
 
-    expect(sessions).toHaveLength(17);
+    expect(sessions).toHaveLength(19);
     expect(sessions.map((session) => session.scheduledAt.value)).toEqual([
       "2026-12-11T11:00:00+01:00",
+      "2026-12-11T10:00:00+01:00",
       "2026-12-10T11:00:00+01:00",
+      "2026-12-10T10:00:00+01:00",
       "2026-12-09T11:00:00+01:00",
       "2026-12-09T10:00:00+01:00",
       "2026-12-03T11:00:00+01:00",
@@ -443,6 +446,13 @@ describe("councilSessionV0", () => {
           "db4752f72727de9ed845cb27c0ca2d098e5fedf95aa475b9430caa99f36d8037",
         ],
       ],
+      [
+        "2026/4002",
+        [
+          "748650",
+          "f4f5a8764cf319f5e2a636f5c8b9f79cac25ed8c9335165ccd49547a50672aa9",
+        ],
+      ],
     ]);
 
     for (const session of sessions) {
@@ -452,7 +462,20 @@ describe("councilSessionV0", () => {
       expect(expected).toBeDefined();
       expect(session.provenance?.documentUrl).toContain(`id=${expected?.[0]}`);
       expect(session.provenance?.documentSha256).toBe(expected?.[1]);
-      expect(session.provenance?.archivedDocumentUrl).toContain(expected?.[1]);
+      if (session.provenance?.publicationNumber === "2026/4002") {
+        expect(session.provenance.archivedDocumentUrl).toBeNull();
+        expect(session.provenance.sourceUrl).toContain("/display/290179");
+        expect(session.agenda.value).toEqual([
+          "Regolamento per l’installazione e la gestione di infrastrutture di ricarica per veicoli elettrici ad accesso pubblico.",
+        ]);
+        expect(session.minutesOrReport.value).toBeNull();
+        expect(session.contextResearch.status).toBe("checked_no_match");
+        expect(session.sourceLink.limit).toContain("non ripubblicato");
+      } else {
+        expect(session.provenance?.archivedDocumentUrl).toContain(
+          expected?.[1],
+        );
+      }
       expect(session.provenance?.sourceReviewStatus).toBe(
         "reviewed_against_official_attachment",
       );
@@ -538,7 +561,8 @@ describe("councilSessionV0", () => {
       (session) =>
         session.id !== matchedSession?.id &&
         !newSessions.includes(session) &&
-        !latestSessions.includes(session),
+        !latestSessions.includes(session) &&
+        session.provenance?.publicationNumber !== "2026/4002",
     );
     expect(priorUnmatchedSessions).toHaveLength(8);
     for (const session of priorUnmatchedSessions) {
