@@ -41,6 +41,28 @@ export function proposalDossierHref(id: string): string {
   return `/proposte-civiche?proposta=${encodeURIComponent(id)}`;
 }
 
+/** Metadata completeness for this public adapter, not independent source verification. */
+export function hasPublishableProposalSessionEvidence(
+  { source, checkedAt, limitation }: Pick<ProposalSessionRelation, "source" | "checkedAt" | "limitation">,
+): boolean {
+  if (
+    !source.label?.trim() || !limitation?.trim() ||
+    !/^https?:\/\//i.test(source.url ?? "") ||
+    !/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(checkedAt ?? "")
+  ) return false;
+  try {
+    const url = new URL(source.url);
+    if (!url.hostname || url.username || url.password) return false;
+    const day = checkedAt.slice(0, 10);
+    const parsedDay = new Date(day);
+    return Number.isFinite(parsedDay.getTime()) &&
+      parsedDay.toISOString().slice(0, 10) === day &&
+      Number.isFinite(Date.parse(checkedAt));
+  } catch {
+    return false;
+  }
+}
+
 function resolveRelation(
   proposalId: string,
   sessionId: string,
@@ -103,6 +125,8 @@ function resolveRelation(
     limitation =
       "Il collegamento deriva dalla cronaca del Consiglio aperto condivisa dai due dossier. Non certifica lo svolgimento istituzionale, l’attribuzione della convocazione a un promotore, una votazione o l’attuazione.";
   }
+
+  if (!hasPublishableProposalSessionEvidence({ source, checkedAt, limitation })) return null;
 
   const evidence = assessCivicRelationEvidence({
     verificationStatus: "partial",
