@@ -479,6 +479,49 @@ describe("OpenData climate territory card", () => {
     })).toHaveFocus();
   });
 
+  it("does not report zero matches when the municipal catalog cannot load", () => {
+    vi.mocked(useListOpendataDatasets).mockReturnValue({
+      isLoading: false, isError: true, data: undefined,
+    } as ReturnType<typeof useListOpendataDatasets>);
+    vi.mocked(useGetOpendataFeedStatus).mockReturnValue({
+      isError: true, data: undefined,
+    } as ReturnType<typeof useGetOpendataFeedStatus>);
+    render(<Opendata />);
+    fireEvent.click(screen.getByText("Catalogo completo del Comune"));
+    expect(screen.getByRole("status")).toHaveTextContent("Il catalogo non è consultabile da questa pagina");
+    expect(screen.getByText("Data dell’ultima sincronizzazione non disponibile.")).toBeVisible();
+    expect(screen.queryByText("Nessun dataset corrisponde alla ricerca.")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Portale comunale" })).toHaveAttribute(
+      "href", "https://opendata.comune.lamezia-terme.cz.it",
+    );
+    expect(screen.getByRole("heading", { name: "Famiglie di dataset" })).toBeVisible();
+  });
+
+  it("reports zero matches only after a successful empty search", async () => {
+    render(<Opendata />);
+    fireEvent.click(screen.getByText("Catalogo completo del Comune"));
+    fireEvent.change(screen.getByRole("searchbox", { name: "Cerca nel catalogo comunale" }), {
+      target: { value: "nessuna-corrispondenza" },
+    });
+    expect(await screen.findByText("Nessun dataset corrisponde alla ricerca.")).toBeVisible();
+    expect(screen.queryByText(/Il catalogo non è consultabile/)).not.toBeInTheDocument();
+  });
+
+  it("keeps last-known catalog results visible when their refresh fails", () => {
+    vi.mocked(useListOpendataDatasets).mockReturnValue({
+      isLoading: false, isError: true,
+      data: [{
+        id: 1, sourceId: "test", title: "Scheda comunale già ricevuta", description: "",
+        tags: [], resourceCount: 0, resources: [],
+      }],
+    } as ReturnType<typeof useListOpendataDatasets>);
+    render(<Opendata />);
+    fireEvent.click(screen.getByText("Catalogo completo del Comune"));
+    expect(screen.getByRole("status")).toHaveTextContent("Vedi gli ultimi risultati disponibili.");
+    expect(screen.getByRole("link", { name: "Scheda comunale già ricevuta Dataset comunale" }))
+      .toHaveAttribute("href", "/opendata/1");
+  });
+
   it("moves focus when opening a dataset and restores it without losing the municipal search", async () => {
     render(<Opendata />);
     fireEvent.click(screen.getByText("Catalogo completo del Comune"));
