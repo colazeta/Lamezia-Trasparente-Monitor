@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { UpcomingSessions } from "@/components/launch/UpcomingSessions";
+import { ReviewedSessionsArchive } from "@/components/launch/ReviewedSessionsArchive";
 import { Link } from "wouter";
 import { useListSedute } from "@workspace/api-client-react";
 import { useListPublications } from "@workspace/api-client-react";
@@ -13,7 +15,6 @@ import {
   Vote,
   Link2,
   ClipboardList,
-  ShieldCheck,
 } from "lucide-react";
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
@@ -45,10 +46,7 @@ import {
   type CoverageFilter,
   type SedutaPublication,
 } from "@/lib/convocazioniCoverage";
-import { CouncilSessionV0SummaryCard } from "@/components/launch/CouncilSessionV0Card";
-import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import { asApiList } from "@/lib/apiList";
-import { summarizeReviewedCommissions } from "@/lib/reviewedCommissionSummary";
 import { V0SectionLanding } from "@/components/launch/V0SectionLanding";
 
 function MacrotemasRow({ macrotemi }: { macrotemi: string[] }) {
@@ -73,12 +71,6 @@ function formatDate(value: string | null | undefined) {
 
 const UNGROUPED = "Altre sedute";
 const ALL_ORGANI = "all";
-const reviewedCommissionSummary = summarizeReviewedCommissions(
-  councilSessionV0ReviewedRecords,
-);
-const editorialSignalCount = councilSessionV0ReviewedRecords.filter(
-  (session) => !session.provenance,
-).length;
 
 type CoverageFilterKey = "report" | "votes" | "acts";
 
@@ -253,9 +245,9 @@ export function Convocazioni() {
         eyebrow="Sedute e ordini del giorno"
         icon={CalendarClock}
         title="Sedute di Consiglio e Commissioni"
-        subtitle="Percorso civico per orientarsi tra convocazioni, sedute, ordini del giorno e documenti collegati, distinguendo dati verificati, parziali e da verificare."
-        stateLabel="Pubblicabile"
-        stateDescription="Indice consultabile con stati del dato e limiti dichiarati vicino ai contenuti."
+        subtitle="Consulta le prossime convocazioni oppure cerca ordini del giorno e documenti delle sedute."
+        stateLabel="Copertura parziale"
+        stateDescription="La selezione delle convocazioni non è un calendario completo."
         findItems={[
           "Sedute caricate, filtri per organo e macrotema e copertura documentale disponibile.",
           "Ordini del giorno, resoconti, votazioni e atti collegati quando rilevati.",
@@ -267,43 +259,16 @@ export function Convocazioni() {
           "Conferma manuale dei campi indicati come da verificare.",
         ]}
         sourceLimit="I badge da verificare indicano campi non presenti nella base locale o da controllare sulla fonte originaria: sono segnali di copertura, non valutazioni sulla regolarità degli atti."
-        cta={{ label: "Consulta convocazioni", href: "#convocazioni-elenco" }}
+        cta={{ label: "Vai alla ricerca", href: "#archivio-sedute" }}
         secondaryLink={{ label: "Fonti e limiti", href: "/fonti-dati" }}
       />
 
-      <section
-        className="mb-8 space-y-4"
-        aria-labelledby="reviewed-sessions-title"
-      >
-        <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div>
-            <h2
-              id="reviewed-sessions-title"
-              className="font-display text-2xl font-bold tracking-tight"
-            >
-              Schede verificate e segnali editoriali
-            </h2>
-            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-              Tranche iniziale: una seduta del Consiglio confermata da fonte
-              istituzionale successiva e {reviewedCommissionSummary}. La
-              selezione include inoltre {editorialSignalCount}{" "}
-              {editorialSignalCount === 1
-                ? "segnalazione editoriale"
-                : "segnalazioni editoriali"}{" "}
-              senza fonte istituzionale acquisita e non costituisce una
-              copertura storica completa.
-            </p>
-          </div>
-        </div>
-        <div className="grid gap-4 lg:grid-cols-2">
-          {councilSessionV0ReviewedRecords.map((session) => (
-            <CouncilSessionV0SummaryCard key={session.id} session={session} />
-          ))}
-        </div>
-      </section>
+      <UpcomingSessions
+        headingId="prossime-convocazioni"
+        archiveHref="#archivio-sedute"
+        className="mb-8"
+      />
+      <ReviewedSessionsArchive />
 
       <section
         id="convocazioni-elenco"
