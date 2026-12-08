@@ -26,7 +26,7 @@ describe("CouncilSessionV0Card", () => {
     );
 
     rerender(<CouncilSessionV0Detail session={session} />);
-    expect(screen.getByText(/infrastrutture di ricarica/i)).toBeInTheDocument();
+    expect(screen.getByText("Regolamento per l’installazione e la gestione di infrastrutture di ricarica per veicoli elettrici ad accesso pubblico.")).toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: /copia archiviata/i, hidden: true }),
     ).not.toBeInTheDocument();

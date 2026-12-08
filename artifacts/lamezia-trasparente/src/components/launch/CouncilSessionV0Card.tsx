@@ -286,6 +286,7 @@ export function CouncilSessionV0SummaryCard({
 
   return (
     <Card
+      data-testid="council-session-summary"
       className={
         isDemo
           ? "border-amber-300/50 bg-amber-50/70 p-5 dark:border-amber-500/40 dark:bg-amber-500/10"

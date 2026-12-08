@@ -225,7 +225,7 @@ try {
     const viMeeting = `a[href="${viMeetingPath}"]`;
     await request(`${session}/url`, "POST", { url: app + "/convocazioni/" });
     await until(`Official-source-only VI Commission card for December ${day}`, () => run(`
-      const card = document.querySelector(arguments[0])?.closest("article");
+      const card = document.querySelector(arguments[0])?.closest('[data-testid="council-session-summary"]');
       const source = card?.querySelector('a[href*="id=748650"]');
       return Boolean(card?.innerText.includes("consultabile presso il Comune") &&
         !card.innerText.includes("allegato ufficiale archiviato") &&
