@@ -1,5 +1,32 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+  "teatro-costabile-cronoprogramma-vescio-2026": {
+  "label": "Teatro Politeama Franco Costabile, Sambiase",
+  "scope": "area",
+  "areas": [
+    "sambiase"
+  ],
+  "points": [],
+  "note": "Localizzazione descrittiva dalla nota https://www.lameziaterme.it/teatro-costabile-vescio-interroga-comune-quando-riaprira/ e scheda comunale https://www.comune.lamezia-terme.cz.it/it/vivere/702716; nessuna coordinata verificata."
+},
+  "audizione-unicef-diritti-infanzia-vitale-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Audizione su temi cittadini, non riferita alla sede dell’evento benefico; nessuna coordinata. Fonte: https://www.lameziaterme.it/unicef-mancata-audizione-in-commissione-occasione-persa-di-confronto/"
+},
+  "mercato-pino-cosentino-anticipo-goia-fenapi-2026": {
+  "label": "Area mercatale Pino Cosentino, via Cataldi/Vercillo, Sambiase",
+  "scope": "area",
+  "areas": [
+    "sambiase"
+  ],
+  "points": [],
+  "note": "Area descrittiva da ordinanza https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf; Sambiase confermato da https://www.lameziaterme.it/lamezia-nuova-targa-dedicata-a-pino-cosentino-nellarea-mercatale/ . Nessuna coordinata verificata."
+},
   "videosorveglianza-urbana-liberali-2026": {
     "label": "Intero territorio comunale di Lamezia Terme",
     "scope": "citywide",

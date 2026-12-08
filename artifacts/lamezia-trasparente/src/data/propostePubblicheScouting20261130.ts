@@ -1,5 +1,128 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
+{
+  "title": "Teatro Costabile, Vescio interroga il Comune: «Quando riaprirà?»",
+  "summary": "Lidia Vescio chiede chiarimenti sui lavori al Teatro Politeama Franco Costabile, sulle modifiche al progetto e sulle date di conclusione e riapertura.",
+  "promoterId": "lidia-vescio",
+  "promoter": "Lidia Vescio",
+  "promoterType": "consigliere",
+  "theme": "Trasparenza dei lavori e della riapertura del Teatro Costabile",
+  "threadId": "sambiase-teatro-costabile-lavori-riapertura-2026",
+  "threadLabel": "Teatro Franco Costabile: lavori e tempi di riapertura",
+  "territorialArea": "Teatro Politeama Franco Costabile, Sambiase",
+  "institutionalRecipient": "Amministrazione comunale di Lamezia Terme",
+  "channel": "interrogazione",
+  "sourceLabel": "LameziaTerme.it — comunicato di Lidia Vescio",
+  "verificationNote": "La consigliera riferisce di aver presentato un’interrogazione a risposta scritta e orale; non acquisiti testo protocollato, cronoprogramma o risposta. Il fermo da agosto e la scadenza del 18 dicembre sono riferiti, non verificati come dati ufficiali. Distinta per promotore da Progetto Civico Italia del 17 novembre, stesso filone. La scheda comunale https://www.comune.lamezia-terme.cz.it/it/vivere/702716 identifica il teatro, non la competenza sul cantiere; not_assessed.",
+  "id": "teatro-costabile-cronoprogramma-vescio-2026",
+  "year": "2026",
+  "coPromoters": [],
+  "periodLabel": "7 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/teatro-costabile-vescio-interroga-comune-quando-riaprira/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-07",
+  "lastUpdated": "2026-12-07",
+  "events": [
+    {
+      "id": "teatro-costabile-cronoprogramma-vescio-2026-emersione",
+      "date": "2026-12-07",
+      "type": "emersione",
+      "title": "Richiesta di chiarimenti sulla riapertura del Teatro Costabile",
+      "summary": "Lidia Vescio chiede chiarimenti sui lavori al Teatro Politeama Franco Costabile, sulle modifiche al progetto e sulle date di conclusione e riapertura.",
+      "sourceLabel": "LameziaTerme.it — comunicato di Lidia Vescio",
+      "sourceUrl": "https://www.lameziaterme.it/teatro-costabile-vescio-interroga-comune-quando-riaprira/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "title": "Unicef, mancata audizione in Commissione: «Occasione persa di confronto»",
+  "summary": "Annita Vitale rende pubblica la precedente richiesta di audizione del referente territoriale UNICEF Antonio Iera presso la III Commissione sui diritti dell’infanzia e dell’adolescenza e riferisce che non ha avuto seguito.",
+  "promoterId": "annita-vitale",
+  "promoter": "Annita Vitale",
+  "promoterType": "consigliere",
+  "theme": "Diritti dell'infanzia e ascolto istituzionale",
+  "threadId": "diritti-infanzia-audizione-unicef-lamezia",
+  "threadLabel": "Diritti dell'infanzia: confronto con UNICEF",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Presidente della III Commissione consiliare permanente",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato di Annita Vitale, capogruppo Azione",
+  "verificationNote": "La nota del 7 dicembre documenta pubblicamente la richiesta precedente al 20 novembre, senza data esatta o protocollo. Il mancato seguito è riferito dalla promotrice, non costituisce rigetto verificato. Il richiamo al programma UNICEF Città amiche dei bambini e degli adolescenti non è una richiesta di adesione. L’art. 8 del regolamento consiliare modificato il 31 gennaio 2025, p. 10, documenta la facoltà generale delle commissioni di audire rappresentanti di associazioni; non prova un obbligo di convocazione, né il riparto tematico specifico.",
+  "id": "audizione-unicef-diritti-infanzia-vitale-2026",
+  "year": "2026",
+  "coPromoters": [],
+  "periodLabel": "7 dicembre 2026 (richiesta precedente al 20 novembre, data non verificata)",
+  "sourceUrl": "https://www.lameziaterme.it/unicef-mancata-audizione-in-commissione-occasione-persa-di-confronto/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-07",
+  "lastUpdated": "2026-12-07",
+  "events": [
+    {
+      "id": "audizione-unicef-diritti-infanzia-vitale-2026-emersione",
+      "date": "2026-12-07",
+      "type": "emersione",
+      "title": "Richiesta di audizione del referente UNICEF",
+      "summary": "Annita Vitale rende pubblica la precedente richiesta di audizione del referente territoriale UNICEF Antonio Iera presso la III Commissione sui diritti dell’infanzia e dell’adolescenza e riferisce che non ha avuto seguito.",
+      "sourceLabel": "LameziaTerme.it — comunicato di Annita Vitale, capogruppo Azione",
+      "sourceUrl": "https://www.lameziaterme.it/unicef-mancata-audizione-in-commissione-occasione-persa-di-confronto/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "title": "Richiesta di anticipazione del mercato del martedì al 7 dicembre 2026, richiamata nell’ordinanza n. 308",
+  "summary": "G.O.I.A. Fenapi Calabria chiede di anticipare al 7 dicembre il mercato settimanale di via Cataldi/Vercillo in ragione della festività dell’8 dicembre. Il dirigente dispone l’anticipo con ordinanza n. 308 del 25 novembre 2026.",
+  "promoterId": "goia-fenapi-calabria",
+  "promoter": "G.O.I.A. Fenapi Calabria",
+  "promoterType": "categoria",
+  "theme": "Organizzazione del commercio su aree pubbliche",
+  "threadId": "mercato-pino-cosentino-calendario",
+  "threadLabel": "Mercato Pino Cosentino: calendario e svolgimento",
+  "territorialArea": "Area mercatale Pino Cosentino, via Cataldi/Vercillo, Sambiase",
+  "institutionalRecipient": "Comune di Lamezia Terme",
+  "channel": "altro",
+  "sourceLabel": "Comune di Lamezia Terme — ordinanza n. 308 del 25 novembre 2026, pp. 1–2",
+  "verificationNote": "L’ordinanza originale documenta richiesta ricevuta il 24 novembre, prot. 91746, parere favorevole della Polizia Locale e accoglimento. Il testo autonomo dell’istanza non è acquisito. L’atto richiama art. 107 TUEL, regolamento comunale commercio su aree pubbliche e decreto di incarico n. 13 del 5 ottobre 2026. Competenza verificata per questa specifica decisione. La data prevista del 7 dicembre è trascorsa ma non è stata acquisita evidenza dello svolgimento effettivo. Non si presume attuazione. L’avviso comunale https://comune.lamezia-terme.cz.it/it/news/2090550 conferma la decisione.",
+  "id": "mercato-pino-cosentino-anticipo-goia-fenapi-2026",
+  "year": "2026",
+  "coPromoters": [],
+  "periodLabel": "24–25 novembre 2026",
+  "sourceUrl": "https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf",
+  "status": "recepita_integralmente",
+  "linkedActs": [
+    "Ordinanza n. 308 del 25/11/2026 — anticipo del mercato di via Cataldi/Vercillo"
+  ],
+  "evidenceLevel": "fonte_ufficiale",
+  "firstSeen": "2026-11-24",
+  "lastUpdated": "2026-11-25",
+  "events": [
+    {
+      "id": "mercato-pino-cosentino-anticipo-goia-fenapi-2026-deposito",
+      "date": "2026-11-24",
+      "type": "deposito",
+      "title": "Richiesta protocollata n. 91746",
+      "summary": "L’ordinanza richiama la ricezione della richiesta di anticipo avanzata dall’associazione il 24 novembre.",
+      "sourceLabel": "Comune di Lamezia Terme — ordinanza n. 308 del 25 novembre 2026, pp. 1–2",
+      "sourceUrl": "https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf",
+      "evidenceLevel": "fonte_ufficiale"
+    },
+    {
+      "id": "mercato-pino-cosentino-anticipo-goia-fenapi-2026-recepimento",
+      "date": "2026-11-25",
+      "type": "recepimento",
+      "title": "Ordinanza n. 308 accoglie la richiesta",
+      "summary": "Acquisito il parere favorevole della Polizia Locale, il dirigente dispone l’anticipo al 7 dicembre. Svolgimento effettivo non verificato.",
+      "sourceLabel": "Comune di Lamezia Terme — ordinanza n. 308 del 25 novembre 2026, pp. 1–2",
+      "sourceUrl": "https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf",
+      "evidenceLevel": "fonte_ufficiale"
+    }
+  ]
+},
   {
     "year": "2026",
     "territorialArea": "Presidio ospedaliero Giovanni Paolo II, Lamezia Terme",

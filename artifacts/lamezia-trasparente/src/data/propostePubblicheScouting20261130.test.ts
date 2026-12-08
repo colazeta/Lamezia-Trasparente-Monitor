@@ -470,3 +470,84 @@ describe("Scouting 7 dicembre — videosorveglianza e confronto sindacale, gate 
   const g=getProposalGeography(row.id)!; expect(g.scope).toBe("citywide"); expect(g.areas).toEqual(["intera_citta"]); expect(g.points).toHaveLength(0); expect(isProposalGeoreferenced(row.id)).toBe(false);
  });
 });
+
+
+describe("Scouting 8 dicembre — Costabile, UNICEF, mercato: gate congiunto",()=>{
+ const rows=[
+  {
+    "id": "teatro-costabile-cronoprogramma-vescio-2026",
+    "source": "https://www.lameziaterme.it/teatro-costabile-vescio-interroga-comune-quando-riaprira/",
+    "recipient": "Amministrazione comunale di Lamezia Terme",
+    "primary": "10",
+    "secondary": [
+      "5"
+    ],
+    "count": 4,
+    "competence": "not_assessed",
+    "status": "proposta_emersa",
+    "publicState": "segnalata",
+    "formal": false,
+    "events": [
+      "emersione"
+    ],
+    "dates": [
+      "2026-12-07"
+    ],
+    "scope": "area",
+    "areas": [
+      "sambiase"
+    ],
+    "thread": "sambiase-teatro-costabile-lavori-riapertura-2026"
+  },
+  {
+    "id": "audizione-unicef-diritti-infanzia-vitale-2026",
+    "source": "https://www.lameziaterme.it/unicef-mancata-audizione-in-commissione-occasione-persa-di-confronto/",
+    "recipient": "Presidente della III Commissione consiliare permanente",
+    "primary": "2",
+    "secondary": [],
+    "count": 1,
+    "competence": "partially_verified",
+    "status": "proposta_emersa",
+    "publicState": "segnalata",
+    "formal": false,
+    "events": [
+      "emersione"
+    ],
+    "dates": [
+      "2026-12-07"
+    ],
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "thread": "diritti-infanzia-audizione-unicef-lamezia"
+  },
+  {
+    "id": "mercato-pino-cosentino-anticipo-goia-fenapi-2026",
+    "source": "https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf",
+    "recipient": "Comune di Lamezia Terme",
+    "primary": "12",
+    "secondary": [],
+    "count": 1,
+    "competence": "verified",
+    "status": "recepita_integralmente",
+    "publicState": "con_seguito",
+    "formal": true,
+    "events": [
+      "deposito",
+      "recepimento"
+    ],
+    "dates": [
+      "2026-11-24",
+      "2026-11-25"
+    ],
+    "scope": "area",
+    "areas": [
+      "sambiase"
+    ],
+    "thread": "mercato-pino-cosentino-calendario"
+  }
+] as const;
+ it("mantiene tutte le 15 materie e ID unici",()=>{const s=getAllPaPublicServiceSubjects();expect(s).toHaveLength(15);expect(new Set(s.map(x=>x.code)).size).toBe(15);s.forEach(x=>expect(x.label&&x.uri&&x.schemeUri&&x.authority).toBeTruthy());expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);});
+ for(const row of rows) it("verifica "+row.id,()=>{const matches=PUBLIC_PROPOSALS.filter(p=>p.id===row.id);expect(matches).toHaveLength(1);const p=matches[0]!;expect(p.sourceUrl).toBe(row.source);expect(p.institutionalRecipient).toBe(row.recipient);expect(p.threadId).toBe(row.thread);expect(p.status).toBe(row.status);expect(getCanonicalProposalPresentationIds()).toContain(row.id);const c=getCanonicalProposalPresentation(p);expect(c.proposalId).toBe(row.id);expect(c.request).toBeTruthy();expect(c.measures).toHaveLength(row.count);const primary=getProposalPrimaryPaSubject(p);expect(primary.code).toBe(row.primary);expect(primary.source).toBe("schema.gov.it / AgID");const secondary=getProposalSecondaryPaSubjects(p);expect(secondary.map(s=>s.code)).toEqual([...row.secondary]);expect(secondary.every(s=>s.uri!==primary.uri)).toBe(true);const a=getProposalInstitutionalCompetence(p);expect(a.sourceAddressee).toBe(row.recipient);expect(a.publicAddressee).toBeTruthy();expect(a.assessmentStatus).toBe(row.competence);if(row.competence==="not_assessed") expect(a.primaryAuthority).toBeUndefined();else expect(a.primaryAuthority?.sourceUrl).toBeTruthy();const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-8-dec",institutionalRecipient:p.institutionalRecipient});expect(unrelated.assessmentStatus).toBe("not_assessed");expect(unrelated.primaryAuthority).toBeUndefined();expect(p.events.map(e=>e.type)).toEqual([...row.events]);expect(p.events.map(e=>e.date)).toEqual([...row.dates]);expect(new Set(p.events.map(e=>e.id)).size).toBe(p.events.length);expect(p.firstSeen).toBe(row.dates[0]);expect(p.lastUpdated).toBe(row.dates[row.dates.length-1]);const state=getProposalInstitutionalState(p);expect(state.hasFormalization).toBe(row.formal);expect(state.publicState).toBe(row.publicState);expect(state.implementation).toBe("none");expect(getProposalInstitutionalState({...p,status:"proposta_emersa",events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");const g=getProposalGeography(row.id)!;expect(g.scope).toBe(row.scope);expect(g.areas).toEqual([...row.areas]);expect(g.points).toHaveLength(0);expect(isProposalGeoreferenced(row.id)).toBe(false);});
+});
