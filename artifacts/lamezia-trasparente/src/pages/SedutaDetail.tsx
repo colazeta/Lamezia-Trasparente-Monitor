@@ -118,14 +118,22 @@ export function SedutaDetail() {
       storiaSiblings.length > 0 ||
       storia.originatingSeduta !== null);
 
+  const archiveQuery = typeof window === "undefined"
+    ? undefined
+    : window.history.state?.sessionArchiveQuery;
+  const hasArchiveQuery = typeof archiveQuery === "string" && archiveQuery.trim().length > 0;
+  const archiveHref = hasArchiveQuery
+    ? `/convocazioni?${new URLSearchParams({ q: archiveQuery.slice(0, 160) })}`
+    : "/convocazioni";
+
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
       <Link
-        href="/convocazioni"
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors mb-6"
+        href={archiveHref}
+        className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
       >
         <ArrowLeft className="h-4 w-4" />
-        Torna alle convocazioni
+        {hasArchiveQuery ? "Torna ai risultati" : "Torna alle convocazioni"}
       </Link>
 
       {staticSession ? (

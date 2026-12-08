@@ -1,0 +1,173 @@
+import { useRef, useState, type ReactNode } from "react";
+import { Link, useSearch } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { CouncilSessionV0SummaryCard } from "@/components/launch/CouncilSessionV0Card";
+import { formatSessionDate } from "@/components/launch/UpcomingSessions";
+import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
+import { summarizeReviewedCommissions } from "@/lib/reviewedCommissionSummary";
+
+const PAGE_SIZE = 4;
+const reviewedRecords = councilSessionV0ReviewedRecords.filter(
+  (session) => !session.isDemoFixture,
+);
+const coverage = summarizeReviewedCommissions(reviewedRecords);
+const editorialCount = reviewedRecords.filter(
+  (session) => !session.provenance,
+).length;
+
+const normalize = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+const searchableRecords = reviewedRecords.map((record) => ({
+  record,
+  text: normalize(
+    [
+      record.title.value,
+      record.scheduledAt.value,
+      formatSessionDate(record.scheduledAt.value),
+      record.provenance?.publicationNumber,
+      ...(record.agenda.value ?? []),
+    ]
+      .filter(Boolean)
+      .join(" "),
+  ),
+}));
+
+export function ReviewedSessionsArchive({ upcoming }: { upcoming?: ReactNode }) {
+  const search = useSearch();
+  const query = (new URLSearchParams(search).get("q") ?? "").slice(0, 160);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const tokens = normalize(query).split(" ").filter(Boolean);
+  const matches = searchableRecords.filter(({ text }) =>
+    tokens.every((term) => text.includes(term)),
+  );
+  function updateQuery(value: string) {
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set("q", value);
+    else url.searchParams.delete("q");
+    // Search updates one history entry, so Back from a detail restores the results.
+    window.history.replaceState(window.history.state, "", url);
+    setVisibleCount(PAGE_SIZE);
+  }
+
+  return (
+    <section
+      id="archivio-sedute"
+      className="mb-8 scroll-mt-24 space-y-4"
+      aria-labelledby="reviewed-sessions-title"
+    >
+      <div className="rounded-xl border border-border bg-card p-3 sm:p-4">
+        <h2
+          id="reviewed-sessions-title"
+          className="font-display text-2xl font-bold tracking-tight"
+        >
+          Cerca nell’archivio
+        </h2>
+        <p
+          id="archivio-sedute-limiti"
+          className="mt-1 text-sm text-muted-foreground"
+        >
+          Cerca nelle schede raccolte dal portale, non in tutte le sedute del
+          Comune. Le segnalazioni senza fonte istituzionale sono indicate come
+          editoriali.
+        </p>
+        <div
+          role="search"
+          aria-label="Archivio delle sedute"
+          className="mt-2 space-y-1"
+        >
+          <label
+            htmlFor="archivio-sedute-ricerca"
+            className="block text-sm font-semibold"
+          >
+            Data, commissione o argomento
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <Input
+              ref={searchInput}
+              id="archivio-sedute-ricerca"
+              type="search"
+              className="min-h-11 min-w-0 flex-1 text-base"
+              aria-describedby="archivio-sedute-limiti"
+              placeholder="Es. trasporto scolastico"
+              value={query}
+              maxLength={160}
+              onChange={(event) => updateQuery(event.currentTarget.value)}
+            />
+            {query && (
+              <Button
+                type="button"
+                className="min-h-11"
+                variant="outline"
+                onClick={() => {
+                  updateQuery("");
+                  searchInput.current?.focus();
+                }}
+              >
+                Azzera
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
+      {tokens.length === 0 && upcoming}
+      <p className="text-sm text-muted-foreground" role="status">
+        {matches.length === 0
+          ? "Nessuna scheda trovata. Prova con un’altra parola o una data."
+          : tokens.length > 0
+            ? `${matches.length} ${matches.length === 1 ? "scheda trovata" : "schede trovate"}`
+            : `${matches.length} schede nell’archivio del portale`}
+      </p>
+      <div className="grid gap-4 lg:grid-cols-2">
+        {matches.slice(0, visibleCount).map(({ record }) => (
+          <CouncilSessionV0SummaryCard
+            key={record.id}
+            session={record}
+            archiveQuery={tokens.length > 0 ? query : undefined}
+          />
+        ))}
+      </div>
+      {visibleCount < matches.length && (
+        <Button
+          className="min-h-11"
+          variant="outline"
+          type="button"
+          onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+        >
+          Mostra altre schede
+        </Button>
+      )}
+      <details className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
+        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground">
+          Copertura delle schede raccolte
+        </summary>
+        <p>
+          Una seduta del Consiglio risulta confermata da una fonte istituzionale
+          successiva; {coverage}. La selezione include {editorialCount}{" "}
+          segnalazioni editoriali prive di fonte istituzionale acquisita. La
+          copertura storica non è completa. Un dato «da verificare» non è una
+          valutazione sulla regolarità di un atto.
+        </p>
+        <Link
+          href="/fonti-dati"
+          className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline"
+        >
+          Fonti e limiti
+        </Link>
+      </details>
+      <a
+        href="#convocazioni-elenco"
+        className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
+      >
+        Filtri avanzati e copertura dei documenti
+      </a>
+    </section>
+  );
+}

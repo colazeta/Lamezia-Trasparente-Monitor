@@ -268,8 +268,10 @@ export function CouncilSessionV0DemoNotice({
 
 export function CouncilSessionV0SummaryCard({
   session,
+  archiveQuery,
 }: {
   session: CouncilSessionV0;
+  archiveQuery?: string;
 }) {
   const isDemo = session.isDemoFixture;
   const reviewedSourceLabel = sourceReviewLabel(
@@ -286,6 +288,7 @@ export function CouncilSessionV0SummaryCard({
 
   return (
     <Card
+      data-testid="council-session-summary"
       className={
         isDemo
           ? "border-amber-300/50 bg-amber-50/70 p-5 dark:border-amber-500/40 dark:bg-amber-500/10"
@@ -315,7 +318,9 @@ export function CouncilSessionV0SummaryCard({
                 ? hasVerifiedScheduledAt && hasVerifiedAgenda
                   ? "Data, ora e ordine del giorno sono stati verificati sull'allegato ufficiale; una fonte istituzionale successiva aggiorna lo stato della seduta."
                   : "Una fonte istituzionale successiva conferma data e svolgimento; orario e ordine del giorno completo non sono disponibili."
-                : "Data, ora e ordine del giorno sono stati confrontati con l'allegato ufficiale archiviato."}
+                : session.provenance.archivedDocumentUrl
+                  ? "Data, ora e ordine del giorno sono stati confrontati con l'allegato ufficiale archiviato."
+                  : "Data, ora e ordine del giorno sono stati confrontati con l'allegato ufficiale. Il documento è consultabile presso il Comune, finché disponibile."}
       </p>
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
         <div>
@@ -361,7 +366,10 @@ export function CouncilSessionV0SummaryCard({
       )}
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <Button asChild className="sm:w-auto">
-          <Link href={`/convocazioni/${session.id}`}>
+          <Link
+            href={`/convocazioni/${session.id}`}
+            state={archiveQuery ? { sessionArchiveQuery: archiveQuery } : undefined}
+          >
             {isDemo ? "Apri scheda demo" : "Apri scheda"}
           </Link>
         </Button>

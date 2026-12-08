@@ -184,6 +184,56 @@ try {
         [dataStatus, airportStatusButton]));
   console.log("Mobile Chrome 390px: Open Data freshness card opens the airport detail and restores the same visible control on return.");
 
+  const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await until("Home link to council and commission sessions", () => has(sessionsHome));
+  await checkLayout(sessionsHome);
+  await tap(sessionsHome);
+  const sessionsInput = "#archivio-sedute-ricerca";
+  await until("Archive search is visible without scrolling or opening a menu", () => run(`
+    const input = document.querySelector(arguments[0]);
+    const box = input?.getBoundingClientRect();
+    return Boolean(box && box.top >= 0 && box.bottom <= innerHeight &&
+      document.querySelector('#prossime-convocazioni') &&
+      input.compareDocumentPosition(document.querySelector('#prossime-convocazioni')) &
+        Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [sessionsInput]));
+  await checkLayout(sessionsInput);
+  const sessionsField = await request(`${session}/element`, "POST", {
+    using: "css selector", value: sessionsInput,
+  });
+  const sessionsFieldId = sessionsField["element-6066-11e4-a52e-4f735466cecf"];
+  assert.ok(sessionsFieldId);
+  await request(`${session}/element/${sessionsFieldId}/value`, "POST", {
+    text: "10 dicembre 2026 arti di strada",
+  });
+  const sessionsResultPath = "/convocazioni/albo-2026-289929-commissione-iv-2026-12-10";
+  const sessionsResult = `#archivio-sedute a[href="${sessionsResultPath}"]`;
+  await until("One archive result for date and topic", () => run(`
+    return Boolean(document.querySelector(arguments[0])) &&
+      document.querySelector('#archivio-sedute [role="status"]')?.textContent.includes("1 scheda trovata");
+  `, [sessionsResult]));
+  await tap(sessionsResult);
+  await until("The result opens the correct scheduled session", async () =>
+    new URL(await request(`${session}/url`)).pathname === sessionsResultPath &&
+    await run(`return Boolean(document.querySelector("main h1")?.textContent.includes("IV Commissione")) &&
+      document.documentElement.scrollWidth <= innerWidth + 1`));
+  const returnToSessions = 'a[href^="/convocazioni?q="]';
+  const restoredSearch = () => run(`
+    return document.querySelector(arguments[0])?.value === "10 dicembre 2026 arti di strada" &&
+      Boolean(document.querySelector(arguments[1]));
+  `, [sessionsInput, sessionsResult]);
+  await until("Detail offers a return link to the same results", () => has(returnToSessions));
+  await checkLayout(returnToSessions);
+  await tap(returnToSessions);
+  await until("Explicit return restores the original result", restoredSearch);
+  await tap(sessionsResult);
+  await until("Second visit opens the same detail", async () =>
+    new URL(await request(`${session}/url`)).pathname === sessionsResultPath);
+  await request(`${session}/back`, "POST", {});
+  await until("Browser Back restores the original search", restoredSearch);
+  console.log("Mobile Chrome 390px: search visible at entry, correct detail, and both back paths restore the results.");
+
   const parking = "#opendata-airport-parking";
   assert.equal(await has(parking), false, "Parking guidance is scoped to the mobility theme");
   await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
@@ -219,6 +269,42 @@ try {
     new URL(await request(`${session}/url`)).pathname === sharedMeetingPath &&
       await run('return Boolean(document.querySelector("main h1")?.textContent.includes("IV Commissione"))'));
   console.log("Mobile Chrome 390px: a notice covering multiple dates links to the correct session without attributing agenda items to that date.");
+
+  for (const day of ["10", "11"]) {
+    const viMeetingPath = `/convocazioni/albo-2026-290179-commissione-vi-2026-12-${day}`;
+    const viMeeting = `#archivio-sedute a[href="${viMeetingPath}"]`;
+    await request(`${session}/url`, "POST", { url: app + "/convocazioni/#archivio-sedute" });
+    // The archive shows just four cards until filtered. Search rather than assuming a card's position.
+    await until("Reviewed archive search is available", () => has(sessionsInput));
+    const viSearch = await request(`${session}/element`, "POST", {
+      using: "css selector", value: sessionsInput,
+    });
+    const viSearchId = viSearch["element-6066-11e4-a52e-4f735466cecf"];
+    assert.ok(viSearchId, "Requires a searchable reviewed archive");
+    await request(`${session}/element/${viSearchId}/value`, "POST", {
+      text: `${day} dicembre 2026 infrastrutture di ricarica`,
+    });
+    await until(`Official-source-only VI Commission card for December ${day}`, () => run(`
+      const card = document.querySelector(arguments[0])?.closest('[data-testid="council-session-summary"]');
+      const source = card?.querySelector('a[href*="id=748650"]');
+      return Boolean(card?.innerText.includes("consultabile presso il Comune") &&
+        !card.innerText.includes("allegato ufficiale archiviato") &&
+        source && innerWidth === 390 &&
+        document.documentElement.scrollWidth <= innerWidth + 1);
+    `, [viMeeting]));
+    await tap(viMeeting);
+    await until(`Correct VI Commission agenda for December ${day}`, async () =>
+      new URL(await request(`${session}/url`)).pathname === viMeetingPath &&
+      await run(`
+        const main = document.querySelector("main");
+        return Boolean(main?.querySelector("h1")?.textContent.includes("VI Commissione") &&
+          main.innerText.includes(arguments[0] + " dicembre 2026 alle ore 10:00") &&
+          main.innerText.includes("infrastrutture di ricarica per veicoli elettrici") &&
+          !Array.from(main.querySelectorAll("a")).some(link => link.textContent.trim() === "Copia archiviata") &&
+          innerWidth === 390 && document.documentElement.scrollWidth <= innerWidth + 1);
+      `, [day]));
+  }
+  console.log("Mobile Chrome 390px: both VI Commission notices open the correct agenda and distinguish the official source from an archived copy.");
 
   const voucherDay = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: `if (location.pathname.replace(/\\/$/, "") === "/albo") {
