@@ -370,6 +370,14 @@ describe("OpenData climate territory card", () => {
     expect(source).toHaveAttribute(
       "href", "https://www.lameziamultiservizi.it/trasporti/orari-e-linee/",
     );
+    const shuttle = within(reference).getByRole("link", { name: "Orari navetta 90 (PDF)" });
+    expect(shuttle).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/wp-content/uploads/LINEA90.pdf",
+    );
+    expect(shuttle).not.toHaveAttribute("download");
+    expect(shuttle).toHaveClass("min-h-11");
+    expect(within(reference).getByText(/a Natale, Capodanno, Pasqua e il 1° maggio/))
+      .toHaveTextContent(/servizio ridotto, dalle 07:15 alle 20:15/);
     expect(source).not.toHaveAttribute("download");
     expect(within(reference).getByRole("heading", { name: "Treni e bus sostitutivi" }))
       .toBeInTheDocument();

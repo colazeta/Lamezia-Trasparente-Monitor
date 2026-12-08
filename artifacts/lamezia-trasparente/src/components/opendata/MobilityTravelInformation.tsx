@@ -22,13 +22,27 @@ export function MobilityTravelInformation() {
         soprattutto nei festivi. I dati regionali consultati non coprono
         tutte le linee urbane e non bastano per calcolare le coincidenze.
       </p>
-      <a
-        className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        href="https://www.lameziamultiservizi.it/trasporti/orari-e-linee/"
-      >
-        Consulta gli orari del gestore
-        <ExternalLink aria-hidden="true" className="h-4 w-4" />
-      </a>
+      <p className="mt-2 max-w-prose rounded-lg bg-muted/50 p-3 text-sm text-muted-foreground">
+        <strong className="text-foreground">Navetta 90 nei festivi:</strong>{" "}
+        a Natale, Capodanno, Pasqua e il 1° maggio il gestore indica servizio
+        ridotto, dalle 07:15 alle 20:15. Controlla l’orario della corsa nella direzione che ti serve.
+      </p>
+      <ul className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
+        {[
+          ["https://www.lameziamultiservizi.it/wp-content/uploads/LINEA90.pdf", "Orari navetta 90 (PDF)"],
+          ["https://www.lameziamultiservizi.it/trasporti/orari-e-linee/", "Consulta gli orari del gestore"],
+        ].map(([href, label]) => (
+          <li key={href}>
+            <a
+              className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              href={href}
+            >
+              {label}
+              <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </a>
+          </li>
+        ))}
+      </ul>
       <div className="mt-3 border-t border-card-border pt-3">
         <h3 className="text-sm font-bold text-foreground">
           Treni e bus sostitutivi
