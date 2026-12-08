@@ -1,7 +1,18 @@
 import { ExternalLink } from "lucide-react";
 import { TemporaryRoadNotices } from "@/components/opendata/TemporaryRoadNotices";
 
-export function MobilityTravelInformation() {
+const romeDay = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
+});
+
+// A dated excerpt for these holidays only. To renew it, read the operator’s
+// current PDF and reconcile any notices before changing the dates or hours.
+const verifiedDay = "2026-12-08";
+const lastHoliday = "2027-01-01";
+
+export function MobilityTravelInformation({ now = new Date() }: { now?: Date } = {}) {
+  const today = romeDay.format(now);
+  const showHolidayExcerpt = verifiedDay <= today && today <= lastHoliday;
   return (
     <section
       aria-labelledby="opendata-travel-information"
@@ -22,13 +33,31 @@ export function MobilityTravelInformation() {
         soprattutto nei festivi. I dati regionali consultati non coprono
         tutte le linee urbane e non bastano per calcolare le coincidenze.
       </p>
-      <a
-        className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        href="https://www.lameziamultiservizi.it/trasporti/orari-e-linee/"
-      >
-        Consulta gli orari del gestore
-        <ExternalLink aria-hidden="true" className="h-4 w-4" />
-      </a>
+      {showHolidayExcerpt && (
+        <p className="mt-2 max-w-prose rounded-lg bg-muted/50 p-3 text-sm text-muted-foreground">
+          <strong className="text-foreground">Navetta 90 a Natale e Capodanno:</strong>{" "}
+          per il 25 dicembre 2026 e il 1° gennaio 2027, l’orario del gestore
+          consultato l’<time dateTime={verifiedDay}>8 dicembre 2026</time> indica
+          servizio ridotto dalle 07:15 alle 20:15. Prima di partire verifica
+          gli avvisi del gestore e la singola corsa nel PDF.
+        </p>
+      )}
+      <ul className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
+        {[
+          ["https://www.lameziamultiservizi.it/wp-content/uploads/LINEA90.pdf", "Orari navetta 90 (PDF)"],
+          ["https://www.lameziamultiservizi.it/trasporti/orari-e-linee/", "Consulta gli orari del gestore"],
+        ].map(([href, label]) => (
+          <li key={href}>
+            <a
+              className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              href={href}
+            >
+              {label}
+              <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </a>
+          </li>
+        ))}
+      </ul>
       <div className="mt-3 border-t border-card-border pt-3">
         <h3 className="text-sm font-bold text-foreground">
           Treni e bus sostitutivi
