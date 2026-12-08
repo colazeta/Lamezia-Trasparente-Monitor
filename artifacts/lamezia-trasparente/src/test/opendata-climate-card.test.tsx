@@ -376,8 +376,6 @@ describe("OpenData climate territory card", () => {
     );
     expect(shuttle).not.toHaveAttribute("download");
     expect(shuttle).toHaveClass("min-h-11");
-    expect(within(reference).getByText(/a Natale, Capodanno, Pasqua e il 1° maggio/))
-      .toHaveTextContent(/servizio ridotto, dalle 07:15 alle 20:15/);
     expect(source).not.toHaveAttribute("download");
     expect(within(reference).getByRole("heading", { name: "Treni e bus sostitutivi" }))
       .toBeInTheDocument();

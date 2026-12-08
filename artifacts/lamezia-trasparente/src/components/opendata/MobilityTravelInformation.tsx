@@ -1,7 +1,18 @@
 import { ExternalLink } from "lucide-react";
 import { TemporaryRoadNotices } from "@/components/opendata/TemporaryRoadNotices";
 
-export function MobilityTravelInformation() {
+const romeDay = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
+});
+
+// A dated excerpt for these holidays only. To renew it, read the operator’s
+// current PDF and reconcile any notices before changing the dates or hours.
+const verifiedDay = "2026-12-08";
+const lastHoliday = "2027-01-01";
+
+export function MobilityTravelInformation({ now = new Date() }: { now?: Date } = {}) {
+  const today = romeDay.format(now);
+  const showHolidayExcerpt = verifiedDay <= today && today <= lastHoliday;
   return (
     <section
       aria-labelledby="opendata-travel-information"
@@ -22,11 +33,15 @@ export function MobilityTravelInformation() {
         soprattutto nei festivi. I dati regionali consultati non coprono
         tutte le linee urbane e non bastano per calcolare le coincidenze.
       </p>
-      <p className="mt-2 max-w-prose rounded-lg bg-muted/50 p-3 text-sm text-muted-foreground">
-        <strong className="text-foreground">Navetta 90 nei festivi:</strong>{" "}
-        a Natale, Capodanno, Pasqua e il 1° maggio il gestore indica servizio
-        ridotto, dalle 07:15 alle 20:15. Controlla l’orario della corsa nella direzione che ti serve.
-      </p>
+      {showHolidayExcerpt && (
+        <p className="mt-2 max-w-prose rounded-lg bg-muted/50 p-3 text-sm text-muted-foreground">
+          <strong className="text-foreground">Navetta 90 a Natale e Capodanno:</strong>{" "}
+          per il 25 dicembre 2026 e il 1° gennaio 2027, l’orario del gestore
+          consultato l’<time dateTime={verifiedDay}>8 dicembre 2026</time> indica
+          servizio ridotto dalle 07:15 alle 20:15. Prima di partire verifica
+          gli avvisi del gestore e la singola corsa nel PDF.
+        </p>
+      )}
       <ul className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
         {[
           ["https://www.lameziamultiservizi.it/wp-content/uploads/LINEA90.pdf", "Orari navetta 90 (PDF)"],
