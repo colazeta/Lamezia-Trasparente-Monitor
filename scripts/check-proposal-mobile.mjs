@@ -257,8 +257,18 @@ try {
 
   for (const day of ["10", "11"]) {
     const viMeetingPath = `/convocazioni/albo-2026-290179-commissione-vi-2026-12-${day}`;
-    const viMeeting = `a[href="${viMeetingPath}"]`;
-    await request(`${session}/url`, "POST", { url: app + "/convocazioni/" });
+    const viMeeting = `#archivio-sedute a[href="${viMeetingPath}"]`;
+    await request(`${session}/url`, "POST", { url: app + "/convocazioni/#archivio-sedute" });
+    // The archive shows just four cards until filtered. Search rather than assuming a card's position.
+    await until("Reviewed archive search is available", () => has(sessionsInput));
+    const viSearch = await request(`${session}/element`, "POST", {
+      using: "css selector", value: sessionsInput,
+    });
+    const viSearchId = viSearch["element-6066-11e4-a52e-4f735466cecf"];
+    assert.ok(viSearchId, "Requires a searchable reviewed archive");
+    await request(`${session}/element/${viSearchId}/value`, "POST", {
+      text: `${day} dicembre 2026 infrastrutture di ricarica`,
+    });
     await until(`Official-source-only VI Commission card for December ${day}`, () => run(`
       const card = document.querySelector(arguments[0])?.closest('[data-testid="council-session-summary"]');
       const source = card?.querySelector('a[href*="id=748650"]');
