@@ -184,6 +184,41 @@ try {
         [dataStatus, airportStatusButton]));
   console.log("Mobile Chrome 390px: Open Data freshness card opens the airport detail and restores the same visible control on return.");
 
+  const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await until("Home link to council and commission sessions", () => has(sessionsHome));
+  await checkLayout(sessionsHome);
+  await tap(sessionsHome);
+  const sessionsInput = "#archivio-sedute-ricerca";
+  const sessionsJump = 'section[aria-labelledby="prossime-convocazioni"] a[href="#archivio-sedute"]';
+  await until("Upcoming section and archive search are both present", () => has(sessionsJump));
+  await checkLayout(sessionsJump);
+  await tap(sessionsJump);
+  await until("Jump directly to the reviewed archive", async () =>
+    new URL(await request(`${session}/url`)).hash === "#archivio-sedute" &&
+    await has(sessionsInput));
+  await checkLayout(sessionsInput);
+  const sessionsField = await request(`${session}/element`, "POST", {
+    using: "css selector", value: sessionsInput,
+  });
+  const sessionsFieldId = sessionsField["element-6066-11e4-a52e-4f735466cecf"];
+  assert.ok(sessionsFieldId);
+  await request(`${session}/element/${sessionsFieldId}/value`, "POST", {
+    text: "10 dicembre 2026 arti di strada",
+  });
+  const sessionsResultPath = "/convocazioni/albo-2026-289929-commissione-iv-2026-12-10";
+  const sessionsResult = `#archivio-sedute a[href="${sessionsResultPath}"]`;
+  await until("One archive result for date and topic", () => run(`
+    return Boolean(document.querySelector(arguments[0])) &&
+      document.querySelector('#archivio-sedute [role="status"]')?.textContent.includes("1 scheda trovata");
+  `, [sessionsResult]));
+  await tap(sessionsResult);
+  await until("The result opens the correct scheduled session", async () =>
+    new URL(await request(`${session}/url`)).pathname === sessionsResultPath &&
+    await run(`return Boolean(document.querySelector("main h1")?.textContent.includes("IV Commissione")) &&
+      document.documentElement.scrollWidth <= innerWidth + 1`));
+  console.log("Mobile Chrome 390px: home, upcoming section, direct jump to archive search, one result by date and topic, and correct session detail.");
+
   const parking = "#opendata-airport-parking";
   assert.equal(await has(parking), false, "Parking guidance is scoped to the mobility theme");
   await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
