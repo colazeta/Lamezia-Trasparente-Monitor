@@ -266,15 +266,20 @@ export function OpenDataThemeLibrary({
                       Apri dataset
                     </button>
                   )}
-                  <a
-                    className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-primary hover:underline"
-                    href={series.source_url}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    Fonte ufficiale
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
+                  {(series.source_links ?? [
+                    { label: "Fonte ufficiale", url: series.source_url },
+                  ]).map(({ label, url }) => (
+                    <a
+                      className="inline-flex min-h-11 items-center gap-1 rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                      href={url}
+                      key={url}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      {label}
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  ))}
                 </div>
               </div>
             );

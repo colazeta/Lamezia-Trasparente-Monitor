@@ -38,8 +38,15 @@ async function main() {
         themeId: "climate-territory",
         label: "Anomalie climatiche · Lamezia Terme",
         source: climate.source,
-        sourceUrl: climate.source_url,
+        // Public reading links, not the historical API materializer's full-period query.
+        sourceUrl: "https://open-meteo.com/en/docs/historical-weather-api",
+        sourceLinks: [
+          { label: "Archivio ERA5", url: "https://open-meteo.com/en/docs/historical-weather-api" },
+          { label: "Open-Meteo Forecast", url: "https://open-meteo.com/en/docs" },
+        ],
         latestObservation: climate.latest_data_point,
+        latestObservationNote:
+          "I giorni più recenti possono provenire da Forecast. La scheda indica la fonte del dato.",
         latestObservationLabel: formatObservation(climate.latest_data_point),
         sourceModifiedAt: null,
         materialisedAt: climate.generated_at,
@@ -186,6 +193,7 @@ function buildSeries({
   label,
   source,
   sourceUrl,
+  sourceLinks,
   latestObservation,
   latestObservationLabel,
   latestObservationNote = null,
@@ -205,6 +213,7 @@ function buildSeries({
     label,
     source,
     source_url: sourceUrl,
+    ...(sourceLinks ? { source_links: sourceLinks } : {}),
     latest_observation: latestObservation,
     latest_observation_label: latestObservationLabel,
     latest_observation_note: latestObservationNote,
