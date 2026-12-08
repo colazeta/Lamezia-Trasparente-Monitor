@@ -220,6 +220,32 @@ try {
       await run('return Boolean(document.querySelector("main h1")?.textContent.includes("IV Commissione"))'));
   console.log("Mobile Chrome 390px: a notice covering multiple dates links to the correct session without attributing agenda items to that date.");
 
+  const voucherDay = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+    source: `if (location.pathname.replace(/\\/$/, "") === "/albo") {
+      const actualDate = Date;
+      const verifiedDay = "2026-12-08T12:00:00+01:00";
+      globalThis.Date = class extends actualDate {
+        constructor(...args) { super(...(args.length ? args : [verifiedDay])); }
+        static now() { return actualDate.parse(verifiedDay); }
+      };
+    }`,
+  });
+  const voucher = "#voucher-trasporto-scolastico";
+  await request(`${session}/url`, "POST", { url: app + "/albo/" });
+  await until("Current Albo and school transport voucher deadline", () => run(`
+    return Boolean(document.querySelector("#albo-comune-rilevazione")) &&
+      document.querySelector("${voucher} time")?.dateTime === "2027-01-29" &&
+      document.querySelector("${voucher}")?.textContent.includes("Gli importi possono diminuire");
+  `));
+  for (const url of [
+    "https://comune.lamezia-terme.cz.it/it/news/2094924",
+    "https://comune.lamezia-terme.cz.it/s3/3458/allegati/servizi-sociali/allegato-a-modello-di-domanda.pdf",
+  ]) {
+    await checkLayout(`${voucher} a[href="${url}"]`);
+  }
+  await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
+  console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
+
   // A separate non-emulated session keeps the existing mobile assertions intact.
   await request(session, "DELETE");
   session = undefined;
