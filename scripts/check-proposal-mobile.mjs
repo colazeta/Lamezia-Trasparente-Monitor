@@ -1,6 +1,7 @@
 /** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { readdir } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -47,6 +48,7 @@ try {
   });
   const started = await request("/session", "POST", { capabilities: { alwaysMatch: {
     browserName: "chrome",
+    "goog:loggingPrefs": { browser: "ALL" },
     "goog:chromeOptions": {
       args: ["--headless=new", "--disable-background-networking"],
       mobileEmulation: { deviceMetrics: { width: 390, height: 844, pixelRatio: 2, mobile: true, touch: true } },
@@ -110,12 +112,19 @@ try {
   console.log("Mobile Chrome 390px: shared dossier URL, touch navigation in both directions, citation and limitation, no horizontal overflow.");
 
   const menu = 'button[aria-label="Apri menu"]';
-  const trigger = 'button[aria-label="Cerca nel sito"]';
+  const trigger = 'header button[aria-label="Cerca nel sito"]';
   const input = '[role="dialog"] input[role="combobox"]';
   const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
-  await until("Mobile menu button", () => has(menu));
-  await tap(menu);
-  await until("Search in the mobile menu", () => has(trigger));
+  await until("Mobile header search and closed menu", async () =>
+    await has(trigger) && await has(menu) && !(await has("#mobile-navigation")));
+  await checkLayout(trigger);
+  assert.equal(await run(`
+    const button = document.querySelector(arguments[0]);
+    const label = button.querySelector("span");
+    const box = button.getBoundingClientRect();
+    return label?.textContent.trim() === "Cerca" && getComputedStyle(label).display !== "none" &&
+      box.width >= 44 && box.bottom <= innerHeight;
+  `, [trigger]), true, "Search is labeled and immediately reachable at 390px");
   await tap(trigger);
   await until("Search input", () => has(input));
   const target = await request(`${session}/element`, "POST", { using: "css selector", value: input });
@@ -402,7 +411,7 @@ try {
   const voucherDay = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: `if (location.pathname.replace(/\\/$/, "") === "/albo") {
       const actualDate = Date;
-      const verifiedDay = "2026-12-08T12:00:00+01:00";
+      const verifiedDay = "2026-12-09T12:00:00+01:00";
       globalThis.Date = class extends actualDate {
         constructor(...args) { super(...(args.length ? args : [verifiedDay])); }
         static now() { return actualDate.parse(verifiedDay); }
@@ -422,6 +431,26 @@ try {
   ]) {
     await checkLayout(`${voucher} a[href="${url}"]`);
   }
+  await until("Natale Insieme proposal deadline and scope", () => run(`
+    const card = document.querySelector("#natale-insieme-proposte");
+    return card?.querySelector("time")?.dateTime === "2027-01-31" &&
+      card.textContent.includes("non il calendario degli eventi");
+  `));
+  await checkLayout('#natale-insieme-proposte a[href="https://comune.lamezia-terme.cz.it/it/news/2089337"]');
+  console.log("Mobile Chrome 390px: Natale Insieme official application link, date, and scope.");
+  const searchShortcut = 'header a[href="#archivio-corrente-heading"]';
+  await checkLayout(searchShortcut);
+  await tap(searchShortcut);
+  await until("Albo search reached from the page header", () => run(`
+    const heading = document.getElementById("archivio-corrente-heading");
+    const box = document.querySelector('input[aria-label="Cerca atti Albo"]');
+    const headingRect = heading?.getBoundingClientRect();
+    const searchRect = box?.getBoundingClientRect();
+    return location.pathname === "/albo/" && location.hash === "#archivio-corrente-heading" &&
+      document.activeElement === heading && headingRect?.top >= 60 &&
+      searchRect?.top > headingRect.bottom && searchRect.bottom <= innerHeight;
+  `));
+  console.log("Mobile Chrome 390px: header shortcut jumps past service notices to the Albo search and focuses its heading.");
   await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
   console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
 
@@ -459,6 +488,91 @@ try {
   await checkRottamazioneAt("2026-12-15T22:59:59Z", true);
   await checkRottamazioneAt("2026-12-15T23:00:00Z", false);
   console.log("Mobile Chrome 390px: Rottamazione deadline, two reachable 44px official links and automatic expiry in Rome.");
+
+  for (const [building, doc] of [
+    ["C86F24000150006", "290771"],
+    ["C86F24000180006", "290774"],
+  ]) {
+    const path = `/pnrr/${building}`;
+    const selector =
+      `section[aria-labelledby="nursery-exterior-heading"] a[href$="/display/${doc}"]`;
+    await request(`${session}/url`, "POST", { url: app + path });
+    await until(`Municipal exterior project on ${building}`, () => has(selector));
+    await checkLayout(selector);
+    assert.equal(await run(`
+      const link = document.querySelector(arguments[0]);
+      const section = link.closest("section");
+      return !section.closest("details") &&
+        /Progetto esecutivo approvato/.test(section.textContent) &&
+        /non indica quando il nido aprirà/.test(section.textContent);
+    `, [selector]), true, "Status, source and limitation must be visible without opening the dossier");
+  }
+  console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
+
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  const searchBox = input;
+  const proposalResult = `[role="option"][data-value$="proposta:${proposal}"]`;
+  await until("Mobile header search is available on Home", async () =>
+    await has(trigger) && !(await has("#mobile-navigation")));
+  await checkLayout(trigger);
+  await tap(trigger);
+  await until("Global search input", () => has(searchBox));
+  const box = await request(`${session}/element`, "POST", { using: "css selector", value: searchBox });
+  const boxId = box["element-6066-11e4-a52e-4f735466cecf"];
+  assert.ok(boxId, "Requires the live search input");
+  await request(`${session}/element/${boxId}/value`, "POST", { text: "microforesta urbana" });
+  await until("Civic proposal search result", () => has(proposalResult));
+  await checkLayout(proposalResult);
+  await tap(proposalResult);
+  await until("Dossier opened from the search result", async () =>
+    (await request(`${session}/url`)) === app + proposalPath && await has(first));
+  console.log("Mobile Chrome 390px: one tap on header search without opening the menu, then open the labeled 44px proposal result.");
+
+  // Reproduce an unavailable compiled route module in this Chrome session only.
+  // Block it for the entire failed navigation, including nested preloads; do
+  // not proxy or alter the static preview, its origin, or the document itself.
+  const proposalModules = (await readdir(new URL("../artifacts/lamezia-trasparente/dist/public/assets/", import.meta.url)))
+    .filter((name) => /^PropostePubbliche-[\w-]+\.js$/.test(name));
+  assert.equal(proposalModules.length, 1, "The preview build must expose exactly one proposal route module");
+  const unavailableModule = `${app}/assets/${proposalModules[0]}`;
+  const recoveryUrl = app + proposalPath;
+  const retry = "main section button:first-of-type";
+  await request(`${session}/url`, "POST", { url: "about:blank" });
+  await cdp("Network.enable", {});
+  await cdp("Network.setCacheDisabled", { cacheDisabled: true });
+  try {
+    await cdp("Network.setBlockedURLs", { urls: [unavailableModule] });
+    await request(`${session}/url`, "POST", { url: recoveryUrl });
+    try {
+      await until("Retry action after a missing route module", async () =>
+        await run(`
+          const button = document.querySelector(arguments[0]);
+          return document.querySelector("main h1")?.textContent.includes("non è disponibile") &&
+            button?.textContent.trim() === "Ricarica la pagina";
+        `, [retry]));
+    } catch (error) {
+      const view = await run(`
+        return { heading: document.querySelector("main h1")?.textContent.trim(),
+          buttons: [...document.querySelectorAll("main section button")].slice(0, 3).map((b) => b.textContent.trim()) };
+      `);
+      const messages = await request(`${session}/log`, "POST", { type: "browser" });
+      const moduleErrors = messages
+        .filter((entry) => entry.message.includes("PropostePubbliche-") || entry.message.includes("Public preview render error"))
+        .slice(-5).map((entry) => entry.message.slice(0, 350));
+      throw new Error(`Module retry UI did not appear (${unavailableModule}): ${JSON.stringify({ view, moduleErrors })}`, { cause: error });
+    }
+    assert.equal(await request(`${session}/url`), recoveryUrl, "The failed route must still be at the exact shared URL");
+    await checkLayout(retry);
+    await cdp("Network.setBlockedURLs", { urls: [] });
+    await tap(retry);
+    await until("The same shareable dossier opens after retry", async () =>
+      (await request(`${session}/url`)) === recoveryUrl && await has(first));
+    await checkEvidence('section[aria-label="Sedute collegate"]');
+    console.log("Mobile Chrome 390px: recover a temporarily missing route module without losing the exact dossier URL.");
+  } finally {
+    await cdp("Network.setBlockedURLs", { urls: [] });
+    await cdp("Network.setCacheDisabled", { cacheDisabled: false });
+  }
 
   // A separate non-emulated session keeps the existing mobile assertions intact.
   await request(session, "DELETE");

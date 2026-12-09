@@ -6,8 +6,10 @@ import {
 
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import { councilSessionV0StatusLabels } from "@/data/councilSessionV0";
+import { PUBLIC_PROPOSALS, type PublicProposal } from "@/data/propostePubbliche";
+import { proposalDossierHref } from "@/data/proposalSessionRelations";
 
-export type CivicSearchKind = "dataset" | "organo" | "persona" | "seduta";
+export type CivicSearchKind = "dataset" | "organo" | "persona" | "seduta" | "proposta";
 
 export interface CivicSearchItem {
   id: string;
@@ -28,6 +30,7 @@ const KIND_PRIORITY: Record<CivicSearchKind, number> = {
   persona: 1,
   organo: 2,
   dataset: 3,
+  proposta: 4,
 };
 
 const DATASET_SEARCH_ALIASES: Record<string, readonly string[]> = {
@@ -135,7 +138,21 @@ export function buildCivicSearchIndex(): CivicSearchItem[] {
         ],
     }));
 
-  return [...sessions, ...officials, ...organi, ...datasets];
+  // Links expose only the existing archive’s public title and theme. Do not
+  // index editor notes, documents in review, or seed records without a public source.
+  const proposals: CivicSearchItem[] = (PUBLIC_PROPOSALS as readonly PublicProposal[])
+    .filter((proposal) => Boolean(proposal.sourceUrl) && proposal.evidenceLevel !== "fonte_interna_documentale")
+    .map((proposal) => ({
+      id: `proposta:${proposal.id}`,
+      kind: "proposta",
+      label: proposal.title,
+      detail: proposal.theme,
+      href: proposalDossierHref(proposal.id),
+      keywords: "dossier proposta civica",
+      statusLabel: "Scheda e fonti",
+    }));
+
+  return [...sessions, ...officials, ...organi, ...datasets, ...proposals];
 }
 
 export const CIVIC_SEARCH_INDEX = buildCivicSearchIndex();
@@ -163,6 +180,12 @@ function scoreItem(item: CivicSearchItem, normalizedQuery: string): number {
     else if (keywords.includes(token)) score += 10;
   }
 
+  // One-word topic matches in long proposal titles must not displace existing
+  // archive results. A full proposal title or a more specific query keeps
+  // its normal relevance score.
+  if (item.kind === "proposta" && tokens.length === 1 && label !== normalizedQuery) {
+    return Math.min(score, 9);
+  }
   return score;
 }
 

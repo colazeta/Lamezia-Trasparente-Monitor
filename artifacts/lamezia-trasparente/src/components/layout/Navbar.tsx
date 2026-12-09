@@ -1,10 +1,10 @@
 import { Link, useLocation } from "wouter";
 import {
   ChevronDown,
-  FileSearch,
   Home,
   Megaphone,
   Menu,
+  Search,
   X,
 } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
@@ -85,7 +85,7 @@ export function Navbar() {
             aria-label="Lamezia Trasparente — home"
             className="min-w-0 shrink rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <Logo textClassName="text-sm leading-none sm:text-lg" subtitle />
+            <Logo textClassName="truncate text-sm leading-none sm:text-lg" subtitle />
           </Link>
 
           <nav
@@ -269,6 +269,20 @@ export function Navbar() {
             )}
 
             <SearchTrigger onClick={() => setPaletteOpen(true)} />
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 min-w-11 shrink-0 gap-1 px-2 md:hidden"
+              onClick={() => {
+                setIsOpen(false);
+                setPaletteOpen(true);
+              }}
+              aria-label="Cerca nel sito"
+              aria-haspopup="dialog"
+            >
+              <Search className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden min-[375px]:inline">Cerca</span>
+            </Button>
             <ThemeToggle />
             <Button
               type="button"
@@ -298,19 +312,6 @@ export function Navbar() {
               className="container mx-auto space-y-3 px-4 py-4"
               aria-label="Navigazione mobile"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  setIsOpen(false);
-                  setPaletteOpen(true);
-                }}
-                className="flex w-full items-center gap-2 rounded-lg border border-card-border bg-card px-3 py-2.5 text-sm font-medium text-foreground shadow-[var(--shadow-card)] transition-colors hover:bg-muted/45"
-                aria-label="Cerca nel sito"
-              >
-                <FileSearch className="h-4 w-4" aria-hidden="true" />
-                Cerca nel sito…
-              </button>
-
               <Link
                 href="/"
                 aria-current={location === "/" ? "page" : undefined}

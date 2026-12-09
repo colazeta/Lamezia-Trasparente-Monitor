@@ -12,6 +12,9 @@ const ROTTAMAZIONE_CHECKED_DATE = "2026-12-09";
 const ROTTAMAZIONE_DEADLINE_DATE = "2026-12-15";
 const ROTTAMAZIONE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2053720";
 const ROTTAMAZIONE_ADER = "https://www.agenziaentrateriscossione.gov.it/link-esterni/Rottamazione-quinquies-enti-territoriali";
+const HOLIDAY_CHECKED_DATE = "2026-12-09";
+const HOLIDAY_DEADLINE_DATE = "2027-01-31";
+const HOLIDAY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2089337";
 const localDay = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Rome",
   year: "numeric",
@@ -119,6 +122,30 @@ function RottamazioneNotice() {
   );
 }
 
+function HolidayProposalsNotice() {
+  return (
+    <section
+      id="natale-insieme-proposte"
+      aria-labelledby="natale-insieme-proposte-title"
+      className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
+    >
+      <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
+      <h2 id="natale-insieme-proposte-title" className="mt-2 text-lg font-bold text-foreground">
+        Natale Insieme: proponi un evento
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Proposte via PEC entro il{" "}
+          <time dateTime={HOLIDAY_DEADLINE_DATE}>31 gennaio 2027</time>
+        </strong>. Il Comune raccoglie iniziative gratuite per il pubblico, da svolgere a Lamezia
+        entro quella data. È un avviso per gli organizzatori, non il calendario degli eventi.
+      </p>
+      <a className={sourceClass} href={HOLIDAY_NOTICE}>
+        Requisiti e modulo sul sito del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
 export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
   const today = localDay.format(now);
   return (
@@ -126,6 +153,7 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
       {today >= ROTTAMAZIONE_CHECKED_DATE && today <= ROTTAMAZIONE_DEADLINE_DATE && <RottamazioneNotice />}
       {today >= CHECKED_DATE && today <= DEADLINE_DATE && <CartaDedicataNotice />}
       {today >= VOUCHER_NOTICE_DATE && today <= VOUCHER_DEADLINE_DATE && <SchoolTransportVoucherNotice />}
+      {today >= HOLIDAY_CHECKED_DATE && today <= HOLIDAY_DEADLINE_DATE && <HolidayProposalsNotice />}
     </>
   );
 }

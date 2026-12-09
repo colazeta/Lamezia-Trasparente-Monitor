@@ -17,11 +17,11 @@
           "url": "https://open-meteo.com/en/docs"
         }
       ],
-      "latest_observation": "2026-12-07",
-      "latest_observation_label": "7 dic 2026",
+      "latest_observation": "2026-12-08",
+      "latest_observation_label": "8 dic 2026",
       "latest_observation_note": "I giorni più recenti possono provenire da Forecast. La scheda indica la fonte del dato.",
       "source_modified_at": null,
-      "materialised_at": "2026-12-08T01:03:13.919Z",
+      "materialised_at": "2026-12-09T12:33:25.520Z",
       "cadence": "daily",
       "cadence_label": "Fonte giornaliera",
       "source_cadence": "daily",

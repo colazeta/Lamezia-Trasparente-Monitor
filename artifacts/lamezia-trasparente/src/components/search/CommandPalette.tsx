@@ -1,3 +1,4 @@
+import { defaultFilter } from "cmdk";
 import { useEffect, useState, useCallback } from "react";
 import { useLocation } from "wouter";
 import {
@@ -76,9 +77,17 @@ const RECENTS_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const MIN_CIVIC_QUERY_LENGTH = 2;
 const CIVIC_SEARCH_LIMIT = 12;
 
+// The civic index has already ranked these results. Keep that order when
+// cmdk also sorts the surrounding, independently matched navigation items.
+const filterPalette: typeof defaultFilter = (value, search, keywords) => {
+  const match = /^civic-result:(\d{2}) /.exec(value);
+  return match ? 1 - Number(match[1]) / 100 : defaultFilter(value, search, keywords);
+};
+
 const CIVIC_RESULT_ICONS: Record<CivicSearchResult["kind"], React.ElementType> =
   {
     seduta: Calendar,
+    proposta: BookOpen,
     dataset: Database,
     organo: Landmark,
     persona: UserRound,
@@ -86,6 +95,7 @@ const CIVIC_RESULT_ICONS: Record<CivicSearchResult["kind"], React.ElementType> =
 
 const CIVIC_RESULT_KIND_LABELS: Record<CivicSearchResult["kind"], string> = {
   seduta: "Seduta",
+  proposta: "Proposta civica",
   dataset: "Dataset",
   organo: "Organo istituzionale",
   persona: "Profilo pubblico",
@@ -236,12 +246,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           : "";
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
+    <CommandDialog open={open} onOpenChange={onOpenChange} commandFilter={filterPalette}>
       <DialogTitle className="sr-only">Ricerca globale</DialogTitle>
       <DialogDescription className="sr-only">
         Cerca nelle sedute pubblicate, nelle sezioni, negli organi, nei profili
-        istituzionali e nei dataset. La ricerca non copre tutti i documenti
-        ufficiali né i singoli dossier delle proposte civiche.
+        istituzionali, nei dataset e nei titoli delle proposte civiche con fonti
+        pubbliche. La ricerca non copre tutti i documenti ufficiali.
       </DialogDescription>
       <CommandInput
         onValueChange={setQuery}
@@ -263,7 +273,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           <CommandGroup
             className="border-b border-border pb-2"
             forceMount
-            heading="Sedute, dati e profili pubblici"
+            heading="Sedute, proposte, dati e profili pubblici"
           >
             {civicSearchStatus === "loading" ? (
               <CommandItem disabled forceMount value="ricerca dati in corso">
@@ -299,7 +309,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 </span>
               </CommandItem>
             ) : null}
-            {civicResults.map((result) => {
+            {civicResults.map((result, rank) => {
               const Icon = CIVIC_RESULT_ICONS[result.kind];
               return (
                 <CommandItem
@@ -307,7 +317,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   key={result.id}
                   className="min-h-11"
                   onSelect={() => runCommand(result.href)}
-                  value={`${result.label} ${result.detail} ${result.keywords} ${result.id}`}
+                  value={`civic-result:${String(rank).padStart(2, "0")} ${result.id}`}
                 >
                   <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
                   <span className="min-w-0 flex-1">

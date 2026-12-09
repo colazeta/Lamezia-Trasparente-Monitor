@@ -91,3 +91,30 @@ describe("territorial Rottamazione quinquies civic notice", () => {
     expect(screen.getByRole("region", { name: /carta dedicata a te/i })).toBeInTheDocument();
   });
 });
+
+describe("Natale Insieme civic notice", () => {
+  const name = /natale insieme: proponi un evento/i;
+  it("shows a verified application deadline and distinguishes it from the events calendar", () => {
+    render(<CivicServiceNotices now={new Date("2026-12-09T12:00:00Z")} />);
+    const section = screen.getByRole("region", { name });
+    expect(section).toHaveAttribute("id", "natale-insieme-proposte");
+    const card = within(section);
+    expect(card.getByText("31 gennaio 2027")).toHaveAttribute("datetime", "2027-01-31");
+    expect(card.getByText(/proposte via pec entro il/i)).toBeInTheDocument();
+    expect(card.getByText(/non il calendario degli eventi/i)).toBeInTheDocument();
+    expect(card.getByRole("link", { name: /requisiti e modulo/i })).toHaveAttribute(
+      "href", "https://comune.lamezia-terme.cz.it/it/news/2089337",
+    );
+  });
+
+  it("limits display to the verified date window in Rome", () => {
+    const { rerender } = render(<CivicServiceNotices now={new Date("2026-12-08T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-08T23:00:00Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2027-01-31T22:59:59Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2027-01-31T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+  });
+});

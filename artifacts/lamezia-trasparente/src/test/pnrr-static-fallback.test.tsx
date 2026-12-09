@@ -207,9 +207,38 @@ describe("PNRR page static feed", () => {
     expect(buildPnrrEvidenceTimeline(estia).events.some((event) => event.kind === "municipal_notice")).toBe(false);
   });
 
+  it.each([
+    ["C86F24000150006", "C85E26000580004", "262.639,50", 303, "290771"],
+    ["C86F24000180006", "C85E26000570004", "267.779,01", 302, "290774"],
+  ])("exposes only the matching municipal exterior project for %s", (cup, exteriorCup, budget, number, docId) => {
+    const location = memoryLocation({ path: `/pnrr/${cup}` });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+
+    const context = screen.getByRole("region", { name: "Accessi e spazi esterni" });
+    expect(context).toHaveTextContent("Progetto esecutivo approvato");
+    expect(context).toHaveTextContent(budget);
+    expect(context).toHaveTextContent(exteriorCup);
+    expect(context).not.toHaveTextContent("C86F25000170004");
+    expect(context).toHaveTextContent("distinto dall’edificio finanziato dal PNRR");
+    expect(context).toHaveTextContent(/non indica quando il nido aprirà né quando inizieranno le iscrizioni/);
+    const act = within(context).getByRole("link", {
+      name: `Delibera n. ${number} del 7 dicembre 2026`,
+    });
+    expect(act).toHaveAttribute(
+      "href",
+      `https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/${docId}`,
+    );
+    expect(context.closest("details")).toBeNull();
+
+    const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
+    expect(timeline).not.toHaveTextContent(exteriorCup);
+    expect(within(timeline).queryByRole("link", { name: /delibera n. 30[23]/i })).toBeNull();
+  });
+
   it("links San Teodoro’s municipal notice and limits completion to one property", () => {
     const location = memoryLocation({ path: "/pnrr/C84E21000290001" });
     renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    expect(screen.queryByRole("region", { name: "Accessi e spazi esterni" })).toBeNull();
     const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
     const link = within(timeline).getByRole("link", { name: "Pubblicazione dell’avviso ai creditori" });
     expect(link).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/2094885");
