@@ -31,6 +31,7 @@ const KIND_PRIORITY: Record<CivicSearchKind, number> = {
 };
 
 const DATASET_SEARCH_ALIASES: Record<string, readonly string[]> = {
+  "lamezia-air-traffic-monthly": ["aeroporto"],
   "lamezia-demographic-trend": ["trend demografico"],
 };
 

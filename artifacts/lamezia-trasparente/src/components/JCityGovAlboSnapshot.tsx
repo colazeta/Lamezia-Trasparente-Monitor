@@ -22,6 +22,8 @@ const DATE_FORMAT = new Intl.DateTimeFormat("it-IT", {
 });
 const NUMBER_FORMAT = new Intl.NumberFormat("it-IT");
 
+export const JCITYGOV_ALBO_HEADING_ID = "albo-comune-rilevazione";
+
 export function JCityGovAlboSnapshot() {
   const [state, setState] = useState<State>({ kind: "loading" });
 
@@ -73,13 +75,14 @@ export function JCityGovAlboSnapshot() {
 
   return (
     <section
-      aria-labelledby="albo-comune-rilevazione"
+      aria-labelledby={JCITYGOV_ALBO_HEADING_ID}
       className="mt-8 rounded-2xl border border-primary/20 bg-primary/5 p-5 md:p-6"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <h2
-          id="albo-comune-rilevazione"
-          className="font-display text-xl font-bold tracking-tight md:text-2xl"
+          id={JCITYGOV_ALBO_HEADING_ID}
+          tabIndex={-1}
+          className="scroll-mt-24 font-display text-xl font-bold tracking-tight md:text-2xl"
         >
           Albo corrente: rilevazione del monitor
         </h2>

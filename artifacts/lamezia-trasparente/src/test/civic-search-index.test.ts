@@ -39,6 +39,22 @@ describe("civic search index", () => {
     });
   });
 
+  it.each(["passeggeri aeroporto", "movimenti aeroporto", "traffico aeroportuale"])(
+    "finds the existing air traffic dataset for %s",
+    (query) => {
+      expect(searchCivicIndex(query)[0]).toMatchObject({
+        id: "dataset:lamezia-air-traffic-monthly",
+        kind: "dataset",
+        href: "/opendata?tema=mobility-connections&dataset=lamezia-air-traffic-monthly",
+      });
+    },
+  );
+
+  it("does not present airport statistics as a flight timetable", () => {
+    expect(searchCivicIndex("orari voli aeroporto").map((item) => item.id))
+      .not.toContain("dataset:lamezia-air-traffic-monthly");
+  });
+
   it("matches accent-insensitive civic queries and requires two characters", () => {
     expect(searchCivicIndex("mobilita")[0]).toMatchObject({ kind: "dataset" });
     expect(searchCivicIndex("c")).toEqual([]);

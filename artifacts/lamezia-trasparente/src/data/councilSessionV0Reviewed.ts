@@ -10,6 +10,8 @@ import type {
   CouncilSessionV0Provenance,
 } from "@/data/councilSessionV0";
 
+import { july21CouncilSession } from "./councilSessionJuly21";
+
 const OFFICIAL_ALBO_URL = "https://albo.tinnvision.cloud/?ente=00301390795";
 const COMMISSION_NOTICE_URL =
   "https://albo.tinnvision.cloud/allegati/2026_2648_2_P?ente=00301390795";
@@ -437,6 +439,16 @@ const december9To11CommissionContextResearch: CouncilSessionV0ContextResearch = 
   checkedAt: DECEMBER_4_COMMISSION_RESEARCHED_AT,
   searchNote:
     "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta delle pubblicazioni originali 2026/3995 e 2026/3996, delle schede tecniche e dei relativi allegati sul nuovo Albo istituzionale. Sono stati controllati direttamente Comune, City One, LameziaInforma, LameziaTerme.it, il Lametino, LameziaTermeNews, altre testate locali e pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste associabili con sufficiente precisione alle sedute della IV Commissione del 9, 10 e 11 dicembre 2026 o alla V Commissione del 9 dicembre 2026. Le copie immutabili degli allegati ufficiali sono state acquisite direttamente dal viewer dell'Albo, archiviate nel repository e verificate con hash SHA-256. Le finestre di ricerca restano aperte per i controlli in prossimità, durante, circa 24 ore dopo e alla chiusura dei sette giorni.",
+  articles: [],
+  media: [],
+};
+
+const DECEMBER_8_VI_COMMISSION_CHECKED_AT = "2026-12-08T19:03:00Z";
+const december10And11VICommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_8_VI_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Verificati la pubblicazione 2026/4002 del Comune e il relativo allegato originale. Due ricerche mirate con le date delle sedute e il tema delle infrastrutture di ricarica non hanno restituito corrispondenze editoriali sufficientemente precise. Il controllo è preliminare: non prova assenza di copertura o svolgimento delle sedute.",
   articles: [],
   media: [],
 };
@@ -1788,6 +1800,7 @@ function currentAlboNotice({
 }
 
 interface DirectAlboNoticeInput {
+  officialLinkOnly?: boolean;
   recordId: number;
   attachmentId: number;
   publicationNumber: string;
@@ -1799,6 +1812,7 @@ interface DirectAlboNoticeInput {
 }
 
 function directAlboNotice({
+  officialLinkOnly = false,
   recordId,
   attachmentId,
   publicationNumber,
@@ -1836,7 +1850,9 @@ function directAlboNotice({
       sourceLabel: candidate.source.label,
       sourceUrl: candidate.source.url,
       documentUrl: candidate.source.documentUrl,
-      archivedDocumentUrl: `/data/public/albo/documents/2026/${documentSha256}.pdf`,
+      archivedDocumentUrl: officialLinkOnly
+        ? null
+        : `/data/public/albo/documents/2026/${documentSha256}.pdf`,
       sourceContentHash: candidate.source.contentHash,
       documentSha256,
       embeddedDocumentSha256: null,
@@ -1943,6 +1959,19 @@ const commissionVDecember9Notice = directAlboNotice({
   subject: "Convocazione 5° Commissione Consiliare Permanente.",
   documentSha256:
     "db4752f72727de9ed845cb27c0ca2d098e5fedf95aa475b9430caa99f36d8037",
+});
+
+const commissionVIDecember10And11Notice = directAlboNotice({
+  recordId: 290179,
+  attachmentId: 748650,
+  publicationNumber: "2026/4002",
+  publicationStart: "2026-12-07",
+  publicationEnd: "2026-12-10",
+  reviewedAt: DECEMBER_8_VI_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 6° Commissione Consiliare Permanente.",
+  documentSha256:
+    "f4f5a8764cf319f5e2a636f5c8b9f79cac25ed8c9335165ccd49547a50672aa9",
+  officialLinkOnly: true,
 });
 
 const commissionCandidate = requireCandidate({
@@ -2970,7 +2999,9 @@ function septemberCommissionSession({
       value: sourceLinkLabel,
       sourceStatus: "verificato",
       sourceUrl: documentUrl,
-      limit: `Pubblicazione ${candidate.publicationNumber}; copia acquisita e verificata tramite hash nel repository.`,
+      limit: provenance.archivedDocumentUrl
+        ? `Pubblicazione ${candidate.publicationNumber}; copia acquisita e verificata tramite hash nel repository.`
+        : `Pubblicazione ${candidate.publicationNumber}; allegato ufficiale controllato, non ripubblicato. La disponibilità dipende dall’Albo comunale.`,
     },
     liveStreaming: {
       key: "liveStreaming",
@@ -3005,8 +3036,9 @@ function septemberCommissionSession({
       value: contextResearch.checkedAt,
       sourceStatus: "verificato",
       sourceUrl: documentUrl,
-      limit:
-        "Controllo dell'allegato ufficiale, della copia archiviata e delle fonti di contesto; la ricerca prosegue durante la finestra attiva.",
+      limit: provenance.archivedDocumentUrl
+        ? "Controllo dell'allegato ufficiale, della copia archiviata e delle fonti di contesto; la ricerca prosegue durante la finestra attiva."
+        : "Controllo dell'allegato ufficiale e delle fonti di contesto; la ricerca prosegue durante la finestra attiva.",
     },
     dataLimits: {
       key: "dataLimits",
@@ -5360,6 +5392,18 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
       "La stessa convocazione programma tre sedute della IV Commissione, il 9, 10 e 11 dicembre 2026 alle 11:00; i tre punti non sono associati dal documento a una singola data e sono quindi riportati senza inferenze su tutte le schede.",
   }),
   septemberCommissionSession({
+    id: "albo-2026-290179-commissione-vi-2026-12-11",
+    title: "VI Commissione consiliare permanente — seduta dell'11 dicembre 2026",
+    scheduledAt: "2026-12-11T10:00:00+01:00",
+    agenda: electricChargingInfrastructureAgenda,
+    candidate: commissionVIDecember10And11Notice.candidate,
+    provenance: commissionVIDecember10And11Notice.provenance,
+    contextResearch: december10And11VICommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
+    calendarSummary:
+      "Lo stesso calendario convoca due sedute della VI Commissione, il 10 e l’11 dicembre 2026, entrambe alle 10:00 e con un unico punto in comune.",
+  }),
+  septemberCommissionSession({
     id: "albo-2026-289929-commissione-iv-2026-12-10",
     title: "IV Commissione consiliare permanente — seduta del 10 dicembre 2026",
     scheduledAt: "2026-12-10T11:00:00+01:00",
@@ -5370,6 +5414,18 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
     sourceLinkLabel: "Apri il calendario ufficiale della IV Commissione",
     calendarSummary:
       "La stessa convocazione programma tre sedute della IV Commissione, il 9, 10 e 11 dicembre 2026 alle 11:00; i tre punti non sono associati dal documento a una singola data e sono quindi riportati senza inferenze su tutte le schede.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-290179-commissione-vi-2026-12-10",
+    title: "VI Commissione consiliare permanente — seduta del 10 dicembre 2026",
+    scheduledAt: "2026-12-10T10:00:00+01:00",
+    agenda: electricChargingInfrastructureAgenda,
+    candidate: commissionVIDecember10And11Notice.candidate,
+    provenance: commissionVIDecember10And11Notice.provenance,
+    contextResearch: december10And11VICommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
+    calendarSummary:
+      "Lo stesso calendario convoca due sedute della VI Commissione, il 10 e l’11 dicembre 2026, entrambe alle 10:00 e con un unico punto in comune.",
   }),
   septemberCommissionSession({
     id: "albo-2026-289929-commissione-iv-2026-12-09",
@@ -6254,6 +6310,7 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
   commissionSession("2026-08-11"),
   commissionSession("2026-08-10"),
   councilVerifiedSession,
+  july21CouncilSession,
 ];
 
 const reviewedRecordsById = new Map(

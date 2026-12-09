@@ -87,7 +87,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "institutionalRecipient": "Comune di Lamezia Terme",
   "channel": "altro",
   "sourceLabel": "Comune di Lamezia Terme — ordinanza n. 308 del 25 novembre 2026, pp. 1–2",
-  "verificationNote": "L’ordinanza originale documenta richiesta ricevuta il 24 novembre, prot. 91746, parere favorevole della Polizia Locale e accoglimento. Il testo autonomo dell’istanza non è acquisito. L’atto richiama art. 107 TUEL, regolamento comunale commercio su aree pubbliche e decreto di incarico n. 13 del 5 ottobre 2026. Competenza verificata per questa specifica decisione. La data prevista del 7 dicembre è trascorsa ma non è stata acquisita evidenza dello svolgimento effettivo. Non si presume attuazione. L’avviso comunale https://comune.lamezia-terme.cz.it/it/news/2090550 conferma la decisione.",
+  "verificationNote": "L’ordinanza originale documenta richiesta ricevuta il 24 novembre, prot. 91746, parere favorevole della Polizia Locale e accoglimento. Il testo autonomo dell’istanza non è acquisito. L’atto richiama art. 107 TUEL, regolamento comunale commercio su aree pubbliche e decreto di incarico n. 13 del 5 ottobre 2026. Competenza verificata per questa specifica decisione. La data prevista del 7 dicembre è trascorsa ma non è stata acquisita evidenza dello svolgimento effettivo. Non si presume attuazione.",
   "id": "mercato-pino-cosentino-anticipo-goia-fenapi-2026",
   "year": "2026",
   "coPromoters": [],

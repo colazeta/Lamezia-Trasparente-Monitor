@@ -45,7 +45,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
   "expectedOutcome": "Consentire lo svolgimento del mercato in una data alternativa alla festività.",
   "proposalId": "mercato-pino-cosentino-anticipo-goia-fenapi-2026",
   "version": "1.0",
-  "editorialNote": "L’ordinanza originale documenta richiesta ricevuta il 24 novembre, prot. 91746, parere favorevole della Polizia Locale e accoglimento. Il testo autonomo dell’istanza non è acquisito. L’atto richiama art. 107 TUEL, regolamento comunale commercio su aree pubbliche e decreto di incarico n. 13 del 5 ottobre 2026. Competenza verificata per questa specifica decisione. La data prevista del 7 dicembre è trascorsa ma non è stata acquisita evidenza dello svolgimento effettivo. Non si presume attuazione. L’avviso comunale https://comune.lamezia-terme.cz.it/it/news/2090550 conferma la decisione."
+  "editorialNote": "L’ordinanza originale documenta richiesta ricevuta il 24 novembre, prot. 91746, parere favorevole della Polizia Locale e accoglimento. Il testo autonomo dell’istanza non è acquisito. L’atto richiama art. 107 TUEL, regolamento comunale commercio su aree pubbliche e decreto di incarico n. 13 del 5 ottobre 2026. Competenza verificata per questa specifica decisione. La data prevista del 7 dicembre è trascorsa ma non è stata acquisita evidenza dello svolgimento effettivo. Non si presume attuazione."
 },
   "videosorveglianza-urbana-liberali-2026": {
     "proposalId": "videosorveglianza-urbana-liberali-2026",

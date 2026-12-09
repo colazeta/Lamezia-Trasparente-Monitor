@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import {
   useGetOpendataFeedStatus,
   useListOpendataDatasets,
@@ -126,12 +126,12 @@ function groupArchiveItemsByFamily(
   return Array.from(groups.values());
 }
 
-function readOpenDataArchiveSelection(): OpenDataArchiveSelection {
+function readOpenDataArchiveSelection(search: string): OpenDataArchiveSelection {
   if (typeof window === "undefined") {
     return { themeId: null, datasetId: null };
   }
 
-  const params = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams(search);
   const requestedDatasetId =
     params.get("dataset") ??
     (window.location.hash === LEGACY_AIR_TRAFFIC_HASH
@@ -180,15 +180,12 @@ function writeOpenDataArchiveSelection(
 }
 
 export function Opendata() {
-  const [initialSelection] = useState(readOpenDataArchiveSelection);
-  const [selectedThemeId, setSelectedThemeId] = useState<string | null>(
-    initialSelection.themeId,
-  );
-  const [selectedDatasetId, setSelectedDatasetId] = useState<string | null>(
-    initialSelection.datasetId,
-  );
+  // Observe query-only navigation from the global search and browser history.
+  const search = useSearch();
+  const { themeId: selectedThemeId, datasetId: selectedDatasetId } =
+    useMemo(() => readOpenDataArchiveSelection(search), [search]);
   const [statusOpen, setStatusOpen] = useState(false);
-  const statusOrigin = useRef<{ themeId: string | null } | null>(null);
+  const statusOrigin = useRef<{ themeId: string | null; datasetId: string } | null>(null);
   const [catalogSearch, setCatalogSearch] = useState("");
   const [debouncedCatalogSearch, setDebouncedCatalogSearch] = useState("");
 
@@ -214,6 +211,7 @@ export function Opendata() {
   // A URL opened directly should not move focus. Only a user action sets a target.
   const nextFocus = useRef<string | null>(null);
   useEffect(() => {
+    if (statusOrigin.current?.datasetId !== selectedDatasetId) statusOrigin.current = null;
     const target = nextFocus.current;
     if (!target) return;
     nextFocus.current = null;
@@ -221,19 +219,15 @@ export function Opendata() {
   }, [selectedDatasetId]);
 
   const selectTheme = (themeId: string | null) => {
-    setSelectedThemeId(themeId);
-    setSelectedDatasetId(null);
     writeOpenDataArchiveSelection(themeId, null);
   };
 
   const selectDataset = (datasetId: string, fromStatus = false) => {
     const item = archiveItems.find((entry) => entry.dataset.id === datasetId);
     if (!item) return;
-    statusOrigin.current = fromStatus ? { themeId: selectedThemeId } : null;
+    statusOrigin.current = fromStatus ? { themeId: selectedThemeId, datasetId } : null;
     if (fromStatus) setStatusOpen(true);
     nextFocus.current = DATASET_DETAIL_FOCUS_ID;
-    setSelectedThemeId(item.theme.id);
-    setSelectedDatasetId(item.dataset.id);
     writeOpenDataArchiveSelection(item.theme.id, item.dataset.id);
   };
 
@@ -246,8 +240,6 @@ export function Opendata() {
         ? statusDatasetButtonId(selectedDatasetId)
         : datasetButtonId(selectedDatasetId);
     }
-    setSelectedThemeId(returnTheme);
-    setSelectedDatasetId(null);
     writeOpenDataArchiveSelection(returnTheme, null);
   };
 
