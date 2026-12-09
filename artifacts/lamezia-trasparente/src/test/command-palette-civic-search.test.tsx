@@ -42,6 +42,8 @@ describe("CommandPalette civic search", () => {
     const session = screen.getByRole("option", {
       name: /Consiglio comunale aperto su Scordovillo/,
     });
+    const resultsGroup = session.closest<HTMLElement>("[cmdk-group]")!;
+    expect(within(resultsGroup).getAllByRole("option")[0]).toBe(session);
     expect(within(session).getByText(/Contesto da fonti editoriali/)).toBeInTheDocument();
     expect(within(session).getByText("Seduta")).toBeInTheDocument();
     expect(within(session).getByText("Stato della seduta non verificato")).toBeInTheDocument();
