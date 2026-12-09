@@ -234,6 +234,41 @@ try {
   await until("Browser Back restores the original search", restoredSearch);
   console.log("Mobile Chrome 390px: search visible at entry, correct detail, and both back paths restore the results.");
 
+  // A retrospective Council entry must be searchable without implying that
+  // the agenda, minutes or scheduled time were available.
+  const julyQuery = "21 luglio 2026";
+  const julyPath = "/convocazioni/albo-2026-2491-consiglio-comunale-2026-07-21";
+  const julyResult = '#archivio-sedute a[href="' + julyPath + '"]';
+  await request(session + "/url", "POST", { url: app + "/convocazioni/" });
+  await until("July Council search input", () => has(sessionsInput));
+  await checkLayout(sessionsInput);
+  const julyField = await request(session + "/element", "POST", { using: "css selector", value: sessionsInput });
+  const julyFieldId = julyField["element-6066-11e4-a52e-4f735466cecf"];
+  assert.ok(julyFieldId, "Requires a searchable archive");
+  await request(session + "/element/" + julyFieldId + "/value", "POST", { text: julyQuery });
+  await until("The July Council entry is listed", () => has(julyResult));
+  await tap(julyResult);
+  await until("The July Council entry is identified as held, without asserting an official agenda", async () =>
+    new URL(await request(session + "/url")).pathname === julyPath &&
+      await run("const main = document.querySelector('main'); return Boolean(main?.querySelector('h1')?.innerText === 'Consiglio comunale' && main.innerText.includes('21 luglio 2026') && main.innerText.includes('Svolta') && main.innerText.includes('Delibere ufficiali controllate') && main.innerText.includes('Ordine del giorno non disponibile'));"));
+  const julySources = "#fonti-limiti-v0";
+  const julySummary = julySources + " > summary";
+  await checkLayout(julySummary);
+  await tap(julySummary);
+  const julyAttachments = [
+    "2026_2491_38_ALLEG", "2026_2492_7_ALLEG", "2026_2503_34_ALLEG", "2026_2504_12_ALLEG",
+  ];
+  await until("Four official acts and the meeting-time caveat are readable", () =>
+    run("const sources = document.querySelector(arguments[0]); const main = document.querySelector('main'); const links = [...main.querySelectorAll('a')].filter(a => a.getClientRects().length); return Boolean(sources?.open && sources.innerText.includes('12:08') && sources.innerText.includes('non è l’orario della convocazione') && arguments[1].every(id => links.some(a => a.hostname === 'albo.tinnvision.cloud' && a.pathname === '/allegati/' + id)) && !links.some(a => a.innerText.trim() === 'Copia archiviata'));",
+      [julySources, julyAttachments]));
+  await checkLayout(julySummary);
+  await checkLayout(returnToSessions);
+  await tap(returnToSessions);
+  await until("Returning restores the July query and result", () => run(
+    "return document.querySelector(arguments[0])?.value === arguments[1] && Boolean(document.querySelector(arguments[2]));",
+    [sessionsInput, julyQuery, julyResult]));
+  console.log("Mobile Chrome 390px: July Council search, four visible official acts and caveats, and return to the same result.");
+
   const parking = "#opendata-airport-parking";
   assert.equal(await has(parking), false, "Parking guidance is scoped to the mobility theme");
   await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
