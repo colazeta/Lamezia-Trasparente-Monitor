@@ -180,6 +180,12 @@ function scoreItem(item: CivicSearchItem, normalizedQuery: string): number {
     else if (keywords.includes(token)) score += 10;
   }
 
+  // One-word topic matches in long proposal titles must not displace existing
+  // archive results. A full proposal title or a more specific query keeps
+  // its normal relevance score.
+  if (item.kind === "proposta" && tokens.length === 1 && label !== normalizedQuery) {
+    return Math.min(score, 9);
+  }
   return score;
 }
 

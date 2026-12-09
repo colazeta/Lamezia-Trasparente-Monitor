@@ -28,14 +28,14 @@ describe("civic search index", () => {
   it("finds a public proposal and opens its existing dossier URL", () => {
     const id = "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026";
     const proposal = PUBLIC_PROPOSALS.find((item) => item.id === id)!;
-    expect(searchCivicIndex(proposal.title)).toContainEqual(
-      expect.objectContaining({
+    expect(searchCivicIndex(proposal.title)[0]).toMatchObject({
         id: `proposta:${id}`,
         kind: "proposta",
         href: `/proposte-civiche?proposta=${id}`,
         statusLabel: "Scheda e fonti",
-      }),
-    );
+    });
+    expect(searchCivicIndex("microforesta urbana").map((item) => item.id))
+      .toContain(`proposta:${id}`);
   });
 
   it("excludes internal and source-less proposal records from search", () => {
