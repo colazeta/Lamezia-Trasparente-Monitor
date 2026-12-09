@@ -67,6 +67,7 @@ function sourceReviewLabel(
   if (status === "reviewed_against_later_official_source") {
     return "Fonte istituzionale successiva controllata";
   }
+  if (status === "reviewed_against_official_decisions") return "Delibere ufficiali controllate";
   return "Metadati ufficiali disponibili";
 }
 
@@ -82,6 +83,7 @@ function sourceReviewDescription(
   if (status === "reviewed_against_later_official_source") {
     return "Avviso ufficiale e fonte istituzionale successiva controllati";
   }
+  if (status === "reviewed_against_official_decisions") return "Gli atti attestano la seduta; la convocazione non è stata acquisita";
   return "Metadati ufficiali acquisiti; allegato non ancora revisionato";
 }
 
@@ -236,7 +238,9 @@ export function CouncilSessionV0Notice({
           <p className="text-muted-foreground">
             La scheda parte dalla pubblicazione Albo{" "}
             {session.provenance?.publicationNumber}.
-            {session.provenance?.sourceReviewStatus ===
+            {session.provenance.sourceReviewStatus === "reviewed_against_official_decisions"
+              ? " Le delibere documentano che la seduta si è tenuta; non sostituiscono la convocazione."
+              : session.provenance.sourceReviewStatus ===
             "reviewed_against_later_official_source"
               ? " Una fonte istituzionale successiva verifica gli elementi dichiarati nella scheda."
               : " La convocazione documenta una programmazione o un avviso: non prova, da sola, che la seduta si sia svolta."}
@@ -313,7 +317,9 @@ export function CouncilSessionV0SummaryCard({
             ? "La scheda registra soltanto una copertura editoriale; data, ora, ordine del giorno e stato restano da verificare su fonte istituzionale."
             : session.provenance.sourceReviewStatus === "official_metadata_only"
               ? "Avviso individuato nell'Albo; data, ora e ordine del giorno restano da verificare."
-              : session.provenance?.sourceReviewStatus ===
+              : session.provenance.sourceReviewStatus === "reviewed_against_official_decisions"
+                ? "Le delibere attestano lo svolgimento, non l’orario convocato o l’ordine del giorno completo."
+                : session.provenance.sourceReviewStatus ===
                   "reviewed_against_later_official_source"
                 ? hasVerifiedScheduledAt && hasVerifiedAgenda
                   ? "Data, ora e ordine del giorno sono stati verificati sull'allegato ufficiale; una fonte istituzionale successiva aggiorna lo stato della seduta."
@@ -510,7 +516,9 @@ export function CouncilSessionV0Detail({
                   ? "La copertura editoriale non prova lo svolgimento della seduta."
                   : session.sessionStatus.value === "svolta" &&
                     session.sessionStatus.sourceStatus === "verificato"
-                  ? "Una fonte istituzionale successiva conferma la seduta."
+                  ? session.provenance.sourceReviewStatus === "reviewed_against_official_decisions"
+                    ? "Le delibere attestano che la seduta si è tenuta."
+                    : "Una fonte istituzionale successiva conferma la seduta."
                   : session.sessionStatus.value === "sospesa" &&
                       session.sessionStatus.sourceStatus === "verificato"
                     ? "Una fonte istituzionale successiva conferma che la seduta si è tenuta ed è stata sospesa."
@@ -996,7 +1004,9 @@ export function CouncilSessionV0Detail({
             session.provenance.supplementalEvidence.length > 0 && (
               <div className="mt-5 border-t border-border pt-5">
                 <h3 className="font-semibold text-foreground">
-                  Fonti istituzionali successive
+                  {session.provenance.sourceReviewStatus === "reviewed_against_official_decisions"
+                    ? "Altre delibere della seduta"
+                    : "Fonti istituzionali successive"}
                 </h3>
                 <ul className="mt-3 space-y-3">
                   {session.provenance.supplementalEvidence.map((evidence) => (
@@ -1075,7 +1085,7 @@ export function CouncilSessionV0Detail({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Allegato ufficiale
+                  {session.provenance.sourceReviewStatus === "reviewed_against_official_decisions" ? "Delibera ufficiale" : "Allegato ufficiale"}
                   <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
                 </a>
               </Button>

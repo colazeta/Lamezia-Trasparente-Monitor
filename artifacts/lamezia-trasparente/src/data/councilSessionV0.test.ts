@@ -198,7 +198,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(86);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(87);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -258,6 +258,21 @@ describe("councilSessionV0", () => {
         expect(Date.parse(media.reviewedAt)).not.toBeNaN();
       }
     }
+  });
+
+  it("uses four official decisions as evidence, without asserting a scheduled time or official agenda", () => {
+    const session = findCouncilSessionV0ReviewedRecord("albo-2026-2491-consiglio-comunale-2026-07-21");
+    expect(session?.scheduledAt.value).toBe("2026-07-21");
+    expect(session?.scheduledAt.limit).toContain("12:08");
+    expect(session?.sessionStatus.value).toBe("svolta");
+    expect(session?.agenda.value).toBeNull();
+    expect(session?.minutesOrReport.value).toBeNull();
+    expect(session?.recording.value).toBeNull();
+    expect(session?.provenance?.sourceReviewStatus).toBe("reviewed_against_official_decisions");
+    const sources = [session?.provenance, ...(session?.provenance?.supplementalEvidence ?? [])];
+    expect(sources.map((source) => source?.publicationNumber)).toEqual(["2026/2491", "2026/2492", "2026/2503", "2026/2504"]);
+    expect(sources.every((source) => source?.archivedDocumentUrl === null)).toBe(true);
+    expect(new Set(sources.map((source) => source?.documentSha256)).size).toBe(4);
   });
 
   it("materializes the 27 November V Commission notice from the current official Albo", () => {
