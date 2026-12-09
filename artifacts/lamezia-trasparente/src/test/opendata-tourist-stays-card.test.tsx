@@ -16,7 +16,7 @@ describe("Lamezia tourist stays pilot", () => {
     expect(data.totals).toEqual({ arrivals: 48069, nights: 78320 });
     expect(data.months.reduce((sum, item) => sum + item.arrivals, 0)).toBe(data.totals.arrivals);
     expect(data.months.reduce((sum, item) => sum + item.nights, 0)).toBe(data.totals.nights);
-    expect(OPEN_DATA_DATASET_REGISTRY.find(({ id }) => id === "lamezia-tourist-stays-2025")?.themeId).toBe("tourism-stays");
+    expect(OPEN_DATA_DATASET_REGISTRY.find(({ id }) => id === "lamezia-tourist-stays-2025")).toMatchObject({ themeId: "tourism-stays", sourceUrl: data.source.url });
     expect(OPEN_DATA_THEME_LIBRARY.find(({ id }) => id === "tourism-stays")?.datasets).toHaveLength(1);
   });
 

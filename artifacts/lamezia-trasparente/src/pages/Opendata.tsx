@@ -19,7 +19,6 @@ import {
   Search,
 } from "lucide-react";
 
-import { GenericDatasetDetail } from "@/components/opendata/GenericDatasetDetail";
 import { OpenDataThemeLibrary, statusDatasetButtonId } from "@/components/opendata/OpenDataThemeLibrary";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -40,6 +39,10 @@ const AIR_TRAFFIC_DATASET_ID = "lamezia-air-traffic-monthly";
 const LEGACY_AIR_TRAFFIC_HASH = "#trasporto-aereo-lamezia";
 const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
+
+const GenericDatasetDetail = lazy(async () => ({
+  default: (await import("@/components/opendata/GenericDatasetDetail")).GenericDatasetDetail,
+}));
 
 const TouristStaysDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/TouristStaysDatasetCard")).TouristStaysDatasetCard,

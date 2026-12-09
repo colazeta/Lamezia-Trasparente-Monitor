@@ -1,5 +1,4 @@
 import touristStaysCsv from "@/data/lamezia-arrivi-pernottamenti-2025.csv?url&no-inline";
-import touristStays from "@/data/lameziaTouristStays2025.json";
 import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.json";
 import {
   LAMEZIA_OPEN_DATA_SERIES_BY_ID,
@@ -102,7 +101,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     description: "Quanti arrivi e quante notti sono stati registrati nelle strutture ricettive di Lamezia Terme nel 2025.",
     updateCadence: "Estratto dell’edizione annuale Istat del 15 luglio 2026; aggiornamento non automatico.",
     sourceLabel: "Istat · Movimento dei clienti negli esercizi ricettivi",
-    sourceUrl: touristStays.source.url,
+    sourceUrl: "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC_Occupancy_in_collective_accommodation.zip",
     detailKind: "tourist-stays-2025",
     themeId: "tourism-stays",
     subtheme: "Turismo",
