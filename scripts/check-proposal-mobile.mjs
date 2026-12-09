@@ -234,8 +234,7 @@ try {
   await until("Browser Back restores the original search", restoredSearch);
   console.log("Mobile Chrome 390px: search visible at entry, correct detail, and both back paths restore the results.");
 
-  // A retrospective Council entry must be searchable without implying that
-  // the agenda, minutes or scheduled time were available.
+  // Search a retrospective sitting and distinguish the notice from the decisions and minutes.
   const julyQuery = "21 luglio 2026";
   const julyPath = "/convocazioni/albo-2026-2491-consiglio-comunale-2026-07-21";
   const julyResult = '#archivio-sedute a[href="' + julyPath + '"]';
@@ -248,15 +247,28 @@ try {
   await request(session + "/element/" + julyFieldId + "/value", "POST", { text: julyQuery });
   await until("The July Council entry is listed", () => has(julyResult));
   await tap(julyResult);
-  await until("The July Council entry is identified as held, without asserting an official agenda", async () =>
+  await until("The July Council entry is held and has the separately sourced agenda", async () =>
     new URL(await request(session + "/url")).pathname === julyPath &&
-      await run("const main = document.querySelector('main'); return Boolean(main?.querySelector('h1')?.innerText === 'Consiglio comunale' && main.innerText.includes('21 luglio 2026') && main.innerText.includes('Svolta') && main.innerText.includes('Delibere ufficiali controllate') && main.innerText.includes('Ordine del giorno non disponibile'));"));
+      await run("const main = document.querySelector('main'); return Boolean(main?.querySelector('h1')?.innerText === 'Consiglio comunale' && main.innerText.includes('21 luglio 2026') && main.innerText.includes('Svolta') && main.innerText.includes('Delibere ufficiali controllate') && main.querySelector('#ordine-del-giorno ol')?.children.length === 4);"));
   const jumpToJulyDocuments = 'nav[aria-label="Sezioni della scheda"] a[href="#documenti-ufficiali"]';
   const julyAttachments = [
     "2026_2491_38_ALLEG", "2026_2492_7_ALLEG", "2026_2503_34_ALLEG", "2026_2504_12_ALLEG",
   ];
   await until("July shortcut shows only available content", () => run(
-    "const nav = document.querySelector('nav[aria-label=\"Sezioni della scheda\"]'); return Boolean(nav?.querySelector('a[href=\"#documenti-ufficiali\"]')?.innerText.includes('Delibere (4)') && !nav.querySelector('a[href=\"#ordine-del-giorno\"]') && nav.scrollWidth <= nav.clientWidth + 1 && nav.getBoundingClientRect().bottom <= innerHeight);"));
+    "const nav = document.querySelector('nav[aria-label=\"Sezioni della scheda\"]'); return Boolean(nav?.querySelector('a[href=\"#documenti-ufficiali\"]')?.innerText.includes('Delibere (4)') && nav.querySelector('a[href=\"#ordine-del-giorno\"]') && nav.scrollWidth <= nav.clientWidth + 1 && nav.getBoundingClientRect().bottom <= innerHeight);"));
+  const jumpToJulyAgenda = 'nav[aria-label="Sezioni della scheda"] a[href="#ordine-del-giorno"]';
+  const noticeCopy = '#ordine-del-giorno a[href="https://www.delibo.it/api/documento/5Eu0Aj-byUOURwi2"]';
+  await checkLayout(jumpToJulyAgenda);
+  await tap(jumpToJulyAgenda);
+  await until("July agenda has its source and separates the three times", () => run(`
+    const agenda = document.querySelector("#ordine-del-giorno");
+    const numbers = [...(agenda?.querySelectorAll("ol li") ?? [])].map(li => li.innerText.match(/[0-9]+(?=\\))/)?.[0]);
+    return location.hash === "#ordine-del-giorno" && numbers.join(",") === "1839,2073,1719,485" &&
+      Boolean(agenda?.innerText.includes("21 luglio, ore 11:00") &&
+        agenda.innerText.includes("22 luglio, ore 12:00") &&
+        agenda.innerText.includes("12:08 del 21 luglio") && agenda.innerText.includes("copia PDF su Delibo"));
+  `));
+  await checkLayout(noticeCopy);
   await checkLayout(jumpToJulyDocuments);
   await tap(jumpToJulyDocuments);
   await until("Four official acts are visible without expanding technical sources", () =>
@@ -278,7 +290,7 @@ try {
   await until("Returning restores the July query and result", () => run(
     "return document.querySelector(arguments[0])?.value === arguments[1] && Boolean(document.querySelector(arguments[2]));",
     [sessionsInput, julyQuery, julyResult]));
-  console.log("Mobile Chrome 390px: July Council search, four visible official acts and caveats, and return to the same result.");
+  console.log("Mobile Chrome 390px: July Council search, ordered notice and its three separate times, four decision links, and return to the same result.");
 
   const parking = "#opendata-airport-parking";
   assert.equal(await has(parking), false, "Parking guidance is scoped to the mobility theme");
