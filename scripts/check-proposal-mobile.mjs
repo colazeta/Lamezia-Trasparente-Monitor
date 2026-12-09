@@ -1,6 +1,7 @@
 /** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { readdir } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -47,6 +48,7 @@ try {
   });
   const started = await request("/session", "POST", { capabilities: { alwaysMatch: {
     browserName: "chrome",
+    "goog:loggingPrefs": { browser: "ALL" },
     "goog:chromeOptions": {
       args: ["--headless=new", "--disable-background-networking"],
       mobileEmulation: { deviceMetrics: { width: 390, height: 844, pixelRatio: 2, mobile: true, touch: true } },
@@ -519,6 +521,52 @@ try {
   await until("Dossier opened from the search result", async () =>
     (await request(`${session}/url`)) === app + proposalPath && await has(first));
   console.log("Mobile Chrome 390px: open global search, type a proposal, tap the labeled 44px result and reach its public dossier.");
+
+  // Reproduce an unavailable compiled route module in this Chrome session only.
+  // Block it for the entire failed navigation, including nested preloads; do
+  // not proxy or alter the static preview, its origin, or the document itself.
+  const proposalModules = (await readdir(new URL("../artifacts/lamezia-trasparente/dist/public/assets/", import.meta.url)))
+    .filter((name) => /^PropostePubbliche-[\w-]+\.js$/.test(name));
+  assert.equal(proposalModules.length, 1, "The preview build must expose exactly one proposal route module");
+  const unavailableModule = `${app}/assets/${proposalModules[0]}`;
+  const recoveryUrl = app + proposalPath;
+  const retry = "main section button:first-of-type";
+  await request(`${session}/url`, "POST", { url: "about:blank" });
+  await cdp("Network.enable", {});
+  await cdp("Network.setCacheDisabled", { cacheDisabled: true });
+  try {
+    await cdp("Network.setBlockedURLs", { urls: [unavailableModule] });
+    await request(`${session}/url`, "POST", { url: recoveryUrl });
+    try {
+      await until("Retry action after a missing route module", async () =>
+        await run(`
+          const button = document.querySelector(arguments[0]);
+          return document.querySelector("main h1")?.textContent.includes("non è disponibile") &&
+            button?.textContent.trim() === "Ricarica la pagina";
+        `, [retry]));
+    } catch (error) {
+      const view = await run(`
+        return { heading: document.querySelector("main h1")?.textContent.trim(),
+          buttons: [...document.querySelectorAll("main section button")].slice(0, 3).map((b) => b.textContent.trim()) };
+      `);
+      const messages = await request(`${session}/log`, "POST", { type: "browser" });
+      const moduleErrors = messages
+        .filter((entry) => entry.message.includes("PropostePubbliche-") || entry.message.includes("Public preview render error"))
+        .slice(-5).map((entry) => entry.message.slice(0, 350));
+      throw new Error(`Module retry UI did not appear (${unavailableModule}): ${JSON.stringify({ view, moduleErrors })}`, { cause: error });
+    }
+    assert.equal(await request(`${session}/url`), recoveryUrl, "The failed route must still be at the exact shared URL");
+    await checkLayout(retry);
+    await cdp("Network.setBlockedURLs", { urls: [] });
+    await tap(retry);
+    await until("The same shareable dossier opens after retry", async () =>
+      (await request(`${session}/url`)) === recoveryUrl && await has(first));
+    await checkEvidence('section[aria-label="Sedute collegate"]');
+    console.log("Mobile Chrome 390px: recover a temporarily missing route module without losing the exact dossier URL.");
+  } finally {
+    await cdp("Network.setBlockedURLs", { urls: [] });
+    await cdp("Network.setCacheDisabled", { cacheDisabled: false });
+  }
 
   // A separate non-emulated session keeps the existing mobile assertions intact.
   await request(session, "DELETE");

@@ -9,17 +9,22 @@ type PublicErrorBoundaryProps = {
 };
 
 type PublicErrorBoundaryState = {
-  hasError: boolean;
+  errorKind: "none" | "section" | "page-module";
 };
 
 export class PublicErrorBoundary extends Component<
   PublicErrorBoundaryProps,
   PublicErrorBoundaryState
 > {
-  state: PublicErrorBoundaryState = { hasError: false };
+  state: PublicErrorBoundaryState = { errorKind: "none" };
 
-  static getDerivedStateFromError(): PublicErrorBoundaryState {
-    return { hasError: true };
+  static getDerivedStateFromError(error: unknown): PublicErrorBoundaryState {
+    // A cached page can request a versioned module that the new release no
+    // longer serves. Preserve the current URL and let the visitor retry it.
+    const failedModuleLoad =
+      error instanceof Error &&
+      /^(?:Failed to fetch dynamically imported module(?::|$)|error loading dynamically imported module(?::|$)|Importing a module script failed[.]?$)/i.test(error.message);
+    return { errorKind: failedModuleLoad ? "page-module" : "section" };
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
@@ -27,7 +32,8 @@ export class PublicErrorBoundary extends Component<
   }
 
   render() {
-    if (this.state.hasError) {
+    if (this.state.errorKind !== "none") {
+      const canReloadPage = this.state.errorKind === "page-module";
       return (
         <main className="container mx-auto flex min-h-[60vh] items-center justify-center px-4 py-12">
           <section className="max-w-xl rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-sm">
@@ -38,20 +44,25 @@ export class PublicErrorBoundary extends Component<
               Questa sezione non è disponibile al momento
             </h1>
             <p className="mt-4 text-muted-foreground">
-              Un errore di visualizzazione ha interessato questa pagina. Il
-              resto del sito resta consultabile e i dati vanno comunque
-              verificati sulle fonti pubbliche indicate.
+              {canReloadPage
+                ? "Non è stato possibile caricare la pagina. Ricaricala per riprovare senza perdere l’indirizzo o i filtri salvati nel link."
+                : "Un errore di visualizzazione ha interessato questa pagina. Il resto del sito resta consultabile e i dati vanno comunque verificati sulle fonti pubbliche indicate."}
             </p>
-            <Button
-              type="button"
-              className="mt-6"
-              onClick={() => {
-                this.setState({ hasError: false });
-                window.location.assign(publicHomePath);
-              }}
-            >
-              Torna alla homepage
-            </Button>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {canReloadPage && (
+                <Button type="button" className="min-h-11" onClick={() => window.location.reload()}>
+                  Ricarica la pagina
+                </Button>
+              )}
+              <Button
+                type="button"
+                variant={canReloadPage ? "outline" : "default"}
+                className="min-h-11"
+                onClick={() => window.location.assign(publicHomePath)}
+              >
+                Torna alla homepage
+              </Button>
+            </div>
           </section>
         </main>
       );
