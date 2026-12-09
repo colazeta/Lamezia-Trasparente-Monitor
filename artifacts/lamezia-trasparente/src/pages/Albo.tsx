@@ -585,7 +585,7 @@ function AlboArchive({
             id="archivio-corrente-heading"
             ref={headingRef}
             tabIndex={-1}
-            className="mt-2 font-display text-2xl font-bold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-primary md:text-3xl"
+            className="mt-2 scroll-mt-24 font-display text-2xl font-bold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-primary md:text-3xl"
           >
             Cerca negli atti disponibili
           </h2>
@@ -946,6 +946,12 @@ export function Albo() {
               <a href={MUNICIPAL_ALBO_PAGE}>
                 Albo Pretorio corrente del Comune
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="min-h-11 w-full justify-center md:w-auto">
+              <a href="#archivio-corrente-heading">
+                <Search className="h-4 w-4" aria-hidden="true" />
+                Cerca nell’archivio civico
               </a>
             </Button>
             <FeedSubscribeButton

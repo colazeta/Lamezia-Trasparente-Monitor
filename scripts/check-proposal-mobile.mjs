@@ -429,6 +429,19 @@ try {
   `));
   await checkLayout('#natale-insieme-proposte a[href="https://comune.lamezia-terme.cz.it/it/news/2089337"]');
   console.log("Mobile Chrome 390px: Natale Insieme official application link, date, and scope.");
+  const searchShortcut = 'header a[href="#archivio-corrente-heading"]';
+  await checkLayout(searchShortcut);
+  await tap(searchShortcut);
+  await until("Albo search reached from the page header", () => run(`
+    const heading = document.getElementById("archivio-corrente-heading");
+    const box = document.querySelector('input[aria-label="Cerca atti Albo"]');
+    const headingRect = heading?.getBoundingClientRect();
+    const searchRect = box?.getBoundingClientRect();
+    return location.pathname === "/albo/" && location.hash === "#archivio-corrente-heading" &&
+      document.activeElement === heading && headingRect?.top >= 60 &&
+      searchRect?.top > headingRect.bottom && searchRect.bottom <= innerHeight;
+  `));
+  console.log("Mobile Chrome 390px: header shortcut jumps past service notices to the Albo search and focuses its heading.");
   await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
   console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
 
