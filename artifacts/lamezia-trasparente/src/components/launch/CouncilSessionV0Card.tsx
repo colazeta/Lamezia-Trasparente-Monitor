@@ -446,6 +446,26 @@ export function CouncilSessionV0Detail({
     session.contextResearch.articles.length +
     session.contextResearch.media.length;
   const hasContextItems = contextItemCount > 0;
+  const decisionProvenance =
+    session.provenance?.sourceReviewStatus === "reviewed_against_official_decisions"
+      ? session.provenance
+      : null;
+  const decisionSources = decisionProvenance
+    ? [
+        {
+          publicationNumber: decisionProvenance.publicationNumber,
+          sourceLabel: decisionProvenance.sourceLabel,
+          sourceUrl: decisionProvenance.documentUrl ?? decisionProvenance.sourceUrl,
+          archivedDocumentUrl: decisionProvenance.archivedDocumentUrl,
+          verificationNote: null,
+        },
+        ...(decisionProvenance.supplementalEvidence ?? []),
+      ]
+    : [];
+  const hasDocuments = decisionSources.length > 0 || availableFollowUpDocuments.length > 0;
+  const sectionLinkClass =
+    "inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-3 text-brand hover:bg-brand/10";
+
   const contextStatusLabel =
     session.contextResearch.status === "checked_no_match"
       ? "Nessun risultato"
@@ -457,6 +477,111 @@ export function CouncilSessionV0Detail({
             ? "1 collegamento"
             : `${contextItemCount} collegamenti`;
 
+  const documents = (
+    <section
+      id="documenti-ufficiali"
+      aria-labelledby="session-documents-title"
+      className={
+        "scroll-mt-36 rounded-2xl border border-border bg-card " +
+        (hasDocuments ? "p-5 md:p-6" : "p-4")
+      }
+    >
+      <div className="flex items-center gap-2.5">
+        <span
+          className={
+            "flex items-center justify-center rounded-md bg-brand/10 text-brand " +
+            (hasDocuments ? "h-8 w-8" : "h-7 w-7")
+          }
+        >
+          <FileText className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <div>
+          <h2
+            id="session-documents-title"
+            className={
+              "font-display font-bold tracking-tight " +
+              (hasDocuments
+                ? "text-xl"
+                : "text-base")
+            }
+          >
+            {decisionSources.length > 0 ? "Delibere della seduta" : "Documenti e registrazioni"}
+          </h2>
+          {!hasDocuments && (
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Nessun documento successivo disponibile.
+            </p>
+          )}
+        </div>
+      </div>
+
+      {decisionSources.length > 0 && (
+        <>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Questi atti documentano i temi indicati, non l&apos;intero ordine del giorno o il verbale.
+          </p>
+          <ul className="mt-3 divide-y divide-border rounded-xl border border-border">
+            {decisionSources.map((evidence) => (
+              <li key={evidence.publicationNumber} className="px-3 py-1">
+                {evidence.sourceUrl && (
+                  <a
+                    href={evidence.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex min-h-11 items-center justify-between gap-2 py-2 text-sm font-semibold text-brand hover:underline"
+                  >
+                    {evidence.verificationNote ?? evidence.sourceLabel}
+                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                )}
+                {evidence.archivedDocumentUrl && evidence.publicationNumber !== decisionProvenance?.publicationNumber && (
+                  <a
+                    href={evidence.archivedDocumentUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center text-xs font-semibold text-brand hover:underline"
+                  >
+                    Copia archiviata {evidence.publicationNumber}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {availableFollowUpDocuments.length > 0 ? (
+        <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
+          {availableFollowUpDocuments.map((field) => (
+            <li
+              key={field.key}
+              className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <span className="font-semibold text-foreground">
+                {field.label}
+              </span>
+              {field.sourceUrl ? (
+                <a
+                  href={field.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+                >
+                  {field.value}
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="text-sm text-muted-foreground">
+                  {field.value}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </section>
+  );
+
   return (
     <div className="space-y-4 md:space-y-5">
       <header className="overflow-hidden rounded-2xl border border-border bg-card">
@@ -465,8 +590,8 @@ export function CouncilSessionV0Detail({
             "block h-1.5 w-full " + (isDemo ? "bg-amber-500" : "bg-brand")
           }
         />
-        <div className="p-5 md:p-7">
-          <div className="mb-5 flex flex-wrap items-center gap-2">
+        <div className="p-4 md:p-7">
+          <div className="mb-3 flex flex-wrap items-center gap-2 md:mb-5">
             <Badge variant="secondary">
               {councilSessionV0KindLabels[session.kind]}
             </Badge>
@@ -477,7 +602,7 @@ export function CouncilSessionV0Detail({
             </Badge>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_15rem] md:items-start">
+          <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_15rem] md:items-start md:gap-5">
             <div>
               <p className="flex items-center gap-2 text-base font-bold text-brand md:text-lg">
                 <CalendarClock
@@ -491,7 +616,7 @@ export function CouncilSessionV0Detail({
               </h1>
             </div>
 
-            <dl className="rounded-xl border border-border bg-muted/35 p-4">
+            <dl className="rounded-xl border border-border bg-muted/35 px-3 py-2 md:p-4">
               <div>
                 <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
                   Stato della seduta
@@ -503,8 +628,8 @@ export function CouncilSessionV0Detail({
             </dl>
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 border-t border-border pt-4 lg:flex-row lg:items-center lg:justify-between">
-            <FieldValue field={session.sourceLink} />
+          <div className="mt-4 flex flex-col gap-3 border-t border-border pt-3 lg:flex-row lg:items-center lg:justify-between">
+            {!decisionProvenance && <FieldValue field={session.sourceLink} />}
             <p className="flex items-start gap-2 text-xs text-muted-foreground">
               <ShieldCheck
                 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand"
@@ -530,89 +655,83 @@ export function CouncilSessionV0Detail({
 
       <nav
         aria-label="Sezioni della scheda"
-        className="sticky top-16 z-40 overflow-x-auto rounded-xl border border-border bg-background/95 p-1.5 shadow-sm backdrop-blur"
+        className="rounded-xl border border-border bg-muted/30 p-3"
       >
-        <div className="flex min-w-max gap-1 text-sm font-semibold">
-          <a
-            href="#ordine-del-giorno"
-            className="rounded-lg px-3 py-2 text-brand hover:bg-brand/10"
-          >
-            Ordine del giorno
-          </a>
-          <a
-            href="#contenuti-collegati"
-            className="rounded-lg px-3 py-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-          >
-            Video e articoli
-          </a>
-          <a
-            href="#documenti-ufficiali"
-            className="rounded-lg px-3 py-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-          >
-            Documenti
-          </a>
-          <a
-            href="#fonti-limiti-v0"
-            className="rounded-lg px-3 py-2 font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-          >
-            Fonti
-          </a>
+        <p className="mb-2 text-xs font-semibold text-muted-foreground">In questa scheda</p>
+        <div className="flex flex-wrap gap-2 text-sm font-semibold">
+          {agendaAvailable && (
+            <a href="#ordine-del-giorno" className={sectionLinkClass}>Ordine del giorno</a>
+          )}
+          {hasDocuments && (
+            <a href="#documenti-ufficiali" className={sectionLinkClass}>
+              {decisionSources.length > 0 ? `Delibere (${decisionSources.length})` : "Documenti"}
+            </a>
+          )}
+          {(hasContextItems || hasEditorialAgenda) && (
+            <a href="#contenuti-collegati" className={sectionLinkClass}>
+              {hasContextMedia ? (hasContextArticles ? "Video e articoli" : "Video e interviste")
+                : hasContextArticles ? "Articoli" : "Temi dalla copertura"}
+            </a>
+          )}
+          <a href="#fonti-limiti-v0" className={sectionLinkClass}>Fonti</a>
         </div>
       </nav>
 
-      <section
-        id="ordine-del-giorno"
-        aria-labelledby="session-agenda-title"
-        className="scroll-mt-36"
-      >
-        <Card className="border-brand/25 p-5 shadow-sm md:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                <ListChecks className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <h2
-                id="session-agenda-title"
-                className="font-display text-2xl font-bold tracking-tight"
+      {agendaAvailable ? (
+        <section
+          id="ordine-del-giorno"
+          aria-labelledby="session-agenda-title"
+          className="scroll-mt-36"
+        >
+          <Card className="border-brand/25 p-5 shadow-sm md:p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
+                  <ListChecks className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <h2
+                  id="session-agenda-title"
+                  className="font-display text-2xl font-bold tracking-tight"
+                >
+                  Ordine del giorno
+                </h2>
+              </div>
+              <Badge
+                variant={FIELD_BADGE_VARIANTS[session.agenda.sourceStatus]}
+                className="whitespace-normal"
               >
-                Ordine del giorno
-              </h2>
+                {session.agenda.sourceStatus === "verificato"
+                  ? "Verificato"
+                  : session.agenda.sourceStatus === "parziale"
+                    ? "Parziale"
+                    : session.agenda.sourceStatus === "fixture_dimostrativa"
+                      ? "Dimostrativo"
+                      : "Non disponibile"}
+              </Badge>
             </div>
-            <Badge
-              variant={FIELD_BADGE_VARIANTS[session.agenda.sourceStatus]}
-              className="whitespace-normal"
-            >
-              {session.agenda.sourceStatus === "verificato"
-                ? "Verificato"
-                : session.agenda.sourceStatus === "parziale"
-                  ? "Parziale"
-                  : session.agenda.sourceStatus === "fixture_dimostrativa"
-                    ? "Dimostrativo"
-                    : "Non disponibile"}
-            </Badge>
-          </div>
-          {agendaAvailable ? (
             <div className="rounded-xl bg-muted/35 p-4 md:p-5">
               <FieldValue field={session.agenda} />
             </div>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              Ordine del giorno non disponibile.
-            </p>
-          )}
-          {agendaAvailable && session.agenda.sourceUrl && (
-            <a
-              href={session.agenda.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
-            >
-              Consulta l&apos;ordine del giorno ufficiale
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          )}
-        </Card>
-      </section>
+            {session.agenda.sourceUrl && (
+              <a
+                href={session.agenda.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
+              >
+                Consulta l&apos;ordine del giorno ufficiale
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            )}
+          </Card>
+        </section>
+      ) : (
+        <p id="ordine-del-giorno" className="scroll-mt-24 text-sm text-muted-foreground">
+          Ordine del giorno non disponibile.
+        </p>
+      )}
+
+      {hasDocuments && documents}
 
       <section
         id="contenuti-collegati"
@@ -847,73 +966,7 @@ export function CouncilSessionV0Detail({
         </div>
       </section>
 
-      <section
-        id="documenti-ufficiali"
-        aria-labelledby="session-documents-title"
-        className={
-          "scroll-mt-36 rounded-2xl border border-border bg-card " +
-          (availableFollowUpDocuments.length > 0 ? "p-5 md:p-6" : "p-4")
-        }
-      >
-        <div className="flex items-center gap-2.5">
-          <span
-            className={
-              "flex items-center justify-center rounded-md bg-brand/10 text-brand " +
-              (availableFollowUpDocuments.length > 0 ? "h-8 w-8" : "h-7 w-7")
-            }
-          >
-            <FileText className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div>
-            <h2
-              id="session-documents-title"
-              className={
-                "font-display font-bold tracking-tight " +
-                (availableFollowUpDocuments.length > 0
-                  ? "text-xl"
-                  : "text-base")
-              }
-            >
-              Documenti e registrazioni
-            </h2>
-            {availableFollowUpDocuments.length === 0 && (
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                Nessun documento successivo disponibile.
-              </p>
-            )}
-          </div>
-        </div>
-
-        {availableFollowUpDocuments.length > 0 ? (
-          <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
-            {availableFollowUpDocuments.map((field) => (
-              <li
-                key={field.key}
-                className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <span className="font-semibold text-foreground">
-                  {field.label}
-                </span>
-                {field.sourceUrl ? (
-                  <a
-                    href={field.sourceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
-                  >
-                    {field.value}
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <span className="text-sm text-muted-foreground">
-                    {field.value}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </section>
+      {!hasDocuments && documents}
 
       <details
         id="fonti-limiti-v0"
@@ -1000,13 +1053,12 @@ export function CouncilSessionV0Detail({
           )}
 
           {!isDemo &&
+            !decisionProvenance &&
             session.provenance?.supplementalEvidence &&
             session.provenance.supplementalEvidence.length > 0 && (
               <div className="mt-5 border-t border-border pt-5">
                 <h3 className="font-semibold text-foreground">
-                  {session.provenance.sourceReviewStatus === "reviewed_against_official_decisions"
-                    ? "Altre delibere della seduta"
-                    : "Fonti istituzionali successive"}
+                  Fonti istituzionali successive
                 </h3>
                 <ul className="mt-3 space-y-3">
                   {session.provenance.supplementalEvidence.map((evidence) => (

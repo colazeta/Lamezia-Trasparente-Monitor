@@ -169,11 +169,11 @@ describe("CouncilSessionV0Card", () => {
       within(navigation).getByRole("link", { name: "Ordine del giorno" }),
     ).toHaveAttribute("href", "#ordine-del-giorno");
     expect(
-      within(navigation).getByRole("link", { name: "Video e articoli" }),
+      within(navigation).getByRole("link", { name: "Articoli" }),
     ).toHaveAttribute("href", "#contenuti-collegati");
     expect(
-      within(navigation).getByRole("link", { name: "Documenti" }),
-    ).toHaveAttribute("href", "#documenti-ufficiali");
+      within(navigation).queryByRole("link", { name: /Video|Documenti/ }),
+    ).not.toBeInTheDocument();
     expect(
       within(navigation).getByRole("link", { name: "Fonti" }),
     ).toHaveAttribute("href", "#fonti-limiti-v0");
@@ -183,6 +183,28 @@ describe("CouncilSessionV0Card", () => {
     expect(
       screen.getByText("Nessun documento successivo disponibile."),
     ).toBeInTheDocument();
+  });
+
+  it("shows all four official decisions before editorial coverage without implying an agenda", () => {
+    render(<CouncilSessionV0Detail session={reviewedRecord("albo-2026-2491-consiglio-comunale-2026-07-21")} />);
+
+    const nav = screen.getByRole("navigation", { name: "Sezioni della scheda" });
+    expect(within(nav).getByRole("link", { name: "Delibere (4)" })).toHaveAttribute("href", "#documenti-ufficiali");
+    expect(within(nav).queryByRole("link", { name: "Ordine del giorno" })).not.toBeInTheDocument();
+    expect(screen.getByText("Ordine del giorno non disponibile.")).toBeInTheDocument();
+
+    const official = screen.getByRole("region", { name: "Delibere della seduta" });
+    const editorial = screen.getByRole("region", { name: "Copertura della seduta" });
+    expect(official.compareDocumentPosition(editorial) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const links = within(official).getAllByRole("link");
+    expect(links.map((link) => new URL(link.getAttribute("href")!).pathname)).toEqual([
+      "/allegati/2026_2491_38_ALLEG",
+      "/allegati/2026_2492_7_ALLEG",
+      "/allegati/2026_2503_34_ALLEG",
+      "/allegati/2026_2504_12_ALLEG",
+    ]);
+    expect(within(official).getByText(/non l[’']intero ordine del giorno o il verbale/i)).toBeInTheDocument();
+    expect(screen.queryByText("Nessun documento successivo disponibile.")).not.toBeInTheDocument();
   });
 
   it("describes a verified suspended sitting without contradicting its status", () => {
@@ -427,6 +449,10 @@ describe("CouncilSessionV0Card", () => {
     render(<CouncilSessionV0Detail session={session} />);
 
     expect(screen.getByText("Nessun risultato")).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "Sezioni della scheda" });
+    expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Ordine del giorno", "Fonti",
+    ]);
     expect(
       screen.getByText("Nessun articolo o video pertinente trovato."),
     ).toBeInTheDocument();
