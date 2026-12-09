@@ -1,6 +1,7 @@
 /** Browser smoke test on the CI runner's preinstalled Chrome/ChromeDriver. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { createServer } from "node:http";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -519,6 +520,54 @@ try {
   await until("Dossier opened from the search result", async () =>
     (await request(`${session}/url`)) === app + proposalPath && await has(first));
   console.log("Mobile Chrome 390px: open global search, type a proposal, tap the labeled 44px result and reach its public dossier.");
+
+  // Simulate one unavailable, versioned route module on a throwaway loopback
+  // origin. The production server and the real preview are not modified.
+  let unavailableRequests = 0;
+  const recoveryPreview = createServer(async (req, res) => {
+    try {
+      const upstream = new URL(app);
+      const requestUrl = new URL(req.url ?? "/", upstream);
+      upstream.pathname = requestUrl.pathname;
+      upstream.search = requestUrl.search;
+      res.setHeader("Cache-Control", "no-store");
+      if (unavailableRequests === 0 && /^\/assets\/PropostePubbliche-[\w-]+\.js$/.test(upstream.pathname)) {
+        unavailableRequests++;
+        res.writeHead(503, { "Content-Type": "text/plain" }).end("Test fixture: route module not available");
+        return;
+      }
+      const result = await fetch(upstream, { signal: AbortSignal.timeout(10_000) });
+      res.writeHead(result.status, {
+        "Content-Type": result.headers.get("content-type") ?? "application/octet-stream",
+      }).end(Buffer.from(await result.arrayBuffer()));
+    } catch {
+      res.destroy();
+    }
+  });
+  await new Promise((resolve, reject) => {
+    recoveryPreview.once("error", reject);
+    recoveryPreview.listen(0, "127.0.0.1", resolve);
+  });
+  try {
+    const recoveryUrl = `http://127.0.0.1:${recoveryPreview.address().port}${proposalPath}`;
+    const retry = "main button:first-of-type";
+    await request(`${session}/url`, "POST", { url: recoveryUrl });
+    await until("Retry action after a missing route module", async () =>
+      await run(`
+        const button = document.querySelector(arguments[0]);
+        return document.querySelector("main h1")?.textContent.includes("non è disponibile") &&
+          button?.textContent.trim() === "Ricarica la pagina";
+      `, [retry]));
+    assert.equal(unavailableRequests, 1, "The test must withhold the compiled route module exactly once");
+    await checkLayout(retry);
+    await tap(retry);
+    await until("The same shareable dossier opens after retry", async () =>
+      (await request(`${session}/url`)) === recoveryUrl && await has(first));
+    console.log("Mobile Chrome 390px: recover a temporarily missing route module without losing the exact dossier URL.");
+  } finally {
+    recoveryPreview.closeAllConnections();
+    await new Promise((resolve) => recoveryPreview.close(resolve));
+  }
 
   // A separate non-emulated session keeps the existing mobile assertions intact.
   await request(session, "DELETE");

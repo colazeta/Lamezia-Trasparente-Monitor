@@ -50,13 +50,14 @@ export class PublicErrorBoundary extends Component<
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {canReloadPage && (
-                <Button type="button" onClick={() => window.location.reload()}>
+                <Button type="button" className="min-h-11" onClick={() => window.location.reload()}>
                   Ricarica la pagina
                 </Button>
               )}
               <Button
                 type="button"
                 variant={canReloadPage ? "outline" : "default"}
+                className="min-h-11"
                 onClick={() => window.location.assign(publicHomePath)}
               >
                 Torna alla homepage
