@@ -402,7 +402,7 @@ try {
   const voucherDay = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: `if (location.pathname.replace(/\\/$/, "") === "/albo") {
       const actualDate = Date;
-      const verifiedDay = "2026-12-08T12:00:00+01:00";
+      const verifiedDay = "2026-12-09T12:00:00+01:00";
       globalThis.Date = class extends actualDate {
         constructor(...args) { super(...(args.length ? args : [verifiedDay])); }
         static now() { return actualDate.parse(verifiedDay); }
@@ -422,6 +422,13 @@ try {
   ]) {
     await checkLayout(`${voucher} a[href="${url}"]`);
   }
+  await until("Natale Insieme proposal deadline and scope", () => run(`
+    const card = document.querySelector("#natale-insieme-proposte");
+    return card?.querySelector("time")?.dateTime === "2027-01-31" &&
+      card.textContent.includes("non il calendario degli eventi");
+  `));
+  await checkLayout('#natale-insieme-proposte a[href="https://comune.lamezia-terme.cz.it/it/news/2089337"]');
+  console.log("Mobile Chrome 390px: Natale Insieme official application link, date, and scope.");
   await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
   console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
 
