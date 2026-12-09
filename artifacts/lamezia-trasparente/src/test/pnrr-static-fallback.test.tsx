@@ -207,6 +207,24 @@ describe("PNRR page static feed", () => {
     expect(buildPnrrEvidenceTimeline(estia).events.some((event) => event.kind === "municipal_notice")).toBe(false);
   });
 
+  it("links San Teodoro’s municipal notice and limits completion to one property", () => {
+    const location = memoryLocation({ path: "/pnrr/C84E21000290001" });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
+    const link = within(timeline).getByRole("link", { name: "Pubblicazione dell’avviso ai creditori" });
+    expect(link).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/2094885");
+    const entry = link.closest("li");
+    expect(entry).toHaveAttribute("data-event-date", "2026-12-07");
+    expect(entry).toHaveTextContent(/un solo immobile.*A01D5289C5.*non dell’intero lotto/);
+    expect(entry).toHaveTextContent(/non attesta collaudo, saldo o apertura al pubblico/);
+    const others = LAMEZIA_PNRR_STATIC_VIEW.projects.filter((project) =>
+      project.cup !== "C84E21000290001",
+    );
+    expect(others.some((project) => buildPnrrEvidenceTimeline(project).events.some(
+      (event) => event.href === "https://comune.lamezia-terme.cz.it/it/news/2094885",
+    ))).toBe(false);
+  });
+
   it("orders only dated evidence and keeps year-only dates explicit", () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects[0];
     const timeline = buildPnrrEvidenceTimeline({
