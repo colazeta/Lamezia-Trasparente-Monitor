@@ -2,6 +2,24 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+  "sicurezza-organici-italia-delle-identita-2026": {
+  "proposalId": "sicurezza-organici-italia-delle-identita-2026",
+  "version": "1.0",
+  "title": "Rafforzamento degli organici e coordinamento dei controlli di sicurezza",
+  "request": "Rafforzare i servizi di controllo e prevenzione nel territorio comunale.",
+  "actionTypes": [
+    "rafforzamento_servizio",
+    "prevenzione_rischio",
+    "coordinamento"
+  ],
+  "measures": [
+    "Aumentare il personale delle forze dell’ordine sul territorio di Lamezia Terme.",
+    "Intensificare i controlli sul territorio comunale.",
+    "Coordinare i servizi di controllo e prevenzione."
+  ],
+  "expectedOutcome": "Disporre di servizi di controllo e prevenzione più strutturati.",
+  "editorialNote": "Il comunicato del coordinamento territoriale del 7 dicembre chiede aumento del personale delle forze dell’ordine, intensificazione dei controlli e coordinamento della prevenzione; l’appello è rivolto genericamente alle istituzioni competenti. Non si assumono come accertate le carenze di organico o le affermazioni sulla criminalità. Nessun deposito, risposta o attuazione documentati. Distinta per promotore dal dossier Branca–Raso; stesso filone cittadino. Le fonti ministeriali e prefettizie individuate sul coordinamento dei controlli non sono state direttamente accessibili in questa verifica e non documentano comunque l’assegnazione concreta di organici a Lamezia: not_assessed, senza inferenza dal destinatario."
+},
   "teatro-costabile-cronoprogramma-vescio-2026": {
   "title": "Chiarimenti sui lavori e sulla riapertura del Teatro Costabile",
   "request": "Ottenere informazioni verificabili sul cantiere e sulla riapertura del teatro.",

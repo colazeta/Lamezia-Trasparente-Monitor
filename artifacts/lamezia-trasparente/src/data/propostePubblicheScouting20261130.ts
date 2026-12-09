@@ -1,6 +1,43 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
+  "id": "sicurezza-organici-italia-delle-identita-2026",
+  "title": "Rapina Farmacia Furci, Italia delle Identità: «Più controlli e sicurezza»",
+  "summary": "Il coordinamento territoriale di Italia delle Identità chiede di aumentare il personale delle forze dell’ordine a Lamezia Terme, intensificare i controlli e coordinare i servizi di prevenzione.",
+  "promoterId": "italia-delle-identita-lamezia-terme",
+  "promoter": "Italia delle Identità — Coordinamento territoriale di Lamezia Terme",
+  "promoterType": "forza_politica",
+  "coPromoters": [],
+  "periodLabel": "7 dicembre 2026",
+  "year": "2026",
+  "theme": "Prevenzione dei furti e coordinamento della sicurezza pubblica",
+  "threadId": "sicurezza-pubblica-controllo-territorio",
+  "threadLabel": "Sicurezza pubblica: controlli e coordinamento territoriale",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Istituzioni competenti (non specificate nel comunicato)",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato del coordinamento territoriale",
+  "sourceUrl": "https://www.lameziaterme.it/rapina-farmacia-furci-italia-delle-identita-piu-controlli-sicurezza/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del coordinamento territoriale del 7 dicembre chiede aumento del personale delle forze dell’ordine, intensificazione dei controlli e coordinamento della prevenzione; l’appello è rivolto genericamente alle istituzioni competenti. Non si assumono come accertate le carenze di organico o le affermazioni sulla criminalità. Nessun deposito, risposta o attuazione documentati. Distinta per promotore dal dossier Branca–Raso; stesso filone cittadino. Le fonti ministeriali e prefettizie individuate sul coordinamento dei controlli non sono state direttamente accessibili in questa verifica e non documentano comunque l’assegnazione concreta di organici a Lamezia: not_assessed, senza inferenza dal destinatario.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-07",
+  "lastUpdated": "2026-12-07",
+  "events": [
+    {
+      "id": "sicurezza-organici-italia-delle-identita-2026-emersione",
+      "date": "2026-12-07",
+      "type": "emersione",
+      "title": "Richiesta di rafforzamento degli organici e coordinamento dei controlli",
+      "summary": "Aumentare il personale delle forze dell’ordine, intensificare i controlli e coordinare i servizi di controllo e prevenzione.",
+      "sourceLabel": "LameziaTerme.it — comunicato del coordinamento territoriale",
+      "sourceUrl": "https://www.lameziaterme.it/rapina-farmacia-furci-italia-delle-identita-piu-controlli-sicurezza/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
   "title": "Teatro Costabile, Vescio interroga il Comune: «Quando riaprirà?»",
   "summary": "Lidia Vescio chiede chiarimenti sui lavori al Teatro Politeama Franco Costabile, sulle modifiche al progetto e sulle date di conclusione e riapertura.",
   "promoterId": "lidia-vescio",

@@ -564,3 +564,18 @@ describe("Scouting 9 dicembre — aggiornamento Branca–Raso",()=>{
   expect(getProposalInstitutionalState(p).implementation).toBe("none");
  });
 });
+
+
+describe("Scouting 9 dicembre — Italia delle Identità",()=>{
+ it("verifica acquisizione, canonical, materia, destinatario, competenza, stato e geografia sullo stesso ID",()=>{
+  const id="sicurezza-organici-italia-delle-identita-2026"; const matches=PUBLIC_PROPOSALS.filter(p=>p.id===id); expect(matches).toHaveLength(1); const p=matches[0]!;
+  expect(p.sourceUrl).toBe("https://www.lameziaterme.it/rapina-farmacia-furci-italia-delle-identita-piu-controlli-sicurezza/"); expect(p.institutionalRecipient).toBe("Istituzioni competenti (non specificate nel comunicato)"); expect(p.firstSeen).toBe("2026-12-07"); expect(p.lastUpdated).toBe("2026-12-07");
+  expect(getAllPaPublicServiceSubjects()).toHaveLength(15); expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+  expect(getCanonicalProposalPresentationIds()).toContain(id); const c=getCanonicalProposalPresentation(p); expect(c.proposalId).toBe(id); expect(c.measures).toHaveLength(3);
+  const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe("8"); expect(primary.source).toBe("schema.gov.it / AgID"); expect(getProposalSecondaryPaSubjects(p)).toEqual([]);
+  const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("not_assessed"); expect(competence.primaryAuthority).toBeUndefined();
+  expect(p.status).toBe("proposta_emersa"); expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl); const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.implementation).toBe("none");
+  expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false); expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
+  const g=getProposalGeography(id)!; expect(g.scope).toBe("citywide"); expect(g.areas).toEqual(["intera_citta"]); expect(g.points).toHaveLength(0); expect(isProposalGeoreferenced(id)).toBe(false);
+ });
+});

@@ -1,5 +1,14 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+  "sicurezza-organici-italia-delle-identita-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Il comunicato richiede interventi su tutto il territorio comunale, non sulla sola area della farmacia. Nessuna coordinata. Fonte: https://www.lameziaterme.it/rapina-farmacia-furci-italia-delle-identita-piu-controlli-sicurezza/"
+},
   "teatro-costabile-cronoprogramma-vescio-2026": {
   "label": "Teatro Politeama Franco Costabile, Sambiase",
   "scope": "area",
