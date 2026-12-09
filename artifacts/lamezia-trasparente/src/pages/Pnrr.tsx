@@ -63,6 +63,7 @@ import {
   type PnrrEvidenceEvent,
 } from "@/lib/pnrrEvidenceTimeline";
 import { getRelatedMunicipalAttachment } from "@/lib/pnrrRelatedMunicipalAttachments";
+import { getNurseryExteriorProject } from "@/lib/pnrrNurseryExteriorProjects";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import {
   LAMEZIA_PNRR_STATIC_DATA,
@@ -1612,6 +1613,47 @@ function MunicipalDocumentItem({
   );
 }
 
+function NurseryExteriorProject({ cup }: { cup: PnrrViewProject["cup"] }) {
+  const exterior = getNurseryExteriorProject(cup);
+  if (!exterior) return null;
+
+  return (
+    <section
+      className="space-y-2 border-t border-border/60 bg-muted/10 px-5 py-4 text-sm md:px-6"
+      aria-labelledby="nursery-exterior-heading"
+    >
+      <h2
+        id="nursery-exterior-heading"
+        className="font-display font-bold text-foreground"
+      >
+        Accessi e spazi esterni
+      </h2>
+      <p className="leading-relaxed text-foreground">
+        <strong>Progetto esecutivo approvato.</strong> Riguarda accessi pedonali,
+        viabilità interna, sosta breve, verde e gestione delle acque piovane.
+      </p>
+      <p className="leading-relaxed text-muted-foreground">
+        Il Comune ha approvato un budget di{" "}
+        <strong>{formatImporto(exterior.approvedBudget)}</strong> per questo
+        intervento (CUP {exterior.cup}), distinto dall’edificio finanziato dal PNRR.
+      </p>
+      <p className="leading-relaxed text-muted-foreground">
+        La delibera non indica quando il nido aprirà né quando inizieranno le iscrizioni.
+      </p>
+      <a
+        href={exterior.sourceUrl}
+        className="inline-flex min-h-11 items-center gap-2 rounded font-semibold text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+        Delibera n. {exterior.decisionNumber} del 7 dicembre 2026
+      </a>
+      <p className="text-xs text-muted-foreground">
+        Albo pretorio del Comune: pubblicazione fino al 24 dicembre 2026.
+      </p>
+    </section>
+  );
+}
+
 function PnrrCard({
   project,
   headingLevel = "h3",
@@ -1866,6 +1908,8 @@ function PnrrCard({
           </div>
         )}
       </div>
+
+      {isPermalink && <NurseryExteriorProject cup={project.cup} />}
 
       <details
         className="group/dossier border-t border-border/60"
