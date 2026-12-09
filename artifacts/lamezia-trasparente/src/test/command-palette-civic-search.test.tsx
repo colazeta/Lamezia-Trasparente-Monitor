@@ -24,7 +24,7 @@ describe("CommandPalette civic search", () => {
       await screen.findByText("Paolo Mascaro", {}, { timeout: 5_000 }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Sedute, dati e profili pubblici"),
+      screen.getByText("Sedute, proposte, dati e profili pubblici"),
     ).toBeInTheDocument();
     const profile = screen.getByRole("option", { name: /Paolo Mascaro/ });
     expect(within(profile).getByText("Profilo pubblico")).toBeInTheDocument();
@@ -65,6 +65,32 @@ describe("CommandPalette civic search", () => {
       screen.getByRole("option", { name: "Consulta l’archivio delle proposte civiche" }),
     ).toBeInTheDocument();
   });
+  it("opens a matching civic proposal directly from search", async () => {
+    const onOpenChange = vi.fn();
+    const previousUrl = window.location.href;
+    const storageKey = "lt-command-palette-recents";
+    const previousRecents = window.localStorage.getItem(storageKey);
+    try {
+      render(<CommandPalette onOpenChange={onOpenChange} open />);
+      fireEvent.change(screen.getByRole("combobox"), {
+        target: { value: "microforesta urbana" },
+      });
+      const result = await screen.findByRole("option", {
+        name: /Microforesta urbana.*Proposta civica/i,
+      });
+      expect(within(result).getByText("Scheda e fonti")).toBeInTheDocument();
+      fireEvent.click(result);
+      expect(onOpenChange).toHaveBeenCalledWith(false);
+      expect(window.location.pathname).toBe("/proposte-civiche");
+      expect(new URLSearchParams(window.location.search).get("proposta"))
+        .toBe("microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026");
+    } finally {
+      window.history.replaceState({}, "", previousUrl);
+      if (previousRecents === null) window.localStorage.removeItem(storageKey);
+      else window.localStorage.setItem(storageKey, previousRecents);
+    }
+  });
+
   it("opens the proposal archive from a no-match result without inventing a dossier", async () => {
     const onOpenChange = vi.fn();
     const previousUrl = window.location.href;

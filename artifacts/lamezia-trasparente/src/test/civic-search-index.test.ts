@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PUBLIC_PROPOSALS, type PublicProposal } from "@/data/propostePubbliche";
 
 import {
   CIVIC_SEARCH_INDEX,
@@ -22,6 +23,28 @@ describe("civic search index", () => {
     expect(new Set(CIVIC_SEARCH_INDEX.map((item) => item.id)).size).toBe(
       CIVIC_SEARCH_INDEX.length,
     );
+  });
+
+  it("finds a public proposal and opens its existing dossier URL", () => {
+    const id = "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026";
+    const proposal = PUBLIC_PROPOSALS.find((item) => item.id === id)!;
+    expect(searchCivicIndex(proposal.title)).toContainEqual(
+      expect.objectContaining({
+        id: `proposta:${id}`,
+        kind: "proposta",
+        href: `/proposte-civiche?proposta=${id}`,
+        statusLabel: "Scheda e fonti",
+      }),
+    );
+  });
+
+  it("excludes internal and source-less proposal records from search", () => {
+    const included = CIVIC_SEARCH_INDEX.filter((item) => item.kind === "proposta");
+    const allowed = (PUBLIC_PROPOSALS as readonly PublicProposal[]).filter((proposal) =>
+      Boolean(proposal.sourceUrl) && proposal.evidenceLevel !== "fonte_interna_documentale"
+    );
+    expect(included.map((item) => item.id)).toEqual(allowed.map((p) => `proposta:${p.id}`));
+    expect(included.every((item) => item.keywords === "dossier proposta civica")).toBe(true);
   });
 
   it("ranks exact profile and dataset matches ahead of generic metadata", () => {

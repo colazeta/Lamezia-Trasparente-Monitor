@@ -79,6 +79,7 @@ const CIVIC_SEARCH_LIMIT = 12;
 const CIVIC_RESULT_ICONS: Record<CivicSearchResult["kind"], React.ElementType> =
   {
     seduta: Calendar,
+    proposta: BookOpen,
     dataset: Database,
     organo: Landmark,
     persona: UserRound,
@@ -86,6 +87,7 @@ const CIVIC_RESULT_ICONS: Record<CivicSearchResult["kind"], React.ElementType> =
 
 const CIVIC_RESULT_KIND_LABELS: Record<CivicSearchResult["kind"], string> = {
   seduta: "Seduta",
+  proposta: "Proposta civica",
   dataset: "Dataset",
   organo: "Organo istituzionale",
   persona: "Profilo pubblico",
@@ -240,8 +242,8 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       <DialogTitle className="sr-only">Ricerca globale</DialogTitle>
       <DialogDescription className="sr-only">
         Cerca nelle sedute pubblicate, nelle sezioni, negli organi, nei profili
-        istituzionali e nei dataset. La ricerca non copre tutti i documenti
-        ufficiali né i singoli dossier delle proposte civiche.
+        istituzionali, nei dataset e nei titoli delle proposte civiche con fonti
+        pubbliche. La ricerca non copre tutti i documenti ufficiali.
       </DialogDescription>
       <CommandInput
         onValueChange={setQuery}
@@ -263,7 +265,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           <CommandGroup
             className="border-b border-border pb-2"
             forceMount
-            heading="Sedute, dati e profili pubblici"
+            heading="Sedute, proposte, dati e profili pubblici"
           >
             {civicSearchStatus === "loading" ? (
               <CommandItem disabled forceMount value="ricerca dati in corso">
