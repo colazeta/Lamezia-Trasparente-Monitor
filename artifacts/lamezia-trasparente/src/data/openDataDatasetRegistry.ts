@@ -1,3 +1,4 @@
+import touristStaysCsv from "@/data/lamezia-arrivi-pernottamenti-2025.csv?url&no-inline";
 import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.json";
 import {
   LAMEZIA_OPEN_DATA_SERIES_BY_ID,
@@ -10,6 +11,7 @@ export type OpenDataDatasetLayer = "canonical";
 
 export type OpenDataDetailKind =
   | "air-traffic-monthly"
+  | "tourist-stays-2025"
   | "climate-daily"
   | "demographic-trend"
   | "families-children"
@@ -91,6 +93,35 @@ export const OPEN_DATA_SOURCE_REGISTRY: readonly OpenDataSourceDefinition[] = [
 ];
 
 export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
+  {
+    id: "lamezia-tourist-stays-2025",
+    label: "Arrivi e pernottamenti",
+    statusLabel: "Disponibile",
+    dataType: "Serie temporale mensile",
+    description: "Quanti arrivi e quante notti sono stati registrati nelle strutture ricettive di Lamezia Terme nel 2025.",
+    updateCadence: "Estratto dell’edizione annuale Istat del 15 luglio 2026; aggiornamento non automatico.",
+    sourceLabel: "Istat · Movimento dei clienti negli esercizi ricettivi",
+    sourceUrl: "https://esploradati.istat.it/databrowser/DWL/Servizi/DCSC_Occupancy_in_collective_accommodation.zip",
+    detailKind: "tourist-stays-2025",
+    themeId: "tourism-stays",
+    subtheme: "Turismo",
+    familyId: "tourist-stays",
+    familyLabel: "Soggiorni turistici",
+    sourceId: "istat",
+    formats: ["CSV"],
+    distributions: [{
+      id: "lamezia-tourist-stays-2025-csv",
+      label: "Scarica i 12 mesi",
+      format: "CSV",
+      url: touristStaysCsv,
+      downloadName: "lamezia-arrivi-pernottamenti-2025.csv",
+    }],
+    geographicCoverage: "Comune di Lamezia Terme (079160)",
+    temporalCoverage: { from: "2025-01-01", to: "2025-12-31", label: "Gennaio–dicembre 2025" },
+    licence: "CC BY 4.0",
+    methodNote: "Il totale 2025 include gli alloggi privati in affitto gestiti senza attività d’impresa e non è direttamente confrontabile con gli anni precedenti.",
+    layer: "canonical",
+  },
   {
     id: "lamezia-climate-daily",
     label: "Anomalie climatiche · Lamezia Terme",
@@ -405,6 +436,17 @@ const OPEN_DATA_THEME_DEFINITIONS: readonly OpenDataThemeDefinition[] = [
       "confronto tra anni e stagioni",
       "supporto a note civiche su collegamenti e accessibilita",
     ],
+  },
+  {
+    id: "tourism-stays",
+    label: "Turismo",
+    shortLabel: "Turismo",
+    status: "published",
+    statusLabel: "Dataset pubblicato",
+    description: "Arrivi e notti trascorse nelle strutture ricettive di Lamezia Terme.",
+    civicQuestion: "Quanti soggiorni vengono registrati in città e in quali mesi?",
+    dataTypes: ["serie temporali mensili"],
+    civicUses: ["Lettura della stagionalità dei pernottamenti"],
   },
   {
     id: "population-society",

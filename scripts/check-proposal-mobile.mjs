@@ -184,6 +184,41 @@ try {
         [dataStatus, airportStatusButton]));
   console.log("Mobile Chrome 390px: Open Data freshness card opens the airport detail and restores the same visible control on return.");
 
+  const touristId = "lamezia-tourist-stays-2025";
+  const tourist = 'section[aria-labelledby="tourist-stays-heading"]';
+  const months = `${tourist} summary`;
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=tourism-stays" });
+  const touristButton = `#opendata-open-${touristId}`;
+  await until("Tourism dataset in its own theme", () => has(touristButton));
+  await checkLayout(touristButton);
+  await tap(touristButton);
+  await until("Tourist-stays detail, official totals and coverage break", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("dataset") === touristId &&
+    await run(`
+      const card = document.querySelector(arguments[0]);
+      const text = card?.innerText || "";
+      return text.includes("48.069") && text.includes("78.320") &&
+        text.includes("non sono direttamente confrontabili") && !card.querySelector("details").open;
+    `, [tourist]));
+  await checkLayout(months);
+  await tap(months);
+  await until("Visible monthly table with twelve reconciled rows", () => run(`
+    const card = document.querySelector(arguments[0]);
+    const rows = [...card.querySelectorAll("tbody tr")];
+    return card.querySelector("details").open && rows.length === 12 &&
+      rows[7].innerText.includes("13.683") &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `, [tourist]));
+  const csv = await run(`
+    const link = document.querySelector('a[download="lamezia-arrivi-pernottamenti-2025.csv"]');
+    return link?.href;
+  `);
+  assert.ok(csv, "Tourism CSV must be downloadable from the detail");
+  const csvResponse = await fetch(csv, { signal: AbortSignal.timeout(5000) });
+  assert.equal(csvResponse.ok, true);
+  assert.match(await csvResponse.text(), /079160;2025-08;7089;13683;Istat/);
+  console.log("Mobile Chrome 390px: Tourism theme, source-verified totals, month table, no overflow and working CSV.");
+
   const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
   await request(`${session}/url`, "POST", { url: app + "/" });
   await until("Home link to council and commission sessions", () => has(sessionsHome));
