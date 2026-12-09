@@ -1,4 +1,5 @@
 import {
+  BedDouble,
   CalendarDays,
   CheckCircle2,
   CloudSun,
@@ -33,6 +34,7 @@ const sourceDateFormatter = new Intl.DateTimeFormat("it-IT", {
 const THEME_ICONS: Record<string, ReactNode> = {
   "climate-territory": <CloudSun className="h-4 w-4" />,
   "mobility-connections": <Plane className="h-4 w-4" />,
+  "tourism-stays": <BedDouble className="h-4 w-4" />,
   "population-society": <Users className="h-4 w-4" />,
 };
 

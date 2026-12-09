@@ -14,7 +14,7 @@ describe("Open Data discovery surface", () => {
       screen.getByRole("heading", { name: "Esplora i dati" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /tutti i dataset: 9 dataset/i }),
+      screen.getByRole("button", { name: /Tutti i dataset: 10 dataset/i }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(
       screen.getByRole("button", { name: /popolazione e societa: 5 dataset/i }),
@@ -47,7 +47,7 @@ describe("Open Data discovery surface", () => {
     ).not.toBeInTheDocument();
 
     expect(
-      screen.getByText(/6\/9 con stato documentato/i),
+      screen.getByText(/6\/10 con stato documentato/i),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/4 con controllo automatico previsto/i),

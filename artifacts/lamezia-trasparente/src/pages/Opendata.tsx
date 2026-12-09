@@ -41,6 +41,10 @@ const LEGACY_AIR_TRAFFIC_HASH = "#trasporto-aereo-lamezia";
 const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
+const TouristStaysDatasetCard = lazy(async () => ({
+  default: (await import("@/components/opendata/TouristStaysDatasetCard")).TouristStaysDatasetCard,
+}));
+
 const MobilityTravelInformation = lazy(async () => ({
   default: (await import("@/components/opendata/MobilityTravelInformation")).MobilityTravelInformation,
 }));
@@ -535,6 +539,8 @@ function DatasetDetailView({
       >
         {item.dataset.detailKind === "climate-daily" ? (
           <ClimateTerritoryDatasetCard />
+        ) : item.dataset.detailKind === "tourist-stays-2025" ? (
+          <TouristStaysDatasetCard />
         ) : isAirport ? (
           <AirTrafficDatasetCard />
         ) : item.dataset.detailKind === "demographic-trend" ? (

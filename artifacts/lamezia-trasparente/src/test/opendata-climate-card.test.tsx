@@ -88,7 +88,7 @@ describe("OpenData climate territory card", () => {
     window.history.back();
     await waitFor(() => {
       expect(screen.queryByRole("button", { name: "Torna ai dataset" })).not.toBeInTheDocument();
-      expect(screen.getByRole("button", { name: /Tutti i dataset: 9 dataset/i })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("button", { name: /Tutti i dataset: 10 dataset/i })).toHaveAttribute("aria-pressed", "true");
     });
   });
 

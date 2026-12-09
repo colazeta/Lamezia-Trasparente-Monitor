@@ -13,7 +13,7 @@ describe("OpenData canonical dataset registry", () => {
     const ids = OPEN_DATA_DATASET_REGISTRY.map((dataset) => dataset.id);
 
     expect(new Set(ids).size).toBe(ids.length);
-    expect(OPEN_DATA_DATASET_REGISTRY).toHaveLength(9);
+    expect(OPEN_DATA_DATASET_REGISTRY).toHaveLength(10);
     expect(
       OPEN_DATA_DATASET_REGISTRY.every(
         (dataset) => dataset.layer === "canonical",
@@ -87,10 +87,10 @@ describe("OpenData canonical dataset registry", () => {
     );
 
     expect(stats.totalDatasets).toBe(OPEN_DATA_DATASET_REGISTRY.length);
-    expect(stats.totalFamilies).toBe(8);
-    expect(stats.publishedThemes).toBe(5);
+    expect(stats.totalFamilies).toBe(9);
+    expect(stats.publishedThemes).toBe(6);
     expect(stats.totalSources).toBe(6);
-    expect(stats.totalFormats).toBe(3);
+    expect(stats.totalFormats).toBe(4);
     expect(stats.documentedStatusDatasets).toBe(6);
     expect(stats.automatedDatasets).toBe(4);
     expect(stats.temporalCoverage).toMatchObject({
@@ -109,7 +109,7 @@ describe("OpenData canonical dataset registry", () => {
       stats.byTheme.find((item) => item.id === "assets-confiscated-property"),
     ).toMatchObject({ count: 1 });
     expect(stats.bySource.find((item) => item.id === "istat")).toMatchObject({
-      count: 3,
+      count: 4,
     });
     expect(stats.byFormat.find((item) => item.id === "json")).toMatchObject({
       count: 8,
