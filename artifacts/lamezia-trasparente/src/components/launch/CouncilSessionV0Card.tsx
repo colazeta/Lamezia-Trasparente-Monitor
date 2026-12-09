@@ -83,7 +83,7 @@ function sourceReviewDescription(
   if (status === "reviewed_against_later_official_source") {
     return "Avviso ufficiale e fonte istituzionale successiva controllati";
   }
-  if (status === "reviewed_against_official_decisions") return "Gli atti attestano la seduta; la convocazione non è stata acquisita";
+  if (status === "reviewed_against_official_decisions") return "Le delibere attestano lo svolgimento; la convocazione è una fonte distinta";
   return "Metadati ufficiali acquisiti; allegato non ancora revisionato";
 }
 
@@ -712,14 +712,17 @@ export function CouncilSessionV0Detail({
             <div className="rounded-xl bg-muted/35 p-4 md:p-5">
               <FieldValue field={session.agenda} />
             </div>
+            {session.agenda.sourceLinkLabel && (
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">{session.agenda.limit}</p>
+            )}
             {session.agenda.sourceUrl && (
               <a
                 href={session.agenda.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
+                className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand hover:underline"
               >
-                Consulta l&apos;ordine del giorno ufficiale
+                {session.agenda.sourceLinkLabel ?? "Consulta l’ordine del giorno ufficiale"}
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             )}

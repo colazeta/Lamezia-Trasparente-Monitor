@@ -135,6 +135,7 @@ export interface CouncilSessionV0Field<T> {
   value: T | null;
   sourceStatus: CouncilSessionV0FieldStatus;
   sourceUrl?: string;
+  sourceLinkLabel?: string;
   limit: string;
 }
 

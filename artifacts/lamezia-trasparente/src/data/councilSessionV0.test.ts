@@ -260,12 +260,14 @@ describe("councilSessionV0", () => {
     }
   });
 
-  it("uses four official decisions as evidence, without asserting a scheduled time or official agenda", () => {
+  it("keeps the presidency notice separate from the four official decisions and the unverified minutes", () => {
     const session = findCouncilSessionV0ReviewedRecord("albo-2026-2491-consiglio-comunale-2026-07-21");
     expect(session?.scheduledAt.value).toBe("2026-07-21");
     expect(session?.scheduledAt.limit).toContain("12:08");
     expect(session?.sessionStatus.value).toBe("svolta");
-    expect(session?.agenda.value).toBeNull();
+    expect(session?.agenda.sourceStatus).toBe("verificato");
+    expect(session?.agenda.value).toHaveLength(4);
+    expect(session?.agenda.sourceUrl).toBe("https://www.delibo.it/api/documento/5Eu0Aj-byUOURwi2");
     expect(session?.minutesOrReport.value).toBeNull();
     expect(session?.recording.value).toBeNull();
     expect(session?.provenance?.sourceReviewStatus).toBe("reviewed_against_official_decisions");

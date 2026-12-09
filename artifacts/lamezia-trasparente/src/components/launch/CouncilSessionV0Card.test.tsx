@@ -185,13 +185,19 @@ describe("CouncilSessionV0Card", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows all four official decisions before editorial coverage without implying an agenda", () => {
+  it("shows the four announced items separately from the four decisions and editorial coverage", () => {
     render(<CouncilSessionV0Detail session={reviewedRecord("albo-2026-2491-consiglio-comunale-2026-07-21")} />);
 
     const nav = screen.getByRole("navigation", { name: "Sezioni della scheda" });
     expect(within(nav).getByRole("link", { name: "Delibere (4)" })).toHaveAttribute("href", "#documenti-ufficiali");
-    expect(within(nav).queryByRole("link", { name: "Ordine del giorno" })).not.toBeInTheDocument();
-    expect(screen.getByText("Ordine del giorno non disponibile.")).toBeInTheDocument();
+    expect(within(nav).getByRole("link", { name: "Ordine del giorno" })).toHaveAttribute("href", "#ordine-del-giorno");
+    const agenda = within(screen.getByRole("region", { name: "Ordine del giorno" }));
+    expect(agenda.getAllByRole("listitem").map((item) => item.textContent?.match(/proposta n. (\d+)/)?.[1]))
+      .toEqual(["1839", "2073", "1719", "485"]);
+    expect(agenda.getByText(/21 luglio, ore 11:00.*22 luglio, ore 12:00.*12:08 del 21 luglio/)).toBeInTheDocument();
+    expect(agenda.getByRole("link", { name: /copia PDF su Delibo/i })).toHaveAttribute(
+      "href", "https://www.delibo.it/api/documento/5Eu0Aj-byUOURwi2",
+    );
 
     const official = screen.getByRole("region", { name: "Delibere della seduta" });
     const editorial = screen.getByRole("region", { name: "Copertura della seduta" });

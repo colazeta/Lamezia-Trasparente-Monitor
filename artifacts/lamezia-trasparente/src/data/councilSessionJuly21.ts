@@ -1,6 +1,10 @@
 import type { CouncilSessionV0 } from "./councilSessionV0";
 
 const checkedAt = "2026-12-09T03:02:00+01:00";
+const convocationCheckedAt = "2026-12-09T08:34:00+01:00";
+// Visually checked the scanned presidency notice dated 17 July, not Delibo’s generated text.
+// PDF SHA-256: 41cad6a7afd1d73335300e6bbe31643e434ffc759e939934e349d15d6a2774f3.
+const convocationCopy = "https://www.delibo.it/api/documento/5Eu0Aj-byUOURwi2";
 const evidence = [
   ["2491", "38", "60", "Rendiconto della gestione 2025", "7494d97191856e5d960f388c363fc29c8eb67ece4f3e1a923a2d015837274389"],
   ["2492", "7", "61", "Procedura di riequilibrio finanziario", "4c818a2f53355996f933ca2703c39c59a427f968db479af044daf6bd8957efb3"],
@@ -41,8 +45,8 @@ export const july21CouncilSession: CouncilSessionV0 = {
   },
   contextResearch: {
     status: "reviewed_matches",
-    checkedAt,
-    searchNote: "Il Comune conferma la data della deliberazione n. 63. Non è stato acquisito un ordine del giorno ufficiale né verificata una registrazione istituzionale.",
+    checkedAt: convocationCheckedAt,
+    searchNote: "La convocazione è stata letta nella copia dell’avviso comunale consultabile su Delibo. Nessuna registrazione istituzionale verificata.",
     articles: [{
       title: "Adesione alla definizione agevolata dei carichi iscritti a ruolo",
       url: "https://comune.lamezia-terme.cz.it/it/news/adesione-alla-rottamazione-quinquies-dei-carichi-iscritti-a-ruolo",
@@ -55,13 +59,26 @@ export const july21CouncilSession: CouncilSessionV0 = {
     media: [],
   },
   title: { key: "title", label: "Titolo", value: "Consiglio comunale — seduta del 21 luglio 2026", sourceStatus: "verificato", sourceUrl, limit: "Organo e data riportati nelle deliberazioni." },
-  scheduledAt: { key: "scheduledAt", label: "Data della seduta", value: "2026-07-21", sourceStatus: "verificato", sourceUrl, limit: "Le delibere riportano le 12:08 come ora della riunione in prima convocazione; non è l’orario della convocazione, che non è stato verificato." },
+  scheduledAt: { key: "scheduledAt", label: "Data della seduta", value: "2026-07-21", sourceStatus: "verificato", sourceUrl, limit: "L’avviso indica le 11:00 per la prima convocazione. Le delibere riportano le 12:08 come ora della riunione; non è l’orario della convocazione." },
   sessionStatus: { key: "sessionStatus", label: "Stato seduta", value: "svolta", sourceStatus: "verificato", sourceUrl, limit: "Le quattro delibere attestano lo svolgimento della seduta." },
-  agenda: { key: "agenda", label: "Ordine del giorno", value: null, sourceStatus: "assente", limit: "Non acquisito. I quattro atti documentano i rispettivi temi, non l’elenco ufficiale completo." },
+  agenda: {
+    key: "agenda",
+    label: "Ordine del giorno",
+    value: [
+      "Rendiconto della gestione 2025 (proposta n. 1839)",
+      "Procedura di riequilibrio finanziario pluriennale (proposta n. 2073)",
+      "Adesione alla definizione agevolata dei carichi iscritti a ruolo (proposta n. 1719)",
+      "Modifica e approvazione del regolamento TARI (proposta n. 485)",
+    ],
+    sourceStatus: "verificato",
+    sourceUrl: convocationCopy,
+    sourceLinkLabel: "Apri la convocazione (copia PDF su Delibo)",
+    limit: "Convocazione: 21 luglio, ore 11:00, sala consiliare Renato Luisi. Seconda convocazione prevista, se necessaria: 22 luglio, ore 12:00. Le delibere riportano le 12:08 del 21 luglio come ora della riunione.",
+  },
   sourceLink: { key: "sourceLink", label: "Fonte", value: "Apri la deliberazione n. 60", sourceStatus: "verificato", sourceUrl, limit: "Rinvia all’originale pubblicato all’Albo, non a una copia del portale." },
   liveStreaming: { key: "liveStreaming", label: "Streaming live", value: null, sourceStatus: "assente", limit: "Non verificato nelle fonti istituzionali consultate." },
   recording: { key: "recording", label: "Registrazione", value: null, sourceStatus: "assente", limit: "Nessuna registrazione comunale verificata." },
   minutesOrReport: { key: "minutesOrReport", label: "Verbale o resoconto", value: null, sourceStatus: "assente", limit: "Le delibere sono singoli atti e non sostituiscono il verbale integrale." },
-  lastCheckedAt: { key: "lastCheckedAt", label: "Ultimo controllo", value: checkedAt, sourceStatus: "verificato", sourceUrl, limit: "Intestazione, oggetto e dati della prima pagina confrontati nei quattro originali." },
-  dataLimits: { key: "dataLimits", label: "Limiti del dato", value: ["Le delibere indicano che il Consiglio si è riunito alle 12:08, in prima convocazione. Non attestano l’orario convocato.", "Rendiconto 2025, riequilibrio, regolamento TARI e definizione agevolata sono temi dei quattro atti consultati. L’ordine del giorno ufficiale non è stato acquisito.", "I quattro collegamenti rinviano all’Albo; nessun PDF è stato ripubblicato. Le delibere non sostituiscono il verbale integrale."], sourceStatus: "parziale", sourceUrl, limit: "Gli atti provano la seduta e i rispettivi temi; nessuna ricostruzione dell’agenda completa." },
+  lastCheckedAt: { key: "lastCheckedAt", label: "Ultimo controllo", value: convocationCheckedAt, sourceStatus: "verificato", sourceUrl: convocationCopy, limit: "Controllata la copia dell’avviso del 17 luglio su Delibo; i quattro originali delle delibere restano linkati separatamente." },
+  dataLimits: { key: "dataLimits", label: "Limiti del dato", value: ["La convocazione è una copia su Delibo dell’avviso datato 17 luglio; non è un collegamento all’Albo corrente. Non attesta lo svolgimento della seconda convocazione.", "L’ordine dei punti è quello dell’avviso, non la sequenza attestata di discussione o votazione.", "Le quattro delibere rinviano all’Albo e non sostituiscono il verbale integrale. Nessuna registrazione istituzionale verificata."], sourceStatus: "parziale", sourceUrl, limit: "La convocazione attesta orari previsti e ordine del giorno; le delibere attestano lo svolgimento." },
 };
