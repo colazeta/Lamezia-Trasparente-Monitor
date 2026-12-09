@@ -500,6 +500,26 @@ try {
   }
   console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
 
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  const searchBox = input;
+  const proposalResult = `[role="option"][data-value$="proposta:${proposal}"]`;
+  // The desktop search trigger is hidden at 390px. Use the actual mobile menu.
+  await until("Mobile menu available for proposal search", () => has(menu));
+  await tap(menu);
+  await until("Search in the mobile menu for proposal", () => has(trigger));
+  await tap(trigger);
+  await until("Global search input", () => has(searchBox));
+  const box = await request(`${session}/element`, "POST", { using: "css selector", value: searchBox });
+  const boxId = box["element-6066-11e4-a52e-4f735466cecf"];
+  assert.ok(boxId, "Requires the live search input");
+  await request(`${session}/element/${boxId}/value`, "POST", { text: "microforesta urbana" });
+  await until("Civic proposal search result", () => has(proposalResult));
+  await checkLayout(proposalResult);
+  await tap(proposalResult);
+  await until("Dossier opened from the search result", async () =>
+    (await request(`${session}/url`)) === app + proposalPath && await has(first));
+  console.log("Mobile Chrome 390px: open global search, type a proposal, tap the labeled 44px result and reach its public dossier.");
+
   // A separate non-emulated session keeps the existing mobile assertions intact.
   await request(session, "DELETE");
   session = undefined;
