@@ -480,6 +480,26 @@ try {
   await checkRottamazioneAt("2026-12-15T23:00:00Z", false);
   console.log("Mobile Chrome 390px: Rottamazione deadline, two reachable 44px official links and automatic expiry in Rome.");
 
+  for (const [building, doc] of [
+    ["C86F24000150006", "290771"],
+    ["C86F24000180006", "290774"],
+  ]) {
+    const path = `/pnrr/${building}`;
+    const selector =
+      `section[aria-labelledby="nursery-exterior-heading"] a[href$="/display/${doc}"]`;
+    await request(`${session}/url`, "POST", { url: app + path });
+    await until(`Municipal exterior project on ${building}`, () => has(selector));
+    await checkLayout(selector);
+    assert.equal(await run(`
+      const link = document.querySelector(arguments[0]);
+      const section = link.closest("section");
+      return !section.closest("details") &&
+        /Progetto esecutivo approvato/.test(section.textContent) &&
+        /non indica quando il nido aprirà/.test(section.textContent);
+    `, [selector]), true, "Status, source and limitation must be visible without opening the dossier");
+  }
+  console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
+
   // A separate non-emulated session keeps the existing mobile assertions intact.
   await request(session, "DELETE");
   session = undefined;
