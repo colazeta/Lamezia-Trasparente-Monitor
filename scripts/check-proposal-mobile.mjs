@@ -112,12 +112,19 @@ try {
   console.log("Mobile Chrome 390px: shared dossier URL, touch navigation in both directions, citation and limitation, no horizontal overflow.");
 
   const menu = 'button[aria-label="Apri menu"]';
-  const trigger = 'button[aria-label="Cerca nel sito"]';
+  const trigger = 'header button[aria-label="Cerca nel sito"]';
   const input = '[role="dialog"] input[role="combobox"]';
   const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
-  await until("Mobile menu button", () => has(menu));
-  await tap(menu);
-  await until("Search in the mobile menu", () => has(trigger));
+  await until("Mobile header search and closed menu", async () =>
+    await has(trigger) && await has(menu) && !(await has("#mobile-navigation")));
+  await checkLayout(trigger);
+  assert.equal(await run(`
+    const button = document.querySelector(arguments[0]);
+    const label = button.querySelector("span");
+    const box = button.getBoundingClientRect();
+    return label?.textContent.trim() === "Cerca" && getComputedStyle(label).display !== "none" &&
+      box.width >= 44 && box.bottom <= innerHeight;
+  `, [trigger]), true, "Search is labeled and immediately reachable at 390px");
   await tap(trigger);
   await until("Search input", () => has(input));
   const target = await request(`${session}/element`, "POST", { using: "css selector", value: input });
@@ -505,10 +512,9 @@ try {
   await request(`${session}/url`, "POST", { url: app + "/" });
   const searchBox = input;
   const proposalResult = `[role="option"][data-value$="proposta:${proposal}"]`;
-  // The desktop search trigger is hidden at 390px. Use the actual mobile menu.
-  await until("Mobile menu available for proposal search", () => has(menu));
-  await tap(menu);
-  await until("Search in the mobile menu for proposal", () => has(trigger));
+  await until("Mobile header search is available on Home", async () =>
+    await has(trigger) && !(await has("#mobile-navigation")));
+  await checkLayout(trigger);
   await tap(trigger);
   await until("Global search input", () => has(searchBox));
   const box = await request(`${session}/element`, "POST", { using: "css selector", value: searchBox });
@@ -520,7 +526,7 @@ try {
   await tap(proposalResult);
   await until("Dossier opened from the search result", async () =>
     (await request(`${session}/url`)) === app + proposalPath && await has(first));
-  console.log("Mobile Chrome 390px: open global search, type a proposal, tap the labeled 44px result and reach its public dossier.");
+  console.log("Mobile Chrome 390px: one tap on header search without opening the menu, then open the labeled 44px proposal result.");
 
   // Reproduce an unavailable compiled route module in this Chrome session only.
   // Block it for the entire failed navigation, including nested preloads; do
