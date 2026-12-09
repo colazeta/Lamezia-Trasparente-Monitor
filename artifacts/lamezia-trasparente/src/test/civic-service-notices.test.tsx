@@ -20,13 +20,74 @@ describe("Carta Dedicata a te civic notice", () => {
 
   it("stays visible until midnight on the deadline day in Lamezia", () => {
     const { rerender } = render(<CivicServiceNotices now={new Date("2026-12-16T22:59:59Z")} />);
-    expect(screen.getByRole("region")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /carta dedicata a te/i })).toBeInTheDocument();
     rerender(<CivicServiceNotices now={new Date("2026-12-16T23:00:00Z")} />);
-    expect(screen.queryByRole("region")).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: /carta dedicata a te/i })).not.toBeInTheDocument();
   });
 
   it("does not render before the source check day", () => {
     render(<CivicServiceNotices now={new Date("2026-12-05T22:59:59Z")} />);
-    expect(screen.queryByRole("region")).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: /carta dedicata a te/i })).not.toBeInTheDocument();
+  });
+});
+
+
+describe("school transport voucher civic notice", () => {
+  const name = /voucher per il trasporto scolastico/i;
+
+  it("explains eligibility and the stated ceiling, with official notice and form", () => {
+    render(<CivicServiceNotices now={new Date("2026-12-08T12:00:00Z")} />);
+    const card = within(screen.getByRole("region", { name }));
+    expect(card.getByText("venerdì 29 gennaio 2027")).toHaveAttribute("datetime", "2027-01-29");
+    expect(card.getByText(/senza aver richiesto né utilizzato il servizio comunale/i)).toBeInTheDocument();
+    expect(card.getByText(/massimi di 800, 550 o 300 euro.*possono diminuire/smi)).toBeInTheDocument();
+    expect(card.getByRole("link", { name: /requisiti e allegati/i })).toHaveAttribute(
+      "href", "https://comune.lamezia-terme.cz.it/it/news/2094924",
+    );
+    expect(card.getByRole("link", { name: /modulo del comune/i })).toHaveAttribute(
+      "href", "https://comune.lamezia-terme.cz.it/s3/3458/allegati/servizi-sociali/allegato-a-modello-di-domanda.pdf",
+    );
+    expect(screen.getByRole("region", { name: /carta dedicata a te/i })).toBeInTheDocument();
+  });
+
+  it("uses the Lamezia calendar and is independent of the Carta notice", () => {
+    const { rerender } = render(<CivicServiceNotices now={new Date("2026-12-06T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-06T23:00:00Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2027-01-29T22:59:59Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: /carta dedicata a te/i })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2027-01-29T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+  });
+});
+
+describe("territorial Rottamazione quinquies civic notice", () => {
+  const name = /rottamazione quinquies: domande entro il 15 dicembre/i;
+
+  it("separates the municipal notice from the official online application", () => {
+    render(<CivicServiceNotices now={new Date("2026-12-09T08:00:00Z")} />);
+    const card = within(screen.getByRole("region", { name }));
+    expect(card.getByText("martedì 15 dicembre 2026")).toHaveAttribute("datetime", "2026-12-15");
+    expect(card.getByText(/carichi ammissibili per entrate comunali/)).toBeInTheDocument();
+    expect(card.getByRole("link", { name: /avviso del comune/i })).toHaveAttribute(
+      "href", "https://comune.lamezia-terme.cz.it/it/news/2053720",
+    );
+    expect(card.getByRole("link", { name: /domanda online su ader/i })).toHaveAttribute(
+      "href", "https://www.agenziaentrateriscossione.gov.it/link-esterni/Rottamazione-quinquies-enti-territoriali",
+    );
+  });
+
+  it("does not display as an active notice before verification or after the Rome deadline day", () => {
+    const { rerender } = render(<CivicServiceNotices now={new Date("2026-12-08T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-08T23:00:00Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-15T22:59:59Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-15T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /carta dedicata a te/i })).toBeInTheDocument();
   });
 });

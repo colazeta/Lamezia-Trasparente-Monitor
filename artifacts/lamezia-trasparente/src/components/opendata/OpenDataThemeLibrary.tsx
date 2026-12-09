@@ -1,4 +1,5 @@
 import {
+  BedDouble,
   CalendarDays,
   CheckCircle2,
   CloudSun,
@@ -33,17 +34,26 @@ const sourceDateFormatter = new Intl.DateTimeFormat("it-IT", {
 const THEME_ICONS: Record<string, ReactNode> = {
   "climate-territory": <CloudSun className="h-4 w-4" />,
   "mobility-connections": <Plane className="h-4 w-4" />,
+  "tourism-stays": <BedDouble className="h-4 w-4" />,
   "population-society": <Users className="h-4 w-4" />,
 };
+
+export const statusDatasetButtonId = (id: string) => `opendata-status-open-${id}`;
 
 interface OpenDataThemeLibraryProps {
   selectedThemeId: string | null;
   onSelectTheme: (themeId: string | null) => void;
+  onOpenStatusDataset?: (datasetId: string) => void;
+  statusOpen?: boolean;
+  onStatusToggle?: (open: boolean) => void;
 }
 
 export function OpenDataThemeLibrary({
   selectedThemeId,
   onSelectTheme,
+  onOpenStatusDataset,
+  statusOpen,
+  onStatusToggle,
 }: OpenDataThemeLibraryProps) {
   const publishedThemes = [...OPEN_DATA_THEME_LIBRARY]
     .filter((theme) => theme.datasets.length > 0)
@@ -109,10 +119,10 @@ export function OpenDataThemeLibrary({
 
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
           <span>
-            {catalogStats.automatedDatasets} dataset con aggiornamento automatico
+            {catalogStats.automatedDatasets} dataset con controlli automatici previsti
           </span>
           <span>
-            {catalogStats.recentlyUpdated.length} aggiornati negli ultimi{" "}
+            {catalogStats.recentlyUpdated.length} con copia documentata negli ultimi{" "}
             {catalogStats.recentWindowDays} giorni
           </span>
           <span>
@@ -195,7 +205,12 @@ export function OpenDataThemeLibrary({
         ))}
       </div>
 
-      <details className="group mt-3 rounded-lg border border-border/70 bg-muted/25 px-3 text-sm">
+      <details
+        className="group mt-3 rounded-lg border border-border/70 bg-muted/25 px-3 text-sm"
+        id="opendata-series-status"
+        open={statusOpen}
+        onToggle={(event) => onStatusToggle?.(event.currentTarget.open)}
+      >
         <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 marker:hidden">
           <span className="font-semibold text-primary group-hover:underline">
             Aggiornamento e fonti
@@ -211,6 +226,9 @@ export function OpenDataThemeLibrary({
             const modifiedAt = series.source_modified_at;
             const parsedDate = modifiedAt ? new Date(modifiedAt) : null;
             const hasSourceDate = parsedDate && Number.isFinite(parsedDate.getTime());
+            const materialisedAt = series.materialised_at;
+            const copyDate = materialisedAt ? new Date(materialisedAt) : null;
+            const hasCopyDate = copyDate && Number.isFinite(copyDate.getTime());
             return (
               <div
                 className="min-w-0 rounded-md border border-border/70 bg-background px-3 py-2"
@@ -235,27 +253,56 @@ export function OpenDataThemeLibrary({
                     </time>
                   </p>
                 )}
+                {hasCopyDate && materialisedAt && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Copia del portale documentata il{" "}
+                    <time dateTime={materialisedAt}>
+                      {sourceDateFormatter.format(copyDate)}
+                    </time>
+                  </p>
+                )}
                 <p className="mt-1 text-xs text-muted-foreground">
                   {series.source_cadence_label} ·{" "}
                   {series.automation_status_label}
                 </p>
-                <a
-                  className="mt-1 inline-flex min-h-11 items-center gap-1 text-xs font-medium text-primary hover:underline"
-                  href={series.source_url}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  Fonte ufficiale
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
+                <div className="mt-1 flex flex-wrap gap-x-3">
+                  {onOpenStatusDataset && publishedThemes.some((theme) =>
+                    theme.datasets.some((dataset) => dataset.id === series.id)
+                  ) && (
+                    <button
+                      aria-label={`Apri dataset: ${series.label}`}
+                      className="inline-flex min-h-11 items-center rounded-sm text-xs font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                      id={statusDatasetButtonId(series.id)}
+                      onClick={() => onOpenStatusDataset(series.id)}
+                      type="button"
+                    >
+                      Apri dataset
+                    </button>
+                  )}
+                  {(series.source_links ?? [
+                    { label: "Fonte ufficiale", url: series.source_url },
+                  ]).map(({ label, url }) => (
+                    <a
+                      className="inline-flex min-h-11 items-center gap-1 rounded-sm text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                      href={url}
+                      key={url}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      {label}
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
             );
           })}
         </div>
         <p className="py-2 text-xs leading-5 text-muted-foreground">
           “Ultimo dato” indica il periodo mostrato sul portale, che può essere
-          precedente a quello disponibile nella fonte. La data di aggiornamento
-          della fonte non è il periodo a cui si riferiscono i dati.
+          precedente a quello disponibile nella fonte. La data della copia indica
+          quando il file è stato preparato o verificato, non quando è cambiata la fonte o
+          quando la fonte è stata controllata l’ultima volta.
         </p>
       </details>
     </section>

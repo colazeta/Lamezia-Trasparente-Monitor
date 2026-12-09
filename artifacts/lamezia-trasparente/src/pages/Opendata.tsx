@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import {
   useGetOpendataFeedStatus,
   useListOpendataDatasets,
@@ -19,8 +19,7 @@ import {
   Search,
 } from "lucide-react";
 
-import { GenericDatasetDetail } from "@/components/opendata/GenericDatasetDetail";
-import { OpenDataThemeLibrary } from "@/components/opendata/OpenDataThemeLibrary";
+import { OpenDataThemeLibrary, statusDatasetButtonId } from "@/components/opendata/OpenDataThemeLibrary";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -41,8 +40,16 @@ const LEGACY_AIR_TRAFFIC_HASH = "#trasporto-aereo-lamezia";
 const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
-const TemporaryRoadNotices = lazy(async () => ({
-  default: (await import("@/components/opendata/TemporaryRoadNotices")).TemporaryRoadNotices,
+const GenericDatasetDetail = lazy(async () => ({
+  default: (await import("@/components/opendata/GenericDatasetDetail")).GenericDatasetDetail,
+}));
+
+const TouristStaysDatasetCard = lazy(async () => ({
+  default: (await import("@/components/opendata/TouristStaysDatasetCard")).TouristStaysDatasetCard,
+}));
+
+const MobilityTravelInformation = lazy(async () => ({
+  default: (await import("@/components/opendata/MobilityTravelInformation")).MobilityTravelInformation,
 }));
 
 const WasteSourceReferences = lazy(async () => ({
@@ -126,12 +133,12 @@ function groupArchiveItemsByFamily(
   return Array.from(groups.values());
 }
 
-function readOpenDataArchiveSelection(): OpenDataArchiveSelection {
+function readOpenDataArchiveSelection(search: string): OpenDataArchiveSelection {
   if (typeof window === "undefined") {
     return { themeId: null, datasetId: null };
   }
 
-  const params = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams(search);
   const requestedDatasetId =
     params.get("dataset") ??
     (window.location.hash === LEGACY_AIR_TRAFFIC_HASH
@@ -180,13 +187,12 @@ function writeOpenDataArchiveSelection(
 }
 
 export function Opendata() {
-  const [initialSelection] = useState(readOpenDataArchiveSelection);
-  const [selectedThemeId, setSelectedThemeId] = useState<string | null>(
-    initialSelection.themeId,
-  );
-  const [selectedDatasetId, setSelectedDatasetId] = useState<string | null>(
-    initialSelection.datasetId,
-  );
+  // Observe query-only navigation from the global search and browser history.
+  const search = useSearch();
+  const { themeId: selectedThemeId, datasetId: selectedDatasetId } =
+    useMemo(() => readOpenDataArchiveSelection(search), [search]);
+  const [statusOpen, setStatusOpen] = useState(false);
+  const statusOrigin = useRef<{ themeId: string | null; datasetId: string } | null>(null);
   const [catalogSearch, setCatalogSearch] = useState("");
   const [debouncedCatalogSearch, setDebouncedCatalogSearch] = useState("");
 
@@ -212,6 +218,7 @@ export function Opendata() {
   // A URL opened directly should not move focus. Only a user action sets a target.
   const nextFocus = useRef<string | null>(null);
   useEffect(() => {
+    if (statusOrigin.current?.datasetId !== selectedDatasetId) statusOrigin.current = null;
     const target = nextFocus.current;
     if (!target) return;
     nextFocus.current = null;
@@ -219,24 +226,28 @@ export function Opendata() {
   }, [selectedDatasetId]);
 
   const selectTheme = (themeId: string | null) => {
-    setSelectedThemeId(themeId);
-    setSelectedDatasetId(null);
     writeOpenDataArchiveSelection(themeId, null);
   };
 
-  const selectDataset = (datasetId: string) => {
+  const selectDataset = (datasetId: string, fromStatus = false) => {
     const item = archiveItems.find((entry) => entry.dataset.id === datasetId);
     if (!item) return;
+    statusOrigin.current = fromStatus ? { themeId: selectedThemeId, datasetId } : null;
+    if (fromStatus) setStatusOpen(true);
     nextFocus.current = DATASET_DETAIL_FOCUS_ID;
-    setSelectedThemeId(item.theme.id);
-    setSelectedDatasetId(item.dataset.id);
     writeOpenDataArchiveSelection(item.theme.id, item.dataset.id);
   };
 
   const closeDataset = () => {
-    if (selectedDatasetId) nextFocus.current = datasetButtonId(selectedDatasetId);
-    setSelectedDatasetId(null);
-    writeOpenDataArchiveSelection(selectedThemeId, null);
+    const origin = statusOrigin.current;
+    statusOrigin.current = null;
+    const returnTheme = origin ? origin.themeId : selectedThemeId;
+    if (selectedDatasetId) {
+      nextFocus.current = origin
+        ? statusDatasetButtonId(selectedDatasetId)
+        : datasetButtonId(selectedDatasetId);
+    }
+    writeOpenDataArchiveSelection(returnTheme, null);
   };
 
   return (
@@ -260,55 +271,15 @@ export function Opendata() {
       ) : (
         <>
           <OpenDataThemeLibrary
+            onOpenStatusDataset={(datasetId) => selectDataset(datasetId, true)}
             onSelectTheme={selectTheme}
+            onStatusToggle={setStatusOpen}
+            statusOpen={statusOpen}
             selectedThemeId={selectedThemeId}
           />
 
           {selectedTheme?.id === "mobility-connections" && (
-            <section
-              aria-labelledby="opendata-travel-information"
-              className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
-            >
-              <h2
-                id="opendata-travel-information"
-                className="font-display text-lg font-bold text-foreground"
-              >
-                Orari e avvisi di viaggio
-              </h2>
-              <h3 className="mt-3 text-sm font-bold text-foreground">
-                Autobus urbani e navetta aeroportuale
-              </h3>
-              <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-                Per la navetta aeroporto–stazione e le coincidenze con gli autobus
-                urbani, verifica gli orari e gli avvisi di Lamezia Multiservizi,
-                soprattutto nei festivi. I dati regionali consultati non coprono
-                tutte le linee urbane e non bastano per calcolare le coincidenze.
-              </p>
-              <a
-                className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                href="https://www.lameziamultiservizi.it/trasporti/orari-e-linee/"
-              >
-                Consulta gli orari del gestore
-                <ExternalLink aria-hidden="true" className="h-4 w-4" />
-              </a>
-              <div className="mt-3 border-t border-card-border pt-3">
-                <h3 className="text-sm font-bold text-foreground">
-                  Treni e bus sostitutivi
-                </h3>
-                <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-                  Per le variazioni programmate dei treni e gli eventuali bus
-                  sostitutivi, consulta gli avvisi ufficiali prima di partire.
-                </p>
-                <a
-                  className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  href="https://www.trenitalia.com/it/informazioni/lavori-programmati.html?region-lp=calabria"
-                >
-                  Avvisi Trenitalia per la Calabria
-                  <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
-                </a>
-              </div>
-              <Suspense fallback={null}><TemporaryRoadNotices /></Suspense>
-            </section>
+            <Suspense fallback={null}><MobilityTravelInformation /></Suspense>
           )}
 
           <CuratedDatasetList
@@ -571,6 +542,8 @@ function DatasetDetailView({
       >
         {item.dataset.detailKind === "climate-daily" ? (
           <ClimateTerritoryDatasetCard />
+        ) : item.dataset.detailKind === "tourist-stays-2025" ? (
+          <TouristStaysDatasetCard />
         ) : isAirport ? (
           <AirTrafficDatasetCard />
         ) : item.dataset.detailKind === "demographic-trend" ? (
@@ -602,9 +575,11 @@ function MunicipalCatalog({
     () => (debouncedSearch ? { search: debouncedSearch } : {}),
     [debouncedSearch],
   );
-  const { data: catalogResponse, isLoading } = useListOpendataDatasets(filters);
+  const { data: catalogResponse, isLoading, isError } = useListOpendataDatasets(filters);
   const datasets = Array.isArray(catalogResponse) ? catalogResponse : [];
+  const catalogUnavailable = isError || (!isLoading && !Array.isArray(catalogResponse));
   const { data: feedStatus } = useGetOpendataFeedStatus();
+  const lastSync = formatPublicTimeField(feedStatus?.lastUpdatedAt, "dd MMM yyyy, HH:mm");
   return (
     <details className="rounded-xl border border-border bg-muted/15">
       <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
@@ -613,17 +588,16 @@ function MunicipalCatalog({
       <div className="border-t border-border p-4">
         <div className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>
-            Ultima sincronizzazione:{" "}
-            <strong className="font-semibold text-foreground">
-              {formatPublicTimeField(
-                feedStatus?.lastUpdatedAt,
-                "dd MMM yyyy, HH:mm",
-              )}
-            </strong>
-            {feedStatus?.itemsTotal ? ` · ${feedStatus.itemsTotal} dataset` : ""}
+            {lastSync !== "—" ? (
+              <>
+                Ultima sincronizzazione nota:{" "}
+                <strong className="font-semibold text-foreground">{lastSync}</strong>
+                {feedStatus?.itemsTotal ? ` · ${feedStatus.itemsTotal} dataset` : ""}
+              </>
+            ) : "Data dell’ultima sincronizzazione non disponibile."}
           </span>
           <a
-            className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-md font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             href={feedStatus?.url || PORTAL_URL}
             rel="noopener noreferrer"
             target="_blank"
@@ -638,13 +612,21 @@ function MunicipalCatalog({
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <span className="sr-only">Cerca nel catalogo comunale</span>
           <Input
-            className="h-10 bg-background pl-9"
+            className="h-11 bg-background pl-9"
             onChange={(event) => onSearch(event.target.value)}
             placeholder="Cerca nel catalogo"
             type="search"
             value={search}
           />
         </label>
+
+        {catalogUnavailable && (
+          <p role="status" className="mt-4 rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+            {datasets.length > 0
+              ? "Il catalogo non si è aggiornato. Vedi gli ultimi risultati disponibili."
+              : "Il catalogo non è consultabile da questa pagina. Puoi cercare i dataset sul portale comunale."}
+          </p>
+        )}
 
         {isLoading ? (
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -661,11 +643,11 @@ function MunicipalCatalog({
               <CatalogDatasetLink dataset={dataset} key={dataset.id} />
             ))}
           </div>
-        ) : (
+        ) : !catalogUnavailable ? (
           <p className="mt-4 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
-            Nessun dataset corrisponde alla ricerca.
+            {debouncedSearch ? "Nessun dataset corrisponde alla ricerca." : "Il catalogo non ha restituito dataset."}
           </p>
-        )}
+        ) : null}
 
         <details className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
           <summary className="cursor-pointer font-semibold text-foreground">

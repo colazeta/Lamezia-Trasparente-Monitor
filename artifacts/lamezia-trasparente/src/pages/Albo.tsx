@@ -8,14 +8,16 @@ import {
   FileArchive,
   FileText,
   Info,
-  RefreshCw,
   RotateCcw,
   Search,
   ShieldAlert,
 } from "lucide-react";
 
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
-import { JCityGovAlboSnapshot } from "@/components/JCityGovAlboSnapshot";
+import {
+  JCITYGOV_ALBO_HEADING_ID,
+  JCityGovAlboSnapshot,
+} from "@/components/JCityGovAlboSnapshot";
 import { CivicServiceNotices } from "@/components/CivicServiceNotices";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -1016,21 +1018,14 @@ export function Albo() {
                   : " Il confronto precedente non è disponibile: i conteggi vanno letti come primo punto osservato."}
               </p>
             </div>
-            <div className="flex flex-col gap-1 text-sm text-muted-foreground lg:text-right">
-              <span className="inline-flex items-center gap-1.5 lg:justify-end">
-                <RefreshCw
-                  className="h-4 w-4 text-primary"
-                  aria-hidden="true"
-                />
-                Prossimo controllo{" "}
-                {formatCivicDateTime(
-                  ALBO_OPERATIONAL_STATUS.next_scheduled_check,
-                )}
-              </span>
-              <span>
-                {ALBO_OPERATIONAL_STATUS.schedule?.monitoring_window ??
-                  "Finestra di monitoraggio non disponibile"}
-              </span>
+            <div className="max-w-sm text-sm text-muted-foreground">
+              <p>Questo confronto riguarda l’archivio, non gli avvisi attivi del Comune.</p>
+              <a
+                className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                href={`#${JCITYGOV_ALBO_HEADING_ID}`}
+              >
+                Vai alla rilevazione dell’Albo corrente
+              </a>
             </div>
           </div>
 
@@ -1073,7 +1068,9 @@ export function Albo() {
             </div>
             <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 text-right">
               <div className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                Atti del giorno
+                {snapshotDay
+                  ? `Atti del ${formatCivicDate(ALBO_PUBLIC_RUN_SUMMARY.retrieved_at)}`
+                  : "Giornata della rilevazione non disponibile"}
               </div>
               <div className="mt-1 font-display text-2xl font-bold tabular-nums">
                 {dailyItems.length}

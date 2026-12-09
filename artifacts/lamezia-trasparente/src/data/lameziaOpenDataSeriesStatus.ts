@@ -14,6 +14,7 @@ export interface LameziaOpenDataSeriesStatusItem {
   label: string;
   source: string;
   source_url: string;
+  source_links?: Array<{ label: string; url: string }>;
   latest_observation: string | null;
   latest_observation_label: string;
   latest_observation_note: string | null;

@@ -18,7 +18,7 @@ describe("civic search index", () => {
 
     expect(kinds.persona).toBeGreaterThan(30);
     expect(kinds.organo).toBeGreaterThanOrEqual(10);
-    expect(kinds.dataset).toBe(9);
+    expect(kinds.dataset).toBe(10);
     expect(new Set(CIVIC_SEARCH_INDEX.map((item) => item.id)).size).toBe(
       CIVIC_SEARCH_INDEX.length,
     );
@@ -37,6 +37,22 @@ describe("civic search index", () => {
       kind: "dataset",
       label: "Famiglie per numero di componenti 2023 - Lamezia Terme",
     });
+  });
+
+  it.each(["passeggeri aeroporto", "movimenti aeroporto", "traffico aeroportuale"])(
+    "finds the existing air traffic dataset for %s",
+    (query) => {
+      expect(searchCivicIndex(query)[0]).toMatchObject({
+        id: "dataset:lamezia-air-traffic-monthly",
+        kind: "dataset",
+        href: "/opendata?tema=mobility-connections&dataset=lamezia-air-traffic-monthly",
+      });
+    },
+  );
+
+  it("does not present airport statistics as a flight timetable", () => {
+    expect(searchCivicIndex("orari voli aeroporto").map((item) => item.id))
+      .not.toContain("dataset:lamezia-air-traffic-monthly");
   });
 
   it("matches accent-insensitive civic queries and requires two characters", () => {

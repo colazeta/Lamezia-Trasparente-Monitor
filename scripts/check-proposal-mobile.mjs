@@ -163,6 +163,184 @@ try {
       await has("main h1"));
   console.log("Mobile Chrome 390px: the home links directly to the current Albo and to Open Data without opening a disclosure.");
 
+  const dataStatus = "#opendata-series-status";
+  const dataStatusSummary = `${dataStatus} summary`;
+  const airportStatusButton = `${dataStatus} #opendata-status-open-lamezia-air-traffic-monthly`;
+  await until("Open Data status disclosure", () => has(dataStatusSummary));
+  await checkLayout(dataStatusSummary);
+  await tap(dataStatusSummary);
+  await until("Open datasets from the disclosed status cards", () =>
+    run("return Boolean(document.querySelector(arguments[0])?.open)", [dataStatus]));
+  await checkLayout(airportStatusButton);
+  await tap(airportStatusButton);
+  const airportDetail = "#opendata-dataset-navigation";
+  await until("Open the airport detail with focus and a shareable URL", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("dataset") === "lamezia-air-traffic-monthly" &&
+      await run("return document.activeElement?.matches(arguments[0])", [airportDetail]));
+  await tap(`${airportDetail} button`);
+  await until("Return to the same open status card with focus", async () =>
+    new URL(await request(`${session}/url`)).search === "" &&
+      await run("return document.querySelector(arguments[0])?.open && document.activeElement?.matches(arguments[1])",
+        [dataStatus, airportStatusButton]));
+  console.log("Mobile Chrome 390px: Open Data freshness card opens the airport detail and restores the same visible control on return.");
+
+  const touristId = "lamezia-tourist-stays-2025";
+  const tourist = 'section[aria-labelledby="tourist-stays-heading"]';
+  const months = `${tourist} summary`;
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=tourism-stays" });
+  const touristButton = `#opendata-open-${touristId}`;
+  await until("Tourism dataset in its own theme", () => has(touristButton));
+  await checkLayout(touristButton);
+  await tap(touristButton);
+  await until("Tourist-stays detail, official totals and coverage break", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("dataset") === touristId &&
+    await run(`
+      const card = document.querySelector(arguments[0]);
+      const text = card?.innerText || "";
+      return text.includes("48.069") && text.includes("78.320") &&
+        text.includes("non sono direttamente confrontabili") && !card.querySelector("details").open;
+    `, [tourist]));
+  await checkLayout(months);
+  await tap(months);
+  await until("Visible monthly table with twelve reconciled rows", () => run(`
+    const card = document.querySelector(arguments[0]);
+    const rows = [...card.querySelectorAll("tbody tr")];
+    return card.querySelector("details").open && rows.length === 12 &&
+      rows[7].innerText.includes("13.683") &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `, [tourist]));
+  const csv = await run(`
+    const link = document.querySelector('a[download="lamezia-arrivi-pernottamenti-2025.csv"]');
+    return link?.href;
+  `);
+  assert.ok(csv, "Tourism CSV must be downloadable from the detail");
+  const csvResponse = await fetch(csv, { signal: AbortSignal.timeout(5000) });
+  assert.equal(csvResponse.ok, true);
+  assert.match(await csvResponse.text(), /079160;2025-08;7089;13683;Istat/);
+  console.log("Mobile Chrome 390px: Tourism theme, source-verified totals, month table, no overflow and working CSV.");
+
+  const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await until("Home link to council and commission sessions", () => has(sessionsHome));
+  await checkLayout(sessionsHome);
+  await tap(sessionsHome);
+  const sessionsInput = "#archivio-sedute-ricerca";
+  await until("Archive search is visible without scrolling or opening a menu", () => run(`
+    const input = document.querySelector(arguments[0]);
+    const box = input?.getBoundingClientRect();
+    return Boolean(box && box.top >= 0 && box.bottom <= innerHeight &&
+      document.querySelector('#prossime-convocazioni') &&
+      input.compareDocumentPosition(document.querySelector('#prossime-convocazioni')) &
+        Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [sessionsInput]));
+  await checkLayout(sessionsInput);
+  const sessionsField = await request(`${session}/element`, "POST", {
+    using: "css selector", value: sessionsInput,
+  });
+  const sessionsFieldId = sessionsField["element-6066-11e4-a52e-4f735466cecf"];
+  assert.ok(sessionsFieldId);
+  await request(`${session}/element/${sessionsFieldId}/value`, "POST", {
+    text: "10 dicembre 2026 arti di strada",
+  });
+  const sessionsResultPath = "/convocazioni/albo-2026-289929-commissione-iv-2026-12-10";
+  const sessionsResult = `#archivio-sedute a[href="${sessionsResultPath}"]`;
+  await until("One archive result for date and topic", () => run(`
+    return Boolean(document.querySelector(arguments[0])) &&
+      document.querySelector('#archivio-sedute [role="status"]')?.textContent.includes("1 scheda trovata");
+  `, [sessionsResult]));
+  await tap(sessionsResult);
+  await until("The result opens the correct scheduled session", async () =>
+    new URL(await request(`${session}/url`)).pathname === sessionsResultPath &&
+    await run(`return Boolean(document.querySelector("main h1")?.textContent.includes("IV Commissione")) &&
+      document.documentElement.scrollWidth <= innerWidth + 1`));
+  const returnToSessions = 'a[href^="/convocazioni?q="]';
+  const restoredSearch = () => run(`
+    return document.querySelector(arguments[0])?.value === "10 dicembre 2026 arti di strada" &&
+      Boolean(document.querySelector(arguments[1]));
+  `, [sessionsInput, sessionsResult]);
+  await until("Detail offers a return link to the same results", () => has(returnToSessions));
+  await checkLayout(returnToSessions);
+  await tap(returnToSessions);
+  await until("Explicit return restores the original result", restoredSearch);
+  await tap(sessionsResult);
+  await until("Second visit opens the same detail", async () =>
+    new URL(await request(`${session}/url`)).pathname === sessionsResultPath);
+  await request(`${session}/back`, "POST", {});
+  await until("Browser Back restores the original search", restoredSearch);
+  console.log("Mobile Chrome 390px: search visible at entry, correct detail, and both back paths restore the results.");
+
+  // Search a retrospective sitting and distinguish the notice from the decisions and minutes.
+  const julyQuery = "21 luglio 2026";
+  const julyPath = "/convocazioni/albo-2026-2491-consiglio-comunale-2026-07-21";
+  const julyResult = '#archivio-sedute a[href="' + julyPath + '"]';
+  await request(session + "/url", "POST", { url: app + "/convocazioni/" });
+  await until("July Council search input", () => has(sessionsInput));
+  await checkLayout(sessionsInput);
+  const julyField = await request(session + "/element", "POST", { using: "css selector", value: sessionsInput });
+  const julyFieldId = julyField["element-6066-11e4-a52e-4f735466cecf"];
+  assert.ok(julyFieldId, "Requires a searchable archive");
+  await request(session + "/element/" + julyFieldId + "/value", "POST", { text: julyQuery });
+  await until("The July Council entry is listed", () => has(julyResult));
+  await tap(julyResult);
+  await until("The July Council entry is held and has the separately sourced agenda", async () =>
+    new URL(await request(session + "/url")).pathname === julyPath &&
+      await run("const main = document.querySelector('main'); return Boolean(main?.querySelector('h1')?.innerText === 'Consiglio comunale' && main.innerText.includes('21 luglio 2026') && main.innerText.includes('Svolta') && main.innerText.includes('Delibere ufficiali controllate') && main.querySelector('#ordine-del-giorno ol')?.children.length === 4);"));
+  const jumpToJulyDocuments = 'nav[aria-label="Sezioni della scheda"] a[href="#documenti-ufficiali"]';
+  const julyAttachments = [
+    "2026_2491_38_ALLEG", "2026_2492_7_ALLEG", "2026_2503_34_ALLEG", "2026_2504_12_ALLEG",
+  ];
+  await until("July shortcut shows only available content", () => run(
+    "const nav = document.querySelector('nav[aria-label=\"Sezioni della scheda\"]'); return Boolean(nav?.querySelector('a[href=\"#documenti-ufficiali\"]')?.innerText.includes('Delibere (4)') && nav.querySelector('a[href=\"#ordine-del-giorno\"]') && nav.scrollWidth <= nav.clientWidth + 1 && nav.getBoundingClientRect().bottom <= innerHeight);"));
+  const jumpToJulyAgenda = 'nav[aria-label="Sezioni della scheda"] a[href="#ordine-del-giorno"]';
+  const noticeCopy = '#ordine-del-giorno a[href="https://www.delibo.it/api/documento/5Eu0Aj-byUOURwi2"]';
+  await checkLayout(jumpToJulyAgenda);
+  await tap(jumpToJulyAgenda);
+  await until("July agenda has its source and separates the three times", () => run(`
+    const agenda = document.querySelector("#ordine-del-giorno");
+    const numbers = [...(agenda?.querySelectorAll("ol li") ?? [])].map(li => li.innerText.match(/[0-9]+(?=\\))/)?.[0]);
+    return location.hash === "#ordine-del-giorno" && numbers.join(",") === "1839,2073,1719,485" &&
+      Boolean(agenda?.innerText.includes("21 luglio, ore 11:00") &&
+        agenda.innerText.includes("22 luglio, ore 12:00") &&
+        agenda.innerText.includes("12:08 del 21 luglio") && agenda.innerText.includes("copia PDF su Delibo"));
+  `));
+  await checkLayout(noticeCopy);
+  await checkLayout(jumpToJulyDocuments);
+  await tap(jumpToJulyDocuments);
+  await until("Four official acts are visible without expanding technical sources", () =>
+    run("const docs = document.querySelector('#documenti-ufficiali'); const disclosure = document.querySelector('#fonti-limiti-v0'); return location.hash === '#documenti-ufficiali' && disclosure && !disclosure.open && arguments[0].every(id => [...(docs?.querySelectorAll('a') ?? [])].some(a => a.hostname === 'albo.tinnvision.cloud' && a.pathname === '/allegati/' + id && a.getClientRects().length));",
+      [julyAttachments]));
+  for (const id of julyAttachments) {
+    await checkLayout('#documenti-ufficiali a[href*="' + id + '"]');
+  }
+  const julySources = "#fonti-limiti-v0";
+  const julySummary = julySources + " > summary";
+  await checkLayout(julySummary);
+  await tap(julySummary);
+  await until("Four official acts and the meeting-time caveat are readable", () =>
+    run("const sources = document.querySelector(arguments[0]); const main = document.querySelector('main'); const links = [...main.querySelectorAll('a')].filter(a => a.getClientRects().length); return Boolean(sources?.open && sources.innerText.includes('12:08') && sources.innerText.includes('non è l’orario della convocazione') && arguments[1].every(id => links.some(a => a.hostname === 'albo.tinnvision.cloud' && a.pathname === '/allegati/' + id)) && !links.some(a => a.innerText.trim() === 'Copia archiviata'));",
+      [julySources, julyAttachments]));
+  await checkLayout(julySummary);
+  await checkLayout(returnToSessions);
+  await tap(returnToSessions);
+  await until("Returning restores the July query and result", () => run(
+    "return document.querySelector(arguments[0])?.value === arguments[1] && Boolean(document.querySelector(arguments[2]));",
+    [sessionsInput, julyQuery, julyResult]));
+  console.log("Mobile Chrome 390px: July Council search, ordered notice and its three separate times, four decision links, and return to the same result.");
+
+  const parking = "#opendata-airport-parking";
+  assert.equal(await has(parking), false, "Parking guidance is scoped to the mobility theme");
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
+  await until("Airport parking guidance in Mobility", () =>
+    run(`return Boolean(document.querySelector(arguments[0])?.innerText.includes("20 minuti gratuiti"))`, [parking]));
+  for (const url of [
+    "https://sacal.it/it/services/parcheggio-lamezia-terme/",
+    "https://www.apcoa.it/sosta-breve/sedi/lamezia-terme-airport",
+    "https://pagatransiti.lamezia.apcoa.it/it/",
+  ]) {
+    await checkLayout(`${parking} a[href="${url}"]`);
+  }
+  console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
+
   // Keep the published Dec 9–11 example reproducible after those dates.
   const cdp = (cmd, params) =>
     request(`${session}/goog/cdp/execute`, "POST", { cmd, params });
@@ -184,6 +362,189 @@ try {
     new URL(await request(`${session}/url`)).pathname === sharedMeetingPath &&
       await run('return Boolean(document.querySelector("main h1")?.textContent.includes("IV Commissione"))'));
   console.log("Mobile Chrome 390px: a notice covering multiple dates links to the correct session without attributing agenda items to that date.");
+
+  for (const day of ["10", "11"]) {
+    const viMeetingPath = `/convocazioni/albo-2026-290179-commissione-vi-2026-12-${day}`;
+    const viMeeting = `#archivio-sedute a[href="${viMeetingPath}"]`;
+    await request(`${session}/url`, "POST", { url: app + "/convocazioni/#archivio-sedute" });
+    // The archive shows just four cards until filtered. Search rather than assuming a card's position.
+    await until("Reviewed archive search is available", () => has(sessionsInput));
+    const viSearch = await request(`${session}/element`, "POST", {
+      using: "css selector", value: sessionsInput,
+    });
+    const viSearchId = viSearch["element-6066-11e4-a52e-4f735466cecf"];
+    assert.ok(viSearchId, "Requires a searchable reviewed archive");
+    await request(`${session}/element/${viSearchId}/value`, "POST", {
+      text: `${day} dicembre 2026 infrastrutture di ricarica`,
+    });
+    await until(`Official-source-only VI Commission card for December ${day}`, () => run(`
+      const card = document.querySelector(arguments[0])?.closest('[data-testid="council-session-summary"]');
+      const source = card?.querySelector('a[href*="id=748650"]');
+      return Boolean(card?.innerText.includes("consultabile presso il Comune") &&
+        !card.innerText.includes("allegato ufficiale archiviato") &&
+        source && innerWidth === 390 &&
+        document.documentElement.scrollWidth <= innerWidth + 1);
+    `, [viMeeting]));
+    await tap(viMeeting);
+    await until(`Correct VI Commission agenda for December ${day}`, async () =>
+      new URL(await request(`${session}/url`)).pathname === viMeetingPath &&
+      await run(`
+        const main = document.querySelector("main");
+        return Boolean(main?.querySelector("h1")?.textContent.includes("VI Commissione") &&
+          main.innerText.includes(arguments[0] + " dicembre 2026 alle ore 10:00") &&
+          main.innerText.includes("infrastrutture di ricarica per veicoli elettrici") &&
+          !Array.from(main.querySelectorAll("a")).some(link => link.textContent.trim() === "Copia archiviata") &&
+          innerWidth === 390 && document.documentElement.scrollWidth <= innerWidth + 1);
+      `, [day]));
+  }
+  console.log("Mobile Chrome 390px: both VI Commission notices open the correct agenda and distinguish the official source from an archived copy.");
+
+  const voucherDay = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+    source: `if (location.pathname.replace(/\\/$/, "") === "/albo") {
+      const actualDate = Date;
+      const verifiedDay = "2026-12-08T12:00:00+01:00";
+      globalThis.Date = class extends actualDate {
+        constructor(...args) { super(...(args.length ? args : [verifiedDay])); }
+        static now() { return actualDate.parse(verifiedDay); }
+      };
+    }`,
+  });
+  const voucher = "#voucher-trasporto-scolastico";
+  await request(`${session}/url`, "POST", { url: app + "/albo/" });
+  await until("Current Albo and school transport voucher deadline", () => run(`
+    return Boolean(document.querySelector("#albo-comune-rilevazione")) &&
+      document.querySelector("${voucher} time")?.dateTime === "2027-01-29" &&
+      document.querySelector("${voucher}")?.textContent.includes("Gli importi possono diminuire");
+  `));
+  for (const url of [
+    "https://comune.lamezia-terme.cz.it/it/news/2094924",
+    "https://comune.lamezia-terme.cz.it/s3/3458/allegati/servizi-sociali/allegato-a-modello-di-domanda.pdf",
+  ]) {
+    await checkLayout(`${voucher} a[href="${url}"]`);
+  }
+  await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
+  console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
+
+  const rottamazione = "#rottamazione-quinquies";
+  async function checkRottamazioneAt(day, visible) {
+    const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+      source: `const originalDate = Date;
+        const day = ${JSON.stringify(day)};
+        globalThis.Date = class extends originalDate {
+          constructor(...args) { super(...(args.length ? args : [day])); }
+          static now() { return originalDate.parse(day); }
+        };`,
+    });
+    try {
+      await request(`${session}/url`, "POST", { url: app + "/albo/" });
+      await until("Current Albo and relevant Rottamazione notice state", () => run(`
+        const card = document.querySelector("${rottamazione}");
+        return Boolean(document.querySelector("#albo-comune-rilevazione") &&
+          document.querySelector("#voucher-trasporto-scolastico")) && (${visible}
+          ? card?.querySelector("time")?.dateTime === "2026-12-15"
+          : !card);
+      `));
+      if (visible) {
+        for (const url of [
+          "https://comune.lamezia-terme.cz.it/it/news/2053720",
+          "https://www.agenziaentrateriscossione.gov.it/link-esterni/Rottamazione-quinquies-enti-territoriali",
+        ]) {
+          await checkLayout(`${rottamazione} a[href="${url}"]`);
+        }
+      }
+    } finally {
+      await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: clock.identifier });
+    }
+  }
+  await checkRottamazioneAt("2026-12-15T22:59:59Z", true);
+  await checkRottamazioneAt("2026-12-15T23:00:00Z", false);
+  console.log("Mobile Chrome 390px: Rottamazione deadline, two reachable 44px official links and automatic expiry in Rome.");
+
+  // A separate non-emulated session keeps the existing mobile assertions intact.
+  await request(session, "DELETE");
+  session = undefined;
+  const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
+    browserName: "chrome",
+    "goog:chromeOptions": {
+      args: ["--headless=new", "--disable-background-networking", "--window-size=1440,900"],
+    },
+  } } });
+  assert.ok(desktop.sessionId, "Requires a live desktop Chrome session");
+  session = `/session/${desktop.sessionId}`;
+
+  async function checkDesktop(path, selector, section) {
+    await until("Desktop route and evidence link: " + path, async () =>
+      (await request(`${session}/url`)) === app + path && await has(selector));
+    const actual = await run(`
+      return { viewport: innerWidth, touches: navigator.maxTouchPoints,
+        horizontalOverflow: document.documentElement.scrollWidth - innerWidth };
+    `);
+    assert.ok(actual.viewport >= 1200, "Must use a desktop layout viewport");
+    assert.equal(actual.touches, 0, "Must not use mobile touch emulation");
+    assert.ok(actual.horizontalOverflow <= 1, "Desktop page must not spill horizontally");
+    await checkEvidence(section);
+  }
+  const checkDossier = () => checkDesktop(proposalPath, first, 'section[aria-label="Sedute collegate"]');
+  const checkMeeting = () => checkDesktop(meetingPath, second, 'section[aria-label="Proposte civiche collegate"]');
+  async function clickDesktop(selector) {
+    const element = await request(`${session}/element`, "POST", { using: "css selector", value: selector });
+    const id = element["element-6066-11e4-a52e-4f735466cecf"];
+    assert.ok(id, "Requires a real WebDriver link element");
+    await request(`${session}/element/${id}/click`, "POST", {});
+  }
+
+  await request(`${session}/url`, "POST", { url: app + proposalPath });
+  await checkDossier();
+  await request(`${session}/refresh`, "POST", {});
+  await checkDossier();
+  await clickDesktop(first);
+  await checkMeeting();
+  await request(`${session}/back`, "POST", {});
+  await checkDossier();
+  await request(`${session}/forward`, "POST", {});
+  await checkMeeting();
+  await request(`${session}/refresh`, "POST", {});
+  await checkMeeting();
+  await clickDesktop(second);
+  await checkDossier();
+  console.log("Desktop Chrome: shared dossier URL, refresh on both routes, browser back/forward, reverse link, source and limitation, no horizontal overflow.");
+
+  // Exercise native sequential focus, not element.focus() or synthetic DOM clicks.
+  async function pressKey(key, reverse = false) {
+    const actions = [
+      ...(reverse ? [{type: "keyDown", value: "\uE008"}] : []),
+      {type: "keyDown", value: key}, {type: "keyUp", value: key},
+      ...(reverse ? [{type: "keyUp", value: "\uE008"}] : []),
+    ];
+    await request(session + "/actions", "POST", { actions: [{type: "key", id: "keyboard", actions}] });
+  }
+  async function tabTo(selector) {
+    for (let i = 0; i < 80; i++) {
+      await pressKey("\uE004");
+      if (await run("return document.activeElement?.matches(arguments[0])", [selector])) {
+        assert.equal(await run("return document.activeElement.matches(':focus-visible')"), true,
+          "The reached link must match the browser keyboard focus-visible state");
+        return;
+      }
+    }
+    assert.fail("Link not reached by sequential keyboard focus: " + selector);
+  }
+
+  await request(session + "/url", "POST", { url: app + proposalPath });
+  await checkDossier();
+  await tabTo(first);
+  await pressKey("\uE004", true);
+  assert.equal(await run("return document.activeElement?.matches(arguments[0])", [first]), false,
+    "Shift+Tab must move focus away from the dossier link");
+  await pressKey("\uE004");
+  assert.equal(await run("return document.activeElement?.matches(arguments[0])", [first]), true,
+    "Tab must return to the same dossier link");
+  await pressKey("\uE007");
+  await checkMeeting();
+  await tabTo(second);
+  await pressKey("\uE007");
+  await checkDossier();
+  console.log("Desktop Chrome keyboard: native Tab, Shift+Tab and Enter on both civic links, with focus-visible state and evidence preserved.");
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();

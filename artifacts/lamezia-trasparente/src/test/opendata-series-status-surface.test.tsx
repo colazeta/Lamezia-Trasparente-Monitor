@@ -14,7 +14,7 @@ describe("Open Data discovery surface", () => {
       screen.getByRole("heading", { name: "Esplora i dati" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /tutti i dataset: 9 dataset/i }),
+      screen.getByRole("button", { name: /Tutti i dataset: 10 dataset/i }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(
       screen.getByRole("button", { name: /popolazione e societa: 5 dataset/i }),
@@ -47,7 +47,7 @@ describe("Open Data discovery surface", () => {
     ).not.toBeInTheDocument();
 
     expect(
-      screen.getByText(/6\/9 con stato documentato/i),
+      screen.getByText(/6\/10 con stato documentato/i),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/4 con controllo automatico previsto/i),
@@ -101,9 +101,21 @@ describe("Open Data discovery surface", () => {
     const familiesModifiedAt = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(
       "lamezia-families-children",
     )?.source_modified_at;
-    expect(families.querySelector("time")).toHaveAttribute("datetime", familiesModifiedAt);
+    expect(
+      within(families).getByText(/ultima modifica della fonte/i).querySelector("time"),
+    ).toHaveAttribute("datetime", familiesModifiedAt);
+    expect(
+      within(families).getByText(/copia del portale documentata/i).querySelector("time"),
+    ).toHaveAttribute(
+      "datetime",
+      LAMEZIA_OPEN_DATA_SERIES_BY_ID.get("lamezia-families-children")?.materialised_at,
+    );
     const airport = scope.getByText(airTraffic!.label).parentElement as HTMLElement;
     expect(within(airport).queryByText(/ultima modifica della fonte/i)).not.toBeInTheDocument();
+    expect(within(airport).getByText(/copia del portale documentata/i)).toBeInTheDocument();
+    const istat = scope.getByText("Osservatorio demografico - Lamezia Terme")
+      .parentElement as HTMLElement;
+    expect(within(istat).queryByText(/copia del portale documentata/i)).not.toBeInTheDocument();
     expect(scope.getByText(/non alla disponibilità dell’API demografica canonica/i))
       .toBeInTheDocument();
     expect(
@@ -111,7 +123,15 @@ describe("Open Data discovery surface", () => {
     ).toBeInTheDocument();
     expect(
       scope.getAllByRole("link", { name: "Fonte ufficiale" }),
-    ).toHaveLength(6);
+    ).toHaveLength(5);
+    const climate = scope.getByText("Anomalie climatiche · Lamezia Terme")
+      .parentElement as HTMLElement;
+    expect(within(climate).getByRole("link", { name: "Archivio ERA5" }))
+      .toHaveAttribute("href", "https://open-meteo.com/en/docs/historical-weather-api");
+    expect(within(climate).getByRole("link", { name: "Open-Meteo Forecast" }))
+      .toHaveAttribute("href", "https://open-meteo.com/en/docs");
+    expect(within(climate).getByText(/i giorni più recenti possono provenire da Forecast/i))
+      .toBeInTheDocument();
     expect(scope.getByText(/può essere precedente a quello disponibile nella fonte/i)).toBeInTheDocument();
   });
 });

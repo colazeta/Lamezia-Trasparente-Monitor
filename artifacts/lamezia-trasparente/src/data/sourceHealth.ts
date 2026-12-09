@@ -1,3 +1,4 @@
+import touristStays from "./lameziaTouristStays2025.json";
 import { ALBO_OPERATIONAL_STATUS } from "./alboStatus";
 import atlanteMetadata from "../../../../data/processed/territorio/istat_sezioni_censimento_lamezia.metadata.json";
 import confiscatedAssets from "../../../../data/curated/territorio/beni_confiscati_lamezia_pilot.json";
@@ -299,6 +300,27 @@ function buildOpenDataHealthItem({
 
 const openDataItems: SourceHealthItem[] = [
   buildOpenDataHealthItem({
+    id: "opendata-turismo-istat-2025",
+    datasetId: "lamezia-tourist-stays-2025",
+    name: "Open Data Istat — arrivi e pernottamenti 2025",
+    checkedAt: touristStays.source.verifiedAt,
+    updatedAt: touristStays.source.workbookDate,
+    sourceUrl: touristStays.source.url,
+    expectedRefresh: "Controllo manuale alla successiva edizione annuale Istat.",
+    expectedDays: 365,
+    metricLabel: `${touristStays.months.length} mesi riconciliati con i totali annuali`,
+    evidenceLabel: "Estratto comunale dal file Istat con impronte dell’originale e riconciliazione dei totali.",
+    cautionNote: "Da gennaio a dicembre 2025. I totali non sono direttamente confrontabili con gli anni precedenti per la diversa copertura degli alloggi privati in affitto.",
+    evidenceValues: [
+      touristStays.source.url,
+      touristStays.source.verifiedAt,
+      touristStays.source.workbookDate,
+      touristStays.source.zipSha256,
+      touristStays.source.workbookSha256,
+      touristStays.source.methodologyFlag,
+    ],
+  }),
+  buildOpenDataHealthItem({
     id: "opendata-clima-giornaliero",
     datasetId: climateMetadata.dataset_id,
     name: "Open Data — anomalie climatiche giornaliere",
@@ -495,7 +517,7 @@ const atlanteAssessment = assessSourceHealth({
 const sources: SourceHealthItem[] = [
   {
     id: "albo-pretorio",
-    name: "Albo Pretorio — acquisizione pubblica",
+    name: "Albo Pretorio — acquisizione storica Tinnvision",
     sourceType: "acquisition",
     priority: "alta",
     status: alboAssessment.status,
@@ -506,10 +528,8 @@ const sources: SourceHealthItem[] = [
     freshnessScore: freshnessScore(alboLastChecked, 1),
     metricLabel: `${ALBO_OPERATIONAL_STATUS.counts.acquired} acquisiti; ${ALBO_OPERATIONAL_STATUS.counts.publishable} pubblicabili`,
     evidenceLabel:
-      "Acquisizione XML dalla fonte ufficiale con conteggi pubblici, baseline diff e classificazione prudenziale.",
-    expectedRefresh:
-      ALBO_OPERATIONAL_STATUS.schedule?.monitoring_window ??
-      "Controllo periodico documentato nel manifest pubblico.",
+      "Ultima rilevazione storica in XML: conteggi, confronto e classificazione del periodo Tinnvision, non del portale comunale corrente.",
+    expectedRefresh: "Dati storici; rilevazione corrente nel riquadro dedicato.",
     route: "/albo/",
     sourceUrl: ALBO_OPERATIONAL_STATUS.source_url,
     cautionNote:

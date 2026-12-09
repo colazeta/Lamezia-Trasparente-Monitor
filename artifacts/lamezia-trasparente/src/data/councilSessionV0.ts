@@ -135,19 +135,21 @@ export interface CouncilSessionV0Field<T> {
   value: T | null;
   sourceStatus: CouncilSessionV0FieldStatus;
   sourceUrl?: string;
+  sourceLinkLabel?: string;
   limit: string;
 }
 
 export type CouncilSessionV0SourceReviewStatus =
   | "official_metadata_only"
   | "reviewed_against_official_attachment"
-  | "reviewed_against_later_official_source";
+  | "reviewed_against_later_official_source"
+  | "reviewed_against_official_decisions";
 
 export interface CouncilSessionV0SupplementalEvidence {
   publicationNumber: string;
   sourceLabel: string;
   sourceUrl: string;
-  archivedDocumentUrl: string;
+  archivedDocumentUrl: string | null;
   documentSha256: string;
   retrievedAt: string;
   reviewedAt: string;

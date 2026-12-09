@@ -154,6 +154,8 @@ const eu = (code: OfficialFallbackDataThemeCode): ProposalPaSubjectRef => ({
 });
 
 const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
+  "Diritti dell'infanzia e ascolto istituzionale": { primary: ps("2"), mappingNote: "Il tema sostanziale è il benessere e la tutela dei minori; l'audizione è una modalità operativa e non prova competenza o adesione a un programma." },
+  "Organizzazione del commercio su aree pubbliche": { primary: ps("12"), mappingNote: "La misura riguarda il calendario del mercato e quindi Impresa e commercio; non si inferiscono competenze dalla materia." },
   "Relazioni sindacali e organico della Polizia Locale": { primary: ps("3"), secondary: [ps("8")], mappingNote: "Il confronto sulle relazioni di lavoro è la misura principale (Vita lavorativa); sicurezza pubblica è secondaria per il servizio interessato. Nessuna inferenza di competenza." },
   "Prevenzione dei furti e coordinamento della sicurezza pubblica": { primary: ps("8"), mappingNote: "Controlli e coordinamento di sicurezza pubblica; nessuna competenza inferita dalla classificazione." },
   "Revisione del regolamento dell’imposta di soggiorno": { primary: ps("9"), secondary: [ps("2"), ps("7")], mappingNote: "Regolazione tributaria primaria; inclusione e turismo come classificazioni secondarie. Nessuna inferenza di competenza." },

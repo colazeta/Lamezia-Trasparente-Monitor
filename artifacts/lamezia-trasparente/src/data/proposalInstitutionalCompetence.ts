@@ -248,6 +248,38 @@ const REGION_CALABRIA_LA_MIA_ESTATE: ProposalCompetentAuthority = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "mercato-pino-cosentino-anticipo-goia-fenapi-2026": {
+  "status": "verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Settore Governo del Territorio",
+    "level": "municipal",
+    "sourceLabel": "Ordinanza n. 308/2026, art. 107 TUEL e decreto di incarico richiamati",
+    "sourceUrl": "https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf"
+  },
+  "involvedAuthorities": [
+    {
+      "id": "polizia-locale-lamezia-terme",
+      "label": "Polizia Locale di Lamezia Terme",
+      "level": "municipal",
+      "sourceLabel": "Ordinanza n. 308/2026 — parere favorevole",
+      "sourceUrl": "https://cloud.municipiumapp.it/s3/3458/allegati/ordinanza-spostamento-mercato.pdf"
+    }
+  ],
+  "note": "L’atto documenta la competenza dirigenziale per la specifica variazione di calendario e il parere della Polizia Locale; non prova svolgimento del mercato."
+},
+  "audizione-unicef-diritti-infanzia-vitale-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Commissioni consiliari",
+    "level": "municipal",
+    "sourceLabel": "Regolamento del Consiglio comunale, art. 8, p. 10",
+    "sourceUrl": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/segreteria-generale/regolamento-consiglio-comun-31-01-2025.pdf#page=10"
+  },
+  "involvedAuthorities": [],
+  "note": "La facoltà di audire rappresentanti di associazioni è verificata; non sono verificati riparto tematico specifico, obbligo di convocazione o deposito."
+},
   "emodinamica-permanente-stasi-2026": {
     "status": "partially_verified",
     "primaryAuthority": {

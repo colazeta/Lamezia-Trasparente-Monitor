@@ -2,6 +2,69 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+  "sicurezza-organici-italia-delle-identita-2026": {
+  "proposalId": "sicurezza-organici-italia-delle-identita-2026",
+  "version": "1.0",
+  "title": "Rafforzamento degli organici e coordinamento dei controlli di sicurezza",
+  "request": "Rafforzare i servizi di controllo e prevenzione nel territorio comunale.",
+  "actionTypes": [
+    "rafforzamento_servizio",
+    "prevenzione_rischio",
+    "coordinamento"
+  ],
+  "measures": [
+    "Aumentare il personale delle forze dell’ordine sul territorio di Lamezia Terme.",
+    "Intensificare i controlli sul territorio comunale.",
+    "Coordinare i servizi di controllo e prevenzione."
+  ],
+  "expectedOutcome": "Disporre di servizi di controllo e prevenzione più strutturati.",
+  "editorialNote": "Il comunicato del coordinamento territoriale del 7 dicembre chiede aumento del personale delle forze dell’ordine, intensificazione dei controlli e coordinamento della prevenzione; l’appello è rivolto genericamente alle istituzioni competenti. Non si assumono come accertate le carenze di organico o le affermazioni sulla criminalità. Nessun deposito, risposta o attuazione documentati. Distinta per promotore dal dossier Branca–Raso; stesso filone cittadino. Le fonti ministeriali e prefettizie individuate sul coordinamento dei controlli non sono state direttamente accessibili in questa verifica e non documentano comunque l’assegnazione concreta di organici a Lamezia: not_assessed, senza inferenza dal destinatario."
+},
+  "teatro-costabile-cronoprogramma-vescio-2026": {
+  "title": "Chiarimenti sui lavori e sulla riapertura del Teatro Costabile",
+  "request": "Ottenere informazioni verificabili sul cantiere e sulla riapertura del teatro.",
+  "actionTypes": [
+    "trasparenza"
+  ],
+  "measures": [
+    "Chiarire le cause del fermo dei lavori riferito da agosto.",
+    "Indicare gli interventi aggiunti o modificati rispetto al progetto originario.",
+    "Confermare o aggiornare il termine dei lavori indicato al 18 dicembre.",
+    "Comunicare quando il teatro potrà riaprire al pubblico."
+  ],
+  "expectedOutcome": "Disporre di tempi e informazioni sul cantiere e sulla riapertura.",
+  "proposalId": "teatro-costabile-cronoprogramma-vescio-2026",
+  "version": "1.0",
+  "editorialNote": "La consigliera riferisce di aver presentato un’interrogazione a risposta scritta e orale; non acquisiti testo protocollato, cronoprogramma o risposta. Il fermo da agosto e la scadenza del 18 dicembre sono riferiti, non verificati come dati ufficiali. Distinta per promotore da Progetto Civico Italia del 17 novembre, stesso filone. La scheda comunale https://www.comune.lamezia-terme.cz.it/it/vivere/702716 identifica il teatro, non la competenza sul cantiere; not_assessed."
+},
+  "audizione-unicef-diritti-infanzia-vitale-2026": {
+  "title": "Audizione UNICEF sui diritti dell'infanzia",
+  "request": "Riprendere il confronto della III Commissione con il referente territoriale UNICEF.",
+  "actionTypes": [
+    "coordinamento"
+  ],
+  "measures": [
+    "Audire il referente territoriale UNICEF Antonio Iera in III Commissione."
+  ],
+  "expectedOutcome": "Consentire il confronto istituzionale sui diritti dell’infanzia e dell’adolescenza.",
+  "proposalId": "audizione-unicef-diritti-infanzia-vitale-2026",
+  "version": "1.0",
+  "editorialNote": "La nota del 7 dicembre documenta pubblicamente la richiesta precedente al 20 novembre, senza data esatta o protocollo. Il mancato seguito è riferito dalla promotrice, non costituisce rigetto verificato. Il richiamo al programma UNICEF Città amiche dei bambini e degli adolescenti non è una richiesta di adesione. L’art. 8 del regolamento consiliare modificato il 31 gennaio 2025, p. 10, documenta la facoltà generale delle commissioni di audire rappresentanti di associazioni; non prova un obbligo di convocazione, né il riparto tematico specifico."
+},
+  "mercato-pino-cosentino-anticipo-goia-fenapi-2026": {
+  "title": "Anticipo del mercato settimanale Pino Cosentino",
+  "request": "Anticipare il mercato previsto nella festività dell’8 dicembre.",
+  "actionTypes": [
+    "organizzazione"
+  ],
+  "measures": [
+    "Spostare il mercato settimanale di via Cataldi/Vercillo da martedì 8 a lunedì 7 dicembre 2026."
+  ],
+  "expectedOutcome": "Consentire lo svolgimento del mercato in una data alternativa alla festività.",
+  "proposalId": "mercato-pino-cosentino-anticipo-goia-fenapi-2026",
+  "version": "1.0",
+  "editorialNote": "L’ordinanza originale documenta richiesta ricevuta il 24 novembre, prot. 91746, parere favorevole della Polizia Locale e accoglimento. Il testo autonomo dell’istanza non è acquisito. L’atto richiama art. 107 TUEL, regolamento comunale commercio su aree pubbliche e decreto di incarico n. 13 del 5 ottobre 2026. Competenza verificata per questa specifica decisione. La data prevista del 7 dicembre è trascorsa ma non è stata acquisita evidenza dello svolgimento effettivo. Non si presume attuazione."
+},
   "videosorveglianza-urbana-liberali-2026": {
     "proposalId": "videosorveglianza-urbana-liberali-2026",
     "version": "1.0",
@@ -69,15 +132,18 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
   "actionTypes": [
     "prevenzione_rischio",
     "rafforzamento_servizio",
-    "coordinamento"
+    "coordinamento",
+    "trasparenza"
   ],
   "measures": [
     "Potenziare i servizi di controllo sul territorio cittadino.",
     "Intensificare i pattugliamenti, anche serali e notturni.",
-    "Convocare un tavolo sulla sicurezza con le istituzioni e le forze dell'ordine interessate."
+    "Convocare un tavolo sulla sicurezza con le istituzioni e le forze dell'ordine interessate.",
+    "Comunicare la strategia comunale e le interlocuzioni con Prefettura e forze dell’ordine.",
+    "Rendere noti avanzamento, tempi di completamento e aree coperte dal progetto di videosorveglianza."
   ],
   "expectedOutcome": "Definire una risposta coordinata alle criticità segnalate.",
-  "editorialNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane."
+  "editorialNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane. Il comunicato firmato del 7 dicembre ribadisce le richieste e annuncia un’interrogazione al Sindaco sulla strategia comunale, le interlocuzioni con Prefettura e forze dell’ordine e lo stato, i tempi e la copertura territoriale della videosorveglianza. Annuncio, non deposito verificato; nessuna risposta o attuazione accertata. Il Sindaco è esplicitamente indicato tra i destinatari, senza inferenza di competenza."
 },
 
   "postazione-ambulanza-ospedale-commissione-sanita-pd-2026": {

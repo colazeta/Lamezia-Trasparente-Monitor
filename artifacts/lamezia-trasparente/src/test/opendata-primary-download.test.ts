@@ -5,7 +5,7 @@ import { getOpenDataPrimaryDownload } from "@/data/openDataPrimaryDownload";
 
 describe("Open Data primary download contract", () => {
   it("provides one simple primary download for every canonical dataset", () => {
-    expect(OPEN_DATA_DATASET_REGISTRY).toHaveLength(9);
+    expect(OPEN_DATA_DATASET_REGISTRY).toHaveLength(10);
 
     for (const dataset of OPEN_DATA_DATASET_REGISTRY) {
       const download = getOpenDataPrimaryDownload(dataset);

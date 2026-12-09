@@ -14,6 +14,24 @@ function reviewedRecord(id: string) {
 }
 
 describe("CouncilSessionV0Card", () => {
+  it("does not claim to archive an official-link-only notice", () => {
+    const session = reviewedRecord("albo-2026-290179-commissione-vi-2026-12-10");
+    const { rerender } = render(<CouncilSessionV0SummaryCard session={session} />);
+
+    expect(screen.getByText(/consultabile presso il Comune/i)).toBeInTheDocument();
+    expect(screen.queryByText(/allegato ufficiale archiviato/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Fonte ufficiale" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("id=748650"),
+    );
+
+    rerender(<CouncilSessionV0Detail session={session} />);
+    expect(screen.getByText("Regolamento per l’installazione e la gestione di infrastrutture di ricarica per veicoli elettrici ad accesso pubblico.")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /copia archiviata/i, hidden: true }),
+    ).not.toBeInTheDocument();
+  });
+
   it("labels an editorial-only signal without implying official metadata", () => {
     const session = reviewedRecord(
       "editorial-commissione-i-sfiducia-presidente-2026-10",
@@ -151,11 +169,11 @@ describe("CouncilSessionV0Card", () => {
       within(navigation).getByRole("link", { name: "Ordine del giorno" }),
     ).toHaveAttribute("href", "#ordine-del-giorno");
     expect(
-      within(navigation).getByRole("link", { name: "Video e articoli" }),
+      within(navigation).getByRole("link", { name: "Articoli" }),
     ).toHaveAttribute("href", "#contenuti-collegati");
     expect(
-      within(navigation).getByRole("link", { name: "Documenti" }),
-    ).toHaveAttribute("href", "#documenti-ufficiali");
+      within(navigation).queryByRole("link", { name: /Video|Documenti/ }),
+    ).not.toBeInTheDocument();
     expect(
       within(navigation).getByRole("link", { name: "Fonti" }),
     ).toHaveAttribute("href", "#fonti-limiti-v0");
@@ -165,6 +183,34 @@ describe("CouncilSessionV0Card", () => {
     expect(
       screen.getByText("Nessun documento successivo disponibile."),
     ).toBeInTheDocument();
+  });
+
+  it("shows the four announced items separately from the four decisions and editorial coverage", () => {
+    render(<CouncilSessionV0Detail session={reviewedRecord("albo-2026-2491-consiglio-comunale-2026-07-21")} />);
+
+    const nav = screen.getByRole("navigation", { name: "Sezioni della scheda" });
+    expect(within(nav).getByRole("link", { name: "Delibere (4)" })).toHaveAttribute("href", "#documenti-ufficiali");
+    expect(within(nav).getByRole("link", { name: "Ordine del giorno" })).toHaveAttribute("href", "#ordine-del-giorno");
+    const agenda = within(screen.getByRole("region", { name: "Ordine del giorno" }));
+    expect(agenda.getAllByRole("listitem").map((item) => item.textContent?.match(/proposta n. (\d+)/)?.[1]))
+      .toEqual(["1839", "2073", "1719", "485"]);
+    expect(agenda.getByText(/21 luglio, ore 11:00.*22 luglio, ore 12:00.*12:08 del 21 luglio/)).toBeInTheDocument();
+    expect(agenda.getByRole("link", { name: /copia PDF su Delibo/i })).toHaveAttribute(
+      "href", "https://www.delibo.it/api/documento/5Eu0Aj-byUOURwi2",
+    );
+
+    const official = screen.getByRole("region", { name: "Delibere della seduta" });
+    const editorial = screen.getByRole("region", { name: "Copertura della seduta" });
+    expect(official.compareDocumentPosition(editorial) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const links = within(official).getAllByRole("link");
+    expect(links.map((link) => new URL(link.getAttribute("href")!).pathname)).toEqual([
+      "/allegati/2026_2491_38_ALLEG",
+      "/allegati/2026_2492_7_ALLEG",
+      "/allegati/2026_2503_34_ALLEG",
+      "/allegati/2026_2504_12_ALLEG",
+    ]);
+    expect(within(official).getByText(/non l[’']intero ordine del giorno o il verbale/i)).toBeInTheDocument();
+    expect(screen.queryByText("Nessun documento successivo disponibile.")).not.toBeInTheDocument();
   });
 
   it("describes a verified suspended sitting without contradicting its status", () => {
@@ -409,6 +455,10 @@ describe("CouncilSessionV0Card", () => {
     render(<CouncilSessionV0Detail session={session} />);
 
     expect(screen.getByText("Nessun risultato")).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "Sezioni della scheda" });
+    expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Ordine del giorno", "Fonti",
+    ]);
     expect(
       screen.getByText("Nessun articolo o video pertinente trovato."),
     ).toBeInTheDocument();
