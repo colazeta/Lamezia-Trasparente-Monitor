@@ -378,6 +378,41 @@ try {
   await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
   console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
 
+  const rottamazione = "#rottamazione-quinquies";
+  async function checkRottamazioneAt(day, visible) {
+    const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+      source: `const originalDate = Date;
+        const day = ${JSON.stringify(day)};
+        globalThis.Date = class extends originalDate {
+          constructor(...args) { super(...(args.length ? args : [day])); }
+          static now() { return originalDate.parse(day); }
+        };`,
+    });
+    try {
+      await request(`${session}/url`, "POST", { url: app + "/albo/" });
+      await until("Current Albo and relevant Rottamazione notice state", () => run(`
+        const card = document.querySelector("${rottamazione}");
+        return Boolean(document.querySelector("#albo-comune-rilevazione") &&
+          document.querySelector("#voucher-trasporto-scolastico")) && (${visible}
+          ? card?.querySelector("time")?.dateTime === "2026-12-15"
+          : !card);
+      `));
+      if (visible) {
+        for (const url of [
+          "https://comune.lamezia-terme.cz.it/it/news/2053720",
+          "https://www.agenziaentrateriscossione.gov.it/link-esterni/Rottamazione-quinquies-enti-territoriali",
+        ]) {
+          await checkLayout(`${rottamazione} a[href="${url}"]`);
+        }
+      }
+    } finally {
+      await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: clock.identifier });
+    }
+  }
+  await checkRottamazioneAt("2026-12-15T22:59:59Z", true);
+  await checkRottamazioneAt("2026-12-15T23:00:00Z", false);
+  console.log("Mobile Chrome 390px: Rottamazione deadline, two reachable 44px official links and automatic expiry in Rome.");
+
   // A separate non-emulated session keeps the existing mobile assertions intact.
   await request(session, "DELETE");
   session = undefined;
