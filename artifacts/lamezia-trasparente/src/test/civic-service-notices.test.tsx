@@ -62,3 +62,32 @@ describe("school transport voucher civic notice", () => {
     expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
   });
 });
+
+describe("territorial Rottamazione quinquies civic notice", () => {
+  const name = /rottamazione quinquies: domande entro il 15 dicembre/i;
+
+  it("separates the municipal notice from the official online application", () => {
+    render(<CivicServiceNotices now={new Date("2026-12-09T08:00:00Z")} />);
+    const card = within(screen.getByRole("region", { name }));
+    expect(card.getByText("martedì 15 dicembre 2026")).toHaveAttribute("datetime", "2026-12-15");
+    expect(card.getByText(/carichi ammissibili per entrate comunali/)).toBeInTheDocument();
+    expect(card.getByRole("link", { name: /avviso del comune/i })).toHaveAttribute(
+      "href", "https://comune.lamezia-terme.cz.it/it/news/2053720",
+    );
+    expect(card.getByRole("link", { name: /domanda online su ader/i })).toHaveAttribute(
+      "href", "https://www.agenziaentrateriscossione.gov.it/link-esterni/Rottamazione-quinquies-enti-territoriali",
+    );
+  });
+
+  it("does not display as an active notice before verification or after the Rome deadline day", () => {
+    const { rerender } = render(<CivicServiceNotices now={new Date("2026-12-08T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-08T23:00:00Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-15T22:59:59Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-15T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /carta dedicata a te/i })).toBeInTheDocument();
+  });
+});

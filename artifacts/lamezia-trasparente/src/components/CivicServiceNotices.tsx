@@ -8,6 +8,10 @@ const VOUCHER_NOTICE_DATE = "2026-12-07";
 const VOUCHER_DEADLINE_DATE = "2027-01-29";
 const VOUCHER_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2094924";
 const VOUCHER_FORM = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/servizi-sociali/allegato-a-modello-di-domanda.pdf";
+const ROTTAMAZIONE_CHECKED_DATE = "2026-12-09";
+const ROTTAMAZIONE_DEADLINE_DATE = "2026-12-15";
+const ROTTAMAZIONE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2053720";
+const ROTTAMAZIONE_ADER = "https://www.agenziaentrateriscossione.gov.it/link-esterni/Rottamazione-quinquies-enti-territoriali";
 const localDay = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Rome",
   year: "numeric",
@@ -87,10 +91,39 @@ function SchoolTransportVoucherNotice() {
   );
 }
 
+function RottamazioneNotice() {
+  return (
+    <section
+      id="rottamazione-quinquies"
+      aria-labelledby="rottamazione-quinquies-title"
+      className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
+    >
+      <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
+      <h2 id="rottamazione-quinquies-title" className="mt-2 text-lg font-bold text-foreground">
+        Rottamazione quinquies: domande entro il 15 dicembre
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Il Comune indica come termine <time dateTime={ROTTAMAZIONE_DEADLINE_DATE}>martedì 15 dicembre 2026</time>.
+        L’avviso riguarda i carichi ammissibili per entrate comunali affidati alla riscossione
+        dal 2000 al 2023. La domanda si presenta online sul sito dell’Agenzia delle entrate-Riscossione.
+      </p>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={ROTTAMAZIONE_NOTICE}>
+          Avviso del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+        <a className={sourceClass} href={ROTTAMAZIONE_ADER}>
+          Domanda online su AdER <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
   const today = localDay.format(now);
   return (
     <>
+      {today >= ROTTAMAZIONE_CHECKED_DATE && today <= ROTTAMAZIONE_DEADLINE_DATE && <RottamazioneNotice />}
       {today >= CHECKED_DATE && today <= DEADLINE_DATE && <CartaDedicataNotice />}
       {today >= VOUCHER_NOTICE_DATE && today <= VOUCHER_DEADLINE_DATE && <SchoolTransportVoucherNotice />}
     </>
