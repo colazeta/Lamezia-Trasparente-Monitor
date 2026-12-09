@@ -10,6 +10,8 @@ import type {
   CouncilSessionV0Provenance,
 } from "@/data/councilSessionV0";
 
+import { july21CouncilSession } from "./councilSessionJuly21";
+
 const OFFICIAL_ALBO_URL = "https://albo.tinnvision.cloud/?ente=00301390795";
 const COMMISSION_NOTICE_URL =
   "https://albo.tinnvision.cloud/allegati/2026_2648_2_P?ente=00301390795";
@@ -6308,6 +6310,7 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
   commissionSession("2026-08-11"),
   commissionSession("2026-08-10"),
   councilVerifiedSession,
+  july21CouncilSession,
 ];
 
 const reviewedRecordsById = new Map(
