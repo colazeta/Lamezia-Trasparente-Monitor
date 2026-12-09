@@ -901,27 +901,27 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
   "id": "sicurezza-controlli-prefettura-branca-raso-2026",
   "title": "Lamezia, allarme sicurezza dopo l’aggressione durante un furto in casa",
-  "summary": "Oscar Branca e Maria Lucia Raso chiedono di rafforzare i controlli sul territorio cittadino, aumentare i pattugliamenti anche serali e notturni e convocare un tavolo sulla sicurezza in Prefettura.",
+  "summary": "Oscar Branca e Maria Lucia Raso chiedono di rafforzare i controlli sul territorio cittadino, aumentare i pattugliamenti anche serali e notturni e convocare un tavolo sulla sicurezza in Prefettura. Il 7 dicembre chiedono inoltre informazioni sulla strategia comunale, sul coordinamento e sul progetto di videosorveglianza.",
   "promoterId": "oscar-branca-maria-lucia-raso",
   "promoter": "Oscar Branca e Maria Lucia Raso",
   "promoterType": "consigliere",
   "coPromoters": [],
-  "periodLabel": "4 dicembre 2026",
+  "periodLabel": "4–7 dicembre 2026",
   "year": "2026",
   "theme": "Prevenzione dei furti e coordinamento della sicurezza pubblica",
   "threadId": "sicurezza-pubblica-controllo-territorio",
   "threadLabel": "Sicurezza pubblica: controlli e coordinamento territoriale",
   "territorialArea": "Intero territorio comunale di Lamezia Terme",
-  "institutionalRecipient": "Prefetto di Catanzaro e forze dell’ordine",
+  "institutionalRecipient": "Prefetto di Catanzaro, Sindaco di Lamezia Terme e forze dell’ordine",
   "channel": "comunicato",
   "sourceLabel": "LameziaTerme.it — comunicato dei consiglieri",
   "sourceUrl": "https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/",
   "status": "proposta_emersa",
   "linkedActs": [],
-  "verificationNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane.",
+  "verificationNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane. Il comunicato firmato del 7 dicembre ribadisce le richieste e annuncia un’interrogazione al Sindaco sulla strategia comunale, le interlocuzioni con Prefettura e forze dell’ordine e lo stato, i tempi e la copertura territoriale della videosorveglianza. Annuncio, non deposito verificato; nessuna risposta o attuazione accertata. Il Sindaco è esplicitamente indicato tra i destinatari, senza inferenza di competenza.",
   "evidenceLevel": "fonte_stampa",
   "firstSeen": "2026-12-04",
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-07",
   "events": [
     {
       "id": "sicurezza-controlli-prefettura-branca-raso-2026-emersione",
@@ -931,6 +931,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       "summary": "Rafforzare i controlli territoriali, intensificare i pattugliamenti e convocare un tavolo urgente in Prefettura.",
       "sourceLabel": "LameziaTerme.it — comunicato dei consiglieri",
       "sourceUrl": "https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "sicurezza-controlli-prefettura-branca-raso-2026-interrogazione-annunciata-7-dicembre",
+      "date": "2026-12-07",
+      "type": "aggiornamento",
+      "title": "Annunciata interrogazione sulla strategia comunale e sulla videosorveglianza",
+      "summary": "I consiglieri chiedono al Sindaco quali iniziative e interlocuzioni siano state avviate e di indicare avanzamento, tempi di completamento e copertura del progetto di videosorveglianza. L’interrogazione è annunciata, non depositata secondo le evidenze acquisite.",
+      "sourceLabel": "LameziaTerme.it — comunicato firmato dei consiglieri",
+      "sourceUrl": "https://www.lameziaterme.it/rapina-farmacia-furci-branca-raso-piu-sicurezza/",
       "evidenceLevel": "fonte_stampa"
     }
   ]

@@ -114,15 +114,18 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
   "actionTypes": [
     "prevenzione_rischio",
     "rafforzamento_servizio",
-    "coordinamento"
+    "coordinamento",
+    "trasparenza"
   ],
   "measures": [
     "Potenziare i servizi di controllo sul territorio cittadino.",
     "Intensificare i pattugliamenti, anche serali e notturni.",
-    "Convocare un tavolo sulla sicurezza con le istituzioni e le forze dell'ordine interessate."
+    "Convocare un tavolo sulla sicurezza con le istituzioni e le forze dell'ordine interessate.",
+    "Comunicare la strategia comunale e le interlocuzioni con Prefettura e forze dell’ordine.",
+    "Rendere noti avanzamento, tempi di completamento e aree coperte dal progetto di videosorveglianza."
   ],
   "expectedOutcome": "Definire una risposta coordinata alle criticità segnalate.",
-  "editorialNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane."
+  "editorialNote": "Il comunicato del 4 dicembre attribuisce ai consiglieri la richiesta di rafforzare i controlli e convocare un tavolo in Prefettura; il Quotidiano del Sud del 5 dicembre riprende la stessa richiesta e non è una nuova proposta. Non sono verificati i trend dei furti, un deposito, la convocazione del tavolo o l'effettivo rafforzamento dei servizi. Il destinatario è documentato. Le pagine della Prefettura e di Normattiva non sono state leggibili direttamente durante il controllo; competenza not_assessed, senza deduzione dal destinatario. Oggetto cittadino distinto da organico della Polizia Locale, Commissariato o singole aree urbane. Il comunicato firmato del 7 dicembre ribadisce le richieste e annuncia un’interrogazione al Sindaco sulla strategia comunale, le interlocuzioni con Prefettura e forze dell’ordine e lo stato, i tempi e la copertura territoriale della videosorveglianza. Annuncio, non deposito verificato; nessuna risposta o attuazione accertata. Il Sindaco è esplicitamente indicato tra i destinatari, senza inferenza di competenza."
 },
 
   "postazione-ambulanza-ospedale-commissione-sanita-pd-2026": {

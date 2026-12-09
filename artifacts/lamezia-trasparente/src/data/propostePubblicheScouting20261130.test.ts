@@ -395,7 +395,7 @@ describe("Scouting 5 dicembre — regolamento soggiorno e riscaldamento scolasti
 describe("Scouting 6 dicembre — sicurezza e mobilità, gate congiunto",()=>{
  const rows=[
   {id:"polizia-locale-mobilita-serratore-vescio-2026", source:"https://cityonelamezia.it/2026/09/29/polizia-locale-mozione-serratore-vescio-chiarezza-sulla-mobilita-degli-agenti-urgente-rafforzare-lorganico/", recipient:"Sindaco e Amministrazione comunale di Lamezia Terme", status:"respinta", count:5, publicState:"con_seguito", competence:"partially_verified", dates:["2026-09-29","2026-10-12","2026-10-12","2026-12-05"], events:["emersione","discussione","risposta_istituzionale","aggiornamento"]},
-  {id:"sicurezza-controlli-prefettura-branca-raso-2026", source:"https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/", recipient:"Prefetto di Catanzaro e forze dell’ordine", status:"proposta_emersa", count:3, publicState:"segnalata", competence:"not_assessed", dates:["2026-12-04"],events:["emersione"]},
+  {id:"sicurezza-controlli-prefettura-branca-raso-2026", source:"https://www.lameziaterme.it/lamezia-allarme-sicurezza-dopo-aggressione-durante-un-furto-in-casa/", recipient:"Prefetto di Catanzaro, Sindaco di Lamezia Terme e forze dell’ordine", status:"proposta_emersa", count:5, publicState:"segnalata", competence:"not_assessed", dates:["2026-12-04","2026-12-07"],events:["emersione","aggiornamento"]},
  ] as const;
  it("preserva il catalogo ufficiale completo e gli ID univoci",()=>{
   const subjects=getAllPaPublicServiceSubjects(); expect(subjects).toHaveLength(15);
@@ -550,4 +550,17 @@ describe("Scouting 8 dicembre — Costabile, UNICEF, mercato: gate congiunto",()
 ] as const;
  it("mantiene tutte le 15 materie e ID unici",()=>{const s=getAllPaPublicServiceSubjects();expect(s).toHaveLength(15);expect(new Set(s.map(x=>x.code)).size).toBe(15);s.forEach(x=>expect(x.label&&x.uri&&x.schemeUri&&x.authority).toBeTruthy());expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);});
  for(const row of rows) it("verifica "+row.id,()=>{const matches=PUBLIC_PROPOSALS.filter(p=>p.id===row.id);expect(matches).toHaveLength(1);const p=matches[0]!;expect(p.sourceUrl).toBe(row.source);expect(p.institutionalRecipient).toBe(row.recipient);expect(p.threadId).toBe(row.thread);expect(p.status).toBe(row.status);expect(getCanonicalProposalPresentationIds()).toContain(row.id);const c=getCanonicalProposalPresentation(p);expect(c.proposalId).toBe(row.id);expect(c.request).toBeTruthy();expect(c.measures).toHaveLength(row.count);const primary=getProposalPrimaryPaSubject(p);expect(primary.code).toBe(row.primary);expect(primary.source).toBe("schema.gov.it / AgID");const secondary=getProposalSecondaryPaSubjects(p);expect(secondary.map(s=>s.code)).toEqual([...row.secondary]);expect(secondary.every(s=>s.uri!==primary.uri)).toBe(true);const a=getProposalInstitutionalCompetence(p);expect(a.sourceAddressee).toBe(row.recipient);expect(a.publicAddressee).toBeTruthy();expect(a.assessmentStatus).toBe(row.competence);if(row.competence==="not_assessed") expect(a.primaryAuthority).toBeUndefined();else expect(a.primaryAuthority?.sourceUrl).toBeTruthy();const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-8-dec",institutionalRecipient:p.institutionalRecipient});expect(unrelated.assessmentStatus).toBe("not_assessed");expect(unrelated.primaryAuthority).toBeUndefined();expect(p.events.map(e=>e.type)).toEqual([...row.events]);expect(p.events.map(e=>e.date)).toEqual([...row.dates]);expect(new Set(p.events.map(e=>e.id)).size).toBe(p.events.length);expect(p.firstSeen).toBe(row.dates[0]);expect(p.lastUpdated).toBe(row.dates[row.dates.length-1]);const state=getProposalInstitutionalState(p);expect(state.hasFormalization).toBe(row.formal);expect(state.publicState).toBe(row.publicState);expect(state.implementation).toBe("none");expect(getProposalInstitutionalState({...p,status:"proposta_emersa",events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");const g=getProposalGeography(row.id)!;expect(g.scope).toBe(row.scope);expect(g.areas).toEqual([...row.areas]);expect(g.points).toHaveLength(0);expect(isProposalGeoreferenced(row.id)).toBe(false);});
+});
+
+
+describe("Scouting 9 dicembre — aggiornamento Branca–Raso",()=>{
+ it("mantiene la stessa proposta e non trasforma l’interrogazione annunciata in deposito",()=>{
+  const p=PUBLIC_PROPOSALS.find(p=>p.id==="sicurezza-controlli-prefettura-branca-raso-2026")!;
+  expect(PUBLIC_PROPOSALS.filter(x=>x.id===p.id)).toHaveLength(1);
+  expect(p.events.at(-1)?.sourceUrl).toBe("https://www.lameziaterme.it/rapina-farmacia-furci-branca-raso-piu-sicurezza/");
+  expect(p.events.at(-1)?.type).toBe("aggiornamento");
+  expect(getCanonicalProposalPresentation(p).actionTypes).toContain("trasparenza");
+  expect(getProposalInstitutionalState(p).hasFormalization).toBe(false);
+  expect(getProposalInstitutionalState(p).implementation).toBe("none");
+ });
 });
