@@ -251,13 +251,24 @@ try {
   await until("The July Council entry is identified as held, without asserting an official agenda", async () =>
     new URL(await request(session + "/url")).pathname === julyPath &&
       await run("const main = document.querySelector('main'); return Boolean(main?.querySelector('h1')?.innerText === 'Consiglio comunale' && main.innerText.includes('21 luglio 2026') && main.innerText.includes('Svolta') && main.innerText.includes('Delibere ufficiali controllate') && main.innerText.includes('Ordine del giorno non disponibile'));"));
+  const jumpToJulyDocuments = 'nav[aria-label="Sezioni della scheda"] a[href="#documenti-ufficiali"]';
+  const julyAttachments = [
+    "2026_2491_38_ALLEG", "2026_2492_7_ALLEG", "2026_2503_34_ALLEG", "2026_2504_12_ALLEG",
+  ];
+  await until("July shortcut shows only available content", () => run(
+    "const nav = document.querySelector('nav[aria-label=\"Sezioni della scheda\"]'); return Boolean(nav?.querySelector('a[href=\"#documenti-ufficiali\"]')?.innerText.includes('Delibere (4)') && !nav.querySelector('a[href=\"#ordine-del-giorno\"]') && nav.scrollWidth <= nav.clientWidth + 1 && nav.getBoundingClientRect().bottom <= innerHeight);"));
+  await checkLayout(jumpToJulyDocuments);
+  await tap(jumpToJulyDocuments);
+  await until("Four official acts are visible without expanding technical sources", () =>
+    run("const docs = document.querySelector('#documenti-ufficiali'); const disclosure = document.querySelector('#fonti-limiti-v0'); return location.hash === '#documenti-ufficiali' && disclosure && !disclosure.open && arguments[0].every(id => [...(docs?.querySelectorAll('a') ?? [])].some(a => a.hostname === 'albo.tinnvision.cloud' && a.pathname === '/allegati/' + id && a.getClientRects().length));",
+      [julyAttachments]));
+  for (const id of julyAttachments) {
+    await checkLayout('#documenti-ufficiali a[href*="' + id + '"]');
+  }
   const julySources = "#fonti-limiti-v0";
   const julySummary = julySources + " > summary";
   await checkLayout(julySummary);
   await tap(julySummary);
-  const julyAttachments = [
-    "2026_2491_38_ALLEG", "2026_2492_7_ALLEG", "2026_2503_34_ALLEG", "2026_2504_12_ALLEG",
-  ];
   await until("Four official acts and the meeting-time caveat are readable", () =>
     run("const sources = document.querySelector(arguments[0]); const main = document.querySelector('main'); const links = [...main.querySelectorAll('a')].filter(a => a.getClientRects().length); return Boolean(sources?.open && sources.innerText.includes('12:08') && sources.innerText.includes('non è l’orario della convocazione') && arguments[1].every(id => links.some(a => a.hostname === 'albo.tinnvision.cloud' && a.pathname === '/allegati/' + id)) && !links.some(a => a.innerText.trim() === 'Copia archiviata'));",
       [julySources, julyAttachments]));
