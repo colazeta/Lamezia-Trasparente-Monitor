@@ -515,6 +515,19 @@ try {
   }
   console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
 
+  const paolaWorks = 'section[aria-labelledby="opendata-paola-rail-works"]';
+  await until("The Paola replacement-bus notice shows the exact transfer stop and works dates", () => run(`
+    const notice = document.querySelector(arguments[0]);
+    return Boolean(notice?.querySelector('time[datetime="2026-12-13"]') &&
+      notice.querySelector('time[datetime="2027-01-27"]') &&
+      notice.innerText.includes("via Nuova del Porto") &&
+      notice.innerText.includes("Capitaneria di Porto") &&
+      notice.innerText.includes("circa 200 m dalla stazione"));
+  `, [paolaWorks]));
+  await checkLayout(`${paolaWorks} a[href="https://www.rfi.it/it/news-e-media/infomobilita/avvisi/2026/12/13/linea-paola---cosenza-.html"]`);
+  await checkLayout(`${paolaWorks} a[href="https://www.trenitalia.com/it.html"]`);
+  console.log("Mobile Chrome 390px: Paola–Cosenza replacement bus dates, transfer stop and reachable source links.");
+
   const tourismProject = 'section[aria-labelledby="opendata-airport-tourism-project"]';
   await until("A separate regional airport project, not a confirmed passenger service", () => run(`
     const item = document.querySelector(arguments[0]);
