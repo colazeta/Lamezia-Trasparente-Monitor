@@ -479,6 +479,22 @@ describe("OpenData climate territory card", () => {
       .not.toBeInTheDocument();
   });
 
+  it("keeps the airport tourism-desk project separate from confirmed travel information", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    const { unmount } = render(<Opendata />);
+    const project = screen.getByRole("region", { name: "Punto informazioni turistiche negli arrivi" });
+    expect(within(project).getByText(/non conferma l’apertura o gli orari/)).toBeVisible();
+    expect(within(project).getByText(/Non è l’ufficio informazioni passeggeri di SACAL/)).toBeVisible();
+    expect(await screen.findByRole("region", { name: "Orari e avvisi di viaggio" })).not.toContainElement(project);
+    expect(within(project).getByRole("link", { name: "Leggi il decreto regionale n. 21199" })).toHaveAttribute(
+      "href", "https://www.regione.calabria.it/wp-content/uploads/2026/12/20261204-21199-Sacal-Decreto-rettifica.pdf#page=4",
+    );
+    unmount();
+    window.history.replaceState({}, "", "/opendata/");
+    render(<Opendata />);
+    expect(screen.queryByRole("region", { name: "Punto informazioni turistiche negli arrivi" })).not.toBeInTheDocument();
+  });
+
   it("links to railway estimates under mobility without advertising a download", () => {
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     render(<Opendata />);

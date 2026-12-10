@@ -29,6 +29,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import airportTourismDesk from "@/data/lameziaAirportTourismDesk.json";
 import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "@/data/lameziaOpenDataSeriesStatus";
 import { getOpenDataPrimaryDownload } from "@/data/openDataPrimaryDownload";
 import {
@@ -306,6 +307,33 @@ export function Opendata() {
               <MobilityTravelInformation />
               <DomesticChargingGrantNotice />
             </Suspense>
+          )}
+
+          {isMobilityTheme && (
+            <section
+              aria-labelledby="opendata-airport-tourism-project"
+              className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+                Progetto regionale · schema approvato
+              </p>
+              <h2 id="opendata-airport-tourism-project" className="mt-1 font-display text-lg font-bold text-foreground">
+                Punto informazioni turistiche negli arrivi
+              </h2>
+              <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
+                Il <time dateTime={airportTourismDesk.decreeDate}>4 dicembre 2026</time> la Regione Calabria
+                ha approvato un nuovo schema con SACAL: prevede l’uso gratuito di un locale
+                negli arrivi per un punto turistico gestito dalla Regione. Il decreto non
+                conferma l’apertura o gli orari. Non è l’ufficio informazioni passeggeri di SACAL.
+              </p>
+              <a
+                className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href={airportTourismDesk.sourceUrl}
+              >
+                Leggi il decreto regionale n. {airportTourismDesk.decreeNumber}
+                <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
+            </section>
           )}
 
           {isMobilityTheme && (
