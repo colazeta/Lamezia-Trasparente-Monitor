@@ -159,6 +159,46 @@ export function MacchinaComunale() {
       </header>
 
       <section
+        aria-labelledby="piano-assunzioni-heading"
+        className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-6"
+        id="piano-assunzioni"
+      >
+        <p className="text-sm font-semibold text-primary">
+          Atto ufficiale · <time dateTime="2026-12-04">4 dicembre 2026</time>
+        </p>
+        <h2 className="mt-1 font-display text-xl font-bold" id="piano-assunzioni-heading">
+          Assunzioni previste dal Comune
+        </h2>
+        <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
+          Il piano dei fabbisogni 2026–2028 (PIAO, sezione 3.3) prevede
+          {" "}<strong className="text-foreground">28 posti a tempo indeterminato nel 2027</strong>
+          {" "}(allegato D) e{" "}
+          <strong className="text-foreground">9 nel 2028</strong> (allegato F).
+        </p>
+        <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
+          Sono posti programmati, non bandi aperti o assunzioni concluse. Non
+          indicano quante persone sono in servizio e non alimentano gli indicatori
+          dimostrativi qui sotto.
+        </p>
+        <div className="mt-2 flex flex-wrap gap-x-4">
+          <a
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/289887"
+          >
+            Delibera n. 301 e allegati sull’Albo
+            <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </a>
+          <a
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            href="https://www.delibo.it/lamezia-terme-079160/delibere/variazione-al-piao-2026-2028-approvazione-modifica-alla-sottosezione-3-z30tekfSVs3q3Eqb"
+          >
+            Testo archiviato della delibera
+            <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </a>
+        </div>
+      </section>
+
+      <section
         aria-label="Sintesi degli indicatori"
         className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >

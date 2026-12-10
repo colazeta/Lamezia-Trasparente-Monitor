@@ -247,6 +247,21 @@ try {
   await until("The shared URL opens the same Tourism card", () => has(tourist));
   console.log("Mobile Chrome 390px: copy the exact dataset link with one tap and reopen the same Tourism card.");
 
+  await request(`${session}/url`, "POST", { url: app + "/macchina-comunale" });
+  const planLink = '#piano-assunzioni a[href$="/display/289887"]';
+  await until("Official hiring plan is separate from the illustrative staffing table", () => run(`
+    const plan = document.querySelector("#piano-assunzioni");
+    const summary = document.querySelector('[aria-label="Sintesi degli indicatori"]');
+    return Boolean(plan && summary &&
+      plan.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
+      plan.innerText.includes("9 nel 2028") &&
+      plan.innerText.includes("non bandi aperti o assunzioni concluse") &&
+      !summary.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
+      document.querySelector(arguments[0]));
+  `, [planLink]));
+  await checkLayout(planLink);
+  console.log("Mobile Chrome 390px: staffing plan years, explicit limitations, and a reachable official source link.");
+
   const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
   await request(`${session}/url`, "POST", { url: app + "/" });
   await until("Home link to council and commission sessions", () => has(sessionsHome));
