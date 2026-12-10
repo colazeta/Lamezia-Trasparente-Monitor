@@ -95,11 +95,13 @@ const cases = [
     "dates": [
       "2026-10-05",
       "2026-12-01",
-      "2026-12-02"
+      "2026-12-02",
+      "2026-12-09"
     ],
     "events": [
       "emersione",
       "discussione",
+      "aggiornamento",
       "aggiornamento"
     ]
   }
@@ -579,3 +581,6 @@ describe("Scouting 9 dicembre — Italia delle Identità",()=>{
   const g=getProposalGeography(id)!; expect(g.scope).toBe("citywide"); expect(g.areas).toEqual(["intera_citta"]); expect(g.points).toHaveLength(0); expect(isProposalGeoreferenced(id)).toBe(false);
  });
 });
+
+
+describe("Scouting 10 dicembre — Numistrano, seguito riferito",()=>{it("mantiene la discussione senza inferire rigetto o attuazione",()=>{const p=PUBLIC_PROPOSALS.find(x=>x.id==="corso-numistrano-isola-pedonale-natalizia-branca-raso-2026")!;expect(p.events.at(-1)?.sourceUrl).toBe("https://lanuovacalabria.it/lamezia-terme-branca-immacolata-senza-eventi-su-corso-numistrano");expect(p.events.at(-1)?.type).toBe("aggiornamento");expect(p.status).toBe("discussa");expect(getProposalInstitutionalState(p).implementation).toBe("none");expect(getProposalInstitutionalState(p).publicState).toBe("con_seguito");});});

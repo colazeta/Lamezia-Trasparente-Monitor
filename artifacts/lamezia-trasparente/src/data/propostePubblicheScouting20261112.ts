@@ -55,7 +55,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261112 = [
     promoter: "Lidia Vescio",
     promoterType: "consigliere",
     coPromoters: ["Rosamaria Scaramuzzino (ideatrice di Lamezia Respira)"],
-    periodLabel: "29 settembre – 27 novembre 2026",
+    periodLabel: "29 settembre – 4 dicembre 2026",
     year: "2026",
     theme: "Rigenerazione del verde urbano e microforeste",
     threadId: "lamezia-respira-microforesta-2026",
@@ -68,10 +68,10 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261112 = [
     status: "presentata_formalmente",
     linkedActs: ["Mozione prot. n. 76026/26 (citata nella convocazione della III Commissione del 27 novembre 2026)"],
     verificationNote:
-      "Il 29 settembre il deposito era riferito dalla stampa senza riscontro protocollare. La convocazione ufficiale datata 27 novembre, verificata direttamente nel testo della copia archiviata data/public/albo/documents/2026/9a47eedca0f3b0934c0b168efb2b9192630fd79fd08bd87a85542494062480e2.pdf (scheda Albo 287714, allegato 742827), identifica espressamente la mozione prot. n. 76026/26: attesta la registrazione della mozione e la calendarizzazione, non la data esatta del deposito né il testo della mozione originale. Non aggiungere evento deposito con data inferita. La seduta del 30 novembre alle ore 10 è programmata, non accertata come svolta; nessuna approvazione o attuazione. Il termine di 90 giorni è una richiesta nella mozione riferita, non una scadenza amministrativa vigente. La fonte del 3 ottobre descrive ampliamenti partecipativi e possibili interventi di depavimentazione, non un progetto esecutivo. Metodo Miyawaki, impatti ecologici e sicurezza sono ipotesi da sottoporre a verifica tecnica; non attribuire efficacia provata. Area non selezionata, nessuna coordinata. Destinatario distinto dall'ente competente, che resta not_assessed.",
+      "Il 29 settembre il deposito era riferito dalla stampa senza riscontro protocollare. La convocazione ufficiale datata 27 novembre, verificata direttamente nel testo della copia archiviata data/public/albo/documents/2026/9a47eedca0f3b0934c0b168efb2b9192630fd79fd08bd87a85542494062480e2.pdf (scheda Albo 287714, allegato 742827), identifica espressamente la mozione prot. n. 76026/26: attesta la registrazione della mozione e la calendarizzazione, non la data esatta del deposito né il testo della mozione originale. Non aggiungere evento deposito con data inferita. La seduta del 30 novembre alle ore 10 è programmata, non accertata come svolta; nessuna approvazione o attuazione. Il termine di 90 giorni è una richiesta nella mozione riferita, non una scadenza amministrativa vigente. La fonte del 3 ottobre descrive ampliamenti partecipativi e possibili interventi di depavimentazione, non un progetto esecutivo. Metodo Miyawaki, impatti ecologici e sicurezza sono ipotesi da sottoporre a verifica tecnica; non attribuire efficacia provata. Area non selezionata, nessuna coordinata. Destinatario distinto dall'ente competente, che resta not_assessed. La mozione regionale n. 72 del 4 dicembre, firmata da Ernesto Alecci, Giuseppe Falcomatà, Rosellina Madeo e Giuseppe Ranuccio, cita espressamente Lamezia Respira e propone un programma regionale di rigenerazione urbana. La banca dati regionale riporta presentazione il 3 dicembre e testo datato 4 dicembre; nessuna discussione indicata. È un'iniziativa regionale collegata, non deposito ulteriore, recepimento o attuazione della mozione comunale. Non è accertato lo svolgimento della seduta comunale del 30 novembre.",
     evidenceLevel: "ricostruzione_multi_fonte",
     firstSeen: "2026-09-29",
-    lastUpdated: "2026-11-27",
+    lastUpdated: "2026-12-04",
     events: [
       {
         id: "lamezia-respira-mozione-microforesta-riferita-2026-09-29",
@@ -103,6 +103,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261112 = [
         "summary": "La convocazione ufficiale del 27 novembre fissa la seduta al 30 novembre alle ore 10, cita la mozione prot. n. 76026/26 e prevede l'audizione dell'arch. Gioacchino Miriello. La registrazione della mozione è documentata dal riferimento protocollare; data di deposito e testo originale non acquisiti. Nessuna discussione, approvazione o attuazione accertata.",
         "sourceLabel": "Comune di Lamezia Terme — Albo 287714, allegato 742827; copia immutabile verificata nel repository",
         "sourceUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/287714?p_p_state=exclusive&p_p_state=pop_up",
+        "evidenceLevel": "fonte_ufficiale"
+      },
+      {
+        "id": "lamezia-respira-mozione-regionale-citta-cura-2026-12-04",
+        "date": "2026-12-04",
+        "type": "aggiornamento",
+        "title": "La mozione regionale Città della Cura richiama Lamezia Respira",
+        "summary": "La mozione regionale n. 72 cita il percorso lametino e propone criteri di finanziamento per microforeste, depavimentazione, accessibilità, co-progettazione e monitoraggio. È un atto distinto; nessuna approvazione, recepimento o attuazione comunale dimostrati.",
+        "sourceLabel": "Consiglio regionale della Calabria — mozione n. 72 del 4 dicembre 2026 (presentazione indicata il 3 dicembre)",
+        "sourceUrl": "https://www.consiglioregionale.calabria.it/portale/BancheDati/SindacatoIspettivo/DettaglioIIM?leg=13&numero=72&tipo=MOZIONE&titolo=Istituzione+del+Programma+regionale+%22Citt%C3%A0+della+Cura%22+per+la+rigenerazione+urbana,+la+microforestazione,+la+depavimentazione+e+l'Urbanistica+di+Genere.",
         "evidenceLevel": "fonte_ufficiale"
       },
     ],

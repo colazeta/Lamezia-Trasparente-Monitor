@@ -13,7 +13,7 @@ import { getProposalGeography, isProposalGeoreferenced } from "./proposalGeograp
 
 const cases = [
   { id: "nuovo-cimitero-monumentale-studio-de-biase-2026", promoter: "salvatore-de-biase", first: "2026-11-11", last: "2026-11-11", primary: "5", secondary: ["2"], events: 1 },
-  { id: "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026", promoter: "lidia-vescio", first: "2026-09-29", last: "2026-11-27", primary: "11", secondary: ["5"], events: 3 },
+  { id: "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026", promoter: "lidia-vescio", first: "2026-09-29", last: "2026-12-04", primary: "11", secondary: ["5"], events: 4 },
   { id: "reu-verifica-adeguamento-v-commissione-vescio-2026", promoter: "quinta-commissione-consiliare-lamezia-terme", first: "2026-09-28", last: "2026-09-28", primary: "5", secondary: [], events: 1 },
 ] as const;
 
@@ -52,9 +52,12 @@ describe("Scouting 12 novembre: gate end-to-end sugli stessi tre proposal ID", (
       expect(p.linkedActs).toHaveLength(calendarized ? 1 : 0);
       if (calendarized) {
         expect(p.linkedActs[0]).toContain("76026/26");
-        expect(p.events.map(e=>e.type)).toEqual(["emersione","aggiornamento","calendarizzazione"]);
+        expect(p.events.map(e=>e.type)).toEqual(["emersione","aggiornamento","calendarizzazione","aggiornamento"]);
         expect(p.events[2]?.date).toBe("2026-11-27");
         expect(p.events[2]?.evidenceLevel).toBe("fonte_ufficiale");
+        expect(p.events[3]?.date).toBe("2026-12-04");
+        expect(p.events[3]?.sourceUrl).toBe("https://www.consiglioregionale.calabria.it/portale/BancheDati/SindacatoIspettivo/DettaglioIIM?leg=13&numero=72&tipo=MOZIONE&titolo=Istituzione+del+Programma+regionale+%22Citt%C3%A0+della+Cura%22+per+la+rigenerazione+urbana,+la+microforestazione,+la+depavimentazione+e+l'Urbanistica+di+Genere.");
+        expect(p.events[3]?.evidenceLevel).toBe("fonte_ufficiale");
       }
 
       const canonical = getCanonicalProposalPresentation(p);
