@@ -202,6 +202,16 @@ try {
   const tourismFilter = 'button[aria-label="Turismo: 1 dataset"]';
   const touristButton = `#opendata-open-${touristId}`;
   await until("The Tourism filter on the default catalog", () => has(tourismFilter));
+  const municipalSource = "#opendata-official-catalog";
+  await checkLayout(municipalSource);
+  assert.equal(await run(`
+    const link = document.querySelector(arguments[0]);
+    const rect = link.getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom < innerHeight && rect.height >= 44 &&
+      link.href === "https://opendata.comune.lamezia-terme.cz.it/" &&
+      link.innerText.includes("Open Data del Comune");
+  `, [municipalSource]), true, "The official municipal Open Data source must be reachable in the first phone viewport");
+  console.log("Mobile Chrome 390px: the official municipal Open Data portal is available directly above the theme filters.");
   await checkLayout(tourismFilter);
   assert.equal(await run(`
     const filter = document.querySelector(arguments[0]);

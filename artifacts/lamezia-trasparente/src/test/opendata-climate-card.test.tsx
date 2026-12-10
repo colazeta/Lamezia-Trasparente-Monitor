@@ -587,7 +587,12 @@ describe("OpenData climate territory card", () => {
       isError: true, data: undefined,
     } as ReturnType<typeof useGetOpendataFeedStatus>);
     render(<Opendata />);
+    const officialLink = screen.getByRole("link", { name: "Cerca sul portale Open Data del Comune" });
+    expect(officialLink).toBeVisible();
+    expect(officialLink).toHaveAttribute("href", "https://opendata.comune.lamezia-terme.cz.it");
     fireEvent.click(screen.getByText("Catalogo completo del Comune"));
+    expect(screen.queryByRole("searchbox", { name: "Cerca nel catalogo comunale" })).not.toBeInTheDocument();
+    expect(screen.queryByText("API e riuso dei dati")).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Il catalogo non è consultabile da questa pagina");
     expect(screen.getByText("Data dell’ultima sincronizzazione non disponibile.")).toBeVisible();
     expect(screen.queryByText("Nessun dataset corrisponde alla ricerca.")).not.toBeInTheDocument();
@@ -595,6 +600,21 @@ describe("OpenData climate territory card", () => {
       "href", "https://opendata.comune.lamezia-terme.cz.it",
     );
     expect(screen.getByRole("heading", { name: "Famiglie di dataset" })).toBeVisible();
+  });
+
+  it("keeps a reader's query editable if the filtered request fails", async () => {
+    const { rerender } = render(<Opendata />);
+    fireEvent.click(screen.getByText("Catalogo completo del Comune"));
+    const input = screen.getByRole("searchbox", { name: "Cerca nel catalogo comunale" });
+    input.focus();
+    fireEvent.change(input, { target: { value: "mobilità" } });
+    vi.mocked(useListOpendataDatasets).mockReturnValue({
+      isLoading: false, isError: true, data: undefined,
+    } as ReturnType<typeof useListOpendataDatasets>);
+    rerender(<Opendata />);
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue("mobilità");
+    expect(screen.getByRole("status")).toHaveTextContent("Puoi cercare i dataset sul portale comunale.");
   });
 
   it("reports zero matches only after a successful empty search", async () => {
