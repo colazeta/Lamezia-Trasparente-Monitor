@@ -396,7 +396,9 @@ try {
     const data = document.querySelector(arguments[0]);
     const trip = document.querySelector(arguments[1]);
     const rect = data.getBoundingClientRect();
+    const themes = document.querySelector('[aria-label="Filtri per tema Open Data"]');
     return rect.top >= 0 && rect.top + 44 <= innerHeight &&
+      Boolean(data.compareDocumentPosition(themes) & Node.DOCUMENT_POSITION_FOLLOWING) &&
       Boolean(data.compareDocumentPosition(trip) & Node.DOCUMENT_POSITION_FOLLOWING);
   `, [airportDataButton, tripHeading]), true, "Airport data must be reachable within the first mobile viewport, before trip notices");
   await tap(airportDataButton);
