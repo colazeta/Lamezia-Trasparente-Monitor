@@ -506,6 +506,14 @@ Poiché l'ordine del giorno ufficiale non è stato acquisito, la scheda espone i
 - Allegato istituzionale 748650, controllato l’8 dicembre, SHA-256 `f4f5a8764cf319f5e2a636f5c8b9f79cac25ed8c9335165ccd49547a50672aa9`. Il documento non è ripubblicato: il rinvio al Comune può non essere più disponibile dopo la scadenza.
 - L’allegato convoca la VI Commissione il 10 e l’11 dicembre alle 10:00 (ora italiana), con un solo punto comune sulle infrastrutture di ricarica ad accesso pubblico. Sede non indicata. Non attesta svolgimento, presenze, voto o approvazione. Due ricerche mirate non hanno trovato copertura associabile con precisione; ripetere il controllo nelle finestre ordinarie.
 
+### Human Decision Ledger — iniziative sportive natalizie e IV Commissione del 9–11 dicembre
+
+- Parallel Search ha individuato tre pagine pubblicate il 10 dicembre 2026; le pagine originali di [LameziaInforma](https://www.lameziainforma.it/sport/2026/12/10/tra-domeniche-di-sport-allaperto-alternate-annunciate-nei-tre-centri-urbani-lametini/70759/), [LameziaTerme.it](https://www.lameziaterme.it/natale-piazze-di-lamezia-diventano-palestre-cielo-aperto/) e [il Lametino](https://www.lametino.it/eventi/natale-a-lamezia-tre-domeniche-di-sport-nelle-piazze-per-bambini-e-famiglie.html) sono state verificate direttamente. Descrivono tre domeniche sportive nel cartellone natalizio e citano l’assessore allo Sport Salvatore Pirelli: gli stessi elementi distintivi del secondo punto dell’ordine del giorno ufficiale della IV Commissione.
+- Nessuna delle tre pagine menziona la IV Commissione o una specifica seduta. I collegamenti sono quindi classificati `agenda_item`, non `same_session`, e non provano convocazione, programmazione, svolgimento, trattazione, presenze, completezza, votazioni o esiti. Non modificano `agenda`, `sessionStatus`, `liveStreaming`, `recording` o altri campi ufficiali.
+- Le tre testate riprendono la stessa comunicazione dei consiglieri Antonio Lorena e Davide Mastroianni e non costituiscono conferme indipendenti. Sono conservate come collegamenti editoriali distinti per attribuzione e tracciabilità, senza archiviare testo integrale o immagini.
+- La pubblicazione Albo 2026/3995 programma tre sedute della IV Commissione il 9, 10 e 11 dicembre alle 11:00 e presenta i tre punti come agenda comune, senza assegnarli a una giornata. I collegamenti sono pertanto mostrati nelle tre schede, senza inferire in quale seduta il tema sia stato trattato.
+- La V Commissione del 9 dicembre conserva un `contextResearch` separato e `checked_no_match`: il tema sportivo non appartiene al suo ordine del giorno. Il controllo diretto dell’Albo non ha restituito una pubblicazione 2026/4003 e non sono emerse nuove sedute o fonti audiovisive precise.
+
 ## Limiti residui
 
 - L'export corrente dell'Albo non è un archivio storico completo.
