@@ -522,6 +522,33 @@ try {
   }
   console.log("Mobile Chrome 390px: both VI Commission notices open the correct agenda and distinguish the official source from an archived copy.");
 
+  const shareMeeting = "#seduta-copy-link";
+  await checkLayout(shareMeeting);
+  await cdp("Browser.grantPermissions", { origin: app, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] });
+  await tap(shareMeeting);
+  await until("Successful commission link feedback", () => run(
+    'return [...document.querySelectorAll("[role=status]")].some(el => el.textContent.trim() === "Link copiato.")',
+  ));
+  const sharedViUrl = await request(`${session}/execute/async`, "POST", { script: `
+    const done = arguments[arguments.length - 1];
+    navigator.clipboard.readText().then(done).catch(() => done(null));
+  `, args: [] });
+  assert.equal(sharedViUrl, app + "/convocazioni/albo-2026-290179-commissione-vi-2026-12-11");
+  await cdp("Browser.resetPermissions", {});
+  assert.equal(await run(`
+    return [...document.querySelectorAll("a")].some(a => a.textContent.trim() === "Torna ai risultati" &&
+      new URLSearchParams(a.search).get("q")?.includes("infrastrutture di ricarica"));
+  `), true, "Copying the detail must not discard the archive search");
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: sharedViUrl });
+  await until("The shared link reopens the same independent agenda", () => run(`
+    const main = document.querySelector("main");
+    return Boolean(main?.querySelector("h1")?.textContent.includes("VI Commissione") &&
+      main.innerText.includes("11 dicembre 2026 alle ore 10:00") &&
+      [...main.querySelectorAll("a")].some(a => a.textContent.trim() === "Torna alle convocazioni"));
+  `));
+  console.log("Mobile Chrome 390px: copy and reopen the correct official-source-linked commission agenda without sharing the archive search.");
+
   const voucherDay = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: `if (location.pathname.replace(/\\/$/, "") === "/albo") {
       const actualDate = Date;

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useRoute, Link } from "wouter";
 import {
   useGetSeduta,
@@ -16,12 +17,15 @@ import {
   Layers,
   GitMerge,
   ChevronRight,
+  Link2,
 } from "lucide-react";
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
@@ -58,6 +62,45 @@ function formatDate(value: string | null | undefined) {
   return Number.isNaN(d.getTime())
     ? "—"
     : format(d, "dd MMMM yyyy", { locale: it });
+}
+
+function SessionShareLink({ sessionId }: { sessionId: string }) {
+  const [result, setResult] = useState<{ copied: boolean; url: string } | null>(null);
+
+  async function copyLink() {
+    // Share the reviewed detail only, never the visitor's archive query or fragment.
+    const appBase = new URL(import.meta.env.BASE_URL, window.location.origin);
+    const url = new URL(`convocazioni/${encodeURIComponent(sessionId)}`, appBase).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      setResult({ copied: true, url });
+    } catch {
+      setResult({ copied: false, url });
+    }
+  }
+
+  return (
+    <>
+      <Button id="seduta-copy-link" className="min-h-11" type="button" variant="outline" onClick={copyLink}>
+        <Link2 aria-hidden="true" className="h-4 w-4" />
+        Copia link
+      </Button>
+      <div className={result ? "basis-full" : "sr-only"}>
+        <p className="text-sm text-muted-foreground" role="status">
+          {result ? result.copied ? "Link copiato." : "Copia il link dalla casella qui sotto." : ""}
+        </p>
+        {result && !result.copied && (
+          <Input
+            aria-label="Link alla scheda convocazione"
+            className="mt-1 h-11 max-w-lg"
+            onFocus={(event) => event.currentTarget.select()}
+            readOnly
+            value={result.url}
+          />
+        )}
+      </div>
+    </>
+  );
 }
 
 export function SedutaDetail() {
@@ -128,13 +171,18 @@ export function SedutaDetail() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
-      <Link
-        href={archiveHref}
-        className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        {hasArchiveQuery ? "Torna ai risultati" : "Torna alle convocazioni"}
-      </Link>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <Link
+          href={archiveHref}
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          {hasArchiveQuery ? "Torna ai risultati" : "Torna alle convocazioni"}
+        </Link>
+        {reviewedSession?.provenance && (
+          <SessionShareLink key={reviewedSession.id} sessionId={reviewedSession.id} />
+        )}
+      </div>
 
       {staticSession ? (
         <>
