@@ -537,6 +537,27 @@ describe("OpenData climate territory card", () => {
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
   });
 
+  it("shows three historical station movements separately from the 2025 RFI link and the dataset catalog", () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    const { unmount } = render(<Opendata />);
+    const sample = screen.getByRole("region", { name: "Salite e discese dai treni regionali" });
+    const pane = within(sample);
+    expect(pane.getByText(/cinque giorni feriali/)).toHaveTextContent(/novembre 2023.*soli treni regionali/);
+    expect(pane.getByText(/non persone distinte/)).toHaveTextContent(/non misura il traffico attuale/);
+    expect(pane.getByText("Lamezia Terme Centrale").nextElementSibling).toHaveTextContent(/^2\.053$/);
+    expect(pane.getByText("Lamezia Terme Nicastro").nextElementSibling).toHaveTextContent(/^445$/);
+    expect(pane.getByText("Lamezia Terme Sambiase").nextElementSibling).toHaveTextContent(/^80,4$/);
+    const source = pane.getByRole("link", { name: "Regione Calabria: leggi la tabella 11" });
+    expect(source).toHaveAttribute("href", "https://www.regione.calabria.it/wp-content/uploads/2025/10/Relazione-annuale-del-Trasporto-Pubblico-Locale-anno-2023.pdf#page=70");
+    expect(source).not.toHaveAttribute("download");
+    expect(pane.queryByRole("link", { name: /mappa RFI/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
+    unmount();
+    window.history.replaceState({}, "", "/opendata/");
+    render(<Opendata />);
+    expect(screen.queryByRole("region", { name: "Salite e discese dai treni regionali" })).not.toBeInTheDocument();
+  });
+
   it("separates nursery capacity, funded 2026 targets and the IFEL 2027 framework", async () => {
     window.history.replaceState({}, "", "/opendata/?tema=population-society");
     render(<Opendata />);

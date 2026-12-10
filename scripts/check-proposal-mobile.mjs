@@ -506,6 +506,17 @@ try {
       await run("return document.activeElement?.matches(arguments[0]) && Boolean(document.querySelector(arguments[1]))",
         [airportDataButton, tripHeading]));
   console.log("Mobile Chrome 390px: open the airport data from the first Mobility viewport, then return to the same control and keep travel notices.");
+  const regionalRailSample = 'section[aria-labelledby="opendata-regional-rail-sample"]';
+  await checkLayout(`${regionalRailSample} a`);
+  assert.equal(await run(`
+    const sample = document.querySelector(arguments[0]);
+    const rfi = document.querySelector('section[aria-labelledby="opendata-rail-reference"]');
+    const values = [...sample.querySelectorAll("dd")].map((dd) => dd.textContent.trim());
+    return values.join(" / ") === "2.053 / 445 / 80,4" &&
+      sample.innerText.includes("novembre 2023") && sample.innerText.includes("non misura il traffico attuale") &&
+      rfi.innerText.includes("2025") && !rfi.contains(sample);
+  `, [regionalRailSample]), true, "Historical volumes and RFI estimates must be distinct");
+  console.log("Mobile Chrome 390px: the three historical regional station volumes have a separate, reachable source link.");
   const travelJump = 'a[href="#opendata-travel-information"]';
   await checkLayout(travelJump);
   assert.equal(await run(`
