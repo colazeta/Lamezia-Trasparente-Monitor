@@ -122,7 +122,7 @@ function assessCivicEvidence(
   const strongestSourceType = strongestCivicEvidenceSourceType(
     evidence.sources,
   );
-  const hasPunctualSource = hasCivicPunctualSource(evidence.sources);
+  const hasPunctualPrimarySource = hasCivicPunctualPrimarySource(evidence.sources);
   const reasonCodes: CivicEvidenceReasonCode[] = [];
   let effectiveStatus = declaredStatus;
   let canShowAsVerified = declaredStatus === "verified";
@@ -191,7 +191,7 @@ function assessCivicEvidence(
     canShowAsVerified = false;
   }
 
-  if (sensitivity === "nominal_vote" && !hasPunctualSource) {
+  if (sensitivity === "nominal_vote" && !hasPunctualPrimarySource) {
     reasonCodes.push("punctual_source_required");
     effectiveStatus = lessVerifiedStatus(effectiveStatus, "missing_source");
     canShowAsVerified = false;
@@ -217,11 +217,13 @@ function assessCivicEvidence(
   });
 }
 
-function hasCivicPunctualSource(
+function hasCivicPunctualPrimarySource(
   sources: readonly CivicEvidenceSource[] | undefined,
 ): boolean {
   return (sources ?? []).some((source) => {
-    if (source.type === "missing") {
+    // The same source must be both primary and punctual; a secondary
+    // reference cannot supply the missing identifier of a primary document.
+    if (source.type !== "primary") {
       return false;
     }
 
