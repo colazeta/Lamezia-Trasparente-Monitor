@@ -608,6 +608,7 @@ describe("OpenData climate territory card", () => {
     const input = screen.getByRole("searchbox", { name: "Cerca nel catalogo comunale" });
     input.focus();
     fireEvent.change(input, { target: { value: "mobilità" } });
+    await waitFor(() => expect(useListOpendataDatasets).toHaveBeenLastCalledWith({ search: "mobilità" }));
     vi.mocked(useListOpendataDatasets).mockReturnValue({
       isLoading: false, isError: true, data: undefined,
     } as ReturnType<typeof useListOpendataDatasets>);
@@ -615,6 +616,9 @@ describe("OpenData climate territory card", () => {
     expect(input).toHaveFocus();
     expect(input).toHaveValue("mobilità");
     expect(screen.getByRole("status")).toHaveTextContent("Puoi cercare i dataset sul portale comunale.");
+    fireEvent.change(input, { target: { value: "" } });
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue("");
   });
 
   it("reports zero matches only after a successful empty search", async () => {

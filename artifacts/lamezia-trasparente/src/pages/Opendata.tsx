@@ -697,7 +697,7 @@ function MunicipalCatalog({
   const catalogUnavailable = isError || (!isLoading && !Array.isArray(catalogResponse));
   const hasNoCatalog = catalogUnavailable && datasets.length === 0;
   // Do not remove the field mid-edit if a filtered request fails.
-  const showSearch = !hasNoCatalog || search.length > 0;
+  const showSearch = !hasNoCatalog || search.length > 0 || debouncedSearch.length > 0;
   const { data: feedStatus } = useGetOpendataFeedStatus();
   const lastSync = formatPublicTimeField(feedStatus?.lastUpdatedAt, "dd MMM yyyy, HH:mm");
   return (
