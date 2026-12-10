@@ -24,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -233,9 +234,16 @@ function AlboRecordDialog({
       }}
     >
       {item && (
-        <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
+        <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto" withCloseButton={false}>
+          <div className="sticky top-0 z-10 -mx-2 flex justify-end bg-background px-2 py-2">
+            <DialogClose asChild>
+              <Button className="min-h-11" type="button" variant="outline">
+                Torna all’archivio
+              </Button>
+            </DialogClose>
+          </div>
           <DialogHeader>
-            <DialogTitle className="pr-6 font-display text-xl leading-snug">
+            <DialogTitle className="font-display text-xl leading-snug">
               {item.presentation.display_title}
             </DialogTitle>
             <DialogDescription>
@@ -517,7 +525,8 @@ function CurrentItemCard({
           variant="outline"
           size="sm"
           onClick={(event) => onSelect(item, event.currentTarget)}
-          className="shrink-0"
+          aria-label={`Apri scheda: ${item.presentation.display_title}${item.publication_number ? ` (pubbl. ${item.publication_number})` : ""}`}
+          className="min-h-11 shrink-0"
         >
           Apri scheda
           <FileText className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
@@ -619,12 +628,12 @@ function AlboArchive({
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder="Cerca titolo, numero, ufficio…"
-            className="pl-9"
+            className="min-h-11 pl-9"
           />
         </div>
 
         <Select value={sectorFilter} onValueChange={onSectorChange}>
-          <SelectTrigger aria-label="Filtra per settore">
+          <SelectTrigger aria-label="Filtra per settore" className="min-h-11">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -638,7 +647,7 @@ function AlboArchive({
         </Select>
 
         <Select value={actCategoryFilter} onValueChange={onActCategoryChange}>
-          <SelectTrigger aria-label="Filtra per tipologia">
+          <SelectTrigger aria-label="Filtra per tipologia" className="min-h-11">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

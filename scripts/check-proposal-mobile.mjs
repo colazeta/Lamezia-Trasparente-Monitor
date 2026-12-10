@@ -674,6 +674,42 @@ try {
       searchRect?.top > headingRect.bottom && searchRect.bottom <= innerHeight;
   `));
   console.log("Mobile Chrome 390px: header shortcut jumps past service notices to the Albo search and focuses its heading.");
+  const alboSearch = 'input[aria-label="Cerca atti Albo"]';
+  const alboResult = '[aria-label="Risultati Albo"] button[aria-label^="Apri scheda: "]';
+  for (const selector of [alboSearch, '[aria-label="Filtra per settore"]', '[aria-label="Filtra per tipologia"]']) {
+    await checkLayout(selector);
+  }
+  const query = await run(`
+    const results = document.querySelector('[aria-label="Risultati Albo"]');
+    return [...results.querySelectorAll("span")].map(el => el.textContent.trim())
+      .find(line => line.startsWith("Pubbl. "))?.slice(7);
+  `);
+  assert.ok(query, "A public archive result must expose a publication number");
+  const alboField = await request(`${session}/element`, "POST", { using: "css selector", value: alboSearch });
+  await request(`${session}/element/${alboField["element-6066-11e4-a52e-4f735466cecf"]}/value`, "POST", { text: query });
+  await until("Identifiable filtered Albo search result", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("q") === query &&
+    await has(alboResult));
+  await checkLayout(alboResult);
+  await tap(alboResult);
+  const closeAlboDetails = '[role="dialog"] button';
+  await until("The public Albo details and its 44px return control settle after opening", () => run(`
+    const close = document.querySelector(arguments[0]);
+    const dialog = close?.closest('[role="dialog"]');
+    // Bounding boxes are still scaled while the modal's entrance animation runs.
+    return close?.textContent.trim() === "Torna all’archivio" &&
+      Boolean(new URLSearchParams(location.search).get("atto")) &&
+      dialog.getAnimations().every(animation => animation.playState === "finished");
+  `, [closeAlboDetails]));
+  await checkLayout(closeAlboDetails);
+  await tap(closeAlboDetails);
+  await until("Return to the same filtered Albo result", () => run(`
+    return !document.querySelector('[role="dialog"]') &&
+      document.querySelector(arguments[0])?.value === arguments[1] &&
+      document.activeElement?.matches(arguments[2]);
+  `, [alboSearch, query, alboResult]));
+  console.log("Mobile Chrome 390px: filter, open and return from an Albo act with 44px controls and the same result in focus.");
+
   await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
   console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
 
