@@ -58,6 +58,8 @@ try {
   session = `/session/${started.sessionId}`;
 
   const run = (script, args = []) => request(`${session}/execute/sync`, "POST", { script, args });
+  const cdp = (cmd, params) =>
+    request(`${session}/goog/cdp/execute`, "POST", { cmd, params });
   const first = `section[aria-label="Sedute collegate"] a[href="${meetingPath}"]`;
   const second = `section[aria-label="Proposte civiche collegate"] a[href="${proposalPath}"]`;
   const has = (selector) => run("return Boolean(document.querySelector(arguments[0]))", [selector]);
@@ -196,9 +198,23 @@ try {
   const touristId = "lamezia-tourist-stays-2025";
   const tourist = 'section[aria-labelledby="tourist-stays-heading"]';
   const months = `${tourist} summary`;
-  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=tourism-stays" });
+  await request(`${session}/url`, "POST", { url: app + "/opendata/" });
+  const tourismFilter = 'button[aria-label="Turismo: 1 dataset"]';
   const touristButton = `#opendata-open-${touristId}`;
-  await until("Tourism dataset in its own theme", () => has(touristButton));
+  await until("The Tourism filter on the default catalog", () => has(tourismFilter));
+  await checkLayout(tourismFilter);
+  assert.equal(await run(`
+    const filter = document.querySelector(arguments[0]);
+    const stats = document.querySelector("#opendata-catalog-statistics-title");
+    const rect = filter.getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom < innerHeight &&
+      Boolean(filter.compareDocumentPosition(stats) & Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [tourismFilter]), true, "Tourism must be in the first phone viewport before catalog statistics, without scrolling");
+  await tap(tourismFilter);
+  await until("Tourism dataset in its own theme", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("tema") === "tourism-stays" &&
+      await has(touristButton));
+  console.log("Mobile Chrome 390px: the Tourism filter is in the first viewport; tap it to show the dataset before catalog statistics.");
   await checkLayout(touristButton);
   await tap(touristButton);
   await until("Tourist-stays detail, official totals and coverage break", async () =>
@@ -227,6 +243,51 @@ try {
   assert.equal(csvResponse.ok, true);
   assert.match(await csvResponse.text(), /079160;2025-08;7089;13683;Istat/);
   console.log("Mobile Chrome 390px: Tourism theme, source-verified totals, month table, no overflow and working CSV.");
+
+  const share = "#opendata-copy-dataset-link";
+  await checkLayout(share);
+  await cdp("Browser.grantPermissions", { origin: app, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] });
+  await tap(share);
+  await until("Successful clipboard feedback", () => run(
+    'return [...document.querySelectorAll("[role=status]")].some(el => el.textContent.trim() === "Link copiato.")',
+  ));
+  const copied = await request(`${session}/execute/async`, "POST", { script: `
+    const done = arguments[arguments.length - 1];
+    navigator.clipboard.readText().then(done).catch(() => done(null));
+  `, args: [] });
+  assert.equal(copied, `${app}/opendata/?tema=tourism-stays&dataset=${touristId}`);
+  await cdp("Browser.resetPermissions", {});
+  await request(`${session}/url`, "POST", { url: copied });
+  await until("The shared URL opens the same Tourism card", () => has(tourist));
+  console.log("Mobile Chrome 390px: copy the exact dataset link with one tap and reopen the same Tourism card.");
+
+  await request(`${session}/url`, "POST", { url: app + "/macchina-comunale" });
+  const planLink = '#piano-assunzioni a[href$="/display/289887"]';
+  await until("Official hiring plan is separate from the illustrative staffing table", () => run(`
+    const plan = document.querySelector("#piano-assunzioni");
+    const summary = document.querySelector('[aria-label="Sintesi degli indicatori"]');
+    return Boolean(plan && summary &&
+      plan.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
+      plan.innerText.includes("9 nel 2028") &&
+      plan.innerText.includes("non bandi aperti o assunzioni concluse") &&
+      !summary.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
+      document.querySelector(arguments[0]));
+  `, [planLink]));
+  await checkLayout(planLink);
+  console.log("Mobile Chrome 390px: staffing plan years, explicit limitations, and a reachable official source link.");
+  const staffingLink = '#dotazione-comunale a[href$="/display/289887"]';
+  await until("Dated staff counts are distinct from the recruitment plan", () => run(`
+    const staffing = document.querySelector("#dotazione-comunale");
+    const plan = document.querySelector("#piano-assunzioni");
+    const values = staffing && [...staffing.querySelectorAll("dd")].map(el => el.innerText);
+    return Boolean(staffing && plan && values.join("/") === "218/365/147" &&
+      staffing.querySelector('time[datetime="2026-11-01"]') &&
+      staffing.innerText.includes("40,27%") &&
+      staffing.innerText.includes("Non indica il personale oggi") &&
+      !plan.innerText.includes("218"));
+  `));
+  await checkLayout(staffingLink);
+  console.log("Mobile Chrome 390px: 218 filled, 365 establishment and 147 vacant are scoped to the municipal annex, separate from planned hires and illustrative data.");
 
   const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
   await request(`${session}/url`, "POST", { url: app + "/" });
@@ -341,6 +402,28 @@ try {
   await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
   await until("Airport parking guidance in Mobility", () =>
     run(`return Boolean(document.querySelector(arguments[0])?.innerText.includes("20 minuti gratuiti"))`, [parking]));
+  const airportDataButton = "#opendata-open-lamezia-air-traffic-monthly";
+  const tripHeading = "#opendata-travel-information";
+  await checkLayout(airportDataButton);
+  assert.equal(await run(`
+    const data = document.querySelector(arguments[0]);
+    const trip = document.querySelector(arguments[1]);
+    const rect = data.getBoundingClientRect();
+    const themes = document.querySelector('[aria-label="Filtri per tema Open Data"]');
+    return rect.top >= 0 && rect.top + 44 <= innerHeight &&
+      Boolean(data.compareDocumentPosition(themes) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      Boolean(data.compareDocumentPosition(trip) & Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [airportDataButton, tripHeading]), true, "Airport data must be reachable within the first mobile viewport, before trip notices");
+  await tap(airportDataButton);
+  await until("Airport data detail from Mobility", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("dataset") === "lamezia-air-traffic-monthly" &&
+      await has("#opendata-dataset-navigation"));
+  await tap("#opendata-dataset-navigation button");
+  await until("Return to the Mobility airport control and retained trip information", async () =>
+    new URL(await request(`${session}/url`)).search === "?tema=mobility-connections" &&
+      await run("return document.activeElement?.matches(arguments[0]) && Boolean(document.querySelector(arguments[1]))",
+        [airportDataButton, tripHeading]));
+  console.log("Mobile Chrome 390px: open the airport data from the first Mobility viewport, then return to the same control and keep travel notices.");
   for (const url of [
     "https://sacal.it/it/services/parcheggio-lamezia-terme/",
     "https://www.apcoa.it/sosta-breve/sedi/lamezia-terme-airport",
@@ -351,8 +434,6 @@ try {
   console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
-  const cdp = (cmd, params) =>
-    request(`${session}/goog/cdp/execute`, "POST", { cmd, params });
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: 'if (location.pathname === "/") Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
   });

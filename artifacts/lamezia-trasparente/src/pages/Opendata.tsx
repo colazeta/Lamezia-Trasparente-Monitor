@@ -16,10 +16,15 @@ import {
   FileJson,
   FileSpreadsheet,
   Landmark,
+  Link2,
   Search,
 } from "lucide-react";
 
-import { OpenDataThemeLibrary, statusDatasetButtonId } from "@/components/opendata/OpenDataThemeLibrary";
+import {
+  OpenDataCatalogOverview,
+  OpenDataThemeLibrary,
+  statusDatasetButtonId,
+} from "@/components/opendata/OpenDataThemeLibrary";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -250,6 +255,16 @@ export function Opendata() {
     writeOpenDataArchiveSelection(returnTheme, null);
   };
 
+  const isMobilityTheme = selectedTheme?.id === "mobility-connections";
+  const datasetList = (
+    <CuratedDatasetList
+      items={visibleArchiveItems}
+      onOpenDataset={selectDataset}
+      onResetTheme={() => selectTheme(null)}
+      selectedTheme={selectedTheme}
+    />
+  );
+
   return (
     <main className="container mx-auto max-w-6xl px-4 py-8 md:py-10">
       <header className="mb-6">
@@ -270,6 +285,8 @@ export function Opendata() {
         <DatasetDetailView item={selectedArchiveItem} onBack={closeDataset} />
       ) : (
         <>
+          {isMobilityTheme && datasetList}
+
           <OpenDataThemeLibrary
             onOpenStatusDataset={(datasetId) => selectDataset(datasetId, true)}
             onSelectTheme={selectTheme}
@@ -278,18 +295,13 @@ export function Opendata() {
             selectedThemeId={selectedThemeId}
           />
 
-          {selectedTheme?.id === "mobility-connections" && (
+          {!isMobilityTheme && datasetList}
+
+          {isMobilityTheme && (
             <Suspense fallback={null}><MobilityTravelInformation /></Suspense>
           )}
 
-          <CuratedDatasetList
-            items={visibleArchiveItems}
-            onOpenDataset={selectDataset}
-            onResetTheme={() => selectTheme(null)}
-            selectedTheme={selectedTheme}
-          />
-
-          {selectedTheme?.id === "mobility-connections" && (
+          {isMobilityTheme && (
             <section
               aria-labelledby="opendata-rail-reference"
               className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-5"
@@ -334,6 +346,8 @@ export function Opendata() {
             onSearch={setCatalogSearch}
             search={catalogSearch}
           />
+
+          <OpenDataCatalogOverview />
         </>
       )}
     </main>
@@ -374,7 +388,9 @@ function CuratedDatasetList({
             className="font-display text-xl font-bold text-foreground"
             id="opendata-datasets-title"
           >
-            Famiglie di dataset
+            {selectedTheme?.id === "mobility-connections"
+              ? "Dati sulla mobilità"
+              : "Famiglie di dataset"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Una famiglia raccoglie dataset collegati senza confondere fonte,
@@ -485,10 +501,13 @@ function DatasetDetailView({
       id={DATASET_DETAIL_FOCUS_ID}
       tabIndex={-1}
     >
-      <Button onClick={onBack} type="button" variant="ghost">
-        <ArrowLeft className="h-4 w-4" />
-        Torna ai dataset
-      </Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button className="min-h-11" onClick={onBack} type="button" variant="ghost">
+          <ArrowLeft className="h-4 w-4" />
+          Torna ai dataset
+        </Button>
+        <DatasetShareLink item={item} key={item.dataset.id} />
+      </div>
 
       {!isAirport ? (
         <header className="border-b border-border pb-4">
@@ -559,6 +578,57 @@ function DatasetDetailView({
         )}
       </Suspense>
     </section>
+  );
+}
+
+function DatasetShareLink({ item }: { item: OpenDataArchiveItem }) {
+  const [copied, setCopied] = useState(false);
+  const [manualLink, setManualLink] = useState<string | null>(null);
+
+  async function copyLink() {
+    const appBase = new URL(import.meta.env.BASE_URL, window.location.origin);
+    const url = new URL("opendata/", appBase);
+    url.searchParams.set("tema", item.theme.id);
+    url.searchParams.set("dataset", item.dataset.id);
+    const shareUrl = url.href;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setManualLink(null);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+      setManualLink(shareUrl);
+    }
+  }
+
+  return (
+    <>
+      <Button
+        className="min-h-11"
+        id="opendata-copy-dataset-link"
+        onClick={copyLink}
+        type="button"
+        variant="outline"
+      >
+        <Link2 aria-hidden="true" className="h-4 w-4" />
+        Copia link
+      </Button>
+      <div className={copied || manualLink ? "w-full" : "sr-only"}>
+        <p className="text-sm text-muted-foreground" role="status">
+          {copied ? "Link copiato." : manualLink ? "Copia il link dalla casella qui sotto." : ""}
+        </p>
+        {manualLink ? (
+          <Input
+            aria-label="Link alla scheda Open Data"
+            className="mt-1 h-11 max-w-lg"
+            onFocus={(event) => event.currentTarget.select()}
+            readOnly
+            value={manualLink}
+          />
+        ) : null}
+      </div>
+    </>
   );
 }
 

@@ -62,104 +62,6 @@ export function OpenDataThemeLibrary({
 
   return (
     <section aria-labelledby="opendata-theme-library-title" className="mb-6">
-      <div className="mb-5 rounded-xl border border-card-border bg-card p-4 shadow-sm md:p-5">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <span className="eyebrow text-primary">
-              <Database className="h-3.5 w-3.5" />
-              Catalogo in numeri
-            </span>
-            <h2 className="mt-2 font-display text-2xl font-bold text-foreground">
-              Una vista unica sui dataset pubblicati
-            </h2>
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
-              I conteggi derivano dal registry canonico: grafici, confronti e
-              altre viste analitiche non aumentano artificialmente il numero dei
-              dataset.
-            </p>
-          </div>
-          <Badge variant="outline" className="w-fit shadow-none">
-            {catalogStats.documentedStatusDatasets}/{catalogStats.totalDatasets}{" "}
-            con stato documentato
-          </Badge>
-        </div>
-
-        <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          <CatalogStat
-            icon={<Database className="h-4 w-4" />}
-            label="Dataset"
-            value={catalogStats.totalDatasets}
-          />
-          <CatalogStat
-            icon={<FileJson className="h-4 w-4" />}
-            label="Famiglie"
-            value={catalogStats.totalFamilies}
-          />
-          <CatalogStat
-            icon={<Users className="h-4 w-4" />}
-            label="Temi"
-            value={catalogStats.publishedThemes}
-          />
-          <CatalogStat
-            icon={<ExternalLink className="h-4 w-4" />}
-            label="Fonti"
-            value={catalogStats.totalSources}
-          />
-          <CatalogStat
-            icon={<CalendarDays className="h-4 w-4" />}
-            label="Copertura"
-            value={catalogStats.temporalCoverage.label}
-          />
-          <CatalogStat
-            icon={<CheckCircle2 className="h-4 w-4" />}
-            label="Metadati"
-            value={`${catalogStats.metadataCompletenessPct}%`}
-          />
-        </dl>
-
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          <span>
-            {catalogStats.automatedDatasets} dataset con controlli automatici previsti
-          </span>
-          <span>
-            {catalogStats.recentlyUpdated.length} con copia documentata negli ultimi{" "}
-            {catalogStats.recentWindowDays} giorni
-          </span>
-          <span>
-            {catalogStats.missingMetadataFields} campi metadata ancora da
-            completare
-          </span>
-        </div>
-
-        <details className="mt-4 border-t border-border pt-3">
-          <summary className="cursor-pointer list-none text-sm font-semibold text-primary marker:hidden hover:underline">
-            Vedi distribuzione per tema, fonte e formato
-          </summary>
-          <div className="mt-3 grid gap-5 md:grid-cols-3">
-            <DistributionBlock
-              items={catalogStats.byTheme}
-              title="Per tema"
-              total={catalogStats.totalDatasets}
-            />
-            <DistributionBlock
-              items={catalogStats.bySource}
-              title="Per fonte"
-              total={catalogStats.totalDatasets}
-            />
-            <DistributionBlock
-              items={catalogStats.byFormat}
-              title="Per formato"
-              total={catalogStats.totalDatasets}
-            />
-          </div>
-          <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            La completezza misura i metadati strutturali del registry. Un campo
-            non documentato resta esplicitamente mancante: non viene riempito con
-            valori presunti.
-          </p>
-        </details>
-      </div>
-
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2
@@ -169,8 +71,7 @@ export function OpenDataThemeLibrary({
             Esplora i dati
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Scegli un tema oppure mostra tutto. Dataset della stessa famiglia
-            restano collegati senza trasformare ogni vista in una nuova voce.
+            Scegli un tema per trovare i dati che ti interessano.
           </p>
         </div>
         <Badge variant="outline" className="shadow-none">
@@ -180,7 +81,7 @@ export function OpenDataThemeLibrary({
       </div>
 
       <div
-        className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid gap-2 min-[375px]:grid-cols-2 lg:grid-cols-4"
         role="group"
         aria-label="Filtri per tema Open Data"
       >
@@ -309,6 +210,109 @@ export function OpenDataThemeLibrary({
   );
 }
 
+export function OpenDataCatalogOverview() {
+  const catalogStats = buildOpenDataCatalogStatistics();
+
+  return (
+    <section aria-labelledby="opendata-catalog-statistics-title" className="mt-8 rounded-xl border border-card-border bg-card p-4 shadow-sm md:p-5">
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <span className="eyebrow text-primary">
+            <Database className="h-3.5 w-3.5" />
+            Catalogo in numeri
+          </span>
+          <h2 className="mt-2 font-display text-2xl font-bold text-foreground" id="opendata-catalog-statistics-title">
+            Una vista unica sui dataset pubblicati
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
+            Ogni dataset è contato una sola volta, anche quando compare in più
+            grafici o confronti.
+          </p>
+        </div>
+        <Badge variant="outline" className="w-fit shadow-none">
+          {catalogStats.documentedStatusDatasets}/{catalogStats.totalDatasets}{" "}
+          con stato documentato
+        </Badge>
+      </div>
+
+      <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <CatalogStat
+          icon={<Database className="h-4 w-4" />}
+          label="Dataset"
+          value={catalogStats.totalDatasets}
+        />
+        <CatalogStat
+          icon={<FileJson className="h-4 w-4" />}
+          label="Famiglie"
+          value={catalogStats.totalFamilies}
+        />
+        <CatalogStat
+          icon={<Users className="h-4 w-4" />}
+          label="Temi"
+          value={catalogStats.publishedThemes}
+        />
+        <CatalogStat
+          icon={<ExternalLink className="h-4 w-4" />}
+          label="Fonti"
+          value={catalogStats.totalSources}
+        />
+        <CatalogStat
+          icon={<CalendarDays className="h-4 w-4" />}
+          label="Copertura"
+          value={catalogStats.temporalCoverage.label}
+        />
+        <CatalogStat
+          icon={<CheckCircle2 className="h-4 w-4" />}
+          label="Metadati"
+          value={`${catalogStats.metadataCompletenessPct}%`}
+        />
+      </dl>
+
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        <span>
+          {catalogStats.automatedDatasets} dataset con controlli automatici previsti
+        </span>
+        <span>
+          {catalogStats.recentlyUpdated.length} con copia documentata negli ultimi{" "}
+          {catalogStats.recentWindowDays} giorni
+        </span>
+        <span>
+          {catalogStats.missingMetadataFields} campi metadata ancora da
+          completare
+        </span>
+      </div>
+
+      <details className="mt-4 border-t border-border pt-3">
+        <summary className="cursor-pointer list-none text-sm font-semibold text-primary marker:hidden hover:underline">
+          Vedi distribuzione per tema, fonte e formato
+        </summary>
+        <div className="mt-3 grid gap-5 md:grid-cols-3">
+          <DistributionBlock
+            items={catalogStats.byTheme}
+            title="Per tema"
+            total={catalogStats.totalDatasets}
+          />
+          <DistributionBlock
+            items={catalogStats.bySource}
+            title="Per fonte"
+            total={catalogStats.totalDatasets}
+          />
+          <DistributionBlock
+            items={catalogStats.byFormat}
+            title="Per formato"
+            total={catalogStats.totalDatasets}
+          />
+        </div>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">
+          La completezza misura i metadati strutturali del registry. Un campo
+          non documentato resta esplicitamente mancante: non viene riempito con
+          valori presunti.
+        </p>
+      </details>
+    </section>
+  );
+}
+
 function CatalogStat({
   icon,
   label,
@@ -396,7 +400,7 @@ function ThemeFilterButton({
     <button
       aria-label={`${accessibleLabel ?? label}: ${count} dataset`}
       aria-pressed={isSelected}
-      className={`inline-flex min-h-12 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+      className={`inline-flex min-h-12 items-center justify-between gap-1.5 rounded-lg border px-2.5 py-2 sm:gap-2 sm:px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
         isSelected
           ? "border-primary bg-primary text-primary-foreground"
           : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-primary/5"
@@ -414,10 +418,10 @@ function ThemeFilterButton({
         >
           {icon}
         </span>
-        <span className="truncate">{label}</span>
+        <span className="break-words text-left">{label}</span>
       </span>
       <span
-        className={`text-xs tabular-nums ${
+        className={`shrink-0 text-xs tabular-nums ${
           isSelected ? "text-primary-foreground/80" : "text-muted-foreground"
         }`}
       >
