@@ -427,7 +427,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByRole("link", { name: "Scarica JSON" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
-    expect(screen.getByRole("heading", { name: "Famiglie di dataset" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Dati sulla mobilità" })).toBeInTheDocument();
     expect(window.location.hash).toBe("");
     expect(window.location.search).toBe("?tema=mobility-connections");
   });
@@ -437,6 +437,17 @@ describe("OpenData climate territory card", () => {
     const { unmount } = render(<Opendata />);
 
     const reference = await screen.findByRole("region", { name: "Orari e avvisi di viaggio" });
+    const airportData = screen.getByRole("button", {
+      name: /Apri scheda dataset Traffico aeroportuale mensile/i,
+    });
+    expect(
+      Boolean(airportData.compareDocumentPosition(reference) & Node.DOCUMENT_POSITION_FOLLOWING),
+    ).toBe(true);
+    expect(
+      Boolean(airportData.compareDocumentPosition(
+        screen.getByRole("group", { name: "Filtri per tema Open Data" }),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING),
+    ).toBe(true);
     expect(within(reference).getByText(/non bastano per calcolare le coincidenze/))
       .toBeInTheDocument();
     const source = within(reference).getByRole("link", { name: "Consulta gli orari del gestore" });

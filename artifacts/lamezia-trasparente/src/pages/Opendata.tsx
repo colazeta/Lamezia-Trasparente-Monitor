@@ -255,6 +255,16 @@ export function Opendata() {
     writeOpenDataArchiveSelection(returnTheme, null);
   };
 
+  const isMobilityTheme = selectedTheme?.id === "mobility-connections";
+  const datasetList = (
+    <CuratedDatasetList
+      items={visibleArchiveItems}
+      onOpenDataset={selectDataset}
+      onResetTheme={() => selectTheme(null)}
+      selectedTheme={selectedTheme}
+    />
+  );
+
   return (
     <main className="container mx-auto max-w-6xl px-4 py-8 md:py-10">
       <header className="mb-6">
@@ -275,6 +285,8 @@ export function Opendata() {
         <DatasetDetailView item={selectedArchiveItem} onBack={closeDataset} />
       ) : (
         <>
+          {isMobilityTheme && datasetList}
+
           <OpenDataThemeLibrary
             onOpenStatusDataset={(datasetId) => selectDataset(datasetId, true)}
             onSelectTheme={selectTheme}
@@ -283,18 +295,13 @@ export function Opendata() {
             selectedThemeId={selectedThemeId}
           />
 
-          {selectedTheme?.id === "mobility-connections" && (
+          {!isMobilityTheme && datasetList}
+
+          {isMobilityTheme && (
             <Suspense fallback={null}><MobilityTravelInformation /></Suspense>
           )}
 
-          <CuratedDatasetList
-            items={visibleArchiveItems}
-            onOpenDataset={selectDataset}
-            onResetTheme={() => selectTheme(null)}
-            selectedTheme={selectedTheme}
-          />
-
-          {selectedTheme?.id === "mobility-connections" && (
+          {isMobilityTheme && (
             <section
               aria-labelledby="opendata-rail-reference"
               className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-5"
@@ -381,7 +388,9 @@ function CuratedDatasetList({
             className="font-display text-xl font-bold text-foreground"
             id="opendata-datasets-title"
           >
-            Famiglie di dataset
+            {selectedTheme?.id === "mobility-connections"
+              ? "Dati sulla mobilità"
+              : "Famiglie di dataset"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Una famiglia raccoglie dataset collegati senza confondere fonte,
