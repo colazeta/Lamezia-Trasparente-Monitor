@@ -61,6 +61,10 @@ const MobilityTravelInformation = lazy(async () => ({
   default: (await import("@/components/opendata/MobilityTravelInformation")).MobilityTravelInformation,
 }));
 
+const RegionalRailSample = lazy(async () => ({
+  default: (await import("@/components/opendata/RegionalRailSample")).RegionalRailSample,
+}));
+
 const DomesticChargingGrantNotice = lazy(async () => ({
   default: (await import("@/components/opendata/DomesticChargingGrantNotice")).DomesticChargingGrantNotice,
 }));
@@ -447,6 +451,9 @@ export function Opendata() {
                 <ExternalLink aria-hidden="true" className="h-4 w-4" />
               </a>
             </section>
+          )}
+          {isMobilityTheme && (
+            <Suspense fallback={null}><RegionalRailSample /></Suspense>
           )}
 
           {selectedTheme?.id === "climate-territory" && (
