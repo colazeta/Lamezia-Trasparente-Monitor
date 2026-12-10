@@ -44,6 +44,7 @@ vi.mock("@/components/demographics/ChangeDriversPanel", () => ({
 
 describe("OpenData climate territory card", () => {
   afterEach(() => {
+    vi.unstubAllEnvs();
     vi.unstubAllGlobals();
   });
 
@@ -96,8 +97,9 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByRole("link", { name: "Scarica dati" })).toHaveAttribute("download");
   });
 
-  it("offers a selectable dataset URL if the browser blocks clipboard access", async () => {
-    window.history.replaceState({}, "", "/opendata?dataset=lamezia-air-traffic-monthly");
+  it("offers a selectable dataset URL with the configured base if clipboard access is blocked", async () => {
+    vi.stubEnv("BASE_URL", "/Lamezia-Trasparente-Monitor/");
+    window.history.replaceState({}, "", "/Lamezia-Trasparente-Monitor/opendata?dataset=lamezia-air-traffic-monthly");
     const writeText = vi.fn().mockRejectedValue(new Error("Clipboard unavailable"));
     vi.stubGlobal("navigator", { clipboard: { writeText } });
     render(<Opendata />);
@@ -107,7 +109,7 @@ describe("OpenData climate territory card", () => {
     const link = await screen.findByRole("textbox", { name: "Link alla scheda Open Data" });
     expect(link).toHaveAttribute("readonly");
     expect(link).toHaveValue(
-      `${window.location.origin}/opendata/?tema=mobility-connections&dataset=lamezia-air-traffic-monthly`,
+      `${window.location.origin}/Lamezia-Trasparente-Monitor/opendata/?tema=mobility-connections&dataset=lamezia-air-traffic-monthly`,
     );
     expect(screen.queryByText("Link copiato.")).not.toBeInTheDocument();
   });

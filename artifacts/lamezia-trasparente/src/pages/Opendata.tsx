@@ -571,7 +571,8 @@ function DatasetShareLink({ item }: { item: OpenDataArchiveItem }) {
   const [manualLink, setManualLink] = useState<string | null>(null);
 
   async function copyLink() {
-    const url = new URL("/opendata/", window.location.origin);
+    const appBase = new URL(import.meta.env.BASE_URL, window.location.origin);
+    const url = new URL("opendata/", appBase);
     url.searchParams.set("tema", item.theme.id);
     url.searchParams.set("dataset", item.dataset.id);
     const shareUrl = url.href;
