@@ -236,6 +236,12 @@ export function MacchinaComunale() {
           <strong className="text-foreground">9 nel 2028</strong> (allegato F).
         </p>
         <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
+          <strong className="text-foreground">Vigilanza:</strong> nei totali sono inclusi
+          {" "}<strong className="text-foreground">4 posti da agente nel 2027</strong> e{" "}
+          <strong className="text-foreground">4 nel 2028</strong>. Nel 2027 sono previsti anche
+          un ispettore e un funzionario di vigilanza esperto informatico.
+        </p>
+        <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
           Sono posti programmati, non bandi aperti o assunzioni concluse. Non
           indicano quante persone sono in servizio e non alimentano gli indicatori
           dimostrativi qui sotto.

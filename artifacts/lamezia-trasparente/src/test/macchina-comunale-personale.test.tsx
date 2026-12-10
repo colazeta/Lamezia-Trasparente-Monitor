@@ -26,6 +26,10 @@ describe("Macchina comunale: programmazione del personale", () => {
 
     const card = within(screen.getByRole("region", { name: "Assunzioni previste dal Comune" }));
     expect(card.getByText("28 posti a tempo indeterminato nel 2027")).toBeInTheDocument();
+    expect(card.getByText("4 posti da agente nel 2027")).toBeInTheDocument();
+    expect(card.getByText("4 nel 2028")).toBeInTheDocument();
+    expect(card.getByText(/un ispettore e un funzionario di vigilanza esperto informatico/)).toBeInTheDocument();
+    expect(card.getByText(/nei totali sono inclusi/)).toBeInTheDocument();
     expect(card.getByText("9 nel 2028")).toBeInTheDocument();
     expect(card.getByText(/non bandi aperti o assunzioni concluse/)).toBeInTheDocument();
     expect(card.getByRole("link", { name: "Delibera n. 301 e allegati sull’Albo" }))
