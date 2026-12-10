@@ -275,6 +275,19 @@ try {
   `, [planLink]));
   await checkLayout(planLink);
   console.log("Mobile Chrome 390px: staffing plan years, explicit limitations, and a reachable official source link.");
+  const staffingLink = '#dotazione-comunale a[href$="/display/289887"]';
+  await until("Dated staff counts are distinct from the recruitment plan", () => run(`
+    const staffing = document.querySelector("#dotazione-comunale");
+    const plan = document.querySelector("#piano-assunzioni");
+    const values = staffing && [...staffing.querySelectorAll("dd")].map(el => el.innerText);
+    return Boolean(staffing && plan && values.join("/") === "218/365/147" &&
+      staffing.querySelector('time[datetime="2026-11-01"]') &&
+      staffing.innerText.includes("40,27%") &&
+      staffing.innerText.includes("Non indica il personale oggi") &&
+      !plan.innerText.includes("218"));
+  `));
+  await checkLayout(staffingLink);
+  console.log("Mobile Chrome 390px: 218 filled, 365 establishment and 147 vacant are scoped to the municipal annex, separate from planned hires and illustrative data.");
 
   const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
   await request(`${session}/url`, "POST", { url: app + "/" });

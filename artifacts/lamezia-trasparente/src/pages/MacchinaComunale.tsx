@@ -159,6 +159,45 @@ export function MacchinaComunale() {
       </header>
 
       <section
+        aria-labelledby="dotazione-comunale-heading"
+        className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-6"
+        id="dotazione-comunale"
+      >
+        <p className="text-sm font-semibold text-primary">
+          Dato comunale · <time dateTime="2026-11-01">1° novembre 2026</time>
+        </p>
+        <h2 className="mt-1 font-display text-xl font-bold" id="dotazione-comunale-heading">
+          Posti coperti e vacanti nel Comune
+        </h2>
+        <dl className="mt-3 grid grid-cols-3 gap-2 text-sm sm:gap-3">
+          {[
+            ["Posti coperti", "218"],
+            ["Dotazione aggiornata", "365"],
+            ["Posti vacanti", "147"],
+          ].map(([label, total]) => (
+            <div className="rounded-lg border border-border bg-muted/25 px-2 py-2 sm:px-3" key={label}>
+              <dt className="break-words text-muted-foreground">{label}</dt>
+              <dd className="mt-1 font-display text-2xl font-bold tabular-nums">{total}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-3 max-w-prose text-sm leading-6 text-muted-foreground">
+          L’allegato G confronta i 218 posti coperti al 1° novembre con i 365
+          posti della dotazione aggiornata dalla delibera del 4 dicembre:
+          <strong className="text-foreground"> 147 posti vacanti (40,27%)</strong>.
+          È un dato complessivo del Comune. Non indica il personale oggi in
+          servizio, la disponibilità nei singoli uffici o i bandi aperti.
+        </p>
+        <a
+          className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/289887"
+        >
+          Consulta l’allegato G sull’Albo comunale
+          <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </section>
+
+      <section
         aria-labelledby="piano-assunzioni-heading"
         className="mb-8 rounded-xl border border-card-border bg-card p-4 sm:p-6"
         id="piano-assunzioni"
