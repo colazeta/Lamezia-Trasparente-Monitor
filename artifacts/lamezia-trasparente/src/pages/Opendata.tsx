@@ -351,6 +351,47 @@ export function Opendata() {
 
           {isMobilityTheme && (
             <section
+              aria-labelledby="opendata-airport-terminal-works"
+              className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+                Lavori aeroportuali · contratto
+              </p>
+              <h2 id="opendata-airport-terminal-works" className="mt-1 font-display text-lg font-bold text-foreground">
+                Aeroporto di Lamezia: aerostazione e impianti
+              </h2>
+              <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
+                Il <time dateTime="2026-12-03">3 dicembre 2026</time> SACAL ha pubblicato
+                l’esito della procedura per aerostazione, sicurezza, digitalizzazione
+                e impianti (CIS Volare L1, L2 e L6, CIG BA106C088B).
+                L’importo del contratto è <strong className="text-foreground">60.878.340,87 €</strong>,
+                esclusi IVA ed eventuali oneri di legge. Non è un importo già pagato.
+              </p>
+              <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
+                La consegna dei lavori non è verificata. Questi documenti non confermano
+                l’avvio del cantiere né una data di apertura. Accessi e parcheggi sono un appalto separato.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-4">
+                <a
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  href="https://portaleappalti.sacal.it/PortaleAppalti/it/ppgare_esiti_lista.wp?actionPath=%2FExtStr2%2Fdo%2FFrontEnd%2FEsiti%2Fview.action&amp;codice=G02116&amp;currentFrame=7"
+                >
+                  Esito sul portale SACAL
+                  <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </a>
+                <a
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  href="https://sacal.it/wp-content/uploads/2026/11/Contratto_CISVOLARE_Interventi_L1_L2_L6_.pdf#page=7"
+                >
+                  Importo nel contratto (PDF)
+                  <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </a>
+              </div>
+            </section>
+          )}
+
+          {isMobilityTheme && (
+            <section
               aria-labelledby="opendata-airport-tourism-project"
               className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
             >
