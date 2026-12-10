@@ -307,6 +307,23 @@ describe("Albo public run surface", () => {
     ).toHaveFocus();
   });
 
+  it("names the archive action and restores the filtered result when the reader closes it", async () => {
+    renderPage(Albo);
+    const query = ALBO_PUBLIC_RUN_ITEMS[0]?.publication_number;
+    expect(query).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Cerca atti Albo"), { target: { value: query } });
+    const results = screen.getByLabelText("Risultati Albo");
+    const title = within(results).getAllByRole("heading", { level: 3 })[0]!.textContent;
+    const trigger = within(results).getByRole("button", { name: `Apri scheda: ${title}` });
+    fireEvent.click(trigger);
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).queryByRole("button", { name: "Close" })).not.toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Torna all’archivio" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.getByLabelText("Cerca atti Albo")).toHaveValue(query);
+    expect(trigger).toHaveFocus();
+  });
+
   it("deep-links the selected act and follows browser back/forward navigation", async () => {
     renderPage(Albo);
 
