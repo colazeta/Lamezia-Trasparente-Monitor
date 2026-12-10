@@ -247,6 +247,21 @@ describe("OpenData climate territory card", () => {
       ),
     ).toBe(true);
 
+    const catalogStatsHeading = screen.getByRole("heading", {
+      name: "Una vista unica sui dataset pubblicati",
+    });
+    expect(
+      Boolean(
+        archiveHeading.compareDocumentPosition(catalogStatsHeading) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      ),
+    ).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: /Turismo: 1 dataset/i }));
+    expect(
+      screen.getByRole("button", { name: /Apri scheda dataset Arrivi e pernottamenti/i }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Tutti i dataset/i }));
+
     fireEvent.click(
       screen.getByRole("button", {
         name: /Apri scheda dataset Anomalie climatiche/i,

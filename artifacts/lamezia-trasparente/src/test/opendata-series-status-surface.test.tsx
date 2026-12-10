@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { OpenDataThemeLibrary } from "@/components/opendata/OpenDataThemeLibrary";
+import { OpenDataCatalogOverview, OpenDataThemeLibrary } from "@/components/opendata/OpenDataThemeLibrary";
 import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "@/data/lameziaOpenDataSeriesStatus";
 
 describe("Open Data discovery surface", () => {
@@ -47,9 +47,6 @@ describe("Open Data discovery surface", () => {
     ).not.toBeInTheDocument();
 
     expect(
-      screen.getByText(/6\/10 con stato documentato/i),
-    ).toBeInTheDocument();
-    expect(
       screen.getByText(/4 con controllo automatico previsto/i),
     ).toBeInTheDocument();
     const disclosure = screen
@@ -57,6 +54,19 @@ describe("Open Data discovery surface", () => {
       .closest("details");
     expect(disclosure).not.toBeNull();
     expect(disclosure).not.toHaveAttribute("open");
+  });
+
+  it("retains the catalog statistics in the separate overview", () => {
+    render(<OpenDataCatalogOverview />);
+    const overview = screen.getByRole("region", {
+      name: "Una vista unica sui dataset pubblicati",
+    });
+    expect(
+      within(overview).getByText(/6\/10 con stato documentato/i),
+    ).toBeInTheDocument();
+    expect(
+      within(overview).getByText("Vedi distribuzione per tema, fonte e formato"),
+    ).toBeInTheDocument();
   });
 
   it("reveals source freshness only when requested", () => {

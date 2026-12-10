@@ -198,9 +198,23 @@ try {
   const touristId = "lamezia-tourist-stays-2025";
   const tourist = 'section[aria-labelledby="tourist-stays-heading"]';
   const months = `${tourist} summary`;
-  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=tourism-stays" });
+  await request(`${session}/url`, "POST", { url: app + "/opendata/" });
+  const tourismFilter = 'button[aria-label="Turismo: 1 dataset"]';
   const touristButton = `#opendata-open-${touristId}`;
-  await until("Tourism dataset in its own theme", () => has(touristButton));
+  await until("The Tourism filter on the default catalog", () => has(tourismFilter));
+  await checkLayout(tourismFilter);
+  assert.equal(await run(`
+    const filter = document.querySelector(arguments[0]);
+    const stats = document.querySelector("#opendata-catalog-statistics-title");
+    const rect = filter.getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom < innerHeight &&
+      Boolean(filter.compareDocumentPosition(stats) & Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [tourismFilter]), true, "Tourism must be in the first phone viewport before catalog statistics, without scrolling");
+  await tap(tourismFilter);
+  await until("Tourism dataset in its own theme", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("tema") === "tourism-stays" &&
+      await has(touristButton));
+  console.log("Mobile Chrome 390px: the Tourism filter is in the first viewport; tap it to show the dataset before catalog statistics.");
   await checkLayout(touristButton);
   await tap(touristButton);
   await until("Tourist-stays detail, official totals and coverage break", async () =>
