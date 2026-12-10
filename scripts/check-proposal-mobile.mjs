@@ -453,6 +453,19 @@ try {
   }
   console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
 
+  const tourismProject = 'section[aria-labelledby="opendata-airport-tourism-project"]';
+  await until("A separate regional airport project, not a confirmed passenger service", () => run(`
+    const item = document.querySelector(arguments[0]);
+    const services = document.querySelector('[aria-labelledby="opendata-travel-information"]');
+    return Boolean(item?.querySelector('time[datetime="2026-12-04"]') &&
+      item.innerText.includes("schema approvato") &&
+      item.innerText.includes("non conferma l’apertura o gli orari") &&
+      item.innerText.includes("Non è l’ufficio informazioni passeggeri di SACAL") &&
+      !services?.contains(item));
+  `, [tourismProject]));
+  await checkLayout(`${tourismProject} a[href="https://www.regione.calabria.it/wp-content/uploads/2026/12/20261204-21199-Sacal-Decreto-rettifica.pdf#page=4"]`);
+  console.log("Mobile Chrome 390px: the airport tourism-desk contract draft is source-linked and separate from verified travel services.");
+
   // Enter from another document so Chrome must resolve the fragment on a lazy mount.
   await request(`${session}/url`, "POST", { url: app + "/" });
   await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections#ricarica-domestica" });
