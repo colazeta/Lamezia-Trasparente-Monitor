@@ -30,6 +30,17 @@ describe("HouseholdCompositionDatasetCard", () => {
       within(total as HTMLElement).getByText("27.591"),
     ).toBeInTheDocument();
 
+    const municipal = screen.getByRole("region", {
+      name: "Famiglie nel 2025 · fonte comunale",
+    });
+    expect(within(municipal).getByText("28.885 famiglie.")).toBeVisible();
+    expect(within(municipal).getByText(/Non è una misura della variazione dal 2023/)).toBeVisible();
+    expect(within(municipal).getByRole("link", { name: /Fonte: Comune.*CC BY 4.0/ })).toHaveAttribute(
+      "href",
+      "https://www.opendata.maggioli.cloud/dataset/comune-di-lamezia-terme---famiglie-totali",
+    );
+    expect(within(municipal).queryByText("27.591")).not.toBeInTheDocument();
+
     const chart = screen.getByRole("img", {
       name: /Famiglie di Lamezia Terme per numero di componenti nel 2023/i,
     });

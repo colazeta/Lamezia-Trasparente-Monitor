@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import municipalHouseholds from "@/data/lameziaMunicipalHouseholds2025.json";
 import {
   LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA,
   LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA_URL,
@@ -106,6 +107,32 @@ export function HouseholdCompositionDatasetCard() {
         </div>
 
         <HouseholdCompositionChart records={data.byComponents} />
+
+        <section
+          aria-labelledby="municipal-households-reference"
+          className="mt-4 rounded-lg border border-border bg-muted/20 p-4"
+        >
+          <h3 id="municipal-households-reference" className="text-sm font-bold text-foreground">
+            Famiglie nel {municipalHouseholds.referenceYear} · fonte comunale
+          </h3>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
+            <strong className="font-semibold text-foreground">
+              {formatInteger(municipalHouseholds.households)} famiglie.
+            </strong>{" "}
+            È un totale distinto dalla distribuzione ISTAT del 2023: il CSV comunale contiene
+            solo l’anno {municipalHouseholds.referenceYear} e non ripartisce le famiglie per
+            numero di componenti. Non è una misura della variazione dal 2023.
+          </p>
+          <a
+            className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href={municipalHouseholds.source.catalogUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Fonte: Comune di Lamezia Terme · CSV {municipalHouseholds.source.license}
+            <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </a>
+        </section>
 
         <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_auto] lg:items-center">
           <p className="text-sm leading-6 text-muted-foreground">

@@ -195,6 +195,21 @@ try {
         [dataStatus, airportStatusButton]));
   console.log("Mobile Chrome 390px: Open Data freshness card opens the airport detail and restores the same visible control on return.");
 
+  await request(`${session}/url`, "POST", {
+    url: app + "/opendata/?tema=population-society&dataset=lamezia-household-composition-2023",
+  });
+  const municipalHouseholds = 'section[aria-labelledby="municipal-households-reference"]';
+  await until("Municipal 2025 household number with separate historical scope", () => run(`
+    const reference = document.querySelector(arguments[0]);
+    const census = document.querySelector("#famiglie-componenti-title");
+    return reference?.innerText.includes("28.885 famiglie") &&
+      reference.innerText.includes("Non è una misura della variazione dal 2023") &&
+      census?.innerText.includes("Distribuzione 2023") &&
+      reference.querySelector("a")?.href === "https://www.opendata.maggioli.cloud/dataset/comune-di-lamezia-terme---famiglie-totali";
+  `, [municipalHouseholds]));
+  await checkLayout(`${municipalHouseholds} a`);
+  console.log("Mobile Chrome 390px: municipal households in 2025 are sourced and separate from the ISTAT 2023 composition.");
+
   const touristId = "lamezia-tourist-stays-2025";
   const tourist = 'section[aria-labelledby="tourist-stays-heading"]';
   const months = `${tourist} summary`;
