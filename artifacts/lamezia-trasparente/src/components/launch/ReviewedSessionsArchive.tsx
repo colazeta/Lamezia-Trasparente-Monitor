@@ -39,7 +39,13 @@ const searchableRecords = reviewedRecords.map((record) => ({
   ),
 }));
 
-export function ReviewedSessionsArchive({ upcoming }: { upcoming?: ReactNode }) {
+export function ReviewedSessionsArchive({
+  upcoming,
+  showAdvancedFilters = false,
+}: {
+  upcoming?: ReactNode;
+  showAdvancedFilters?: boolean;
+}) {
   const search = useSearch();
   const query = (new URLSearchParams(search).get("q") ?? "").slice(0, 160);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -162,12 +168,14 @@ export function ReviewedSessionsArchive({ upcoming }: { upcoming?: ReactNode }) 
           Fonti e limiti
         </Link>
       </details>
-      <a
-        href="#convocazioni-elenco"
-        className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
-      >
-        Filtri avanzati e copertura dei documenti
-      </a>
+      {showAdvancedFilters && (
+        <a
+          href="#convocazioni-elenco"
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
+        >
+          Filtri e documenti delle sedute aggiuntive
+        </a>
+      )}
     </section>
   );
 }

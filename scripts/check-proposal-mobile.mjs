@@ -347,6 +347,14 @@ try {
         Node.DOCUMENT_POSITION_FOLLOWING);
   `, [sessionsInput]));
   await checkLayout(sessionsInput);
+  await until("The independent archive stays searchable without presenting dead supplemental filters", () => run(`
+    const fallback = document.querySelector("#convocazioni-elenco");
+    return fallback?.innerText.includes("Puoi continuare a cercare nelle schede dell’archivio qui sopra") &&
+      !document.querySelector('[aria-label="Filtri convocazioni"]') &&
+      !document.querySelector('#archivio-sedute a[href="#convocazioni-elenco"]') &&
+      !document.body.innerText.includes("0 sedute visibili");
+  `));
+  console.log("Mobile Chrome 390px: standalone session archive remains searchable without misleading zero totals or inactive supplemental filters.");
   const sessionsField = await request(`${session}/element`, "POST", {
     using: "css selector", value: sessionsInput,
   });
