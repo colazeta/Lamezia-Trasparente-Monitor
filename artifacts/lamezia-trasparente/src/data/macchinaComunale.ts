@@ -72,7 +72,7 @@ export const publicAdministrativeSignals: readonly PublicAdministrativeSignal[] 
         "Dotazione dirigenziale descritta dalla fonte come sottodimensionata, con incarichi ad interim per alcuni settori.",
       ],
       verificationNeeds: [
-        "Acquisire ultimo PIAO e piano triennale del fabbisogno del personale.",
+        "Confrontare il piano dei fabbisogni con gli atti che ne documentano l’attuazione.",
         "Verificare dotazione organica vigente e personale effettivamente in servizio per settore.",
         "Individuare eventuali atti ufficiali sugli incarichi dirigenziali ad interim.",
         "Verificare eventuale protocollo o pubblicazione istituzionale della lettera citata dalla stampa, se ostensibile.",
