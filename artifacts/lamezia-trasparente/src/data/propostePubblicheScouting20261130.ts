@@ -394,7 +394,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "coPromoters": [
       "Gruppo Gianpaolo Bevilacqua sindaco"
     ],
-    "periodLabel": "5 ottobre – 2 dicembre 2026",
+    "periodLabel": "5 ottobre – 9 dicembre 2026",
     "theme": "Pedonalizzazione natalizia di corso Numistrano",
     "threadId": "corso-numistrano-pedonalizzazione",
     "threadLabel": "Corso Numistrano: pedonalizzazione e vivibilità",
@@ -403,13 +403,13 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "channel": "comunicato",
     "sourceLabel": "Corriere di Lamezia — dichiarazione dei consiglieri del 5 ottobre",
     "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_10_05/lamezia-corso-numistrano-branca-e-raso-isola-pedonale-nel-periodo-natalizio_67179/",
-    "verificationNote": "Proposta pubblicata il 5 ottobre dai consiglieri Branca e Raso del gruppo Bevilacqua. City One del 2 dicembre riferisce, sulla base del resoconto social di Oscar Branca, che la VI Commissione del 1 dicembre ha discusso la proposta natalizia con il presidente Antonio Lorena, l’assessore Paradiso e rappresentanti degli operatori commerciali; conferma anche LameziaTerme.it (https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/). Il gruppo sollecita una decisione della Giunta sulle giornate da destinare alla pedonalizzazione. La corrispondenza di gruppo, oggetto e seduta giustifica il collegamento alla proposta di ottobre. Non acquisiti il verbale, l’atto prot. 88625/2026 né i firmatari: nessun deposito formale attestato e nessuna decisione, recepimento, ordinanza o attuazione accertati. Il calendario specifico di ottobre resta una richiesta originaria, non un calendario approvato. Competenza not_assessed.",
+    "verificationNote": "Proposta pubblicata il 5 ottobre dai consiglieri Branca e Raso del gruppo Bevilacqua. City One del 2 dicembre riferisce, sulla base del resoconto social di Oscar Branca, che la VI Commissione del 1 dicembre ha discusso la proposta natalizia con il presidente Antonio Lorena, l’assessore Paradiso e rappresentanti degli operatori commerciali; conferma anche LameziaTerme.it (https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/). Il gruppo sollecita una decisione della Giunta sulle giornate da destinare alla pedonalizzazione. La corrispondenza di gruppo, oggetto e seduta giustifica il collegamento alla proposta di ottobre. Non acquisiti il verbale, l’atto prot. 88625/2026 né i firmatari: nessun deposito formale attestato e nessuna decisione, recepimento, ordinanza o attuazione accertati. Il calendario specifico di ottobre resta una richiesta originaria, non un calendario approvato. Competenza not_assessed. Il comunicato firmato da Oscar Branca il 9 dicembre riferisce la richiesta di chiusura temporanea per l'Immacolata e che la sera dell'8 il corso sarebbe rimasto aperto. Il mancato seguito per quella giornata è riferito dal promotore, non un rigetto formale né prova dell'esito dell'intero periodo festivo. Il calendario generale resta da verificare.",
     "year": "2026",
     "status": "discussa",
     "linkedActs": [],
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-10-05",
-    "lastUpdated": "2026-12-02",
+    "lastUpdated": "2026-12-09",
     "events": [
       {
         "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026-emersione",
@@ -439,6 +439,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "summary": "Il gruppo consiliare chiede alla Giunta di decidere quali giornate destinare alla pedonalizzazione. Nessun calendario approvato o chiusura effettiva verificati.",
         "sourceLabel": "LameziaTerme.it — dichiarazioni del gruppo Bevilacqua, 2 dicembre",
         "sourceUrl": "https://www.lameziaterme.it/lamezia-natale-centro-proposta-isola-pedonale-su-corso-numistrano/",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "corso-numistrano-isola-pedonale-natalizia-branca-raso-2026-aggiornamento-2026-12-09",
+        "date": "2026-12-09",
+        "type": "aggiornamento",
+        "title": "Branca riferisce mancata pedonalizzazione per l’Immacolata",
+        "summary": "Il consigliere riferisce di aver chiesto iniziative e chiusura temporanea per l'8 dicembre e dichiara che il corso è rimasto aperto. Il resoconto riguarda quella serata; non prova un rigetto formale né l'esito delle altre giornate.",
+        "sourceLabel": "La Nuova Calabria — comunicato firmato Oscar Branca, 9 dicembre",
+        "sourceUrl": "https://lanuovacalabria.it/lamezia-terme-branca-immacolata-senza-eventi-su-corso-numistrano",
         "evidenceLevel": "fonte_stampa"
       }
     ]
