@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 
 import { SCORDOVILLO_DISCUSSION_IDS } from "@/data/proposalScoutingUpdates20261120Scordovillo";
@@ -18,22 +19,59 @@ const context = {
     "/convocazioni/editorial-consiglio-aperto-scordovillo-2026-11",
 } as const;
 
+const employment = {
+  date: "2026-12-10",
+  dateLabel: "10 dicembre 2026",
+  accountUrl:
+    "https://ildispaccio.it/calabria/catanzaro/2026/12/10/scordovillo-90-colloqui-di-orientamento-e-7-tirocini-attivati-ora-il-confronto-con-le-imprese/",
+  programmeUrl:
+    "https://calabriaeuropa.regione.calabria.it/wp-content/uploads/2025/07/DDG-n.-9206-del-25.06.2025-appr.-progetto-esecutivo-e-atto-conc.-obbligo-Scordovillo.pdf#page=41",
+} as const;
+
+const sharedHeadingHashes = new Set([
+  "#scordovillo-avanzamento",
+  "#scordovillo-lavoro",
+  "#scordovillo-avviso-aterp",
+]);
+
 // Render once for the shared subject, not in either proposal's event history.
 export function ScordovilloProgrammeContext({
   proposals,
 }: {
   proposals: readonly { id: string }[];
 }) {
-  if (
-    !proposals.some(({ id }) =>
-      SCORDOVILLO_DISCUSSION_IDS.some((item) => item === id),
-    )
-  ) {
-    return null;
-  }
+  const programmeRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let frame: number | undefined;
+    const revealSharedHeading = () => {
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+      const { hash } = window.location;
+      if (!sharedHeadingHashes.has(hash)) return;
+      frame = window.requestAnimationFrame(() => {
+        if (window.location.hash !== hash) return;
+        const heading = programmeRef.current?.querySelector<HTMLElement>(hash);
+        if (!heading) return;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView?.({ block: "start" });
+      });
+    };
+    // A cold URL is processed before this lazy page has rendered its headings.
+    revealSharedHeading();
+    window.addEventListener("hashchange", revealSharedHeading);
+    return () => {
+      window.removeEventListener("hashchange", revealSharedHeading);
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  if (!proposals.some(({ id }) =>
+    SCORDOVILLO_DISCUSSION_IDS.some((item) => item === id),
+  )) return null;
 
   return (
     <aside
+      ref={programmeRef}
       aria-labelledby="scordovillo-avanzamento"
       className="mt-3 space-y-2 rounded-xl border border-border bg-card px-4 py-3"
     >
@@ -44,7 +82,8 @@ export function ScordovilloProgrammeContext({
         </p>
         <h3
           id="scordovillo-avanzamento"
-          className="font-display text-base font-semibold"
+          tabIndex={-1}
+          className="scroll-mt-24 font-display text-base font-semibold"
         >
           Scordovillo: tre demolizioni e 15 persone ricollocate
         </h3>
@@ -93,10 +132,38 @@ export function ScordovilloProgrammeContext({
         </li>
       </ul>
       <section
+        aria-labelledby="scordovillo-lavoro"
+        className="space-y-1 border-t border-border pt-2"
+      >
+        <h4 id="scordovillo-lavoro" tabIndex={-1} className="scroll-mt-24 text-sm font-semibold">
+          INTRECCI: orientamento al lavoro e tirocini
+        </h4>
+        <p className="text-sm leading-relaxed">
+          Nel resoconto del{" "}
+          <time dateTime={employment.date}>{employment.dateLabel}</time>, il
+          progetto INTRECCI riferisce che 22 giovani adulti hanno ricevuto
+          orientamento al lavoro e che sette tirocini sono stati avviati tra
+          giugno e settembre 2026. Il resoconto non indica quanti tirocini
+          siano stati conclusi né eventuali assunzioni.
+        </p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+          <li>
+            <a className="font-semibold text-primary underline" href={employment.accountUrl}>
+              Resoconto del progetto ripreso da Il Dispaccio
+            </a>
+          </li>
+          <li>
+            <a className="font-semibold text-primary underline" href={employment.programmeUrl}>
+              Regione Calabria: piano di intervento (PDF)
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section
         aria-labelledby="scordovillo-avviso-aterp"
         className="space-y-1 border-t border-border pt-2"
       >
-        <h4 id="scordovillo-avviso-aterp" className="text-sm font-semibold">
+        <h4 id="scordovillo-avviso-aterp" tabIndex={-1} className="scroll-mt-24 text-sm font-semibold">
           ATERP: ricerca di immobili in vendita a Lamezia
         </h4>
         <p className="text-sm leading-relaxed">

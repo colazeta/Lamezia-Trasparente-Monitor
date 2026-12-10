@@ -554,25 +554,59 @@ describe("councilSessionV0", () => {
       );
     }
 
-    const latestSessions = sessions.filter(
-      (session) =>
-        session.provenance?.publicationNumber === "2026/3995" ||
-        session.provenance?.publicationNumber === "2026/3996",
+    const latestIvSessions = sessions.filter(
+      (session) => session.provenance?.publicationNumber === "2026/3995",
     );
-    expect(latestSessions).toHaveLength(4);
-    for (const session of latestSessions) {
+    expect(latestIvSessions).toHaveLength(3);
+    for (const session of latestIvSessions) {
       expect(session.contextResearch).toEqual(
         expect.objectContaining({
-          status: "checked_no_match",
-          checkedAt: "2026-12-04T18:17:00+01:00",
-          articles: [],
+          status: "reviewed_matches",
+          checkedAt: "2026-12-10T17:31:41+01:00",
           media: [],
+          articles: expect.arrayContaining([
+            expect.objectContaining({
+              publisher: "LameziaInforma",
+              relationship: "agenda_item",
+              publishedAt: "2026-12-10T08:39:00+01:00",
+            }),
+            expect.objectContaining({
+              publisher: "LameziaTerme.it",
+              relationship: "agenda_item",
+              publishedAt: "2026-12-10T08:42:00+01:00",
+            }),
+            expect.objectContaining({
+              publisher: "il Lametino",
+              relationship: "agenda_item",
+              publishedAt: "2026-12-10T09:08:00+01:00",
+            }),
+          ]),
         }),
       );
+      expect(session.contextResearch.articles).toHaveLength(3);
       expect(session.contextResearch.searchNote).toMatch(
-        /Parallel Search.*pubblicazioni originali 2026\/3995 e 2026\/3996.*copie immutabili.*finestre di ricerca restano aperte/is,
+        /Parallel Search.*pagine originali.*agenda_item.*non costituiscono conferme indipendenti.*tre schede della IV Commissione/is,
       );
     }
+
+    const latestVSession = sessions.find(
+      (session) => session.provenance?.publicationNumber === "2026/3996",
+    );
+    expect(latestVSession?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-10T17:31:41+01:00",
+        articles: [],
+        media: [],
+      }),
+    );
+    expect(latestVSession?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*V Commissione.*pagine sulle iniziative sportive natalizie.*IV Commissione/is,
+    );
+
+    const latestSessions = [...latestIvSessions, latestVSession].filter(
+      (session): session is NonNullable<typeof session> => Boolean(session),
+    );
 
     const priorUnmatchedSessions = sessions.filter(
       (session) =>

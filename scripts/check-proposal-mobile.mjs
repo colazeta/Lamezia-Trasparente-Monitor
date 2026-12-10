@@ -152,6 +152,30 @@ try {
       await run('return [...document.querySelectorAll("h1")].some(h => h.textContent.trim() === "Proposte civiche")')
   ));
   console.log("Mobile Chrome 390px: mobile search, session type and caveat, touch fallback to the proposal archive without a dossier.");
+  await until("Scordovillo social programme has its own dated source and outcome boundary", () => run(`
+    const work = document.querySelector('[aria-labelledby="scordovillo-lavoro"]');
+    const housing = document.querySelector('[aria-labelledby="scordovillo-avviso-aterp"]');
+    if (!work || !housing || work.contains(housing)) return false;
+    const rect = work.getBoundingClientRect();
+    return work.querySelector('time')?.dateTime === '2026-12-10' &&
+      work.innerText.includes('22 giovani adulti') && work.innerText.includes('sette tirocini') &&
+      work.innerText.includes('eventuali assunzioni') &&
+      work.querySelector('a[href^="https://ildispaccio.it/"]') &&
+      work.querySelector('a[href^="https://calabriaeuropa.regione.calabria.it/"]') &&
+      rect.left >= 0 && rect.right <= innerWidth + 1;
+  `));
+  console.log("Mobile Chrome 390px: dated Scordovillo employment update, separate sources for reported activity and programme, housing unchanged.");
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/proposte-civiche/#scordovillo-lavoro" });
+  await until("A cold employment link puts the heading below the sticky navigation and gives it focus", () => run(`
+    const heading = document.getElementById("scordovillo-lavoro");
+    const header = document.querySelector("header");
+    if (!heading || !header) return false;
+    const rect = heading.getBoundingClientRect();
+    return scrollY > 0 && rect.top >= header.getBoundingClientRect().bottom &&
+      rect.bottom <= innerHeight && document.activeElement === heading;
+  `));
+  console.log("Mobile Chrome 390px: cold Scordovillo link opened and focused its heading without manual scrolling.");
   const utilities = 'nav[aria-label="Atti e dati del Comune"]';
   const homeAlbo = `${utilities} a[href="/albo"]`;
   const homeOpenData = `${utilities} a[href="/opendata"]`;
@@ -506,6 +530,18 @@ try {
       await run("return document.activeElement?.matches(arguments[0]) && Boolean(document.querySelector(arguments[1]))",
         [airportDataButton, tripHeading]));
   console.log("Mobile Chrome 390px: open the airport data from the first Mobility viewport, then return to the same control and keep travel notices.");
+  const regionalRailSample = 'section[aria-labelledby="opendata-regional-rail-sample"]';
+  await until("The historical station sample is visible", () => has(regionalRailSample));
+  await checkLayout(`${regionalRailSample} a`);
+  assert.equal(await run(`
+    const sample = document.querySelector(arguments[0]);
+    const rfi = document.querySelector('section[aria-labelledby="opendata-rail-reference"]');
+    const values = [...sample.querySelectorAll("dd")].map((dd) => dd.textContent.trim());
+    return values.join(" / ") === "2.053 / 445 / 80,4" &&
+      sample.innerText.includes("novembre 2023") && sample.innerText.includes("non misura il traffico attuale") &&
+      rfi.innerText.includes("2025") && !rfi.contains(sample);
+  `, [regionalRailSample]), true, "Historical volumes and RFI estimates must be distinct");
+  console.log("Mobile Chrome 390px: the three historical regional station volumes have a separate, reachable source link.");
   const travelJump = 'a[href="#opendata-travel-information"]';
   await checkLayout(travelJump);
   assert.equal(await run(`
@@ -882,6 +918,24 @@ try {
       (await request(`${session}/url`)) === recoveryUrl && await has(first));
     await checkEvidence('section[aria-label="Sedute collegate"]');
     console.log("Mobile Chrome 390px: recover a temporarily missing route module without losing the exact dossier URL.");
+
+    const sessionModules = (await readdir(new URL("../artifacts/lamezia-trasparente/dist/public/assets/", import.meta.url)))
+      .filter((name) => /^SedutaDetail-[\w-]+\.js$/.test(name));
+    assert.equal(sessionModules.length, 1, "The preview build must expose exactly one session detail route module");
+    const unavailableSessionModule = `${app}/assets/${sessionModules[0]}`;
+    const archiveLink = 'main a[href="/convocazioni/#archivio-sedute"]';
+    const sharedUnavailableSession = app + sessionsResultPath + "#ordine-del-giorno";
+    await request(`${session}/url`, "POST", { url: "about:blank" });
+    await cdp("Network.setBlockedURLs", { urls: [unavailableSessionModule] });
+    await request(`${session}/url`, "POST", { url: sharedUnavailableSession });
+    await until("Archive link next to Retry when a shared session does not load", async () =>
+      await has(retry) && await has(archiveLink));
+    assert.equal(await request(`${session}/url`), sharedUnavailableSession);
+    await checkLayout(archiveLink);
+    await tap(archiveLink);
+    await until("The archive remains searchable even when the detail module is unavailable", async () =>
+      (await request(`${session}/url`)) === app + "/convocazioni/#archivio-sedute" && await has(sessionsInput));
+    console.log("Mobile Chrome 390px: recover from an unavailable shared session by opening the searchable archive in one tap.");
   } finally {
     await cdp("Network.setBlockedURLs", { urls: [] });
     await cdp("Network.setCacheDisabled", { cacheDisabled: false });
