@@ -320,13 +320,15 @@ try {
     const summary = document.querySelector('[aria-label="Sintesi degli indicatori"]');
     return Boolean(plan && summary &&
       plan.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
+      plan.innerText.includes("nei totali sono inclusi 4 posti da agente nel 2027 e 4 nel 2028") &&
+      plan.innerText.includes("un ispettore e un funzionario di vigilanza esperto informatico") &&
       plan.innerText.includes("9 nel 2028") &&
       plan.innerText.includes("non bandi aperti o assunzioni concluse") &&
       !summary.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
       document.querySelector(arguments[0]));
   `, [planLink]));
   await checkLayout(planLink);
-  console.log("Mobile Chrome 390px: staffing plan years, explicit limitations, and a reachable official source link.");
+  console.log("Mobile Chrome 390px: staffing plan years, planned municipal vigilance roles, explicit limitations and a reachable official source link.");
   const staffingLink = '#dotazione-comunale a[href$="/display/289887"]';
   await until("Dated staff counts are distinct from the recruitment plan", () => run(`
     const staffing = document.querySelector("#dotazione-comunale");
