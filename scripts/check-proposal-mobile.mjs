@@ -507,6 +507,7 @@ try {
         [airportDataButton, tripHeading]));
   console.log("Mobile Chrome 390px: open the airport data from the first Mobility viewport, then return to the same control and keep travel notices.");
   const regionalRailSample = 'section[aria-labelledby="opendata-regional-rail-sample"]';
+  await until("The historical station sample is visible", () => has(regionalRailSample));
   await checkLayout(`${regionalRailSample} a`);
   assert.equal(await run(`
     const sample = document.querySelector(arguments[0]);

@@ -537,10 +537,10 @@ describe("OpenData climate territory card", () => {
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/i })).toHaveLength(1);
   });
 
-  it("shows three historical station movements separately from the 2025 RFI link and the dataset catalog", () => {
+  it("shows three historical station movements separately from the 2025 RFI link and the dataset catalog", async () => {
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     const { unmount } = render(<Opendata />);
-    const sample = screen.getByRole("region", { name: "Salite e discese dai treni regionali" });
+    const sample = await screen.findByRole("region", { name: "Salite e discese dai treni regionali" });
     const pane = within(sample);
     expect(pane.getByText(/cinque giorni feriali/)).toHaveTextContent(/novembre 2023.*soli treni regionali/);
     expect(pane.getByText(/non persone distinte/)).toHaveTextContent(/non misura il traffico attuale/);
