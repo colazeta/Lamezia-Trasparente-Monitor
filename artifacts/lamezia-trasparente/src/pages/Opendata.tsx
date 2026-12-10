@@ -284,6 +284,18 @@ export function Opendata() {
           Dataset riusabili organizzati per tema e famiglia, con fonti,
           aggiornamenti e copertura documentati.
         </p>
+        {!selectedThemeId && (
+          <a
+            id="opendata-official-catalog"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href={PORTAL_URL}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Cerca sul portale Open Data del Comune
+            <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+          </a>
+        )}
       </header>
 
       {selectedArchiveItem ? (
@@ -683,6 +695,9 @@ function MunicipalCatalog({
   const { data: catalogResponse, isLoading, isError } = useListOpendataDatasets(filters);
   const datasets = Array.isArray(catalogResponse) ? catalogResponse : [];
   const catalogUnavailable = isError || (!isLoading && !Array.isArray(catalogResponse));
+  const hasNoCatalog = catalogUnavailable && datasets.length === 0;
+  // Do not remove the field mid-edit if a filtered request fails.
+  const showSearch = !hasNoCatalog || search.length > 0 || debouncedSearch.length > 0;
   const { data: feedStatus } = useGetOpendataFeedStatus();
   const lastSync = formatPublicTimeField(feedStatus?.lastUpdatedAt, "dd MMM yyyy, HH:mm");
   return (
@@ -713,17 +728,19 @@ function MunicipalCatalog({
           </a>
         </div>
 
-        <label className="relative mt-4 block">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <span className="sr-only">Cerca nel catalogo comunale</span>
-          <Input
-            className="h-11 bg-background pl-9"
-            onChange={(event) => onSearch(event.target.value)}
-            placeholder="Cerca nel catalogo"
-            type="search"
-            value={search}
-          />
-        </label>
+        {showSearch && (
+          <label className="relative mt-4 block">
+            <Search aria-hidden="true" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <span className="sr-only">Cerca nel catalogo comunale</span>
+            <Input
+              className="h-11 bg-background pl-9"
+              onChange={(event) => onSearch(event.target.value)}
+              placeholder="Cerca nel catalogo"
+              type="search"
+              value={search}
+            />
+          </label>
+        )}
 
         {catalogUnavailable && (
           <p role="status" className="mt-4 rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
@@ -754,39 +771,41 @@ function MunicipalCatalog({
           </p>
         ) : null}
 
-        <details className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
-          <summary className="cursor-pointer font-semibold text-foreground">
-            API e riuso dei dati
-          </summary>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <a
-              href={apiUrl("/api/opendata/catalog.jsonld")}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Button size="sm" variant="outline">
-                <FileJson className="h-4 w-4" />
-                DCAT-AP_IT
-              </Button>
-            </a>
-            <a
-              href={apiUrl("/api/3/action/package_search")}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Button size="sm" variant="outline">
-                <Braces className="h-4 w-4" />
-                API CKAN
-              </Button>
-            </a>
-            <Link href="/sviluppatori">
-              <Button size="sm" variant="outline">
-                <Code2 className="h-4 w-4" />
-                Sviluppatori
-              </Button>
-            </Link>
-          </div>
-        </details>
+        {!hasNoCatalog && (
+          <details className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
+            <summary className="cursor-pointer font-semibold text-foreground">
+              API e riuso dei dati
+            </summary>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <a
+                href={apiUrl("/api/opendata/catalog.jsonld")}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Button size="sm" variant="outline">
+                  <FileJson className="h-4 w-4" />
+                  DCAT-AP_IT
+                </Button>
+              </a>
+              <a
+                href={apiUrl("/api/3/action/package_search")}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Button size="sm" variant="outline">
+                  <Braces className="h-4 w-4" />
+                  API CKAN
+                </Button>
+              </a>
+              <Link href="/sviluppatori">
+                <Button size="sm" variant="outline">
+                  <Code2 className="h-4 w-4" />
+                  Sviluppatori
+                </Button>
+              </Link>
+            </div>
+          </details>
+        )}
       </div>
     </details>
   );
