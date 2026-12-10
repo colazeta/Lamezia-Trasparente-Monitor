@@ -198,7 +198,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(87);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(88);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -629,6 +629,59 @@ describe("councilSessionV0", () => {
         /Parallel Search.*Comune.*Albo.*Delibo.*altre otto sedute.*finestre di ricerca restano aperte/is,
       );
     }
+  });
+
+  it("materializes the II Commission agenda integration without inferring the session date", () => {
+    const session = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-291297-commissione-ii-data-non-disponibile",
+    );
+
+    expect(session?.provenance).toEqual(
+      expect.objectContaining({
+        publicationNumber: "2026/4017",
+        sourceReviewStatus: "reviewed_against_official_attachment",
+        documentSha256:
+          "eadea3c6e2879286ded4a6144fd65da4ce0f01922165f1b030e26dbd2cc42b4f",
+        archivedDocumentUrl: null,
+      }),
+    );
+    expect(session?.provenance?.sourceUrl).toContain("/display/291297");
+    expect(session?.provenance?.documentUrl).toContain("id=750655");
+    expect(session?.scheduledAt).toEqual(
+      expect.objectContaining({
+        value: null,
+        sourceStatus: "assente",
+      }),
+    );
+    expect(session?.scheduledAt.limit).toMatch(
+      /calendario base prot\. 95329\/2026.*finestra di pubblicazione.*non viene interpretata/is,
+    );
+    expect(session?.agenda).toEqual(
+      expect.objectContaining({
+        value: ["Elezione del vicepresidente."],
+        sourceStatus: "parziale",
+      }),
+    );
+    expect(session?.sessionStatus).toEqual(
+      expect.objectContaining({
+        value: "non_verificata",
+        sourceStatus: "da_verificare",
+      }),
+    );
+    expect(session?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-10T23:31:00+01:00",
+        articles: [],
+        media: [],
+      }),
+    );
+    expect(session?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*pubblicazione 2026\/4017.*calendario base.*non indica data, ora o sede/is,
+    );
+    expect(session?.dataLimits.value?.join(" ")).toMatch(
+      /finestra di pubblicazione.*non viene presentata come data.*ordine del giorno è parziale/is,
+    );
   });
 
   it("keeps the Scordovillo open-council signal editorial-only until an official notice is acquired", () => {

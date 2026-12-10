@@ -506,6 +506,20 @@ Poiché l'ordine del giorno ufficiale non è stato acquisito, la scheda espone i
 - Allegato istituzionale 748650, controllato l’8 dicembre, SHA-256 `f4f5a8764cf319f5e2a636f5c8b9f79cac25ed8c9335165ccd49547a50672aa9`. Il documento non è ripubblicato: il rinvio al Comune può non essere più disponibile dopo la scadenza.
 - L’allegato convoca la VI Commissione il 10 e l’11 dicembre alle 10:00 (ora italiana), con un solo punto comune sulle infrastrutture di ricarica ad accesso pubblico. Sede non indicata. Non attesta svolgimento, presenze, voto o approvazione. Due ricerche mirate non hanno trovato copertura associabile con precisione; ripetere il controllo nelle finestre ordinarie.
 
+## II Commissione, integrazione dell’ordine del giorno del 10 dicembre 2026
+
+- [Albo comunale, pubblicazione 2026/4017](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/291297?p_p_state=pop_up), protocollo 96590/2026, in pubblicazione dal 10 al 13 dicembre. La finestra dell’Albo è distinta dalla data della seduta e non viene usata per ricavarla.
+- Allegato istituzionale 750655, acquisito e controllato il 10 dicembre, SHA-256 `eadea3c6e2879286ded4a6144fd65da4ce0f01922165f1b030e26dbd2cc42b4f`, ricontrollato direttamente all’Albo l’11 dicembre alle 00:31 CET (HTTP 200, byte identici). Si conservano il collegamento ufficiale e l’impronta; il PDF con la firma autografa non è ripubblicato.
+- L’allegato identifica la II Commissione — Servizi economici e finanziari — e integra l’ordine del giorno del calendario prot. 95329 del 4 dicembre 2026 con il punto “elezione del Vicepresidente”. Non indica data, ora o sede della seduta e non contiene il calendario base o gli altri eventuali punti: la scheda mantiene quindi data e ora nulle e presenta l’agenda come parziale.
+- La pubblicazione e l’allegato non attestano costituzione, svolgimento, presenze, completezza, votazioni o risultati. Non sono stati valorizzati `liveStreaming`, `recording`, verbali o resoconti.
+
+### Human Decision Ledger — integrazione della II Commissione
+
+- Parallel Search è stato usato per discovery ed espansione con ricerche su II Commissione, protocollo 95329, elezione del vicepresidente e finestra 3–17 dicembre; i risultati sono stati verificati direttamente contro Comune, Albo, Delibo, City One, LameziaInforma, LameziaTermeNews, LameziaTerme.it, il Lametino e pagine YouTube e Facebook indicizzate.
+- La scheda originale dell’Albo e l’allegato sono le uniche fonti valorizzate per organo e punto aggiuntivo. Delibo è stato usato soltanto come controllo specialistico e non sostituisce la fonte istituzionale.
+- Il calendario base prot. 95329/2026 non è stato reperito nelle fonti pubbliche controllate. La data del protocollo e il periodo di pubblicazione dell’Albo non sono stati trasformati in data della seduta.
+- Non sono emersi articoli, dirette, registrazioni, clip o interviste associabili con sufficiente precisione; `contextResearch` registra `checked_no_match`. L’esito negativo non prova assenza di copertura e il controllo va ripetuto se viene acquisita la data ufficiale o emerge il calendario base.
+
 ### Human Decision Ledger — iniziative sportive natalizie e IV Commissione del 9–11 dicembre
 
 - Parallel Search ha individuato tre pagine pubblicate il 10 dicembre 2026; le pagine originali di [LameziaInforma](https://www.lameziainforma.it/sport/2026/12/10/tra-domeniche-di-sport-allaperto-alternate-annunciate-nei-tre-centri-urbani-lametini/70759/), [LameziaTerme.it](https://www.lameziaterme.it/natale-piazze-di-lamezia-diventano-palestre-cielo-aperto/) e [il Lametino](https://www.lametino.it/eventi/natale-a-lamezia-tre-domeniche-di-sport-nelle-piazze-per-bambini-e-famiglie.html) sono state verificate direttamente. Descrivono tre domeniche sportive nel cartellone natalizio e citano l’assessore allo Sport Salvatore Pirelli: gli stessi elementi distintivi del secondo punto dell’ordine del giorno ufficiale della IV Commissione.
