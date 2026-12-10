@@ -20,7 +20,11 @@ import {
   Search,
 } from "lucide-react";
 
-import { OpenDataThemeLibrary, statusDatasetButtonId } from "@/components/opendata/OpenDataThemeLibrary";
+import {
+  OpenDataCatalogOverview,
+  OpenDataThemeLibrary,
+  statusDatasetButtonId,
+} from "@/components/opendata/OpenDataThemeLibrary";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -335,6 +339,8 @@ export function Opendata() {
             onSearch={setCatalogSearch}
             search={catalogSearch}
           />
+
+          <OpenDataCatalogOverview />
         </>
       )}
     </main>
