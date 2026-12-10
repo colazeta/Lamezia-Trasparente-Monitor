@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 import notice from "@/data/domesticChargingGrantNotice.json";
 
@@ -19,14 +20,31 @@ function LocalDate({ value, withTime = false }: { value: string; withTime?: bool
 }
 
 export function DomesticChargingGrantNotice({ now = new Date() }: { now?: Date } = {}) {
+  const section = useRef<HTMLElement>(null);
+  const isPublished = +now >= Date.parse(notice.publishedFrom) && +now < Date.parse(notice.plannedCloseAt);
+
+  useEffect(() => {
+    if (!isPublished) return;
+    // The browser can resolve the fragment before the lazy section has mounted.
+    // Wait for this layout and leave keyboard focus where the browser put it.
+    const frame = window.requestAnimationFrame(() => {
+      const target = section.current;
+      if (target && window.location.hash === `#${target.id}`) {
+        target.scrollIntoView({ block: "start" });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [isPublished]);
+
   // Published advance notice, not a live check of the application platform.
-  if (+now < Date.parse(notice.publishedFrom) || +now >= Date.parse(notice.plannedCloseAt)) return null;
+  if (!isPublished) return null;
 
   return (
     <section
       aria-labelledby="ricarica-domestica-heading"
-      className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
+      className="mb-6 scroll-mt-24 rounded-xl border border-card-border bg-card p-4 sm:p-5"
       id="ricarica-domestica"
+      ref={section}
     >
       <p className="text-xs font-semibold uppercase tracking-wide text-primary">Misura nazionale</p>
       <h2 className="mt-1 font-display text-lg font-bold text-foreground" id="ricarica-domestica-heading">

@@ -411,7 +411,6 @@ try {
     }`,
   });
   await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
-  await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: chargingTime.identifier });
   await until("National home-charging notice, with the verified window and its early closure caveat", () => run(`
     const notice = document.querySelector(arguments[0]);
     return Boolean(notice?.querySelector('time[datetime="2026-12-11T10:00:00+01:00"]') &&
@@ -453,6 +452,19 @@ try {
     await checkLayout(`${parking} a[href="${url}"]`);
   }
   console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
+
+  // Enter from another document so Chrome must resolve the fragment on a lazy mount.
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections#ricarica-domestica" });
+  await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: chargingTime.identifier });
+  await until("A direct home-charging link lands below the sticky navigation", () => run(`
+    const notice = document.querySelector(arguments[0]);
+    const heading = notice?.querySelector("h2")?.getBoundingClientRect();
+    const nav = document.querySelector("header")?.getBoundingClientRect();
+    return Boolean(location.hash === arguments[0] && heading && nav &&
+      heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
+  `, [chargingNotice]));
+  console.log("Mobile Chrome 390px: a direct home-charging link lands on the heading without scrolling.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {

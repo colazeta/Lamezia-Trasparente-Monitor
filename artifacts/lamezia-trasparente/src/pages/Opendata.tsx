@@ -182,7 +182,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if (url.hash === LEGACY_AIR_TRAFFIC_HASH) url.hash = "";
+  if (url.hash === LEGACY_AIR_TRAFFIC_HASH || url.hash === "#ricarica-domestica") url.hash = "";
   if (themeId) url.searchParams.set("tema", themeId);
   else url.searchParams.delete("tema");
   if (datasetId) url.searchParams.set("dataset", datasetId);
@@ -302,10 +302,10 @@ export function Opendata() {
           {!isMobilityTheme && datasetList}
 
           {isMobilityTheme && (
-            <>
-              <Suspense fallback={null}><MobilityTravelInformation /></Suspense>
-              <Suspense fallback={null}><DomesticChargingGrantNotice /></Suspense>
-            </>
+            <Suspense fallback={null}>
+              <MobilityTravelInformation />
+              <DomesticChargingGrantNotice />
+            </Suspense>
           )}
 
           {isMobilityTheme && (
