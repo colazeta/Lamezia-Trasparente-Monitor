@@ -239,7 +239,16 @@ try {
   await until("Tourism dataset in its own theme", async () =>
     new URL(await request(`${session}/url`)).searchParams.get("tema") === "tourism-stays" &&
       await has(touristButton));
-  console.log("Mobile Chrome 390px: the Tourism filter is in the first viewport; tap it to show the dataset before catalog statistics.");
+  assert.equal(await run(`
+    const dataset = document.querySelector(arguments[0]);
+    const reset = [...document.querySelectorAll("button")].find(button => button.innerText === "Torna a tutti i temi");
+    const filters = document.querySelector("#opendata-theme-library-title");
+    const rect = dataset.getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom < innerHeight && reset?.getBoundingClientRect().height >= 44 &&
+      Boolean(dataset.compareDocumentPosition(filters) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      document.activeElement?.id === "opendata-datasets-title";
+  `, [touristButton]), true, "After picking Tourism, its dataset and return control must precede the filters and keyboard focus must reach results");
+  console.log("Mobile Chrome 390px: selecting Tourism puts its first dataset in the viewport before the filter panel.");
   await checkLayout(touristButton);
   await tap(touristButton);
   await until("Tourist-stays detail, official totals and coverage break", async () =>

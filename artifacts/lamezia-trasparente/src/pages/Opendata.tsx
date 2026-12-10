@@ -44,6 +44,8 @@ const PORTAL_URL = "https://opendata.comune.lamezia-terme.cz.it";
 const AIR_TRAFFIC_DATASET_ID = "lamezia-air-traffic-monthly";
 const LEGACY_AIR_TRAFFIC_HASH = "#trasporto-aereo-lamezia";
 const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
+const DATASET_LIST_HEADING_ID = "opendata-datasets-title";
+const THEME_LIBRARY_HEADING_ID = "opendata-theme-library-title";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
 const GenericDatasetDetail = lazy(async () => ({
@@ -233,9 +235,11 @@ export function Opendata() {
     if (!target) return;
     nextFocus.current = null;
     document.getElementById(target)?.focus();
-  }, [selectedDatasetId]);
+  }, [selectedDatasetId, selectedThemeId]);
 
   const selectTheme = (themeId: string | null) => {
+    if (themeId === selectedThemeId) return;
+    nextFocus.current = themeId ? DATASET_LIST_HEADING_ID : THEME_LIBRARY_HEADING_ID;
     writeOpenDataArchiveSelection(themeId, null);
   };
 
@@ -284,6 +288,16 @@ export function Opendata() {
           Dataset riusabili organizzati per tema e famiglia, con fonti,
           aggiornamenti e copertura documentati.
         </p>
+        {selectedTheme && !selectedArchiveItem && (
+          <button
+            type="button"
+            className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            onClick={() => selectTheme(null)}
+          >
+            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+            Torna a tutti i temi
+          </button>
+        )}
         {!selectedThemeId && (
           <a
             id="opendata-official-catalog"
@@ -302,7 +316,7 @@ export function Opendata() {
         <DatasetDetailView item={selectedArchiveItem} onBack={closeDataset} />
       ) : (
         <>
-          {isMobilityTheme && datasetList}
+          {selectedTheme && datasetList}
 
           <OpenDataThemeLibrary
             onOpenStatusDataset={(datasetId) => selectDataset(datasetId, true)}
@@ -312,7 +326,7 @@ export function Opendata() {
             selectedThemeId={selectedThemeId}
           />
 
-          {!isMobilityTheme && datasetList}
+          {!selectedTheme && datasetList}
 
           {isMobilityTheme && (
             <Suspense fallback={null}>
@@ -415,7 +429,7 @@ function CuratedDatasetList({
   if (items.length === 0) {
     return (
       <section className="mb-8 rounded-xl border border-dashed border-border bg-muted/20 p-5">
-        <h2 className="font-display text-lg font-bold text-foreground">
+        <h2 className="font-display text-lg font-bold text-foreground" id={DATASET_LIST_HEADING_ID} tabIndex={-1}>
           Nessun dataset pubblicato in questo tema
         </h2>
         <Button className="mt-3" onClick={onResetTheme} variant="outline">
@@ -428,25 +442,26 @@ function CuratedDatasetList({
   const families = groupArchiveItemsByFamily(items);
 
   return (
-    <section aria-labelledby="opendata-datasets-title" className="mb-8">
+    <section aria-labelledby={DATASET_LIST_HEADING_ID} className="mb-8">
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
           <h2
             className="font-display text-xl font-bold text-foreground"
-            id="opendata-datasets-title"
+            id={DATASET_LIST_HEADING_ID}
+            tabIndex={-1}
           >
             {selectedTheme?.id === "mobility-connections"
               ? "Dati sulla mobilità"
               : "Famiglie di dataset"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Una famiglia raccoglie dataset collegati senza confondere fonte,
-            perimetro o periodo di riferimento.
+            {selectedTheme
+              ? `Dataset disponibili: ${selectedTheme.shortLabel}.`
+              : "Una famiglia raccoglie dataset collegati per tema."}
           </p>
         </div>
         <span className="shrink-0 text-sm text-muted-foreground">
-          {selectedTheme?.shortLabel ?? "Tutti"} · {families.length} famiglie ·{" "}
-          {items.length} dataset
+          {selectedTheme ? `${items.length} dataset` : `${families.length} famiglie · ${items.length} dataset`}
         </span>
       </div>
 

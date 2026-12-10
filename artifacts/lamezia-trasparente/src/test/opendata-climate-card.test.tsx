@@ -432,6 +432,30 @@ describe("OpenData climate territory card", () => {
     expect(window.location.search).toBe("?tema=mobility-connections");
   });
 
+  it("puts the selected Tourism dataset first and moves focus between the theme and results", () => {
+    render(<Opendata />);
+    const themes = screen.getByRole("group", { name: "Filtri per tema Open Data" });
+    fireEvent.click(within(themes).getByRole("button", { name: /Turismo/i }));
+    const dataset = screen.getByRole("button", { name: /Apri scheda dataset.*pernottamenti/i });
+    const archive = screen.getByRole("heading", { name: "Famiglie di dataset" });
+    expect(archive).toHaveFocus();
+    expect(dataset.compareDocumentPosition(screen.getByRole("group", {
+      name: "Filtri per tema Open Data",
+    })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(window.location.search).toBe("?tema=tourism-stays");
+
+    fireEvent.click(screen.getByRole("button", { name: "Torna a tutti i temi" }));
+    expect(window.location.search).toBe("");
+    expect(screen.getByRole("heading", { name: "Esplora i dati" })).toHaveFocus();
+  });
+
+  it("opens a shared theme directly without moving keyboard focus", () => {
+    window.history.replaceState({}, "", "/opendata/?tema=tourism-stays");
+    render(<Opendata />);
+    expect(screen.getByRole("button", { name: /Apri scheda dataset.*pernottamenti/i })).toBeVisible();
+    expect(document.body).toHaveFocus();
+  });
+
   it("shows official local bus timetables and rail notices only in the mobility topic", async () => {
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     const { unmount } = render(<Opendata />);

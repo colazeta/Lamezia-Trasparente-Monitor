@@ -66,6 +66,7 @@ export function OpenDataThemeLibrary({
         <div>
           <h2
             id="opendata-theme-library-title"
+            tabIndex={-1}
             className="font-display text-2xl font-bold text-foreground"
           >
             Esplora i dati
