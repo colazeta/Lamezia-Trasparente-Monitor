@@ -525,7 +525,7 @@ function CurrentItemCard({
           variant="outline"
           size="sm"
           onClick={(event) => onSelect(item, event.currentTarget)}
-          aria-label={`Apri scheda: ${item.presentation.display_title}`}
+          aria-label={`Apri scheda: ${item.presentation.display_title}${item.publication_number ? ` (pubbl. ${item.publication_number})` : ""}`}
           className="min-h-11 shrink-0"
         >
           Apri scheda

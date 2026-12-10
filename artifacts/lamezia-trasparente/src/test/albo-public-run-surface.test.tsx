@@ -314,7 +314,7 @@ describe("Albo public run surface", () => {
     fireEvent.change(screen.getByLabelText("Cerca atti Albo"), { target: { value: query } });
     const results = screen.getByLabelText("Risultati Albo");
     const title = within(results).getAllByRole("heading", { level: 3 })[0]!.textContent;
-    const trigger = within(results).getByRole("button", { name: `Apri scheda: ${title}` });
+    const trigger = within(results).getByRole("button", { name: `Apri scheda: ${title} (pubbl. ${query})` });
     fireEvent.click(trigger);
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).queryByRole("button", { name: "Close" })).not.toBeInTheDocument();

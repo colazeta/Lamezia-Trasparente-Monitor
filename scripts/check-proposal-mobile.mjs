@@ -693,9 +693,13 @@ try {
   await checkLayout(alboResult);
   await tap(alboResult);
   const closeAlboDetails = '[role="dialog"] button';
-  await until("The named control opens its public Albo details", () => run(`
+  await until("The public Albo details and its 44px return control settle after opening", () => run(`
     const close = document.querySelector(arguments[0]);
-    return close?.textContent.trim() === "Torna all’archivio" && Boolean(new URLSearchParams(location.search).get("atto"));
+    const dialog = close?.closest('[role="dialog"]');
+    // Bounding boxes are still scaled while the modal's entrance animation runs.
+    return close?.textContent.trim() === "Torna all’archivio" &&
+      Boolean(new URLSearchParams(location.search).get("atto")) &&
+      dialog.getAnimations().every(animation => animation.playState === "finished");
   `, [closeAlboDetails]));
   await checkLayout(closeAlboDetails);
   await tap(closeAlboDetails);
