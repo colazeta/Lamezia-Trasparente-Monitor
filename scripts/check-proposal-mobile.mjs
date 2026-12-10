@@ -544,6 +544,22 @@ try {
   await checkLayout(`${paolaWorks} a[href="https://www.trenitalia.com/it.html"]`);
   console.log("Mobile Chrome 390px: Paola–Cosenza replacement bus dates, transfer stop and reachable source links.");
 
+  const terminalWorks = 'section[aria-labelledby="opendata-airport-terminal-works"]';
+  await until("One dated and sourced terminal contract, not a start or payment", () => run(`
+    const item = document.querySelector(arguments[0]);
+    const services = document.querySelector('[aria-labelledby="opendata-travel-information"]');
+    return Boolean(item?.querySelector('time[datetime="2026-12-03"]') &&
+      item.innerText.includes("60.878.340,87 €") &&
+      item.innerText.includes("BA106C088B") &&
+      item.innerText.includes("Non è un importo già pagato") &&
+      item.innerText.includes("La consegna dei lavori non è verificata") &&
+      item.innerText.includes("Accessi e parcheggi sono un appalto separato") &&
+      services && !services.contains(item));
+  `, [terminalWorks]));
+  await checkLayout(`${terminalWorks} a[href*="codice=G02116"]`);
+  await checkLayout(`${terminalWorks} a[href$="#page=7"]`);
+  console.log("Mobile Chrome 390px: one sourced terminal contract, amount before VAT, and no claim of payment, start or opening.");
+
   const tourismProject = 'section[aria-labelledby="opendata-airport-tourism-project"]';
   await until("A separate regional airport project, not a confirmed passenger service", () => run(`
     const item = document.querySelector(arguments[0]);
