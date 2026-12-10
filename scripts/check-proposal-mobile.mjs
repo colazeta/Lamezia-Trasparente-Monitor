@@ -560,6 +560,15 @@ try {
     }`,
   });
   const voucher = "#voucher-trasporto-scolastico";
+  await request(`${session}/url`, "POST", { url: app + "/albo/" + voucher });
+  await until("A direct Albo service link reaches the voucher heading", () => run(`
+    const heading = document.querySelector(arguments[0] + " h2")?.getBoundingClientRect();
+    const nav = document.querySelector("header")?.getBoundingClientRect();
+    return Boolean(location.hash === arguments[0] && heading && nav && innerWidth === 390 &&
+      heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
+  `, [voucher]));
+  console.log("Mobile Chrome 390px: a direct Albo voucher link lands on the dated notice below the navigation.");
+  await request(`${session}/url`, "POST", { url: app + "/" });
   await request(`${session}/url`, "POST", { url: app + "/albo/" });
   await until("Current Albo and school transport voucher deadline", () => run(`
     return Boolean(document.querySelector("#albo-comune-rilevazione")) &&

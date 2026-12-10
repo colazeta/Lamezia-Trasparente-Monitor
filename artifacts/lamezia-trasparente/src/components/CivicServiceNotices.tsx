@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ExternalLink } from "lucide-react";
 
 const CHECKED_DATE = "2026-12-06";
@@ -15,6 +16,14 @@ const ROTTAMAZIONE_ADER = "https://www.agenziaentrateriscossione.gov.it/link-est
 const HOLIDAY_CHECKED_DATE = "2026-12-09";
 const HOLIDAY_DEADLINE_DATE = "2027-01-31";
 const HOLIDAY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2089337";
+const SERVICE_FRAGMENT_IDS = {
+  card: "civic-service-notice",
+  voucher: "voucher-trasporto-scolastico",
+  tax: "rottamazione-quinquies",
+  holiday: "natale-insieme-proposte",
+} as const;
+const allowedServiceFragments = new Set<string>(Object.values(SERVICE_FRAGMENT_IDS));
+
 const localDay = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Rome",
   year: "numeric",
@@ -28,7 +37,7 @@ function CartaDedicataNotice() {
   return (
     <section aria-labelledby="civic-service-notice" className="mt-6 rounded-xl border border-border bg-background p-4 md:p-5">
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
-      <h2 id="civic-service-notice" className="mt-2 text-lg font-bold text-foreground">
+      <h2 id={SERVICE_FRAGMENT_IDS.card} className="mt-2 text-lg font-bold text-foreground">
         Carta Dedicata a te: primo acquisto entro il 16 dicembre
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
@@ -57,7 +66,7 @@ function CartaDedicataNotice() {
 function SchoolTransportVoucherNotice() {
   return (
     <section
-      id="voucher-trasporto-scolastico"
+      id={SERVICE_FRAGMENT_IDS.voucher}
       aria-labelledby="voucher-trasporto-scolastico-title"
       className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
     >
@@ -97,7 +106,7 @@ function SchoolTransportVoucherNotice() {
 function RottamazioneNotice() {
   return (
     <section
-      id="rottamazione-quinquies"
+      id={SERVICE_FRAGMENT_IDS.tax}
       aria-labelledby="rottamazione-quinquies-title"
       className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
     >
@@ -125,7 +134,7 @@ function RottamazioneNotice() {
 function HolidayProposalsNotice() {
   return (
     <section
-      id="natale-insieme-proposte"
+      id={SERVICE_FRAGMENT_IDS.holiday}
       aria-labelledby="natale-insieme-proposte-title"
       className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
     >
@@ -148,6 +157,20 @@ function HolidayProposalsNotice() {
 
 export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
   const today = localDay.format(now);
+
+  useEffect(() => {
+    // A cold /albo link can resolve its fragment before this lazy route mounts.
+    // Only reapply service fragments whose dated card is actually present.
+    const id = window.location.hash.slice(1);
+    if (!allowedServiceFragments.has(id)) return;
+    const frame = window.requestAnimationFrame(() => {
+      if (window.location.hash === `#${id}`) {
+        document.getElementById(id)?.scrollIntoView({ block: "start" });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <>
       {today >= ROTTAMAZIONE_CHECKED_DATE && today <= ROTTAMAZIONE_DEADLINE_DATE && <RottamazioneNotice />}
