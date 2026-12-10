@@ -165,6 +165,17 @@ try {
       rect.left >= 0 && rect.right <= innerWidth + 1;
   `));
   console.log("Mobile Chrome 390px: dated Scordovillo employment update, separate sources for reported activity and programme, housing unchanged.");
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/proposte-civiche/#scordovillo-lavoro" });
+  await until("A cold employment link puts the heading below the sticky navigation and gives it focus", () => run(`
+    const heading = document.getElementById("scordovillo-lavoro");
+    const header = document.querySelector("header");
+    if (!heading || !header) return false;
+    const rect = heading.getBoundingClientRect();
+    return scrollY > 0 && rect.top >= header.getBoundingClientRect().bottom &&
+      rect.bottom <= innerHeight && document.activeElement === heading;
+  `));
+  console.log("Mobile Chrome 390px: cold Scordovillo link opened and focused its heading without manual scrolling.");
   const utilities = 'nav[aria-label="Atti e dati del Comune"]';
   const homeAlbo = `${utilities} a[href="/albo"]`;
   const homeOpenData = `${utilities} a[href="/opendata"]`;
