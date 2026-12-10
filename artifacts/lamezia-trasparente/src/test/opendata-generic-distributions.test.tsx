@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Opendata } from "../pages/Opendata";
@@ -63,6 +63,36 @@ describe("OpenData generic canonical distributions", () => {
         }
         return { ok: false, json: async () => ({}) } as Response;
       }),
+    );
+  });
+
+  it("links from the Mobility datasets directly to the travel guidance, not from other themes", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+    const link = screen.getByRole("link", { name: "Vai agli orari e avvisi di viaggio" });
+    expect(link).toHaveAttribute("href", "#opendata-travel-information");
+    expect(link).toHaveClass("min-h-11");
+    const heading = await screen.findByRole("heading", { name: "Orari e avvisi di viaggio" });
+    expect(heading).toHaveAttribute("id", "opendata-travel-information");
+    fireEvent.click(screen.getByRole("button", { name: "Torna a tutti i temi" }));
+    expect(screen.queryByRole("link", { name: "Vai agli orari e avvisi di viaggio" })).not.toBeInTheDocument();
+  });
+
+  it("shows one source-linked terminal contract, not a payment, start or opening", () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+    const card = screen.getByRole("region", { name: "Aeroporto di Lamezia: aerostazione e impianti" });
+    expect(within(card).getByText("3 dicembre 2026")).toHaveAttribute("datetime", "2026-12-03");
+    expect(within(card).getByText("60.878.340,87 €")).toBeVisible();
+    expect(card).toHaveTextContent("esclusi IVA ed eventuali oneri di legge");
+    expect(card).toHaveTextContent("BA106C088B");
+    expect(card).toHaveTextContent(/Non è un importo già pagato.*La consegna dei lavori non è verificata/);
+    expect(card).toHaveTextContent("Accessi e parcheggi sono un appalto separato");
+    expect(within(card).getByRole("link", { name: "Esito sul portale SACAL" })).toHaveAttribute(
+      "href", expect.stringContaining("&codice=G02116&currentFrame=7"),
+    );
+    expect(within(card).getByRole("link", { name: "Importo nel contratto (PDF)" })).toHaveAttribute(
+      "href", expect.stringMatching(/^https:\/\/sacal\.it\/.+#page=7$/),
     );
   });
 

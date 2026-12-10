@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { TemporaryRoadNotices } from "@/components/opendata/TemporaryRoadNotices";
 
 const romeDay = new Intl.DateTimeFormat("sv-SE", {
@@ -62,7 +63,68 @@ function HolidayIntercityNotice({ today }: { today: string }) {
   );
 }
 
+const paolaWorks = {
+  checked: "2026-12-10",
+  starts: "2026-12-13",
+  ends: "2027-01-27",
+  source: "https://www.rfi.it/it/news-e-media/infomobilita/avvisi/2026/12/13/linea-paola---cosenza-.html",
+  operator: "https://www.trenitalia.com/it.html",
+} as const;
+
+function PaolaRailWorksNotice({ today }: { today: string }) {
+  // Show as advance information from verification through the last day in Rome.
+  if (today < paolaWorks.checked || today > paolaWorks.ends) return null;
+  return (
+    <section
+      aria-labelledby="opendata-paola-rail-works"
+      className="mt-2 max-w-prose rounded-lg border border-card-border bg-muted/50 p-3"
+    >
+      <h4 id="opendata-paola-rail-works" className="text-sm font-bold text-foreground">
+        Paola–Cosenza: bus al posto dei treni
+      </h4>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Dal <time dateTime={paolaWorks.starts}>13 dicembre 2026</time> al{" "}
+        <time dateTime={paolaWorks.ends}>27 gennaio 2027</time> la tratta ferroviaria
+        Paola–Cosenza è sospesa per lavori. Se da Lamezia prosegui verso Cosenza via Paola,
+        verifica la corsa per il giorno del viaggio.
+      </p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        <strong className="text-foreground">A Paola si sale in via Nuova del Porto</strong>,
+        davanti alla Capitaneria di Porto, a circa 200 m dalla stazione. I tempi del bus
+        possono variare con il traffico.
+      </p>
+      <ul className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
+        {[
+          [paolaWorks.source, "Fermate e orari dei bus (RFI)"],
+          [paolaWorks.operator, "Controlla la corsa su Trenitalia"],
+        ].map(([href, label]) => (
+          <li key={href}>
+            <a
+              className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              href={href}
+            >
+              {label}
+              <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function MobilityTravelInformation({ now = new Date() }: { now?: Date } = {}) {
+  const travelHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    // A shared fragment can arrive before this lazy route has rendered.
+    const frame = window.requestAnimationFrame(() => {
+      const heading = travelHeading.current;
+      if (heading && window.location.hash === `#${heading.id}`) {
+        heading.scrollIntoView({ block: "start" });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
   const today = romeDay.format(now);
   const showHolidayExcerpt = verifiedDay <= today && today <= lastHoliday;
   return (
@@ -72,7 +134,9 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
     >
       <h2
         id="opendata-travel-information"
-        className="font-display text-lg font-bold text-foreground"
+        className="scroll-mt-24 font-display text-lg font-bold text-foreground"
+        ref={travelHeading}
+        tabIndex={-1}
       >
         Orari e avvisi di viaggio
       </h2>
@@ -114,6 +178,7 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
         <h3 className="text-sm font-bold text-foreground">
           Treni e bus sostitutivi
         </h3>
+        <PaolaRailWorksNotice today={today} />
         <p className="mt-1 max-w-prose text-sm text-muted-foreground">
           Per le variazioni programmate dei treni e gli eventuali bus
           sostitutivi, consulta gli avvisi ufficiali prima di partire.

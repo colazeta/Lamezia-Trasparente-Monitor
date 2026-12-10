@@ -1,0 +1,35 @@
+import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { MobilityTravelInformation } from "@/components/opendata/MobilityTravelInformation";
+
+const headline = "Paola–Cosenza: bus al posto dei treni";
+
+describe("The Paola–Cosenza railway works notice", () => {
+  it("shows scope, dates, actual transfer stop and official links in the advance notice", () => {
+    render(<MobilityTravelInformation now={new Date("2026-12-10T12:00:00Z")} />);
+    const notice = screen.getByRole("region", { name: headline });
+    expect(notice).toHaveTextContent("la tratta ferroviaria Paola–Cosenza è sospesa per lavori");
+    expect(notice).toHaveTextContent(/via Nuova del Porto, davanti alla Capitaneria di Porto, a circa 200 m/);
+    expect(notice).toHaveTextContent("verifica la corsa per il giorno del viaggio");
+    expect(within(notice).getByText("13 dicembre 2026")).toHaveAttribute("datetime", "2026-12-13");
+    expect(within(notice).getByText("27 gennaio 2027")).toHaveAttribute("datetime", "2027-01-27");
+    const rfi = within(notice).getByRole("link", { name: "Fermate e orari dei bus (RFI)" });
+    const planner = within(notice).getByRole("link", { name: "Controlla la corsa su Trenitalia" });
+    expect(rfi).toHaveAttribute("href", "https://www.rfi.it/it/news-e-media/infomobilita/avvisi/2026/12/13/linea-paola---cosenza-.html");
+    expect(planner).toHaveAttribute("href", "https://www.trenitalia.com/it.html");
+    expect(rfi).toHaveClass("min-h-11");
+    expect(planner).toHaveClass("min-h-11");
+  });
+
+  it("does not display before verification or after the last day in Rome", () => {
+    const { rerender } = render(<MobilityTravelInformation now={new Date("2026-12-09T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name: headline })).not.toBeInTheDocument();
+    rerender(<MobilityTravelInformation now={new Date("2026-12-09T23:00:00Z")} />);
+    expect(screen.getByRole("region", { name: headline })).toBeVisible();
+    rerender(<MobilityTravelInformation now={new Date("2027-01-27T22:59:59Z")} />);
+    expect(screen.getByRole("region", { name: headline })).toBeVisible();
+    rerender(<MobilityTravelInformation now={new Date("2027-01-27T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name: headline })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Avvisi Trenitalia per la Calabria" })).toBeVisible();
+  });
+});

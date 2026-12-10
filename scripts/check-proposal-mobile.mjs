@@ -320,13 +320,15 @@ try {
     const summary = document.querySelector('[aria-label="Sintesi degli indicatori"]');
     return Boolean(plan && summary &&
       plan.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
+      plan.innerText.includes("nei totali sono inclusi 4 posti da agente nel 2027 e 4 nel 2028") &&
+      plan.innerText.includes("un ispettore e un funzionario di vigilanza esperto informatico") &&
       plan.innerText.includes("9 nel 2028") &&
       plan.innerText.includes("non bandi aperti o assunzioni concluse") &&
       !summary.innerText.includes("28 posti a tempo indeterminato nel 2027") &&
       document.querySelector(arguments[0]));
   `, [planLink]));
   await checkLayout(planLink);
-  console.log("Mobile Chrome 390px: staffing plan years, explicit limitations, and a reachable official source link.");
+  console.log("Mobile Chrome 390px: staffing plan years, planned municipal vigilance roles, explicit limitations and a reachable official source link.");
   const staffingLink = '#dotazione-comunale a[href$="/display/289887"]';
   await until("Dated staff counts are distinct from the recruitment plan", () => run(`
     const staffing = document.querySelector("#dotazione-comunale");
@@ -504,6 +506,22 @@ try {
       await run("return document.activeElement?.matches(arguments[0]) && Boolean(document.querySelector(arguments[1]))",
         [airportDataButton, tripHeading]));
   console.log("Mobile Chrome 390px: open the airport data from the first Mobility viewport, then return to the same control and keep travel notices.");
+  const travelJump = 'a[href="#opendata-travel-information"]';
+  await checkLayout(travelJump);
+  assert.equal(await run(`
+    const link = document.querySelector(arguments[0]);
+    const themes = document.querySelector('[aria-label="Filtri per tema Open Data"]');
+    return Boolean(link && themes && link.compareDocumentPosition(themes) & Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [travelJump]), true, "The travel jump must precede the theme selectors");
+  await tap(travelJump);
+  const atTravelHeading = () => run(`
+    const heading = document.querySelector(arguments[0])?.getBoundingClientRect();
+    const nav = document.querySelector("header")?.getBoundingClientRect();
+    return Boolean(location.hash === arguments[0] && heading && nav &&
+      heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
+  `, [tripHeading]);
+  await until("A tap lands on the travel heading below the sticky navigation", atTravelHeading);
+  console.log("Mobile Chrome 390px: one tap skips from the Mobility datasets to travel notices and avoids the sticky navigation.");
   for (const url of [
     "https://sacal.it/it/services/parcheggio-lamezia-terme/",
     "https://www.apcoa.it/sosta-breve/sedi/lamezia-terme-airport",
@@ -512,6 +530,35 @@ try {
     await checkLayout(`${parking} a[href="${url}"]`);
   }
   console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
+
+  const paolaWorks = 'section[aria-labelledby="opendata-paola-rail-works"]';
+  await until("The Paola replacement-bus notice shows the exact transfer stop and works dates", () => run(`
+    const notice = document.querySelector(arguments[0]);
+    return Boolean(notice?.querySelector('time[datetime="2026-12-13"]') &&
+      notice.querySelector('time[datetime="2027-01-27"]') &&
+      notice.innerText.includes("via Nuova del Porto") &&
+      notice.innerText.includes("Capitaneria di Porto") &&
+      notice.innerText.includes("circa 200 m dalla stazione"));
+  `, [paolaWorks]));
+  await checkLayout(`${paolaWorks} a[href="https://www.rfi.it/it/news-e-media/infomobilita/avvisi/2026/12/13/linea-paola---cosenza-.html"]`);
+  await checkLayout(`${paolaWorks} a[href="https://www.trenitalia.com/it.html"]`);
+  console.log("Mobile Chrome 390px: Paola–Cosenza replacement bus dates, transfer stop and reachable source links.");
+
+  const terminalWorks = 'section[aria-labelledby="opendata-airport-terminal-works"]';
+  await until("One dated and sourced terminal contract, not a start or payment", () => run(`
+    const item = document.querySelector(arguments[0]);
+    const services = document.querySelector('[aria-labelledby="opendata-travel-information"]');
+    return Boolean(item?.querySelector('time[datetime="2026-12-03"]') &&
+      item.innerText.includes("60.878.340,87 €") &&
+      item.innerText.includes("BA106C088B") &&
+      item.innerText.includes("Non è un importo già pagato") &&
+      item.innerText.includes("La consegna dei lavori non è verificata") &&
+      item.innerText.includes("Accessi e parcheggi sono un appalto separato") &&
+      services && !services.contains(item));
+  `, [terminalWorks]));
+  await checkLayout(`${terminalWorks} a[href*="codice=G02116"]`);
+  await checkLayout(`${terminalWorks} a[href$="#page=7"]`);
+  console.log("Mobile Chrome 390px: one sourced terminal contract, amount before VAT, and no claim of payment, start or opening.");
 
   const tourismProject = 'section[aria-labelledby="opendata-airport-tourism-project"]';
   await until("A separate regional airport project, not a confirmed passenger service", () => run(`
@@ -538,6 +585,13 @@ try {
       heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
   `, [chargingNotice]));
   console.log("Mobile Chrome 390px: a direct home-charging link lands on the heading without scrolling.");
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections#opendata-travel-information" });
+  await until("A shared Mobility travel link lands after the lazy view renders", atTravelHeading);
+  await tap('#opendata-back-to-topics');
+  await until("Leaving Mobility removes the travel fragment", () => run(
+    "return !location.hash && !new URLSearchParams(location.search).has('tema')"));
+  console.log("Mobile Chrome 390px: a shared travel link lands on the heading, and leaving Mobility removes its fragment.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
@@ -674,6 +728,42 @@ try {
       searchRect?.top > headingRect.bottom && searchRect.bottom <= innerHeight;
   `));
   console.log("Mobile Chrome 390px: header shortcut jumps past service notices to the Albo search and focuses its heading.");
+  const alboSearch = 'input[aria-label="Cerca atti Albo"]';
+  const alboResult = '[aria-label="Risultati Albo"] button[aria-label^="Apri scheda: "]';
+  for (const selector of [alboSearch, '[aria-label="Filtra per settore"]', '[aria-label="Filtra per tipologia"]']) {
+    await checkLayout(selector);
+  }
+  const query = await run(`
+    const results = document.querySelector('[aria-label="Risultati Albo"]');
+    return [...results.querySelectorAll("span")].map(el => el.textContent.trim())
+      .find(line => line.startsWith("Pubbl. "))?.slice(7);
+  `);
+  assert.ok(query, "A public archive result must expose a publication number");
+  const alboField = await request(`${session}/element`, "POST", { using: "css selector", value: alboSearch });
+  await request(`${session}/element/${alboField["element-6066-11e4-a52e-4f735466cecf"]}/value`, "POST", { text: query });
+  await until("Identifiable filtered Albo search result", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("q") === query &&
+    await has(alboResult));
+  await checkLayout(alboResult);
+  await tap(alboResult);
+  const closeAlboDetails = '[role="dialog"] button';
+  await until("The public Albo details and its 44px return control settle after opening", () => run(`
+    const close = document.querySelector(arguments[0]);
+    const dialog = close?.closest('[role="dialog"]');
+    // Bounding boxes are still scaled while the modal's entrance animation runs.
+    return close?.textContent.trim() === "Torna all’archivio" &&
+      Boolean(new URLSearchParams(location.search).get("atto")) &&
+      dialog.getAnimations().every(animation => animation.playState === "finished");
+  `, [closeAlboDetails]));
+  await checkLayout(closeAlboDetails);
+  await tap(closeAlboDetails);
+  await until("Return to the same filtered Albo result", () => run(`
+    return !document.querySelector('[role="dialog"]') &&
+      document.querySelector(arguments[0])?.value === arguments[1] &&
+      document.activeElement?.matches(arguments[2]);
+  `, [alboSearch, query, alboResult]));
+  console.log("Mobile Chrome 390px: filter, open and return from an Albo act with 44px controls and the same result in focus.");
+
   await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
   console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
 
