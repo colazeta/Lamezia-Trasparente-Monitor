@@ -389,6 +389,26 @@ try {
   await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
   await until("Airport parking guidance in Mobility", () =>
     run(`return Boolean(document.querySelector(arguments[0])?.innerText.includes("20 minuti gratuiti"))`, [parking]));
+  const airportDataButton = "#opendata-open-lamezia-air-traffic-monthly";
+  const tripHeading = "#opendata-travel-information";
+  await checkLayout(airportDataButton);
+  assert.equal(await run(`
+    const data = document.querySelector(arguments[0]);
+    const trip = document.querySelector(arguments[1]);
+    const rect = data.getBoundingClientRect();
+    return rect.top >= 0 && rect.top + 44 <= innerHeight &&
+      Boolean(data.compareDocumentPosition(trip) & Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [airportDataButton, tripHeading]), true, "Airport data must be reachable within the first mobile viewport, before trip notices");
+  await tap(airportDataButton);
+  await until("Airport data detail from Mobility", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("dataset") === "lamezia-air-traffic-monthly" &&
+      await has("#opendata-dataset-navigation"));
+  await tap("#opendata-dataset-navigation button");
+  await until("Return to the Mobility airport control and retained trip information", async () =>
+    new URL(await request(`${session}/url`)).search === "?tema=mobility-connections" &&
+      await run("return document.activeElement?.matches(arguments[0]) && Boolean(document.querySelector(arguments[1]))",
+        [airportDataButton, tripHeading]));
+  console.log("Mobile Chrome 390px: open the airport data from the first Mobility viewport, then return to the same control and keep travel notices.");
   for (const url of [
     "https://sacal.it/it/services/parcheggio-lamezia-terme/",
     "https://www.apcoa.it/sosta-breve/sedi/lamezia-terme-airport",

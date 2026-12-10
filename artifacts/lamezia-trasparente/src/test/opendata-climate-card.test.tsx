@@ -437,6 +437,12 @@ describe("OpenData climate territory card", () => {
     const { unmount } = render(<Opendata />);
 
     const reference = await screen.findByRole("region", { name: "Orari e avvisi di viaggio" });
+    const airportData = screen.getByRole("button", {
+      name: /Apri scheda dataset Traffico aeroportuale mensile/i,
+    });
+    expect(
+      Boolean(airportData.compareDocumentPosition(reference) & Node.DOCUMENT_POSITION_FOLLOWING),
+    ).toBe(true);
     expect(within(reference).getByText(/non bastano per calcolare le coincidenze/))
       .toBeInTheDocument();
     const source = within(reference).getByRole("link", { name: "Consulta gli orari del gestore" });

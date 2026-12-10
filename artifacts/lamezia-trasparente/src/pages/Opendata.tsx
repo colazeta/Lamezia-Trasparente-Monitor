@@ -283,16 +283,16 @@ export function Opendata() {
             selectedThemeId={selectedThemeId}
           />
 
-          {selectedTheme?.id === "mobility-connections" && (
-            <Suspense fallback={null}><MobilityTravelInformation /></Suspense>
-          )}
-
           <CuratedDatasetList
             items={visibleArchiveItems}
             onOpenDataset={selectDataset}
             onResetTheme={() => selectTheme(null)}
             selectedTheme={selectedTheme}
           />
+
+          {selectedTheme?.id === "mobility-connections" && (
+            <Suspense fallback={null}><MobilityTravelInformation /></Suspense>
+          )}
 
           {selectedTheme?.id === "mobility-connections" && (
             <section
