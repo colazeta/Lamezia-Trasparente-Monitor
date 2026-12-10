@@ -398,8 +398,29 @@ try {
   console.log("Mobile Chrome 390px: July Council search, ordered notice and its three separate times, four decision links, and return to the same result.");
 
   const parking = "#opendata-airport-parking";
+  const chargingNotice = "#ricarica-domestica";
   assert.equal(await has(parking), false, "Parking guidance is scoped to the mobility theme");
+  const chargingTime = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+    source: `if (location.pathname.startsWith("/opendata")) {
+      const RealDate = Date;
+      const fixed = RealDate.parse("2026-12-10T09:00:00+01:00");
+      window.Date = class extends RealDate {
+        constructor(...args) { super(...(args.length ? args : [fixed])); }
+        static now() { return fixed; }
+      };
+    }`,
+  });
   await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
+  await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: chargingTime.identifier });
+  await until("National home-charging notice, with the verified window and its early closure caveat", () => run(`
+    const notice = document.querySelector(arguments[0]);
+    return Boolean(notice?.querySelector('time[datetime="2026-12-11T10:00:00+01:00"]') &&
+      notice.querySelector('time[datetime="2027-01-31T12:00:00+01:00"]') &&
+      notice.innerText.includes("può chiudere prima") &&
+      notice.innerText.includes("Non riguarda le colonnine pubbliche"));
+  `, [chargingNotice]));
+  await checkLayout(`${chargingNotice} a[href="https://www.mimit.gov.it/it/incentivi/bonus-colonnine-domestiche"]`);
+  console.log("Mobile Chrome 390px: dated national home-charging grant notice with caveats and a reachable Ministry link.");
   await until("Airport parking guidance in Mobility", () =>
     run(`return Boolean(document.querySelector(arguments[0])?.innerText.includes("20 minuti gratuiti"))`, [parking]));
   const airportDataButton = "#opendata-open-lamezia-air-traffic-monthly";

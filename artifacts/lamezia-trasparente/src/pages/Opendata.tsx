@@ -57,6 +57,10 @@ const MobilityTravelInformation = lazy(async () => ({
   default: (await import("@/components/opendata/MobilityTravelInformation")).MobilityTravelInformation,
 }));
 
+const DomesticChargingGrantNotice = lazy(async () => ({
+  default: (await import("@/components/opendata/DomesticChargingGrantNotice")).DomesticChargingGrantNotice,
+}));
+
 const WasteSourceReferences = lazy(async () => ({
   default: (await import("@/components/opendata/WasteSourceReferences")).WasteSourceReferences,
 }));
@@ -298,7 +302,10 @@ export function Opendata() {
           {!isMobilityTheme && datasetList}
 
           {isMobilityTheme && (
-            <Suspense fallback={null}><MobilityTravelInformation /></Suspense>
+            <>
+              <Suspense fallback={null}><MobilityTravelInformation /></Suspense>
+              <Suspense fallback={null}><DomesticChargingGrantNotice /></Suspense>
+            </>
           )}
 
           {isMobilityTheme && (
