@@ -4,6 +4,23 @@ import { describe, expect, it } from "vitest";
 import { MacchinaComunale } from "../pages/MacchinaComunale";
 
 describe("Macchina comunale: programmazione del personale", () => {
+  it("shows the dated citywide staffing figures without mixing them with hires or sample indicators", () => {
+    render(<MacchinaComunale />);
+
+    const sector = screen.getByRole("region", { name: "Posti coperti e vacanti nel Comune" });
+    const data = within(sector);
+    expect(data.getByText("1° novembre 2026", { selector: "time" })).toHaveAttribute("datetime", "2026-11-01");
+    expect(data.getAllByRole("definition").map((node) => node.textContent)).toEqual(["218", "365", "147"]);
+    expect(data.getByText(/147 posti vacanti \(40,27%\)/)).toBeInTheDocument();
+    expect(data.getByText(/Non indica il personale oggi in servizio/)).toBeInTheDocument();
+    expect(data.getByRole("link", { name: "Consulta l’allegato G sull’Albo comunale" }))
+      .toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/289887");
+    expect(within(screen.getByRole("region", { name: "Assunzioni previste dal Comune" }))
+      .queryByText("218")).not.toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: "Sintesi degli indicatori" }))
+      .queryByText("147")).not.toBeInTheDocument();
+  });
+
   it("shows the two years and sources separately from the demonstrative staffing data", () => {
     render(<MacchinaComunale />);
 
