@@ -506,6 +506,22 @@ try {
       await run("return document.activeElement?.matches(arguments[0]) && Boolean(document.querySelector(arguments[1]))",
         [airportDataButton, tripHeading]));
   console.log("Mobile Chrome 390px: open the airport data from the first Mobility viewport, then return to the same control and keep travel notices.");
+  const travelJump = 'a[href="#opendata-travel-information"]';
+  await checkLayout(travelJump);
+  assert.equal(await run(`
+    const link = document.querySelector(arguments[0]);
+    const themes = document.querySelector('[aria-label="Filtri per tema Open Data"]');
+    return Boolean(link && themes && link.compareDocumentPosition(themes) & Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [travelJump]), true, "The travel jump must precede the theme selectors");
+  await tap(travelJump);
+  const atTravelHeading = () => run(`
+    const heading = document.querySelector(arguments[0])?.getBoundingClientRect();
+    const nav = document.querySelector("header")?.getBoundingClientRect();
+    return Boolean(location.hash === arguments[0] && heading && nav &&
+      heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
+  `, [tripHeading]);
+  await until("A tap lands on the travel heading below the sticky navigation", atTravelHeading);
+  console.log("Mobile Chrome 390px: one tap skips from the Mobility datasets to travel notices and avoids the sticky navigation.");
   for (const url of [
     "https://sacal.it/it/services/parcheggio-lamezia-terme/",
     "https://www.apcoa.it/sosta-breve/sedi/lamezia-terme-airport",
@@ -553,6 +569,13 @@ try {
       heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
   `, [chargingNotice]));
   console.log("Mobile Chrome 390px: a direct home-charging link lands on the heading without scrolling.");
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections#opendata-travel-information" });
+  await until("A shared Mobility travel link lands after the lazy view renders", atTravelHeading);
+  await tap('#opendata-back-to-topics');
+  await until("Leaving Mobility removes the travel fragment", () => run(
+    "return !location.hash && !new URLSearchParams(location.search).has('tema')"));
+  console.log("Mobile Chrome 390px: a shared travel link lands on the heading, and leaving Mobility removes its fragment.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {

@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { TemporaryRoadNotices } from "@/components/opendata/TemporaryRoadNotices";
 
 const romeDay = new Intl.DateTimeFormat("sv-SE", {
@@ -113,6 +114,17 @@ function PaolaRailWorksNotice({ today }: { today: string }) {
 }
 
 export function MobilityTravelInformation({ now = new Date() }: { now?: Date } = {}) {
+  const travelHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    // A shared fragment can arrive before this lazy route has rendered.
+    const frame = window.requestAnimationFrame(() => {
+      const heading = travelHeading.current;
+      if (heading && window.location.hash === `#${heading.id}`) {
+        heading.scrollIntoView({ block: "start" });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
   const today = romeDay.format(now);
   const showHolidayExcerpt = verifiedDay <= today && today <= lastHoliday;
   return (
@@ -122,7 +134,9 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
     >
       <h2
         id="opendata-travel-information"
-        className="font-display text-lg font-bold text-foreground"
+        className="scroll-mt-24 font-display text-lg font-bold text-foreground"
+        ref={travelHeading}
+        tabIndex={-1}
       >
         Orari e avvisi di viaggio
       </h2>

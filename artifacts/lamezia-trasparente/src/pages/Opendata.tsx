@@ -6,6 +6,7 @@ import {
   type OpendataDataset,
 } from "@workspace/api-client-react";
 import {
+  ArrowDown,
   ArrowLeft,
   Braces,
   ChevronRight,
@@ -185,7 +186,9 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if (url.hash === LEGACY_AIR_TRAFFIC_HASH || url.hash === "#ricarica-domestica") url.hash = "";
+  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information"].includes(url.hash)) {
+    url.hash = "";
+  }
   if (themeId) url.searchParams.set("tema", themeId);
   else url.searchParams.delete("tema");
   if (datasetId) url.searchParams.set("dataset", datasetId);
@@ -290,6 +293,7 @@ export function Opendata() {
         </p>
         {selectedTheme && !selectedArchiveItem && (
           <button
+            id="opendata-back-to-topics"
             type="button"
             className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             onClick={() => selectTheme(null)}
@@ -317,6 +321,16 @@ export function Opendata() {
       ) : (
         <>
           {selectedTheme && datasetList}
+
+          {isMobilityTheme && (
+            <a
+              className="mb-4 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              href="#opendata-travel-information"
+            >
+              <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
+              Vai agli orari e avvisi di viaggio
+            </a>
+          )}
 
           <OpenDataThemeLibrary
             onOpenStatusDataset={(datasetId) => selectDataset(datasetId, true)}
