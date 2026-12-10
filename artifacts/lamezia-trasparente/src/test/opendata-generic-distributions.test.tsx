@@ -66,6 +66,18 @@ describe("OpenData generic canonical distributions", () => {
     );
   });
 
+  it("links from the Mobility datasets directly to the travel guidance, not from other themes", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
+    render(<Opendata />);
+    const link = screen.getByRole("link", { name: "Vai agli orari e avvisi di viaggio" });
+    expect(link).toHaveAttribute("href", "#opendata-travel-information");
+    expect(link).toHaveClass("min-h-11");
+    const heading = await screen.findByRole("heading", { name: "Orari e avvisi di viaggio" });
+    expect(heading).toHaveAttribute("id", "opendata-travel-information");
+    fireEvent.click(screen.getByRole("button", { name: "Torna a tutti i temi" }));
+    expect(screen.queryByRole("link", { name: "Vai agli orari e avvisi di viaggio" })).not.toBeInTheDocument();
+  });
+
   it("opens confiscated assets with a chart, one primary download and secondary formats", async () => {
     render(<Opendata />);
 
