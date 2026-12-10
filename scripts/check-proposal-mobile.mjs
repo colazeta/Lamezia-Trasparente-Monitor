@@ -152,6 +152,19 @@ try {
       await run('return [...document.querySelectorAll("h1")].some(h => h.textContent.trim() === "Proposte civiche")')
   ));
   console.log("Mobile Chrome 390px: mobile search, session type and caveat, touch fallback to the proposal archive without a dossier.");
+  await until("Scordovillo social programme has its own dated source and outcome boundary", () => run(`
+    const work = document.querySelector('[aria-labelledby="scordovillo-lavoro"]');
+    const housing = document.querySelector('[aria-labelledby="scordovillo-avviso-aterp"]');
+    if (!work || !housing || work.contains(housing)) return false;
+    const rect = work.getBoundingClientRect();
+    return work.querySelector('time')?.dateTime === '2026-12-10' &&
+      work.innerText.includes('22 giovani adulti') && work.innerText.includes('sette tirocini') &&
+      work.innerText.includes('eventuali assunzioni') &&
+      work.querySelector('a[href^="https://ildispaccio.it/"]') &&
+      work.querySelector('a[href^="https://calabriaeuropa.regione.calabria.it/"]') &&
+      rect.left >= 0 && rect.right <= innerWidth + 1;
+  `));
+  console.log("Mobile Chrome 390px: dated Scordovillo employment update, separate sources for reported activity and programme, housing unchanged.");
   const utilities = 'nav[aria-label="Atti e dati del Comune"]';
   const homeAlbo = `${utilities} a[href="/albo"]`;
   const homeOpenData = `${utilities} a[href="/opendata"]`;

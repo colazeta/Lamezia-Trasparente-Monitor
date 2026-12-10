@@ -18,6 +18,15 @@ const context = {
     "/convocazioni/editorial-consiglio-aperto-scordovillo-2026-11",
 } as const;
 
+const employment = {
+  date: "2026-12-10",
+  dateLabel: "10 dicembre 2026",
+  accountUrl:
+    "https://ildispaccio.it/calabria/catanzaro/2026/12/10/scordovillo-90-colloqui-di-orientamento-e-7-tirocini-attivati-ora-il-confronto-con-le-imprese/",
+  programmeUrl:
+    "https://calabriaeuropa.regione.calabria.it/wp-content/uploads/2025/07/DDG-n.-9206-del-25.06.2025-appr.-progetto-esecutivo-e-atto-conc.-obbligo-Scordovillo.pdf#page=41",
+} as const;
+
 // Render once for the shared subject, not in either proposal's event history.
 export function ScordovilloProgrammeContext({
   proposals,
@@ -92,6 +101,34 @@ export function ScordovilloProgrammeContext({
           </Link>
         </li>
       </ul>
+      <section
+        aria-labelledby="scordovillo-lavoro"
+        className="space-y-1 border-t border-border pt-2"
+      >
+        <h4 id="scordovillo-lavoro" className="text-sm font-semibold">
+          INTRECCI: orientamento al lavoro e tirocini
+        </h4>
+        <p className="text-sm leading-relaxed">
+          Nel resoconto del{" "}
+          <time dateTime={employment.date}>{employment.dateLabel}</time>, il
+          progetto INTRECCI riferisce che 22 giovani adulti hanno ricevuto
+          orientamento al lavoro e che sette tirocini sono stati avviati tra
+          giugno e settembre 2026. Il resoconto non indica quanti tirocini
+          siano stati conclusi né eventuali assunzioni.
+        </p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+          <li>
+            <a className="font-semibold text-primary underline" href={employment.accountUrl}>
+              Resoconto del progetto ripreso da Il Dispaccio
+            </a>
+          </li>
+          <li>
+            <a className="font-semibold text-primary underline" href={employment.programmeUrl}>
+              Regione Calabria: piano di intervento (PDF)
+            </a>
+          </li>
+        </ul>
+      </section>
       <section
         aria-labelledby="scordovillo-avviso-aterp"
         className="space-y-1 border-t border-border pt-2"
