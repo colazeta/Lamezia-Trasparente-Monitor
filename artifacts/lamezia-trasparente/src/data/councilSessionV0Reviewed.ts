@@ -506,6 +506,17 @@ const december10And11VICommissionContextResearch: CouncilSessionV0ContextResearc
     media: [],
   };
 
+const DECEMBER_10_II_COMMISSION_CHECKED_AT = "2026-12-10T23:31:00+01:00";
+const decemberIICommissionAgendaIntegrationContextResearch: CouncilSessionV0ContextResearch =
+  {
+    status: "checked_no_match",
+    checkedAt: DECEMBER_10_II_COMMISSION_CHECKED_AT,
+    searchNote:
+      "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione 2026/4017 e dell'allegato originale sul nuovo Albo, dalla ricerca del calendario base prot. 95329/2026 e dal controllo di Comune, Delibo, City One, LameziaInforma, LameziaTermeNews, LameziaTerme.it, il Lametino e pagine YouTube e Facebook indicizzate. Non sono emersi il calendario base né articoli, dirette, registrazioni, clip o interviste associabili con sufficiente precisione. L'allegato del 10 dicembre prova soltanto l'integrazione dell'ordine del giorno della II Commissione con l'elezione del vicepresidente: non indica data, ora o sede della seduta e la finestra di pubblicazione dell'Albo non viene usata come data della seduta.",
+    articles: [],
+    media: [],
+  };
+
 const commissionViDecember1ContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
   checkedAt: DECEMBER_3_COMMISSION_CONTEXT_RESEARCHED_AT,
@@ -2025,6 +2036,19 @@ const commissionVIDecember10And11Notice = directAlboNotice({
   documentSha256:
     "f4f5a8764cf319f5e2a636f5c8b9f79cac25ed8c9335165ccd49547a50672aa9",
   officialLinkOnly: true,
+});
+
+const commissionIIDecemberAgendaIntegrationNotice = directAlboNotice({
+  recordId: 291297,
+  attachmentId: 750655,
+  publicationNumber: "2026/4017",
+  publicationStart: "2026-12-10",
+  publicationEnd: "2026-12-13",
+  reviewedAt: DECEMBER_10_II_COMMISSION_CHECKED_AT,
+  subject:
+    "Convocazione seduta II^ Commissione Consiliare Permanente. Calendario lavori prot. n. 95329 del 04/12/2026 - integrazione o.d.g.",
+  documentSha256:
+    "eadea3c6e2879286ded4a6144fd65da4ce0f01922165f1b030e26dbd2cc42b4f",
 });
 
 const commissionCandidate = requireCandidate({
@@ -5435,7 +5459,125 @@ const commissionIAffariGeneraliNovemberEditorialSignal: CouncilSessionV0 = {
   },
 };
 
+const commissionIIDecemberAgendaIntegration: CouncilSessionV0 = {
+  id: "albo-2026-291297-commissione-ii-data-non-disponibile",
+  kind: "commission",
+  isDemoFixture: false,
+  provenance: commissionIIDecemberAgendaIntegrationNotice.provenance,
+  contextResearch: decemberIICommissionAgendaIntegrationContextResearch,
+  title: {
+    key: "title",
+    label: "Titolo",
+    value:
+      "II Commissione consiliare permanente — integrazione dell'ordine del giorno, data non disponibile",
+    sourceStatus: "parziale",
+    sourceUrl: commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    limit:
+      "La pubblicazione istituzionale identifica l'organo e un'integrazione dell'ordine del giorno, ma non espone la data della seduta richiamata dal calendario base prot. 95329/2026.",
+  },
+  scheduledAt: {
+    key: "scheduledAt",
+    label: "Data e ora",
+    value: null,
+    sourceStatus: "assente",
+    sourceUrl:
+      commissionIIDecemberAgendaIntegrationNotice.candidate.source
+        .documentUrl ??
+      commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    limit:
+      "L'allegato di integrazione non indica data o ora e il calendario base prot. 95329/2026 non è stato acquisito. La finestra di pubblicazione dell'Albo non viene interpretata come data della seduta.",
+  },
+  sessionStatus: {
+    key: "sessionStatus",
+    label: "Stato seduta",
+    value: "non_verificata",
+    sourceStatus: "da_verificare",
+    sourceUrl:
+      commissionIIDecemberAgendaIntegrationNotice.candidate.source
+        .documentUrl ??
+      commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    limit:
+      "L'integrazione dell'ordine del giorno non certifica programmazione per una data specifica, costituzione, svolgimento, rinvio, chiusura o altro esito della seduta.",
+  },
+  agenda: {
+    key: "agenda",
+    label: "Ordine del giorno",
+    value: ["Elezione del vicepresidente."],
+    sourceStatus: "parziale",
+    sourceUrl:
+      commissionIIDecemberAgendaIntegrationNotice.candidate.source
+        .documentUrl ??
+      commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    limit:
+      "L'allegato istituzionale aggiunge soltanto questo punto. Il calendario base prot. 95329/2026 e gli eventuali altri punti dell'ordine del giorno non sono stati acquisiti.",
+  },
+  sourceLink: {
+    key: "sourceLink",
+    label: "Fonte",
+    value: commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    sourceStatus: "verificato",
+    sourceUrl: commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    sourceLinkLabel:
+      "Apri la pubblicazione ufficiale di integrazione della II Commissione",
+    limit:
+      "La fonte è la pubblicazione Albo 2026/4017 e il relativo allegato; la copia immutabile dell'allegato è conservata nel repository con hash SHA-256.",
+  },
+  liveStreaming: {
+    key: "liveStreaming",
+    label: "Streaming live",
+    value: null,
+    sourceStatus: "assente",
+    sourceUrl: commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    limit:
+      "La pubblicazione istituzionale di integrazione non indica una diretta streaming ufficiale.",
+  },
+  recording: {
+    key: "recording",
+    label: "Registrazione",
+    value: null,
+    sourceStatus: "assente",
+    sourceUrl: commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    limit:
+      "Nessuna registrazione istituzionale associabile con precisione è stata individuata.",
+  },
+  minutesOrReport: {
+    key: "minutesOrReport",
+    label: "Verbale o resoconto",
+    value: null,
+    sourceStatus: "assente",
+    sourceUrl: commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    limit:
+      "Nessun verbale o resoconto istituzionale associabile con precisione è stato individuato.",
+  },
+  lastCheckedAt: {
+    key: "lastCheckedAt",
+    label: "Ultimo controllo",
+    value: DECEMBER_10_II_COMMISSION_CHECKED_AT,
+    sourceStatus: "verificato",
+    sourceUrl: commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    limit:
+      "Indica il momento dell'ultimo controllo delle fonti e non la data della seduta.",
+  },
+  dataLimits: {
+    key: "dataLimits",
+    label: "Limiti del dato",
+    value: [
+      "La pubblicazione 2026/4017 identifica la II Commissione e integra un calendario precedente, ma non riporta la data, l'ora o la sede della seduta.",
+      "La finestra di pubblicazione dal 10 al 13 dicembre 2026 è un metadato dell'Albo e non viene presentata come data della seduta.",
+      "Il calendario base prot. 95329 del 4 dicembre 2026 non è stato reperito nelle fonti pubbliche controllate.",
+      "L'ordine del giorno è parziale: l'unico punto verificato è l'elezione del vicepresidente, aggiunta dall'integrazione del 10 dicembre.",
+      "La pubblicazione e l'allegato non attestano programmazione per una data specifica, costituzione, svolgimento, presenze, completezza, votazioni o risultati.",
+      "Non sono emersi articoli o contenuti audiovisivi associabili con precisione; l'esito negativo non prova l'assenza di copertura.",
+    ],
+    sourceStatus: "parziale",
+    sourceUrl: commissionIIDecemberAgendaIntegrationNotice.candidate.source.url,
+    limit:
+      "Scheda ufficiale ma incompleta, materializzata senza inferire la data della seduta dal periodo di pubblicazione dell'Albo.",
+  },
+};
+
 export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
+  commissionIIDecemberAgendaIntegration,
   septemberCommissionSession({
     id: "albo-2026-289929-commissione-iv-2026-12-11",
     title:
