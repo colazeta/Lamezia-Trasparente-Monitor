@@ -882,6 +882,24 @@ try {
       (await request(`${session}/url`)) === recoveryUrl && await has(first));
     await checkEvidence('section[aria-label="Sedute collegate"]');
     console.log("Mobile Chrome 390px: recover a temporarily missing route module without losing the exact dossier URL.");
+
+    const sessionModules = (await readdir(new URL("../artifacts/lamezia-trasparente/dist/public/assets/", import.meta.url)))
+      .filter((name) => /^SedutaDetail-[\w-]+\.js$/.test(name));
+    assert.equal(sessionModules.length, 1, "The preview build must expose exactly one session detail route module");
+    const unavailableSessionModule = `${app}/assets/${sessionModules[0]}`;
+    const archiveLink = 'main a[href="/convocazioni/#archivio-sedute"]';
+    const sharedUnavailableSession = app + sessionsResultPath + "#ordine-del-giorno";
+    await request(`${session}/url`, "POST", { url: "about:blank" });
+    await cdp("Network.setBlockedURLs", { urls: [unavailableSessionModule] });
+    await request(`${session}/url`, "POST", { url: sharedUnavailableSession });
+    await until("Archive link next to Retry when a shared session does not load", async () =>
+      await has(retry) && await has(archiveLink));
+    assert.equal(await request(`${session}/url`), sharedUnavailableSession);
+    await checkLayout(archiveLink);
+    await tap(archiveLink);
+    await until("The archive remains searchable even when the detail module is unavailable", async () =>
+      (await request(`${session}/url`)) === app + "/convocazioni/#archivio-sedute" && await has(sessionsInput));
+    console.log("Mobile Chrome 390px: recover from an unavailable shared session by opening the searchable archive in one tap.");
   } finally {
     await cdp("Network.setBlockedURLs", { urls: [] });
     await cdp("Network.setCacheDisabled", { cacheDisabled: false });

@@ -3,6 +3,13 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 const publicHomePath = import.meta.env.BASE_URL || "/";
+const sessionsPath = `${publicHomePath.replace(/\/?$/, "/")}convocazioni/`;
+const sessionsArchivePath = `${sessionsPath}#archivio-sedute`;
+
+function isSessionDetail(pathname: string): boolean {
+  return pathname.startsWith(sessionsPath) &&
+    /^[^/]+\/?$/.test(pathname.slice(sessionsPath.length));
+}
 
 type PublicErrorBoundaryProps = {
   children: ReactNode;
@@ -34,6 +41,8 @@ export class PublicErrorBoundary extends Component<
   render() {
     if (this.state.errorKind !== "none") {
       const canReloadPage = this.state.errorKind === "page-module";
+      const returnToSessions = typeof window !== "undefined" &&
+        isSessionDetail(window.location.pathname);
       return (
         <main className="container mx-auto flex min-h-[60vh] items-center justify-center px-4 py-12">
           <section className="max-w-xl rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-sm">
@@ -54,14 +63,20 @@ export class PublicErrorBoundary extends Component<
                   Ricarica la pagina
                 </Button>
               )}
-              <Button
-                type="button"
-                variant={canReloadPage ? "outline" : "default"}
-                className="min-h-11"
-                onClick={() => window.location.assign(publicHomePath)}
-              >
-                Torna alla homepage
-              </Button>
+              {returnToSessions ? (
+                <Button asChild variant={canReloadPage ? "outline" : "default"} className="min-h-11">
+                  <a href={sessionsArchivePath}>Torna all’archivio delle sedute</a>
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant={canReloadPage ? "outline" : "default"}
+                  className="min-h-11"
+                  onClick={() => window.location.assign(publicHomePath)}
+                >
+                  Torna alla homepage
+                </Button>
+              )}
             </div>
           </section>
         </main>

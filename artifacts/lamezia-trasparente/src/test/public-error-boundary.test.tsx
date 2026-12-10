@@ -34,4 +34,26 @@ describe("PublicErrorBoundary", () => {
       log.mockRestore();
     }
   });
+  it("offers a direct return to the searchable archive on a broken session detail", () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const originalLocation = window.location.href;
+    const base = (import.meta.env.BASE_URL || "/").replace(/\/?$/, "/");
+    try {
+      window.history.replaceState(null, "", `${base}convocazioni/albo-2026-289929-commissione-iv-2026-12-10#ordine-del-giorno`);
+      render(
+        <PublicErrorBoundary>
+          <BrokenPage message="Failed to fetch dynamically imported module: https://example.test/assets/SedutaDetail-old.js" />
+        </PublicErrorBoundary>,
+      );
+      expect(screen.getByRole("link", { name: "Torna all’archivio delle sedute" }))
+        .toHaveAttribute("href", `${base}convocazioni/#archivio-sedute`);
+      expect(screen.getByRole("button", { name: "Ricarica la pagina" })).toBeVisible();
+      expect(screen.queryByRole("button", { name: "Torna alla homepage" })).not.toBeInTheDocument();
+      expect(window.location.hash).toBe("#ordine-del-giorno");
+    } finally {
+      window.history.replaceState(null, "", originalLocation);
+      log.mockRestore();
+    }
+  });
+
 });
