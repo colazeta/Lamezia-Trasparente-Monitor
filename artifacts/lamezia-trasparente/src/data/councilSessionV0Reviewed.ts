@@ -64,6 +64,12 @@ const MUNICIPAL_NURSERIES_LAMEZIAINFORMA_URL =
   "https://www.lameziainforma.it/scuola-e-universita/2026/09/11/asili-nido-comunali-aperti-dal-15-settembre/69226/";
 const SCHOOL_TRANSPORT_CITY_ONE_URL =
   "https://www.cityonelamezia.it/lamezia-gianturco-assistenza-specialistica-si-parte-con-il-nuovo-anno-scolastico-piu-ore-per-gli-alunni-con-disabilita/";
+const COMMISSION_IV_DECEMBER_SPORT_LAMEZIAINFORMA_URL =
+  "https://www.lameziainforma.it/sport/2026/12/10/tra-domeniche-di-sport-allaperto-alternate-annunciate-nei-tre-centri-urbani-lametini/70759/";
+const COMMISSION_IV_DECEMBER_SPORT_LAMEZIATERME_URL =
+  "https://www.lameziaterme.it/natale-piazze-di-lamezia-diventano-palestre-cielo-aperto/";
+const COMMISSION_IV_DECEMBER_SPORT_LAMETINO_URL =
+  "https://www.lametino.it/eventi/natale-a-lamezia-tre-domeniche-di-sport-nelle-piazze-per-bambini-e-famiglie.html";
 const SERRA_ANNUNZIATA_LAMETINO_URL =
   "https://www.lametino.it/ultime/lamezia-consigliera-serratore-presenta-mozione-su-rifiuti-e-sicurezza-in-localita-serra-e-annunziata.html";
 const COMMISSION_I_MOTION_LAMETINO_URL =
@@ -403,6 +409,8 @@ const LATE_NOVEMBER_COMMISSION_RESEARCHED_AT = "2026-11-28T00:14:04+01:00";
 const DECEMBER_3_COMMISSION_CONTEXT_RESEARCHED_AT = "2026-12-03T12:18:43+01:00";
 const DECEMBER_3_EVENING_COMMISSION_RESEARCHED_AT = "2026-12-03T18:15:26+01:00";
 const DECEMBER_4_COMMISSION_RESEARCHED_AT = "2026-12-04T18:17:00+01:00";
+const DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT =
+  "2026-12-10T17:31:41+01:00";
 const COMMISSION_V_NOVEMBER_27_RESEARCHED_AT =
   LATE_NOVEMBER_COMMISSION_RESEARCHED_AT;
 
@@ -434,24 +442,69 @@ const december2And3CommissionContextResearch: CouncilSessionV0ContextResearch =
     media: [],
   };
 
-const december9To11CommissionContextResearch: CouncilSessionV0ContextResearch = {
+const december9To11IVCommissionContextResearch: CouncilSessionV0ContextResearch =
+  {
+    status: "reviewed_matches",
+    checkedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+    searchNote:
+      "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta delle pagine originali di LameziaInforma, LameziaTerme.it e il Lametino e dal controllo di Comune e Albo. Le tre pagine del 10 dicembre descrivono la stessa iniziativa di tre domeniche sportive nel cartellone natalizio e citano l'assessore allo Sport Salvatore Pirelli, elementi coincidenti con il secondo punto dell'ordine del giorno ufficiale della IV Commissione. Nessuna pagina menziona la Commissione o una data di seduta: i collegamenti sono quindi classificati soltanto `agenda_item` e non provano programmazione, svolgimento, trattazione, votazioni o esiti. Le tre testate riprendono la stessa comunicazione dei consiglieri Antonio Lorena e Davide Mastroianni e non costituiscono conferme indipendenti. La convocazione programma sedute il 9, 10 e 11 dicembre con un'agenda comune senza associare i singoli punti a una data; i collegamenti sono pertanto mostrati nelle tre schede della IV Commissione, senza inferire in quale seduta il tema sia stato trattato. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione. La finestra resta aperta fino alla chiusura dei sette giorni.",
+    articles: [
+      {
+        title:
+          "Tra domeniche di sport all’aperto alternate annunciate nei tre centri urbani lametini",
+        url: COMMISSION_IV_DECEMBER_SPORT_LAMEZIAINFORMA_URL,
+        publisher: "LameziaInforma",
+        publishedAt: "2026-12-10T08:39:00+01:00",
+        relationship: "agenda_item",
+        relevanceNote:
+          "Descrive tre iniziative sportive del cartellone natalizio e cita l'assessore allo Sport Salvatore Pirelli, coincidenti con il secondo punto dell'ordine del giorno ufficiale. Non menziona la Commissione o una seduta e non certifica trattazione o esiti.",
+        reviewedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+      },
+      {
+        title:
+          "A Natale le piazze di Lamezia diventano palestre a cielo aperto",
+        url: COMMISSION_IV_DECEMBER_SPORT_LAMEZIATERME_URL,
+        publisher: "LameziaTerme.it",
+        publishedAt: "2026-12-10T08:42:00+01:00",
+        relationship: "agenda_item",
+        relevanceNote:
+          "Riprende la stessa iniziativa sulle tre domeniche sportive del cartellone natalizio e cita l'assessore Salvatore Pirelli. La pagina non identifica la IV Commissione o una specifica seduta e resta una fonte editoriale tematica.",
+        reviewedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+      },
+      {
+        title:
+          "Natale a Lamezia, tre domeniche di sport nelle piazze per bambini e famiglie",
+        url: COMMISSION_IV_DECEMBER_SPORT_LAMETINO_URL,
+        publisher: "il Lametino",
+        publishedAt: "2026-12-10T09:08:00+01:00",
+        relationship: "agenda_item",
+        relevanceNote:
+          "Ripubblica la comunicazione sulle iniziative sportive natalizie con il riferimento all'assessore Salvatore Pirelli. Non collega l'iniziativa ai lavori della Commissione e non prova programmazione, svolgimento o risultati della seduta.",
+        reviewedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+      },
+    ],
+    media: [],
+  };
+
+const december9VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
-  checkedAt: DECEMBER_4_COMMISSION_RESEARCHED_AT,
+  checkedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
   searchNote:
-    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta delle pubblicazioni originali 2026/3995 e 2026/3996, delle schede tecniche e dei relativi allegati sul nuovo Albo istituzionale. Sono stati controllati direttamente Comune, City One, LameziaInforma, LameziaTerme.it, il Lametino, LameziaTermeNews, altre testate locali e pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste associabili con sufficiente precisione alle sedute della IV Commissione del 9, 10 e 11 dicembre 2026 o alla V Commissione del 9 dicembre 2026. Le copie immutabili degli allegati ufficiali sono state acquisite direttamente dal viewer dell'Albo, archiviate nel repository e verificate con hash SHA-256. Le finestre di ricerca restano aperte per i controlli in prossimità, durante, circa 24 ore dopo e alla chiusura dei sette giorni.",
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione originale 2026/3996, del Comune, dell'Albo, delle testate locali indicate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli o contenuti audiovisivi associabili con sufficiente precisione alla V Commissione del 9 dicembre 2026. Le pagine sulle iniziative sportive natalizie riguardano invece un punto dell'agenda della IV Commissione e non vengono collegate a questa scheda. La finestra resta aperta fino alla chiusura dei sette giorni.",
   articles: [],
   media: [],
 };
 
 const DECEMBER_8_VI_COMMISSION_CHECKED_AT = "2026-12-08T19:03:00Z";
-const december10And11VICommissionContextResearch: CouncilSessionV0ContextResearch = {
-  status: "checked_no_match",
-  checkedAt: DECEMBER_8_VI_COMMISSION_CHECKED_AT,
-  searchNote:
-    "Verificati la pubblicazione 2026/4002 del Comune e il relativo allegato originale. Due ricerche mirate con le date delle sedute e il tema delle infrastrutture di ricarica non hanno restituito corrispondenze editoriali sufficientemente precise. Il controllo è preliminare: non prova assenza di copertura o svolgimento delle sedute.",
-  articles: [],
-  media: [],
-};
+const december10And11VICommissionContextResearch: CouncilSessionV0ContextResearch =
+  {
+    status: "checked_no_match",
+    checkedAt: DECEMBER_8_VI_COMMISSION_CHECKED_AT,
+    searchNote:
+      "Verificati la pubblicazione 2026/4002 del Comune e il relativo allegato originale. Due ricerche mirate con le date delle sedute e il tema delle infrastrutture di ricarica non hanno restituito corrispondenze editoriali sufficientemente precise. Il controllo è preliminare: non prova assenza di copertura o svolgimento delle sedute.",
+    articles: [],
+    media: [],
+  };
 
 const commissionViDecember1ContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
@@ -2670,10 +2723,12 @@ const councilProvenance: CouncilSessionV0Provenance = {
     {
       publicationNumber: "2026/2829",
       sourceLabel: "Albo Pretorio Comune di Lamezia Terme",
-      sourceUrl: "https://albo.tinnvision.cloud/allegati/2026_2829_19_ALLEG?ente=00301390795",
+      sourceUrl:
+        "https://albo.tinnvision.cloud/allegati/2026_2829_19_ALLEG?ente=00301390795",
       archivedDocumentUrl:
         "/data/public/albo/documents/2026/c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02.pdf",
-      documentSha256: "c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02",
+      documentSha256:
+        "c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02",
       retrievedAt: "2026-09-03T18:34:57.880Z",
       reviewedAt: "2026-12-04T09:23:15Z",
       verificationNote:
@@ -2682,10 +2737,12 @@ const councilProvenance: CouncilSessionV0Provenance = {
     {
       publicationNumber: "2026/2830",
       sourceLabel: "Albo Pretorio Comune di Lamezia Terme",
-      sourceUrl: "https://albo.tinnvision.cloud/allegati/2026_2830_13_ALLEG?ente=00301390795",
+      sourceUrl:
+        "https://albo.tinnvision.cloud/allegati/2026_2830_13_ALLEG?ente=00301390795",
       archivedDocumentUrl:
         "/data/public/albo/documents/2026/4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c.pdf",
-      documentSha256: "4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c",
+      documentSha256:
+        "4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c",
       retrievedAt: "2026-09-03T18:34:57.880Z",
       reviewedAt: "2026-12-04T09:23:15Z",
       verificationNote:
@@ -5381,19 +5438,21 @@ const commissionIAffariGeneraliNovemberEditorialSignal: CouncilSessionV0 = {
 export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
   septemberCommissionSession({
     id: "albo-2026-289929-commissione-iv-2026-12-11",
-    title: "IV Commissione consiliare permanente — seduta dell'11 dicembre 2026",
+    title:
+      "IV Commissione consiliare permanente — seduta dell'11 dicembre 2026",
     scheduledAt: "2026-12-11T11:00:00+01:00",
     agenda: commissionIVDecember9To11Agenda,
     candidate: commissionIVDecember9To11Notice.candidate,
     provenance: commissionIVDecember9To11Notice.provenance,
-    contextResearch: december9To11CommissionContextResearch,
+    contextResearch: december9To11IVCommissionContextResearch,
     sourceLinkLabel: "Apri il calendario ufficiale della IV Commissione",
     calendarSummary:
       "La stessa convocazione programma tre sedute della IV Commissione, il 9, 10 e 11 dicembre 2026 alle 11:00; i tre punti non sono associati dal documento a una singola data e sono quindi riportati senza inferenze su tutte le schede.",
   }),
   septemberCommissionSession({
     id: "albo-2026-290179-commissione-vi-2026-12-11",
-    title: "VI Commissione consiliare permanente — seduta dell'11 dicembre 2026",
+    title:
+      "VI Commissione consiliare permanente — seduta dell'11 dicembre 2026",
     scheduledAt: "2026-12-11T10:00:00+01:00",
     agenda: electricChargingInfrastructureAgenda,
     candidate: commissionVIDecember10And11Notice.candidate,
@@ -5410,7 +5469,7 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
     agenda: commissionIVDecember9To11Agenda,
     candidate: commissionIVDecember9To11Notice.candidate,
     provenance: commissionIVDecember9To11Notice.provenance,
-    contextResearch: december9To11CommissionContextResearch,
+    contextResearch: december9To11IVCommissionContextResearch,
     sourceLinkLabel: "Apri il calendario ufficiale della IV Commissione",
     calendarSummary:
       "La stessa convocazione programma tre sedute della IV Commissione, il 9, 10 e 11 dicembre 2026 alle 11:00; i tre punti non sono associati dal documento a una singola data e sono quindi riportati senza inferenze su tutte le schede.",
@@ -5434,7 +5493,7 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
     agenda: commissionIVDecember9To11Agenda,
     candidate: commissionIVDecember9To11Notice.candidate,
     provenance: commissionIVDecember9To11Notice.provenance,
-    contextResearch: december9To11CommissionContextResearch,
+    contextResearch: december9To11IVCommissionContextResearch,
     sourceLinkLabel: "Apri il calendario ufficiale della IV Commissione",
     calendarSummary:
       "La stessa convocazione programma tre sedute della IV Commissione, il 9, 10 e 11 dicembre 2026 alle 11:00; i tre punti non sono associati dal documento a una singola data e sono quindi riportati senza inferenze su tutte le schede.",
@@ -5446,7 +5505,7 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
     agenda: commissionVDecember3Agenda,
     candidate: commissionVDecember9Notice.candidate,
     provenance: commissionVDecember9Notice.provenance,
-    contextResearch: december9To11CommissionContextResearch,
+    contextResearch: december9VCommissionContextResearch,
     sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
     calendarSummary:
       "La convocazione programma una seduta della V Commissione il 9 dicembre 2026 alle 10:00.",
