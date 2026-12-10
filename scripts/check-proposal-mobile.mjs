@@ -458,10 +458,10 @@ try {
     const item = document.querySelector(arguments[0]);
     const services = document.querySelector('[aria-labelledby="opendata-travel-information"]');
     return Boolean(item?.querySelector('time[datetime="2026-12-04"]') &&
-      item.innerText.includes("schema approvato") &&
+      item.innerText.toLocaleLowerCase("it-IT").includes("schema approvato") &&
       item.innerText.includes("non conferma l’apertura o gli orari") &&
       item.innerText.includes("Non è l’ufficio informazioni passeggeri di SACAL") &&
-      !services?.contains(item));
+      services && !services.contains(item));
   `, [tourismProject]));
   await checkLayout(`${tourismProject} a[href="https://www.regione.calabria.it/wp-content/uploads/2026/12/20261204-21199-Sacal-Decreto-rettifica.pdf#page=4"]`);
   console.log("Mobile Chrome 390px: the airport tourism-desk contract draft is source-linked and separate from verified travel services.");
