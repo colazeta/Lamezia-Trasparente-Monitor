@@ -114,6 +114,19 @@ describe("proposte civiche", () => {
       "href",
       "/convocazioni/editorial-consiglio-aperto-scordovillo-2026-11",
     );
+    const employment = within(update).getByRole("region", {
+      name: "INTRECCI: orientamento al lavoro e tirocini",
+    });
+    expect(within(employment).getByText("10 dicembre 2026"))
+      .toHaveAttribute("datetime", "2026-12-10");
+    expect(employment).toHaveTextContent(
+      /22 giovani adulti hanno ricevuto orientamento al lavoro e che sette tirocini sono stati avviati tra giugno e settembre 2026/,
+    );
+    expect(employment).toHaveTextContent(/non indica quanti tirocini siano stati conclusi né eventuali assunzioni/);
+    expect(within(employment).getByRole("link", { name: /Resoconto del progetto/ }))
+      .toHaveAttribute("href", expect.stringContaining("ildispaccio.it/calabria/catanzaro/2026/12/10/"));
+    expect(within(employment).getByRole("link", { name: /Regione Calabria: piano/ }))
+      .toHaveAttribute("href", expect.stringContaining("DDG-n.-9206-"));
     const housingNotice = within(update).getByRole("region", {
       name: "ATERP: ricerca di immobili in vendita a Lamezia",
     });
