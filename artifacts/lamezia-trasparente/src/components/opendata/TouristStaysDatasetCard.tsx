@@ -1,4 +1,6 @@
+import { Link } from "wouter";
 import data from "@/data/lameziaTouristStays2025.json";
+import { TOURISM_DISCLOSURE_PROPOSAL_URL } from "@/data/tourismDataContext";
 
 const number = new Intl.NumberFormat("it-IT");
 const month = new Intl.DateTimeFormat("it-IT", { month: "long", timeZone: "UTC" });
@@ -58,6 +60,12 @@ export function TouristStaysDatasetCard() {
           <li><a className={linkStyle} href={methodology}>Nota metodologica Istat</a></li>
           <li><a className={linkStyle} href={licence}>Licenza CC BY 4.0</a></li>
         </ul>
+      </div>
+      <div className="border-t border-border pt-2 text-sm text-muted-foreground">
+        <Link id="tourism-stays-to-dossier" className={linkStyle} href={TOURISM_DISCLOSURE_PROPOSAL_URL}>
+          Vedi la richiesta di dati pubblici sul turismo
+        </Link>
+        <p>Il dataset è di Istat, non dell’Osservatorio comunale.</p>
       </div>
     </section>
   );
