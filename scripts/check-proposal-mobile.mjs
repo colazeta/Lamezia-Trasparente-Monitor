@@ -286,6 +286,24 @@ try {
   await until("The shared URL opens the same Tourism card", () => has(tourist));
   console.log("Mobile Chrome 390px: copy the exact dataset link with one tap and reopen the same Tourism card.");
 
+  const touristDossierLink = "#tourism-stays-to-dossier";
+  const touristDatasetLink = "#tourism-dossier-to-stays";
+  await checkLayout(touristDossierLink);
+  await tap(touristDossierLink);
+  await until("The request for tourism data opens with the independent Istat link", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("proposta") === "turismo-imposta-soggiorno-trasparenza-acu-calabria-2026" &&
+    await run(`
+      const link = document.querySelector(arguments[0]);
+      return link?.parentElement?.innerText.includes("non una risposta del Comune");
+    `, [touristDatasetLink]));
+  await checkLayout(touristDatasetLink);
+  await tap(touristDatasetLink);
+  await until("Return from the proposal to the exact Istat dataset", async () =>
+    new URL(await request(`${session}/url`)).searchParams.get("dataset") === touristId &&
+    await has(tourist));
+  console.log("Mobile Chrome 390px: the tourism dossier and the independent Istat dataset open each other directly.");
+
+
   await request(`${session}/url`, "POST", { url: app + "/macchina-comunale" });
   const planLink = '#piano-assunzioni a[href$="/display/289887"]';
   await until("Official hiring plan is separate from the illustrative staffing table", () => run(`

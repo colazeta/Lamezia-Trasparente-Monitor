@@ -2,6 +2,9 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { TouristStaysDatasetCard } from "@/components/opendata/TouristStaysDatasetCard";
+import { ProposalDossierCard } from "@/components/ProposalDossierCard";
+import { PUBLIC_PROPOSALS } from "@/data/propostePubbliche";
+import { TOURISM_DISCLOSURE_PROPOSAL_ID } from "@/data/tourismDataContext";
 import csv from "@/data/lamezia-arrivi-pernottamenti-2025.csv?raw";
 import data from "@/data/lameziaTouristStays2025.json";
 import { OPEN_DATA_DATASET_REGISTRY, OPEN_DATA_THEME_LIBRARY } from "@/data/openDataDatasetRegistry";
@@ -18,6 +21,22 @@ describe("Lamezia tourist stays pilot", () => {
     expect(data.months.reduce((sum, item) => sum + item.nights, 0)).toBe(data.totals.nights);
     expect(OPEN_DATA_DATASET_REGISTRY.find(({ id }) => id === "lamezia-tourist-stays-2025")).toMatchObject({ themeId: "tourism-stays", sourceUrl: data.source.url });
     expect(OPEN_DATA_THEME_LIBRARY.find(({ id }) => id === "tourism-stays")?.datasets).toHaveLength(1);
+  });
+
+  it("links only the matching dossier without implying a municipal response", () => {
+    const proposal = PUBLIC_PROPOSALS.find(({ id }) => id === TOURISM_DISCLOSURE_PROPOSAL_ID);
+    expect(proposal?.promoter).toBe("ACU Calabria");
+    expect(proposal?.events.some(({ sourceUrl }) => sourceUrl.includes("/display/288051"))).toBe(true);
+    render(<><TouristStaysDatasetCard /><ProposalDossierCard proposal={proposal!} focused /></>);
+
+    expect(screen.getByRole("link", { name: "Vedi la richiesta di dati pubblici sul turismo" })).toHaveAttribute(
+      "href", "/proposte-civiche?proposta=turismo-imposta-soggiorno-trasparenza-acu-calabria-2026",
+    );
+    expect(screen.getByRole("link", { name: "Consulta arrivi e pernottamenti Istat 2025" })).toHaveAttribute(
+      "href", "/opendata/?tema=tourism-stays&dataset=lamezia-tourist-stays-2025",
+    );
+    expect(screen.getByText("Il dataset è di Istat, non dell’Osservatorio comunale.")).toBeVisible();
+    expect(screen.getByText("Statistica Istat, non una risposta del Comune alla richiesta.")).toBeVisible();
   });
 
   it("shows clear definitions, a coverage warning and a traceable CSV", () => {

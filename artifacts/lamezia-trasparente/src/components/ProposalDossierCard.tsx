@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { ProposalSessionLinks } from "@/components/ProposalSessionLinks";
 import { proposalDossierHref } from "@/data/proposalSessionRelations";
+import { TOURISM_DISCLOSURE_PROPOSAL_ID, TOURISM_STAYS_DATASET_URL } from "@/data/tourismDataContext";
 import {
   CalendarDays,
   ExternalLink,
@@ -358,6 +359,19 @@ export function ProposalDossierCard({
           </Link>
         )}
         <ProposalSessionLinks proposalId={proposal.id} />
+
+        {focused && proposal.id === TOURISM_DISCLOSURE_PROPOSAL_ID && (
+          <div className="mt-2 border-t border-border pt-2 text-sm text-muted-foreground">
+            <Link
+              id="tourism-dossier-to-stays"
+              className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4"
+              href={TOURISM_STAYS_DATASET_URL}
+            >
+              Consulta arrivi e pernottamenti Istat 2025
+            </Link>
+            <p>Statistica Istat, non una risposta del Comune alla richiesta.</p>
+          </div>
+        )}
 
         <details open={focused || undefined} className="mt-2 border-t border-border pt-2">
           <summary className="cursor-pointer text-xs font-semibold text-primary">
