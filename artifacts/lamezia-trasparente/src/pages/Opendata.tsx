@@ -16,6 +16,7 @@ import {
   FileJson,
   FileSpreadsheet,
   Landmark,
+  Link2,
   Search,
 } from "lucide-react";
 
@@ -485,10 +486,13 @@ function DatasetDetailView({
       id={DATASET_DETAIL_FOCUS_ID}
       tabIndex={-1}
     >
-      <Button onClick={onBack} type="button" variant="ghost">
-        <ArrowLeft className="h-4 w-4" />
-        Torna ai dataset
-      </Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button className="min-h-11" onClick={onBack} type="button" variant="ghost">
+          <ArrowLeft className="h-4 w-4" />
+          Torna ai dataset
+        </Button>
+        <DatasetShareLink item={item} key={item.dataset.id} />
+      </div>
 
       {!isAirport ? (
         <header className="border-b border-border pb-4">
@@ -559,6 +563,56 @@ function DatasetDetailView({
         )}
       </Suspense>
     </section>
+  );
+}
+
+function DatasetShareLink({ item }: { item: OpenDataArchiveItem }) {
+  const [copied, setCopied] = useState(false);
+  const [manualLink, setManualLink] = useState<string | null>(null);
+
+  async function copyLink() {
+    const url = new URL("/opendata/", window.location.origin);
+    url.searchParams.set("tema", item.theme.id);
+    url.searchParams.set("dataset", item.dataset.id);
+    const shareUrl = url.href;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setManualLink(null);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+      setManualLink(shareUrl);
+    }
+  }
+
+  return (
+    <>
+      <Button
+        className="min-h-11"
+        id="opendata-copy-dataset-link"
+        onClick={copyLink}
+        type="button"
+        variant="outline"
+      >
+        <Link2 aria-hidden="true" className="h-4 w-4" />
+        Copia link
+      </Button>
+      <div className={copied || manualLink ? "w-full" : "sr-only"}>
+        <p className="text-sm text-muted-foreground" role="status">
+          {copied ? "Link copiato." : manualLink ? "Copia il link dalla casella qui sotto." : ""}
+        </p>
+        {manualLink ? (
+          <Input
+            aria-label="Link alla scheda Open Data"
+            className="mt-1 h-11 max-w-lg"
+            onFocus={(event) => event.currentTarget.select()}
+            readOnly
+            value={manualLink}
+          />
+        ) : null}
+      </div>
+    </>
   );
 }
 

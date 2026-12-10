@@ -58,6 +58,8 @@ try {
   session = `/session/${started.sessionId}`;
 
   const run = (script, args = []) => request(`${session}/execute/sync`, "POST", { script, args });
+  const cdp = (cmd, params) =>
+    request(`${session}/goog/cdp/execute`, "POST", { cmd, params });
   const first = `section[aria-label="Sedute collegate"] a[href="${meetingPath}"]`;
   const second = `section[aria-label="Proposte civiche collegate"] a[href="${proposalPath}"]`;
   const has = (selector) => run("return Boolean(document.querySelector(arguments[0]))", [selector]);
@@ -228,6 +230,23 @@ try {
   assert.match(await csvResponse.text(), /079160;2025-08;7089;13683;Istat/);
   console.log("Mobile Chrome 390px: Tourism theme, source-verified totals, month table, no overflow and working CSV.");
 
+  const share = "#opendata-copy-dataset-link";
+  await checkLayout(share);
+  await cdp("Browser.grantPermissions", { origin: app, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] });
+  await tap(share);
+  await until("Successful clipboard feedback", () => run(
+    'return [...document.querySelectorAll("[role=status]")].some(el => el.textContent.trim() === "Link copiato.")',
+  ));
+  const copied = await request(`${session}/execute/async`, "POST", { script: `
+    const done = arguments[arguments.length - 1];
+    navigator.clipboard.readText().then(done).catch(() => done(null));
+  `, args: [] });
+  assert.equal(copied, `${app}/opendata/?tema=tourism-stays&dataset=${touristId}`);
+  await cdp("Browser.resetPermissions", {});
+  await request(`${session}/url`, "POST", { url: copied });
+  await until("The shared URL opens the same Tourism card", () => has(tourist));
+  console.log("Mobile Chrome 390px: copy the exact dataset link with one tap and reopen the same Tourism card.");
+
   const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
   await request(`${session}/url`, "POST", { url: app + "/" });
   await until("Home link to council and commission sessions", () => has(sessionsHome));
@@ -351,8 +370,6 @@ try {
   console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
-  const cdp = (cmd, params) =>
-    request(`${session}/goog/cdp/execute`, "POST", { cmd, params });
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: 'if (location.pathname === "/") Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
   });

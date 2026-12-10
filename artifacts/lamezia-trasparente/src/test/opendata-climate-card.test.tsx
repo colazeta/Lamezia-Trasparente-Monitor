@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useGetOpendataFeedStatus, useListOpendataDatasets } from "@workspace/api-client-react";
 import { Opendata } from "../pages/Opendata";
 import { LAMEZIA_CLIMATE_DATA, LAMEZIA_CLIMATE_LATEST_YEAR } from "../data/lameziaClimate";
@@ -43,6 +43,10 @@ vi.mock("@/components/demographics/ChangeDriversPanel", () => ({
 }));
 
 describe("OpenData climate territory card", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -72,6 +76,40 @@ describe("OpenData climate territory card", () => {
     expect(restored).toHaveAttribute("open");
     expect(within(restored).getByRole("button", { name: /Apri dataset:.*traffico aeroportuale/i })).toHaveFocus();
     expect(window.location.search).toBe("?tema=climate-territory");
+  });
+
+  it("copies only the canonical theme and selected dataset and keeps download separate", async () => {
+    const sourcePath = "/opendata?ref=campaign&tema=tourism-stays&dataset=lamezia-tourist-stays-2025#table";
+    window.history.replaceState({}, "", sourcePath);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    render(<Opendata />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Copia link" }));
+
+    expect(await screen.findByText("Link copiato.")).toHaveAttribute("role", "status");
+    expect(writeText).toHaveBeenCalledOnce();
+    expect(writeText).toHaveBeenCalledWith(
+      `${window.location.origin}/opendata/?tema=tourism-stays&dataset=lamezia-tourist-stays-2025`,
+    );
+    expect(window.location.href).toBe(`${window.location.origin}${sourcePath}`);
+    expect(screen.getByRole("link", { name: "Scarica dati" })).toHaveAttribute("download");
+  });
+
+  it("offers a selectable dataset URL if the browser blocks clipboard access", async () => {
+    window.history.replaceState({}, "", "/opendata?dataset=lamezia-air-traffic-monthly");
+    const writeText = vi.fn().mockRejectedValue(new Error("Clipboard unavailable"));
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    render(<Opendata />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Copia link" }));
+
+    const link = await screen.findByRole("textbox", { name: "Link alla scheda Open Data" });
+    expect(link).toHaveAttribute("readonly");
+    expect(link).toHaveValue(
+      `${window.location.origin}/opendata/?tema=mobility-connections&dataset=lamezia-air-traffic-monthly`,
+    );
+    expect(screen.queryByText("Link copiato.")).not.toBeInTheDocument();
   });
 
   it("opens a global-search dataset on the same page and responds to browser history", async () => {
