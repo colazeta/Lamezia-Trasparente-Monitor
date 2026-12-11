@@ -977,9 +977,9 @@ try {
   await request(`${session}/url`, "POST", { url: app + "/proposte-civiche?proposta=teatro-costabile-cronoprogramma-vescio-2026" });
   await until("Costabile dated source and lack of an official reopening date", () => run(`
     const link = document.querySelector('a[href="https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html"]');
-    const page = document.querySelector("main");
-    return Boolean(innerWidth === 390 && link && !link.closest("details:not([open])") &&
-      page?.textContent.includes("non una risposta all’interrogazione") &&
+    const page = link?.closest('section[aria-label="Contesto documentale sul Teatro Costabile"]');
+    return Boolean(innerWidth === 390 && page && link.getBoundingClientRect().height >= 44 && !link.closest("details:not([open])") &&
+      page.textContent.includes("non una risposta all’interrogazione") &&
       page?.textContent.includes("né la data di riapertura") &&
       document.documentElement.scrollWidth <= innerWidth + 1);
   `));
