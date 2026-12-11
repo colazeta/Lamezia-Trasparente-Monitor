@@ -963,6 +963,17 @@ try {
   console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
   console.log("Mobile Chrome 390px: the two nursery dossiers keep their creditor notices separate from the approved exterior projects.");
 
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003550001" });
+  await until("San Pietro Lametino partial payment evidence", () => run(`
+    const link = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] a[href$="/display/291879?p_p_state=pop_up"]');
+    const entry = link?.closest('li[data-event-date="2026-12-10"]');
+    return Boolean(innerWidth === 390 && entry && !link.closest("details:not([open])") &&
+      entry.textContent.includes("64.816,16 € IVA inclusa") &&
+      entry.textContent.includes("non prova l’avvenuto pagamento") &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: San Pietro Lametino SAL determination and partial-work caveat visible.");
+
   await request(`${session}/url`, "POST", { url: app + "/" });
   const searchBox = input;
   const proposalResult = `[role="option"][data-value$="proposta:${proposal}"]`;

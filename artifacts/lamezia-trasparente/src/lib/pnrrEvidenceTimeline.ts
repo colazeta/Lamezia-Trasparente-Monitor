@@ -164,6 +164,22 @@ export function buildPnrrEvidenceTimeline(
     });
   }
 
+  if (project.cup === "C81B21003550001") {
+    const date = "2026-12-10";
+    add({
+      id: "albo-san-pietro-lametino-2026-4043",
+      kind: "albo_publication",
+      date,
+      sortTimestamp: Date.parse(date),
+      datePrecision: "day",
+      title: "Disposta la liquidazione di due stati di avanzamento · determina n. 1999",
+      sourceLabel: "Albo Pretorio · pubblicazione 2026/4043",
+      description:
+        "Il Comune dispone la liquidazione di 64.816,16 € IVA inclusa per il SAL 2 delle infrastrutture (stralcio 3) e il SAL 1 delle aree verdi (stralcio 4). L’atto riguarda queste due fasi e non prova l’avvenuto pagamento, il collaudo o la fine dell’intervento.",
+      href: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/291879?p_p_state=pop_up",
+    });
+  }
+
   for (const [index, attachment] of project.attachments.entries()) {
     if (getRelatedMunicipalAttachment(project.cup, attachment.url)) continue;
     const exactDate = parseExactDate(attachment.documentDate);
