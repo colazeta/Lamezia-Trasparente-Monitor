@@ -88,14 +88,14 @@ export const EVIDENCE_INTERVENTIONS_2026_11_15_ALLEGHENY_TRANSIT: readonly Evide
         "citation": "Lamezia Multiservizi S.p.A., Servizio trasporti urbani: tipologie di biglietto e abbonamento."
       },
       {
-        "label": "Città di Lamezia Terme — aggiornamento del Piano generale del traffico urbano (giugno 2026)",
-        "url": "https://www.comune.lamezia-terme.cz.it/it/page/161099",
-        "citation": "Comune di Lamezia Terme (18 giugno 2026), Piano generale del Traffico Urbano."
+        "label": "Città di Lamezia Terme — chiusura del questionario sul Piano del traffico (20 marzo 2026)",
+        "url": "https://comune.lamezia-terme.cz.it/it/news/1968862",
+        "citation": "Comune di Lamezia Terme, avviso del 20 marzo 2026 sulla conclusione della prima fase partecipativa."
       }
     ],
     "lastVerifiedAt": "2026-11-15",
     "transferabilityItaly": "La misura riguarda il prezzo dei titoli di viaggio, non nuova infrastruttura; comparabile ai sistemi di agevolazioni già diffusi in Italia. Trasferibile come metodo di valutazione di un sostegno tariffario mirato, non come obbligo di gratuità. Sono determinanti attribuzioni del Comune, normativa/regolazione regionale TPL, gestore e copertura della perdita di ricavi, accessibilità del servizio.",
-    "lameziaAdaptation": "Non proporre un nuovo sistema gratuito generalizzato senza analisi. Il gestore Lamezia Multiservizi pubblica 1,80 EUR per corsa 90 min, 41 EUR abbonamento mensile ordinario e 25 EUR studenti (tariffe da verificare al momento del pilota). Nel contesto dell'aggiornamento PGTU avviato nel 2026, mappare linee, frequenze, accesso effettivo ai poli Nicastro/Sambiase/Sant'Eufemia e costi/agevolazioni esistenti; con Comune, Regione Calabria e gestore valutare un pilota a platea circoscritta (persone in cerca di lavoro o nuclei ISEE basso), con rimborso temporaneo dei titoli e analisi costi-benefici. Distinguere sconto parziale e gratuità, senza presumere che il primo aumenti corse. Monitorare accesso al lavoro, trasporti risparmiati, puntualità, cambiamento modale, barriere di servizio e disponibilità economica; predisporre comparatore lecito senza negare prestazioni dovute e protezione GDPR.",
+    "lameziaAdaptation": "Non proporre un nuovo sistema gratuito generalizzato senza analisi. Il gestore Lamezia Multiservizi pubblica 1,80 EUR per corsa 90 min, 41 EUR abbonamento mensile ordinario e 25 EUR studenti (tariffe da verificare al momento del pilota). La consultazione per il Piano del traffico si è chiusa il 19 marzo 2026: il Comune riferisce oltre 450 questionari compilati. Il numero misura la partecipazione, non un risultato sulla domanda di mobilità o un atto di adozione. Per valutare la misura a Lamezia, mappare linee, frequenze, accesso effettivo ai poli Nicastro/Sambiase/Sant'Eufemia e costi/agevolazioni esistenti; con Comune, Regione Calabria e gestore valutare un pilota a platea circoscritta (persone in cerca di lavoro o nuclei ISEE basso), con rimborso temporaneo dei titoli e analisi costi-benefici. Distinguere sconto parziale e gratuità, senza presumere che il primo aumenti corse. Monitorare accesso al lavoro, trasporti risparmiati, puntualità, cambiamento modale, barriere di servizio e disponibilità economica; predisporre comparatore lecito senza negare prestazioni dovute e protezione GDPR.",
     "implementability": "medio_termine",
     "capacityDataNeeds": [
       "mappatura tariffe, titoli e agevolazioni vigenti, competenze e condizioni contrattuali Regione–Comune–gestore",

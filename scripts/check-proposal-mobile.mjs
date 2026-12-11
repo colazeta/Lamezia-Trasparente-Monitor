@@ -1147,6 +1147,23 @@ try {
   await checkLayout(octoberClimate + ' a[href*="arpacal.it"]');
   console.log("Mobile Chrome 390px: October regional comparison with distinct grid and ARPACAL sources.");
 
+  await request(session + "/url", "POST", {
+    url: app + "/interventi-locali/allegheny-county-discounted-fares-pilot-2022",
+  });
+  const closureLink = 'a[href="https://comune.lamezia-terme.cz.it/it/news/1968862"]';
+  await until("Municipal consultation closing notice is shown", () => has(closureLink));
+  assert.equal(await run(`
+    const link = document.querySelector(arguments[0]);
+    const r = link.getBoundingClientRect();
+    const page = document.querySelector('main') ?? document.body;
+    return innerWidth === 390 && r.left >= 0 && r.right <= innerWidth + 1 &&
+      document.documentElement.scrollWidth <= innerWidth + 1 &&
+      page.textContent.includes("oltre 450 questionari compilati") &&
+      page.textContent.includes("non un risultato sulla domanda di mobilità o un atto di adozione") &&
+      !page.querySelector('a[href*="/161099"]');
+  `, [closureLink]), true, "Local adaptation distinguishes consultation participation from findings or adoption");
+  console.log("Mobile Chrome 390px: Lamezia traffic consultation is closed, with a direct official source.");
+
 
   await request(session, "DELETE");
   session = undefined;
