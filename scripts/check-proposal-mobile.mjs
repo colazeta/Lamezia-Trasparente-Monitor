@@ -1136,6 +1136,22 @@ try {
   const wasteRegion = 'section[aria-labelledby="opendata-waste-sources"]';
   await request(session + "/url", "POST", { url: app + "/opendata/?tema=climate-territory" });
   await until("Waste collection calendar is reachable", () => has(wasteRegion + " details summary"));
+  const wasteJump = 'a[href="#opendata-waste-calendars"]';
+  await checkLayout(wasteJump);
+  assert.equal(await run(`
+    const link = document.querySelector(arguments[0]);
+    const box = link.getBoundingClientRect();
+    return box.top >= 0 && box.bottom < innerHeight && box.height >= 44;
+  `, [wasteJump]), true, "The waste calendar shortcut must be tappable in the first phone viewport");
+  await tap(wasteJump);
+  await until("The shortcut focuses the waste calendar panel", () => run(`
+    const target = document.getElementById("opendata-waste-calendars");
+    const box = target.getBoundingClientRect();
+    const calendar = target.querySelector("summary").getBoundingClientRect();
+    return location.hash === "#opendata-waste-calendars" && document.activeElement === target &&
+      box.top >= 0 && calendar.bottom <= innerHeight;
+  `));
+  console.log("Mobile Chrome 390px: waste calendars can be reached from Clima e territorio in one tap.");
   const wasteNicastro = wasteRegion + ' a[href$="Ordinanza_Sindacale_n_35_2026.pdf#page=2"]';
   await checkLayout(wasteNicastro);
   assert.equal(await run(`
