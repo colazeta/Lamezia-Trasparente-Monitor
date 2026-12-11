@@ -679,8 +679,8 @@ export function Pnrr() {
                   Filtra i progetti
                 </h2>
               </div>
-              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                <label className="flex flex-col gap-1 text-sm font-medium">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
                   Cerca per titolo, CUP, missione o soggetto
                   <input
                     value={search}
@@ -1008,7 +1008,7 @@ function CantieriometroSection({
       </div>
 
       <div className="p-5">
-        <div className="mb-4 grid gap-3 md:grid-cols-2 lg:grid-cols-5">
+        <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-5">
           <FilterSelect
             label="Importo opera/intervento"
             value={filters.amount}
@@ -1185,12 +1185,12 @@ function FilterSelect({
   options: { value: string; label: string }[];
 }) {
   return (
-    <label className="flex flex-col gap-1 text-sm font-medium">
+    <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
       {label}
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="rounded-md border border-input bg-background px-3 py-2 text-sm font-normal"
+        className="w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 text-sm font-normal"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>

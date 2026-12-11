@@ -940,8 +940,11 @@ try {
   await checkLayout(pnrrFinder);
   assert.equal(await run(`
     const r = document.querySelector(arguments[0]).getBoundingClientRect();
-    return r.top >= 0 && r.bottom <= innerHeight;
-  `, [pnrrFinder]), true, "Search shortcut must be visible without scrolling");
+    const boundedFilters = [...document.querySelectorAll(
+      'section[aria-labelledby="pnrr-filters"] select, section[aria-labelledby="cantieriometro-bridge"] select'
+    )].map(select => select.getBoundingClientRect()).every(rect => rect.left >= 0 && rect.right <= innerWidth);
+    return r.top >= 0 && r.bottom <= innerHeight && boundedFilters;
+  `, [pnrrFinder]), true, "Search shortcut must be visible without scrolling and the filters must fit the screen");
   await tap(pnrrFinder);
   await until("PNRR search visible after one tap", () => run(`
     const heading = document.getElementById("pnrr-filters");
