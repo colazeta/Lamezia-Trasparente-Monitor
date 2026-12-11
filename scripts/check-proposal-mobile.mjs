@@ -1084,6 +1084,15 @@ try {
   const wasteRegion = 'section[aria-labelledby="opendata-waste-sources"]';
   await request(session + "/url", "POST", { url: app + "/opendata/?tema=climate-territory" });
   await until("Waste collection calendar is reachable", () => has(wasteRegion + " details summary"));
+  const wasteNicastro = wasteRegion + ' a[href$="Ordinanza_Sindacale_n_35_2026.pdf#page=2"]';
+  await checkLayout(wasteNicastro);
+  assert.equal(await run(`
+    const link = document.querySelector(arguments[0]);
+    const calendar = link.closest('section').querySelector('details');
+    return !calendar.open &&
+      Boolean(link.compareDocumentPosition(calendar) & Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [wasteNicastro]), true, "Nicastro evening businesses find the official exception before the ordinary calendars");
+  console.log("Mobile Chrome 390px: Nicastro evening business ordinance before ordinary waste calendars.");
   await checkLayout(wasteRegion + " summary");
   await checkLayout(wasteRegion + ' a[href$="#zone-lamezia"]');
   await tap(wasteRegion + " summary");

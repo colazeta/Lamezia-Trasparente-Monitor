@@ -625,6 +625,13 @@ describe("OpenData climate territory card", () => {
     const { unmount } = render(<Opendata />);
     const section = await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
     const calendar = within(section).getByText("Apri il calendario per zona", { selector: "summary" });
+    const exception = within(section).getByRole("link", { name: "Vie e orari nell’ordinanza (PDF)" });
+    expect(exception).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/wp-content/uploads/Ordinanza_Sindacale_n_35_2026.pdf#page=2",
+    );
+    expect(exception).toHaveClass("min-h-11");
+    expect(exception.compareDocumentPosition(calendar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(section).getByText(/Solo per gli esercizi aperti la sera nelle vie indicate/)).toBeInTheDocument();
     const details = calendar.closest("details")!;
     expect(details).not.toHaveAttribute("open");
     expect(calendar).toHaveClass("min-h-11");
