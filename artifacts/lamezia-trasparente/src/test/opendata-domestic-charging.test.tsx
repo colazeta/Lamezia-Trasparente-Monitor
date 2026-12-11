@@ -16,9 +16,18 @@ describe("national home charging announcement", () => {
     expect(scope.getByText("31 dicembre 2026")).toBeVisible();
     expect(scope.getByText(/può chiudere prima/)).toBeVisible();
     expect(scope.getByText(/Non riguarda le colonnine pubbliche del Comune/)).toBeVisible();
-    expect(scope.getByRole("link", { name: /requisiti sul sito del Ministero/ })).toHaveAttribute(
+    expect(scope.getByRole("link", { name: /requisiti sul sito del Ministero/i })).toHaveAttribute(
       "href", "https://www.mimit.gov.it/it/incentivi/bonus-colonnine-domestiche",
     );
+  });
+
+  it("links to Invitalia’s reopening notice without asserting live availability", () => {
+    render(<DomesticChargingGrantNotice now={new Date("2026-12-11T09:00:00Z")} />);
+    const scope = within(screen.getByRole("region", region));
+    expect(scope.getByRole("link", { name: "Istruzioni e accesso su Invitalia" })).toHaveAttribute(
+      "href", "https://www.invitalia.it/incentivi-e-strumenti/bonus-colonnine-domestiche",
+    );
+    expect(scope.getByText(/può chiudere prima/)).toBeVisible();
   });
 
   it("does not display before publication or at and after the planned Rome-local cutoff", () => {
