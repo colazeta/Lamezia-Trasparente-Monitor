@@ -97,7 +97,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "linkedActs": [],
   "evidenceLevel": "fonte_stampa",
   "firstSeen": "2026-12-07",
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-11",
   "events": [
     {
       "id": "teatro-costabile-cronoprogramma-vescio-2026-emersione",
@@ -108,6 +108,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       "sourceLabel": "LameziaTerme.it — comunicato di Lidia Vescio",
       "sourceUrl": "https://www.lameziaterme.it/teatro-costabile-vescio-interroga-comune-quando-riaprira/",
       "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "teatro-costabile-cronoprogramma-vescio-2026-contesto-mic-10308",
+      "date": "2026-12-11",
+      "type": "aggiornamento",
+      "title": "Teatro Costabile: un atto della Soprintendenza sul cantiere",
+      "summary": "La scheda ufficiale del Ministero della Cultura registra indicazioni operative dopo il sopralluogo del 24 settembre, atto prot. 10308-P del 28 settembre 2026 per il recupero del Teatro Politeama (CUP C86C22000070009). È un antecedente alla richiesta di dicembre, non una risposta all’interrogazione. La scheda non conferma il termine dei lavori né la data di riapertura.",
+      "sourceLabel": "Ministero della Cultura · Soprintendenza per Catanzaro e Crotone",
+      "sourceUrl": "https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html",
+      "evidenceLevel": "fonte_ufficiale"
     }
   ]
 },
