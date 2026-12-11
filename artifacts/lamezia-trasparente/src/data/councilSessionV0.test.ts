@@ -1,3 +1,6 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { alboDocumentServingFiles } from "../../albo-document-serving";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -71,6 +74,33 @@ const forbiddenAccusatoryTerms = [
 ] as const;
 
 describe("councilSessionV0", () => {
+  it("only links to available Albo copies with the recorded digest", () => {
+    const root = path.resolve(
+      path.dirname(fileURLToPath(import.meta.url)),
+      "../../../..",
+    );
+    const allowed = new Set(
+      alboDocumentServingFiles(root).map((file) => "/" + file),
+    );
+    const broken: string[] = [];
+    for (const session of councilSessionV0ReviewedRecords) {
+      const primary = session.provenance;
+      if (!primary) continue;
+      for (const source of [primary, ...(primary.supplementalEvidence ?? [])]) {
+        const url = source.archivedDocumentUrl;
+        if (!url) continue;
+        if (
+          !allowed.has(url) ||
+          !source.documentSha256 ||
+          !url.endsWith("/" + source.documentSha256 + ".pdf")
+        ) {
+          broken.push(session.id);
+        }
+      }
+    }
+    expect(broken).toEqual([]);
+  });
+
   it("declares the required session and source states", () => {
     expect(COUNCIL_SESSION_V0_STATUSES).toEqual(expectedSessionStatuses);
     expect(COUNCIL_SESSION_V0_FIELD_STATUSES).toEqual(expectedFieldStatuses);
@@ -1756,9 +1786,7 @@ describe("councilSessionV0", () => {
       expect.objectContaining({
         publicationNumber: "2026/2755",
         sourceUrl: expect.stringContaining("2026_2755_6_ALLEG"),
-        archivedDocumentUrl: expect.stringContaining(
-          "e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5.pdf",
-        ),
+        archivedDocumentUrl: null,
         documentSha256:
           "e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5",
       }),
