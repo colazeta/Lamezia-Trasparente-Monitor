@@ -916,9 +916,9 @@ try {
   await checkRottamazioneAt("2026-12-15T23:00:00Z", false);
   console.log("Mobile Chrome 390px: Rottamazione deadline, two reachable 44px official links and automatic expiry in Rome.");
 
-  for (const [building, doc] of [
-    ["C86F24000150006", "290771"],
-    ["C86F24000180006", "290774"],
+  for (const [building, doc, notice, publicationDate] of [
+    ["C86F24000150006", "290771", "2094442", "2026-12-04"],
+    ["C86F24000180006", "290774", "2073407", "2026-11-04"],
   ]) {
     const path = `/pnrr/${building}`;
     const selector =
@@ -933,8 +933,17 @@ try {
         /Progetto esecutivo approvato/.test(section.textContent) &&
         /non indica quando il nido aprirà/.test(section.textContent);
     `, [selector]), true, "Status, source and limitation must be visible without opening the dossier");
+    await until(`Official creditor notice for ${building}`, () => run(`
+      const link = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] a[href$="/news/' + arguments[0] + '"]');
+      const entry = link?.closest("li[data-event-date]");
+      return Boolean(innerWidth === 390 && entry?.dataset.eventDate === arguments[1] &&
+        !link.closest("details:not([open])") &&
+        entry.textContent.includes("pubblicazione sul sito comunale") &&
+        entry.textContent.includes("non attesta la data esatta di fine lavori"));
+    `, [notice, publicationDate]));
   }
   console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
+  console.log("Mobile Chrome 390px: the two nursery dossiers keep their creditor notices separate from the approved exterior projects.");
 
   await request(`${session}/url`, "POST", { url: app + "/" });
   const searchBox = input;

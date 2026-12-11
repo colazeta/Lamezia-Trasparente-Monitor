@@ -36,6 +36,7 @@ export interface PnrrEvidenceTimeline {
 const sanTeodoroCup = "C84E21000290001";
 const creditorNoticeByCup = new Map([
   ["C86F24000150006", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/2094442" }],
+  ["C86F24000180006", { date: "2026-11-04", href: "https://www.comune.lamezia-terme.cz.it/it/news/2073407" }],
   ["C81B21003510001", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-riqualificazione-quartiere-anzaro-pnrr-m5c2i2-3-pinqua" }],
   ["C81B21003520001", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-piu-servizi-al-territorio-pnrr-m5c2i2-3-pinqua" }],
   [sanTeodoroCup, { date: "2026-12-07", href: "https://comune.lamezia-terme.cz.it/it/news/2094885" }],
@@ -158,7 +159,7 @@ export function buildPnrrEvidenceTimeline(
       sourceLabel: "Comune di Lamezia Terme",
       description: isSanTeodoro
         ? "Il responsabile del procedimento prende atto dell’ultimazione dei lavori su un solo immobile (foglio 9, particella 85; CIG A01D5289C5), non dell’intero lotto. La data indicata è quella dell’avviso sul sito del Comune, non quella di fine lavori. Per le richieste documentate, l’avviso rimanda a 15 giorni dalla pubblicazione all’Albo; non attesta collaudo, saldo o apertura al pubblico."
-        : "Il responsabile del progetto prende atto dell’ultimazione dei lavori del contratto. L’avviso indica 15 giorni dalla pubblicazione per presentare richieste documentate. La data qui indicata è quella di pubblicazione: l’avviso non attesta la data esatta di fine lavori, il collaudo, il saldo o l’apertura al pubblico.",
+        : "Il responsabile del progetto prende atto dell’ultimazione dei lavori del contratto. L’avviso indica 15 giorni dalla pubblicazione per presentare richieste documentate. La data qui indicata è quella di pubblicazione sul sito comunale: l’avviso non attesta la data esatta di fine lavori, il collaudo, il saldo o l’apertura al pubblico.",
       href: creditorNotice.href,
     });
   }
