@@ -1050,6 +1050,22 @@ try {
       });
   `, [climateQuick]), true, "Climate values are readable before the chart and collapsed details at 390px");
   console.log("Mobile Chrome 390px: climate date, three values above chart, no horizontal overflow.");
+  const octoberClimate = 'section[aria-labelledby="clima-ottobre-2026"]';
+  assert.equal(await run(`
+    const year = document.querySelector('select[aria-label="Anno del dataset climatico"]');
+    year.value = "2026";
+    year.dispatchEvent(new Event('change', { bubbles: true }));
+    return year.value;
+  `), "2026");
+  await until("October rain contrasts the grid and the regional stations", () => run(`
+    const note = document.querySelector(arguments[0]);
+    return note && note.textContent.includes("Lamezia su griglia +20%") &&
+      note.textContent.includes("Calabria −8%") && note.textContent.includes("non è una misura di stazione");
+  `, [octoberClimate]));
+  await checkLayout(octoberClimate + ' a[download]');
+  await checkLayout(octoberClimate + ' a[href*="arpacal.it"]');
+  console.log("Mobile Chrome 390px: October regional comparison with distinct grid and ARPACAL sources.");
+
 
   await request(session, "DELETE");
   session = undefined;
