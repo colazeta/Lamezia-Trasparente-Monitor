@@ -624,7 +624,25 @@ describe("OpenData climate territory card", () => {
     window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
     const { unmount } = render(<Opendata />);
     const section = await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
+    const calendar = within(section).getByText("Apri il calendario per zona", { selector: "summary" });
+    const details = calendar.closest("details")!;
+    expect(details).not.toHaveAttribute("open");
+    expect(calendar).toHaveClass("min-h-11");
+    fireEvent.click(calendar);
+    expect(details).toHaveAttribute("open");
+    const zoneLinks = within(details).getAllByRole("link");
+    expect(zoneLinks.map(link => new URL(link.getAttribute("href")!).hash)).toEqual([
+      "#viola", "#bianca", "#grigia", "#arancione", "#blu", "#rossa", "#gialla", "#verde",
+    ]);
+    expect(zoneLinks.every(link => link.classList.contains("min-h-11"))).toBe(true);
+    expect(within(section).getByRole("link", { name: /Non conosci la zona/ })).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/ambiente/raccolta-differenziata/#zone-lamezia",
+    );
+    expect(within(section).getByRole("link", { name: "avvisi del gestore" })).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/news/",
+    );
     const ispra = within(section).getByRole("link", { name: "Serie comunale nel Catasto ISPRA" });
+    expect(calendar.compareDocumentPosition(ispra) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const report = within(section).getByRole("link", { name: "Relazione Multiservizi 2025 (PDF)" });
     const ispraUrl = new URL(ispra.getAttribute("href")!);
     expect(ispraUrl.hostname).toBe("www.catasto-rifiuti.isprambiente.it");
