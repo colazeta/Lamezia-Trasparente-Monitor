@@ -581,6 +581,18 @@ try {
   }
   console.log("Mobile Chrome 390px: Germaneto rail information, connection caveat and three reachable official sources.");
 
+  const intercityHoliday = 'section[aria-labelledby="opendata-intercity-holidays"]';
+  await until("The holiday Intercity operator calendar has separate directions", () => run(`
+    const notice = document.querySelector(arguments[0]);
+    return Boolean(notice?.innerText.includes("IC 539 verso Reggio Calabria") &&
+      notice.innerText.includes("IC 538 verso Roma Termini") &&
+      notice.innerText.includes("giorni alterni") &&
+      !notice.innerText.includes("525 e 526"));
+  `, [intercityHoliday]));
+  await checkLayout(`${intercityHoliday} a[href="https://www.trenitalia.com/it/intercity/collegamenti/intercity-roma-calabria.html"]`);
+  await checkLayout(`${intercityHoliday} a[href="https://www.trenitalia.com/it.html"]`);
+  console.log("Mobile Chrome 390px: holiday Intercity directions and two reachable operator links.");
+
   const paolaWorks = 'section[aria-labelledby="opendata-paola-rail-works"]';
   await until("The Paola replacement-bus notice shows the exact transfer stop and works dates", () => run(`
     const notice = document.querySelector(arguments[0]);
