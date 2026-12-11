@@ -445,7 +445,11 @@ export function Pnrr() {
               finanziamento PNRR.
             </>
           }
-          cta={{ label: "Consulta lo stato PNRR", href: "#pnrr-elenco" }}
+          cta={
+            projects.length > 0 && !sourceUnavailable && !sourceLoading
+              ? { label: "Cerca un progetto", href: "#pnrr-filters", nativeFragment: true }
+              : { label: "Consulta lo stato PNRR", href: "#pnrr-elenco" }
+          }
           secondaryLink={{ label: "Note legali", href: "/note-legali" }}
         />
         <div className="mb-8 space-y-2 text-xs text-muted-foreground">
@@ -669,7 +673,8 @@ export function Pnrr() {
                 <Search className="h-5 w-5 text-brand" aria-hidden="true" />
                 <h2
                   id="pnrr-filters"
-                  className="text-xl font-display font-bold tracking-tight"
+                  tabIndex={-1}
+                  className="scroll-mt-24 text-xl font-display font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   Filtra i progetti
                 </h2>

@@ -934,6 +934,24 @@ try {
   await checkRottamazioneAt("2026-12-15T23:00:00Z", false);
   console.log("Mobile Chrome 390px: Rottamazione deadline, two reachable 44px official links and automatic expiry in Rome.");
 
+  const pnrrFinder = 'section[aria-labelledby="v0-section-title"] a[href="#pnrr-filters"]';
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
+  await until("PNRR search shortcut", () => has(pnrrFinder));
+  await checkLayout(pnrrFinder);
+  assert.equal(await run(`
+    const r = document.querySelector(arguments[0]).getBoundingClientRect();
+    return r.top >= 0 && r.bottom <= innerHeight;
+  `, [pnrrFinder]), true, "Search shortcut must be visible without scrolling");
+  await tap(pnrrFinder);
+  await until("PNRR search visible after one tap", () => run(`
+    const heading = document.getElementById("pnrr-filters");
+    const input = heading.closest("section").querySelector("input[type=search]");
+    const r = input.getBoundingClientRect();
+    return location.hash === "#pnrr-filters" && document.activeElement === heading &&
+      r.top >= 0 && r.bottom < innerHeight;
+  `));
+  console.log("Mobile Chrome 390px: the PNRR search opens from the first screen in one tap, with focus at the filter heading.");
+
   for (const [building, doc, notice, publicationDate] of [
     ["C86F24000150006", "290771", "2094442", "2026-12-04"],
     ["C86F24000180006", "290774", "2073407", "2026-11-04"],
