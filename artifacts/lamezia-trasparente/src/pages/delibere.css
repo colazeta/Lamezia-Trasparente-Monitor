@@ -1,0 +1,167 @@
+.decision-coverage {
+  border-inline-start: 3px solid hsl(var(--brand));
+  padding: 0.5rem 1.25rem 0.25rem;
+  margin-bottom: 1.75rem;
+  background: hsl(var(--primary) / 0.04);
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.decision-coverage strong {
+  color: hsl(var(--foreground));
+}
+.decision-fields {
+  display: grid;
+  gap: 0.875rem;
+  margin-top: 1rem;
+}
+.decision-controls select {
+  min-height: 2.875rem;
+  font-size: 1rem;
+  font-weight: 400;
+  border-color: hsl(var(--muted-foreground) / 0.48);
+}
+.decision-register {
+  border-bottom: 1px solid hsl(var(--border));
+}
+.decision-day {
+  border-top: 1px solid hsl(var(--primary) / 0.4);
+  display: grid;
+  grid-template-columns: 4.125rem minmax(0, 1fr);
+  column-gap: clamp(1.25rem, 3vw, 2.875rem);
+}
+.decision-stamp {
+  position: sticky;
+  top: calc(var(--civic-header, 4rem) + 1rem);
+  align-self: start;
+  margin-block: 1.5rem;
+  font-size: 0.875rem;
+}
+.decision-entry {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 12.5rem;
+  column-gap: clamp(1rem, 3vw, 2.75rem);
+  padding-block: 1.5rem 0.75rem;
+}
+.decision-entry + .decision-entry {
+  border-top: 1px solid hsl(var(--border));
+}
+.decision-subject {
+  margin-block: 0.5rem;
+  font: 700 clamp(1.2rem, 1.75vw, 1.5rem)/1.27
+    var(--civic-serif, Georgia, serif);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.decision-dates,
+.decision-links,
+.decision-source {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.decision-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.125rem;
+}
+.decision-dates time {
+  color: hsl(var(--foreground));
+  font-weight: 550;
+  white-space: nowrap;
+}
+.decision-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-left: 1px solid hsl(var(--border));
+  padding-left: 1.25rem;
+}
+.decision-links a,
+.decision-source summary,
+.decision-copy summary {
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.decision-links a {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.decision-links a:hover,
+.decision-entry summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.decision-source {
+  grid-column: 1/-1;
+}
+.decision-source summary,
+.decision-copy summary {
+  width: fit-content;
+  padding-block: 0.7rem;
+}
+.decision-source summary {
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+}
+@media (min-width: 40rem) {
+  .decision-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 66rem) {
+  .decision-fields {
+    grid-template-columns: 1.45fr 1.15fr 1.12fr 0.8fr;
+  }
+}
+@media (max-width: 54rem) {
+  .decision-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .decision-links {
+    border: 0;
+    padding: 0;
+    margin-top: 0.5rem;
+    flex-flow: row wrap;
+    gap: 0 1rem;
+    align-items: center;
+  }
+}
+@media (max-width: 40rem) {
+  .decision-coverage {
+    padding: 0.85rem 1rem 0.25rem;
+  }
+  .decision-day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .decision-stamp {
+    position: static;
+    margin-block: 1rem 0;
+  }
+  .decision-stamp .civic-date-stamp {
+    width: auto;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+  .decision-stamp .civic-date-stamp > strong {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .decision-stamp .civic-date-stamp > span {
+    width: auto;
+    padding: 0.5rem;
+  }
+  .decision-stamp .civic-date-stamp > span:last-child {
+    padding-left: 0;
+  }
+  .decision-entry {
+    padding-block: 0.875rem 0.5rem;
+  }
+  .decision-dates {
+    flex-direction: column;
+  }
+}

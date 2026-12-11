@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { CivicServiceNotices } from "@/components/CivicServiceNotices";
+import { CivicServiceAgenda, CivicServiceNotices } from "@/components/CivicServiceNotices";
 
 afterEach(cleanup);
 
@@ -178,5 +178,45 @@ describe("contribution for October 2024 business damage", () => {
     rerender(<CivicServiceNotices now={new Date("2026-12-25T23:00:00Z")} />);
     expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
     expect(screen.getByRole("region", { name: /uffici comunali: orari/i })).toBeInTheDocument();
+  });
+});
+
+describe("agenda of service notices", () => {
+  it("links dated actions to their full notices, separating office hours from deadlines", () => {
+    const now = new Date("2026-12-12T10:00:00Z");
+    render(
+      <>
+        <CivicServiceAgenda now={now} />
+        <CivicServiceNotices now={now} />
+      </>,
+    );
+    const agenda = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
+    const links = within(agenda).getAllByRole("link");
+    expect(links).toHaveLength(6);
+    expect([...agenda.querySelectorAll("time")].map((time) => time.dateTime)).toEqual([
+      "2026-12-15", "2026-12-16", "2026-12-25", "2027-01-29", "2027-01-31",
+    ]);
+    for (const link of links) {
+      const target = document.getElementById(link.getAttribute("href")!.slice(1));
+      expect(target).toBeInTheDocument();
+      const date = link.querySelector("time")?.dateTime;
+      if (date) {
+        expect(target!.closest("section")!.querySelector("time")?.dateTime).toBe(date);
+      }
+    }
+    const offices = within(agenda).getByRole("link", { name: /orari degli uffici/i });
+    expect(offices.querySelector("time")).toBeNull();
+    expect(offices).toHaveTextContent("23, 24, 30 e 31 dicembre 2026");
+  });
+
+  it("removes expired links on the Rome date boundary and hides the empty agenda", () => {
+    const { rerender } = render(<CivicServiceAgenda now={new Date("2026-12-15T22:59:59Z")} />);
+    const tax = () => screen.queryByRole("link", { name: /rottamazione/i });
+    expect(tax()).toBeInTheDocument();
+    rerender(<CivicServiceAgenda now={new Date("2026-12-15T23:00:00Z")} />);
+    expect(tax()).toBeNull();
+    expect(screen.getByRole("link", { name: /primo acquisto/i })).toBeVisible();
+    rerender(<CivicServiceAgenda now={new Date("2027-01-31T23:00:00Z")} />);
+    expect(screen.queryByRole("navigation")).toBeNull();
   });
 });

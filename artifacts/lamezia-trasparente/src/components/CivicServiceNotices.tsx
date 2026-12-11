@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowUp, CalendarClock, ExternalLink } from "lucide-react";
+import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 
 const CHECKED_DATE = "2026-12-06";
 const DEADLINE_DATE = "2026-12-16";
@@ -44,7 +45,7 @@ const sourceClass =
 
 function CartaDedicataNotice() {
   return (
-    <section aria-labelledby="civic-service-notice" className="mt-6 rounded-xl border border-border bg-background p-4 md:p-5">
+    <section aria-labelledby="civic-service-notice" className="albo-notice">
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
       <h2 id={SERVICE_FRAGMENT_IDS.card} className="mt-2 text-lg font-bold text-foreground">
         Carta Dedicata a te: primo acquisto entro il 16 dicembre
@@ -77,7 +78,7 @@ function SchoolTransportVoucherNotice() {
     <section
       id={SERVICE_FRAGMENT_IDS.voucher}
       aria-labelledby="voucher-trasporto-scolastico-title"
-      className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
+      className="albo-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
       <h2 id="voucher-trasporto-scolastico-title" className="mt-2 text-lg font-bold text-foreground">
@@ -117,7 +118,7 @@ function RottamazioneNotice() {
     <section
       id={SERVICE_FRAGMENT_IDS.tax}
       aria-labelledby="rottamazione-quinquies-title"
-      className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
+      className="albo-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
       <h2 id="rottamazione-quinquies-title" className="mt-2 text-lg font-bold text-foreground">
@@ -145,7 +146,7 @@ function HolidayProposalsNotice() {
     <section
       id={SERVICE_FRAGMENT_IDS.holiday}
       aria-labelledby="natale-insieme-proposte-title"
-      className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
+      className="albo-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
       <h2 id="natale-insieme-proposte-title" className="mt-2 text-lg font-bold text-foreground">
@@ -169,7 +170,7 @@ function HolidayOfficeHoursNotice() {
     <section
       id={SERVICE_FRAGMENT_IDS.offices}
       aria-labelledby="orari-uffici-natale-2026-title"
-      className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
+      className="albo-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
       <h2 id="orari-uffici-natale-2026-title" className="mt-2 text-lg font-bold text-foreground">
@@ -201,7 +202,7 @@ function BusinessDamageContributionNotice() {
     <section
       id={SERVICE_FRAGMENT_IDS.aep}
       aria-labelledby="contributi-attivita-ottobre-2024-title"
-      className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
+      className="albo-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · Comune e Regione</p>
       <h2 id="contributi-attivita-ottobre-2024-title" className="mt-2 text-lg font-bold text-foreground">
@@ -225,8 +226,96 @@ function BusinessDamageContributionNotice() {
   );
 }
 
-export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
+// Both the short agenda and the full notices must use the same local validity
+// window. The end of an office-hours notice is not an application deadline.
+const services = [
+  {
+    key: "tax",
+    start: ROTTAMAZIONE_CHECKED_DATE,
+    end: ROTTAMAZIONE_DEADLINE_DATE,
+    title: "Rottamazione quinquies",
+    action: "Termine per la domanda",
+    Content: RottamazioneNotice,
+  },
+  {
+    key: "card",
+    start: CHECKED_DATE,
+    end: DEADLINE_DATE,
+    title: "Carta Dedicata a te",
+    action: "Primo acquisto",
+    Content: CartaDedicataNotice,
+  },
+  {
+    key: "aep",
+    start: AEP_CHECKED_DATE,
+    end: AEP_DEADLINE_DATE,
+    title: "Danni alle attività economiche",
+    action: "Domanda per chi ha già inviato il C1",
+    Content: BusinessDamageContributionNotice,
+  },
+  {
+    key: "voucher",
+    start: VOUCHER_NOTICE_DATE,
+    end: VOUCHER_DEADLINE_DATE,
+    title: "Voucher trasporto scolastico",
+    action: "Termine per la domanda, salvo proroghe",
+    Content: SchoolTransportVoucherNotice,
+  },
+  {
+    key: "holiday",
+    start: HOLIDAY_CHECKED_DATE,
+    end: HOLIDAY_DEADLINE_DATE,
+    title: "Natale Insieme",
+    action: "Invio delle proposte via PEC",
+    Content: HolidayProposalsNotice,
+  },
+  {
+    key: "offices",
+    start: OFFICE_NOTICE_DATE,
+    end: OFFICE_NOTICE_END,
+    title: "Orari degli uffici comunali",
+    action: "23, 24, 30 e 31 dicembre 2026",
+    Content: HolidayOfficeHoursNotice,
+  },
+] as const;
+
+function visibleServices(now: Date) {
   const today = localDay.format(now);
+  return services.filter(({ start, end }) => start <= today && today <= end);
+}
+
+export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
+  const visible = visibleServices(now);
+  if (!visible.length) return null;
+  return (
+    <nav className="albo-agenda" aria-labelledby="albo-agenda-title">
+      <h2 id="albo-agenda-title" tabIndex={-1}>Scadenze e avvisi di servizio</h2>
+      <ul>
+        {visible.map(({ key, title, action, end }) => (
+          <li key={key}>
+            <a href={`#${SERVICE_FRAGMENT_IDS[key]}`}>
+              {key === "offices" ? (
+                <span className="albo-agenda-hours">
+                  <CalendarClock aria-hidden="true" size={27} />
+                </span>
+              ) : (
+                <CivicDateStamp value={end} tone="brand" compact />
+              )}
+              <span>
+                <span className="albo-agenda-name">{title}</span>
+                <span className="albo-agenda-action">{action}</span>
+              </span>
+              <ArrowDown size={16} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
+  const visible = visibleServices(now);
 
   useEffect(() => {
     // A cold /albo link can resolve its fragment before this lazy route mounts.
@@ -241,14 +330,18 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
+  if (!visible.length) return null;
   return (
-    <>
-      {today >= ROTTAMAZIONE_CHECKED_DATE && today <= ROTTAMAZIONE_DEADLINE_DATE && <RottamazioneNotice />}
-      {today >= CHECKED_DATE && today <= DEADLINE_DATE && <CartaDedicataNotice />}
-      {today >= AEP_CHECKED_DATE && today <= AEP_DEADLINE_DATE && <BusinessDamageContributionNotice />}
-      {today >= OFFICE_NOTICE_DATE && today <= OFFICE_NOTICE_END && <HolidayOfficeHoursNotice />}
-      {today >= VOUCHER_NOTICE_DATE && today <= VOUCHER_DEADLINE_DATE && <SchoolTransportVoucherNotice />}
-      {today >= HOLIDAY_CHECKED_DATE && today <= HOLIDAY_DEADLINE_DATE && <HolidayProposalsNotice />}
-    </>
+    <div className="albo-notices">
+      <div className="albo-notice-nav">
+        <p>Avvisi di servizio</p>
+        <a href="#albo-agenda-title">
+          <ArrowUp size={16} aria-hidden="true" /> Torna alle date
+        </a>
+      </div>
+      <div className="albo-notices-list">
+        {visible.map(({ key, Content }) => <Content key={key} />)}
+      </div>
+    </div>
   );
 }

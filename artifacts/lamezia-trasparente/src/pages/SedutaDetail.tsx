@@ -19,8 +19,6 @@ import {
   ChevronRight,
   Link2,
 } from "lucide-react";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -61,7 +59,7 @@ function formatDate(value: string | null | undefined) {
   const d = new Date(value);
   return Number.isNaN(d.getTime())
     ? "—"
-    : format(d, "dd MMMM yyyy", { locale: it });
+    : d.toLocaleDateString("it-IT", { dateStyle: "long", timeZone: "Europe/Rome" });
 }
 
 function SessionShareLink({ sessionId }: { sessionId: string }) {
@@ -100,6 +98,37 @@ function SessionShareLink({ sessionId }: { sessionId: string }) {
         )}
       </div>
     </>
+  );
+}
+
+function archiveLinkOnEntry() {
+  const historyState = typeof window === "undefined" ? null : window.history.state;
+  const filters = new URLSearchParams(historyState?.sessionArchiveSearch);
+  const query = historyState?.sessionArchiveQuery ?? filters.get("q");
+  const back = new URLSearchParams();
+  if (typeof query === "string" && query.trim()) back.set("q", query.slice(0, 160));
+  const month = filters.get("mese");
+  const day = filters.get("giorno");
+  const kind = filters.get("tipo");
+  if (month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)) back.set("mese", month);
+  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) back.set("giorno", day);
+  if (kind === "consiglio" || kind === "commissioni") back.set("tipo", kind);
+  if (filters.get("senzaData") === "1") back.set("senzaData", "1");
+  return back.size ? `/convocazioni?${back}` : "/convocazioni";
+}
+
+function SessionReturnLink() {
+  // A fragment jump creates a history entry with no state. Keep the entry
+  // link for this sitting only, even after jumping to the agenda and acts.
+  const [href] = useState(archiveLinkOnEntry);
+  return (
+    <Link
+      href={href}
+      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+    >
+      <ArrowLeft className="h-4 w-4" />
+      {href === "/convocazioni" ? "Torna alle convocazioni" : "Torna ai risultati"}
+    </Link>
   );
 }
 
@@ -161,24 +190,10 @@ export function SedutaDetail() {
       storiaSiblings.length > 0 ||
       storia.originatingSeduta !== null);
 
-  const archiveQuery = typeof window === "undefined"
-    ? undefined
-    : window.history.state?.sessionArchiveQuery;
-  const hasArchiveQuery = typeof archiveQuery === "string" && archiveQuery.trim().length > 0;
-  const archiveHref = hasArchiveQuery
-    ? `/convocazioni?${new URLSearchParams({ q: archiveQuery.slice(0, 160) })}`
-    : "/convocazioni";
-
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
+    <div className="session-detail-page civic-wrap">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <Link
-          href={archiveHref}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {hasArchiveQuery ? "Torna ai risultati" : "Torna alle convocazioni"}
-        </Link>
+        <SessionReturnLink key={routeId} />
         {reviewedSession?.provenance && (
           <SessionShareLink key={reviewedSession.id} sessionId={reviewedSession.id} />
         )}
@@ -226,13 +241,12 @@ export function SedutaDetail() {
         </Empty>
       ) : (
         <>
-          <header className="mb-10 overflow-hidden rounded-2xl border border-border bg-muted/30">
-            <span className="block h-1.5 w-full bg-brand" />
-            <div className="p-6 md:p-8 space-y-4">
+          <header className="session-masthead mb-10">
+            <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="eyebrow text-primary">
                   <Calendar className="h-3.5 w-3.5" />
-                  {formatDate(seduta.dataAtto ?? seduta.pubStart)}
+                  {seduta.dataAtto ? "Data dell’atto" : "Inizio pubblicazione"} · {formatDate(seduta.dataAtto ?? seduta.pubStart)}
                 </span>
                 {seduta.organo ? (
                   <Link href={`/organi/${seduta.organo.slug}`}>

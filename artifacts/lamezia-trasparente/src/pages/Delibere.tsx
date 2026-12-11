@@ -1,26 +1,23 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useCanonicalCivicSnapshot } from "@/hooks/useCanonicalCivicSnapshot";
 import {
-  Calendar,
   ChevronLeft,
   ChevronRight,
   Download,
   ExternalLink,
-  FileArchive,
-  FileText,
   Gavel,
   RotateCcw,
   Search,
 } from "lucide-react";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
+import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
+import { CivicDirectory } from "@/components/layout/CivicDirectory";
+import "./delibere.css";
 import { Link, useLocation, useSearch } from "wouter";
 
 import { AlboLink } from "@/components/AlboLink";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import {
   Empty,
   EmptyDescription,
@@ -29,7 +26,6 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
 import { canonicalDelibereArchiveData } from "@/data/delibereArchive";
 import { ALBO_VERIFICATION_LABELS } from "@/data/alboStatus";
 import {
@@ -62,12 +58,70 @@ const LONG_TITLE_LENGTH = 150;
 const SELECT_CLASS =
   "h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
+const displayDate = new Intl.DateTimeFormat("it-IT", {
+  timeZone: "UTC",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+const displayMonth = new Intl.DateTimeFormat("it-IT", {
+  timeZone: "UTC",
+  month: "long",
+  year: "numeric",
+});
+
 function formatDate(value: string | null | undefined) {
-  if (!value) return "Data non disponibile";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "Data non disponibile"
-    : format(date, "dd MMM yyyy", { locale: it });
+  const key = civilDayKey(value);
+  return key ? displayDate.format(new Date(key)) : "Data non disponibile";
+}
+
+type DateKind = "tutte" | "atto" | "pubblicazione";
+function readDateKind(search: string): DateKind {
+  const kind = new URLSearchParams(search).get("data");
+  return kind === "atto" || kind === "pubblicazione" ? kind : "tutte";
+}
+
+function monthRange(month: string) {
+  if (!month) return { dateFrom: "", dateTo: "" };
+  const last = new Date(month + "-01T00:00:00Z");
+  last.setUTCMonth(last.getUTCMonth() + 1, 0);
+  return { dateFrom: month + "-01", dateTo: last.toISOString().slice(0, 10) };
+}
+
+function registerDay(item: DeliberaListItem) {
+  return civilDayKey(item.actDate) ?? civilDayKey(item.publicationStart);
+}
+
+function DeliberaRegister({ items }: { items: DeliberaListItem[] }) {
+  // Keep the original result order and page boundaries. The same day can
+  // contain acts and publication notices, so each row labels the date it uses.
+  const groups = new Map<string | null, DeliberaListItem[]>();
+  for (const item of items) {
+    const day = registerDay(item);
+    const group = groups.get(day);
+    if (group) group.push(item);
+    else groups.set(day, [item]);
+  }
+  return (
+    <div className="decision-register">
+      {Array.from(groups, ([day, group]) => (
+        <section
+          key={day ?? "unknown"}
+          className="decision-day"
+          aria-label={formatDate(day)}
+        >
+          <div className="decision-stamp">
+            {day ? <CivicDateStamp value={day} /> : "Data assente"}
+          </div>
+          <div className="min-w-0">
+            {group.map((item) => (
+              <DeliberaCard key={item.publicId} item={item} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
 }
 
 function organLabel(organ: DeliberaOrgan) {
@@ -91,118 +145,94 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
   const longTitle = item.subject.length > LONG_TITLE_LENGTH;
   const titleId = `delibera-${item.publicId.replace(/[^a-z0-9-]/giu, "-")}`;
 
+  const actDay = civilDayKey(item.actDate);
+  const published = civilDayKey(item.publicationStart);
+
   return (
-    <Card
+    <article
       data-testid="delibera-card"
       aria-labelledby={titleId}
-      className="group p-4 transition-colors hover:border-brand/40 sm:p-5"
+      className="decision-entry"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="secondary">{organLabel(item.organ)}</Badge>
+      <div className="decision-copy">
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+          <strong className="text-primary">{organLabel(item.organ)}</strong>
           {item.actNumber && (
-            <span className="font-mono text-xs font-semibold text-foreground">
-              Delibera n. {item.actNumber}
+            <span className="font-semibold">Delibera n. {item.actNumber}</span>
+          )}
+          <span className="text-muted-foreground">
+            {item.themeLabel ?? "Area non disponibile"}
+          </span>
+          {item.isNew && (
+            <span className="font-semibold text-brand">Nuovo</span>
+          )}
+        </p>
+        <h3
+          id={titleId}
+          className={cn("decision-subject", longTitle && "line-clamp-2")}
+        >
+          {item.subject}
+        </h3>
+        {longTitle && (
+          <details>
+            <summary>Leggi il titolo completo</summary>
+            <p className="mb-3 text-base leading-7">{item.subject}</p>
+          </details>
+        )}
+        <div className="decision-dates">
+          {actDay ? (
+            <span>
+              Data dell’atto <time dateTime={actDay}>{formatDate(actDay)}</time>
+            </span>
+          ) : (
+            <span className="font-medium">Data dell’atto non disponibile</span>
+          )}
+          {published && (
+            <span>
+              Inizio pubblicazione{" "}
+              <time dateTime={published}>{formatDate(published)}</time>
             </span>
           )}
-          <Badge variant="outline">
-            {item.themeLabel ?? "Area non disponibile"}
-          </Badge>
-          <Badge
-            variant={
-              documents.status === "archived"
-                ? "success"
-                : documents.status === "available"
-                  ? "secondary"
-                  : "outline"
-            }
-          >
-            {documents.label}
-          </Badge>
-          {item.publicVisibility !== "publishable" && (
-            <Badge variant="warning">
-              {item.publicVisibility === "metadata_only"
-                ? "Solo metadati"
-                : "Dati minimizzati"}
-            </Badge>
+          {item.publicationNumber && (
+            <span>Pubblicazione {item.publicationNumber}</span>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-1.5 font-mono text-xs text-muted-foreground">
-          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-          {formatDate(item.actDate ?? item.publicationStart)}
-        </div>
       </div>
-
-      <h2
-        id={titleId}
-        className="mt-3 line-clamp-2 font-display text-base font-bold leading-snug text-foreground transition-colors group-hover:text-brand sm:text-lg"
-      >
-        {item.subject}
-      </h2>
-
-      {longTitle && (
-        <details className="mt-2 text-sm text-muted-foreground">
-          <summary className="w-fit cursor-pointer font-semibold text-primary hover:underline">
-            Leggi il titolo completo
-          </summary>
-          <p className="mt-2 max-w-3xl leading-6">{item.subject}</p>
-        </details>
-      )}
-
-      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
-        {item.publicationNumber && (
-          <span className="inline-flex items-center gap-1.5">
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            Pubblicazione {item.publicationNumber}
+      <div className="decision-links">
+        {item.publicVisibility !== "publishable" && (
+          <span className="font-semibold text-foreground">
+            {item.publicVisibility === "metadata_only"
+              ? "Solo metadati"
+              : "Dati minimizzati"}
           </span>
         )}
-        {item.isNew && <span className="font-semibold text-brand">Nuovo</span>}
-      </div>
-
-      <div className="mt-4 flex flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          {item.internalHref && (
-            <Link
-              href={item.internalHref}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-            >
-              Scheda pubblica
-              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          )}
-          {item.archivedDocumentPath && (
-            <a
-              href={item.archivedDocumentPath}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              PDF archiviato
-            </a>
-          )}
-          {item.sourceUrl && (
-            <a
-              href={item.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-            >
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              Fonte ufficiale
-            </a>
-          )}
-        </div>
+        {item.internalHref && (
+          <Link href={item.internalHref}>
+            Scheda pubblica{" "}
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        )}
+        {item.archivedDocumentPath ? (
+          <a href={item.archivedDocumentPath} target="_blank" rel="noreferrer">
+            <Download className="h-4 w-4" aria-hidden="true" /> PDF archiviato
+          </a>
+        ) : !item.attachments.length &&
+          item.publicVisibility === "publishable" ? (
+          <span>{documents.label}</span>
+        ) : null}
+        {item.sourceUrl && (
+          <a href={item.sourceUrl} target="_blank" rel="noreferrer">
+            Fonte ufficiale{" "}
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
         {item.attachments.length > 0 && (
-          <AlboLink attachments={item.attachments} className="sm:max-w-[55%]" />
+          <AlboLink attachments={item.attachments} />
         )}
       </div>
-
       {(item.verificationStatus || item.lastObservedAt) && (
-        <details className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">
-          <summary className="w-fit cursor-pointer font-semibold">
-            Tracciabilità del record
-          </summary>
+        <details className="decision-source">
+          <summary>Tracciabilità del record</summary>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <span>Identificativo: {item.publicId}</span>
             {item.verificationStatus && (
@@ -216,7 +246,7 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
           </div>
         </details>
       )}
-    </Card>
+    </article>
   );
 }
 
@@ -235,16 +265,39 @@ export function Delibere() {
     [snapshot.alboArchive],
   );
   const DELIBERE_ARCHIVE_SUMMARY = archive.summary;
-  const isLoading = false;
-  const delibere = useMemo(
+  const dateKind = readDateKind(search);
+  const allItems = useMemo(
     () => mergeDelibere(archive.items, []),
     [archive.items],
   );
-  const themeOptions = useMemo(
-    () => deliberaThemeOptions(delibere),
-    [delibere],
+  const delibere = useMemo(() => {
+    if (dateKind === "tutte") return allItems;
+    return allItems.filter((item) =>
+      dateKind === "atto"
+        ? Boolean(civilDayKey(item.actDate))
+        : !civilDayKey(item.actDate) &&
+          Boolean(civilDayKey(item.publicationStart)),
+    );
+  }, [allItems, dateKind]);
+  const months = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          allItems.flatMap((item) => {
+            const day = registerDay(item);
+            return day ? [day.slice(0, 7)] : [];
+          }),
+        ),
+      )
+        .sort()
+        .reverse(),
+    [allItems],
   );
-  const yearOptions = useMemo(() => deliberaYearOptions(delibere), [delibere]);
+  const themeOptions = useMemo(
+    () => deliberaThemeOptions(allItems),
+    [allItems],
+  );
+  const yearOptions = useMemo(() => deliberaYearOptions(allItems), [allItems]);
   const selectedThemeIsValid =
     readerState.theme === ALL_DELIBERE_THEMES ||
     themeOptions.some((option) => option.id === readerState.theme);
@@ -291,19 +344,34 @@ export function Delibere() {
   const selectedTheme = themeOptions.find(
     (option) => option.id === filters.theme,
   );
-  const filterCount = activeFilterCount(filters);
-  const showLoadingState = isLoading && delibere.length === 0;
+  const filterCount = activeFilterCount(filters) + Number(dateKind !== "tutte");
+  const selectedMonth = months.find((month) => {
+    const { dateFrom, dateTo } = monthRange(month);
+    return filters.dateFrom === dateFrom && filters.dateTo === dateTo;
+  });
 
   function updateReaderState(
     patch: DeliberaReaderStatePatch,
-    options: { replace?: boolean } = {},
+    options: { replace?: boolean; kind?: DateKind } = {},
   ) {
-    const nextSearch = updateDeliberaReaderSearch(search, patch);
-    navigate(`${location}${nextSearch ? `?${nextSearch}` : ""}`, options);
+    const params = new URLSearchParams(
+      updateDeliberaReaderSearch(search, patch),
+    );
+    const kind = options.kind ?? dateKind;
+    if (kind !== "tutte") params.set("data", kind);
+    // Keep an in-progress second word possible in the controlled search field.
+    if (patch.query?.trim()) params.set("q", patch.query);
+    const nextSearch = params.toString();
+    navigate(`${location}${nextSearch ? `?${nextSearch}` : ""}`, {
+      replace: options.replace,
+    });
   }
 
   function resetFilters() {
-    updateReaderState({ ...DEFAULT_DELIBERA_FILTERS, page: 1 });
+    updateReaderState(
+      { ...DEFAULT_DELIBERA_FILTERS, page: 1 },
+      { kind: "tutte" },
+    );
     searchInputRef.current?.focus();
   }
 
@@ -313,13 +381,13 @@ export function Delibere() {
   }
 
   useEffect(() => {
-    if (!isLoading && !selectedThemeIsValid) {
+    if (!selectedThemeIsValid) {
       updateReaderState(
         { theme: ALL_DELIBERE_THEMES, page: 1 },
         { replace: true },
       );
     }
-  }, [isLoading, selectedThemeIsValid]);
+  }, [selectedThemeIsValid]);
 
   useEffect(() => {
     if (readerState.page !== pagination.currentPage) {
@@ -344,63 +412,54 @@ export function Delibere() {
         description="Delibere di Giunta e Consiglio di Lamezia Terme con titoli standardizzati, filtri tematici e collegamenti alla fonte ufficiale."
         path="/delibere"
       />
-      <div className="container mx-auto max-w-5xl px-4 py-8 md:py-12">
-        <header className="mb-6 max-w-3xl">
-          <span className="eyebrow text-primary">
-            <Gavel className="h-3.5 w-3.5" aria-hidden="true" />
-            Atti deliberativi
-          </span>
-          <h1 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">
-            Archivio delle delibere
-          </h1>
-          <p className="mt-3 text-base leading-7 text-muted-foreground md:text-lg">
-            Delibere di Giunta e Consiglio, ordinate e filtrabili con titoli
-            uniformi e rinvio alla fonte ufficiale.
-          </p>
-        </header>
-
+      <CivicDirectory
+        section="Decisioni del Comune"
+        title="Archivio delle delibere"
+        description="Cerca le decisioni della Giunta e del Consiglio per oggetto, numero o periodo. Ogni scheda rimanda alla fonte ufficiale."
+        related={{ href: "/convocazioni", label: "Consulta le sedute" }}
+      >
         <section
           aria-label="Copertura dell'archivio"
-          className="mb-6 rounded-xl border border-primary/20 bg-primary/5 p-4"
+          className="decision-coverage"
         >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-3">
-              <div className="rounded-lg bg-primary/10 p-2 text-primary">
-                <FileArchive className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div>
-                <div className="font-display text-lg font-bold text-foreground">
-                  {DELIBERE_ARCHIVE_SUMMARY.counts.total} atti osservati
-                </div>
-                <p className="mt-0.5 text-sm text-muted-foreground">
-                  {DELIBERE_ARCHIVE_SUMMARY.counts.giunta} Giunta ·{" "}
-                  {DELIBERE_ARCHIVE_SUMMARY.counts.consiglio} Consiglio ·{" "}
-                  {DELIBERE_ARCHIVE_SUMMARY.counts.archived_documents} PDF
-                  {DELIBERE_ARCHIVE_SUMMARY.counts.archived_documents === 1
-                    ? " archiviato"
-                    : " archiviati"}
-                </p>
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <strong className="text-lg">
+              {DELIBERE_ARCHIVE_SUMMARY.counts.total} atti osservati
+            </strong>
+            <span>
+              {DELIBERE_ARCHIVE_SUMMARY.counts.giunta} Giunta ·{" "}
+              {DELIBERE_ARCHIVE_SUMMARY.counts.consiglio} Consiglio ·{" "}
+              {DELIBERE_ARCHIVE_SUMMARY.counts.archived_documents} PDF
+              {DELIBERE_ARCHIVE_SUMMARY.counts.archived_documents === 1
+                ? " archiviato"
+                : " archiviati"}
+            </span>
             <a
               href={DELIBERE_ARCHIVE_SUMMARY.source_url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline md:ml-auto"
             >
-              Fonte ufficiale
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              Fonte ufficiale{" "}
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
-          <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            Copertura{" "}
-            {formatDate(DELIBERE_ARCHIVE_SUMMARY.coverage.first_act_date)} –{" "}
-            {formatDate(DELIBERE_ARCHIVE_SUMMARY.coverage.last_act_date)}.
-            Storico osservato, non completo; i documenti sono mostrati solo se
-            autorizzati dal manifest pubblico.
+          <p>
+            {DELIBERE_ARCHIVE_SUMMARY.coverage.first_act_date &&
+              DELIBERE_ARCHIVE_SUMMARY.coverage.last_act_date && (
+                <>
+                  Periodo del registro dal{" "}
+                  {formatDate(DELIBERE_ARCHIVE_SUMMARY.coverage.first_act_date)}{" "}
+                  al{" "}
+                  {formatDate(DELIBERE_ARCHIVE_SUMMARY.coverage.last_act_date)}
+                  .{" "}
+                </>
+              )}
+            L’archivio è parziale e mostra solo i documenti autorizzati per la
+            pubblicazione.
           </p>
-          <details className="mt-2 text-xs text-muted-foreground">
-            <summary className="w-fit cursor-pointer font-semibold">
+          <details className="mt-1 text-sm text-muted-foreground">
+            <summary className="w-fit min-h-11 py-3 cursor-pointer font-semibold">
               Metodo e limiti
             </summary>
             <ul className="mt-2 list-disc space-y-1 pl-5 leading-5">
@@ -421,7 +480,10 @@ export function Delibere() {
           </div>
         )}
 
-        <section aria-labelledby="delibere-filter-heading">
+        <section
+          className="decision-controls"
+          aria-labelledby="delibere-filter-heading"
+        >
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2
@@ -431,13 +493,15 @@ export function Delibere() {
                 Cerca e filtra
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Ricerca per titolo o numero, poi restringi per area e data.
+                Le date seguono il giorno dell’atto. Se manca, usiamo il primo
+                giorno di pubblicazione.
               </p>
             </div>
             {filterCount > 0 && (
               <Button
                 type="button"
                 variant="ghost"
+                className="min-h-11"
                 size="sm"
                 onClick={resetFilters}
               >
@@ -447,8 +511,8 @@ export function Delibere() {
             )}
           </div>
 
-          <div className="mt-4 grid gap-3 rounded-xl border border-border bg-muted/20 p-4 md:grid-cols-[1.4fr_1fr_0.65fr]">
-            <label className="text-xs font-semibold text-muted-foreground">
+          <div className="decision-fields">
+            <label className="min-w-0 text-sm font-semibold text-foreground">
               Ricerca
               <span className="relative mt-1 block">
                 <Search
@@ -465,12 +529,12 @@ export function Delibere() {
                     )
                   }
                   placeholder="Titolo, numero o parola chiave…"
-                  className="mt-1 bg-background pl-9"
+                  className="bg-background pl-9"
                 />
               </span>
             </label>
 
-            <label className="text-xs font-semibold text-muted-foreground">
+            <label className="min-w-0 text-sm font-semibold text-foreground">
               Area tematica
               <select
                 aria-label="Filtra per area tematica"
@@ -489,25 +553,49 @@ export function Delibere() {
               </select>
             </label>
 
-            <label className="text-xs font-semibold text-muted-foreground">
-              Anno
+            <label className="min-w-0 text-sm font-semibold">
+              Tipo di data
               <select
-                aria-label="Filtra per anno"
                 className={cn(SELECT_CLASS, "mt-1")}
-                value={filters.year}
+                aria-label="Tipo di data"
+                value={dateKind}
+                onChange={(event) =>
+                  updateReaderState(
+                    { page: 1 },
+                    { kind: event.target.value as DateKind },
+                  )
+                }
+              >
+                <option value="tutte">Tutti gli atti</option>
+                <option value="atto">Con data dell’atto</option>
+                <option value="pubblicazione">
+                  Solo data di pubblicazione
+                </option>
+              </select>
+            </label>
+            <label className="min-w-0 text-sm font-semibold">
+              Mese
+              <select
+                className={cn(SELECT_CLASS, "mt-1")}
+                aria-label="Mese"
+                value={selectedMonth ?? ""}
                 onChange={(event) =>
                   updateReaderState({
-                    year: event.target.value,
-                    dateFrom: "",
-                    dateTo: "",
+                    ...monthRange(event.target.value),
+                    year: "",
                     page: 1,
                   })
                 }
               >
-                <option value="">Tutti gli anni</option>
-                {yearOptions.map((year) => (
-                  <option key={year} value={year}>
-                    {year}
+                <option value="">
+                  {!selectedMonth &&
+                  (filters.dateFrom || filters.dateTo || filters.year)
+                    ? "Altro periodo"
+                    : "Tutti i mesi"}
+                </option>
+                {months.map((month) => (
+                  <option key={month} value={month}>
+                    {displayMonth.format(new Date(month + "-01"))}
                   </option>
                 ))}
               </select>
@@ -515,14 +603,42 @@ export function Delibere() {
           </div>
 
           <details
-            className="mt-3 rounded-lg border border-border bg-background px-4 py-3"
-            open={filters.dateFrom || filters.dateTo ? true : undefined}
+            className="my-1 border-b border-border"
+            open={
+              !selectedMonth &&
+              (filters.year || filters.dateFrom || filters.dateTo)
+                ? true
+                : undefined
+            }
           >
-            <summary className="cursor-pointer text-sm font-semibold text-foreground">
+            <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
               Intervallo personalizzato
             </summary>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <label className="text-xs font-semibold text-muted-foreground">
+            <div className="grid gap-3 pb-4 sm:grid-cols-3">
+              <label className="min-w-0 text-sm font-semibold text-foreground">
+                Anno
+                <select
+                  aria-label="Filtra per anno"
+                  className={cn(SELECT_CLASS, "mt-1")}
+                  value={filters.year}
+                  onChange={(event) =>
+                    updateReaderState({
+                      year: event.target.value,
+                      dateFrom: "",
+                      dateTo: "",
+                      page: 1,
+                    })
+                  }
+                >
+                  <option value="">Tutti gli anni</option>
+                  {yearOptions.map((year) => (
+                    <option key={year} value={year}>
+                      {year}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="min-w-0 text-sm font-semibold text-foreground">
                 Dal
                 <Input
                   type="date"
@@ -538,7 +654,7 @@ export function Delibere() {
                   className="mt-1"
                 />
               </label>
-              <label className="text-xs font-semibold text-muted-foreground">
+              <label className="min-w-0 text-sm font-semibold text-foreground">
                 Al
                 <Input
                   type="date"
@@ -558,7 +674,7 @@ export function Delibere() {
           </details>
 
           <div
-            className="mt-4 inline-flex max-w-full overflow-x-auto rounded-lg border border-border bg-muted/40 p-1"
+            className="mt-2 flex flex-wrap gap-1"
             role="group"
             aria-label="Filtra per organo"
           >
@@ -569,7 +685,7 @@ export function Delibere() {
                 aria-pressed={filters.organ === tab.value}
                 onClick={() => updateReaderState({ organ: tab.value, page: 1 })}
                 className={cn(
-                  "whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold transition-colors",
+                  "min-h-11 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-semibold transition-colors sm:px-4",
                   filters.organ === tab.value
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
@@ -586,9 +702,16 @@ export function Delibere() {
               role="group"
               aria-label="Filtri attivi"
             >
-              <span className="text-xs font-semibold text-muted-foreground">
+              <span className="min-w-0 text-sm font-semibold text-foreground">
                 Filtri attivi:
               </span>
+              {dateKind !== "tutte" && (
+                <Badge variant="outline">
+                  {dateKind === "atto"
+                    ? "Con data dell’atto"
+                    : "Solo data di pubblicazione"}
+                </Badge>
+              )}
               {filters.query.trim() && (
                 <Badge variant="outline" className="max-w-full truncate">
                   Ricerca: {filters.query.trim()}
@@ -607,8 +730,15 @@ export function Delibere() {
               )}
               {(filters.dateFrom || filters.dateTo) && (
                 <Badge variant="outline">
-                  Periodo: {filters.dateFrom || "inizio"} –{" "}
-                  {filters.dateTo || "oggi"}
+                  {selectedMonth
+                    ? displayMonth.format(new Date(selectedMonth + "-01"))
+                    : [
+                        filters.dateFrom &&
+                          "Dal " + formatDate(filters.dateFrom),
+                        filters.dateTo && "al " + formatDate(filters.dateTo),
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
                 </Badge>
               )}
             </div>
@@ -631,8 +761,8 @@ export function Delibere() {
                 aria-live="polite"
                 aria-atomic="true"
               >
-                {filteredDelibere.length} di {delibere.length}{" "}
-                {delibere.length === 1 ? "atto" : "atti"}.
+                {filteredDelibere.length} di {allItems.length}{" "}
+                {allItems.length === 1 ? "atto" : "atti"}.
               </p>
             </div>
             {filteredDelibere.length > 0 && (
@@ -643,14 +773,7 @@ export function Delibere() {
           </div>
 
           <div className="space-y-3">
-            {showLoadingState ? (
-              Array.from({ length: 6 }, (_, index) => (
-                <Card key={index} className="p-5">
-                  <Skeleton className="mb-3 h-4 w-32" />
-                  <Skeleton className="h-5 w-full" />
-                </Card>
-              ))
-            ) : delibere.length === 0 ? (
+            {allItems.length === 0 ? (
               <Empty className="border bg-muted/20" role="alert">
                 <EmptyHeader>
                   <EmptyMedia variant="icon">
@@ -666,9 +789,7 @@ export function Delibere() {
                 </EmptyHeader>
               </Empty>
             ) : pagination.items.length > 0 ? (
-              pagination.items.map((item) => (
-                <DeliberaCard key={item.publicId} item={item} />
-              ))
+              <DeliberaRegister items={pagination.items} />
             ) : (
               <Empty className="border bg-muted/20">
                 <EmptyHeader>
@@ -704,6 +825,7 @@ export function Delibere() {
                 <Button
                   type="button"
                   variant="outline"
+                  className="min-h-11"
                   size="sm"
                   disabled={pagination.currentPage === 1}
                   onClick={() => changePage(pagination.currentPage - 1)}
@@ -714,6 +836,7 @@ export function Delibere() {
                 <Button
                   type="button"
                   variant="outline"
+                  className="min-h-11"
                   size="sm"
                   disabled={pagination.currentPage === pagination.totalPages}
                   onClick={() => changePage(pagination.currentPage + 1)}
@@ -725,7 +848,7 @@ export function Delibere() {
             </nav>
           )}
         </section>
-      </div>
+      </CivicDirectory>
     </>
   );
 }

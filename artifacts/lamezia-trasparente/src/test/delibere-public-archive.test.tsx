@@ -681,6 +681,56 @@ describe("archivio pubblico delle delibere", () => {
     );
   });
 
+  it("distingue la data dell’atto dalla sola pubblicazione anche nei link filtrati", () => {
+    const onlyPublication = DELIBERE_ARCHIVE_ITEMS.filter(
+      (item) => !item.act_date && item.publication_start,
+    );
+    expect(onlyPublication.length).toBeGreaterThan(0);
+    const page = render(<Delibere />);
+    fireEvent.change(screen.getByRole("combobox", { name: "Tipo di data" }), {
+      target: { value: "pubblicazione" },
+    });
+    expect(new URLSearchParams(window.location.search).get("data")).toBe(
+      "pubblicazione",
+    );
+    for (const article of screen.getAllByTestId("delibera-card")) {
+      expect(article).toHaveTextContent("Data dell’atto non disponibile");
+      expect(article).toHaveTextContent("Inizio pubblicazione");
+    }
+    const month = onlyPublication[0]!.publication_start!.slice(0, 7);
+    fireEvent.change(screen.getByRole("combobox", { name: "Mese" }), {
+      target: { value: month },
+    });
+    const params = new URLSearchParams(window.location.search);
+    expect(params.get("data")).toBe("pubblicazione");
+    expect(params.get("dal")).toBe(month + "-01");
+    const rows = onlyPublication.filter((item) =>
+      item.publication_start!.startsWith(month),
+    );
+    page.unmount();
+    render(<Delibere />);
+    expect(screen.getAllByTestId("delibera-card")).toHaveLength(
+      Math.min(PAGE_SIZE_FOR_TEST, rows.length),
+    );
+    expect(screen.getByRole("combobox", { name: "Mese" })).toHaveValue(month);
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(window.location.search).toBe("");
+    fireEvent.change(screen.getByRole("combobox", { name: "Tipo di data" }), {
+      target: { value: "atto" },
+    });
+    expect(screen.queryByText("Data dell’atto non disponibile")).toBeNull();
+    expect(screen.getAllByTestId("delibera-card").length).toBeGreaterThan(0);
+  });
+
+  it("preserva lo spazio fra due parole durante la digitazione", () => {
+    render(<Delibere />);
+    const search = screen.getByPlaceholderText(
+      "Titolo, numero o parola chiave…",
+    );
+    fireEvent.change(search, { target: { value: "piano " } });
+    expect(search).toHaveValue("piano ");
+  });
+
   it("ignora righe legacy esterne alla proiezione canonica", () => {
     apiState.data = [
       apiPublication({
