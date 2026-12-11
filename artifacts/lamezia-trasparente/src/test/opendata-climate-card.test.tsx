@@ -319,9 +319,31 @@ describe("OpenData climate territory card", () => {
     ).toBeInTheDocument();
     expect(section.getByText("Linea zero")).toBeInTheDocument();
 
-    fireEvent.click(section.getByText("Dettagli del dataset"));
+    const quick = section.getByRole("region", { name: "Ultimo giorno completo" });
+    const details = section.getByText("Dettagli del dataset");
+    expect(details.closest("details")).not.toHaveAttribute("open");
+    expect(quick.querySelector("time")).toHaveAttribute("datetime", meta.latest_complete_date);
+    expect(within(quick).getByText("Temperatura media")).toBeVisible();
+    expect(within(quick).getByText("Pioggia")).toBeVisible();
+    expect(within(quick).getByText("Rispetto alla normale")).toBeVisible();
+    const latest = LAMEZIA_CLIMATE_DATA.daily.at(-1)!;
+    const number = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
+    expect(within(quick).getByText(`${number.format(latest.tMean!)} °C`, { selector: "dd" })).toBeVisible();
+    expect(within(quick).getByText(`${number.format(latest.precipitation!)} mm`, { selector: "dd" })).toBeVisible();
+    const chart = section.getByRole("img", { name: /Grafico delle anomalie climatiche giornaliere/i });
+    expect(quick.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    expect(section.getByText("Ultimo giorno completo")).toBeInTheDocument();
+    const year = screen.getByLabelText("Anno del dataset climatico");
+    const previousYear = LAMEZIA_CLIMATE_LATEST_YEAR - 1;
+    fireEvent.change(year, { target: { value: String(previousYear) } });
+    const historical = section.getByRole("region", { name: "Ultimo dato dell’anno selezionato" });
+    const historicalLast = LAMEZIA_CLIMATE_DATA.daily.filter(record => record.year === previousYear).at(-1)!;
+    expect(historical.querySelector("time")).toHaveAttribute("datetime", historicalLast.date);
+    expect(section.queryByText(/ultimo giorno disponibile proviene da Open-Meteo Forecast/i)).not.toBeInTheDocument();
+    fireEvent.change(year, { target: { value: String(LAMEZIA_CLIMATE_LATEST_YEAR) } });
+
+    fireEvent.click(details);
+
     expect(section.getByText("Bilancio dell'anno")).toBeInTheDocument();
     expect(section.getByText("Quota sopra normale")).toBeInTheDocument();
     expect(section.getByText("Stress termico")).toBeInTheDocument();

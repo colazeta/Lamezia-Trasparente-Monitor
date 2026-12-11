@@ -13,7 +13,6 @@ import {
   MapPin,
   Moon,
   Snowflake,
-  Thermometer,
   TrendingUp,
 } from "lucide-react";
 
@@ -122,6 +121,33 @@ export function ClimateTerritoryDatasetCard() {
       </div>
 
       <div className="p-5 md:p-6">
+        {latestRecord ? (
+          <section
+            aria-labelledby="clima-ultimo-dato"
+            className="mb-5 rounded-lg border border-border bg-muted/20 p-4"
+          >
+            <h3 id="clima-ultimo-dato" className="text-sm font-semibold text-foreground">
+              {isLatestYear ? "Ultimo giorno completo" : "Ultimo dato dell’anno selezionato"}
+            </h3>
+            <time dateTime={latestRecord.date} className="mt-1 block text-sm text-muted-foreground">
+              {formatDate(latestRecord.date)}
+            </time>
+            <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+              <div>
+                <dt className="text-muted-foreground">Temperatura media</dt>
+                <dd className="font-semibold tabular-nums">{formatCelsius(latestRecord.tMean)}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Pioggia</dt>
+                <dd className="font-semibold tabular-nums">{formatMillimeters(latestRecord.precipitation)}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Rispetto alla normale</dt>
+                <dd className="font-semibold tabular-nums">{formatSignedCelsius(latestRecord.anomalyTMean)}</dd>
+              </div>
+            </dl>
+          </section>
+        ) : null}
         <ClimateAnomalyChart
           anomalySummary={anomalySummary}
           isLatestYear={isLatestYear}
@@ -145,8 +171,6 @@ export function ClimateTerritoryDatasetCard() {
           <div className="border-t border-border p-4">
             <ClimateInsightBoard
               annualMetrics={annualMetrics}
-              latestRecord={latestRecord}
-              isLatestYear={isLatestYear}
               summary={anomalySummary}
             />
             <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -215,35 +239,13 @@ function ClimateQuickFacts({
 
 function ClimateInsightBoard({
   annualMetrics,
-  latestRecord,
-  isLatestYear,
   summary,
 }: {
   annualMetrics: LameziaClimateAnnualMetrics | null;
-  latestRecord: LameziaClimateDailyRecord | null;
-  isLatestYear: boolean;
   summary: ClimateAnomalySummary;
 }) {
   return (
     <div className="mt-5 grid gap-3 lg:grid-cols-6">
-      <InsightItem
-        className="lg:col-span-2"
-        detail={
-          latestRecord
-            ? `${formatCelsius(latestRecord.tMean)} il ${formatDate(
-                latestRecord.date,
-              )}`
-            : "n.d."
-        }
-        icon={<Thermometer className="h-4 w-4" />}
-        label={
-          isLatestYear
-            ? "Ultimo giorno completo"
-            : "Ultimo giorno dell'anno"
-        }
-        tone={toneForValue(latestRecord?.anomalyTMean ?? null)}
-        value={formatSignedCelsius(latestRecord?.anomalyTMean ?? null)}
-      />
       <InsightItem
         className="lg:col-span-2"
         detail={`${formatInteger(summary.positiveDays)} giorni sopra norma su ${formatInteger(

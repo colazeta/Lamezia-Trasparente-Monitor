@@ -979,6 +979,27 @@ try {
   }
 
   // A separate non-emulated session keeps the existing mobile assertions intact.
+  // The key climate values must render without opening the methods or panning the chart.
+  const climatePath = "/opendata/?tema=climate-territory&dataset=lamezia-climate-daily";
+  const climateQuick = 'section[aria-labelledby="clima-ultimo-dato"]';
+  await request(session + "/url", "POST", { url: app + climatePath });
+  await until("Current climate values", () => has(climateQuick + " time[datetime]"));
+  assert.equal(await run(`
+    const summary = document.querySelector(arguments[0]);
+    const chart = document.querySelector('svg[aria-labelledby="climate-chart-title"]');
+    const card = summary.closest('#clima-territorio');
+    const values = Array.from(summary.querySelectorAll('dd'));
+    return innerWidth === 390 && navigator.maxTouchPoints > 0 &&
+      document.documentElement.scrollWidth <= innerWidth + 1 &&
+      Boolean(summary.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      !card.querySelector('details').open && values.length === 3 && values.every(value => {
+        const rect = value.getBoundingClientRect();
+        return rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth + 1 &&
+          /°C|mm/.test(value.textContent);
+      });
+  `, [climateQuick]), true, "Climate values are readable before the chart and collapsed details at 390px");
+  console.log("Mobile Chrome 390px: climate date, three values above chart, no horizontal overflow.");
+
   await request(session, "DELETE");
   session = undefined;
   const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
