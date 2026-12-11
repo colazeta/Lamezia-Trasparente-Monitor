@@ -7,6 +7,8 @@ const WASTE_OPERATOR_REPORT =
 
 const WASTE_OPERATOR_CALENDAR =
   "https://www.lameziamultiservizi.it/ambiente/raccolta-differenziata/";
+const NICASTRO_EVENING_WASTE_ORDER =
+  "https://www.lameziamultiservizi.it/wp-content/uploads/Ordinanza_Sindacale_n_35_2026.pdf#page=2";
 const WASTE_ZONE_CALENDARS = [
   ["Lamezia Centro", "viola"],
   ["Lamezia Sud 1", "bianca"],
@@ -35,6 +37,18 @@ export function WasteSourceReferences() {
       >
         Rifiuti e raccolta differenziata
       </h2>
+      <div className="mt-3 rounded-lg border border-border bg-muted/40 px-3 pt-3">
+        <h3 className="text-sm font-semibold">Bar e ristoranti serali a Nicastro</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Solo per gli esercizi aperti la sera nelle vie indicate,
+          l’ordinanza comunale n. 35 del 7 luglio 2026 prevede un calendario
+          diverso da quello di zona.
+        </p>
+        <a className={LINK_CLASS} href={NICASTRO_EVENING_WASTE_ORDER}>
+          Vie e orari nell’ordinanza (PDF)
+          <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </div>
       <details className="mt-3 rounded-lg border border-border px-3">
         <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           Apri il calendario per zona
