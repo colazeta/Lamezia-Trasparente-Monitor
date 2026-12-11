@@ -194,7 +194,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works"].includes(url.hash)) {
+  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`].includes(url.hash)) {
     url.hash = "";
   }
   if (themeId) url.searchParams.set("tema", themeId);
@@ -311,16 +311,25 @@ export function Opendata() {
           </button>
         )}
         {!selectedThemeId && (
-          <a
-            id="opendata-official-catalog"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            href={PORTAL_URL}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Cerca sul portale Open Data del Comune
-            <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-          </a>
+          <nav aria-label="Accesso ai dataset" className="flex flex-wrap gap-x-4">
+            <a
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              href={`#${DATASET_LIST_HEADING_ID}`}
+            >
+              <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
+              Vai ai dataset raccolti qui
+            </a>
+            <a
+              id="opendata-official-catalog"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              href={PORTAL_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Cerca sul portale Open Data del Comune
+              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            </a>
+          </nav>
         )}
       </header>
 
@@ -480,7 +489,7 @@ function CuratedDatasetList({
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
           <h2
-            className="font-display text-xl font-bold text-foreground"
+            className="scroll-mt-24 font-display text-xl font-bold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             id={DATASET_LIST_HEADING_ID}
             tabIndex={-1}
           >
