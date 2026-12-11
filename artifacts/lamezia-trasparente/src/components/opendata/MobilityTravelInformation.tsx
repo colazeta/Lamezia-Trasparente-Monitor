@@ -114,6 +114,41 @@ function PaolaRailWorksNotice({ today }: { today: string }) {
   );
 }
 
+// Albo 2026/4074, R.G. 2012, CUP C88H26000050004 / CIG BCB6301EA9.
+const acquafreddaWorks = {
+  published: "2026-12-11",
+  publicationEnds: "2026-12-26",
+  source: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292392?p_p_state=pop_up",
+} as const;
+
+function AcquafreddaRoadWorks({ today }: { today: string }) {
+  // Keep the link only while the original is in its official publication window.
+  if (today < acquafreddaWorks.published || today > acquafreddaWorks.publicationEnds) return null;
+  return (
+    <details id="opendata-acquafredda-road-works" className="mt-3 rounded-lg border border-card-border px-3">
+      <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        Acquafredda: concluso l’intervento in via Borboni di Napoli
+      </summary>
+      <p className="max-w-prose text-sm text-muted-foreground">
+        L’<time dateTime={acquafreddaWorks.published}>11 dicembre 2026</time> il Comune ha approvato
+        lo stato finale dei lavori urgenti di messa in sicurezza dopo il maltempo del 7 febbraio,
+        con i certificati di ultimazione e regolare esecuzione. Ha disposto la liquidazione
+        di 97.977,29 euro IVA inclusa.
+      </p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Non è un avviso sulla circolazione attuale.
+      </p>
+      <a
+        className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        href={acquafreddaWorks.source}
+      >
+        Leggi la determina comunale n. 2012/2026
+        <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </details>
+  );
+}
+
 export function MobilityTravelInformation({ now = new Date() }: { now?: Date } = {}) {
   const travelHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -268,6 +303,7 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
         </ul>
       </div>
       <TemporaryRoadNotices />
+      <AcquafreddaRoadWorks today={today} />
     </section>
   );
 }
