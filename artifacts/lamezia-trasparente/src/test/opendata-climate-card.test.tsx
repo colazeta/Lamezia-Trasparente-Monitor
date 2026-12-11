@@ -624,6 +624,11 @@ describe("OpenData climate territory card", () => {
     window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
     const { unmount } = render(<Opendata />);
     const section = await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
+    const shortcut = screen.getByRole("link", { name: "Vai ai calendari rifiuti" });
+    const destination = section.parentElement!;
+    expect(shortcut).toHaveAttribute("href", `#${destination.id}`);
+    expect(destination).toHaveAttribute("tabindex", "-1");
+    expect(shortcut.compareDocumentPosition(screen.getByRole("heading", { name: "Esplora i dati" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const calendar = within(section).getByText("Apri il calendario per zona", { selector: "summary" });
     const exception = within(section).getByRole("link", { name: "Vie e orari nell’ordinanza (PDF)" });
     expect(exception).toHaveAttribute(

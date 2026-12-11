@@ -46,6 +46,7 @@ const AIR_TRAFFIC_DATASET_ID = "lamezia-air-traffic-monthly";
 const LEGACY_AIR_TRAFFIC_HASH = "#trasporto-aereo-lamezia";
 const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const DATASET_LIST_HEADING_ID = "opendata-datasets-title";
+const WASTE_CALENDARS_ID = "opendata-waste-calendars";
 const THEME_LIBRARY_HEADING_ID = "opendata-theme-library-title";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
@@ -194,7 +195,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`].includes(url.hash)) {
+  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`].includes(url.hash)) {
     url.hash = "";
   }
   if (themeId) url.searchParams.set("tema", themeId);
@@ -276,6 +277,7 @@ export function Opendata() {
   };
 
   const isMobilityTheme = selectedTheme?.id === "mobility-connections";
+  const isClimateTheme = selectedTheme?.id === "climate-territory";
   const datasetList = (
     <CuratedDatasetList
       items={visibleArchiveItems}
@@ -300,15 +302,26 @@ export function Opendata() {
           aggiornamenti e copertura documentati.
         </p>
         {selectedTheme && !selectedArchiveItem && (
-          <button
-            id="opendata-back-to-topics"
-            type="button"
-            className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            onClick={() => selectTheme(null)}
-          >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-            Torna a tutti i temi
-          </button>
+          <div className="mt-1 flex flex-wrap gap-x-4">
+            <button
+              id="opendata-back-to-topics"
+              type="button"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              onClick={() => selectTheme(null)}
+            >
+              <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+              Torna a tutti i temi
+            </button>
+            {isClimateTheme && (
+              <a
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href={`#${WASTE_CALENDARS_ID}`}
+              >
+                <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
+                Vai ai calendari rifiuti
+              </a>
+            )}
+          </div>
         )}
         {!selectedThemeId && (
           <nav aria-label="Accesso ai dataset" className="flex flex-wrap gap-x-4">
@@ -437,8 +450,14 @@ export function Opendata() {
             <Suspense fallback={null}><RegionalRailSample /></Suspense>
           )}
 
-          {selectedTheme?.id === "climate-territory" && (
-            <Suspense fallback={null}><WasteSourceReferences /></Suspense>
+          {isClimateTheme && (
+            <div
+              id={WASTE_CALENDARS_ID}
+              tabIndex={-1}
+              className="scroll-mt-24 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Suspense fallback={null}><WasteSourceReferences /></Suspense>
+            </div>
           )}
 
           {selectedTheme?.id === "population-society" && (
