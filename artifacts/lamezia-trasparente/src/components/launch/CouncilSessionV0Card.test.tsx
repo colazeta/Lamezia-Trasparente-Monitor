@@ -321,16 +321,20 @@ describe("CouncilSessionV0Card", () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", {
+      screen.queryByRole("link", {
         name: "Copia archiviata 2026/2755",
         hidden: true,
       }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Pubblicazione 2026/2755", hidden: true }),
     ).toHaveAttribute(
       "href",
-      expect.stringContaining(
-        "e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5.pdf",
-      ),
+      "https://albo.tinnvision.cloud/allegati/2026_2755_6_ALLEG?ente=00301390795",
     );
+    expect(
+      screen.getByText(/La copia verificata all’epoca non è più disponibile/i),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
         name: "Copia archiviata 2026/2829",

@@ -51,8 +51,6 @@ const COMMISSION_III_MID_SEPTEMBER_ARCHIVED_DOCUMENT_URL =
   "/data/public/albo/documents/2026/3de7a9e3185b36116474d8ecb3bed1c425b7395af5e85c9bb83bb16ca082e8d0.pdf";
 const COUNCIL_SESSION_EVIDENCE_URL =
   "https://albo.tinnvision.cloud/allegati/2026_2755_6_ALLEG?ente=00301390795";
-const COUNCIL_SESSION_EVIDENCE_ARCHIVE_URL =
-  "/data/public/albo/documents/2026/e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5.pdf";
 const COUNCIL_PROJECTS_OF_LIFE_URL =
   "https://www.comune.lamezia-terme.cz.it/it/news/115163/lamezia-amministrazione-comunale-su-disabilita-sottoscritti-142-progetti-di-vita-ora-rafforziamo-rete-territoriale";
 const COUNCIL_CITY_ONE_RECORDING_URL =
@@ -2737,13 +2735,15 @@ const councilProvenance: CouncilSessionV0Provenance = {
       publicationNumber: "2026/2755",
       sourceLabel: "Albo Pretorio Comune di Lamezia Terme",
       sourceUrl: COUNCIL_SESSION_EVIDENCE_URL,
-      archivedDocumentUrl: COUNCIL_SESSION_EVIDENCE_ARCHIVE_URL,
+      // Preserve the digest of the evidence originally checked. The file at
+      // the same official URL changed on 31 August (5f71014e).
+      archivedDocumentUrl: null,
       documentSha256:
         "e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5",
       retrievedAt: COUNCIL_CONTEXT_RESEARCHED_AT,
       reviewedAt: COUNCIL_CONTEXT_RESEARCHED_AT,
       verificationNote:
-        "La determinazione conferma la seduta del 13 agosto 2026 e l'approvazione di uno specifico debito fuori bilancio; non documenta orario, ordine del giorno completo, presenze o tutte le votazioni.",
+        "La determinazione conferma la seduta del 13 agosto 2026 e l’approvazione di uno specifico debito fuori bilancio. Non documenta orario, ordine del giorno completo, presenze o tutte le votazioni. La copia verificata all’epoca non è più disponibile nell’archivio del portale.",
     },
     {
       publicationNumber: "2026/2829",
