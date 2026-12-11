@@ -103,16 +103,16 @@ export function ReviewedSessionsArchive({
       className="mb-8 scroll-mt-24 space-y-4"
       aria-labelledby="reviewed-sessions-title"
     >
-      <div className="rounded-xl border border-border bg-card p-3 sm:p-4">
+      <div className="grid gap-y-1 border-b border-border pb-6 lg:grid-cols-2 lg:items-start lg:gap-x-10">
         <h2
           id="reviewed-sessions-title"
-          className="font-display text-2xl font-bold tracking-tight"
+          className="text-2xl font-semibold tracking-tight"
         >
           Cerca nell’archivio
         </h2>
         <p
           id="archivio-sedute-limiti"
-          className="mt-1 text-sm text-muted-foreground"
+          className="text-sm leading-6 text-muted-foreground lg:col-start-1"
         >
           Cerca nelle schede raccolte dal portale, non in tutte le sedute del
           Comune. Le segnalazioni senza fonte istituzionale sono indicate come
@@ -121,7 +121,7 @@ export function ReviewedSessionsArchive({
         <div
           role="search"
           aria-label="Archivio delle sedute"
-          className="mt-2 space-y-1"
+          className="mt-2 space-y-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center"
         >
           <label
             htmlFor="archivio-sedute-ricerca"
@@ -159,7 +159,7 @@ export function ReviewedSessionsArchive({
       </div>
       {tokens.length === 0 && upcoming}
       {tokens.length === 0 && sourceNote}
-      <p className="text-sm text-muted-foreground" role="status">
+      <p className="pt-2 font-semibold text-foreground tabular-nums" role="status">
         {matches.length === 0
           ? "Nessuna scheda trovata. Prova con un’altra parola o una data."
           : tokens.length > 0
@@ -168,7 +168,7 @@ export function ReviewedSessionsArchive({
         {exact.length > 0 && other.length > 0 &&
           ". Prima le schede del giorno cercato, poi le altre corrispondenze."}
       </p>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2 [&>div]:min-w-0 [&>div]:rounded-md [&>div]:border-border [&>div]:shadow-none">
         {matches.slice(0, visibleCount).map(({ record }) => (
           <CouncilSessionV0SummaryCard
             key={record.id}
@@ -187,7 +187,7 @@ export function ReviewedSessionsArchive({
           Mostra altre schede
         </Button>
       )}
-      <details className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
+      <details className="border-y border-border text-sm leading-6 text-muted-foreground marker:text-primary">
         <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground">
           Copertura delle schede raccolte
         </summary>

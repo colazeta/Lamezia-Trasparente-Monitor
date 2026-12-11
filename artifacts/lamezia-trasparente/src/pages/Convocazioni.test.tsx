@@ -83,6 +83,9 @@ describe("Convocazioni: citizen entry routes", () => {
     render(<Convocazioni />);
     expect(screen.getByText(/Vedi le ultime schede disponibili/)).toBeVisible();
     expect(screen.getByText(extraSession.agenda)).toBeVisible();
+    expect(screen.getByText(extraSession.agenda).closest("a")).toBeNull();
+    expect(screen.getByText("Nessuna scheda collegata a questa seduta.")).toBeVisible();
+    expect(screen.getByRole("combobox", { name: "Filtra per votazioni" })).toBeVisible();
     expect(screen.getByRole("combobox", { name: "Filtra per organo" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Filtri e documenti delle sedute aggiuntive" })).toBeVisible();
   });

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Router as WouterRouter } from "wouter";
@@ -6,7 +6,10 @@ import { Router as WouterRouter } from "wouter";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Contracts } from "@/pages/Contracts";
 
-const contractQueryState = vi.hoisted(() => ({ isError: false }));
+const contractQueryState = vi.hoisted(() => ({
+  isError: false,
+  data: [] as unknown,
+}));
 
 vi.mock("@workspace/api-client-react", async (importOriginal) => {
   const actual =
@@ -15,7 +18,7 @@ vi.mock("@workspace/api-client-react", async (importOriginal) => {
   return {
     ...actual,
     useListContracts: () => ({
-      data: [],
+      data: contractQueryState.data,
       isError: contractQueryState.isError,
       isLoading: false,
     }),
@@ -64,7 +67,9 @@ function renderContractsPage() {
 
 describe("Contracts page public rendering", () => {
   beforeEach(() => {
+    window.history.replaceState(null, "", "/contratti");
     contractQueryState.isError = false;
+    contractQueryState.data = [];
   });
 
   it("keeps the citizen-facing contract surface free of technical bridge labels", () => {
@@ -90,6 +95,57 @@ describe("Contracts page public rendering", () => {
     expect(
       screen.queryByText(/Pacchetti consultati:/i),
     ).not.toBeInTheDocument();
+  });
+
+  it("puts the labelled search before the summary and restores focus on reset", () => {
+    renderContractsPage();
+    const search = screen.getByRole("searchbox", {
+      name: "Oggetto, operatore o CIG",
+    });
+    const summary = screen.getByRole("region", { name: "Quadro sintetico" });
+    expect(
+      search.compareDocumentPosition(summary) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    fireEvent.change(search, { target: { value: "manutenzione" } });
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(search).toHaveValue("");
+    expect(search).toHaveFocus();
+  });
+
+  it("restores shared filters on returning to the list and keeps unrelated parameters on reset", () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/contratti?q=scuole&minAmount=100000&from=2026-01-01&identifierFilter=with-cig&src=home",
+    );
+    const page = renderContractsPage();
+    expect(screen.getByRole("searchbox")).toHaveValue("scuole");
+    expect(screen.getByLabelText("Data iniziale")).toHaveValue("2026-01-01");
+    expect(screen.getByLabelText("Importo minimo")).toHaveValue(100000);
+    expect(screen.getByText("Con CIG")).toBeInTheDocument();
+    const length = window.history.length;
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "trasporti" },
+    });
+    expect(window.history.length).toBe(length);
+    page.unmount();
+    renderContractsPage();
+    expect(screen.getByRole("searchbox")).toHaveValue("trasporti");
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(window.location.search).toBe("?src=home");
+  });
+
+  it("does not count the static HTML fallback as a valid empty result", () => {
+    contractQueryState.data = "<!doctype html><html></html>";
+    renderContractsPage();
+    expect(
+      screen.getByRole("link", { name: "Verifica su BDNCP ANAC" }),
+    ).toBeVisible();
+    expect(screen.queryByText("0 risultati")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: "Quadro sintetico" }),
+    ).toBeNull();
   });
 
   it("does not present an unavailable source as zero contracts", () => {

@@ -1,0 +1,52 @@
+.civic-directory {
+  padding-block: clamp(1.5rem, 3.2vw, 3rem) 4rem;
+  overflow-wrap: anywhere;
+}
+
+.civic-directory-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.25rem 1.5rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.civic-directory-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: hsl(var(--primary));
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.civic-directory-section::before {
+  content: "";
+  width: 1.75rem;
+  height: 3px;
+  background: hsl(var(--brand));
+}
+
+.civic-directory-head h1 {
+  margin-top: 0.55rem;
+  font: 700 clamp(2.125rem, 4vw, 3rem) / 1.09 var(--civic-serif, Georgia, serif);
+  letter-spacing: -0.035em;
+}
+
+.civic-directory :is(input, [role="combobox"]) {
+  min-width: 0;
+  min-height: 2.875rem;
+  border-color: hsl(var(--muted-foreground) / 0.48);
+  box-shadow: none;
+  font-size: 1rem;
+}
+
+.civic-directory :is(input, [role="combobox"]):focus {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
