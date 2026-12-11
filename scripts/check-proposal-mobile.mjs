@@ -505,7 +505,8 @@ try {
       notice.innerText.includes("Non riguarda le colonnine pubbliche"));
   `, [chargingNotice]));
   await checkLayout(`${chargingNotice} a[href="https://www.mimit.gov.it/it/incentivi/bonus-colonnine-domestiche"]`);
-  console.log("Mobile Chrome 390px: dated national home-charging grant notice with caveats and a reachable Ministry link.");
+  await checkLayout(`${chargingNotice} a[href="https://www.invitalia.it/incentivi-e-strumenti/bonus-colonnine-domestiche"]`);
+  console.log("Mobile Chrome 390px: dated national home-charging grant notice with caveats and reachable Ministry and Invitalia links.");
   await until("Airport parking guidance in Mobility", () =>
     run(`return Boolean(document.querySelector(arguments[0])?.innerText.includes("20 minuti gratuiti"))`, [parking]));
   const airportDataButton = "#opendata-open-lamezia-air-traffic-monthly";

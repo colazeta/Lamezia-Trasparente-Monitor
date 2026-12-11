@@ -64,10 +64,17 @@ export function DomesticChargingGrantNotice({ now = new Date() }: { now?: Date }
         Non riguarda le colonnine pubbliche del Comune.
       </p>
       <a
-        className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="mt-2 flex min-h-11 w-fit items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        href={notice.source.invitaliaUrl}
+      >
+        Istruzioni e accesso su Invitalia
+        <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+      <a
+        className="flex w-fit min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         href={notice.source.programmeUrl}
       >
-        Verifica lo sportello e i requisiti sul sito del Ministero
+        Requisiti sul sito del Ministero
         <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
       </a>
     </section>
