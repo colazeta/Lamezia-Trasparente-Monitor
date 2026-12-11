@@ -641,6 +641,7 @@ try {
       heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
   `);
   await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
+  await until("Mobility terminal shortcut has rendered", () => has(terminalJump));
   await checkLayout(terminalJump);
   await tap(terminalJump);
   await until("The Mobility terminal shortcut reaches its heading", atTerminalHeading);
