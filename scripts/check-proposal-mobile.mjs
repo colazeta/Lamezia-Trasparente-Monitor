@@ -985,6 +985,19 @@ try {
   `));
   console.log("Mobile Chrome 390px: Costabile links to the pre-existing institutional document without confirming reopening.");
 
+  await request(`${session}/url`, "POST", {
+    url: app + "/opendata/?tema=population-society&dataset=lamezia-demographic-trend",
+  });
+  const structureJump = 'a[href="#chi-vive"]';
+  const singleAge = '#chi-vive a[href="https://cruscotto-italia.dati.gov.it/data/demografia/079160.json"]';
+  await until("Demographic fallback and age-section shortcut", async () =>
+    await has(structureJump) && await has(singleAge));
+  await checkLayout(structureJump);
+  await tap(structureJump);
+  await until("Age structure anchor", () => run(`return location.hash === "#chi-vive"`));
+  await checkLayout(singleAge);
+  console.log("Mobile Chrome 390px: opens the age structure from Open Data and exposes the verified single-age JSON.");
+
   await request(`${session}/url`, "POST", { url: app + "/" });
   const searchBox = input;
   const proposalResult = `[role="option"][data-value$="proposta:${proposal}"]`;

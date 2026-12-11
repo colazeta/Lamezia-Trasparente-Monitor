@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import {
   Baby,
+  ExternalLink,
   Gauge,
   ShieldCheck,
   Users,
@@ -25,6 +26,9 @@ import {
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import structureReference from "@/data/generated/lameziaIstatPopulationStructureReference.json";
+
+export const POPULATION_STRUCTURE_ANCHOR = "chi-vive";
+const CRUSCOTTO_ITALIA_AGE_DATA_URL = "https://cruscotto-italia.dati.gov.it/data/demografia/079160.json";
 
 type SourceStatus =
   | "final"
@@ -156,7 +160,7 @@ export function PopulationStructurePanel() {
 
   if (isLoading && !data) {
     return (
-      <section className="space-y-4" aria-label="Caricamento struttura demografica">
+      <section id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="scroll-mt-24 space-y-4" aria-label="Caricamento struttura demografica">
         <Skeleton className="h-8 w-64" />
         <Skeleton className="h-96 w-full rounded-xl" />
       </section>
@@ -166,7 +170,7 @@ export function PopulationStructurePanel() {
   if (isError || !data) {
     if (selectedPeriod !== "latest") {
       return (
-        <Card className="border-dashed">
+        <Card id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="scroll-mt-24 border-dashed">
           <CardContent className="space-y-2 p-6 text-sm text-muted-foreground">
             <p>La struttura per il periodo richiesto non è disponibile nell’archivio.</p>
             <button type="button" className="text-primary underline" onClick={() => setSelectedPeriod("latest")}>
@@ -181,7 +185,7 @@ export function PopulationStructurePanel() {
       dateStyle: "long", timeZone: "UTC",
     }).format(new Date(retrievedDate));
     return (
-      <Card className="border-dashed">
+      <Card id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="scroll-mt-24 border-dashed">
         <CardHeader>
           <CardTitle>Residenti per età e sesso al 1° gennaio {year}</CardTitle>
           <CardDescription>
@@ -214,6 +218,15 @@ export function PopulationStructurePanel() {
               </tbody>
             </table>
           </div>
+          <a
+            href={CRUSCOTTO_ITALIA_AGE_DATA_URL}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Dati per singola età · Cruscotto Italia (JSON)
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
           <p className="text-xs leading-relaxed text-muted-foreground">
             Fonte: <a className="underline" href={structureReference.metadataUrl}>{structureReference.dataSource}</a>.{" "}
             Estratto consultato il <time dateTime={retrievedDate}>{retrievedLabel}</time>.{" "}
@@ -229,7 +242,7 @@ export function PopulationStructurePanel() {
     data.bands.find((item) => item.key === key)!;
 
   return (
-    <section id="chi-vive" className="space-y-6">
+    <section id={POPULATION_STRUCTURE_ANCHOR} tabIndex={-1} className="scroll-mt-24 space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="eyebrow text-primary">

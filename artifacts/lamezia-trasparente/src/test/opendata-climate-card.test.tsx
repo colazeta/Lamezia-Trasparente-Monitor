@@ -785,6 +785,7 @@ describe("OpenData climate territory card", () => {
       screen.getByText(/il relativo pannello mostra un estratto ISTAT datato/i),
     ).toBeInTheDocument();
     expect(screen.getByText("Fonte canonica: ISTAT")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Vai ai dati per età" })).toHaveAttribute("href", "#chi-vive");
     expect(
       screen.getByRole("link", { name: /API popolazione/i }),
     ).toHaveAttribute(
