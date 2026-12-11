@@ -395,6 +395,21 @@ try {
       !document.body.innerText.includes("0 sedute visibili");
   `));
   console.log("Mobile Chrome 390px: standalone session archive remains searchable without misleading zero totals or inactive supplemental filters.");
+  const transcriptNote = "#registrazioni-trascrizioni-consiglio";
+  const transcriptSummary = `${transcriptNote} summary`;
+  await until("Transcript service evidence is a separate disclosure", () => has(transcriptSummary));
+  await checkLayout(transcriptSummary);
+  await tap(transcriptSummary);
+  const transcriptSource = `${transcriptNote} a[href$="/display/292362?p_p_state=pop_up"]`;
+  await until("Official transcript service act with the right limitation", () => run(`
+    const details = document.querySelector(arguments[0]);
+    return Boolean(details?.open && details.querySelector(arguments[1]) &&
+      /9 e 13 ottobre, 3 e 19 novembre 2026/.test(details.innerText) &&
+      /Non contiene le registrazioni né le trascrizioni/.test(details.innerText));
+  `, [transcriptNote, transcriptSource]));
+  await checkLayout(transcriptSource);
+  console.log("Mobile Chrome 390px: the transcript service determination opens by touch and is not presented as the recording or transcript.");
+
   const sessionsField = await request(`${session}/element`, "POST", {
     using: "css selector", value: sessionsInput,
   });

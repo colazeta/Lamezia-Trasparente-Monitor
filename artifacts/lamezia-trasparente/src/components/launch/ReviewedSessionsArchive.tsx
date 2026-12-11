@@ -41,9 +41,11 @@ const searchableRecords = reviewedRecords.map((record) => ({
 
 export function ReviewedSessionsArchive({
   upcoming,
+  sourceNote,
   showAdvancedFilters = false,
 }: {
   upcoming?: ReactNode;
+  sourceNote?: ReactNode;
   showAdvancedFilters?: boolean;
 }) {
   const search = useSearch();
@@ -124,6 +126,7 @@ export function ReviewedSessionsArchive({
         </div>
       </div>
       {tokens.length === 0 && upcoming}
+      {tokens.length === 0 && sourceNote}
       <p className="text-sm text-muted-foreground" role="status">
         {matches.length === 0
           ? "Nessuna scheda trovata. Prova con un’altra parola o una data."

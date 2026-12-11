@@ -87,6 +87,31 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(screen.getByRole("link", { name: "Filtri e documenti delle sedute aggiuntive" })).toBeVisible();
   });
 
+  it("keeps the administrative evidence separate from audio, minutes, and archive results", () => {
+    render(<Convocazioni />);
+    const summary = screen.getByText("Registrazioni e trascrizioni del Consiglio");
+    const note = summary.closest("details")!;
+    expect(note).not.toHaveAttribute("open");
+    fireEvent.click(summary);
+    expect(note).toHaveAttribute("open");
+    expect(note).toHaveTextContent(/9 e 13 ottobre, 3 e 19 novembre 2026/);
+    expect(note).toHaveTextContent(/Non contiene le registrazioni né le trascrizioni/);
+    const links = within(note).getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAccessibleName("Leggi la determina nell’Albo ufficiale");
+    expect(links[0]).toHaveAttribute(
+      "href",
+      "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292362?p_p_state=pop_up",
+    );
+    expect(note.querySelector("audio, video")).toBeNull();
+
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "10 dicembre 2026 arti di strada" },
+    });
+    expect(note).not.toBeInTheDocument();
+    expect(screen.getByText("1 scheda trovata")).toBeVisible();
+  });
+
   it("searches source-reviewed cards despite the API being unavailable", () => {
     render(<Convocazioni />);
     const archive = screen.getByRole("region", { name: "Cerca nell’archivio" });
