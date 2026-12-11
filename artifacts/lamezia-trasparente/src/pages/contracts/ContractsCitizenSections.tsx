@@ -74,11 +74,9 @@ export function CitizenSummary({
       (sum, contract) => sum + contract.amount,
       0,
     );
-    const suppliers = new Set(
-      contracts
-        .map((contract) => supplierKey(contract.supplier))
-        .filter((value): value is string => Boolean(value)),
-    );
+    const knownSuppliers = contracts
+      .map((contract) => supplierKey(contract.supplier))
+      .filter((value): value is string => Boolean(value));
     const years = contracts
       .map((contract) => new Date(contract.awardDate).getFullYear())
       .filter((year) => Number.isFinite(year));
@@ -89,7 +87,8 @@ export function CitizenSummary({
       total: contracts.length,
       knownAmountCount: knownAmounts.length,
       totalAmount,
-      suppliers: suppliers.size,
+      suppliers: new Set(knownSuppliers).size,
+      missingSuppliers: contracts.length - knownSuppliers.length,
       period:
         minYear == null || maxYear == null
           ? "—"
@@ -123,7 +122,14 @@ export function CitizenSummary({
               : "nessun importo esplicito"
           }
         />
-        <SummaryCard icon={Users} label="Operatori economici" value={String(stats.suppliers)} />
+        <SummaryCard
+          icon={Users}
+          label="Operatori economici"
+          value={stats.suppliers ? String(stats.suppliers) : "—"}
+          sub={stats.missingSuppliers > 0
+            ? `nome assente in ${stats.missingSuppliers} ${stats.missingSuppliers === 1 ? "contratto" : "contratti"}`
+            : undefined}
+        />
         <SummaryCard icon={CalendarDays} label="Periodo osservato" value={stats.period} />
       </div>
     </section>
@@ -314,7 +320,7 @@ export function ContractsList({
       <div className="mt-4 hidden overflow-hidden border-y border-border bg-card md:block">
         <div className="overflow-x-auto">
           <Table data-tour="contracts-list">
-            <TableHeader className="bg-muted/40">
+            <TableHeader className="bg-muted/40 whitespace-nowrap">
               <TableRow>
                 <TableHead className="min-w-[280px]">Oggetto</TableHead>
                 <TableHead className="min-w-[180px]">Operatore</TableHead>

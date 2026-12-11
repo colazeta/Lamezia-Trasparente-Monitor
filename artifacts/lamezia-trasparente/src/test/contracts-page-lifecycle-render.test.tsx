@@ -136,6 +136,36 @@ describe("Contracts page public rendering", () => {
     expect(window.location.search).toBe("?src=home");
   });
 
+  it("excludes missing supplier labels from totals and recurrence signals", () => {
+    const missing = "Non disponibile negli atti pubblici collegati";
+    const anac = "Non disponibile nel dataset CIG ANAC";
+    contractQueryState.data = [
+      missing,
+      missing,
+      missing,
+      anac,
+      anac,
+      "Alfa",
+      " ALFA ",
+    ].map((supplier, id) => ({
+      id: id + 1,
+      title: `Contratto ${id + 1}`,
+      amount: 0,
+      supplier,
+      awardDate: "2026-09-01",
+      status: "Affidamento",
+    }));
+    renderContractsPage();
+    const summary = screen.getByRole("region", { name: "Quadro sintetico" });
+    expect(summary).toHaveTextContent("1Operatori economici");
+    expect(summary).toHaveTextContent("nome assente in 5 contratti");
+    const rows = screen.getAllByRole("row").slice(1);
+    for (const row of rows.slice(0, 5)) {
+      expect(row).not.toHaveTextContent("Operatore ricorrente");
+    }
+    expect(rows[5]).toHaveTextContent("Operatore ricorrente · 2 affidamenti");
+  });
+
   it("does not count the static HTML fallback as a valid empty result", () => {
     contractQueryState.data = "<!doctype html><html></html>";
     renderContractsPage();
