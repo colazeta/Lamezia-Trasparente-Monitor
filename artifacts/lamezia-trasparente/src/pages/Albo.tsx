@@ -57,6 +57,7 @@ import {
   ALBO_OPERATIONAL_STATUS,
   ALBO_VERIFICATION_LABELS,
 } from "@/data/alboStatus";
+import { JCITYGOV_ALBO_OFFICIAL_URL } from "@/lib/jcitygovAlboSnapshot";
 import { MONITORING_DOCS_NOTICE } from "@/lib/monitoring";
 import {
   parseAlboReaderState,
@@ -82,10 +83,6 @@ type ClassificationStat = {
 const ALL_SECTORS = "all";
 const ALL_ACT_CATEGORIES = "all";
 const CIVIC_TIMEZONE = "Europe/Rome";
-// The Comune maintains the links to the current portal and to the former
-// provider. The snapshot's source_url below remains its historical provenance.
-const MUNICIPAL_ALBO_PAGE =
-  "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio";
 const PULSE_LIMIT = 6;
 const PAGE_SIZE = 25;
 
@@ -945,15 +942,15 @@ export function Albo() {
               Cosa è successo nell&apos;Albo
             </h1>
             <p className="mt-3 text-base leading-7 text-muted-foreground md:text-lg">
-              L’archivio qui sotto raccoglie gli atti acquisiti dal monitor,
-              non l’elenco corrente. Per gli atti in pubblicazione, gli allegati
-              e il valore legale, consulta la fonte ufficiale del Comune.
+              L’archivio civico raccoglie gli atti già acquisiti dal monitor,
+              non l’elenco corrente. Per gli atti in pubblicazione e i loro
+              allegati, apri l’Albo ufficiale.
             </p>
           </div>
           <div className="flex flex-col gap-2 md:shrink-0">
-            <Button asChild className="w-full justify-center md:w-auto">
-              <a href={MUNICIPAL_ALBO_PAGE}>
-                Albo Pretorio corrente del Comune
+            <Button asChild className="min-h-11 w-full justify-center md:w-auto">
+              <a href={JCITYGOV_ALBO_OFFICIAL_URL}>
+                Apri l’Albo ufficiale
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             </Button>

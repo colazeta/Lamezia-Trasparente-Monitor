@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 
 import {
-  JCITYGOV_ALBO_OFFICIAL_URL,
+  MUNICIPAL_ALBO_PAGE,
   JCITYGOV_ALBO_SNAPSHOT_PATH,
   jcitygovAlboSnapshotFreshness,
   parseJCityGovAlboSnapshot,
@@ -87,10 +87,10 @@ export function JCityGovAlboSnapshot() {
           Albo corrente: rilevazione del monitor
         </h2>
         <a
-          className="inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-2"
-          href={JCITYGOV_ALBO_OFFICIAL_URL}
+          className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline underline-offset-2"
+          href={MUNICIPAL_ALBO_PAGE}
         >
-          Consulta gli atti sul portale ufficiale
+          Pagina informativa del Comune
           <ExternalLink size={16} aria-hidden="true" />
         </a>
       </div>
@@ -110,7 +110,7 @@ export function JCityGovAlboSnapshot() {
               {DATE_FORMAT.format(new Date(snapshot.observedAt))}
             </time>
             {freshness === "stale"
-              ? ". I conteggi non sono aggiornati; consulta il portale ufficiale."
+              ? ". I conteggi non sono aggiornati; consulta l’Albo ufficiale."
               : `. ${NUMBER_FORMAT.format(snapshot.total)} pubblicazioni rilevate.`}
           </p>
         )}

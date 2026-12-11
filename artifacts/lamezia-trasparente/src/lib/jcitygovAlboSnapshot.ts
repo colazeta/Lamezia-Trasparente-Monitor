@@ -3,6 +3,10 @@ export const JCITYGOV_ALBO_SNAPSHOT_PATH =
 export const JCITYGOV_ALBO_OFFICIAL_URL =
   "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713";
 
+// The Comune maintains the links to the current and former providers.
+export const MUNICIPAL_ALBO_PAGE =
+  "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio";
+
 const CATEGORIES = [
   "Atti amministrativi",
   "Pubblicazioni generali",
