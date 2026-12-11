@@ -525,7 +525,8 @@ try {
   const chargingTime = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: `if (location.pathname.startsWith("/opendata")) {
       const RealDate = Date;
-      const fixed = RealDate.parse("2026-12-10T09:00:00+01:00");
+      // Fixed before charging opens, and inside the Acquafredda Albo window.
+      const fixed = RealDate.parse("2026-12-11T09:00:00+01:00");
       window.Date = class extends RealDate {
         constructor(...args) { super(...(args.length ? args : [fixed])); }
         static now() { return fixed; }
@@ -604,24 +605,19 @@ try {
   }
   console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
   const roadWorks = "#opendata-acquafredda-road-works";
-  const mobilityToday = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
-  }).format(new Date());
-  if (mobilityToday >= "2026-12-11" && mobilityToday <= "2026-12-26") {
-    await until("Acquafredda documented works are reachable", () => has(roadWorks + " summary"));
-    await checkLayout(roadWorks + " summary");
-    await tap(roadWorks + " summary");
-    await until("Acquafredda document drawer opens", () => has(roadWorks + "[open] a"));
-    await checkLayout(roadWorks + " a");
-    assert.equal(await run(`
-      const panel = document.querySelector(arguments[0]);
-      const link = panel.querySelector("a");
-      const temporary = Array.from(document.querySelectorAll("h3")).find(heading => heading.innerText === "Viabilità temporanea");
-      return panel.innerText.includes("Non è un avviso sulla circolazione attuale") &&
-        link.href.endsWith("/292392?p_p_state=pop_up") && !temporary?.parentElement.contains(panel);
-    `, [roadWorks]), true, "The works record must distinguish construction completion from road conditions");
-    console.log("Mobile Chrome 390px: Acquafredda works resolution is reachable and distinct from live road restrictions.");
-  }
+  await until("Acquafredda documented works are reachable", () => has(roadWorks + " summary"));
+  await checkLayout(roadWorks + " summary");
+  await tap(roadWorks + " summary");
+  await until("Acquafredda document drawer opens", () => has(roadWorks + "[open] a"));
+  await checkLayout(roadWorks + " a");
+  assert.equal(await run(`
+    const panel = document.querySelector(arguments[0]);
+    const link = panel.querySelector("a");
+    const temporary = Array.from(document.querySelectorAll("h3")).find(heading => heading.innerText === "Viabilità temporanea");
+    return panel.innerText.includes("Non è un avviso sulla circolazione attuale") &&
+      link.href.endsWith("/292392?p_p_state=pop_up") && !temporary?.parentElement.contains(panel);
+  `, [roadWorks]), true, "The works record must distinguish construction completion from road conditions");
+  console.log("Mobile Chrome 390px: Acquafredda works resolution is reachable and distinct from live road restrictions.");
 
   const germaneto = 'section[aria-labelledby="opendata-germaneto"]';
   await until("The Germaneto interchange is described without a guaranteed connection", () => run(`
