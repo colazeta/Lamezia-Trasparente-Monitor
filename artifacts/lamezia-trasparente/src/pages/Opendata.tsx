@@ -61,6 +61,10 @@ const MobilityTravelInformation = lazy(async () => ({
   default: (await import("@/components/opendata/MobilityTravelInformation")).MobilityTravelInformation,
 }));
 
+const AirportTerminalWorks = lazy(async () => ({
+  default: (await import("@/components/opendata/AirportTerminalWorks")).AirportTerminalWorks,
+}));
+
 const RegionalRailSample = lazy(async () => ({
   default: (await import("@/components/opendata/RegionalRailSample")).RegionalRailSample,
 }));
@@ -190,7 +194,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information"].includes(url.hash)) {
+  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`].includes(url.hash)) {
     url.hash = "";
   }
   if (themeId) url.searchParams.set("tema", themeId);
@@ -307,16 +311,25 @@ export function Opendata() {
           </button>
         )}
         {!selectedThemeId && (
-          <a
-            id="opendata-official-catalog"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            href={PORTAL_URL}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Cerca sul portale Open Data del Comune
-            <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-          </a>
+          <nav aria-label="Accesso ai dataset" className="flex flex-wrap gap-x-4">
+            <a
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              href={`#${DATASET_LIST_HEADING_ID}`}
+            >
+              <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
+              Vai ai dataset raccolti qui
+            </a>
+            <a
+              id="opendata-official-catalog"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              href={PORTAL_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Cerca sul portale Open Data del Comune
+              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+            </a>
+          </nav>
         )}
       </header>
 
@@ -327,13 +340,21 @@ export function Opendata() {
           {selectedTheme && datasetList}
 
           {isMobilityTheme && (
-            <a
-              className="mb-4 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              href="#opendata-travel-information"
-            >
-              <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
-              Vai agli orari e avvisi di viaggio
-            </a>
+            <nav aria-label="Scorciatoie Mobilità" className="mb-4 flex flex-wrap gap-x-4">
+              {[
+                ["#opendata-travel-information", "Vai agli orari e avvisi di viaggio"],
+                ["#opendata-airport-terminal-works", "Vai alla scheda del nuovo terminal"],
+              ].map(([href, label]) => (
+                <a
+                  key={href}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  href={href}
+                >
+                  <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  {label}
+                </a>
+              ))}
+            </nav>
           )}
 
           <OpenDataThemeLibrary
@@ -350,48 +371,8 @@ export function Opendata() {
             <Suspense fallback={null}>
               <MobilityTravelInformation />
               <DomesticChargingGrantNotice />
+              <AirportTerminalWorks />
             </Suspense>
-          )}
-
-          {isMobilityTheme && (
-            <section
-              aria-labelledby="opendata-airport-terminal-works"
-              className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                Lavori aeroportuali · contratto
-              </p>
-              <h2 id="opendata-airport-terminal-works" className="mt-1 font-display text-lg font-bold text-foreground">
-                Aeroporto di Lamezia: aerostazione e impianti
-              </h2>
-              <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
-                Il <time dateTime="2026-12-03">3 dicembre 2026</time> SACAL ha pubblicato
-                l’esito della procedura per aerostazione, sicurezza, digitalizzazione
-                e impianti (CIS Volare L1, L2 e L6, CIG BA106C088B).
-                L’importo del contratto è <strong className="text-foreground">60.878.340,87 €</strong>,
-                esclusi IVA ed eventuali oneri di legge. Non è un importo già pagato.
-              </p>
-              <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
-                La consegna dei lavori non è verificata. Questi documenti non confermano
-                l’avvio del cantiere né una data di apertura. Accessi e parcheggi sono un appalto separato.
-              </p>
-              <div className="mt-2 flex flex-wrap gap-x-4">
-                <a
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  href="https://portaleappalti.sacal.it/PortaleAppalti/it/ppgare_esiti_lista.wp?actionPath=%2FExtStr2%2Fdo%2FFrontEnd%2FEsiti%2Fview.action&amp;codice=G02116&amp;currentFrame=7"
-                >
-                  Esito sul portale SACAL
-                  <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
-                </a>
-                <a
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  href="https://sacal.it/wp-content/uploads/2026/11/Contratto_CISVOLARE_Interventi_L1_L2_L6_.pdf#page=7"
-                >
-                  Importo nel contratto (PDF)
-                  <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
-                </a>
-              </div>
-            </section>
           )}
 
           {isMobilityTheme && (
@@ -508,7 +489,7 @@ function CuratedDatasetList({
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
           <h2
-            className="font-display text-xl font-bold text-foreground"
+            className="scroll-mt-24 font-display text-xl font-bold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             id={DATASET_LIST_HEADING_ID}
             tabIndex={-1}
           >
@@ -557,9 +538,18 @@ function CuratedDatasetList({
                 const status = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(
                   item.dataset.id,
                 );
+                const coverage = item.dataset.temporalCoverage;
+                const period = status
+                  ? `Ultimo dato: ${status.latest_observation_label}`
+                  : coverage?.from && coverage.to
+                    ? `Periodo: ${coverage.label}`
+                    : null;
+                const metadataId = `${datasetButtonId(item.dataset.id)}-metadata`;
+
                 return (
                   <li key={item.dataset.id}>
                     <button
+                      aria-describedby={metadataId}
                       aria-label={`Apri scheda dataset ${item.dataset.label}`}
                       id={datasetButtonId(item.dataset.id)}
                       className="group grid w-full gap-3 p-4 text-left transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:grid-cols-[1fr_auto] sm:items-center"
@@ -574,18 +564,17 @@ function CuratedDatasetList({
                           <h4 className="font-display text-base font-bold text-foreground sm:text-lg">
                             {item.dataset.label}
                           </h4>
-                          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                            <span>{item.dataset.subtheme}</span>
-                            <span aria-hidden="true">·</span>
-                            <span>{item.dataset.sourceLabel}</span>
-                            {status ? (
+                          <p
+                            className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground"
+                            id={metadataId}
+                          >
+                            {period && (
                               <>
+                                <span className="font-medium">{period}</span>
                                 <span aria-hidden="true">·</span>
-                                <span>
-                                  Ultimo dato: {status.latest_observation_label}
-                                </span>
                               </>
-                            ) : null}
+                            )}
+                            <span>{item.dataset.sourceLabel}</span>
                           </p>
                         </div>
                       </div>

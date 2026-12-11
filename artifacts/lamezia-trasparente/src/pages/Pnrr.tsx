@@ -445,7 +445,11 @@ export function Pnrr() {
               finanziamento PNRR.
             </>
           }
-          cta={{ label: "Consulta lo stato PNRR", href: "#pnrr-elenco" }}
+          cta={
+            projects.length > 0 && !sourceUnavailable && !sourceLoading
+              ? { label: "Cerca un progetto", href: "#pnrr-filters", nativeFragment: true }
+              : { label: "Consulta lo stato PNRR", href: "#pnrr-elenco" }
+          }
           secondaryLink={{ label: "Note legali", href: "/note-legali" }}
         />
         <div className="mb-8 space-y-2 text-xs text-muted-foreground">
@@ -669,13 +673,14 @@ export function Pnrr() {
                 <Search className="h-5 w-5 text-brand" aria-hidden="true" />
                 <h2
                   id="pnrr-filters"
-                  className="text-xl font-display font-bold tracking-tight"
+                  tabIndex={-1}
+                  className="scroll-mt-24 text-xl font-display font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   Filtra i progetti
                 </h2>
               </div>
-              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                <label className="flex flex-col gap-1 text-sm font-medium">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
                   Cerca per titolo, CUP, missione o soggetto
                   <input
                     value={search}
@@ -1003,7 +1008,7 @@ function CantieriometroSection({
       </div>
 
       <div className="p-5">
-        <div className="mb-4 grid gap-3 md:grid-cols-2 lg:grid-cols-5">
+        <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-5">
           <FilterSelect
             label="Importo opera/intervento"
             value={filters.amount}
@@ -1180,12 +1185,12 @@ function FilterSelect({
   options: { value: string; label: string }[];
 }) {
   return (
-    <label className="flex flex-col gap-1 text-sm font-medium">
+    <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
       {label}
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="rounded-md border border-input bg-background px-3 py-2 text-sm font-normal"
+        className="w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 text-sm font-normal"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -2069,7 +2074,7 @@ function PnrrCard({
               className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              Atti Albo Pretorio collegati per CUP
+              Atti Albo Pretorio importati per CUP
               <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
                 {project.documentsCount}
               </span>
@@ -2107,10 +2112,8 @@ function PnrrCard({
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Atto collegato non rilevato nei dati disponibili. Le prossime
-                versioni potranno collegare CUP, pubblicazioni Albo,
-                determinazioni, liquidazioni e contratti quando il dato sarà
-                disponibile.
+                Nessun atto nei dati importati per questo CUP. Gli eventuali
+                atti verificati separatamente sono nella cronologia.
               </p>
             )}
           </section>

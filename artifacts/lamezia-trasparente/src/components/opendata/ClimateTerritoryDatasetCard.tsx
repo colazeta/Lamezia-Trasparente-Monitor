@@ -13,7 +13,6 @@ import {
   MapPin,
   Moon,
   Snowflake,
-  Thermometer,
   TrendingUp,
 } from "lucide-react";
 
@@ -52,6 +51,65 @@ const MONTH_LABELS = [
 const formatNumber = new Intl.NumberFormat("it-IT", {
   maximumFractionDigits: 1,
 });
+
+const ARPACAL_AUTUMN_2026 =
+  "https://www.arpacal.it/be-arpacal/wp-content/uploads/2025/08/Rapporto-ARPACAL-anomalie-pioggia-temperatura-autunno-2026_def.pdf#page=3";
+const OCTOBER_CASE_YEAR = 2026;
+const formatRainChange = new Intl.NumberFormat("it-IT", {
+  style: "percent", maximumFractionDigits: 0, signDisplay: "exceptZero",
+});
+
+function octoberGridRainfall() {
+  const values = new Map<string, number>();
+  for (const { date, year, month, precipitation } of LAMEZIA_CLIMATE_DATA.daily) {
+    if (month !== 10 || (year !== OCTOBER_CASE_YEAR && (year < 1991 || year > 2020))) continue;
+    if (precipitation === null || !Number.isFinite(precipitation) || precipitation < 0 || values.has(date)) return null;
+    values.set(date, precipitation);
+  }
+  function monthlyTotal(year: number) {
+    let total = 0;
+    for (let day = 1; day <= 31; day++) {
+      const rain = values.get(`${year}-10-${String(day).padStart(2, "0")}`);
+      if (rain === undefined) return null;
+      total += rain;
+    }
+    return total;
+  }
+  const actual = monthlyTotal(OCTOBER_CASE_YEAR);
+  let cumulativeBaseline = 0;
+  for (let year = 1991; year <= 2020; year++) {
+    const total = monthlyTotal(year);
+    if (total === null) return null;
+    cumulativeBaseline += total;
+  }
+  const normal = cumulativeBaseline / 30;
+  return actual !== null && normal > 0 ? { actual, normal } : null;
+}
+
+function OctoberRainfallContext() {
+  const result = useMemo(octoberGridRainfall, []);
+  if (!result) return null;
+  const { actual, normal } = result;
+  return (
+    <section aria-labelledby="clima-ottobre-2026" className="mt-4 border-t border-border pt-3 text-sm leading-6">
+      <h3 id="clima-ottobre-2026" className="font-semibold text-foreground">Pioggia · ottobre 2026</h3>
+      <p className="text-muted-foreground">
+        Rispetto al 1991–2020: <strong className="text-foreground">Lamezia su griglia {formatRainChange.format(actual / normal - 1)}</strong>
+        {" "}({formatNumber.format(actual)} mm contro {formatNumber.format(normal)} mm);
+        {" "}<strong className="text-foreground">Calabria −8%</strong> nella media di ARPACAL.
+        {" "}La griglia non è una misura di stazione.
+      </p>
+      <div className="flex flex-wrap gap-x-4">
+        <a className="inline-flex min-h-11 items-center text-primary underline" href={LAMEZIA_CLIMATE_DATA_URL} download>
+          Scarica la serie su griglia
+        </a>
+        <a className="inline-flex min-h-11 items-center text-primary underline" href={ARPACAL_AUTUMN_2026}>
+          Rapporto ARPACAL
+        </a>
+      </div>
+    </section>
+  );
+}
 
 export function ClimateTerritoryDatasetCard() {
   const [selectedYear, setSelectedYear] = useState(LAMEZIA_CLIMATE_LATEST_YEAR);
@@ -122,6 +180,33 @@ export function ClimateTerritoryDatasetCard() {
       </div>
 
       <div className="p-5 md:p-6">
+        {latestRecord ? (
+          <section
+            aria-labelledby="clima-ultimo-dato"
+            className="mb-5 rounded-lg border border-border bg-muted/20 p-4"
+          >
+            <h3 id="clima-ultimo-dato" className="text-sm font-semibold text-foreground">
+              {isLatestYear ? "Ultimo giorno completo" : "Ultimo dato dell’anno selezionato"}
+            </h3>
+            <time dateTime={latestRecord.date} className="mt-1 block text-sm text-muted-foreground">
+              {formatDate(latestRecord.date)}
+            </time>
+            <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+              <div>
+                <dt className="text-muted-foreground">Temperatura media</dt>
+                <dd className="font-semibold tabular-nums">{formatCelsius(latestRecord.tMean)}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Pioggia</dt>
+                <dd className="font-semibold tabular-nums">{formatMillimeters(latestRecord.precipitation)}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Rispetto alla normale</dt>
+                <dd className="font-semibold tabular-nums">{formatSignedCelsius(latestRecord.anomalyTMean)}</dd>
+              </div>
+            </dl>
+          </section>
+        ) : null}
         <ClimateAnomalyChart
           anomalySummary={anomalySummary}
           isLatestYear={isLatestYear}
@@ -138,6 +223,8 @@ export function ClimateTerritoryDatasetCard() {
           del periodo 1991–2020.
         </p>
 
+        {selectedYear === OCTOBER_CASE_YEAR ? <OctoberRainfallContext /> : null}
+
         <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">
           <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-foreground marker:hidden">
             Dettagli del dataset
@@ -145,8 +232,6 @@ export function ClimateTerritoryDatasetCard() {
           <div className="border-t border-border p-4">
             <ClimateInsightBoard
               annualMetrics={annualMetrics}
-              latestRecord={latestRecord}
-              isLatestYear={isLatestYear}
               summary={anomalySummary}
             />
             <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -215,35 +300,13 @@ function ClimateQuickFacts({
 
 function ClimateInsightBoard({
   annualMetrics,
-  latestRecord,
-  isLatestYear,
   summary,
 }: {
   annualMetrics: LameziaClimateAnnualMetrics | null;
-  latestRecord: LameziaClimateDailyRecord | null;
-  isLatestYear: boolean;
   summary: ClimateAnomalySummary;
 }) {
   return (
     <div className="mt-5 grid gap-3 lg:grid-cols-6">
-      <InsightItem
-        className="lg:col-span-2"
-        detail={
-          latestRecord
-            ? `${formatCelsius(latestRecord.tMean)} il ${formatDate(
-                latestRecord.date,
-              )}`
-            : "n.d."
-        }
-        icon={<Thermometer className="h-4 w-4" />}
-        label={
-          isLatestYear
-            ? "Ultimo giorno completo"
-            : "Ultimo giorno dell'anno"
-        }
-        tone={toneForValue(latestRecord?.anomalyTMean ?? null)}
-        value={formatSignedCelsius(latestRecord?.anomalyTMean ?? null)}
-      />
       <InsightItem
         className="lg:col-span-2"
         detail={`${formatInteger(summary.positiveDays)} giorni sopra norma su ${formatInteger(

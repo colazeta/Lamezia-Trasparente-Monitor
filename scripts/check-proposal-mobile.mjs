@@ -190,6 +190,11 @@ try {
       await has("#albo-comune-rilevazione") &&
       await run(`return Boolean(document.querySelector("#albo-comune-rilevazione")
         ?.closest("section")?.querySelector("a[href^='https://']"))`));
+  const directAlbo = 'header a[href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"]';
+  const fallbackAlbo = 'section[aria-labelledby="albo-comune-rilevazione"] a[href="https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio"]';
+  await checkLayout(directAlbo);
+  await checkLayout(fallbackAlbo);
+  console.log("Mobile Chrome 390px: direct official Albo and separate municipal fallback, both reachable.");
   await request(`${session}/back`, "POST", {});
   await until("Return to the public home", () => has(homeOpenData));
   await tap(homeOpenData);
@@ -251,6 +256,22 @@ try {
       link.innerText.includes("Open Data del Comune");
   `, [municipalSource]), true, "The official municipal Open Data source must be reachable in the first phone viewport");
   console.log("Mobile Chrome 390px: the official municipal Open Data portal is available directly above the theme filters.");
+  const curatedShortcut = 'nav[aria-label="Accesso ai dataset"] a[href="#opendata-datasets-title"]';
+  await checkLayout(curatedShortcut);
+  assert.equal(await run(`
+    const rect = document.querySelector(arguments[0]).getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom < innerHeight && rect.height >= 44;
+  `, [curatedShortcut]), true, "The shortcut to the curated datasets must be tappable on entry");
+  await tap(curatedShortcut);
+  await until("Curated dataset jump reaches the heading", () => run(`
+    const heading = document.getElementById("opendata-datasets-title");
+    const box = heading?.getBoundingClientRect();
+    return location.hash === "#opendata-datasets-title" && document.activeElement === heading &&
+      box?.top >= 0 && box?.bottom < innerHeight;
+  `));
+  console.log("Mobile Chrome 390px: one tap from Open Data reaches the curated datasets without leaving the portal.");
+  await request(`${session}/url`, "POST", { url: app + "/opendata/" });
+  await until("Back on the unfiltered catalog", () => has(tourismFilter));
   await checkLayout(tourismFilter);
   assert.equal(await run(`
     const filter = document.querySelector(arguments[0]);
@@ -390,6 +411,21 @@ try {
       !document.body.innerText.includes("0 sedute visibili");
   `));
   console.log("Mobile Chrome 390px: standalone session archive remains searchable without misleading zero totals or inactive supplemental filters.");
+  const transcriptNote = "#registrazioni-trascrizioni-consiglio";
+  const transcriptSummary = `${transcriptNote} summary`;
+  await until("Transcript service evidence is a separate disclosure", () => has(transcriptSummary));
+  await checkLayout(transcriptSummary);
+  await tap(transcriptSummary);
+  const transcriptSource = `${transcriptNote} a[href$="/display/292362?p_p_state=pop_up"]`;
+  await until("Official transcript service act with the right limitation", () => run(`
+    const details = document.querySelector(arguments[0]);
+    return Boolean(details?.open && details.querySelector(arguments[1]) &&
+      /9 e 13 ottobre, 3 e 19 novembre 2026/.test(details.innerText) &&
+      /Non contiene le registrazioni né le trascrizioni/.test(details.innerText));
+  `, [transcriptNote, transcriptSource]));
+  await checkLayout(transcriptSource);
+  console.log("Mobile Chrome 390px: the transcript service determination opens by touch and is not presented as the recording or transcript.");
+
   const sessionsField = await request(`${session}/element`, "POST", {
     using: "css selector", value: sessionsInput,
   });
@@ -505,7 +541,8 @@ try {
       notice.innerText.includes("Non riguarda le colonnine pubbliche"));
   `, [chargingNotice]));
   await checkLayout(`${chargingNotice} a[href="https://www.mimit.gov.it/it/incentivi/bonus-colonnine-domestiche"]`);
-  console.log("Mobile Chrome 390px: dated national home-charging grant notice with caveats and a reachable Ministry link.");
+  await checkLayout(`${chargingNotice} a[href="https://www.invitalia.it/incentivi-e-strumenti/bonus-colonnine-domestiche"]`);
+  console.log("Mobile Chrome 390px: dated national home-charging grant notice with caveats and reachable Ministry and Invitalia links.");
   await until("Airport parking guidance in Mobility", () =>
     run(`return Boolean(document.querySelector(arguments[0])?.innerText.includes("20 minuti gratuiti"))`, [parking]));
   const airportDataButton = "#opendata-open-lamezia-air-traffic-monthly";
@@ -567,6 +604,31 @@ try {
   }
   console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
 
+  const germaneto = 'section[aria-labelledby="opendata-germaneto"]';
+  await until("The Germaneto interchange is described without a guaranteed connection", () => run(`
+    const item = document.querySelector(arguments[0]);
+    return Boolean(item?.querySelector('time[datetime="2026-12-09"]') &&
+      item.innerText.includes("Catanzaro RFI (non Catanzaro Lido)") &&
+      item.innerText.includes("nei giorni feriali") &&
+      item.innerText.includes("non garantisce la coincidenza"));
+  `, [germaneto]));
+  for (const host of ["rfi.it/ArriviPartenze/", "ferroviedellacalabria.it/file/orari/", "regione.calabria.it/metropolitana-di-catanzaro"]) {
+    await checkLayout(`${germaneto} a[href*="${host}"]`);
+  }
+  console.log("Mobile Chrome 390px: Germaneto rail information, connection caveat and three reachable official sources.");
+
+  const intercityHoliday = 'section[aria-labelledby="opendata-intercity-holidays"]';
+  await until("The holiday Intercity operator calendar has separate directions", () => run(`
+    const notice = document.querySelector(arguments[0]);
+    return Boolean(notice?.innerText.includes("IC 539 verso Reggio Calabria") &&
+      notice.innerText.includes("IC 538 verso Roma Termini") &&
+      notice.innerText.includes("giorni alterni") &&
+      !notice.innerText.includes("525 e 526"));
+  `, [intercityHoliday]));
+  await checkLayout(`${intercityHoliday} a[href="https://www.trenitalia.com/it/intercity/collegamenti/intercity-roma-calabria.html"]`);
+  await checkLayout(`${intercityHoliday} a[href="https://www.trenitalia.com/it.html"]`);
+  console.log("Mobile Chrome 390px: holiday Intercity directions and two reachable operator links.");
+
   const paolaWorks = 'section[aria-labelledby="opendata-paola-rail-works"]';
   await until("The Paola replacement-bus notice shows the exact transfer stop and works dates", () => run(`
     const notice = document.querySelector(arguments[0]);
@@ -588,12 +650,16 @@ try {
       item.innerText.includes("60.878.340,87 €") &&
       item.innerText.includes("BA106C088B") &&
       item.innerText.includes("Non è un importo già pagato") &&
+      item.querySelector('time[datetime="2026-12-10"]') &&
+      item.innerText.includes("ha indicato fine dicembre") &&
+      item.innerText.includes("è una previsione, non un avvio verificato") &&
       item.innerText.includes("La consegna dei lavori non è verificata") &&
       item.innerText.includes("Accessi e parcheggi sono un appalto separato") &&
       services && !services.contains(item));
   `, [terminalWorks]));
   await checkLayout(`${terminalWorks} a[href*="codice=G02116"]`);
   await checkLayout(`${terminalWorks} a[href$="#page=7"]`);
+  await checkLayout(`${terminalWorks} a[href*="ansa.it/amp/calabria/"]`);
   console.log("Mobile Chrome 390px: one sourced terminal contract, amount before VAT, and no claim of payment, start or opening.");
 
   const tourismProject = 'section[aria-labelledby="opendata-airport-tourism-project"]';
@@ -628,6 +694,26 @@ try {
   await until("Leaving Mobility removes the travel fragment", () => run(
     "return !location.hash && !new URLSearchParams(location.search).has('tema')"));
   console.log("Mobile Chrome 390px: a shared travel link lands on the heading, and leaving Mobility removes its fragment.");
+
+  const terminalJump = 'nav[aria-label="Scorciatoie Mobilità"] a[href="#opendata-airport-terminal-works"]';
+  const atTerminalHeading = () => run(`
+    const heading = document.getElementById("opendata-airport-terminal-works")?.getBoundingClientRect();
+    const nav = document.querySelector("header")?.getBoundingClientRect();
+    return Boolean(location.hash === "#opendata-airport-terminal-works" && heading && nav &&
+      heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
+  `);
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
+  await until("Mobility terminal shortcut has rendered", () => has(terminalJump));
+  await checkLayout(terminalJump);
+  await tap(terminalJump);
+  await until("The Mobility terminal shortcut reaches its heading", atTerminalHeading);
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections#opendata-airport-terminal-works" });
+  await until("A cold Mobility terminal link reaches its heading", atTerminalHeading);
+  await tap('#opendata-back-to-topics');
+  await until("Leaving Mobility removes the terminal fragment", () => run(
+    "return !location.hash && !new URLSearchParams(location.search).has('tema')"));
+  console.log("Mobile Chrome 390px: terminal shortcut and shared URL land below the header; leaving Mobility clears the fragment.");
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
@@ -801,6 +887,47 @@ try {
   console.log("Mobile Chrome 390px: filter, open and return from an Albo act with 44px controls and the same result in focus.");
 
   await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
+
+  const officesClock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+    source: `const originalDate = Date;
+      const day = "2026-12-24T11:00:00Z";
+      globalThis.Date = class extends originalDate {
+        constructor(...args) { super(...(args.length ? args : [day])); }
+        static now() { return originalDate.parse(day); }
+      };`,
+  });
+  const offices = "#orari-uffici-natale-2026";
+  try {
+    await request(session + "/url", "POST", { url: app + "/albo/" + offices });
+    await until("Shared office-hours notice below the mobile header", () => run(`
+      const card = document.querySelector(arguments[0]);
+      const heading = card?.querySelector("h2")?.getBoundingClientRect();
+      const nav = document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash === arguments[0] && heading && nav &&
+        innerWidth === 390 && heading.top >= nav.bottom && heading.bottom < innerHeight / 2 &&
+        scrollY > 0 && card.textContent.includes("14:00–17:00") &&
+        card.textContent.includes("Comando di Polizia Locale"));
+    `, [offices]));
+    await checkLayout(offices + ' a[href*="orari-uffici-comunali"]');
+    console.log("Mobile Chrome 390px: direct Albo holiday-hours notice, official link and exception.");
+
+    const aep = "#contributi-attivita-ottobre-2024";
+    await request(session + "/url", "POST", { url: app + "/albo/" + aep });
+    await until("Shared business contribution notice below the mobile header", () => run(`
+      const card = document.querySelector(arguments[0]);
+      const heading = card?.querySelector("h2")?.getBoundingClientRect();
+      const nav = document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash === arguments[0] && heading && nav &&
+        innerWidth === 390 && heading.top >= nav.bottom && heading.bottom < innerHeight / 2 &&
+        scrollY > 0 && card.querySelector("strong")?.textContent.includes("Modulo C1") &&
+        card.querySelector("time")?.dateTime === "2026-12-25" && card.querySelectorAll("a").length === 2);
+    `, [aep]));
+    await checkLayout(aep + ' a[href*="contributi-per-gli-eventi-occorsi"]');
+    await checkLayout(aep + ' a[href^="https://www.regione.calabria.it/"]');
+    console.log("Mobile Chrome 390px: business damage deadline, prior C1 and two reachable official links.");
+  } finally {
+    await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: officesClock.identifier });
+  }
   console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
 
   const rottamazione = "#rottamazione-quinquies";
@@ -838,9 +965,30 @@ try {
   await checkRottamazioneAt("2026-12-15T23:00:00Z", false);
   console.log("Mobile Chrome 390px: Rottamazione deadline, two reachable 44px official links and automatic expiry in Rome.");
 
-  for (const [building, doc] of [
-    ["C86F24000150006", "290771"],
-    ["C86F24000180006", "290774"],
+  const pnrrFinder = 'section[aria-labelledby="v0-section-title"] a[href="#pnrr-filters"]';
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
+  await until("PNRR search shortcut", () => has(pnrrFinder));
+  await checkLayout(pnrrFinder);
+  assert.equal(await run(`
+    const r = document.querySelector(arguments[0]).getBoundingClientRect();
+    const boundedFilters = [...document.querySelectorAll(
+      'section[aria-labelledby="pnrr-filters"] select, section[aria-labelledby="cantieriometro-bridge"] select'
+    )].map(select => select.getBoundingClientRect()).every(rect => rect.left >= 0 && rect.right <= innerWidth);
+    return r.top >= 0 && r.bottom <= innerHeight && boundedFilters;
+  `, [pnrrFinder]), true, "Search shortcut must be visible without scrolling and the filters must fit the screen");
+  await tap(pnrrFinder);
+  await until("PNRR search visible after one tap", () => run(`
+    const heading = document.getElementById("pnrr-filters");
+    const input = heading.closest("section").querySelector("input[type=search]");
+    const r = input.getBoundingClientRect();
+    return location.hash === "#pnrr-filters" && document.activeElement === heading &&
+      r.top >= 0 && r.bottom < innerHeight;
+  `));
+  console.log("Mobile Chrome 390px: the PNRR search opens from the first screen in one tap, with focus at the filter heading.");
+
+  for (const [building, doc, notice, publicationDate] of [
+    ["C86F24000150006", "290771", "2094442", "2026-12-04"],
+    ["C86F24000180006", "290774", "2073407", "2026-11-04"],
   ]) {
     const path = `/pnrr/${building}`;
     const selector =
@@ -855,8 +1003,52 @@ try {
         /Progetto esecutivo approvato/.test(section.textContent) &&
         /non indica quando il nido aprirà/.test(section.textContent);
     `, [selector]), true, "Status, source and limitation must be visible without opening the dossier");
+    await until(`Official creditor notice for ${building}`, () => run(`
+      const link = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] a[href$="/news/' + arguments[0] + '"]');
+      const entry = link?.closest("li[data-event-date]");
+      return Boolean(innerWidth === 390 && entry?.dataset.eventDate === arguments[1] &&
+        !link.closest("details:not([open])") &&
+        entry.textContent.includes("pubblicazione sul sito comunale") &&
+        entry.textContent.includes("non attesta la data esatta di fine lavori"));
+    `, [notice, publicationDate]));
   }
   console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
+  console.log("Mobile Chrome 390px: the two nursery dossiers keep their creditor notices separate from the approved exterior projects.");
+
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003550001" });
+  await until("San Pietro Lametino partial payment evidence", () => run(`
+    const link = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] a[href$="/display/291879?p_p_state=pop_up"]');
+    const entry = link?.closest('li[data-event-date="2026-12-10"]');
+    return Boolean(innerWidth === 390 && entry && !link.closest("details:not([open])") &&
+      entry.textContent.includes("64.816,16 € IVA inclusa") &&
+      entry.textContent.includes("non prova l’avvenuto pagamento") &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: San Pietro Lametino SAL determination and partial-work caveat visible.");
+
+  await request(`${session}/url`, "POST", { url: app + "/proposte-civiche?proposta=teatro-costabile-cronoprogramma-vescio-2026" });
+  await until("Costabile dated source and lack of an official reopening date", () => run(`
+    const link = document.querySelector('a[href="https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html"]');
+    const page = link?.closest('section[aria-label="Contesto documentale sul Teatro Costabile"]');
+    return Boolean(innerWidth === 390 && page && link.getBoundingClientRect().height >= 44 && !link.closest("details:not([open])") &&
+      page.textContent.includes("non una risposta all’interrogazione") &&
+      page?.textContent.includes("né la data di riapertura") &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: Costabile links to the pre-existing institutional document without confirming reopening.");
+
+  await request(`${session}/url`, "POST", {
+    url: app + "/opendata/?tema=population-society&dataset=lamezia-demographic-trend",
+  });
+  const structureJump = 'a[href="#chi-vive"]';
+  const singleAge = '#chi-vive a[href="https://cruscotto-italia.dati.gov.it/data/demografia/079160.json"]';
+  await until("Demographic fallback and age-section shortcut", async () =>
+    await has(structureJump) && await has(singleAge));
+  await checkLayout(structureJump);
+  await tap(structureJump);
+  await until("Age structure anchor", () => run(`return location.hash === "#chi-vive"`));
+  await checkLayout(singleAge);
+  console.log("Mobile Chrome 390px: opens the age structure from Open Data and exposes the verified single-age JSON.");
 
   await request(`${session}/url`, "POST", { url: app + "/" });
   const searchBox = input;
@@ -941,7 +1133,90 @@ try {
     await cdp("Network.setCacheDisabled", { cacheDisabled: false });
   }
 
+  const wasteRegion = 'section[aria-labelledby="opendata-waste-sources"]';
+  await request(session + "/url", "POST", { url: app + "/opendata/?tema=climate-territory" });
+  await until("Waste collection calendar is reachable", () => has(wasteRegion + " details summary"));
+  const wasteNicastro = wasteRegion + ' a[href$="Ordinanza_Sindacale_n_35_2026.pdf#page=2"]';
+  await checkLayout(wasteNicastro);
+  assert.equal(await run(`
+    const link = document.querySelector(arguments[0]);
+    const calendar = link.closest('section').querySelector('details');
+    return !calendar.open &&
+      Boolean(link.compareDocumentPosition(calendar) & Node.DOCUMENT_POSITION_FOLLOWING);
+  `, [wasteNicastro]), true, "Nicastro evening businesses find the official exception before the ordinary calendars");
+  console.log("Mobile Chrome 390px: Nicastro evening business ordinance before ordinary waste calendars.");
+  await checkLayout(wasteRegion + " summary");
+  await checkLayout(wasteRegion + ' a[href$="#zone-lamezia"]');
+  await tap(wasteRegion + " summary");
+  const wasteCentre = wasteRegion + ' details[open] a[href$="#viola"]';
+  await until("Lamezia Centro calendar appears after tapping", () => has(wasteCentre));
+  await checkLayout(wasteCentre);
+  assert.equal(await run(`
+    const zone = document.querySelector(arguments[0]);
+    const links = Array.from(zone.closest('details').querySelectorAll('a'));
+    const root = zone.closest('section');
+    return innerWidth === 390 && links.length === 8 &&
+      zone.textContent.trim() === 'Lamezia Centro' &&
+      zone.href === 'https://www.lameziamultiservizi.it/ambiente/raccolta-differenziata/#viola' &&
+      Boolean(root.querySelector('a[href*="catasto-rifiuti.isprambiente.it"]'));
+  `, [wasteCentre]), true, "Waste collection zones go to the operator; statistics remain separate");
+  console.log("Mobile Chrome 390px: eight waste collection calendars and a separate map and statistics.");
+
   // A separate non-emulated session keeps the existing mobile assertions intact.
+  // The key climate values must render without opening the methods or panning the chart.
+  const climatePath = "/opendata/?tema=climate-territory&dataset=lamezia-climate-daily";
+  const climateQuick = 'section[aria-labelledby="clima-ultimo-dato"]';
+  await request(session + "/url", "POST", { url: app + climatePath });
+  await until("Current climate values", () => has(climateQuick + " time[datetime]"));
+  assert.equal(await run(`
+    const summary = document.querySelector(arguments[0]);
+    const chart = document.querySelector('svg[aria-labelledby="climate-chart-title"]');
+    const card = summary.closest('#clima-territorio');
+    const values = Array.from(summary.querySelectorAll('dd'));
+    return innerWidth === 390 && navigator.maxTouchPoints > 0 &&
+      document.documentElement.scrollWidth <= innerWidth + 1 &&
+      Boolean(summary.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      !card.querySelector('details').open && values.length === 3 && values.every(value => {
+        const rect = value.getBoundingClientRect();
+        return rect.height > 0 && rect.left >= 0 && rect.right <= innerWidth + 1 &&
+          /°C|mm/.test(value.textContent);
+      });
+  `, [climateQuick]), true, "Climate values are readable before the chart and collapsed details at 390px");
+  console.log("Mobile Chrome 390px: climate date, three values above chart, no horizontal overflow.");
+  const octoberClimate = 'section[aria-labelledby="clima-ottobre-2026"]';
+  assert.equal(await run(`
+    const year = document.querySelector('select[aria-label="Anno del dataset climatico"]');
+    year.value = "2026";
+    year.dispatchEvent(new Event('change', { bubbles: true }));
+    return year.value;
+  `), "2026");
+  await until("October rain contrasts the grid and the regional stations", () => run(`
+    const note = document.querySelector(arguments[0]);
+    return note && note.textContent.includes("Lamezia su griglia +20%") &&
+      note.textContent.includes("Calabria −8%") && note.textContent.includes("non è una misura di stazione");
+  `, [octoberClimate]));
+  await checkLayout(octoberClimate + ' a[download]');
+  await checkLayout(octoberClimate + ' a[href*="arpacal.it"]');
+  console.log("Mobile Chrome 390px: October regional comparison with distinct grid and ARPACAL sources.");
+
+  await request(session + "/url", "POST", {
+    url: app + "/interventi-locali/allegheny-county-discounted-fares-pilot-2022",
+  });
+  const closureLink = 'a[href="https://comune.lamezia-terme.cz.it/it/news/1968862"]';
+  await until("Municipal consultation closing notice is shown", () => has(closureLink));
+  assert.equal(await run(`
+    const link = document.querySelector(arguments[0]);
+    const r = link.getBoundingClientRect();
+    const page = document.querySelector('main') ?? document.body;
+    return innerWidth === 390 && r.left >= 0 && r.right <= innerWidth + 1 &&
+      document.documentElement.scrollWidth <= innerWidth + 1 &&
+      page.textContent.includes("oltre 450 questionari compilati") &&
+      page.textContent.includes("non un risultato sulla domanda di mobilità o un atto di adozione") &&
+      !page.querySelector('a[href*="/161099"]');
+  `, [closureLink]), true, "Local adaptation distinguishes consultation participation from findings or adoption");
+  console.log("Mobile Chrome 390px: Lamezia traffic consultation is closed, with a direct official source.");
+
+
   await request(session, "DELETE");
   session = undefined;
   const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {

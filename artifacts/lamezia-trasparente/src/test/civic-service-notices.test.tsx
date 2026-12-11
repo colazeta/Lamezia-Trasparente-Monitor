@@ -118,3 +118,65 @@ describe("Natale Insieme civic notice", () => {
     expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
   });
 });
+
+describe("holiday municipal office hours", () => {
+  const name = /uffici comunali: orari del 23, 24, 30 e 31 dicembre/i;
+
+  it("pairs each date with its hours, preserves the exception and cites the Comune", () => {
+    render(<CivicServiceNotices now={new Date("2026-12-11T12:00:00Z")} />);
+    const section = screen.getByRole("region", { name });
+    expect(section).toHaveAttribute("id", "orari-uffici-natale-2026");
+    const card = within(section);
+    const [closed, open] = card.getAllByRole("listitem");
+    expect(closed).toHaveTextContent(/24 e 31 dicembre: 07:30–13:30, chiusi il pomeriggio/);
+    expect(open).toHaveTextContent(/23 e 30 dicembre: 07:30–13:30 e 14:00–17:00/);
+    expect([...section.querySelectorAll("time")].map(x => x.dateTime))
+      .toEqual(["2026-12-24", "2026-12-31", "2026-12-23", "2026-12-30"]);
+    expect(card.getByText(/non riguarda il Comando di Polizia Locale/i)).toBeInTheDocument();
+    expect(card.getByRole("link", { name: /avviso e disposizione/i })).toHaveAttribute(
+      "href", "https://www.comune.lamezia-terme.cz.it/it/news/modifica-temporanea-per-festivita-natalizie-orari-uffici-comunali?type=1",
+    );
+  });
+
+  it("expires at the end of 31 December in Lamezia", () => {
+    const { rerender } = render(<CivicServiceNotices now={new Date("2026-12-09T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-10T12:00:00Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-31T22:59:59Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-31T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+  });
+});
+
+describe("contribution for October 2024 business damage", () => {
+  const name = /danni di ottobre 2024: contributi alle attività economiche/i;
+
+  it("explains the prior C1 requirement, local event and new deadline before official links", () => {
+    render(<CivicServiceNotices now={new Date("2026-12-11T12:00:00Z")} />);
+    const section = screen.getByRole("region", { name });
+    expect(section).toHaveAttribute("id", "contributi-attivita-ottobre-2024");
+    const card = within(section);
+    expect(card.getByText("Solo per chi aveva già presentato il Modulo C1")).toHaveProperty("tagName", "STRONG");
+    expect(section).toHaveTextContent(/a Lamezia Terme tra il 19 e il 21 ottobre 2024.*nuova domanda al Comune/);
+    expect(card.getByText("venerdì 25 dicembre 2026")).toHaveAttribute("datetime", "2026-12-25");
+    expect(card.getByRole("link", { name: /avviso del Comune/i })).toHaveAttribute(
+      "href", "https://comune.lamezia-terme.cz.it/it/news/contributi-per-gli-eventi-occorsi-negli-anni-2023-e-2024-a-favore-delle-attivita-economiche-e-produttive",
+    );
+    expect(card.getByRole("link", { name: /moduli e istruzioni della Regione/i })).toHaveAttribute(
+      "href", "https://www.regione.calabria.it/o-c-d-p-c-n-1219-del-18-settembre-2026-disposizioni-operative-a-definire-le-modalita-di-applicazione-delle-procedure-contenute-nellordinanza-del-capo-del-dipartimento-della-protez/",
+    );
+    expect(card.queryByText(/via PEC|Euro|febbraio 2026/i)).not.toBeInTheDocument();
+  });
+
+  it("expires after the verified deadline day in Europe/Rome", () => {
+    const { rerender } = render(<CivicServiceNotices now={new Date("2026-12-10T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-25T22:59:59Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-25T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /uffici comunali: orari/i })).toBeInTheDocument();
+  });
+});

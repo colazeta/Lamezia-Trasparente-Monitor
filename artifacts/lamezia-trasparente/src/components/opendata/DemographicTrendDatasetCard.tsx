@@ -1,6 +1,6 @@
 import { ExternalLink, FileJson, Info, Users } from "lucide-react";
 import { PopulationHistoryPanel } from "@/components/demographics/PopulationHistoryPanel";
-import { PopulationStructurePanel } from "@/components/demographics/PopulationStructurePanel";
+import { POPULATION_STRUCTURE_ANCHOR, PopulationStructurePanel } from "@/components/demographics/PopulationStructurePanel";
 import { PopulationCitizenshipPanel } from "@/components/demographics/PopulationCitizenshipPanel";
 import { PopulationBirthCountryPanel } from "@/components/demographics/PopulationBirthCountryPanel";
 import { PopulationHouseholdsPanel } from "@/components/demographics/PopulationHouseholdsPanel";
@@ -12,7 +12,6 @@ import { LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA_URL } from "@/data/lameziaHouse
 import { apiUrl } from "@/lib/apiBaseUrl";
 
 const POPULATION_API = "/api/demographics/series/population-resident-jan1";
-const STRUCTURE_API = "/api/demographics/structure";
 const CITIZENSHIP_API = "/api/demographics/citizenship";
 const BIRTHPLACE_API = "/api/demographics/birthplace";
 const HOUSEHOLDS_API = "/api/demographics/households";
@@ -55,10 +54,10 @@ export function DemographicTrendDatasetCard() {
                 API popolazione
               </a>
             </Button>
-            <Button asChild variant="outline" size="sm">
-              <a href={STRUCTURE_API} target="_blank" rel="noreferrer">
-                <FileJson className="h-4 w-4" />
-                API struttura
+            <Button asChild variant="outline" size="sm" className="min-h-11">
+              <a href={`#${POPULATION_STRUCTURE_ANCHOR}`}>
+                <Users className="h-4 w-4" aria-hidden="true" />
+                Vai ai dati per età
               </a>
             </Button>
             <Button asChild variant="outline" size="sm">

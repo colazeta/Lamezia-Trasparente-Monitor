@@ -490,10 +490,12 @@ describe("Scouting 8 dicembre — Costabile, UNICEF, mercato: gate congiunto",()
     "publicState": "segnalata",
     "formal": false,
     "events": [
-      "emersione"
+      "emersione",
+      "aggiornamento"
     ],
     "dates": [
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-11"
     ],
     "scope": "area",
     "areas": [
@@ -584,3 +586,28 @@ describe("Scouting 9 dicembre — Italia delle Identità",()=>{
 
 
 describe("Scouting 10 dicembre — Numistrano, seguito riferito",()=>{it("mantiene la discussione senza inferire rigetto o attuazione",()=>{const p=PUBLIC_PROPOSALS.find(x=>x.id==="corso-numistrano-isola-pedonale-natalizia-branca-raso-2026")!;expect(p.events.at(-1)?.sourceUrl).toBe("https://lanuovacalabria.it/lamezia-terme-branca-immacolata-senza-eventi-su-corso-numistrano");expect(p.events.at(-1)?.type).toBe("aggiornamento");expect(p.status).toBe("discussa");expect(getProposalInstitutionalState(p).implementation).toBe("none");expect(getProposalInstitutionalState(p).publicState).toBe("con_seguito");});});
+
+
+describe("Scouting 11 dicembre — isola ecologica Rotoli",()=>{it("verifica acquisizione, canone, semantica, destinatario, competenza, stato e geografia sullo stesso ID",()=>{
+const id="isola-ecologica-rotoli-organizzazione-masi-2026";const matches=PUBLIC_PROPOSALS.filter(p=>p.id===id);expect(matches).toHaveLength(1);const p=matches[0]!;expect(p.sourceUrl).toBe("https://www.lameziaterme.it/rotoli-masi-chiarezza-su-code-attese-isola-ecologica/");expect(p.promoterId).toBe("gennarino-masi");expect(p.institutionalRecipient).toBe("Sindaco e assessore comunale competente per ambiente e rifiuti");expect(p.firstSeen).toBe("2026-12-10");expect(p.lastUpdated).toBe("2026-12-10");expect(p.events.map(e=>e.type)).toEqual(["emersione"]);expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl);expect(p.status).toBe("proposta_emersa");expect(getCanonicalProposalPresentationIds()).toContain(id);const c=getCanonicalProposalPresentation(p);expect(c.proposalId).toBe(id);expect(c.request).toBeTruthy();expect(c.measures).toHaveLength(6);const catalogue=getAllPaPublicServiceSubjects();expect(catalogue).toHaveLength(15);expect(new Set(catalogue.map(x=>x.code)).size).toBe(15);catalogue.forEach(x=>expect(x.label&&x.uri&&x.schemeUri&&x.authority).toBeTruthy());const primary=getProposalPrimaryPaSubject(p);expect(primary.code).toBe("11");expect(primary.source).toBe("schema.gov.it / AgID");expect(getProposalSecondaryPaSubjects(p)).toEqual([]);const a=getProposalInstitutionalCompetence(p);expect(a.sourceAddressee).toBe(p.institutionalRecipient);expect(a.publicAddressee).toBeTruthy();expect(a.assessmentStatus).toBe("partially_verified");expect(a.primaryAuthority?.sourceUrl).toBe("https://www.comune.lamezia-terme.cz.it/it/news/115178/isola-ecologica");expect(getProposalInstitutionalCompetence({id:"unrelated-11-dec",institutionalRecipient:p.institutionalRecipient}).assessmentStatus).toBe("not_assessed");const state=getProposalInstitutionalState(p);expect(state.hasFormalization).toBe(false);expect(state.publicState).toBe("segnalata");expect(state.implementation).toBe("none");expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");const g=getProposalGeography(id)!;expect(g.scope).toBe("area");expect(g.areas).toEqual(["nicastro"]);expect(g.points).toHaveLength(0);expect(isProposalGeoreferenced(id)).toBe(false);expect(new Set(PUBLIC_PROPOSALS.map(x=>x.id)).size).toBe(PUBLIC_PROPOSALS.length);
+});});
+
+
+describe("Teatro Costabile: contesto ministeriale senza seguito inferito", () => {
+  it("espone solo l’antecedente ufficiale e lascia distinta la richiesta di dicembre", () => {
+    const p = PUBLIC_PROPOSALS.find((proposal) => proposal.id === "teatro-costabile-cronoprogramma-vescio-2026")!;
+    expect(p.evidenceLevel).toBe("fonte_stampa");
+    expect(p.linkedActs).toHaveLength(0);
+    const context = p.events.at(-1)!;
+    expect(context).toMatchObject({
+      type: "aggiornamento",
+      evidenceLevel: "fonte_ufficiale",
+      sourceUrl: "https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html",
+    });
+    expect(context.summary).toMatch(/24 settembre.*10308-P del 28 settembre 2026.*non una risposta all’interrogazione/);
+    expect(context.summary).toContain("né la data di riapertura");
+    expect(getProposalInstitutionalState(p)).toMatchObject({
+      publicState: "segnalata", hasFormalization: false, hasInstitutionalFollowUp: false, implementation: "none",
+    });
+  });
+});

@@ -11,42 +11,43 @@ const romeDay = new Intl.DateTimeFormat("sv-SE", {
 const verifiedDay = "2026-12-08";
 const lastHoliday = "2027-01-01";
 
-const intercityAnnouncement = {
-  published: "2026-11-24",
+const holidayIntercity = {
+  announcedOn: "2026-11-24",
   starts: "2026-12-18",
   ends: "2027-01-10",
-  source: "https://www.regione.calabria.it/trasporti-due-nuovi-intercity-sulla-jonica-per-le-festivita-natalizie-gallo-e-calabrese-primo-passo-verso-un-rafforzamento-strutturale-del-servizio/",
+  source: "https://www.trenitalia.com/it/intercity/collegamenti/intercity-roma-calabria.html",
   operator: "https://www.trenitalia.com/it.html",
 } as const;
 
 function HolidayIntercityNotice({ today }: { today: string }) {
-  // Dated regional announcement, not a timetable. Remove it when the
-  // announced service period ends; check the operator before any new claim.
-  if (today < intercityAnnouncement.published || today > intercityAnnouncement.ends) return null;
+  // Periodic services: use the operator’s calendar and hide after the final day.
+  if (today < holidayIntercity.announcedOn || today > holidayIntercity.ends) return null;
   return (
     <section
       aria-labelledby="opendata-intercity-holidays"
       className="mt-2 max-w-prose rounded-lg border border-card-border bg-muted/50 p-3"
     >
       <h4 id="opendata-intercity-holidays" className="text-sm font-bold text-foreground">
-        Intercity delle feste: fermata annunciata a Lamezia
+        Intercity delle feste: fermata a Lamezia Centrale
       </h4>
       <p className="mt-1 text-sm text-muted-foreground">
-        Nel comunicato del <time dateTime={intercityAnnouncement.published}>24 novembre 2026</time>,
-        la Regione Calabria annuncia gli Intercity 525 e 526 tra Roma Termini e Reggio Calabria
-        via Ionica, con fermata a Lamezia Terme Centrale in entrambe le direzioni.
-        Il periodo annunciato va dal{" "}
-        <time dateTime={intercityAnnouncement.starts}>18 dicembre 2026</time> al{" "}
-        <time dateTime={intercityAnnouncement.ends}>10 gennaio 2027</time>.
+        Fermata a Lamezia Terme Centrale in entrambe le direzioni dal{" "}
+        <time dateTime={holidayIntercity.starts}>18 dicembre 2026</time> al{" "}
+        <time dateTime={holidayIntercity.ends}>10 gennaio 2027</time>, in giorni alterni:
       </p>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Sono previste 12 corse per direzione nell’intero periodo, non un servizio giornaliero.
-        Per orari, giorni di circolazione e disponibilità verifica la singola corsa su Trenitalia.
+      <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
+        <li><strong className="text-foreground">IC 539 verso Reggio Calabria:</strong>{" "}
+          giorni pari dal 18 al 30 dicembre, dispari dal 1° al 9 gennaio.</li>
+        <li><strong className="text-foreground">IC 538 verso Roma Termini:</strong>{" "}
+          giorni dispari dal 19 al 31 dicembre, pari dal 2 al 10 gennaio.</li>
+      </ul>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Orari e fermate possono variare: verifica la singola corsa prima di partire.
       </p>
       <ul className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
         {[
-          [intercityAnnouncement.source, "Leggi l’annuncio della Regione"],
-          [intercityAnnouncement.operator, "Verifica il viaggio su Trenitalia"],
+          [holidayIntercity.source, "Calendario Intercity su Trenitalia"],
+          [holidayIntercity.operator, "Cerca la tua corsa"],
         ].map(([href, label]) => (
           <li key={href}>
             <a
@@ -192,6 +193,40 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
         </a>
         <HolidayIntercityNotice today={today} />
       </div>
+      <section aria-labelledby="opendata-germaneto" className="mt-3 border-t border-card-border pt-3">
+        <h3 id="opendata-germaneto" className="text-sm font-bold text-foreground">
+          Da Lamezia verso Campus e Cittadella
+        </h3>
+        <p className="mt-1 max-w-prose text-sm text-muted-foreground">
+          Cerca un regionale che fermi a Catanzaro RFI (non Catanzaro Lido). La stazione
+          Germaneto di Ferrovie della Calabria è adiacente: da lì la Linea C ferma a
+          Cittadella e Campus. L’orario della tratta Germaneto–Catanzaro Sala è in
+          vigore dal <time dateTime="2026-12-09">9 dicembre 2026</time> e indica corse
+          nei giorni feriali.
+        </p>
+        <p className="mt-1 max-w-prose text-sm text-muted-foreground">
+          Controlla entrambi gli orari per il giorno del viaggio. La vicinanza delle
+          due stazioni non garantisce la coincidenza; il percorso a piedi e la sua
+          accessibilità non sono stati verificati.
+        </p>
+        <ul className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
+          {[
+            ["https://iechub.rfi.it/ArriviPartenze/ArrivalsDepartures/Monitor?Arrivals=False&PlaceId=75&Search=", "Partenze RFI da Lamezia Centrale"],
+            ["https://web.ferroviedellacalabria.it/file/orari/czsala-germaneto09122026.pdf", "Orari Linea C da Germaneto (PDF)"],
+            ["https://www.regione.calabria.it/metropolitana-di-catanzaro-inaugurata-la-linea-c-occhiuto-diventa-realta-opera-attesa-da-decenni/", "Linea C e fermate sul sito della Regione"],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href={href}
+              >
+                {label}
+                <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div id="opendata-airport-parking" className="mt-3 border-t border-card-border pt-3">
         <h3 className="text-sm font-bold text-foreground">Sosta all’aeroporto di Lamezia</h3>
         <dl className="mt-2 grid gap-2 sm:grid-cols-2">

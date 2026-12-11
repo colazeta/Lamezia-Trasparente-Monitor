@@ -154,6 +154,7 @@ const eu = (code: OfficialFallbackDataThemeCode): ProposalPaSubjectRef => ({
 });
 
 const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
+  "Organizzazione del centro comunale di raccolta rifiuti a Rotoli": { primary: ps("11"), secondary: [], mappingNote: "Il servizio di raccolta rifiuti è la materia sostanziale (Ambiente); organizzazione e trasparenza sono facet operative, non materie tematiche. Nessuna inferenza di competenza." },
   "Diritti dell'infanzia e ascolto istituzionale": { primary: ps("2"), mappingNote: "Il tema sostanziale è il benessere e la tutela dei minori; l'audizione è una modalità operativa e non prova competenza o adesione a un programma." },
   "Organizzazione del commercio su aree pubbliche": { primary: ps("12"), mappingNote: "La misura riguarda il calendario del mercato e quindi Impresa e commercio; non si inferiscono competenze dalla materia." },
   "Relazioni sindacali e organico della Polizia Locale": { primary: ps("3"), secondary: [ps("8")], mappingNote: "Il confronto sulle relazioni di lavoro è la misura principale (Vita lavorativa); sicurezza pubblica è secondaria per il servizio interessato. Nessuna inferenza di competenza." },

@@ -16,11 +16,20 @@ const ROTTAMAZIONE_ADER = "https://www.agenziaentrateriscossione.gov.it/link-est
 const HOLIDAY_CHECKED_DATE = "2026-12-09";
 const HOLIDAY_DEADLINE_DATE = "2027-01-31";
 const HOLIDAY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2089337";
+const OFFICE_NOTICE_DATE = "2026-12-10";
+const OFFICE_NOTICE_END = "2026-12-31";
+const OFFICE_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/modifica-temporanea-per-festivita-natalizie-orari-uffici-comunali?type=1";
+const AEP_CHECKED_DATE = "2026-12-11";
+const AEP_DEADLINE_DATE = "2026-12-25";
+const AEP_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/contributi-per-gli-eventi-occorsi-negli-anni-2023-e-2024-a-favore-delle-attivita-economiche-e-produttive";
+const AEP_REGION = "https://www.regione.calabria.it/o-c-d-p-c-n-1219-del-18-settembre-2026-disposizioni-operative-a-definire-le-modalita-di-applicazione-delle-procedure-contenute-nellordinanza-del-capo-del-dipartimento-della-protez/";
 const SERVICE_FRAGMENT_IDS = {
   card: "civic-service-notice",
   voucher: "voucher-trasporto-scolastico",
   tax: "rottamazione-quinquies",
   holiday: "natale-insieme-proposte",
+  offices: "orari-uffici-natale-2026",
+  aep: "contributi-attivita-ottobre-2024",
 } as const;
 const allowedServiceFragments = new Set<string>(Object.values(SERVICE_FRAGMENT_IDS));
 
@@ -155,6 +164,67 @@ function HolidayProposalsNotice() {
   );
 }
 
+function HolidayOfficeHoursNotice() {
+  return (
+    <section
+      id={SERVICE_FRAGMENT_IDS.offices}
+      aria-labelledby="orari-uffici-natale-2026-title"
+      className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
+    >
+      <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
+      <h2 id="orari-uffici-natale-2026-title" className="mt-2 text-lg font-bold text-foreground">
+        Uffici comunali: orari del 23, 24, 30 e 31 dicembre
+      </h2>
+      <ul className="mt-2 max-w-3xl space-y-2 text-sm leading-6 text-muted-foreground">
+        <li>
+          <strong className="text-foreground"><time dateTime="2026-12-24">24</time> e{" "}
+          <time dateTime="2026-12-31">31 dicembre</time>:</strong> 07:30–13:30, chiusi il pomeriggio.
+        </li>
+        <li>
+          <strong className="text-foreground"><time dateTime="2026-12-23">23</time> e{" "}
+          <time dateTime="2026-12-30">30 dicembre</time>:</strong> 07:30–13:30 e 14:00–17:00.
+        </li>
+      </ul>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        La chiusura pomeridiana non riguarda il Comando di Polizia Locale.
+        Per un appuntamento verifica gli orari del singolo sportello.
+      </p>
+      <a className={sourceClass} href={OFFICE_NOTICE}>
+        Avviso e disposizione del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
+function BusinessDamageContributionNotice() {
+  return (
+    <section
+      id={SERVICE_FRAGMENT_IDS.aep}
+      aria-labelledby="contributi-attivita-ottobre-2024-title"
+      className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
+    >
+      <p className="eyebrow text-primary">Avviso di servizio · Comune e Regione</p>
+      <h2 id="contributi-attivita-ottobre-2024-title" className="mt-2 text-lg font-bold text-foreground">
+        Danni di ottobre 2024: contributi alle attività economiche
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Solo per chi aveva già presentato il Modulo C1</strong>{" "}
+        per i danni a un’attività situata a Lamezia Terme tra il 19 e il 21 ottobre 2024.
+        Occorre presentare una nuova domanda al Comune entro{" "}
+        <time dateTime={AEP_DEADLINE_DATE}>venerdì 25 dicembre 2026</time>.
+      </p>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={AEP_NOTICE}>
+          Avviso del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+        <a className={sourceClass} href={AEP_REGION}>
+          Moduli e istruzioni della Regione <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
   const today = localDay.format(now);
 
@@ -175,6 +245,8 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
     <>
       {today >= ROTTAMAZIONE_CHECKED_DATE && today <= ROTTAMAZIONE_DEADLINE_DATE && <RottamazioneNotice />}
       {today >= CHECKED_DATE && today <= DEADLINE_DATE && <CartaDedicataNotice />}
+      {today >= AEP_CHECKED_DATE && today <= AEP_DEADLINE_DATE && <BusinessDamageContributionNotice />}
+      {today >= OFFICE_NOTICE_DATE && today <= OFFICE_NOTICE_END && <HolidayOfficeHoursNotice />}
       {today >= VOUCHER_NOTICE_DATE && today <= VOUCHER_DEADLINE_DATE && <SchoolTransportVoucherNotice />}
       {today >= HOLIDAY_CHECKED_DATE && today <= HOLIDAY_DEADLINE_DATE && <HolidayProposalsNotice />}
     </>

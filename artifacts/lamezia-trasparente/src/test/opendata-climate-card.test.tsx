@@ -257,9 +257,12 @@ describe("OpenData climate territory card", () => {
       ),
     ).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /Turismo: 1 dataset/i }));
-    expect(
-      screen.getByRole("button", { name: /Apri scheda dataset Arrivi e pernottamenti/i }),
-    ).toBeInTheDocument();
+    const tourism = screen.getByRole("button", {
+      name: /Apri scheda dataset Arrivi e pernottamenti/i,
+    });
+    expect(tourism).toHaveTextContent("Periodo: Gennaio–dicembre 2025");
+    expect(tourism).not.toHaveTextContent("Ultimo dato:");
+    expect(tourism).toHaveAccessibleDescription(/Periodo: Gennaio–dicembre 2025/);
     fireEvent.click(screen.getByRole("button", { name: /Tutti i dataset/i }));
 
     fireEvent.click(
@@ -319,9 +322,45 @@ describe("OpenData climate territory card", () => {
     ).toBeInTheDocument();
     expect(section.getByText("Linea zero")).toBeInTheDocument();
 
-    fireEvent.click(section.getByText("Dettagli del dataset"));
+    const quick = section.getByRole("region", { name: "Ultimo giorno completo" });
+    const details = section.getByText("Dettagli del dataset");
+    expect(details.closest("details")).not.toHaveAttribute("open");
+    expect(quick.querySelector("time")).toHaveAttribute("datetime", meta.latest_complete_date);
+    expect(within(quick).getByText("Temperatura media")).toBeVisible();
+    expect(within(quick).getByText("Pioggia")).toBeVisible();
+    expect(within(quick).getByText("Rispetto alla normale")).toBeVisible();
+    const latest = LAMEZIA_CLIMATE_DATA.daily.at(-1)!;
+    const number = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
+    expect(within(quick).getByText(`${number.format(latest.tMean!)} °C`, { selector: "dd" })).toBeVisible();
+    expect(within(quick).getByText(`${number.format(latest.precipitation!)} mm`, { selector: "dd" })).toBeVisible();
+    const chart = section.getByRole("img", { name: /Grafico delle anomalie climatiche giornaliere/i });
+    expect(quick.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    expect(section.getByText("Ultimo giorno completo")).toBeInTheDocument();
+    const year = screen.getByLabelText("Anno del dataset climatico");
+    const previousYear = LAMEZIA_CLIMATE_LATEST_YEAR - 1;
+    fireEvent.change(year, { target: { value: "2026" } });
+    const october = section.getByRole("region", { name: "Pioggia · ottobre 2026" });
+    expect(within(october).getByText("Lamezia su griglia +20%")).toBeVisible();
+    expect(october).toHaveTextContent("101,5 mm contro 84,8 mm");
+    expect(within(october).getByText("Calabria −8%")).toBeVisible();
+    expect(october).toHaveTextContent("La griglia non è una misura di stazione.");
+    expect(within(october).getByRole("link", { name: "Scarica la serie su griglia" })).toHaveAttribute(
+      "href", expect.stringContaining("lameziaClimateDaily"),
+    );
+    expect(within(october).getByRole("link", { name: "Rapporto ARPACAL" })).toHaveAttribute(
+      "href", expect.stringMatching(/^https:\/\/www\.arpacal\.it\/.+autunno-2026_def\.pdf#page=3$/),
+    );
+    fireEvent.change(year, { target: { value: "2024" } });
+    expect(section.queryByRole("region", { name: "Pioggia · ottobre 2026" })).not.toBeInTheDocument();
+    fireEvent.change(year, { target: { value: String(previousYear) } });
+    const historical = section.getByRole("region", { name: "Ultimo dato dell’anno selezionato" });
+    const historicalLast = LAMEZIA_CLIMATE_DATA.daily.filter(record => record.year === previousYear).at(-1)!;
+    expect(historical.querySelector("time")).toHaveAttribute("datetime", historicalLast.date);
+    expect(section.queryByText(/ultimo giorno disponibile proviene da Open-Meteo Forecast/i)).not.toBeInTheDocument();
+    fireEvent.change(year, { target: { value: String(LAMEZIA_CLIMATE_LATEST_YEAR) } });
+
+    fireEvent.click(details);
+
     expect(section.getByText("Bilancio dell'anno")).toBeInTheDocument();
     expect(section.getByText("Quota sopra normale")).toBeInTheDocument();
     expect(section.getByText("Stress termico")).toBeInTheDocument();
@@ -585,7 +624,32 @@ describe("OpenData climate territory card", () => {
     window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
     const { unmount } = render(<Opendata />);
     const section = await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
+    const calendar = within(section).getByText("Apri il calendario per zona", { selector: "summary" });
+    const exception = within(section).getByRole("link", { name: "Vie e orari nell’ordinanza (PDF)" });
+    expect(exception).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/wp-content/uploads/Ordinanza_Sindacale_n_35_2026.pdf#page=2",
+    );
+    expect(exception).toHaveClass("min-h-11");
+    expect(exception.compareDocumentPosition(calendar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(section).getByText(/Solo per gli esercizi aperti la sera nelle vie indicate/)).toBeInTheDocument();
+    const details = calendar.closest("details")!;
+    expect(details).not.toHaveAttribute("open");
+    expect(calendar).toHaveClass("min-h-11");
+    fireEvent.click(calendar);
+    expect(details).toHaveAttribute("open");
+    const zoneLinks = within(details).getAllByRole("link");
+    expect(zoneLinks.map(link => new URL(link.getAttribute("href")!).hash)).toEqual([
+      "#viola", "#bianca", "#grigia", "#arancione", "#blu", "#rossa", "#gialla", "#verde",
+    ]);
+    expect(zoneLinks.every(link => link.classList.contains("min-h-11"))).toBe(true);
+    expect(within(section).getByRole("link", { name: /Non conosci la zona/ })).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/ambiente/raccolta-differenziata/#zone-lamezia",
+    );
+    expect(within(section).getByRole("link", { name: "avvisi del gestore" })).toHaveAttribute(
+      "href", "https://www.lameziamultiservizi.it/news/",
+    );
     const ispra = within(section).getByRole("link", { name: "Serie comunale nel Catasto ISPRA" });
+    expect(calendar.compareDocumentPosition(ispra) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const report = within(section).getByRole("link", { name: "Relazione Multiservizi 2025 (PDF)" });
     const ispraUrl = new URL(ispra.getAttribute("href")!);
     expect(ispraUrl.hostname).toBe("www.catasto-rifiuti.isprambiente.it");
@@ -622,6 +686,23 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByRole("button", {
       name: /Apri scheda dataset Traffico aeroportuale mensile/i,
     })).toHaveFocus();
+  });
+
+  it("offers a direct jump to the curated datasets separately from the municipal portal", () => {
+    render(<Opendata />);
+    const shortcut = screen.getByRole("link", { name: "Vai ai dataset raccolti qui" });
+    const official = screen.getByRole("link", { name: "Cerca sul portale Open Data del Comune" });
+    const heading = screen.getByRole("heading", { name: "Famiglie di dataset" });
+    expect(shortcut).toHaveAttribute("href", `#${heading.id}`);
+    expect(heading).toHaveAttribute("tabindex", "-1");
+    expect(shortcut.compareDocumentPosition(official) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    window.history.replaceState({}, "", "/opendata#opendata-datasets-title");
+    fireEvent.click(screen.getByRole("button", { name: /Apri scheda dataset Traffico aeroportuale mensile/i }));
+    expect(window.location.hash).toBe("");
+    expect(screen.queryByRole("link", { name: "Vai ai dataset raccolti qui" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Torna ai dataset" }));
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Traffico aeroportuale mensile/i })).toHaveFocus();
   });
 
   it("does not report zero matches when the municipal catalog cannot load", () => {
@@ -746,6 +827,7 @@ describe("OpenData climate territory card", () => {
       screen.getByText(/il relativo pannello mostra un estratto ISTAT datato/i),
     ).toBeInTheDocument();
     expect(screen.getByText("Fonte canonica: ISTAT")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Vai ai dati per età" })).toHaveAttribute("href", "#chi-vive");
     expect(
       screen.getByRole("link", { name: /API popolazione/i }),
     ).toHaveAttribute(

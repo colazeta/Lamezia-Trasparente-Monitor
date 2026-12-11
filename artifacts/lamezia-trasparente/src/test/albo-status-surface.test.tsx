@@ -2,7 +2,7 @@ import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
-import { JCITYGOV_ALBO_OFFICIAL_URL } from "@/lib/jcitygovAlboSnapshot";
+import { MUNICIPAL_ALBO_PAGE } from "@/lib/jcitygovAlboSnapshot";
 import { StatoMonitoraggio } from "@/pages/StatoMonitoraggio";
 import { renderPage } from "./pages-harness";
 
@@ -34,8 +34,8 @@ describe("Albo Pretorio source status surface", () => {
     });
     expect(currentHeading.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const currentPanel = within(currentHeading.closest("section")!);
-    expect(currentPanel.getByRole("link", { name: /portale ufficiale/i }))
-      .toHaveAttribute("href", JCITYGOV_ALBO_OFFICIAL_URL);
+    expect(currentPanel.getByRole("link", { name: "Pagina informativa del Comune" }))
+      .toHaveAttribute("href", MUNICIPAL_ALBO_PAGE);
     expect(currentPanel.queryByText("Acquisiti")).not.toBeInTheDocument();
 
     for (const label of [

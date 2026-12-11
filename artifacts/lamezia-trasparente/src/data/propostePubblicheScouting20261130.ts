@@ -1,6 +1,43 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
+  "id": "isola-ecologica-rotoli-organizzazione-masi-2026",
+  "title": "Rotoli, Masi: «chiarezza su code e attese all’isola ecologica»",
+  "summary": "Gennarino Masi chiede verifiche sull’organizzazione del centro di raccolta di Rotoli, sui flussi e sul personale, sugli standard del servizio e misure per ridurre le attese e tutelare gli utenti già in fila alla chiusura.",
+  "promoterId": "gennarino-masi",
+  "promoter": "Gennarino Masi (PD)",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "10 dicembre 2026",
+  "year": "2026",
+  "theme": "Organizzazione del centro comunale di raccolta rifiuti a Rotoli",
+  "threadId": "rotoli-isola-ecologica-organizzazione-servizio",
+  "threadLabel": "Isola ecologica di Rotoli: accessi e organizzazione del servizio",
+  "territorialArea": "Centro comunale di raccolta rifiuti, contrada Rotoli",
+  "institutionalRecipient": "Sindaco e assessore comunale competente per ambiente e rifiuti",
+  "channel": "interrogazione",
+  "sourceLabel": "LameziaTerme.it — comunicato firmato da Gennarino Masi",
+  "sourceUrl": "https://www.lameziaterme.it/rotoli-masi-chiarezza-su-code-attese-isola-ecologica/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del 10 dicembre riferisce il deposito di un’interrogazione orale; non acquisiti testo protocollato, numero di protocollo o risposta. Le attese, le code e la chiusura ai cittadini già in fila sono segnalazioni riferite dal promotore, non misurazioni indipendenti. Il sito comunale identifica il centro di contrada Rotoli e Lamezia Multiservizi quale gestore; il gestore pubblica gli orari. Non acquisiti contratto di servizio, ordini di servizio o dati sui carichi: nessuna attribuzione esclusiva di competenza, nessun recepimento o attuazione documentati.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-10",
+  "lastUpdated": "2026-12-10",
+  "events": [
+    {
+      "id": "isola-ecologica-rotoli-organizzazione-masi-2026-emersione",
+      "date": "2026-12-10",
+      "type": "emersione",
+      "title": "Richiesta di verifiche e interventi sull’isola ecologica di Rotoli",
+      "summary": "Gennarino Masi chiede verifiche sull’organizzazione del centro di raccolta di Rotoli, sui flussi e sul personale, sugli standard del servizio e misure per ridurre le attese e tutelare gli utenti già in fila alla chiusura.",
+      "sourceLabel": "LameziaTerme.it — comunicato firmato da Gennarino Masi",
+      "sourceUrl": "https://www.lameziaterme.it/rotoli-masi-chiarezza-su-code-attese-isola-ecologica/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
   "id": "sicurezza-organici-italia-delle-identita-2026",
   "title": "Rapina Farmacia Furci, Italia delle Identità: «Più controlli e sicurezza»",
   "summary": "Il coordinamento territoriale di Italia delle Identità chiede di aumentare il personale delle forze dell’ordine a Lamezia Terme, intensificare i controlli e coordinare i servizi di prevenzione.",
@@ -60,7 +97,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "linkedActs": [],
   "evidenceLevel": "fonte_stampa",
   "firstSeen": "2026-12-07",
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-11",
   "events": [
     {
       "id": "teatro-costabile-cronoprogramma-vescio-2026-emersione",
@@ -71,6 +108,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       "sourceLabel": "LameziaTerme.it — comunicato di Lidia Vescio",
       "sourceUrl": "https://www.lameziaterme.it/teatro-costabile-vescio-interroga-comune-quando-riaprira/",
       "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "teatro-costabile-cronoprogramma-vescio-2026-contesto-mic-10308",
+      "date": "2026-12-11",
+      "type": "aggiornamento",
+      "title": "Teatro Costabile: un atto della Soprintendenza sul cantiere",
+      "summary": "La scheda ufficiale del Ministero della Cultura registra indicazioni operative dopo il sopralluogo del 24 settembre, atto prot. 10308-P del 28 settembre 2026 per il recupero del Teatro Politeama (CUP C86C22000070009). È un antecedente alla richiesta di dicembre, non una risposta all’interrogazione. La scheda non conferma il termine dei lavori né la data di riapertura.",
+      "sourceLabel": "Ministero della Cultura · Soprintendenza per Catanzaro e Crotone",
+      "sourceUrl": "https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html",
+      "evidenceLevel": "fonte_ufficiale"
     }
   ]
 },

@@ -93,6 +93,27 @@ describe("PNRR page static feed", () => {
     ).toBeGreaterThan(0);
   });
 
+  it("links directly from the page header to project search and accepts an exact CUP", () => {
+    renderCivic(<Router><Pnrr /></Router>);
+
+    const shortcut = within(
+      screen.getByRole("region", { name: "PNRR e progetti finanziati" }),
+    ).getByRole("link", { name: "Cerca un progetto" });
+    expect(shortcut).toHaveAttribute("href", "#pnrr-filters");
+    expect(screen.getByRole("heading", { name: "Filtra i progetti" }))
+      .toHaveAttribute("tabindex", "-1");
+
+    const filters = screen.getByRole("region", { name: "Filtra i progetti" });
+    const targetCup = "C81B21003550001";
+    fireEvent.change(within(filters).getByRole("searchbox"), {
+      target: { value: targetCup },
+    });
+    const projects = screen.getByRole("region", { name: "Progetti PNRR — schede civiche" });
+    const links = within(projects).getAllByRole("link", { name: /Apri la scheda stabile del CUP/i });
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", `/pnrr/${targetCup}`);
+  });
+
   it("opens one stable project view per CUP and copies its identifiers", async () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects[0];
     const location = memoryLocation({
@@ -195,16 +216,17 @@ describe("PNRR page static feed", () => {
     expect(notices[0].description).toContain("non attesta la data esatta");
   });
 
-  it("shows the notice on the Nike docket but does not attribute it to Estia", () => {
-    const location = memoryLocation({ path: "/pnrr/C86F24000150006" });
+  it.each([
+    ["C86F24000150006", "2026-12-04", "https://comune.lamezia-terme.cz.it/it/news/2094442"],
+    ["C86F24000180006", "2026-11-04", "https://www.comune.lamezia-terme.cz.it/it/news/2073407"],
+  ])("shows only the creditor notice for the building %s", (cup, publicationDate, source) => {
+    const location = memoryLocation({ path: `/pnrr/${cup}` });
     renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
     const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
     const link = within(timeline).getByRole("link", { name: "Pubblicazione dell’avviso ai creditori" });
-    expect(link).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/2094442");
-    expect(link.closest("li")).toHaveAttribute("data-event-date", "2026-12-04");
-
-    const estia = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000180006")!;
-    expect(buildPnrrEvidenceTimeline(estia).events.some((event) => event.kind === "municipal_notice")).toBe(false);
+    expect(link).toHaveAttribute("href", source);
+    expect(link.closest("li")).toHaveAttribute("data-event-date", publicationDate);
+    expect(link.closest("li")).toHaveTextContent(/non attesta la data esatta di fine lavori, il collaudo, il saldo o l’apertura al pubblico/);
   });
 
   it.each([
@@ -252,6 +274,22 @@ describe("PNRR page static feed", () => {
     expect(others.some((project) => buildPnrrEvidenceTimeline(project).events.some(
       (event) => event.href === "https://comune.lamezia-terme.cz.it/it/news/2094885",
     ))).toBe(false);
+  });
+
+  it("shows the two San Pietro Lametino SALs without treating the work as finished", () => {
+    const cup = "C81B21003550001";
+    const location = memoryLocation({ path: `/pnrr/${cup}` });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
+    const link = within(timeline).getByRole("link", { name: /liquidazione di due stati di avanzamento/i });
+    expect(link).toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/291879?p_p_state=pop_up");
+    expect(link.closest("li")).toHaveAttribute("data-event-date", "2026-12-10");
+    expect(link.closest("li")).toHaveTextContent(/64.816,16 € IVA inclusa.*SAL 2.*stralcio 3.*SAL 1.*stralcio 4/);
+    expect(link.closest("li")).toHaveTextContent(/non prova l’avvenuto pagamento, il collaudo o la fine dell’intervento/);
+    expect(link.closest("details:not([open])")).toBeNull();
+    expect(screen.getByText(/Nessun atto nei dati importati per questo CUP/)).toBeVisible();
+    expect(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((project) => project.cup !== cup)
+      .some((project) => buildPnrrEvidenceTimeline(project).events.some((event) => event.id === "albo-san-pietro-lametino-2026-4043"))).toBe(false);
   });
 
   it("orders only dated evidence and keeps year-only dates explicit", () => {

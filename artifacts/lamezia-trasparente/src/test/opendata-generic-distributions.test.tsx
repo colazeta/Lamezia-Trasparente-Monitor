@@ -78,15 +78,34 @@ describe("OpenData generic canonical distributions", () => {
     expect(screen.queryByRole("link", { name: "Vai agli orari e avvisi di viaggio" })).not.toBeInTheDocument();
   });
 
-  it("shows one source-linked terminal contract, not a payment, start or opening", () => {
+  it("links to the reachable terminal card and clears its fragment when leaving Mobility", async () => {
+    window.history.replaceState({}, "", "/opendata/?tema=mobility-connections#opendata-airport-terminal-works");
+    render(<Opendata />);
+    const link = screen.getByRole("link", { name: "Vai alla scheda del nuovo terminal" });
+    expect(link).toHaveAttribute("href", "#opendata-airport-terminal-works");
+    expect(link).toHaveClass("min-h-11");
+    const heading = await screen.findByRole("heading", { name: "Aeroporto di Lamezia: aerostazione e impianti" });
+    expect(heading).toHaveAttribute("id", "opendata-airport-terminal-works");
+    expect(heading).not.toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Torna a tutti i temi" }));
+    expect(window.location.hash).toBe("");
+    expect(screen.queryByRole("link", { name: "Vai alla scheda del nuovo terminal" })).not.toBeInTheDocument();
+  });
+
+  it("shows one source-linked terminal contract, not a payment, start or opening", async () => {
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     render(<Opendata />);
-    const card = screen.getByRole("region", { name: "Aeroporto di Lamezia: aerostazione e impianti" });
+    const card = await screen.findByRole("region", { name: "Aeroporto di Lamezia: aerostazione e impianti" });
     expect(within(card).getByText("3 dicembre 2026")).toHaveAttribute("datetime", "2026-12-03");
     expect(within(card).getByText("60.878.340,87 €")).toBeVisible();
     expect(card).toHaveTextContent("esclusi IVA ed eventuali oneri di legge");
     expect(card).toHaveTextContent("BA106C088B");
     expect(card).toHaveTextContent(/Non è un importo già pagato.*La consegna dei lavori non è verificata/);
+    expect(within(card).getByText("10 dicembre 2026")).toHaveAttribute("datetime", "2026-12-10");
+    expect(card).toHaveTextContent(/presidente della Regione ha indicato fine dicembre.*è una previsione, non un avvio verificato/);
+    const announcement = within(card).getByRole("link", { name: "Annuncio riportato da ANSA" });
+    expect(announcement).toHaveAttribute("href", expect.stringContaining("www.ansa.it/amp/calabria/notizie/2026/12/10/"));
+    expect(announcement).toHaveClass("min-h-11");
     expect(card).toHaveTextContent("Accessi e parcheggi sono un appalto separato");
     expect(within(card).getByRole("link", { name: "Esito sul portale SACAL" })).toHaveAttribute(
       "href", expect.stringContaining("&codice=G02116&currentFrame=7"),

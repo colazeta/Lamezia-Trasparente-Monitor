@@ -13,6 +13,9 @@ describe("dated ISTAT age and sex reference", () => {
     expect(screen.getByText(/stima ISTAT per Lamezia Terme/i)).toBeInTheDocument();
     expect(within(table).getAllByRole("row")).toHaveLength(4);
     expect(within(table).getByText("15.388")).toBeInTheDocument();
+    const detailed = screen.getByRole("link", { name: /dati per singola età.*Cruscotto Italia.*JSON/i });
+    expect(detailed).toHaveAttribute("href", "https://cruscotto-italia.dati.gov.it/data/demografia/079160.json");
+    expect(detailed.closest("#chi-vive")).toHaveAttribute("tabindex", "-1");
     expect(screen.getByRole("link", { name: /ISTAT, Demo.*POSAS/ })).toHaveAttribute("href", "https://demo.istat.it/app/?a=2026&i=POS&l=it");
   });
 });

@@ -297,6 +297,9 @@ export function ProposalDossierCard({
 }) {
   const orderedEvents = [...proposal.events].sort((a, b) => a.date.localeCompare(b.date));
   const latestEvent = orderedEvents[orderedEvents.length - 1];
+  const costabileContext = proposal.id === "teatro-costabile-cronoprogramma-vescio-2026"
+    ? orderedEvents.find(event => event.id === "teatro-costabile-cronoprogramma-vescio-2026-contesto-mic-10308")
+    : undefined;
   const georeferenced = isProposalGeoreferenced(proposal.id);
   const canonical = getCanonicalProposalPresentation(proposal);
   const primarySubject = getProposalPrimaryPaSubject(proposal);
@@ -342,7 +345,7 @@ export function ProposalDossierCard({
         {latestEvent ? (
           <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border pt-2 text-xs">
             <History className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-            <span className="font-semibold text-foreground">Ultimo sviluppo</span>
+            <span className="font-semibold text-foreground">{latestEvent === costabileContext ? "Verifica documentale" : "Ultimo sviluppo"}</span>
             <span className="text-muted-foreground">{formatDate(latestEvent.date)}</span>
             <Badge variant="outline">{PROPOSAL_EVENT_LABELS[latestEvent.type]}</Badge>
             <span className="min-w-0 flex-1 truncate text-muted-foreground">{latestEvent.title}</span>
@@ -359,6 +362,17 @@ export function ProposalDossierCard({
           </Link>
         )}
         <ProposalSessionLinks proposalId={proposal.id} />
+
+        {focused && costabileContext?.sourceUrl && (
+          <section aria-label="Contesto documentale sul Teatro Costabile" className="mt-2 border-t border-border pt-2 text-sm text-muted-foreground">
+            <p>{costabileContext.summary}</p>
+            <a href={costabileContext.sourceUrl} target="_blank" rel="noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4">
+              Scheda del Ministero della Cultura
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          </section>
+        )}
 
         {focused && proposal.id === TOURISM_DISCLOSURE_PROPOSAL_ID && (
           <div className="mt-2 border-t border-border pt-2 text-sm text-muted-foreground">
