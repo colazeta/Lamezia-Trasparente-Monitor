@@ -1081,6 +1081,26 @@ try {
     await cdp("Network.setCacheDisabled", { cacheDisabled: false });
   }
 
+  const wasteRegion = 'section[aria-labelledby="opendata-waste-sources"]';
+  await request(session + "/url", "POST", { url: app + "/opendata/?tema=climate-territory" });
+  await until("Waste collection calendar is reachable", () => has(wasteRegion + " details summary"));
+  await checkLayout(wasteRegion + " summary");
+  await checkLayout(wasteRegion + ' a[href$="#zone-lamezia"]');
+  await tap(wasteRegion + " summary");
+  const wasteCentre = wasteRegion + ' details[open] a[href$="#viola"]';
+  await until("Lamezia Centro calendar appears after tapping", () => has(wasteCentre));
+  await checkLayout(wasteCentre);
+  assert.equal(await run(`
+    const zone = document.querySelector(arguments[0]);
+    const links = Array.from(zone.closest('details').querySelectorAll('a'));
+    const root = zone.closest('section');
+    return innerWidth === 390 && links.length === 8 &&
+      zone.textContent.trim() === 'Lamezia Centro' &&
+      zone.href === 'https://www.lameziamultiservizi.it/ambiente/raccolta-differenziata/#viola' &&
+      Boolean(root.querySelector('a[href*="catasto-rifiuti.isprambiente.it"]'));
+  `, [wasteCentre]), true, "Waste collection zones go to the operator; statistics remain separate");
+  console.log("Mobile Chrome 390px: eight waste collection calendars and a separate map and statistics.");
+
   // A separate non-emulated session keeps the existing mobile assertions intact.
   // The key climate values must render without opening the methods or panning the chart.
   const climatePath = "/opendata/?tema=climate-territory&dataset=lamezia-climate-daily";
