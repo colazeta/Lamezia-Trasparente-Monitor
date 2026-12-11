@@ -190,6 +190,11 @@ try {
       await has("#albo-comune-rilevazione") &&
       await run(`return Boolean(document.querySelector("#albo-comune-rilevazione")
         ?.closest("section")?.querySelector("a[href^='https://']"))`));
+  const directAlbo = 'header a[href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"]';
+  const fallbackAlbo = 'section[aria-labelledby="albo-comune-rilevazione"] a[href="https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio"]';
+  await checkLayout(directAlbo);
+  await checkLayout(fallbackAlbo);
+  console.log("Mobile Chrome 390px: direct official Albo and separate municipal fallback, both reachable.");
   await request(`${session}/back`, "POST", {});
   await until("Return to the public home", () => has(homeOpenData));
   await tap(homeOpenData);

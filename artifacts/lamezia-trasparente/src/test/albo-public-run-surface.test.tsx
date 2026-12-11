@@ -87,18 +87,18 @@ describe("Albo public run surface", () => {
     ).toMatch(/\/albo$/);
   }, 15000);
 
-  it("links to the Comune's current Albo entry before the monitored archive", () => {
+  it("links directly to the current official Albo before the monitored archive", () => {
     renderPage(Albo);
 
     const officialLink = screen.getByRole("link", {
-      name: "Albo Pretorio corrente del Comune",
+      name: "Apri l’Albo ufficiale",
     });
     const archiveLink = screen.getByRole("link", {
       name: "Fonte dell’archivio del monitor",
     });
     expect(officialLink).toHaveAttribute(
       "href",
-      "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio",
+      "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
     );
     expect(archiveLink).toHaveAttribute("href", ALBO_PUBLIC_RUN_SUMMARY.source_url);
     expect(officialLink.getAttribute("href")).not.toBe(
