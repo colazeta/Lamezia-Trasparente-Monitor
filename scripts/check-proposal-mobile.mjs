@@ -861,6 +861,21 @@ try {
     `, [offices]));
     await checkLayout(offices + ' a[href*="orari-uffici-comunali"]');
     console.log("Mobile Chrome 390px: direct Albo holiday-hours notice, official link and exception.");
+
+    const aep = "#contributi-attivita-ottobre-2024";
+    await request(session + "/url", "POST", { url: app + "/albo/" + aep });
+    await until("Shared business contribution notice below the mobile header", () => run(`
+      const card = document.querySelector(arguments[0]);
+      const heading = card?.querySelector("h2")?.getBoundingClientRect();
+      const nav = document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash === arguments[0] && heading && nav &&
+        innerWidth === 390 && heading.top >= nav.bottom && heading.bottom < innerHeight / 2 &&
+        scrollY > 0 && card.querySelector("strong")?.textContent.includes("Modulo C1") &&
+        card.querySelector("time")?.dateTime === "2026-12-25" && card.querySelectorAll("a").length === 2);
+    `, [aep]));
+    await checkLayout(aep + ' a[href*="contributi-per-gli-eventi-occorsi"]');
+    await checkLayout(aep + ' a[href^="https://www.regione.calabria.it/"]');
+    console.log("Mobile Chrome 390px: business damage deadline, prior C1 and two reachable official links.");
   } finally {
     await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: officesClock.identifier });
   }
