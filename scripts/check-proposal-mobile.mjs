@@ -838,6 +838,32 @@ try {
   console.log("Mobile Chrome 390px: filter, open and return from an Albo act with 44px controls and the same result in focus.");
 
   await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
+
+  const officesClock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+    source: `const originalDate = Date;
+      const day = "2026-12-24T11:00:00Z";
+      globalThis.Date = class extends originalDate {
+        constructor(...args) { super(...(args.length ? args : [day])); }
+        static now() { return originalDate.parse(day); }
+      };`,
+  });
+  const offices = "#orari-uffici-natale-2026";
+  try {
+    await request(session + "/url", "POST", { url: app + "/albo/" + offices });
+    await until("Shared office-hours notice below the mobile header", () => run(`
+      const card = document.querySelector(arguments[0]);
+      const heading = card?.querySelector("h2")?.getBoundingClientRect();
+      const nav = document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash === arguments[0] && heading && nav &&
+        innerWidth === 390 && heading.top >= nav.bottom && heading.bottom < innerHeight / 2 &&
+        scrollY > 0 && card.textContent.includes("14:00–17:00") &&
+        card.textContent.includes("Comando di Polizia Locale"));
+    `, [offices]));
+    await checkLayout(offices + ' a[href*="orari-uffici-comunali"]');
+    console.log("Mobile Chrome 390px: direct Albo holiday-hours notice, official link and exception.");
+  } finally {
+    await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: officesClock.identifier });
+  }
   console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
 
   const rottamazione = "#rottamazione-quinquies";
