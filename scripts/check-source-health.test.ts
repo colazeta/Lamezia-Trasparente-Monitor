@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { mkdtemp, writeFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   detectAnomalies,
   normalizePayload,
@@ -411,4 +413,47 @@ test("updates an existing issue when a substantive detail changes", () => {
     ),
     true,
   );
+});
+
+function runDryMonitor(...args: string[]) {
+  const script = fileURLToPath(new URL("./check-source-health.ts", import.meta.url));
+  return spawnSync(process.execPath, [script, "--dry-run", ...args], {
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      SOURCE_HEALTH_AUDIT_PATH: "",
+      SOURCE_HEALTH_URL: "",
+      SOURCE_HEALTH_SKIP_UNCONFIGURED: "",
+    },
+  });
+}
+
+test("unconfigured monitor makes no healthy claim", () => {
+  const result = runDryMonitor();
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /Source health not checked: no endpoint or audit file configured/);
+  assert.doesNotMatch(result.stdout, /No source-health anomalies/);
+});
+
+test("configured inputs distinguish no observations from checked sources", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "source-health-status-"));
+  try {
+    const audit = join(dir, "audit.json");
+    for (const emptyPayload of [{ sources: [] }, { sources: [{ source: "albo", status: "unrecognized" }] }]) {
+      await writeFile(audit, JSON.stringify(emptyPayload));
+      const empty = runDryMonitor("--audit-file", audit);
+      assert.equal(empty.status, 0, empty.stderr);
+      assert.match(empty.stderr, /Source health not verified: input contains no usable source observations/);
+      assert.doesNotMatch(empty.stdout, /No source-health anomalies/);
+    }
+
+    await writeFile(audit, JSON.stringify({ sources: [{ source: "albo", status: "ok" }] }));
+    const checked = runDryMonitor("--audit-file", audit);
+    assert.equal(checked.status, 0, checked.stderr);
+    assert.match(checked.stdout, /Source health evaluated: 1 valid observation/);
+    assert.match(checked.stdout, /No source-health anomalies requiring issue updates/);
+    assert.doesNotMatch(checked.stderr, /not checked|not verified/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
