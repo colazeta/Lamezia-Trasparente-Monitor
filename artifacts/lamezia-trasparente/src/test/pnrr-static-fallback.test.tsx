@@ -93,6 +93,27 @@ describe("PNRR page static feed", () => {
     ).toBeGreaterThan(0);
   });
 
+  it("links directly from the page header to project search and accepts an exact CUP", () => {
+    renderCivic(<Router><Pnrr /></Router>);
+
+    const shortcut = within(
+      screen.getByRole("region", { name: "PNRR e progetti finanziati" }),
+    ).getByRole("link", { name: "Cerca un progetto" });
+    expect(shortcut).toHaveAttribute("href", "#pnrr-filters");
+    expect(screen.getByRole("heading", { name: "Filtra i progetti" }))
+      .toHaveAttribute("tabindex", "-1");
+
+    const filters = screen.getByRole("region", { name: "Filtra i progetti" });
+    const targetCup = "C81B21003550001";
+    fireEvent.change(within(filters).getByRole("searchbox"), {
+      target: { value: targetCup },
+    });
+    const projects = screen.getByRole("region", { name: "Progetti PNRR — schede civiche" });
+    const links = within(projects).getAllByRole("link", { name: /Apri la scheda stabile del CUP/i });
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", `/pnrr/${targetCup}`);
+  });
+
   it("opens one stable project view per CUP and copies its identifiers", async () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects[0];
     const location = memoryLocation({
