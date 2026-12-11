@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useRoute, Link } from "wouter";
-import { useHistoryState } from "wouter/use-browser-location";
 import {
   useGetSeduta,
   useGetPublicationStoria,
@@ -102,6 +101,37 @@ function SessionShareLink({ sessionId }: { sessionId: string }) {
   );
 }
 
+function archiveLinkOnEntry() {
+  const historyState = typeof window === "undefined" ? null : window.history.state;
+  const filters = new URLSearchParams(historyState?.sessionArchiveSearch);
+  const query = historyState?.sessionArchiveQuery ?? filters.get("q");
+  const back = new URLSearchParams();
+  if (typeof query === "string" && query.trim()) back.set("q", query.slice(0, 160));
+  const month = filters.get("mese");
+  const day = filters.get("giorno");
+  const kind = filters.get("tipo");
+  if (month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)) back.set("mese", month);
+  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) back.set("giorno", day);
+  if (kind === "consiglio" || kind === "commissioni") back.set("tipo", kind);
+  if (filters.get("senzaData") === "1") back.set("senzaData", "1");
+  return back.size ? `/convocazioni?${back}` : "/convocazioni";
+}
+
+function SessionReturnLink() {
+  // A fragment jump creates a history entry with no state. Keep the entry
+  // link for this sitting only, even after jumping to the agenda and acts.
+  const [href] = useState(archiveLinkOnEntry);
+  return (
+    <Link
+      href={href}
+      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+    >
+      <ArrowLeft className="h-4 w-4" />
+      {href === "/convocazioni" ? "Torna alle convocazioni" : "Torna ai risultati"}
+    </Link>
+  );
+}
+
 export function SedutaDetail() {
   const [, params] = useRoute("/convocazioni/:id");
   const routeId = params?.id ?? "";
@@ -160,34 +190,10 @@ export function SedutaDetail() {
       storiaSiblings.length > 0 ||
       storia.originatingSeduta !== null);
 
-  const historyState = useHistoryState<{
-    sessionArchiveQuery?: string;
-    sessionArchiveSearch?: string;
-  } | null>();
-  const filters = new URLSearchParams(historyState?.sessionArchiveSearch);
-  const query = historyState?.sessionArchiveQuery ?? filters.get("q");
-  const back = new URLSearchParams();
-  if (typeof query === "string" && query.trim()) back.set("q", query.slice(0, 160));
-  const month = filters.get("mese");
-  const day = filters.get("giorno");
-  const kind = filters.get("tipo");
-  if (month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)) back.set("mese", month);
-  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) back.set("giorno", day);
-  if (kind === "consiglio" || kind === "commissioni") back.set("tipo", kind);
-  if (filters.get("senzaData") === "1") back.set("senzaData", "1");
-  const hasArchiveQuery = back.size > 0;
-  const archiveHref = hasArchiveQuery ? `/convocazioni?${back}` : "/convocazioni";
-
   return (
     <div className="session-detail-page civic-wrap">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <Link
-          href={archiveHref}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {hasArchiveQuery ? "Torna ai risultati" : "Torna alle convocazioni"}
-        </Link>
+        <SessionReturnLink key={routeId} />
         {reviewedSession?.provenance && (
           <SessionShareLink key={reviewedSession.id} sessionId={reviewedSession.id} />
         )}

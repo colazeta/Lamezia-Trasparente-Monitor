@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -69,6 +69,34 @@ describe("CouncilSessionV0Card", () => {
       );
       expect(screen.getByRole("link", { name: "Torna ai risultati" })).toHaveAttribute(
         "href", `/convocazioni?${filters}`,
+      );
+    } finally {
+      window.history.replaceState(initial.state, "", initial.href);
+    }
+  });
+
+  it("keeps the filtered return link through agenda and document jumps, scoped to this sitting", () => {
+    const session = reviewedRecord("albo-2026-2491-consiglio-comunale-2026-07-21");
+    const initial = { href: window.location.href, state: window.history.state };
+    const pathname = `/convocazioni/${session.id}`;
+    const filters = "q=21+luglio+2026&giorno=2026-07-21&tipo=consiglio";
+    try {
+      window.history.replaceState({ sessionArchiveSearch: filters }, "", pathname);
+      render(
+        <QueryClientProvider client={new QueryClient()}>
+          <SedutaDetail />
+        </QueryClientProvider>,
+      );
+      for (const fragment of ["ordine-del-giorno", "documenti-ufficiali"]) {
+        // A native fragment navigation creates a history entry without Wouter state.
+        act(() => window.history.pushState(null, "", pathname + "#" + fragment));
+        expect(screen.getByRole("link", { name: "Torna ai risultati" })).toHaveAttribute(
+          "href", `/convocazioni?${filters}`,
+        );
+      }
+      act(() => window.history.pushState(null, "", "/convocazioni/albo-2026-290179-commissione-vi-2026-12-10"));
+      expect(screen.getByRole("link", { name: "Torna alle convocazioni" })).toHaveAttribute(
+        "href", "/convocazioni",
       );
     } finally {
       window.history.replaceState(initial.state, "", initial.href);
