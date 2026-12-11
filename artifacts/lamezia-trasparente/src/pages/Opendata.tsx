@@ -529,9 +529,18 @@ function CuratedDatasetList({
                 const status = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(
                   item.dataset.id,
                 );
+                const coverage = item.dataset.temporalCoverage;
+                const period = status
+                  ? `Ultimo dato: ${status.latest_observation_label}`
+                  : coverage?.from && coverage.to
+                    ? `Periodo: ${coverage.label}`
+                    : null;
+                const metadataId = `${datasetButtonId(item.dataset.id)}-metadata`;
+
                 return (
                   <li key={item.dataset.id}>
                     <button
+                      aria-describedby={metadataId}
                       aria-label={`Apri scheda dataset ${item.dataset.label}`}
                       id={datasetButtonId(item.dataset.id)}
                       className="group grid w-full gap-3 p-4 text-left transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:grid-cols-[1fr_auto] sm:items-center"
@@ -546,18 +555,17 @@ function CuratedDatasetList({
                           <h4 className="font-display text-base font-bold text-foreground sm:text-lg">
                             {item.dataset.label}
                           </h4>
-                          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                            <span>{item.dataset.subtheme}</span>
-                            <span aria-hidden="true">·</span>
-                            <span>{item.dataset.sourceLabel}</span>
-                            {status ? (
+                          <p
+                            className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground"
+                            id={metadataId}
+                          >
+                            {period && (
                               <>
+                                <span className="font-medium">{period}</span>
                                 <span aria-hidden="true">·</span>
-                                <span>
-                                  Ultimo dato: {status.latest_observation_label}
-                                </span>
                               </>
-                            ) : null}
+                            )}
+                            <span>{item.dataset.sourceLabel}</span>
                           </p>
                         </div>
                       </div>
