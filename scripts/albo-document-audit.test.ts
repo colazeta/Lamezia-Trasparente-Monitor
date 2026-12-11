@@ -255,8 +255,9 @@ test("history preserves multiple identities and a later skipped decision without
   const git = (...args: string[]) =>
     execFileSync("git", args, { cwd: root, stdio: "pipe" });
   git("init", "-q");
+  const latest = "data/public/albo/latest.json";
   const commit = () => {
-    git("add", manifestPath);
+    git("add", manifestPath, latest);
     git(
       "-c",
       "user.name=Test",
@@ -276,6 +277,25 @@ test("history preserves multiple identities and a later skipped decision without
     storage_path: retained.storage_path,
     size_bytes: retained.bytes.length,
   }));
+  // One ID has a restriction under today's rules. The other has a different
+  // URL and cannot be treated as an exact match.
+  await writeFile(
+    path.join(root, latest),
+    JSON.stringify({
+      retrieved_at: date,
+      excluded: [],
+      items: old.map((doc, i) => ({
+        ...doc,
+        known_limits: [],
+        act_type: "ART.143 CPC (CODICE PROCEDURA CIVILE)",
+        subject: "Notifica di atto",
+        office: "Comune",
+        publication_start: "2026-07-04",
+        publication_end: "2026-07-15",
+        document_url: i === 0 ? doc.document_url : source_url + "unrelated.pdf",
+      })),
+    }),
+  );
   await writeFile(
     path.join(root, manifestPath),
     JSON.stringify({ documents: old, decisions: old }),
@@ -304,6 +324,12 @@ test("history preserves multiple identities and a later skipped decision without
   assert.equal(result.summary.matched, 1);
   assert.equal(result.summary.multipleIds, 1);
   assert.equal(result.summary.latestSkippedNoUrl, 1);
+  assert.equal(result.summary.restrictedUnderCurrentPolicy, 1);
+  assert.equal(result.summary.incompleteEvidence, 1);
+  assert.doesNotMatch(
+    JSON.stringify(result),
+    /Notifica|ART.143|https:|old-a|old-b/,
+  );
   assert.deepEqual(
     result.inventory.find((r) => r.sha256 === retained.sha256)?.lastDecisions,
     ["archived", "skipped_no_document_url"],

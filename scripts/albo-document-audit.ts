@@ -13,7 +13,12 @@ import {
   validateArchivedStoragePath,
   verifyArchivedPdfFile,
 } from "./albo-document-storage";
-import { validateAlboDocumentsManifest } from "./albo-tinnvision";
+import {
+  isPublicLatest,
+  reapplyAlboPublicSafety,
+  validateAlboDocumentsManifest,
+  type PublicLatest,
+} from "./albo-tinnvision";
 
 const manifestPath = "data/public/albo/documents-manifest.json";
 const webOutput = "artifacts/lamezia-trasparente/dist/public";
@@ -146,7 +151,15 @@ export function retentionHistory(root: string, rows: InventoryRow[]) {
     rows.filter((r) => !r.current && !r.reviewed).map((r) => r.sha256),
   );
   const last = new Map<string, string>();
-  const evidence = new Map<string, { commit: string; ids: Set<string> }>();
+  const evidence = new Map<
+    string,
+    {
+      commit: string;
+      ids: Set<string>;
+      restricted: boolean;
+      incomplete: boolean;
+    }
+  >();
   for (const commit of commits) {
     const manifest = JSON.parse(git("show", commit + ":" + manifestPath));
     check(
@@ -168,6 +181,7 @@ export function retentionHistory(root: string, rows: InventoryRow[]) {
         last.set(decision.id, known.includes(state) ? state : "unknown");
       }
     }
+    let snapshot: PublicLatest | null | undefined;
     for (const doc of manifest.documents) {
       if (
         !pending.has(doc?.sha256) ||
@@ -181,8 +195,42 @@ export function retentionHistory(root: string, rows: InventoryRow[]) {
       const hit = evidence.get(doc.sha256) ?? {
         commit,
         ids: new Set<string>(),
+        restricted: false,
+        incomplete: false,
       };
+      // Only the most recent archived occurrence for each (digest, ID).
+      // Never match a different publication by subject, date or URL alone.
+      if (hit.ids.has(doc.id)) continue;
       hit.ids.add(doc.id);
+      if (snapshot === undefined) {
+        try {
+          const value = JSON.parse(
+            git("show", commit + ":data/public/albo/latest.json"),
+          );
+          snapshot = isPublicLatest(value) ? value : null;
+        } catch {
+          snapshot = null;
+        }
+      }
+      const matches = snapshot?.items.filter(
+        (row) =>
+          row.id === doc.id &&
+          row.source === doc.source &&
+          row.publication_number === doc.publication_number &&
+          typeof doc.document_url === "string" &&
+          row.document_url === doc.document_url,
+      );
+      if (matches?.length !== 1) {
+        hit.incomplete = true;
+      } else {
+        const projected = reapplyAlboPublicSafety(matches[0]!);
+        if (
+          projected.privacy_risk !== "low" ||
+          projected.public_visibility !== "publishable"
+        ) {
+          hit.restricted = true;
+        }
+      }
       evidence.set(doc.sha256, hit);
     }
   }
@@ -194,6 +242,8 @@ export function retentionHistory(root: string, rows: InventoryRow[]) {
     return {
       ...row,
       historicalCommit: hit?.commit ?? null,
+      policyRestriction: hit ? hit.restricted : null,
+      incompleteEvidence: hit ? hit.incomplete : null,
       linkedIds: hit?.ids.size ?? 0,
       lastDecisions,
     };
@@ -205,6 +255,11 @@ export function retentionHistory(root: string, rows: InventoryRow[]) {
     matched: evidence.size,
     unmatched: pending.size - evidence.size,
     multipleIds: [...evidence.values()].filter((hit) => hit.ids.size > 1)
+      .length,
+    restrictedUnderCurrentPolicy: [...evidence.values()].filter(
+      (hit) => hit.restricted,
+    ).length,
+    incompleteEvidence: [...evidence.values()].filter((hit) => hit.incomplete)
       .length,
     latestRestricted: inventory.filter((row) =>
       row.lastDecisions.some(

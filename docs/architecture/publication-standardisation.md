@@ -283,6 +283,16 @@ acquisizione per URL assente resta distinta da una restrizione. Un riscontro
 storico non autorizza la pubblicazione. Con `shallow: true` la storia può
 essere incompleta. Le revisioni contano le versioni esaminate, non gli atti.
 
+Per ciascuna coppia di impronta e ID in attesa, il controllo storico
+riapplica le regole attuali ai metadati dell’ultima occorrenza archiviata.
+Il confronto richiede stessa revisione Git, fonte, ID, numero di pubblicazione
+e URL originale. Se manca un riscontro univoco, `incompleteEvidence` segnala
+l’incertezza. `restrictedUnderCurrentPolicy` segnala le impronte per cui
+almeno un atto ricade oggi in una classe più restrittiva. I due conteggi
+possono sovrapporsi. Un esito storico favorevole non risolve una restrizione
+attuale. Questi segnali orientano la revisione umana e non implicano un
+giudizio sul contenuto del PDF o sulla liceità della sua conservazione.
+
 L’output normale è aggregato. Solo per l’istruttoria locale, `--inventory`
 aggiunge anno, impronta, appartenenza alle liste ed eventuali riscontri
 storici. Tenere il risultato fuori dal repository, dagli artefatti pubblici
