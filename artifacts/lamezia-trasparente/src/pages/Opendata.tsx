@@ -61,6 +61,10 @@ const MobilityTravelInformation = lazy(async () => ({
   default: (await import("@/components/opendata/MobilityTravelInformation")).MobilityTravelInformation,
 }));
 
+const AirportTerminalWorks = lazy(async () => ({
+  default: (await import("@/components/opendata/AirportTerminalWorks")).AirportTerminalWorks,
+}));
+
 const RegionalRailSample = lazy(async () => ({
   default: (await import("@/components/opendata/RegionalRailSample")).RegionalRailSample,
 }));
@@ -190,7 +194,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information"].includes(url.hash)) {
+  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works"].includes(url.hash)) {
     url.hash = "";
   }
   if (themeId) url.searchParams.set("tema", themeId);
@@ -327,13 +331,21 @@ export function Opendata() {
           {selectedTheme && datasetList}
 
           {isMobilityTheme && (
-            <a
-              className="mb-4 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              href="#opendata-travel-information"
-            >
-              <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
-              Vai agli orari e avvisi di viaggio
-            </a>
+            <nav aria-label="Scorciatoie Mobilità" className="mb-4 flex flex-wrap gap-x-4">
+              {[
+                ["#opendata-travel-information", "Vai agli orari e avvisi di viaggio"],
+                ["#opendata-airport-terminal-works", "Vai alla scheda del nuovo terminal"],
+              ].map(([href, label]) => (
+                <a
+                  key={href}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  href={href}
+                >
+                  <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  {label}
+                </a>
+              ))}
+            </nav>
           )}
 
           <OpenDataThemeLibrary
@@ -350,54 +362,8 @@ export function Opendata() {
             <Suspense fallback={null}>
               <MobilityTravelInformation />
               <DomesticChargingGrantNotice />
+              <AirportTerminalWorks />
             </Suspense>
-          )}
-
-          {isMobilityTheme && (
-            <section
-              aria-labelledby="opendata-airport-terminal-works"
-              className="mb-6 rounded-xl border border-card-border bg-card p-4 sm:p-5"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                Lavori aeroportuali · contratto
-              </p>
-              <h2 id="opendata-airport-terminal-works" className="mt-1 font-display text-lg font-bold text-foreground">
-                Aeroporto di Lamezia: aerostazione e impianti
-              </h2>
-              <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
-                Il <time dateTime="2026-12-03">3 dicembre 2026</time> SACAL ha pubblicato
-                l’esito della procedura per aerostazione, sicurezza, digitalizzazione
-                e impianti (CIS Volare L1, L2 e L6, CIG BA106C088B).
-                L’importo del contratto è <strong className="text-foreground">60.878.340,87 €</strong>,
-                esclusi IVA ed eventuali oneri di legge. Non è un importo già pagato.
-              </p>
-              <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
-                Il <time dateTime="2026-12-10">10 dicembre 2026</time> il presidente della Regione
-                ha indicato fine dicembre per l’avvio del cantiere: è una previsione, non un avvio verificato.
-                La consegna dei lavori non è verificata. Nessuna apertura al pubblico è confermata.
-                Accessi e parcheggi sono un appalto separato.
-              </p>
-              <div className="mt-2 flex flex-wrap gap-x-4">
-                <a
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  href="https://portaleappalti.sacal.it/PortaleAppalti/it/ppgare_esiti_lista.wp?actionPath=%2FExtStr2%2Fdo%2FFrontEnd%2FEsiti%2Fview.action&amp;codice=G02116&amp;currentFrame=7"
-                >
-                  Esito sul portale SACAL
-                  <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
-                </a>
-                <a
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  href="https://sacal.it/wp-content/uploads/2026/11/Contratto_CISVOLARE_Interventi_L1_L2_L6_.pdf#page=7"
-                >
-                  Importo nel contratto (PDF)
-                  <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
-                </a>
-                <a className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  href="https://www.ansa.it/amp/calabria/notizie/2026/12/10/al-via-a-fine-dicembre-il-cantiere-per-il-nuovo-aeroporto-di-lamezia-terme_2e555f2c-a9db-402d-ba2a-b4a4058ea76e.html">
-                  Annuncio riportato da ANSA
-                </a>
-              </div>
-            </section>
           )}
 
           {isMobilityTheme && (
