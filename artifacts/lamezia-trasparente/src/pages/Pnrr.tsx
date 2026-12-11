@@ -2069,7 +2069,7 @@ function PnrrCard({
               className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              Atti Albo Pretorio collegati per CUP
+              Atti Albo Pretorio importati per CUP
               <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
                 {project.documentsCount}
               </span>
@@ -2107,10 +2107,8 @@ function PnrrCard({
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Atto collegato non rilevato nei dati disponibili. Le prossime
-                versioni potranno collegare CUP, pubblicazioni Albo,
-                determinazioni, liquidazioni e contratti quando il dato sarà
-                disponibile.
+                Nessun atto nei dati importati per questo CUP. Gli eventuali
+                atti verificati separatamente sono nella cronologia.
               </p>
             )}
           </section>

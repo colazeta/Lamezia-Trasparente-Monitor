@@ -255,6 +255,22 @@ describe("PNRR page static feed", () => {
     ))).toBe(false);
   });
 
+  it("shows the two San Pietro Lametino SALs without treating the work as finished", () => {
+    const cup = "C81B21003550001";
+    const location = memoryLocation({ path: `/pnrr/${cup}` });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
+    const link = within(timeline).getByRole("link", { name: /liquidazione di due stati di avanzamento/i });
+    expect(link).toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/291879?p_p_state=pop_up");
+    expect(link.closest("li")).toHaveAttribute("data-event-date", "2026-12-10");
+    expect(link.closest("li")).toHaveTextContent(/64.816,16 € IVA inclusa.*SAL 2.*stralcio 3.*SAL 1.*stralcio 4/);
+    expect(link.closest("li")).toHaveTextContent(/non prova l’avvenuto pagamento, il collaudo o la fine dell’intervento/);
+    expect(link.closest("details:not([open])")).toBeNull();
+    expect(screen.getByText(/Nessun atto nei dati importati per questo CUP/)).toBeVisible();
+    expect(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((project) => project.cup !== cup)
+      .some((project) => buildPnrrEvidenceTimeline(project).events.some((event) => event.id === "albo-san-pietro-lametino-2026-4043"))).toBe(false);
+  });
+
   it("orders only dated evidence and keeps year-only dates explicit", () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects[0];
     const timeline = buildPnrrEvidenceTimeline({
