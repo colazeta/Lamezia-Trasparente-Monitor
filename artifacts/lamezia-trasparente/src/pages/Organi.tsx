@@ -1,16 +1,8 @@
 import { Link } from "wouter";
 import { useListOrgani, type Organo } from "@workspace/api-client-react";
-import {
-  Landmark,
-  Users,
-  CalendarClock,
-  ChevronRight,
-  History,
-  UserRound,
-} from "lucide-react";
+import { Landmark } from "lucide-react";
 
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
@@ -32,127 +24,102 @@ const ORGANO_LABELS: Record<string, string> = {
 
 export function Organi() {
   const { data: organiData, isLoading } = useListOrgani();
-  const organi: Organo[] = isOrganoList(organiData)
-    ? organiData
-    : listStaticOrgani();
+  const hasFeed = isOrganoList(organiData);
+  const organi: Organo[] = hasFeed ? organiData : listStaticOrgani();
   const showLoading = isLoading && organi.length === 0;
   const totalCurrentMembers = organi.reduce((sum, o) => sum + o.memberCount, 0);
   const totalHistoryRows = organi.reduce((sum, o) => sum + o.historyCount, 0);
   const totalSedute = organi.reduce((sum, o) => sum + o.sedutaCount, 0);
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-      <div className="mb-8">
-        <span className="eyebrow text-primary">
-          <Landmark className="h-3.5 w-3.5" />
-          Chi governa il Comune
-        </span>
-        <h1 className="mt-2 text-3xl md:text-4xl font-display font-bold tracking-tight">
-          Organi del Comune
-        </h1>
-        <p className="mt-3 text-muted-foreground text-lg max-w-3xl">
-          Il Consiglio Comunale, la Giunta e le Commissioni Consiliari: chi ne
-          fa parte oggi, quali composizioni sono già storicizzate e quali
-          sedute sono collegate alle fonti pubbliche disponibili.
-        </p>
-      </div>
+    <CivicDirectory
+      section="Amministratori"
+      title="Organi del Comune"
+      description="Consulta la composizione del Consiglio, della Giunta e delle Commissioni Consiliari. In ogni scheda trovi i ruoli, le variazioni e le sedute documentate, quando disponibili."
+      related={{ href: "/amministratori", label: "Cerca un amministratore per nome" }}
+    >
+      {organi.length > 0 && (
+        <>
+          <dl className="grid grid-cols-2 gap-y-4 sm:grid-cols-4">
+            {[
+              ["Organi in elenco", organi.length],
+              ["Componenti correnti", totalCurrentMembers],
+              ["Righe storiche", totalHistoryRows],
+              // The local register only tracks memberships, never attached meetings.
+              ["Sedute collegate", hasFeed ? totalSedute : "—"],
+            ].map(([label, value]) => (
+              <div key={label} className="flex flex-col-reverse gap-1 border-border even:border-l even:pl-4 sm:not-first:border-l sm:not-first:pl-6">
+                <dt className="text-sm font-medium text-muted-foreground">{label}</dt>
+                <dd className="text-3xl font-semibold leading-none tracking-tight text-primary tabular-nums">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 mb-6 max-w-4xl text-sm leading-6 text-muted-foreground">
+            Chi partecipa a più organi viene contato in ciascuno di essi. Le righe storiche si riferiscono agli incarichi precedenti.
+            {!hasFeed && " Il registro locale non riporta i collegamenti alle sedute."}
+          </p>
+        </>
+      )}
 
-      <div className="mb-8 grid gap-3 sm:grid-cols-3">
-        <Card className="p-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-            <Users className="h-4 w-4 text-primary" />
-            Componenti correnti
-          </div>
-          <p className="mt-2 text-2xl font-display font-bold">
-            {showLoading ? "..." : totalCurrentMembers}
-          </p>
-        </Card>
-        <Card className="p-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-            <History className="h-4 w-4 text-primary" />
-            Righe storiche
-          </div>
-          <p className="mt-2 text-2xl font-display font-bold">
-            {showLoading ? "..." : totalHistoryRows}
-          </p>
-        </Card>
-        <Card className="p-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-            <CalendarClock className="h-4 w-4 text-primary" />
-            Sedute collegate
-          </div>
-          <p className="mt-2 text-2xl font-display font-bold">
-            {showLoading ? "..." : totalSedute}
-          </p>
-        </Card>
-      </div>
-
-      <div data-tour="organi-list" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div data-tour="organi-list" className="divide-y divide-border border-y border-border">
         {showLoading ? (
-          Array(3)
-            .fill(0)
-            .map((_, i) => (
-              <Card key={i} className="p-6">
-                <Skeleton className="h-5 w-40 mb-3" />
-                <Skeleton className="h-4 w-full mb-2" />
-                <Skeleton className="h-4 w-3/4" />
-              </Card>
-            ))
+          Array.from({ length: 3 }, (_, i) => (
+            <div key={i} className="py-5">
+              <Skeleton className="mb-3 h-5 w-40" />
+              <Skeleton className="h-4 w-3/4" />
+            </div>
+          ))
         ) : organi.length > 0 ? (
           organi.map((o) => (
-            <Link key={o.id} href={`/organi/${o.slug}`} className="block">
-              <Card className="group h-full p-6 transition-all hover:shadow-lg hover:-translate-y-0.5 hover:border-brand/40">
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <Badge variant="secondary" className="capitalize">
-                    {ORGANO_LABELS[o.type] ?? o.type}
-                  </Badge>
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                    <UserRound className="h-3.5 w-3.5" />
-                    Profili
-                  </span>
-                </div>
-                <h3 className="font-display text-lg font-bold leading-snug mb-2 group-hover:text-brand transition-colors">
+            <Link
+              key={o.id}
+              href={`/organi/${o.slug}`}
+              className="group grid items-baseline gap-y-2 py-5 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-primary sm:grid-cols-[1fr_auto] sm:gap-x-6 lg:grid-cols-[9rem_1fr_auto]"
+            >
+              <span className="text-sm font-medium text-muted-foreground sm:col-span-2 lg:col-span-1">
+                {ORGANO_LABELS[o.type] ?? o.type}
+              </span>
+              <div>
+                <h2 className="text-lg font-semibold leading-snug text-primary underline-offset-4 group-hover:underline sm:text-xl">
                   {o.name}
-                </h3>
+                </h2>
                 {o.description && (
-                  <p className="text-sm text-muted-foreground line-clamp-3">
+                  <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
                     {o.description}
                   </p>
                 )}
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground border-t border-border pt-3">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Users className="h-3.5 w-3.5" />
-                    {o.memberCount} component{o.memberCount === 1 ? "e" : "i"}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <History className="h-3.5 w-3.5" />
-                    {o.historyCount} storic{o.historyCount === 1 ? "o" : "i"}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <CalendarClock className="h-3.5 w-3.5" />
+              </div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm tabular-nums sm:flex-col sm:text-right">
+                <span className="font-semibold">
+                  {o.memberCount} component{o.memberCount === 1 ? "e" : "i"}
+                </span>
+                <span className="text-muted-foreground">
+                  {o.historyCount} {o.historyCount === 1 ? "riga storica" : "righe storiche"}
+                </span>
+                {hasFeed && (
+                  <span className="text-muted-foreground">
                     {o.sedutaCount} sedut{o.sedutaCount === 1 ? "a" : "e"}
                   </span>
-                  <ChevronRight className="ml-auto h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </Card>
+                )}
+              </div>
             </Link>
           ))
         ) : (
-          <div className="sm:col-span-2 lg:col-span-3">
-            <Empty className="border bg-muted/20">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Landmark />
-                </EmptyMedia>
-                <EmptyTitle>Nessun organo disponibile</EmptyTitle>
-                <EmptyDescription>
-                  Gli organi del Comune non sono al momento disponibili.
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          </div>
+          <Empty className="bg-muted/20">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <Landmark />
+              </EmptyMedia>
+              <EmptyTitle>Nessun organo disponibile</EmptyTitle>
+              <EmptyDescription>
+                Gli organi del Comune non sono al momento disponibili.
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
         )}
       </div>
-    </div>
+    </CivicDirectory>
   );
 }

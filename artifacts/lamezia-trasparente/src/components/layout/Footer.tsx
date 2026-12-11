@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { AlertTriangle, CalendarClock } from "lucide-react";
+import { CalendarClock } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
 import { MONITORING_FOOTER_NOTICE } from "@/lib/monitoring";
 
@@ -20,6 +20,7 @@ const FOOTER_GROUPS = [
       ["Fonti dati", "/fonti-dati"],
       ["Stato delle fonti", "/stato-monitoraggio"],
       ["Note legali", "/note-legali"],
+      ["Chi siamo", "/chi-siamo"],
     ],
   },
   {
@@ -36,37 +37,41 @@ const FOOTER_GROUPS = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-sidebar text-sidebar-foreground">
-      <div className="container mx-auto px-4 py-12 md:px-6">
-        <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-5">
-          <div className="space-y-4 xl:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <LogoMark className="h-9 w-9" />
-              <span className="font-display text-lg font-bold tracking-tight">
-                rendiamo<span className="text-brand">Lamezia</span>Trasparente
-              </span>
-            </div>
-            <p className="flex max-w-sm gap-2 text-sm leading-6 text-sidebar-foreground/70">
-              <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-brand"
-                aria-hidden="true"
-              />
+      <div className="civic-wrap pt-10 pb-20 md:pb-10">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="col-span-full space-y-4 lg:col-span-2">
+            <Link
+              href="/"
+              className="civic-identity"
+              aria-label="Torna alla pagina iniziale"
+            >
+              <LogoMark mono />
               <span>
-                Progetto civico indipendente gestito da cittadini. Non è un sito
-                istituzionale e non ha alcun legame con il Comune di Lamezia
-                Terme.
+                <small>rendiamo</small>Lamezia
+                <span className="!text-blue-300">Trasparente</span>
               </span>
+            </Link>
+            <p className="max-w-sm text-sm leading-6 text-sidebar-foreground/80">
+              Progetto civico indipendente gestito da cittadini. Non è un sito
+              istituzionale e non ha alcun legame con il Comune di Lamezia
+              Terme.
             </p>
           </div>
 
           {FOOTER_GROUPS.map((group) => (
-            <div key={group.label} className="space-y-4">
-              <h2 className="eyebrow text-brand">{group.label}</h2>
-              <ul className="space-y-2.5 text-sm text-sidebar-foreground/70">
+            <div
+              key={group.label}
+              className="space-y-2 max-sm:[&:nth-child(2)]:col-span-full"
+            >
+              <h2 className="text-sm font-bold tracking-wider text-blue-200 uppercase">
+                {group.label}
+              </h2>
+              <ul className="text-sm text-sidebar-foreground/85">
                 {group.links.map(([label, href]) => (
                   <li key={href}>
                     <Link
                       href={href}
-                      className="transition-colors hover:text-primary"
+                      className="inline-flex min-h-11 items-center underline-offset-4 hover:underline lg:min-h-9"
                     >
                       {label}
                     </Link>
@@ -77,30 +82,30 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-sidebar-border pt-6 text-xs text-sidebar-foreground/70 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col gap-2 border-t border-sidebar-border pt-6 text-sm text-sidebar-foreground/80 sm:flex-row sm:items-center">
           <CalendarClock
-            className="h-4 w-4 shrink-0 text-brand"
+            className="h-5 w-5 shrink-0 text-blue-200"
             aria-hidden="true"
           />
           <p>
             {MONITORING_FOOTER_NOTICE}{" "}
             <Link
               href="/metodologia"
-              className="font-medium text-sidebar-foreground underline underline-offset-2 transition-colors hover:text-primary"
+              className="font-medium text-sidebar-foreground underline underline-offset-4"
             >
               Metodologia
             </Link>
           </p>
         </div>
 
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-sidebar-border pt-6 text-xs text-sidebar-foreground/60 md:flex-row md:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-sidebar-border pt-6 text-sm text-sidebar-foreground/75 md:pr-14 md:flex-row md:items-center">
           <p>
             © {new Date().getFullYear()} Iniziativa Civica Lamezia Terme. Dati
             da fonti pubbliche, con i limiti indicati nelle singole sezioni.
           </p>
           <Link
             href="/redazione"
-            className="transition-colors hover:text-primary"
+            className="inline-flex min-h-11 items-center underline-offset-4 hover:underline lg:min-h-9"
           >
             Area redazione
           </Link>

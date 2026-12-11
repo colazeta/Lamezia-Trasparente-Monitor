@@ -51,6 +51,10 @@ describe("institutional static data fallback", () => {
       screen.getByRole("heading", { name: "Commissioni Consiliari" }),
     ).toBeInTheDocument();
     expect(screen.queryByText("Nessun organo disponibile")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Cerca un amministratore per nome" }))
+      .toHaveAttribute("href", "/amministratori");
+    expect(screen.getByText(/Il registro locale non riporta i collegamenti alle sedute/)).toBeVisible();
+    expect(screen.queryByText("0 sedute")).not.toBeInTheDocument();
   });
 
   it("renders officials from static data when the public API route returns HTML", () => {

@@ -1,5 +1,6 @@
 import { type ComponentType } from "react";
 import { Link, useRoute } from "wouter";
+import { useHistoryState } from "wouter/use-browser-location";
 import {
   getGetContractStorylineQueryKey,
   useGetContractStoryline,
@@ -124,6 +125,10 @@ function detailSignals(
 
 export function ContractStoryline() {
   const [, params] = useRoute("/contratti/:id");
+  const search = useHistoryState<{ contractsSearch?: string } | null>()?.contractsSearch;
+  const backToList = typeof search === "string" && search.startsWith("?")
+    ? `/contratti${search}`
+    : "/contratti";
   const id = params?.id ? Number(params.id) : NaN;
   const { data, isLoading, isError } = useGetContractStoryline(id, {
     query: {
@@ -135,8 +140,8 @@ export function ContractStoryline() {
   return (
     <div className="container mx-auto max-w-5xl px-4 py-8 md:py-12">
       <Link
-        href="/contratti"
-        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+        href={backToList}
+        className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
       >
         <ArrowLeft className="h-4 w-4" />
         Torna ai contratti

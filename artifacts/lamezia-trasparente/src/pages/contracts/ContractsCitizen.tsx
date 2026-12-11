@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   useGetContractsFeedStatus,
   useListContracts,
@@ -8,7 +8,6 @@ import {
 } from "@workspace/api-client-react";
 import {
   ChevronDown,
-  FileText,
   MapPin,
   Search,
   SlidersHorizontal,
@@ -17,8 +16,10 @@ import {
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
 import { useLocation } from "wouter";
+import { useContractFilters } from "./useContractFilters";
 
 import { Button } from "@/components/ui/button";
+import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -53,20 +54,27 @@ function formatDateTime(value: string | null | undefined) {
 }
 
 export function Contracts() {
-  const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [procedureType, setProcedureType] = useState("all");
-  const [minAmount, setMinAmount] = useState("");
-  const [maxAmount, setMaxAmount] = useState("");
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
-  const [themeId, setThemeId] = useState("all");
-  const [quartiere, setQuartiere] = useState("all");
-  const [acquisitionTool, setAcquisitionTool] = useState("all");
-  const [lifecycleFilter, setLifecycleFilter] = useState("all");
-  const [identifierFilter, setIdentifierFilter] = useState("all");
+  const searchInput = useRef<HTMLInputElement>(null);
+  const { read, update } = useContractFilters();
+  const search = read("q");
+  const procedureType = read("procedureType");
+  const minAmount = read("minAmount");
+  const maxAmount = read("maxAmount");
+  const from = read("from");
+  const to = read("to");
+  const themeId = read("themeId");
+  const quartiere = read("quartiere");
+  const acquisitionTool = read("acquisitionTool");
+  const lifecycleFilter = read("lifecycleFilter");
+  const identifierFilter = read("identifierFilter");
+  const [debouncedSearch, setDebouncedSearch] = useState(search);
   const [mapOpen, setMapOpen] = useState(false);
   const [, navigate] = useLocation();
+  function openContract(contract: Contract) {
+    navigate(`/contratti/${contract.id}`, {
+      state: { contractsSearch: window.location.search },
+    });
+  }
 
   useEffect(() => {
     const handler = setTimeout(() => setDebouncedSearch(search), 350);
@@ -80,8 +88,10 @@ export function Contracts() {
     const next: Record<string, string | number> = {};
     if (debouncedSearch) next.search = debouncedSearch;
     if (procedureType !== "all") next.procedureType = procedureType;
-    if (minAmount && !Number.isNaN(Number(minAmount))) next.minAmount = Number(minAmount);
-    if (maxAmount && !Number.isNaN(Number(maxAmount))) next.maxAmount = Number(maxAmount);
+    if (minAmount && !Number.isNaN(Number(minAmount)))
+      next.minAmount = Number(minAmount);
+    if (maxAmount && !Number.isNaN(Number(maxAmount)))
+      next.maxAmount = Number(maxAmount);
     if (from) next.from = from;
     if (to) next.to = to;
     if (themeId !== "all") next.themeId = Number(themeId);
@@ -103,8 +113,10 @@ export function Contracts() {
   const {
     data: contractsData,
     isLoading,
-    isError: contractsUnavailable,
+    isError: contractsError,
   } = useListContracts(filters);
+  const contractsUnavailable =
+    contractsError || (!isLoading && !Array.isArray(contractsData));
   const contracts = asApiList<Contract>(contractsData);
   const { data: feedStatus } = useGetContractsFeedStatus();
 
@@ -130,7 +142,10 @@ export function Contracts() {
     [contracts, dossierByContractId, identifierFilter, lifecycleFilter],
   );
 
-  const signalContext = useMemo(() => buildSignalContext(contracts), [contracts]);
+  const signalContext = useMemo(
+    () => buildSignalContext(contracts),
+    [contracts],
+  );
   const signalsByContractId = useMemo(
     () =>
       new Map(
@@ -181,216 +196,422 @@ export function Contracts() {
     [visibleContracts],
   );
 
+  const advancedFilterCount = [
+    themeId,
+    quartiere,
+    acquisitionTool,
+    lifecycleFilter,
+    identifierFilter,
+  ].filter((value) => value !== "all").length;
   const hasActiveFilters = Boolean(
-    debouncedSearch ||
-      procedureType !== "all" ||
-      minAmount ||
-      maxAmount ||
-      from ||
-      to ||
-      themeId !== "all" ||
-      quartiere !== "all" ||
-      acquisitionTool !== "all" ||
-      lifecycleFilter !== "all" ||
-      identifierFilter !== "all",
+    search ||
+    procedureType !== "all" ||
+    minAmount ||
+    maxAmount ||
+    from ||
+    to ||
+    advancedFilterCount,
   );
 
   const resetFilters = () => {
-    setSearch("");
-    setProcedureType("all");
-    setMinAmount("");
-    setMaxAmount("");
-    setFrom("");
-    setTo("");
-    setThemeId("all");
-    setQuartiere("all");
-    setAcquisitionTool("all");
-    setLifecycleFilter("all");
-    setIdentifierFilter("all");
+    update();
+    setDebouncedSearch("");
+    searchInput.current?.focus();
   };
 
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
-      <header className="mb-8 rounded-3xl border border-border bg-card p-6 shadow-sm md:p-8">
-        <span className="eyebrow text-primary">
-          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-          Contratti pubblici
+    <CivicDirectory
+      section="Contratti pubblici"
+      title="Cosa affida il Comune, a chi e per quanto"
+      description="Cerca un affidamento e apri la scheda per seguire gli atti nel tempo, consultarne le fonti e verificare gli importi disponibili."
+      related={{ href: "/pnrr", label: "Consulta i progetti PNRR" }}
+    >
+      <div className="mb-5 flex flex-wrap gap-x-6 gap-y-1 text-sm leading-6 text-muted-foreground">
+        <span>
+          Ultimo aggiornamento: {formatDateTime(feedStatus?.lastUpdatedAt)}
         </span>
-        <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <div>
-            <h1 className="max-w-3xl font-display text-3xl font-bold tracking-tight md:text-4xl">
-              Cosa affida il Comune, a chi e per quanto
-            </h1>
-            <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              Parti dalle informazioni essenziali e apri il singolo contratto
-              per seguirne gli atti nel tempo. Codici, provenienza e dettagli
-              tecnici restano disponibili quando servono per verificare.
-            </p>
-          </div>
-          <Button asChild className="rounded-full">
-            <a href="#contratti-elenco">Esplora i contratti</a>
-          </Button>
-        </div>
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
-          <span>Ultimo aggiornamento: {formatDateTime(feedStatus?.lastUpdatedAt)}</span>
-          <span>I dati mancanti non sono trattati come zero e non indicano irregolarità.</span>
-        </div>
-      </header>
+        <span>
+          I dati mancanti non sono trattati come zero e non indicano
+          irregolarità.
+        </span>
+      </div>
 
       {contractsUnavailable ? (
-        <SourceAvailabilityNotice
-          description="Il servizio dati dei contratti non risponde con un payload verificabile. La pagina non mostra valori sostitutivi: il collegamento può essere verificato dalla fonte istituzionale."
-          sourceHref={BDNCP_APPALTI_URL}
-          sourceLabel="Verifica su BDNCP ANAC"
-        />
-      ) : (
         <>
-          <CitizenSummary contracts={contracts} loading={isLoading} />
-          <AttentionContracts
-            items={attentionContracts}
-            loading={isLoading}
-            onOpen={(contract) => navigate(`/contratti/${contract.id}`)}
+          <SourceAvailabilityNotice
+            description="Al momento non possiamo verificare i dati dei contratti. La pagina non mostra valori sostitutivi. Puoi consultare la fonte ufficiale di ANAC."
+            sourceHref={BDNCP_APPALTI_URL}
+            sourceLabel="Verifica su BDNCP ANAC"
           />
+          {hasActiveFilters && (
+            <Button variant="outline" type="button" onClick={resetFilters}>
+              Azzera filtri
+            </Button>
+          )}
+        </>
+      ) : (
+        <section
+          id="contratti-elenco"
+          className="scroll-mt-24"
+          aria-labelledby="contratti-titolo"
+        >
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <h2
+              id="contratti-titolo"
+              className="text-2xl font-semibold tracking-tight"
+            >
+              Esplora tutti i contratti
+            </h2>
+            <p
+              role="status"
+              className="font-semibold text-primary tabular-nums"
+            >
+              {isLoading
+                ? "Ricerca in corso…"
+                : `${visibleContracts.length} ${visibleContracts.length === 1 ? "risultato" : "risultati"}`}
+            </p>
+          </div>
 
-          <section id="contratti-elenco" className="scroll-mt-24">
-            <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <span className="eyebrow text-primary">Archivio</span>
-                <h2 className="mt-1 font-display text-2xl font-bold tracking-tight md:text-3xl">
-                  Esplora tutti i contratti
-                </h2>
-                <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-                  Cerca per oggetto o operatore e restringi periodo, importo o
-                  procedura. I filtri specialistici sono separati dalla ricerca
-                  principale.
-                </p>
-              </div>
-              <div className="text-sm text-muted-foreground">
-                <strong className="font-display text-lg text-foreground tabular-nums">
-                  {visibleContracts.length}
-                </strong>{" "}
-                {visibleContracts.length === 1 ? "risultato" : "risultati"}
-              </div>
+          <div
+            data-tour="contracts-search"
+            role="search"
+            aria-label="Archivio dei contratti"
+          >
+            <div className="grid gap-4 md:grid-cols-2 min-[76rem]:grid-cols-[1.4fr_1fr_1.7fr_1fr] [&>div]:min-w-0">
+              <FilterGroup label="Cerca">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    ref={searchInput}
+                    type="search"
+                    maxLength={250}
+                    aria-label="Oggetto, operatore o CIG"
+                    value={search}
+                    onChange={(event) => update("q", event.target.value)}
+                    placeholder="Oggetto, operatore o CIG"
+                    className="h-11 bg-background pl-9"
+                  />
+                </div>
+              </FilterGroup>
+
+              <FilterGroup label="Procedura">
+                <Select
+                  value={procedureType}
+                  onValueChange={(value) => update("procedureType", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per procedura"
+                  >
+                    <span className="truncate">
+                      {procedureType === "all"
+                        ? "Tutte le procedure"
+                        : procedureType}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Tutte le procedure</SelectItem>
+                    {procedures.map((procedure) => (
+                      <SelectItem key={procedure} value={procedure}>
+                        {procedure}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </FilterGroup>
+
+              <FilterGroup label="Periodo">
+                <div className="grid gap-2 min-[24.375rem]:grid-cols-2">
+                  <Input
+                    type="date"
+                    aria-label="Data iniziale"
+                    value={from}
+                    onChange={(event) => update("from", event.target.value)}
+                    className="h-11 bg-background px-2"
+                  />
+                  <Input
+                    type="date"
+                    aria-label="Data finale"
+                    value={to}
+                    onChange={(event) => update("to", event.target.value)}
+                    className="h-11 bg-background px-2"
+                  />
+                </div>
+              </FilterGroup>
+
+              <FilterGroup label="Importo">
+                <div className="grid grid-cols-2 gap-2">
+                  <Input
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputMode="decimal"
+                    placeholder="Min €"
+                    aria-label="Importo minimo"
+                    value={minAmount}
+                    onChange={(event) =>
+                      update("minAmount", event.target.value)
+                    }
+                    className="h-11 bg-background"
+                  />
+                  <Input
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputMode="decimal"
+                    placeholder="Max €"
+                    aria-label="Importo massimo"
+                    value={maxAmount}
+                    onChange={(event) =>
+                      update("maxAmount", event.target.value)
+                    }
+                    className="h-11 bg-background"
+                  />
+                </div>
+              </FilterGroup>
             </div>
 
-            <div data-tour="contracts-search" className="rounded-2xl border border-border bg-card p-4 shadow-sm">
-              <div className="grid gap-4 lg:grid-cols-2">
-                <FilterGroup label="Cerca">
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                    <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Oggetto, operatore o CIG" className="h-11 bg-background pl-9" />
-                  </div>
-                </FilterGroup>
+            <details className="group mt-2 open:pb-4">
+              <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 text-sm font-semibold text-primary">
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                Filtri avanzati
+                {advancedFilterCount > 0 && (
+                  <span>
+                    ({advancedFilterCount}{" "}
+                    {advancedFilterCount === 1 ? "attivo" : "attivi"})
+                  </span>
+                )}
+                <ChevronDown
+                  className="h-4 w-4 transition-transform group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <Select
+                  value={themeId}
+                  onValueChange={(value) => update("themeId", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per tema"
+                  >
+                    <span className="truncate">
+                      {themeId === "all"
+                        ? "Tutti i temi"
+                        : (themes.find(
+                            (theme) => theme.id.toString() === themeId,
+                          )?.title ?? "Tema")}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Tutti i temi</SelectItem>
+                    {!themesLoading &&
+                      themes.map((theme) => (
+                        <SelectItem key={theme.id} value={theme.id.toString()}>
+                          {theme.title}
+                        </SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
 
-                <FilterGroup label="Procedura">
-                  <Select value={procedureType} onValueChange={setProcedureType}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per procedura">
-                      <span className="truncate">{procedureType === "all" ? "Tutte le procedure" : procedureType}</span>
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tutte le procedure</SelectItem>
-                      {procedures.map((procedure) => <SelectItem key={procedure} value={procedure}>{procedure}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </FilterGroup>
+                <Select
+                  value={quartiere}
+                  onValueChange={(value) => update("quartiere", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per quartiere"
+                  >
+                    <span className="truncate">
+                      {quartiere === "all"
+                        ? "Tutti i quartieri"
+                        : quartiereLabel(quartiere)}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Tutti i quartieri</SelectItem>
+                    <SelectItem value="nicastro">Nicastro</SelectItem>
+                    <SelectItem value="sambiase">Sambiase</SelectItem>
+                    <SelectItem value="santeufemia">
+                      Sant&apos;Eufemia
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
 
-                <FilterGroup label="Periodo">
-                  <div className="grid grid-cols-2 gap-2">
-                    <Input type="date" aria-label="Data iniziale" value={from} onChange={(event) => setFrom(event.target.value)} className="h-11 bg-background" />
-                    <Input type="date" aria-label="Data finale" value={to} onChange={(event) => setTo(event.target.value)} className="h-11 bg-background" />
-                  </div>
-                </FilterGroup>
+                <Select
+                  value={acquisitionTool}
+                  onValueChange={(value) => update("acquisitionTool", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per strumento di acquisto"
+                  >
+                    <span className="truncate">
+                      {acquisitionTool === "all"
+                        ? "Tutti gli strumenti"
+                        : acquisitionTool}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Tutti gli strumenti</SelectItem>
+                    {tools.map((tool) => (
+                      <SelectItem key={tool} value={tool}>
+                        {tool}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
 
-                <FilterGroup label="Importo">
-                  <div className="grid grid-cols-2 gap-2">
-                    <Input type="number" inputMode="numeric" placeholder="Min €" aria-label="Importo minimo" value={minAmount} onChange={(event) => setMinAmount(event.target.value)} className="h-11 bg-background" />
-                    <Input type="number" inputMode="numeric" placeholder="Max €" aria-label="Importo massimo" value={maxAmount} onChange={(event) => setMaxAmount(event.target.value)} className="h-11 bg-background" />
-                  </div>
-                </FilterGroup>
+                <Select
+                  value={lifecycleFilter}
+                  onValueChange={(value) => update("lifecycleFilter", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per completezza della cronologia"
+                  >
+                    <span className="truncate">
+                      {lifecycleFilter === "all"
+                        ? "Qualsiasi cronologia"
+                        : lifecycleFilter === "complete"
+                          ? "Fasi documentate"
+                          : lifecycleFilter === "missing-execution"
+                            ? "Esecuzione da integrare"
+                            : lifecycleFilter === "missing-evaluation"
+                              ? "Valutazione da integrare"
+                              : "Da verificare"}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Qualsiasi cronologia</SelectItem>
+                    <SelectItem value="complete">Fasi documentate</SelectItem>
+                    <SelectItem value="needs-review">Da verificare</SelectItem>
+                    <SelectItem value="missing-execution">
+                      Esecuzione da integrare
+                    </SelectItem>
+                    <SelectItem value="missing-evaluation">
+                      Valutazione da integrare
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <Select
+                  value={identifierFilter}
+                  onValueChange={(value) => update("identifierFilter", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per identificativo"
+                  >
+                    <span className="truncate">
+                      {identifierFilter === "all"
+                        ? "Qualsiasi identificativo"
+                        : identifierFilter === "with-cig"
+                          ? "Con CIG"
+                          : identifierFilter === "without-cig"
+                            ? "Senza CIG"
+                            : identifierFilter === "with-cup"
+                              ? "Con CUP"
+                              : "Senza CUP"}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">
+                      Qualsiasi identificativo
+                    </SelectItem>
+                    <SelectItem value="with-cig">Con CIG</SelectItem>
+                    <SelectItem value="without-cig">Senza CIG</SelectItem>
+                    <SelectItem value="with-cup">Con CUP</SelectItem>
+                    <SelectItem value="without-cup">Senza CUP</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
+            </details>
 
-              <details className="group mt-4 border-t border-border pt-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground">
-                  <span className="inline-flex items-center gap-2"><SlidersHorizontal className="h-4 w-4 text-primary" />Filtri avanzati</span>
-                  <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
+            {hasActiveFilters && (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={resetFilters}
+                className="mb-3 min-h-11"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+                Azzera filtri
+              </Button>
+            )}
+          </div>
+
+          <CitizenSummary contracts={contracts} loading={isLoading} />
+          {(lifecycleFilter !== "all" || identifierFilter !== "all") && (
+            <p className="mb-3 text-sm leading-6 text-muted-foreground">
+              I filtri per cronologia e identificativo modificano solo l’elenco
+              e la mappa. Il riepilogo e gli approfondimenti tengono conto degli
+              altri filtri.
+            </p>
+          )}
+          {attentionContracts.length > 0 && (
+            <div className="border-b border-border pb-4">
+              <details className="marker:text-primary">
+                <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-primary">
+                  Contratti da approfondire e criteri di selezione
                 </summary>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  <Select value={themeId} onValueChange={setThemeId}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per tema"><span className="truncate">{themeId === "all" ? "Tutti i temi" : themes.find((theme) => theme.id.toString() === themeId)?.title ?? "Tema"}</span></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tutti i temi</SelectItem>
-                      {!themesLoading && themes.map((theme) => <SelectItem key={theme.id} value={theme.id.toString()}>{theme.title}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-
-                  <Select value={quartiere} onValueChange={setQuartiere}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per quartiere"><span className="truncate">{quartiere === "all" ? "Tutti i quartieri" : quartiereLabel(quartiere)}</span></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tutti i quartieri</SelectItem>
-                      <SelectItem value="nicastro">Nicastro</SelectItem>
-                      <SelectItem value="sambiase">Sambiase</SelectItem>
-                      <SelectItem value="santeufemia">Sant&apos;Eufemia</SelectItem>
-                    </SelectContent>
-                  </Select>
-
-                  <Select value={acquisitionTool} onValueChange={setAcquisitionTool}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per strumento di acquisto"><span className="truncate">{acquisitionTool === "all" ? "Tutti gli strumenti" : acquisitionTool}</span></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tutti gli strumenti</SelectItem>
-                      {tools.map((tool) => <SelectItem key={tool} value={tool}>{tool}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-
-                  <Select value={lifecycleFilter} onValueChange={setLifecycleFilter}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per completezza della cronologia"><span className="truncate">{lifecycleFilter === "all" ? "Qualsiasi cronologia" : lifecycleFilter === "complete" ? "Fasi documentate" : lifecycleFilter === "missing-execution" ? "Esecuzione da integrare" : lifecycleFilter === "missing-evaluation" ? "Valutazione da integrare" : "Da verificare"}</span></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Qualsiasi cronologia</SelectItem>
-                      <SelectItem value="complete">Fasi documentate</SelectItem>
-                      <SelectItem value="needs-review">Da verificare</SelectItem>
-                      <SelectItem value="missing-execution">Esecuzione da integrare</SelectItem>
-                      <SelectItem value="missing-evaluation">Valutazione da integrare</SelectItem>
-                    </SelectContent>
-                  </Select>
-
-                  <Select value={identifierFilter} onValueChange={setIdentifierFilter}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per identificativo"><span className="truncate">{identifierFilter === "all" ? "Qualsiasi identificativo" : identifierFilter === "with-cig" ? "Con CIG" : identifierFilter === "without-cig" ? "Senza CIG" : identifierFilter === "with-cup" ? "Con CUP" : "Senza CUP"}</span></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Qualsiasi identificativo</SelectItem>
-                      <SelectItem value="with-cig">Con CIG</SelectItem>
-                      <SelectItem value="without-cig">Senza CIG</SelectItem>
-                      <SelectItem value="with-cup">Con CUP</SelectItem>
-                      <SelectItem value="without-cup">Senza CUP</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+                <AttentionContracts
+                  items={attentionContracts}
+                  loading={isLoading}
+                  onOpen={openContract}
+                />
               </details>
+              <p className="text-sm leading-6 text-muted-foreground">
+                Le indicazioni accanto ai contratti aiutano a orientarsi fra le
+                schede. Non costituiscono una valutazione del rischio.
+              </p>
+            </div>
+          )}
 
-              {hasActiveFilters ? (
-                <div className="mt-4 flex justify-end border-t border-border pt-4">
-                  <Button type="button" variant="ghost" size="sm" onClick={resetFilters} className="text-muted-foreground"><X className="mr-1 h-4 w-4" />Azzera filtri</Button>
+          <ContractsList
+            contracts={visibleContracts}
+            signalsByContractId={signalsByContractId}
+            loading={isLoading}
+            onOpen={openContract}
+          />
+
+          {locatedContracts.length > 0 ? (
+            <div className="mt-6 border-y border-border">
+              <button
+                type="button"
+                aria-expanded={mapOpen}
+                onClick={() => setMapOpen((open) => !open)}
+                className="flex w-full flex-wrap items-center justify-between gap-3 py-4 text-left font-semibold text-foreground"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-primary" />
+                  Vedi gli interventi localizzati sulla mappa
+                </span>
+                <span className="inline-flex items-center gap-2 text-xs font-normal text-muted-foreground">
+                  {locatedContracts.length} localizzati
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${mapOpen ? "rotate-180" : ""}`}
+                  />
+                </span>
+              </button>
+              {mapOpen ? (
+                <div className="border-t border-border p-4 sm:p-5">
+                  <p className="mb-4 text-sm text-muted-foreground">
+                    La mappa include soltanto i contratti per cui è disponibile
+                    una localizzazione riconoscibile. Non è quindi una vista
+                    completa dell’archivio.
+                  </p>
+                  <InterventionsMap
+                    contracts={locatedContracts}
+                    onSelect={openContract}
+                    className="h-[420px] w-full"
+                  />
                 </div>
               ) : null}
             </div>
-
-            <ContractsList contracts={visibleContracts} signalsByContractId={signalsByContractId} loading={isLoading} onOpen={(contract) => navigate(`/contratti/${contract.id}`)} />
-
-            {locatedContracts.length > 0 ? (
-              <div className="mt-6 rounded-2xl border border-border bg-card shadow-sm">
-                <button type="button" aria-expanded={mapOpen} onClick={() => setMapOpen((open) => !open)} className="flex w-full items-center justify-between gap-3 p-4 text-left font-semibold text-foreground sm:p-5">
-                  <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" />Vedi gli interventi localizzati sulla mappa</span>
-                  <span className="inline-flex items-center gap-2 text-xs font-normal text-muted-foreground">{locatedContracts.length} localizzati<ChevronDown className={`h-4 w-4 transition-transform ${mapOpen ? "rotate-180" : ""}`} /></span>
-                </button>
-                {mapOpen ? (
-                  <div className="border-t border-border p-4 sm:p-5">
-                    <p className="mb-4 text-sm text-muted-foreground">La mappa include soltanto i contratti per cui è disponibile una localizzazione riconoscibile. Non è quindi una vista completa dell’archivio.</p>
-                    <InterventionsMap contracts={locatedContracts} onSelect={(contract) => navigate(`/contratti/${contract.id}`)} className="h-[420px] w-full" />
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
-          </section>
-        </>
+          ) : null}
+        </section>
       )}
-    </div>
+    </CivicDirectory>
   );
 }

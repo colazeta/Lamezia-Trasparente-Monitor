@@ -53,7 +53,7 @@ export function FilterGroup({
 }) {
   return (
     <div>
-      <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <div className="mb-1.5 text-sm font-semibold text-foreground">
         {label}
       </div>
       {children}
@@ -74,11 +74,9 @@ export function CitizenSummary({
       (sum, contract) => sum + contract.amount,
       0,
     );
-    const suppliers = new Set(
-      contracts
-        .map((contract) => supplierKey(contract.supplier))
-        .filter((value): value is string => Boolean(value)),
-    );
+    const knownSuppliers = contracts
+      .map((contract) => supplierKey(contract.supplier))
+      .filter((value): value is string => Boolean(value));
     const years = contracts
       .map((contract) => new Date(contract.awardDate).getFullYear())
       .filter((year) => Number.isFinite(year));
@@ -89,7 +87,8 @@ export function CitizenSummary({
       total: contracts.length,
       knownAmountCount: knownAmounts.length,
       totalAmount,
-      suppliers: suppliers.size,
+      suppliers: new Set(knownSuppliers).size,
+      missingSuppliers: contracts.length - knownSuppliers.length,
       period:
         minYear == null || maxYear == null
           ? "—"
@@ -101,17 +100,17 @@ export function CitizenSummary({
 
   if (loading) {
     return (
-      <div className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="my-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-28 rounded-2xl" />
+          <Skeleton key={index} className="h-20 rounded-md" />
         ))}
       </div>
     );
   }
 
   return (
-    <section aria-label="Quadro sintetico" className="mb-10">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-label="Quadro sintetico" className="my-3 border-y border-border py-5">
+      <div className="grid grid-cols-2 gap-y-4 lg:grid-cols-4">
         <SummaryCard icon={FileText} label="Contratti nel perimetro" value={String(stats.total)} />
         <SummaryCard
           icon={Euro}
@@ -123,7 +122,14 @@ export function CitizenSummary({
               : "nessun importo esplicito"
           }
         />
-        <SummaryCard icon={Users} label="Operatori economici" value={String(stats.suppliers)} />
+        <SummaryCard
+          icon={Users}
+          label="Operatori economici"
+          value={stats.suppliers ? String(stats.suppliers) : "—"}
+          sub={stats.missingSuppliers > 0
+            ? `nome assente in ${stats.missingSuppliers} ${stats.missingSuppliers === 1 ? "contratto" : "contratti"}`
+            : undefined}
+        />
         <SummaryCard icon={CalendarDays} label="Periodo osservato" value={stats.period} />
       </div>
     </section>
@@ -142,14 +148,14 @@ function SummaryCard({
   sub?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-card-border bg-card p-5 shadow-sm">
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+    <div className="border-border pr-3 even:border-l even:pl-4 lg:not-first:border-l lg:not-first:pl-6">
+      <div className="float-right mt-1.5 hidden text-primary sm:block">
         <Icon className="h-4 w-4" />
       </div>
-      <div className="mt-4 font-display text-2xl font-bold tracking-tight tabular-nums text-foreground">
+      <div className="text-xl font-semibold tracking-tight tabular-nums text-primary sm:text-2xl">
         {value}
       </div>
-      <div className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <div className="mt-1 text-sm font-medium leading-5 text-muted-foreground">
         {label}
       </div>
       {sub ? <p className="mt-1 text-xs text-muted-foreground">{sub}</p> : null}
@@ -182,7 +188,7 @@ export function AttentionContracts({
   if (items.length === 0) return null;
 
   return (
-    <section id="contratti-da-approfondire" className="mb-10 scroll-mt-24">
+    <section id="contratti-da-approfondire" className="my-4 scroll-mt-24">
       <div className="mb-4 max-w-3xl">
         <span className="eyebrow text-primary">
           <AlertCircle className="h-3.5 w-3.5" />
@@ -205,7 +211,7 @@ export function AttentionContracts({
             key={contract.id}
             type="button"
             onClick={() => onOpen(contract)}
-            className="group rounded-2xl border border-card-border bg-card p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="group min-w-0 rounded-md border border-border bg-card p-4 text-left transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
@@ -273,7 +279,7 @@ export function ContractsList({
 
   return (
     <>
-      <div className="mt-4 space-y-3 md:hidden" data-tour="contracts-list">
+      <div className="mt-4 divide-y divide-border border-y border-border md:hidden" data-tour="contracts-list">
         {contracts.map((contract) => {
           const signals = signalsByContractId.get(contract.id) ?? [];
           return (
@@ -281,9 +287,9 @@ export function ContractsList({
               key={contract.id}
               type="button"
               onClick={() => onOpen(contract)}
-              className="w-full rounded-2xl border border-card-border bg-card p-4 text-left shadow-sm transition hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="block w-full py-4 text-left transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-col items-start justify-between gap-2 sm:flex-row">
                 <h3 className="font-display font-bold leading-snug text-foreground">
                   {contract.title}
                 </h3>
@@ -311,10 +317,10 @@ export function ContractsList({
         })}
       </div>
 
-      <div className="mt-4 hidden overflow-hidden rounded-2xl border border-border bg-card shadow-sm md:block">
+      <div className="mt-4 hidden overflow-hidden border-y border-border bg-card md:block">
         <div className="overflow-x-auto">
           <Table data-tour="contracts-list">
-            <TableHeader className="bg-muted/40">
+            <TableHeader className="bg-muted/40 whitespace-nowrap">
               <TableRow>
                 <TableHead className="min-w-[280px]">Oggetto</TableHead>
                 <TableHead className="min-w-[180px]">Operatore</TableHead>
@@ -330,7 +336,7 @@ export function ContractsList({
                 return (
                   <TableRow
                     key={contract.id}
-                    className="cursor-pointer hover:bg-muted/30"
+                    className="cursor-pointer hover:bg-primary/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
                     tabIndex={0}
                     onClick={() => onOpen(contract)}
                     onKeyDown={(event) => {
@@ -402,7 +408,7 @@ function SignalBadge({ signal }: { signal: AttentionSignal }) {
   return (
     <Badge
       variant="outline"
-      className="border-amber-300/70 bg-amber-50 text-[10px] font-medium text-amber-900 shadow-none dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
+      className="max-w-full rounded-sm border-border bg-muted text-xs font-medium text-muted-foreground shadow-none sm:whitespace-normal [&>svg]:shrink-0"
     >
       {icon}
       {signal.label}
