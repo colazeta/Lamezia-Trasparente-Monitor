@@ -633,6 +633,25 @@ try {
     "return !location.hash && !new URLSearchParams(location.search).has('tema')"));
   console.log("Mobile Chrome 390px: a shared travel link lands on the heading, and leaving Mobility removes its fragment.");
 
+  const terminalJump = 'nav[aria-label="Scorciatoie Mobilità"] a[href="#opendata-airport-terminal-works"]';
+  const atTerminalHeading = () => run(`
+    const heading = document.getElementById("opendata-airport-terminal-works")?.getBoundingClientRect();
+    const nav = document.querySelector("header")?.getBoundingClientRect();
+    return Boolean(location.hash === "#opendata-airport-terminal-works" && heading && nav &&
+      heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
+  `);
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections" });
+  await checkLayout(terminalJump);
+  await tap(terminalJump);
+  await until("The Mobility terminal shortcut reaches its heading", atTerminalHeading);
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=mobility-connections#opendata-airport-terminal-works" });
+  await until("A cold Mobility terminal link reaches its heading", atTerminalHeading);
+  await tap('#opendata-back-to-topics');
+  await until("Leaving Mobility removes the terminal fragment", () => run(
+    "return !location.hash && !new URLSearchParams(location.search).has('tema')"));
+  console.log("Mobile Chrome 390px: terminal shortcut and shared URL land below the header; leaving Mobility clears the fragment.");
+
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: 'if (location.pathname === "/") Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
