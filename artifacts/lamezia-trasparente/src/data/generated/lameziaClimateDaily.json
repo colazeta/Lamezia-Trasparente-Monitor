@@ -2,24 +2,18 @@
   "schema_version": 1,
   "metadata": {
     "source": "Open-Meteo Historical Weather API (ERA5 seamless) e Open-Meteo past-days per aggiornamento recente",
-    "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.9629&longitude=16.3092&start_date=1991-01-01&end_date=2026-12-10&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum&timezone=Europe%2FRome&temperature_unit=celsius&precipitation_unit=mm&models=era5_seamless",
-    "source_recent_url": "https://api.open-meteo.com/v1/forecast?latitude=38.9629&longitude=16.3092&start_date=2026-12-10&end_date=2026-12-10&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum&timezone=Europe%2FRome&temperature_unit=celsius&precipitation_unit=mm",
-    "source_reconciliation_url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.9629&longitude=16.3092&start_date=2026-11-30&end_date=2026-12-05&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum&timezone=Europe%2FRome&temperature_unit=celsius&precipitation_unit=mm&models=era5_seamless",
-    "source_reconciliation_start_date": "2026-11-30",
-    "source_reconciliation_end_date": "2026-12-05",
-    "source_reconciliation_changed_dates": [
-      "2026-12-05"
-    ],
+    "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.9629&longitude=16.3092&start_date=1991-01-01&end_date=2026-12-11&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum&timezone=Europe%2FRome&temperature_unit=celsius&precipitation_unit=mm&models=era5_seamless",
+    "source_recent_url": "https://api.open-meteo.com/v1/forecast?latitude=38.9629&longitude=16.3092&start_date=2026-12-11&end_date=2026-12-11&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Cprecipitation_sum&timezone=Europe%2FRome&temperature_unit=celsius&precipitation_unit=mm",
     "source_documentation_url": "https://open-meteo.com/en/docs/historical-weather-api",
     "source_recent_documentation_url": "https://open-meteo.com/en/docs",
-    "source_request_count": 1,
-    "source_archive_request_count": 1,
-    "source_recent_request_count": 0,
+    "source_request_count": 3,
+    "source_archive_request_count": 2,
+    "source_recent_request_count": 1,
     "source_query_strategy": "La pipeline riusa il JSON statico esistente, confronta un massimo di sei giorni recenti con ERA5-Seamless già maturi, interroga l'API storica per i giorni mancanti e colma il tratto più recente con il parametro past-days della Forecast API quando ERA5-Seamless non ha ancora pubblicato il giorno precedente. Con LAMEZIA_CLIMATE_FULL_REFRESH=1 ricostruisce l'intera serie. Le richieste storiche sono mensili e vengono suddivise automaticamente se ricevono timeout o errori temporanei.",
     "source_update_mode": "incremental",
-    "source_fetch_start_date": null,
-    "source_recent_fetch_start_date": "2026-12-10",
-    "requested_end_date": "2026-12-10",
+    "source_fetch_start_date": "2026-12-11",
+    "source_recent_fetch_start_date": "2026-12-11",
+    "requested_end_date": "2026-12-11",
     "data_lag_days": 1,
     "coordinates": {
       "name": "Lamezia Terme",
@@ -28,8 +22,8 @@
       "timezone": "Europe/Rome"
     },
     "baseline_period": "1991–2020",
-    "generated_at": "2026-12-11T02:02:09.297Z",
-    "latest_complete_date": "2026-12-10",
+    "generated_at": "2026-12-11T23:00:40.831Z",
+    "latest_complete_date": "2026-12-11",
     "update_policy": "Aggiornamento giornaliero pianificato (Europe/Rome): la pipeline cerca il giorno precedente e confronta una finestra recente con ERA5-Seamless quando disponibile. Pubblica solo nuovi dati completi o correzioni verificate.",
     "licence_or_terms_note": "Dati recuperati da Open-Meteo; verificare i termini aggiornati su https://open-meteo.com/en/terms.",
     "caveat": "Dati di reanalisi meteorologica su griglia: utili per analisi civiche e tendenze locali, non sostituiscono misurazioni certificate di stazione né allerte meteo ufficiali.",
@@ -13163,7 +13157,8 @@
     {"date":"2026-12-07","year":2026,"month":12,"dayOfYear":341,"tMean":7.8,"tMin":5.1,"tMax":12.1,"precipitation":0,"normalTMean":11.8,"anomalyTMean":-4,"normalRange":{"p10":9.7,"p90":14.1}},
     {"date":"2026-12-08","year":2026,"month":12,"dayOfYear":342,"tMean":7,"tMin":3.3,"tMax":12.6,"precipitation":0,"normalTMean":11.7,"anomalyTMean":-4.7,"normalRange":{"p10":7.9,"p90":14}},
     {"date":"2026-12-09","year":2026,"month":12,"dayOfYear":343,"tMean":9.5,"tMin":5.1,"tMax":14.2,"precipitation":0.1,"normalTMean":11.5,"anomalyTMean":-2,"normalRange":{"p10":7.8,"p90":14.5}},
-    {"date":"2026-12-10","year":2026,"month":12,"dayOfYear":344,"tMean":10.4,"tMin":9,"tMax":13,"precipitation":1.8,"normalTMean":11.4,"anomalyTMean":-1,"normalRange":{"p10":8.9,"p90":13.4}}
+    {"date":"2026-12-10","year":2026,"month":12,"dayOfYear":344,"tMean":10.4,"tMin":9,"tMax":13,"precipitation":1.8,"normalTMean":11.4,"anomalyTMean":-1,"normalRange":{"p10":8.9,"p90":13.4}},
+    {"date":"2026-12-11","year":2026,"month":12,"dayOfYear":345,"tMean":11.5,"tMin":8.9,"tMax":13.4,"precipitation":8.6,"normalTMean":11.2,"anomalyTMean":0.3,"normalRange":{"p10":9.6,"p90":13.6}}
   ],
   "annual": [
     {"year":1991,"days":365,"averageTMean":15.9,"meanAnomalyTMean":-0.8,"warmDaysOver30C":4,"tropicalNights":61,"precipitationTotal":775.2,"latestDate":"1991-12-31"},
@@ -13201,6 +13196,6 @@
     {"year":2023,"days":365,"averageTMean":17.8,"meanAnomalyTMean":1.1,"warmDaysOver30C":26,"tropicalNights":89,"precipitationTotal":1042.9,"latestDate":"2023-12-31"},
     {"year":2024,"days":366,"averageTMean":18.5,"meanAnomalyTMean":1.8,"warmDaysOver30C":57,"tropicalNights":95,"precipitationTotal":1001.9,"latestDate":"2024-12-31"},
     {"year":2025,"days":365,"averageTMean":18.1,"meanAnomalyTMean":1.4,"warmDaysOver30C":33,"tropicalNights":105,"precipitationTotal":748.7,"latestDate":"2025-12-31"},
-    {"year":2026,"days":344,"averageTMean":18.7,"meanAnomalyTMean":1.7,"warmDaysOver30C":67,"tropicalNights":99,"precipitationTotal":1045.7,"latestDate":"2026-12-10"}
+    {"year":2026,"days":345,"averageTMean":18.7,"meanAnomalyTMean":1.7,"warmDaysOver30C":67,"tropicalNights":99,"precipitationTotal":1054.3,"latestDate":"2026-12-11"}
   ]
 }
