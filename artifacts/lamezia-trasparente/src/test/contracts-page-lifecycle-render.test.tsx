@@ -5,6 +5,7 @@ import { Router as WouterRouter } from "wouter";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Contracts } from "@/pages/Contracts";
+import { ContractStoryline } from "@/pages/ContractStoryline";
 
 const contractQueryState = vi.hoisted(() => ({
   isError: false,
@@ -17,6 +18,7 @@ vi.mock("@workspace/api-client-react", async (importOriginal) => {
 
   return {
     ...actual,
+    useGetContractStoryline: () => ({ isLoading: true }),
     useListContracts: () => ({
       data: contractQueryState.data,
       isError: contractQueryState.isError,
@@ -164,6 +166,33 @@ describe("Contracts page public rendering", () => {
       expect(row).not.toHaveTextContent("Operatore ricorrente");
     }
     expect(rows[5]).toHaveTextContent("Operatore ricorrente · 2 affidamenti");
+  });
+
+  it("restores the filtered list via the detail link without changing the shared contract URL", () => {
+    const filteredList = "/contratti?q=palazzetto&from=2026-01-01";
+    window.history.replaceState(null, "", filteredList);
+    contractQueryState.data = [
+      {
+        id: 17,
+        title: "Palazzetto",
+        supplier: "Non disponibile",
+        amount: 0,
+        awardDate: "2026-09-01",
+        status: "Affidamento",
+      },
+    ];
+    const page = renderContractsPage();
+    fireEvent.click(screen.getByRole("row", { name: /Palazzetto/ }));
+    expect(window.location.pathname).toBe("/contratti/17");
+    expect(window.location.search).toBe("");
+    page.unmount();
+    render(<ContractStoryline />);
+    const back = screen.getByRole("link", { name: "Torna ai contratti" });
+    expect(back).toHaveAttribute("href", filteredList);
+    fireEvent.click(back);
+    expect(window.location.pathname + window.location.search).toBe(
+      filteredList,
+    );
   });
 
   it("does not count the static HTML fallback as a valid empty result", () => {

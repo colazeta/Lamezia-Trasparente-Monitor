@@ -70,6 +70,11 @@ export function Contracts() {
   const [debouncedSearch, setDebouncedSearch] = useState(search);
   const [mapOpen, setMapOpen] = useState(false);
   const [, navigate] = useLocation();
+  function openContract(contract: Contract) {
+    navigate(`/contratti/${contract.id}`, {
+      state: { contractsSearch: window.location.search },
+    });
+  }
 
   useEffect(() => {
     const handler = setTimeout(() => setDebouncedSearch(search), 350);
@@ -553,7 +558,7 @@ export function Contracts() {
                 <AttentionContracts
                   items={attentionContracts}
                   loading={isLoading}
-                  onOpen={(contract) => navigate(`/contratti/${contract.id}`)}
+                  onOpen={openContract}
                 />
               </details>
               <p className="text-sm leading-6 text-muted-foreground">
@@ -567,7 +572,7 @@ export function Contracts() {
             contracts={visibleContracts}
             signalsByContractId={signalsByContractId}
             loading={isLoading}
-            onOpen={(contract) => navigate(`/contratti/${contract.id}`)}
+            onOpen={openContract}
           />
 
           {locatedContracts.length > 0 ? (
@@ -598,9 +603,7 @@ export function Contracts() {
                   </p>
                   <InterventionsMap
                     contracts={locatedContracts}
-                    onSelect={(contract) =>
-                      navigate(`/contratti/${contract.id}`)
-                    }
+                    onSelect={openContract}
                     className="h-[420px] w-full"
                   />
                 </div>
