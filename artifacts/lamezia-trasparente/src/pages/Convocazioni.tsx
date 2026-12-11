@@ -7,7 +7,6 @@ import { useListPublications } from "@workspace/api-client-react";
 import type { Seduta } from "@workspace/api-client-react";
 import {
   CalendarClock,
-  Calendar,
   Building2,
   Layers,
   FileText,
@@ -15,8 +14,7 @@ import {
   Link2,
   ClipboardList,
 } from "lucide-react";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
+import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 
 import { Card } from "@/components/ui/card";
 import { CivicDirectory } from "@/components/layout/CivicDirectory";
@@ -58,14 +56,6 @@ function MacrotemasRow({ macrotemi }: { macrotemi: string[] }) {
       ))}
     </div>
   );
-}
-
-function formatDate(value: string | null | undefined) {
-  if (!value) return "—";
-  const d = new Date(value);
-  return Number.isNaN(d.getTime())
-    ? "—"
-    : format(d, "dd MMMM yyyy", { locale: it });
 }
 
 const UNGROUPED = "Altre sedute";
@@ -273,7 +263,7 @@ export function Convocazioni() {
     <CivicDirectory
       section="Sedute e decisioni"
       title="Sedute e ordini del giorno"
-      description="Consiglio comunale e Commissioni. Il portale non è il calendario completo del Comune."
+      description="Esplora le date del Consiglio e delle commissioni. Il calendario copre solo le fonti raccolte dal portale."
       related={{ href: "/organi", label: "Chi fa parte degli organi comunali" }}
     >
       <ReviewedSessionsArchive
@@ -489,11 +479,10 @@ export function Convocazioni() {
                       : undefined,
                   );
                   const card = (
-                    <Card className="rounded-md p-4 shadow-none transition-colors group-hover:border-primary">
-                      <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                        <Calendar className="h-4 w-4" aria-hidden="true" />
-                        {formatDate(s.date)}
-                      </div>
+                    <Card className="flex flex-row gap-4 rounded-md p-4 shadow-none transition-colors group-hover:border-primary">
+                      <CivicDateStamp value={s.date} compact />
+                      <div className="min-w-0">
+                      {!civilDayKey(s.date) && <p className="text-sm text-muted-foreground">Data da verificare</p>}
                       {s.agenda && (
                         <h3 className="font-semibold leading-snug group-hover:text-primary">
                           {s.agenda}
@@ -514,6 +503,7 @@ export function Convocazioni() {
                           Nessuna scheda collegata a questa seduta.
                         </p>
                       )}
+                      </div>
                     </Card>
                   );
                   return s.publicationId != null ? (

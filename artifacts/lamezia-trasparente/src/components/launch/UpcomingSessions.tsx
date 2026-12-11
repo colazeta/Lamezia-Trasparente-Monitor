@@ -1,5 +1,7 @@
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarClock } from "lucide-react";
+import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
+import "./sessionProgramme.css";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import {
   councilSessionV0StatusLabels,
@@ -33,6 +35,7 @@ export function selectUpcomingHomeSessions(
         session.scheduledAt.sourceStatus === "verificato" &&
         (status === "programmata" || status === "non_verificata") &&
         scheduled !== null &&
+        civilDayKey(scheduled) !== null &&
         /T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/.test(scheduled) &&
         Date.parse(scheduled) > now
       );
@@ -63,7 +66,7 @@ export function UpcomingSessions({
   const datesByNotice = new Map<string, Set<string>>();
   for (const record of records) {
     const noticeId = record.provenance?.noticeId;
-    const date = record.scheduledAt.value?.slice(0, 10);
+    const date = civilDayKey(record.scheduledAt.value);
     if (
       record.isDemoFixture ||
       !noticeId ||
@@ -77,7 +80,10 @@ export function UpcomingSessions({
   }
 
   return (
-    <section aria-labelledby={headingId} className={className}>
+    <section
+      aria-labelledby={headingId}
+      className={`session-upcoming ${className}`}
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2
           id={headingId}
@@ -112,47 +118,65 @@ export function UpcomingSessions({
               <li key={session.id}>
                 <Link
                   href={`/convocazioni/${session.id}`}
-                  className="civic-service-session group block py-4 hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="session-next civic-service-session group"
                 >
-                  <h3 className="text-base font-semibold leading-6 group-hover:text-primary">
-                    {session.title.value ?? "Convocazione"}
-                  </h3>
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                    {formatSessionDate(session.scheduledAt.value)} ·{" "}
-                    {
-                      councilSessionV0StatusLabels[
-                        session.sessionStatus.value ?? "non_verificata"
-                      ]
-                    }
-                  </p>
-                  {hasSharedNotice ? (
-                    <p className="mt-1 text-sm leading-6">
-                      L’avviso riguarda più date. Consulta l’ordine del giorno
-                      nella scheda.
+                  <div className="session-mark" aria-hidden="true">
+                    <CivicDateStamp
+                      value={session.scheduledAt.value}
+                      tone={session.kind === "council" ? "brand" : "primary"}
+                      compact
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <time
+                      className="text-sm font-semibold text-primary"
+                      dateTime={session.scheduledAt.value ?? undefined}
+                    >
+                      {formatSessionDate(session.scheduledAt.value)}
+                    </time>
+                    <h3 className="group-hover:text-primary">
+                      {session.title.value?.split(" — seduta del ")[0] ??
+                        "Convocazione"}
+                    </h3>
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                      {
+                        councilSessionV0StatusLabels[
+                          session.sessionStatus.value ?? "non_verificata"
+                        ]
+                      }
                     </p>
-                  ) : (
-                    session.agenda.sourceStatus === "verificato" &&
-                    session.agenda.value?.[0] && (
+                    {hasSharedNotice ? (
                       <p className="mt-1 text-sm leading-6">
-                        Ordine del giorno (primo punto):{" "}
-                        {session.agenda.value[0]}
+                        L’avviso riguarda più date. Consulta l’ordine del giorno
+                        nella scheda.
                       </p>
-                    )
-                  )}
-                  <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                    Scheda e fonte
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                    ) : (
+                      session.agenda.sourceStatus === "verificato" &&
+                      session.agenda.value?.[0] && (
+                        <p className="mt-1 text-sm leading-6">
+                          Ordine del giorno (primo punto):{" "}
+                          {session.agenda.value[0]}
+                        </p>
+                      )
+                    )}
+                    <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                      Scheda e fonte
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  </div>
                 </Link>
               </li>
             );
           })}
         </ul>
       ) : (
-        <p className="mt-4 rounded-md border border-border p-4 text-sm leading-6 text-muted-foreground">
-          Nessuna prossima convocazione con data e ora verificate nelle fonti
-          acquisite. Questo non significa che non siano previste altre sedute.
-        </p>
+        <div className="session-next-empty">
+          <CalendarClock size={23} aria-hidden="true" />
+          <p>
+            Nessuna prossima convocazione con data e ora verificate nelle fonti
+            acquisite. Questo non significa che non siano previste altre sedute.
+          </p>
+        </div>
       )}
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
         Fino a tre convocazioni dalle fonti ufficiali acquisite, non un

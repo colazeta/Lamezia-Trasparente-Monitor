@@ -1,0 +1,60 @@
+.civic-date-stamp {
+  --stamp-ink: var(--primary);
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  flex: none;
+  flex-direction: column;
+  inline-size: 4.125rem;
+  border-radius: 0.45rem;
+  box-shadow: inset 0 0 0 1px hsl(var(--stamp-ink) / 0.24);
+  overflow: hidden;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font: 600 0.75rem/1.1 var(--app-font-display, sans-serif);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  letter-spacing: 0;
+}
+.civic-date-stamp[data-tone="brand"] {
+  --stamp-ink: var(--brand);
+}
+.civic-date-stamp[data-tone="muted"] {
+  --stamp-ink: var(--muted-foreground);
+}
+.civic-date-stamp > span:first-child {
+  width: 100%;
+  color: hsl(var(--background));
+  background-color: hsl(var(--stamp-ink));
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 0.75rem;
+  font-weight: 750;
+  padding: 0.3rem 0;
+}
+.civic-date-stamp > strong {
+  margin-top: 0.24rem;
+  font-size: 1.875rem;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+.civic-date-stamp > span:last-child {
+  padding: 0.1rem 0 0.45rem;
+  font-weight: 550;
+  color: hsl(var(--muted-foreground));
+}
+.civic-date-stamp[data-compact="true"] {
+  inline-size: 3.375rem;
+}
+.civic-date-stamp[data-compact="true"] > strong {
+  font-size: 1.5rem;
+}
+.civic-date-stamp[data-compact="true"] > span:first-child {
+  padding: 0.23rem 0;
+  font-size: 0.69rem;
+}
+.civic-date-stamp[data-compact="true"] > span:last-child {
+  padding-bottom: 0.35rem;
+  font-size: 0.69rem;
+}

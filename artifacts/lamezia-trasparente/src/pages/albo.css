@@ -1,0 +1,250 @@
+.albo-page h2,
+.albo-sheet-title {
+  font-family: var(--civic-serif, Georgia, serif);
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.albo-page .albo-header {
+  align-items: center;
+  gap: 1rem 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+}
+
+.albo-actions {
+  display: grid;
+  gap: .35rem;
+}
+
+.albo-overview {
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+  border-bottom: 1px solid hsl(var(--border));
+  padding-bottom: 1.5rem;
+}
+
+.albo-overview > section {
+  margin: 0;
+  border: 0;
+  border-left: 3px solid hsl(var(--primary));
+  border-radius: 0;
+  padding: 1.2rem;
+}
+
+.albo-overview > section > div:first-child {
+  flex-direction: column;
+  gap: .25rem;
+}
+
+.albo-overview dl {
+  display: block;
+}
+
+.albo-overview dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .3rem 0;
+  border: 0;
+  border-top: 1px solid hsl(var(--border));
+  border-radius: 0;
+}
+
+.albo-agenda h2,
+.albo-notice h2 {
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+}
+
+.albo-agenda ul {
+  display: grid;
+  margin-top: .8rem;
+  column-gap: 1.5rem;
+}
+
+.albo-agenda a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  height: 100%;
+  gap: .75rem;
+  padding: .8rem 0;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.albo-agenda a > svg,
+.albo-agenda a:is(:hover, :focus-visible) .albo-agenda-name {
+  color: hsl(var(--primary));
+}
+
+.albo-agenda a:is(:hover, :focus-visible) .albo-agenda-name {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.albo-agenda-name {
+  display: block;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.albo-agenda-action {
+  display: block;
+  font-size: .875rem;
+  color: hsl(var(--muted-foreground));
+  margin-top: .25rem;
+  line-height: 1.35;
+}
+
+.albo-agenda-hours {
+  display: grid;
+  width: 3.375rem;
+  height: 4.5rem;
+  align-self: start;
+  place-items: center;
+  border-radius: .45rem;
+  background: hsl(var(--primary) / .07);
+  color: hsl(var(--primary));
+}
+
+.albo-filters {
+  display: grid;
+  gap: .75rem;
+  padding-block: 1rem;
+}
+
+.albo-act-group {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  border-top: 1px solid hsl(var(--foreground) / .4);
+}
+
+.albo-act-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+}
+
+.albo-act-body + .albo-act-body {
+  border-top: 1px solid hsl(var(--border));
+}
+
+.albo-act-date {
+  position: sticky;
+  top: calc(var(--civic-header) + 1rem);
+  margin: 1.4rem 0;
+  font-size: .8125rem;
+  line-height: 1.35;
+  color: hsl(var(--muted-foreground));
+}
+
+.albo-act-date > span {
+  display: block;
+  margin-top: .5rem;
+}
+
+.albo-page button {
+  min-height: 2.75rem;
+}
+
+.albo-notices {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid hsl(var(--primary));
+}
+
+.albo-notice-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+  font-weight: 650;
+  color: hsl(var(--primary));
+}
+
+.albo-notice-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.albo-notices-list {
+  display: grid;
+  gap: 1.25rem 3rem;
+}
+
+.albo-notice {
+  min-width: 0;
+  border-top: 1px solid hsl(var(--border));
+  padding: 1rem 0 .25rem;
+}
+
+.albo-notice:target,
+.albo-notice:has(h2:target) {
+  border-color: hsl(var(--brand));
+  background: linear-gradient(hsl(var(--brand) / .055), transparent);
+}
+
+.albo-notice a {
+  max-width: 100%;
+}
+
+@media (min-width: 44rem) {
+  .albo-agenda ul,
+  .albo-notices-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .albo-filters {
+    grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .albo-overview:has(.albo-agenda) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+@media (max-width: 43.99rem) {
+  .albo-page .albo-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .albo-act-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .albo-act-body {
+    flex-direction: column;
+    gap: .75rem;
+    width: 100%;
+  }
+
+  .albo-act-date {
+    position: static;
+    margin: 1.2rem 0 0;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: .8rem;
+    font-size: .875rem;
+  }
+
+  .albo-act-date > span {
+    margin-top: 0;
+  }
+}

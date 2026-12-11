@@ -1,10 +1,12 @@
-import { render, screen, within } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import {
   CouncilSessionV0Detail,
   CouncilSessionV0SummaryCard,
 } from "@/components/launch/CouncilSessionV0Card";
+import { SedutaDetail } from "@/pages/SedutaDetail";
 import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
 
 function reviewedRecord(id: string) {
@@ -14,6 +16,65 @@ function reviewedRecord(id: string) {
 }
 
 describe("CouncilSessionV0Card", () => {
+  it("dates the programme by the day in Rome, including over midnight", () => {
+    const source = reviewedRecord("albo-2026-290179-commissione-vi-2026-12-10");
+    const session = {
+      ...source,
+      scheduledAt: { ...source.scheduledAt, value: "2026-12-09T23:15:00Z" },
+    };
+    const { container, rerender } = render(<CouncilSessionV0SummaryCard session={session} />);
+    expect(container.querySelector(".civic-date-stamp")).toHaveAttribute("datetime", "2026-12-10");
+    expect(screen.getByText("00:15")).toBeVisible();
+
+    rerender(<CouncilSessionV0Detail session={session} />);
+    expect(container.querySelector(".civic-date-stamp")).toHaveAttribute("datetime", "2026-12-10");
+    expect(screen.getByText("10 dicembre 2026 alle ore 00:15")).toBeVisible();
+  });
+
+  it("keeps editorial dates, missing dates and invalid source dates off the calendar", () => {
+    const source = reviewedRecord("albo-2026-290179-commissione-vi-2026-12-10");
+    const editorial = { ...source, provenance: undefined };
+    const { container, rerender } = render(<CouncilSessionV0SummaryCard session={editorial} />);
+    expect(container.querySelector("time")).toBeNull();
+    expect(screen.getByText("Data da verificare")).toBeVisible();
+
+    for (const value of [null, "2026-02-31", "2026-12-09T09:00:00"]) {
+      const session = { ...source, scheduledAt: { ...source.scheduledAt, value } };
+      rerender(<CouncilSessionV0Detail session={session} />);
+      expect(container.querySelector(".session-masthead time")).toBeNull();
+      expect(screen.getByText("Data da verificare")).toBeVisible();
+    }
+  });
+
+  it("returns to the selected archive filters while sharing only the session URL", () => {
+    const session = reviewedRecord("albo-2026-290179-commissione-vi-2026-12-10");
+    const initial = { href: window.location.href, state: window.history.state };
+    const filters = "q=ricarica&giorno=2026-12-10&tipo=commissioni";
+    try {
+      const summary = render(
+        <CouncilSessionV0SummaryCard
+          session={session}
+          archiveQuery="ricarica"
+          archiveSearch={filters + "&extra=ignore"}
+        />,
+      );
+      fireEvent.click(screen.getByRole("link", { name: "Apri scheda" }));
+      expect(window.location.pathname).toBe(`/convocazioni/${session.id}`);
+      expect(window.location.search).toBe("");
+      summary.unmount();
+      render(
+        <QueryClientProvider client={new QueryClient()}>
+          <SedutaDetail />
+        </QueryClientProvider>,
+      );
+      expect(screen.getByRole("link", { name: "Torna ai risultati" })).toHaveAttribute(
+        "href", `/convocazioni?${filters}`,
+      );
+    } finally {
+      window.history.replaceState(initial.state, "", initial.href);
+    }
+  });
+
   it("does not claim to archive an official-link-only notice", () => {
     const session = reviewedRecord("albo-2026-290179-commissione-vi-2026-12-10");
     const { rerender } = render(<CouncilSessionV0SummaryCard session={session} />);

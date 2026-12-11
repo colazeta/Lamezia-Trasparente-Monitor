@@ -1,4 +1,8 @@
 import { useRoute, Link } from "wouter";
+import { useHistoryState } from "wouter/use-browser-location";
+import { PageMeta } from "@/components/seo/PageMeta";
+import { civilDayKey } from "@/components/civic/CivicDateStamp";
+import "./civicPeople.css";
 import {
   useGetOfficial,
   getGetOfficialQueryKey,
@@ -12,16 +16,13 @@ import {
   Vote,
   User,
   ExternalLink,
-  Building2,
   ChevronRight,
   History,
 } from "lucide-react";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
 
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
+
 import {
   Empty,
   EmptyHeader,
@@ -52,12 +53,13 @@ const VOTE_VARIANTS: Record<
   assente: "outline",
 };
 
+const displayDate = new Intl.DateTimeFormat("it-IT", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 function formatDate(value: string | null | undefined) {
-  if (!value) return "—";
-  const d = new Date(value);
-  return Number.isNaN(d.getTime())
-    ? "—"
-    : format(d, "dd MMMM yyyy", { locale: it });
+  const day = civilDayKey(value);
+  return day ? displayDate.format(new Date(day)) : "—";
 }
 
 function formatDateRange(
@@ -99,21 +101,19 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-border bg-card shadow-sm p-5 md:p-6">
-      <div className="flex items-center gap-2.5 mb-4">
-        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-          <Icon className="h-4 w-4" />
-        </span>
-        <h2 className="font-display text-lg font-bold tracking-tight">{title}</h2>
-      </div>
-      {children}
+    <section className="people-section">
+      <h2>
+        <Icon size={20} aria-hidden="true" />
+        {title}
+      </h2>
+      <div>{children}</div>
     </section>
   );
 }
 
 function EmptyState({ children }: { children: React.ReactNode }) {
   return (
-    <div className="py-6 text-center text-sm text-muted-foreground bg-muted/30 rounded-lg border border-dashed border-border">
+    <div className="py-1 text-sm leading-6 text-muted-foreground">
       {children}
     </div>
   );
@@ -121,6 +121,14 @@ function EmptyState({ children }: { children: React.ReactNode }) {
 
 export function AmministratoreDetail() {
   const [, params] = useRoute("/amministratori/:id");
+  const history = useHistoryState<{
+    peopleSearch?: string;
+    organoSlug?: string;
+  } | null>();
+  const search = history?.peopleSearch;
+  const fromList =
+    typeof search === "string" && search.startsWith("?") ? search : "";
+  const fromOrgano = history?.organoSlug;
   const routeId = params?.id ?? "";
   const id = routeId ? Number(routeId) : NaN;
   const apiEnabled = routeId !== "" && !Number.isNaN(id);
@@ -142,19 +150,34 @@ export function AmministratoreDetail() {
   const showLoading = isLoading && !official;
 
   const showVotes =
-    official?.role === "consigliere" || official?.role === "assessore" ||
+    official?.role === "consigliere" ||
+    official?.role === "assessore" ||
     official?.role === "sindaco";
 
+  const memberships = [...(official?.organi ?? [])].sort(
+    (a, b) =>
+      Number(b.isCurrent) - Number(a.isCurrent) ||
+      (b.startDate ?? "").localeCompare(a.startDate ?? ""),
+  );
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
-      <Link
-        href="/amministratori"
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors mb-6"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Torna agli amministratori
-      </Link>
-
+    <div className="civic-wrap people-profile">
+      <PageMeta
+        title={official?.name ?? "Profilo istituzionale"}
+        description="Incarichi, mandati e documenti disponibili nel registro civico di Lamezia Terme."
+        path={`/amministratori/${encodeURIComponent(routeId)}`}
+      />
+      <div className="flex flex-wrap gap-x-6">
+        <Link href={`/amministratori${fromList}`} className="people-return">
+          <ArrowLeft className="h-4 w-4" />
+          Torna agli amministratori
+        </Link>
+        {typeof fromOrgano === "string" && /^[a-z0-9-]+$/.test(fromOrgano) && (
+          <Link className="people-return" href={`/organi/${fromOrgano}`}>
+            <ArrowLeft aria-hidden="true" size={16} />
+            Torna all’organo
+          </Link>
+        )}
+      </div>
       {showLoading ? (
         <div className="rounded-2xl border border-border bg-muted/30 p-6 md:p-8">
           <div className="flex flex-col sm:flex-row sm:items-start gap-5">
@@ -172,108 +195,127 @@ export function AmministratoreDetail() {
             <EmptyMedia variant="icon">
               <User />
             </EmptyMedia>
-            <EmptyTitle className="font-display">Soggetto non trovato</EmptyTitle>
+            <EmptyTitle className="font-display">
+              Soggetto non trovato
+            </EmptyTitle>
             <EmptyDescription>
-              Il profilo richiesto non esiste o è stato rimosso dal registro.
+              Il profilo richiesto non è disponibile nelle fonti consultabili.
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
       ) : (
         <>
-          <header className="mb-8 overflow-hidden rounded-2xl border border-border bg-muted/30">
-            <span className="block h-1.5 w-full bg-brand" />
-            <div className="flex flex-col sm:flex-row sm:items-start gap-5 p-6 md:p-8">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand/10 font-display text-xl font-bold text-brand">
-                {initials(official.name)}
-              </div>
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="brand" className="capitalize">
-                    {ROLE_LABELS[official.role] ?? official.role}
-                  </Badge>
-                  {official.status === "cessato" && (
-                    <Badge variant="outline">Cessato</Badge>
-                  )}
-                  {official.group && (
-                    <span className="text-sm text-muted-foreground">
-                      {official.group}
-                    </span>
-                  )}
-                </div>
-                <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight">
-                  {official.name}
-                </h1>
-                {official.roleTitle && (
-                  <p className="text-lg text-muted-foreground">
-                    {official.roleTitle}
-                  </p>
+          <header className="people-head">
+            <span className="people-initials" aria-hidden="true">
+              {initials(official.name)}
+            </span>
+            <div>
+              <p className="people-caption">Profilo istituzionale</p>
+              <h1>{official.name}</h1>
+              <div className="flex flex-wrap items-baseline gap-2">
+                <p className="text-xl font-semibold">
+                  {official.roleTitle ||
+                    ROLE_LABELS[official.role] ||
+                    official.role}
+                </p>
+                {official.status === "cessato" && (
+                  <Badge variant="outline">Incarico cessato</Badge>
                 )}
-                <div className="flex items-center gap-2 text-sm text-muted-foreground pt-1 font-mono">
-                  <CalendarClock className="h-4 w-4" />
-                  Incarico dal {formatDate(official.appointmentDate)}
-                </div>
+                {official.group && (
+                  <span className="text-muted-foreground">
+                    {official.group}
+                  </span>
+                )}
+              </div>
+              <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+                <CalendarClock className="h-4 w-4" aria-hidden="true" />
+                {civilDayKey(official.appointmentDate)
+                  ? `Inizio incarico · ${formatDate(official.appointmentDate)}`
+                  : "Data di inizio da documentare"}
               </div>
             </div>
           </header>
 
-          <div className="space-y-5">
-            {official.organi.length > 0 && (
+          <div>
+            {memberships.length > 0 && (
               <Section icon={History} title="Incarichi negli organi">
-                <ul className="grid gap-3">
-                  {official.organi.map((o) => (
-                    <li key={`${o.id}-${o.termLabel ?? "term"}`}>
-                      <Link href={`/organi/${o.slug}`} className="block">
-                        <div className="group flex flex-col gap-3 rounded-lg border border-border/60 p-3 transition-colors hover:border-brand/40 sm:flex-row sm:items-start sm:justify-between">
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <p className="font-medium text-foreground group-hover:text-brand transition-colors">
-                                {o.name}
-                              </p>
-                              <Badge
-                                variant={o.isCurrent ? "brand" : "outline"}
-                                className="text-[10px]"
-                              >
-                                {o.isCurrent ? "Corrente" : "Storico"}
-                              </Badge>
-                            </div>
-                            {o.membershipRole && (
-                              <p className="mt-1 text-xs text-muted-foreground">
-                                {o.membershipRole}
-                              </p>
-                            )}
-                            <p className="mt-1 text-xs text-muted-foreground">
-                              {o.termLabel ?? "Mandato non classificato"} ·{" "}
-                              {formatDateRange(o.startDate, o.endDate)}
-                            </p>
-                            {o.sourceUrl ? (
-                              <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary">
-                                <ExternalLink className="h-3.5 w-3.5" />
-                                Fonte collegata
-                              </span>
-                            ) : o.sourceLabel ? (
-                              <p className="mt-2 text-xs text-muted-foreground">
-                                {o.sourceLabel}
-                              </p>
-                            ) : null}
-                            {o.notes && (
-                              <p className="mt-2 text-xs text-muted-foreground">
-                                {o.notes}
-                              </p>
-                            )}
-                          </div>
-                          <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-                            <Building2 className="h-3.5 w-3.5" />
-                            <ChevronRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5" />
-                          </div>
-                        </div>
+                <ol className="people-timeline">
+                  {memberships.map((o) => (
+                    <li
+                      key={JSON.stringify([
+                        o.id,
+                        o.termLabel,
+                        o.startDate,
+                        o.membershipRole,
+                      ])}
+                      data-current={o.isCurrent}
+                    >
+                      <div className="flex flex-wrap items-center gap-2 text-sm">
+                        <span className="font-semibold">
+                          {o.isCurrent ? "Corrente" : "Storico"}
+                        </span>
+                        <span className="text-muted-foreground">
+                          {formatDateRange(o.startDate, o.endDate)}
+                        </span>
+                      </div>
+                      <Link
+                        href={`/organi/${o.slug}`}
+                        className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold leading-snug text-primary hover:underline"
+                      >
+                        {o.name}{" "}
+                        <ChevronRight
+                          className="h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        />
                       </Link>
+                      <p className="text-sm">
+                        {[
+                          o.membershipRole,
+                          o.termLabel ?? "Mandato non classificato",
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                      {o.notes && (
+                        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                          {o.notes}
+                        </p>
+                      )}
+                      {o.sourceUrl ? (
+                        <a
+                          href={o.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline"
+                        >
+                          <ExternalLink
+                            size={15}
+                            className="shrink-0"
+                            aria-hidden="true"
+                          />
+                          {o.sourceLabel || "Fonte dell’incarico"}
+                        </a>
+                      ) : (
+                        o.sourceLabel && (
+                          <p className="mt-2 text-sm text-muted-foreground">
+                            {o.sourceLabel}
+                          </p>
+                        )
+                      )}
                     </li>
                   ))}
-                </ul>
+                </ol>
               </Section>
             )}
 
-            <Section icon={User} title="Curriculum">
+            <Section
+              icon={User}
+              title={
+                isOfficialProfile(officialData)
+                  ? "Curriculum"
+                  : "Profilo e fonti"
+              }
+            >
               {official.biography ? (
                 <p className="text-foreground/90 leading-relaxed whitespace-pre-line">
                   {official.biography}
@@ -344,7 +386,9 @@ export function AmministratoreDetail() {
                   ))}
                 </div>
               ) : (
-                <EmptyState>Nessun compenso registrato.</EmptyState>
+                <EmptyState>
+                  Il registro non riporta dati sui compensi per questo profilo.
+                </EmptyState>
               )}
             </Section>
 
@@ -376,7 +420,7 @@ export function AmministratoreDetail() {
                           href={d.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                          className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                           Apri documento
@@ -386,7 +430,9 @@ export function AmministratoreDetail() {
                   ))}
                 </ul>
               ) : (
-                <EmptyState>Nessuna dichiarazione pubblicata.</EmptyState>
+                <EmptyState>
+                  Il registro non riporta dichiarazioni per questo profilo.
+                </EmptyState>
               )}
             </Section>
 
@@ -405,10 +451,14 @@ export function AmministratoreDetail() {
                           </p>
                           <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                             {v.subcategory && (
-                              <span className="capitalize">{v.subcategory}</span>
+                              <span className="capitalize">
+                                {v.subcategory}
+                              </span>
                             )}
                             {v.numRegGen && <span>N. {v.numRegGen}</span>}
-                            {v.dataAtto && <span>{formatDate(v.dataAtto)}</span>}
+                            {v.dataAtto && (
+                              <span>{formatDate(v.dataAtto)}</span>
+                            )}
                           </div>
                         </div>
                         <Badge
