@@ -1,5 +1,14 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+  "isola-ecologica-rotoli-organizzazione-masi-2026": {
+  "label": "Centro comunale di raccolta rifiuti, contrada Rotoli",
+  "scope": "area",
+  "areas": [
+    "nicastro"
+  ],
+  "points": [],
+  "note": "Localizzazione descrittiva dalla scheda comunale https://www.comune.lamezia-terme.cz.it/it/news/115178/isola-ecologica; attribuzione territoriale a Nicastro secondo il mapping Rotoli già documentato nel repository. Nessuna coordinata o perimetro WGS84 verificati."
+},
   "sicurezza-organici-italia-delle-identita-2026": {
   "label": "Intero territorio comunale di Lamezia Terme",
   "scope": "citywide",

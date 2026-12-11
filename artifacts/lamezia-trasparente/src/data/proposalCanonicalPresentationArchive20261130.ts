@@ -2,6 +2,27 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+  "isola-ecologica-rotoli-organizzazione-masi-2026": {
+  "proposalId": "isola-ecologica-rotoli-organizzazione-masi-2026",
+  "version": "1.0",
+  "title": "Miglioramento degli accessi e dell’organizzazione dell’isola ecologica di Rotoli",
+  "request": "Verificare e migliorare l’organizzazione del centro di raccolta per rendere effettivamente fruibile il servizio.",
+  "actionTypes": [
+    "trasparenza",
+    "organizzazione",
+    "rafforzamento_servizio"
+  ],
+  "measures": [
+    "Documentare le segnalazioni e i riscontri dell’Amministrazione.",
+    "Verificare la dotazione di personale per giornate e fasce orarie.",
+    "Chiarire le procedure di accesso, registrazione, gestione delle file e scarico.",
+    "Rendere disponibili i dati sugli accessi, sui picchi di affluenza e sui reclami.",
+    "Riferire sulle verifiche comunali e sugli standard previsti dal contratto o dalla carta dei servizi.",
+    "Definire misure per ridurre le attese, organizzare gli accessi e tutelare gli utenti già in coda alla chiusura."
+  ],
+  "expectedOutcome": "Disporre di un’organizzazione del servizio verificabile, con obiettivi e indicatori espliciti.",
+  "editorialNote": "Il comunicato del 10 dicembre riferisce il deposito di un’interrogazione orale; non acquisiti testo protocollato, numero di protocollo o risposta. Le attese, le code e la chiusura ai cittadini già in fila sono segnalazioni riferite dal promotore, non misurazioni indipendenti. Il sito comunale identifica il centro di contrada Rotoli e Lamezia Multiservizi quale gestore; il gestore pubblica gli orari. Non acquisiti contratto di servizio, ordini di servizio o dati sui carichi: nessuna attribuzione esclusiva di competenza, nessun recepimento o attuazione documentati."
+},
   "sicurezza-organici-italia-delle-identita-2026": {
   "proposalId": "sicurezza-organici-italia-delle-identita-2026",
   "version": "1.0",

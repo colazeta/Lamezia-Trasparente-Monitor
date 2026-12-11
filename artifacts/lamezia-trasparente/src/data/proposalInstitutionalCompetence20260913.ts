@@ -80,6 +80,17 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+  "isola-ecologica-rotoli-organizzazione-masi-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme",
+    "level": "municipal",
+    "sourceLabel": "Comune di Lamezia Terme — scheda Isola ecologica",
+    "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/news/115178/isola-ecologica"
+  },
+  "note": "La scheda comunale documenta la titolarità comunale del centro e la gestione affidata a Lamezia Multiservizi, che pubblica gli orari del servizio (https://www.lameziamultiservizi.it/ambiente/isola-ecologica/). È verificato il coinvolgimento nella gestione del centro; non sono acquisiti contratto, standard, deleghe o riparto delle responsabilità sulle singole procedure e sui carichi di lavoro. Nessuna inferenza dal destinatario."
+},
   "videosorveglianza-urbana-liberali-2026": {
     "status": "partially_verified",
     "primaryAuthority": {
