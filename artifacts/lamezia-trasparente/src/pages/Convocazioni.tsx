@@ -135,6 +135,35 @@ function groupByOrgano(sedute: Seduta[]) {
   return Array.from(groups.values());
 }
 
+function CouncilTranscriptEvidence() {
+  return (
+    <details
+      id="registrazioni-trascrizioni-consiglio"
+      className="rounded-xl border border-border px-3 text-sm text-muted-foreground"
+    >
+      <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        Registrazioni e trascrizioni del Consiglio
+      </summary>
+      <p className="leading-6">
+        Una determina del Comune dell’11 dicembre 2026 documenta il servizio di
+        registrazione e trascrizione per quattro sedute del Consiglio: 9 e 13
+        ottobre, 3 e 19 novembre 2026.
+      </p>
+      <p className="mt-1 leading-6">
+        L’atto riguarda la liquidazione del servizio. Non contiene le
+        registrazioni né le trascrizioni; il portale non ha ancora verificato
+        dove consultarle.
+      </p>
+      <a
+        href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292362?p_p_state=pop_up"
+        className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline"
+      >
+        Leggi la determina nell’Albo ufficiale
+      </a>
+    </details>
+  );
+}
+
 export function Convocazioni() {
   const { data: seduteData, isLoading, isError } = useListSedute();
   const sedute = asApiList<Seduta>(seduteData);
@@ -259,6 +288,7 @@ export function Convocazioni() {
             className="py-2"
           />
         }
+        sourceNote={<CouncilTranscriptEvidence />}
       />
 
       {hasSupplementarySessions && (
