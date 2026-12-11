@@ -239,3 +239,53 @@ esplicitamente perche' non si applica.
 Il frontend deve consumare `display_title`; non deve ricostruirlo con proprie
 regole. Il campo ufficiale resta disponibile per verifica quando e' lecito
 esporlo; altrimenti resta soltanto nel livello interno autorizzato.
+
+## Verifica dei PDF dell’Albo prima della distribuzione
+
+Riferimenti [#597](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/597)
+e [#604](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/604).
+
+La build web verifica automaticamente la cartella `data/public/albo/documents`
+del repository e quella omologa nell’output. Il controllo riutilizza le
+regole dell’acquisizione su percorso, dimensione, firma PDF e SHA-256.
+La verifica legge i byte senza estrarre testo. Non scarica o elimina file.
+
+Per ripetere il controllo dalla radice del progetto si possono eseguire i comandi seguenti.
+
+```sh
+pnpm --filter @workspace/scripts run audit:albo-pdfs
+pnpm --filter @workspace/lamezia-trasparente run build
+pnpm --filter @workspace/scripts run audit:albo-pdfs --build --history
+```
+
+- **Elenco corrente.** Ogni documento deve corrispondere a una decisione
+  di archiviazione con la stessa identità, numero di pubblicazione, impronta
+  e classificazione `publishable` e `low`.
+- **Documenti storici revisionati.** Serve un’approvazione esplicita nella
+  lista esistente. Una restrizione corrente sullo stesso numero di pubblicazione
+  prevale sulla vecchia approvazione. Una contraddizione blocca la build
+  fino alla riconciliazione. Un atto assente dall’ultimo elenco non è per
+  questo revocato.
+- **Distribuzione.** L’insieme dei percorsi emessi deve coincidere con
+  l’unione delle due liste valide. I percorsi comuni si contano una volta.
+  Un file mancante, inatteso nell’output o alterato fa fallire la verifica.
+  Senza `--build`, `verifiedInBuild` è nullo.
+- **Conservazione.** I file validi del repository fuori dalle due liste
+  rientrano in `pendingRetentionReview`. GitHub è pubblico. L’esclusione
+  dalla build non limita l’accesso tramite Git. Verificare separatamente
+  conservazione, rettifiche e revoche. Non rimuovere file automaticamente.
+
+L’opzione facoltativa `--history` legge soltanto la storia Git locale del
+manifest raggiungibile da HEAD. Per ogni impronta in attesa cerca le
+precedenti voci di archivio a basso rischio e raccoglie l’ultimo esito
+osservato per ciascun ID associato in ordine topologico Git. Una mancata
+acquisizione per URL assente resta distinta da una restrizione. Un riscontro
+storico non autorizza la pubblicazione. Con `shallow: true` la storia può
+essere incompleta. Le revisioni contano le versioni esaminate, non gli atti.
+
+L’output normale è aggregato. Solo per l’istruttoria locale, `--inventory`
+aggiunge anno, impronta, appartenenza alle liste ed eventuali riscontri
+storici. Tenere il risultato fuori dal repository, dagli artefatti pubblici
+e dai log CI. In caso di errore verificare prima le due liste e le decisioni
+di origine, poi ricostruire la build pulita e ripetere il confronto.
+La verifica riguarda i file della build, non le cache di deploy precedenti.
