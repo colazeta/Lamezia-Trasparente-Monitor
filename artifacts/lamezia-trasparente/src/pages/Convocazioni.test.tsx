@@ -150,6 +150,41 @@ describe("Convocazioni: citizen entry routes", () => {
       within(archive).getAllByRole("link", { name: "Apri scheda" }),
     ).toHaveLength(8);
   });
+  it("puts the requested day before matches in other agendas, retaining both", () => {
+    window.history.replaceState(null, "", "/convocazioni?q=13+agosto+2026");
+    render(<Convocazioni />);
+    const archive = within(screen.getByRole("region", { name: "Cerca nell’archivio" }));
+    const heading = () => archive.getAllByRole("heading", { level: 3 })[0];
+    expect(heading()).toHaveTextContent("13 agosto 2026");
+    expect(archive.getByText(/Consiglio comunale — seduta del 9 ottobre 2026/)).toBeVisible();
+    expect(archive.getByRole("status")).toHaveTextContent("Prima le schede del giorno cercato");
+    expect(archive.getAllByRole("link", { name: "Apri scheda" })[0]).toHaveAttribute(
+      "href",
+      "/convocazioni/albo-2026-2673-consiglio-comunale",
+    );
+    for (const value of ["13/08/2026", "13-8-2026", "2026-08-13"]) {
+      fireEvent.change(archive.getByRole("searchbox"), { target: { value } });
+      expect(heading()).toHaveTextContent("13 agosto 2026");
+      expect(new URLSearchParams(location.search).get("q")).toBe(value);
+    }
+    fireEvent.click(archive.getByRole("button", { name: "Azzera" }));
+    expect(archive.getByRole("status")).not.toHaveTextContent("Prima le schede");
+    expect(archive.getByRole("searchbox")).toHaveFocus();
+  });
+
+  it("shows a first-of-month session without having to load more cards", () => {
+    render(<Convocazioni />);
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "1 dicembre 2026" },
+    });
+    const archive = within(screen.getByRole("region", { name: "Cerca nell’archivio" }));
+    expect(archive.getAllByRole("link", { name: "Apri scheda" })[0]).toHaveAttribute(
+      "href",
+      expect.stringContaining("2026-12-01"),
+    );
+    expect(archive.getByRole("button", { name: "Mostra altre schede" })).toBeVisible();
+  });
+
   it("opens a shared search directly at the matching result", () => {
     window.history.replaceState(null, "", "/convocazioni?q=10+dicembre+2026+arti+di+strada");
     render(<Convocazioni />);

@@ -24,8 +24,33 @@ const normalize = (value: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
+// Match the civil day shown on the card, including for timestamps around
+// midnight. Generate keys from known dates instead of parsing arbitrary input.
+const dayParts = new Intl.DateTimeFormat("it-IT", {
+  timeZone: "Europe/Rome",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
+
+const dayKey = (text: string) => text.replace(/\b0(\d)\b/g, "$1");
+
+function sessionDayKeys(value: string | null) {
+  if (!value) return [];
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return [];
+  const { day, month, year } = Object.fromEntries(
+    dayParts.formatToParts(date).map(({ type, value }) => [type, value]),
+  );
+  const iso = `${year}-${month}-${day}`;
+  return [formatSessionDate(iso), `${day}/${month}/${year}`, iso].map((key) =>
+    dayKey(normalize(key)),
+  );
+}
+
 const searchableRecords = reviewedRecords.map((record) => ({
   record,
+  days: sessionDayKeys(record.scheduledAt.value),
   text: normalize(
     [
       record.title.value,
@@ -52,10 +77,17 @@ export function ReviewedSessionsArchive({
   const query = (new URLSearchParams(search).get("q") ?? "").slice(0, 160);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const searchInput = useRef<HTMLInputElement>(null);
-  const tokens = normalize(query).split(" ").filter(Boolean);
-  const matches = searchableRecords.filter(({ text }) =>
-    tokens.every((term) => text.includes(term)),
-  );
+  const normalized = normalize(query);
+  const tokens = normalized.split(" ").filter(Boolean);
+  const requestedDay = dayKey(normalized);
+  const exact: typeof searchableRecords = [];
+  const other: typeof searchableRecords = [];
+  for (const entry of searchableRecords) {
+    if (entry.days.includes(requestedDay)) exact.push(entry);
+    else if (tokens.every((term) => entry.text.includes(term))) other.push(entry);
+  }
+  const matches = [...exact, ...other];
+
   function updateQuery(value: string) {
     const url = new URL(window.location.href);
     if (value) url.searchParams.set("q", value);
@@ -133,6 +165,8 @@ export function ReviewedSessionsArchive({
           : tokens.length > 0
             ? `${matches.length} ${matches.length === 1 ? "scheda trovata" : "schede trovate"}`
             : `${matches.length} schede nell’archivio del portale`}
+        {exact.length > 0 && other.length > 0 &&
+          ". Prima le schede del giorno cercato, poi le altre corrispondenze."}
       </p>
       <div className="grid gap-4 lg:grid-cols-2">
         {matches.slice(0, visibleCount).map(({ record }) => (
