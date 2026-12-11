@@ -257,9 +257,12 @@ describe("OpenData climate territory card", () => {
       ),
     ).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /Turismo: 1 dataset/i }));
-    expect(
-      screen.getByRole("button", { name: /Apri scheda dataset Arrivi e pernottamenti/i }),
-    ).toBeInTheDocument();
+    const tourism = screen.getByRole("button", {
+      name: /Apri scheda dataset Arrivi e pernottamenti/i,
+    });
+    expect(tourism).toHaveTextContent("Periodo: Gennaio–dicembre 2025");
+    expect(tourism).not.toHaveTextContent("Ultimo dato:");
+    expect(tourism).toHaveAccessibleDescription(/Periodo: Gennaio–dicembre 2025/);
     fireEvent.click(screen.getByRole("button", { name: /Tutti i dataset/i }));
 
     fireEvent.click(
@@ -335,6 +338,20 @@ describe("OpenData climate territory card", () => {
 
     const year = screen.getByLabelText("Anno del dataset climatico");
     const previousYear = LAMEZIA_CLIMATE_LATEST_YEAR - 1;
+    fireEvent.change(year, { target: { value: "2026" } });
+    const october = section.getByRole("region", { name: "Pioggia · ottobre 2026" });
+    expect(within(october).getByText("Lamezia su griglia +20%")).toBeVisible();
+    expect(october).toHaveTextContent("101,5 mm contro 84,8 mm");
+    expect(within(october).getByText("Calabria −8%")).toBeVisible();
+    expect(october).toHaveTextContent("La griglia non è una misura di stazione.");
+    expect(within(october).getByRole("link", { name: "Scarica la serie su griglia" })).toHaveAttribute(
+      "href", expect.stringContaining("lameziaClimateDaily"),
+    );
+    expect(within(october).getByRole("link", { name: "Rapporto ARPACAL" })).toHaveAttribute(
+      "href", expect.stringMatching(/^https:\/\/www\.arpacal\.it\/.+autunno-2026_def\.pdf#page=3$/),
+    );
+    fireEvent.change(year, { target: { value: "2024" } });
+    expect(section.queryByRole("region", { name: "Pioggia · ottobre 2026" })).not.toBeInTheDocument();
     fireEvent.change(year, { target: { value: String(previousYear) } });
     const historical = section.getByRole("region", { name: "Ultimo dato dell’anno selezionato" });
     const historicalLast = LAMEZIA_CLIMATE_DATA.daily.filter(record => record.year === previousYear).at(-1)!;

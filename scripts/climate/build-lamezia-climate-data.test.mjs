@@ -50,8 +50,14 @@ const runFixture = (callback, start = "2026-12-03") => {
       }
       if (!process.env.FIXTURE_SOURCE_DAY) throw new Error("Unexpected source fetch");
       if (date !== process.env.FIXTURE_SOURCE_DAY) throw new Error("Wrong fixture range");
-      return Response.json({daily: {time: [date], temperature_2m_mean: [11],
-        temperature_2m_min: [7], temperature_2m_max: [14], precipitation_sum: [0]}});
+      const mode = process.env.FIXTURE_RECONCILIATION;
+      const isArchive = url.hostname === "archive-api.open-meteo.com";
+      const rainfall = mode === "missing-rain" || (mode === "forecast-fallback" && isArchive) ? null
+        : mode === "negative-rain" ? -1 : 0;
+      const mean = mode === "invalid-temperature-order" ? 16 : 11;
+      if (mode === "empty-day") return Response.json({daily: {time: []}});
+      return Response.json({daily: {time: [date], temperature_2m_mean: [mean],
+        temperature_2m_min: [7], temperature_2m_max: [14], precipitation_sum: [rainfall]}});
     };\n`);
     const run = (requestedEnd, sourceDay = "", mode = "") => execFileSync(process.execPath,
       ["--import", mock, script], { encoding: "utf8", stdio: "pipe", env: {
@@ -116,3 +122,25 @@ for (const mode of ["unchanged", "incomplete", "denied"]) {
     }, "2026-11-18",
   ));
 }
+
+for (const mode of ["missing-rain", "negative-rain", "invalid-temperature-order", "empty-day", "interior-gap"]) {
+  test(`an incomplete refresh (${mode}) preserves the data and its freshness metadata`, () => runFixture(
+    ({ data, meta, run }) => {
+      const before = [data, meta].map(file => readFileSync(file, "utf8"));
+      const target = mode === "interior-gap" ? "2026-12-06" : "2026-12-05";
+      assert.throws(() => run(target, target, mode), error => /Climate snapshot incomplete/.test(error.stderr));
+      assert.deepEqual([data, meta].map(file => readFileSync(file, "utf8")), before);
+    },
+  ));
+}
+
+test("a complete Forecast day can fill an unavailable Archive day without being labelled ERA5", () => runFixture(
+  ({ data, run }) => {
+    assert.match(run("2026-12-05", "2026-12-05", "forecast-fallback"), /Wrote 3 daily climate records/);
+    const result = JSON.parse(readFileSync(data, "utf8"));
+    assert.equal(result.daily.at(-1).precipitation, 0);
+    assert.equal(result.metadata.source_recent_fetch_start_date, "2026-12-05");
+    assert.equal(result.metadata.source_recent_request_count, 1);
+    assert.equal(new URL(result.metadata.source_recent_url).hostname, "api.open-meteo.com");
+  },
+));

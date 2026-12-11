@@ -505,7 +505,8 @@ try {
       notice.innerText.includes("Non riguarda le colonnine pubbliche"));
   `, [chargingNotice]));
   await checkLayout(`${chargingNotice} a[href="https://www.mimit.gov.it/it/incentivi/bonus-colonnine-domestiche"]`);
-  console.log("Mobile Chrome 390px: dated national home-charging grant notice with caveats and a reachable Ministry link.");
+  await checkLayout(`${chargingNotice} a[href="https://www.invitalia.it/incentivi-e-strumenti/bonus-colonnine-domestiche"]`);
+  console.log("Mobile Chrome 390px: dated national home-charging grant notice with caveats and reachable Ministry and Invitalia links.");
   await until("Airport parking guidance in Mobility", () =>
     run(`return Boolean(document.querySelector(arguments[0])?.innerText.includes("20 minuti gratuiti"))`, [parking]));
   const airportDataButton = "#opendata-open-lamezia-air-traffic-monthly";
@@ -579,6 +580,18 @@ try {
     await checkLayout(`${germaneto} a[href*="${host}"]`);
   }
   console.log("Mobile Chrome 390px: Germaneto rail information, connection caveat and three reachable official sources.");
+
+  const intercityHoliday = 'section[aria-labelledby="opendata-intercity-holidays"]';
+  await until("The holiday Intercity operator calendar has separate directions", () => run(`
+    const notice = document.querySelector(arguments[0]);
+    return Boolean(notice?.innerText.includes("IC 539 verso Reggio Calabria") &&
+      notice.innerText.includes("IC 538 verso Roma Termini") &&
+      notice.innerText.includes("giorni alterni") &&
+      !notice.innerText.includes("525 e 526"));
+  `, [intercityHoliday]));
+  await checkLayout(`${intercityHoliday} a[href="https://www.trenitalia.com/it/intercity/collegamenti/intercity-roma-calabria.html"]`);
+  await checkLayout(`${intercityHoliday} a[href="https://www.trenitalia.com/it.html"]`);
+  console.log("Mobile Chrome 390px: holiday Intercity directions and two reachable operator links.");
 
   const paolaWorks = 'section[aria-labelledby="opendata-paola-rail-works"]';
   await until("The Paola replacement-bus notice shows the exact transfer stop and works dates", () => run(`
@@ -861,6 +874,21 @@ try {
     `, [offices]));
     await checkLayout(offices + ' a[href*="orari-uffici-comunali"]');
     console.log("Mobile Chrome 390px: direct Albo holiday-hours notice, official link and exception.");
+
+    const aep = "#contributi-attivita-ottobre-2024";
+    await request(session + "/url", "POST", { url: app + "/albo/" + aep });
+    await until("Shared business contribution notice below the mobile header", () => run(`
+      const card = document.querySelector(arguments[0]);
+      const heading = card?.querySelector("h2")?.getBoundingClientRect();
+      const nav = document.querySelector("header")?.getBoundingClientRect();
+      return Boolean(location.hash === arguments[0] && heading && nav &&
+        innerWidth === 390 && heading.top >= nav.bottom && heading.bottom < innerHeight / 2 &&
+        scrollY > 0 && card.querySelector("strong")?.textContent.includes("Modulo C1") &&
+        card.querySelector("time")?.dateTime === "2026-12-25" && card.querySelectorAll("a").length === 2);
+    `, [aep]));
+    await checkLayout(aep + ' a[href*="contributi-per-gli-eventi-occorsi"]');
+    await checkLayout(aep + ' a[href^="https://www.regione.calabria.it/"]');
+    console.log("Mobile Chrome 390px: business damage deadline, prior C1 and two reachable official links.");
   } finally {
     await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: officesClock.identifier });
   }
@@ -901,9 +929,9 @@ try {
   await checkRottamazioneAt("2026-12-15T23:00:00Z", false);
   console.log("Mobile Chrome 390px: Rottamazione deadline, two reachable 44px official links and automatic expiry in Rome.");
 
-  for (const [building, doc] of [
-    ["C86F24000150006", "290771"],
-    ["C86F24000180006", "290774"],
+  for (const [building, doc, notice, publicationDate] of [
+    ["C86F24000150006", "290771", "2094442", "2026-12-04"],
+    ["C86F24000180006", "290774", "2073407", "2026-11-04"],
   ]) {
     const path = `/pnrr/${building}`;
     const selector =
@@ -918,8 +946,17 @@ try {
         /Progetto esecutivo approvato/.test(section.textContent) &&
         /non indica quando il nido aprirà/.test(section.textContent);
     `, [selector]), true, "Status, source and limitation must be visible without opening the dossier");
+    await until(`Official creditor notice for ${building}`, () => run(`
+      const link = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] a[href$="/news/' + arguments[0] + '"]');
+      const entry = link?.closest("li[data-event-date]");
+      return Boolean(innerWidth === 390 && entry?.dataset.eventDate === arguments[1] &&
+        !link.closest("details:not([open])") &&
+        entry.textContent.includes("pubblicazione sul sito comunale") &&
+        entry.textContent.includes("non attesta la data esatta di fine lavori"));
+    `, [notice, publicationDate]));
   }
   console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
+  console.log("Mobile Chrome 390px: the two nursery dossiers keep their creditor notices separate from the approved exterior projects.");
 
   await request(`${session}/url`, "POST", { url: app + "/" });
   const searchBox = input;
@@ -1025,6 +1062,22 @@ try {
       });
   `, [climateQuick]), true, "Climate values are readable before the chart and collapsed details at 390px");
   console.log("Mobile Chrome 390px: climate date, three values above chart, no horizontal overflow.");
+  const octoberClimate = 'section[aria-labelledby="clima-ottobre-2026"]';
+  assert.equal(await run(`
+    const year = document.querySelector('select[aria-label="Anno del dataset climatico"]');
+    year.value = "2026";
+    year.dispatchEvent(new Event('change', { bubbles: true }));
+    return year.value;
+  `), "2026");
+  await until("October rain contrasts the grid and the regional stations", () => run(`
+    const note = document.querySelector(arguments[0]);
+    return note && note.textContent.includes("Lamezia su griglia +20%") &&
+      note.textContent.includes("Calabria −8%") && note.textContent.includes("non è una misura di stazione");
+  `, [octoberClimate]));
+  await checkLayout(octoberClimate + ' a[download]');
+  await checkLayout(octoberClimate + ' a[href*="arpacal.it"]');
+  console.log("Mobile Chrome 390px: October regional comparison with distinct grid and ARPACAL sources.");
+
 
   await request(session, "DELETE");
   session = undefined;

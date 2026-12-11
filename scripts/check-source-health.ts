@@ -474,7 +474,17 @@ async function createOrUpdateIssue(
 
 async function main(): Promise<void> {
   const options = parseArgs(process.argv.slice(2));
+  if (!options.auditFile && !options.url) {
+    console.warn("Source health not checked: no endpoint or audit file configured.");
+    return;
+  }
+
   const records = await readSourceHealth(options);
+  if (records.length === 0) {
+    console.warn("Source health not verified: input contains no usable source observations.");
+    return;
+  }
+
   const anomalies = detectAnomalies(
     records,
     new Date(),
@@ -483,7 +493,7 @@ async function main(): Promise<void> {
 
   if (anomalies.length === 0) {
     console.log(
-      "No source-health anomalies requiring issue updates were detected.",
+      `Source health evaluated: ${records.length} valid observation(s). No source-health anomalies requiring issue updates were detected.`,
     );
     return;
   }
