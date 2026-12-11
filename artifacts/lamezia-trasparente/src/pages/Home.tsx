@@ -39,6 +39,7 @@ export const HOME_PRIMARY_GATEWAYS = [
 const OTHER_TOPICS = [
   ["Progetti PNRR", "/pnrr"],
   ["Mappe del territorio", "/atlante-territoriale"],
+  ["Atlante elettorale", "/atlante-elettorale"],
   ["Legalità e memoria", "/legalita"],
   ["Proposte dei cittadini", "/proposte-civiche"],
   ["Come chiedere un documento", "/accesso-civico"],

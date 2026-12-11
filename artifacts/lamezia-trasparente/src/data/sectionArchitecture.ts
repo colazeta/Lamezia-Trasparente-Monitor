@@ -159,6 +159,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/chi-siamo": "Chi siamo",
   "/accesso-civico": "Accesso civico",
   "/atlante-territoriale": "Atlante territoriale",
+  "/atlante-elettorale": "Atlante elettorale",
   "/criticita-pubbliche": "Criticita pubbliche",
   "/atti-fondamentali": "Atti fondamentali",
   "/beni-confiscati": "Beni confiscati",
@@ -723,7 +724,7 @@ function groupFor(path: PublicPath) {
   if (/^\/(pnrr|performance|macchina-comunale)/.test(path)) {
     return GROUPS.works;
   }
-  if (path === "/atlante-territoriale") return GROUPS.places;
+  if (path === "/atlante-territoriale" || path === "/atlante-elettorale") return GROUPS.places;
   if (/^\/(beni-confiscati|legalita)/.test(path)) return GROUPS.memory;
   if (
     /^\/(accesso-civico|monitoraggio|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
@@ -770,6 +771,7 @@ function readinessFor(path: PublicPath): SectionLaunchReadiness {
 }
 
 function filtersFor(group: string, path: PublicPath) {
+  if (path === "/atlante-elettorale") return ["Turno", "Sezione", "Via", "Indicatore"];
   if (path === "/") return ["Sezione", "Fonte", "Stato"];
   if (group === GROUPS.money) {
     return ["Data", "Procedura", "Importo", "Operatore", "Fonte"];
@@ -789,7 +791,8 @@ function relatedFor(path: PublicPath) {
     "/legalita/trame-festival": ["/legalita", "/beni-confiscati", "/fonti-dati"],
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
-    "/atlante-territoriale": ["/fonti-dati", "/opendata", "/metodologia"],
+    "/atlante-territoriale": ["/atlante-elettorale", "/fonti-dati", "/metodologia"],
+    "/atlante-elettorale": ["/atlante-territoriale", "/organi", "/metodologia"],
     "/fonti-dati": ["/stato-monitoraggio", "/metodologia", "/opendata"],
   };
   return (local[path] ?? relatedDefaults).filter((href) => href !== path);

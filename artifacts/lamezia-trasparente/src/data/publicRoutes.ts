@@ -259,6 +259,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale:
       "Mappa pubblica per sezioni censuarie ISTAT con metadati e limiti visibili.",
   },
+  {
+    path: "/atlante-elettorale",
+    rationale: "Comunali 2025, scrutinio ufficioso per sezione e mappa sperimentale con confini stimati.",
+  },
   { path: "/fonti-dati", rationale: "Pagina pubblica sulle fonti dati." },
   {
     path: "/stato-monitoraggio",
