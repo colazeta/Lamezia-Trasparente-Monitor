@@ -257,9 +257,12 @@ describe("OpenData climate territory card", () => {
       ),
     ).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: /Turismo: 1 dataset/i }));
-    expect(
-      screen.getByRole("button", { name: /Apri scheda dataset Arrivi e pernottamenti/i }),
-    ).toBeInTheDocument();
+    const tourism = screen.getByRole("button", {
+      name: /Apri scheda dataset Arrivi e pernottamenti/i,
+    });
+    expect(tourism).toHaveTextContent("Periodo: Gennaio–dicembre 2025");
+    expect(tourism).not.toHaveTextContent("Ultimo dato:");
+    expect(tourism).toHaveAccessibleDescription(/Periodo: Gennaio–dicembre 2025/);
     fireEvent.click(screen.getByRole("button", { name: /Tutti i dataset/i }));
 
     fireEvent.click(
