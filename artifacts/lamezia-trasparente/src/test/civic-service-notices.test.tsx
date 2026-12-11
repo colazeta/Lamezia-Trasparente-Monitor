@@ -118,3 +118,34 @@ describe("Natale Insieme civic notice", () => {
     expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
   });
 });
+
+describe("holiday municipal office hours", () => {
+  const name = /uffici comunali: orari del 23, 24, 30 e 31 dicembre/i;
+
+  it("pairs each date with its hours, preserves the exception and cites the Comune", () => {
+    render(<CivicServiceNotices now={new Date("2026-12-11T12:00:00Z")} />);
+    const section = screen.getByRole("region", { name });
+    expect(section).toHaveAttribute("id", "orari-uffici-natale-2026");
+    const card = within(section);
+    const [closed, open] = card.getAllByRole("listitem");
+    expect(closed).toHaveTextContent(/24 e 31 dicembre: 07:30–13:30, chiusi il pomeriggio/);
+    expect(open).toHaveTextContent(/23 e 30 dicembre: 07:30–13:30 e 14:00–17:00/);
+    expect([...section.querySelectorAll("time")].map(x => x.dateTime))
+      .toEqual(["2026-12-24", "2026-12-31", "2026-12-23", "2026-12-30"]);
+    expect(card.getByText(/non riguarda il Comando di Polizia Locale/i)).toBeInTheDocument();
+    expect(card.getByRole("link", { name: /avviso e disposizione/i })).toHaveAttribute(
+      "href", "https://www.comune.lamezia-terme.cz.it/it/news/modifica-temporanea-per-festivita-natalizie-orari-uffici-comunali?type=1",
+    );
+  });
+
+  it("expires at the end of 31 December in Lamezia", () => {
+    const { rerender } = render(<CivicServiceNotices now={new Date("2026-12-09T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-10T12:00:00Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-31T22:59:59Z")} />);
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-31T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
+  });
+});

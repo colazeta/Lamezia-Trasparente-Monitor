@@ -16,11 +16,15 @@ const ROTTAMAZIONE_ADER = "https://www.agenziaentrateriscossione.gov.it/link-est
 const HOLIDAY_CHECKED_DATE = "2026-12-09";
 const HOLIDAY_DEADLINE_DATE = "2027-01-31";
 const HOLIDAY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2089337";
+const OFFICE_NOTICE_DATE = "2026-12-10";
+const OFFICE_NOTICE_END = "2026-12-31";
+const OFFICE_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/modifica-temporanea-per-festivita-natalizie-orari-uffici-comunali?type=1";
 const SERVICE_FRAGMENT_IDS = {
   card: "civic-service-notice",
   voucher: "voucher-trasporto-scolastico",
   tax: "rottamazione-quinquies",
   holiday: "natale-insieme-proposte",
+  offices: "orari-uffici-natale-2026",
 } as const;
 const allowedServiceFragments = new Set<string>(Object.values(SERVICE_FRAGMENT_IDS));
 
@@ -155,6 +159,38 @@ function HolidayProposalsNotice() {
   );
 }
 
+function HolidayOfficeHoursNotice() {
+  return (
+    <section
+      id={SERVICE_FRAGMENT_IDS.offices}
+      aria-labelledby="orari-uffici-natale-2026-title"
+      className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 md:p-5"
+    >
+      <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
+      <h2 id="orari-uffici-natale-2026-title" className="mt-2 text-lg font-bold text-foreground">
+        Uffici comunali: orari del 23, 24, 30 e 31 dicembre
+      </h2>
+      <ul className="mt-2 max-w-3xl space-y-2 text-sm leading-6 text-muted-foreground">
+        <li>
+          <strong className="text-foreground"><time dateTime="2026-12-24">24</time> e{" "}
+          <time dateTime="2026-12-31">31 dicembre</time>:</strong> 07:30–13:30, chiusi il pomeriggio.
+        </li>
+        <li>
+          <strong className="text-foreground"><time dateTime="2026-12-23">23</time> e{" "}
+          <time dateTime="2026-12-30">30 dicembre</time>:</strong> 07:30–13:30 e 14:00–17:00.
+        </li>
+      </ul>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        La chiusura pomeridiana non riguarda il Comando di Polizia Locale.
+        Per un appuntamento verifica gli orari del singolo sportello.
+      </p>
+      <a className={sourceClass} href={OFFICE_NOTICE}>
+        Avviso e disposizione del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
 export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
   const today = localDay.format(now);
 
@@ -175,6 +211,7 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
     <>
       {today >= ROTTAMAZIONE_CHECKED_DATE && today <= ROTTAMAZIONE_DEADLINE_DATE && <RottamazioneNotice />}
       {today >= CHECKED_DATE && today <= DEADLINE_DATE && <CartaDedicataNotice />}
+      {today >= OFFICE_NOTICE_DATE && today <= OFFICE_NOTICE_END && <HolidayOfficeHoursNotice />}
       {today >= VOUCHER_NOTICE_DATE && today <= VOUCHER_DEADLINE_DATE && <SchoolTransportVoucherNotice />}
       {today >= HOLIDAY_CHECKED_DATE && today <= HOLIDAY_DEADLINE_DATE && <HolidayProposalsNotice />}
     </>
