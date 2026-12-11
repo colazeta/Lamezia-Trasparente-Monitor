@@ -588,12 +588,16 @@ try {
       item.innerText.includes("60.878.340,87 €") &&
       item.innerText.includes("BA106C088B") &&
       item.innerText.includes("Non è un importo già pagato") &&
+      item.querySelector('time[datetime="2026-12-10"]') &&
+      item.innerText.includes("ha indicato fine dicembre") &&
+      item.innerText.includes("è una previsione, non un avvio verificato") &&
       item.innerText.includes("La consegna dei lavori non è verificata") &&
       item.innerText.includes("Accessi e parcheggi sono un appalto separato") &&
       services && !services.contains(item));
   `, [terminalWorks]));
   await checkLayout(`${terminalWorks} a[href*="codice=G02116"]`);
   await checkLayout(`${terminalWorks} a[href$="#page=7"]`);
+  await checkLayout(`${terminalWorks} a[href*="ansa.it/amp/calabria/"]`);
   console.log("Mobile Chrome 390px: one sourced terminal contract, amount before VAT, and no claim of payment, start or opening.");
 
   const tourismProject = 'section[aria-labelledby="opendata-airport-tourism-project"]';

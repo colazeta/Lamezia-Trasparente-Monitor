@@ -87,6 +87,11 @@ describe("OpenData generic canonical distributions", () => {
     expect(card).toHaveTextContent("esclusi IVA ed eventuali oneri di legge");
     expect(card).toHaveTextContent("BA106C088B");
     expect(card).toHaveTextContent(/Non è un importo già pagato.*La consegna dei lavori non è verificata/);
+    expect(within(card).getByText("10 dicembre 2026")).toHaveAttribute("datetime", "2026-12-10");
+    expect(card).toHaveTextContent(/presidente della Regione ha indicato fine dicembre.*è una previsione, non un avvio verificato/);
+    const announcement = within(card).getByRole("link", { name: "Annuncio riportato da ANSA" });
+    expect(announcement).toHaveAttribute("href", expect.stringContaining("www.ansa.it/amp/calabria/notizie/2026/12/10/"));
+    expect(announcement).toHaveClass("min-h-11");
     expect(card).toHaveTextContent("Accessi e parcheggi sono un appalto separato");
     expect(within(card).getByRole("link", { name: "Esito sul portale SACAL" })).toHaveAttribute(
       "href", expect.stringContaining("&codice=G02116&currentFrame=7"),
