@@ -195,16 +195,17 @@ describe("PNRR page static feed", () => {
     expect(notices[0].description).toContain("non attesta la data esatta");
   });
 
-  it("shows the notice on the Nike docket but does not attribute it to Estia", () => {
-    const location = memoryLocation({ path: "/pnrr/C86F24000150006" });
+  it.each([
+    ["C86F24000150006", "2026-12-04", "https://comune.lamezia-terme.cz.it/it/news/2094442"],
+    ["C86F24000180006", "2026-11-04", "https://www.comune.lamezia-terme.cz.it/it/news/2073407"],
+  ])("shows only the creditor notice for the building %s", (cup, publicationDate, source) => {
+    const location = memoryLocation({ path: `/pnrr/${cup}` });
     renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
     const timeline = screen.getByRole("region", { name: "Cronologia delle evidenze pubblicate" });
     const link = within(timeline).getByRole("link", { name: "Pubblicazione dell’avviso ai creditori" });
-    expect(link).toHaveAttribute("href", "https://comune.lamezia-terme.cz.it/it/news/2094442");
-    expect(link.closest("li")).toHaveAttribute("data-event-date", "2026-12-04");
-
-    const estia = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000180006")!;
-    expect(buildPnrrEvidenceTimeline(estia).events.some((event) => event.kind === "municipal_notice")).toBe(false);
+    expect(link).toHaveAttribute("href", source);
+    expect(link.closest("li")).toHaveAttribute("data-event-date", publicationDate);
+    expect(link.closest("li")).toHaveTextContent(/non attesta la data esatta di fine lavori, il collaudo, il saldo o l’apertura al pubblico/);
   });
 
   it.each([
