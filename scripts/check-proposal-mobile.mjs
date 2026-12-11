@@ -567,6 +567,19 @@ try {
   }
   console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
 
+  const germaneto = 'section[aria-labelledby="opendata-germaneto"]';
+  await until("The Germaneto interchange is described without a guaranteed connection", () => run(`
+    const item = document.querySelector(arguments[0]);
+    return Boolean(item?.querySelector('time[datetime="2026-12-09"]') &&
+      item.innerText.includes("Catanzaro RFI (non Catanzaro Lido)") &&
+      item.innerText.includes("nei giorni feriali") &&
+      item.innerText.includes("non garantisce la coincidenza"));
+  `, [germaneto]));
+  for (const host of ["rfi.it/ArriviPartenze/", "ferroviedellacalabria.it/file/orari/", "regione.calabria.it/metropolitana-di-catanzaro"]) {
+    await checkLayout(`${germaneto} a[href*="${host}"]`);
+  }
+  console.log("Mobile Chrome 390px: Germaneto rail information, connection caveat and three reachable official sources.");
+
   const paolaWorks = 'section[aria-labelledby="opendata-paola-rail-works"]';
   await until("The Paola replacement-bus notice shows the exact transfer stop and works dates", () => run(`
     const notice = document.querySelector(arguments[0]);
