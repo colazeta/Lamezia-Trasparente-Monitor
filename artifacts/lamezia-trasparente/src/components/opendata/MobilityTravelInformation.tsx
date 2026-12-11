@@ -11,42 +11,43 @@ const romeDay = new Intl.DateTimeFormat("sv-SE", {
 const verifiedDay = "2026-12-08";
 const lastHoliday = "2027-01-01";
 
-const intercityAnnouncement = {
-  published: "2026-11-24",
+const holidayIntercity = {
+  announcedOn: "2026-11-24",
   starts: "2026-12-18",
   ends: "2027-01-10",
-  source: "https://www.regione.calabria.it/trasporti-due-nuovi-intercity-sulla-jonica-per-le-festivita-natalizie-gallo-e-calabrese-primo-passo-verso-un-rafforzamento-strutturale-del-servizio/",
+  source: "https://www.trenitalia.com/it/intercity/collegamenti/intercity-roma-calabria.html",
   operator: "https://www.trenitalia.com/it.html",
 } as const;
 
 function HolidayIntercityNotice({ today }: { today: string }) {
-  // Dated regional announcement, not a timetable. Remove it when the
-  // announced service period ends; check the operator before any new claim.
-  if (today < intercityAnnouncement.published || today > intercityAnnouncement.ends) return null;
+  // Periodic services: use the operator’s calendar and hide after the final day.
+  if (today < holidayIntercity.announcedOn || today > holidayIntercity.ends) return null;
   return (
     <section
       aria-labelledby="opendata-intercity-holidays"
       className="mt-2 max-w-prose rounded-lg border border-card-border bg-muted/50 p-3"
     >
       <h4 id="opendata-intercity-holidays" className="text-sm font-bold text-foreground">
-        Intercity delle feste: fermata annunciata a Lamezia
+        Intercity delle feste: fermata a Lamezia Centrale
       </h4>
       <p className="mt-1 text-sm text-muted-foreground">
-        Nel comunicato del <time dateTime={intercityAnnouncement.published}>24 novembre 2026</time>,
-        la Regione Calabria annuncia gli Intercity 525 e 526 tra Roma Termini e Reggio Calabria
-        via Ionica, con fermata a Lamezia Terme Centrale in entrambe le direzioni.
-        Il periodo annunciato va dal{" "}
-        <time dateTime={intercityAnnouncement.starts}>18 dicembre 2026</time> al{" "}
-        <time dateTime={intercityAnnouncement.ends}>10 gennaio 2027</time>.
+        Fermata a Lamezia Terme Centrale in entrambe le direzioni dal{" "}
+        <time dateTime={holidayIntercity.starts}>18 dicembre 2026</time> al{" "}
+        <time dateTime={holidayIntercity.ends}>10 gennaio 2027</time>, in giorni alterni:
       </p>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Sono previste 12 corse per direzione nell’intero periodo, non un servizio giornaliero.
-        Per orari, giorni di circolazione e disponibilità verifica la singola corsa su Trenitalia.
+      <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
+        <li><strong className="text-foreground">IC 539 verso Reggio Calabria:</strong>{" "}
+          giorni pari dal 18 al 30 dicembre, dispari dal 1° al 9 gennaio.</li>
+        <li><strong className="text-foreground">IC 538 verso Roma Termini:</strong>{" "}
+          giorni dispari dal 19 al 31 dicembre, pari dal 2 al 10 gennaio.</li>
+      </ul>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Orari e fermate possono variare: verifica la singola corsa prima di partire.
       </p>
       <ul className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
         {[
-          [intercityAnnouncement.source, "Leggi l’annuncio della Regione"],
-          [intercityAnnouncement.operator, "Verifica il viaggio su Trenitalia"],
+          [holidayIntercity.source, "Calendario Intercity su Trenitalia"],
+          [holidayIntercity.operator, "Cerca la tua corsa"],
         ].map(([href, label]) => (
           <li key={href}>
             <a

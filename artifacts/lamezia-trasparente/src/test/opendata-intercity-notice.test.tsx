@@ -2,24 +2,24 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MobilityTravelInformation } from "@/components/opendata/MobilityTravelInformation";
 
-const headline = "Intercity delle feste: fermata annunciata a Lamezia";
+const headline = "Intercity delle feste: fermata a Lamezia Centrale";
 
 describe("festive Intercity notice in Open Data Mobility", () => {
-  it("distinguishes the dated regional announcement from the operator's timetable", () => {
-    render(<MobilityTravelInformation now={new Date("2026-12-08T11:00:00Z")} />);
+  it("shows direction-specific service days from the operator, not preliminary regional train numbers", () => {
+    render(<MobilityTravelInformation now={new Date("2026-12-11T11:00:00Z")} />);
     const notice = screen.getByRole("region", { name: headline });
-    expect(notice).toHaveTextContent(/annuncia gli Intercity 525 e 526/);
-    expect(notice).toHaveTextContent(/fermata a Lamezia Terme Centrale in entrambe le direzioni/);
-    expect(notice).toHaveTextContent(/12 corse per direzione.*non un servizio giornaliero/);
-    expect(notice).not.toHaveTextContent(/\d{2}:\d{2}|biglietti in vendita/);
-    expect(within(notice).getByText("24 novembre 2026")).toHaveAttribute("datetime", "2026-11-24");
+    expect(notice).toHaveTextContent(/Fermata a Lamezia Terme Centrale in entrambe le direzioni/);
+    expect(notice).toHaveTextContent(/IC 539 verso Reggio Calabria: giorni pari dal 18 al 30 dicembre, dispari dal 1° al 9 gennaio/);
+    expect(notice).toHaveTextContent(/IC 538 verso Roma Termini: giorni dispari dal 19 al 31 dicembre, pari dal 2 al 10 gennaio/);
+    expect(notice).toHaveTextContent(/verifica la singola corsa prima di partire/);
+    expect(notice).not.toHaveTextContent(/525|526|\d{2}:\d{2}|biglietti in vendita/);
     expect(within(notice).getByText("18 dicembre 2026")).toHaveAttribute("datetime", "2026-12-18");
     expect(within(notice).getByText("10 gennaio 2027")).toHaveAttribute("datetime", "2027-01-10");
-    const announcement = within(notice).getByRole("link", { name: "Leggi l’annuncio della Regione" });
-    const check = within(notice).getByRole("link", { name: "Verifica il viaggio su Trenitalia" });
-    expect(announcement).toHaveAttribute("href", expect.stringMatching(/^https:\/\/www\.regione\.calabria\.it\//));
+    const calendar = within(notice).getByRole("link", { name: "Calendario Intercity su Trenitalia" });
+    const check = within(notice).getByRole("link", { name: "Cerca la tua corsa" });
+    expect(calendar).toHaveAttribute("href", "https://www.trenitalia.com/it/intercity/collegamenti/intercity-roma-calabria.html");
     expect(check).toHaveAttribute("href", "https://www.trenitalia.com/it.html");
-    expect(announcement).toHaveClass("min-h-11");
+    expect(calendar).toHaveClass("min-h-11");
     expect(check).toHaveClass("min-h-11");
   });
 
