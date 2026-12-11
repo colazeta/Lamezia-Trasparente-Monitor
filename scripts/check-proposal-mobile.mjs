@@ -256,6 +256,22 @@ try {
       link.innerText.includes("Open Data del Comune");
   `, [municipalSource]), true, "The official municipal Open Data source must be reachable in the first phone viewport");
   console.log("Mobile Chrome 390px: the official municipal Open Data portal is available directly above the theme filters.");
+  const curatedShortcut = 'nav[aria-label="Accesso ai dataset"] a[href="#opendata-datasets-title"]';
+  await checkLayout(curatedShortcut);
+  assert.equal(await run(`
+    const rect = document.querySelector(arguments[0]).getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom < innerHeight && rect.height >= 44;
+  `, [curatedShortcut]), true, "The shortcut to the curated datasets must be tappable on entry");
+  await tap(curatedShortcut);
+  await until("Curated dataset jump reaches the heading", () => run(`
+    const heading = document.getElementById("opendata-datasets-title");
+    const box = heading?.getBoundingClientRect();
+    return location.hash === "#opendata-datasets-title" && document.activeElement === heading &&
+      box?.top >= 0 && box?.bottom < innerHeight;
+  `));
+  console.log("Mobile Chrome 390px: one tap from Open Data reaches the curated datasets without leaving the portal.");
+  await request(`${session}/url`, "POST", { url: app + "/opendata/" });
+  await until("Back on the unfiltered catalog", () => has(tourismFilter));
   await checkLayout(tourismFilter);
   assert.equal(await run(`
     const filter = document.querySelector(arguments[0]);

@@ -688,6 +688,23 @@ describe("OpenData climate territory card", () => {
     })).toHaveFocus();
   });
 
+  it("offers a direct jump to the curated datasets separately from the municipal portal", () => {
+    render(<Opendata />);
+    const shortcut = screen.getByRole("link", { name: "Vai ai dataset raccolti qui" });
+    const official = screen.getByRole("link", { name: "Cerca sul portale Open Data del Comune" });
+    const heading = screen.getByRole("heading", { name: "Famiglie di dataset" });
+    expect(shortcut).toHaveAttribute("href", `#${heading.id}`);
+    expect(heading).toHaveAttribute("tabindex", "-1");
+    expect(shortcut.compareDocumentPosition(official) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    window.history.replaceState({}, "", "/opendata#opendata-datasets-title");
+    fireEvent.click(screen.getByRole("button", { name: /Apri scheda dataset Traffico aeroportuale mensile/i }));
+    expect(window.location.hash).toBe("");
+    expect(screen.queryByRole("link", { name: "Vai ai dataset raccolti qui" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Torna ai dataset" }));
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Traffico aeroportuale mensile/i })).toHaveFocus();
+  });
+
   it("does not report zero matches when the municipal catalog cannot load", () => {
     vi.mocked(useListOpendataDatasets).mockReturnValue({
       isLoading: false, isError: true, data: undefined,
