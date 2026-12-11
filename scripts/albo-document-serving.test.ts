@@ -52,15 +52,21 @@ test("serves only valid manifest or explicitly reviewed Albo PDFs", async () => 
     ),
     writeFile(path.join(outputDocumentsDir, `${orphanHash}.pdf`), orphanSource),
   ]);
+  const current = {
+    id: "doc-1",
+    publication_number: "2026/1",
+    public_visibility: "publishable",
+    privacy_risk: "low",
+    storage_path: currentPath,
+    sha256: currentHash,
+    preservation_status: "archived",
+    reason: "eligible_low_risk_publishable_pdf",
+    content_type: "application/pdf",
+  };
   await writeJson(path.join(publicDir, "documents-manifest.json"), {
+    decisions: [current],
     documents: [
-      {
-        storage_path: currentPath,
-        sha256: currentHash,
-        preservation_status: "archived",
-        reason: "eligible_low_risk_publishable_pdf",
-        content_type: "application/pdf",
-      },
+      current,
       {
         storage_path: `data/public/albo/documents/2026/${orphanHash}.pdf`,
         sha256: orphanHash,
@@ -69,6 +75,7 @@ test("serves only valid manifest or explicitly reviewed Albo PDFs", async () => 
         content_type: "application/pdf",
       },
       {
+        ...current,
         storage_path: "data/public/albo/documents/../../private.pdf",
         sha256: wrongHash,
         preservation_status: "archived",
@@ -76,6 +83,7 @@ test("serves only valid manifest or explicitly reviewed Albo PDFs", async () => 
         content_type: "application/pdf",
       },
       {
+        ...current,
         storage_path: `data/public/albo/documents/2026/${wrongHash}.pdf`,
         sha256: currentHash,
         preservation_status: "archived",
@@ -89,6 +97,7 @@ test("serves only valid manifest or explicitly reviewed Albo PDFs", async () => 
     {
       documents: [
         {
+          source_publication_number: "2026/2",
           storage_path: reviewedPath,
           sha256: reviewedHash,
           review_status: "approved_public_civic_document",
