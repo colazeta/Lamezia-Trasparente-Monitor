@@ -192,6 +192,40 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
         </a>
         <HolidayIntercityNotice today={today} />
       </div>
+      <section aria-labelledby="opendata-germaneto" className="mt-3 border-t border-card-border pt-3">
+        <h3 id="opendata-germaneto" className="text-sm font-bold text-foreground">
+          Da Lamezia verso Campus e Cittadella
+        </h3>
+        <p className="mt-1 max-w-prose text-sm text-muted-foreground">
+          Cerca un regionale che fermi a Catanzaro RFI (non Catanzaro Lido). La stazione
+          Germaneto di Ferrovie della Calabria è adiacente: da lì la Linea C ferma a
+          Cittadella e Campus. L’orario della tratta Germaneto–Catanzaro Sala è in
+          vigore dal <time dateTime="2026-12-09">9 dicembre 2026</time> e indica corse
+          nei giorni feriali.
+        </p>
+        <p className="mt-1 max-w-prose text-sm text-muted-foreground">
+          Controlla entrambi gli orari per il giorno del viaggio. La vicinanza delle
+          due stazioni non garantisce la coincidenza; il percorso a piedi e la sua
+          accessibilità non sono stati verificati.
+        </p>
+        <ul className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
+          {[
+            ["https://iechub.rfi.it/ArriviPartenze/ArrivalsDepartures/Monitor?Arrivals=False&PlaceId=75&Search=", "Partenze RFI da Lamezia Centrale"],
+            ["https://web.ferroviedellacalabria.it/file/orari/czsala-germaneto09122026.pdf", "Orari Linea C da Germaneto (PDF)"],
+            ["https://www.regione.calabria.it/metropolitana-di-catanzaro-inaugurata-la-linea-c-occhiuto-diventa-realta-opera-attesa-da-decenni/", "Linea C e fermate sul sito della Regione"],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href={href}
+              >
+                {label}
+                <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div id="opendata-airport-parking" className="mt-3 border-t border-card-border pt-3">
         <h3 className="text-sm font-bold text-foreground">Sosta all’aeroporto di Lamezia</h3>
         <dl className="mt-2 grid gap-2 sm:grid-cols-2">
