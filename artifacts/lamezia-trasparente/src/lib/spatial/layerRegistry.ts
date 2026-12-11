@@ -10,7 +10,7 @@ export type SpatialLayerStatus =
   | "in_development"
   | "planned";
 
-export type SpatialAtlasStatus = "active" | "planned";
+export type SpatialAtlasStatus = "active" | "thematic" | "planned";
 
 export type SpatialLayerGroup =
   | "reference"
@@ -25,6 +25,7 @@ export type SpatialLayerGroup =
 export type SpatialGeometryType = SpatialGeometry["type"];
 
 export type SpatialLayerId =
+  | "electoral-estimates-2025-v01"
   | "municipal-boundary"
   | "census-sections"
   | "confiscated-assets"
@@ -134,6 +135,28 @@ export const SPATIAL_LAYER_REGISTRY: SpatialLayerDefinition[] = [
       "Lo snapshot statico è soltanto un fallback di continuità ANBSC: espone copertura e motivi di esclusione senza sostituire il database o trasformare un errore in assenza di beni.",
       "La fotografia ANBSC corrente espone coordinate comunali, non posizioni dei singoli beni: questi record restano esclusi dal layer puntuale.",
       "Mantenere la mappa Leaflet esistente finché il layer canonico non è validato nell'Atlante.",
+    ],
+  },
+  {
+    id: "electoral-estimates-2025-v01",
+    title: "Sezioni elettorali stimate · Comunali 2025",
+    description: "Ricostruzione LT079160-2025-v01 dai civici, con indicazione del supporto per sezione.",
+    group: "reference",
+    status: "pilot",
+    // A thematic view keeps the permanent caveat and the 150 m mask together.
+    // These are never selectable as ordinary census overlays.
+    atlasStatus: "thematic",
+    geometryTypes: ["Polygon", "MultiPolygon"],
+    allowedGeometryRoles: ["approximate_area"],
+    entityTypes: ["electoral_section"],
+    sourceLabel: "Comune di Lamezia Terme, ANNCSU e ISTAT · elaborazione Lamezia Trasparente",
+    dataPath: "/data/elezioni/2025/v01/sezioni_2025.geojson",
+    defaultVisible: false,
+    minimumVerification: "needs_review",
+    publicationRule: "Solo nella vista elettorale con avviso permanente sui confini stimati. Esclusa la sezione 78.",
+    caveats: [
+      "Stradario di ottobre 2020, civici di dicembre 2026 e perimetro ISTAT del 2025.",
+      "Nessuna certificazione comunale. Non usare per individuare il seggio o per altre consultazioni.",
     ],
   },
   {

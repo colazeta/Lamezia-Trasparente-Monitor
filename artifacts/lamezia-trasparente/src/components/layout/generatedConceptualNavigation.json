@@ -24,6 +24,7 @@
   "/opendata": "Dataset e indicatori",
   "/opendata/:id": "Dataset e indicatori",
   "/atlante-territoriale": "Mappe e beni",
+  "/atlante-elettorale": "Mappe e beni",
   "/beni-confiscati": "Mappe e beni",
   "/beni-confiscati/:slug": "Mappe e beni",
   "/legalita": "Eventi e memoria",

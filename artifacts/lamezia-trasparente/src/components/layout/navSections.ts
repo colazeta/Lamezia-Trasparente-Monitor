@@ -310,6 +310,16 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "atlante territoriale mappa istat sezioni censuarie territorio",
       },
       {
+        href: "/atlante-elettorale",
+        label: "Atlante elettorale",
+        description:
+          "Comunali 2025 per sezione, dal primo turno al ballottaggio. Confini stimati.",
+        icon: BarChart3,
+        state: "available",
+        visibility: "primary",
+        keywords: "elezioni comunali voto voti 2025 affluenza sindaco liste ballottaggio sezioni elettorali mappa",
+      },
+      {
         href: "/criticita-pubbliche",
         label: "Criticità pubbliche",
         description:

@@ -56,6 +56,7 @@ const Performance = lazyNamed(() => import("./pages/Performance"), "Performance"
 const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "PerformanceDetail");
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
+const AtlanteElettorale = lazyNamed(() => import("./pages/AtlanteElettorale"), "AtlanteElettorale");
 const AtlanteTerritoriale = lazyNamed(() => import("./pages/AtlanteTerritoriale"), "AtlanteTerritoriale");
 const StatoMonitoraggio = lazyNamed(() => import("./pages/StatoMonitoraggio"), "StatoMonitoraggio");
 const Metodologia = lazyNamed(() => import("./pages/Metodologia"), "Metodologia");
@@ -371,6 +372,12 @@ export function Router() {
                 component={AtlanteTerritoriale}
                 title="Atlante territoriale"
                 description="Mappa pubblica di Lamezia Terme per sezioni censuarie ISTAT, con indicatori, fonte, anno, livello territoriale e limiti di lettura."
+              />
+              <PublicRouteWithMeta
+                path="/atlante-elettorale"
+                component={AtlanteElettorale}
+                title="Atlante elettorale · Comunali 2025"
+                description="I risultati ufficiosi delle comunali di Lamezia Terme nelle 78 sezioni. Confronta affluenza, candidati e liste su una mappa sperimentale dai confini stimati."
               />
               <PublicRouteWithMeta
                 path="/stato-monitoraggio"

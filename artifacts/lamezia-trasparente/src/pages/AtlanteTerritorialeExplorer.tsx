@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { useEffect, useMemo, useState } from "react";
 import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
 import { type LatLngBoundsExpression } from "leaflet";
@@ -236,6 +237,9 @@ export function AtlanteTerritoriale() {
             Esplora il territorio attivando i livelli disponibili. I dati
             censuari sono consultabili anche senza usare la mappa.
           </p>
+          <Link href="/atlante-elettorale" className="mt-2 inline-flex text-sm font-semibold text-primary underline underline-offset-4">
+            Atlante elettorale · Comunali 2025 e confini stimati
+          </Link>
         </div>
       </header>
 

@@ -13,7 +13,7 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   const [location] = useLocation();
-  const isAtlanteExplorer = location === "/atlante-territoriale";
+  const isAtlanteExplorer = /^\/atlante-(territoriale|elettorale)\/?$/.test(location);
   const showCivicHelper = !isAtlanteExplorer;
 
   return (
