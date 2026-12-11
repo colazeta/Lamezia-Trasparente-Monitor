@@ -123,9 +123,8 @@ if (reconcileDates.length && reconcileDates.every(({ date }, i) => i === 0 || da
     if (!response.ok) throw new Error("Archive reconciliation response unavailable");
     fetchStats.archiveRequests += 1;
     const candidate = toDailyRecords((await response.json()).daily);
-    if (candidate.length !== reconcileDates.length || candidate.some((row, i) =>
-      row.date !== reconcileDates[i].date || !Number.isFinite(row.precipitation) ||
-      row.precipitation < 0 || row.tMin > row.tMean || row.tMean > row.tMax)) {
+    if (candidate.length !== reconcileDates.length ||
+        candidate.some((row, i) => row.date !== reconcileDates[i].date)) {
       throw new Error("Archive reconciliation range not complete");
     }
     reconcileUrl = url;
@@ -173,8 +172,13 @@ const recentRecords = recentFetchStartDate
   : [];
 
 const rawRecords = mergeDailyRecords(archiveRecords, recentRecords);
-if (rawRecords.length === 0) {
-  throw new Error("Open-Meteo response did not contain daily climate records.");
+// Neither a partial source response nor merging around a missing day is a
+// refresh. Leave both existing files untouched rather than restamp them.
+if (rawRecords[0]?.date !== startDate || rawRecords.at(-1)?.date !== requestedEndDate ||
+    !rawRecords.every((row, i) => i === 0 || row.date === nextIsoDate(rawRecords[i - 1].date))) {
+  throw new Error(
+    `Climate snapshot incomplete for ${startDate} through ${requestedEndDate}; existing files retained unchanged.`,
+  );
 }
 
 const normals = buildClimateNormals(rawRecords);
@@ -306,9 +310,13 @@ function toRawRecordFromExisting(record) {
 function isCompleteRawRecord(record) {
   return (
     typeof record.date === "string" &&
-    Number.isFinite(record.tMean) &&
     Number.isFinite(record.tMin) &&
-    Number.isFinite(record.tMax)
+    Number.isFinite(record.tMean) &&
+    Number.isFinite(record.tMax) &&
+    record.tMin <= record.tMean &&
+    record.tMean <= record.tMax &&
+    Number.isFinite(record.precipitation) &&
+    record.precipitation >= 0
   );
 }
 
@@ -492,12 +500,7 @@ function toDailyRecords(daily) {
       tMax: numericValue(daily.temperature_2m_max?.[index]),
       precipitation: numericValue(daily.precipitation_sum?.[index]),
     }))
-    .filter(
-      (record) =>
-        Number.isFinite(record.tMean) &&
-        Number.isFinite(record.tMin) &&
-        Number.isFinite(record.tMax),
-    );
+    .filter(isCompleteRawRecord);
 }
 
 function numericValue(value) {
