@@ -17,6 +17,10 @@ const MUNICIPAL_COMPOST_NOTICE =
   "https://www.comune.lamezia-terme.cz.it/it/news/compostiera-domestica";
 const MUNICIPAL_PROTOCOL =
   "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/ufficio-archivio-protocollo";
+const MUNICIPAL_TARI_PROPOSAL =
+  "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/288053";
+const MEF_TARI_2027 =
+  "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_at/risultato.htm?DOWNLOAD=Procedi&cc=M208&lista=1&pagina=sceltaregione.htm&r=2&tipo_trib=tutti&annosel=2027";
 const WASTE_ZONE_CALENDARS = [
   ["Lamezia Centro", "viola"],
   ["Lamezia Sud 1", "bianca"],
@@ -125,6 +129,19 @@ export function WasteSourceReferences() {
           </div>
         </div>
       </details>
+      <div id="rifiuti-tari-2027" className="mb-4 rounded-lg border border-border bg-muted/40 px-3 pt-3">
+        <h3 className="text-sm font-semibold">TARI 2027: tariffe definitive non confermate</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Il 26 novembre la Giunta ha proposto al Consiglio di mantenere provvisoriamente
+          le tariffe 2026, in attesa del nuovo piano dei costi del servizio. Al 12 dicembre
+          2026 nel portale del MEF non risultano delibere sulle tariffe TARI 2027 di Lamezia.
+          Per importo e scadenza, fai riferimento all’avviso di pagamento del Comune.
+        </p>
+        <div className="flex flex-wrap gap-x-4">
+          <a className={LINK_CLASS} href={MUNICIPAL_TARI_PROPOSAL}>Proposta di Giunta n. 287 (Albo)</a>
+          <a className={LINK_CLASS} href={MEF_TARI_2027}>Verifica le delibere 2027 (MEF)</a>
+        </div>
+      </div>
       <h3 className="border-t border-border pt-3 text-sm font-semibold">Dati sulla raccolta</h3>
       <p className="mt-1 max-w-prose text-sm text-muted-foreground">
         ISPRA pubblica la serie comunale. Lamezia Multiservizi riporta

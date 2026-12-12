@@ -1314,6 +1314,17 @@ try {
   `, [tari]), true, "Keep national automatic bonus and municipal compost paperwork distinct");
   console.log("Mobile Chrome 390px: waste bonus and compost guidance show separate official routes.");
 
+  const tariTariffs = "#rifiuti-tari-2027";
+  await checkLayout(tariTariffs + ' a[href$="/display/288053"]');
+  await checkLayout(tariTariffs + ' a[href*="annosel=2027"]');
+  assert.equal(await run(`
+    const text = document.querySelector(arguments[0]).innerText;
+    return text.includes("tariffe definitive non confermate") &&
+      text.includes("Giunta ha proposto al Consiglio") &&
+      text.includes("avviso di pagamento del Comune");
+  `, [tariTariffs]), true, "TARI 2027 proposal is readable without opening separate benefits");
+  console.log("Mobile Chrome 390px: TARI 2027 proposal and official sources are visible.");
+
   // A separate non-emulated session keeps the existing mobile assertions intact.
   // The key climate values must render without opening the methods or panning the chart.
   const climatePath = "/opendata/?tema=climate-territory&dataset=lamezia-climate-daily";
