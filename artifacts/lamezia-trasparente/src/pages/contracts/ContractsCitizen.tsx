@@ -7,9 +7,11 @@ import {
   type Theme,
 } from "@workspace/api-client-react";
 import {
-  ArrowDown,
   ArrowUpRight,
+  ChartColumnIncreasing,
+  ChartNoAxesGantt,
   ChevronDown,
+  List,
   MapPin,
   Search,
   SlidersHorizontal,
@@ -29,10 +31,14 @@ import {
   typeLabels,
 } from "@/lib/contractProcess";
 import { ContractDistribution } from "./ContractDistribution";
-import { ContractObserver, SourceCredit } from "./ContractObserver";
+import {
+  ContractObserver,
+  ObservationSelection,
+  SourceCredit,
+} from "./ContractObserver";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatDateTime } from "./contractValues";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { useContractFilters } from "./useContractFilters";
 
 import { Button } from "@/components/ui/button";
@@ -70,11 +76,49 @@ const InterventionsMap = lazy(() =>
 
 const MISSING_EVALUATION_LABEL = "Verifica finale non riscontrata";
 
+const views = [
+  { key: "spese", label: "Spese e fasi", Icon: ChartNoAxesGantt },
+  { key: "distribuzione", label: "Distribuzione", Icon: ChartColumnIncreasing },
+  { key: "elenco", label: "Elenco", Icon: List },
+] as const;
+type RegisterView = (typeof views)[number]["key"];
+
+function useRegisterView() {
+  const params = new URLSearchParams(useSearch());
+  const explicit = params.get("vista");
+  const metric = params.get("grafico");
+  const hasChart = metric === "eu" || metric === "it" || metric === "award";
+  const view: RegisterView =
+    explicit === "elenco" || explicit === "spese"
+      ? explicit
+      : hasChart
+        ? "distribuzione"
+        : "spese";
+
+  function choose(next: RegisterView) {
+    if (view === next) return;
+    const url = new URL(window.location.href);
+    // Keep the selected threshold and range when reading the register or
+    // filtering by category. Existing chart URLs work without a view key.
+    if (next === "distribuzione") {
+      url.searchParams.delete("vista");
+      if (!hasChart) url.searchParams.set("grafico", "eu");
+    } else if (next === "spese" && !hasChart) {
+      url.searchParams.delete("vista");
+    } else {
+      url.searchParams.set("vista", next);
+    }
+    window.history.replaceState(window.history.state, "", url);
+  }
+  return { view, choose };
+}
+
 export function Contracts() {
   const listStart = useRef<HTMLDivElement>(null);
   const index = useContractIndex("register");
   const searchInput = useRef<HTMLInputElement>(null);
   const { read, update } = useContractFilters();
+  const { view, choose } = useRegisterView();
   const category = read("categoria");
   const stage = read("stato");
   const type = read("tipo");
@@ -436,30 +480,20 @@ export function Contracts() {
       <header className="contract-heading">
         <div>
           <h1 className="civic-title">Contratti pubblici</h1>
-          <h2 className="civic-intro-text">
-            {observation ? (
-              "Quanto vale ogni acquisto e a che punto è?"
-            ) : (
-              <>
-                Cosa affida il Comune, a chi e per quanto
-                <span aria-hidden="true">?</span>
-              </>
-            )}
-          </h2>
+          {!observation && (
+            <h2 className="civic-intro-text">
+              Cosa affida il Comune, a chi e per quanto
+              <span aria-hidden="true">?</span>
+            </h2>
+          )}
         </div>
         <div className="contract-heading-links">
-          {observation && !isLoading && !contractsUnavailable && (
-            <button type="button" className="contract-skip" onClick={focusList}>
-              Vai all’elenco <ArrowDown size={16} aria-hidden="true" />
-            </button>
-          )}
-          {refs && journeys && !isLoading && !unavailableFilter && (
-            <button type="button" className="contract-skip" onClick={()=>{
-              const chart=document.getElementById("distribuzione-importi");
-              chart?.focus({preventScroll:true});
-              chart?.scrollIntoView();
-            }}>Distribuzione <ArrowDown size={16} aria-hidden="true" /></button>
-          )}
+          <Link
+            href="/incarichimetro?vista=fornitori"
+            className="contract-related"
+          >
+            Fornitori <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
           <Link href="/pnrr" className="contract-related">
             Progetti PNRR <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
@@ -470,21 +504,19 @@ export function Contracts() {
         {register ? (
           <details className="contract-sources">
             <summary>
-              Dati e metodo · Copertura parziale{" "}
+              Copertura parziale · Fonti e metodo{" "}
               <ChevronDown size={16} aria-hidden="true" />
             </summary>
             <p>
-              Contiamo ogni CIG una volta nella fase più avanzata documentata.
-              L’anno indica la data dell’ultimo passaggio noto. La fase può
-              differire dallo stato attuale del contratto. I dati mancanti non
-              sono trattati come zero e non indicano irregolarità.
+              Ogni CIG compare una volta, nella fase più avanzata documentata.
+              L’anno si riferisce all’ultimo passaggio noto. Lo stato attuale
+              può variare. I dati mancanti non sono trattati come zero e non
+              indicano irregolarità.
             </p>
             <p>
-              Le categorie descrivono la finalità presumibile dell’acquisto,
-              ricavata dall’oggetto e dal codice CPV. Sono indicative e possono
-              differire dai capitoli di bilancio. Per distinguere lavori,
-              servizi e forniture usiamo il tipo dichiarato nella scheda della
-              gara. Se manca, stimiamo il tipo dal CPV o dall’oggetto.
+              La categoria, stimata da oggetto e CPV, può differire dal capitolo
+              di bilancio. Per lavori, servizi e forniture usiamo il tipo
+              dichiarato in gara o, se assente, una stima da CPV o oggetto.
             </p>
             <p>
               Sommiamo solo gli importi di aggiudicazione disponibili. Il valore
@@ -514,11 +546,10 @@ export function Contracts() {
             </p>
             {register.cigProfiles != null && (
               <p>
-                Abbiamo verificato {register.cigProfiles} schede per singolo
-                CIG. Nel registro, {register.declaredTypes} contratti hanno un
-                tipo dichiarato e {register.cpvCount} un CPV principale
-                disponibile. Il numero di gara può collegare più lotti. Ogni
-                lotto conserva la propria storia.
+                {register.cigProfiles} schede CIG verificate ·{" "}
+                {register.declaredTypes} contratti con tipo dichiarato ·{" "}
+                {register.cpvCount} con CPV principale. I lotti di una gara
+                hanno ciascuno la propria cronologia.
               </p>
             )}
             {observation && (
@@ -579,14 +610,14 @@ export function Contracts() {
                   maxLength={250}
                   aria-label={
                     observation
-                      ? "Oggetto, categoria, operatore, CIG, CPV, gara o numero di atto"
+                      ? "Oggetto, categoria, operatore, CIG, CUP, CPV, gara o numero di atto"
                       : "Oggetto, operatore o CIG"
                   }
                   value={search}
                   onChange={(event) => update("q", event.target.value)}
                   placeholder={
                     observation
-                      ? "Oggetto, impresa, CIG, CPV o gara"
+                      ? "Oggetto, impresa, CIG o CUP"
                       : "Oggetto, operatore o CIG"
                   }
                   className="h-12 bg-background pl-12"
@@ -901,6 +932,33 @@ export function Contracts() {
           </div>
 
           {observation && !isLoading && (
+            <>
+              <div
+                role="group"
+                aria-label="Vista contratti"
+                className="register-views"
+              >
+                {views.map(({ key, label, Icon }) => (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-pressed={view === key}
+                    onClick={() => choose(key)}
+                  >
+                    <Icon aria-hidden="true" size={18} />
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <ObservationSelection
+                category={category}
+                stage={stage}
+                selected={phase}
+                update={update}
+              />
+            </>
+          )}
+          {observation && !isLoading && view === "spese" && (
             <ContractObserver
               rows={selectedRows}
               categories={forCategories.map((c) => processes.get(c.id)!)}
@@ -911,9 +969,17 @@ export function Contracts() {
               update={update}
             />
           )}
-          {refs && journeys && !isLoading && !unavailableFilter && (
-            <ContractDistribution contracts={visibleContracts} refs={refs} journeys={journeys}/>
-          )}
+          {refs &&
+            journeys &&
+            !isLoading &&
+            !unavailableFilter &&
+            view === "distribuzione" && (
+              <ContractDistribution
+                contracts={visibleContracts}
+                refs={refs}
+                journeys={journeys}
+              />
+            )}
           {unavailableFilter ? (
             <p className="py-5" role="status">
               I dati sulle fasi non sono ancora disponibili. Puoi{" "}

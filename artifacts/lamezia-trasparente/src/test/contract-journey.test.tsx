@@ -248,6 +248,51 @@ describe("Contract observation register", () => {
     window.history.replaceState(null, "", "/contratti");
   });
 
+  it("keeps the filtered register reachable from every view", () => {
+    list("fase=sal&src=home");
+    const views = within(
+      screen.getByRole("group", { name: "Vista contratti" }),
+    );
+    expect(views.getByRole("button", { name: "Spese e fasi" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.queryByText("Distribuzione degli importi")).toBeNull();
+    fireEvent.click(views.getByRole("button", { name: "Distribuzione" }));
+    expect(screen.getByText("Distribuzione degli importi")).toBeVisible();
+    expect(screen.queryByText("Categorie di spesa")).toBeNull();
+    expect(results()).toEqual(["Scuola"]);
+    fireEvent.click(views.getByRole("button", { name: "Elenco" }));
+    expect(screen.queryByText("Distribuzione degli importi")).toBeNull();
+    expect(results()).toEqual(["Scuola"]);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Rimuovi filtro Stati di avanzamento",
+      }),
+    );
+    expect(results()).toHaveLength(3);
+    expect(new URLSearchParams(location.search).get("src")).toBe("home");
+  });
+
+  it("opens a shared chart and restores its metric and range after switching views", () => {
+    list("grafico=it&fascia=10&soglia=140000&tipo=lavori");
+    const views = within(
+      screen.getByRole("group", { name: "Vista contratti" }),
+    );
+    expect(
+      views.getByRole("button", { name: "Distribuzione" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(views.getByRole("button", { name: "Spese e fasi" }));
+    expect(screen.getByText("Categorie di spesa")).toBeVisible();
+    fireEvent.click(views.getByRole("button", { name: "Distribuzione" }));
+    expect(
+      screen.getByRole("button", { name: "Affidamento diretto" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(new URLSearchParams(location.search)).toEqual(
+      new URLSearchParams("grafico=it&fascia=10&soglia=140000&tipo=lavori"),
+    );
+  });
+
   it.each(["scuola", "PLESSO", "C83I22000170006", "B123456780"])(
     "searches short and original titles, CUPs and CIGs for %s",
     (term) => {

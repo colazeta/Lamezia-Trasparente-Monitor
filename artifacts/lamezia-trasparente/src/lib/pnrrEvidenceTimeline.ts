@@ -1,5 +1,6 @@
 import type { PnrrViewProject } from "@/data/lameziaPnrr";
 import { getRelatedMunicipalAttachment } from "@/lib/pnrrRelatedMunicipalAttachments";
+import { pnrrLiquidations } from "./pnrrSpending";
 
 export type PnrrEvidenceDatePrecision = "day" | "year";
 
@@ -107,6 +108,14 @@ function eventIdentity(event: PnrrEvidenceEvent) {
     event.kind,
     event.title.trim().toLocaleLowerCase("it-IT"),
   ].join("|");
+}
+
+// Match the exact file, including its query. Only the two municipal hosts
+// and the page fragment can differ between a citation and the attachment.
+function attachmentKey(url: string) {
+  return url
+    .replace(/^https:\/\/www\.comune\.lamezia-terme\.cz\.it\//, "https://comune.lamezia-terme.cz.it/")
+    .replace(/#page=\d+$/, "");
 }
 
 export function buildPnrrEvidenceTimeline(
@@ -372,12 +381,33 @@ export function buildPnrrEvidenceTimeline(
     });
   }
 
+  const liquidations = new Map(
+    pnrrLiquidations
+      .filter((act) => act.cup === project.cup)
+      .map((act) => [attachmentKey(act.url), act]),
+  );
   for (const [index, attachment] of project.attachments.entries()) {
     if (getRelatedMunicipalAttachment(project.cup, attachment.url)) continue;
     if (project.cup === sanTeodoroRoadWorksCup && attachment.url === sanTeodoroRoadWorksHandover) continue;
     // Precise events replace only the matching timeline attachments.
     if (project.cup === anzaroCup && attachment.url === anzaroAdvanceAct) continue;
     if (project.cup === piuServiziCup && (attachment.url === piuServiziAward || attachment.url === piuServiziDraft)) continue;
+    const act = liquidations.get(attachmentKey(attachment.url));
+    if (act) {
+      const amount = act.amount.toLocaleString("it-IT", { minimumFractionDigits: 2 });
+      add({
+        id: `municipal-liquidation-${project.key}-${index}`,
+        kind: "municipal_attachment",
+        date: act.date,
+        datePrecision: "day",
+        sortTimestamp: Date.parse(act.date),
+        title: `Liquidazione · ${act.scope}`,
+        sourceLabel: act.source,
+        description: `${amount} € IVA inclusa ove dovuta. L’atto non prova l’avvenuto pagamento.`,
+        href: act.url,
+      });
+      continue;
+    }
     const exactDate = parseExactDate(attachment.documentDate);
     const yearDate = exactDate ? null : parseYear(attachment.documentYear);
     const parsedDate = exactDate ?? yearDate;

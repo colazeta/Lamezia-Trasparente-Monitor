@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
@@ -35,6 +35,37 @@ import { buildPnrrEvidenceTimeline } from "@/lib/pnrrEvidenceTimeline";
 import { OpenCupProjectDetails, Pnrr } from "@/pages/Pnrr";
 
 describe("PNRR page static feed", () => {
+  afterEach(() => window.history.replaceState({}, "", "/pnrr"));
+  it("separates regional and municipal payments, keeps the query shareable and opens the right CUP", () => {
+    window.history.replaceState({}, "", "/pnrr?vista=pagamenti&spesa=regione");
+    renderCivic(<Router><Pnrr /></Router>);
+    const balance = screen.getByRole("region", { name: "Pagamenti PNRR" });
+    expect(balance).toHaveTextContent("51.160,35");
+    expect(balance).toHaveTextContent("senza riparto locale");
+    const list = screen.getByRole("region", { name: /Pagamenti registrati/ });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(1);
+    expect(list.querySelector("li a")).toHaveAttribute("href", "/pnrr/C83J23000100006");
+    fireEvent.click(within(balance).getByRole("button", { name: "Comune" }));
+    expect(balance).toHaveTextContent("15.563.187,44");
+    fireEvent.click(within(balance).getByRole("button", { name: "Vedi i 16 progetti" }));
+    expect(within(list).getAllByRole("listitem")).toHaveLength(16);
+    expect(window.location.search).toContain("spesa=comune");
+    fireEvent.change(screen.getByLabelText("Tema del progetto"), {target:{value:"sport"}});
+    expect(window.location.search).toContain("tema=sport");
+  });
+
+  it("locates 47 verified acts for twelve projects and filters by year", () => {
+    window.history.replaceState({}, "", "/pnrr?vista=liquidazioni");
+    renderCivic(<Router><Pnrr /></Router>);
+    expect(screen.getByRole("status")).toHaveTextContent("12 progetti visualizzati");
+    const list = screen.getByRole("region", { name: "Atti di liquidazione" });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(47);
+    fireEvent.click(within(list).getByRole("button", { name: "2026" }));
+    expect(list.querySelectorAll("li").length).toBeGreaterThan(0);
+    expect(Array.from(list.querySelectorAll("time")).every(t=>t.dateTime.startsWith("2026"))).toBe(true);
+    expect(within(list).getByText(/64.816,16/)).toBeVisible();
+  });
+
   it("keeps municipal project sheets visible when the runtime API fails", () => {
     renderCivic(
       <Router>
@@ -215,7 +246,7 @@ describe("PNRR page static feed", () => {
   ])("separates shared works from the building chronology for %s", (cup, buildingSal) => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
     const timeline = buildPnrrEvidenceTimeline(source);
-    expect(timeline.events.some((event) => event.href?.endsWith(buildingSal))).toBe(true);
+    expect(timeline.events.some((event) => event.href?.split("#")[0].endsWith(buildingSal))).toBe(true);
     const isSharedOriginal = (url: string) =>
       /(?:26-01-2026|17-02-2026|31-12-2025)\.pdf$/.test(url);
     expect(timeline.events.some((event) => event.href && isSharedOriginal(event.href))).toBe(false);

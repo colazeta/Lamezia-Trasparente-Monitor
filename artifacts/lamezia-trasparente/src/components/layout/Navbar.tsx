@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useCommandPalette } from "@/components/search/searchLauncher";
 import { publicSectionLabel } from "./navSections";
+import { DirectorySymbol } from "./DirectorySymbol";
 import {
   findParticipationNavItemByPath,
   findPrimaryNavGroupByPath,
@@ -191,7 +192,6 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                   </Link>
                 </DropdownMenuItem>
                 {groups.map((group) => {
-                  const Icon = group.items[0]?.icon;
                   return (
                     <DropdownMenuGroup
                       key={group.label}
@@ -200,7 +200,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                       <DropdownMenuLabel
                         data-current={activeGroup === group.label}
                       >
-                        {Icon && <Icon aria-hidden="true" size={18} />}{" "}
+                        <DirectorySymbol label={group.label} />
                         {group.label}
                       </DropdownMenuLabel>
                       {group.items.map(({ href, label }) => (
@@ -292,6 +292,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                       aria-controls={panelId}
                       data-current={activeGroup === label}
                     >
+                      <DirectorySymbol label={label} />
                       {label}
                       <ChevronDown size={18} aria-hidden="true" />
                     </button>

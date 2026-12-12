@@ -90,7 +90,22 @@
   margin-bottom: .35rem;
 }
 .civic-index a[role="menuitem"] { min-height: 2.125rem; cursor: pointer; }
-.civic-index [data-current] svg { color: hsl(var(--primary)); }
+.directory-symbol {
+  --directory-tint: var(--primary);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: .65rem;
+  background: hsl(var(--directory-tint) / .085);
+  color: color-mix(in srgb,hsl(var(--directory-tint)) 75%,hsl(var(--foreground)));
+}
+.directory-symbol[data-topic="Spesa e progetti"] { --directory-tint: var(--chart-3); }
+.directory-symbol[data-topic="Comune e risultati"] { --directory-tint: var(--chart-4); }
+.directory-symbol[data-topic="Dati e fonti"] { --directory-tint: var(--chart-2); }
+.directory-symbol[data-topic="Territorio e legalità"] { --directory-tint: var(--success); }
+.directory-symbol[data-topic="Partecipa"] { --directory-tint: var(--chart-5); }
 .civic-index a.civic-map-jump, #mobile-navigation a.civic-map-jump {
   grid-column: 1/-1;
   flex: 1;
@@ -146,7 +161,8 @@
 }
 .civic-shortcuts a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
 .civic-nav-group { border-top: 1px solid hsl(var(--border)); }
-.civic-nav-group > button { width: 100%; justify-content: space-between; }
+.civic-nav-group > button { width: 100%; text-align: left; padding-block:.4rem; }
+.civic-nav-group > button > svg { margin-left:auto; }
 .civic-nav-group [role="region"] { padding: 0 .5rem .5rem; }
 .civic-nav-group a { font-size: .9375rem; }
 .civic-nav-group a svg { color: hsl(var(--primary)); }

@@ -3,6 +3,9 @@ import { Link } from "wouter";
 import {
   CalendarDays,
   ChartNoAxesCombined,
+  ChartColumn,
+  BriefcaseBusiness,
+  Gavel,
   ChevronDown,
   ClipboardCheck,
   Database,
@@ -27,21 +30,18 @@ export const HOME_PRIMARY_GATEWAYS = [
   {
     title: "Sedute e decisioni",
     question: "Di cosa si discute in Comune?",
-    description: "Calendario e ordini del giorno",
     href: "/convocazioni",
     icon: CalendarDays,
   },
   {
     title: "Contratti pubblici",
     question: "Come vengono spesi i soldi?",
-    description: "Categorie di spesa, importi e fasi",
     href: "/contratti",
     icon: Landmark,
   },
   {
     title: "Amministratori",
     question: "Chi amministra la città?",
-    description: "Persone, ruoli e incarichi",
     href: "/organi",
     icon: Users,
   },
@@ -50,7 +50,6 @@ export const HOME_PRIMARY_GATEWAYS = [
 const OTHER_TOPICS = [
   ["Atti fondamentali", "/atti-fondamentali"],
   ["Mappe del territorio", "/atlante-territoriale"],
-  ["Delibere e atti", "/delibere"],
   ["Legalità e memoria", "/legalita"],
   ["Beni confiscati", "/beni-confiscati"],
   ["Come chiedere un documento", "/accesso-civico"],
@@ -64,9 +63,11 @@ export function openGlobalSearch() {
 }
 
 const QUICK_LINKS = [
-  { href: "/albo", label: "Albo pretorio", icon: FileText },
-  { href: "/opendata", label: "Open Data", icon: Database },
   { href: "/pnrr", label: "Progetti PNRR", icon: ChartNoAxesCombined },
+  { href: "/incarichimetro", label: "Fornitori", icon: BriefcaseBusiness },
+  { href: "/albo", label: "Albo pretorio", icon: FileText },
+  { href: "/delibere", label: "Delibere", icon: Gavel },
+  { href: "/opendata", label: "Open Data", icon: Database },
   { href: "/atlante-elettorale", label: "Atlante elettorale", icon: Map },
 ] as const;
 
@@ -97,7 +98,6 @@ export function Home() {
             Lamezia <span>in chiaro</span>
             <em>.</em>
           </h1>
-          <p>Esplora le decisioni e le spese del Comune.</p>
           <HomeSearch />
         </div>
       </section>
@@ -109,7 +109,7 @@ export function Home() {
           </h2>
           <div className="civic-service-paths">
             {HOME_PRIMARY_GATEWAYS.map(
-              ({ title, question, description, href, icon: Icon }) => (
+              ({ title, question, href, icon: Icon }) => (
                 <Link key={href} href={href}>
                   <Icon
                     className="civic-path-icon"
@@ -119,7 +119,6 @@ export function Home() {
                   />
                   <div>
                     <h3>{title}</h3>
-                    <p>{description}</p>
                     <span className="sr-only">{question}</span>
                   </div>
                   <ArrowUpRight aria-hidden="true" size={20} />
@@ -148,70 +147,67 @@ export function Home() {
           >
             <HomeSessions />
           </Suspense>
-          <HomeContracts />
-          <HomeCivicJourneys />
-          <div className="civic-rail">
-            <details className="civic-service-disclosure">
-              <summary>
-                Altri argomenti e strumenti <ChevronDown aria-hidden="true" />
-              </summary>
-              <ul className="grid gap-1 pb-5 sm:grid-cols-2 min-[881px]:grid-cols-1">
-                {OTHER_TOPICS.map(([label, href]) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="inline-flex min-h-11 items-center text-primary hover:underline"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </details>
-
-            <details className="civic-service-disclosure">
-              <summary>
-                Da dove arrivano le informazioni?{" "}
-                <ChevronDown aria-hidden="true" />
-              </summary>
-              <div className="max-w-3xl space-y-3 pb-6 leading-6 text-muted-foreground">
-                <p>
-                  Le schede collegano documenti ufficiali e, quando indicato,
-                  articoli e video. Una notizia non conferma da sola una
-                  decisione del Comune.
-                </p>
-                <p>
-                  La copertura è parziale. Un documento assente dal sito
-                  potrebbe essere disponibile presso il Comune.
-                </p>
-                <p>
-                  L’Albo corrente è distinto dall’archivio storico. Nella pagina
-                  dell’Albo trovi la data dell’ultima rilevazione verificata,
-                  quando disponibile, e il link al portale ufficiale del Comune.
-                </p>
-                <div className="flex flex-col items-start gap-3">
-                  <Link
-                    href="/fonti-dati"
-                    className="font-semibold text-primary hover:underline"
-                  >
-                    Consulta le fonti
-                  </Link>
-                  <Link
-                    href="/stato-monitoraggio"
-                    className="font-semibold text-primary hover:underline"
-                  >
-                    Controlla gli aggiornamenti
-                  </Link>
-                  <Link
-                    href="/metodologia"
-                    className="font-semibold text-primary hover:underline"
-                  >
-                    Come lavoriamo
-                  </Link>
-                </div>
-              </div>
-            </details>
+          <div className="home-follow">
+            <HomeContracts />
+            <HomeCivicJourneys />
           </div>
+        </div>
+        <div className="civic-rail">
+          <details className="civic-service-disclosure">
+            <summary>
+              Altri argomenti e strumenti <ChevronDown aria-hidden="true" />
+            </summary>
+            <ul className="grid gap-1 pb-5 sm:grid-cols-2">
+              {OTHER_TOPICS.map(([label, href]) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-flex min-h-11 items-center text-primary hover:underline"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+
+          <details className="civic-service-disclosure">
+            <summary>
+              Fonti e aggiornamenti <ChevronDown aria-hidden="true" />
+            </summary>
+            <div className="max-w-3xl space-y-3 pb-6 leading-6 text-muted-foreground">
+              <p>
+                Una notizia non conferma da sola una decisione del Comune. La
+                copertura è parziale. Altri atti possono essere disponibili
+                presso il Comune.
+              </p>
+              <p>
+                L’Albo corrente è distinto dall’archivio storico. Trovi il link
+                al portale ufficiale e la data dell’ultima rilevazione
+                verificata, quando disponibile.
+              </p>
+              <div className="home-source-links">
+                <Link
+                  href="/fonti-dati"
+                  className="font-semibold text-primary hover:underline"
+                >
+                  Consulta le fonti
+                </Link>
+                <Link
+                  href="/stato-monitoraggio"
+                  className="font-semibold text-primary hover:underline"
+                >
+                  Controlla gli aggiornamenti
+                </Link>
+                <Link
+                  href="/metodologia"
+                  className="font-semibold text-primary hover:underline"
+                >
+                  Come lavoriamo
+                </Link>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -223,7 +219,17 @@ export function HomeContracts() {
   if (!news?.latest.length) return null;
   return (
     <section className="home-contracts" aria-labelledby="latest-contracts">
-      <h2 id="latest-contracts">Contratti recenti</h2>
+      <div className="home-contracts-head">
+        <h2 id="latest-contracts">Contratti recenti</h2>
+        {!configuredApiBaseUrl && (
+          <Link
+            href="/contratti?grafico=eu"
+            aria-label="Distribuzione degli importi e soglie UE"
+          >
+            <ChartColumn aria-hidden="true" size={18} /> Soglie UE
+          </Link>
+        )}
+      </div>
       <ul>
         {news.latest.map((row) => (
           <li key={row.cig}>
@@ -270,13 +276,11 @@ const CIVIC_JOURNEYS = [
   {
     href: "/proposte-civiche",
     title: "Proposte civiche",
-    description: "Chi le propone e a che punto sono",
     icon: MessagesSquare,
   },
   {
     href: "/promessometro",
     title: "Programma del sindaco",
-    description: "Impegni programmatici per tema e luogo",
     icon: ClipboardCheck,
   },
 ] as const;
@@ -284,14 +288,19 @@ const CIVIC_JOURNEYS = [
 export function HomeCivicJourneys() {
   return (
     <section aria-labelledby="home-civic-journeys" className="civic-journeys">
-      <h2 id="home-civic-journeys">Segui le questioni della città</h2>
-      {CIVIC_JOURNEYS.map(({ href, title, description, icon: Icon }) => (
+      <h2 id="home-civic-journeys" className="sr-only">
+        Segui le questioni della città
+      </h2>
+      {CIVIC_JOURNEYS.map(({ href, title, icon: Icon }) => (
         <Link key={href} href={href}>
           <Icon size={23} strokeWidth={1.8} aria-hidden="true" />
-          <div>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </div>
+          <h3>{title}</h3>
+          {href === "/promessometro" && (
+            <span className="sr-only">
+              Impegni programmatici e risultati documentati
+            </span>
+          )}
+          <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
       ))}
     </section>

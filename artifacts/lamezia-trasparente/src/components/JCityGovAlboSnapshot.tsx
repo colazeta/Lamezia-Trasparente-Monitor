@@ -95,8 +95,7 @@ export function JCityGovAlboSnapshot() {
         </a>
       </div>
       <p className="mt-2 text-sm text-muted-foreground">
-        Solo conteggi per categoria rilevati dal portale comunale. L’elenco e
-        gli allegati fanno fede sul sito del Comune.
+        Per l’elenco e gli allegati fa fede il portale comunale.
       </p>
       <div role="status" className="mt-3 text-sm">
         {state.kind === "loading" ? (
@@ -105,12 +104,12 @@ export function JCityGovAlboSnapshot() {
           <p>Rilevazione del monitor non disponibile.</p>
         ) : (
           <p>
-            Ultima rilevazione verificata:{" "}
+            Rilevazione del{" "}
             <time dateTime={snapshot.observedAt}>
               {DATE_FORMAT.format(new Date(snapshot.observedAt))}
             </time>
             {freshness === "stale"
-              ? ". I conteggi non sono aggiornati; consulta l’Albo ufficiale."
+              ? ". I conteggi non sono aggiornati. Consulta l’Albo ufficiale."
               : `. ${NUMBER_FORMAT.format(snapshot.total)} pubblicazioni rilevate.`}
           </p>
         )}
@@ -122,6 +121,15 @@ export function JCityGovAlboSnapshot() {
               <dt className="text-sm text-muted-foreground">{category}</dt>
               <dd className="text-lg font-semibold">
                 {NUMBER_FORMAT.format(count)}
+                <span
+                  aria-hidden
+                  className="albo-category-value"
+                  style={{
+                    width:
+                      (snapshot.total ? (100 * count) / snapshot.total : 0) +
+                      "%",
+                  }}
+                />
               </dd>
             </div>
           ))}

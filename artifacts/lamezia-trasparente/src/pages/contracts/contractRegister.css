@@ -366,7 +366,46 @@ td.ledger-price { font-size: 1.02rem; font-weight: 600; }
 .contract-register .observation-foot { border-top:var(--register-rule); margin-top:.4rem; gap:.25rem; }
 .contract-register .observation-selected:empty { display:none; }
 .contract-register .observation-foot > button { margin-left:auto; }
-.contract-register .observation-selected { gap:.4rem; }
+.contract-register .observation-selected {
+  --journey-bg:hsl(var(--primary)/.065);
+  --journey-ink:hsl(var(--primary));
+  gap:.4rem;
+}
+.contract-register .journey-observer {
+  margin-top: 0;
+  border-top: 0;
+}
+.contract-register .register-views {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(.5rem, 3vw, 2.5rem);
+  border-bottom: var(--register-rule);
+  margin-top: 1.1rem;
+}
+.register-views button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .25rem;
+  min-height: 3rem;
+  font-size: .95rem;
+  font-weight: 580;
+  line-height: 1.3;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.register-views button:is(:hover, [aria-pressed=true]) {
+  color: hsl(var(--primary));
+  border-bottom-color: currentColor;
+}
+.register-views button:focus-visible,
+.observation-selected button:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.contract-register .cdist { scroll-margin-top: 9.5rem; }
 @media (max-width:56rem) {
   .process-panels { grid-template-columns:minmax(0,1fr); gap:1.1rem; }
   .contract-register .ledger-date { width:auto; }
@@ -389,14 +428,23 @@ td.ledger-price { font-size: 1.02rem; font-weight: 600; }
 }
 
 .contract-heading-links { display:flex; flex-wrap:wrap; align-items:center; gap:0 1.75rem; }
-.contract-skip { display:inline-flex; min-height:2.75rem; align-items:center; gap:.3rem; color:hsl(var(--primary)); font-weight:550; }
-.contract-skip:hover { text-decoration:underline; }
 .process-highlights { display:flex; flex-wrap:wrap; gap:0 1.4rem; }
 .contract-register .process-highlights button { font-weight:500; color:hsl(var(--foreground)); font-size:.86rem; }
 .process-highlights strong { font-weight:650; color:var(--journey-ink); }
 @media (max-width:40rem) {
-  .contract-heading-links { width:100%; justify-content:space-between; gap:0 .5rem; }
-  .contract-heading-links :is(.contract-skip, .contract-related) { font-size:.875rem; }
+  .contract-heading-links { width:100%; gap:0 1.2rem; }
+  .contract-heading-links .contract-related { font-size:.875rem; }
+  .contract-register .register-views {
+    margin-top:.6rem;
+    justify-content:space-between;
+    gap:.25rem;
+  }
+  .register-views button { font-size:.875rem; padding:.45rem 0; gap:.25rem; }
+  .contract-register .journey-observer { padding-top:.7rem; }
+  .contract-register .ledger-stage > span { display:inline; }
+  .contract-register .ledger-stage > span + span::before { content:" · "; }
+  .contract-ledger tr { padding-block:1rem; gap:.35rem; }
+  .contract-ledger:has(.ledger-category) .ledger-title button { min-height:2.75rem; }
   .contract-register .contract-notes { gap:0 .5rem; font-size:.82rem; }
   .contract-query:has(select):has(.contract-clear) { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
   .contract-query:has(select) > div { grid-column:1/-1; }
@@ -405,7 +453,10 @@ td.ledger-price { font-size: 1.02rem; font-weight: 600; }
   .process-highlights button { justify-content:space-between; }
 }
 
-@media (max-width:22rem) {
-  .contract-query:has(select) { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); }
-  .contract-query:has(select) > button:only-of-type { grid-column:1/-1; }
+@media (max-width:23rem) {
+  .register-views button { font-size:.81rem; }
+  .register-views svg { display:none; }
+  .contract-query:has(select) > button:only-of-type { min-width:2.75rem; }
+  .contract-query:has(select) > button:only-of-type span { display:none; }
+  .contract-query > div input { font-size:.92rem; }
 }

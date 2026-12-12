@@ -17,7 +17,10 @@ import {
   JCITYGOV_ALBO_HEADING_ID,
   JCityGovAlboSnapshot,
 } from "@/components/JCityGovAlboSnapshot";
-import { CivicServiceAgenda, CivicServiceNotices } from "@/components/CivicServiceNotices";
+import {
+  CivicServiceAgenda,
+  CivicServiceNotices,
+} from "@/components/CivicServiceNotices";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 import "@/components/layout/civicDirectory.css";
 import "./albo.css";
@@ -48,9 +51,7 @@ import {
   ALBO_PUBLIC_DIFF_CHANGED_ITEMS,
   ALBO_PUBLIC_DIFF_NEW_ITEMS,
   ALBO_PUBLIC_DIFF_REMOVED_ITEMS,
-  ALBO_PUBLIC_RUN_ITEMS,
   canonicalAlboRunData,
-  ALBO_PUBLIC_RUN_SUMMARY,
   alboPublicSearchText,
   normalizeAlboPublicSearchText,
   type AlboPublicRunItem,
@@ -203,10 +204,8 @@ function buildPulseItems(items: AlboPublicRunItem[]): PulseItem[] {
 
 function PulseCount({ label, value }: { label: string; value: number }) {
   return (
-    <div className="border-l-2 border-primary/40 bg-primary/5 p-4">
-      <div className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-        {label}
-      </div>
+    <div className="border-t border-border py-2">
+      <div className="text-sm font-semibold text-muted-foreground">{label}</div>
       <div className="mt-1 font-display text-3xl font-bold tabular-nums text-foreground">
         {value}
       </div>
@@ -233,7 +232,10 @@ function AlboRecordDialog({
       }}
     >
       {item && (
-        <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto" withCloseButton={false}>
+        <DialogContent
+          className="max-h-[90vh] max-w-3xl gap-3 overflow-y-auto break-words"
+          withCloseButton={false}
+        >
           <div className="sticky top-0 z-10 -mx-2 flex justify-end bg-background px-2 py-2">
             <DialogClose asChild>
               <Button className="min-h-11" type="button" variant="outline">
@@ -246,8 +248,8 @@ function AlboRecordDialog({
               {item.presentation.display_title}
             </DialogTitle>
             <DialogDescription>
-              Metadati acquisiti dalla fonte pubblica il{" "}
-              {formatCivicDateTime(item.retrieved_at)}.
+              Dati del {formatCivicDateTime(item.retrieved_at)}. Per contenuto,
+              allegati, termini e valore legale fa fede la fonte istituzionale.
             </DialogDescription>
           </DialogHeader>
 
@@ -265,32 +267,56 @@ function AlboRecordDialog({
             </span>
           </div>
 
-          <section className="rounded-xl border border-border bg-muted/30 p-4">
-            <h3 className="text-sm font-bold text-foreground">
-              Informazioni disponibili
-            </h3>
-            {item.presentation.summary && (
-              <p className="mt-2 text-sm font-semibold leading-6 text-foreground">
-                {item.presentation.summary}
-              </p>
-            )}
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Questa scheda riporta esclusivamente i metadati acquisiti dalla
-              fonte ufficiale. Il contenuto del documento non viene
-              interpretato, sottoposto a OCR o riassunto automaticamente.
-            </p>
-            {item.public_note && (
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {item.public_note}
+          <section className="albo-documents">
+            <div className="flex items-center gap-2 text-sm font-bold text-foreground">
+              <FileArchive
+                className="h-4 w-4 text-primary"
+                aria-hidden="true"
+              />
+              Documento e fonte
+            </div>
+            <div className="mt-1 flex flex-wrap gap-2">
+              {archivedDocument && (
+                <a
+                  href={archivedDocument.platform_path}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary hover:bg-primary/10"
+                >
+                  Apri documento archiviato
+                  <FileArchive className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+              <a
+                href={item.source_url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm font-semibold text-foreground hover:border-primary/30 hover:text-primary"
+              >
+                Verifica fonte ufficiale
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+            {!archivedDocument && (
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                Copia del documento assente in archivio.
               </p>
             )}
           </section>
 
+          {(item.presentation.summary || item.public_note) && (
+            <div className="text-sm leading-6">
+              {item.presentation.summary && <p>{item.presentation.summary}</p>}
+              {item.public_note && (
+                <p className="text-muted-foreground">{item.public_note}</p>
+              )}
+            </div>
+          )}
           <section>
             <h3 className="mb-3 text-sm font-bold text-foreground">
               Metadati essenziali
             </h3>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-2 sm:grid-cols-2">
               <MetadataField
                 label="Pubblicazione"
                 value={
@@ -324,69 +350,26 @@ function AlboRecordDialog({
             </div>
           </section>
 
-          <section className="border-l-2 border-primary/40 bg-primary/5 p-4">
-            <div className="flex items-center gap-2 text-sm font-bold text-foreground">
-              <FileArchive
-                className="h-4 w-4 text-primary"
-                aria-hidden="true"
-              />
-              Documento e fonte
-            </div>
-            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-              {archivedDocument && (
-                <a
-                  href={archivedDocument.platform_path}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary hover:bg-primary/10"
-                >
-                  Apri documento archiviato
-                  <FileArchive className="h-4 w-4" aria-hidden="true" />
-                </a>
-              )}
-              <a
-                href={item.source_url}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm font-semibold text-foreground hover:border-primary/30 hover:text-primary"
-              >
-                Verifica fonte ufficiale
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-            {!archivedDocument && (
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                Nessuna copia interna del documento risulta archiviata per
-                questo record nello snapshot corrente.
-              </p>
-            )}
-          </section>
-
-          <section className="rounded-xl border border-border bg-muted/20 p-4">
-            <h3 className="text-sm font-bold text-foreground">
+          <details className="border-t border-border text-sm text-muted-foreground">
+            <summary className="cursor-pointer min-h-11 py-3 font-semibold text-primary">
               Come leggere questa scheda
+            </summary>
+            <h3 className="font-semibold text-foreground">
+              Informazioni disponibili
             </h3>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Classificazione per settore e tipologia derivata dai metadati
-              dell'atto. Per contenuto, allegati, termini e valore legale fa
-              fede la fonte istituzionale.
+            <p className="my-2">
+              {
+                ALBO_VERIFICATION_LABELS[
+                  ALBO_OPERATIONAL_STATUS.verification_status
+                ]
+              }
             </p>
-            <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
-              <span className="rounded-full border border-border bg-background px-2 py-1">
-                {
-                  ALBO_VERIFICATION_LABELS[
-                    ALBO_OPERATIONAL_STATUS.verification_status
-                  ]
-                }
-              </span>
-              <span className="rounded-full border border-border bg-background px-2 py-1">
-                {item.classification.sector.label}
-              </span>
-              <span className="rounded-full border border-border bg-background px-2 py-1">
-                {item.classification.act_category.label}
-              </span>
-            </div>
-          </section>
+            <p>
+              Settore e tipologia derivano dai metadati. Il contenuto del
+              documento non viene interpretato, sottoposto a OCR o riassunto
+              automaticamente.
+            </p>
+          </details>
         </DialogContent>
       )}
     </Dialog>
@@ -395,7 +378,7 @@ function AlboRecordDialog({
 
 function MetadataField({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-border bg-background p-3">
+    <div className="border-t border-border py-2">
       <div className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
         {label}
       </div>
@@ -464,9 +447,9 @@ function CurrentItemCard({
   item: AlboPublicRunItem;
   onSelect: (item: AlboPublicRunItem, trigger: HTMLElement) => void;
 }) {
-  const archived =
-    item.retained_archival_edition &&
-    ALBO_ARCHIVED_DOCUMENTS_BY_ID.has(item.id);
+  const archived = item.retained_archival_edition
+    ? ALBO_ARCHIVED_DOCUMENTS_BY_ID.get(item.id)
+    : null;
 
   return (
     <article className="albo-act-body">
@@ -476,21 +459,13 @@ function CurrentItemCard({
             {item.classification.act_category.label}
           </span>
           {item.publication_number && (
-            <span className="text-sm font-semibold tabular-nums">Pubbl. {item.publication_number}</span>
+            <span className="text-sm font-semibold tabular-nums">
+              Pubbl. {item.publication_number}
+            </span>
           )}
           <span className="text-xs font-semibold text-muted-foreground">
             {item.classification.sector.label}
           </span>
-          {item.presentation.labels.slice(0, 1).map((label) => (
-            <span key={label} className="text-xs font-semibold text-primary">
-              {label}
-            </span>
-          ))}
-          {archived && (
-            <span className="rounded-full border border-primary/20 bg-primary/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
-              Documento archiviato
-            </span>
-          )}
         </div>
         <h3
           className="mt-2 line-clamp-3 text-base font-semibold leading-snug text-foreground sm:text-lg"
@@ -501,28 +476,37 @@ function CurrentItemCard({
         >
           {item.presentation.display_title}
         </h3>
-        {item.presentation.summary && (
-          <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">
-            {item.presentation.summary}
-          </p>
-        )}
         {item.public_note && (
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
             {item.public_note}
           </p>
         )}
       </div>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={(event) => onSelect(item, event.currentTarget)}
-        aria-label={`Apri scheda: ${item.presentation.display_title}${item.publication_number ? ` (pubbl. ${item.publication_number})` : ""}`}
-        className="min-h-11 shrink-0"
-      >
-        Apri scheda
-        <FileText className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
-      </Button>
+      <div className="albo-act-actions">
+        {archived && (
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href={archived.platform_path}
+            aria-label={
+              "Documento archiviato · " + item.presentation.display_title
+            }
+          >
+            <FileArchive size={16} aria-hidden /> Documento
+          </a>
+        )}
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={(event) => onSelect(item, event.currentTarget)}
+          aria-label={`Apri scheda: ${item.presentation.display_title}${item.publication_number ? ` (pubbl. ${item.publication_number})` : ""}`}
+          className="min-h-11 shrink-0"
+        >
+          Apri scheda
+          <FileText className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+        </Button>
+      </div>
     </article>
   );
 }
@@ -535,6 +519,8 @@ function AlboArchive({
   categoryOptions,
   activeFilterCount,
   totalAvailable,
+  retrievedAt,
+  sourceUrl,
   filteredCount,
   items,
   currentPage,
@@ -554,6 +540,8 @@ function AlboArchive({
   categoryOptions: ClassificationStat[];
   activeFilterCount: number;
   totalAvailable: number;
+  retrievedAt: string;
+  sourceUrl: string;
   filteredCount: number;
   items: AlboPublicRunItem[];
   currentPage: number;
@@ -590,7 +578,9 @@ function AlboArchive({
     <section className="mt-8" aria-labelledby="archivio-corrente-heading">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <span className="eyebrow text-primary">Archivio del monitor</span>
+          <span className="text-sm font-semibold text-primary">
+            Archivio civico · {formatCivicDate(retrievedAt)}
+          </span>
           <h2
             id="archivio-corrente-heading"
             ref={headingRef}
@@ -608,7 +598,7 @@ function AlboArchive({
           </p>
         </div>
         <a
-          href={ALBO_PUBLIC_RUN_SUMMARY.source_url}
+          href={sourceUrl}
           target="_blank"
           rel="noreferrer"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
@@ -697,8 +687,7 @@ function AlboArchive({
             Archivio temporaneamente non disponibile
           </h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Lo snapshot pubblico non contiene record consultabili. Puoi
-            verificare direttamente la fonte ufficiale.
+            Nessun atto consultabile. Verifica la fonte ufficiale.
           </p>
         </div>
       ) : filteredCount === 0 ? (
@@ -709,15 +698,6 @@ function AlboArchive({
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             Prova una ricerca più breve oppure azzera i filtri selezionati.
           </p>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onReset}
-            className="mt-4"
-          >
-            Azzera filtri
-          </Button>
         </div>
       ) : (
         <>
@@ -727,7 +707,11 @@ function AlboArchive({
                 key={day ?? "undated"}
                 className="albo-act-group"
                 role="group"
-                aria-label={day ? `Inizio pubblicazione del ${formatCivicDate(day)}` : "Data di pubblicazione non disponibile"}
+                aria-label={
+                  day
+                    ? `Inizio pubblicazione del ${formatCivicDate(day)}`
+                    : "Data di pubblicazione non disponibile"
+                }
               >
                 <div className="albo-act-date">
                   {day ? (
@@ -741,7 +725,11 @@ function AlboArchive({
                 </div>
                 <div>
                   {group.map((item) => (
-                    <CurrentItemCard key={item.id} item={item} onSelect={onSelect} />
+                    <CurrentItemCard
+                      key={item.id}
+                      item={item}
+                      onSelect={onSelect}
+                    />
                   ))}
                 </div>
               </div>
@@ -960,52 +948,49 @@ export function Albo() {
       <div className="civic-wrap civic-directory albo-page">
         <header className="civic-directory-head albo-header">
           <div className="max-w-3xl">
-            <p className="civic-directory-section">Albo Pretorio · monitor civico</p>
-            <h1>Cosa è successo nell&apos;Albo</h1>
-            <p className="mt-3 text-base leading-7 text-muted-foreground md:text-lg">
-              L’archivio civico raccoglie gli atti già acquisiti dal monitor,
-              non l’elenco corrente. Per gli atti in pubblicazione e i loro
-              allegati, apri l’Albo ufficiale.
+            <h1 className="civic-title">Cosa è successo nell&apos;Albo</h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              L’archivio mostra gli atti raccolti, non l’elenco corrente.
             </p>
-            {!configuredApiBaseUrl && (
-              <p className="mt-2 text-sm text-muted-foreground">
-                <Link
-                  href="/contratti"
-                  className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline underline-offset-2"
-                >
-                  Esplora i contratti pubblici
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>{" "}
-                Cerca per categoria di spesa o codice di gara (CIG) e segui le
-                fasi di ogni contratto.
-              </p>
-            )}
           </div>
           <div className="albo-actions">
-            <Button asChild className="min-h-11 w-full justify-center md:w-auto">
+            <Button asChild className="min-h-11">
               <a href={JCITYGOV_ALBO_OFFICIAL_URL}>
                 Apri l’Albo ufficiale
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                <ExternalLink size={16} aria-hidden />
               </a>
             </Button>
-            <Button asChild variant="outline" className="min-h-11 w-full justify-center md:w-auto">
-              <a href="#archivio-corrente-heading">
-                <Search className="h-4 w-4" aria-hidden="true" />
-                Cerca nell’archivio civico
+            <Button asChild variant="outline" className="min-h-11">
+              <a
+                href="#archivio-corrente-heading"
+                aria-label="Cerca nell’archivio civico"
+              >
+                <Search size={16} aria-hidden />
+                Cerca atti
               </a>
             </Button>
+            {!configuredApiBaseUrl && (
+              <Link
+                href="/contratti"
+                className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              >
+                Esplora i contratti pubblici
+                <ArrowRight size={16} aria-hidden />
+              </Link>
+            )}
             <FeedSubscribeButton
               feedPath="/feeds/albo.xml"
               title="Albo Pretorio Civico - Lamezia Trasparente"
               variant="ghost"
-              className="min-h-11 w-full justify-center text-primary md:w-auto"
+              label="RSS"
+              className="min-h-11 text-primary"
             />
           </div>
         </header>
 
         <div className="albo-overview">
           <JCityGovAlboSnapshot />
-          <CivicServiceAgenda now={noticeDate} />
+          <CivicServiceAgenda now={noticeDate} compact />
         </div>
 
         <AlboArchive
@@ -1016,6 +1001,8 @@ export function Albo() {
           categoryOptions={categoryOptions}
           activeFilterCount={activeFilterCount}
           totalAvailable={ALBO_PUBLIC_RUN_ITEMS.length}
+          retrievedAt={ALBO_PUBLIC_RUN_SUMMARY.retrieved_at}
+          sourceUrl={ALBO_PUBLIC_RUN_SUMMARY.source_url}
           filteredCount={filteredItems.length}
           items={pagedItems}
           currentPage={currentPage}
@@ -1057,20 +1044,22 @@ export function Albo() {
         <section className="mt-8 border-t border-border pt-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <span className="eyebrow text-primary">Ultimo controllo dell’archivio</span>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl">
-                Cosa è cambiato dall&apos;ultimo controllo dell’archivio
+                Cosa è cambiato dall&apos;ultimo controllo
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Controllo del{" "}
                 {formatCivicDateTime(ALBO_OPERATIONAL_STATUS.last_update)}.
                 {baselineIsPublicSafe
-                  ? " Confronto effettuato con la precedente baseline pubblica del monitor."
-                  : " Il confronto precedente non è disponibile: i conteggi vanno letti come primo punto osservato."}
+                  ? " Confronto con la precedente rilevazione pubblica."
+                  : " Prima rilevazione, senza un confronto precedente."}
               </p>
             </div>
             <div className="max-w-sm text-sm text-muted-foreground">
-              <p>Questo confronto riguarda l’archivio, non gli avvisi attivi del Comune.</p>
+              <p>
+                Questo confronto riguarda l’archivio, non gli avvisi attivi del
+                Comune.
+              </p>
               <a
                 className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                 href={`#${JCITYGOV_ALBO_HEADING_ID}`}
@@ -1080,26 +1069,32 @@ export function Albo() {
             </div>
           </div>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          <div className="mt-3 grid grid-cols-3 gap-2">
             <PulseCount label="Nuovi" value={pulseCounts.new} />
             <PulseCount label="Aggiornati" value={pulseCounts.changed} />
             <PulseCount label="Non più presenti" value={pulseCounts.removed} />
           </div>
 
-          <div className="mt-5 grid gap-3 md:grid-cols-2">
-            {pulseItems.map((pulse) => (
-              <PulseItemCard
-                key={`${pulse.kind}-${pulse.item.id}`}
-                pulse={pulse}
-                onSelect={openItem}
-              />
-            ))}
-          </div>
+          {pulseItems.length > 0 && (
+            <details className="albo-context">
+              <summary>
+                {hasDiff ? "Variazioni in archivio" : "Ultimi atti raccolti"}
+              </summary>
+              <div className="grid gap-3 md:grid-cols-2">
+                {pulseItems.map((pulse) => (
+                  <PulseItemCard
+                    key={`${pulse.kind}-${pulse.item.id}`}
+                    pulse={pulse}
+                    onSelect={openItem}
+                  />
+                ))}
+              </div>
+            </details>
+          )}
 
-          {!hasDiff && (
+          {!hasDiff && baselineIsPublicSafe && (
             <p className="mt-4 text-sm leading-6 text-muted-foreground">
-              Nessuna variazione rilevata rispetto al controllo precedente: come
-              contesto sono mostrati gli atti correnti più recenti.
+              Nessuna variazione rilevata rispetto al controllo precedente.
             </p>
           )}
         </section>
@@ -1107,13 +1102,11 @@ export function Albo() {
         <section className="mt-8 border-t border-border pt-6">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <span className="eyebrow text-primary">Digest documentale</span>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight">
                 In evidenza nell’archivio del monitor
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-                Aggregazione dei soli metadati degli atti con inizio
-                pubblicazione nella giornata dello snapshot. Nessun contenuto
+                Atti pubblicati il giorno della rilevazione. Nessun contenuto
                 PDF viene interpretato o riassunto.
               </p>
             </div>
@@ -1142,36 +1135,38 @@ export function Albo() {
             </div>
           ) : (
             <p className="mt-5 rounded-lg border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
-              Nessun atto con inizio pubblicazione nella giornata
-              dell&apos;ultimo snapshot.
+              Nessuna pubblicazione iniziata quel giorno.
             </p>
           )}
 
           {dailyItems.length > 0 && (
-            <div className="mt-5 grid gap-3 md:grid-cols-2">
-              {dailyItems.slice(0, 4).map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={(event) => openItem(item, event.currentTarget)}
-                  className="rounded-xl border border-border bg-muted/20 p-4 text-left transition-colors hover:border-primary/30 hover:bg-primary/5"
-                >
-                  <div className="text-xs font-semibold text-primary">
-                    {item.classification.sector.label}
-                  </div>
-                  <div
-                    className="mt-1 line-clamp-3 text-sm font-bold leading-snug text-foreground"
-                    data-long-title={
-                      item.presentation.flags.includes(
-                        "display_title_too_long",
-                      ) || undefined
-                    }
+            <details className="albo-context">
+              <summary>Atti in evidenza</summary>
+              <div className="grid gap-3 md:grid-cols-2">
+                {dailyItems.slice(0, 4).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={(event) => openItem(item, event.currentTarget)}
+                    className="rounded-xl border border-border bg-muted/20 p-4 text-left transition-colors hover:border-primary/30 hover:bg-primary/5"
                   >
-                    {item.presentation.display_title}
-                  </div>
-                </button>
-              ))}
-            </div>
+                    <div className="text-xs font-semibold text-primary">
+                      {item.classification.sector.label}
+                    </div>
+                    <div
+                      className="mt-1 line-clamp-3 text-sm font-bold leading-snug text-foreground"
+                      data-long-title={
+                        item.presentation.flags.includes(
+                          "display_title_too_long",
+                        ) || undefined
+                      }
+                    >
+                      {item.presentation.display_title}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </details>
           )}
         </section>
 

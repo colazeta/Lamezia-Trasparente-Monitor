@@ -182,6 +182,19 @@ describe("contribution for October 2024 business damage", () => {
 });
 
 describe("agenda of service notices", () => {
+  it("keeps the first deadline visible in compact mode and makes the rest expandable", () => {
+    render(<CivicServiceAgenda compact now={new Date("2026-12-12T10:00:00Z")} />);
+    const agenda = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
+    const details = agenda.querySelector("details")!;
+    expect(details.open).toBe(false);
+    expect(agenda.querySelector("time")).toBeVisible();
+    expect(agenda.querySelector("time")).toHaveAttribute("datetime", "2026-12-15");
+    expect(details.querySelectorAll("a")).toHaveLength(5);
+    details.querySelector("summary")!.click();
+    expect(details.open).toBe(true);
+    expect(within(agenda).getAllByRole("link")).toHaveLength(6);
+  });
+
   it("links dated actions to their full notices, separating office hours from deadlines", () => {
     const now = new Date("2026-12-12T10:00:00Z");
     render(

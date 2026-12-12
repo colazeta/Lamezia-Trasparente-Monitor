@@ -78,7 +78,7 @@ export function HomeSearch() {
           value={query}
           aria-label="Cerca un tema, una seduta o una persona"
           aria-controls={showResults ? "home-matches" : undefined}
-          placeholder="Temi, sedute, persone"
+          placeholder="Cerca atti, temi, persone"
           onChange={(event) => change(event.currentTarget.value)}
           onFocus={() => setExpanded(true)}
           onClick={() => setExpanded(true)}
@@ -141,7 +141,6 @@ export function HomeSearch() {
         </div>
       )}
       <div className="home-examples">
-        <span>Prova con</span>
         {examples.map((term) => (
           <button
             key={term}

@@ -80,6 +80,12 @@ describe("Mappa del sito", () => {
     expect(paths()).not.toContain("/sviluppatori");
     for (const [query, href] of [
       ["Promessometro", "/promessometro"],
+      ["white list", "/incarichimetro"],
+      ["rating AGCM", "/incarichimetro"],
+      ["soglie UE", "/contratti"],
+      ["spesa PNRR", "/pnrr"],
+      ["preferenze", "/amministratori"],
+      ["rassegna stampa", "/convocazioni"],
       ["stato delle fonti", "/stato-monitoraggio"],
       ["sviluppatori", "/sviluppatori"],
       ["incarichimetro", "/incarichimetro"],
@@ -95,6 +101,23 @@ describe("Mappa del sito", () => {
     expect(paths()).toEqual(
       expect.arrayContaining(["/contratti", "/incarichimetro"]),
     );
+  });
+  it("lets visitors reveal page descriptions without changing results", () => {
+    const { nav, links } = visit("?q=PNRR");
+    const toggle = screen.getByRole("button", { name: "Descrizioni" });
+    const paths = () => links().map((a) => a.getAttribute("href"));
+    const before = paths();
+    expect(before).toContain("/pnrr");
+    expect(nav.querySelector("a small")).toBeNull();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(nav.querySelector('a[href="/pnrr"] small')).toHaveTextContent(
+      "finanziamenti",
+    );
+    expect(paths()).toEqual(before);
+    fireEvent.click(toggle);
+    expect(nav.querySelector("a small")).toBeNull();
+    expect(window.location.search).toBe("?q=PNRR");
   });
   it("keeps the query and order in the URL, and restores focus on reset", () => {
     const { links, search } = visit("?q=elezioni");

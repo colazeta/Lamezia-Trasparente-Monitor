@@ -1,6 +1,9 @@
-import { useMemo, useState } from "react";
+import { ActExport } from "./PnrrExport";
+import { useMemo, useState, type CSSProperties } from "react";
 import { Link } from "wouter";
 import { ArrowUpRight, ChevronDown, ExternalLink } from "lucide-react";
+import { PaymentSummary } from "./PnrrPayments";
+import type { PaymentRecord } from "@/lib/pnrrPayments";
 import type { PnrrViewProject } from "@/data/lameziaPnrr";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import {
@@ -46,6 +49,9 @@ export function PnrrOverview({
   onMission,
   acquired,
   registerDate,
+  payments,
+  onPayment,
+  authorityFilter,
 }: {
   projects: PnrrViewProject[];
   index: PnrrSpending;
@@ -53,6 +59,9 @@ export function PnrrOverview({
   onMission: (value: string) => void;
   acquired: string | null;
   registerDate?: string;
+  authorityFilter?: string;
+  payments?: Map<string, PaymentRecord>;
+  onPayment?: (value: string) => void;
 }) {
   const [measure, setMeasure] = useState<keyof typeof measures>("amount");
   const totals = useMemo(
@@ -64,119 +73,184 @@ export function PnrrOverview({
     [projects, index],
   );
   const base = measure === "awards" ? totals.awards.amount : totals[measure];
+  const getValue = (group: (typeof groups)[number]) =>
+    measure === "awards" ? group.awards.amount : group[measure];
+  const legend: Record<string, string> = {
+    M1: "Digitale e innovazione",
+    M2: "Transizione ecologica",
+    M4: "Istruzione e ricerca",
+    M5: "Inclusione e coesione",
+  };
+  let offset = 0;
+  const slices = groups.map((group, i) => {
+    const amount = getValue(group);
+    const share =
+      amount != null && base != null && base > 0 ? amount / base : null;
+    const code = group.mission.split(" ")[0];
+    const short = legend[code] ?? group.mission;
+    const start = offset;
+    offset += share ?? 0;
+    const tone =
+      ({ M1: 4, M2: 3, M4: 2, M5: 1 } as Record<string, number>)[code] ??
+      (i % 5) + 1;
+    return { group, amount, share, code, short, start, tone };
+  });
   return (
     <section
       aria-labelledby="pnrr-summary"
       className="pnrr-overview"
       data-tour="pnrr-stats"
     >
-      <div>
-        <h2 id="pnrr-summary">Importi nelle {totals.count} schede comunali</h2>
-        <p className="pnrr-total">{money(totals.amount)}</p>
-        <p>
-          {totals.known} schede con importo su {totals.count}
-          {acquired && <> · Acquisite il {day(acquired)}</>}
-        </p>
-        {registerDate ? (
-          <div className="pnrr-account">
-            <h3>Aggiudicazioni collegate per CUP</h3>
-            <strong>{money(totals.awards.amount)}</strong>
-            <p>
-              Importi per {totals.awards.known} CIG su {totals.cigs}
-              {" · "}
-              {totals.linked} progetti collegati su {totals.count}
-            </p>
-            {totals.cigs > 0 && (
-              <p>
-                Atti di liquidazione per {totals.withLiquidation} CIG su{" "}
-                {totals.cigs} nel registro del {day(registerDate)}.
-              </p>
-            )}
+      <div className="pnrr-missions">
+        <h2 id="pnrr-summary" className="sr-only">
+          Importi nelle {totals.count} schede comunali
+        </h2>
+        <div className="funds-top">
+          <h3>Progetti per missione</h3>
+          <div
+            className="pnrr-measure"
+            role="group"
+            aria-label="Valore dei grafici per missione"
+          >
+            {(Object.keys(measures) as (keyof typeof measures)[]).map((key) => (
+              <button
+                type="button"
+                key={key}
+                aria-pressed={measure === key}
+                disabled={key === "awards" && !totals.awards.known}
+                onClick={() => setMeasure(key)}
+              >
+                {measures[key]}
+              </button>
+            ))}
           </div>
-        ) : (
-          <p className="pnrr-account">
-            Registro dei contratti non disponibile in questa vista.
-          </p>
-        )}
-        <p className="pnrr-reading">
-          Gli importi delle schede e delle aggiudicazioni non si sommano. Gli
-          atti di liquidazione disponibili non permettono di ricostruire il
-          totale pagato.
-        </p>
-      </div>
-      <div
-        className="pnrr-missions"
-        role="group"
-        aria-labelledby="pnrr-missions"
-      >
-        <h2 id="pnrr-missions">Filtra per missione</h2>
-        <div
-          className="pnrr-measure"
-          role="group"
-          aria-label="Valore dei grafici per missione"
-        >
-          {(Object.keys(measures) as (keyof typeof measures)[]).map((key) => (
-            <button
-              type="button"
-              key={key}
-              aria-pressed={measure === key}
-              disabled={key === "awards" && !totals.awards.known}
-              onClick={() => setMeasure(key)}
-            >
-              {measures[key]}
-            </button>
-          ))}
         </div>
-        {groups.map((group) => {
-          const selected = mission === group.mission;
-          const value =
-            measure === "awards" ? group.awards.amount : group[measure];
-          const share =
-            value != null && base != null && base > 0 ? value / base : null;
-          return (
-            <button
-              type="button"
-              className="pnrr-mission-row"
-              key={group.mission}
-              aria-pressed={selected}
-              onClick={() => onMission(selected ? "all" : group.mission)}
+        <div className="funds-ring-grid">
+          <div className="funds-ring" aria-hidden="true">
+            <svg
+              viewBox="0 0 120 120"
+              fill="none"
+              strokeWidth="13"
+              focusable="false"
             >
-              <span>{group.mission.replace(" - ", " · ")}</span>
-              <strong>
-                {measure === "count" ? group.count : money(value)}
-              </strong>
-              <span className="pnrr-track" aria-hidden="true">
-                {share != null && (
-                  <span
-                    style={{
-                      width: Math.min(100, Math.max(0, share * 100)) + "%",
-                    }}
-                  />
-                )}
-              </span>
-              <span className="pnrr-share">
-                {share != null && (
-                  <>
-                    {percent.format(share)}
-                    {" · "}
-                  </>
-                )}
-                {measure === "awards"
-                  ? group.awards.known +
-                    " di " +
-                    group.cigs +
-                    " CIG con importo"
-                  : measure === "count"
-                    ? "su " + totals.count + " progetti"
-                    : group.known +
-                      " di " +
-                      group.count +
-                      " schede con importo"}
-              </span>
-            </button>
-          );
-        })}
+              <circle cx="60" cy="60" r="51" stroke="hsl(var(--muted))" />
+              {slices.map(
+                ({ group, share, start, tone }) =>
+                  share != null &&
+                  share > 0 && (
+                    <circle
+                      key={group.mission}
+                      cx="60"
+                      cy="60"
+                      r="51"
+                      pathLength="100"
+                      stroke={"hsl(var(--chart-" + tone + "))"}
+                      strokeDasharray={
+                        Math.max(share * 100 - 0.3, share * 95) + " 100"
+                      }
+                      strokeDashoffset={-100 * start}
+                      transform="rotate(-90 60 60)"
+                      opacity={
+                        mission === "all" ||
+                        mission === group.mission ||
+                        !groups.some((g) => g.mission === mission)
+                          ? 1
+                          : 0.28
+                      }
+                    />
+                  ),
+              )}
+            </svg>
+            <div>
+              <strong>{totals.count}</strong>progetti
+            </div>
+          </div>
+          <div
+            className="funds-legend"
+            role="group"
+            aria-label="Filtra per missione"
+          >
+            {slices.map(({ group, amount, code, short, share, tone }) => {
+              const selected = mission === group.mission;
+              return (
+                <button
+                  type="button"
+                  key={group.mission}
+                  aria-pressed={selected}
+                  title={group.mission}
+                  className="funds-slice"
+                  style={
+                    { "--tone": "var(--chart-" + tone + ")" } as CSSProperties
+                  }
+                  onClick={() => onMission(selected ? "all" : group.mission)}
+                >
+                  <span>
+                    <b>{code}</b> {short}
+                  </span>
+                  <strong>
+                    {measure === "count" ? group.count : money(amount)}
+                  </strong>
+                  <span className="funds-share">
+                    {share != null ? percent.format(share) : "—"}
+                  </span>
+                  <span className="sr-only">
+                    {measure === "awards"
+                      ? group.awards.known +
+                        " di " +
+                        group.cigs +
+                        " CIG con importo"
+                      : group.known +
+                        " di " +
+                        group.count +
+                        " schede con importo"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <dl className="funds-ledger">
+          <div>
+            <dt>Importi delle schede</dt>
+            <dd>{money(totals.amount)}</dd>
+            <dt>
+              {totals.known} su {totals.count} con importo
+              {acquired && (
+                <span className="sr-only"> · Edizione {day(acquired)}</span>
+              )}
+            </dt>
+          </div>
+          <div>
+            <dt>Aggiudicazioni</dt>
+            <dd>
+              {registerDate ? money(totals.awards.amount) : "Dato assente"}
+            </dd>
+            <dt>
+              {registerDate ? (
+                <>
+                  {totals.awards.known} su {totals.cigs} CIG · {totals.linked}{" "}
+                  progetti
+                  <span className="sr-only">
+                    {" "}
+                    · Registro del {day(registerDate)}
+                  </span>
+                </>
+              ) : (
+                "Registro non disponibile"
+              )}
+            </dt>
+          </div>
+        </dl>
       </div>
+      {payments && onPayment && (
+        <PaymentSummary
+          key={authorityFilter}
+          regional={authorityFilter === "regione"}
+          projects={projects}
+          index={payments}
+          onSelect={onPayment}
+        />
+      )}
     </section>
   );
 }
@@ -185,16 +259,20 @@ type Acts = ProjectSpending["acts"];
 function Liquidations({
   acts,
   linkProject,
+  hideNote,
 }: {
   acts: Acts;
+  hideNote?: boolean;
   linkProject?: boolean;
 }) {
   return (
     <div className="pnrr-acts">
-      <p>
-        Selezione di atti con importo IVA inclusa. Le date indicano la
-        registrazione o la pubblicazione. Gli atti non provano il pagamento.
-      </p>
+      {!hideNote && (
+        <p>
+          IVA inclusa ove dovuta · Data di registrazione o pubblicazione. Gli
+          atti non provano il pagamento.
+        </p>
+      )}
       <ul>
         {acts.map((act) => (
           <li key={act.url}>
@@ -219,17 +297,43 @@ function Liquidations({
 }
 
 export function PnrrActExplorer({ acts }: { acts: Acts }) {
-  if (!acts.length) return null;
+  const [year, setYear] = useState("all");
+  const years = [...new Set(acts.map((a) => a.date.slice(0, 4)))]
+    .sort()
+    .reverse();
+  const active = years.includes(year) ? year : "all";
+  const rows =
+    active === "all" ? acts : acts.filter((a) => a.date.startsWith(active));
+  if (!acts.length)
+    return (
+      <p className="py-5" role="note">
+        Nessun atto con importo verificato per questa selezione.
+      </p>
+    );
   return (
-    <details className="pnrr-info">
-      <summary>
-        {acts.length === 1
-          ? "Importo liquidato in un atto"
-          : "Importi liquidati in " + acts.length + " atti"}{" "}
-        <ChevronDown size={16} aria-hidden="true" />
-      </summary>
-      <Liquidations acts={acts} linkProject />
-    </details>
+    <section aria-label="Atti di liquidazione">
+      <div className="funds-top">
+        <h3>
+          {rows.length === 1
+            ? "Un atto di liquidazione"
+            : rows.length + " atti di liquidazione"}
+        </h3>
+        <div className="funds-switch" role="group" aria-label="Anno dell’atto">
+          {["all", ...years].map((y) => (
+            <button
+              type="button"
+              key={y}
+              aria-pressed={y === active}
+              onClick={() => setYear(y)}
+            >
+              {y === "all" ? "Tutti gli anni" : y}
+            </button>
+          ))}
+        </div>
+        <ActExport acts={rows} />
+      </div>
+      <Liquidations acts={rows} linkProject />
+    </section>
   );
 }
 
@@ -255,7 +359,16 @@ export function PnrrContracts({
           </Link>
         )}
       </div>
-      {acts.length > 0 && <Liquidations acts={acts} />}
+      {acts.length > 0 && <Liquidations acts={acts.slice(0, 2)} />}
+      {acts.length > 2 && (
+        <details className="funds-extras">
+          <summary>
+            Altre liquidazioni ({acts.length - 2}){" "}
+            <ChevronDown size={16} aria-hidden />
+          </summary>
+          <Liquidations acts={acts.slice(2)} hideNote />
+        </details>
+      )}
       {!contracts.length ? (
         <p>
           {status === "unavailable"

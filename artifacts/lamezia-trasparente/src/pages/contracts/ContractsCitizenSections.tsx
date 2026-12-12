@@ -94,7 +94,7 @@ export function CitizenSummary({
                 <strong>{formatEuro(stats.awarded!)}</strong> · {stats.awards}{" "}
                 {stats.awards === 1
                   ? "importo di aggiudicazione"
-                  : "importi di aggiudicazione"}
+                  : "aggiudicazioni con importo"}
               </span>
             ) : stats.knownAmountCount ? (
               <>

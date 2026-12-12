@@ -96,7 +96,7 @@ export function HomeInstitutionalSessions({ now = Date.now() }: { now?: number }
         ))}
       </ul>
       <p className="civic-agenda-note text-sm leading-5 text-muted-foreground">
-        Selezione dall’archivio, non calendario delle prossime sedute. Fonti e limiti in ogni scheda.
+        Archivio, non calendario delle prossime sedute.
       </p>
     </section>
   );
