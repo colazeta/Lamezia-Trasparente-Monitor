@@ -5,7 +5,7 @@ import { Router as WouterRouter } from "wouter";
 import { MainLayout } from "@/components/layout/MainLayout";
 
 vi.mock("@/components/layout/Navbar", () => ({
-  Navbar: () => <nav aria-label="Navigazione principale" />,
+  Navbar: ({ helper }: { helper: React.ReactNode }) => <nav aria-label="Navigazione principale">{helper}</nav>,
 }));
 
 vi.mock("@/components/layout/Footer", () => ({

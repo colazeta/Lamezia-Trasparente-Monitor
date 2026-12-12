@@ -77,13 +77,12 @@ export function Amministratori() {
     <CivicDirectory
       section="Rubrica civica"
       title="Amministratori e personale"
-      description="Cerca una persona per nome o ruolo. In ogni profilo puoi consultare gli incarichi, i mandati e le fonti disponibili."
+      description="Consulta incarichi, mandati e fonti di ciascuna persona."
       related={{ href: "/organi", label: "Consulta gli organi del Comune" }}
     >
       <div role="search" aria-label="Rubrica civica" className="people-tools">
         <label>
-          Nome o cognome
-          <span className="relative mt-2 block">
+          <span className="relative block">
             <Search
               aria-hidden="true"
               size={18}
@@ -93,7 +92,7 @@ export function Amministratori() {
               ref={field}
               type="search"
               maxLength={120}
-              placeholder="Cerca per nome..."
+              placeholder="Nome o cognome"
               aria-label="Cerca soggetti per nome"
               className="pl-10 font-normal shadow-none"
               value={search}
@@ -102,7 +101,7 @@ export function Amministratori() {
           </span>
         </label>
         <label>
-          Stato dell’incarico
+          <span className="sr-only">Stato dell’incarico</span>
           <select
             value={period}
             onChange={(e) => update("stato", e.target.value)}
@@ -129,7 +128,7 @@ export function Amministratori() {
           ))}
         </div>
       </div>
-      <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-4">
+      <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4">
         <p role="status" className="text-sm font-semibold tabular-nums">
           {busy
             ? "Ricerca in corso…"
@@ -149,8 +148,8 @@ export function Amministratori() {
       </div>
       {!hasFeed && !isLoading && (
         <p className="mb-4 text-sm leading-6 text-muted-foreground">
-          Il registro locale riporta gli incarichi alla data delle fonti
-          indicate nei profili. La copertura del personale è parziale.
+          Incarichi alla data delle fonti nei profili. Copertura parziale del
+          personale.
         </p>
       )}
       {busy ? (

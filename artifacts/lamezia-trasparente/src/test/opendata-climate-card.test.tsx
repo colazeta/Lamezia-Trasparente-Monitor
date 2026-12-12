@@ -58,6 +58,44 @@ describe("OpenData climate territory card", () => {
     } as ReturnType<typeof useListOpendataDatasets>);
   });
 
+  it("finds a local dataset by topic, source and format without sending the query to the Comune", () => {
+    render(<Opendata />);
+    const search = screen.getByRole("searchbox", { name: "Cerca tra i dataset del portale" });
+    fireEvent.change(search, { target: { value: "MOBILITÀ aeroporto JSON" } });
+    expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(1);
+    expect(screen.getByText("1 su 10")).toBeVisible();
+    fireEvent.keyDown(search, { key: "Enter" });
+    expect(screen.getByRole("heading", { name: "Famiglie di dataset" })).toHaveFocus();
+    const airport = /Apri scheda dataset Traffico aeroportuale mensile/;
+    fireEvent.click(screen.getByRole("button", { name: airport }));
+    expect(window.location.search).toBe("?tema=mobility-connections&dataset=lamezia-air-traffic-monthly");
+    fireEvent.click(screen.getByRole("button", { name: "Torna ai dataset" }));
+    expect(window.location.search).toBe("");
+    expect(screen.getByRole("button", { name: airport })).toHaveFocus();
+    const restored = screen.getByRole("searchbox", { name: "Cerca tra i dataset del portale" });
+    expect(restored).toHaveValue("MOBILITÀ aeroporto JSON");
+    fireEvent.change(restored, { target: { value: "ISTAT CSV" } });
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Arrivi e pernottamenti/ })).toBeVisible();
+    expect(vi.mocked(useListOpendataDatasets).mock.calls.every(([filters]) =>
+      !filters?.search,
+    )).toBe(true);
+  });
+
+  it("keeps local search distinct from themes and allows clearing either filter", () => {
+    render(<Opendata />);
+    const search = screen.getByRole("searchbox", { name: "Cerca tra i dataset del portale" });
+    fireEvent.change(search, { target: { value: "pernottamenti" } });
+    fireEvent.click(screen.getByRole("button", { name: /Clima e territorio/ }));
+    expect(screen.getByText(/Nessun dataset trovato/)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Cerca in tutti i temi" }));
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Arrivi e pernottamenti/ })).toBeVisible();
+    expect(search).toHaveValue("pernottamenti");
+    fireEvent.click(screen.getByRole("button", { name: "Cancella ricerca" }));
+    expect(search).toHaveFocus();
+    expect(search).toHaveValue("");
+    expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(10);
+  });
+
   it("opens a dataset from its update card and returns to the same status control and theme", () => {
     window.history.replaceState({}, "", "/opendata?tema=climate-territory");
     render(<Opendata />);

@@ -1,13 +1,13 @@
+import { useId } from "react";
 import { Link } from "wouter";
 import {
   AlertTriangle,
   CalendarOff,
-  ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
   Clock3,
   ExternalLink,
-  FileText,
   Info,
-  ListChecks,
   Newspaper,
   ShieldCheck,
   Video,
@@ -15,7 +15,8 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
+import { officialSessionDate } from "./UpcomingSessions";
+import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import "./sessionProgramme.css";
 import {
   councilSessionV0DemoFixture,
@@ -272,16 +273,7 @@ export function CouncilSessionV0DemoNotice({
   );
 }
 
-// A date in the press or a publication date is not a verified appointment.
-export function officialSessionDate(session: CouncilSessionV0) {
-  const { scheduledAt, provenance } = session;
-  const value = scheduledAt.value;
-  return provenance && provenance.sourceReviewStatus !== "official_metadata_only" &&
-    !session.isDemoFixture && scheduledAt.sourceStatus === "verificato" &&
-    value && civilDayKey(value) && (!value.includes("T") || /(?:Z|[+-]\d{2}:?\d{2})$/.test(value))
-    ? value
-    : null;
-}
+export { officialSessionDate };
 
 function SessionMark({ session }: { session: CouncilSessionV0 }) {
   const value = officialSessionDate(session);
@@ -349,7 +341,8 @@ export function CouncilSessionV0SummaryCard({
     session.agenda.sourceStatus === "verificato" &&
     (session.agenda.value?.length ?? 0) > 0;
 
-  const headline = sessionHeading(session);
+  const titleId = useId();
+  const headline = sessionHeading(session).replace(/^(\w+ Commissione) consiliare permanente$/, "$1");
   const agendaPreview = noticeScope && hasVerifiedAgenda && verifiedDate && session.agenda.value?.[0];
   const review = session.provenance?.sourceReviewStatus;
   const note = isDemo
@@ -368,6 +361,11 @@ export function CouncilSessionV0SummaryCard({
               ? "Consulta l’allegato ufficiale archiviato nella scheda."
               : "Il documento è consultabile presso il Comune, finché disponibile.";
 
+  const contextCount = contextMediaCount + contextArticleCount;
+  // Keep the scope of a multi-date notice and the availability of the
+  // document in the list. Longer verification notes are one click away.
+  const showNote = isDemo || !verifiedDate || review !== "reviewed_against_official_attachment" ||
+    !session.provenance?.archivedDocumentUrl;
   return (
     <article data-testid="council-session-summary" className="session-list-item">
       <SessionMark session={session} />
@@ -375,12 +373,28 @@ export function CouncilSessionV0SummaryCard({
         <div className="session-meta">
           <SessionWhen session={session} />
           <span className="session-status">
-            {councilSessionV0StatusLabels[session.sessionStatus.value ?? "non_verificata"]}
+            {session.sessionStatus.value && session.sessionStatus.value !== "non_verificata"
+              ? councilSessionV0StatusLabels[session.sessionStatus.value]
+              : "Svolgimento da verificare"}
           </span>
         </div>
-        <h3>{headline}{session.title.value && headline !== session.title.value && (
-          <span className="sr-only">{session.title.value.slice(headline.length)}</span>
-        )}</h3>
+        <div className="session-opening">
+          <h3 id={titleId}>{headline}{session.title.value && headline !== session.title.value && (
+            <span className="sr-only">{session.title.value.slice(headline.length)}</span>
+          )}</h3>
+          <Link
+            className="session-open"
+            href={`/convocazioni/${session.id}`}
+            aria-describedby={titleId}
+            state={archiveQuery || archiveSearch ? {
+              sessionArchiveQuery: archiveQuery,
+              sessionArchiveSearch: archiveSearch,
+            } : undefined}
+          >
+            <span className="sr-only">{isDemo ? "Apri scheda demo" : "Apri scheda"}</span>
+            <ArrowRight size={21} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
       <div className="session-list-body">
         {agendaPreview && (
@@ -389,42 +403,13 @@ export function CouncilSessionV0SummaryCard({
             {" · "}{agendaPreview}
           </p>
         )}
-        <p className="session-source">
-          <strong>{isDemo ? "Fixture dimostrativa" : reviewedSourceLabel}</strong>{" "}
-          <span>{note}</span>
-        </p>
-        {!isDemo && (
-          <details className="session-context">
-            <summary>Ricerca di contesto{contextArticleCount + contextMediaCount > 0 ? ` (${contextArticleCount + contextMediaCount})` : ""}</summary>
-            <p>
-              {session.contextResearch.status === "reviewed_matches"
-                ? [
-                    contextArticleCount > 0
-                      ? `${contextArticleCount} ${contextArticleCount === 1 ? "articolo contestuale revisionato" : "articoli contestuali revisionati"}`
-                      : null,
-                    contextMediaCount > 0
-                      ? `${contextMediaCount} ${contextMediaCount === 1 ? "video revisionato" : "video revisionati"}`
-                      : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ") || "Ricerca di contesto revisionata"
-                : session.contextResearch.status === "checked_no_match"
-                  ? "Ricerca di contesto eseguita: nessuna corrispondenza sufficientemente precisa"
-                  : "Ricerca di contesto da eseguire"}
-            </p>
-          </details>
+        {showNote && (
+          <p className="session-source">
+            {(isDemo || !verifiedDate) && <strong>{isDemo ? "Fixture dimostrativa" : reviewedSourceLabel}</strong>}
+            <span>{note}</span>
+          </p>
         )}
         <div className="session-actions">
-          <Link
-            href={`/convocazioni/${session.id}`}
-            state={archiveQuery || archiveSearch ? {
-              sessionArchiveQuery: archiveQuery,
-              sessionArchiveSearch: archiveSearch,
-            } : undefined}
-          >
-            {isDemo ? "Apri scheda demo" : "Apri scheda"}
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
           {session.sourceLink.sourceUrl ? (
             <a href={session.sourceLink.sourceUrl} target="_blank" rel="noreferrer">
               Fonte ufficiale
@@ -432,6 +417,36 @@ export function CouncilSessionV0SummaryCard({
             </a>
           ) : (
             <Link href="/fonti-dati">Fonti e limiti</Link>
+          )}
+          {!isDemo && (
+            <details className="session-context">
+              <summary>
+                Verifiche e contesto{contextCount > 0 ? ` (${contextCount})` : ""}
+                <ChevronDown size={15} aria-hidden="true" />
+              </summary>
+              {verifiedDate && (
+                <p className="session-source">
+                  <strong>{reviewedSourceLabel}</strong>
+                  {!showNote && <span>{note}</span>}
+                </p>
+              )}
+              <p>
+                {session.contextResearch.status === "reviewed_matches"
+                  ? [
+                      contextArticleCount > 0
+                        ? `${contextArticleCount} ${contextArticleCount === 1 ? "articolo contestuale revisionato" : "articoli contestuali revisionati"}`
+                        : null,
+                      contextMediaCount > 0
+                        ? `${contextMediaCount} ${contextMediaCount === 1 ? "video revisionato" : "video revisionati"}`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || "Ricerca di contesto revisionata"
+                  : session.contextResearch.status === "checked_no_match"
+                    ? "Ricerca di contesto eseguita: nessuna corrispondenza sufficientemente precisa"
+                    : "Ricerca di contesto da eseguire"}
+              </p>
+            </details>
           )}
         </div>
       </div>
@@ -519,14 +534,6 @@ export function CouncilSessionV0Detail({
       className="session-section scroll-mt-36"
     >
       <div className="flex items-center gap-2.5">
-        <span
-          className={
-            "flex items-center justify-center rounded-md bg-brand/10 text-brand " +
-            (hasDocuments ? "h-8 w-8" : "h-7 w-7")
-          }
-        >
-          <FileText className="h-4 w-4" aria-hidden="true" />
-        </span>
         <div>
           <h2
             id="session-documents-title"
@@ -552,9 +559,9 @@ export function CouncilSessionV0Detail({
           <p className="mt-2 text-sm text-muted-foreground">
             Questi atti documentano i temi indicati, non l&apos;intero ordine del giorno o il verbale.
           </p>
-          <ul className="mt-3 divide-y divide-border rounded-xl border border-border">
+          <ul className="mt-3 divide-y divide-border">
             {decisionSources.map((evidence) => (
-              <li key={evidence.publicationNumber} className="px-3 py-1">
+              <li key={evidence.publicationNumber} className="py-1">
                 {evidence.sourceUrl && (
                   <a
                     href={evidence.sourceUrl}
@@ -583,7 +590,7 @@ export function CouncilSessionV0Detail({
       )}
 
       {availableFollowUpDocuments.length > 0 ? (
-        <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
+        <ul className="mt-4 divide-y divide-border">
           {availableFollowUpDocuments.map((field) => (
             <li
               key={field.key}
@@ -621,7 +628,7 @@ export function CouncilSessionV0Detail({
           <SessionMark session={session} />
           <div className="min-w-0">
             <SessionWhen session={session} full />
-            <h1>{displayTitle}</h1>
+            <h1 className="civic-title">{displayTitle}</h1>
           </div>
         </div>
 
@@ -638,11 +645,7 @@ export function CouncilSessionV0Detail({
           </dl>
           <div className="session-evidence">
             {!decisionProvenance && <FieldValue field={session.sourceLink} />}
-            <p className="flex items-start gap-2 text-sm leading-5 text-muted-foreground">
-              <ShieldCheck
-                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand"
-                aria-hidden="true"
-              />
+            <p className="text-sm leading-5 text-muted-foreground">
               {isDemo
                 ? "Esempio tecnico: non descrive una seduta reale."
                 : !session.provenance
@@ -693,9 +696,6 @@ export function CouncilSessionV0Detail({
           <div className="session-agenda">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <ListChecks className="h-4 w-4" aria-hidden="true" />
-                </span>
                 <h2
                   id="session-agenda-title"
                   className="font-display text-2xl font-bold tracking-tight"
@@ -750,9 +750,6 @@ export function CouncilSessionV0Detail({
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-              <Newspaper className="h-4 w-4" aria-hidden="true" />
-            </span>
             <h2
               id="session-context-title"
               className="font-display text-xl font-bold tracking-tight"
@@ -777,9 +774,9 @@ export function CouncilSessionV0Detail({
                   Video e interviste
                 </h3>
 
-                <ul className="mt-3 divide-y divide-border rounded-xl border border-border">
+                <ul className="mt-3 divide-y divide-border">
                   {session.contextResearch.media.map((media) => (
-                    <li key={media.url} className="p-4">
+                    <li key={media.url} className="py-4">
                       <a
                         href={media.url}
                         target="_blank"
@@ -839,9 +836,9 @@ export function CouncilSessionV0Detail({
                   Articoli e contesto
                 </h3>
 
-                <ul className="mt-3 divide-y divide-border rounded-xl border border-border">
+                <ul className="mt-3 divide-y divide-border">
                   {session.contextResearch.articles.map((article) => (
-                    <li key={article.url} className="p-4">
+                    <li key={article.url} className="py-4">
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge
                           variant="secondary"
@@ -912,9 +909,9 @@ export function CouncilSessionV0Detail({
               Ricostruzione editoriale distinta dall&apos;ordine del giorno
               ufficiale: non certifica trattazione, votazioni o risultati.
             </p>
-            <ul className="mt-3 divide-y divide-border rounded-xl border border-border">
+            <ul className="mt-3 divide-y divide-border">
               {session.contextResearch.editorialAgenda?.map((item) => (
-                <li key={item.title} className="p-4">
+                <li key={item.title} className="py-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <p className="font-semibold leading-snug text-foreground">
                       {item.title}
@@ -982,7 +979,7 @@ export function CouncilSessionV0Detail({
         id="fonti-limiti-v0"
         className="session-footnotes group scroll-mt-36"
       >
-        <summary className="flex cursor-pointer list-none items-center gap-2.5 p-4 font-display text-base font-semibold tracking-tight">
+        <summary className="flex cursor-pointer list-none items-center gap-2.5 py-4 font-display text-base font-semibold tracking-tight">
           <Info className="h-4 w-4 text-brand" aria-hidden="true" />
           Fonti, verifiche e limiti
           <span className="ml-auto text-sm font-normal text-muted-foreground group-open:hidden">
@@ -993,7 +990,7 @@ export function CouncilSessionV0Detail({
           </span>
         </summary>
 
-        <div className="border-t border-border p-5 md:p-6">
+        <div className="border-t border-border py-5 md:py-6">
           {isDemo ? (
             <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
               <li>La fixture non contiene una fonte reale.</li>
@@ -1113,7 +1110,7 @@ export function CouncilSessionV0Detail({
 
           <div className="mt-5 border-t border-border pt-5">
             <h3 className="font-semibold text-foreground">Stato dei dati</h3>
-            <div className="mt-3 divide-y divide-border rounded-xl border border-border">
+            <div className="mt-3 divide-y divide-border">
               {technicalFields.map((field) => (
                 <div key={field.key} className="p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">

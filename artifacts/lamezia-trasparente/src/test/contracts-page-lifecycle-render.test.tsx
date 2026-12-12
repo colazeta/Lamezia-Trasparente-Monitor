@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Router as WouterRouter } from "wouter";
@@ -115,6 +115,52 @@ describe("Contracts page public rendering", () => {
     expect(search).toHaveFocus();
   });
 
+  it("keeps the query immediately available and reveals detailed filters on demand", () => {
+    renderContractsPage();
+    const toggle = screen.getByRole("button", { name: "Filtri avanzati" });
+    const field = screen.getByLabelText("Data iniziale");
+    expect(screen.getByRole("searchbox")).toBeVisible();
+    expect(field).not.toBeVisible();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(field).toBeVisible();
+    fireEvent.change(field, { target: { value: "2026-03-03" } });
+    fireEvent.click(toggle);
+    expect(field).not.toBeVisible();
+    expect(toggle).toHaveAccessibleName("Filtri avanzati (1)");
+    expect(window.location.search).toContain("from=2026-03-03");
+  });
+
+  it("renders a single register, sorted by date or reported amount with missing values last", () => {
+    contractQueryState.data = [12.35, 40, 0].map((amount, index) => ({
+      id: index + 1,
+      title: `Lavori ${index + 1}`,
+      amount,
+      supplier: "Ditta",
+      awardDate: `2026-09-0${index + 1}`,
+      status: "Affidamento",
+    }));
+    renderContractsPage();
+    const rows = () => screen.getAllByRole("row").slice(1);
+    expect(rows()).toHaveLength(3);
+    expect(rows()[0]).toHaveTextContent("Lavori 3");
+    expect(rows()[2]).toHaveTextContent("12,35");
+    fireEvent.change(screen.getByLabelText("Ordina i contratti"), {
+      target: { value: "importo" },
+    });
+    expect(window.location.search).toContain("ordine=importo");
+    expect(rows()[0]).toHaveTextContent("Lavori 2");
+    expect(rows()[2]).toHaveTextContent("Non disponibile");
+    expect(rows()[2]).not.toHaveTextContent("0 €");
+    expect(
+      screen.getByRole("region", { name: "Quadro sintetico" }),
+    ).toHaveTextContent("52,35");
+    fireEvent.change(screen.getByLabelText("Ordina i contratti"), {
+      target: { value: "meno-recenti" },
+    });
+    expect(rows()[0]).toHaveTextContent("Lavori 1");
+  });
+
   it("restores shared filters on returning to the list and keeps unrelated parameters on reset", () => {
     window.history.replaceState(
       null,
@@ -160,6 +206,11 @@ describe("Contracts page public rendering", () => {
     renderContractsPage();
     const summary = screen.getByRole("region", { name: "Quadro sintetico" });
     expect(summary).toHaveTextContent("1Operatori economici");
+    expect(summary).toHaveTextContent("Importi non disponibili");
+    expect(screen.queryByRole("columnheader", { name: "Importo" })).toBeNull();
+    expect(
+      screen.queryByRole("option", { name: "Importo maggiore" }),
+    ).toBeNull();
     expect(summary).toHaveTextContent("nome assente in 5 contratti");
     const rows = screen.getAllByRole("row").slice(1);
     for (const row of rows.slice(0, 5)) {
@@ -182,11 +233,18 @@ describe("Contracts page public rendering", () => {
       },
     ];
     const page = renderContractsPage();
+    expect(
+      screen.getByRole("region", { name: "Quadro sintetico" }),
+    ).toHaveTextContent("1 contratto");
+    expect(screen.getByText("1 risultato")).toHaveClass("sr-only");
     fireEvent.click(screen.getByRole("row", { name: /Palazzetto/ }));
     expect(window.location.pathname).toBe("/contratti/17");
     expect(window.location.search).toBe("");
     page.unmount();
     render(<ContractStoryline />);
+    act(() =>
+      window.history.pushState(null, "", "/contratti/17#timeline-contratto"),
+    );
     const back = screen.getByRole("link", { name: "Torna ai contratti" });
     expect(back).toHaveAttribute("href", filteredList);
     fireEvent.click(back);

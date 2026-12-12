@@ -33,7 +33,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
       <a className="civic-skip" href="#contenuto-principale">
         Vai al contenuto
       </a>
-      <Navbar />
+      <Navbar helper={!isAtlas && <CivicHelperFAB />} />
       <MigrationStatusBanner />
       <main
         className="flex-1 bg-background outline-none"
@@ -44,12 +44,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
-      {!isAtlas && (
-        <>
-          <CivicHelperFAB />
-          <CivicHelperOverlays />
-        </>
-      )}
+      {!isAtlas && <CivicHelperOverlays />}
     </div>
   );
 }

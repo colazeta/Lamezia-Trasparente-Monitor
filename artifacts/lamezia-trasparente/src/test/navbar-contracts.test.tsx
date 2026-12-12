@@ -34,7 +34,7 @@ describe("Navbar public front door", () => {
     "keeps all five domains and participation in the shared index at %s",
     async (path) => {
       renderNavbar(path);
-      const trigger = screen.getByRole("button", { name: "Altri argomenti" });
+      const trigger = screen.getByRole("button", { name: "Esplora altri argomenti" });
       fireEvent.keyDown(trigger, { key: "Enter" });
       const menu = within(await screen.findByRole("menu"));
       expect(
@@ -107,7 +107,7 @@ describe("Navbar public front door", () => {
       screen.getByRole("link", { name: "Amministratori" }),
     ).toHaveAttribute("href", "/organi");
     expect(
-      screen.getByRole("button", { name: "Altri argomenti" }),
+      screen.getByRole("button", { name: "Esplora altri argomenti" }),
     ).toHaveAttribute("aria-haspopup", "menu");
     expect(
       screen.queryByRole("button", { name: "Partecipa" }),

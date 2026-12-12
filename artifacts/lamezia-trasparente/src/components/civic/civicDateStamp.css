@@ -6,11 +6,10 @@
   flex: none;
   flex-direction: column;
   inline-size: 4.125rem;
-  border-radius: 0.45rem;
-  box-shadow: inset 0 0 0 1px hsl(var(--stamp-ink) / 0.24);
+  border-radius: 0.8rem;
   overflow: hidden;
   color: hsl(var(--foreground));
-  background: hsl(var(--background));
+  background: hsl(var(--stamp-ink) / .068);
   font: 600 0.75rem/1.1 var(--app-font-display, sans-serif);
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -24,16 +23,15 @@
 }
 .civic-date-stamp > span:first-child {
   width: 100%;
-  color: hsl(var(--background));
-  background-color: hsl(var(--stamp-ink));
+  color: hsl(var(--stamp-ink));
   text-transform: uppercase;
   letter-spacing: 0.11em;
   font-size: 0.75rem;
-  font-weight: 750;
+  font-weight: 650;
   padding: 0.3rem 0;
 }
 .civic-date-stamp > strong {
-  margin-top: 0.24rem;
+  margin-top: 0;
   font-size: 1.875rem;
   font-weight: 650;
   letter-spacing: -0.05em;

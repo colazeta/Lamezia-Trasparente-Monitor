@@ -111,6 +111,35 @@ function Section({
   );
 }
 
+// The local biography records the municipal profile as a line of plain text.
+// Only turn this specific official source into a link. Leave all other notes intact.
+function LocalProfile({ text }: { text: string }) {
+  return (
+    <div className="space-y-3 leading-relaxed">
+      {text.split("\n").map((line, index) => {
+        const profile =
+          /^Scheda personale istituzionale: (https:\/\/www\.comune\.lamezia-terme\.cz\.it\/it\/persone\/[a-zA-Z0-9_-]+)\.$/.exec(
+            line,
+          );
+        return profile ? (
+          <a
+            key={index}
+            href={profile[1]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="people-return"
+          >
+            Scheda sul sito del Comune{" "}
+            <ExternalLink size={16} aria-hidden="true" />
+          </a>
+        ) : (
+          <p key={index}>{line}</p>
+        );
+      })}
+    </div>
+  );
+}
+
 function EmptyState({ children }: { children: React.ReactNode }) {
   return (
     <div className="py-1 text-sm leading-6 text-muted-foreground">
@@ -153,6 +182,15 @@ export function AmministratoreDetail() {
     official?.role === "consigliere" ||
     official?.role === "assessore" ||
     official?.role === "sindaco";
+
+  const gaps = official
+    ? [
+        !official.activities.length && "attività presso l’ente",
+        !official.remunerations.length && "compensi",
+        !official.declarations.length && "dichiarazioni",
+        showVotes && !official.votes.length && "voti sulle delibere",
+      ].filter((item): item is string => typeof item === "string")
+    : [];
 
   const memberships = [...(official?.organi ?? [])].sort(
     (a, b) =>
@@ -210,8 +248,7 @@ export function AmministratoreDetail() {
               {initials(official.name)}
             </span>
             <div>
-              <p className="people-caption">Profilo istituzionale</p>
-              <h1>{official.name}</h1>
+              <h1 className="civic-title">{official.name}</h1>
               <div className="flex flex-wrap items-baseline gap-2">
                 <p className="text-xl font-semibold">
                   {official.roleTitle ||
@@ -252,10 +289,12 @@ export function AmministratoreDetail() {
                     >
                       <div className="flex flex-wrap items-center gap-2 text-sm">
                         <span className="font-semibold">
-                          {o.isCurrent ? "Corrente" : "Storico"}
+                          {o.isCurrent ? "In carica" : "Storico"}
                         </span>
                         <span className="text-muted-foreground">
-                          {formatDateRange(o.startDate, o.endDate)}
+                          {!o.isCurrent && o.startDate && !o.endDate
+                            ? "Data di riferimento · " + formatDate(o.startDate)
+                            : formatDateRange(o.startDate, o.endDate)}
                         </span>
                       </div>
                       <Link
@@ -271,7 +310,9 @@ export function AmministratoreDetail() {
                       <p className="text-sm">
                         {[
                           o.membershipRole,
-                          o.termLabel ?? "Mandato non classificato",
+                          o.isCurrent && o.termLabel === "Mandato corrente"
+                            ? null
+                            : (o.termLabel ?? "Mandato non classificato"),
                         ]
                           .filter(Boolean)
                           .join(" · ")}
@@ -317,9 +358,13 @@ export function AmministratoreDetail() {
               }
             >
               {official.biography ? (
-                <p className="text-foreground/90 leading-relaxed whitespace-pre-line">
-                  {official.biography}
-                </p>
+                isOfficialProfile(officialData) ? (
+                  <p className="text-foreground/90 leading-relaxed whitespace-pre-line">
+                    {official.biography}
+                  </p>
+                ) : (
+                  <LocalProfile text={official.biography} />
+                )
               ) : (
                 <EmptyState>
                   Nessun curriculum disponibile per questo soggetto.
@@ -327,8 +372,8 @@ export function AmministratoreDetail() {
               )}
             </Section>
 
-            <Section icon={Briefcase} title="Attività svolte presso l'ente">
-              {official.activities.length > 0 ? (
+            {official.activities.length > 0 && (
+              <Section icon={Briefcase} title="Attività svolte presso l'ente">
                 <ul className="space-y-3">
                   {official.activities.map((a) => (
                     <li
@@ -353,13 +398,11 @@ export function AmministratoreDetail() {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <EmptyState>Nessuna attività registrata.</EmptyState>
-              )}
-            </Section>
+              </Section>
+            )}
 
-            <Section icon={Euro} title="Compensi percepiti dall'ente">
-              {official.remunerations.length > 0 ? (
+            {official.remunerations.length > 0 && (
+              <Section icon={Euro} title="Compensi percepiti dall'ente">
                 <div className="divide-y divide-border/60">
                   {official.remunerations.map((r) => (
                     <div
@@ -385,21 +428,14 @@ export function AmministratoreDetail() {
                     </div>
                   ))}
                 </div>
-              ) : (
-                <EmptyState>
-                  Il registro non riporta dati sui compensi per questo profilo.
-                </EmptyState>
-              )}
-            </Section>
+              </Section>
+            )}
 
-            <Section icon={FileText} title="Dichiarazioni">
-              {official.declarations.length > 0 ? (
+            {official.declarations.length > 0 && (
+              <Section icon={FileText} title="Dichiarazioni">
                 <ul className="space-y-3">
                   {official.declarations.map((d) => (
-                    <li
-                      key={d.id}
-                      className="rounded-lg border border-border/60 p-3"
-                    >
+                    <li key={d.id} className="border-t border-border py-3">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="font-medium text-foreground">
                           {d.title}
@@ -429,53 +465,45 @@ export function AmministratoreDetail() {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <EmptyState>
-                  Il registro non riporta dichiarazioni per questo profilo.
-                </EmptyState>
-              )}
-            </Section>
-
-            {showVotes && (
-              <Section icon={Vote} title="Come ha votato sulle delibere">
-                {official.votes.length > 0 ? (
-                  <ul className="space-y-2">
-                    {official.votes.map((v) => (
-                      <li
-                        key={v.publicationId}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border/60 p-3"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <p className="text-sm font-medium text-foreground leading-snug">
-                            {v.oggetto}
-                          </p>
-                          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                            {v.subcategory && (
-                              <span className="capitalize">
-                                {v.subcategory}
-                              </span>
-                            )}
-                            {v.numRegGen && <span>N. {v.numRegGen}</span>}
-                            {v.dataAtto && (
-                              <span>{formatDate(v.dataAtto)}</span>
-                            )}
-                          </div>
-                        </div>
-                        <Badge
-                          variant={VOTE_VARIANTS[v.vote] ?? "outline"}
-                          className="capitalize shrink-0"
-                        >
-                          {v.vote}
-                        </Badge>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <EmptyState>
-                    Nessun voto registrato per questo soggetto.
-                  </EmptyState>
-                )}
               </Section>
+            )}
+
+            {showVotes && official.votes.length > 0 && (
+              <Section icon={Vote} title="Come ha votato sulle delibere">
+                <ul className="space-y-2">
+                  {official.votes.map((v) => (
+                    <li
+                      key={v.publicationId}
+                      className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium text-foreground leading-snug">
+                          {v.oggetto}
+                        </p>
+                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                          {v.subcategory && (
+                            <span className="capitalize">{v.subcategory}</span>
+                          )}
+                          {v.numRegGen && <span>N. {v.numRegGen}</span>}
+                          {v.dataAtto && <span>{formatDate(v.dataAtto)}</span>}
+                        </div>
+                      </div>
+                      <Badge
+                        variant={VOTE_VARIANTS[v.vote] ?? "outline"}
+                        className="capitalize shrink-0"
+                      >
+                        {v.vote}
+                      </Badge>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            )}
+            {gaps.length > 0 && (
+              <p className="border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
+                Per questo profilo il registro non contiene dati su{" "}
+                {new Intl.ListFormat("it-IT").format(gaps)}.
+              </p>
             )}
           </div>
         </>

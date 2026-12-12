@@ -214,6 +214,44 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(location.search).toBe("?src=home");
   });
 
+  it("keeps the active week aligned under the weekdays and lets mobile users open the entire month", () => {
+    window.history.replaceState(null, "", "/convocazioni?giorno=2026-12-10");
+    render(<Convocazioni />);
+    const calendar = within(screen.getByRole("group", { name: "Calendario delle sedute" }));
+    const toggle = calendar.getByRole("button", { name: /Dicembre 2026 Intero mese/ });
+    const target = calendar.getByRole("button", { name: /10 dicembre 2026, 2 schede/ });
+    const previous = calendar.getByRole("button", { name: /martedì 1 dicembre 2026,/ });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(target).toHaveAttribute("data-in-week", "true");
+    expect(target.style.gridColumn).toBe("4"); // Thursday
+    expect(previous).toHaveAttribute("data-in-week", "false");
+    expect(previous.style.gridColumn).toBe("2"); // December starts on a Tuesday
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(document.getElementById(toggle.getAttribute("aria-controls")!)).toHaveAttribute("data-expanded", "true");
+    fireEvent.click(previous);
+    expect(location.search).toContain("giorno=2026-12-01");
+    expect(previous).toHaveAttribute("data-in-week", "true");
+    expect(target).toHaveAttribute("data-in-week", "false");
+  });
+
+  it("keeps the session and official source independently reachable with context closed", () => {
+    window.history.replaceState(null, "", "/convocazioni?giorno=2026-12-10&q=infrastrutture");
+    render(<Convocazioni />);
+    const card = within(screen.getByTestId("council-session-summary"));
+    const open = card.getByRole("link", { name: "Apri scheda" });
+    expect(open).toHaveAccessibleDescription(/VI Commissione consiliare permanente.*10 dicembre 2026/);
+    expect(open.getAttribute("href")).toMatch(/commissione-vi-2026-12-10$/);
+    expect(card.getByRole("link", { name: "Fonte ufficiale" })).toHaveAttribute("href", expect.stringContaining("id=748650"));
+    expect(card.getByText(/consultabile presso il Comune/)).toBeVisible();
+    const summary = card.getByText(/Verifiche e contesto/);
+    const disclosure = summary.closest("details")!;
+    expect(disclosure).not.toHaveAttribute("open");
+    fireEvent.click(summary);
+    expect(disclosure).toHaveAttribute("open");
+    expect(within(disclosure).getByText("Allegato ufficiale controllato")).toBeVisible();
+  });
+
   it("restores shared dates, honours the selected month and separates undated records", () => {
     window.history.replaceState(null, "", "/convocazioni?giorno=2026-10-09&tipo=consiglio");
     render(<Convocazioni />);
