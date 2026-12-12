@@ -1248,6 +1248,16 @@ try {
   console.log("Mobile Chrome 390px: Lamezia traffic consultation is closed, with a direct official source.");
 
 
+  await request(`${session}/url`, "POST", { url: app + "/stato-monitoraggio/" });
+  await until("Visible climate provenance in the mobile source card", () => run(`
+    const card = [...document.querySelectorAll("article")].find((item) =>
+      item.getBoundingClientRect().width > 0 &&
+      item.querySelector("h3")?.textContent.includes("anomalie climatiche giornaliere"));
+    return innerWidth === 390 && card?.innerText.includes("Open-Meteo Forecast") &&
+      card.innerText.includes("reanalisi ERA5") && card.innerText.includes("allerte meteo ufficiali");
+  `));
+  console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
+
   await request(session, "DELETE");
   session = undefined;
   const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
