@@ -6,7 +6,45 @@ import { symbolPosition } from "@/lib/spatial/atlasSymbols";
 import context from "@/data/atlas-context.json";
 import { locality } from "./AtlasSearch";
 
-type Label = { name: string; lat: number; lon: number; tier: number };
+type Label = {
+  name: string;
+  lat: number;
+  lon: number;
+  tier: number;
+  side?: "left" | "right";
+};
+
+// Keep the subject inside the visible part of the shared canvas. On short
+// screens leave enough room for a useful map even with the detail sheet open.
+export function atlasPadding(
+  size: { x: number; y: number } | undefined,
+  panel: boolean,
+  detail: boolean,
+  focus: boolean,
+  extraTop = 0,
+) {
+  const { x, y } = size ?? { x: 1280, y: 800 };
+  const mobile = x <= 760;
+  const left = mobile ? 12 : panel ? (x <= 1070 ? 344 : 384) : 24;
+  const top = (mobile ? (focus ? 108 : 68) : focus ? 94 : 35) + extraTop;
+  const right = mobile ? 12 : detail && focus ? 390 : 48;
+  const bottom = mobile
+    ? detail
+      ? Math.min(y * 0.58, 480) + 18
+      : 170
+    : focus
+      ? 110
+      : x < 1240 && panel
+        ? 120
+        : 48;
+  return {
+    paddingTopLeft: [left, top] as [number, number],
+    paddingBottomRight: [
+      Math.min(right, Math.max(0, x - left - 100)),
+      Math.min(bottom, Math.max(0, y - top - 80)),
+    ] as [number, number],
+  };
+}
 
 // Use an interior point of a real named section near the middle of the
 // locality. Labels provide orientation only and do not define new areas.
@@ -33,18 +71,20 @@ export function atlasNames(features: AtlanteFeature[]): Label[] {
 
 export function AtlasContext({
   features,
+  places,
   base,
   names,
 }: {
-  features: AtlanteFeature[];
+  features?: AtlanteFeature[];
+  places?: Label[];
   base: boolean;
   names: boolean;
 }) {
   // React Leaflet and the app resolve two declaration versions for the same Leaflet 1.9.4 runtime.
   const map = useMap() as unknown as LeafletMap;
-  const labels = useMemo(
+  const labels = useMemo<Label[]>(
     () => [
-      ...atlasNames(features),
+      ...(places ?? (features ? atlasNames(features) : [])),
       ...context.labels.map(({ name, lat, lon }) => ({
         name,
         lat,
@@ -52,7 +92,7 @@ export function AtlasContext({
         tier: 4,
       })),
     ],
-    [features],
+    [features, places],
   );
   useEffect(() => {
     if (!map.getPane) return;
@@ -95,11 +135,13 @@ export function AtlasContext({
       const zoom = map.getZoom();
       const boxes: { x: number; y: number; w: number }[] = [];
       const next = document.createDocumentFragment();
-      for (const { name, lat, lon, tier } of labels) {
+      for (const { name, lat, lon, tier, side } of labels) {
         if (tier === 3 && zoom < 13.25) continue;
         const pos = map.latLngToContainerPoint([lat, lon]);
-        const { x, y } = pos;
         const w = name.length * (tier === 1 ? 4.7 : 3.85) + 10;
+        // Anchor neighbouring town names on opposite sides at overview zoom.
+        if (side && zoom < 12.5) pos.x += (side === "left" ? -1 : 1) * (w - 5);
+        const { x, y } = pos;
         if (x - w < 0 || x + w > size.x || y < 10 || y > size.y - 20) continue;
         if (
           boxes.some(
