@@ -95,8 +95,10 @@ const register: ContractIndex["register"] = {
   observation: { journeys, awardsAt: stamp, executionAt: stamp },
 };
 
+let selectedRegister = register;
+
 vi.mock("@/lib/useContractIndex", () => ({
-  useContractIndex: () => register,
+  useContractIndex: () => selectedRegister,
 }));
 vi.mock("@workspace/api-client-react", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@workspace/api-client-react")>()),
@@ -127,6 +129,79 @@ function results() {
     .getAllByRole("button")
     .map((button) => button.textContent);
 }
+
+describe("Albo as the default register", () => {
+  const local: ContractIndex["register"] = {
+    ...register,
+    albo: {
+      observedAt: stamp,
+      currentItems: 1,
+      officialUrl: "https://example.test/",
+    },
+    observation: {
+      ...register.observation!,
+      journeys: {
+        ...journeys,
+        B123456780: {
+          ...journeys.B123456780,
+          anacTitle: "Oggetto nazionale",
+          acts: [
+            {
+              number: "2025/2599",
+              label: "Affidamento",
+              provider: "archive",
+              date: "2025-11-02",
+            },
+          ],
+        },
+        B123456782: {
+          ...journeys.B123456782,
+          acts: [
+            {
+              number: "2026/472",
+              label: "Determina",
+              provider: "jcitygov",
+              date: "2026-06-05",
+            },
+          ],
+        },
+      },
+    },
+  };
+  it("opens on the Albo, keeps the source in filters and lets readers inspect ANAC separately", () => {
+    selectedRegister = local;
+    try {
+      list("");
+      expect(results()).toEqual(["Palestra", "Scuola"]);
+      expect(screen.getByText("Albo 2026/472")).toBeVisible();
+      fireEvent.change(screen.getByRole("combobox", { name: /Ultimo atto/ }), {
+        target: { value: "2026" },
+      });
+      expect(window.location.search).toContain("fonte=albo");
+      expect(results()).toEqual(["Palestra"]);
+      fireEvent.click(screen.getByRole("button", { name: /Solo ANAC/ }));
+      expect(window.location.search).not.toContain("anno=");
+      expect(results()).toEqual(["Giardino"]);
+      fireEvent.click(screen.getByRole("button", { name: /Tutte le fonti/ }));
+      expect(results()).toHaveLength(3);
+    } finally {
+      selectedRegister = register;
+    }
+  });
+  it.each([
+    ["2025/2599", "Scuola"],
+    ["Giardino", "Giardino"],
+    ["Oggetto nazionale", "Scuola"],
+  ])("searches %s across the full index in old links", (query, expected) => {
+    selectedRegister = local;
+    try {
+      list("q=" + encodeURIComponent(query));
+      expect(results()).toEqual([expected]);
+    } finally {
+      selectedRegister = register;
+    }
+  });
+});
 
 describe("Contract observation register", () => {
   beforeEach(() => {
@@ -205,11 +280,18 @@ describe("Contract observation register", () => {
   it("keeps a completed contract without a verified final check in the evaluation filter", () => {
     list("lifecycleFilter=missing-evaluation");
     expect(results().sort()).toEqual(["Palestra", "Scuola"]);
-    expect(screen.queryByRole("row", { name: /Giardino/ })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("row", { name: /Giardino/ }),
+    ).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^Filtri avanzati/ }));
-    expect(screen.getByRole("combobox", { name: "Filtra per completezza della cronologia" }))
-      .toHaveTextContent("Verifica finale non riscontrata");
-    expect(screen.getByText(/Questo non dimostra un inadempimento/)).toBeVisible();
+    expect(
+      screen.getByRole("combobox", {
+        name: "Filtra per completezza della cronologia",
+      }),
+    ).toHaveTextContent("Verifica finale non riscontrata");
+    expect(
+      screen.getByText(/Questo non dimostra un inadempimento/),
+    ).toBeVisible();
   });
 
   it.each(["inspection", "regularExecution"] as const)(
@@ -223,11 +305,13 @@ describe("Contract observation register", () => {
           ...original.journeys,
           B123456780: {
             ...school,
-            events: school.events.filter((event) => !event.kinds.includes("completion")).concat({
-              kinds: [kind],
-              date: "2026-04-15",
-              source: "Albo comunale",
-            }),
+            events: school.events
+              .filter((event) => !event.kinds.includes("completion"))
+              .concat({
+                kinds: [kind],
+                date: "2026-04-15",
+                source: "Albo comunale",
+              }),
           },
         },
       };

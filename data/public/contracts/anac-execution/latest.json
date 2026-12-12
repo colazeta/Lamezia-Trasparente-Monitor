@@ -1,6 +1,6 @@
 {
   "schemaVersion": "anac-execution.v1",
-  "generatedAt": "2026-12-12T08:05:54.582Z",
+  "generatedAt": "2026-12-12T11:56:07.694Z",
   "source": {
     "publisher": "ANAC",
     "catalogUrl": "https://dati.gov.it/opendata/api/3/action/package_search?fq=organization%3Aanac&rows=100",
@@ -8,7 +8,7 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "transformation": "Selezione dei CIG del registro e delle sole date documentate, con deduplicazione."
   },
-  "trackedCigs": 265,
+  "trackedCigs": 286,
   "archives": [
     {
       "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260401-avvio-contratto_csv.zip",
@@ -537,6 +537,90 @@
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20260401-stati-avanzamento_csv.zip"
     },
     {
+      "cig": "8854501560",
+      "kind": "delivery",
+      "date": "2024-04-09",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "8854501560",
+      "kind": "start",
+      "date": "2024-04-09",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "8854501560",
+      "kind": "signature",
+      "date": "2024-06-18",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "8854501560",
+      "kind": "progress",
+      "date": "2024-07-26",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/stati-avanzamento_csv.zip"
+    },
+    {
+      "cig": "8854501560",
+      "kind": "progress",
+      "date": "2025-01-07",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/stati-avanzamento_csv.zip"
+    },
+    {
+      "cig": "8854501560",
+      "kind": "progress",
+      "date": "2025-02-27",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/stati-avanzamento_csv.zip"
+    },
+    {
+      "cig": "8854501560",
+      "kind": "progress",
+      "date": "2025-05-12",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/stati-avanzamento_csv.zip"
+    },
+    {
+      "cig": "8854501560",
+      "kind": "progress",
+      "date": "2025-07-07",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/stati-avanzamento_csv.zip"
+    },
+    {
+      "cig": "9149428AD4",
+      "kind": "delivery",
+      "date": "2022-09-22",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "9149428AD4",
+      "kind": "start",
+      "date": "2022-09-22",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "9149428AD4",
+      "kind": "signature",
+      "date": "2023-12-21",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "9476260921",
+      "kind": "signature",
+      "date": "2023-08-04",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "9476260921",
+      "kind": "delivery",
+      "date": "2023-10-05",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "9476260921",
+      "kind": "start",
+      "date": "2023-10-05",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
       "cig": "9705430633",
       "kind": "signature",
       "date": "2023-11-02",
@@ -546,6 +630,24 @@
       "cig": "9705430633",
       "kind": "start",
       "date": "2023-11-06",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "A015882CCD",
+      "kind": "delivery",
+      "date": "2023-12-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "A015882CCD",
+      "kind": "start",
+      "date": "2023-12-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "A015882CCD",
+      "kind": "signature",
+      "date": "2025-04-24",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
     },
     {

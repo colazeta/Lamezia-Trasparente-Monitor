@@ -35,23 +35,28 @@ export function buildContractIndex(
       entity.lastEvidenceDate,
     ]),
   );
+  const municipal = data.municipal && observation ? data.municipal : undefined;
   const refs: ContractReferences = {};
   for (const contract of data.contracts) {
     if (!contract.cig) continue;
     const record = byCig.get(contract.cig);
     const publication = record?.publicationDate?.slice(0, 10) ?? null;
-    const act = local.get(contract.cig)?.slice(0, 10) ?? null;
+    const journey = observation?.journeys[contract.cig];
+    const latestAct = journey?.acts?.[0];
+    const act =
+      latestAct?.date ?? local.get(contract.cig)?.slice(0, 10) ?? null;
+    const anac =
+      !!record || journey?.events.some((e) => e.source.startsWith("ANAC"));
+    if (municipal && latestAct) local.set(contract.cig, act);
     refs[contract.cig] = {
       day:
-        [act, publication ?? record?.outcomeDate?.slice(0, 10)]
-          .filter(Boolean)
-          .sort()
-          .at(-1) ?? null,
-      source: !record
-        ? "Albo"
-        : local.has(contract.cig)
-          ? "Albo e ANAC"
-          : "ANAC",
+        municipal && latestAct
+          ? act
+          : ([act, publication ?? record?.outcomeDate?.slice(0, 10)]
+              .filter(Boolean)
+              .sort()
+              .at(-1) ?? null),
+      source: !anac ? "Albo" : local.has(contract.cig) ? "Albo e ANAC" : "ANAC",
       tender:
         record?.tenderAmount != null && record.tenderAmount > 0
           ? record.tenderAmount
@@ -62,11 +67,19 @@ export function buildContractIndex(
   const latest = data.contracts
     .flatMap(({ id, title, cig }) => {
       const row = cig ? refs[cig] : null;
+      const journey = cig && municipal ? observation?.journeys[cig] : null;
+      const act = journey?.acts?.[0];
+      if (municipal && !act) return [];
       return row?.day && cig
         ? [
             {
               id,
-              title,
+              title:
+                act && journey?.headline
+                  ? (act.provider === "jcitygov" ? act.label + " · " : "") +
+                    journey.headline
+                  : title,
+              ...(act ? { number: act.number } : {}),
               cig,
               day: row.day,
               source: row.source,
@@ -75,12 +88,20 @@ export function buildContractIndex(
           ]
         : [];
     })
-    .sort((a, b) => b.day.localeCompare(a.day) || b.id - a.id)
+    .sort(
+      (a, b) =>
+        b.day.localeCompare(a.day) ||
+        (b.number ?? "").localeCompare(a.number ?? "", "it", {
+          numeric: true,
+        }) ||
+        b.id - a.id,
+    )
     .slice(0, 3);
   return {
     news: { latest, count: data.contracts.length },
     register: {
       observation,
+      ...(municipal ? { albo: municipal } : {}),
       generatedAt: data.generatedAt,
       acquiredAt: coverage.lastSuccessAt,
       lastPublication:
@@ -93,7 +114,9 @@ export function buildContractIndex(
       archives: coverage.completedPeriods.length,
       anac: byCig.size,
       local: local.size,
-      overlap: data.reconciliation.overlapCigs.length,
+      overlap: municipal
+        ? Object.values(refs).filter((r) => r.source === "Albo e ANAC").length
+        : data.reconciliation.overlapCigs.length,
       refs,
     },
   };

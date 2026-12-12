@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "albo-current-contracts.v1",
+  "observedAt": "2026-12-12T11:46:41.466Z",
+  "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
+  "records": [
+    {
+      "cig": "B2A77B5F72",
+      "publicationNumber": "2026/4086",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-12",
+      "expiresOn": "2026-12-27",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Spese postali per verbali"
+    },
+    {
+      "cig": "B794E31C60",
+      "publicationNumber": "2026/4085",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-12",
+      "expiresOn": "2026-12-27",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BE3B37DA0F",
+      "publicationNumber": "2026/4081",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "decision",
+      "direct": true,
+      "subject": "Organizzazione di un evento"
+    },
+    {
+      "cig": "B4A8CE6CE1",
+      "publicationNumber": "2026/4080",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Asilo nido"
+    },
+    {
+      "cig": "BB55910E10",
+      "publicationNumber": "2026/4077",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Fornitura di fiori"
+    },
+    {
+      "cig": "BE2D08E48E",
+      "publicationNumber": "2026/4075",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "other",
+      "direct": false,
+      "subject": "Stampa e fornitura"
+    },
+    {
+      "cig": "BCB6301EA9",
+      "publicationNumber": "2026/4074",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Ripristino della viabilità"
+    },
+    {
+      "cig": "BD04E667B1",
+      "publicationNumber": "2026/4069",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Progetto territoriale digitale"
+    },
+    {
+      "cig": "BE215BDA1C",
+      "publicationNumber": "2026/4068",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "award",
+      "direct": false,
+      "subject": "Spazi espositivi"
+    },
+    {
+      "cig": "BC8D785F73",
+      "publicationNumber": "2026/4063",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "liquidation",
+      "direct": true,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "B8CF7A9C54",
+      "publicationNumber": "2026/4062",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi per gli istituti scolastici"
+    },
+    {
+      "cig": "BD04E68957",
+      "publicationNumber": "2026/4060",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Progetto territoriale digitale"
+    },
+    {
+      "cig": "BBC8C9B50F",
+      "publicationNumber": "2026/4056",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "expiresOn": "2026-12-26",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizio di supporto tecnico"
+    },
+    {
+      "cig": "A015882CCD",
+      "publicationNumber": "2026/4043",
+      "actDate": "2026-12-10",
+      "publicationDate": "2026-12-10",
+      "expiresOn": "2026-12-25",
+      "kind": "progress",
+      "direct": false,
+      "subject": "Lavori di riqualificazione"
+    },
+    {
+      "cig": "BB0501284F",
+      "publicationNumber": "2026/4037",
+      "actDate": "2026-12-10",
+      "publicationDate": "2026-12-10",
+      "expiresOn": "2026-12-25",
+      "kind": "progress",
+      "direct": false,
+      "subject": "Progetto territoriale digitale"
+    },
+    {
+      "cig": "B595309B14",
+      "publicationNumber": "2026/4036",
+      "actDate": "2026-12-10",
+      "publicationDate": "2026-12-10",
+      "expiresOn": "2026-12-25",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Automezzi comunali"
+    },
+    {
+      "cig": "B808C27C3D",
+      "publicationNumber": "2026/4035",
+      "actDate": "2026-12-10",
+      "publicationDate": "2026-12-10",
+      "expiresOn": "2026-12-25",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Fornitura di gas metano"
+    },
+    {
+      "cig": "BD0E68E7E6",
+      "publicationNumber": "2026/4034",
+      "actDate": "2026-12-10",
+      "publicationDate": "2026-12-10",
+      "expiresOn": "2026-12-25",
+      "kind": "subcontract",
+      "direct": false,
+      "subject": "Progetto digitale"
+    },
+    {
+      "cig": "BCE993D62A",
+      "publicationNumber": "2026/4030",
+      "actDate": "2026-12-10",
+      "publicationDate": "2026-12-10",
+      "expiresOn": "2026-12-25",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizio in concessione"
+    },
+    {
+      "cig": "B512AF14D2",
+      "publicationNumber": "2026/4029",
+      "actDate": "2026-12-10",
+      "publicationDate": "2026-12-10",
+      "expiresOn": "2026-12-25",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BE246E7C67",
+      "publicationNumber": "2026/4027",
+      "actDate": "2026-12-09",
+      "publicationDate": "2026-12-10",
+      "expiresOn": "2026-12-25",
+      "kind": "other",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "8262800643",
+      "publicationNumber": "2026/4025",
+      "actDate": "2026-12-09",
+      "publicationDate": "2026-12-10",
+      "expiresOn": "2026-12-25",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "B312BA58C7",
+      "publicationNumber": "2026/4021",
+      "actDate": "2026-12-09",
+      "publicationDate": "2026-12-10",
+      "expiresOn": "2026-12-25",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Forniture per le scuole"
+    },
+    {
+      "cig": "B107E4A97D",
+      "publicationNumber": "2026/4010",
+      "actDate": "2026-12-04",
+      "publicationDate": "2026-12-07",
+      "expiresOn": "2026-12-22",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "B595309B14",
+      "publicationNumber": "2026/4008",
+      "actDate": "2026-12-04",
+      "publicationDate": "2026-12-07",
+      "expiresOn": "2026-12-22",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Automezzi comunali"
+    },
+    {
+      "cig": "8262800643",
+      "publicationNumber": "2026/4007",
+      "actDate": "2026-12-04",
+      "publicationDate": "2026-12-07",
+      "expiresOn": "2026-12-22",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizio in concessione"
+    },
+    {
+      "cig": "9705430633",
+      "publicationNumber": "2026/4004",
+      "actDate": "2026-12-07",
+      "publicationDate": "2026-12-07",
+      "expiresOn": "2026-12-22",
+      "kind": "other",
+      "direct": false,
+      "subject": "Impianti dello stadio"
+    },
+    {
+      "cig": "BCB6301EA9",
+      "publicationNumber": "2026/3990",
+      "actDate": "2026-12-04",
+      "publicationDate": "2026-12-04",
+      "expiresOn": "2026-12-19",
+      "kind": "regularExecution",
+      "direct": false,
+      "subject": "Ripristino della viabilità"
+    },
+    {
+      "cig": "BD675F8B56",
+      "publicationNumber": "2026/3985",
+      "actDate": "2026-12-03",
+      "publicationDate": "2026-12-03",
+      "expiresOn": "2026-12-18",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizio in concessione"
+    },
+    {
+      "cig": "8854501560",
+      "publicationNumber": "2026/3978",
+      "actDate": "2026-12-03",
+      "publicationDate": "2026-12-03",
+      "expiresOn": "2026-12-18",
+      "kind": "progress",
+      "direct": false,
+      "subject": "Edilizia scolastica"
+    },
+    {
+      "cig": "BCC389A2DD",
+      "publicationNumber": "2026/3963",
+      "actDate": "2026-12-03",
+      "publicationDate": "2026-12-03",
+      "expiresOn": "2026-12-18",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BB787D2810",
+      "publicationNumber": "2026/3962",
+      "actDate": "2026-12-03",
+      "publicationDate": "2026-12-03",
+      "expiresOn": "2026-12-18",
+      "kind": "change",
+      "direct": false,
+      "subject": "Videosorveglianza"
+    },
+    {
+      "cig": "93507399EC",
+      "publicationNumber": "2026/3957",
+      "actDate": "2026-12-02",
+      "publicationDate": "2026-12-02",
+      "expiresOn": "2026-12-17",
+      "kind": "subcontract",
+      "direct": false,
+      "subject": "Interventi di messa in sicurezza"
+    },
+    {
+      "cig": "BDE5776E76",
+      "publicationNumber": "2026/3954",
+      "actDate": "2026-12-02",
+      "publicationDate": "2026-12-02",
+      "expiresOn": "2026-12-17",
+      "kind": "other",
+      "direct": false,
+      "subject": "Abbonamento per la gestione delle violazioni"
+    },
+    {
+      "cig": "9476260921",
+      "publicationNumber": "2026/3950",
+      "actDate": "2026-12-02",
+      "publicationDate": "2026-12-02",
+      "expiresOn": "2026-12-17",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Funzioni tecniche"
+    },
+    {
+      "cig": "B99DCE4F49",
+      "publicationNumber": "2026/3949",
+      "actDate": "2026-12-02",
+      "publicationDate": "2026-12-02",
+      "expiresOn": "2026-12-17",
+      "kind": "liquidation",
+      "direct": true,
+      "subject": "Servizi di polizia locale"
+    },
+    {
+      "cig": "B8CF7A9C54",
+      "publicationNumber": "2026/3944",
+      "actDate": "2026-12-02",
+      "publicationDate": "2026-12-02",
+      "expiresOn": "2026-12-17",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi per gli istituti scolastici"
+    },
+    {
+      "cig": "B94F3C7834",
+      "publicationNumber": "2026/3939",
+      "actDate": "2026-11-30",
+      "publicationDate": "2026-12-02",
+      "expiresOn": "2026-12-17",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Fornitura di energia elettrica"
+    },
+    {
+      "cig": "BDE48B3FEE",
+      "publicationNumber": "2026/3928",
+      "actDate": "2026-11-30",
+      "publicationDate": "2026-12-01",
+      "expiresOn": "2026-12-16",
+      "kind": "decision",
+      "direct": true,
+      "subject": "Lavori di adeguamento della piazza"
+    },
+    {
+      "cig": "BCBA630FB9",
+      "publicationNumber": "2026/3927",
+      "actDate": "2026-12-01",
+      "publicationDate": "2026-12-01",
+      "expiresOn": "2026-12-16",
+      "kind": "other",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "B312BA58C7",
+      "publicationNumber": "2026/3912",
+      "actDate": "2026-11-30",
+      "publicationDate": "2026-12-01",
+      "expiresOn": "2026-12-16",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Forniture per le scuole"
+    },
+    {
+      "cig": "B99EB99247",
+      "publicationNumber": "2026/3907",
+      "actDate": "2026-11-30",
+      "publicationDate": "2026-11-30",
+      "expiresOn": "2026-12-15",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi di polizia locale"
+    }
+  ]
+}

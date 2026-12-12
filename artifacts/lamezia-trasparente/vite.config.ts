@@ -1,3 +1,4 @@
+import { municipalContractEvents } from "./src/lib/municipalContractEvents";
 import { buildJourneys } from "./src/lib/buildJourneys";
 import { buildContractIndex, CONTRACT_INDEX_PATH, CONTRACT_NEWS_PATH } from "./src/lib/contractIndex";
 import { existsSync, readFileSync } from "node:fs";
@@ -312,7 +313,7 @@ function readStaticContractsDataset() {
     );
   }
 
-  return buildStaticContractsDataset(snapshot, anacSnapshot, authoritySnapshot);
+  return buildStaticContractsDataset(snapshot, anacSnapshot, authoritySnapshot, municipalContractEvents(snapshot));
 }
 
 function contentTypeFor(filePath: string) {
