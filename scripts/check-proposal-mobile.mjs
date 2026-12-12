@@ -671,7 +671,14 @@ try {
   `, [paolaWorks]));
   await checkLayout(`${paolaWorks} a[href="https://www.rfi.it/it/news-e-media/infomobilita/avvisi/2026/12/13/linea-paola---cosenza-.html"]`);
   await checkLayout(`${paolaWorks} a[href="https://www.trenitalia.com/it.html"]`);
+  await checkLayout(`${paolaWorks} a[href="https://web.ferroviedellacalabria.it/file/orari/sacal-cosenza.pdf"]`);
+  assert.equal(await run(`
+    const text = document.querySelector(arguments[0]).innerText;
+    return text.includes("Parti dall’aeroporto di Lamezia?") &&
+      text.includes("senza cambio a Paola") && text.includes("Controlla il giorno e la fermata");
+  `, [paolaWorks]), true, "The airport alternative and transfer at Paola remain distinct");
   console.log("Mobile Chrome 390px: Paola–Cosenza replacement bus dates, transfer stop and reachable source links.");
+  console.log("Mobile Chrome 390px: distinct airport departure option and official timetable.");
 
   const terminalWorks = 'section[aria-labelledby="opendata-airport-terminal-works"]';
   await until("One dated and sourced terminal contract, not a start or payment", () => run(`
