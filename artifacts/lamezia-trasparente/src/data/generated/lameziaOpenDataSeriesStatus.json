@@ -21,7 +21,7 @@
       "latest_observation_label": "11 dic 2026",
       "latest_observation_note": "I giorni più recenti possono provenire da Forecast. La scheda indica la fonte del dato.",
       "source_modified_at": null,
-      "materialised_at": "2026-12-11T23:00:40.831Z",
+      "materialised_at": "2026-12-12T06:32:15.223Z",
       "cadence": "daily",
       "cadence_label": "Fonte giornaliera",
       "source_cadence": "daily",
