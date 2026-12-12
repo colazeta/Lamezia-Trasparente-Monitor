@@ -160,6 +160,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/accesso-civico": "Accesso civico",
   "/atlante-territoriale": "Atlante territoriale",
   "/atlante-elettorale": "Atlante elettorale",
+  "/atlante-notturno": "Lamezia di notte",
   "/criticita-pubbliche": "Criticita pubbliche",
   "/atti-fondamentali": "Atti fondamentali",
   "/beni-confiscati": "Beni confiscati",
@@ -724,7 +725,7 @@ function groupFor(path: PublicPath) {
   if (/^\/(pnrr|performance|macchina-comunale)/.test(path)) {
     return GROUPS.works;
   }
-  if (path === "/atlante-territoriale" || path === "/atlante-elettorale") return GROUPS.places;
+  if (path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-notturno") return GROUPS.places;
   if (/^\/(beni-confiscati|legalita)/.test(path)) return GROUPS.memory;
   if (
     /^\/(accesso-civico|monitoraggio|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
@@ -771,6 +772,7 @@ function readinessFor(path: PublicPath): SectionLaunchReadiness {
 }
 
 function filtersFor(group: string, path: PublicPath) {
+  if (path === "/atlante-notturno") return ["Strada", "Località", "Anno", "Indicatore"];
   if (path === "/atlante-elettorale") return ["Turno", "Sezione", "Via", "Indicatore"];
   if (path === "/") return ["Sezione", "Fonte", "Stato"];
   if (group === GROUPS.money) {
@@ -791,7 +793,8 @@ function relatedFor(path: PublicPath) {
     "/legalita/trame-festival": ["/legalita", "/beni-confiscati", "/fonti-dati"],
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
-    "/atlante-territoriale": ["/atlante-elettorale", "/fonti-dati", "/metodologia"],
+    "/atlante-notturno": ["/atlante-territoriale", "/fonti-dati", "/metodologia"],
+    "/atlante-territoriale": ["/atlante-elettorale", "/atlante-notturno", "/fonti-dati", "/metodologia"],
     "/atlante-elettorale": ["/atlante-territoriale", "/organi", "/metodologia"],
     "/fonti-dati": ["/stato-monitoraggio", "/metodologia", "/opendata"],
   };

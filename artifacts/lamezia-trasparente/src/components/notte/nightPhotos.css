@@ -1,0 +1,212 @@
+.nt-photos {
+  min-width: 0;
+  color: hsl(var(--foreground));
+  container-type: inline-size;
+}
+.nt-photos :is(button, input, a, [role="tabpanel"]):focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.nt-photos button {
+  cursor: pointer;
+}
+.nt-photo-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.5fr;
+  background: hsl(var(--muted));
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 10px;
+}
+.nt-photo-tabs button,
+.nt-photo-range button {
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 650;
+  min-height: 38px;
+  border-radius: 9px;
+}
+.nt-photo-tabs button:hover,
+.nt-photo-range button:hover {
+  background: hsl(var(--primary) / 0.12);
+}
+.nt-photo-tabs [aria-selected="true"],
+.nt-photo-tabs [aria-selected="true"]:hover {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.nt-photo-frame {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  color: white;
+  background: #10233b;
+  user-select: none;
+}
+.nt-photo-frame :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.nt-photo-road {
+  aspect-ratio: 1;
+  max-width: 400px;
+}
+.nt-photo-pin,
+.nt-photo-detail::after {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 5px #08162688;
+}
+.nt-photo-pin {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  width: 36px;
+  height: 36px;
+  color: white;
+  background: #10233b;
+}
+.nt-photos .nt-photo-pin:is(:hover, :focus-visible) {
+  color: #10233b;
+  background: #ffd152;
+  outline-color: #10233b;
+}
+.nt-photo-label {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #081a34e8;
+  pointer-events: none;
+}
+.nt-photos .nt-photo-note {
+  margin: 9px 0 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  line-height: 1.5;
+}
+.nt-photo-detail {
+  aspect-ratio: 520 / 360;
+  max-width: 520px;
+}
+.nt-photo-detail::after {
+  content: "";
+  top: 50%;
+  left: 50%;
+  width: 11%;
+  aspect-ratio: 1;
+  border-color: #ffdd6b;
+  box-shadow:
+    0 0 0 1px #0e1e35bb,
+    inset 0 0 0 1px #0e1e35bb;
+}
+.nt-photo-check {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 11px 0 4px;
+}
+.nt-photo-check p {
+  margin-top: 4px;
+}
+.nt-photo-links,
+.nt-photo-range,
+.nt-photo-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nt-photo-links {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.nt-photo-links a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 36px;
+  color: hsl(var(--primary));
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nt-photo-split {
+  aspect-ratio: 600 / 440;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.nt-photo-split .nt-photo-label {
+  top: 8px;
+  bottom: auto;
+}
+.nt-photo-split .nt-photo-night {
+  left: auto;
+  right: 8px;
+}
+.nt-photo-divider {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 3px #081626;
+}
+.nt-photo-range {
+  margin-block: 8px;
+}
+.nt-photo-range input {
+  flex: 1;
+  min-width: 36px;
+  height: 36px;
+  accent-color: hsl(var(--primary));
+  cursor: ew-resize;
+}
+.nt-photo-range button {
+  background: hsl(var(--muted));
+  padding-inline: 8px;
+}
+.nt-photo-legend {
+  justify-content: center;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+.nt-photo-legend span {
+  width: 42%;
+  height: 9px;
+  border-radius: 5px;
+  background: linear-gradient(
+    to right,
+    #141f3f 0 16.66%,
+    #2b4273 16.66% 33.33%,
+    #655584 33.33% 50%,
+    #b56475 50% 66.66%,
+    #ee934d 66.66% 83.33%,
+    #ffe188 83.33% 100%
+  );
+}
+@container (max-width: 355px) {
+  .nt-photo-tabs button,
+  .nt-photo-range button,
+  .nt-photo-links a {
+    font-size: 12px;
+  }
+  .nt-photo-range button {
+    padding-inline: 5px;
+  }
+  .nt-photo-pin {
+    width: 30px;
+    height: 30px;
+  }
+}

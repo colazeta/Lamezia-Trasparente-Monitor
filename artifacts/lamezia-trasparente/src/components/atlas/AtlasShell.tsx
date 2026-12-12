@@ -11,6 +11,7 @@ import {
   Map as MapIcon,
   Maximize2,
   Minimize2,
+  MoonStar,
   PanelLeftClose,
   Scan,
   Search,
@@ -38,6 +39,14 @@ const atlases = {
     description: "Comunali 2025 · Confini stimati",
     href: "/atlante-elettorale",
     Icon: Vote,
+  },
+  night: {
+    title: "Lamezia di notte",
+    short: "Notte",
+    subtitle: "Luce e traffico",
+    description: "30 tratti da verificare",
+    href: "/atlante-notturno",
+    Icon: MoonStar,
   },
 };
 type Edition = keyof typeof atlases;

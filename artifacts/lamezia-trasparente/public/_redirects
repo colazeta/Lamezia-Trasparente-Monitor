@@ -75,7 +75,9 @@
 /atlante-territoriale    /atlante-territoriale/    301
 /atlante-territoriale/*    /index.html    200
 /atlante-elettorale    /atlante-elettorale/    301
+/atlante-notturno    /atlante-notturno/    301
 /atlante-elettorale/*    /index.html    200
+/atlante-notturno/*    /index.html    200
 /fonti-dati    /fonti-dati/    301
 /fonti-dati/*    /index.html    200
 /stato-monitoraggio    /stato-monitoraggio/    301
