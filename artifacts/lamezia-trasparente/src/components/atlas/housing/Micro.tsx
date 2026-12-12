@@ -10,6 +10,7 @@ import {
   Layers3,
 } from "lucide-react";
 import { AtlasSwitcher } from "../AtlasShell";
+import { localRow, linkTo, percent } from "./changeModel";
 import { MicroMap } from "./MicroMap";
 import {
   lookup,
@@ -430,8 +431,10 @@ export default function Micro({ back }: Props) {
     if (top.current && top.current.getBoundingClientRect().top < 0)
       top.current.scrollIntoView({ block: "start" });
   };
-  const metric = colour === "rent" ? "rent" : "sale";
+  const metric: "sale" | "rent" = colour === "rent" ? "rent" : "sale";
   const selection = display(s.layer, s.id);
+  const comparison = { ...s, start: last - 2, end: last, metric, real: false };
+  const result = localRow(s.layer, s.id, comparison);
   const share = async () => {
     const params = new URLSearchParams({
       tema: "casa",
@@ -574,6 +577,19 @@ export default function Micro({ back }: Props) {
               {d.parts.length} {d.parts.length === 1 ? "zona OMI" : "zone OMI"}
             </span>
           </div>
+          <a className="hm-mini-change" href={linkTo(comparison)}>
+            <span>
+              Variazione in un anno{" "}
+              <small>
+                {short(last - 2)} → {short(last)} ·{" "}
+                {metric === "sale" ? "vendita" : "affitto"}
+                <br />
+                Stima OMI a civici costanti
+              </small>
+            </span>
+            <b>{result.change != null ? percent(result.change) : "N.d."}</b>
+            <ChevronRight size={16} />
+          </a>
           {previous && (
             <button
               className="hm-link md-previous"

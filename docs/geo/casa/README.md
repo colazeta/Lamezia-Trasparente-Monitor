@@ -2,6 +2,10 @@
 
 La sezione **Casa** si apre da [Atlante territoriale](https://lameziatrasparente.it/atlante-territoriale?tema=casa). La cartografia indica l'intervallo OMI della zona. Il punto medio è un riferimento per i confronti. Per una stima del singolo immobile servono informazioni aggiuntive.
 
+## Variazioni per microarea
+
+[Apri la mappa delle variazioni](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=variazioni). Leggi il [metodo e i riscontri con Zornade](VARIAZIONI.md) e il [calcolo sugli stessi civici](PANEL.md).
+
 ## Cerca una via
 
 [Apri la mappa di corso Giovanni Nicotera](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=vie&via=CORSO+GIOVANNI+NICOTERA). Per cambiare area si può cercare per strada, sezione ISTAT o foglio catastale. Le percentuali di case senza residenti abituali descrivono le sezioni, anche quando due sezioni ricadono nella stessa zona di mercato.
@@ -45,9 +49,9 @@ python -B scripts/territorio/casa/refresh.py --mode refresh --macro --cache /tmp
 4. Eseguire i test di regressione e controllare sia la mappa sia le tabelle da tastiera e su telefono. La sezione carica codice e dati su richiesta. Il GeoPackage si scarica separatamente. Le interrogazioni delle fonti non avvengono nel browser del visitatore.
 
 ```sh
-pnpm --filter @workspace/lamezia-trasparente exec vitest run src/components/atlas/housing/housing.test.ts src/components/atlas/housing/micro.test.ts src/test/atlante-territoriale.test.tsx src/test/atlante-accessibility.test.tsx --maxWorkers=1
+pnpm --filter @workspace/lamezia-trasparente exec vitest run src/components/atlas/housing/housing.test.ts src/components/atlas/housing/micro.test.ts src/components/atlas/housing/change.test.ts src/test/atlante-territoriale.test.tsx src/test/atlante-accessibility.test.tsx --maxWorkers=1
 pnpm run typecheck
 pnpm run build
 ```
 
-Per questa edizione il controllo di ripetibilità offline ha riprodotto gli undici oggetti JSON pubblicabili. La verifica interattiva ha incluso le nove viste di dettaglio, le due mappe sincronizzate, i periodi privi di confini, la selezione da tastiera nel grafico, la riproduzione temporale e gli scaricamenti. Le prove a 320, 390, 768, 1.024 e 1.440 pixel riguardano il modulo dell'atlante. Non costituiscono una certificazione di accessibilità dell'intero sito.
+Per questa edizione il controllo di ripetibilità offline ha riprodotto i dodici oggetti JSON pubblicabili. La verifica interattiva ha incluso le nove viste di dettaglio, le due mappe sincronizzate, i periodi privi di confini, la selezione da tastiera nel grafico, la riproduzione temporale e gli scaricamenti. Le prove a 320, 390, 768, 1.024 e 1.440 pixel riguardano il modulo dell'atlante. Non costituiscono una certificazione di accessibilità dell'intero sito.

@@ -64,6 +64,18 @@ def local_layers(stage, cache, mode, last, shape):
             run(script, '--geometry', shape, '--cache', shared, '--output', folder/file)
     if check_layers(folder, last, geometry_hash) != sheet_hash:
         raise ValueError('Cartografia catastale aggiornata, rivedere i fogli prima della pubblicazione')
+    # Offline è possibile riusare i soli pesi verificati se la cache conserva
+    # i perimetri ma non i microdati. Controllare anche le impronte storiche.
+    panel = folder/'panel.json'
+    inputs = ('anncsu_full.json', 'R18_21.zip', 'census.json', '079160_map.geojson.gz')
+    if mode == 'offline' and not all((shared/f).is_file() for f in inputs):
+        shutil.copyfile(OUTPUT/'panel.json', panel)
+    else:
+        run('incroci/panel.py', '--geo', shape.parent, '--cache', shared, '--output', panel)
+    index = read(shape.parent/'index.json')
+    hashes = {p: sha(shape.parent/(k+'.geojson')) for p,k in index.items() if k}
+    if hashes != read(panel)['audit']['geometrySha256']:
+        raise ValueError('Semestri o perimetri storici diversi dal pannello dei civici')
     run('incroci/test_micro.py', MICRO_DATA=folder/'micro.json')
     run('geo/test_fogli.py')
     run('geo/test_fogli.py', folder/'fogli.json')
@@ -75,12 +87,13 @@ def validate(stage, output):
     run('volumi/test_volumi.py',VOLUMI_DATA=stage/'volumi/volumi.json')
     run(stage/'context/test_context.py',CASA_CONTEXT=stage/'context/context.json')
     build(stage, output)
-    for file in ('micro.json', 'fogli.json'):
+    for file in ('micro.json', 'fogli.json', 'panel.json'):
         shutil.copyfile(stage/'incroci'/file, output/file)
     for file in ('strade.json', 'accordo.json'):
         shutil.copyfile(OUTPUT/file, output/file)
     if not set(read(output/'strade.json')) <= set(read(output/'micro.json')['roads']):
         raise ValueError('Rivedere i collegamenti editoriali delle strade non più presenti')
+    run('incroci/test_panel.py', PANEL_DIR=output)
     data = read(output/'market.json')
     geo = read(output/'geo.json')
     previous = read(OUTPUT/'geo.json')

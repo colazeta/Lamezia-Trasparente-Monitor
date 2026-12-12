@@ -45,6 +45,7 @@ import { HousingMap, features } from "./Map";
 import { Cost, Locality, Cities, Sales, Listings, Timeline } from "./Insights";
 import "./housing.css";
 
+const Changes = lazy(() => import("./Changes"));
 const Micro = lazy(() => import("./Micro"));
 const modes = ["Valori", "Variazione", "Due mappe"] as const;
 const tabs = [
@@ -341,6 +342,14 @@ export default function Explorer() {
       }
     }
   };
+  if (url.get("scala") === "variazioni")
+    return (
+      <Suspense
+        fallback={<p role="status">Calcolo delle variazioni locali…</p>}
+      >
+        <Changes />
+      </Suspense>
+    );
   if (micro)
     return (
       <Suspense fallback={<p role="status">Apertura dello stradario…</p>}>
@@ -367,6 +376,16 @@ export default function Explorer() {
       <h1 className="sr-only">Atlante immobiliare di Lamezia Terme</h1>
       <header className="hm-head">
         <AtlasSwitcher edition="housing" />
+        <a
+          className="hm-icon hm-changes"
+          href={
+            "?tema=casa&scala=variazioni&mercato=" +
+            s.metric +
+            (s.real ? "&euro=2025" : "")
+          }
+        >
+          Variazioni per microarea
+        </a>
         <button
           className="hm-icon hm-micro"
           onClick={() => {
