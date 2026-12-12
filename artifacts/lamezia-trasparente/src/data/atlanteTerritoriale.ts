@@ -58,6 +58,7 @@ export type AtlanteLayerMetadata = {
   verificationStatus: string;
   knownLimits: string[];
   processingDate: string | null;
+  licence?: string;
   sourcePages?: {
     geometries?: string;
     variables?: string;
@@ -89,6 +90,7 @@ export type AtlanteIndicatorDefinition = {
   categoryLabel: string;
   label: string;
   sourceKeys: string[];
+  perHundred?: { numerator: string; denominator: string };
   unitLabel: string;
   sourceDatasetLabel: string;
   valueKind: "conteggio" | "quota" | "rapporto" | "densita";
@@ -171,6 +173,48 @@ export const ATLANTE_INDICATORS: AtlanteIndicatorDefinition[] = [
       "Rapporto tra residenti e superficie della sezione calcolata dalla geometria ISTAT.",
   },
   {
+    id: "popolazione-0-14",
+    categoryId: "eta",
+    categoryLabel: "Età",
+    label: "Residenti di 0–14 anni",
+    sourceKeys: ["popolazione_0_14"],
+    unitLabel: "persone",
+    sourceDatasetLabel:
+      "Dati per sezioni di censimento - Censimento permanente 2023",
+    valueKind: "conteggio",
+    publicHint:
+      "Somma delle classi ISTAT 0–4, 5–9 e 10–14 anni (P14 + P15 + P16). I ragazzi di 15–17 anni sono esclusi.",
+  },
+  {
+    id: "popolazione-65-piu",
+    categoryId: "eta",
+    categoryLabel: "Età",
+    label: "Residenti di 65 anni e più",
+    sourceKeys: ["popolazione_65_piu"],
+    unitLabel: "persone",
+    sourceDatasetLabel:
+      "Dati per sezioni di censimento - Censimento permanente 2023",
+    valueKind: "conteggio",
+    publicHint:
+      "Somma delle classi ISTAT 65–69, 70–74 e 75 anni e più (P27 + P28 + P29).",
+  },
+  {
+    id: "indice-vecchiaia",
+    categoryId: "eta",
+    categoryLabel: "Età",
+    label: "Indice di vecchiaia",
+    sourceKeys: [],
+    perHundred: {
+      numerator: "popolazione_65_piu",
+      denominator: "popolazione_0_14",
+    },
+    unitLabel: "per 100 di 0–14 anni",
+    sourceDatasetLabel: "Elaborazione su dati ISTAT 2023",
+    valueKind: "rapporto",
+    publicHint:
+      "Residenti di 65 anni e più ogni 100 di 0–14 anni. Il rapporto è instabile con pochi giovani e non si calcola se sono zero o manca un conteggio.",
+  },
+  {
     id: "quota-0-14",
     categoryId: "eta",
     categoryLabel: "Età",
@@ -195,6 +239,18 @@ export const ATLANTE_INDICATORS: AtlanteIndicatorDefinition[] = [
     publicHint: "Quota sul totale dei residenti della sezione.",
   },
   {
+    id: "stranieri",
+    categoryId: "cittadinanza",
+    categoryLabel: "Cittadinanza",
+    label: "Residenti stranieri e apolidi",
+    sourceKeys: ["stranieri_totale", "st1"],
+    unitLabel: "persone",
+    sourceDatasetLabel:
+      "Dati per sezioni di censimento - Censimento permanente 2023",
+    valueKind: "conteggio",
+    publicHint: "Residenti con cittadinanza straniera o apolidi (ISTAT ST1).",
+  },
+  {
     id: "quota-stranieri",
     categoryId: "cittadinanza",
     categoryLabel: "Cittadinanza",
@@ -204,7 +260,21 @@ export const ATLANTE_INDICATORS: AtlanteIndicatorDefinition[] = [
     sourceDatasetLabel:
       "Dati per sezioni di censimento - Censimento permanente 2023",
     valueKind: "quota",
-    publicHint: "Quota sul totale dei residenti della sezione.",
+    publicHint:
+      "Stranieri e apolidi sul totale dei residenti (ST1 / P1 × 100).",
+  },
+  {
+    id: "titoli-terziari",
+    categoryId: "istruzione",
+    categoryLabel: "Istruzione",
+    label: "Residenti con titolo terziario",
+    sourceKeys: ["titoli_terziari", "p90"],
+    unitLabel: "persone",
+    sourceDatasetLabel:
+      "Dati per sezioni di censimento - Censimento permanente 2023",
+    valueKind: "conteggio",
+    publicHint:
+      "Residenti di almeno 9 anni con titolo terziario di primo o secondo livello (ISTAT P90).",
   },
   {
     id: "quota-titoli-terziari",
@@ -216,8 +286,7 @@ export const ATLANTE_INDICATORS: AtlanteIndicatorDefinition[] = [
     sourceDatasetLabel:
       "Dati per sezioni di censimento - Censimento permanente 2023",
     valueKind: "quota",
-    publicHint:
-      "Quota calcolata sulla popolazione residente di 9 anni e più.",
+    publicHint: "Quota calcolata sulla popolazione residente di 9 anni e più.",
   },
   {
     id: "occupati-15-64",
@@ -541,6 +610,31 @@ export function readIndicatorValue(
 ): number | null {
   const properties = getFeatureProperties(feature);
   const indicators = properties.indicators_istat_2023 ?? {};
+  if (properties.matched_istat_2023_variables === false) {
+    return definition.sourceKeys.includes("popolazione_demo")
+      ? parseNumericValue(indicators.popolazione_demo)
+      : null;
+  }
+
+  if (definition.perHundred) {
+    // Use observed counts directly. Dividing rounded shares distorts the ratio.
+    const numerator = parseNumericValue(
+      indicators[definition.perHundred.numerator],
+    );
+    const denominator = parseNumericValue(
+      indicators[definition.perHundred.denominator],
+    );
+    if (
+      numerator === null ||
+      !Number.isSafeInteger(numerator) ||
+      numerator < 0 ||
+      denominator === null ||
+      !Number.isSafeInteger(denominator) ||
+      denominator <= 0
+    )
+      return null;
+    return (100 * numerator) / denominator;
+  }
 
   for (const key of definition.sourceKeys) {
     const directValue = indicators[key] ?? properties[key];
@@ -784,4 +878,52 @@ export function formatAtlanteValue(value: number | null, unitLabel: string) {
   }).format(value);
 
   return unitLabel === "%" ? `${formatted}%` : `${formatted} ${unitLabel}`;
+}
+
+function atlasCsvCell(value: string | number | null | undefined) {
+  if (value == null) return "";
+  if (typeof value === "number") return String(value).replace(".", ",");
+  // Quoting alone does not prevent spreadsheet formula evaluation.
+  const safe = /^\s*[=+\-@＝＋－＠]/u.test(value) ? `'${value}` : value;
+  return `"${safe.replaceAll('"', '""')}"`;
+}
+
+/** Italian CSV. Keep census IDs as text when importing into a spreadsheet. */
+export function buildAtlanteCsv(
+  features: AtlanteFeature[],
+  indicators: AtlanteIndicatorDefinition[],
+  metadata: AtlanteLayerMetadata,
+): string {
+  if (metadata.datasetStatus !== "official") return "";
+  const header = [
+    "sezione_censimento_id",
+    ...indicators.map(({ id, unitLabel }) => `${id} [${unitLabel}]`),
+    "fonte",
+    "dataset",
+    "periodo",
+    "livello",
+    "elaborazione",
+    "url_dati",
+    "licenza",
+  ];
+  const rows = features.map((feature) => [
+    getSectionId(feature),
+    ...indicators.map((indicator) => {
+      const value = readIndicatorValue(feature, indicator);
+      return value !== null && indicator.perHundred
+        ? Number(value.toFixed(2))
+        : value;
+    }),
+    metadata.sourceInstitution,
+    metadata.sourceDataset,
+    metadata.sourceYear,
+    metadata.territorialLevel,
+    metadata.processingDate,
+    metadata.sourcePages?.variables,
+    metadata.licence,
+  ]);
+  return (
+    "\uFEFF" +
+    [header, ...rows].map((row) => row.map(atlasCsvCell).join(";")).join("\r\n")
+  );
 }

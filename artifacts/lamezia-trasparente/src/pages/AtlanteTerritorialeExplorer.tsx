@@ -14,6 +14,7 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { MunicipalHistory } from "@/components/atlas/MunicipalHistory";
 import { CensusSectionsDataView } from "@/components/atlas/CensusSectionsDataView";
 import {
   ConfiscatedAssetsAtlasLayer,
@@ -25,6 +26,10 @@ import {
   useMunicipalBoundaryAtlasLayer,
 } from "@/components/atlas/MunicipalBoundaryAtlasLayer";
 import {
+  ATLANTE_EXPECTED_GEOJSON_PATH,
+  ATLANTE_EXPECTED_METADATA_PATH,
+  ATLANTE_EXPECTED_INDICATOR_DICTIONARY_PATH,
+  buildAtlanteCsv,
   buildAtlanteDistribution,
   type AtlanteFeature,
   type AtlanteFeatureCollection,
@@ -294,11 +299,22 @@ export function AtlanteTerritoriale() {
                   metadata={metadata}
                   summary={summary}
                 />
+                {layer.dataStatus === "official" && (
+                  <div className="flex flex-wrap gap-x-4 gap-y-2 px-1 text-xs font-semibold text-primary">
+                    <button className="underline underline-offset-4" type="button" onClick={() =>
+                      saveAtlasFile(buildAtlanteCsv(features, availableIndicators, metadata), "text/csv", "indicatori-sezioni-lamezia.csv")
+                    }>Scarica {availableIndicators.length} indicatori · CSV</button>
+                    <a className="underline underline-offset-4" download href={ATLANTE_EXPECTED_GEOJSON_PATH}>Sezioni · GeoJSON</a>
+                    <a className="underline underline-offset-4" download href={ATLANTE_EXPECTED_METADATA_PATH}>Metadati</a>
+                    <a className="underline underline-offset-4" download href={ATLANTE_EXPECTED_INDICATOR_DICTIONARY_PATH}>Dizionario dei 15 indicatori di base</a>
+                  </div>
+                )}
                 <SourceAndLimits metadata={metadata} summary={summary} />
               </>
             ) : null}
           </div>
         )}
+        <div className="mt-4"><MunicipalHistory /></div>
       </div>
     </main>
   );
@@ -701,6 +717,7 @@ function AreaDetail({
           <p className="mt-1 font-display text-2xl font-bold text-foreground">
             {formatProfileValue(activeValue, activeIndicator.unitLabel)}
           </p>
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">{activeIndicator.publicHint}</p>
           {activeValue === 0 ? (
             <p className="mt-1 text-xs text-muted-foreground">
               Zero è un valore reale, non un dato mancante.
@@ -904,8 +921,13 @@ function SourceAndLimits({
         <div>
           <p className="font-semibold text-foreground">Come leggere</p>
           <p className="mt-1">
-            Il colore del layer censuario mostra il valore dell’indicatore
-            scelto. Un dato mancante resta distinto dallo zero.
+            Un dato mancante resta distinto dallo zero. I conteggi per età,
+            cittadinanza e titoli di studio e l’indice di vecchiaia estendono
+            il dizionario di base. L’indice divide i residenti di almeno
+            65 anni per quelli di 0–14 anni e moltiplica per 100. Con pochi
+            giovani il rapporto può oscillare molto. Con zero giovani resta
+            indefinito. Nel CSV importa il codice sezione come testo e
+            conserva le celle vuote come dati mancanti.
           </p>
         </div>
         <div>
@@ -1293,11 +1315,15 @@ function downloadMapSvg({
   )}</text>
 </svg>`;
 
-  const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+  saveAtlasFile(svg, "image/svg+xml", `mappa-censuaria-lamezia-${activeIndicator.id}.svg`);
+}
+
+function saveAtlasFile(content: string, type: string, filename: string) {
+  const blob = new Blob([content], { type: type + ";charset=utf-8" });
   const url = window.URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `mappa-censuaria-lamezia-${activeIndicator.id}.svg`;
+  link.download = filename;
   document.body.appendChild(link);
   link.click();
   link.remove();
