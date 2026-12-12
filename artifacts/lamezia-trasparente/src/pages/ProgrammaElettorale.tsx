@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, useSearchParams } from "wouter";
+import { updateAlboReaderSearch } from "@/lib/alboReaderState";
 import {
   ArrowUpRight,
   Check,
@@ -71,6 +72,16 @@ function matches(acts: PromiseActLink[], stage: EvidenceStage | "nessuno") {
 
 function Evidence({ source }: { source: PromiseActLink }) {
   const stage = stages.find((s) => s.key === source.evidenceStage);
+  // Static readers use two separate public collections. Never send these
+  // identifiers to the database-only /albo/:id page.
+  const reader = !source.internalId
+    ? undefined
+    : source.actType === "delibera"
+      ? "/delibere?q=" + encodeURIComponent(source.internalId)
+      : source.actType === "albo"
+        ? "/albo/?" +
+          updateAlboReaderSearch("", { selectedActId: source.internalId })
+        : undefined;
   return (
     <li data-stage={stage?.key}>
       <div>
@@ -85,8 +96,8 @@ function Evidence({ source }: { source: PromiseActLink }) {
           {source.title}
           <ArrowUpRight size={16} aria-hidden />
         </a>
-      ) : source.actType === "albo" && source.internalId ? (
-        <Link href={"/albo/" + encodeURIComponent(source.internalId)}>
+      ) : reader ? (
+        <Link href={reader}>
           {source.title}
           <ArrowUpRight size={16} aria-hidden />
         </Link>

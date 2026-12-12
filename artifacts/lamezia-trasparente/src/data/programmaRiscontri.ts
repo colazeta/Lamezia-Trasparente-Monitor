@@ -47,11 +47,12 @@ function albo(
   date: string,
   titolo: string,
   technicalComment: string,
+  actType: "albo" | "delibera" = "albo",
 ): Riscontro {
   return {
     promiseId: id(punto),
     evidenceStage: "atto",
-    actType: "albo",
+    actType,
     contributionType: "atto amministrativo",
     internalId: "albo-2026-" + numero,
     title: titolo + " · Albo 2026/" + numero,
@@ -283,6 +284,7 @@ export const riscontriMandato: Riscontro[] = [
     "2026-06-18",
     "Giunta 176 · Pallavolo",
     "La Giunta concede l’uso del nuovo palazzetto per l’amichevole Italia–Tunisia del 19 giugno.",
+    "delibera",
   ),
   albo(
     "19-5",
@@ -297,6 +299,7 @@ export const riscontriMandato: Riscontro[] = [
     "2026-06-25",
     "Giunta 178 · Trasporto collettivo",
     "Approvato lo schema di convenzione per il finanziamento della mobilità sostenibile. Erogazione e nuovi servizi restano da verificare.",
+    "delibera",
   ),
   {
     promiseId: id("3-1"),

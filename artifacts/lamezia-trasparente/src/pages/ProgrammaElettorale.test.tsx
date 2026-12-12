@@ -112,12 +112,19 @@ describe("Programma del sindaco", () => {
     const page = visit("?proposta=murone-2025-19-04");
     expect(page.getByRole("link", { name: /Giunta 176/ })).toHaveAttribute(
       "href",
-      "/albo/albo-2026-2038",
+      "/delibere?q=albo-2026-2038",
     );
     expect(
       page.getByText(/Resta da verificare la piena operatività/),
     ).toBeVisible();
     expect(page.queryByText("Completata documentata")).toBeNull();
+  });
+  it("opens current measures in the public reader", () => {
+    const page = visit("?proposta=murone-2025-04-02");
+    expect(page.getByRole("link", { name: /Determina 1341/ })).toHaveAttribute(
+      "href",
+      "/albo/?atto=albo-2026-2727",
+    );
   });
   it("does not turn a planning reference into an implementing act", () => {
     const page = visit("?q=Videosorveglianza&riscontro=citazione");

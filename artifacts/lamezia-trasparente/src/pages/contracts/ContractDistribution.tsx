@@ -236,8 +236,12 @@ function DistributionChart({
       </div>
       {!awards && (
         <div className="cdist-split">
-          <span>{below} sotto soglia</span>
-          <span>{above} in soglia o sopra</span>
+          <span>
+            {below} tra −{range}% e la soglia
+          </span>
+          <span>
+            {above} dalla soglia a +{range}%
+          </span>
         </div>
       )}
       <div

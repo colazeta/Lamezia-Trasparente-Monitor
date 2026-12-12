@@ -1,3 +1,4 @@
+import snapshot from "../../../../data/public/canonical/civic-snapshot.json";
 import { describe, expect, it } from "vitest";
 import { proposteMandato } from "./programmaMandato";
 import { riscontriMandato, schemaDup } from "./programmaRiscontri";
@@ -15,7 +16,18 @@ describe("Riscontri successivi alle elezioni", () => {
       expect(Date.parse(source.date)).toBeGreaterThan(Date.parse("2025-06-09"));
       expect(source.technicalComment.trim()).not.toBe("");
       if (source.internalId) {
-        expect(source.actType).toBe("albo");
+        const records =
+          source.actType === "delibera"
+            ? snapshot.alboArchive.items
+            : snapshot.albo.items;
+        expect(
+          records.some(
+            (item) =>
+              item.public_id === source.internalId &&
+              item.public_visibility === "publishable" &&
+              item.act_date === source.date,
+          ),
+        ).toBe(true);
         expect(source.internalId).toMatch(/^albo-\d{4}-\d+$/);
       } else {
         expect(source.externalUrl).toMatch(/^https:\/\//);

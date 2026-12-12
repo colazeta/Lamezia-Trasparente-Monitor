@@ -145,3 +145,19 @@ it("restores shared limits and links to the matching CIG", () => {
   expect(new URLSearchParams(window.location.search).get("fascia")).toBe("50");
   expect(screen.queryByRole("link", { name: "CIG A" })).toBeNull();
 });
+
+it("separates counts within the selected range from the tails", () => {
+  render(
+    <ContractDistribution
+      contracts={contracts}
+      refs={{ A: { ...lot, tenderTotal: 10000 } }}
+      journeys={journeys}
+    />,
+  );
+  expect(screen.getByText("0 tra −50% e la soglia")).toBeVisible();
+  expect(
+    screen.getByRole("button", { name: "Meno di -50% · 1" }),
+  ).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Meno di -50% · 1" }));
+  expect(screen.getByRole("link", { name: "CIG A" })).toBeVisible();
+});
