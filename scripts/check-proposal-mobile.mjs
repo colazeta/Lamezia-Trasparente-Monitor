@@ -1300,6 +1300,20 @@ try {
   `, [wasteCentre]), true, "Waste collection zones go to the operator; statistics remain separate");
   console.log("Mobile Chrome 390px: eight waste collection calendars and a separate map and statistics.");
 
+  const tari = "details#rifiuti-tari-compostiera";
+  await checkLayout(tari + " > summary");
+  await tap(tari + " > summary");
+  const protocol = tari + '[open] a[href$="/ufficio-archivio-protocollo"]';
+  await until("Waste service guidance opens on touch", () => has(protocol));
+  await checkLayout(protocol);
+  await checkLayout(tari + ' a[href*="www.arera.it/"]');
+  assert.equal(await run(`
+    const text = document.querySelector(arguments[0]).innerText;
+    return text.includes("Non si presenta domanda al Comune") &&
+      text.includes("non coincide con quella dell’avviso") && !text.includes("@pec");
+  `, [tari]), true, "Keep national automatic bonus and municipal compost paperwork distinct");
+  console.log("Mobile Chrome 390px: waste bonus and compost guidance show separate official routes.");
+
   // A separate non-emulated session keeps the existing mobile assertions intact.
   // The key climate values must render without opening the methods or panning the chart.
   const climatePath = "/opendata/?tema=climate-territory&dataset=lamezia-climate-daily";

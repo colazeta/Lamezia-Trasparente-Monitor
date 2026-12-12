@@ -159,7 +159,8 @@ function SearchArea({
         {focus && (
           <div className="md-results">
             <div role="status">
-              {fmt(visible.length)} risultati{" "}
+              {fmt(visible.length)}{" "}
+              {visible.length === 1 ? "risultato" : "risultati"}{" "}
               {mode === "vie" && (
                 <label>
                   <input
