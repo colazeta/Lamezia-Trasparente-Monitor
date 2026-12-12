@@ -1,3 +1,4 @@
+import { cigDetailsSchema, type CigDetails } from "./anacCigDetails";
 import { classifyProcurementIdentifier } from "./procurementIdentifiers";
 
 export const ANAC_BDNCP_SYNC_SCHEMA_VERSION = "anac-bdncp-sync.v1";
@@ -50,6 +51,7 @@ export interface AnacBdncpConsultedArchive {
 }
 
 export interface AnacBdncpSyncSnapshot {
+  cigDetails?: CigDetails;
   schemaVersion: typeof ANAC_BDNCP_SYNC_SCHEMA_VERSION;
   generatedAt: string;
   status: AnacBdncpSyncStatus;
@@ -182,6 +184,7 @@ export function validateAnacBdncpSyncSnapshot(
   }
 
   const snapshot = value as unknown as AnacBdncpSyncSnapshot;
+  if(snapshot.cigDetails!==undefined) cigDetailsSchema.parse(snapshot.cigDetails);
   if (
     (snapshot.status === "pending" &&
       (snapshot.lastAttemptAt !== null || snapshot.lastSuccessAt !== null)) ||

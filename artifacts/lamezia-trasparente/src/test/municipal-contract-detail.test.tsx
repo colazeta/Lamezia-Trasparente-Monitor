@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { ContractReference } from "@/lib/contractIndex";
 import type { Journey } from "@/lib/contractJourney";
 import { JCITYGOV_ALBO_OFFICIAL_URL } from "@/lib/jcitygovAlboSnapshot";
 import { ContractStoryline } from "@/pages/ContractStoryline";
@@ -46,13 +47,14 @@ const journey: Journey = {
 };
 
 let current = journey;
+let reference: Partial<ContractReference> = {};
 let supplier = "Non disponibile";
 let tender: number | null = 1800;
 
 vi.mock("@/lib/useContractIndex", () => ({
   useContractIndex: () => ({
     generatedAt,
-    refs: { B123456780: { tender } },
+    refs: { B123456780: { tender, ...reference } },
     observation: {
       journeys: { B123456780: current },
       awardsAt: generatedAt,
@@ -84,6 +86,8 @@ afterEach(() => {
   current = journey;
   supplier = "Non disponibile";
   tender = 1800;
+  reference = {};
+  vi.unstubAllGlobals();
   vi.useRealTimers();
 });
 
@@ -95,7 +99,12 @@ describe("Contract detail by spending and process", () => {
     expect(header).toHaveTextContent("Scuola e infanzia");
     expect(header).toHaveTextContent("Servizi");
     expect(header).toHaveTextContent(journey.headline!);
-    expect(header).not.toHaveTextContent(/Albo|ANAC/);
+    expect(header).toHaveTextContent("Servizi (tipo stimato)");
+    expect(
+      within(header).getByRole("region", { name: "Dati di gara" }),
+    ).toHaveTextContent("B123456780");
+    expect(within(header).getByText("Non disponibile")).toBeVisible();
+    expect(within(header).queryByRole("tab")).toBeNull();
     const summary = screen.getByRole("region", {
       name: "Spesa e ultimo passaggio",
     });
@@ -109,6 +118,125 @@ describe("Contract detail by spending and process", () => {
     expect(summary).toHaveTextContent("Esecuzione");
     expect(summary).not.toHaveTextContent(/Albo|ANAC/);
     expect(screen.queryByText("Confronto con ANAC")).toBeNull();
+  });
+
+  it("separates the official contract type, primary and secondary CPVs from the spending category", () => {
+    window.history.replaceState(null, "", "/contratti/1");
+    current = { ...journey, cup: "C12D23000000001", deadline: "2025-02-20" };
+    reference = {
+      contractType: "Forniture",
+      cpvCode: "55524000-9",
+      cpvDescription: "SERVIZI DI RISTORAZIONE SCOLASTICA",
+      secondaryCpvs: [
+        { code: "55524000" },
+        { code: "39160000-1", description: "Arredo scolastico" },
+      ],
+      tenderId: "1234567",
+      lotCount: 3,
+      buyerUrl: "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=123",
+      frameworkCig: "A987654321",
+      publication: "2025-02-03",
+      cui: "F00298170795202500001",
+      checkedAt: generatedAt,
+      discrepancies: ["I due importi dichiarati differiscono."],
+      delegated: true,
+    };
+    render(<ContractStoryline />);
+    const header = screen.getByRole("banner");
+    expect(header).toHaveTextContent("Scuola e infanzia");
+    expect(header).toHaveTextContent("Forniture");
+    expect(header).not.toHaveTextContent("stimato");
+    const codes = within(screen.getByRole("region", { name: "Dati di gara" }));
+    expect(codes.getByRole("link", { name: /CPV 55524000-9/ })).toHaveAttribute(
+      "href",
+      "/contratti?q=55524000-9",
+    );
+    expect(codes.getByText("Servizi di ristorazione scolastica")).toBeVisible();
+    expect(codes.getByRole("link", { name: /Gara 1234567/ })).toHaveAttribute(
+      "href",
+      "/contratti?q=1234567",
+    );
+    expect(codes.getByText(/3 lotti/)).toBeVisible();
+    expect(codes.getByText(/ha delegato la gara/)).toBeVisible();
+    expect(
+      codes.getByText("I due importi dichiarati differiscono."),
+    ).toBeVisible();
+    expect(codes.getByText("CPV secondari")).not.toBeVisible();
+    fireEvent.click(codes.getByText("Altri dati di gara"));
+    expect(codes.getByRole("link", { name: /CPV 39160000-1/ })).toHaveAttribute(
+      "href",
+      "/contratti?q=39160000-1",
+    );
+    expect(codes.getAllByRole("link", { name: /CPV 55524000-9/ })).toHaveLength(
+      1,
+    );
+    expect(codes.getByText("Arredo scolastico")).toBeVisible();
+    expect(codes.getByRole("link", { name: "A987654321" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("?cig=A987654321"),
+    );
+    expect(codes.getByText("F00298170795202500001")).toBeVisible();
+    expect(codes.getByText("C12D23000000001")).toBeVisible();
+    expect(codes.getByRole("link", { name: "Atti di gara" })).toHaveAttribute(
+      "href",
+      reference.buyerUrl,
+    );
+    expect(codes.getByText("Pubblicazione")).toBeVisible();
+    expect(codes.queryByText("55524000")).toBeNull();
+    expect(codes.getByText("3 febbraio 2025")).toBeVisible();
+    expect(codes.getByText("20 febbraio 2025")).toBeVisible();
+    expect(codes.getByText(/Dati ANAC acquisiti il 4 apr 2026/)).toBeVisible();
+    fireEvent.click(screen.getByText("Dati tecnici, identificativi e fonti"));
+    expect(screen.queryByText("Stazione appaltante")).toBeNull();
+    expect(screen.getByText("Ente delegante")).toBeVisible();
+  });
+
+  it("keeps a long tender ID searchable, without promoting a missing CPV or assuming a deadline", () => {
+    const tenderId = "62c87bdd-0917-4190-8e7c-59d5409aae15-ff9b31fb-b155";
+    window.history.replaceState(null, "", "/contratti/1");
+    current = {
+      ...journey,
+      method: "Affidamento diretto",
+      deadline: "2025-02-03",
+    };
+    reference = {
+      cpvCode: "99999999",
+      cpvDescription: "CPV generico",
+      tenderId,
+      secondaryCpvs: [{ code: "00000000" }],
+    };
+    render(<ContractStoryline />);
+    const codes = within(screen.getByRole("region", { name: "Dati di gara" }));
+    expect(codes.getByText("Non disponibile")).toBeVisible();
+    expect(codes.getByText(tenderId)).not.toBeVisible();
+    fireEvent.click(codes.getByText("Altri dati di gara"));
+    expect(codes.getByRole("link", { name: /Gara 62c87bdd/ })).toHaveAttribute(
+      "href",
+      "/contratti?q=" + tenderId,
+    );
+    expect(
+      codes.queryByText(
+        /CPV generico|99999999|Termine per le offerte|CPV secondari/,
+      ),
+    ).toBeNull();
+  });
+
+  it("copies the exact CIG and offers manual copying on restricted browsers", async () => {
+    window.history.replaceState(null, "", "/contratti/1");
+    const writeText = vi
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("blocked"));
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    render(<ContractStoryline />);
+    const button = screen.getByRole("button", { name: "Copia CIG" });
+    fireEvent.click(button);
+    expect(await screen.findByText("Copiato")).toBeVisible();
+    expect(writeText).toHaveBeenCalledWith("B123456780");
+    fireEvent.click(button);
+    expect(
+      await screen.findByText("Seleziona il CIG e copialo."),
+    ).toBeVisible();
   });
 
   it("uses the same summary when no municipal act is linked, without treating the lot as an award", () => {
@@ -136,7 +264,7 @@ describe("Contract detail by spending and process", () => {
     expect(summary).toHaveTextContent("Cooperativa scolastica");
     expect(summary).toHaveTextContent("sabato 1 febbraio 2025");
     expect(summary).not.toHaveTextContent(/Albo|ANAC/);
-    expect(screen.getByText("Scheda ANAC")).not.toBeVisible();
+    expect(screen.getByText("Scheda ANAC")).toBeVisible();
     expect(
       screen.getByRole("group", { name: "Filtra la storia per fase" }),
     ).toBeVisible();
@@ -173,7 +301,8 @@ describe("Contract detail by spending and process", () => {
         name: /Cerca nell’Albo · Pubblicazione 2026\/27/,
       }),
     ).toHaveAttribute("href", JCITYGOV_ALBO_OFFICIAL_URL);
-    expect(section.getByRole("link", { name: "Scheda ANAC" })).toHaveAttribute(
+    expect(section.queryByRole("link", { name: "Scheda ANAC" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Scheda ANAC" })).toHaveAttribute(
       "href",
       expect.stringContaining("?cig=B123456780"),
     );
@@ -197,7 +326,6 @@ describe("Contract detail by spending and process", () => {
           anacTitle: undefined,
           awardAmount: undefined,
         }}
-        anac={null}
       />,
     );
     expect(screen.getByText(/Periodo di pubblicazione concluso/)).toBeVisible();

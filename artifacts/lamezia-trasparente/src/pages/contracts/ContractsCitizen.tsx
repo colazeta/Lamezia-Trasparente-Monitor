@@ -157,6 +157,7 @@ export function Contracts() {
     () =>
       asApiList<Contract>(contractsData).filter((contract) => {
         const journey = getJourney(contract, journeys);
+        const ref = contract.cig ? refs?.[contract.cig] : undefined;
         if (
           localSearch &&
           ![
@@ -168,12 +169,25 @@ export function Contracts() {
             contract.supplier,
             contract.cig,
             contract.cup,
+            ref?.cpvCode,
+            ref?.cpvCode?.replace("-", ""),
+            ref?.cpvDescription,
+            ref?.secondaryCpvs
+              ?.map((c) =>
+                [c.code, c.code.replace("-", ""), c.description].join(" "),
+              )
+              .join(" "),
+            ref?.tenderId,
+            ref?.cui,
+            ref?.frameworkCig,
             journey?.headline,
             journey?.anacTitle,
             journey?.acts
               ?.map((a) => "Albo " + a.number + " " + a.label)
               .join(" "),
-            journey?.events.map((e) => e.note).join(" "),
+            journey?.events
+              .map((e) => [e.label, e.note, e.source].join(" "))
+              .join(" "),
             journey?.cup,
           ]
             .join(" ")
@@ -461,7 +475,8 @@ export function Contracts() {
               Le categorie descrivono la finalità presumibile dell’acquisto,
               ricavata dall’oggetto e dal codice CPV. Sono indicative e possono
               differire dai capitoli di bilancio. Per distinguere lavori,
-              servizi e forniture usiamo il CPV o, quando manca, l’oggetto.
+              servizi e forniture usiamo il tipo dichiarato nella scheda della
+              gara. Se manca, stimiamo il tipo dal CPV o dall’oggetto.
             </p>
             <p>
               Sommiamo solo gli importi di aggiudicazione disponibili. Il valore
@@ -489,6 +504,15 @@ export function Contracts() {
               {formatDateTime(register.acquiredAt)}.{" "}
               <a href={BDNCP_APPALTI_URL}>Consulta ANAC</a>.
             </p>
+            {register.cigProfiles != null && (
+              <p>
+                Abbiamo verificato {register.cigProfiles} schede per singolo
+                CIG. Nel registro, {register.declaredTypes} contratti hanno un
+                tipo dichiarato e {register.cpvCount} un CPV principale
+                disponibile. Il numero di gara può collegare più lotti. Ogni
+                lotto conserva la propria storia.
+              </p>
+            )}
             {observation && (
               <SourceCredit
                 awardsAt={observation.awardsAt}
@@ -547,12 +571,16 @@ export function Contracts() {
                   maxLength={250}
                   aria-label={
                     observation
-                      ? "Oggetto, categoria, operatore, CIG o numero di atto"
+                      ? "Oggetto, categoria, operatore, CIG, CPV, gara o numero di atto"
                       : "Oggetto, operatore o CIG"
                   }
                   value={search}
                   onChange={(event) => update("q", event.target.value)}
-                  placeholder="Oggetto, operatore o CIG"
+                  placeholder={
+                    observation
+                      ? "Oggetto, impresa, CIG, CPV o gara"
+                      : "Oggetto, operatore o CIG"
+                  }
                   className="h-12 bg-background pl-12"
                 />
               </div>

@@ -79,6 +79,10 @@ function stageOf(journey: Journey | null, steps: Set<Kind>): Stage {
   return "altro";
 }
 const shortNames: Partial<Record<Kind, string>> = {
+  allocation: "Impegno di spesa",
+  creation: "Creazione CIG",
+  perfected: "Perfezionamento CIG",
+  invitation: "Invito",
   programme: "Programmazione",
   design: "Progetto",
   decision: "Decisione di contrarre",
@@ -126,10 +130,18 @@ export function contractProcess(
     /\s*\(ANAC\)$/i,
     "",
   );
-  const type = purchaseType(
-    ref?.cpvCode,
-    title + " " + (journey?.anacTitle || contract.title),
-  );
+  const type: PurchaseType = ref?.contractType
+    ? (
+        {
+          Lavori: "lavori",
+          Servizi: "servizi",
+          Forniture: "forniture",
+        } as const
+      )[ref.contractType]
+    : purchaseType(
+        ref?.cpvCode,
+        title + " " + (journey?.anacTitle || contract.title),
+      );
   const steps = new Set<Kind>();
   let lastDay: string | null = null;
   let latest: Kind = "other";
@@ -183,6 +195,7 @@ export function contractProcess(
     method:
       procedureName(journey?.localMethod) ??
       procedureName(journey?.method) ??
+      procedureName(ref?.procedure) ??
       procedureName(contract.procedureType),
     awardAmount:
       journey?.awardAmount &&

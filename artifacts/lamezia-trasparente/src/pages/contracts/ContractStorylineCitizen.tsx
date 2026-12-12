@@ -30,6 +30,7 @@ import { getJourney } from "@/lib/contractJourney";
 import { contractProcess } from "@/lib/contractProcess";
 import { bdncpUrlForCig } from "@/lib/bdncp";
 import { ContractTrail } from "./ContractTrail";
+import { ContractIdentifiers } from "./ContractIdentifiers";
 import { ContractSpendingSummary, MunicipalRecord } from "./MunicipalRecord";
 import { SourceCredit } from "./ContractObserver";
 import { supplierKey } from "./contractCitizenSignals";
@@ -213,8 +214,10 @@ function StorylineContent({
       <header data-tour="contract-detail" className="contract-cover">
         {process ? (
           <p className="contract-scope">
-            <strong>{process.categoryLabel}</strong>
-            <span>{process.typeLabel}</span>
+            <strong title="Ambito di spesa indicativo">{process.categoryLabel}</strong>
+            <span title={source?.contractType ? "Tipo di contratto dichiarato in ANAC" : "Tipo di contratto"}>
+              {process.typeLabel}{!source?.contractType && process.type !== "altro" && " (tipo stimato)"}
+            </span>
           </p>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
@@ -225,6 +228,9 @@ function StorylineContent({
         <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-[-.035em] md:text-[2rem]">
           {process?.title || contract.title}
         </h1>
+        {journey && contract.cig && (
+          <ContractIdentifiers cig={contract.cig} cup={cup} source={source} journey={journey} />
+        )}
         {!journey && contract.description && contract.description !== contract.title ? (
           <details className="mt-2">
             <summary className="min-h-11 py-3 text-sm font-semibold text-primary">Descrizione completa</summary>
@@ -295,27 +301,23 @@ function StorylineContent({
         </summary>
 
         <div className="space-y-6 border-t border-border py-5">
-          <div className="flex flex-wrap items-center gap-2">
-            {contract.cig ? <Badge variant="outline" className="font-mono text-xs shadow-none">CIG {contract.cig}</Badge> : null}
-            {cup ? <Badge variant="outline" className="font-mono text-xs shadow-none">CUP {cup}</Badge> : null}
-            {primaryOfficialLink && (!journey || primaryOfficialLink.href !== anac) ? (
-              <a href={primaryOfficialLink.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
-                Verifica nella fonte ufficiale
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            ) : null}
-          </div>
+          {primaryOfficialLink && primaryOfficialLink.href !== anac && (
+            <a href={primaryOfficialLink.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+              Verifica nella fonte ufficiale
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
 
           {journey && (
             <MunicipalRecord
               journey={journey}
-              anac={anac}
+              source={source}
               description={summarized ? undefined : contract.description || contract.title}
             />
           )}
           <div className="py-2">
             <dl className="grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
-              <MetaRow icon={Landmark} label="Stazione appaltante" value={contract.stazioneAppaltante ?? "Comune di Lamezia Terme"} />
+              <MetaRow icon={Landmark} label={source?.delegated ? "Ente delegante" : "Stazione appaltante"} value={source?.delegated ? "Comune di Lamezia Terme" : contract.stazioneAppaltante ?? "Comune di Lamezia Terme"} />
               <MetaRow icon={ShoppingCart} label="Strumento di acquisizione" value={contract.acquisitionTool} />
               <MetaRow icon={Layers} label="Ambito di spesa" value={process?.categoryLabel ?? macrotemaLabel} />
               <MetaRow icon={MapPin} label="Localizzazione" value={locationLabel} />
@@ -326,6 +328,10 @@ function StorylineContent({
             <h3 className="font-semibold text-foreground">Come leggiamo le fasi</h3>
             <p>
               La categoria di spesa è indicativa e serve a orientare la ricerca.
+              Il CPV è il codice europeo che descrive l’oggetto dell’appalto.
+              {source?.contractType
+                ? " Il tipo di contratto è quello dichiarato in ANAC."
+                : process?.type !== "altro" && " Il tipo di contratto è stimato dal CPV o dall’oggetto."}
               {nationalTitle
                 ? " Il titolo riprende l’oggetto del lotto in ANAC."
                 : summarized && " Il titolo riassume l’oggetto pubblicato nell’Albo pretorio."}
