@@ -50,7 +50,7 @@ export function CivicHelperFAB() {
         <DropdownMenuItem asChild>
           <Link href="/guida">
             <BookOpen aria-hidden="true" />
-            Centro guida
+            Mappa del sito
           </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>

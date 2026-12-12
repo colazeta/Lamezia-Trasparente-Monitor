@@ -611,12 +611,12 @@ const RAW_NAV_GROUPS: NavSection[] = [
     items: [
       {
         href: "/guida",
-        label: "Guida",
+        label: "Mappa del sito",
         description: "Guida pratica per orientarsi tra sezioni, fonti e strumenti.",
         icon: BookOpen,
         state: "available",
         visibility: "search_only",
-        keywords: "guida aiuto centro guida",
+        keywords: "mappa sito guida aiuto centro guida indice sezioni navigazione",
       },
       {
         href: "/roadmap",
@@ -698,6 +698,22 @@ export const COMMAND_PALETTE_GROUPS: NavSection[] = ALL_NAV_GROUPS.map(
     ),
   }),
 ).filter((group) => group.items.length > 0);
+
+// Keep historical names searchable while using the same public wording
+// in the mobile and desktop menus, search results and directory.
+const sectionLabels: Record<string, string> = {
+  "/promessometro": "Impegni programmatici",
+  "/interventi-locali": "Interventi locali valutati",
+  "/macchina-comunale": "Personale e assunzioni",
+  "/performance": "Risultati del Comune",
+  "/stato-monitoraggio": "Stato delle fonti",
+  "/legalita/trame-festival": "Trame Festival",
+  "/roadmap": "Sviluppi del progetto",
+};
+
+export function publicSectionLabel(href: string, label: string) {
+  return sectionLabels[href] ?? label;
+}
 
 export function isSectionActive(href: string, location: string): boolean {
   const normalizedHref = normalizeSectionPath(href);

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   useListContracts,
   useListPublications,
@@ -6,20 +6,15 @@ import {
   type Publication,
 } from "@workspace/api-client-react";
 import {
-  AlertTriangle,
-  BarChart3,
-  ExternalLink,
-  FileText,
-  Hash,
-  Info,
-  Scale,
-  SearchCheck,
-  ShieldAlert,
-  Users,
+  ArrowRight,
+  ArrowUpRight,
+  Search,
+  SlidersHorizontal,
 } from "lucide-react";
 import { Link } from "wouter";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
+import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
+import { supplierKey } from "./contracts/contractCitizenSignals";
+import "./civicWorkforce.css";
 
 import {
   buildContractRecord,
@@ -32,71 +27,17 @@ import {
 } from "@/lib/incarichimetroFilters";
 
 import { PageMeta } from "@/components/seo/PageMeta";
-import { CivicMonitorReturn } from "@/components/CivicMonitorReturn";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { asApiList } from "@/lib/apiList";
 
-function formatDate(value: string | null | undefined) {
-  if (!value) return "—";
-  const d = new Date(value);
-  return Number.isNaN(d.getTime())
-    ? "—"
-    : format(d, "dd MMM yyyy", { locale: it });
-}
+const currency = new Intl.NumberFormat("it-IT", {
+  style: "currency",
+  currency: "EUR",
+});
 
-function formatEuro(value: number | null | undefined): string {
-  if (value == null || Number.isNaN(value)) return "—";
-  return new Intl.NumberFormat("it-IT", {
-    style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
-function StatCard({
-  icon: Icon,
-  label,
-  value,
-  note,
-}: {
-  icon: React.ElementType;
-  label: string;
-  value: string;
-  note: string;
-}) {
-  return (
-    <Card className="p-5">
-      <div className="flex items-start gap-3">
-        <div className="rounded-full bg-primary/10 p-2 text-primary">
-          <Icon className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <div>
-          <p className="text-sm text-muted-foreground">{label}</p>
-          <p className="mt-1 text-2xl font-bold tracking-tight">{value}</p>
-          <p className="mt-1 text-xs text-muted-foreground">{note}</p>
-        </div>
-      </div>
-    </Card>
-  );
+function formatEuro(amount: number | null) {
+  return amount != null && amount > 0 && Number.isFinite(amount)
+    ? currency.format(amount)
+    : "Non disponibile";
 }
 
 function FilterSelect<TValue extends string>({
@@ -113,69 +54,162 @@ function FilterSelect<TValue extends string>({
   options: { value: TValue; label: string }[];
 }) {
   return (
-    <div className="space-y-2">
-      <Label htmlFor={id}>{label}</Label>
-      <Select
+    <label htmlFor={id}>
+      {label}
+      <select
+        id={id}
         value={value}
-        onValueChange={(next) => onValueChange(next as TValue)}
+        onChange={(event) => onValueChange(event.currentTarget.value as TValue)}
       >
-        <SelectTrigger id={id} aria-label={label}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
+function RecordEntry({ record }: { record: MonitoredRecord }) {
+  return (
+    <article className="work-entry">
+      {civilDayKey(record.date) ? (
+        <CivicDateStamp value={record.date} compact />
+      ) : (
+        <small>Senza data</small>
+      )}
+      <div>
+        <div className="work-label">
+          {record.source === "Contratti ANAC"
+            ? "Registro contratti"
+            : record.source}{" "}
+          · Dato {record.sourceStatus}
+        </div>
+        <h3>
+          <Link href={record.sourceHref}>
+            {record.title}
+            <ArrowUpRight aria-hidden="true" size={19} />
+          </Link>
+        </h3>
+        <p>{record.operator}</p>
+        <details className="work-fold">
+          <summary>Procedura e codici</summary>
+          <dl className="work-figures">
+            <div>
+              <dt>Importo</dt>
+              <dd>{formatEuro(record.amount)}</dd>
+            </div>
+            <div>
+              <dt>CIG</dt>
+              <dd>{record.cig ?? "—"}</dd>
+            </div>
+            <div>
+              <dt>CUP</dt>
+              <dd>{record.cup ?? "—"}</dd>
+            </div>
+            <div>
+              <dt>Procedura</dt>
+              <dd>{record.procedure ?? "Non rilevata"}</dd>
+            </div>
+          </dl>
+          {record.flags.length > 0 && <p>{record.flags.join(" · ")}</p>}
+          <Link href={record.sourceHref}>
+            Apri fonte <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </details>
+      </div>
+    </article>
+  );
+}
+
+const PAGE_SIZE = 8;
+
 export function Incarichimetro() {
-  const { data: contractsData, isLoading: contractsLoading } = useListContracts();
-  const { data: publicationsData, isLoading: publicationsLoading } =
-    useListPublications();
-  const contracts = asApiList<Contract>(contractsData);
-  const publications = asApiList<Publication>(publicationsData);
+  const {
+    data: contractsData,
+    isLoading: contractsLoading,
+    isError: contractsFailure,
+  } = useListContracts();
+  const {
+    data: publicationsData,
+    isLoading: publicationsLoading,
+    isError: publicationsFailure,
+  } = useListPublications();
+  const hasContracts = Array.isArray(contractsData) && !contractsFailure;
+  const hasPublications =
+    Array.isArray(publicationsData) && !publicationsFailure;
+  const loading = contractsLoading || publicationsLoading;
+  const unavailable = !hasContracts && !hasPublications;
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [filtersVisible, setFiltersVisible] = useState(false);
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const [operatorLimit, setOperatorLimit] = useState(PAGE_SIZE);
   const [filters, setFilters] = useState<IncarichimetroFilters>(
     DEFAULT_INCARICHIMETRO_FILTERS,
   );
+
+  function resetLimits() {
+    setLimit(PAGE_SIZE);
+    setOperatorLimit(PAGE_SIZE);
+  }
 
   const updateFilter = <TKey extends keyof IncarichimetroFilters>(
     key: TKey,
     value: IncarichimetroFilters[TKey],
   ) => {
+    resetLimits();
     setFilters((current) => ({ ...current, [key]: value }));
   };
 
   const records = useMemo(() => {
-    const contractRecords = contracts
-      .map(buildContractRecord)
-      .filter((record): record is MonitoredRecord => record != null);
-    const publicationRecords = publications
-      .map(buildPublicationRecord)
-      .filter((record): record is MonitoredRecord => record != null);
-    return [...contractRecords, ...publicationRecords].sort((a, b) => {
-      const ad = a.date ? new Date(a.date).getTime() : 0;
-      const bd = b.date ? new Date(b.date).getTime() : 0;
-      return bd - ad;
-    });
-  }, [contracts, publications]);
+    const contracts = asApiList<Contract>(hasContracts ? contractsData : []);
+    const publications = asApiList<Publication>(
+      hasPublications ? publicationsData : [],
+    );
+    return [
+      ...contracts.map(buildContractRecord),
+      ...publications.map(buildPublicationRecord),
+    ]
+      .filter((record): record is MonitoredRecord => record !== null)
+      .sort((a, b) =>
+        (civilDayKey(b.date) ?? "").localeCompare(civilDayKey(a.date) ?? ""),
+      );
+  }, [contractsData, publicationsData, hasContracts, hasPublications]);
 
-  const filteredRecords = useMemo(
-    () => filterMonitoredRecords(records, filters),
-    [records, filters],
-  );
-  const aggregates = useMemo(
-    () => buildOperatorAggregates(filteredRecords),
+  const filteredRecords = useMemo(() => {
+    const term = query.trim().toLocaleLowerCase("it");
+    const subset = filterMonitoredRecords(records, filters);
+    return term
+      ? subset.filter((record) =>
+          [record.title, record.operator, record.cig, record.cup].some(
+            (value) => value?.toLocaleLowerCase("it").includes(term),
+          ),
+        )
+      : subset;
+  }, [records, filters, query]);
+
+  // A repeated placeholder in the public register is not a repeated supplier.
+  const identified = useMemo(
+    () =>
+      filteredRecords.filter(
+        (record) =>
+          !record.signals.needsOperatorVerification &&
+          record.operator !== "Operatore non indicato" &&
+          supplierKey(record.operator) !== null,
+      ),
     [filteredRecords],
   );
-  const loading = contractsLoading || publicationsLoading;
+  const aggregates = useMemo(
+    () => buildOperatorAggregates(identified),
+    [identified],
+  );
   const repeatedOperators = aggregates.filter((item) => item.records > 1);
-  const knownAmount = filteredRecords.reduce(
+  const amounts = filteredRecords.filter(
+    (record) => record.amount != null && record.amount > 0,
+  );
+  const knownAmount = amounts.reduce(
     (sum, record) => sum + (record.amount ?? 0),
     0,
   );
@@ -189,111 +223,99 @@ export function Incarichimetro() {
     (value) => value !== "all",
   ).length;
 
+  const selectedUnavailable =
+    (filters.source === "Contratti ANAC" && !hasContracts) ||
+    (filters.source === "Albo Pretorio" && !hasPublications);
+
+  function resetFilters() {
+    setQuery("");
+    setFilters(DEFAULT_INCARICHIMETRO_FILTERS);
+    resetLimits();
+    inputRef.current?.focus({ preventScroll: true });
+  }
+
   return (
-    <>
+    <div className="civic-wrap civic-workforce">
       <PageMeta
         title="Incarichimetro"
-        description="Dashboard civica prudente su concentrazione, ricorrenza e rotazione di incarichi, consulenze, servizi professionali e affidamenti ricorrenti."
+        description="Incarichi, consulenze e affidamenti. Cerca un atto e consulta le ricorrenze degli operatori nei dati disponibili."
         path="/incarichimetro"
       />
-
-      <div className="container mx-auto px-4 py-10 md:px-6 lg:py-14">
-        <div className="max-w-4xl">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
-            <Scale className="h-3.5 w-3.5" aria-hidden="true" />
-            Monitoraggio civico sperimentale
-          </div>
-          <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
-            Incarichimetro
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Una vista pubblica e prudente per osservare concentrazione,
-            ricorrenza e possibile debole rotazione negli incarichi esterni, nei
-            servizi professionali, negli affidamenti tecnici, legali e di
-            consulenza.
+      <header className="work-top">
+        <div>
+          <h1 className="civic-title">Incarichi e consulenze</h1>
+          <p className="civic-intro-text">
+            L’Incarichimetro seleziona per parole chiave atti e affidamenti che
+            possono riguardare incarichi esterni e servizi professionali.
           </p>
         </div>
+        <Link href="/contratti">
+          Contratti pubblici <ArrowRight size={17} aria-hidden="true" />
+        </Link>
+      </header>
+      <section
+        className="work-caution"
+        aria-labelledby="incarichimetro-avvertenza"
+      >
+        <h2 className="sr-only" id="incarichimetro-avvertenza">
+          Avvertenza metodologica
+        </h2>
+        <p>
+          <strong>Monitoraggio civico sperimentale.</strong> Gli indicatori non
+          sono prove di irregolarità, favoritismi o illeciti. Mostrano soltanto
+          elementi documentali da verificare sulle fonti.
+        </p>
+        <details className="work-fold">
+          <summary>Dettagli sui limiti di lettura</summary>
+          <p>
+            La pagina segnala concentrazione, ricorrenza, rotazione
+            potenzialmente debole, documentazione mancante o riferimenti CIG,
+            CUP e procedura comparativa non rilevati automaticamente.
+          </p>
+          <p>
+            Il registro dei contratti è un insieme di dati locali, senza
+            sincronizzazione ANAC completa. Le informazioni estratte dagli atti
+            dell’Albo vanno verificate nel documento.
+          </p>
+        </details>
+      </section>
 
-        <section
-          aria-labelledby="incarichimetro-avvertenza"
-          className="mt-6 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-sm"
-        >
-          <div className="flex items-start gap-3">
-            <AlertTriangle
-              className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
-              aria-hidden="true"
+      <section aria-labelledby="filtri-incarichimetro">
+        <h2 id="filtri-incarichimetro" className="sr-only">
+          Filtri pubblici
+        </h2>
+        <div className="work-tools">
+          <div className="work-search">
+            <Search size={19} aria-hidden="true" />
+            <input
+              ref={inputRef}
+              type="search"
+              aria-label="Cerca per oggetto, operatore, CIG o CUP"
+              placeholder="Oggetto, operatore, CIG o CUP"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.currentTarget.value);
+                resetLimits();
+              }}
             />
-            <div className="min-w-0">
-              <h2
-                id="incarichimetro-avvertenza"
-                className="font-semibold text-foreground"
-              >
-                Avvertenza metodologica
-              </h2>
-              <p className="mt-1 text-muted-foreground">
-                Gli indicatori non sono prove di irregolarità, favoritismi o
-                illeciti. Mostrano soltanto pattern documentali da verificare
-                sulle fonti.
-              </p>
-              <details className="mt-2 text-muted-foreground">
-                <summary className="cursor-pointer font-semibold text-foreground">
-                  Dettagli sui limiti di lettura
-                </summary>
-                <div className="mt-2 space-y-2">
-                  <p>
-                    La pagina segnala concentrazione, ricorrenza, rotazione
-                    potenzialmente debole, documentazione mancante o riferimenti
-                    CIG/CUP/procedura comparativa non rilevati automaticamente.
-                  </p>
-                  <p>
-                    I dati dei contratti sono trattati come dataset locale e
-                    fonte collegata, non come sincronizzazione ANAC completa; le
-                    informazioni estratte dagli atti dell'Albo sono da leggere
-                    come arricchimenti automatici o elementi da verificare nel
-                    documento.
-                  </p>
-                </div>
-              </details>
-            </div>
           </div>
-        </section>
-
-        <section
-          aria-labelledby="filtri-incarichimetro"
-          className="mt-8 rounded-2xl border bg-card p-5"
-        >
-          <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
-            <div>
-              <h2
-                id="filtri-incarichimetro"
-                className="text-xl font-bold tracking-tight"
-              >
-                Filtri pubblici
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                I filtri restringono la vista e le aggregazioni senza modificare
-                le cautele: ogni selezione mostra segnali documentali da
-                verificare sulle fonti.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline">
-                {filteredRecords.length} di {records.length} record
-              </Badge>
-              {activeFilters > 0 && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setFilters(DEFAULT_INCARICHIMETRO_FILTERS)}
-                >
-                  Reimposta filtri
-                </Button>
-              )}
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <button
+            type="button"
+            aria-expanded={filtersVisible}
+            aria-controls="incarichi-filtri"
+            onClick={() => setFiltersVisible(!filtersVisible)}
+          >
+            <SlidersHorizontal size={17} aria-hidden="true" /> Filtri
+            {activeFilters > 0 && " (" + activeFilters + ")"}
+          </button>
+          {(activeFilters > 0 || query.length > 0) && (
+            <button type="button" onClick={resetFilters}>
+              Reimposta filtri
+            </button>
+          )}
+        </div>
+        <div id="incarichi-filtri" hidden={!filtersVisible}>
+          <div className="work-filters">
             <FilterSelect
               id="incarichimetro-source-filter"
               label="Fonte"
@@ -301,7 +323,7 @@ export function Incarichimetro() {
               onValueChange={(value) => updateFilter("source", value)}
               options={[
                 { value: "all", label: "Tutte le fonti" },
-                { value: "Contratti ANAC", label: "Contratti ANAC" },
+                { value: "Contratti ANAC", label: "Registro contratti" },
                 { value: "Albo Pretorio", label: "Albo Pretorio" },
               ]}
             />
@@ -364,307 +386,208 @@ export function Incarichimetro() {
               ]}
             />
           </div>
-        </section>
 
-        <section
-          aria-label="Indicatori sintetici"
-          className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4"
-        >
-          {loading ? (
-            Array.from({ length: 4 }).map((_, index) => (
-              <Skeleton key={index} className="h-32 rounded-xl" />
-            ))
-          ) : (
-            <>
-              <StatCard
-                icon={FileText}
-                label="Record monitorati"
-                value={String(filteredRecords.length)}
-                note="Contratti e atti filtrati per parole chiave pertinenti."
-              />
-              <StatCard
-                icon={Users}
-                label="Operatori ricorrenti"
-                value={String(repeatedOperators.length)}
-                note="Beneficiari/operatori con più record nello stesso perimetro."
-              />
-              <StatCard
-                icon={Hash}
-                label="Senza CIG rilevato"
-                value={String(missingCig)}
-                note="Dato mancante o non riconosciuto automaticamente."
-              />
-              <StatCard
-                icon={BarChart3}
-                label="Importo noto"
-                value={formatEuro(knownAmount)}
-                note="Somma degli importi disponibili nei contratti."
-              />
-            </>
-          )}
-        </section>
-
-        <CivicMonitorReturn context="Gli indicatori su incarichi e affidamenti rientrano nel Monitor civico come segnali da collegare a fonti, atti e bisogni di verifica." />
-
-        <section aria-labelledby="aggregazioni-operatori" className="mt-10">
-          <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h2
-                id="aggregazioni-operatori"
-                className="text-2xl font-bold tracking-tight"
-              >
-                Aggregazione per beneficiario/operatore
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Ordinata per ricorrenza. Le righe con dati estratti o da
-                verificare richiedono controllo sul documento originario.
-              </p>
-            </div>
-            <Badge variant="outline">
-              {missingComparative} senza procedura comparativa rilevata
-            </Badge>
-          </div>
-
-          <Card className="overflow-hidden">
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Beneficiario/operatore</TableHead>
-                    <TableHead className="text-right">Record</TableHead>
-                    <TableHead className="text-right">Importo noto</TableHead>
-                    <TableHead>Indicatori</TableHead>
-                    <TableHead>Stato dati</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {loading ? (
-                    Array.from({ length: 5 }).map((_, index) => (
-                      <TableRow key={index}>
-                        <TableCell colSpan={5}>
-                          <Skeleton className="h-6 w-full" />
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  ) : aggregates.length > 0 ? (
-                    aggregates.slice(0, 12).map((item) => (
-                      <TableRow key={item.operator}>
-                        <TableCell className="max-w-[280px] font-medium">
-                          {item.operator}
-                        </TableCell>
-                        <TableCell className="text-right tabular-nums">
-                          {item.records}
-                        </TableCell>
-                        <TableCell className="text-right tabular-nums">
-                          {formatEuro(item.totalAmount)}
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex flex-wrap gap-1.5">
-                            {item.records > 1 && (
-                              <Badge variant="secondary">ricorrenza</Badge>
-                            )}
-                            {item.records > 1 && (
-                              <Badge variant="outline">
-                                rotazione da verificare
-                              </Badge>
-                            )}
-                            {item.records > 2 && (
-                              <Badge variant="secondary">concentrazione</Badge>
-                            )}
-                            {item.directCount > 0 && (
-                              <Badge variant="outline">
-                                affidamenti diretti: {item.directCount}
-                              </Badge>
-                            )}
-                            {item.missingComparativeCount > 0 && (
-                              <Badge variant="outline">
-                                comparativa non rilevata:{" "}
-                                {item.missingComparativeCount}
-                              </Badge>
-                            )}
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex flex-wrap gap-1.5">
-                            {Array.from(item.sourceStatuses).map((status) => (
-                              <Badge
-                                key={status}
-                                variant={
-                                  status === "ufficiale" ? "default" : "outline"
-                                }
-                              >
-                                {status}
-                              </Badge>
-                            ))}
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  ) : (
-                    <TableRow>
-                      <TableCell
-                        colSpan={5}
-                        className="py-8 text-center text-muted-foreground"
-                      >
-                        Nessun record pertinente rilevato nei dati attualmente
-                        caricati.
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            </div>
-          </Card>
-        </section>
-
-        <section aria-labelledby="record-monitorati" className="mt-10">
-          <div className="mb-4">
-            <h2
-              id="record-monitorati"
-              className="text-2xl font-bold tracking-tight"
-            >
-              Record monitorati
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Ogni riga rimanda alla scheda interna che conserva il collegamento
-              alla fonte disponibile.
+          <p>
+            Ogni filtro aggiorna l’elenco, la sintesi e le ricorrenze. I segnali
+            documentali vanno verificati sulle fonti.
+          </p>
+        </div>
+      </section>
+      {loading && <p role="status">Caricamento delle fonti…</p>}
+      {!loading && unavailable && (
+        <p role="status">
+          Le fonti non sono disponibili in questo momento. Riprova più tardi.
+        </p>
+      )}
+      {!loading && !unavailable && !hasPublications && (
+        <p className="work-missing">
+          Qui la ricerca copre solo il registro dei contratti. Per gli atti
+          consulta l’
+          <Link href="/albo">
+            Albo pretorio <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </p>
+      )}
+      {!loading && !unavailable && !hasContracts && (
+        <p className="work-missing">
+          Qui la ricerca copre solo l’Albo Pretorio. Consulta il{" "}
+          <Link href="/contratti">
+            registro dei contratti <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </p>
+      )}
+      {!loading && !unavailable && selectedUnavailable && (
+        <p role="status">Seleziona un’altra fonte o reimposta i filtri.</p>
+      )}
+      {!loading && !unavailable && !selectedUnavailable && (
+        <>
+          <section aria-label="Indicatori sintetici">
+            <p className="sr-only" role="status">
+              {filteredRecords.length} di {records.length} record
             </p>
-          </div>
-
-          <div className="grid gap-3">
-            {loading ? (
-              Array.from({ length: 6 }).map((_, index) => (
-                <Skeleton key={index} className="h-28 rounded-xl" />
-              ))
-            ) : filteredRecords.length > 0 ? (
-              filteredRecords.slice(0, 30).map((record) => (
-                <Card key={record.id} className="p-4">
-                  <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                    <div className="min-w-0 space-y-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="outline">{record.source}</Badge>
-                        <Badge
-                          variant={
-                            record.sourceStatus === "ufficiale"
-                              ? "default"
-                              : "secondary"
-                          }
-                        >
-                          dato {record.sourceStatus}
-                        </Badge>
-                        <span className="text-xs text-muted-foreground">
-                          {formatDate(record.date)}
-                        </span>
-                      </div>
-                      <h3 className="font-semibold leading-snug">
-                        {record.title}
-                      </h3>
-                      <dl className="grid gap-2 text-sm text-muted-foreground md:grid-cols-2 xl:grid-cols-4">
-                        <div>
-                          <dt className="font-medium text-foreground">
-                            Operatore
-                          </dt>
-                          <dd>{record.operator}</dd>
-                        </div>
-                        <div>
-                          <dt className="font-medium text-foreground">
-                            Importo
-                          </dt>
-                          <dd>{formatEuro(record.amount)}</dd>
-                        </div>
-                        <div>
-                          <dt className="font-medium text-foreground">
-                            CIG/CUP
-                          </dt>
-                          <dd>
-                            {record.cig ?? "CIG —"} / {record.cup ?? "CUP —"}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="font-medium text-foreground">
-                            Procedura
-                          </dt>
-                          <dd>{record.procedure ?? "non rilevata"}</dd>
-                        </div>
-                      </dl>
-                      <div className="flex flex-wrap gap-1.5">
-                        {record.flags.map((flag) => (
-                          <Badge key={flag} variant="outline" className="gap-1">
-                            <ShieldAlert
-                              className="h-3 w-3"
-                              aria-hidden="true"
-                            />
-                            {flag}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                    <Link
-                      href={record.sourceHref}
-                      className="inline-flex shrink-0 items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
-                    >
-                      Apri fonte
-                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </Card>
-              ))
-            ) : (
-              <Card className="p-8 text-center text-muted-foreground">
-                Nessun incarico o affidamento professionale rilevato con le
-                regole di lettura.
-              </Card>
+            {filteredRecords.length > 0 && (
+              <dl className="work-totals">
+                <div>
+                  <dt>Schede trovate</dt>
+                  <dd>
+                    {filteredRecords.length} su {records.length}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Operatori ricorrenti</dt>
+                  <dd>{identified.length ? repeatedOperators.length : "—"}</dd>
+                </div>
+                <div>
+                  <dt>Senza CIG rilevato</dt>
+                  <dd>{missingCig}</dd>
+                </div>
+                <div>
+                  <dt>Importo noto</dt>
+                  <dd>
+                    {formatEuro(knownAmount)}
+                    {amounts.length > 0 && (
+                      <small>
+                        Su {amounts.length} di {filteredRecords.length} schede
+                      </small>
+                    )}
+                  </dd>
+                </div>
+              </dl>
             )}
-          </div>
-        </section>
+          </section>
 
-        <section
-          aria-labelledby="metodo-v0"
-          className="mt-10 grid gap-4 lg:grid-cols-3"
-        >
-          <Card className="p-5 lg:col-span-2">
-            <h2
-              id="metodo-v0"
-              className="flex items-center gap-2 text-xl font-bold"
-            >
-              <SearchCheck
-                className="h-5 w-5 text-primary"
-                aria-hidden="true"
-              />
-              Metodo
-            </h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-              <li>
-                Include contratti ANAC e pubblicazioni dell'Albo già esposti
-                dalle API pubbliche del sito.
-              </li>
-              <li>
-                Filtra parole chiave legate a incarichi, consulenze, servizi
-                professionali, incarichi legali e tecnici.
-              </li>
-              <li>
-                Calcola ricorrenza e concentrazione per beneficiario/operatore
-                senza formulare giudizi soggettivi.
-              </li>
-              <li>
-                Segnala assenza di CIG, CUP o procedura comparativa solo come
-                dato non presente o non rilevato automaticamente.
-              </li>
-            </ul>
-          </Card>
-          <Card className="p-5">
-            <h2 className="flex items-center gap-2 text-xl font-bold">
-              <Info className="h-5 w-5 text-primary" aria-hidden="true" />
-              Limiti noti
-            </h2>
-            <p className="mt-3 text-sm text-muted-foreground">
-              L'estrazione dei beneficiari dagli atti testuali può essere
-              incompleta. Prima di trarre conclusioni occorre leggere l'atto,
-              gli allegati e il fascicolo amministrativo.
+          <details className="work-fold work-operators">
+            <summary id="aggregazioni-operatori">
+              Riepilogo per operatore
+            </summary>
+            <p>
+              Aggregazione per beneficiario o operatore in ordine di ricorrenza.
+              I nomi mancanti non entrano nei conteggi per operatore. I dati
+              estratti o da verificare richiedono un controllo sul documento
+              originario.
             </p>
-          </Card>
-        </section>
-      </div>
-    </>
+            <p>
+              Schede con nominativo · {identified.length} su{" "}
+              {filteredRecords.length}. Procedura comparativa non rilevata in{" "}
+              {missingComparative}{" "}
+              {missingComparative === 1 ? "scheda" : "schede"} della selezione.
+            </p>
+            {!aggregates.length && (
+              <p>
+                Non sono disponibili nomi di operatori per questa selezione.
+              </p>
+            )}
+            {aggregates.slice(0, operatorLimit).map((item) => (
+              <article key={item.operator} className="work-operator">
+                <div>
+                  <h3>{item.operator}</h3>
+                  <p>
+                    Stato dei dati ·{" "}
+                    {Array.from(item.sourceStatuses).join(", ")}
+                  </p>
+                </div>
+                <div>
+                  <strong>
+                    {item.records} {item.records === 1 ? "scheda" : "schede"}
+                  </strong>
+                  <p>Importo noto · {formatEuro(item.totalAmount)}</p>
+                </div>
+                <p>
+                  {[
+                    item.records > 1 && "Ricorrenza, rotazione da verificare",
+                    item.records > 2 && "Concentrazione",
+                    item.directCount > 0 &&
+                      "Possibili affidamenti diretti · " + item.directCount,
+                    item.missingComparativeCount > 0 &&
+                      "Comparativa non rilevata · " +
+                        item.missingComparativeCount,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              </article>
+            ))}
+            {operatorLimit < aggregates.length && (
+              <button
+                type="button"
+                onClick={() => setOperatorLimit(operatorLimit + PAGE_SIZE)}
+              >
+                Mostra altri operatori
+              </button>
+            )}
+          </details>
+
+          <section aria-labelledby="record-monitorati" className="work-records">
+            <h2 id="record-monitorati">Atti e affidamenti</h2>
+            <p>
+              Apri il titolo per leggere la scheda e risalire alla fonte
+              disponibile.
+            </p>
+            {filteredRecords.length === 0 && (
+              <p>
+                Nessun incarico o affidamento professionale rilevato con i
+                criteri selezionati nei dati disponibili.
+              </p>
+            )}
+            {filteredRecords.slice(0, limit).map((record) => (
+              <RecordEntry key={record.id} record={record} />
+            ))}
+            {limit < filteredRecords.length && (
+              <button type="button" onClick={() => setLimit(limit + PAGE_SIZE)}>
+                {filteredRecords.length - limit === 1
+                  ? "Mostra l’ultima scheda"
+                  : "Mostra altre schede (" +
+                    (filteredRecords.length - limit) +
+                    " rimanenti)"}
+              </button>
+            )}
+          </section>
+        </>
+      )}
+      <section aria-labelledby="metodo-v0" className="work-block work-split">
+        <details className="work-fold">
+          <summary id="metodo-v0">Metodo e limiti noti</summary>
+          <ul>
+            <li>
+              Include i contratti del registro locale e le pubblicazioni
+              dell’Albo già esposte dalle API pubbliche del sito, quando
+              disponibili.
+            </li>
+            <li>
+              Filtra parole chiave legate a incarichi, consulenze, servizi
+              professionali, incarichi legali e tecnici.
+            </li>
+            <li>
+              Calcola ricorrenza e concentrazione per beneficiario o operatore
+              senza formulare giudizi soggettivi. Un operatore è ricorrente se
+              compare in più schede della selezione.
+            </li>
+            <li>
+              Segnala l’assenza di CIG, CUP o procedura comparativa solo come
+              dato non presente o non rilevato automaticamente.
+            </li>
+            <li>
+              La somma considera solo gli importi positivi dei contratti, perché
+              nel registro lo zero può indicare un importo mancante.
+            </li>
+          </ul>
+          <p>
+            L’estrazione dei beneficiari dagli atti testuali può essere
+            incompleta. Prima di trarre conclusioni occorre leggere l’atto, gli
+            allegati e il fascicolo amministrativo.
+          </p>
+        </details>
+        <div>
+          <Link href="/monitoraggio">
+            Torna al Monitor civico <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <p>
+            Gli indicatori su incarichi e affidamenti rientrano nel Monitor
+            civico come segnali da collegare a fonti, atti e bisogni di
+            verifica.
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }

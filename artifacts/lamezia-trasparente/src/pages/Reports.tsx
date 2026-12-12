@@ -1,21 +1,17 @@
-import { useMemo, useState, type ElementType } from "react";
-import { useForm } from "react-hook-form";
+import { useMemo, useRef, useState } from "react";
+import { useForm, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
+import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
 import {
-  Archive,
-  AlertCircle,
-  CheckCircle2,
-  Clock,
-  FileSearch,
-  Link as LinkIcon,
-  MapPin,
-  Megaphone,
+  ArrowUpRight,
+  ChevronDown,
+  Copy,
+  Search,
+  SlidersHorizontal,
+  RefreshCw,
 } from "lucide-react";
-
 import {
   useCreateReport,
   useListReports,
@@ -23,53 +19,24 @@ import {
   type Report,
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-
-import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge, type BadgeProps } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
-import { asApiList } from "@/lib/apiList";
+import { CivicDirectory } from "@/components/layout/CivicDirectory";
+import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
+import "./reports.css";
 
 export const formSchema = z.object({
-  title: z.string().min(5, "Il titolo deve avere almeno 5 caratteri").max(100),
+  title: z
+    .string()
+    .trim()
+    .min(5, "Il titolo deve avere almeno 5 caratteri")
+    .max(100),
   description: z
     .string()
+    .trim()
     .min(20, "La descrizione deve essere dettagliata (min. 20 caratteri)"),
   category: z.string().min(1, "Seleziona un ambito"),
   location: z
     .string()
+    .trim()
     .min(3, "Specifica un luogo, quartiere o 'non localizzato'"),
   citizenName: z.string().optional(),
   initialSourceUrl: z.string().optional(),
@@ -81,24 +48,6 @@ export const formSchema = z.object({
 });
 
 export type FormValues = z.infer<typeof formSchema>;
-
-type CriticalReport = Report & {
-  initialSourceType?: string | null;
-  initialSourceUrl?: string | null;
-  publicEmergenceDate?: string | null;
-  involvedSector?: string | null;
-  competentOffice?: string | null;
-  formalAct?: string | null;
-  institutionalResponse?: string | null;
-  institutionalResponseDate?: string | null;
-  availableData?: string | null;
-  missingData?: string | null;
-  foiaLink?: string | null;
-  outcome?: string;
-  verificationStatus?: string;
-  interpretiveCaution?: string;
-  updatedAt?: string;
-};
 
 export const SOURCE_TYPES = [
   "articolo",
@@ -127,32 +76,17 @@ const CATEGORY_OPTIONS = [
   { value: "altro", label: "Altro" },
 ];
 
-const VERIFICATION_STATUS_MAP: Record<
-  string,
-  { label: string; icon: ElementType; variant: BadgeProps["variant"] }
-> = {
-  non_verificata: {
-    label: "Non verificata",
-    icon: Clock,
-    variant: "secondary",
-  },
-  in_verifica: { label: "In verifica", icon: AlertCircle, variant: "warning" },
-  documentata: { label: "Documentata", icon: FileSearch, variant: "brand" },
-  risposta_ricevuta: {
-    label: "Risposta ricevuta",
-    icon: CheckCircle2,
-    variant: "success",
-  },
-  chiusa: { label: "Chiusa", icon: CheckCircle2, variant: "outline" },
-  archiviata: { label: "Archiviata", icon: Archive, variant: "outline" },
-  da_aggiornare: {
-    label: "Da aggiornare",
-    icon: AlertCircle,
-    variant: "warning",
-  },
+const VERIFICATION_LABELS: Record<Report["verificationStatus"], string> = {
+  non_verificata: "Non verificata",
+  in_verifica: "In verifica",
+  documentata: "Documentata",
+  risposta_ricevuta: "Risposta ricevuta",
+  chiusa: "Chiusa",
+  archiviata: "Archiviata",
+  da_aggiornare: "Da aggiornare",
 };
 
-const OUTCOME_LABELS: Record<string, string> = {
+const OUTCOME_LABELS: Record<Report["outcome"], string> = {
   aperta: "Aperta",
   risolta: "Risolta",
   parzialmente_risolta: "Parzialmente risolta",
@@ -170,9 +104,14 @@ function getCategoryLabel(value: string) {
   );
 }
 
+const longDate = new Intl.DateTimeFormat("it-IT", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
 function formatMaybeDate(value?: string | null) {
-  if (!value) return "Non disponibile";
-  return format(new Date(value), "dd MMMM yyyy", { locale: it });
+  const day = civilDayKey(value);
+  return day ? longDate.format(new Date(day)) : "Non disponibile";
 }
 
 function filterValue(value?: string | null) {
@@ -233,731 +172,672 @@ export function buildReportSubmission(data: FormValues) {
   };
 }
 
-export function Reports() {
-  const queryClient = useQueryClient();
-  const createReport = useCreateReport();
-  const { data: reportsData, isLoading } = useListReports();
-  const [categoryFilter, setCategoryFilter] = useState("all");
-  const [locationFilter, setLocationFilter] = useState("all");
-  const [officeFilter, setOfficeFilter] = useState("all");
-  const [verificationFilter, setVerificationFilter] = useState("all");
-  const [outcomeFilter, setOutcomeFilter] = useState("all");
+const initialValues: FormValues = {
+  title: "",
+  description: "",
+  category: "",
+  location: "",
+  citizenName: "",
+  initialSourceUrl: "",
+  initialSourceType: "",
+  competentOffice: "",
+  formalAct: "",
+  availableData: "",
+  missingData: "",
+};
 
+function isStaticResponse(error: unknown) {
+  if (!error || typeof error !== "object" || !("data" in error)) return false;
+  const body = error.data;
+  return (
+    !!body &&
+    typeof body === "object" &&
+    "scope" in body &&
+    body.scope === "static-frontend"
+  );
+}
+
+// Only the published registry is returned as an array. A static host can
+// instead respond with a 503 object or its HTML shell, even with HTTP 200.
+export function Reports() {
+  const [path] = useLocation();
+  const isRegistry = path.replace(/\/+$/, "") === "/criticita-pubbliche";
+  const { data, isLoading, isError, error, isFetching, refetch } =
+    useListReports({
+      query: { queryKey: getListReportsQueryKey(), retry: false },
+    });
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      title: "",
-      description: "",
-      category: "",
-      location: "",
-      citizenName: "",
-      initialSourceUrl: "",
-      initialSourceType: "",
-      competentOffice: "",
-      formalAct: "",
-      availableData: "",
-      missingData: "",
-    },
+    defaultValues: initialValues,
   });
-
-  const registryReports = useMemo<CriticalReport[]>(() => {
-    return asApiList<Report>(reportsData).map((report) => ({
-      ...report,
-      outcome: report.outcome ?? "aperta",
-      verificationStatus: report.verificationStatus ?? "non_verificata",
-      interpretiveCaution: report.interpretiveCaution ?? DEFAULT_CAUTION,
-      updatedAt: report.updatedAt ?? report.createdAt,
-    }));
-  }, [reportsData]);
-
-  const locations = useMemo(
-    () =>
-      Array.from(
-        new Set(registryReports.map((report) => filterValue(report.location))),
-      ),
-    [registryReports],
-  );
-  const offices = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          registryReports.map((report) => filterValue(report.competentOffice)),
-        ),
-      ),
-    [registryReports],
-  );
-
-  const filteredReports = registryReports.filter((report) => {
-    const matchesCategory =
-      categoryFilter === "all" || report.category === categoryFilter;
-    const matchesLocation =
-      locationFilter === "all" ||
-      filterValue(report.location) === locationFilter;
-    const matchesOffice =
-      officeFilter === "all" ||
-      filterValue(report.competentOffice) === officeFilter;
-    const matchesVerification =
-      verificationFilter === "all" ||
-      report.verificationStatus === verificationFilter;
-    const matchesOutcome =
-      outcomeFilter === "all" || report.outcome === outcomeFilter;
-    return (
-      matchesCategory &&
-      matchesLocation &&
-      matchesOffice &&
-      matchesVerification &&
-      matchesOutcome
+  const connected =
+    !isError &&
+    Array.isArray(data) &&
+    data.every(
+      (report) =>
+        report &&
+        Number.isInteger(report.id) &&
+        typeof report.title === "string" &&
+        typeof report.description === "string",
     );
+  const isStatic = isStaticResponse(error);
+  const retry = !isStatic && (
+    <button
+      type="button"
+      className="reports-link"
+      disabled={isFetching}
+      onClick={() => refetch()}
+    >
+      <RefreshCw size={16} aria-hidden="true" />
+      {isFetching ? "Verifica in corso…" : "Riprova"}
+    </button>
+  );
+
+  return (
+    <CivicDirectory
+      section="Partecipa"
+      title={isRegistry ? "Criticità pubbliche" : "Segnalazioni"}
+      description={
+        isRegistry
+          ? "Segui le verifiche della redazione, dalle fonti iniziali alle risposte degli uffici."
+          : "Descrivi un fatto da verificare su servizi, lavori o informazioni pubbliche."
+      }
+      related={
+        isRegistry
+          ? { href: "/segnalazioni", label: "Prepara una segnalazione" }
+          : { href: "/criticita-pubbliche", label: "Consulta il registro" }
+      }
+    >
+      <div className="reports-page">
+        {isRegistry ? (
+          isLoading ? (
+            <p role="status">Apro il registro…</p>
+          ) : !connected ? (
+            <section
+              className="reports-unavailable"
+              aria-labelledby="reports-offline"
+            >
+              <h2 id="reports-offline">Registro non disponibile</h2>
+              <p role="status">
+                {isStatic
+                  ? "Questa versione del sito non è collegata al registro delle segnalazioni."
+                  : "Il servizio delle segnalazioni non è raggiungibile."}{" "}
+                Non è possibile verificare quante schede siano pubblicate.
+              </p>
+              {retry}
+              <h2>Puoi consultare anche</h2>
+              <RelatedLinks archive />
+            </section>
+          ) : (
+            <ReportRegistry reports={data} />
+          )
+        ) : (
+          <div className="reports-compose">
+            <section aria-labelledby="reports-draft">
+              <h2 id="reports-draft">
+                {connected ? "Nuova segnalazione" : "Prepara una bozza"}
+              </h2>
+              {isLoading ? (
+                <p role="status">Verifico la disponibilità del servizio…</p>
+              ) : (
+                !connected && (
+                  <div className="reports-availability">
+                    <p role="status">
+                      <strong>
+                        {isStatic
+                          ? "Invio non attivo su questa versione del sito."
+                          : "Invio non disponibile."}
+                      </strong>{" "}
+                      Puoi compilare e copiare il testo sul tuo dispositivo.
+                    </p>
+                    {retry}
+                  </div>
+                )
+              )}
+              <ReportForm form={form} connected={connected} />
+            </section>
+            <aside aria-labelledby="reports-review">
+              <h2 id="reports-review">Prima di segnalare</h2>
+              <p>
+                Indica date, luoghi e fonti pubbliche. Evita dati personali e
+                attribuzioni di responsabilità non documentate.
+              </p>
+              <p>
+                Solo la redazione può pubblicare una scheda dopo la verifica.
+                Una segnalazione non dimostra irregolarità.
+              </p>
+              <p>
+                Una segnalazione non sostituisce una richiesta di accesso
+                civico. Il progetto non protocolla istanze. Per le comunicazioni
+                formali rivolgiti alle autorità competenti.
+              </p>
+              <RelatedLinks />
+            </aside>
+          </div>
+        )}
+      </div>
+    </CivicDirectory>
+  );
+}
+
+function RelatedLinks({ archive = false }: { archive?: boolean }) {
+  const links = archive
+    ? [
+        ["/proposte-civiche", "Proposte civiche"],
+        ["/convocazioni", "Sedute e ordini del giorno"],
+        ["/stato-monitoraggio", "Stato delle fonti"],
+      ]
+    : [
+        ["/accesso-civico", "Richiedi un documento"],
+        ["/monitoraggio", "Monitor civico"],
+        ["/note-legali", "Note legali e privacy"],
+      ];
+  return (
+    <ul className="reports-links">
+      {links.map(([href, label]) => (
+        <li key={href}>
+          <Link href={href}>
+            {label}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const filterLabels = {
+  category: "Ambito",
+  location: "Luogo",
+  competentOffice: "Ente o ufficio",
+  verificationStatus: "Stato della verifica",
+  outcome: "Esito",
+  initialSourceType: "Tipo di fonte",
+};
+type Filter = keyof typeof filterLabels;
+const filters = Object.keys(filterLabels) as Filter[];
+
+function readFilter(report: Report, key: Filter): string {
+  if (key === "category") return getCategoryLabel(report.category);
+  if (key === "verificationStatus")
+    return VERIFICATION_LABELS[report.verificationStatus] ?? "Non verificata";
+  if (key === "outcome")
+    return OUTCOME_LABELS[report.outcome] ?? "Non indicato";
+  return filterValue(report[key]);
+}
+
+function normalise(text: string) {
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+}
+
+function ReportRegistry({ reports }: { reports: Report[] }) {
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<Partial<Record<Filter, string>>>({});
+  const active = filters.filter((key) => selected[key]).length;
+  const search = useRef<HTMLInputElement>(null);
+  const options = useMemo(
+    () =>
+      filters.map((key) => ({
+        key,
+        values: Array.from(
+          new Set(reports.map((report) => readFilter(report, key))),
+        ).sort((a, b) => a.localeCompare(b, "it")),
+      })),
+    [reports],
+  );
+  const words = normalise(query).trim().split(/\s+/).filter(Boolean);
+  const results = reports.filter((report) => {
+    if (
+      !filters.every(
+        (key) => !selected[key] || selected[key] === readFilter(report, key),
+      )
+    )
+      return false;
+    if (!words.length) return true;
+    const text = normalise(
+      [
+        report.title,
+        report.description,
+        report.formalAct,
+        report.institutionalResponse,
+        report.availableData,
+        report.missingData,
+        report.initialSourceUrl,
+        ...filters.map((key) => readFilter(report, key)),
+      ].join(" "),
+    );
+    return words.every((word) => text.includes(word));
   });
 
-  function onSubmit(data: FormValues) {
+  if (!reports.length)
+    return (
+      <p role="status">
+        Nessuna scheda pubblicata. Il registro include solo segnalazioni già
+        esaminate dalla redazione.
+      </p>
+    );
+
+  return (
+    <section aria-label="Archivio criticità">
+      <p className="reports-caution">
+        Sono visibili solo le schede esaminate dalla redazione. La presenza nel
+        registro non dimostra responsabilità individuali, irregolarità o
+        disfunzioni accertate.
+      </p>
+      <div className="reports-actions">
+        <label className="reports-search">
+          <Search size={19} aria-hidden="true" />
+          <input
+            ref={search}
+            type="search"
+            aria-label="Cerca nel registro"
+            placeholder="Tema, luogo o fonte"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </label>
+        {(active > 0 || query) && (
+          <button
+            className="reports-link"
+            type="button"
+            onClick={() => {
+              setSelected({});
+              setQuery("");
+              search.current?.focus();
+            }}
+          >
+            Azzera
+          </button>
+        )}
+      </div>
+      <details className="reports-filters">
+        <summary>
+          <SlidersHorizontal size={17} aria-hidden="true" />
+          Filtri{active > 0 && " (" + active + ")"}
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        <div className="reports-fields">
+          {options.map(({ key, values }) => (
+            <label key={key}>
+              {filterLabels[key]}
+              <select
+                value={selected[key] ?? ""}
+                onChange={(event) =>
+                  setSelected({ ...selected, [key]: event.target.value })
+                }
+              >
+                <option value="">Qualsiasi</option>
+                {values.map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+      </details>
+      <p role="status" className="reports-count">
+        {results.length === 0
+          ? "Nessuna corrispondenza. Prova a cambiare la ricerca o i filtri."
+          : results.length === 1
+            ? "1 scheda"
+            : results.length + " schede"}
+      </p>
+      {results.map((report) => (
+        <ReportRow key={report.id} report={report} />
+      ))}
+    </section>
+  );
+}
+
+function ReportRow({ report }: { report: Report }) {
+  const updateDay = civilDayKey(report.updatedAt ?? report.createdAt);
+  const fields = [
+    ["Ultimo aggiornamento", formatMaybeDate(updateDay)],
+    ["Data di emersione pubblica", formatMaybeDate(report.publicEmergenceDate)],
+    [
+      "Fonte iniziale",
+      [report.initialSourceType, report.initialSourceUrl]
+        .filter(Boolean)
+        .join(" · ") || "Non indicata",
+    ],
+    [
+      "Atto formale collegato",
+      report.formalAct ?? "Nessun atto formale collegato nella scheda",
+    ],
+    [
+      "Ente o ufficio potenzialmente competente",
+      report.competentOffice ?? "Da verificare",
+    ],
+    [
+      "Risposta istituzionale",
+      report.institutionalResponse
+        ? report.institutionalResponse +
+          (report.institutionalResponseDate
+            ? " · " + formatMaybeDate(report.institutionalResponseDate)
+            : "")
+        : "Non disponibile",
+    ],
+    [
+      "Dati disponibili nel portale",
+      report.availableData ?? "Non ancora associati",
+    ],
+    [
+      "Dati mancanti o da richiedere",
+      report.missingData ?? "Da valutare in redazione",
+    ],
+  ];
+  return (
+    <details className="reports-row">
+      <summary>
+        {updateDay && (
+          <span>
+            <span className="sr-only">Ultimo aggiornamento </span>
+            <CivicDateStamp value={updateDay} compact />
+          </span>
+        )}
+        <span className="reports-subject">
+          <span>
+            {getCategoryLabel(report.category)} · {filterValue(report.location)}
+          </span>
+          <strong>{report.title}</strong>
+          <span>
+            Fonte{" "}
+            {report.initialSourceType ??
+              report.initialSourceUrl ??
+              "non indicata"}{" "}
+            · Esito {readFilter(report, "outcome").toLowerCase()}
+          </span>
+        </span>
+        <span className="reports-verification">
+          {readFilter(report, "verificationStatus")}
+        </span>
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      <div>
+        <p>{report.description}</p>
+        <dl>
+          {fields.map(([name, value]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="reports-caution">
+          {report.interpretiveCaution || DEFAULT_CAUTION}
+        </p>
+        {report.foiaLink &&
+          /^(?:https?:\/\/|\/(?!\/))/i.test(report.foiaLink) && (
+            <a className="reports-link" href={report.foiaLink}>
+              Prepara una richiesta di accesso civico
+              <ArrowUpRight aria-hidden="true" size={17} />
+            </a>
+          )}
+      </div>
+    </details>
+  );
+}
+
+// An explicit, local copy is useful on the static site too. Keep the optional
+// private contact field out of both the preview and the clipboard.
+function draftText(values: FormValues) {
+  return [
+    optionalText(values.title),
+    buildContextLine("Ambito", getCategoryLabel(values.category)),
+    buildContextLine("Luogo", values.location),
+    optionalText(values.description),
+    buildContextLine("Fonte iniziale", values.initialSourceUrl),
+    buildContextLine("Tipo di fonte", values.initialSourceType),
+    buildContextLine("Ufficio da verificare", values.competentOffice),
+    buildContextLine("Atto collegato", values.formalAct),
+    buildContextLine("Dati disponibili", values.availableData),
+    buildContextLine("Dati mancanti", values.missingData),
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+function ReportForm({
+  form,
+  connected,
+}: {
+  form: UseFormReturn<FormValues>;
+  connected: boolean;
+}) {
+  const {
+    register,
+    formState: { errors },
+  } = form;
+  const queryClient = useQueryClient();
+  const createReport = useCreateReport();
+  const [manualCopy, setManualCopy] = useState("");
+  const [feedback, setFeedback] = useState("");
+
+  async function copyDraft() {
+    const text = draftText(form.getValues());
+    if (!text) {
+      setFeedback("Scrivi almeno un dettaglio per copiare la bozza.");
+      form.setFocus("title");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      setManualCopy("");
+      setFeedback("Bozza copiata. Nessuna segnalazione inviata.");
+    } catch {
+      setManualCopy(text);
+      setFeedback("Seleziona e copia il testo qui sotto.");
+    }
+  }
+
+  function send(data: FormValues) {
+    if (!connected || createReport.isPending) return;
+    setFeedback("");
     createReport.mutate(
       { data: buildReportSubmission(data) },
       {
-        onSuccess: () => {
-          toast.success("Segnalazione inviata con successo", {
-            description:
-              "Resta un contributo da verificare: non viene pubblicata automaticamente nel registro.",
-          });
+        onSuccess: (report) => {
+          if (!Number.isInteger(report?.id)) {
+            setFeedback(
+              "Invio non confermato. Puoi copiare il testo prima di lasciare la pagina.",
+            );
+            return;
+          }
+          toast.success("Segnalazione inviata alla redazione");
+          setFeedback(
+            "Invio confermato. La pubblicazione richiede la verifica della redazione.",
+          );
           form.reset();
+          setManualCopy("");
           queryClient.invalidateQueries({ queryKey: getListReportsQueryKey() });
         },
         onError: () => {
-          toast.error("Errore nell'invio", {
-            description: "Riprova più tardi.",
-          });
+          setFeedback(
+            "Invio non confermato. Puoi copiare il testo e riprovare più tardi.",
+          );
         },
       },
     );
   }
 
+  function requiredField(
+    name: "title" | "description" | "location" | "category",
+  ) {
+    return {
+      ...register(name),
+      required: connected,
+      "aria-invalid": !!errors[name],
+      "aria-describedby": errors[name]
+        ? "report-" + name + "-error"
+        : undefined,
+    };
+  }
+  function message(name: keyof FormValues) {
+    return (
+      errors[name] && (
+        <small role="alert" id={"report-" + name + "-error"}>
+          {errors[name]?.message}
+        </small>
+      )
+    );
+  }
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
-      <div className="mb-8 max-w-4xl">
-        <span className="eyebrow text-primary">
-          <Megaphone className="h-3.5 w-3.5" />
-          Registro criticità pubbliche
-        </span>
-        <h1 className="mt-2 text-3xl md:text-4xl font-display font-bold tracking-tight">
-          Segnalazioni e criticità pubbliche
-        </h1>
-        <p className="mt-3 text-muted-foreground text-lg">
-          Invia un segnale civico circostanziato su servizi, lavori o
-          informazioni pubbliche che richiedono verifica. La segnalazione non
-          sostituisce una richiesta di accesso civico né eventuali atti formali
-          rivolti alle autorità competenti.
-        </p>
-      </div>
-
-      <Card className="mb-8 border-brand/20 bg-brand/5">
-        <CardContent className="p-5 text-sm text-muted-foreground">
+    <form
+      aria-label="Prepara una segnalazione"
+      autoComplete="off"
+      onSubmit={(event) => event.preventDefault()}
+      onChange={() => {
+        setManualCopy("");
+        setFeedback("");
+      }}
+    >
+      <fieldset disabled={createReport.isPending}>
+        <label>
+          Titolo
+          <input
+            {...requiredField("title")}
+            minLength={5}
+            maxLength={100}
+            placeholder="Es. Manutenzione stradale"
+          />
+          {message("title")}
+        </label>
+        <div className="reports-fields">
+          <label>
+            Ambito
+            <select {...requiredField("category")}>
+              <option value="">Scegli un ambito</option>
+              {CATEGORY_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            {message("category")}
+          </label>
+          <label>
+            Luogo o quartiere
+            <input
+              {...requiredField("location")}
+              placeholder="Es. non localizzato"
+            />
+            {message("location")}
+          </label>
+        </div>
+        <label>
+          Descrizione
+          <textarea
+            {...requiredField("description")}
+            minLength={20}
+            rows={4}
+            placeholder="Che cosa hai osservato e quando? Scrivi almeno 20 caratteri, senza dati personali."
+          />
+          {message("description")}
+        </label>
+        <details className="reports-sources">
+          <summary>
+            Fonti e documenti facoltativi{" "}
+            <ChevronDown size={18} aria-hidden="true" />
+          </summary>
           <p>
-            Ogni scheda va letta con cautela: indica un elemento da verificare e
-            non dimostra responsabilità individuali, irregolarità o disfunzioni
-            accertate. Quando mancano dati, il collegamento alla FOIA Machine
-            aiuta a formulare una richiesta documentale senza presentare
-            persistenza fittizia.
+            Indica solo riferimenti pubblici. Le informazioni su atti, uffici e
+            dati vengono aggiunte alla descrizione per la verifica. Non
+            attribuire responsabilità a persone o uffici.
           </p>
-        </CardContent>
-      </Card>
-
-      <Tabs defaultValue="registry" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 max-w-xl mx-auto mb-8 h-12">
-          <TabsTrigger value="registry" className="text-base h-full">
-            Archivio criticità
-          </TabsTrigger>
-          <TabsTrigger value="new" className="text-base h-full">
-            Invia segnalazione
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="registry" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-display">Filtri minimi</CardTitle>
-              <CardDescription>
-                Filtra per ambito, luogo, ente/ufficio competente, stato della
-                verifica ed esito osservabile. L'archivio mostra solo schede
-                pubblicate dopo revisione redazionale esplicita.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid gap-3 md:grid-cols-5">
-              <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                <SelectTrigger aria-label="Filtra per ambito">
-                  <SelectValue placeholder="Ambito" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Tutti gli ambiti</SelectItem>
-                  {CATEGORY_OPTIONS.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select value={locationFilter} onValueChange={setLocationFilter}>
-                <SelectTrigger aria-label="Filtra per luogo">
-                  <SelectValue placeholder="Luogo" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Tutti i luoghi</SelectItem>
-                  {locations.map((location) => (
-                    <SelectItem key={location} value={location}>
-                      {location}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select value={officeFilter} onValueChange={setOfficeFilter}>
-                <SelectTrigger aria-label="Filtra per ente o ufficio">
-                  <SelectValue placeholder="Ente/ufficio" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Tutti gli enti</SelectItem>
-                  {offices.map((office) => (
-                    <SelectItem key={office} value={office}>
-                      {office}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select
-                value={verificationFilter}
-                onValueChange={setVerificationFilter}
-              >
-                <SelectTrigger aria-label="Filtra per stato verifica">
-                  <SelectValue placeholder="Stato verifica" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Tutti gli stati</SelectItem>
-                  {Object.entries(VERIFICATION_STATUS_MAP).map(
-                    ([value, meta]) => (
-                      <SelectItem key={value} value={value}>
-                        {meta.label}
-                      </SelectItem>
-                    ),
-                  )}
-                </SelectContent>
-              </Select>
-              <Select value={outcomeFilter} onValueChange={setOutcomeFilter}>
-                <SelectTrigger aria-label="Filtra per esito">
-                  <SelectValue placeholder="Esito" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Tutti gli esiti</SelectItem>
-                  {Object.entries(OUTCOME_LABELS).map(([value, label]) => (
-                    <SelectItem key={value} value={value}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </CardContent>
-          </Card>
-
-          <div className="grid gap-4">
-            {isLoading ? (
-              Array(3)
-                .fill(0)
-                .map((_, i) => (
-                  <Card key={i}>
-                    <CardContent className="p-6">
-                      <Skeleton className="h-6 w-3/4 mb-2" />
-                      <Skeleton className="h-4 w-full mb-4" />
-                      <div className="flex justify-between">
-                        <Skeleton className="h-6 w-24 rounded-full" />
-                        <Skeleton className="h-4 w-32" />
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))
-            ) : filteredReports.length > 0 ? (
-              filteredReports.map((report) => {
-                const verification =
-                  VERIFICATION_STATUS_MAP[
-                    report.verificationStatus ?? "non_verificata"
-                  ] ?? VERIFICATION_STATUS_MAP.non_verificata;
-                const StatusIcon = verification.icon;
-
-                return (
-                  <Card
-                    key={report.id}
-                    className="overflow-hidden border-border/80"
-                  >
-                    <CardHeader className="space-y-3">
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <CardTitle className="font-display text-xl">
-                              {report.title}
-                            </CardTitle>
-                          </div>
-                          <CardDescription className="mt-2">
-                            {report.description}
-                          </CardDescription>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          <Badge
-                            variant={verification.variant}
-                            className="gap-1.5"
-                          >
-                            <StatusIcon className="h-3.5 w-3.5" />
-                            {verification.label}
-                          </Badge>
-                          <Badge variant="secondary">
-                            Esito:{" "}
-                            {OUTCOME_LABELS[report.outcome ?? "aperta"] ??
-                              report.outcome}
-                          </Badge>
-                        </div>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <MapPin className="h-3.5 w-3.5" /> {report.location}
-                        </span>
-                        <span className="rounded bg-muted px-2 py-0.5">
-                          {getCategoryLabel(report.category)}
-                        </span>
-                        <span>
-                          Ultimo aggiornamento:{" "}
-                          {formatMaybeDate(
-                            report.updatedAt ?? report.createdAt,
-                          )}
-                        </span>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="space-y-5">
-                      <div className="grid gap-4 md:grid-cols-2">
-                        <InfoBlock
-                          title="Cosa è stato dichiarato o segnalato"
-                          value={report.description}
-                        />
-                        <InfoBlock
-                          title="Fonte iniziale"
-                          value={`${report.initialSourceType ?? "Non indicata"}${
-                            report.initialSourceUrl
-                              ? ` · ${report.initialSourceUrl}`
-                              : ""
-                          }`}
-                        />
-                        <InfoBlock
-                          title="Atto formale collegato"
-                          value={
-                            report.formalAct ??
-                            "Nessun atto formale collegato nella scheda"
-                          }
-                        />
-                        <InfoBlock
-                          title="Ente/ufficio potenzialmente competente"
-                          value={report.competentOffice ?? "Da verificare"}
-                        />
-                        <InfoBlock
-                          title="Risposta istituzionale"
-                          value={
-                            report.institutionalResponse
-                              ? `${report.institutionalResponse} (${formatMaybeDate(
-                                  report.institutionalResponseDate,
-                                )})`
-                              : "Non disponibile"
-                          }
-                        />
-                        <InfoBlock
-                          title="Dati disponibili nel portale"
-                          value={report.availableData ?? "Non ancora associati"}
-                        />
-                        <InfoBlock
-                          title="Dati mancanti o da richiedere"
-                          value={
-                            report.missingData ?? "Da valutare in redazione"
-                          }
-                        />
-                        <InfoBlock
-                          title="Data emersione pubblica"
-                          value={formatMaybeDate(report.publicEmergenceDate)}
-                        />
-                      </div>
-                      <div className="rounded-lg border border-dashed border-border bg-muted/30 p-4 text-sm text-muted-foreground">
-                        <strong className="text-foreground">
-                          Cautela interpretativa:
-                        </strong>{" "}
-                        {report.interpretiveCaution ?? DEFAULT_CAUTION}
-                      </div>
-                      {report.foiaLink && (
-                        <a
-                          href={report.foiaLink}
-                          className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
-                        >
-                          <LinkIcon className="h-4 w-4" />
-                          Preparare una richiesta FOIA sui dati mancanti
-                        </a>
-                      )}
-                    </CardContent>
-                  </Card>
-                );
-              })
-            ) : (
-              <Empty className="border border-dashed border-border bg-muted/20">
-                <EmptyHeader>
-                  <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-                    <Megaphone className="h-6 w-6" />
-                  </EmptyMedia>
-                  <EmptyTitle className="font-display">
-                    Nessuna scheda pubblicata disponibile
-                  </EmptyTitle>
-                  <EmptyDescription>
-                    L'archivio è alimentato solo da schede pubblicate dopo
-                    revisione. Puoi modificare i filtri o inviare una
-                    segnalazione circostanziata che resterà distinta dalla
-                    pubblicazione automatica.
-                  </EmptyDescription>
-                </EmptyHeader>
-              </Empty>
-            )}
+          <div className="reports-fields">
+            <label>
+              Fonte iniziale o URL
+              <input
+                {...register("initialSourceUrl")}
+                placeholder="Link o riferimento pubblico"
+              />
+            </label>
+            <label>
+              Tipo di fonte
+              <select {...register("initialSourceType")}>
+                <option value="">Se noto</option>
+                {SOURCE_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Ufficio da verificare
+              <input {...register("competentOffice")} />
+            </label>
+            <label>
+              Atto formale collegato
+              <input {...register("formalAct")} />
+            </label>
+            <label>
+              Dati disponibili
+              <textarea {...register("availableData")} rows={3} />
+            </label>
+            <label>
+              Dati mancanti o da richiedere
+              <textarea {...register("missingData")} rows={3} />
+            </label>
           </div>
-        </TabsContent>
-
-        <TabsContent value="new">
-          <Card className="max-w-2xl mx-auto overflow-hidden shadow-md">
-            <CardHeader className="border-b border-border bg-muted/40">
-              <CardTitle className="font-display font-bold tracking-tight">
-                Nuova segnalazione civica
-              </CardTitle>
-              <CardDescription>
-                Fornisci dettagli verificabili. L'invio resta distinto dalla
-                pubblicazione nel registro e non sostituisce un accesso civico o
-                una comunicazione alle autorità competenti.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <Form {...form}>
-                <form
-                  onSubmit={form.handleSubmit(onSubmit)}
-                  className="space-y-6"
-                >
-                  <FormField
-                    control={form.control}
-                    name="title"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-base font-semibold">
-                          Titolo neutro della criticità
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="Es. Tempi da verificare su una richiesta di manutenzione"
-                            {...field}
-                            className="h-11"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="category"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Ambito</FormLabel>
-                          <Select
-                            onValueChange={field.onChange}
-                            defaultValue={field.value}
-                          >
-                            <FormControl>
-                              <SelectTrigger
-                                className="h-11"
-                                aria-label="Ambito"
-                              >
-                                <SelectValue placeholder="Seleziona ambito" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {CATEGORY_OPTIONS.map((option) => (
-                                <SelectItem
-                                  key={option.value}
-                                  value={option.value}
-                                >
-                                  {option.label}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="location"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Luogo / Quartiere</FormLabel>
-                          <FormControl>
-                            <div className="relative">
-                              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                              <Input
-                                placeholder="Es. non localizzato"
-                                {...field}
-                                className="pl-9 h-11"
-                              />
-                            </div>
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <FormField
-                    control={form.control}
-                    name="description"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>
-                          Descrizione sintetica e verificabile
-                        </FormLabel>
-                        <FormControl>
-                          <Textarea
-                            placeholder="Descrivi il fatto dichiarato o segnalato, indicando date, fonti pubbliche, atti o dati mancanti senza attribuire responsabilità non documentate."
-                            className="min-h-[150px] resize-y"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <div className="rounded-lg border border-dashed border-border bg-muted/30 p-4 text-sm text-muted-foreground">
-                    La fonte iniziale e i dati disponibili aiutano la verifica,
-                    ma non trasformano la segnalazione in una prova di criticità
-                    accertata. I dati personali restano separati dalla parte
-                    documentale potenzialmente pubblicabile.
-                  </div>
-
-                  <div className="space-y-4 rounded-lg border border-border bg-card p-4">
-                    <div>
-                      <h3 className="font-display text-lg font-semibold">
-                        Elementi documentali facoltativi
-                      </h3>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        Compila solo ciò che conosci. Questi campi guidano la
-                        revisione redazionale e, quando l'API non espone ancora
-                        campi dedicati, vengono conservati come contesto
-                        documentale non personale nella descrizione.
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                      <FormField
-                        control={form.control}
-                        name="initialSourceUrl"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Fonte iniziale o URL</FormLabel>
-                            <FormControl>
-                              <Input
-                                placeholder="Es. link ad albo, comunicato o pagina pubblica"
-                                {...field}
-                                className="h-11"
-                              />
-                            </FormControl>
-                            <FormDescription>
-                              Inserisci un riferimento pubblico, se disponibile.
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="initialSourceType"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Tipo fonte</FormLabel>
-                            <Select
-                              onValueChange={field.onChange}
-                              defaultValue={field.value}
-                            >
-                              <FormControl>
-                                <SelectTrigger
-                                  className="h-11"
-                                  aria-label="Tipo fonte"
-                                >
-                                  <SelectValue placeholder="Se nota, seleziona fonte" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                {SOURCE_TYPES.map((sourceType) => (
-                                  <SelectItem
-                                    key={sourceType}
-                                    value={sourceType}
-                                  >
-                                    {sourceType}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                            <FormDescription>
-                              Facoltativo: serve solo a orientare la verifica.
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                      <FormField
-                        control={form.control}
-                        name="competentOffice"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>
-                              Ufficio o settore potenzialmente competente
-                            </FormLabel>
-                            <FormControl>
-                              <Input
-                                placeholder="Es. Settore lavori pubblici, se noto"
-                                {...field}
-                                className="h-11"
-                              />
-                            </FormControl>
-                            <FormDescription>
-                              Indicalo come ipotesi da verificare, non come
-                              attribuzione di responsabilità.
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="formalAct"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Atto formale collegato</FormLabel>
-                            <FormControl>
-                              <Input
-                                placeholder="Es. delibera, determina, ordinanza, se nota"
-                                {...field}
-                                className="h-11"
-                              />
-                            </FormControl>
-                            <FormDescription>
-                              Usa un riferimento documentale, anche incompleto.
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                      <FormField
-                        control={form.control}
-                        name="availableData"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Dati disponibili</FormLabel>
-                            <FormControl>
-                              <Textarea
-                                placeholder="Elenca dati, atti o risposte già disponibili, senza dati personali non necessari."
-                                className="min-h-[120px] resize-y"
-                                {...field}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="missingData"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Dati mancanti o da richiedere</FormLabel>
-                            <FormControl>
-                              <Textarea
-                                placeholder="Indica quali documenti o dati sarebbero utili per verificare meglio la segnalazione."
-                                className="min-h-[120px] resize-y"
-                                {...field}
-                              />
-                            </FormControl>
-                            <FormDescription>
-                              Se compilato, prepara solo un handoff logico verso
-                              Accesso civico/FOIA Machine: non viene inviata
-                              alcuna richiesta automatica.
-                            </FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-                  </div>
-
-                  <FormField
-                    control={form.control}
-                    name="citizenName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>
-                          Il tuo nome{" "}
-                          <span className="text-muted-foreground font-normal">
-                            (opzionale)
-                          </span>
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="Nome e cognome, se vuoi indicarlo"
-                            {...field}
-                            className="h-11"
-                          />
-                        </FormControl>
-                        <FormDescription>
-                          Lascia vuoto per restare anonimo. Il nome, se
-                          indicato, è trattato come dato interno e non viene
-                          pubblicato nella scheda pubblica.
-                        </FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <Button
-                    type="submit"
-                    variant="brand"
-                    size="lg"
-                    className="w-full text-base h-12 font-bold"
-                    disabled={createReport.isPending}
-                  >
-                    {createReport.isPending
-                      ? "Invio in corso..."
-                      : "Invia segnalazione da verificare"}
-                  </Button>
-                </form>
-              </Form>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
-    </div>
-  );
-}
-
-function InfoBlock({ title, value }: { title: string; value: string }) {
-  return (
-    <div className="rounded-lg border border-border bg-card p-4">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {title}
-      </h3>
-      <p className="mt-2 text-sm leading-relaxed text-foreground">{value}</p>
-    </div>
+          <p>
+            Indicare dati mancanti non avvia una richiesta di accesso civico.
+          </p>
+        </details>
+        {connected && (
+          <div>
+            <label>
+              Il tuo nome (facoltativo)
+              <input
+                {...register("citizenName")}
+                aria-describedby="report-name-note"
+              />
+            </label>
+            <p id="report-name-note">
+              Il nome è riservato alla redazione e resta escluso dalla scheda
+              pubblica e dalla copia. Puoi lasciare il campo vuoto.
+            </p>
+          </div>
+        )}
+        <p>
+          {connected &&
+            "La redazione verifica ogni segnalazione prima di pubblicarla. "}
+          La bozza non viene salvata. Copiala prima di lasciare la pagina.
+        </p>
+        <div className="reports-actions">
+          {connected && (
+            <button
+              className="reports-primary"
+              type="button"
+              onClick={form.handleSubmit(send)}
+            >
+              {createReport.isPending
+                ? "Invio in corso…"
+                : "Invia alla redazione"}
+            </button>
+          )}
+          <button
+            type="button"
+            className={connected ? "reports-link" : "reports-primary"}
+            onClick={copyDraft}
+          >
+            <Copy size={17} aria-hidden="true" />
+            Copia bozza
+          </button>
+        </div>
+        <p role="status">{feedback}</p>
+        {manualCopy && (
+          <textarea
+            readOnly
+            aria-label="Bozza da copiare"
+            onFocus={(event) => event.currentTarget.select()}
+            value={manualCopy}
+            rows={5}
+          />
+        )}
+      </fieldset>
+    </form>
   );
 }

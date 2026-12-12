@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import canonicalSnapshot from "../../data/public/canonical/civic-snapshot.json";
+import { publicStudies, index as studyIndex } from "./src/lib/evidenceSource";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
 import {
@@ -302,6 +303,30 @@ function contentTypeFor(filePath: string) {
     : "application/json; charset=utf-8";
 }
 
+// Keep study citations, history and detailed evaluations off the first page.
+// Vite fingerprints the files and resolves their URLs against the active base.
+function evidenceDirectoryPlugin(): Plugin {
+  const source = path.resolve(import.meta.dirname, "src/lib/evidenceSource.ts");
+  return {
+    name: "civic-study-directory",
+    apply: "build",
+    load(id) {
+      if (id !== source) return;
+      const resources = publicStudies.map((study) => {
+        const reference = this.emitFile({
+          type: "asset",
+          name: "intervento.json",
+          source: JSON.stringify(study),
+        });
+        return `[${JSON.stringify(study.id)}, import.meta.ROLLUP_FILE_URL_${reference}]`;
+      });
+      return `export const index = ${JSON.stringify(studyIndex)};
+        export const resources = new Map([${resources.join(",")}]);
+        export const localStudy = () => null;`;
+    },
+  };
+}
+
 export default defineConfig({
   base: basePath,
   plugins: [
@@ -309,6 +334,7 @@ export default defineConfig({
     tailwindcss(),
     runtimeErrorOverlay(),
     repoPublicDataPlugin(),
+    evidenceDirectoryPlugin(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [

@@ -49,6 +49,7 @@ describe("Navbar public front door", () => {
         "Dati e fonti",
         "Partecipa",
       ]);
+      expect(menu.getByRole("menuitem", { name: "Mappa del sito" })).toHaveAttribute("href", "/guida");
       const active = menu.getByRole("menuitem", { name: "Open data" });
       expect(active).toHaveAttribute("href", "/opendata");
       if (path === "/opendata")
@@ -77,6 +78,7 @@ describe("Navbar public front door", () => {
     const mobile = within(
       screen.getByRole("navigation", { name: "Navigazione mobile" }),
     );
+    expect(mobile.getByRole("link", { name: "Mappa del sito" })).toHaveAttribute("href", "/guida");
     expect(mobile.getByRole("link", { name: "Sedute" })).toHaveAttribute(
       "href",
       "/convocazioni",

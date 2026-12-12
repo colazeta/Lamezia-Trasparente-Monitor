@@ -1,21 +1,40 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Router as WouterRouter } from "wouter";
+import { memoryLocation } from "wouter/memory-location";
 
 import {
   PUBLIC_PROPOSALS,
   filterPublicProposals,
   getProposalPromoters,
+  getCanonicalProposalPresentation,
   getProposalThemes,
 } from "@/data/propostePubbliche";
 import { PropostePubbliche } from "@/pages/PropostePubbliche";
 
 function renderProposteCiviche() {
+  const location = memoryLocation({path:"/proposte-civiche"});
   return render(
-    <WouterRouter>
+    <WouterRouter hook={location.hook} searchHook={location.searchHook}>
       <PropostePubbliche />
     </WouterRouter>,
   );
+}
+
+// Read each result page through the same controls a reader uses. A title
+// outside the first page must still be found, and exclusions apply to all pages.
+function proposalTitles() {
+  const titles: string[] = [];
+  const archive = within(screen.getByRole("region", { name: "Dossier" }));
+  for (let i=0; i<PUBLIC_PROPOSALS.length; i++) {
+    const links=archive.queryAllByRole("link", { name: /^Apri scheda:/ });
+    expect(links.length).toBeLessThanOrEqual(8);
+    titles.push(...links.map(link => link.textContent?.trim() ?? ""));
+    const next=archive.queryAllByRole("button", { name: "Pagina successiva" })[0];
+    if (!next || next.hasAttribute("disabled")) return titles;
+    fireEvent.click(next);
+  }
+  throw new Error("Paginazione senza fine");
 }
 
 describe("proposte civiche", () => {
@@ -81,12 +100,10 @@ describe("proposte civiche", () => {
     const archive = within(screen.getByRole("region", { name: "Dossier" }));
     expect(archive.getAllByText("A chi è rivolta").length).toBeGreaterThan(0);
     expect(screen.queryByText(/^Destinatario$/)).not.toBeInTheDocument();
-    expect(
-      archive.getByText("Pubblicazione digitale di convocazioni e ordini del giorno"),
-    ).toBeInTheDocument();
-    expect(
-      archive.getByText("Sottoscrizione digitale di iniziative, istanze e petizioni"),
-    ).toBeInTheDocument();
+    const titles=proposalTitles();
+    expect(titles).toHaveLength(PUBLIC_PROPOSALS.length);
+    expect(titles).toContain("Pubblicazione digitale di convocazioni e ordini del giorno");
+    expect(titles).toContain("Sottoscrizione digitale di iniziative, istanze e petizioni");
 
     const update = archive.getByRole("complementary", {
       name: "Scordovillo: tre demolizioni e 15 persone ricollocate",
@@ -159,8 +176,9 @@ describe("proposte civiche", () => {
     });
 
     expect(screen.getAllByText("Salute, benessere e assistenza").length).toBeGreaterThan(0);
-    expect(screen.getByText(/Emodinamica H24 strutturale al Giovanni Paolo II/i)).toBeInTheDocument();
-    expect(screen.queryByText(/Continuità e avvio dei tre asili nido comunali/i)).not.toBeInTheDocument();
+    const titles = proposalTitles().join("\n");
+    expect(titles).toMatch(/Emodinamica H24 strutturale al Giovanni Paolo II/i);
+    expect(titles).not.toMatch(/Continuità e avvio dei tre asili nido comunali/i);
   });
 
   it("rende selezionabile GOVE come materia primaria per governo e settore pubblico", () => {
@@ -174,12 +192,9 @@ describe("proposte civiche", () => {
       target: { value: "GOVE" },
     });
 
-    expect(
-      screen.getByText("Pubblicazione digitale di convocazioni e ordini del giorno"),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText(/Emodinamica H24 strutturale al Giovanni Paolo II/i),
-    ).not.toBeInTheDocument();
+    const titles=proposalTitles();
+    expect(titles).toContain("Pubblicazione digitale di convocazioni e ordini del giorno");
+    expect(titles.join("\n")).not.toMatch(/Emodinamica H24 strutturale al Giovanni Paolo II/i);
   });
 
   it("mostra nel filtro solo stati cittadini e non gli stati tecnici", () => {
@@ -202,18 +217,13 @@ describe("proposte civiche", () => {
       target: { value: "presentata" },
     });
 
-    expect(
-      screen.getByText(/Manutenzione e valorizzazione dell.area di Ponte S. Antonio/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText(/Continuità e avvio dei tre asili nido comunali/i),
-    ).not.toBeInTheDocument();
+    const titles=proposalTitles().join("\n");
+    expect(titles).toMatch(/Manutenzione e valorizzazione dell.area di Ponte S. Antonio/i);
+    expect(titles).not.toMatch(/Continuità e avvio dei tre asili nido comunali/i);
     expect(
       screen.queryByRole("heading", { name: /Scordovillo: tre demolizioni/ }),
     ).not.toBeInTheDocument();
-    expect(
-      screen.queryByText(/Sicurezza e vivibilità di Piazza Italia/i),
-    ).not.toBeInTheDocument();
+    expect(titles).not.toMatch(/Sicurezza e vivibilità di Piazza Italia/i);
   });
 
   it("aggiorna il conteggio quando una combinazione di filtri non contiene risultati", () => {
@@ -240,6 +250,13 @@ describe("proposte civiche", () => {
 
     expect(screen.getAllByText(/Intera città · non georeferenziata/i).length).toBeGreaterThan(0);
   });
+
+  it.each(["Filoni", "Promotori"])("conserva tutte le proposte una volta sola per %s", (view) => {
+    renderProposteCiviche();
+    fireEvent.click(screen.getByRole("button", { name: view }));
+    const actual=proposalTitles();
+    expect(actual.sort()).toEqual(PUBLIC_PROPOSALS.map(item=>getCanonicalProposalPresentation(item).title).sort());
+  }, 30000);
 
   it("non include dati personali non necessari nei contenuti descrittivi", () => {
     const serialized = JSON.stringify(PUBLIC_PROPOSALS, (key, value) =>

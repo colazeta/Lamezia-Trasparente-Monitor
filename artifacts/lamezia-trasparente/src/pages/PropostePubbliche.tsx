@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearch } from "wouter";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useSearchParams } from "wouter";
 import {
   ArrowLeft,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Filter,
   Layers3,
   Lightbulb,
@@ -17,7 +19,6 @@ import "./proposals.css";
 import { CivicPracticeCard } from "@/components/civic-practices/CivicPracticeCard";
 import { ProposalArchiveTimeline } from "@/components/ProposalArchiveTimeline";
 import { ProposalDossierCard } from "@/components/ProposalDossierCard";
-import { ProposalMap } from "@/components/ProposalMap";
 import { ScordovilloProgrammeContext } from "@/components/ScordovilloProgrammeContext";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -59,7 +60,14 @@ import {
   type PublicProposal,
 } from "@/data/propostePubbliche";
 
+const ProposalMap = lazy(() =>
+  import("@/components/ProposalMap").then(({ ProposalMap }) => ({
+    default: ProposalMap,
+  })),
+);
+
 const ALL = "all";
+const PAGE_SIZE = 8;
 
 type SelectFilter<T extends string> = typeof ALL | T;
 type ArchiveView = "proposte" | "promotori" | "filoni";
@@ -94,7 +102,60 @@ const indexedText = new Map(
   }),
 );
 
-function ProposalDetail({ proposalId }: { proposalId: string }) {
+function ProposalPager({
+  page,
+  pages,
+  onChange,
+}: {
+  page: number;
+  pages: number;
+  onChange: (page: number) => void;
+}) {
+  if (pages <= 1) return null;
+  return (
+    <div
+      className="proposal-pager"
+      role="group"
+      aria-label="Pagine delle proposte"
+    >
+      <button
+        type="button"
+        aria-label="Pagina precedente"
+        disabled={page === 1}
+        onClick={() => onChange(page - 1)}
+      >
+        <ChevronLeft size={18} aria-hidden="true" />
+      </button>
+      <select
+        value={page}
+        aria-label="Pagina delle proposte"
+        onChange={(event) => onChange(Number(event.currentTarget.value))}
+      >
+        {Array.from({ length: pages }, (_, i) => (
+          <option key={i} value={i + 1}>
+            {i + 1} di {pages}
+          </option>
+        ))}
+      </select>
+      <button
+        type="button"
+        aria-label="Pagina successiva"
+        disabled={page === pages}
+        onClick={() => onChange(page + 1)}
+      >
+        <ChevronRight size={18} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
+function ProposalDetail({
+  proposalId,
+  returnPage,
+}: {
+  proposalId: string;
+  returnPage: number;
+}) {
   const proposal = PUBLIC_PROPOSALS.find((item) => item.id === proposalId);
   return (
     <div className="civic-wrap proposal-detail">
@@ -104,7 +165,11 @@ function ProposalDetail({ proposalId }: { proposalId: string }) {
         path={proposal ? proposalDossierHref(proposal.id) : "/proposte-civiche"}
       />
       <Link
-        href="/proposte-civiche"
+        href={
+          returnPage > 1
+            ? "/proposte-civiche?pagina=" + returnPage
+            : "/proposte-civiche"
+        }
         className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
       >
         <ArrowLeft size={17} aria-hidden="true" />
@@ -136,7 +201,20 @@ function ProposalDetail({ proposalId }: { proposalId: string }) {
 // restores them on Back and on the archive link without exposing the search
 // in the share URL, storing it on disk or mounting an invisible archive.
 export function PropostePubbliche() {
-  const proposalId = new URLSearchParams(useSearch()).get("proposta");
+  const [params, setParams] = useSearchParams();
+  const proposalId = params.get("proposta");
+  // Only the archive page number belongs in history. Keep free text and
+  // filters in memory and leave shared dossier links canonical.
+  const requested = Number(params.get("pagina"));
+  const page = Number.isSafeInteger(requested) && requested > 0 ? requested : 1;
+  const returnPage = useRef(1);
+  function setPage(next: number) {
+    if (next === page && !params.has("pagina")) return;
+    const updated = new URLSearchParams(params);
+    if (next === 1) updated.delete("pagina");
+    else updated.set("pagina", String(next));
+    setParams(updated, { replace: true });
+  }
   const previousId = useRef(proposalId);
   const [calendarYear, setCalendarYear] = useState<string>();
   const [query, setQuery] = useState("");
@@ -229,6 +307,12 @@ export function PropostePubbliche() {
     [filteredProposals],
   );
 
+  const pages = Math.ceil(filteredProposals.length / PAGE_SIZE);
+  const currentPage = Math.min(page, Math.max(pages, 1));
+  useEffect(() => {
+    if (proposalId === null) returnPage.current = currentPage;
+  }, [proposalId, currentPage]);
+
   useEffect(() => {
     const previous = previousId.current;
     previousId.current = proposalId;
@@ -249,7 +333,10 @@ export function PropostePubbliche() {
     }
   }, [proposalId]);
 
-  if (proposalId !== null) return <ProposalDetail proposalId={proposalId} />;
+  if (proposalId !== null)
+    return (
+      <ProposalDetail proposalId={proposalId} returnPage={returnPage.current} />
+    );
 
   const externalProposals = PUBLIC_PROPOSALS.filter(
     (proposal) => proposal.evidenceLevel !== "fonte_interna_documentale",
@@ -273,6 +360,7 @@ export function PropostePubbliche() {
     SCORDOVILLO_DISCUSSION_IDS.some((id) => id === proposal.id),
   );
   const resetFilters = () => {
+    setPage(1);
     setQuery("");
     setCalendarYear(undefined);
     setPaSubject(ALL);
@@ -297,19 +385,45 @@ export function PropostePubbliche() {
     return dates.sort().at(-1) ?? proposal.lastUpdated;
   }
 
-  function dossiers(items: readonly PublicProposal[]) {
-    return items
+  // Keep the entire selection for the map, the calendar, the programme
+  // context and group totals. Only mount the current page of dated entries.
+  const groups =
+    view === "promotori"
+      ? promoterGroups.map((group) => ({
+          id: group.promoterId,
+          label: group.promoter,
+          items: group.proposals,
+        }))
+      : view === "filoni"
+        ? threadGroups.map((group) => ({
+            id: group.threadId,
+            label: group.threadLabel,
+            items: group.proposals,
+          }))
+        : [{ id: "all", label: "", items: filteredProposals }];
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const end = Math.min(start + PAGE_SIZE, filteredProposals.length);
+  let offset = 0;
+  const visibleGroups = groups.flatMap(({ id, label, items }) => {
+    const from = Math.max(0, start - offset);
+    const to = Math.min(end - offset, items.length);
+    offset += items.length;
+    if (to <= from) return [];
+    const rows = items
       .map((proposal) => ({ proposal, date: selectedDate(proposal) }))
       .sort((a, b) => b.date.localeCompare(a.date))
-      .map(({ proposal, date }) => (
-        <ProposalDossierCard
-          key={proposal.id}
-          proposal={proposal}
-          archiveDate={date}
-          archiveMode={timelineMode}
-        />
-      ));
+      .slice(from, to);
+    return [{ id, label, rows, total: items.length, from, to }];
+  });
+  function goToPage(next: number) {
+    setPage(next);
+    const head = document.getElementById("archivio-proposte");
+    head?.focus({ preventScroll: true });
+    head?.scrollIntoView?.({ block: "start" });
   }
+  const pager = (
+    <ProposalPager page={currentPage} pages={pages} onChange={goToPage} />
+  );
 
   return (
     <>
@@ -333,7 +447,10 @@ export function PropostePubbliche() {
                 aria-label="Cerca tra le proposte"
                 placeholder="Argomento o promotore"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setPage(1);
+                  setQuery(event.target.value);
+                }}
               />
             </label>
             <div
@@ -346,7 +463,12 @@ export function PropostePubbliche() {
                   key={value}
                   type="button"
                   aria-pressed={view === value}
-                  onClick={() => setView(value)}
+                  onClick={() => {
+                    if (view !== value) {
+                      setPage(1);
+                      setView(value);
+                    }
+                  }}
                 >
                   {value === "proposte"
                     ? "Proposte"
@@ -386,7 +508,11 @@ export function PropostePubbliche() {
                     La mappa mostra solo le proposte georeferenziate tra i
                     risultati.
                   </p>
-                  <ProposalMap proposals={filteredGeoreferenced} />
+                  <Suspense
+                    fallback={<p role="status">Caricamento della mappa…</p>}
+                  >
+                    <ProposalMap proposals={filteredGeoreferenced} />
+                  </Suspense>
                 </>
               ) : (
                 <p className="my-3 text-sm text-muted-foreground">
@@ -407,7 +533,10 @@ export function PropostePubbliche() {
                 chosenYear={calendarYear}
                 setYear={setCalendarYear}
                 onModeChange={setTimelineMode}
-                onRangeChange={setTimelineRange}
+                onRangeChange={(next) => {
+                  setPage(1);
+                  setTimelineRange(next);
+                }}
               />
               <section aria-labelledby="filtri-proposte">
                 <div className="flex items-center justify-between border-t border-border pt-3">
@@ -420,7 +549,10 @@ export function PropostePubbliche() {
                     <X size={15} aria-hidden="true" /> Reimposta
                   </button>
                 </div>
-                <div className="proposal-filters">
+                <div
+                  className="proposal-filters"
+                  onChangeCapture={() => setPage(1)}
+                >
                   <label>
                     Localizzazione
                     <select
@@ -563,10 +695,11 @@ export function PropostePubbliche() {
               </div>
             </div>
             <section aria-labelledby="archivio-proposte" className="min-w-0">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-3">
                 <h2 id="archivio-proposte" tabIndex={-1}>
                   Dossier
                 </h2>
+                {pager}
                 {(activeFilters > 0 || query) && (
                   <button
                     type="button"
@@ -581,13 +714,19 @@ export function PropostePubbliche() {
                 className="mt-1 text-sm leading-6 text-muted-foreground"
                 aria-live="polite"
               >
-                <span>
-                  {filteredProposals.length}{" "}
-                  {filteredProposals.length === 1
-                    ? "proposta visualizzata"
-                    : "proposte visualizzate"}{" "}
-                  su {PUBLIC_PROPOSALS.length}.
-                </span>{" "}
+                {filteredProposals.length === 0 ? (
+                  <span>
+                    0 proposte visualizzate su {PUBLIC_PROPOSALS.length}.
+                  </span>
+                ) : (
+                  <span>
+                    {start + 1}–{end} di {filteredProposals.length}{" "}
+                    {filteredProposals.length === 1 ? "proposta" : "proposte"}
+                    {filteredProposals.length !== PUBLIC_PROPOSALS.length &&
+                      " su " + PUBLIC_PROPOSALS.length}
+                    .
+                  </span>
+                )}{" "}
                 <span>
                   {filteredGeoreferenced.length}{" "}
                   {filteredGeoreferenced.length === 1
@@ -627,55 +766,35 @@ export function PropostePubbliche() {
                 </Card>
               ) : null}
 
-              {view === "proposte" ? (
-                <div className="mt-3 grid gap-2.5">
-                  {dossiers(filteredProposals)}
-                </div>
-              ) : null}
-
-              {view === "promotori" ? (
-                <div className="mt-4 space-y-5">
-                  {promoterGroups.map((group) => (
-                    <section key={group.promoterId} className="space-y-2">
-                      <div className="flex flex-wrap items-baseline gap-2 border-b border-border pb-1.5">
-                        <h3 className="font-display text-lg font-bold">
-                          {group.promoter}
-                        </h3>
-                        <Badge variant="secondary">
-                          {group.proposals.length}
-                        </Badge>
-                      </div>
-                      <div className="grid gap-2.5">
-                        {dossiers(group.proposals)}
-                      </div>
-                    </section>
-                  ))}
-                </div>
-              ) : null}
-
-              {view === "filoni" ? (
-                <div className="mt-4 space-y-5">
-                  {threadGroups.map((group) => (
-                    <section key={group.threadId} className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-2 border-b border-border pb-1.5">
+              {visibleGroups.map(({ id, label, rows, total, from, to }) => (
+                <div key={id} className="mt-3">
+                  {view !== "proposte" && (
+                    <div className="flex flex-wrap items-center gap-2 pb-2">
+                      {view === "filoni" && (
                         <Layers3
                           className="h-4 w-4 text-primary"
                           aria-hidden="true"
                         />
-                        <h3 className="font-display text-lg font-bold">
-                          {group.threadLabel}
-                        </h3>
-                        <Badge variant="secondary">
-                          {group.proposals.length}
-                        </Badge>
-                      </div>
-                      <div className="grid gap-2.5">
-                        {dossiers(group.proposals)}
-                      </div>
-                    </section>
+                      )}
+                      <h3 className="text-lg font-semibold">{label}</h3>
+                      <Badge variant="secondary">
+                        {rows.length === total
+                          ? total
+                          : from + 1 + "–" + to + " di " + total}
+                      </Badge>
+                    </div>
+                  )}
+                  {rows.map(({ proposal, date }) => (
+                    <ProposalDossierCard
+                      key={proposal.id}
+                      proposal={proposal}
+                      archiveDate={date}
+                      archiveMode={timelineMode}
+                    />
                   ))}
                 </div>
-              ) : null}
+              ))}
+              {pages > 1 && <div className="proposal-pager-end">{pager}</div>}
               <ScordovilloProgrammeContext proposals={filteredProposals} />
             </section>
           </div>

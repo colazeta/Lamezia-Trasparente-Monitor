@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import {
   COMMAND_PALETTE_GROUPS,
+  publicSectionLabel,
   getNavItemStateLabel,
   type NavItem,
 } from "@/components/layout/navSections";
@@ -58,22 +59,15 @@ interface PaletteItem {
 
 const SUPPORT_ITEMS: PaletteItem[] = [
   { href: "/", label: "Home", icon: Home, group: "Navigazione" },
-  {
-    href: "/guida",
-    label: "Centro guida",
-    icon: BookOpen,
-    group: "Navigazione",
-    keywords: "guida aiuto metodo uso sito",
-  },
 ];
 
 function toPaletteItem(item: NavItem, group: string): PaletteItem {
   return {
     href: item.href,
-    label: item.label,
+    label: publicSectionLabel(item.href, item.label),
     icon: item.icon,
     group,
-    keywords: item.keywords,
+    keywords: [item.label, item.keywords].join(" "),
     statusLabel:
       item.state === "available" ? undefined : getNavItemStateLabel(item),
   };
