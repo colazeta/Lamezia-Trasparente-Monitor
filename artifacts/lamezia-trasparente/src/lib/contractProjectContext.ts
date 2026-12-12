@@ -45,6 +45,14 @@ const municipalSources: Record<string, Omit<ProjectContext, "title">> = {
         date: "2025-10-24",
         url: "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ai-creditori-piu-servizi-al-territorio_signed.pdf",
       },
+      {
+        kind: "completion",
+        label: "Pubblicato l’avviso ai creditori per i lavori ultimati",
+        date: "2026-12-04",
+        note: "Il 4 dicembre è la data di pubblicazione dell’avviso. Il documento non indica quando siano terminati i lavori e non attesta collaudo, saldo o apertura al pubblico.",
+        source: "Comune · Avviso ai creditori · pag. 1",
+        url: "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ai-creditori-piu-servizi-al-territorio_signed.pdf#page=1",
+      },
     ],
   },
   A01B55677B: {

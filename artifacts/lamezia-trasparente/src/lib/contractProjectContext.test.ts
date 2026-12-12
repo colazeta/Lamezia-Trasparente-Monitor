@@ -49,6 +49,20 @@ describe("CUP context and CIG-specific notices", () => {
     }
   });
 
+  it("separates the published Più servizi notice from delivery and the framework", () => {
+    const subject = contractProjectContext("A0187A63A4", "C81B21003520001");
+    expect(subject?.events.map((item) => [item.kind, item.date])).toEqual([
+      ["delivery", "2025-10-24"],
+      ["completion", "2026-12-04"],
+    ]);
+    expect(subject?.events[1]).toMatchObject({
+      url: expect.stringMatching(/avviso-ai-creditori-piu-servizi-al-territorio_signed\.pdf#page=1$/),
+      note: expect.stringMatching(/data di pubblicazione.*non indica quando.*collaudo.*saldo/i),
+    });
+    expect(contractProjectContext("91813376F9", "C81B21003520001")?.events).toEqual([]);
+    expect(contractProjectContext("A01B55677B", "C81B21003520001")).toBeNull();
+  });
+
   it("distinguishes publication concerning one property from whole-lot completion", () => {
     const subject = contractProjectContext("A01D5289C5", "C84E21000290001");
     expect(subject?.events).toEqual([
