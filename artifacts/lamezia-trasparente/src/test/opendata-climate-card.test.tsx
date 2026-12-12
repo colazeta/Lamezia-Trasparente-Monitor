@@ -65,7 +65,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(1);
     expect(screen.getByText("1 su 10")).toBeVisible();
     fireEvent.keyDown(search, { key: "Enter" });
-    expect(screen.getByRole("heading", { name: "Famiglie di dataset" })).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "Dati disponibili" })).toHaveFocus();
     const airport = /Apri scheda dataset Traffico aeroportuale mensile/;
     fireEvent.click(screen.getByRole("button", { name: airport }));
     expect(window.location.search).toBe("?tema=mobility-connections&dataset=lamezia-air-traffic-monthly");
@@ -203,7 +203,7 @@ describe("OpenData climate territory card", () => {
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
 
     expect(
-      screen.getByRole("heading", { name: "Famiglie di dataset" }),
+      screen.getByRole("heading", { name: "Dati disponibili" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /Popolazione e societa/i }),
@@ -238,7 +238,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getAllByText("Popolazione").length).toBeGreaterThan(0);
 
     const archiveHeading = screen.getByRole("heading", {
-      name: "Famiglie di dataset",
+      name: "Dati disponibili",
     });
     expect(archiveHeading).toBeInTheDocument();
     expect(
@@ -319,7 +319,7 @@ describe("OpenData climate territory card", () => {
       screen.getByRole("button", { name: /Torna ai dataset/i }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: "Famiglie di dataset" }),
+      screen.queryByRole("heading", { name: "Dati disponibili" }),
     ).not.toBeInTheDocument();
 
     const climateHeadings = screen.getAllByRole("heading", {
@@ -423,7 +423,7 @@ describe("OpenData climate territory card", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
     expect(
-      screen.getByRole("heading", { name: "Famiglie di dataset" }),
+      screen.getByRole("heading", { name: "Dati disponibili" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /Clima e territorio/i }),
@@ -514,7 +514,7 @@ describe("OpenData climate territory card", () => {
     const themes = screen.getByRole("group", { name: "Filtri per tema Open Data" });
     fireEvent.click(within(themes).getByRole("button", { name: /Turismo/i }));
     const dataset = screen.getByRole("button", { name: /Apri scheda dataset.*pernottamenti/i });
-    const archive = screen.getByRole("heading", { name: "Famiglie di dataset" });
+    const archive = screen.getByRole("heading", { name: "Dati disponibili" });
     expect(archive).toHaveFocus();
     expect(dataset.compareDocumentPosition(screen.getByRole("group", {
       name: "Filtri per tema Open Data",
@@ -739,7 +739,7 @@ describe("OpenData climate territory card", () => {
     render(<Opendata />);
     const shortcut = screen.getByRole("link", { name: "Vai ai dataset raccolti qui" });
     const official = screen.getByRole("link", { name: "Cerca sul portale Open Data del Comune" });
-    const heading = screen.getByRole("heading", { name: "Famiglie di dataset" });
+    const heading = screen.getByRole("heading", { name: "Dati disponibili" });
     expect(shortcut).toHaveAttribute("href", `#${heading.id}`);
     expect(heading).toHaveAttribute("tabindex", "-1");
     expect(shortcut.compareDocumentPosition(official) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -772,7 +772,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByRole("link", { name: "Portale comunale" })).toHaveAttribute(
       "href", "https://opendata.comune.lamezia-terme.cz.it",
     );
-    expect(screen.getByRole("heading", { name: "Famiglie di dataset" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Dati disponibili" })).toBeVisible();
   });
 
   it("keeps a reader's query editable if the filtered request fails", async () => {

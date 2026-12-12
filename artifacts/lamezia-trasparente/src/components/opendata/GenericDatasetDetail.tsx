@@ -390,9 +390,9 @@ function buildChartDefinition(
         }),
       },
       data: [
-        { label: "Con indicatori", value: matched },
+        { label: "Con indicatori 2023", value: matched },
         {
-          label: "Solo geometria",
+          label: "Senza indicatori 2023",
           value: Math.max(0, features.length - matched),
         },
       ],

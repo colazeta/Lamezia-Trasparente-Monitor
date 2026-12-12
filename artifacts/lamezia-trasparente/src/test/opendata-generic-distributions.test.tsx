@@ -204,7 +204,7 @@ describe("OpenData generic canonical distributions", () => {
         name: "Copertura degli indicatori ISTAT 2023",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Con indicatori")).toBeInTheDocument();
-    expect(screen.getByText("Solo geometria")).toBeInTheDocument();
+    expect(screen.getByText("Con indicatori 2023")).toBeInTheDocument();
+    expect(screen.getByText("Senza indicatori 2023")).toBeInTheDocument();
   });
 });

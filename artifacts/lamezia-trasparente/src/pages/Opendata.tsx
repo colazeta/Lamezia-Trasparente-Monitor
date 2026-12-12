@@ -634,7 +634,7 @@ function CuratedDatasetList({
       <div className="od-list-heading">
         <h2 id={DATASET_LIST_HEADING_ID} tabIndex={-1}>
           {selectedTheme?.id === "mobility-connections"
-            ? "Dati sulla mobilità" : "Famiglie di dataset"}
+            ? "Dati sulla mobilità" : "Dati disponibili"}
         </h2>
         <span aria-live="polite" aria-atomic="true">
           {selectedTheme && selectedTheme.id !== "mobility-connections"
