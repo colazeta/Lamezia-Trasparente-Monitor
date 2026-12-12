@@ -611,7 +611,6 @@ describe("councilSessionV0", () => {
       expect(session.contextResearch).toEqual(
         expect.objectContaining({
           status: "reviewed_matches",
-          checkedAt: "2026-12-12T05:36:04+01:00",
           media: [],
           articles: expect.arrayContaining([
             expect.objectContaining({
@@ -642,10 +641,39 @@ describe("councilSessionV0", () => {
           ]),
         }),
       );
-      expect(session.contextResearch.articles).toHaveLength(5);
       expect(session.contextResearch.searchNote).toMatch(
-        /Parallel Search.*pagine originali.*agenda_item.*non costituiscono conferme indipendenti.*tre schede della IV Commissione/is,
+        /Parallel Search.*(pagine|articolo) original.*(agenda_item|same_session)/is,
       );
+    }
+
+    const december10IvSession = latestIvSessions.find(
+      (session) => session.scheduledAt.value === "2026-12-10T11:00:00+01:00",
+    );
+    expect(december10IvSession?.contextResearch).toEqual(
+      expect.objectContaining({
+        checkedAt: "2026-12-12T11:31:42+01:00",
+        articles: expect.arrayContaining([
+          expect.objectContaining({
+            publisher: "LameziaInforma",
+            relationship: "same_session",
+            publishedAt: "2026-12-11T14:26:27+01:00",
+          }),
+        ]),
+      }),
+    );
+    expect(december10IvSession?.contextResearch.articles).toHaveLength(6);
+    expect(december10IvSession?.contextResearch.searchNote).toMatch(
+      /10 dicembre.*same_session.*14, 16 e 17 dicembre.*non sono state create nuove schede/is,
+    );
+
+    const otherLatestIvSessions = latestIvSessions.filter(
+      (session) => session.scheduledAt.value !== "2026-12-10T11:00:00+01:00",
+    );
+    for (const session of otherLatestIvSessions) {
+      expect(session.contextResearch.checkedAt).toBe(
+        "2026-12-12T05:36:04+01:00",
+      );
+      expect(session.contextResearch.articles).toHaveLength(5);
     }
 
     const latestVSession = sessions.find(
