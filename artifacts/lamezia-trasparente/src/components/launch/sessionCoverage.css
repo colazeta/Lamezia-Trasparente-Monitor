@@ -155,20 +155,18 @@
     bold 1.12rem Georgia,
     serif;
   letter-spacing: -0.045em;
-  color: #155e63;
-  background: #d6efed;
+  --press-tone: var(--chart-3);
+  background: hsl(var(--press-tone) / 0.13);
+  color: color-mix(in srgb, hsl(var(--press-tone)) 40%, hsl(var(--foreground)));
 }
 .press-mark[data-tone="1"] {
-  background: #e6e8fe;
-  color: #394582;
+  --press-tone: var(--chart-1);
 }
 .press-mark[data-tone="2"] {
-  background: #ffe8d9;
-  color: #8d3e21;
+  --press-tone: var(--chart-2);
 }
 .press-mark[data-tone="3"] {
-  background: #f5e1eb;
-  color: #873962;
+  --press-tone: var(--chart-4);
 }
 .press-headline {
   display: block;

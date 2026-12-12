@@ -1,7 +1,11 @@
 .cdist {
   --ink: hsl(var(--primary));
   --line: hsl(var(--border));
-  --accent: #137f79;
+  --cdist-positive: color-mix(
+    in srgb,
+    hsl(var(--success)) 76%,
+    hsl(var(--foreground))
+  );
   font-variant-numeric: tabular-nums;
   scroll-margin-top: 7rem;
   padding: 1.3rem 0;
@@ -9,9 +13,6 @@
   overflow-wrap: anywhere;
   min-width: 0;
   margin-bottom: 0.75rem;
-}
-.dark .cdist {
-  --accent: #5cd7c9;
 }
 .cdist-head,
 .cdist-head h2,
@@ -87,7 +88,7 @@
   color: var(--ink);
 }
 .cdist-split span:last-child {
-  color: var(--accent);
+  color: var(--cdist-positive);
 }
 .cdist-axis {
   grid-template-columns: 1fr auto 1fr;
@@ -138,7 +139,7 @@
   border-radius: 0.32rem 0.32rem 0 0;
 }
 .cdist-plot[data-awards="false"] button:nth-child(n + 6) i {
-  background: var(--accent);
+  background: var(--cdist-positive);
 }
 .cdist-plot button:disabled {
   color: hsl(var(--muted-foreground));
