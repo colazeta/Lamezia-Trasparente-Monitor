@@ -705,6 +705,17 @@ describe("OpenData climate territory card", () => {
     expect(within(section).queryByRole("button", { name: /Apri scheda dataset/i })).not.toBeInTheDocument();
     expect(within(section).getByText(/Non usare il dato del gestore per prolungare la serie ISPRA/))
       .toBeInTheDocument();
+    const tariff = within(section).getByRole("heading", {
+      name: "TARI 2027: tariffe definitive non confermate",
+    }).parentElement!;
+    expect(within(tariff).getByText(/la Giunta ha proposto al Consiglio/)).toBeVisible();
+    expect(within(tariff).getByText(/avviso di pagamento del Comune/)).toBeVisible();
+    expect(within(tariff).getByRole("link", { name: /Proposta di Giunta n. 287/ }))
+      .toHaveAttribute("href", expect.stringMatching(/display\/288053$/));
+    const mef = new URL(within(tariff).getByRole("link", { name: /Verifica le delibere 2027/ }).getAttribute("href")!);
+    expect(mef.hostname).toBe("www1.finanze.gov.it");
+    expect(mef.searchParams.get("cc")).toBe("M208");
+    expect(mef.searchParams.get("annosel")).toBe("2027");
     const serviceSummary = within(section).getByText("Bonus TARI e compostiera: due misure distinte");
     const serviceInfo = serviceSummary.closest("details")!;
     expect(serviceInfo).not.toHaveAttribute("open");
