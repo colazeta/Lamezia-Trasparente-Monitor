@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { Navbar } from "@/components/layout/Navbar";
@@ -36,6 +42,16 @@ describe("Atlases on the home page and in the public navigation", () => {
       expect(link.closest("details")).toBeNull();
     }
     expect(within(nav).getByText(/Confini stimati/)).toBeVisible();
+  });
+
+  it("focuses the atlas heading when a shared home link loads before the agenda", async () => {
+    window.history.replaceState({}, "", "/#atlanti");
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    render(<Home />);
+    const heading = screen.getByRole("heading", {
+      name: "Gli atlanti di Lamezia",
+    });
+    await waitFor(() => expect(heading).toHaveFocus(), { timeout: 5000 });
   });
 
   it.each(["desktop", "mobile"])(

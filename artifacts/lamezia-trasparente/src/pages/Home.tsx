@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Link } from "wouter";
 import {
   CalendarDays,
@@ -90,6 +90,23 @@ const QUICK_LINKS = [
   { href: "/opendata", label: "Open Data", icon: Database },
 ] as const;
 
+// On a shared /#atlanti URL the browser looks for the heading before the
+// lazy home page exists. Wait for the agenda above it to take its final space.
+function RestoreAtlasAnchor() {
+  useEffect(() => {
+    if (window.location.hash !== "#atlanti") return;
+    const target = document.getElementById("atlanti");
+    if (
+      document.activeElement !== document.body &&
+      document.activeElement !== target
+    )
+      return;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView?.({ block: "start" });
+  }, []);
+  return null;
+}
+
 export function Home() {
   return (
     <div className="civic-service-home">
@@ -176,6 +193,7 @@ export function Home() {
             }
           >
             <HomeSessions />
+            <RestoreAtlasAnchor />
           </Suspense>
           <div className="home-follow">
             <HomeContracts />
