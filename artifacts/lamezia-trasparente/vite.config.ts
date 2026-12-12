@@ -1,3 +1,4 @@
+import { openDataPreviews } from "./open-data-previews";
 import { municipalContractEvents } from "./src/lib/municipalContractEvents";
 import { buildJourneys } from "./src/lib/buildJourneys";
 import { buildContractIndex, CONTRACT_INDEX_PATH, CONTRACT_NEWS_PATH } from "./src/lib/contractIndex";
@@ -352,6 +353,7 @@ function evidenceDirectoryPlugin(): Plugin {
 export default defineConfig({
   base: basePath,
   plugins: [
+    openDataPreviews(),
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),

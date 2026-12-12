@@ -249,7 +249,7 @@ try {
     const census = document.querySelector("#famiglie-componenti-title");
     return reference?.innerText.includes("28.885 famiglie") &&
       reference.innerText.includes("Non è una misura della variazione dal 2023") &&
-      census?.innerText.includes("Distribuzione 2023") &&
+      census?.innerText.includes("Famiglie per numero di componenti 2023") &&
       reference.querySelector("a")?.href === "https://www.opendata.maggioli.cloud/dataset/comune-di-lamezia-terme---famiglie-totali";
   `, [municipalHouseholds]));
   await checkLayout(`${municipalHouseholds} a`);

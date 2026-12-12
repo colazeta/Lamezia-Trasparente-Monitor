@@ -104,7 +104,7 @@ export function Promessometro() {
     <>
       <PageMeta
         title="Programma del sindaco"
-        description="Le proposte di Mario Murone e delle liste collegate alle elezioni comunali del 2025, con le pagine del programma e gli atti da cercare."
+        description="Le proposte di Mario Murone e delle liste collegate alle elezioni comunali del 2025, con le fonti su discussioni, atti e risultati osservati."
         path="/promessometro"
       />
       <CivicDirectory

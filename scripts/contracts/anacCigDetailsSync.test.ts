@@ -15,6 +15,8 @@ const row: CigDetail = {
   cig: "B123456789",
   acquiredAt: at,
   tenderId: "1234",
+  tenderTotal: 700000,
+  ordinaryProcurement: true,
   contractType: "Servizi",
   primary: { code: "85312110-3" },
 };
@@ -24,6 +26,8 @@ test("never replace a verified CIG with an older, truncated or unchanged respons
   assert.deepEqual(
     mergeDetails(good, [
       { ...row, acquiredAt },
+      { ...row, acquiredAt, tenderTotal: undefined },
+      { ...row, acquiredAt, ordinaryProcurement: undefined },
       { ...row, acquiredAt, primary: undefined },
       { ...row, tenderId: "abc", acquiredAt: "2026-12-01T00:00:00.000Z" },
     ]),
