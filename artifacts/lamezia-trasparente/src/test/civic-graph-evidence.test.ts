@@ -31,6 +31,44 @@ describe("civic graph evidence assessment", () => {
     );
   });
 
+  it("does not combine an unlocated primary source with a secondary reference to verify a nominal vote", () => {
+    const assessment = assessCivicRelationEvidence(
+      {
+        verificationStatus: "verified",
+        sources: [
+          { type: "primary", id: " ", url: " ", label: "Verbale" },
+          { type: "secondary", id: "synthetic-press-summary" },
+        ],
+        quality: "direct_document",
+      },
+      "nominal_vote",
+    );
+
+    expect(assessment.strongestSourceType).toBe("primary");
+    expect(assessment.canShowAsVerified).toBe(false);
+    expect(assessment.effectiveStatus).toBe("missing_source");
+    expect(assessment.reasonCodes).toContain("punctual_source_required");
+  });
+
+  it.each([
+    { type: "primary" as const, id: "synthetic-roll-call-document" },
+    { type: "primary" as const, url: "https://example.invalid/roll-call" },
+  ])("accepts a nominal vote only with a referenced primary source: %o", (primary) => {
+    const assessment = assessCivicRelationEvidence(
+      {
+        verificationStatus: "verified",
+        sources: [primary, { type: "secondary", id: "synthetic-summary" }],
+        quality: "direct_document",
+      },
+      "nominal_vote",
+    );
+
+    expect(assessment.canShowAsVerified).toBe(true);
+    expect(assessment.effectiveStatus).toBe("verified");
+    expect(assessment.reasonCodes).toContain("verified_primary_source");
+    expect(assessment.reasonCodes).not.toContain("punctual_source_required");
+  });
+
   it("allows an attributed intervention with a punctual primary source to be shown as verified", () => {
     const assessment = assessCivicRelationEvidence(
       {
