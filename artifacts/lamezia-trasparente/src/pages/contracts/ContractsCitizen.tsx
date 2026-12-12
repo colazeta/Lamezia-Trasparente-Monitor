@@ -14,7 +14,9 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { formatDateTime } from "./contractValues";
+import { lotOf, referenceDay } from "@/lib/contractIndex";
+import { useContractIndex } from "@/lib/useContractIndex";
+import { formatDate, formatDateTime } from "./contractValues";
 import { Link, useLocation } from "wouter";
 import { useContractFilters } from "./useContractFilters";
 
@@ -52,6 +54,8 @@ const InterventionsMap = lazy(() =>
 );
 
 export function Contracts() {
+  const listStart = useRef<HTMLDivElement>(null);
+  const index = useContractIndex("register");
   const searchInput = useRef<HTMLInputElement>(null);
   const { read, update } = useContractFilters();
   const search = read("q");
@@ -87,27 +91,11 @@ export function Contracts() {
     const next: Record<string, string | number> = {};
     if (debouncedSearch) next.search = debouncedSearch;
     if (procedureType !== "all") next.procedureType = procedureType;
-    if (minAmount && !Number.isNaN(Number(minAmount)))
-      next.minAmount = Number(minAmount);
-    if (maxAmount && !Number.isNaN(Number(maxAmount)))
-      next.maxAmount = Number(maxAmount);
-    if (from) next.from = from;
-    if (to) next.to = to;
     if (themeId !== "all") next.themeId = Number(themeId);
     if (quartiere !== "all") next.quartiere = quartiere;
     if (acquisitionTool !== "all") next.acquisitionTool = acquisitionTool;
     return next;
-  }, [
-    acquisitionTool,
-    debouncedSearch,
-    from,
-    maxAmount,
-    minAmount,
-    procedureType,
-    quartiere,
-    themeId,
-    to,
-  ]);
+  }, [acquisitionTool, debouncedSearch, procedureType, quartiere, themeId]);
 
   const {
     data: contractsData,
@@ -116,8 +104,26 @@ export function Contracts() {
   } = useListContracts(filters);
   const contractsUnavailable =
     contractsError || (!isLoading && !Array.isArray(contractsData));
-  const contracts = asApiList<Contract>(contractsData);
   const { data: feedStatus } = useGetContractsFeedStatus();
+  const register =
+    index?.generatedAt === feedStatus?.lastUpdatedAt ? index : undefined;
+  const refs = register?.refs;
+  const contracts = useMemo(
+    () =>
+      asApiList<Contract>(contractsData).filter((contract) => {
+        const day = referenceDay(contract, refs);
+        if (from && (!day || day < from)) return false;
+        if (to && (!day || day > to)) return false;
+        const value =
+          contract.amount > 0 ? contract.amount : lotOf(contract, refs);
+        if (minAmount && (value == null || value < Number(minAmount)))
+          return false;
+        if (maxAmount && (value == null || value > Number(maxAmount)))
+          return false;
+        return true;
+      }),
+    [contractsData, refs, minAmount, maxAmount, from, to],
+  );
 
   // Dossiers are needed only for these two filters, not on initial entry.
   const visibleContracts = useMemo(() => {
@@ -132,13 +138,22 @@ export function Contracts() {
   }, [contracts, identifierFilter, lifecycleFilter]);
 
   const sortableAmounts = visibleContracts.some(({ amount }) => amount > 0);
+  const sortableLots = visibleContracts.some(
+    (contract) => lotOf(contract, refs) != null,
+  );
   const requestedOrder = read("ordine");
   const order =
-    requestedOrder === "importo" && !sortableAmounts
+    (requestedOrder === "importo" && !sortableAmounts) ||
+    (requestedOrder === "lotto" && !sortableLots)
       ? "recenti"
       : requestedOrder;
   const orderedContracts = useMemo(() => {
     const rows = [...visibleContracts];
+    if (order === "lotto") {
+      return rows.sort(
+        (a, b) => (lotOf(b, refs) ?? -1) - (lotOf(a, refs) ?? -1),
+      );
+    }
     if (order === "importo") {
       return rows.sort(
         (a, b) => (b.amount > 0 ? b.amount : 0) - (a.amount > 0 ? a.amount : 0),
@@ -146,13 +161,22 @@ export function Contracts() {
     }
     const direction = order === "meno-recenti" ? 1 : -1;
     return rows.sort((a, b) => {
-      const first = Date.parse(a.awardDate);
-      const second = Date.parse(b.awardDate);
+      const first = Date.parse(referenceDay(a, refs) ?? "");
+      const second = Date.parse(referenceDay(b, refs) ?? "");
       if (!Number.isFinite(first) || !Number.isFinite(second))
         return Number(Number.isFinite(second)) - Number(Number.isFinite(first));
       return direction * (first - second);
     });
-  }, [order, visibleContracts]);
+  }, [order, refs, visibleContracts]);
+
+  const pageSize = 20;
+  const pages = Math.ceil(orderedContracts.length / pageSize);
+  const currentPage = Math.max(1, Math.min(Number(read("pagina")), pages));
+  function goToPage(page: number) {
+    update("pagina", String(page));
+    listStart.current?.focus({ preventScroll: true });
+    listStart.current?.scrollIntoView?.({ block: "start" });
+  }
 
   const signalContext = useMemo(
     () => buildSignalContext(contracts),
@@ -247,7 +271,39 @@ export function Contracts() {
       </header>
 
       <div className="contract-notes">
-        <p>Ultimo aggiornamento: {formatDateTime(feedStatus?.lastUpdatedAt)}</p>
+        {register?.acquiredAt ? (
+          <details className="contract-sources">
+            <summary>
+              ANAC · ultima pubblicazione{" "}
+              {formatDate(register.lastPublication, "short")} · Copertura
+              parziale
+              <ChevronDown size={16} aria-hidden="true" />
+            </summary>
+            <p>
+              Acquisizione ANAC del {formatDateTime(register.acquiredAt)}. Nei{" "}
+              {register.archives} archivi consultati abbiamo trovato{" "}
+              {register.anac} CIG del Comune. L’Albo storico ne riporta{" "}
+              {register.local}, con {register.overlap} in comune. Ultimo atto
+              dell’Albo del {formatDate(register.lastAct)}.
+            </p>
+            <p>
+              Il valore del lotto indicato da ANAC può differire dalla somma
+              aggiudicata e da quella pagata. La data in elenco è quella
+              dell’ultimo atto o della pubblicazione della gara. Se la
+              pubblicazione manca, usiamo la data dell’esito, dove disponibile.
+            </p>
+            <a
+              href={BDNCP_APPALTI_URL}
+              className="font-semibold text-primary underline"
+            >
+              Consulta ANAC
+            </a>
+          </details>
+        ) : (
+          <p>
+            Ultimo aggiornamento: {formatDateTime(feedStatus?.lastUpdatedAt)}
+          </p>
+        )}
         <p>
           I dati mancanti non sono trattati come zero e non indicano
           irregolarità.
@@ -374,7 +430,13 @@ export function Contracts() {
                   </div>
                 </FilterGroup>
 
-                <FilterGroup label="Importo">
+                <FilterGroup
+                  label={
+                    register
+                      ? "Importo del contratto o, se assente, del lotto"
+                      : "Importo"
+                  }
+                >
                   <div className="grid grid-cols-2 gap-2">
                     <Input
                       type="number"
@@ -549,8 +611,16 @@ export function Contracts() {
             </div>
           </div>
 
-          <div className="contract-toolbar">
-            <CitizenSummary contracts={contracts} loading={isLoading} />
+          <div
+            className="contract-toolbar scroll-mt-24"
+            ref={listStart}
+            tabIndex={-1}
+          >
+            <CitizenSummary
+              contracts={contracts}
+              loading={isLoading}
+              refs={refs}
+            />
             <div
               className={
                 visibleContracts.length === contracts.length &&
@@ -579,6 +649,9 @@ export function Contracts() {
                 >
                   <option value="recenti">Più recenti</option>
                   <option value="meno-recenti">Meno recenti</option>
+                  {sortableLots && (
+                    <option value="lotto">Valore del lotto più alto</option>
+                  )}
                   {sortableAmounts && (
                     <option value="importo">Importo maggiore</option>
                   )}
@@ -610,11 +683,37 @@ export function Contracts() {
             </details>
           )}
           <ContractsList
-            contracts={orderedContracts}
+            contracts={orderedContracts.slice(
+              (currentPage - 1) * pageSize,
+              currentPage * pageSize,
+            )}
+            refs={refs}
             signalsByContractId={signalsByContractId}
             loading={isLoading}
             onOpen={openContract}
           />
+
+          {pages > 1 && (
+            <nav aria-label="Pagine dei contratti" className="contract-paging">
+              <button
+                type="button"
+                disabled={currentPage === 1}
+                onClick={() => goToPage(currentPage - 1)}
+              >
+                Indietro
+              </button>
+              <span aria-live="polite">
+                Pagina {currentPage} di {pages}
+              </span>
+              <button
+                type="button"
+                disabled={currentPage === pages}
+                onClick={() => goToPage(currentPage + 1)}
+              >
+                Avanti
+              </button>
+            </nav>
+          )}
 
           {locatedContracts.length > 0 ? (
             <div className="mt-6 border-y border-border">

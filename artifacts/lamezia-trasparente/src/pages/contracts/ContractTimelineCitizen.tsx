@@ -160,10 +160,15 @@ function TimelineItem({
         </div>
         <div className="mt-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">{event.tipologia}</div>
         <h3 className="mt-1 font-display text-base font-semibold leading-snug text-foreground">{event.oggetto}</h3>
-        {event.estimatedAmount != null ? (
+        {event.estimatedAmount != null && (!event.progressivo?.startsWith("ANAC:") || event.estimatedAmount > 0) ? (
           <div className="mt-2 text-sm font-medium text-foreground">
-            Importo citato: {formatEuro(event.estimatedAmount)}{" "}
-            <span className="text-xs font-normal text-muted-foreground">(stima automatica)</span>
+            {event.progressivo?.startsWith("ANAC:") ? (
+              <>Valore del lotto ANAC {formatEuro(event.estimatedAmount)}</>
+            ) : (
+              <>Importo citato: {formatEuro(event.estimatedAmount)}{" "}
+                <span className="text-xs font-normal text-muted-foreground">(stima automatica)</span>
+              </>
+            )}
           </div>
         ) : null}
         {retrievable ? (

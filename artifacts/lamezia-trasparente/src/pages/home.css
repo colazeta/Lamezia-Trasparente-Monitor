@@ -277,3 +277,24 @@
 @media (prefers-reduced-motion: reduce) {
   .civic-service-paths a > svg:last-child, .home-search form button { transition:none; }
 }
+
+.home-contracts { margin-bottom: 1.8rem; }
+.home-contracts h2 { display: flex; align-items: center; min-height: 2.75rem; margin-bottom: .85rem; }
+.home-contracts li { border-top: 1px solid hsl(var(--border)); }
+.home-contracts li a { display: grid; position: relative; gap: .3rem; padding: 1rem 1.75rem 1rem 0; }
+.home-contracts li svg { position: absolute; top: 1.1rem; right: 0; color: hsl(var(--primary)); }
+.home-contract-meta { display: flex; gap: .25rem 1rem; flex-wrap: wrap; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.home-contract-meta time { color: hsl(var(--primary)); font-weight: 650; }
+.home-contracts small { font: .78rem var(--app-font-mono); color: hsl(var(--muted-foreground)); }
+.home-contracts strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 1.055rem;
+  font-weight: 560;
+  line-height: 1.38;
+  letter-spacing: -.02em;
+}
+.home-contracts a:hover strong { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: .18em; }
