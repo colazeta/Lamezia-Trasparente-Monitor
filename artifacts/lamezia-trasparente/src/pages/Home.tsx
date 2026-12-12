@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import {
   CalendarDays,
@@ -90,24 +90,38 @@ const QUICK_LINKS = [
   { href: "/opendata", label: "Open Data", icon: Database },
 ] as const;
 
-// On a shared /#atlanti URL the browser looks for the heading before the
-// lazy home page exists. Wait for the agenda above it to take its final space.
-function RestoreAtlasAnchor() {
+export function Home() {
+  const bulletin = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (window.location.hash !== "#atlanti") return;
+    // Cold fragment links arrive before the lazy page. Sessions and contracts
+    // can then change the height above the heading independently.
     const target = document.getElementById("atlanti");
+    if (!target || window.location.hash !== "#atlanti") return;
     if (
       document.activeElement !== document.body &&
       document.activeElement !== target
     )
       return;
-    target?.focus({ preventScroll: true });
-    target?.scrollIntoView?.({ block: "start" });
+    target.focus({ preventScroll: true });
+    target.scrollIntoView?.({ block: "start" });
+    if (!bulletin.current || typeof ResizeObserver === "undefined") return;
+    let position = window.scrollY;
+    const observer = new ResizeObserver(() => {
+      // Leave manual scrolling, focus changes and history navigation alone.
+      if (
+        document.activeElement !== target ||
+        window.location.hash !== "#atlanti" ||
+        window.scrollY !== position
+      ) {
+        observer.disconnect();
+        return;
+      }
+      target.scrollIntoView?.({ block: "start" });
+      position = window.scrollY;
+    });
+    observer.observe(bulletin.current);
+    return () => observer.disconnect();
   }, []);
-  return null;
-}
-
-export function Home() {
   return (
     <div className="civic-service-home">
       <PageMeta
@@ -184,7 +198,7 @@ export function Home() {
           </a>
         </nav>
 
-        <div className="civic-bulletin">
+        <div className="civic-bulletin" ref={bulletin}>
           <Suspense
             fallback={
               <div className="home-agenda-loading" role="status">
@@ -193,7 +207,6 @@ export function Home() {
             }
           >
             <HomeSessions />
-            <RestoreAtlasAnchor />
           </Suspense>
           <div className="home-follow">
             <HomeContracts />
