@@ -11,6 +11,7 @@ const archive =
 const journeys = {
   B123456780: {
     id: 1,
+    headline: "Scuola",
     method: "Affidamento diretto",
     outcome: "AGGIUDICATA",
     awardAmount: 1200,
@@ -54,7 +55,7 @@ const journeys = {
 const contracts = Object.entries(journeys).map(([cig, row]) => ({
   id: row.id,
   cig,
-  title: ["Scuola", "Giardino", "Palestra"][row.id - 1],
+  title: ["Ristrutturazione del plesso", "Giardino", "Palestra"][row.id - 1],
   supplier: "Non disponibile",
   amount: 0,
   procedureType:
@@ -102,9 +103,17 @@ vi.mock("@workspace/api-client-react", async (importOriginal) => ({
   useListThemes: () => ({ data: [] }),
   useGetContractsFeedStatus: () => ({ data: { lastUpdatedAt: stamp } }),
   // The worker only knows the local procedure for a CIG shared by both sources.
-  useListContracts: ({ procedureType }: { procedureType?: string }) => ({
+  useListContracts: ({
+    procedureType,
+    search,
+  }: {
+    procedureType?: string;
+    search?: string;
+  }) => ({
     data: contracts.filter(
-      (c) => !procedureType || c.procedureType === procedureType,
+      (c) =>
+        (!procedureType || c.procedureType === procedureType) &&
+        (!search || c.title?.toLowerCase().includes(search.toLowerCase())),
     ),
   }),
 }));
@@ -123,6 +132,14 @@ describe("Contract observation register", () => {
   beforeEach(() => {
     window.history.replaceState(null, "", "/contratti");
   });
+
+  it.each(["scuola", "PLESSO", "C83I22000170006", "B123456780"])(
+    "searches short and original titles, CUPs and CIGs for %s",
+    (term) => {
+      list("q=" + term);
+      expect(results()).toEqual(["Scuola"]);
+    },
+  );
 
   it("uses the ANAC publication year, preserves other parameters and restores the selected step", () => {
     const page = list("pagina=2&src=home");

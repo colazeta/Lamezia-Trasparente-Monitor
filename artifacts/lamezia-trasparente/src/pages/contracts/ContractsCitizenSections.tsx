@@ -286,7 +286,9 @@ export function ContractsList({
                   <span>{contract.supplier}</span>
                 ) : (
                   <span className="sr-only">
-                    {contract.supplier || "Operatore non indicato"}
+                    {row
+                      ? "Operatore da verificare negli atti"
+                      : contract.supplier || "Operatore non indicato"}
                   </span>
                 )}
                 {contract.cig && (

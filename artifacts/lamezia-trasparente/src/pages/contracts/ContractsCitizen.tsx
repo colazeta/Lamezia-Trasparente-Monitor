@@ -104,7 +104,7 @@ export function Contracts() {
 
   const filters = useMemo(() => {
     const next: Record<string, string | number> = {};
-    if (debouncedSearch) next.search = debouncedSearch;
+    if (configuredApiBaseUrl && debouncedSearch) next.search = debouncedSearch;
     if (configuredApiBaseUrl && procedureType !== "all")
       next.procedureType = procedureType;
     if (themeId !== "all") next.themeId = Number(themeId);
@@ -126,14 +126,36 @@ export function Contracts() {
   const refs = register?.refs;
   const observation = register?.observation;
   const journeys = observation?.journeys;
+  // Static searches also cover verified short titles and CUPs added by the index.
+  // An external API remains responsible for its own search and pagination.
+  const localSearch = configuredApiBaseUrl
+    ? ""
+    : debouncedSearch.trim().toLocaleLowerCase("it");
   const contracts = useMemo(
     () =>
       asApiList<Contract>(contractsData).filter((contract) => {
+        const journey = getJourney(contract, journeys);
+        if (
+          localSearch &&
+          ![
+            contract.title,
+            contract.description,
+            contract.supplier,
+            contract.cig,
+            contract.cup,
+            journey?.headline,
+            journey?.cup,
+          ]
+            .join(" ")
+            .toLocaleLowerCase("it")
+            .includes(localSearch)
+        )
+          return false;
         const day = referenceDay(contract, refs);
         if (from && (!day || day < from)) return false;
         if (to && (!day || day > to)) return false;
         const value =
-          getJourney(contract, journeys)?.awardAmount ??
+          journey?.awardAmount ??
           (contract.amount > 0 ? contract.amount : lotOf(contract, refs));
         if (minAmount && (value == null || value < Number(minAmount)))
           return false;
@@ -141,7 +163,16 @@ export function Contracts() {
           return false;
         return true;
       }),
-    [contractsData, refs, journeys, minAmount, maxAmount, from, to],
+    [
+      contractsData,
+      refs,
+      journeys,
+      localSearch,
+      minAmount,
+      maxAmount,
+      from,
+      to,
+    ],
   );
 
   const publicationYear = (contract: Contract) =>
