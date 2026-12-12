@@ -72,6 +72,24 @@ function observe({
 }
 
 describe("contract evidence by CIG", () => {
+  it("shows Nike SAL 1 as a recorded liquidation, not as payment", () => {
+    const works = "B63A87D3EA";
+    const otherLot = "B4A8CE6CE1";
+    const rows = observe({ contracts: [
+      { id: 1, cig: works, cup: "C86F24000150006" },
+      { id: 2, cig: otherLot, cup: "C86F24000150006" },
+    ] });
+    const sal1 = rows[works]?.events.filter((event) => event.date === "2026-05-19");
+    expect(sal1).toEqual([expect.objectContaining({
+      kinds: ["progress", "liquidation"],
+      source: "Comune · R.G. 747/2026 · pag. 6",
+      label: expect.stringMatching(/SAL 1.*117.580,10.*IVA/),
+      url: expect.stringMatching(/18-05-2026\.pdf#page=6$/),
+    })]);
+    expect(hasStep(rows[works], "payment")).toBe(false);
+    expect(rows[otherLot]?.events.some((event) => event.source.includes("747/2026"))).toBe(false);
+  });
+
   it("keeps an outcome notice distinct from the award date and amount", () => {
     const row = observe({ outcome: "AGGIUDICATA" })[cig];
     expect(hasEvidence(row, "aggiudicata")).toBe(true);

@@ -2,16 +2,31 @@ import snapshot from "../../../../data/public/canonical/civic-snapshot.json";
 import { contractPlan } from "./contractPlans";
 
 type ProjectEvent = {
-  kind: "delivery" | "partial";
+  kind: "delivery" | "partial" | "progress";
+  also?: "liquidation";
+  source?: string;
   label: string;
   date: string;
   url: string;
 };
 type ProjectContext = { cup: string; title: string; events: ProjectEvent[] };
 
-// Exact CIG references in the signed notices used by pnrrEvidenceTimeline.
+// Exact CIG references verified in signed notices and municipal determinations.
 // The contract index is built in Node, outside the UI and its route aliases.
-const signedNotices: Record<string, Omit<ProjectContext, "title">> = {
+const municipalSources: Record<string, Omit<ProjectContext, "title">> = {
+  B63A87D3EA: {
+    cup: "C86F24000150006",
+    events: [
+      {
+        kind: "progress",
+        also: "liquidation",
+        label: "SAL 1 dei lavori: disposta la liquidazione di 117.580,10 € IVA inclusa",
+        date: "2026-05-19",
+        source: "Comune · R.G. 747/2026 · pag. 6",
+        url: "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/pnrr/realizzazione-asilo-nido-nike/lavori-relativi-all-intervento-di-realizzazione-asilo-nido-nike-liquidazione-sal-n-1-atto-n-78-del-18-05-2026.pdf#page=6",
+      },
+    ],
+  },
   A0187A63A4: {
     cup: "C81B21003520001",
     events: [
@@ -53,7 +68,7 @@ export function contractProjectContext(
   cup: string | null | undefined,
 ): ProjectContext | null {
   const code = cig.trim().toUpperCase();
-  const notice = signedNotices[code];
+  const notice = municipalSources[code];
   const planCup = contractPlan(code)?.cup;
   if (notice && planCup && notice.cup !== planCup) return null;
   const linkedCup = notice?.cup ?? planCup;

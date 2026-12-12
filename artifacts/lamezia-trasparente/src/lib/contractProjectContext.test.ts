@@ -7,7 +7,6 @@ describe("CUP context and CIG-specific notices", () => {
       contractProjectContext("B63A87D3EA", "C86F24000150006"),
     ).toMatchObject({
       title: expect.stringMatching(/NIKE/),
-      events: [],
     });
     expect(
       contractProjectContext("B4A8CE6CE1", "C86F24000150006")?.events,
@@ -16,6 +15,23 @@ describe("CUP context and CIG-specific notices", () => {
     expect(contractProjectContext("B63A87D3EA", "C84E21000290001")).toBeNull();
     expect(contractProjectContext("B123456789", "C86F2400015000")).toBeNull();
     expect(contractProjectContext("B123456789", null)).toBeNull();
+  });
+
+  it("links Nike SAL 1 only to the works contract and its verified project", () => {
+    const subject = contractProjectContext("B63A87D3EA", "C86F24000150006");
+    expect(subject?.events).toEqual([
+      expect.objectContaining({
+        kind: "progress",
+        also: "liquidation",
+        date: "2026-05-19",
+        label: expect.stringContaining("117.580,10"),
+        source: "Comune · R.G. 747/2026 · pag. 6",
+        url: expect.stringMatching(/18-05-2026\.pdf#page=6$/),
+      }),
+    ]);
+    expect(contractProjectContext("B9D855CBB2", "C86F24000150006")?.events).toEqual([]);
+    expect(contractProjectContext("B4A8CE6CE1", "C86F24000150006")?.events).toEqual([]);
+    expect(contractProjectContext("B63A87D3EA", "C86F25000170004")).toBeNull();
   });
 
   it("distinguishes publication concerning one property from whole-lot completion", () => {
