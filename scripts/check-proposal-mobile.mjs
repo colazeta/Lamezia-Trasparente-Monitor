@@ -1286,6 +1286,13 @@ try {
         res.writeHead(400).end();
         return;
       }
+      if (req.url.startsWith("/api/")) {
+        // Vite's HTML fallback is not an API response. Auxiliary routes are
+        // out of scope here; exercise the production unavailable-JSON path.
+        res.writeHead(503, { "content-type": "application/json" });
+        res.end(JSON.stringify({ status: "unavailable" }));
+        return;
+      }
       const result = await fetch(app + req.url, {
         headers: { accept: req.headers.accept ?? "*/*" },
         signal: AbortSignal.timeout(10_000),
@@ -1313,7 +1320,9 @@ try {
         return {path: location.pathname, headings: [...document.querySelectorAll('h1,h2')]
           .slice(0,4).map(h => h.textContent), timeline: !!document.querySelector('[data-testid="timeline-event"]')};
       `);
-      throw new Error(`ANAC preview: ${JSON.stringify({ ...state, storylineReads })}`, { cause: error });
+      const logs = await request(`${session}/log`, "POST", { type: "browser" }).catch(() => []);
+      const renderError = logs.filter(entry => entry.message.includes("Public preview render error")).at(-1)?.message;
+      throw new Error(`ANAC preview: ${JSON.stringify({ ...state, storylineReads, renderError })}`, { cause: error });
     }
     assert.ok(storylineReads > 0, "Must exercise the same-origin built storyline");
     await checkLayout(anacLink);
