@@ -291,20 +291,38 @@ describe("councilSessionV0", () => {
   });
 
   it("keeps the presidency notice separate from the four official decisions and the unverified minutes", () => {
-    const session = findCouncilSessionV0ReviewedRecord("albo-2026-2491-consiglio-comunale-2026-07-21");
+    const session = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-2491-consiglio-comunale-2026-07-21",
+    );
     expect(session?.scheduledAt.value).toBe("2026-07-21");
     expect(session?.scheduledAt.limit).toContain("12:08");
     expect(session?.sessionStatus.value).toBe("svolta");
     expect(session?.agenda.sourceStatus).toBe("verificato");
     expect(session?.agenda.value).toHaveLength(4);
-    expect(session?.agenda.sourceUrl).toBe("https://www.delibo.it/api/documento/5Eu0Aj-byUOURwi2");
+    expect(session?.agenda.sourceUrl).toBe(
+      "https://www.delibo.it/api/documento/5Eu0Aj-byUOURwi2",
+    );
     expect(session?.minutesOrReport.value).toBeNull();
     expect(session?.recording.value).toBeNull();
-    expect(session?.provenance?.sourceReviewStatus).toBe("reviewed_against_official_decisions");
-    const sources = [session?.provenance, ...(session?.provenance?.supplementalEvidence ?? [])];
-    expect(sources.map((source) => source?.publicationNumber)).toEqual(["2026/2491", "2026/2492", "2026/2503", "2026/2504"]);
-    expect(sources.every((source) => source?.archivedDocumentUrl === null)).toBe(true);
-    expect(new Set(sources.map((source) => source?.documentSha256)).size).toBe(4);
+    expect(session?.provenance?.sourceReviewStatus).toBe(
+      "reviewed_against_official_decisions",
+    );
+    const sources = [
+      session?.provenance,
+      ...(session?.provenance?.supplementalEvidence ?? []),
+    ];
+    expect(sources.map((source) => source?.publicationNumber)).toEqual([
+      "2026/2491",
+      "2026/2492",
+      "2026/2503",
+      "2026/2504",
+    ]);
+    expect(
+      sources.every((source) => source?.archivedDocumentUrl === null),
+    ).toBe(true);
+    expect(new Set(sources.map((source) => source?.documentSha256)).size).toBe(
+      4,
+    );
   });
 
   it("materializes the 27 November V Commission notice from the current official Albo", () => {
@@ -421,7 +439,8 @@ describe("councilSessionV0", () => {
 
     expect(
       sessions.find(
-        (session) => session.id === "albo-2026-289929-commissione-iv-2026-12-11",
+        (session) =>
+          session.id === "albo-2026-289929-commissione-iv-2026-12-11",
       )?.agenda.value,
     ).toEqual([
       "Regolamento per la disciplina delle arti di strada.",
@@ -592,7 +611,7 @@ describe("councilSessionV0", () => {
       expect(session.contextResearch).toEqual(
         expect.objectContaining({
           status: "reviewed_matches",
-          checkedAt: "2026-12-10T17:31:41+01:00",
+          checkedAt: "2026-12-12T05:36:04+01:00",
           media: [],
           articles: expect.arrayContaining([
             expect.objectContaining({
@@ -610,10 +629,20 @@ describe("councilSessionV0", () => {
               relationship: "agenda_item",
               publishedAt: "2026-12-10T09:08:00+01:00",
             }),
+            expect.objectContaining({
+              publisher: "Corriere di Lamezia",
+              relationship: "agenda_item",
+              publishedAt: "2026-12-10",
+            }),
+            expect.objectContaining({
+              publisher: "IlDispaccio",
+              relationship: "agenda_item",
+              publishedAt: "2026-12-10T08:54:00+01:00",
+            }),
           ]),
         }),
       );
-      expect(session.contextResearch.articles).toHaveLength(3);
+      expect(session.contextResearch.articles).toHaveLength(5);
       expect(session.contextResearch.searchNote).toMatch(
         /Parallel Search.*pagine originali.*agenda_item.*non costituiscono conferme indipendenti.*tre schede della IV Commissione/is,
       );
@@ -1792,15 +1821,21 @@ describe("councilSessionV0", () => {
       }),
       expect.objectContaining({
         publicationNumber: "2026/2829",
-        sourceUrl: "https://albo.tinnvision.cloud/allegati/2026_2829_19_ALLEG?ente=00301390795",
-        archivedDocumentUrl: "/data/public/albo/documents/2026/c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02.pdf",
-        documentSha256: "c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02",
+        sourceUrl:
+          "https://albo.tinnvision.cloud/allegati/2026_2829_19_ALLEG?ente=00301390795",
+        archivedDocumentUrl:
+          "/data/public/albo/documents/2026/c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02.pdf",
+        documentSha256:
+          "c520a61b989b9d54bffd4f84a8dc12b43723e553b83dda97f2dda91786e17d02",
       }),
       expect.objectContaining({
         publicationNumber: "2026/2830",
-        sourceUrl: "https://albo.tinnvision.cloud/allegati/2026_2830_13_ALLEG?ente=00301390795",
-        archivedDocumentUrl: "/data/public/albo/documents/2026/4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c.pdf",
-        documentSha256: "4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c",
+        sourceUrl:
+          "https://albo.tinnvision.cloud/allegati/2026_2830_13_ALLEG?ente=00301390795",
+        archivedDocumentUrl:
+          "/data/public/albo/documents/2026/4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c.pdf",
+        documentSha256:
+          "4a68a39c72ad72032f60d956a05b70a8b6eadeef2a9972800f281dbe0edb214c",
       }),
     ]);
     expect(council?.dataLimits.value?.join(" ")).toMatch(
