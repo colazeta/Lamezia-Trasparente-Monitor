@@ -71,6 +71,11 @@ describe("territorial Rottamazione quinquies civic notice", () => {
     const card = within(screen.getByRole("region", { name }));
     expect(card.getByText("martedì 15 dicembre 2026")).toHaveAttribute("datetime", "2026-12-15");
     expect(card.getByText(/carichi ammissibili per entrate comunali/)).toBeInTheDocument();
+    const publicForm = card.getByText(/conferma subito il link della prima e-mail/);
+    expect(publicForm).toHaveTextContent(/senza accedere all’area riservata/);
+    expect(publicForm).toHaveTextContent(/dopo 72 ore la richiesta viene annullata/);
+    expect(publicForm).toHaveTextContent(/presa in carico non è la ricevuta/);
+    expect(publicForm).toHaveTextContent(/ricevuta R-DA-2026-ET/);
     expect(card.getByRole("link", { name: /avviso del comune/i })).toHaveAttribute(
       "href", "https://comune.lamezia-terme.cz.it/it/news/2053720",
     );
