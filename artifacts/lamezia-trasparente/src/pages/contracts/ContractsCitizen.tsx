@@ -62,6 +62,8 @@ const InterventionsMap = lazy(() =>
   })),
 );
 
+const MISSING_EVALUATION_LABEL = "Verifica finale non riscontrata";
+
 function procedureOf(contract: Contract, journey: Journey | null) {
   return journey?.method ? `ANAC: ${journey.method}` : contract.procedureType;
 }
@@ -210,7 +212,7 @@ export function Contracts() {
         return false;
       if (
         lifecycleFilter === "missing-evaluation" &&
-        inPhase(journey, "chiusura")
+        hasEvidence(journey, "collaudo")
       )
         return false;
     }
@@ -667,6 +669,11 @@ export function Contracts() {
                   <SelectTrigger
                     className="h-11 bg-background"
                     aria-label="Filtra per completezza della cronologia"
+                    aria-describedby={
+                      lifecycleFilter === "missing-evaluation"
+                        ? "contract-final-verification-note"
+                        : undefined
+                    }
                   >
                     <span className="truncate">
                       {lifecycleFilter === "all"
@@ -676,7 +683,7 @@ export function Contracts() {
                           : lifecycleFilter === "missing-execution"
                             ? "Esecuzione da integrare"
                             : lifecycleFilter === "missing-evaluation"
-                              ? "Valutazione da integrare"
+                              ? MISSING_EVALUATION_LABEL
                               : "Esecuzione o chiusura da integrare"}
                     </span>
                   </SelectTrigger>
@@ -692,7 +699,7 @@ export function Contracts() {
                       Esecuzione da integrare
                     </SelectItem>
                     <SelectItem value="missing-evaluation">
-                      Valutazione da integrare
+                      {MISSING_EVALUATION_LABEL}
                     </SelectItem>
                   </SelectContent>
                 </Select>
@@ -728,6 +735,12 @@ export function Contracts() {
                   </SelectContent>
                 </Select>
               </div>
+              {lifecycleFilter === "missing-evaluation" && (
+                <p id="contract-final-verification-note" className="mt-2 text-sm text-muted-foreground">
+                  Nelle fonti consultabili non risultano collaudo o regolare esecuzione.
+                  Questo non dimostra un inadempimento.
+                </p>
+              )}
             </div>
           </div>
 
