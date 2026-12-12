@@ -19,10 +19,10 @@ export function procurementText(value: string) {
 
 // Only change all-caps headings. Keep the unshortened subject in the dossier.
 export function procurementHeading(text: string) {
-  if (text !== text.toUpperCase()) return text;
+  if (/[a-z]/.test(text)) return text;
   return text.replace(/[\p{L}\p{N}]+/gu, (word, offset: number) => {
     if (
-      /\d|^(?:ANAC|BDNCP|CIG|CUP|IVA|PNRR|PON|POR|UE|MEPA|CONSIP|CAM|CED|TARI|IMU|PEC|ISTAT|SPID|CIE|FESR|CSE|RUP|SAI|CPI|CNR|ASL|ASP|CIS|DURC|CSP|SUE|SUAP|[IVXL]+)$/.test(
+      /\d|^(?:ANAC|BDNCP|CIG|CUP|IVA|PNRR|PON|POR|UE|MEPA|CONSIP|CAM|CED|TARI|IMU|PEC|ISTAT|SPID|CIE|FESR|CSE|RUP|TUEL|PIP|SAI|CPI|CNR|ASL|ASP|CIS|DURC|CSP|SUE|SUAP|[IVX]+|L[IVX]+)$/.test(
         word,
       )
     )

@@ -147,9 +147,9 @@ export function Home() {
           >
             <HomeSessions />
           </Suspense>
+          <HomeContracts />
+          <HomeCivicJourneys />
           <div className="civic-rail">
-            <HomeContracts />
-            <HomeCivicJourneys />
             <details className="civic-service-disclosure">
               <summary>
                 Altri argomenti e strumenti <ChevronDown aria-hidden="true" />

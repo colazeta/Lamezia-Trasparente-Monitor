@@ -2115,7 +2115,8 @@ function EvidenceTimelineList({ events }: { events: PnrrEvidenceEvent[] }) {
           event.kind === "municipal_attachment"
             ? Paperclip
             : event.kind === "albo_publication" ||
-                event.kind === "municipal_notice"
+                event.kind === "municipal_notice" ||
+                event.kind === "contract_handover"
               ? FileText
               : event.kind === "contract_award"
                 ? Link2

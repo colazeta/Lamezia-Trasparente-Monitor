@@ -18,6 +18,10 @@ const readers = {
     timeStyle: "short",
     timeZone: "Europe/Rome",
   }),
+  fractionalEuro: new Intl.NumberFormat("it-IT", {
+    style: "currency",
+    currency: "EUR",
+  }),
   euro: new Intl.NumberFormat("it-IT", {
     style: "currency",
     currency: "EUR",
@@ -41,5 +45,5 @@ export function formatDateTime(value: string | null | undefined) {
 }
 
 export function formatEuro(value: number) {
-  return readers.euro.format(value);
+  return (Number.isInteger(value) ? readers.euro : readers.fractionalEuro).format(value);
 }
