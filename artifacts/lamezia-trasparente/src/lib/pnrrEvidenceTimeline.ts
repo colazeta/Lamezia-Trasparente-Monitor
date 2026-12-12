@@ -12,6 +12,7 @@ export type PnrrEvidenceEventKind =
   | "municipal_notice"
   | "albo_publication"
   | "contract_award"
+  | "contract_draft_approval"
   | "contract_handover"
   | "contract_signature"
   | "contract_advance_liquidation";
@@ -40,11 +41,16 @@ const sanTeodoroCup = "C84E21000290001";
 const anzaroCup = "C81B21003510001";
 const anzaroAdvanceAct =
   "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2390-anzaro/copia_attoesecutivo_n_1336_prop_2025_2213_1.pdf";
+const piuServiziCup = "C81B21003520001";
+const piuServiziDocuments =
+  "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2388-piu-servizi-al-territorio/";
+const piuServiziAward = piuServiziDocuments + "attopubblicato_2023_3_1314.pdf";
+const piuServiziDraft = piuServiziDocuments + "copia_attoesecutivo_n_577_prop_2025_1131_1.pdf";
 const creditorNoticeByCup = new Map([
   ["C86F24000150006", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/2094442" }],
   ["C86F24000180006", { date: "2026-11-04", href: "https://www.comune.lamezia-terme.cz.it/it/news/2073407" }],
   ["C81B21003510001", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-riqualificazione-quartiere-anzaro-pnrr-m5c2i2-3-pinqua" }],
-  ["C81B21003520001", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-piu-servizi-al-territorio-pnrr-m5c2i2-3-pinqua" }],
+  [piuServiziCup, { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-piu-servizi-al-territorio-pnrr-m5c2i2-3-pinqua" }],
   [sanTeodoroCup, { date: "2026-12-07", href: "https://comune.lamezia-terme.cz.it/it/news/2094885" }],
 ]);
 
@@ -56,7 +62,7 @@ const contractHandoverByCup = new Map([
     cig: "A01B55677B",
     href: "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ai-creditori-riqualificazione-quartiere-anzaro_signed.pdf",
   }],
-  ["C81B21003520001", {
+  [piuServiziCup, {
     date: "2025-10-24",
     cig: "A0187A63A4",
     href: "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ai-creditori-piu-servizi-al-territorio_signed.pdf",
@@ -211,6 +217,57 @@ export function buildPnrrEvidenceTimeline(
     });
   }
 
+  if (project.cup === piuServiziCup && contractHandover) {
+    // The municipal determinations refer to the specific CIG. The signed
+    // notice gives the signature and handover on different dates.
+    const addContractEvent = (
+      suffix: string,
+      kind: PnrrEvidenceEventKind,
+      date: string,
+      title: string,
+      sourceLabel: string,
+      description: string,
+      href: string,
+    ) => add({
+      id: `contract-${suffix}-${contractHandover.cig}`,
+      kind,
+      date,
+      sortTimestamp: Date.parse(date),
+      datePrecision: "day",
+      title,
+      sourceLabel,
+      description,
+      href,
+    });
+    addContractEvent(
+      "municipal-award",
+      "contract_award",
+      "2023-12-07",
+      "Affidamento dell’appalto integrato",
+      "Comune di Lamezia Terme · determina R.G. 1314/2023",
+      "La determina iscritta al Registro generale il 7 dicembre affida progettazione, indagini e lavori per 7.849.415,16 € complessivi, inclusi oneri e IVA (CIG A0187A63A4). L’importo dell’affidamento è distinto dal quadro economico del progetto e non attesta un pagamento.",
+      piuServiziAward + "#page=8",
+    );
+    addContractEvent(
+      "draft-approval",
+      "contract_draft_approval",
+      "2025-04-23",
+      "Approvato il nuovo schema di contratto",
+      "Comune di Lamezia Terme · determina R.G. 577/2025",
+      "Il Comune approva lo schema per il contratto specifico CIG A0187A63A4. L’approvazione dello schema non è la stipula.",
+      piuServiziDraft + "#page=6",
+    );
+    addContractEvent(
+      "signature",
+      "contract_signature",
+      "2025-04-24",
+      "Stipula del contratto",
+      "Comune di Lamezia Terme · avviso firmato",
+      "L’avviso ai creditori riporta la stipula del contratto specifico CIG A0187A63A4, repertorio 166568. La consegna dei lavori ha una data distinta.",
+      contractHandover.href + "#page=1",
+    );
+  }
+
   const creditorNotice = creditorNoticeByCup.get(project.cup ?? "");
   if (creditorNotice) {
     const isSanTeodoro = project.cup === sanTeodoroCup;
@@ -247,8 +304,9 @@ export function buildPnrrEvidenceTimeline(
 
   for (const [index, attachment] of project.attachments.entries()) {
     if (getRelatedMunicipalAttachment(project.cup, attachment.url)) continue;
-    // The precisely dated evidence above replaces only this timeline entry.
+    // Precise events replace only the matching timeline attachments.
     if (project.cup === anzaroCup && attachment.url === anzaroAdvanceAct) continue;
+    if (project.cup === piuServiziCup && (attachment.url === piuServiziAward || attachment.url === piuServiziDraft)) continue;
     const exactDate = parseExactDate(attachment.documentDate);
     const yearDate = exactDate ? null : parseYear(attachment.documentYear);
     const parsedDate = exactDate ?? yearDate;

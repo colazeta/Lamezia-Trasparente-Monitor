@@ -1046,6 +1046,30 @@ try {
   `));
   console.log("Mobile Chrome 390px: Anzaro shows separate dated signature, handover and advance, with official sources and no payment claim.");
 
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003520001" });
+  await until("Più servizi exact contract sources on the docket", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    return Boolean(timeline?.querySelector('a[href$="attopubblicato_2023_3_1314.pdf#page=8"]'));
+  `));
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("Più servizi keeps award, draft, signature and handover distinct on mobile", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const award = timeline?.querySelector('a[href$="attopubblicato_2023_3_1314.pdf#page=8"]');
+    const draft = timeline?.querySelector('a[href$="577_prop_2025_1131_1.pdf#page=6"]');
+    const signature = timeline?.querySelector('a[href$="avviso-ai-creditori-piu-servizi-al-territorio_signed.pdf#page=1"]');
+    const delivery = timeline?.querySelector('li[data-event-date="2025-10-24"]');
+    return Boolean(innerWidth === 390 && delivery &&
+      award?.closest('li[data-event-date="2023-12-07"]')?.textContent.includes("7.849.415,16 €") &&
+      draft?.closest('li[data-event-date="2025-04-23"]')?.textContent.includes("non è la stipula") &&
+      signature?.closest('li[data-event-date="2025-04-24"]') &&
+      [award, draft, signature].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: Più servizi shows sourced award, draft approval, signature and distinct handover.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003550001" });
   await until("San Pietro Lametino partial payment evidence", () => run(`
     const link = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] a[href$="/display/291879?p_p_state=pop_up"]');
