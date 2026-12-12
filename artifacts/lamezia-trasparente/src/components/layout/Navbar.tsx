@@ -19,6 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useCommandPalette } from "@/components/search/searchLauncher";
+import { publicSectionLabel } from "./navSections";
 import { navigationSubgroups } from "./conceptualNavigation";
 import {
   findParticipationNavItemByPath,
@@ -206,7 +207,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                               activeHref === href ? "page" : undefined
                             }
                           >
-                            {label}
+                            {publicSectionLabel(href, label)}
                           </Link>
                         </DropdownMenuItem>
                       ))}
@@ -309,7 +310,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                               }
                             >
                               <Icon size={18} aria-hidden="true" />
-                              {label}
+                              {publicSectionLabel(href, label)}
                             </Link>
                           ))}
                         </section>

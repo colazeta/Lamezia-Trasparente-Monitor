@@ -22,6 +22,7 @@ import {
 import { useCivicHelper } from "@/components/helper/CivicHelperContext";
 import {
   COMMAND_PALETTE_GROUPS,
+  publicSectionLabel,
   type NavItem,
 } from "@/components/layout/navSections";
 import { PageMeta } from "@/components/seo/PageMeta";
@@ -101,16 +102,9 @@ const domains = new Map([
 ]);
 
 const labels: Record<string, string> = {
-  "/promessometro": "Impegni programmatici",
-  "/interventi-locali": "Interventi locali valutati",
-  "/macchina-comunale": "Personale e assunzioni",
-  "/performance": "Risultati del Comune",
   "/accesso-civico": "Accesso civico e richieste",
-  "/stato-monitoraggio": "Stato delle fonti",
-  "/legalita/trame-festival": "Trame Festival",
-  "/incarichimetro": "Incarichi e consulenze",
   "/organi": "Consiglio, Giunta e commissioni",
-  "/roadmap": "Sviluppi del progetto",
+  "/legalita": "Legalità e trasparenza",
 };
 const aliases: Record<string, string> = {
   "/convocazioni": "calendario eventi riunioni orari",
@@ -123,7 +117,8 @@ const aliases: Record<string, string> = {
   "/segnalazioni": "segnalare un problema disservizio buche",
   "/opendata": "aeroporto clima popolazione famiglie turismo mobilità dataset",
 };
-const nameOf = (item: NavItem) => labels[item.href] ?? item.label;
+const nameOf = (item: NavItem) =>
+  labels[item.href] ?? publicSectionLabel(item.href, item.label);
 function normalise(text: string) {
   return text
     .toLocaleLowerCase("it")

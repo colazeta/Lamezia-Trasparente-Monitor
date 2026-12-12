@@ -84,6 +84,35 @@ describe("Calendario delle proposte", () => {
     }
     expect(entry()).toHaveFocus();
   }, 30000);
+  it("ritorna alla pagina letta e riparte dalla prima se cambia il filtro", () => {
+    const location = memoryLocation({
+      path: "/proposte-civiche",
+      record: true,
+    });
+    render(
+      <Router hook={location.hook} searchHook={location.searchHook}>
+        <PropostePubbliche />
+      </Router>,
+    );
+    const pager = () => screen.getAllByLabelText("Pagina delle proposte")[0];
+    fireEvent.change(pager(), { target: { value: "2" } });
+    const link = screen.getAllByRole("link", { name: /^Apri scheda:/ })[0];
+    const label = link.getAttribute("aria-label")!;
+    fireEvent.click(link);
+    expect(location.history.at(-1)).toMatch(
+      /^\/proposte-civiche\?proposta=[a-z0-9-]+$/,
+    );
+    fireEvent.click(
+      screen.getByRole("link", { name: "Torna all’archivio delle proposte" }),
+    );
+    expect(pager()).toHaveValue("2");
+    expect(screen.getByRole("link", { name: label })).toHaveFocus();
+    fireEvent.change(screen.getByLabelText("Localizzazione"), {
+      target: { value: "citywide" },
+    });
+    expect(pager()).toHaveValue("1");
+  });
+
   it("presenta il percorso con le date delle fonti e la distinzione tra aggiornamento e convocazione", () => {
     const location = memoryLocation({
       path: proposalDossierHref(MICROFOREST_PROPOSAL_ID),

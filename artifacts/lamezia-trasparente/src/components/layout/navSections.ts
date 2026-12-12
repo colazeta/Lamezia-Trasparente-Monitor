@@ -699,6 +699,22 @@ export const COMMAND_PALETTE_GROUPS: NavSection[] = ALL_NAV_GROUPS.map(
   }),
 ).filter((group) => group.items.length > 0);
 
+// Keep historical names searchable while using the same public wording
+// in the mobile and desktop menus, search results and directory.
+const sectionLabels: Record<string, string> = {
+  "/promessometro": "Impegni programmatici",
+  "/interventi-locali": "Interventi locali valutati",
+  "/macchina-comunale": "Personale e assunzioni",
+  "/performance": "Risultati del Comune",
+  "/stato-monitoraggio": "Stato delle fonti",
+  "/legalita/trame-festival": "Trame Festival",
+  "/roadmap": "Sviluppi del progetto",
+};
+
+export function publicSectionLabel(href: string, label: string) {
+  return sectionLabels[href] ?? label;
+}
+
 export function isSectionActive(href: string, location: string): boolean {
   const normalizedHref = normalizeSectionPath(href);
   const normalizedLocation = normalizeSectionPath(location);
