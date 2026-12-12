@@ -311,9 +311,9 @@ export function buildSpatialPublicationManifest(options: {
         excluded_feature_count: 0,
         sha256: sha256(options.censusSectionsJson),
         source_label:
-          "ISTAT — Basi territoriali 2021 e dati per sezioni di censimento 2023",
+          "ISTAT — Basi territoriali 2021 e dati per sezioni di censimento 2021 e 2023",
         licence: "CC BY 4.0 unless otherwise indicated by ISTAT",
-        source_modified: "geometrie 2021; indicatori 2023",
+        source_modified: "geometrie 2021; indicatori 2021 e 2023",
         publication_note:
           "I valori mancanti restano distinti dallo zero; la copertura degli indicatori è documentata nei metadati associati.",
       },

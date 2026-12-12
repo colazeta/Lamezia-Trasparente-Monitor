@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import path from "node:path";
@@ -26,6 +27,12 @@ type FeatureProperties = {
   sezione_censimento_id: string;
   istat_municipal_code: string;
   municipality: string;
+  istat_location_2021: { loc21_id: string; tipo_loc: number };
+  matched_istat_2021_variables: boolean;
+  indicators_istat_2021: Record<
+    "pop21" | "fam21" | "abi21" | "edi21",
+    number | null
+  >;
   matched_istat_2023_variables: boolean;
   indicators_istat_2023: IndicatorValues;
   [key: string]: unknown;
@@ -52,6 +59,11 @@ type Metadata = {
   istatMunicipalCode: string;
   verificationStatus: string;
   knownLimits: string[];
+  sha256: { geoJson: string };
+  webGeometry: {
+    coverageValid: boolean;
+    maxRelativeSymmetricDifference: number;
+  };
   counts: {
     outputFeatures: number;
     matchedVariables: number;
@@ -196,6 +208,9 @@ test("processed ISTAT layer does not mix cadastral or accessory features", () =>
     "sezione_censimento_id",
     "istat_municipal_code",
     "municipality",
+    "istat_location_2021",
+    "matched_istat_2021_variables",
+    "indicators_istat_2021",
     "matched_istat_2023_variables",
     "indicators_istat_2023",
   ]);
@@ -215,6 +230,73 @@ test("processed ISTAT layer does not mix cadastral or accessory features", () =>
   assert.doesNotMatch(
     featureProperties,
     /zornade|catast|cadastr|omi|irpef|sezioni_urbane/,
+  );
+});
+
+test("2021 fields preserve recorded zero and distinguish the 68 absent rows", () => {
+  const rows = collection.features.map(({ properties }) => properties);
+  const fields = ["pop21", "fam21", "abi21", "edi21"] as const;
+  const joined = rows.filter((p) => p.matched_istat_2021_variables);
+  assert.equal(joined.length, 249);
+  for (const prop of rows) {
+    for (const key of fields) {
+      const n = prop.indicators_istat_2021[key];
+      if (prop.matched_istat_2021_variables)
+        assert.ok(n !== null && Number.isSafeInteger(n) && n >= 0);
+      else assert.equal(n, null);
+    }
+    const { loc21_id, tipo_loc } = prop.istat_location_2021;
+    assert.match(loc21_id, /^079160[1-4][0-9]{4}$/);
+    assert.equal(tipo_loc, Number(loc21_id[6]));
+  }
+  assert.equal(
+    rows.filter((p) => p.istat_location_2021.tipo_loc === 4).length,
+    99,
+  );
+  assert.deepEqual(
+    fields.map((key) =>
+      joined.reduce((sum, p) => sum + (p.indicators_istat_2021[key] ?? 0), 0),
+    ),
+    [67409, 27302, 36269, 15451],
+  );
+  assert.deepEqual(
+    fields.map(
+      (key) => joined.filter((p) => p.indicators_istat_2021[key] === 0).length,
+    ),
+    [30, 33, 2, 2],
+  );
+  const both = joined.filter((p) => p.matched_istat_2023_variables);
+  assert.equal(both.length, 242);
+  assert.equal(
+    both.reduce((n, p) => n + (p.indicators_istat_2021.pop21 ?? 0), 0),
+    67407,
+  );
+  assert.equal(
+    both.reduce((n, p) => n + (p.indicators_istat_2023.p1 ?? 0), 0),
+    66833,
+  );
+  const example = rows.find((p) => p.sezione_censimento_id === "0791600000470");
+  assert.equal(example?.indicators_istat_2021.pop21, null);
+  assert.equal(example?.indicators_istat_2023.p1, 404);
+});
+
+test("geometry release matches the quality report and hash", () => {
+  const raw = readFileSync(
+    path.join(
+      repoRoot,
+      "data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
+    ),
+  );
+  assert.equal(
+    createHash("sha256").update(raw).digest("hex"),
+    metadata.sha256.geoJson,
+  );
+  assert.equal(metadata.webGeometry.coverageValid, true);
+  assert.ok(metadata.webGeometry.maxRelativeSymmetricDifference <= 0.005);
+  assert.equal(
+    new Set(collection.features.map((f) => f.properties.sezione_censimento_id))
+      .size,
+    317,
   );
 });
 

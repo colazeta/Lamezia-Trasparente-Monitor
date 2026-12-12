@@ -90,7 +90,7 @@ export const SPATIAL_LAYER_REGISTRY: SpatialLayerDefinition[] = [
     id: "census-sections",
     title: "Sezioni censuarie",
     description:
-      "Geometrie ufficiali ISTAT 2021 con indicatori del Censimento permanente 2023 selezionabili nell'Atlante.",
+      "Geometrie ufficiali ISTAT 2021 con indicatori del Censimento permanente 2021 e 2023 selezionabili nell'Atlante.",
     group: "population",
     status: "existing",
     atlasStatus: "active",
@@ -98,15 +98,15 @@ export const SPATIAL_LAYER_REGISTRY: SpatialLayerDefinition[] = [
     allowedGeometryRoles: ["census_area"],
     entityTypes: ["census_section"],
     sourceLabel:
-      "ISTAT — Basi territoriali 2021 e dati per sezioni di censimento 2023",
+      "ISTAT — Basi territoriali 2021 e dati per sezioni di censimento 2021 e 2023",
     dataPath:
       "/data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
     defaultVisible: true,
     publicationRule:
       "Usare le geometrie ISTAT processate e gli indicatori validati dichiarati nei metadati del dataset, mantenendo distinto un valore mancante dallo zero.",
     caveats: [
-      "Le geometrie sono riferite al 2021, mentre gli indicatori associati sono riferiti al 2023.",
-      "Non tutte le geometrie ufficiali dispongono di un valore per gli indicatori 2023: la copertura deve restare visibile e i valori mancanti non vanno imputati.",
+      "Le geometrie sono riferite al 2021, con indicatori del 2021 e del 2023. Solo le sezioni con valori in entrambi gli anni sono confrontabili.",
+      "Non tutte le geometrie ufficiali dispongono di un valore per gli indicatori 2021 e 2023: la copertura deve restare visibile e i valori mancanti non vanno imputati.",
       "Non confondere sezioni censuarie con sezioni catastali, zone OMI, CAP o altre partizioni territoriali.",
     ],
   },

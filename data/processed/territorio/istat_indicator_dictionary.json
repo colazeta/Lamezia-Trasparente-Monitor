@@ -2,16 +2,58 @@
   "$schema": "https://lamezia-trasparente.local/schemas/istat_indicator_dictionary.schema.json",
   "id": "istat-atlante-indicator-dictionary-lamezia",
   "sourceInstitution": "ISTAT",
-  "sourceDataset": "Dati per sezioni di censimento - Censimento permanente della popolazione e delle abitazioni 2023",
-  "sourceYear": "2023",
+  "sourceDataset": "Dati per sezioni di censimento - Censimento permanente della popolazione e delle abitazioni 2021 e 2023",
+  "sourceYear": "2021 e 2023",
   "territorialLevel": "sezione di censimento",
   "municipality": "Lamezia Terme",
   "istatMunicipalCode": "079160",
   "generatedFrom": "data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
   "metadataPath": "data/processed/territorio/istat_sezioni_censimento_lamezia.metadata.json",
   "qaReportPath": "docs/data-sources/istat-sezioni-censimento-lamezia-qa.md",
-  "lastUpdated": "2026-07-04",
-  "verificationStatus": "Indicatori pubblici abilitati solo se derivati da campi presenti nel tracciato ufficiale ISTAT 2023.",
+  "lastUpdated": "2026-12-12",
+  "verificationStatus": "Conteggi 2021 verificati nel file statistico e nel DBF. Indicatori 2023 verificati nel tracciato ufficiale.",
+  "location2021": {
+    "loc21_id": "LOC21_ID su 11 cifre. Le località ISTAT non sono quartieri amministrativi.",
+    "tipo_loc": "TIPO_LOC. Il codice 4 indica case sparse."
+  },
+  "counts2021": [
+    {
+      "dbfField": "POP21",
+      "workbookField": "P1",
+      "label": "Popolazione residente",
+      "publicField": "pop21",
+      "sourceYear": "2021",
+      "availableCount": 249,
+      "missingnessCount": 68
+    },
+    {
+      "dbfField": "FAM21",
+      "workbookField": "PF1",
+      "label": "Famiglie",
+      "publicField": "fam21",
+      "sourceYear": "2021",
+      "availableCount": 249,
+      "missingnessCount": 68
+    },
+    {
+      "dbfField": "ABI21",
+      "workbookField": "A8",
+      "label": "Abitazioni totali",
+      "publicField": "abi21",
+      "sourceYear": "2021",
+      "availableCount": 249,
+      "missingnessCount": 68
+    },
+    {
+      "dbfField": "EDI21",
+      "workbookField": "E3",
+      "label": "Edifici ad uso residenziale",
+      "publicField": "edi21",
+      "sourceYear": "2021",
+      "availableCount": 249,
+      "missingnessCount": 68
+    }
+  ],
   "indicators": [
     {
       "id": "popolazione-residente",
