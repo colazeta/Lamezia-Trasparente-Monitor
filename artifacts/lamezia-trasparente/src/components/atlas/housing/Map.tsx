@@ -169,7 +169,11 @@ function LeafLayer(p: LayerProps) {
         fillOpacity: p.roads ? 0.55 : 0.94,
         weight: n === 0 ? 3.5 : n > 0 ? 3 : 1.15,
         color:
-          n === 0 ? atlasColors.selected : n > 0 ? atlasColors.pin : "#fff",
+          n === 0
+            ? atlasColors.selected
+            : n > 0
+              ? atlasColors.pin
+              : atlasColors.sectionEdge,
         opacity: 1,
         dashArray: v == null ? "4 3" : undefined,
       });

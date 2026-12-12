@@ -14,7 +14,13 @@ import {
 import { cluster } from "./cluster";
 
 export type Line = { name: string; data: (number | null)[] };
-const pens = ["#057c78", "#c45722", "#6655b7", "#2d79c7", "#a64481"];
+const pens = [
+  "var(--sea)",
+  "hsl(var(--chart-2))",
+  "hsl(var(--chart-4))",
+  "hsl(var(--chart-1))",
+  "hsl(var(--chart-5))",
+];
 export function Lines({
   lines,
   end,
@@ -241,7 +247,7 @@ export function Patterns({
   );
   const current = data.find((p) => p.id === (focus || picked[0]));
   const active = (id: string) =>
-    pens[base.findIndex((c) => c.ids.includes(id))] ?? "#6a768b";
+    pens[base.findIndex((c) => c.ids.includes(id))] ?? "var(--dim)";
   const filtered = data.filter((p) => p.x >= tx && p.y >= ty);
   return (
     <section className="hm-split">

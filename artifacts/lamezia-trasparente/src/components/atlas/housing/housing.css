@@ -3,14 +3,18 @@
   background: hsl(var(--background));
   font-size: 14px;
   line-height: 1.55;
-  --sea: #05766f;
+  --sea: hsl(176 92% 24%);
+  --hm-water: hsl(197 68% 88%);
+  --hm-range-low: hsl(169 49% 72%);
+  --hm-range-high: hsl(217 65% 24%);
   --radius: 15px;
   --edge: 14px;
   font-variant-numeric: tabular-nums;
   padding-bottom: 24px;
 }
 .dark .hm {
-  --sea: #79ded4;
+  --sea: hsl(174 60% 67%);
+  --hm-water: hsl(205 51% 14%);
 }
 .hm * {
   box-sizing: border-box;
@@ -166,7 +170,7 @@
 .hm-group button[aria-pressed="true"] {
   color: var(--blue);
   background: var(--sheet);
-  box-shadow: 0 1px 5px #18293f1c;
+  box-shadow: 0 1px 5px hsl(var(--foreground) / 0.11);
 }
 .hm .hm-icon,
 .hm-quick button,
@@ -220,7 +224,7 @@
   border: 1px solid var(--hair);
   background: var(--sheet);
   border-radius: var(--radius);
-  box-shadow: 0 3px 12px #33415508;
+  box-shadow: 0 3px 12px hsl(var(--foreground) / 0.035);
   min-width: 0;
 }
 .hm-left {
@@ -267,7 +271,7 @@
   display: flex;
   flex-grow: 1;
   min-height: clamp(405px, 49vh, 720px);
-  background: hsl(200 66% 88%);
+  background: var(--hm-water);
   position: relative;
   isolation: isolate;
 }
@@ -281,10 +285,7 @@
 .hm .hm-map .leaflet-container {
   position: absolute;
   inset: 0;
-  background: #cbe9f5;
-}
-.dark .hm .hm-map .leaflet-container {
-  background: #112635;
+  background: var(--hm-water);
 }
 .hm .hm-map .leaflet-top.leaflet-left {
   right: 12px;
@@ -330,7 +331,7 @@
   margin: 18% auto;
   text-align: center;
   padding: 35px;
-  color: #213451;
+  color: var(--ink);
 }
 .hm-empty b {
   display: block;
@@ -463,7 +464,12 @@
 .hm-rail {
   height: 5px;
   border-radius: 4px;
-  background: linear-gradient(to right, #a7e8d8, #168c91, #17406d);
+  background: linear-gradient(
+    to right,
+    var(--hm-range-low),
+    var(--sea),
+    var(--hm-range-high)
+  );
   position: relative;
   margin: -2px 0 3px;
 }
@@ -921,7 +927,7 @@
   border-bottom: 2px solid var(--blue);
 }
 .hm .atlas-emblem {
-  color: #fff;
+  color: hsl(var(--primary-foreground));
 }
 .hm .hm-credit button {
   color: var(--blue);

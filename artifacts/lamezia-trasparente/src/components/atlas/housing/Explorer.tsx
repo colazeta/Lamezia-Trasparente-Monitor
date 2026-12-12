@@ -58,7 +58,7 @@ const tabs = [
   "Fonti e dati",
 ];
 const palette = atlasScale([1, 2, 3, 4, 5]).map((x) => x.color);
-const diverging = ["#994118", "#e69b61", "#f8f2d5", "#61bbb9", "#12556c"];
+const diverging = atlasScale([-10, -1, 0, 1, 10], true).map((x) => x.color);
 const read = () => new URLSearchParams(location.search);
 const find = (p: string | null, d: number) =>
   times.includes(p ?? "") ? times.indexOf(p!) : d;
