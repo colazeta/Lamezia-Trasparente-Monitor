@@ -118,7 +118,7 @@ export function Guida() {
   const alphabetical = params.get("ordine") === "az";
   const terms = normalise(query).split(" ").filter(Boolean);
   const searching = terms.length > 0;
-  const housing = findSections(query)?.shortcut?.href === atlases.housing.href;
+  const shortcut = findSections(query)?.shortcut;
   const groups = SITE_SECTIONS.map((group) => ({
     ...group,
     items: group.items
@@ -128,8 +128,14 @@ export function Guida() {
           : item.listed,
       )
       .map((item) =>
-        housing && item.href === atlases.territory.href
-          ? { ...item, ...atlases.housing }
+        item.href === atlases.territory.href &&
+        shortcut?.href.startsWith(atlases.housing.href)
+          ? {
+              ...item,
+              title: shortcut.label,
+              href: shortcut.href,
+              description: atlases.housing.description,
+            }
           : item,
       ),
   })).filter((group) => group.items.length);

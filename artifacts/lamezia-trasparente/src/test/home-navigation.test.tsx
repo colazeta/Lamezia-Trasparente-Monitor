@@ -79,7 +79,16 @@ describe("Atlases on the home page and in the public navigation", () => {
 describe("Section shortcuts alongside civic records", () => {
   it.each([
     ["appalti", "Contratti pubblici", "/contratti"],
-    ["affitti", "Atlante immobiliare", "/atlante-territoriale?tema=casa"],
+    [
+      "affitti",
+      "Atlante immobiliare · Affitti",
+      "/atlante-territoriale?tema=casa&mercato=rent",
+    ],
+    [
+      "quotazioni OMI",
+      "Atlante immobiliare",
+      "/atlante-territoriale?tema=casa",
+    ],
     ["Programma del sindaco", "Programma del sindaco", "/promessometro"],
     ["PNRR", "PNRR", "/pnrr"],
     ["fornitori", "Incarichi e consulenze", "/incarichimetro"],
@@ -147,7 +156,7 @@ describe("Section shortcuts alongside civic records", () => {
         await screen.findByRole("option", { name: /Atlante immobiliare/ }),
       );
       expect(window.location.pathname + window.location.search).toBe(
-        "/atlante-territoriale?tema=casa",
+        "/atlante-territoriale?tema=casa&mercato=rent",
       );
     } finally {
       HTMLElement.prototype.scrollIntoView = previous;

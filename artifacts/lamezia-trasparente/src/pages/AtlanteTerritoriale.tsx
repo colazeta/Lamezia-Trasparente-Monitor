@@ -22,7 +22,9 @@ export function AtlanteTerritoriale() {
           </p>
         }
       >
-        <Housing />
+        {/* The map reads the initial market at mount. Search can switch
+            from sales to rentals without changing the route. */}
+        <Housing key={params.get("scala") ?? params.get("mercato")} />
       </Suspense>
     );
   }

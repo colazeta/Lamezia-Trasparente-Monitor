@@ -6,6 +6,10 @@ import {
   type NavItem,
 } from "@/components/layout/navSections";
 
+const rentTerms = ["affitti", "affitto", "locazione", "locazioni", "canoni"];
+const housingTerms =
+  "immobiliare casa case immobili prezzi abitare zone omi quotazioni";
+
 export const sectionAliases: Record<string, string> = {
   "/convocazioni":
     "calendario eventi riunioni orari video rassegna stampa articoli",
@@ -16,8 +20,7 @@ export const sectionAliases: Record<string, string> = {
     "white list whitelist prefettura rating legalità agcm imprese operatori economici",
   "/promessometro":
     "promesse elettorali programma sindaco impegni riscontri risultati",
-  "/atlante-territoriale":
-    "immobiliare casa case immobili affitti prezzi abitare zone omi quotazioni",
+  "/atlante-territoriale": [housingTerms, "vendite", ...rentTerms].join(" "),
   "/pnrr": "opere finanziate fondi europei cup",
   "/accesso-civico": "richiesta documenti foia chiedere un documento",
   "/atlante-elettorale": "elezioni voti sezioni risultati comunali mappa",
@@ -50,6 +53,7 @@ function section(item: NavItem, group: string) {
 
 // Housing is a view of the territorial atlas, not a separate public route.
 const housing = atlases.housing;
+const rentalsHref = housing.href + "&mercato=rent";
 export const searchSections = COMMAND_PALETTE_GROUPS.flatMap((group) =>
   group.items.flatMap((item) => {
     const entry = section(item, group.label);
@@ -61,7 +65,14 @@ export const searchSections = COMMAND_PALETTE_GROUPS.flatMap((group) =>
         label: housing.title,
         href: housing.href,
         icon: housing.Icon,
-        keywords: sectionAliases[item.href],
+        keywords: housingTerms + " vendite",
+      },
+      {
+        ...entry,
+        label: housing.title + " · Affitti",
+        href: rentalsHref,
+        icon: housing.Icon,
+        keywords: [housingTerms, ...rentTerms].join(" "),
       },
     ];
   }),
@@ -85,8 +96,11 @@ export function findSections(input: string) {
   const query = normalise(input);
   const terms = query.split(" ");
   if (terms.every((word) => word.length < 2 || fillerWords.has(word))) return;
-  const matches = destinations.filter(({ words }) =>
-    terms.every((term) => words.includes(term)),
+  const renting = terms.some((term) => rentTerms.includes(term));
+  const matches = destinations.filter(
+    ({ item, words }) =>
+      (item.href !== rentalsHref || renting) &&
+      terms.every((term) => words.includes(term)),
   );
   if (!matches.length) return;
   // The home page calls the dedicated supplier view “Fornitori”.
