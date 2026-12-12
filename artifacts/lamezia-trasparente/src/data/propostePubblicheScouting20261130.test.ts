@@ -234,9 +234,9 @@ describe("Scouting 2 dicembre — gate end-to-end congiunto", () => {
    const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined(); expect(unrelated.involvedAuthorities).toEqual([]);
    expect(p.firstSeen).toBe("2026-12-01");
    const hasTaxContext = p.id === "imposta-soggiorno-esenzione-disabilita-nicotera-2026";
-   expect(p.lastUpdated).toBe(hasTaxContext ? "2026-12-04" : p.firstSeen);
-   expect(p.events.map(e=>e.type)).toEqual(hasTaxContext ? ["emersione", "aggiornamento"] : ["emersione"]);
-   expect(p.events.map(e=>e.date)).toEqual(hasTaxContext ? ["2026-12-01", "2026-12-04"] : ["2026-12-01"]);
+   expect(p.lastUpdated).toBe(hasTaxContext ? "2026-12-12" : p.firstSeen);
+   expect(p.events.map(e=>e.type)).toEqual(hasTaxContext ? ["emersione", "aggiornamento", "aggiornamento"] : ["emersione"]);
+   expect(p.events.map(e=>e.date)).toEqual(hasTaxContext ? ["2026-12-01", "2026-12-04", "2026-12-12"] : ["2026-12-01"]);
    expect(p.linkedActs).toHaveLength(0);
    if (hasTaxContext) {
      expect(p.evidenceLevel).toBe("fonte_stampa");
@@ -246,6 +246,13 @@ describe("Scouting 2 dicembre — gate end-to-end congiunto", () => {
      expect(p.events[1]?.summary).toContain("dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1");
      expect(p.events[1]?.summary).toContain("non consente di indicare quale limite si applicherebbe");
      expect(canonical.editorialNote).toContain("schede MEF 2026 e 2027");
+     expect(canonical.editorialNote).toContain("Al 12 dicembre");
+     expect(p.events[1]?.summary).toContain("Al 3 dicembre");
+     expect(p.events[2]?.evidenceLevel).toBe("fonte_ufficiale");
+     expect(new URL(p.events[2]!.sourceUrl!).searchParams.get("cc")).toBe("M208");
+     expect(new URL(p.events[2]!.sourceUrl!).searchParams.get("annosel")).toBe("2027");
+     expect(p.events[2]?.summary).toContain("dopo la rispettiva pubblicazione sul sito del MEF");
+     expect(p.events[2]?.summary).toContain("avrebbero dovuto essere pubblicati entro novembre");
    }
    const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none");
    expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
