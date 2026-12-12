@@ -6,8 +6,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { ArrowRight, ChevronDown, Map, Menu, Search, X } from "lucide-react";
+import { atlases } from "@/components/atlas/editions";
 import { LogoMark } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import {
@@ -41,18 +42,22 @@ const destinations = [
   { href: "/contratti", label: "Contratti" },
   { href: "/organi", label: "Amministratori" },
 ];
+const atlasLinks = Object.values(atlases);
 const groups = [
   ...PRIMARY_NAV_GROUPS,
   { label: "Partecipa", items: PARTICIPATION_ACTIONS },
 ].map(({ label, items }) => ({
   label,
   items: items.filter(
-    ({ href }) => !destinations.some((link) => link.href === href),
+    ({ href }) =>
+      !destinations.some((link) => link.href === href) &&
+      !atlasLinks.some((atlas) => atlas.href === href),
   ),
 }));
 
 export function Navbar({ helper }: { helper?: ReactNode }) {
   const [location] = useLocation();
+  const search = useSearch();
   const [mobile, setMobile] = useState(false);
   const [desktop, setDesktop] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -69,11 +74,19 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
   const activeGroup = isParticipationPath(location)
     ? "Partecipa"
     : (findPrimaryNavGroupByPath(location)?.label ?? null);
-  const activeHref = (
+  const activePath = (
     findPrimaryNavItemByPath(location) ??
     findParticipationNavItemByPath(location)
   )?.href;
+  const activeHref =
+    activePath === atlases.territory.href &&
+    new URLSearchParams(search).get("tema") === "casa"
+      ? atlases.housing.href
+      : activePath;
   const direct = destinations.some((item) => item.href === activeHref);
+  const expandedGroup = atlasLinks.some((atlas) => atlas.href === activeHref)
+    ? null
+    : activeGroup;
 
   useEffect(() => {
     setMobile(false);
@@ -172,25 +185,40 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                 Esplora <ChevronDown size={16} aria-hidden="true" />
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                align="end"
-                sideOffset={10}
+                align="center"
+                sideOffset={8}
                 collisionPadding={16}
                 className="civic-index"
               >
-                <DropdownMenuItem asChild>
-                  <Link
-                    className="civic-map-jump"
-                    href="/guida"
-                    aria-current={
-                      location.replace(/\/$/, "") === "/guida"
-                        ? "page"
-                        : undefined
-                    }
-                  >
-                    <Map aria-hidden="true" /> Mappa del sito{" "}
-                    <ArrowRight aria-hidden="true" />
-                  </Link>
-                </DropdownMenuItem>
+                <div className="civic-index-heading">
+                  <span>Esplora</span>
+                  <DropdownMenuItem asChild>
+                    <Link
+                      className="civic-map-jump"
+                      href="/guida"
+                      aria-current={
+                        location.replace(/\/$/, "") === "/guida"
+                          ? "page"
+                          : undefined
+                      }
+                    >
+                      <Map aria-hidden="true" /> Mappa del sito
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </DropdownMenuItem>
+                </div>
+                <div className="civic-atlas-links">
+                  {atlasLinks.map(({ href, title, Icon }) => (
+                    <DropdownMenuItem key={href} asChild>
+                      <Link
+                        href={href}
+                        aria-current={activeHref === href ? "page" : undefined}
+                      >
+                        <Icon size={20} aria-hidden="true" /> {title}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </div>
                 {groups.map((group) => {
                   return (
                     <DropdownMenuGroup
@@ -198,7 +226,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                       aria-label={group.label}
                     >
                       <DropdownMenuLabel
-                        data-current={activeGroup === group.label}
+                        data-current={expandedGroup === group.label}
                       >
                         <DirectorySymbol label={group.label} />
                         {group.label}
@@ -243,7 +271,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
               ref={toggle}
               className="lg:hidden"
               onClick={() => {
-                setExpanded(activeGroup);
+                setExpanded(expandedGroup);
                 setMobile(!mobile);
               }}
               aria-label={mobile ? "Chiudi menu" : "Apri menu"}
@@ -267,7 +295,8 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
           >
             <div className="civic-wrap">
               <div className="civic-shortcuts">{shortcuts}</div>
-              <div className="flex items-center justify-between gap-3 pb-2">
+              <div className="mobile-index-heading">
+                <strong>Esplora</strong>
                 <Link
                   href="/guida"
                   className="civic-map-jump"
@@ -277,6 +306,18 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
                 <ThemeToggle className="sm:hidden" />
+              </div>
+              <div className="civic-atlas-links">
+                {atlasLinks.map(({ href, title, Icon }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    onClick={() => setMobile(false)}
+                    aria-current={activeHref === href ? "page" : undefined}
+                  >
+                    <Icon size={18} aria-hidden="true" /> {title}
+                  </Link>
+                ))}
               </div>
               {groups.map(({ label, items }, index) => {
                 const shown = expanded === label;
@@ -290,7 +331,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                       onClick={() => setExpanded(shown ? null : label)}
                       aria-expanded={shown}
                       aria-controls={panelId}
-                      data-current={activeGroup === label}
+                      data-current={expandedGroup === label}
                     >
                       <DirectorySymbol label={label} />
                       {label}

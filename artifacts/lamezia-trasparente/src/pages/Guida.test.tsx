@@ -83,6 +83,8 @@ describe("Mappa del sito", () => {
       ["white list", "/incarichimetro"],
       ["rating AGCM", "/incarichimetro"],
       ["soglie UE", "/contratti"],
+      ["affitti", "/atlante-territoriale?tema=casa&mercato=rent"],
+      ["case", "/atlante-territoriale?tema=casa"],
       ["spesa PNRR", "/pnrr"],
       ["preferenze", "/amministratori"],
       ["rassegna stampa", "/convocazioni"],

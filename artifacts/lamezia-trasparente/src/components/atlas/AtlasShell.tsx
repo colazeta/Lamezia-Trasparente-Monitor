@@ -8,56 +8,20 @@ import {
   Database,
   Download,
   Layers,
-  Map as MapIcon,
-  House,
   Maximize2,
   Minimize2,
-  MoonStar,
   PanelLeftClose,
   Scan,
   Search,
   Share2,
   Table2,
-  Vote,
   X,
 } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import "../../pages/atlasExplorer.css";
 
-const atlases = {
-  territory: {
-    title: "Atlante territoriale",
-    short: "Territorio",
-    subtitle: "Lamezia Terme",
-    description: "Sezioni censuarie e territorio",
-    href: "/atlante-territoriale",
-    Icon: MapIcon,
-  },
-  housing: {
-    title: "Atlante immobiliare",
-    short: "Abitare",
-    subtitle: "Lamezia Terme",
-    description: "Vendite, affitti e andamento nel tempo",
-    href: "/atlante-territoriale?tema=casa",
-    Icon: House,
-  },
-  elections: {
-    title: "Atlante elettorale",
-    short: "Elezioni",
-    subtitle: "Comunali 2025",
-    description: "Comunali 2025 · Confini stimati",
-    href: "/atlante-elettorale",
-    Icon: Vote,
-  },
-  night: {
-    title: "Lamezia di notte",
-    short: "Notte",
-    subtitle: "Luce e traffico",
-    description: "30 tratti da verificare",
-    href: "/atlante-notturno",
-    Icon: MoonStar,
-  },
-};
+import { atlases } from "./editions";
+
 type Edition = keyof typeof atlases;
 const tabs = [
   ["Esplora", Compass],
