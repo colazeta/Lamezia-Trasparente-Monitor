@@ -1030,6 +1030,17 @@ try {
   console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
   console.log("Mobile Chrome 390px: the two nursery dossiers keep their creditor notices separate from the approved exterior projects.");
 
+  await request(`${session}/url`, "POST", { url: app + "/convocazioni/albo-2026-292267-commissione-iv-2026-12-15" });
+  await until("The 15 December street-art hearing is a dated official notice", () => run(`
+    const main = document.querySelector("main");
+    const txt = main?.innerText.replace(/\s+/g," ") ?? "";
+    return Boolean(innerWidth === 390 && main?.querySelector("h1")?.innerText.includes("15 dicembre 2026") &&
+      txt.includes("15:30") && txt.includes("Vetromilo") && txt.includes("Mammut Teatro") &&
+      main.querySelector('a[href*="id=753152"]') &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: 15 December IV Commission hearing shows the exact calendar, time and agenda.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003510001" });
   await until("Anzaro signature and advance separately sourced", () => run(`
     const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
