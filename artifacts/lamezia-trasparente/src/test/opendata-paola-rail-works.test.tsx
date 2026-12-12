@@ -19,6 +19,11 @@ describe("The Paola–Cosenza railway works notice", () => {
     expect(planner).toHaveAttribute("href", "https://www.trenitalia.com/it.html");
     expect(rfi).toHaveClass("min-h-11");
     expect(planner).toHaveClass("min-h-11");
+    const airportBus = within(notice).getByRole("link", { name: "Orari aeroporto–Cosenza (FdC, PDF)" });
+    expect(airportBus).toHaveAttribute("href", "https://web.ferroviedellacalabria.it/file/orari/sacal-cosenza.pdf");
+    expect(airportBus).toHaveClass("min-h-11");
+    expect(notice).toHaveTextContent(/Parti dall’aeroporto di Lamezia\?.*senza cambio a Paola/);
+    expect(notice).toHaveTextContent("Controlla il giorno e la fermata di arrivo.");
   });
 
   it("does not display before verification or after the last day in Rome", () => {
