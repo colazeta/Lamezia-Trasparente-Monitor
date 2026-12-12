@@ -1258,20 +1258,48 @@ try {
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
-  const contractPath = "/contratti/1153843516077420";
+  const contractId = "1153843516077420";
+  const contractPath = `/contratti/${contractId}`;
   const anacUrl = "https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=BD04E6460B";
   const anacLink = `[data-testid="timeline-event"] a[href="${anacUrl}"]`;
-  await request(`${session}/url`, "POST", { url: app + contractPath });
-  await until("ANAC contract detail and official link", () => has(anacLink));
-  await checkLayout(anacLink);
-  assert.equal(await run(`
-    const link = document.querySelector(arguments[0]);
-    const event = link.closest('[data-testid="timeline-event"]');
-    return link.innerText.includes('Scheda ANAC/BDNCP BD04E6460B') &&
-      link.title.includes('Banca dati nazionale dei contratti pubblici') &&
-      event.innerText.includes('Scheda ANAC disponibile') &&
-      !event.innerText.includes('Fonte pubblicazione Albo');
-  `, [anacLink]), true, "ANAC register cards are not Albo attachments");
+  // Vite preview serves the generated dataset but does not execute the Pages
+  // worker. Emulate only its exact storyline GET with the same built record.
+  const snapshot = await fetch(app + "/data/processed/contracts/lamezia-contracts-current.json", {
+    signal: AbortSignal.timeout(10_000),
+  });
+  assert.equal(snapshot.ok, true, "The built procurement snapshot is required");
+  const storyline = (await snapshot.json()).storylines[contractId];
+  assert.equal(storyline?.contract?.cig, "BD04E6460B");
+  const storylineStub = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+    source: `(() => {
+      const originalFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => {
+        if (typeof input === "string" && new URL(input, location.href).href ===
+            location.origin + "/api/contracts/${contractId}/storyline" &&
+            (init?.method ?? "GET").toUpperCase() === "GET") {
+          return Promise.resolve(new Response(${JSON.stringify(JSON.stringify(storyline))}, {
+            headers: { "content-type": "application/json" }
+          }));
+        }
+        return originalFetch(input, init);
+      };
+    })();`,
+  });
+  try {
+    await request(`${session}/url`, "POST", { url: app + contractPath });
+    await until("ANAC contract detail and official link", () => has(anacLink));
+    await checkLayout(anacLink);
+    assert.equal(await run(`
+      const link = document.querySelector(arguments[0]);
+      const event = link.closest('[data-testid="timeline-event"]');
+      return link.innerText.includes('Scheda ANAC/BDNCP BD04E6460B') &&
+        link.title.includes('Banca dati nazionale dei contratti pubblici') &&
+        event.innerText.includes('Scheda ANAC disponibile') &&
+        !event.innerText.includes('Fonte pubblicazione Albo');
+    `, [anacLink]), true, "ANAC register cards are not Albo attachments");
+  } finally {
+    await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: storylineStub.identifier });
+  }
   console.log("Mobile Chrome 390px: ANAC contract detail exposes a reachable 44px source link with the correct provenance.");
 
   await request(session, "DELETE");
