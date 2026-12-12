@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Router as WouterRouter } from "wouter";
+import { memoryLocation } from "wouter/memory-location";
 
 import {
   PUBLIC_PROPOSALS,
@@ -12,8 +13,9 @@ import {
 import { PropostePubbliche } from "@/pages/PropostePubbliche";
 
 function renderProposteCiviche() {
+  const location = memoryLocation({path:"/proposte-civiche"});
   return render(
-    <WouterRouter>
+    <WouterRouter hook={location.hook} searchHook={location.searchHook}>
       <PropostePubbliche />
     </WouterRouter>,
   );

@@ -105,12 +105,33 @@ describe("Calendario delle proposte", () => {
     fireEvent.click(
       screen.getByRole("link", { name: "Torna all’archivio delle proposte" }),
     );
+    expect(location.history.at(-1)).toBe("/proposte-civiche?pagina=2");
     expect(pager()).toHaveValue("2");
     expect(screen.getByRole("link", { name: label })).toHaveFocus();
     fireEvent.change(screen.getByLabelText("Localizzazione"), {
       target: { value: "citywide" },
     });
     expect(pager()).toHaveValue("1");
+    expect(location.history.at(-1)).toBe("/proposte-civiche");
+  });
+
+  it("recupera la pagina dall’indirizzo senza inserire la ricerca nella cronologia", () => {
+    const location = memoryLocation({
+      path: "/proposte-civiche?pagina=3",
+      record: true,
+    });
+    render(
+      <Router hook={location.hook} searchHook={location.searchHook}>
+        <PropostePubbliche />
+      </Router>,
+    );
+    expect(screen.getAllByLabelText("Pagina delle proposte")[0]).toHaveValue(
+      "3",
+    );
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "Vescio" },
+    });
+    expect(location.history.at(-1)).toBe("/proposte-civiche");
   });
 
   it("presenta il percorso con le date delle fonti e la distinzione tra aggiornamento e convocazione", () => {

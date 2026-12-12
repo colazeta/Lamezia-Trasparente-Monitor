@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearch } from "wouter";
+import { Link, useSearchParams } from "wouter";
 import {
   ArrowLeft,
   ChevronDown,
@@ -149,7 +149,13 @@ function ProposalPager({
   );
 }
 
-function ProposalDetail({ proposalId }: { proposalId: string }) {
+function ProposalDetail({
+  proposalId,
+  returnPage,
+}: {
+  proposalId: string;
+  returnPage: number;
+}) {
   const proposal = PUBLIC_PROPOSALS.find((item) => item.id === proposalId);
   return (
     <div className="civic-wrap proposal-detail">
@@ -159,7 +165,11 @@ function ProposalDetail({ proposalId }: { proposalId: string }) {
         path={proposal ? proposalDossierHref(proposal.id) : "/proposte-civiche"}
       />
       <Link
-        href="/proposte-civiche"
+        href={
+          returnPage > 1
+            ? "/proposte-civiche?pagina=" + returnPage
+            : "/proposte-civiche"
+        }
         className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
       >
         <ArrowLeft size={17} aria-hidden="true" />
@@ -191,11 +201,23 @@ function ProposalDetail({ proposalId }: { proposalId: string }) {
 // restores them on Back and on the archive link without exposing the search
 // in the share URL, storing it on disk or mounting an invisible archive.
 export function PropostePubbliche() {
-  const proposalId = new URLSearchParams(useSearch()).get("proposta");
+  const [params, setParams] = useSearchParams();
+  const proposalId = params.get("proposta");
+  // Only the archive page number belongs in history. Keep free text and
+  // filters in memory and leave shared dossier links canonical.
+  const requested = Number(params.get("pagina"));
+  const page = Number.isSafeInteger(requested) && requested > 0 ? requested : 1;
+  const returnPage = useRef(1);
+  function setPage(next: number) {
+    if (next === page && !params.has("pagina")) return;
+    const updated = new URLSearchParams(params);
+    if (next === 1) updated.delete("pagina");
+    else updated.set("pagina", String(next));
+    setParams(updated, { replace: true });
+  }
   const previousId = useRef(proposalId);
   const [calendarYear, setCalendarYear] = useState<string>();
   const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
   const [showFilters, setShowFilters] = useState(false);
   const [showMap, setShowMap] = useState(false);
   const [paSubject, setPaSubject] =
@@ -285,6 +307,12 @@ export function PropostePubbliche() {
     [filteredProposals],
   );
 
+  const pages = Math.ceil(filteredProposals.length / PAGE_SIZE);
+  const currentPage = Math.min(page, Math.max(pages, 1));
+  useEffect(() => {
+    if (proposalId === null) returnPage.current = currentPage;
+  }, [proposalId, currentPage]);
+
   useEffect(() => {
     const previous = previousId.current;
     previousId.current = proposalId;
@@ -305,7 +333,10 @@ export function PropostePubbliche() {
     }
   }, [proposalId]);
 
-  if (proposalId !== null) return <ProposalDetail proposalId={proposalId} />;
+  if (proposalId !== null)
+    return (
+      <ProposalDetail proposalId={proposalId} returnPage={returnPage.current} />
+    );
 
   const externalProposals = PUBLIC_PROPOSALS.filter(
     (proposal) => proposal.evidenceLevel !== "fonte_interna_documentale",
@@ -370,8 +401,6 @@ export function PropostePubbliche() {
             items: group.proposals,
           }))
         : [{ id: "all", label: "", items: filteredProposals }];
-  const pages = Math.ceil(filteredProposals.length / PAGE_SIZE);
-  const currentPage = Math.min(page, Math.max(pages, 1));
   const start = (currentPage - 1) * PAGE_SIZE;
   const end = Math.min(start + PAGE_SIZE, filteredProposals.length);
   let offset = 0;
