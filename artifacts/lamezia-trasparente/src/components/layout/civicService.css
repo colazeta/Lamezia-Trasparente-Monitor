@@ -1,22 +1,22 @@
 /* Shared public shell. The editorial console and the two map workspaces
    keep their own surface colours and density. */
 .civic-service-shell {
-  --civic-serif: Georgia, "Times New Roman", serif;
+  --civic-serif: var(--app-font-sans);
   --civic-gutter: clamp(1.25rem, 4vw, 3rem);
-  --civic-header: 4.75rem;
+  --civic-header: 4.5rem;
   color: hsl(var(--foreground));
   background: hsl(var(--background));
 }
 .civic-service-shell[data-atlas="false"] {
   --app-font-display: "Inter", system-ui, sans-serif;
   --background: 0 0% 100%;
-  --foreground: 219 67% 16%;
+  --foreground: 221 56% 15%;
   --card-foreground: var(--foreground);
-  --primary: 220 86% 41%;
-  --border: 216 23% 86%;
-  --muted-foreground: 217 20% 35%;
-  --brand: 14 92% 43%;
-  --shadow-card: 0 2px 6px hsl(var(--foreground) / 0.045);
+  --primary: 222 87% 47%;
+  --border: 216 24% 89%;
+  --muted-foreground: 218 17% 36%;
+  --brand: 15 91% 41%;
+  --shadow-card: none;
 }
 .dark .civic-service-shell[data-atlas="false"] {
   --background: 221 52% 9%;
@@ -54,5 +54,21 @@
 @media (max-width: 63.99rem) {
   .civic-service-shell { --civic-header: 4rem; }
 }
-.civic-service-shell footer a:focus-visible { outline-color: white; }
+.civic-service-shell footer a:focus-visible { outline-color: hsl(var(--primary)); }
 .civic-service-shell footer .civic-identity { font-size: 1.125rem; }
+
+.civic-title {
+  font: 650 clamp(2.15rem, 3.8vw, 3.375rem)/1.07 var(--app-font-sans);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.civic-intro-text {
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.5;
+  margin-top: .75rem;
+  color: hsl(var(--muted-foreground));
+  text-wrap: pretty;
+}
+.civic-service-shell[data-atlas="false"] :where(main) :where(h2,h3) { text-wrap: pretty; }

@@ -1,4 +1,5 @@
 import { useRoute, Link } from "wouter";
+import { COMMISSIONS_OVERVIEW, CommissionDirectory } from "./Organi";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 import { PageMeta } from "@/components/seo/PageMeta";
 import "./civicPeople.css";
@@ -9,15 +10,12 @@ import {
 import {
   ArrowLeft,
   Landmark,
-  Users,
   CalendarClock,
   ChevronRight,
-  History,
   Info,
   ExternalLink,
 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
@@ -78,6 +76,10 @@ export function OrganoDetail() {
   const hasFeed = isOrganoDetail(organoData);
   const organo = hasFeed ? organoData : fallbackOrgano;
   const showLoading = isLoading && !organo;
+  const overview =
+    slug === COMMISSIONS_OVERVIEW &&
+    !organo?.members.length &&
+    !organo?.terms.length;
 
   return (
     <div className="civic-wrap people-profile">
@@ -113,8 +115,9 @@ export function OrganoDetail() {
         <>
           <header className="people-head">
             <div>
-              <p className="people-caption">Organo del Comune</p>
-              <h1>{organo.name}</h1>
+              <h1 className="civic-title">
+                {organo.name.replace(/\b(sanit|attivit)a'/g, "$1à")}
+              </h1>
               {organo.description && (
                 <p className="max-w-3xl leading-relaxed text-muted-foreground">
                   {organo.description}
@@ -122,184 +125,185 @@ export function OrganoDetail() {
               )}
             </div>
           </header>
-          <nav className="people-jumps" aria-label="Sezioni dell’organo">
-            <a href="#componenti">
-              <strong>{organo.memberCount}</strong>
-              {organo.memberCount === 1 ? "componente" : "componenti"}
-            </a>
-            <a href="#mandati">
-              <strong>{organo.historyCount}</strong>
-              {organo.historyCount === 1
-                ? "incarico storico"
-                : "incarichi storici"}
-            </a>
-            <a href="#sedute-organo">
-              {hasFeed && <strong>{organo.sedutaCount}</strong>}
-              {hasFeed
-                ? organo.sedutaCount === 1
-                  ? "seduta"
-                  : "sedute"
-                : "Consulta le sedute"}
-            </a>
-          </nav>
-          <h2 className="people-heading mb-5" id="componenti">
-            Composizione
-          </h2>
-
-          {organo.members.length > 0 ? (
-            <ul data-tour="organi-members" className="people-list mb-10">
-              {organo.members.map((m) => (
-                <li key={m.officialId}>
-                  <Link
-                    href={`/amministratori/${m.officialId}`}
-                    state={{ organoSlug: organo.slug }}
-                    className="people-line"
-                  >
-                    <div>
-                      <h3>{m.name}</h3>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {m.membershipRole ?? m.roleTitle ?? m.role}
-                      </p>
-                      {m.group && (
-                        <p className="text-sm text-muted-foreground">
-                          {m.group}
-                        </p>
-                      )}
-                      {m.status === "cessato" && (
-                        <span className="people-historical">
-                          Incarico cessato
-                        </span>
-                      )}
-                    </div>
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {overview ? (
+            <CommissionDirectory />
           ) : (
-            <Empty className="mb-10 border bg-muted/20">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Users />
-                </EmptyMedia>
-                <EmptyTitle className="font-display">
-                  Composizione non disponibile
-                </EmptyTitle>
-                <EmptyDescription>
-                  {missingCompositionText(organo.type)}
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          )}
-
-          <h2 className="people-heading" id="mandati">
-            Storico composizioni
-          </h2>
-          <p className="mt-2 mb-6 text-sm text-muted-foreground">
-            Mandati, incarichi e avvicendamenti collegati ai profili anagrafici
-            disponibili.
-          </p>
-          {organo.terms.length > 0 ? (
-            <ol className="people-timeline mb-10">
-              {organo.terms.map((term) => (
-                <li
-                  data-current={term.status === "current"}
-                  key={`${term.label}-${term.startDate ?? "na"}-${term.endDate ?? "na"}`}
-                >
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-display text-lg font-bold">
-                          {term.label}
-                        </h3>
-                        <Badge
-                          variant={
-                            term.status === "current" ? "brand" : "outline"
-                          }
-                          className="capitalize"
-                        >
-                          {term.status === "current" ? "Corrente" : "Storico"}
-                        </Badge>
-                      </div>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {formatDateRange(term.startDate, term.endDate)} ·{" "}
-                        {term.members.length} component
-                        {term.members.length === 1 ? "e" : "i"}
-                      </p>
-                    </div>
-                    {term.sourceUrl ? (
-                      <a
-                        href={term.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        {term.sourceLabel || "Fonte del mandato"}
-                      </a>
-                    ) : term.sourceLabel ? (
-                      <span className="text-sm text-muted-foreground">
-                        {term.sourceLabel}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  {term.notes && (
-                    <div className="mt-3 flex gap-2 rounded-lg border border-dashed border-border bg-muted/30 p-3 text-sm text-muted-foreground">
-                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <p>{term.notes}</p>
-                    </div>
-                  )}
-
-                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                    {term.members.map((member) => (
-                      <li key={`${member.officialId}-${member.membershipRole}`}>
+            <>
+              <nav className="people-jumps" aria-label="Sezioni dell’organo">
+                {organo.members.length > 0 && (
+                  <a href="#componenti">
+                    <strong>{organo.memberCount}</strong>
+                    {organo.memberCount === 1 ? "componente" : "componenti"}
+                  </a>
+                )}
+                {organo.terms.length > 0 && (
+                  <a href="#mandati">Mandati e fonti</a>
+                )}
+                <a href="#sedute-organo">
+                  {hasFeed && <strong>{organo.sedutaCount}</strong>}
+                  {hasFeed
+                    ? organo.sedutaCount === 1
+                      ? "seduta"
+                      : "sedute"
+                    : "Consulta le sedute"}
+                </a>
+              </nav>
+              {organo.members.length > 0 ? (
+                <>
+                  <h2 className="people-heading mb-3" id="componenti">
+                    Composizione
+                  </h2>
+                  <ul data-tour="organi-members" className="people-list mb-10">
+                    {organo.members.map((m) => (
+                      <li key={m.officialId}>
                         <Link
-                          href={`/amministratori/${member.officialId}`}
+                          href={`/amministratori/${m.officialId}`}
                           state={{ organoSlug: organo.slug }}
-                          className="group block border-t border-border py-3 transition-colors hover:bg-primary/5"
+                          className="people-line"
                         >
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="font-medium text-foreground group-hover:text-brand">
-                                {member.name}
+                          <div>
+                            <h3>{m.name}</h3>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              {m.membershipRole ?? m.roleTitle ?? m.role}
+                            </p>
+                            {m.group && (
+                              <p className="text-sm text-muted-foreground">
+                                {m.group}
                               </p>
-                              <p className="text-xs text-muted-foreground">
-                                {member.membershipRole ??
-                                  member.roleTitle ??
-                                  member.role}
-                              </p>
-                              {member.group && (
-                                <p className="text-xs text-muted-foreground">
-                                  {member.group}
-                                </p>
-                              )}
-                            </div>
-                            <ChevronRight className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
+                            )}
+                            {m.status === "cessato" && (
+                              <span className="people-historical">
+                                Incarico cessato
+                              </span>
+                            )}
                           </div>
+                          <ChevronRight
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                          />
                         </Link>
                       </li>
                     ))}
                   </ul>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <Empty className="mb-10 border bg-muted/20">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <History />
-                </EmptyMedia>
-                <EmptyTitle className="font-display">
-                  Storico non ancora caricato
-                </EmptyTitle>
-                <EmptyDescription>
-                  Il registro non riporta mandati precedenti per questo organo.
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          )}
+                </>
+              ) : (
+                <p className="mb-6 text-sm text-muted-foreground">
+                  {missingCompositionText(organo.type)}
+                </p>
+              )}
+              {organo.terms.length > 0 ? (
+                <>
+                  <h2 className="people-heading mb-5" id="mandati">
+                    Mandati e fonti
+                  </h2>
+                  <ol className="people-timeline mb-10">
+                    {organo.terms.map((term) => (
+                      <li
+                        data-current={term.status === "current"}
+                        key={`${term.label}-${term.startDate ?? "na"}-${term.endDate ?? "na"}`}
+                      >
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h3 className="font-display text-lg font-bold">
+                                {term.label}
+                              </h3>
+                              {term.status !== "current" && (
+                                <span className="text-sm text-muted-foreground">
+                                  Storico
+                                </span>
+                              )}
+                            </div>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                              {term.status !== "current" &&
+                              term.startDate &&
+                              !term.endDate
+                                ? "Data di riferimento · " +
+                                  formatDate(term.startDate)
+                                : formatDateRange(
+                                    term.startDate,
+                                    term.endDate,
+                                  )}{" "}
+                              · {term.members.length} component
+                              {term.members.length === 1 ? "e" : "i"}
+                            </p>
+                          </div>
+                          {term.sourceUrl ? (
+                            <a
+                              href={term.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                            >
+                              <ExternalLink className="h-4 w-4" />
+                              {term.sourceLabel || "Fonte del mandato"}
+                            </a>
+                          ) : term.sourceLabel ? (
+                            <span className="text-sm text-muted-foreground">
+                              {term.sourceLabel}
+                            </span>
+                          ) : null}
+                        </div>
 
+                        {term.notes && (
+                          <div className="mt-3 flex gap-2 text-sm text-muted-foreground">
+                            <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                            <p>{term.notes}</p>
+                          </div>
+                        )}
+
+                        <details
+                          open={
+                            term.status !== "current" || !organo.members.length
+                          }
+                        >
+                          <summary className="py-3 text-sm font-medium text-primary">
+                            Componenti del mandato
+                          </summary>
+                          <ul className="grid gap-x-6 sm:grid-cols-2">
+                            {term.members.map((member) => (
+                              <li
+                                key={`${member.officialId}-${member.membershipRole}`}
+                              >
+                                <Link
+                                  href={`/amministratori/${member.officialId}`}
+                                  state={{ organoSlug: organo.slug }}
+                                  className="group block border-t border-border py-3 transition-colors hover:bg-primary/5"
+                                >
+                                  <div className="flex items-start justify-between gap-3">
+                                    <div className="min-w-0">
+                                      <p className="font-medium text-foreground group-hover:text-brand">
+                                        {member.name}
+                                      </p>
+                                      <p className="text-xs text-muted-foreground">
+                                        {member.membershipRole ??
+                                          member.roleTitle ??
+                                          member.role}
+                                      </p>
+                                      {member.group && (
+                                        <p className="text-xs text-muted-foreground">
+                                          {member.group}
+                                        </p>
+                                      )}
+                                    </div>
+                                    <ChevronRight className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
+                                  </div>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              ) : (
+                <p className="mb-6 text-sm text-muted-foreground">
+                  Il registro non riporta mandati per questo organo.
+                </p>
+              )}
+            </>
+          )}
           <h2 className="people-heading mb-4" id="sedute-organo">
             Sedute
           </h2>

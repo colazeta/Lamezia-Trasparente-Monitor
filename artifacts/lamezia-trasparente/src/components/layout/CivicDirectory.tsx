@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import "./civicDirectory.css";
@@ -22,17 +23,17 @@ export function CivicDirectory({
     <div className="civic-wrap civic-directory">
       <header className="civic-directory-head">
         <div>
-          <p className="civic-directory-section">{section}</p>
-          <h1>{title}</h1>
-          <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
+          <p className="sr-only">{section}</p>
+          <h1 className="civic-title">{title}</h1>
+          <p className="civic-intro-text">
             {description}
           </p>
         </div>
         <Link
           href={related.href}
-          className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-current"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline underline-offset-4"
         >
-          {related.label}
+          {related.label} <ArrowRight size={17} aria-hidden="true" />
         </Link>
       </header>
       {children}

@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Link, useLocation } from "wouter";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
@@ -11,10 +18,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  CommandPalette,
-  useCommandPalette,
-} from "@/components/search/CommandPalette";
+import { useCommandPalette } from "@/components/search/searchLauncher";
 import { navigationSubgroups } from "./conceptualNavigation";
 import {
   findParticipationNavItemByPath,
@@ -24,6 +28,12 @@ import {
 } from "./navState";
 import { PARTICIPATION_ACTIONS, PRIMARY_NAV_GROUPS } from "./primaryNavigation";
 import "./civicNavigation.css";
+
+const CommandPalette = lazy(() =>
+  import("@/components/search/CommandPalette").then((module) => ({
+    default: module.CommandPalette,
+  })),
+);
 
 const destinations = [
   { href: "/convocazioni", label: "Sedute" },
@@ -35,7 +45,7 @@ const groups = [
   { label: "Partecipa", items: PARTICIPATION_ACTIONS },
 ];
 
-export function Navbar() {
+export function Navbar({ helper }: { helper?: ReactNode }) {
   const [location] = useLocation();
   const [mobile, setMobile] = useState(false);
   const [desktop, setDesktop] = useState(false);
@@ -43,6 +53,12 @@ export function Navbar() {
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const { open, setOpen, initialQuery } = useCommandPalette();
+
+  // Stay mounted after the first opening for focus restoration on close.
+  const [searchMounted, setSearchMounted] = useState(false);
+  useEffect(() => {
+    if (open) setSearchMounted(true);
+  }, [open]);
 
   const activeGroup = isParticipationPath(location)
     ? "Partecipa"
@@ -66,7 +82,12 @@ export function Navbar() {
       setDesktop(false);
     }
     function dismiss(event: Event) {
-      if (mobile && !header.current?.contains(event.target as Node)) close();
+      if (!mobile || !(event.target instanceof Element)) return;
+      if (
+        !header.current?.contains(event.target) ||
+        event.target.closest(".civic-help-toggle")
+      )
+        close();
     }
     function escape(event: KeyboardEvent) {
       if (mobile && event.key === "Escape") {
@@ -99,11 +120,21 @@ export function Navbar() {
 
   return (
     <>
-      <CommandPalette
-        open={open}
-        onOpenChange={setOpen}
-        initialQuery={initialQuery}
-      />
+      {(open || searchMounted) && (
+        <Suspense
+          fallback={
+            <span className="sr-only" role="status">
+              Apro la ricerca
+            </span>
+          }
+        >
+          <CommandPalette
+            open={open}
+            onOpenChange={setOpen}
+            initialQuery={initialQuery}
+          />
+        </Suspense>
+      )}
       <header ref={header} className="civic-masthead sticky top-0 z-50">
         <div className="civic-wrap civic-topbar">
           <Link
@@ -114,7 +145,7 @@ export function Navbar() {
           >
             <LogoMark />
             <span>
-              <small>rendiamo</small>Lamezia<span>Trasparente</span>
+              Lamezia<span>Trasparente</span>
             </span>
           </Link>
 
@@ -128,8 +159,11 @@ export function Navbar() {
               open={desktop}
               onOpenChange={setDesktop}
             >
-              <DropdownMenuTrigger data-current={!direct && !!activeGroup}>
-                Altri argomenti <ChevronDown size={16} aria-hidden="true" />
+              <DropdownMenuTrigger
+                aria-label="Esplora altri argomenti"
+                data-current={!direct && !!activeGroup}
+              >
+                Esplora <ChevronDown size={16} aria-hidden="true" />
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
@@ -177,7 +211,8 @@ export function Navbar() {
                 Ctrl K
               </kbd>
             </button>
-            <ThemeToggle />
+            <ThemeToggle className="hidden sm:inline-flex" />
+            {helper}
             <button
               type="button"
               ref={toggle}
@@ -207,6 +242,9 @@ export function Navbar() {
           >
             <div className="civic-wrap">
               <div className="civic-shortcuts">{shortcuts}</div>
+              <div className="flex items-center justify-between sm:hidden">
+                Tema <ThemeToggle />
+              </div>
               {groups.map(({ label, items }, index) => {
                 const shown = expanded === label;
                 const buttonId = "mobile-nav-trigger-" + index;

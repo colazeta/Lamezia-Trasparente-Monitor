@@ -12,20 +12,14 @@
 .civic-identity {
   display: inline-flex;
   align-items: center;
-  gap: .55rem;
-  font: 800 1.28rem/1.1 var(--app-font-sans);
+  gap: .4rem;
+  font: 720 1.24rem/1.1 var(--app-font-sans);
   letter-spacing: -.05em;
   min-height: 2.75rem;
 }
 .civic-identity svg {
-  width: 2.85rem;
-  height: 2.85rem;
-}
-.civic-identity small {
-  display: block;
-  font-size: .75rem;
-  letter-spacing: .01em;
-  font-weight: 600;
+  width: 2.48rem;
+  height: 2.48rem;
 }
 .civic-identity span span { color: hsl(var(--primary)); }
 .civic-main-nav {
@@ -38,11 +32,11 @@
   justify-content: center;
   gap: .4rem;
   font-size: .94rem;
-  font-weight: 600;
+  font-weight: 550;
 }
 .civic-main-nav > :is(a, button) {
   display: flex;
-  border-block: 3px solid transparent;
+  border-block: 2px solid transparent;
 }
 .civic-main-nav > :is(a, button):focus-visible { outline-offset: -3px; }
 .civic-main-nav > :is(:hover, [data-state="open"], [aria-current], [data-current="true"]) {
@@ -64,8 +58,9 @@
 }
 .civic-nav-tools button:first-child {
   display: inline-flex;
-  border: 1px solid hsl(var(--border));
-  padding: 0 .85rem;
+  border-radius: 2rem;
+  background: hsl(var(--muted));
+  padding: 0 1rem;
   margin-right: .25rem;
 }
 .civic-nav-tools kbd {
@@ -118,7 +113,7 @@
   align-items: center;
   gap: .5rem;
   min-height: 2.875rem;
-  font-weight: 600;
+  font-weight: 550;
   scroll-margin-block: .5rem;
 }
 #mobile-navigation :is(a, button):hover { background: hsl(var(--muted)); }
@@ -153,8 +148,34 @@
 @media (max-width: 22.49rem) {
   .civic-topbar { width: calc(100% - 1rem); }
   .civic-identity > span span { display: block; }
-  .civic-identity small { font-size: .6875rem; }
+
 }
 @media (max-width: 24rem) {
   .civic-topbar .civic-identity { font-size: .9rem; }
+}
+
+.civic-service-shell:has(.civic-panorama) .civic-masthead { border-color: transparent; }
+.civic-help-toggle {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 50%;
+}
+.civic-nav-tools .civic-help-toggle:hover { background: hsl(var(--muted)); }
+.civic-help-popover {
+  z-index: 151;
+  min-width: 13rem;
+  padding: .5rem;
+  border-radius: 1rem;
+}
+.civic-help-popover [role=menuitem] {
+  gap: .75rem;
+  min-height: 2.75rem;
+  font-size: .95rem;
+  padding-inline: .75rem;
+}
+@media (max-width:39.99rem) {
+  .civic-nav-tools > button:first-child {background: transparent;}
+  .civic-topbar .civic-identity { letter-spacing: -.055em; }
 }

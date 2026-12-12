@@ -4,6 +4,7 @@ import { useSearch } from "wouter";
 // the public WebMCP links, the others refine the same view in the browser.
 const defaults = {
   q: "",
+  ordine: "recenti",
   procedureType: "all",
   minAmount: "",
   maxAmount: "",
@@ -21,6 +22,8 @@ function valueOf(params: URLSearchParams, name: Filter) {
   const value = params.get(name);
   if (!value) return defaults[name];
   switch (name) {
+    case "ordine":
+      return value === "importo" || value === "meno-recenti" ? value : "recenti";
     case "from":
     case "to": {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return "";

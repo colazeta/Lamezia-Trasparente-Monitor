@@ -70,6 +70,86 @@ describe("institutional static data fallback", () => {
     expect(screen.queryByText("0 sedute")).not.toBeInTheDocument();
   });
 
+  it("makes individual commission subjects discoverable from the index and the public overview", () => {
+    const initial = window.location.href;
+    const state = window.history.state;
+    try {
+      window.history.replaceState(null, "", "/organi");
+      const directory = render(<Organi />);
+      const commission = {
+        name: /IV Commissione.*Educazione, cultura e sport/,
+      };
+      const path = "/organi/commissione-educazione-cultura-sport";
+      expect(screen.getByRole("link", commission)).toHaveAttribute(
+        "href",
+        path,
+      );
+      expect(screen.getByText(/solo composizioni passate/)).toBeVisible();
+      fireEvent.click(
+        screen.getByRole("link", { name: "Commissioni Consiliari" }),
+      );
+      directory.unmount();
+      const overview = render(<OrganoDetail />);
+      expect(screen.getByRole("link", commission)).toHaveAttribute(
+        "href",
+        path,
+      );
+      expect(
+        screen.queryByText("Composizione non disponibile"),
+      ).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole("link", commission));
+      overview.unmount();
+      render(<OrganoDetail />);
+      expect(
+        screen.getByText(/Data di riferimento · 27 gennaio 2025/),
+      ).toBeVisible();
+      expect(
+        screen.getByText(/Non risultano componenti correnti registrati/),
+      ).toBeVisible();
+      expect(
+        screen.getByRole("link", { name: /Archivio del Consiglio/ }),
+      ).toHaveAttribute("href", "/convocazioni?tipo=commissioni");
+    } finally {
+      window.history.replaceState(state, "", initial);
+    }
+  });
+
+  it("keeps the source and combines missing records without implying that the values are zero", () => {
+    const initial = window.location.href;
+    const state = window.history.state;
+    try {
+      const person = listStaticOfficials().find(
+        (item) => item.name === "Adelaide Colosimo",
+      )!;
+      window.history.replaceState(null, "", "/amministratori/" + person.id);
+      render(<AmministratoreDetail />);
+      expect(
+        screen.getByRole("link", { name: "Scheda sul sito del Comune" }),
+      ).toHaveAttribute(
+        "href",
+        "https://www.comune.lamezia-terme.cz.it/it/persone/colosimo-adelaide",
+      );
+      expect(
+        screen.getByRole("link", {
+          name: /Comune di Lamezia Terme - Consiglio/,
+        }),
+      ).toHaveAttribute(
+        "href",
+        expect.stringContaining("/it/unita_organizzative/"),
+      );
+      expect(
+        screen.getByText(
+          /non contiene dati su attività presso l’ente, compensi, dichiarazioni e voti sulle delibere/,
+        ),
+      ).toBeVisible();
+      expect(
+        screen.queryByText("Nessuna attività registrata."),
+      ).not.toBeInTheDocument();
+    } finally {
+      window.history.replaceState(state, "", initial);
+    }
+  });
+
   it("renders officials from static data when the public API route returns HTML", () => {
     render(<Amministratori />);
 

@@ -32,7 +32,6 @@ export function SessionsCalendar({
   month,
   day,
   months,
-  compact,
   allDates,
   onPick,
 }: {
@@ -40,12 +39,10 @@ export function SessionsCalendar({
   month: string;
   day: string;
   months: string[];
-  compact: boolean;
   allDates: boolean;
   onPick: (month: string, day: string) => void;
 }) {
-  const [toggle, setToggle] = useState<boolean | undefined>(undefined);
-  const expanded = toggle ?? !compact;
+  const [expanded, setExpanded] = useState(false);
   const disclosure = useRef<HTMLButtonElement>(null);
   const [year, monthNumber] = month.split("-").map(Number);
   const firstDay = new Date(Date.UTC(year, monthNumber - 1, 1));
@@ -59,11 +56,17 @@ export function SessionsCalendar({
     tally[entry.record.kind]++;
     byDay.set(entry.day, tally);
   }
+  // On narrow screens the initial strip follows the first matching sitting.
+  // Keep the weekday columns even when the month starts in midweek.
+  const anchor = day || byDay.keys().next().value;
+  const week = anchor
+    ? Math.floor((lead + Number(anchor.slice(-2)) - 1) / 7)
+    : -1;
   const monthIndex = months.indexOf(month);
   function chooseDay(key: string) {
     onPick(month, key === day ? "" : key);
     if (disclosure.current?.offsetWidth) {
-      setToggle(false);
+      setExpanded(false);
       disclosure.current.focus({ preventScroll: true });
     }
   }
@@ -80,15 +83,14 @@ export function SessionsCalendar({
         className="sessions-calendar-toggle"
         aria-expanded={expanded}
         aria-controls="sessions-month"
-        onClick={() => setToggle(!expanded)}
+        onClick={() => setExpanded(!expanded)}
       >
         <CalendarDays size={18} aria-hidden="true" />
-        {expanded
-          ? "Nascondi calendario"
-          : "Calendario · " + labelForMonth(month)}
+        <span>{expanded ? "Calendario" : labelForMonth(month)}</span>
+        <span>{expanded ? "Riduci" : "Intero mese"}</span>
         <ChevronDown size={18} aria-hidden="true" />
       </button>
-      <div id="sessions-month" data-expanded={expanded}>
+      <div id="sessions-month" data-expanded={expanded} data-empty={!anchor}>
         <div className="sessions-month-head">
           <button
             type="button"
@@ -128,16 +130,17 @@ export function SessionsCalendar({
               {name}
             </span>
           ))}
-          {Array.from({ length: lead }, (_, i) => (
-            <span key={"lead" + i} aria-hidden="true" />
-          ))}
           {Array.from({ length }, (_, i) => {
             const key = month + "-" + String(i + 1).padStart(2, "0");
             const tally = byDay.get(key);
+            const gridPosition = {
+              "data-in-week": Math.floor((lead + i) / 7) === week,
+              style: { gridColumn: ((lead + i) % 7) + 1 },
+            };
             const current = today === key ? "date" : undefined;
             if (!tally)
               return (
-                <span key={key} aria-current={current} className="sessions-day">
+                <span key={key} {...gridPosition} aria-current={current} className="sessions-day">
                   {i + 1}
                 </span>
               );
@@ -151,6 +154,7 @@ export function SessionsCalendar({
               <button
                 type="button"
                 key={key}
+                {...gridPosition}
                 className="sessions-day"
                 aria-label={label}
                 title={label}
@@ -191,7 +195,7 @@ export function SessionsCalendar({
           )}
           {byDay.size === 0
             ? "Nessuna data in questo mese per i filtri scelti."
-            : "Seleziona un giorno evidenziato per vedere le schede. La data di convocazione non conferma lo svolgimento."}
+            : null}
         </p>
       </div>
     </div>

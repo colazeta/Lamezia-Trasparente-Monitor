@@ -263,8 +263,8 @@ export function Convocazioni() {
     <CivicDirectory
       section="Sedute e decisioni"
       title="Sedute e ordini del giorno"
-      description="Esplora le date del Consiglio e delle commissioni. Il calendario copre solo le fonti raccolte dal portale."
-      related={{ href: "/organi", label: "Chi fa parte degli organi comunali" }}
+      description="Il calendario è parziale. Una convocazione non conferma che la seduta si sia svolta."
+      related={{ href: "/organi", label: "Chi siede in Consiglio e nelle commissioni" }}
     >
       <ReviewedSessionsArchive
         showAdvancedFilters={hasSupplementarySessions}

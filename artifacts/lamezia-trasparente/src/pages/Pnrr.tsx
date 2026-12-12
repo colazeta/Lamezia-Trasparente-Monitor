@@ -1,31 +1,27 @@
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
+import "./pnrr.css";
 import { Link, useRoute } from "wouter";
 import {
+  SlidersHorizontal,
+  ArrowDown,
+  ArrowUpRight,
   Landmark,
   FileText,
   Calendar,
   Layers,
-  FolderKanban,
-  Euro,
-  Building2,
   ExternalLink,
   Paperclip,
   AlertTriangle,
-  ShieldCheck,
-  Clock,
   Hash,
   Telescope,
   RefreshCw,
   Search,
   Link2,
-  MapPin,
-  Hammer,
   ChevronDown,
   ChevronLeft,
   Copy,
   History,
   Share2,
-  type LucideIcon,
 } from "lucide-react";
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
@@ -44,7 +40,7 @@ import { AlboLink } from "@/components/AlboLink";
 import { MonitoringReportsSection } from "@/components/MonitoringReportsSection";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { CivicMonitorReturn } from "@/components/CivicMonitorReturn";
-import { V0SectionLanding } from "@/components/launch/V0SectionLanding";
+
 import { SourceAvailabilityNotice } from "@/components/SourceAvailabilityNotice";
 import {
   buildCantieriometroCards,
@@ -74,10 +70,6 @@ import {
   type PnrrViewProject,
 } from "@/data/lameziaPnrr";
 
-const ITALIA_DOMANI_PROJECTS_DATASET_URL =
-  "https://www.italiadomani.gov.it/content/dam/italiadomani/opendata/Progetti_del_PNRR/Progetti_PNRR.csv";
-const ITALIA_DOMANI_LOCATION_DATASET_URL =
-  "https://www.italiadomani.gov.it/content/dam/italiadomani/opendata/localizzazione-dei-progetti-del-pnrr/localizzazione-progetti-pnrr.csv";
 const COMUNE_PNRR_URL =
   "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr";
 
@@ -87,10 +79,10 @@ type LocationQuality = PnrrViewProject["locationQuality"];
 
 const amountFilters: { value: AmountFilter; label: string }[] = [
   { value: "all", label: "Tutti gli importi" },
-  { value: "under-100k", label: "Fino a 100.000 €" },
-  { value: "100k-500k", label: "100.000–500.000 €" },
-  { value: "500k-1m", label: "500.000–1 mln €" },
-  { value: "over-1m", label: "Oltre 1 mln €" },
+  { value: "under-100k", label: "Meno di 100.000 €" },
+  { value: "100k-500k", label: "Da 100.000 a meno di 500.000 €" },
+  { value: "500k-1m", label: "Da 500.000 a meno di 1 mln €" },
+  { value: "over-1m", label: "Da 1 mln € in su" },
 ];
 
 function formatDate(value: string | null | undefined) {
@@ -111,14 +103,15 @@ function formatImporto(value: number | null | undefined): string | null {
     : null;
 }
 
-function formatImportoShort(value: number): string {
-  return value > 0
-    ? new Intl.NumberFormat("it-IT", {
-        style: "currency",
-        currency: "EUR",
-        maximumFractionDigits: 0,
-      }).format(value)
-    : "—";
+function projectAmount(projects: PnrrViewProject[]) {
+  const values = projects.flatMap(({ importoFinanziato }) =>
+    importoFinanziato != null && Number.isFinite(importoFinanziato)
+      ? [importoFinanziato]
+      : [],
+  );
+  return values.length
+    ? formatImporto(values.reduce((total, value) => total + value, 0))
+    : null;
 }
 
 function normaliseCup(value: string | null | undefined) {
@@ -224,15 +217,15 @@ export function Pnrr() {
         : null,
     [projects, requestedCup],
   );
-  const usingStaticFeed = true;
+
   const sourceUnavailable = false;
   const sourceLoading = false;
   const censusLastUpdatedAt = dataset.metadata.materialized_at;
   const importSourceLabel = dataset.metadata.source;
   const importSourceUrl = dataset.metadata.source_url;
-  const importSourceStatus = "ok";
 
   const [search, setSearch] = useState("");
+  const [compareWorks, setCompareWorks] = useState(false);
   const [amountFilter, setAmountFilter] = useState<AmountFilter>("all");
   const [missionFilter, setMissionFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -244,18 +237,14 @@ export function Pnrr() {
 
   const census = useMemo(() => {
     const missionMap = new Map<string, number>();
-    let totalImporto = 0;
+
     let cupCount = 0;
     let linkedActsCount = 0;
     let freshnessVerificationCount = 0;
 
     for (const p of projects) {
       if (p.mission) {
-        const code = p.mission.split(" ")[0];
-        missionMap.set(code, (missionMap.get(code) ?? 0) + 1);
-      }
-      if (p.importoFinanziato != null && !Number.isNaN(p.importoFinanziato)) {
-        totalImporto += p.importoFinanziato;
+        missionMap.set(p.mission, (missionMap.get(p.mission) ?? 0) + 1);
       }
       if (p.cup) cupCount += 1;
       if (p.documentsCount > 0) linkedActsCount += 1;
@@ -267,7 +256,7 @@ export function Pnrr() {
       cupCount,
       linkedActsCount,
       freshnessVerificationCount,
-      totalImporto,
+      totalImporto: projectAmount(projects),
       missions: Array.from(missionMap.entries())
         .map(([mission, count]) => ({ mission, count }))
         .sort((a, b) => a.mission.localeCompare(b.mission)),
@@ -380,6 +369,26 @@ export function Pnrr() {
     statusFilter,
   ]);
 
+  const selectedFilters = [
+    amountFilter,
+    missionFilter,
+    statusFilter,
+    cupFilter,
+    actsFilter,
+    staleFilter,
+  ].filter((value) => value !== "all").length;
+  const hasSelection = selectedFilters > 0 || search.trim().length > 0;
+
+  function resetProjects() {
+    setAmountFilter("all");
+    setMissionFilter("all");
+    setStatusFilter("all");
+    setCupFilter("all");
+    setActsFilter("all");
+    setStaleFilter("all");
+    setSearch("");
+  }
+
   if (isProjectRoute) {
     return (
       <PnrrProjectPermalinkPage
@@ -398,168 +407,21 @@ export function Pnrr() {
         description="Consultazione civica dei progetti PNRR collegati a Lamezia Terme, con importi, stati e collegamenti alle fonti ufficiali disponibili."
         path="/pnrr"
       />
-      <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
-        <V0SectionLanding
-          eyebrow="Piano Nazionale di Ripresa e Resilienza"
-          icon={Landmark}
-          title="PNRR e progetti finanziati"
-          subtitle={
-            <>
-              Schede pubblicate nella sezione PNRR del Comune di Lamezia Terme,
-              arricchite con l'anagrafica ufficiale OpenCUP e i collegamenti
-              alle fonti disponibili. La lettura resta documentale: non deduce
-              avanzamento, ritardi o criticità non presenti nelle fonti.
-            </>
-          }
-          stateLabel={
-            sourceUnavailable
-              ? "Fonte in attivazione"
-              : usingStaticFeed
-                ? "Feed comunale disponibile"
-                : "Feed comunale e API disponibili"
-          }
-          stateDescription={
-            sourceUnavailable
-              ? "Il collegamento al censimento PNRR non è disponibile in questa pubblicazione. Nessun totale viene rappresentato come zero."
-              : usingStaticFeed
-                ? "Le schede ufficiali del Comune e i corredi OpenCUP sono materializzati nella pubblicazione con provenienza separata e collegamenti verificabili."
-                : "Le schede comunali sono integrate con i dati disponibili dal servizio PNRR, mantenendo provenienza e regole di riconciliazione esplicite."
-          }
-          findItems={[
-            "Schede acquisite, CUP univoci, missioni e misure condivise tra più progetti.",
-            "Anagrafica OpenCUP con costi previsti, localizzazione e classificazione del progetto.",
-            "Collegamenti a schede comunali, Albo Pretorio, contratti e allegati quando rilevati.",
-          ]}
-          missingItems={[
-            "Riconciliazione completa con il censimento nazionale Italia Domani/ReGiS.",
-            "Date e stati di avanzamento quando non sono esposti nelle schede comunali.",
-            "Collegamenti a contratti e affidamenti non dimostrabili tramite CUP.",
-          ]}
-          sourceLimit={
-            <>
-              Il perimetro minimo deriva dalle schede pubblicate nella sezione
-              PNRR del Comune: non equivale al censimento nazionale completo.
-              Gli atti Albo sono associati a un progetto soltanto quando il CUP
-              coincide. OpenCUP descrive la decisione di investimento: il suo
-              stato non equivale allo stato dei lavori o alla conferma del
-              finanziamento PNRR.
-            </>
-          }
-          cta={
-            projects.length > 0 && !sourceUnavailable && !sourceLoading
-              ? { label: "Cerca un progetto", href: "#pnrr-filters", nativeFragment: true }
-              : { label: "Consulta lo stato PNRR", href: "#pnrr-elenco" }
-          }
-          secondaryLink={{ label: "Note legali", href: "/note-legali" }}
-        />
-        <div className="mb-8 space-y-2 text-xs text-muted-foreground">
-          <CivicMonitorReturn context="I progetti PNRR possono essere collegati a report civici, atti, affidamenti e richieste di accesso civico come elementi documentali da verificare." />
-          <p>
-            Edizione pubblica verificata sul modello canonico. Le date riportano
-            l’acquisizione delle fonti, non la data di pubblicazione del sito.{" "}
-            <a
-              className="text-primary hover:underline"
-              href="/api/public/v1/civic-snapshot"
-            >
-              Provenienza e copertura dell’edizione
-            </a>
-            .
-          </p>
-          {importSourceLabel && (
-            <p className="flex flex-wrap items-center gap-1.5">
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              {usingStaticFeed
-                ? "Fonte delle schede comunali: "
-                : "Fonte dati usata dall'ultima importazione: "}
-              {importSourceUrl ? (
-                <a
-                  href={importSourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-primary hover:underline"
-                >
-                  {importSourceLabel}
-                </a>
-              ) : (
-                <span className="font-medium text-foreground">
-                  {importSourceLabel}
-                </span>
-              )}
-              {importSourceStatus && importSourceStatus !== "ok" ? (
-                <span>· stato importazione: {importSourceStatus}</span>
-              ) : null}
+      <div className="pnrr-page civic-wrap">
+        <section className="pnrr-heading" aria-labelledby="v0-section-title">
+          <div>
+            <h1 className="civic-title" id="v0-section-title">
+              PNRR e progetti finanziati
+            </h1>
+            <p className="civic-intro-text">
+              Gli investimenti nelle schede del Comune di Lamezia Terme.
             </p>
-          )}
-          {censusLastUpdatedAt && (
-            <p className="flex items-center gap-1.5">
-              <RefreshCw className="h-3 w-3" aria-hidden="true" />
-              {usingStaticFeed
-                ? "Snapshot della fonte: "
-                : "Ultimo aggiornamento dati rilevato: "}
-              {formatDate(censusLastUpdatedAt)}
-            </p>
-          )}
-          <p className="flex items-center gap-1.5">
-            <FileText className="h-3 w-3" aria-hidden="true" />
-            <a
-              href={LAMEZIA_PNRR_STATIC_DATA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-primary hover:underline"
-            >
-              Apri lo snapshot JSON pubblicato
-            </a>
-          </p>
-          {dataset.coverage.projects_with_opencup > 0 && (
-            <p className="flex flex-wrap items-center gap-1.5">
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              Arricchimento anagrafico:{" "}
-              <a
-                href={dataset.metadata.opencup_source_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-primary hover:underline"
-              >
-                {dataset.metadata.opencup_source}
-              </a>
-              <span>
-                · {dataset.coverage.projects_with_opencup} CUP verificati ·
-                costo e finanziamento pubblico esposti in{" "}
-                {dataset.coverage.projects_with_opencup_public_funding} schede
-              </span>
-            </p>
-          )}
-          <p>
-            {dataset.metadata.coverage_note}{" "}
-            {dataset.metadata.reconciliation_rule}
-          </p>
-        </div>
-
-        <section
-          aria-labelledby="pnrr-code-guide"
-          className="mb-8 rounded-xl border border-sky-200 bg-sky-50/70 p-4 text-sm dark:border-sky-500/30 dark:bg-sky-500/10"
-        >
-          <div className="flex items-start gap-3">
-            <Hash
-              className="mt-0.5 h-5 w-5 shrink-0 text-sky-700 dark:text-sky-300"
-              aria-hidden="true"
-            />
-            <div>
-              <h2
-                id="pnrr-code-guide"
-                className="font-display font-bold text-foreground"
-              >
-                Come leggere i codici
-              </h2>
-              <p className="mt-1 leading-relaxed text-muted-foreground">
-                Il <strong className="text-foreground">CUP</strong> identifica
-                il singolo progetto d'investimento. Missione, componente e
-                misura sono invece livelli del PNRR condivisi: più progetti con
-                CUP diversi possono quindi riportare, correttamente, lo stesso
-                codice di missione o investimento.
-              </p>
-            </div>
           </div>
+          {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
+            <a className="pnrr-go" href="#pnrr-filters">
+              Cerca un progetto <ArrowDown size={18} aria-hidden="true" />
+            </a>
+          )}
         </section>
 
         <div id="pnrr-elenco" />
@@ -586,188 +448,283 @@ export function Pnrr() {
           </div>
         ) : projects.length > 0 ? (
           <>
-            <section aria-labelledby="pnrr-summary" className="mb-10">
-              <h2 id="pnrr-summary" className="sr-only">
-                Indicatori sintetici PNRR
-              </h2>
-              <div
-                data-tour="pnrr-stats"
-                className="grid grid-cols-2 gap-4 lg:grid-cols-5"
-              >
-                <StatCard
-                  label="Schede progetto disponibili"
-                  value={String(census.projectsCount)}
-                  icon={FolderKanban}
-                  highlight
-                />
-                <StatCard
-                  label="Somma importi esposti"
-                  value={formatImportoShort(census.totalImporto)}
-                  icon={Euro}
-                />
-                <StatCard
-                  label="Progetti con CUP"
-                  value={String(census.cupCount)}
-                  icon={Hash}
-                />
-                <StatCard
-                  label="Con atti Albo collegati"
-                  value={String(census.linkedActsCount)}
-                  icon={Link2}
-                />
-                <StatCard
-                  label="Aggiornamento da verificare"
-                  value={String(census.freshnessVerificationCount)}
-                  icon={Clock}
-                />
+            <section
+              aria-labelledby="pnrr-summary"
+              className="pnrr-overview"
+              data-tour="pnrr-stats"
+            >
+              <div>
+                <h2 id="pnrr-summary">
+                  Importi nelle {census.projectsCount} schede comunali
+                </h2>
+                <p className="pnrr-total">
+                  {census.totalImporto ?? "Non disponibili"}
+                </p>
+                <p>
+                  La somma riguarda gli importi disponibili. I pagamenti e
+                  l’avanzamento dei lavori richiedono riscontri separati.
+                </p>
               </div>
-            </section>
 
-            {census.missions.length > 0 && (
-              <section aria-labelledby="pnrr-missions" className="mb-10">
-                <div className="mb-4 flex items-center gap-2">
-                  <Layers className="h-5 w-5 text-brand" aria-hidden="true" />
-                  <h2
-                    id="pnrr-missions"
-                    className="text-xl font-display font-bold tracking-tight"
-                  >
-                    Ripartizione per missione
-                  </h2>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {census.missions.map((m) => (
-                    <div
-                      key={m.mission}
-                      className="inline-flex items-center gap-2 rounded-lg border border-card-border bg-card px-3 py-2 shadow-sm"
+              {census.missions.length > 0 && (
+                <div
+                  role="group"
+                  aria-labelledby="pnrr-missions"
+                  className="pnrr-missions"
+                >
+                  <h2 id="pnrr-missions">Filtra per missione</h2>
+                  {census.missions.map(({ mission, count }) => (
+                    <button
+                      key={mission}
+                      type="button"
+                      aria-pressed={missionFilter === mission}
+                      onClick={() =>
+                        setMissionFilter(
+                          missionFilter === mission ? "all" : mission,
+                        )
+                      }
                     >
-                      <Badge
-                        variant="brand"
-                        className="font-mono text-xs shadow-none"
-                      >
-                        {m.mission}
-                      </Badge>
-                      <span className="text-sm text-muted-foreground">
-                        <span className="font-display font-bold tabular-nums text-foreground">
-                          {m.count}
-                        </span>{" "}
-                        {m.count === 1 ? "progetto" : "progetti"}
+                      <span>{mission.replace(" - ", " · ")}</span>
+                      <span className="pnrr-track" aria-hidden="true">
+                        <span
+                          style={{
+                            width: (count / census.projectsCount) * 100 + "%",
+                          }}
+                        />
                       </span>
-                    </div>
+                      <strong>
+                        {count}
+                        <span className="sr-only">
+                          {" "}
+                          {count === 1 ? "progetto" : "progetti"}
+                        </span>
+                      </strong>
+                    </button>
                   ))}
                 </div>
-              </section>
-            )}
+              )}
+            </section>
 
-            <CantieriometroSection
-              cards={filteredCantieriometroCards}
-              totalCards={cantieriometroCards.length}
-              filters={cantieriometroFilters}
-              onFilterChange={updateCantieriometroFilter}
-            />
+            <div className="pnrr-tools">
+              <details className="pnrr-info">
+                <summary>
+                  Fonti, codici e copertura{" "}
+                  <ChevronDown size={16} aria-hidden="true" />
+                </summary>
+                <div className="pnrr-notes">
+                  <div>
+                    <h2>Feed comunale disponibile</h2>
+                    <p>
+                      {dataset.metadata.coverage_note} {dataset.metadata.caveat}
+                    </p>
+                    <p>
+                      Le date riguardano le fonti acquisite.{" "}
+                      {censusLastUpdatedAt && (
+                        <>
+                          Schede comunali acquisite il{" "}
+                          {formatDate(censusLastUpdatedAt)}.
+                        </>
+                      )}
+                    </p>
+                    {importSourceLabel &&
+                      (importSourceUrl ? (
+                        <a
+                          href={importSourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {importSourceLabel}
+                        </a>
+                      ) : (
+                        <p>{importSourceLabel}</p>
+                      ))}
+                    <a
+                      href={LAMEZIA_PNRR_STATIC_DATA_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Scarica i dati in JSON
+                    </a>
+                    <a href="/api/public/v1/civic-snapshot">
+                      Provenienza e copertura dell’edizione
+                    </a>
+                    <Link href="/note-legali">Note legali</Link>
+                  </div>
+                  <div>
+                    <h2 id="pnrr-code-guide">Come leggere i codici</h2>
+                    <p>
+                      Il CUP identifica il progetto. Più CUP possono condividere
+                      missione, componente e misura del Piano nazionale di
+                      ripresa e resilienza.
+                    </p>
+                    <p>
+                      {census.cupCount} progetti con CUP,{" "}
+                      {census.linkedActsCount} con atti dell’Albo collegati.
+                      Aggiornamento da verificare per{" "}
+                      {census.freshnessVerificationCount} schede.
+                    </p>
+                    <p>
+                      {dataset.metadata.reconciliation_rule}{" "}
+                      {dataset.metadata.opencup_caveat}
+                    </p>
+                    {dataset.coverage.projects_with_opencup > 0 && (
+                      <>
+                        <a
+                          href={dataset.metadata.opencup_source_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {dataset.metadata.opencup_source}
+                        </a>
+                        <p>
+                          {dataset.coverage.projects_with_opencup} CUP
+                          verificati. Finanziamento pubblico indicato in{" "}
+                          {
+                            dataset.coverage
+                              .projects_with_opencup_public_funding
+                          }{" "}
+                          schede.
+                        </p>
+                      </>
+                    )}
+                  </div>
+                  <CivicMonitorReturn context="Gli atti, gli affidamenti e le richieste di accesso collegati al progetto vanno verificati nelle fonti." />
+                </div>
+              </details>
+              <details
+                className="pnrr-info"
+                onToggle={(event) => setCompareWorks(event.currentTarget.open)}
+              >
+                <summary>
+                  Confronta opere e documenti{" "}
+                  <ChevronDown size={16} aria-hidden="true" />
+                </summary>
+                <CantieriometroSection
+                  cards={filteredCantieriometroCards}
+                  expanded={compareWorks}
+                  totalCards={cantieriometroCards.length}
+                  filters={cantieriometroFilters}
+                  onFilterChange={updateCantieriometroFilter}
+                />
+              </details>
+            </div>
 
-            <section
-              aria-labelledby="pnrr-filters"
-              className="mb-8 rounded-xl border border-card-border bg-card p-4 shadow-sm"
-            >
-              <div className="mb-4 flex items-center gap-2">
-                <Search className="h-5 w-5 text-brand" aria-hidden="true" />
-                <h2
-                  id="pnrr-filters"
-                  tabIndex={-1}
-                  className="scroll-mt-24 text-xl font-display font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  Filtra i progetti
-                </h2>
-              </div>
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-                <label className="flex min-w-0 flex-col gap-1 text-sm font-medium">
-                  Cerca per titolo, CUP, missione o soggetto
+            <section aria-labelledby="pnrr-filters" className="pnrr-find">
+              <h2 id="pnrr-filters" tabIndex={-1}>
+                Filtra i progetti
+              </h2>
+              <div className="pnrr-controls">
+                <label className="pnrr-search">
+                  <Search size={19} aria-hidden="true" />
+                  <span className="sr-only">
+                    Cerca per titolo, CUP, missione o soggetto
+                  </span>
                   <input
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
-                    className="rounded-md border border-input bg-background px-3 py-2 text-sm font-normal"
-                    placeholder="es. scuola, CUP, M2, Comune"
+                    placeholder="Titolo o CUP"
                     type="search"
                   />
                 </label>
-                <FilterSelect
-                  label="Importo"
-                  value={amountFilter}
-                  onChange={(value) => setAmountFilter(value as AmountFilter)}
-                  options={amountFilters}
-                />
-                <FilterSelect
-                  label="Missione / componente / misura"
-                  value={missionFilter}
-                  onChange={setMissionFilter}
-                  options={[
-                    { value: "all", label: "Tutte" },
-                    ...filterOptions.missions.map((value) => ({
-                      value,
-                      label: value,
-                    })),
-                  ]}
-                />
-                <FilterSelect
-                  label="Stato progetto"
-                  value={statusFilter}
-                  onChange={setStatusFilter}
-                  options={[
-                    { value: "all", label: "Tutti gli stati" },
-                    ...filterOptions.statuses.map((value) => ({
-                      value,
-                      label: value,
-                    })),
-                  ]}
-                />
-                <FilterSelect
-                  label="Presenza CUP"
-                  value={cupFilter}
-                  onChange={(value) => setCupFilter(value as PresenceFilter)}
-                  options={presenceOptions("Tutti")}
-                />
-                <FilterSelect
-                  label="Atti Albo collegati"
-                  value={actsFilter}
-                  onChange={(value) => setActsFilter(value as PresenceFilter)}
-                  options={presenceOptions("Tutti")}
-                />
-                <FilterSelect
-                  label="Verifica aggiornamento"
-                  value={staleFilter}
-                  onChange={(value) => setStaleFilter(value as PresenceFilter)}
-                  options={[
-                    { value: "all", label: "Tutti" },
-                    { value: "no", label: "Aggiornamento disponibile" },
-                    { value: "yes", label: "Da verificare sulla fonte" },
-                  ]}
-                />
+                <details className="pnrr-extra">
+                  <summary>
+                    <SlidersHorizontal size={17} aria-hidden="true" />
+                    Filtri{selectedFilters > 0 &&
+                      " (" + selectedFilters + ")"}{" "}
+                    <ChevronDown size={16} aria-hidden="true" />
+                  </summary>
+                  <div className="pnrr-selects">
+                    <FilterSelect
+                      label="Importo"
+                      value={amountFilter}
+                      onChange={(value) =>
+                        setAmountFilter(value as AmountFilter)
+                      }
+                      options={amountFilters}
+                    />
+                    <FilterSelect
+                      label="Missione / componente / misura"
+                      value={missionFilter}
+                      onChange={setMissionFilter}
+                      options={[
+                        { value: "all", label: "Tutte" },
+                        ...filterOptions.missions.map((value) => ({
+                          value,
+                          label: value,
+                        })),
+                      ]}
+                    />
+                    <FilterSelect
+                      label="Stato progetto"
+                      value={statusFilter}
+                      onChange={setStatusFilter}
+                      options={[
+                        { value: "all", label: "Tutti gli stati" },
+                        ...filterOptions.statuses.map((value) => ({
+                          value,
+                          label: value,
+                        })),
+                      ]}
+                    />
+                    <FilterSelect
+                      label="Presenza CUP"
+                      value={cupFilter}
+                      onChange={(value) =>
+                        setCupFilter(value as PresenceFilter)
+                      }
+                      options={presenceOptions("Tutti")}
+                    />
+                    <FilterSelect
+                      label="Atti Albo collegati"
+                      value={actsFilter}
+                      onChange={(value) =>
+                        setActsFilter(value as PresenceFilter)
+                      }
+                      options={presenceOptions("Tutti")}
+                    />
+                    <FilterSelect
+                      label="Verifica aggiornamento"
+                      value={staleFilter}
+                      onChange={(value) =>
+                        setStaleFilter(value as PresenceFilter)
+                      }
+                      options={[
+                        { value: "all", label: "Tutti" },
+                        { value: "no", label: "Aggiornamento disponibile" },
+                        { value: "yes", label: "Da verificare sulla fonte" },
+                      ]}
+                    />
+                  </div>
+                </details>
               </div>
-              <p
-                className="mt-4 text-sm text-muted-foreground"
-                aria-live="polite"
-              >
-                {filteredProjects.length} progetti visualizzati su{" "}
-                {projects.length} schede disponibili.
-              </p>
+              <div className="pnrr-feedback">
+                <p role="status">
+                  {filteredProjects.length === 1
+                    ? "1 progetto visualizzato"
+                    : filteredProjects.length + " progetti visualizzati"}{" "}
+                  su {projects.length} schede disponibili.
+                  {hasSelection && filteredProjects.length > 0 && (
+                    <strong>
+                      {" "}
+                      Importi in selezione ·{" "}
+                      {projectAmount(filteredProjects) ?? "Non disponibili"}
+                    </strong>
+                  )}
+                </p>
+                {hasSelection && (
+                  <button type="button" onClick={resetProjects}>
+                    Azzera filtri
+                  </button>
+                )}
+              </div>
             </section>
 
             <section aria-labelledby="pnrr-projects">
-              <div className="mb-4 flex items-center gap-2">
-                <FolderKanban
-                  className="h-5 w-5 text-brand"
-                  aria-hidden="true"
-                />
-                <h2
-                  id="pnrr-projects"
-                  className="text-xl font-display font-bold tracking-tight"
-                >
-                  Progetti PNRR — schede civiche
-                </h2>
-              </div>
-
+              <h2 id="pnrr-projects" className="sr-only">
+                Progetti PNRR — schede civiche
+              </h2>
               {filteredProjects.length > 0 ? (
-                <div data-tour="pnrr-list" className="mb-12 space-y-6">
+                <div data-tour="pnrr-list" className="pnrr-list">
                   {filteredProjects.map((project) => (
                     <PnrrCard key={project.key} project={project} />
                   ))}
@@ -865,11 +822,14 @@ export function Pnrr() {
                 <Landmark className="h-6 w-6" aria-hidden="true" />
               </EmptyMedia>
               <EmptyTitle className="font-display">
-                Nessun progetto PNRR nel censimento
+                Nessuna scheda PNRR disponibile
               </EmptyTitle>
               <EmptyDescription>
-                Il censimento Italia Domani non è ancora stato importato. I
-                progetti compariranno al completamento della prima ingestione.
+                La raccolta consultabile è vuota. Verifica gli interventi sulla{" "}
+                <a href={COMUNE_PNRR_URL} className="text-primary underline">
+                  pagina PNRR del Comune
+                </a>
+                .
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -910,7 +870,7 @@ function PnrrProjectPermalinkPage({
         path={canonicalPath}
       />
       <div
-        className="container mx-auto max-w-6xl px-4 py-8 md:py-12"
+        className="pnrr-page pnrr-permalink civic-wrap"
         data-testid="pnrr-permalink-page"
       >
         <Link
@@ -934,11 +894,6 @@ function PnrrProjectPermalinkPage({
           />
         ) : project ? (
           <>
-            <div className="mb-5 rounded-xl border border-sky-200 bg-sky-50/70 px-4 py-3 text-sm text-sky-950 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-100">
-              Questa è la scheda stabile del CUP {project.cup}. Il collegamento
-              identifica lo stesso progetto presente nell'elenco generale e non
-              crea una seconda registrazione.
-            </div>
             <PnrrCard
               project={project}
               headingLevel="h1"
@@ -970,11 +925,13 @@ function PnrrProjectPermalinkPage({
 }
 
 function CantieriometroSection({
+  expanded,
   cards,
   totalCards,
   filters,
   onFilterChange,
 }: {
+  expanded: boolean;
   cards: CantieriometroCard[];
   totalCards: number;
   filters: CantieriometroFilters;
@@ -984,30 +941,20 @@ function CantieriometroSection({
   ) => void;
 }) {
   return (
-    <section
-      aria-labelledby="cantieriometro-bridge"
-      className="mb-10 overflow-hidden rounded-xl border border-brand/25 bg-card shadow-sm"
-    >
-      <div className="border-b border-border/60 bg-brand/5 p-5">
+    <section aria-labelledby="cantieriometro-bridge" className="pnrr-works">
+      <div className="mb-4">
         <div className="mb-2 flex items-center gap-2">
-          <Hammer className="h-5 w-5 text-brand" aria-hidden="true" />
-          <h2
-            id="cantieriometro-bridge"
-            className="text-xl font-display font-bold tracking-tight"
-          >
-            Cantieriometro bridge
-          </h2>
+          <h2 id="cantieriometro-bridge">Opere e interventi</h2>
         </div>
-        <p className="max-w-4xl text-sm text-muted-foreground">
-          Vista leggera che riorganizza i progetti PNRR già presenti in schede
-          opera/intervento e mostra solo collegamenti documentali disponibili
-          verso PNRR, Albo Pretorio e contratti. Non certifica avanzamento
-          fisico, ritardi o responsabilità: le assenze sono bisogni di verifica
-          sulle fonti pubbliche.
+        <p>
+          Qui puoi confrontare località, aggiornamenti e documenti degli stessi
+          progetti. I filtri di questa vista sono indipendenti. Le informazioni
+          mancanti richiedono una verifica e non dimostrano ritardi o
+          responsabilità.
         </p>
       </div>
 
-      <div className="p-5">
+      <div>
         <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-5">
           <FilterSelect
             label="Importo opera/intervento"
@@ -1070,96 +1017,97 @@ function CantieriometroSection({
           derivate dai dati PNRR disponibili.
         </p>
 
-        {cards.length > 0 ? (
-          <div className="grid gap-3 lg:grid-cols-2">
-            {cards.map((card) => (
-              <article
-                key={card.projectKey}
-                className="rounded-lg border border-card-border bg-background p-4"
-              >
-                <div className="mb-2 flex flex-wrap items-center gap-2">
-                  {card.cup ? (
+        {expanded &&
+          (cards.length > 0 ? (
+            <div className="pnrr-works-list">
+              {cards.map((card) => (
+                <article
+                  key={card.projectKey}
+                  className="border-b border-border py-5"
+                >
+                  <div className="mb-2 flex flex-wrap items-center gap-2">
+                    {card.cup ? (
+                      <Badge
+                        variant="brand"
+                        className="font-mono text-xs shadow-none"
+                      >
+                        CUP · ID progetto {card.cup}
+                      </Badge>
+                    ) : (
+                      <Badge variant="outline" className="text-xs shadow-none">
+                        CUP da verificare
+                      </Badge>
+                    )}
                     <Badge
-                      variant="brand"
-                      className="font-mono text-xs shadow-none"
+                      variant={card.hasLocation ? "outline" : "secondary"}
+                      className="text-xs shadow-none"
                     >
-                      CUP · ID progetto {card.cup}
+                      {locationQualityLabel(card.locationQuality)}
                     </Badge>
-                  ) : (
-                    <Badge variant="outline" className="text-xs shadow-none">
-                      CUP da verificare
-                    </Badge>
-                  )}
-                  <Badge
-                    variant={card.hasLocation ? "outline" : "secondary"}
-                    className="text-xs shadow-none"
-                  >
-                    {locationQualityLabel(card.locationQuality)}
-                  </Badge>
-                  {card.needsDataVerification && (
-                    <Badge
-                      variant="outline"
-                      className="border-amber-300 text-xs text-amber-700 shadow-none dark:border-amber-500/40 dark:text-amber-300"
-                    >
-                      Dato da verificare
-                    </Badge>
-                  )}
-                </div>
-                <h3 className="font-display font-bold leading-snug">
-                  {card.title}
-                </h3>
-                <dl className="mt-3 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
-                  <MetaRow
-                    label="Importo"
-                    value={formatImporto(card.amount)}
-                    fallback="Importo non disponibile"
-                  />
-                  <MetaRow
-                    label="Localizzazione"
-                    value={card.location}
-                    fallback="Localizzazione non disponibile"
-                  />
-                  <MetaRow
-                    label="Stato progetto"
-                    value={card.projectStatus}
-                    fallback="Stato non disponibile"
-                  />
-                  <MetaRow
-                    label="Ultimo aggiornamento"
-                    value={formatDate(card.lastUpdatedAt)}
-                  />
-                  <MetaRow
-                    label="Atti Albo collegati"
-                    value={`${card.linkedActsCount}`}
-                  />
-                  <MetaRow
-                    label="Contratti collegati"
-                    value={`${card.linkedContractsCount}`}
-                  />
-                </dl>
-                <p className="mt-3 text-xs text-muted-foreground">
-                  {card.locationNote ||
-                    "La localizzazione richiede verifica sulla fonte ufficiale."}
-                </p>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <Empty className="border border-dashed border-border bg-muted/20">
-            <EmptyHeader>
-              <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-                <Search className="h-6 w-6" aria-hidden="true" />
-              </EmptyMedia>
-              <EmptyTitle className="font-display">
-                Nessuna scheda opera per i filtri selezionati
-              </EmptyTitle>
-              <EmptyDescription>
-                Modifica i filtri del Cantieriometro bridge per consultare altre
-                schede derivate dai dati PNRR disponibili.
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        )}
+                    {card.needsDataVerification && (
+                      <Badge
+                        variant="outline"
+                        className="border-amber-300 text-xs text-amber-700 shadow-none dark:border-amber-500/40 dark:text-amber-300"
+                      >
+                        Dato da verificare
+                      </Badge>
+                    )}
+                  </div>
+                  <h3 className="font-display font-bold leading-snug">
+                    {card.title}
+                  </h3>
+                  <dl className="mt-3 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
+                    <MetaRow
+                      label="Importo"
+                      value={formatImporto(card.amount)}
+                      fallback="Importo non disponibile"
+                    />
+                    <MetaRow
+                      label="Localizzazione"
+                      value={card.location}
+                      fallback="Localizzazione non disponibile"
+                    />
+                    <MetaRow
+                      label="Stato progetto"
+                      value={card.projectStatus}
+                      fallback="Stato non disponibile"
+                    />
+                    <MetaRow
+                      label="Ultimo aggiornamento"
+                      value={formatDate(card.lastUpdatedAt)}
+                    />
+                    <MetaRow
+                      label="Atti Albo collegati"
+                      value={`${card.linkedActsCount}`}
+                    />
+                    <MetaRow
+                      label="Contratti collegati"
+                      value={`${card.linkedContractsCount}`}
+                    />
+                  </dl>
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    {card.locationNote ||
+                      "La localizzazione richiede verifica sulla fonte ufficiale."}
+                  </p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <Empty className="border border-dashed border-border bg-muted/20">
+              <EmptyHeader>
+                <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
+                  <Search className="h-6 w-6" aria-hidden="true" />
+                </EmptyMedia>
+                <EmptyTitle className="font-display">
+                  Nessuna scheda opera per i filtri selezionati
+                </EmptyTitle>
+                <EmptyDescription>
+                  Modifica i filtri per consultare altre schede derivate dai
+                  dati PNRR disponibili.
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
+          ))}
       </div>
     </section>
   );
@@ -1204,8 +1152,10 @@ function FilterSelect({
 
 export function OpenCupProjectDetails({
   project,
+  expanded = true,
 }: {
   project: PnrrViewProject;
+  expanded?: boolean;
 }) {
   const openCup = project.openCup;
   const acquisition = project.openCupAcquisition;
@@ -1281,157 +1231,159 @@ export function OpenCupProjectDetails({
         </span>
       </summary>
 
-      <div className="border-t border-sky-200/70 px-4 py-4 dark:border-sky-500/20">
-        {acquisition?.status === "stale" && (
-          <p className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-            OpenCUP non era disponibile quando lo stato è stato registrato il{" "}
-            {formatDate(acquisition.status_observed_at)}. È mostrato l'ultimo
-            corredo valido, acquisito il{" "}
-            {acquisition.acquired_at
-              ? `${formatDate(acquisition.acquired_at)}.`
-              : "data non disponibile."}{" "}
-            Il flusso proverà di nuovo automaticamente.
+      {expanded && (
+        <div className="border-t border-sky-200/70 px-4 py-4 dark:border-sky-500/20">
+          {acquisition?.status === "stale" && (
+            <p className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+              OpenCUP non era disponibile quando lo stato è stato registrato il{" "}
+              {formatDate(acquisition.status_observed_at)}. È mostrato l'ultimo
+              corredo valido, acquisito il{" "}
+              {acquisition.acquired_at
+                ? `${formatDate(acquisition.acquired_at)}.`
+                : "data non disponibile."}{" "}
+              Il flusso proverà di nuovo automaticamente.
+            </p>
+          )}
+          <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
+            {LAMEZIA_PNRR_STATIC_DATA.metadata.opencup_caveat} I valori OpenCUP
+            restano distinti da quelli esposti nella scheda comunale.
           </p>
-        )}
-        <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
-          {LAMEZIA_PNRR_STATIC_DATA.metadata.opencup_caveat} I valori OpenCUP
-          restano distinti da quelli esposti nella scheda comunale.
-        </p>
 
-        <dl className="grid gap-x-6 gap-y-3 md:grid-cols-2 lg:grid-cols-3">
-          <MetaRow label="Denominazione OpenCUP" value={openCup.title} />
-          <MetaRow label="Descrizione OpenCUP" value={openCup.description} />
-          <MetaRow
-            label="Struttura / infrastruttura"
-            value={openCup.infrastructure}
-          />
-          <MetaRow
-            label="Anno della decisione"
-            value={
-              openCup.decision_year != null
-                ? String(openCup.decision_year)
-                : null
-            }
-          />
-          <MetaRow label="Stato del CUP" value={openCup.cup_status} />
-          <MetaRow
-            label="Acquisizione del corredo OpenCUP"
-            value={
-              acquisition?.acquired_at
-                ? formatDate(acquisition.acquired_at)
-                : null
-            }
-          />
-          <MetaRow
-            label="Data di generazione CUP"
-            value={
-              openCup.generated_at ? formatDate(openCup.generated_at) : null
-            }
-          />
-          <MetaRow
-            label="Costo totale previsto — OpenCUP"
-            value={formatImporto(openCup.total_cost_eur)}
-            fallback="Non disponibile nella scheda OpenCUP"
-          />
-          <MetaRow
-            label="Finanziamento pubblico previsto — OpenCUP"
-            value={formatImporto(openCup.public_funding_eur)}
-            fallback="Non disponibile nella scheda OpenCUP"
-          />
-          <MetaRow
-            label="Copertura finanziaria — OpenCUP"
-            value={openCup.financial.coverage}
-          />
-          <MetaRow label="Titolare OpenCUP" value={openCup.holder.name} />
-          <MetaRow
-            label="CF / Partita IVA titolare"
-            value={openCup.holder.tax_code}
-          />
-          <MetaRow
-            label="Classificazione del titolare"
-            value={holderClassification}
-          />
-          <MetaRow
-            label="CF / Partita IVA beneficiario"
-            value={openCup.beneficiary_tax_code}
-          />
-          <MetaRow label="Indirizzo / localizzazione" value={location} />
-          <MetaRow
-            label="Natura del progetto"
-            value={openCup.classification.nature}
-          />
-          <MetaRow
-            label="Tipologia OpenCUP"
-            value={openCup.classification.typology}
-          />
-          <MetaRow
-            label="Area d'intervento"
-            value={openCup.classification.intervention_area}
-          />
-          <MetaRow label="Settore" value={openCup.classification.sector} />
-          <MetaRow
-            label="Sottosettore"
-            value={openCup.classification.subsector}
-          />
-          <MetaRow
-            label="Categoria OpenCUP"
-            value={openCup.classification.category}
-          />
-          <MetaRow
-            label="Strumento di programmazione"
-            value={openCup.programming_instrument}
-          />
-          <MetaRow
-            label="Infrastruttura unica"
-            value={formatOpenCupBoolean(openCup.unique_infrastructure)}
-          />
-          <MetaRow label="CUP master" value={openCup.master_cup} />
-          <MetaRow
-            label="Numero di CUP collegati"
-            value={
-              openCup.linked_cups_count != null
-                ? String(openCup.linked_cups_count)
-                : null
-            }
-          />
-          <MetaRow
-            label="Atti di concessione o finanza"
-            value={formatOpenCupBoolean(
-              openCup.financial.concession_or_finance_acts,
-            )}
-          />
-          <MetaRow
-            label="Sponsorizzazioni"
-            value={openCup.financial.sponsorships}
-          />
-          <MetaRow label="Delibera CIPESS" value={cipessResolution} />
-          <MetaRow
-            label="Legge obiettivo"
-            value={formatOpenCupBoolean(
-              openCup.cipess.strategic_infrastructure_law,
-            )}
-          />
-        </dl>
+          <dl className="grid gap-x-6 gap-y-3 md:grid-cols-2 lg:grid-cols-3">
+            <MetaRow label="Denominazione OpenCUP" value={openCup.title} />
+            <MetaRow label="Descrizione OpenCUP" value={openCup.description} />
+            <MetaRow
+              label="Struttura / infrastruttura"
+              value={openCup.infrastructure}
+            />
+            <MetaRow
+              label="Anno della decisione"
+              value={
+                openCup.decision_year != null
+                  ? String(openCup.decision_year)
+                  : null
+              }
+            />
+            <MetaRow label="Stato del CUP" value={openCup.cup_status} />
+            <MetaRow
+              label="Acquisizione del corredo OpenCUP"
+              value={
+                acquisition?.acquired_at
+                  ? formatDate(acquisition.acquired_at)
+                  : null
+              }
+            />
+            <MetaRow
+              label="Data di generazione CUP"
+              value={
+                openCup.generated_at ? formatDate(openCup.generated_at) : null
+              }
+            />
+            <MetaRow
+              label="Costo totale previsto — OpenCUP"
+              value={formatImporto(openCup.total_cost_eur)}
+              fallback="Non disponibile nella scheda OpenCUP"
+            />
+            <MetaRow
+              label="Finanziamento pubblico previsto — OpenCUP"
+              value={formatImporto(openCup.public_funding_eur)}
+              fallback="Non disponibile nella scheda OpenCUP"
+            />
+            <MetaRow
+              label="Copertura finanziaria — OpenCUP"
+              value={openCup.financial.coverage}
+            />
+            <MetaRow label="Titolare OpenCUP" value={openCup.holder.name} />
+            <MetaRow
+              label="CF / Partita IVA titolare"
+              value={openCup.holder.tax_code}
+            />
+            <MetaRow
+              label="Classificazione del titolare"
+              value={holderClassification}
+            />
+            <MetaRow
+              label="CF / Partita IVA beneficiario"
+              value={openCup.beneficiary_tax_code}
+            />
+            <MetaRow label="Indirizzo / localizzazione" value={location} />
+            <MetaRow
+              label="Natura del progetto"
+              value={openCup.classification.nature}
+            />
+            <MetaRow
+              label="Tipologia OpenCUP"
+              value={openCup.classification.typology}
+            />
+            <MetaRow
+              label="Area d'intervento"
+              value={openCup.classification.intervention_area}
+            />
+            <MetaRow label="Settore" value={openCup.classification.sector} />
+            <MetaRow
+              label="Sottosettore"
+              value={openCup.classification.subsector}
+            />
+            <MetaRow
+              label="Categoria OpenCUP"
+              value={openCup.classification.category}
+            />
+            <MetaRow
+              label="Strumento di programmazione"
+              value={openCup.programming_instrument}
+            />
+            <MetaRow
+              label="Infrastruttura unica"
+              value={formatOpenCupBoolean(openCup.unique_infrastructure)}
+            />
+            <MetaRow label="CUP master" value={openCup.master_cup} />
+            <MetaRow
+              label="Numero di CUP collegati"
+              value={
+                openCup.linked_cups_count != null
+                  ? String(openCup.linked_cups_count)
+                  : null
+              }
+            />
+            <MetaRow
+              label="Atti di concessione o finanza"
+              value={formatOpenCupBoolean(
+                openCup.financial.concession_or_finance_acts,
+              )}
+            />
+            <MetaRow
+              label="Sponsorizzazioni"
+              value={openCup.financial.sponsorships}
+            />
+            <MetaRow label="Delibera CIPESS" value={cipessResolution} />
+            <MetaRow
+              label="Legge obiettivo"
+              value={formatOpenCupBoolean(
+                openCup.cipess.strategic_infrastructure_law,
+              )}
+            />
+          </dl>
 
-        {amountsDiffer && (
-          <p className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-            L'importo finanziato esposto dal Comune e il finanziamento pubblico
-            previsto in OpenCUP non coincidono. Sono riportati entrambi con la
-            rispettiva fonte, senza stabilire automaticamente quale sia il
-            valore più aggiornato o la ragione della differenza.
-          </p>
-        )}
+          {amountsDiffer && (
+            <p className="mt-4 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+              L'importo finanziato esposto dal Comune e il finanziamento
+              pubblico previsto in OpenCUP non coincidono. Sono riportati
+              entrambi con la rispettiva fonte, senza stabilire automaticamente
+              quale sia il valore più aggiornato o la ragione della differenza.
+            </p>
+          )}
 
-        <a
-          href={openCup.source_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-        >
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          Apri la scheda ufficiale OpenCUP
-        </a>
-      </div>
+          <a
+            href={openCup.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+          >
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            Apri la scheda ufficiale OpenCUP
+          </a>
+        </div>
+      )}
     </details>
   );
 }
@@ -1448,18 +1400,37 @@ function formatOpenCupBoolean(value: boolean | null) {
 const municipalAttachmentPhaseOrder =
   LAMEZIA_PNRR_STATIC_DATA.attachment_taxonomy.phases.map((phase) => phase.id);
 
-function MunicipalDocumentArchive({ project }: { project: PnrrViewProject }) {
+function MunicipalDocumentArchive({
+  project,
+  expanded,
+}: {
+  project: PnrrViewProject;
+  expanded: boolean;
+}) {
   const attachments = asApiList<PnrrViewAttachment>(project.attachments);
   if (attachments.length === 0) return null;
 
-  const contextualItems = attachments.flatMap((attachment) => {
-    const relation = getRelatedMunicipalAttachment(project.cup, attachment.url);
-    return relation ? [{ attachment, relation }] : [];
-  }).sort((left, right) => left.attachment.sourceOrder - right.attachment.sourceOrder);
-  const contextualUrls = new Set(contextualItems.map(({ attachment }) => attachment.url));
+  const contextualItems = attachments
+    .flatMap((attachment) => {
+      const relation = getRelatedMunicipalAttachment(
+        project.cup,
+        attachment.url,
+      );
+      return relation ? [{ attachment, relation }] : [];
+    })
+    .sort(
+      (left, right) =>
+        left.attachment.sourceOrder - right.attachment.sourceOrder,
+    );
+  const contextualUrls = new Set(
+    contextualItems.map(({ attachment }) => attachment.url),
+  );
   const groups = municipalAttachmentPhaseOrder.flatMap((phase) => {
     const items = attachments
-      .filter((attachment) => attachment.phase === phase && !contextualUrls.has(attachment.url))
+      .filter(
+        (attachment) =>
+          attachment.phase === phase && !contextualUrls.has(attachment.url),
+      )
       .sort((left, right) => left.sourceOrder - right.sourceOrder);
     return items.length > 0
       ? [
@@ -1520,62 +1491,71 @@ function MunicipalDocumentArchive({ project }: { project: PnrrViewProject }) {
         </span>
       </summary>
 
-      <div className="border-t border-border/60 px-4 py-4">
-        <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
-          {LAMEZIA_PNRR_STATIC_DATA.attachment_taxonomy.classification_policy}{" "}
-          {LAMEZIA_PNRR_STATIC_DATA.attachment_taxonomy.order_policy} Le date
-          con precisione annuale non sono presentate come date dell'atto.
-        </p>
+      {expanded && (
+        <div className="border-t border-border/60 px-4 py-4">
+          <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
+            {LAMEZIA_PNRR_STATIC_DATA.attachment_taxonomy.classification_policy}{" "}
+            {LAMEZIA_PNRR_STATIC_DATA.attachment_taxonomy.order_policy} Le date
+            con precisione annuale non sono presentate come date dell'atto.
+          </p>
 
-        <div className="space-y-5">
-          {contextualItems.length > 0 && (
-            <section aria-labelledby={`pnrr-archive-${project.id}-related`}>
-              <h5 id={`pnrr-archive-${project.id}-related`} className="text-sm font-semibold text-foreground">
-                {contextualItems[0].relation.label} · CUP {contextualItems[0].relation.cup}
-              </h5>
-              <p className="mb-2 mt-1 text-xs leading-relaxed text-muted-foreground">
-                Il Comune include questi atti nella scheda del nido, ma i PDF
-                indicano un CUP diverso. Non fanno parte della cronologia
-                dell’edificio.
-              </p>
-              <ol className="space-y-2">
-                {contextualItems.map(({ attachment }) => (
-                  <MunicipalDocumentItem key={attachment.url} attachment={attachment} />
-                ))}
-              </ol>
-            </section>
-          )}
-          {groups.map((group) => (
-            <section
-              key={group.phase}
-              aria-labelledby={`pnrr-archive-${project.id}-${group.phase}`}
-            >
-              <div className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <div className="space-y-5">
+            {contextualItems.length > 0 && (
+              <section aria-labelledby={`pnrr-archive-${project.id}-related`}>
                 <h5
-                  id={`pnrr-archive-${project.id}-${group.phase}`}
+                  id={`pnrr-archive-${project.id}-related`}
                   className="text-sm font-semibold text-foreground"
                 >
-                  {group.label}
+                  {contextualItems[0].relation.label} · CUP{" "}
+                  {contextualItems[0].relation.cup}
                 </h5>
-                <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
-                  {group.items.length}
-                </span>
-                <p className="basis-full text-xs text-muted-foreground">
-                  {group.description}
+                <p className="mb-2 mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Il Comune include questi atti nella scheda del nido, ma i PDF
+                  indicano un CUP diverso. Non fanno parte della cronologia
+                  dell’edificio.
                 </p>
-              </div>
-              <ol className="space-y-2">
-                {group.items.map((attachment) => (
-                  <MunicipalDocumentItem
-                    key={attachment.url}
-                    attachment={attachment}
-                  />
-                ))}
-              </ol>
-            </section>
-          ))}
+                <ol className="space-y-2">
+                  {contextualItems.map(({ attachment }) => (
+                    <MunicipalDocumentItem
+                      key={attachment.url}
+                      attachment={attachment}
+                    />
+                  ))}
+                </ol>
+              </section>
+            )}
+            {groups.map((group) => (
+              <section
+                key={group.phase}
+                aria-labelledby={`pnrr-archive-${project.id}-${group.phase}`}
+              >
+                <div className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <h5
+                    id={`pnrr-archive-${project.id}-${group.phase}`}
+                    className="text-sm font-semibold text-foreground"
+                  >
+                    {group.label}
+                  </h5>
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
+                    {group.items.length}
+                  </span>
+                  <p className="basis-full text-xs text-muted-foreground">
+                    {group.description}
+                  </p>
+                </div>
+                <ol className="space-y-2">
+                  {group.items.map((attachment) => (
+                    <MunicipalDocumentItem
+                      key={attachment.url}
+                      attachment={attachment}
+                    />
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </details>
   );
 }
@@ -1634,16 +1614,19 @@ function NurseryExteriorProject({ cup }: { cup: PnrrViewProject["cup"] }) {
         Accessi e spazi esterni
       </h2>
       <p className="leading-relaxed text-foreground">
-        <strong>Progetto esecutivo approvato.</strong> Riguarda accessi pedonali,
-        viabilità interna, sosta breve, verde e gestione delle acque piovane.
+        <strong>Progetto esecutivo approvato.</strong> Riguarda accessi
+        pedonali, viabilità interna, sosta breve, verde e gestione delle acque
+        piovane.
       </p>
       <p className="leading-relaxed text-muted-foreground">
         Il Comune ha approvato un budget di{" "}
         <strong>{formatImporto(exterior.approvedBudget)}</strong> per questo
-        intervento (CUP {exterior.cup}), distinto dall’edificio finanziato dal PNRR.
+        intervento (CUP {exterior.cup}), distinto dall’edificio finanziato dal
+        PNRR.
       </p>
       <p className="leading-relaxed text-muted-foreground">
-        La delibera non indica quando il nido aprirà né quando inizieranno le iscrizioni.
+        La delibera non indica quando il nido aprirà né quando inizieranno le
+        iscrizioni.
       </p>
       <a
         href={exterior.sourceUrl}
@@ -1659,7 +1642,7 @@ function NurseryExteriorProject({ cup }: { cup: PnrrViewProject["cup"] }) {
   );
 }
 
-function PnrrCard({
+const PnrrCard = memo(function PnrrCard({
   project,
   headingLevel = "h3",
   isPermalink = false,
@@ -1678,6 +1661,8 @@ function PnrrCard({
   >(project.linkedContracts).length;
   const acquisitionStatus = project.openCupAcquisition?.status;
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
+  // Keep the summary and the permanent link available for every result.
+  // Mount the full timeline, archive and data tables only for an open dossier.
   const [dossierOpen, setDossierOpen] = useState(defaultDossierOpen);
   const ProjectHeading = headingLevel;
   const projectPermalink = project.cup ? pnrrProjectPath(project.cup) : null;
@@ -1707,428 +1692,355 @@ function PnrrCard({
     <article
       id={`pnrr-project-${normaliseCup(project.cup) || project.id}`}
       data-tour="pnrr-detail"
-      className="relative overflow-hidden rounded-2xl border border-card-border bg-card shadow-sm transition-shadow hover:shadow-md"
+      className="pnrr-row"
     >
-      <span
-        className="absolute inset-y-0 left-0 w-1 bg-brand"
-        aria-hidden="true"
-      />
-
-      <div className="bg-gradient-to-br from-brand/10 via-card to-card px-5 py-5 md:px-6 md:py-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0 flex-1">
-            <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div className="pnrr-project-head">
+        <div>
+          <div className="pnrr-id">
+            {project.mission && <span>{project.mission.split(" ")[0]}</span>}
+            <span>
               {project.cup ? (
-                <Badge
-                  variant="brand"
-                  className="font-mono text-xs shadow-none"
-                >
-                  CUP · ID progetto {project.cup}
-                </Badge>
+                <>
+                  <span>CUP · ID progetto</span> {project.cup}
+                </>
               ) : (
-                <Badge variant="outline" className="text-xs shadow-none">
-                  CUP non disponibile
-                </Badge>
+                "CUP non disponibile"
               )}
-              {project.mission && (
-                <Badge variant="outline" className="text-xs shadow-none">
-                  Missione {project.mission.split(" ")[0]}
-                </Badge>
-              )}
-              {project.component && (
-                <Badge
-                  variant="outline"
-                  className="font-mono text-xs shadow-none"
-                >
-                  Componente {project.component.split(" ")[0]}
-                </Badge>
-              )}
-              <Badge
-                variant="outline"
-                className="font-mono text-xs text-muted-foreground shadow-none"
-              >
-                {project.dataOrigin === "static-municipal"
-                  ? "Scheda Comune"
-                  : "ID interno"}{" "}
-                {project.id}
-              </Badge>
-            </div>
-
-            <ProjectHeading className="max-w-4xl text-lg font-display font-bold leading-snug text-foreground md:text-xl">
-              {project.title}
-            </ProjectHeading>
-          </div>
-
-          <div className="flex shrink-0 flex-wrap gap-2 lg:max-w-xs lg:justify-end">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 ring-1 ring-sky-200 dark:bg-sky-500/10 dark:text-sky-200 dark:ring-sky-500/30">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              {acquisitionStatus === "fresh"
-                ? "OpenCUP acquisito"
-                : acquisitionStatus === "stale"
-                  ? "OpenCUP: ultimo dato valido"
-                  : acquisitionStatus === "pending"
-                    ? "OpenCUP in acquisizione"
-                    : dataStatus(project)}
             </span>
-            {project.freshnessAssessment !== "current" && (
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ${
-                  project.freshnessAssessment === "stale"
-                    ? "bg-amber-50 text-amber-800 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-200 dark:ring-amber-500/30"
-                    : "bg-muted text-muted-foreground ring-border"
-                }`}
-              >
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                {project.freshnessAssessment === "stale"
-                  ? "Aggiornamento da verificare"
-                  : "Data non indicata"}
-              </span>
+            {project.freshnessAssessment === "stale" && (
+              <span>Aggiornamento da verificare</span>
             )}
           </div>
-        </div>
-
-        <div
-          className="mt-5 flex flex-col gap-2 rounded-xl border border-border/60 bg-card/80 px-4 py-3 sm:flex-row sm:items-start sm:justify-between"
-          data-testid={`pnrr-declared-status-${project.id}`}
-        >
-          <div className="flex min-w-0 items-start gap-2.5">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-              <Hammer className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-foreground">
-                Stato dichiarato del progetto
-              </p>
-              <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
-                {project.status || "Non disponibile nelle fonti acquisite."}
-              </p>
-            </div>
-          </div>
-          <p className="max-w-md text-xs leading-relaxed text-muted-foreground sm:text-right">
-            Separato dallo stato tecnico di acquisizione e dallo stato
-            anagrafico del CUP: non viene dedotto dai documenti collegati.
-          </p>
-        </div>
-
-        <dl className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <ProjectFact
-            icon={Euro}
-            label="Importo esposto"
-            value={formatImporto(project.importoFinanziato)}
-            fallback="Non disponibile"
-            highlight
-          />
-          <ProjectFact
-            icon={Building2}
-            label="Soggetto attuatore"
-            value={project.attuatore ?? project.holder}
-            fallback="Non disponibile"
-          />
-          <ProjectFact
-            icon={MapPin}
-            label="Localizzazione"
-            value={project.location}
-            fallback="Non disponibile"
-          />
-          <ProjectFact
-            icon={Calendar}
-            label={
-              project.freshnessAssessment === "not_assessed"
-                ? "Pubblicazione scheda"
-                : "Ultimo aggiornamento"
-            }
-            value={
-              project.freshnessAssessment === "not_assessed"
-                ? formatDate(project.publishedAt)
-                : formatDate(project.lastUpdatedAt)
-            }
-          />
-        </dl>
-
-        <div className="mt-4 grid grid-cols-3 overflow-hidden rounded-xl border border-border/60 bg-card/80">
-          <ProjectEvidenceCount
-            icon={Paperclip}
-            value={attachmentsCount}
-            label="Allegati comunali"
-          />
-          <ProjectEvidenceCount
-            icon={FileText}
-            value={project.documentsCount}
-            label="Atti collegati"
-          />
-          <ProjectEvidenceCount
-            icon={Link2}
-            value={linkedContractsCount}
-            label="Contratti collegati"
-          />
-        </div>
-
-        {project.cup && projectPermalink && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/50 pt-4">
-            {!isPermalink && (
+          <ProjectHeading className="pnrr-title">
+            {!isPermalink && projectPermalink ? (
               <Link
                 href={projectPermalink}
                 aria-label={`Apri la scheda stabile del CUP ${project.cup}: ${project.title}`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-input bg-background px-3 text-sm font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
               >
-                <Link2 className="h-4 w-4" aria-hidden="true" />
-                Apri scheda CUP
+                <span>{project.title}</span>
+                <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
+            ) : (
+              project.title
             )}
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-9"
-              aria-label={`Copia CUP ${project.cup} di ${project.title}`}
-              onClick={() =>
-                void handleCopy(
-                  project.cup ?? "",
-                  `CUP ${project.cup} copiato negli appunti.`,
-                )
-              }
-            >
-              <Copy className="h-4 w-4" aria-hidden="true" />
-              Copia CUP
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-9"
-              aria-label={`Copia il link della scheda CUP ${project.cup}: ${project.title}`}
-              onClick={handleCopyLink}
-            >
-              <Share2 className="h-4 w-4" aria-hidden="true" />
-              Copia link
-            </Button>
-            {copyFeedback && (
-              <span
-                className="text-sm font-medium text-muted-foreground"
-                role="status"
-              >
-                {copyFeedback}
-              </span>
-            )}
-          </div>
-        )}
+          </ProjectHeading>
+        </div>
+        <div className="pnrr-money">
+          <span>Importo esposto</span>
+          <strong>
+            {formatImporto(project.importoFinanziato) ?? "Non disponibile"}
+          </strong>
+        </div>
       </div>
-
       {isPermalink && <NurseryExteriorProject cup={project.cup} />}
 
       <details
-        className="group/dossier border-t border-border/60"
+        className="pnrr-dossier"
         open={dossierOpen}
         onToggle={(event) => setDossierOpen(event.currentTarget.open)}
       >
         <summary
-          className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 marker:content-none hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:px-6"
           data-testid={`pnrr-dossier-toggle-${project.id}`}
-          aria-label={`Dossier completo del progetto: ${project.title}${
-            project.cup ? ` — CUP ${project.cup}` : ""
-          }`}
+          aria-label={`Dossier completo del progetto: ${project.title}${project.cup ? ` — CUP ${project.cup}` : ""}`}
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-            <FolderKanban className="h-5 w-5" aria-hidden="true" />
+          <ChevronDown size={16} aria-hidden="true" />
+          <span>Dossier completo del progetto</span>
+          <span>
+            {attachmentsCount}{" "}
+            {attachmentsCount === 1 ? "allegato" : "allegati"}
           </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-semibold text-foreground">
-              Dossier completo del progetto
-            </span>
-            <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
-              Anagrafica, fonti, OpenCUP, documenti, atti e contratti
-            </span>
-          </span>
-          <span className="hidden text-xs font-semibold text-primary sm:inline group-open/dossier:hidden">
-            Apri la scheda
-          </span>
-          <span className="hidden text-xs font-semibold text-primary sm:group-open/dossier:inline">
-            Riduci
-          </span>
-          <ChevronDown
-            className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open/dossier:rotate-180"
-            aria-hidden="true"
-          />
         </summary>
-
         <div
-          className="space-y-4 border-t border-border/60 bg-muted/10 p-4 md:p-5"
+          className="pnrr-details"
           data-testid={`pnrr-dossier-${project.id}`}
         >
-          <section
-            className="rounded-xl border border-border/70 bg-card p-4"
-            aria-labelledby={`pnrr-overview-${project.id}`}
-          >
-            <h4
-              id={`pnrr-overview-${project.id}`}
-              className="mb-3 flex items-center gap-2 text-sm font-display font-bold text-foreground"
-            >
-              <Layers className="h-4 w-4 text-brand" aria-hidden="true" />
-              Quadro del progetto
-            </h4>
-            <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-              <MetaRow
-                label="Missione"
-                value={project.mission}
-                fallback="Non disponibile"
-              />
-              <MetaRow
-                label="Componente"
-                value={project.component}
-                fallback="Non disponibile"
-              />
-              <MetaRow
-                label="Misura / investimento"
-                value={project.investment}
-                fallback="Non disponibile"
-              />
-              <MetaRow
-                label="Intervento"
-                value={project.intervention}
-                fallback="Non disponibile"
-              />
-              <MetaRow
-                label="Importo finanziato"
-                value={formatImporto(project.importoFinanziato)}
-                fallback="Importo non disponibile"
-              />
-              <MetaRow
-                label="Fonte finanziamento"
-                value={
-                  project.dataOrigin === "static-municipal"
-                    ? "PNRR — scheda ufficiale del Comune"
-                    : "PNRR — censimento e fonti disponibili"
-                }
-              />
-              <MetaRow
-                label="Soggetto titolare"
-                value={project.holder}
-                fallback="Non disponibile"
-              />
-              <MetaRow
-                label="Soggetto attuatore"
-                value={project.attuatore}
-                fallback="Non disponibile"
-              />
-              <MetaRow
-                label="Soggetto sub-attuatore"
-                value={project.subAttuatore}
-              />
-              <MetaRow
-                label="Localizzazione"
-                value={project.location}
-                fallback="Localizzazione non disponibile"
-              />
-              <MetaRow
-                label="Qualità localizzazione"
-                value={locationQualityLabel(project.locationQuality)}
-              />
-              <MetaRow
-                label="Stato procedurale / lavori"
-                value={project.status}
-                fallback="Stato non disponibile"
-              />
-              <MetaRow
-                label="Scadenza / milestone"
-                value={project.endDate ? formatDate(project.endDate) : null}
-                fallback="Scadenza non disponibile"
-              />
-              <MetaRow label="Disponibilità dati" value={dataStatus(project)} />
-            </dl>
-          </section>
-
-          <SourceTraceability project={project} />
-
-          <ProjectEvidenceTimeline project={project} />
-
-          <OpenCupProjectDetails project={project} />
-
-          {project.dataOrigin !== "static-municipal" && (
-            <section className="rounded-xl border border-border/70 bg-card p-4">
-              <div className="mb-4 flex flex-wrap items-center gap-3">
-                <Link
-                  href={`/monitoraggio/nuovo?pnrrProjectId=${project.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-brand/40 bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand transition-colors hover:bg-brand/20"
-                  data-testid={`link-monitora-pnrr-${project.id}`}
-                >
-                  <Telescope className="h-3.5 w-3.5" aria-hidden="true" />
-                  Monitora questo progetto
-                </Link>
+          <div className="pnrr-facts">
+            <dl>
+              <div data-testid={`pnrr-declared-status-${project.id}`}>
+                <dt>Stato dichiarato del progetto</dt>
+                <dd>
+                  {project.status || "Non disponibile nelle fonti acquisite."}
+                </dd>
               </div>
+              <div>
+                <dt>
+                  {project.freshnessAssessment === "not_assessed"
+                    ? "Pubblicazione scheda"
+                    : "Ultimo aggiornamento"}
+                </dt>
+                <dd>
+                  {formatDate(
+                    project.freshnessAssessment === "not_assessed"
+                      ? project.publishedAt
+                      : project.lastUpdatedAt,
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt>Atti dell’Albo collegati</dt>
+                <dd>{project.documentsCount}</dd>
+              </div>
+              <div>
+                <dt>Contratti collegati</dt>
+                <dd>{linkedContractsCount}</dd>
+              </div>
+            </dl>
+            <p>
+              Lo stato del CUP non rappresenta lo stato di avanzamento dei
+              lavori. I documenti collegati non bastano a determinarlo.
+            </p>
+            {project.cup && projectPermalink && (
+              <div className="pnrr-copy">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="min-h-11"
+                  aria-label={`Copia CUP ${project.cup} di ${project.title}`}
+                  onClick={() =>
+                    void handleCopy(
+                      project.cup ?? "",
+                      `CUP ${project.cup} copiato negli appunti.`,
+                    )
+                  }
+                >
+                  <Copy className="h-4 w-4" aria-hidden="true" />
+                  Copia CUP
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="min-h-11"
+                  aria-label={`Copia il link della scheda CUP ${project.cup}: ${project.title}`}
+                  onClick={handleCopyLink}
+                >
+                  <Share2 className="h-4 w-4" aria-hidden="true" />
+                  Copia link
+                </Button>
+                {copyFeedback && (
+                  <span
+                    className="text-sm font-medium text-muted-foreground"
+                    role="status"
+                  >
+                    {copyFeedback}
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+          <ProjectEvidenceTimeline project={project} expanded={dossierOpen} />
+          <OpenCupProjectDetails project={project} expanded={dossierOpen} />
+          <MunicipalDocumentArchive project={project} expanded={dossierOpen} />
 
-              <MonitoringReportsSection
-                subjectType="pnrr"
-                pnrrProjectId={project.id}
-              />
-            </section>
-          )}
+          {dossierOpen && (
+            <>
+              <section
+                className="rounded-xl border border-border/70 bg-card p-4"
+                aria-labelledby={`pnrr-overview-${project.id}`}
+              >
+                <h4
+                  id={`pnrr-overview-${project.id}`}
+                  className="mb-3 flex items-center gap-2 text-sm font-display font-bold text-foreground"
+                >
+                  <Layers className="h-4 w-4 text-brand" aria-hidden="true" />
+                  Quadro del progetto
+                </h4>
+                <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                  <MetaRow
+                    label={
+                      project.dataOrigin === "static-municipal"
+                        ? "Scheda Comune"
+                        : "ID interno"
+                    }
+                    value={String(project.id)}
+                  />
+                  <MetaRow
+                    label="Acquisizione OpenCUP"
+                    value={
+                      acquisitionStatus === "fresh"
+                        ? "OpenCUP acquisito"
+                        : acquisitionStatus === "stale"
+                          ? "OpenCUP, ultimo dato valido"
+                          : acquisitionStatus === "pending"
+                            ? "OpenCUP in acquisizione"
+                            : dataStatus(project)
+                    }
+                  />
+                  <MetaRow
+                    label="Missione"
+                    value={project.mission}
+                    fallback="Non disponibile"
+                  />
+                  <MetaRow
+                    label="Componente"
+                    value={project.component}
+                    fallback="Non disponibile"
+                  />
+                  <MetaRow
+                    label="Misura / investimento"
+                    value={project.investment}
+                    fallback="Non disponibile"
+                  />
+                  <MetaRow
+                    label="Intervento"
+                    value={project.intervention}
+                    fallback="Non disponibile"
+                  />
+                  <MetaRow
+                    label="Importo finanziato"
+                    value={formatImporto(project.importoFinanziato)}
+                    fallback="Importo non disponibile"
+                  />
+                  <MetaRow
+                    label="Fonte finanziamento"
+                    value={
+                      project.dataOrigin === "static-municipal"
+                        ? "PNRR — scheda ufficiale del Comune"
+                        : "PNRR — censimento e fonti disponibili"
+                    }
+                  />
+                  <MetaRow
+                    label="Soggetto titolare"
+                    value={project.holder}
+                    fallback="Non disponibile"
+                  />
+                  <MetaRow
+                    label="Soggetto attuatore"
+                    value={project.attuatore}
+                    fallback="Non disponibile"
+                  />
+                  <MetaRow
+                    label="Soggetto sub-attuatore"
+                    value={project.subAttuatore}
+                  />
+                  <MetaRow
+                    label="Localizzazione"
+                    value={project.location}
+                    fallback="Localizzazione non disponibile"
+                  />
+                  <MetaRow
+                    label="Qualità localizzazione"
+                    value={locationQualityLabel(project.locationQuality)}
+                  />
+                  <MetaRow
+                    label="Stato procedurale / lavori"
+                    value={project.status}
+                    fallback="Stato non disponibile"
+                  />
+                  <MetaRow
+                    label="Scadenza / milestone"
+                    value={project.endDate ? formatDate(project.endDate) : null}
+                    fallback="Scadenza non disponibile"
+                  />
+                  <MetaRow
+                    label="Disponibilità dati"
+                    value={dataStatus(project)}
+                  />
+                </dl>
+              </section>
 
-          <MunicipalDocumentArchive project={project} />
+              <SourceTraceability project={project} />
 
-          <section
-            className="rounded-xl border border-border/70 bg-card p-4"
-            aria-labelledby={`pnrr-acts-${project.id}`}
-          >
-            <h4
-              id={`pnrr-acts-${project.id}`}
-              className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
-            >
-              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              Atti Albo Pretorio importati per CUP
-              <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
-                {project.documentsCount}
-              </span>
-            </h4>
-            {asApiList<PnrrViewProject["documents"][number]>(project.documents)
-              .length > 0 ? (
-              <div className="space-y-2">
+              {project.dataOrigin !== "static-municipal" && (
+                <section className="rounded-xl border border-border/70 bg-card p-4">
+                  <div className="mb-4 flex flex-wrap items-center gap-3">
+                    <Link
+                      href={`/monitoraggio/nuovo?pnrrProjectId=${project.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-brand/40 bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand transition-colors hover:bg-brand/20"
+                      data-testid={`link-monitora-pnrr-${project.id}`}
+                    >
+                      <Telescope className="h-3.5 w-3.5" aria-hidden="true" />
+                      Monitora questo progetto
+                    </Link>
+                  </div>
+
+                  <MonitoringReportsSection
+                    subjectType="pnrr"
+                    pnrrProjectId={project.id}
+                  />
+                </section>
+              )}
+
+              <section
+                className="rounded-xl border border-border/70 bg-card p-4"
+                aria-labelledby={`pnrr-acts-${project.id}`}
+              >
+                <h4
+                  id={`pnrr-acts-${project.id}`}
+                  className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+                >
+                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                  Atti Albo Pretorio importati per CUP
+                  <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
+                    {project.documentsCount}
+                  </span>
+                </h4>
                 {asApiList<PnrrViewProject["documents"][number]>(
                   project.documents,
-                ).map((doc) => (
-                  <div key={doc.id} className="rounded-lg bg-muted/30 p-3">
-                    <div className="flex items-start gap-3">
-                      <FileText
-                        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                        aria-hidden="true"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium leading-snug">
-                          {doc.oggetto}
-                        </p>
-                        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                          <span>{doc.tipologia}</span>
-                          <span className="flex items-center gap-1 font-mono">
-                            <Calendar className="h-3 w-3" aria-hidden="true" />
-                            {formatDate(doc.pubStart)}
-                          </span>
+                ).length > 0 ? (
+                  <div className="space-y-2">
+                    {asApiList<PnrrViewProject["documents"][number]>(
+                      project.documents,
+                    ).map((doc) => (
+                      <div key={doc.id} className="rounded-lg bg-muted/30 p-3">
+                        <div className="flex items-start gap-3">
+                          <FileText
+                            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                            aria-hidden="true"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-medium leading-snug">
+                              {doc.oggetto}
+                            </p>
+                            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                              <span>{doc.tipologia}</span>
+                              <span className="flex items-center gap-1 font-mono">
+                                <Calendar
+                                  className="h-3 w-3"
+                                  aria-hidden="true"
+                                />
+                                {formatDate(doc.pubStart)}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="mt-2 pl-7">
+                          <AlboLink attachments={doc.attachments} />
                         </div>
                       </div>
-                    </div>
-                    <div className="mt-2 pl-7">
-                      <AlboLink attachments={doc.attachments} />
-                    </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                Nessun atto nei dati importati per questo CUP. Gli eventuali
-                atti verificati separatamente sono nella cronologia.
-              </p>
-            )}
-          </section>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    Nessun atto nei dati importati per questo CUP. Gli eventuali
+                    atti verificati separatamente sono nella cronologia.
+                  </p>
+                )}
+              </section>
 
-          <LinkedContractsSection project={project} />
+              <LinkedContractsSection project={project} />
+            </>
+          )}
         </div>
       </details>
     </article>
   );
-}
+});
 
-function ProjectEvidenceTimeline({ project }: { project: PnrrViewProject }) {
-  const timeline = useMemo(() => buildPnrrEvidenceTimeline(project), [project]);
-  const visibleEvents = timeline.events.slice(0, 8);
-  const remainingEvents = timeline.events.slice(8);
+function ProjectEvidenceTimeline({
+  project,
+  expanded,
+}: {
+  project: PnrrViewProject;
+  expanded: boolean;
+}) {
+  const timeline = useMemo(
+    () => (expanded ? buildPnrrEvidenceTimeline(project) : null),
+    [project, expanded],
+  );
+  const visibleEvents = timeline?.events.slice(0, 8) ?? [];
+  const remainingEvents = timeline?.events.slice(8) ?? [];
 
   return (
     <section
@@ -2155,32 +2067,33 @@ function ProjectEvidenceTimeline({ project }: { project: PnrrViewProject }) {
         </div>
       </div>
 
-      {visibleEvents.length > 0 ? (
-        <div className="mt-4">
-          <EvidenceTimelineList events={visibleEvents} />
-          {remainingEvents.length > 0 && (
-            <details className="group/timeline mt-3 border-t border-border/60 pt-3">
-              <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-primary marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <ChevronDown
-                  className="h-4 w-4 transition-transform group-open/timeline:rotate-180"
-                  aria-hidden="true"
-                />
-                Mostra altri {remainingEvents.length} eventi datati
-              </summary>
-              <div className="mt-3">
-                <EvidenceTimelineList events={remainingEvents} />
-              </div>
-            </details>
-          )}
-        </div>
-      ) : (
-        <p className="mt-4 rounded-lg bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
-          Nessuna evidenza con una data utilizzabile è disponibile per questa
-          scheda.
-        </p>
-      )}
+      {timeline &&
+        (visibleEvents.length > 0 ? (
+          <div className="mt-4">
+            <EvidenceTimelineList events={visibleEvents} />
+            {remainingEvents.length > 0 && (
+              <details className="group/timeline mt-3 border-t border-border/60 pt-3">
+                <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-primary marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <ChevronDown
+                    className="h-4 w-4 transition-transform group-open/timeline:rotate-180"
+                    aria-hidden="true"
+                  />
+                  Mostra altri {remainingEvents.length} eventi datati
+                </summary>
+                <div className="mt-3">
+                  <EvidenceTimelineList events={remainingEvents} />
+                </div>
+              </details>
+            )}
+          </div>
+        ) : (
+          <p className="mt-4 rounded-lg bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
+            Nessuna evidenza con una data utilizzabile è disponibile per questa
+            scheda.
+          </p>
+        ))}
 
-      {timeline.undatedEvidenceCount > 0 && (
+      {timeline && timeline.undatedEvidenceCount > 0 && (
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           {timeline.undatedEvidenceCount}{" "}
           {timeline.undatedEvidenceCount === 1
@@ -2201,7 +2114,8 @@ function EvidenceTimelineList({ events }: { events: PnrrEvidenceEvent[] }) {
         const Icon =
           event.kind === "municipal_attachment"
             ? Paperclip
-            : event.kind === "albo_publication" || event.kind === "municipal_notice"
+            : event.kind === "albo_publication" ||
+                event.kind === "municipal_notice"
               ? FileText
               : event.kind === "contract_award"
                 ? Link2
@@ -2488,68 +2402,6 @@ function LinkedContractsSection({ project }: { project: PnrrViewProject }) {
   );
 }
 
-function ProjectFact({
-  icon: Icon,
-  label,
-  value,
-  fallback,
-  highlight = false,
-}: {
-  icon: LucideIcon;
-  label: string;
-  value: string | null | undefined;
-  fallback?: string;
-  highlight?: boolean;
-}) {
-  const displayValue = value || fallback || "—";
-  return (
-    <div
-      className={`min-w-0 rounded-xl border px-3.5 py-3 ${
-        highlight ? "border-brand/25 bg-brand/5" : "border-border/60 bg-card/80"
-      }`}
-    >
-      <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        <Icon
-          className={`h-3.5 w-3.5 ${highlight ? "text-brand" : ""}`}
-          aria-hidden="true"
-        />
-        {label}
-      </dt>
-      <dd
-        className={`mt-1 break-words text-sm font-semibold leading-snug ${
-          value ? "text-foreground" : "text-muted-foreground"
-        }`}
-      >
-        {displayValue}
-      </dd>
-    </div>
-  );
-}
-
-function ProjectEvidenceCount({
-  icon: Icon,
-  value,
-  label,
-}: {
-  icon: LucideIcon;
-  value: number;
-  label: string;
-}) {
-  return (
-    <div className="flex min-w-0 items-center justify-center gap-2 border-r border-border/60 px-2 py-3 last:border-r-0 sm:px-4">
-      <Icon className="hidden h-4 w-4 text-brand sm:block" aria-hidden="true" />
-      <span className="min-w-0 text-center sm:text-left">
-        <span className="block text-base font-display font-bold tabular-nums text-foreground">
-          {value}
-        </span>
-        <span className="block text-[11px] font-medium leading-tight text-muted-foreground sm:text-xs">
-          {label}
-        </span>
-      </span>
-    </div>
-  );
-}
-
 function MetaRow({
   label,
   value,
@@ -2573,39 +2425,6 @@ function MetaRow({
       >
         {displayValue}
       </dd>
-    </div>
-  );
-}
-
-function StatCard({
-  label,
-  value,
-  icon: Icon,
-  highlight = false,
-}: {
-  label: string;
-  value: string;
-  icon: any;
-  highlight?: boolean;
-}) {
-  return (
-    <div
-      className={`relative overflow-hidden rounded-xl border bg-card p-5 shadow-sm ${highlight ? "border-brand/40" : "border-card-border"}`}
-    >
-      {highlight && (
-        <span className="absolute left-0 top-0 h-full w-1 bg-brand" />
-      )}
-      <div
-        className={`mb-4 flex h-9 w-9 items-center justify-center rounded-lg ${highlight ? "bg-brand/15 text-brand" : "bg-muted text-muted-foreground"}`}
-      >
-        <Icon className="h-5 w-5" aria-hidden="true" />
-      </div>
-      <div
-        className={`break-words text-2xl font-display font-bold tracking-tight tabular-nums md:text-3xl ${highlight ? "text-brand" : "text-foreground"}`}
-      >
-        {value}
-      </div>
-      <div className="mt-1 eyebrow text-muted-foreground">{label}</div>
     </div>
   );
 }

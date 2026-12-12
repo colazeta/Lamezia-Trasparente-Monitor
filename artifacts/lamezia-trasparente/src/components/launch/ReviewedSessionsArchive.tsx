@@ -259,7 +259,6 @@ export function ReviewedSessionsArchive({
               months={months}
               allDates={!selectedMonth}
               day={selectedDay}
-              compact={Boolean(query || selectedDay || onlyUndated)}
               onPick={(nextMonth, nextDay) =>
                 update(
                   nextDay ? { giorno: nextDay } : { mese: nextMonth },
@@ -281,11 +280,6 @@ export function ReviewedSessionsArchive({
               <strong>{undatedCount}</strong>
             </button>
           )}
-          <p id="archivio-sedute-limiti" className="sessions-archive-note">
-            L’archivio raccoglie solo le schede disponibili sul portale. Le
-            segnalazioni senza fonte istituzionale sono indicate come
-            editoriali.
-          </p>
         </div>
         <div className="sessions-results">
           {rangeLabel && (
@@ -301,7 +295,7 @@ export function ReviewedSessionsArchive({
               ? "Nessuna scheda trovata. Prova con un’altra parola o una data."
               : filtered
                 ? `${matches.length} ${matches.length === 1 ? "scheda trovata" : "schede trovate"}`
-                : `${matches.length} schede nell’archivio del portale`}
+                : `${matches.length} schede in archivio`}
             {!hasSelection &&
               exact.length > 0 &&
               other.length > 0 &&
@@ -347,9 +341,12 @@ export function ReviewedSessionsArchive({
         <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground">
           Copertura delle schede raccolte
         </summary>
+        <p id="archivio-sedute-limiti">
+          L’archivio è parziale. Le segnalazioni senza fonte istituzionale sono indicate come editoriali.
+        </p>
         <p>
           Una seduta del Consiglio risulta confermata da una fonte istituzionale
-          successiva; {coverage}. La selezione include {editorialCount}{" "}
+          successiva. {coverage}. La selezione include {editorialCount}{" "}
           segnalazioni editoriali prive di fonte istituzionale acquisita. La
           copertura storica non è completa. Un dato «da verificare» non è una
           valutazione sulla regolarità di un atto.

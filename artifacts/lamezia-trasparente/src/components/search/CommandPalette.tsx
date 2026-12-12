@@ -1,3 +1,5 @@
+import { CIVIC_RESULT_KIND_LABELS, MIN_CIVIC_QUERY_LENGTH, useCivicMatches } from "./useCivicMatches";
+export { useCommandPalette, openCivicSearch } from "./searchLauncher";
 import { Content as DialogPanel } from "@radix-ui/react-dialog";
 import { defaultFilter } from "cmdk";
 import {
@@ -90,7 +92,6 @@ const GROUPS = Array.from(new Set(ALL_ITEMS.map((item) => item.group)));
 const RECENTS_STORAGE_KEY = "lt-command-palette-recents";
 const RECENTS_MAX = 5;
 const RECENTS_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
-const MIN_CIVIC_QUERY_LENGTH = 2;
 const CIVIC_SEARCH_LIMIT = 12;
 
 // The civic index has already ranked these results. Keep that order when
@@ -110,14 +111,6 @@ const CIVIC_RESULT_ICONS: Record<CivicSearchResult["kind"], React.ElementType> =
     organo: Landmark,
     persona: UserRound,
   };
-
-const CIVIC_RESULT_KIND_LABELS: Record<CivicSearchResult["kind"], string> = {
-  seduta: "Seduta",
-  proposta: "Proposta civica",
-  dataset: "Dataset",
-  organo: "Organo istituzionale",
-  persona: "Profilo pubblico",
-};
 
 interface RecentEntry {
   href: string;
@@ -168,12 +161,6 @@ function recordRecent(href: string) {
     // ignore storage errors (private mode, quota, etc.)
   }
 }
-
-type CivicSearchState =
-  | { status: "idle" }
-  | { status: "loading"; query: string }
-  | { status: "ready"; query: string; results: CivicSearchResult[] }
-  | { status: "error"; query: string };
 
 interface SearchDialogProps {
   open: boolean;
@@ -249,17 +236,8 @@ export function CommandPalette({
   const [, navigate] = useLocation();
   const [recents, setRecents] = useState<RecentEntry[]>([]);
   const [query, setQuery] = useState(initialQuery);
-  const [civicSearch, setCivicSearch] = useState<CivicSearchState>({
-    status: "idle",
-  });
   const normalizedQuery = query.trim();
-  // An effect starts the search, but render already rejects the previous query's results.
-  const currentSearch: CivicSearchState =
-    !open || normalizedQuery.length < MIN_CIVIC_QUERY_LENGTH
-      ? { status: "idle" }
-      : civicSearch.status !== "idle" && civicSearch.query === normalizedQuery
-        ? civicSearch
-        : { status: "loading", query: normalizedQuery };
+  const currentSearch = useCivicMatches(open ? normalizedQuery : "", CIVIC_SEARCH_LIMIT);
   const civicSearchStatus = currentSearch.status;
   const civicResults =
     currentSearch.status === "ready" ? currentSearch.results : [];
@@ -272,40 +250,7 @@ export function CommandPalette({
     }
 
     setQuery("");
-    setCivicSearch({ status: "idle" });
   }, [open, initialQuery]);
-
-  useEffect(() => {
-    const normalizedQuery = query.trim();
-    if (!open || normalizedQuery.length < MIN_CIVIC_QUERY_LENGTH) {
-      setCivicSearch({ status: "idle" });
-      return;
-    }
-
-    let active = true;
-    setCivicSearch({ status: "loading", query: normalizedQuery });
-
-    const timeout = window.setTimeout(() => {
-      import("@/lib/civicSearchIndex")
-        .then(({ searchCivicIndex }) => {
-          if (!active) return;
-          setCivicSearch({
-            status: "ready",
-            query: normalizedQuery,
-            results: searchCivicIndex(normalizedQuery, CIVIC_SEARCH_LIMIT),
-          });
-        })
-        .catch(() => {
-          if (!active) return;
-          setCivicSearch({ status: "error", query: normalizedQuery });
-        });
-    }, 120);
-
-    return () => {
-      active = false;
-      window.clearTimeout(timeout);
-    };
-  }, [open, query]);
 
   const runCommand = useCallback(
     (href: string) => {
@@ -530,51 +475,4 @@ export function CommandPalette({
       </CommandList>
     </SearchDialog>
   );
-}
-
-const OPEN_CIVIC_SEARCH = "lamezia:open-civic-search";
-
-export function openCivicSearch(query: string) {
-  document.dispatchEvent(new CustomEvent(OPEN_CIVIC_SEARCH, { detail: query }));
-}
-
-export function useCommandPalette() {
-  // Null means closed. A plain open must never restore a previous suggestion.
-  const [initialQuery, setInitialQuery] = useState<string | null>(null);
-  const setOpen = useCallback((open: boolean) => {
-    setInitialQuery((current) => (open ? (current ?? "") : null));
-  }, []);
-
-  useEffect(() => {
-    const showSuggestion = (event: Event) => {
-      if (event instanceof CustomEvent && typeof event.detail === "string") {
-        setInitialQuery(event.detail);
-      }
-    };
-    const down = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.repeat || e.isComposing) return;
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || e.key === "/") {
-        if (
-          e.target instanceof HTMLElement &&
-          (e.target.isContentEditable ||
-            e.target.closest("input,textarea,select,[role=textbox]"))
-        )
-          return;
-        e.preventDefault();
-        setInitialQuery((current) => (current === null ? "" : null));
-      }
-    };
-    document.addEventListener(OPEN_CIVIC_SEARCH, showSuggestion);
-    document.addEventListener("keydown", down);
-    return () => {
-      document.removeEventListener(OPEN_CIVIC_SEARCH, showSuggestion);
-      document.removeEventListener("keydown", down);
-    };
-  }, []);
-
-  return {
-    open: initialQuery !== null,
-    setOpen,
-    initialQuery: initialQuery ?? "",
-  };
 }
