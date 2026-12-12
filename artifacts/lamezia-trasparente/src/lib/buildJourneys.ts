@@ -164,8 +164,8 @@ export function buildJourneys(
       row.project = { cup: project.cup, title: project.title };
       for (const notice of project.events)
         events.push({
-          kinds: [notice.kind],
-          source: "Avviso comunale",
+          kinds: notice.also ? [notice.kind, notice.also] : [notice.kind],
+          source: notice.source ?? "Avviso comunale",
           label: notice.label,
           date: dated(notice.date),
           url: notice.url,
