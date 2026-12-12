@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { programmaMandato, proposteMandato } from "@/data/programmaMandato";
 import { Promessometro } from "./Promessometro";
@@ -8,7 +8,10 @@ function visit(suffix = "") {
   render(<Promessometro />);
   return within(screen.getByRole("region", { name: /proposte in \d+ temi/ }));
 }
-afterEach(() => window.history.replaceState(null, "", "/"));
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
 describe("Programma del sindaco", () => {
   it("distinguishes the text of the programme and its subsequent verification", () => {
     const page = visit();

@@ -228,13 +228,13 @@ export function ProgrammaElettorale({
                   </a>
                   {!selected && (
                     <Link
+                      aria-label={"Link alla proposta " + p.titolo}
                       href={
                         "/promessometro?proposta=" + encodeURIComponent(p.id)
                       }
                     >
                       <Link2 size={17} aria-hidden />
                       Link alla proposta
-                      <span className="sr-only"> {p.titolo}</span>
                     </Link>
                   )}
                 </div>
