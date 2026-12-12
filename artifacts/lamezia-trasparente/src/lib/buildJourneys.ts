@@ -167,6 +167,7 @@ export function buildJourneys(
           kinds: notice.also ? [notice.kind, notice.also] : [notice.kind],
           source: notice.source ?? "Avviso comunale",
           label: notice.label,
+          ...(notice.note ? { note: notice.note } : {}),
           date: dated(notice.date),
           url: notice.url,
         });

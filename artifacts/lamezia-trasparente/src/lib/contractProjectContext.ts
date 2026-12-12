@@ -2,9 +2,10 @@ import snapshot from "../../../../data/public/canonical/civic-snapshot.json";
 import { contractPlan } from "./contractPlans";
 
 type ProjectEvent = {
-  kind: "delivery" | "partial" | "progress";
+  kind: "delivery" | "partial" | "progress" | "completion";
   also?: "liquidation";
   source?: string;
+  note?: string;
   label: string;
   date: string;
   url: string;
@@ -24,6 +25,14 @@ const municipalSources: Record<string, Omit<ProjectContext, "title">> = {
         date: "2026-05-19",
         source: "Comune · R.G. 747/2026 · pag. 6",
         url: "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/pnrr/realizzazione-asilo-nido-nike/lavori-relativi-all-intervento-di-realizzazione-asilo-nido-nike-liquidazione-sal-n-1-atto-n-78-del-18-05-2026.pdf#page=6",
+      },
+      {
+        kind: "completion",
+        label: "Pubblicato l’avviso ai creditori per i lavori ultimati",
+        date: "2026-12-04",
+        note: "Il 4 dicembre è la data di pubblicazione dell’avviso. Il documento non indica quando siano terminati i lavori e non attesta collaudo, saldo o apertura del nido.",
+        source: "Comune · Avviso ai creditori · pag. 1",
+        url: "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ai-creditori-asilo-nido-nike_signed.pdf#page=1",
       },
     ],
   },
