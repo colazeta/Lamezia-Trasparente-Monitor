@@ -1,6 +1,7 @@
 import { memo, useMemo, useState } from "react";
 import "./pnrr.css";
 import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
+import { normalizePnrrComparableText } from "@/lib/pnrrCivicTwin";
 import { usePnrrQuery } from "@/lib/pnrrQuery";
 import { topics, describeProject } from "@/lib/pnrrTopics";
 import { matchPayments, type PaymentRecord } from "@/lib/pnrrPayments";
@@ -331,7 +332,12 @@ export function Pnrr() {
   };
 
   const filteredProjects = useMemo(() => {
-    const normalizedSearch = search.trim().toLowerCase();
+    const normalizedSearch = normalizePnrrComparableText(search);
+    // A shared annex may name multiple CUPs. An exact CUP selects its own
+    // dossier, even when the other dossiers reference the same document.
+    const exactCup = normalizedSearch
+      .match(/^(?:cup )?([a-z][0-9]{2}[a-z][0-9]{11})$/)?.[1]
+      ?.toUpperCase();
 
     const selected = projects.filter((project) => {
       const row = spending.get(project.key);
@@ -356,7 +362,9 @@ export function Pnrr() {
         return false;
       if (financeFilter === "contracts" && !row?.contracts.length) return false;
       if (financeFilter === "liquidation" && !row?.hasLiquidation) return false;
-      if (normalizedSearch) {
+      if (exactCup) {
+        if (normaliseCup(project.cup) !== exactCup) return false;
+      } else if (normalizedSearch) {
         const searchable = [
           short.name,
           short.topic && topics[short.topic],
@@ -389,9 +397,9 @@ export function Pnrr() {
           ...project.documents.map((document) => document.oggetto),
         ]
           .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-        if (!searchable.includes(normalizedSearch)) return false;
+          .join(" ");
+        if (!normalizePnrrComparableText(searchable).includes(normalizedSearch))
+          return false;
       }
 
       if (!projectMatchesAmount(project, amountFilter)) return false;

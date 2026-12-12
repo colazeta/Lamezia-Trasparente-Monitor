@@ -152,6 +152,19 @@ describe("PNRR page static feed", () => {
     expect(links[0]).toHaveAttribute("href", `/pnrr/${targetCup}`);
   });
 
+  it("keeps a shared annex from pulling other projects into an exact CUP selection", () => {
+    renderCivic(<Router><Pnrr /></Router>);
+    const field = screen.getByRole("searchbox");
+    const list = screen.getByRole("region", { name: "Progetti PNRR — schede civiche" });
+    for (const code of ["C87H21000540001", "C87H21000530001", "C84E21000290001", "C87H21000520001"]) {
+      fireEvent.change(field, { target: { value: "CUP: " + code.toLowerCase() } });
+      expect(within(list).getAllByRole("article")).toHaveLength(1);
+      expect(list.querySelector(".pnrr-title a")).toHaveAttribute("href", "/pnrr/" + code);
+    }
+    fireEvent.change(field, { target: { value: "qualita dell'abitare" } });
+    expect(within(list).getAllByRole("article").length).toBeGreaterThan(1);
+  });
+
   it("filters by mission and CUP together, keeping the general total separate", () => {
     renderCivic(<Router><Pnrr /></Router>);
     const project = LAMEZIA_PNRR_STATIC_VIEW.projects.find((item) => item.cup === "C81B21003550001")!;
