@@ -29,7 +29,10 @@ describe("Open Data catalogue and files", () => {
     for (const dataset of OPEN_DATA_DATASET_REGISTRY) {
       const downloads = getOpenDataDownloads(dataset);
       expect(downloads.map((file) => file.format)).toEqual(
-        dataset.formats.filter((format) => format !== "API"),
+        dataset.distributions
+          ?.filter((d) => !d.metadataOnly)
+          .map((d) => d.format) ??
+          dataset.formats.filter((format) => format !== "API"),
       );
       for (const download of downloads) {
         expect(download.url).not.toContain("/api/");
@@ -49,10 +52,15 @@ describe("Open Data catalogue and files", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     render(<Opendata />);
     fireEvent.click(screen.getByRole("button", { name: "GeoJSON" }));
-    expect(screen.getByText("2 su 10")).toBeVisible();
+    expect(screen.getByText("1 su 10")).toBeVisible();
+    expect(
+      screen.queryByRole("link", { name: /Scarica GeoJSON · Beni/ }),
+    ).toBeNull();
     expect(screen.queryByRole("link", { name: /Scarica JSON/ })).toBeNull();
-    const file = screen.getByRole("link", { name: /Scarica GeoJSON · Beni/ });
-    const asset = /Apri scheda dataset Beni confiscati/;
+    const file = screen.getByRole("link", {
+      name: /Scarica GeoJSON · Sezioni/,
+    });
+    const asset = /Apri scheda dataset Sezioni di censimento/;
     fireEvent.click(screen.getByRole("button", { name: asset }));
     expect(screen.getByRole("link", { name: "Scarica dati" })).toHaveAttribute(
       "href",

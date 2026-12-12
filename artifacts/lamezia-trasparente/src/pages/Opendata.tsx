@@ -39,7 +39,7 @@ import {
   getOpenDataPrimaryDownload,
   type OpenDataPrimaryDownload,
 } from "@/data/openDataPrimaryDownload";
-import { OPEN_DATA_SOURCE_REGISTRY } from "@/data/openDataDatasetRegistry";
+import { getOpenDataDatasetFormats, OPEN_DATA_SOURCE_REGISTRY } from "@/data/openDataDatasetRegistry";
 import {
   OPEN_DATA_THEME_LIBRARY,
   type OpenDataThemeCategory,
@@ -166,7 +166,7 @@ function searchArchive(items: OpenDataArchiveItem[], query: string) {
     ].join(" "));
     return terms.every((term) =>
       downloadFormats.some((format) => format.toLowerCase() === term) || term === "api"
-        ? dataset.formats.some((format) => format.toLowerCase() === term)
+        ? getOpenDataDatasetFormats(dataset).some((format) => format.toLowerCase() === term)
         : index.includes(term),
     );
   });

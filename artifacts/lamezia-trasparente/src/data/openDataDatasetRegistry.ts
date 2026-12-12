@@ -1,9 +1,16 @@
 import touristStaysCsv from "@/data/lamezia-arrivi-pernottamenti-2025.csv?url&no-inline";
+import assetLayer from "../../../../data/processed/territorio/beni_confiscati_lamezia.geojson?raw";
 import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.json";
 import {
   LAMEZIA_OPEN_DATA_SERIES_BY_ID,
   type LameziaOpenDataSeriesStatusItem,
 } from "@/data/lameziaOpenDataSeriesStatus";
+
+// The static distribution can intentionally exclude every location. Only
+// offer it in the map filters once there are publishable geometries.
+const hasAssetPoints = JSON.parse(assetLayer).features.some(
+  (feature: { geometry?: unknown }) => Boolean(feature.geometry),
+);
 
 export type OpenDataThemeStatus = "published" | "ready";
 export type OpenDataDatasetFormat = "JSON" | "CSV" | "API" | "GeoJSON";
@@ -24,6 +31,7 @@ export interface OpenDataDistribution {
   format: OpenDataDatasetFormat;
   url: string;
   downloadName?: string;
+  metadataOnly?: boolean;
   description?: string;
 }
 
@@ -314,7 +322,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     statusLabel: "Disponibile",
     dataType: "Registro documentale e layer territoriale",
     description:
-      "Registro pilota dei beni confiscati ricostruito da evidenze pubbliche e relativo layer territoriale. Non equivale al censimento completo ANBSC: ogni record conserva provenienza, qualità della localizzazione e limiti documentali.",
+      "Registro pilota dei beni confiscati con fonti, stato di riuso e qualità della localizzazione. Riguarda solo i beni che abbiamo potuto documentare.",
     updateCadence:
       "Aggiornamento quando nuove fonti pubbliche consentono di aggiungere, correggere o qualificare un bene documentato.",
     sourceLabel: "ANBSC + fonti comunali e istituzionali documentate",
@@ -336,12 +344,14 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
       },
       {
         id: "geojson",
-        label: "Layer GeoJSON",
+        label: hasAssetPoints ? "Posizioni pubblicabili" : "GeoJSON senza posizioni",
+        metadataOnly: !hasAssetPoints,
         format: "GeoJSON",
         url: "/data/processed/territorio/beni_confiscati_lamezia.geojson",
         downloadName: "beni-confiscati-lamezia-documentati.geojson",
-        description:
-          "Posizioni dei beni per cui è disponibile una localizzazione pubblicabile.",
+        description: hasAssetPoints
+          ? "Posizioni dei beni per cui è disponibile una localizzazione pubblicabile."
+          : "Questo file contiene soltanto i metadati e i criteri di esclusione. Mancano coordinate verificate dei singoli beni. Il centro del Comune non ne indica la posizione.",
       },
     ],
     geographicCoverage: "Comune di Lamezia Terme · perimetro pilota documentato",
@@ -633,7 +643,7 @@ export function getOpenDataDatasetFormats(
 ): readonly OpenDataDatasetFormat[] {
   if (!dataset.distributions?.length) return dataset.formats;
   return Array.from(
-    new Set(dataset.distributions.map((distribution) => distribution.format)),
+    new Set(dataset.distributions.filter((file) => !file.metadataOnly).map((file) => file.format)),
   );
 }
 

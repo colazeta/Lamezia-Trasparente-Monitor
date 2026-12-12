@@ -67,13 +67,15 @@ export function getOpenDataDownloads(
   dataset: OpenDataThemeDataset,
 ): OpenDataPrimaryDownload[] {
   if (dataset.distributions?.length) {
-    return dataset.distributions.map((distribution) => ({
-      url: resolveOpenDataDistributionUrl(distribution.url),
-      downloadName:
-        distribution.downloadName ??
-        `${dataset.id}.${extensionFor(distribution.format)}`,
-      format: distribution.format,
-    }));
+    return dataset.distributions
+      .filter((file) => !file.metadataOnly)
+      .map((distribution) => ({
+        url: resolveOpenDataDistributionUrl(distribution.url),
+        downloadName:
+          distribution.downloadName ??
+          `${dataset.id}.${extensionFor(distribution.format)}`,
+        format: distribution.format,
+      }));
   }
 
   const download = SPECIALIST_DOWNLOADS[dataset.id];

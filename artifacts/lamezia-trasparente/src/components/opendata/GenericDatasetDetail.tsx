@@ -41,6 +41,9 @@ export function GenericDatasetDetail({
   dataset: OpenDataThemeDataset;
 }) {
   const distributions = dataset.distributions ?? [];
+  const hasMap = distributions.some(
+    (file) => file.format === "GeoJSON" && !file.metadataOnly,
+  );
 
   return (
     <div className="space-y-5">
@@ -121,7 +124,9 @@ export function GenericDatasetDetail({
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
               {distributions.length === 1
                 ? "File utilizzato per la visualizzazione."
-                : "Scegli il registro completo o il file geografico per le mappe."}
+                : hasMap
+                  ? "Scegli il registro o il file geografico per le mappe."
+                  : "Il registro JSON contiene le schede disponibili. Il file geografico documenta i limiti della localizzazione."}
             </p>
           </div>
         </div>
@@ -155,6 +160,7 @@ export function GenericDatasetDetail({
                 >
                   <Download className="h-4 w-4" />
                   Scarica {distribution.format}
+                  {distribution.metadataOnly && " · solo metadati"}
                 </a>
               </li>
             ))}
@@ -167,7 +173,7 @@ export function GenericDatasetDetail({
         )}
       </section>
 
-      {dataset.formats.includes("GeoJSON") ? (
+      {hasMap ? (
         <p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
           <MapPinned className="h-4 w-4" />
           Il GeoJSON contiene geometrie e dati associati, utilizzabili in un
