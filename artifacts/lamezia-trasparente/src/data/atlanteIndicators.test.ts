@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  ATLANTE_INDICATORS,
   type AtlanteFeature,
   type AtlanteFeatureCollection,
   type AtlanteLayerMetadata,
@@ -25,18 +26,23 @@ const metadata: AtlanteLayerMetadata = JSON.parse(
 );
 const { features } = collection;
 const indicators = getAvailableIndicators(collection);
-const byId = new Map(indicators.map((indicator) => [indicator.id, indicator]));
+const has2021 = features.some((f) => f.properties?.indicators_istat_2021);
+const byId = new Map(
+  ATLANTE_INDICATORS.map((indicator) => [indicator.id, indicator]),
+);
 const value = (feature: AtlanteFeature, id: string) =>
   readIndicatorValue(feature, byId.get(id)!);
 
 describe("Atlante · sezioni ISTAT 2023", () => {
   it("verifica i conteggi e l’indice sui campi ISTAT di ogni sezione", () => {
     expect(features).toHaveLength(317);
-    expect(byId.size).toBe(20);
+    const current = indicators.filter((d) => !d.source2021);
+    expect(current).toHaveLength(20);
+    expect(indicators).toHaveLength(has2021 ? 27 : 20);
     for (const feature of features) {
       if (!feature.properties?.matched_istat_2023_variables) {
         expect(
-          indicators.every((d) => readIndicatorValue(feature, d) === null),
+          current.every((d) => readIndicatorValue(feature, d) === null),
         ).toBe(true);
         continue;
       }
@@ -112,8 +118,9 @@ describe("Atlante · sezioni ISTAT 2023", () => {
     const [header, ...rows] = csv.split("\r\n");
     expect(header).toMatch(/^\uFEFF"sezione_censimento_id";/);
     expect(rows).toHaveLength(features.length);
-    for (const { id, unitLabel } of indicators) {
-      expect(header).toContain(`"${id} [${unitLabel}]"`);
+    for (const { id, unitLabel, period } of indicators) {
+      const field = period === "2021" ? id : `${id}-${period ?? "2023"}`;
+      expect(header).toContain(`"${field} [${unitLabel}]"`);
     }
     const row = (id: string) =>
       rows.find((line) => line.startsWith(`"${id}";`))!;
@@ -139,5 +146,90 @@ describe("Atlante · sezioni ISTAT 2023", () => {
     expect(
       buildAtlanteCsv(demo.collection.features, available, demo.metadata),
     ).toBe("");
+  });
+});
+
+describe("Atlante · sezioni ISTAT 2021 e variazioni", () => {
+  const section: AtlanteFeature = {
+    type: "Feature",
+    geometry: null,
+    properties: {
+      sezione_censimento_id: "0791600000001",
+      matched_istat_2021_variables: true,
+      indicators_istat_2021: { pop21: 332, fam21: 0, abi21: 249, edi21: 148 },
+      matched_istat_2023_variables: true,
+      indicators_istat_2023: { p1: 284, pf1: 0, a8: 253 },
+    },
+  };
+  const read = (overrides: AtlanteFeature["properties"], id: string) =>
+    value(
+      { ...section, properties: { ...section.properties, ...overrides } },
+      id,
+    );
+
+  it("distingue aumenti, riduzioni e variazioni pari a zero", () => {
+    expect(value(section, "residenti-2021")).toBe(332);
+    expect(value(section, "famiglie-2021")).toBe(0);
+    expect(value(section, "abitazioni-2021")).toBe(249);
+    expect(value(section, "edifici-2021")).toBe(148);
+    expect(value(section, "variazione-residenti")).toBe(-48);
+    expect(value(section, "variazione-famiglie")).toBe(0);
+    expect(value(section, "variazione-abitazioni")).toBe(4);
+    expect(
+      read({ indicators_istat_2023: { p1: 0 } }, "variazione-residenti"),
+    ).toBe(-332);
+    const available = getAvailableIndicators({
+      type: "FeatureCollection",
+      features: [section],
+    });
+    const [header, row] = buildAtlanteCsv([section], available, metadata).split(
+      "\r\n",
+    );
+    expect(header).toContain('"popolazione-residente-2023 [persone]"');
+    expect(header).toContain('"residenti-2021 [persone]"');
+    expect(header).toContain('"variazione-residenti-2023−2021 [persone]"');
+    expect(row).toContain(";-48;0;4;");
+  });
+
+  it("conserva il 2021 in assenza del 2023 ed esclude gli zeri tecnici e le sezioni fittizie", () => {
+    expect(
+      read({ matched_istat_2023_variables: false }, "residenti-2021"),
+    ).toBe(332);
+    expect(
+      read({ matched_istat_2021_variables: false }, "famiglie-2021"),
+    ).toBeNull();
+    for (const overrides of [
+      { matched_istat_2023_variables: false },
+      { matched_istat_2021_variables: false },
+      { indicators_istat_2021: { pop21: null } },
+      { indicators_istat_2023: { p1: null } },
+      { sezione_censimento_id: "0791608888881" },
+      { sezione_censimento_id: "0791609999991" },
+    ])
+      expect(read(overrides, "variazione-residenti")).toBeNull();
+  });
+
+  it("verifica coperture e somme sullo strato disponibile", () => {
+    if (!has2021) {
+      expect(indicators.some((d) => d.source2021)).toBe(false);
+      return;
+    }
+    for (const [id, availableCount, sum, zeroCount] of [
+      ["residenti-2021", 249, 67409, 30],
+      ["famiglie-2021", 249, 27302, 33],
+      ["abitazioni-2021", 249, 36269, 2],
+      ["edifici-2021", 249, 15451, 2],
+      ["variazione-residenti", 242, -574, 33],
+      ["variazione-famiglie", 242, 193, 47],
+      ["variazione-abitazioni", 242, 623, 49],
+    ] as const) {
+      const summary = buildAtlanteDistribution(
+        features.map((f) => value(f, id)),
+      );
+      expect(summary).toMatchObject({ availableCount, sum, zeroCount });
+      expect(summary.bins.reduce((n, bin) => n + bin.count, 0)).toBe(
+        availableCount,
+      );
+    }
   });
 });
