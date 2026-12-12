@@ -14,6 +14,7 @@ import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { validateAnacAuthorityDiscoverySnapshot } from "../../artifacts/lamezia-trasparente/src/lib/anacAuthorityDiscovery";
 import { validateAnacBdncpSyncSnapshot } from "../../artifacts/lamezia-trasparente/src/lib/anacBdncpSync";
+import { municipalContractEvents } from "../../artifacts/lamezia-trasparente/src/lib/municipalContractEvents";
 import { buildStaticContractsDataset } from "../../artifacts/lamezia-trasparente/src/lib/staticContractsDataset";
 import type { AnacAwardsSnapshot } from "./anacAwards";
 import {
@@ -122,12 +123,14 @@ async function main() {
       a.awardDate ? [[a.cig, a.awardDate] as const] : [],
     ),
   );
+  const { albo } = await read("canonical/civic-snapshot.json");
   const contracts = buildStaticContractsDataset(
-    (await read("canonical/civic-snapshot.json")).albo,
+    albo,
     validateAnacBdncpSyncSnapshot(
       await read("contracts/anac-bdncp/latest.json"),
     ),
     authority,
+    municipalContractEvents(albo),
   );
   const tracked = new Set(
     contracts.contracts.flatMap(({ cig }) =>

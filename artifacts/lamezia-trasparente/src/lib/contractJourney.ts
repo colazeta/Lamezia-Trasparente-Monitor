@@ -21,7 +21,7 @@ export const phaseName: Record<Phase, string> = {
 
 export const milestone = {
   programme: ["programma", "Programmazione dell’intervento"],
-  design: ["progetto", "Approvazione del progetto esecutivo"],
+  design: ["progetto", "Approvazione del progetto"],
   decision: ["procedura", "Decisione di contrarre"],
   publication: ["procedura", "Pubblicazione registrata da ANAC"],
   selection: ["procedura", "Avvio della procedura"],
@@ -31,12 +31,13 @@ export const milestone = {
   signature: ["esito", "Stipula del contratto"],
   start: ["esecuzione", "Inizio effettivo"],
   urgent: ["esecuzione", "Consegna in via d’urgenza"],
-  delivery: ["esecuzione", "Verbale di consegna definitiva"],
+  delivery: ["esecuzione", "Consegna dei lavori o del servizio"],
   executionChecks: ["esecuzione", "Verifiche durante l’esecuzione"],
   progress: ["esecuzione", "Stato di avanzamento"],
   subcontract: ["esecuzione", "Autorizzazione al subappalto"],
-  change: ["esecuzione", "Approvazione di una variante"],
+  change: ["esecuzione", "Varianti e modifiche del contratto"],
   suspension: ["esecuzione", "Sospensione"],
+  extension: ["esecuzione", "Proroga tecnica"],
   resumption: ["esecuzione", "Ripresa"],
   commitment: ["esecuzione", "Impegno per una variante"],
   liquidation: ["esecuzione", "Liquidazione"],
@@ -60,7 +61,19 @@ export type JourneyEvent = {
   note?: string;
   context?: boolean;
 };
+export type MunicipalReference = {
+  number: string;
+  date: string | null;
+  label: string;
+  provider: "jcitygov" | "archive";
+  published?: string;
+  expires?: string;
+  url?: string;
+};
 export type Journey = {
+  acts?: MunicipalReference[];
+  localMethod?: string;
+  anacTitle?: string;
   id: number;
   headline?: string;
   method: string | null;
@@ -112,6 +125,11 @@ export function hasEvidence(journey: Journey, key: string) {
   if (key === "all") return true;
   if (phaseKeys.includes(key as Phase)) return inPhase(journey, key as Phase);
   switch (key) {
+    case "affidamenti":
+      return journey.events.some(
+        (event) =>
+          event.source.startsWith("Albo ") && event.kinds.includes("award"),
+      );
     case "diretti":
       return isDirect(journey);
     case "aperta":
@@ -149,6 +167,8 @@ export function hasEvidence(journey: Journey, key: string) {
       return hasStep(journey, "subcontract");
     case "varianti":
       return hasStep(journey, "change");
+    case "proroghe":
+      return hasStep(journey, "extension");
     case "sospensioni":
       return hasStep(journey, "suspension");
     case "impegni":
@@ -172,6 +192,7 @@ export function hasEvidence(journey: Journey, key: string) {
 }
 export const filters = {
   ...phaseName,
+  affidamenti: "Affidamenti nell’Albo",
   diretti: "Affidamenti diretti ANAC",
   aperta: "Procedure aperte ANAC",
   esiti: "Esiti ANAC",
@@ -189,6 +210,7 @@ export const filters = {
   sal: "Stati di avanzamento",
   subappalti: "Subappalti",
   varianti: "Varianti",
+  proroghe: "Proroghe documentate",
   sospensioni: "Sospensioni",
   impegni: "Impegni per varianti",
   liquidazioni: "Liquidazioni",

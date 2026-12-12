@@ -29,6 +29,7 @@ import {
 import { getJourney, decisionLabel } from "@/lib/contractJourney";
 import { bdncpUrlForCig } from "@/lib/bdncp";
 import { ContractTrail } from "./ContractTrail";
+import { MunicipalRecord } from "./MunicipalRecord";
 import { SourceCredit } from "./ContractObserver";
 import { supplierKey } from "./contractCitizenSignals";
 import { useContractIndex } from "@/lib/useContractIndex";
@@ -186,6 +187,8 @@ function StorylineContent({
   const register=index?.generatedAt===feed?.lastUpdatedAt?index:undefined;
   const observation=register?.observation;
   const journey=getJourney(contract,observation?.journeys);
+  const municipal = journey?.acts?.length ? journey : null;
+  const summarized = municipal?.acts?.[0]?.provider === "jcitygov";
   const anac=bdncpUrlForCig(contract.cig);
   const source = contract.cig ? register?.refs[contract.cig] : null;
   const tender = source?.tender ?? timeline.find(event => event.progressivo === `ANAC:${contract.cig}`)?.estimatedAmount;
@@ -208,13 +211,14 @@ function StorylineContent({
       <header data-tour="contract-detail" className="contract-cover">
         <div className="flex flex-wrap items-center gap-2">
           {journey?<><span className="journey-cigid">CIG {contract.cig}</span>
-          <span className="text-sm font-semibold text-primary">{decisionLabel(journey)}</span></>:<Badge className={`text-xs shadow-none ${status.className}`}>{status.label}</Badge>}
-          {macrotemaLabel && !(journey?.headline && contract.macrotema === "altro") ? <Badge variant="outline" className="text-xs font-normal shadow-none">{macrotemaLabel}</Badge> : null}
+          {summarized && <span className="text-sm font-semibold text-primary">Albo pretorio · Oggetto in sintesi</span>}
+          {!municipal && <span className="text-sm font-semibold text-primary">{decisionLabel(journey)}</span>}</>:<Badge className={`text-xs shadow-none ${status.className}`}>{status.label}</Badge>}
+          {macrotemaLabel && !((journey?.headline || municipal) && contract.macrotema === "altro") ? <Badge variant="outline" className="text-xs font-normal shadow-none">{macrotemaLabel}</Badge> : null}
         </div>
         <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-[-.035em] md:text-[2rem]">
           {journey?.headline || contract.title}
         </h1>
-        {journey?.headline || (contract.description && contract.description !== contract.title) ? (
+        {!summarized && (journey?.headline || (contract.description && contract.description !== contract.title)) ? (
           <details className="mt-2">
             <summary className="min-h-11 py-3 text-sm font-semibold text-primary">Descrizione completa</summary>
             <p className="max-w-3xl leading-relaxed text-muted-foreground">{contract.description || contract.title}</p>
@@ -225,7 +229,7 @@ function StorylineContent({
             <History className="h-4 w-4" />
             {journey?"Segui le fasi":"Segui la storia del contratto"}
           </a>
-          {anac && <a className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline" href={anac} target="_blank" rel="noopener noreferrer">Scheda ANAC <ExternalLink size={15} aria-hidden="true"/></a>}
+          {anac && !municipal && <a className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline" href={anac} target="_blank" rel="noopener noreferrer">Scheda ANAC <ExternalLink size={15} aria-hidden="true"/></a>}
           <Link href={`/monitoraggio/nuovo?contractId=${contract.id}`} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline" data-testid="link-monitora-contratto">
             <Telescope className="h-4 w-4" />
             Monitora questo contratto
@@ -233,6 +237,14 @@ function StorylineContent({
         </div>
       </header>
 
+      {municipal ? (
+        <MunicipalRecord
+          journey={municipal}
+          anac={anac}
+          tender={tender}
+          supplier={supplierKey(contract.supplier) ? contract.supplier : undefined}
+        />
+      ) : (
       <section aria-labelledby="contract-summary-title">
         <h2 id="contract-summary-title" className="sr-only">Le informazioni essenziali</h2>
         <dl className="grid grid-cols-2 gap-6 border-y border-border py-5 lg:grid-cols-4">
@@ -253,14 +265,14 @@ function StorylineContent({
             Il valore del lotto può differire dall’importo di aggiudicazione e dalle somme pagate.
           </p>
         )}
+      </section>
+      )}
         {locationLabel ? (
           <div className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground">
             <MapPin className="h-4 w-4 text-primary" />
             {locationLabel}
           </div>
         ) : null}
-      </section>
-
       {signals.length > 0 ? <SignalsSection signals={signals} /> : null}
       {journey && contract.cig?<ContractTrail key={contract.cig} journey={journey} cig={contract.cig}/>:<>
       <ContractTimeline title={contract.title} timeline={timeline} indicators={indicators} />

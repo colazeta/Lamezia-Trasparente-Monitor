@@ -69,6 +69,9 @@ describe("Rilevazione Albo corrente JCityGov", () => {
       MUNICIPAL_ALBO_PAGE,
     );
     expect(panel.getAllByRole("link")).toHaveLength(1);
+    expect(
+      screen.getByRole("link", { name: "Segui i contratti dell’Albo" }),
+    ).toHaveAttribute("href", "/contratti?fonte=albo");
     expect(mock).toHaveBeenCalledWith(
       `/${JCITYGOV_ALBO_SNAPSHOT_PATH}`,
       expect.objectContaining({ cache: "no-store" }),

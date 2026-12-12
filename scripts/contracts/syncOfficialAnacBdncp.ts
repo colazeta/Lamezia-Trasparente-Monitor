@@ -13,7 +13,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { execFile } from "node:child_process";
 
-import { classifyProcurementIdentifier } from "../../artifacts/lamezia-trasparente/src/lib/procurementIdentifiers";
+import { municipalContractEvents } from "../../artifacts/lamezia-trasparente/src/lib/municipalContractEvents";
 import {
   validateAnacBdncpSyncSnapshot,
   type AnacBdncpFailureCategory,
@@ -32,13 +32,16 @@ import {
   selectAnacCigArchiveCandidates,
 } from "./anacCkanDiscovery";
 import {
-  extractCig,
+  buildStaticContractsDataset,
   type AlboPublicSnapshot,
 } from "../../artifacts/lamezia-trasparente/src/lib/staticContractsDataset";
 
 const execFileAsync = promisify(execFile);
 const repoRoot = path.resolve(import.meta.dirname, "..", "..");
-const alboSnapshotPath = path.join(repoRoot, "data/public/albo/latest.json");
+const civicSnapshotPath = path.join(
+  repoRoot,
+  "data/public/canonical/civic-snapshot.json",
+);
 const outputPath = path.join(
   repoRoot,
   "data/public/contracts/anac-bdncp/latest.json",
@@ -63,11 +66,22 @@ const userAgent =
 
 async function main(): Promise<void> {
   const attemptedAt = new Date().toISOString();
-  const [alboSnapshot, previous] = await Promise.all([
-    readJson<AlboPublicSnapshot>(alboSnapshotPath),
+  const [{ albo }, previous] = await Promise.all([
+    readJson<{ albo: AlboPublicSnapshot }>(civicSnapshotPath),
     readPreviousSnapshot(outputPath),
   ]);
-  const trackedCigs = currentFormalCigs(alboSnapshot);
+  // Follow every formal contract CIG from the Albo, including those with no
+  // ANAC match yet. The authority-wide discovery runs independently.
+  const { anacConnection } = buildStaticContractsDataset(
+    albo,
+    previous,
+    undefined,
+    municipalContractEvents(albo),
+  );
+  const trackedCigs = [
+    ...anacConnection.matchedCigs,
+    ...anacConnection.unmatchedCigs,
+  ].sort();
   const referenceDate = new Date(attemptedAt);
   const deadline = Date.now() + 12 * 60_000;
   const fallbackCandidates = buildAnacCigArchiveCandidates(
@@ -410,23 +424,6 @@ async function parseArchive(
       error instanceof Error ? error.message : "CSV cannot be parsed",
     );
   }
-}
-
-function currentFormalCigs(snapshot: AlboPublicSnapshot): string[] {
-  const cigs = (snapshot.items ?? [])
-    .filter(
-      (item) =>
-        item.public_visibility === "publishable" &&
-        item.verification_status === "official_source_acquired",
-    )
-    .map((item) => extractCig(item.subject))
-    .map((cig) => classifyProcurementIdentifier(cig))
-    .filter(
-      (classification) =>
-        classification.type === "cig" && classification.formallyValid,
-    )
-    .map((classification) => classification.normalized);
-  return Array.from(new Set(cigs)).sort();
 }
 
 async function readPreviousSnapshot(
