@@ -165,3 +165,31 @@ export function atlasFill(
     ? atlasColors.missing
     : (scale.find((bin) => value <= bin.max)?.color ?? atlasColors.missing);
 }
+
+// Keep the measure fixed when switching between dates. The first path is
+// the guided entry point for indicators without a comparable baseline.
+const timelines = [
+  {
+    title: "Residenti",
+    measures: [
+      "popolazione-residente",
+      "residenti-2021",
+      "variazione-residenti",
+    ],
+  },
+  {
+    title: "Famiglie",
+    measures: ["famiglie", "famiglie-2021", "variazione-famiglie"],
+  },
+  {
+    title: "Abitazioni",
+    measures: ["abitazioni", "abitazioni-2021", "variazione-abitazioni"],
+  },
+];
+
+export function atlasTimeline(indicatorId: string) {
+  return (
+    timelines.find((item) => item.measures.includes(indicatorId)) ??
+    timelines[0]
+  );
+}

@@ -32,6 +32,7 @@ import {
   atlasFill,
   atlasScale,
   readAtlasView,
+  atlasTimeline,
   atlasViewHref,
   type AtlasCamera,
 } from "@/lib/spatial/atlasView";
@@ -658,6 +659,10 @@ function MapExplorer({
     onIndicatorSelect(id);
     closeSmallPanel();
   };
+  const timeline = atlasTimeline(activeIndicator.id);
+  const hasTimeline = timeline.measures.every((id) =>
+    availableIndicators.some((d) => d.id === id),
+  );
   const placeStats = buildAtlanteDistribution(
     placeSections.map((f) => readIndicatorValue(f, activeIndicator)),
   );
@@ -1114,26 +1119,25 @@ function MapExplorer({
           )}
           {showCensusSections && (
             <div className="mt-3 space-y-2 text-xs leading-5">
-              <div className="flex flex-wrap gap-1">
-                {[
-                  "popolazione-residente",
-                  "residenti-2021",
-                  "variazione-residenti",
-                ].map(
-                  (id, i) =>
-                    availableIndicators.some((d) => d.id === id) && (
-                      <button
-                        className="atlas-switch"
-                        key={id}
-                        type="button"
-                        aria-pressed={activeIndicator.id === id}
-                        onClick={() => choose(id)}
-                      >
-                        {["Residenti 2023", "2021", "Variazione"][i]}
-                      </button>
-                    ),
-                )}
-              </div>
+              {hasTimeline && (
+                <div
+                  role="group"
+                  aria-label={"Confronto temporale · " + timeline.title}
+                  className="flex flex-wrap gap-1"
+                >
+                  {timeline.measures.map((id, i) => (
+                    <button
+                      className="atlas-switch"
+                      key={id}
+                      type="button"
+                      aria-pressed={activeIndicator.id === id}
+                      onClick={() => choose(id)}
+                    >
+                      {[timeline.title + " 2023", "2021", "Variazione"][i]}
+                    </button>
+                  ))}
+                </div>
+              )}
               <p className="font-semibold">
                 {activeIndicator.label}
                 {dataStatus === "official" && !activeIndicator.period
@@ -1147,6 +1151,14 @@ function MapExplorer({
                 {summary.availableCount} con dato · {summary.zeroCount} a zero ·{" "}
                 {summary.missingCount} senza dato
               </p>
+              {hasTimeline &&
+                !isChange &&
+                timeline.measures.includes(activeIndicator.id) && (
+                  <p className="text-muted-foreground">
+                    La scala cambia con l’anno. Scegli «Variazione» per
+                    confrontare le stesse sezioni.
+                  </p>
+                )}
               {isChange && (
                 <p>
                   Tra le sezioni con entrambi i dati,{" "}

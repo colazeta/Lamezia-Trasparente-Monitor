@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  atlasTimeline,
   atlasViewHref,
   readAtlasView,
   atlasScale,
@@ -60,5 +61,18 @@ describe("Classi del colore", () => {
     expect(
       new Set([-18, -17, 0, 17, 18, null].map((x) => atlasFill(x, scale))).size,
     ).toBe(6);
+  });
+});
+
+describe("Serie del selettore temporale", () => {
+  it("mantiene la stessa grandezza quando si cambia anno o si apre la differenza", () => {
+    for (const [measure, base] of [
+      ["residenti", "popolazione-residente"],
+      ["famiglie", "famiglie"],
+      ["abitazioni", "abitazioni"],
+    ]) {
+      const group = [base, measure + "-2021", "variazione-" + measure];
+      for (const id of group) expect(atlasTimeline(id).measures).toEqual(group);
+    }
   });
 });
