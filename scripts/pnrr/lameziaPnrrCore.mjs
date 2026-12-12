@@ -1572,3 +1572,37 @@ function hashEvidence(evidence) {
   const { evidence_hash: _ignored, ...payload } = evidence;
   return sha256(stableStringify(payload));
 }
+
+// Compare the two remote sources only. Canonical identities and Albo links
+// follow their own release and visibility rules, not this verification.
+export function buildPnrrVerification(candidate, published, checkedAt) {
+  const edition = published.metadata.materialized_at;
+  if (!isIsoInstant(checkedAt) || !isIsoInstant(edition) || Date.parse(checkedAt) < Date.parse(edition)) {
+    throw new Error("Invalid PNRR verification date.");
+  }
+  const projects = candidate.projects;
+  if (!projects.length || !projects.every((row) =>
+    row.cup && row.opencup?.cup === row.cup &&
+    row.opencup_acquisition?.status === "fresh" &&
+    row.opencup_acquisition.fallback_used === false
+  )) {
+    throw new Error("Every municipal project requires a successful OpenCUP acquisition.");
+  }
+  const projectData = (dataset) => dataset.projects.map(
+    ({ canonical, albo_evidence_ids, ...source }) => source,
+  );
+  if (candidate.metadata.source_index_hash !== published.metadata.source_index_hash ||
+      candidate.metadata.opencup_source_hash !== published.metadata.opencup_source_hash ||
+      stableStringify(projectData(candidate)) !== stableStringify(projectData(published))) {
+    throw new Error("Municipal or OpenCUP data differ from the published edition. Refresh and reconcile before verification.");
+  }
+  return {
+    checkedAt,
+    edition,
+    municipalHash: published.metadata.source_index_hash,
+    openCupHash: published.metadata.opencup_source_hash,
+    projects: projects.length,
+    openCup: candidate.coverage.projects_with_opencup_fresh,
+    attachments: candidate.coverage.municipal_attachments,
+  };
+}

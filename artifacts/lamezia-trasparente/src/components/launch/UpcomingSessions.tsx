@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, CalendarClock } from "lucide-react";
+import { ArrowRight, CalendarClock, ChevronRight } from "lucide-react";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 import "./sessionProgramme.css";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
@@ -99,7 +99,8 @@ export function UpcomingSessions({
           Prossime convocazioni documentate
         </h2>
         <p className="civic-upcoming-empty text-sm leading-5 text-muted-foreground">
-          Non abbiamo nuove convocazioni con data e ora verificate. Potrebbero esserci altre sedute in programma.
+          Non abbiamo nuove convocazioni con data e ora verificate. Potrebbero
+          esserci altre sedute in programma.
         </p>
       </section>
     );
@@ -156,6 +157,11 @@ export function UpcomingSessions({
             const hasSharedNotice = noticeId
               ? (datesByNotice.get(noticeId)?.size ?? 0) > 1
               : false;
+            const title =
+              session.title.value?.replace(
+                / — seduta del(?:l[’']| )\d{1,2} [a-z]+ \d{4}$/i,
+                "",
+              ) ?? "Convocazione";
             return (
               <li key={session.id}>
                 <Link
@@ -172,8 +178,9 @@ export function UpcomingSessions({
                   <div className="min-w-0">
                     <SessionTime value={session.scheduledAt.value!} />
                     <h3 className="group-hover:text-primary">
-                      {session.title.value?.replace(/ — seduta del(?:l[’']| )\d{1,2} [a-z]+ \d{4}$/i, "") ??
-                        "Convocazione"}
+                      {compact
+                        ? title.replace(" consiliare permanente", "")
+                        : title}
                     </h3>
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">
                       {
@@ -184,8 +191,9 @@ export function UpcomingSessions({
                     </p>
                     {hasSharedNotice ? (
                       <p className="mt-1 text-sm leading-6">
-                        L’avviso riguarda più date. Consulta l’ordine del giorno
-                        nella scheda.
+                        L’avviso riguarda più date.
+                        {!compact &&
+                          " Consulta l’ordine del giorno nella scheda."}
                       </p>
                     ) : (
                       session.agenda.sourceStatus === "verificato" &&
@@ -196,11 +204,20 @@ export function UpcomingSessions({
                         </p>
                       )
                     )}
-                    <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                      Scheda e fonte
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </span>
+                    {!compact && (
+                      <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                        Scheda e fonte
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    )}
                   </div>
+                  {compact && (
+                    <ChevronRight
+                      className="text-primary"
+                      size={18}
+                      aria-hidden="true"
+                    />
+                  )}
                 </Link>
               </li>
             );
@@ -216,8 +233,10 @@ export function UpcomingSessions({
         </div>
       )}
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
-        Mostriamo fino a tre convocazioni ufficiali. La convocazione non prova lo svolgimento
-        della seduta. Possono mancare altre date o variazioni.
+        {compact
+          ? "Fino a tre date. La convocazione non prova lo svolgimento della seduta."
+          : "Mostriamo fino a tre convocazioni ufficiali. La convocazione non prova lo svolgimento della seduta."}{" "}
+        Possono mancare altre date o variazioni.
       </p>
     </section>
   );

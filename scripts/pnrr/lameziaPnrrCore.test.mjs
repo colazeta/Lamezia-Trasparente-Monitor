@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   buildAlboEvidenceArchive,
   buildOpenCupProjectUrl,
+  buildPnrrVerification,
   buildStaticPnrrDataset,
   cleanHtmlText,
   deriveMunicipalAttachmentMetadata,
@@ -780,4 +781,37 @@ function publicRecord({ id, subject }) {
   assert.equal(allowed.archived_path, "revoked.pdf");
   assert.notEqual(allowed.evidence_hash, denied.evidence_hash);
   assert.equal(record.archived_document.storage_path, "revoked.pdf");
+});
+
+test("remote receipts distinguish the retained edition, reject partial checks and compare source data only", () => {
+  const edition = "2026-09-03T11:10:38.924Z";
+  const checkedAt = "2026-12-12T10:00:00.000Z";
+  const candidate = {
+    metadata: {
+      source_index_hash: "municipal",
+      opencup_source_hash: "opencup",
+      materialized_at: checkedAt,
+    },
+    coverage: { projects_with_opencup_fresh: 1, municipal_attachments: 2 },
+    projects: [{
+      cup: CUP, opencup: { cup: CUP },
+      opencup_acquisition: { status: "fresh", fallback_used: false },
+      albo_evidence_ids: ["a", "b"], amount_eur: 4,
+    }],
+  };
+  const published = structuredClone(candidate);
+  published.metadata.materialized_at = edition;
+  published.projects[0].canonical = { id: "local" };
+  published.projects[0].albo_evidence_ids = ["a"];
+  const receipt = buildPnrrVerification(candidate, published, checkedAt);
+  assert.equal(receipt.edition, edition);
+  assert.equal(receipt.checkedAt, checkedAt);
+  assert.equal(receipt.attachments, 2);
+  assert.throws(() => buildPnrrVerification(candidate, published, "2024-01-01T00:00:00Z"), /date/);
+  const stale = structuredClone(candidate);
+  stale.projects[0].opencup_acquisition.status = "stale";
+  assert.throws(() => buildPnrrVerification(stale, published, checkedAt), /successful OpenCUP/);
+  const changed = structuredClone(candidate);
+  changed.projects[0].amount_eur = 5;
+  assert.throws(() => buildPnrrVerification(changed, published, checkedAt), /differ/);
 });

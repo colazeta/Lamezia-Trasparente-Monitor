@@ -135,6 +135,9 @@ describe("home procurement links", () => {
         "href",
         "/contratti",
       );
+      const histogram = section.queryByRole("link", { name: /soglie UE/ });
+      if (base) expect(histogram).toBeNull();
+      else expect(histogram).toHaveAttribute("href", "/contratti?grafico=eu");
       expect(fetch).toHaveBeenCalledTimes(1);
       expect(fetch).toHaveBeenCalledWith(
         "/data/processed/contracts/ultimi.json",

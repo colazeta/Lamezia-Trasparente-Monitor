@@ -23,6 +23,9 @@ describe("simple citizen home", () => {
     const links = within(screen.getByRole("navigation", { name: "Atti e dati del Comune" }));
     const albo = links.getByRole("link", { name: "Albo pretorio" });
     const data = links.getByRole("link", { name: "Open Data" });
+    expect(links.getByRole("link", { name: "Progetti PNRR" })).toHaveAttribute("href", "/pnrr");
+    expect(links.getByRole("link", { name: "Fornitori" })).toHaveAttribute("href", "/incarichimetro");
+    expect(links.getByRole("link", { name: "Delibere" })).toHaveAttribute("href", "/delibere");
     expect(albo).toBeVisible();
     expect(data).toBeVisible();
     expect(albo).toHaveAttribute("href", "/albo");

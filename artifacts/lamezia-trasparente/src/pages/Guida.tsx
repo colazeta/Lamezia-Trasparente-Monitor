@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useSyncExternalStore } from "react";
+import { lazy, Suspense, useRef, useState, useSyncExternalStore } from "react";
 import { Link, useSearch } from "wouter";
 import {
   ArrowRight,
@@ -6,18 +6,12 @@ import {
   Bot,
   ChevronDown,
   Columns3,
-  Compass,
-  Database,
-  FileText,
-  HeartHandshake,
   Info,
-  Landmark,
   ListOrdered,
-  Map as MapIcon,
   Search,
-  Wallet,
   X,
 } from "lucide-react";
+import { DirectorySymbol } from "@/components/layout/DirectorySymbol";
 import { useCivicHelper } from "@/components/helper/CivicHelperContext";
 import {
   COMMAND_PALETTE_GROUPS,
@@ -33,41 +27,16 @@ import "./siteMap.css";
 const Markdown = lazy(() => import("react-markdown"));
 
 const domains = [
-  {
-    title: "Spesa e progetti",
-    icon: Wallet,
-    preview: "Contratti, PNRR e consulenze",
-  },
-  {
-    title: "Decisioni",
-    icon: FileText,
-    preview: "Sedute, delibere e Albo pretorio",
-  },
-  {
-    title: "Dati e fonti",
-    icon: Database,
-    preview: "Open data, fonti e metodo",
-  },
-  {
-    title: "Comune e risultati",
-    icon: Landmark,
-    preview: "Programma del sindaco, persone e risultati",
-  },
+  { title: "Spesa e progetti", preview: "Contratti, PNRR, fornitori" },
+  { title: "Decisioni", preview: "Sedute, delibere, Albo" },
+  { title: "Dati e fonti", preview: "Open Data e metodo" },
+  { title: "Comune e risultati", preview: "Persone e programma" },
   {
     title: "Territorio e legalità",
-    icon: MapIcon,
-    preview: "Mappe, elezioni e beni confiscati",
+    preview: "Atlanti, elezioni, beni confiscati",
   },
-  {
-    title: "Partecipa",
-    icon: HeartHandshake,
-    preview: "Segnalazioni, accesso civico e proposte",
-  },
-  {
-    title: "Progetto e supporto",
-    icon: Compass,
-    preview: "Informazioni sul sito",
-  },
+  { title: "Partecipa", preview: "Proposte, richieste, segnalazioni" },
+  { title: "Progetto e supporto", preview: "Informazioni sul sito" },
 ];
 
 const labels: Record<string, string> = {
@@ -76,13 +45,22 @@ const labels: Record<string, string> = {
   "/legalita": "Legalità e trasparenza",
 };
 const aliases: Record<string, string> = {
-  "/convocazioni": "calendario eventi riunioni orari",
+  "/convocazioni":
+    "calendario eventi riunioni orari video rassegna stampa articoli",
   "/albo/": "atti pubblicazioni ordinanze determine concorsi",
-  "/contratti": "gare appalti cig fornitori pagamenti",
+  "/contratti":
+    "gare appalti cig fornitori pagamenti soglie europee ue istogramma importi affidamento diretto",
+  "/incarichimetro":
+    "white list whitelist prefettura rating legalità agcm imprese operatori economici",
+  "/promessometro":
+    "promesse elettorali programma sindaco impegni riscontri risultati",
+  "/atlante-territoriale":
+    "immobiliare casa immobili affitti prezzi abitare zone omi",
   "/pnrr": "opere finanziate fondi europei cup",
   "/accesso-civico": "richiesta documenti foia chiedere un documento",
   "/atlante-elettorale": "elezioni voti sezioni risultati comunali mappa",
-  "/amministratori": "sindaco assessori consiglieri giunta",
+  "/amministratori":
+    "sindaco assessori consiglieri giunta preferenze sezioni voti proposte",
   "/segnalazioni": "segnalare un problema disservizio buche",
   "/opendata": "aeroporto clima popolazione famiglie turismo mobilità dataset",
 };
@@ -156,6 +134,7 @@ export function Guida() {
     () => false,
   );
   const { guideContents, openIntro, openAssistant } = useCivicHelper();
+  const [explained, setExplained] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const params = new URLSearchParams(useSearch());
   const query = (params.get("q") ?? "").slice(0, 100);
@@ -196,12 +175,7 @@ export function Guida() {
         path="/guida"
       />
       <header className="map-intro">
-        <div>
-          <h1 className="civic-title">Mappa del sito</h1>
-          <p className="civic-intro-text">
-            Scegli un argomento o cerca tra tutte le pagine del sito.
-          </p>
-        </div>
+        <h1 className="civic-title">Mappa del sito</h1>
         <img alt="" src={mapArt} width="330" height="154" />
       </header>
       <div className="map-controls">
@@ -228,22 +202,36 @@ export function Guida() {
             </button>
           )}
         </div>
-        <div className="map-order" role="group" aria-label="Ordina le sezioni">
+        <div className="map-display">
+          <div
+            className="map-order"
+            role="group"
+            aria-label="Ordina le sezioni"
+          >
+            <button
+              type="button"
+              aria-pressed={!alphabetical}
+              onClick={() => change("ordine", "")}
+            >
+              <Columns3 aria-hidden="true" size={17} />
+              Argomenti
+            </button>
+            <button
+              type="button"
+              aria-pressed={alphabetical}
+              onClick={() => change("ordine", "az")}
+            >
+              <ListOrdered aria-hidden="true" size={18} />
+              A–Z
+            </button>
+          </div>
           <button
             type="button"
-            aria-pressed={!alphabetical}
-            onClick={() => change("ordine", "")}
+            className="map-explain"
+            aria-pressed={explained}
+            onClick={() => setExplained(!explained)}
           >
-            <Columns3 aria-hidden="true" size={17} />
-            Argomenti
-          </button>
-          <button
-            type="button"
-            aria-pressed={alphabetical}
-            onClick={() => change("ordine", "az")}
-          >
-            <ListOrdered aria-hidden="true" size={18} />
-            A–Z
+            <Info size={16} aria-hidden="true" /> Descrizioni
           </button>
         </div>
       </div>
@@ -259,24 +247,27 @@ export function Guida() {
           <ul className="map-alpha">
             {entries
               .sort((a, b) => a.title.localeCompare(b.title, "it"))
-              .map((item) => sectionLink(item, searching))}
+              .map((item) => sectionLink(item, explained))}
           </ul>
         ) : (
           <div className="map-topics">
-            {groups.map(({ title, icon: Icon, items, preview }) => (
+            {groups.map(({ title, items, preview }) => (
               <details
-                key={title + String(searching) + String(compact)}
-                open={searching || !compact}
+                key={title + String(searching || explained || !compact)}
+                open={searching || explained || !compact}
               >
                 <summary>
-                  <Icon aria-hidden="true" size={22} />
+                  <DirectorySymbol label={title} />
                   <span>
                     {title}
                     {!searching && <small>{preview}</small>}
                   </span>
+                  <span className="map-size" aria-hidden="true">
+                    {items.length}
+                  </span>
                   <ChevronDown size={18} aria-hidden="true" />
                 </summary>
-                <ul>{items.map((item) => sectionLink(item, searching))}</ul>
+                <ul>{items.map((item) => sectionLink(item, explained))}</ul>
               </details>
             ))}
           </div>

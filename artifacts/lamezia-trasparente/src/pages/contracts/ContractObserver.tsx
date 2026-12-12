@@ -138,6 +138,36 @@ const stageOrder: Stage[] = [
 ];
 const exceptions: Stage[] = ["interrotta", "altro"];
 
+export function ObservationSelection({
+  category,
+  stage,
+  selected,
+  update,
+}: Pick<Props, "category" | "stage" | "selected" | "update">) {
+  const chips = [
+    { name: "categoria", label: spendingLabels[category as SpendingKey] },
+    { name: "stato", label: stageLabels[stage as Stage] },
+    { name: "fase", label: isFilter(selected) ? filters[selected] : undefined },
+  ] as const;
+  return (
+    <div className="observation-selected">
+      {chips.map(
+        ({ name, label }) =>
+          label && (
+            <button
+              type="button"
+              key={name}
+              onClick={() => update(name, "all")}
+              aria-label={"Rimuovi filtro " + label}
+            >
+              {label} <X size={15} aria-hidden="true" />
+            </button>
+          ),
+      )}
+    </div>
+  );
+}
+
 export function ContractObserver({
   rows,
   categories,
@@ -179,11 +209,6 @@ export function ContractObserver({
     reveal.current?.focus({ preventScroll: true });
     reveal.current?.scrollIntoView?.({ block: "center" });
   }
-  const chips = [
-    { name: "categoria", label: spendingLabels[category as SpendingKey] },
-    { name: "stato", label: stageLabels[stage as Stage] },
-    { name: "fase", label: isFilter(selected) ? filters[selected] : undefined },
-  ] as const;
   return (
     <section
       className="journey-observer"
@@ -217,12 +242,10 @@ export function ContractObserver({
           </div>
           <p>
             {byValue
-              ? "Importi aggiudicati per " +
-                totals.known +
-                " CIG su " +
-                categories.length +
-                "."
-              : "Numero di contratti per finalità di spesa."}
+              ? `Importi aggiudicati · ${totals.known} su ${categories.length} CIG`
+              : categories.length === 1
+                ? "1 contratto"
+                : categories.length + " contratti"}
           </p>
           <div id="process-ranking">
             {ranking
@@ -281,7 +304,7 @@ export function ContractObserver({
             <h2 id="process-stages">Fase del contratto</h2>
             <span>{stages.length} CIG</span>
           </div>
-          <p>Ogni contratto compare nella fase più avanzata documentata.</p>
+          <p>Fase più avanzata documentata per ciascun CIG.</p>
           <div className="process-path">
             {stageOrder.map((key, i) => (
               <button
@@ -358,25 +381,10 @@ export function ContractObserver({
           Tutti i passaggi <ChevronDown size={16} aria-hidden="true" />
         </button>
       </div>
-      <div className="observation-selected">
-        {chips.map(
-          ({ name, label }) =>
-            label && (
-              <button
-                type="button"
-                key={name}
-                onClick={() => update(name, "all")}
-                aria-label={"Rimuovi filtro " + label}
-              >
-                {label} <X size={15} aria-hidden="true" />
-              </button>
-            ),
-        )}
-      </div>
       <div id="observation-groups" hidden={!expanded}>
         <p className="observation-method">
-          Cerca in tutta la storia dei {rows.length} CIG selezionati, anche
-          nelle fasi precedenti. Uno stesso contratto può avere più passaggi.
+          Passaggi documentati per {rows.length} CIG, anche nelle fasi
+          precedenti. Lo stesso CIG può comparire più volte.
         </p>
         <div className="observation-groups">
           {groups.map(([group, keys]) => (

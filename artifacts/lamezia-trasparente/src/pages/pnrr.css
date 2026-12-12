@@ -53,63 +53,18 @@
   flex: none;
 }
 
-.pnrr-overview {
-  display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  gap: 1rem clamp(1.25rem, 4vw, 4rem);
-  align-items: center;
-  border-block: 1px solid hsl(var(--border));
-  margin-top: 1.75rem;
-  padding-block: 1.375rem;
-}
-.pnrr-overview h2,
-.pnrr-notes h2,
-.pnrr-works h2 {
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.pnrr-total {
-  color: hsl(var(--primary));
-  font-size: clamp(2rem, 4.1vw, 3.5rem);
-  line-height: 1.15;
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  margin: 0.6rem 0;
-}
-.pnrr-total + p,
 .pnrr-notes p,
 .pnrr-works > div > p,
 .pnrr-feedback,
 .pnrr-facts p {
   color: hsl(var(--muted-foreground));
-  font-size: 0.91rem;
-  line-height: 1.52;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
-.pnrr-total + p {
-  max-width: 49ch;
-}
-.pnrr-account {
-  margin-block: 1.15rem;
-  padding-left: 1rem;
-  border-left: 3px solid hsl(var(--primary) / 0.32);
-  font-size: 0.925rem;
-}
-.pnrr-account h3 {
-  font-weight: 600;
-}
-.pnrr-account strong {
-  display: block;
-  font-size: clamp(1.6rem, 3vw, 2rem);
-  letter-spacing: -0.05em;
-  font-weight: 600;
-}
-.pnrr-account p,
-.pnrr-reading,
-.pnrr-share {
-  font-size: 0.855rem;
-  line-height: 1.5;
-  color: hsl(var(--muted-foreground));
+.pnrr-notes h2,
+.pnrr-works h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
 }
 .pnrr-measure {
   display: inline-flex;
@@ -135,52 +90,6 @@
   background: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
 }
-.pnrr-missions .pnrr-measure {
-  margin-bottom: 0.625rem;
-}
-.pnrr-mission-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-  width: 100%;
-  font-size: 0.925rem;
-  line-height: 1.3;
-  text-align: left;
-  padding: 0.6rem 0;
-  border-radius: 0.5rem;
-}
-.pnrr-mission-row strong {
-  text-align: right;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-}
-.pnrr-mission-row:is(:hover, [aria-pressed="true"]) {
-  color: hsl(var(--primary));
-}
-.pnrr-mission-row[aria-pressed="true"] {
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.2rem;
-}
-.pnrr-share {
-  font-size: 0.8rem;
-  text-align: right;
-}
-.pnrr-track,
-.pnrr-track span {
-  display: block;
-  height: 0.45rem;
-  background: hsl(var(--primary) / 0.1);
-  border-radius: 1rem;
-}
-.pnrr-track span {
-  background: hsl(var(--primary));
-}
-.pnrr-mission-row[aria-pressed="true"] .pnrr-track span {
-  background: hsl(var(--brand));
-}
-
 .pnrr-tools,
 .pnrr-copy,
 .pnrr-id {
@@ -211,17 +120,6 @@
 
 .pnrr-find {
   margin-top: 1.75rem;
-}
-#pnrr-filters {
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  margin-bottom: 0.75rem;
-  scroll-margin-top: calc(var(--civic-header, 4rem) + 1.25rem);
-}
-#pnrr-filters:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 0.25rem;
 }
 .pnrr-controls {
   position: relative;
@@ -415,15 +313,6 @@
   gap: 0.6rem;
 }
 @media (max-width: 57rem) {
-  .pnrr-overview {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .pnrr-total {
-    font-size: clamp(1.95rem, 8vw, 3rem);
-  }
-  .pnrr-total + p {
-    max-width: none;
-  }
   .pnrr-facts dl,
   .pnrr-selects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -448,11 +337,6 @@
 @media (max-width: 37rem) {
   .pnrr-heading {
     gap: 0.15rem;
-  }
-  .pnrr-overview {
-    margin-top: 0.6rem;
-    padding-block: 1.15rem 0.65rem;
-    gap: 0.65rem;
   }
   .pnrr-find {
     margin-top: 1rem;
@@ -489,9 +373,7 @@
     grid-column: 1/-1;
   }
 }
-.pnrr-missions h2 {
-  margin-bottom: 0.4rem;
-}
+
 .pnrr-details .pnrr-copy button {
   min-height: 2.75rem;
 }
@@ -635,23 +517,6 @@
     padding-inline: 0.35rem;
     font-size: 0.8125rem;
   }
-  .pnrr-mission-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    font-size: 0.9rem;
-  }
-  .pnrr-mission-row > span:first-child {
-    grid-column: 1/-1;
-  }
-  .pnrr-mission-row strong {
-    text-align: left;
-  }
-  .pnrr-track {
-    grid-column: 1/-1;
-    grid-row: 3;
-  }
-  .pnrr-share {
-    font-size: 0.75rem;
-  }
   .pnrr-page .pnrr-order select {
     width: 100%;
   }
@@ -672,13 +537,487 @@
   .pnrr-project-head {
     grid-template-columns: minmax(0, 1fr);
   }
-  .pnrr-mission-row {
+}
+
+/* The municipal census, the contracts register and the PNRR payment extract
+   have independent reporting periods and populations. */
+.funds-verified,
+.funds-top > span,
+.funds-caption,
+.funds-origin p,
+.funds-figures span,
+.funds-table small,
+.funds-ledger dt,
+.funds-share {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: hsl(var(--muted-foreground));
+}
+.funds-verified {
+  margin-top: 0.45rem;
+}
+.pnrr-overview {
+  margin-block: 1.35rem 0.35rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 2.4vw, 2.25rem);
+  align-items: start;
+}
+.funds-top,
+.funds-links,
+.funds-switch,
+.funds-origin div,
+.funds-tabs,
+.funds-tabs > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+}
+.funds-top :is(h2, h3, h4) {
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.funds-ring-grid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 24% minmax(0, 1fr);
+  gap: 3%;
+  margin-block: 0.65rem 1.15rem;
+}
+.funds-ring {
+  position: relative;
+  text-align: center;
+  line-height: 1.1;
+}
+.funds-ring svg {
+  width: 100%;
+  height: auto;
+}
+.funds-ring div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-size: 0.81rem;
+  color: hsl(var(--muted-foreground));
+}
+.funds-ring strong {
+  display: block;
+  color: hsl(var(--foreground));
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.045em;
+}
+.funds-slice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content 3.4rem;
+  gap: 0.2rem 0.55rem;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 0.55rem 0.35rem;
+  min-height: 3.1rem;
+  border-bottom: 1px solid hsl(var(--border) / 0.7);
+  font-size: 0.875rem;
+}
+.funds-slice > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.funds-slice b {
+  border-left: 4px solid hsl(var(--tone));
+  padding: 0.24rem 0.35rem;
+  border-radius: 0.2rem;
+  background: hsl(var(--tone) / 0.1);
+  font-size: 0.8rem;
+}
+.funds-slice strong {
+  text-align: right;
+  font-size: 0.93rem;
+  font-weight: 650;
+}
+.funds-share {
+  text-align: right;
+}
+.funds-slice:is(:hover, [aria-pressed="true"]) {
+  background: hsl(var(--tone) / 0.09);
+}
+.funds-slice[aria-pressed="true"] {
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 0 1.5px hsl(var(--tone));
+}
+.funds-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.funds-ledger > div + div {
+  padding-left: clamp(0.65rem, 1.65vw, 1.5rem);
+  border-left: 1px solid hsl(var(--border));
+}
+.funds-ledger dd {
+  font-size: clamp(1.1rem, 1.8vw, 1.55rem);
+  font-weight: 640;
+  letter-spacing: -0.045em;
+}
+.funds-ledger dt:first-child {
+  color: hsl(var(--foreground));
+  font-weight: 540;
+}
+.funds-balance,
+.funds-project {
+  min-width: 0;
+  background: hsl(var(--primary) / 0.055);
+  border-radius: 1.2rem;
+  padding: clamp(1rem, 1.85vw, 1.5rem);
+  font-size: 0.9rem;
+}
+.funds-switch {
+  justify-content: start;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+.funds-switch button {
+  min-height: 2.75rem;
+  border-radius: 0.65rem;
+  padding: 0 0.8rem;
+  font-weight: 570;
+}
+.funds-switch button[aria-pressed="true"] {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.funds-balance .funds-switch {
+  margin-block: 0.75rem;
+}
+.funds-amount {
+  font-size: clamp(1.75rem, 2.75vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+  display: block;
+  font-weight: 670;
+  margin-bottom: 0.3rem;
+}
+.funds-scale {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block: 0.6rem;
+  font-size: 1.03rem;
+  color: hsl(var(--primary));
+}
+.funds-scale div,
+.funds-scale i {
+  display: block;
+  background: hsl(var(--primary) / 0.14);
+  height: 0.54rem;
+  border-radius: 1rem;
+}
+.funds-scale div {
+  flex: 1;
+}
+.funds-scale i {
+  background: hsl(var(--primary));
+}
+.funds-links {
+  margin-top: 0.65rem;
+  gap: 0.1rem 0.75rem;
+  align-items: flex-start;
+}
+.funds-links button,
+.funds-origin summary,
+.funds-origin a,
+.funds-csv,
+.funds-table a,
+.funds-extras > summary,
+.funds-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  color: hsl(var(--primary));
+  font-size: 0.875rem;
+  font-weight: 580;
+  cursor: pointer;
+  list-style: none;
+}
+.funds-origin summary {
+  color: hsl(var(--foreground));
+}
+.funds-origin[open] {
+  flex-basis: 100%;
+}
+.funds-origin div {
+  justify-content: start;
+}
+.funds-origin p + p {
+  margin-top: 0.5rem;
+}
+.funds-project table {
+  width: 100%;
+  margin-block: 0.65rem;
+  text-align: right;
+  font-size: 0.94rem;
+}
+.funds-project tr {
+  border-bottom: 1px solid hsl(var(--border));
+}
+.funds-project :is(th, td) {
+  padding-block: 0.55rem;
+  font-weight: 560;
+}
+.funds-project thead th {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.86rem;
+}
+.funds-project th:first-child {
+  text-align: left;
+}
+.funds-project tr:last-child td {
+  font-weight: 680;
+}
+.funds-diff,
+.funds-original {
+  margin-block: 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.48;
+}
+.funds-diff {
+  padding-left: 0.6rem;
+  border-left: 3px solid hsl(var(--chart-5));
+}
+.funds-table li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.87fr) minmax(
+      8rem,
+      0.4fr
+    );
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.funds-table a {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+.funds-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.funds-figures b {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: -0.025em;
+  font-weight: 610;
+  color: hsl(var(--foreground));
+}
+.funds-figures span:last-child b {
+  color: hsl(var(--primary));
+}
+.pnrr-find {
+  margin-top: 1rem;
+}
+.funds-tabs {
+  position: relative;
+  border-bottom: 1px solid hsl(var(--border));
+  gap: 0.1rem 0.7rem;
+  margin-bottom: 0.85rem;
+}
+.funds-find-target {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  scroll-margin-top: calc(var(--civic-header, 4rem) + 1.4rem);
+}
+.funds-tabs:has(h2:focus-visible) {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.funds-tabs button {
+  font-size: 1.06rem;
+  font-weight: 600;
+  min-height: 3rem;
+  padding-inline: 0.18rem;
+  border-bottom: 3px solid transparent;
+  letter-spacing: -0.025em;
+  color: hsl(var(--muted-foreground));
+}
+.funds-tabs button[aria-pressed="true"] {
+  border-color: hsl(var(--primary));
+  color: hsl(var(--foreground));
+}
+.pnrr-page .pnrr-order select {
+  flex: 1;
+  min-width: 0;
+}
+.pnrr-page .pnrr-order {
+  justify-content: start;
+}
+@media (max-width: 65rem) {
+  .funds-slice {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+  .funds-slice strong {
+    grid-area: 2/1/3/2;
+    text-align: left;
+    padding-left: 2.65rem;
+  }
+  .funds-share {
+    grid-area: 2/2;
+  }
+  .funds-slice > span:first-child {
+    grid-column: 1/-1;
+  }
+  .funds-ring-grid {
+    margin-block: 0.35rem 0.8rem;
+  }
+  .funds-table li {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.95fr);
+    gap: 0.15rem 1rem;
+  }
+  .funds-table .funds-scale {
+    grid-column: 2;
+    margin: 0;
+  }
+}
+@media (max-width: 57rem) {
+  .pnrr-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .funds-ring {
+    max-width: 9rem;
+  }
+  .funds-balance .funds-switch {
+    margin: 0.3rem 0 0.45rem;
+  }
+  .funds-slice {
+    grid-template-columns: minmax(0, 1fr) max-content 3.4rem;
+    padding-block: 0.3rem;
+  }
+  .funds-slice > span:first-child,
+  .funds-slice strong,
+  .funds-share {
+    grid-area: auto;
+  }
+  .funds-slice strong {
+    padding-left: 0;
+  }
+  .pnrr-page .pnrr-order select {
+    flex-basis: 12rem;
+  }
+}
+@media (max-width: 40rem) {
+  .pnrr-overview {
+    margin-top: 0.35rem;
+  }
+  .funds-ring-grid {
+    grid-template-columns: 23% minmax(0, 1fr);
+  }
+  .funds-ring div {
+    font-size: 0.69rem;
+  }
+  .funds-ring strong {
+    font-size: 1.24rem;
+  }
+  .funds-slice {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 0 0.15rem;
+    font-size: 0.83rem;
+    padding: 0.28rem 0.12rem;
+  }
+  .funds-slice > span:first-child {
+    grid-column: 1/-1;
+  }
+  .funds-slice strong {
+    padding-left: 2.35rem;
+    font-size: 0.86rem;
+  }
+  .funds-share,
+  .funds-ledger dt {
+    font-size: 0.78rem;
+  }
+  .funds-slice b {
+    font-size: 0.72rem;
+    padding: 0.12rem 0.27rem;
+  }
+  .funds-ledger dd {
+    font-size: clamp(0.94rem, 4.2vw, 1.25rem);
+  }
+  .funds-table li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+  .funds-table .funds-scale {
+    grid-column: auto;
+  }
+  .funds-project {
+    padding: 0.78rem;
+  }
+  .funds-project table,
+  .funds-project thead th {
+    font-size: clamp(0.72rem, 3.35vw, 0.92rem);
+    letter-spacing: -0.02em;
+  }
+  .funds-project :is(th, td) + :is(th, td) {
+    padding-left: 0.32rem;
+  }
+  .funds-tabs > div {
+    gap: 0.65rem;
+  }
+  .funds-tabs button {
+    font-size: 0.925rem;
+    padding-inline: 0;
+  }
+  .pnrr-page .pnrr-order {
+    gap: 0.4rem;
+  }
+  .pnrr-page .pnrr-order select {
+    flex: 1 1 43%;
+    font-size: 0.88rem;
+    padding-inline: 0.5rem;
+  }
+  .funds-switch button {
+    font-size: 0.84rem;
+    padding-inline: 0.65rem;
+  }
+  .funds-figures b {
+    font-size: 0.92rem;
+  }
+}
+@media (max-width: 23rem) {
+  .funds-ledger {
     grid-template-columns: minmax(0, 1fr);
   }
-  .pnrr-share {
-    text-align: left;
+  .funds-ledger > div + div {
+    border: none;
+    padding: 0;
   }
-  .pnrr-track {
-    grid-row: 4;
+  .funds-slice strong {
+    padding-left: 0;
+  }
+  .funds-tabs > div {
+    gap: 0.52rem;
+  }
+  .funds-tabs button {
+    font-size: 0.86rem;
+  }
+  .funds-figures b {
+    font-size: 0.83rem;
+  }
+  .funds-ring div {
+    font-size: 0.63rem;
   }
 }

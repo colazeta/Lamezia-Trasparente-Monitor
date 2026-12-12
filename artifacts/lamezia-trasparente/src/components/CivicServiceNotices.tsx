@@ -284,14 +284,16 @@ function visibleServices(now: Date) {
   return services.filter(({ start, end }) => start <= today && today <= end);
 }
 
-export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
+export function CivicServiceAgenda({
+  now = new Date(),
+  compact = false,
+}: { now?: Date; compact?: boolean } = {}) {
   const visible = visibleServices(now);
   if (!visible.length) return null;
-  return (
-    <nav className="albo-agenda" aria-labelledby="albo-agenda-title">
-      <h2 id="albo-agenda-title" tabIndex={-1}>Scadenze e avvisi di servizio</h2>
+  function entries(items: typeof visible) {
+    return (
       <ul>
-        {visible.map(({ key, title, action, end }) => (
+        {items.map(({ key, title, action, end }) => (
           <li key={key}>
             <a href={`#${SERVICE_FRAGMENT_IDS[key]}`}>
               {key === "offices" ? (
@@ -310,6 +312,24 @@ export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
           </li>
         ))}
       </ul>
+    );
+  }
+  return (
+    <nav className="albo-agenda" aria-labelledby="albo-agenda-title">
+      <h2 id="albo-agenda-title" tabIndex={-1}>
+        Scadenze e avvisi di servizio
+      </h2>
+      {compact && visible.length > 1 ? (
+        <>
+          {entries(visible.slice(0, 1))}
+          <details className="albo-context">
+            <summary>Tutti gli avvisi ({visible.length})</summary>
+            {entries(visible.slice(1))}
+          </details>
+        </>
+      ) : (
+        entries(visible)
+      )}
     </nav>
   );
 }

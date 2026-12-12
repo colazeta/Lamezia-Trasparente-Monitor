@@ -1,7 +1,7 @@
 .albo-page h2,
 .albo-sheet-title {
-  font-family: var(--civic-serif, Georgia, serif);
-  letter-spacing: -.025em;
+  font-family: inherit;
+  letter-spacing: -0.025em;
   line-height: 1.15;
 }
 
@@ -9,45 +9,134 @@
   align-items: center;
   gap: 1rem 2rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, auto);
+  margin-bottom: 1rem;
 }
 
 .albo-actions {
   display: grid;
-  gap: .35rem;
+  gap: 0.1rem 0.5rem;
+  grid-template-columns: auto auto;
+  align-items: center;
+}
+.albo-actions a {
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
+.albo-act-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.albo-act-actions a,
+.albo-act-actions button {
+  color: hsl(var(--primary));
+  font-size: 0.875rem;
+  min-height: 44px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.albo-act-actions a:hover {
+  text-decoration: underline;
+}
+.albo-context summary {
+  min-height: 44px;
+  width: fit-content;
+  padding: 0.65rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+  cursor: pointer;
+}
+.albo-context summary:hover {
+  text-decoration: underline;
+}
+.albo-context[open] summary {
+  color: hsl(var(--foreground));
+}
+.albo-documents {
+  padding: 0.85rem 0;
+  border-block: 1px solid hsl(var(--border));
+}
+.albo-documents a {
+  min-height: 44px;
+}
+.albo-agenda h2 {
+  scroll-margin-top: 6rem;
 }
 
 .albo-overview {
   display: grid;
-  gap: 1.75rem;
+  gap: 1rem;
   align-items: start;
   border-bottom: 1px solid hsl(var(--border));
-  padding-bottom: 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid hsl(var(--border));
 }
 
 .albo-overview > section {
   margin: 0;
   border: 0;
-  border-left: 3px solid hsl(var(--primary));
-  border-radius: 0;
-  padding: 1.2rem;
+  background: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .albo-overview > section > div:first-child {
   flex-direction: column;
-  gap: .25rem;
+  gap: 0;
+}
+.albo-overview > section > div:first-child a {
+  font-size: 0.875rem;
 }
 
+.albo-overview [role="status"] {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+}
+.albo-overview h2 {
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+}
 .albo-overview dl {
   display: block;
+  margin-top: 0.3rem;
+}
+.albo-overview dl dd {
+  font-size: 1.05rem;
+}
+.albo-overview .albo-category-value {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 4px;
+  background: hsl(var(--primary));
+}
+.albo-overview .albo-agenda > ul {
+  grid-template-columns: 1fr;
+}
+.albo-overview .albo-agenda ul {
+  column-gap: 0.9rem;
+}
+.albo-overview .albo-agenda li {
+  min-width: 0;
 }
 
 .albo-overview dl > div {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  padding: .3rem 0;
+  padding: 0.3rem 0;
   border: 0;
   border-top: 1px solid hsl(var(--border));
   border-radius: 0;
@@ -61,7 +150,7 @@
 
 .albo-agenda ul {
   display: grid;
-  margin-top: .8rem;
+  margin-top: 0.8rem;
   column-gap: 1.5rem;
 }
 
@@ -70,8 +159,8 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   height: 100%;
-  gap: .75rem;
-  padding: .8rem 0;
+  gap: 0.75rem;
+  padding: 0.8rem 0;
   border-top: 1px solid hsl(var(--border));
 }
 
@@ -82,7 +171,7 @@
 
 .albo-agenda a:is(:hover, :focus-visible) .albo-agenda-name {
   text-decoration: underline;
-  text-underline-offset: .2em;
+  text-underline-offset: 0.2em;
 }
 
 .albo-agenda-name {
@@ -93,9 +182,9 @@
 
 .albo-agenda-action {
   display: block;
-  font-size: .875rem;
+  font-size: 0.875rem;
   color: hsl(var(--muted-foreground));
-  margin-top: .25rem;
+  margin-top: 0.25rem;
   line-height: 1.35;
 }
 
@@ -105,14 +194,14 @@
   height: 4.5rem;
   align-self: start;
   place-items: center;
-  border-radius: .45rem;
-  background: hsl(var(--primary) / .07);
+  border-radius: 0.45rem;
+  background: hsl(var(--primary) / 0.07);
   color: hsl(var(--primary));
 }
 
 .albo-filters {
   display: grid;
-  gap: .75rem;
+  gap: 0.75rem;
   padding-block: 1rem;
 }
 
@@ -121,14 +210,14 @@
   grid-template-columns: 7rem minmax(0, 1fr);
   align-items: start;
   gap: 1.5rem;
-  border-top: 1px solid hsl(var(--foreground) / .4);
+  border-top: 1px solid hsl(var(--foreground) / 0.4);
 }
 
 .albo-act-body {
   display: flex;
   align-items: flex-start;
   gap: 1.5rem;
-  padding: 1.4rem 0;
+  padding: 1.05rem 0;
 }
 
 .albo-act-body + .albo-act-body {
@@ -139,14 +228,14 @@
   position: sticky;
   top: calc(var(--civic-header) + 1rem);
   margin: 1.4rem 0;
-  font-size: .8125rem;
+  font-size: 0.8125rem;
   line-height: 1.35;
   color: hsl(var(--muted-foreground));
 }
 
 .albo-act-date > span {
   display: block;
-  margin-top: .5rem;
+  margin-top: 0.5rem;
 }
 
 .albo-page button {
@@ -163,9 +252,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .5rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
-  margin-bottom: .75rem;
+  margin-bottom: 0.75rem;
   font-weight: 650;
   color: hsl(var(--primary));
 }
@@ -173,11 +262,11 @@
 .albo-notice-nav a {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
+  gap: 0.4rem;
   min-height: 2.75rem;
-  font-size: .875rem;
+  font-size: 0.875rem;
   text-decoration: underline;
-  text-underline-offset: .2em;
+  text-underline-offset: 0.2em;
 }
 
 .albo-notices-list {
@@ -188,13 +277,13 @@
 .albo-notice {
   min-width: 0;
   border-top: 1px solid hsl(var(--border));
-  padding: 1rem 0 .25rem;
+  padding: 1rem 0 0.25rem;
 }
 
 .albo-notice:target,
 .albo-notice:has(h2:target) {
   border-color: hsl(var(--brand));
-  background: linear-gradient(hsl(var(--brand) / .055), transparent);
+  background: linear-gradient(hsl(var(--brand) / 0.055), transparent);
 }
 
 .albo-notice a {
@@ -214,15 +303,59 @@
 
 @media (min-width: 64rem) {
   .albo-overview:has(.albo-agenda) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 2.5rem;
+  }
+  .albo-overview .albo-agenda ul {
+    grid-template-columns: 1fr;
+  }
+  .albo-act-actions {
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+    min-width: 8rem;
+  }
+  .albo-act-actions a {
+    padding-left: 0.6rem;
   }
 }
 
+@media (max-width: 56rem) {
+  .albo-page .albo-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    margin-bottom: 0.3rem;
+  }
+  .albo-actions {
+    justify-content: start;
+  }
+  .albo-overview .albo-agenda ul {
+    margin-top: 0.4rem;
+  }
+  .albo-overview .albo-agenda a {
+    padding-block: 0.55rem;
+  }
+  .albo-overview .albo-agenda-action {
+    font-size: 0.8rem;
+  }
+  .albo-overview {
+    padding-bottom: 0.25rem;
+  }
+}
 @media (max-width: 43.99rem) {
   .albo-page .albo-header {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .albo-actions {
+    justify-content: stretch;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  }
+  .albo-actions a {
+    font-size: 0.83rem;
+    padding-inline: 0.35rem;
+    justify-content: center;
+  }
   .albo-act-group {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -230,7 +363,7 @@
 
   .albo-act-body {
     flex-direction: column;
-    gap: .75rem;
+    gap: 0.25rem;
     width: 100%;
   }
 
@@ -240,8 +373,8 @@
     display: flex;
     align-items: center;
     width: 100%;
-    gap: .8rem;
-    font-size: .875rem;
+    gap: 0.8rem;
+    font-size: 0.875rem;
   }
 
   .albo-act-date > span {
