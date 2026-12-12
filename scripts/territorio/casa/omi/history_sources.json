@@ -1,0 +1,1379 @@
+[
+  {
+    "period": "20061",
+    "zone": "B1",
+    "link": "CZ00001141",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001141/20061/R/B1/0/0",
+    "observations": 4,
+    "sample_check": false,
+    "sha256": "6bf1faad3da4d969f84a811b7e7719d5821553413629ade9300f273285206ea6"
+  },
+  {
+    "period": "20061",
+    "zone": "B2",
+    "link": "CZ00001145",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001145/20061/R/B2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "75c273f3e455df16f09c00c195789ed323786772a7d9291dd492b20b4f8e68a9"
+  },
+  {
+    "period": "20061",
+    "zone": "B3",
+    "link": "CZ00001146",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001146/20061/R/B3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "6e13ac4debca15510a3a38362b0175080add21c8c69a1f8764154d149fa466e4"
+  },
+  {
+    "period": "20061",
+    "zone": "B4",
+    "link": "CZ00001151",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001151/20061/R/B4/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "56eb84cd9b3d9e2e7f3162cd92d8a04f0fce0aeb70a2ec928b935d10c7bd7574"
+  },
+  {
+    "period": "20061",
+    "zone": "C1",
+    "link": "CZ00001139",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001139/20061/R/C1/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "cd64191ff6c5b0edb4bf71ba0b87261c9ae19ee63b69d064962f8911aa6ce8f8"
+  },
+  {
+    "period": "20061",
+    "zone": "C2",
+    "link": "CZ00001144",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001144/20061/R/C2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "0412a245a0d91e911c5a68417f9f31957ce55a94059648c62fc589055d72fcdf"
+  },
+  {
+    "period": "20061",
+    "zone": "C3",
+    "link": "CZ00001140",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001140/20061/R/C3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "49685a8b1ca1527948072ceb5cbe5c66e2aac1007c47e066fad9a7f3018bdc30"
+  },
+  {
+    "period": "20061",
+    "zone": "D10",
+    "link": "CZ00001153",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001153/20061/R/D10/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "84c6fcb4c351472ad78a6414349f306f0a7e20e147a50206ce6ccc59c8eb44f6"
+  },
+  {
+    "period": "20061",
+    "zone": "D11",
+    "link": "CZ00001154",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001154/20061/R/D11/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "ce5af9d7b1cad36d2e6b1ebb0ed89d0fadfdcff7ea7780475188ae3249cfc7d2"
+  },
+  {
+    "period": "20061",
+    "zone": "D12",
+    "link": "CZ00001155",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001155/20061/R/D12/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "032b35406a48dc873dc66dd6a9e9c8a036ecaa720c0bd3a418562506bfda426e"
+  },
+  {
+    "period": "20061",
+    "zone": "D13",
+    "link": "CZ00001158",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001158/20061/R/D13/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "5d40408f6d1442cb72895c8de710f2c4e0a37d5d2ac04a150754d12ef9d0c271"
+  },
+  {
+    "period": "20061",
+    "zone": "D14",
+    "link": "CZ00001159",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001159/20061/R/D14/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "1ab45761cbfc20768854c468ffdad50b5dc6b8722d3c7119af0f3e2b679c1728"
+  },
+  {
+    "period": "20061",
+    "zone": "D15",
+    "link": "CZ00001160",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001160/20061/R/D15/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "79fb21690528e9787d6f5507792f6426152a744b431a7ed51f5b1c291dfa14c5"
+  },
+  {
+    "period": "20061",
+    "zone": "D16",
+    "link": "CZ00001161",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001161/20061/R/D16/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "6d363f55ec462466e4ae40dea8bb0e4097aceca90159e67a41ca8a9fdc6b0d97"
+  },
+  {
+    "period": "20061",
+    "zone": "D17",
+    "link": "CZ00001162",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001162/20061/R/D17/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "4fdfd364d323cb2148492b392e673bf0be146ba13ad7e624cdbfed36c8fe13f2"
+  },
+  {
+    "period": "20061",
+    "zone": "D5",
+    "link": "CZ00001142",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001142/20061/R/D5/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "ae3dbe6e0d6993131ceb70c94b7d8263d9c0afab3ae71941f73f6b50693af5d8"
+  },
+  {
+    "period": "20061",
+    "zone": "D6",
+    "link": "CZ00001143",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001143/20061/R/D6/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "325db8d58281fca13c3291683e66bb0c1ee48508b8be23e511bed4a4748f2c68"
+  },
+  {
+    "period": "20061",
+    "zone": "D7",
+    "link": "CZ00001147",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001147/20061/R/D7/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "72c48183f830d44178749d8bdc0a6e8aee06133d1590063492913d55e4df769b"
+  },
+  {
+    "period": "20061",
+    "zone": "D8",
+    "link": "CZ00001149",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001149/20061/R/D8/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "7efbb943a4e81099293ab2cc2adfc710afb64524c12019dcbd3c08ec044a7412"
+  },
+  {
+    "period": "20061",
+    "zone": "D9",
+    "link": "CZ00001152",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001152/20061/R/D9/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "5f644af58a7f10ce44d28cd57c1bdb7b7a5f6bd6497f983d89d80934a2a36647"
+  },
+  {
+    "period": "20061",
+    "zone": "E3",
+    "link": "CZ00001148",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001148/20061/R/E3/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "082f67d0ef9f97aadb8e4fea0924c6751172c91489d6813b0b77f9bb954c82eb"
+  },
+  {
+    "period": "20061",
+    "zone": "E4",
+    "link": "CZ00001150",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001150/20061/R/E4/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "dc6ef6e8722020f3023e411fe9e2a735f4cf5dd99918f2e6bae43b2c988aefcf"
+  },
+  {
+    "period": "20061",
+    "zone": "E5",
+    "link": "CZ00001156",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001156/20061/R/E5/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "9debe3c7c5d3c169aee6761b47832c83f0e30b9a81d1cf6315b8003313a76be9"
+  },
+  {
+    "period": "20061",
+    "zone": "E6",
+    "link": "CZ00001157",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001157/20061/R/E6/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "657f9bf7aa1914d1d8293a7445b936a403e75b8c6b1294be8335534fa71d8c14"
+  },
+  {
+    "period": "20062",
+    "zone": "B1",
+    "link": "CZ00001141",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001141/20062/R/B1/0/0",
+    "observations": 4,
+    "sample_check": false,
+    "sha256": "e35a12d575628f25e2053fa984fbd0879b8d3574ca57fcb794b8d8ea3b9f6d1a"
+  },
+  {
+    "period": "20062",
+    "zone": "B2",
+    "link": "CZ00001145",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001145/20062/R/B2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "3c398c2ae160ba0e167786bef43bb7189804645595dac9ca88f82a852d97227e"
+  },
+  {
+    "period": "20062",
+    "zone": "B3",
+    "link": "CZ00001146",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001146/20062/R/B3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "e79dede08d41f7c2466dbca92a2df82123a8cfd3887a6dc2c7c4a4d140f3587a"
+  },
+  {
+    "period": "20062",
+    "zone": "B4",
+    "link": "CZ00001151",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001151/20062/R/B4/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "242c72f353cd3f38cab7817fa03ec4bed03eb91ccb6bbe8f14a89e8fe9408edf"
+  },
+  {
+    "period": "20062",
+    "zone": "C1",
+    "link": "CZ00001139",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001139/20062/R/C1/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "1ec72fe24fdddddbfa2fa0ccb14152fcc0322ee53e6446f50eabfb4a46c8dcbf"
+  },
+  {
+    "period": "20062",
+    "zone": "C2",
+    "link": "CZ00001144",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001144/20062/R/C2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "2ba6cb2f770c37ac785d426b08154a2f890bef38eb76ba4877340fa025afd532"
+  },
+  {
+    "period": "20062",
+    "zone": "C3",
+    "link": "CZ00001140",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001140/20062/R/C3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "87b776837d0b21a523d616935ac1482d2e2af30559b959d46314d59d70cd1032"
+  },
+  {
+    "period": "20062",
+    "zone": "D10",
+    "link": "CZ00001153",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001153/20062/R/D10/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "8e7bc16491401928fa5d94ba6b2142b36d9fb335ad258210cae15391cc3a26fe"
+  },
+  {
+    "period": "20062",
+    "zone": "D11",
+    "link": "CZ00001154",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001154/20062/R/D11/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "6e43f90185130d344b63d7b17e230887bc14b27b69867f7233301337e1282bb1"
+  },
+  {
+    "period": "20062",
+    "zone": "D12",
+    "link": "CZ00001155",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001155/20062/R/D12/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "bd4248fc17f968e2cb2b945514566a26282d114bfce1e5fa16e5bd5ed7286065"
+  },
+  {
+    "period": "20062",
+    "zone": "D13",
+    "link": "CZ00001158",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001158/20062/R/D13/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "e4b69629225145446c947da986a4f78f2c88d33782e5b25c9ccec81952b531bf"
+  },
+  {
+    "period": "20062",
+    "zone": "D14",
+    "link": "CZ00001159",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001159/20062/R/D14/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "779d843fd3a564896ec04b8c4d0a30d565fac38d42e2234cce67e5b0b150551d"
+  },
+  {
+    "period": "20062",
+    "zone": "D15",
+    "link": "CZ00001160",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001160/20062/R/D15/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "aa5c16a7cedb153714788ee079760af56a155d811c54441692fb716c23190e36"
+  },
+  {
+    "period": "20062",
+    "zone": "D16",
+    "link": "CZ00001161",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001161/20062/R/D16/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "d08ff0253a1d0c01220b23568cc712ded52b33c0ca052587f61e1d52b74ac0b5"
+  },
+  {
+    "period": "20062",
+    "zone": "D17",
+    "link": "CZ00001162",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001162/20062/R/D17/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "29c998874b9430ac9c6497e412ba5e5b5f51c5332863b99bb09ea7f40540e803"
+  },
+  {
+    "period": "20062",
+    "zone": "D5",
+    "link": "CZ00001142",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001142/20062/R/D5/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "a214775950a46850b15d1ccfee72eb4f11237262e30ed24ccfd883688fd0b0cb"
+  },
+  {
+    "period": "20062",
+    "zone": "D6",
+    "link": "CZ00001143",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001143/20062/R/D6/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "58a433c08367ba2447271440cc8a752a150fa5f97457d8310810e7f343ed117d"
+  },
+  {
+    "period": "20062",
+    "zone": "D7",
+    "link": "CZ00001147",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001147/20062/R/D7/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "0a205fad6f06ab798dcf1fb222d3ecb8cc14eb2da00e55cbd6bad173c8ed6b71"
+  },
+  {
+    "period": "20062",
+    "zone": "D8",
+    "link": "CZ00001149",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001149/20062/R/D8/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "b42b7524d93d65998c167852eae105b0a1d1a1a492c40a4a7766d935c35fe9de"
+  },
+  {
+    "period": "20062",
+    "zone": "D9",
+    "link": "CZ00001152",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001152/20062/R/D9/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "f8b00133b914c1269648b3cda66ef57067de8a6ce0ca74817f0449956f3d4eee"
+  },
+  {
+    "period": "20062",
+    "zone": "E3",
+    "link": "CZ00001148",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001148/20062/R/E3/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "592d5bc4c0015951f5be650fdad09209d5c111c62377da2a6409d24ff898f9c1"
+  },
+  {
+    "period": "20062",
+    "zone": "E4",
+    "link": "CZ00001150",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001150/20062/R/E4/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "12349d373214f85f82172d4a7aaa55b7561d30b135e9791585f0263918bba7e2"
+  },
+  {
+    "period": "20062",
+    "zone": "E5",
+    "link": "CZ00001156",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001156/20062/R/E5/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "293308cc4060b92797b249bbdc4964d21b88a82d6c4eda649f9e3d148a171384"
+  },
+  {
+    "period": "20062",
+    "zone": "E6",
+    "link": "CZ00001157",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001157/20062/R/E6/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "94d4f682b6bedb694e249e7cf7d0db7aec97386ffe0f9878f223f9adf7ff7459"
+  },
+  {
+    "period": "20071",
+    "zone": "B1",
+    "link": "CZ00001141",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001141/20071/R/B1/0/0",
+    "observations": 4,
+    "sample_check": false,
+    "sha256": "1cffa42d958f232af2d0149f4248c9c17a6af017e4a64cd66d9333c741fcc6e5"
+  },
+  {
+    "period": "20071",
+    "zone": "B2",
+    "link": "CZ00001145",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001145/20071/R/B2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "56522c9d21f7c23baf858b9428779bfaf4e1b6794ba0bb5ba751ec1057af40e6"
+  },
+  {
+    "period": "20071",
+    "zone": "B3",
+    "link": "CZ00001146",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001146/20071/R/B3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "f5ce08d6921c709d701f266309d7087a6a50f5ee7a59dea46648e61a689dfaba"
+  },
+  {
+    "period": "20071",
+    "zone": "B4",
+    "link": "CZ00001151",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001151/20071/R/B4/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "99fbc4d70bbdec6f8bb455214ca397c0bdb21b68561e9704d2f1cdc2873ab232"
+  },
+  {
+    "period": "20071",
+    "zone": "C1",
+    "link": "CZ00001139",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001139/20071/R/C1/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "2fcbd9c42840f7d6d9e248dba710cc2fdefc5601108fbecd37a44872ec3fec20"
+  },
+  {
+    "period": "20071",
+    "zone": "C2",
+    "link": "CZ00001144",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001144/20071/R/C2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "a3503da3c834bebc7a714e5919ddd9011ca06508c937a6caf8b17b3baf3891a6"
+  },
+  {
+    "period": "20071",
+    "zone": "C3",
+    "link": "CZ00001140",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001140/20071/R/C3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "637ce15819409532b60bfaf7c4505988d7984d20e2390ce5e0b0215e3d6ad906"
+  },
+  {
+    "period": "20071",
+    "zone": "D10",
+    "link": "CZ00001153",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001153/20071/R/D10/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "f8ddf468169b5d6ae6f1aa499908ae137c7412f6bfcb6054b0fa0fdad20af354"
+  },
+  {
+    "period": "20071",
+    "zone": "D11",
+    "link": "CZ00001154",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001154/20071/R/D11/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "56011b141001114a387b7c3437a3c1f10f5bc1d9fc6a0f9bfbc40433a371dfaf"
+  },
+  {
+    "period": "20071",
+    "zone": "D12",
+    "link": "CZ00001155",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001155/20071/R/D12/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "3556cd409cb5fb335f3902e3c8499e407b975c94548998fe8b47afaf0e975f4e"
+  },
+  {
+    "period": "20071",
+    "zone": "D13",
+    "link": "CZ00001158",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001158/20071/R/D13/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "e107851bac60a109ce06ffdde689ddccc1bd27da6c6c466dca58a3bd91bb4c6d"
+  },
+  {
+    "period": "20071",
+    "zone": "D14",
+    "link": "CZ00001159",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001159/20071/R/D14/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "432d12592c413e2cf2d8680ff22ff6123684747ca460996dbc26076b642aa8e3"
+  },
+  {
+    "period": "20071",
+    "zone": "D15",
+    "link": "CZ00001160",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001160/20071/R/D15/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "aa3044372984d7a07c241e147f77a321e1b03d02aee1ee54b28acf004a3e4883"
+  },
+  {
+    "period": "20071",
+    "zone": "D16",
+    "link": "CZ00001161",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001161/20071/R/D16/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "340a1d9ba79ca25b1435e609c6f4021a3a03e97bef103975a7a377aab3a1a878"
+  },
+  {
+    "period": "20071",
+    "zone": "D17",
+    "link": "CZ00001162",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001162/20071/R/D17/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "f14b9af22416b783a22c185b3aeb0a1da46dba70c1ee09007f5b553462293fbd"
+  },
+  {
+    "period": "20071",
+    "zone": "D5",
+    "link": "CZ00001142",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001142/20071/R/D5/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "7457bb5ad5b0b71d7cf638301de2d6ea1a48630e77ed3bc750a46523a6f98b4f"
+  },
+  {
+    "period": "20071",
+    "zone": "D6",
+    "link": "CZ00001143",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001143/20071/R/D6/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "e01c5fa03e6cb4206d646cc6b0c11cd1b1dbd300234b0b47123c4ecb55292ad6"
+  },
+  {
+    "period": "20071",
+    "zone": "D7",
+    "link": "CZ00001147",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001147/20071/R/D7/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "9f39d706b6282fc8348321ab6d2540f4cd1b3f60007228472061684520e5b53f"
+  },
+  {
+    "period": "20071",
+    "zone": "D8",
+    "link": "CZ00001149",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001149/20071/R/D8/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "0e1292c6ddf9f37945b6eb430600cbfea8a79d615f2c09b50fd8e9ffa2c7a102"
+  },
+  {
+    "period": "20071",
+    "zone": "D9",
+    "link": "CZ00001152",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001152/20071/R/D9/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "7df0ff8d874ec1ab4bb2cfaff070beb732c67dc3f75912c26b7d2d1fdab4ba23"
+  },
+  {
+    "period": "20071",
+    "zone": "E3",
+    "link": "CZ00001148",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001148/20071/R/E3/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "c2fd41ab8de751781a82838828e7c867335fcc181b88a020d31cfc3a404aa832"
+  },
+  {
+    "period": "20071",
+    "zone": "E4",
+    "link": "CZ00001150",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001150/20071/R/E4/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "7150fbb9110fa47215cae9608d7b327a2e063be7acac02dd32c5697bb305f19a"
+  },
+  {
+    "period": "20071",
+    "zone": "E5",
+    "link": "CZ00001156",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001156/20071/R/E5/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "a242f821f9f2d2e957412a9994f73d2524ea3e9ea2396b32e08f52afe2bdde9b"
+  },
+  {
+    "period": "20071",
+    "zone": "E6",
+    "link": "CZ00001157",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001157/20071/R/E6/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "8cc39971d46c5d858245af2013807fb8fa7943c5a6055c5d0ea80eb2eb0680cb"
+  },
+  {
+    "period": "20072",
+    "zone": "B1",
+    "link": "CZ00001141",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001141/20072/R/B1/0/0",
+    "observations": 4,
+    "sample_check": false,
+    "sha256": "a143c5990ccdf8d57ba871115574e902b1e0318f3828c06c6fc2dd5cbb599b1c"
+  },
+  {
+    "period": "20072",
+    "zone": "B2",
+    "link": "CZ00001145",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001145/20072/R/B2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "31f84c7dd55112a4b02721efd8d7026d36a07b8654974992db4121807c60f1be"
+  },
+  {
+    "period": "20072",
+    "zone": "B3",
+    "link": "CZ00001146",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001146/20072/R/B3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "5e48d5f6389cd29e4c1f8db2d114c9339f9ac9efe44fe6f50bf0782f5cd1870f"
+  },
+  {
+    "period": "20072",
+    "zone": "B4",
+    "link": "CZ00001151",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001151/20072/R/B4/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "d7fa47332f56c1774fdeff57ebd298dfc2f18b6356433d54bc06319c9759f9a0"
+  },
+  {
+    "period": "20072",
+    "zone": "C1",
+    "link": "CZ00001139",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001139/20072/R/C1/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "0254cabdc7a92c05bc4ea07bff68c9251a12a88a7e3b743b78c4b6fd52dc9310"
+  },
+  {
+    "period": "20072",
+    "zone": "C2",
+    "link": "CZ00001144",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001144/20072/R/C2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "a4639be82679345e6ae6de707b60956c85f0229210f69ba0c749ced289f2bb19"
+  },
+  {
+    "period": "20072",
+    "zone": "C3",
+    "link": "CZ00001140",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001140/20072/R/C3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "aa37ec1cdfb3c30ac1d3fe2e607553403a43d2824135fb146ff6eff9529a7fde"
+  },
+  {
+    "period": "20072",
+    "zone": "D10",
+    "link": "CZ00001153",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001153/20072/R/D10/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "047dd3453163c6393694b8b6eb372cbcb319c7e26af0aad0236076b391579e4f"
+  },
+  {
+    "period": "20072",
+    "zone": "D11",
+    "link": "CZ00001154",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001154/20072/R/D11/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "740cc0a2c42a27d4680f30fa942db91532cf8c456eabe28ec83034ab5295772f"
+  },
+  {
+    "period": "20072",
+    "zone": "D12",
+    "link": "CZ00001155",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001155/20072/R/D12/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "bee47fcf15f0404662644470aafa9fe6ae2f851f411ce495c3cf0a7b99097331"
+  },
+  {
+    "period": "20072",
+    "zone": "D13",
+    "link": "CZ00001158",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001158/20072/R/D13/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "23db4e8af6e08726215adb2ec6f02545f5aae2c8b4e4b060eca012451d70b597"
+  },
+  {
+    "period": "20072",
+    "zone": "D14",
+    "link": "CZ00001159",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001159/20072/R/D14/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "ae150cbc010ed6b30553ed2681159154e3ef02024be965a95d9e916359a4032d"
+  },
+  {
+    "period": "20072",
+    "zone": "D15",
+    "link": "CZ00001160",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001160/20072/R/D15/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "53b567022d1416b409a62ae1cad2008fc2e32389fb30d4df0f163c6aed020645"
+  },
+  {
+    "period": "20072",
+    "zone": "D16",
+    "link": "CZ00001161",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001161/20072/R/D16/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "984bfad8ac1493bcf6b5f1f0e415519529480e48aea7bfe668346049c245a233"
+  },
+  {
+    "period": "20072",
+    "zone": "D17",
+    "link": "CZ00001162",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001162/20072/R/D17/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "e1a7929706076192ef60e2912e4d85720bf0b28bef5ab29529d0238e4003eb48"
+  },
+  {
+    "period": "20072",
+    "zone": "D5",
+    "link": "CZ00001142",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001142/20072/R/D5/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "f98b8c01de3b5e6297c3cfef199b35a4cd215b084173dd54270275243f4fd8fc"
+  },
+  {
+    "period": "20072",
+    "zone": "D6",
+    "link": "CZ00001143",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001143/20072/R/D6/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "59a2b9bceaacb5c464c0c29822854102b5ac5fabb9fe492f12aec19892efc5b6"
+  },
+  {
+    "period": "20072",
+    "zone": "D7",
+    "link": "CZ00001147",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001147/20072/R/D7/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "6720f74676526da2bd8b3b5725cc09bdafcfdadbb9004734904d207b7a803aae"
+  },
+  {
+    "period": "20072",
+    "zone": "D8",
+    "link": "CZ00001149",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001149/20072/R/D8/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "9c82db448a0c4df609d6a1db70ede5361aacacbfad902486a51a1ce3d001f8fa"
+  },
+  {
+    "period": "20072",
+    "zone": "D9",
+    "link": "CZ00001152",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001152/20072/R/D9/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "2b6fc85071e2fbbce82a465668d8e262c4bf5fd08f7ed97dcf1a2932871c34bf"
+  },
+  {
+    "period": "20072",
+    "zone": "E3",
+    "link": "CZ00001148",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001148/20072/R/E3/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "f1b9a983ea1b835a505826f5deac990223d77da939e8eeeead0920582d292fef"
+  },
+  {
+    "period": "20072",
+    "zone": "E4",
+    "link": "CZ00001150",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001150/20072/R/E4/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "085e5afc8b385484e422c3553bc18a7000560a7474c16780bf4d260a28731784"
+  },
+  {
+    "period": "20072",
+    "zone": "E5",
+    "link": "CZ00001156",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001156/20072/R/E5/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "81ab82e6e626493683357d7fc81f49c759d25a8b13ed400f2bb5c5cb7aea7bb9"
+  },
+  {
+    "period": "20072",
+    "zone": "E6",
+    "link": "CZ00001157",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001157/20072/R/E6/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "fba64484818e560be8fcdda0de3fc12f5907679ba5fb8950d83530e00ed2f77e"
+  },
+  {
+    "period": "20081",
+    "zone": "B1",
+    "link": "CZ00001141",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001141/20081/R/B1/0/0",
+    "observations": 4,
+    "sample_check": false,
+    "sha256": "86fae3357043866301a9fc39e2fd5eff94b77f5d0d87d5f21d8b8984bfc410d2"
+  },
+  {
+    "period": "20081",
+    "zone": "B2",
+    "link": "CZ00001145",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001145/20081/R/B2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "1695ef58c899f71a4a05d7f6fd2ad1e33f498dd75407d12b033ccc38c9d604ae"
+  },
+  {
+    "period": "20081",
+    "zone": "B3",
+    "link": "CZ00001146",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001146/20081/R/B3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "80eefd16add38761477ba8dadad4c2718a68e77f409e8e664299c0d1e83ddd58"
+  },
+  {
+    "period": "20081",
+    "zone": "B4",
+    "link": "CZ00001151",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001151/20081/R/B4/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "1c38076eaecfb18fa76da0394b3d3e12836f7405e2dfa75c409b4ee2a66eb897"
+  },
+  {
+    "period": "20081",
+    "zone": "C1",
+    "link": "CZ00001139",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001139/20081/R/C1/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "19013d3b2abb270e16d66f28b0ed9306ab1a430a45f2e5b52094ccd79c21ec10"
+  },
+  {
+    "period": "20081",
+    "zone": "C2",
+    "link": "CZ00001144",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001144/20081/R/C2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "b8e9879b4ee979dd147d3393270fdae7378e064d453dcf5414d2521d694e3191"
+  },
+  {
+    "period": "20081",
+    "zone": "C3",
+    "link": "CZ00001140",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001140/20081/R/C3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "d1698fc4e95169a515c9c7b5af53c536172036d5667e79d04e78f8939a7d78d4"
+  },
+  {
+    "period": "20081",
+    "zone": "D10",
+    "link": "CZ00001153",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001153/20081/R/D10/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "9ee63ef0960bf86a77b6db599e9c26a7f3de496e33f4b804e893ed0b5ee33c8c"
+  },
+  {
+    "period": "20081",
+    "zone": "D11",
+    "link": "CZ00001154",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001154/20081/R/D11/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "8cccd7d9a8cc6e8c541b36f4caec3b5681bba554f42f818feb7eadfe3ce60b25"
+  },
+  {
+    "period": "20081",
+    "zone": "D12",
+    "link": "CZ00001155",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001155/20081/R/D12/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "bbf503713a32cddcf55d9d5f8386ab144fcda4a355c9607341575c1fb66f8f95"
+  },
+  {
+    "period": "20081",
+    "zone": "D13",
+    "link": "CZ00001158",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001158/20081/R/D13/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "579a60dac39f31ba44144f789e3ce36cdf1426ca52978706c561796e08e22784"
+  },
+  {
+    "period": "20081",
+    "zone": "D14",
+    "link": "CZ00001159",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001159/20081/R/D14/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "b8306a99f8ed5daea8452b82f1a4d29e15b04a30e6592f725d49092115e553a7"
+  },
+  {
+    "period": "20081",
+    "zone": "D15",
+    "link": "CZ00001160",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001160/20081/R/D15/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "b812df421fb13ce7e26e1bd12aa3ce248d253a164d45f27277a3bf27b74b4fcf"
+  },
+  {
+    "period": "20081",
+    "zone": "D16",
+    "link": "CZ00001161",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001161/20081/R/D16/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "74874d2724bea2f4bf41e3fd484723623d17d32740d7b26e6bf15b7f8309080e"
+  },
+  {
+    "period": "20081",
+    "zone": "D17",
+    "link": "CZ00001162",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001162/20081/R/D17/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "b7dcc5843c66a44401eb79959fd182993ea399639ec9361a4a31208b6438f300"
+  },
+  {
+    "period": "20081",
+    "zone": "D5",
+    "link": "CZ00001142",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001142/20081/R/D5/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "2cfb0de7fdb2bdbe0bfe01292b2da67765c6bfefbbe699f3803a71b98e83ef88"
+  },
+  {
+    "period": "20081",
+    "zone": "D6",
+    "link": "CZ00001143",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001143/20081/R/D6/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "f874fce97ebb3cce84a997d619c9f347744448d0ec43ef7b53efd7cb7184ec13"
+  },
+  {
+    "period": "20081",
+    "zone": "D7",
+    "link": "CZ00001147",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001147/20081/R/D7/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "30d9acdad8d8289c9896b6911fea9113086a54ec41eb4269402e4f5b2970a21e"
+  },
+  {
+    "period": "20081",
+    "zone": "D8",
+    "link": "CZ00001149",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001149/20081/R/D8/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "c86606c35b39c6fd773fe8b9069c5bb88d2f27d6df056cf5102187162974a912"
+  },
+  {
+    "period": "20081",
+    "zone": "D9",
+    "link": "CZ00001152",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001152/20081/R/D9/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "ea572f9b39d87008c3c0f5d301e551bd19a04105ffaef32d13f5dfbed3b9150d"
+  },
+  {
+    "period": "20081",
+    "zone": "E3",
+    "link": "CZ00001148",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001148/20081/R/E3/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "cd1566040d768999a2ebc682ee2e98f5e5ca5b080761f8addb5f89a4b699c228"
+  },
+  {
+    "period": "20081",
+    "zone": "E4",
+    "link": "CZ00001150",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001150/20081/R/E4/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "a191b34020841b60cd88c724c2bdf397f600c02d563fc1fa0294b38c6cbae84b"
+  },
+  {
+    "period": "20081",
+    "zone": "E5",
+    "link": "CZ00001156",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001156/20081/R/E5/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "ea5298059658af589f418e8a64df667e10d662a675e6beddf8362030b5394e2e"
+  },
+  {
+    "period": "20081",
+    "zone": "E6",
+    "link": "CZ00001157",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001157/20081/R/E6/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "bfb0a227bb897f5e5cf3739cbe2c2dd47e8004cc546b2119915db3d866d03eab"
+  },
+  {
+    "period": "20082",
+    "zone": "B1",
+    "link": "CZ00001141",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001141/20082/R/B1/0/0",
+    "observations": 4,
+    "sample_check": false,
+    "sha256": "4be4647d2d75eba0605befff66c191d16dc08ee499e2fcf9570a5a3009356ec0"
+  },
+  {
+    "period": "20082",
+    "zone": "B2",
+    "link": "CZ00001145",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001145/20082/R/B2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "b5dc18bbfd4f1216ae3203f2dfac84694e926ac4e41bc5bdf12877f9cb97dc10"
+  },
+  {
+    "period": "20082",
+    "zone": "B3",
+    "link": "CZ00001146",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001146/20082/R/B3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "0cc1649e715dabd619d9279ccb2f86eca5d892c4ac336588dfb9a50b17d343a3"
+  },
+  {
+    "period": "20082",
+    "zone": "B4",
+    "link": "CZ00001151",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001151/20082/R/B4/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "b1bba4dabbd15ccd57db6cedec193edc054f44b92f9502b8f4dce947d8b38315"
+  },
+  {
+    "period": "20082",
+    "zone": "C1",
+    "link": "CZ00001139",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001139/20082/R/C1/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "7cc124248f054febc26e6abdf4d14aa721069fe6287d04e88334b86216d6a247"
+  },
+  {
+    "period": "20082",
+    "zone": "C2",
+    "link": "CZ00001144",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001144/20082/R/C2/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "fe8d1de400feecbe62c51c6121eb478c3459f840c2cc4d3e5d07a379e9214637"
+  },
+  {
+    "period": "20082",
+    "zone": "C3",
+    "link": "CZ00001140",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001140/20082/R/C3/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "ab9ffbf7929304f1a8627561f9d0a1189a9cb2348ac232841d38167b0f3d6165"
+  },
+  {
+    "period": "20082",
+    "zone": "D10",
+    "link": "CZ00001153",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001153/20082/R/D10/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "54172c95e89e0a0fc4ecdc07c3102de6667dd150be821b600096e206b271e992"
+  },
+  {
+    "period": "20082",
+    "zone": "D11",
+    "link": "CZ00001154",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001154/20082/R/D11/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "04576012c42923ff4d19850b15d44d134a95899dbb19bb8e3a6db9022845b2c0"
+  },
+  {
+    "period": "20082",
+    "zone": "D12",
+    "link": "CZ00001155",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001155/20082/R/D12/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "fa56b50411901d806c8979b1459bd2c15e48cac87595a04255115cbf401ffc69"
+  },
+  {
+    "period": "20082",
+    "zone": "D13",
+    "link": "CZ00001158",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001158/20082/R/D13/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "7ca10aa2ce54c620fe0fa3063ad9bc9a3f5ef634b092963e409247f0ac370f3d"
+  },
+  {
+    "period": "20082",
+    "zone": "D14",
+    "link": "CZ00001159",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001159/20082/R/D14/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "bbda03039851b691a7fc5110c8f9b76279390d96a96bfd95a1c4fa2d5559e6f5"
+  },
+  {
+    "period": "20082",
+    "zone": "D15",
+    "link": "CZ00001160",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001160/20082/R/D15/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "52ffdcfe27ea8ba5ac3ea7c51c3e947543d4ed62d3e831d24603197c426e2044"
+  },
+  {
+    "period": "20082",
+    "zone": "D16",
+    "link": "CZ00001161",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001161/20082/R/D16/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "17c0f5fdd144273d19ab53f715c4a19f2923d0610f7c862432fd6f731bc53545"
+  },
+  {
+    "period": "20082",
+    "zone": "D17",
+    "link": "CZ00001162",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001162/20082/R/D17/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "9f84db17bd23483a579b9946e4857405c82baaee6758fa306d3ef3688130015e"
+  },
+  {
+    "period": "20082",
+    "zone": "D5",
+    "link": "CZ00001142",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001142/20082/R/D5/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "d3a9357cbd795e20cc6ff89291b50ef889c4adfb0b160a80e6a2254d1b9cca61"
+  },
+  {
+    "period": "20082",
+    "zone": "D6",
+    "link": "CZ00001143",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001143/20082/R/D6/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "f1665c62a89a8d5f572af8a9a637e868e9177d701117030a99de7b307b1cc357"
+  },
+  {
+    "period": "20082",
+    "zone": "D7",
+    "link": "CZ00001147",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001147/20082/R/D7/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "0aaeb7940fcbcc5038101dfeeac4c3e4abf0ea4c5a599b01ac5dfe511ef9f4f4"
+  },
+  {
+    "period": "20082",
+    "zone": "D8",
+    "link": "CZ00001149",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001149/20082/R/D8/0/0",
+    "observations": 2,
+    "sample_check": false,
+    "sha256": "8b157d08fdf2df1fb98539882662f567f7441ad035594f8f3627567bbb2a7de2"
+  },
+  {
+    "period": "20082",
+    "zone": "D9",
+    "link": "CZ00001152",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001152/20082/R/D9/0/0",
+    "observations": 3,
+    "sample_check": false,
+    "sha256": "cc3f2a388f1b600788f5a95a3e4b5cbe67f665d0eb25f8051d2d87f4640831fb"
+  },
+  {
+    "period": "20082",
+    "zone": "E3",
+    "link": "CZ00001148",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001148/20082/R/E3/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "3a1e9a9a2a4e817444e30fe4699fc1603f16bb6ce4f6d1ff844abfa069be5bc8"
+  },
+  {
+    "period": "20082",
+    "zone": "E4",
+    "link": "CZ00001150",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001150/20082/R/E4/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "e8128b1b3b59c5da838dbcbe9132eadc3266b6ff5531049fa7dee407d9dfb85b"
+  },
+  {
+    "period": "20082",
+    "zone": "E5",
+    "link": "CZ00001156",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001156/20082/R/E5/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "f67f2a1d03e92c41ac704d0f93cbbb932fa06b5c6d2f89eff9ae6736b0d4dc7b"
+  },
+  {
+    "period": "20082",
+    "zone": "E6",
+    "link": "CZ00001157",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001157/20082/R/E6/0/0",
+    "observations": 1,
+    "sample_check": false,
+    "sha256": "7623384812bd532ad4a6f3ea2a02737f83bf35b299a86e8a78947eb199753803"
+  },
+  {
+    "period": "20091",
+    "zone": "B1",
+    "link": "CZ00001141",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001141/20091/R/B1/0/0",
+    "observations": 3,
+    "sample_check": true,
+    "sha256": "a532bba5107a0987e55c8d0db12db793887b51f773843ba009aa189c09c09554"
+  },
+  {
+    "period": "20101",
+    "zone": "D10",
+    "link": "CZ00001153",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001153/20101/R/D10/0/0",
+    "observations": 3,
+    "sample_check": true,
+    "sha256": "ed8827e0e9973f38cdb4cf0784b06d420f8abc70dcebefb0d208e3a0140ec38d"
+  },
+  {
+    "period": "20132",
+    "zone": "D17",
+    "link": "CZ00001162",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001162/20132/R/D17/0/0",
+    "observations": 3,
+    "sample_check": true,
+    "sha256": "eb91793509bc1f40775310cfad23f7c75cb6685406e993af0180bcb6c880d422"
+  },
+  {
+    "period": "20141",
+    "zone": "E17",
+    "link": "CZ00001862",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001862/20141/R/E17/0/0",
+    "observations": 2,
+    "sample_check": true,
+    "sha256": "79635bdafb07242780c8fcb3c0de9849182ebbe912b2a2cdd7af5133cca885e9"
+  },
+  {
+    "period": "20182",
+    "zone": "E4",
+    "link": "CZ00001150",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001150/20182/R/E4/0/0",
+    "observations": 1,
+    "sample_check": true,
+    "sha256": "1ae22429b1475d375385a29f4beea195cb8c8fb90ea73d6e25f382245ffcbbf8"
+  },
+  {
+    "period": "20191",
+    "zone": "B2",
+    "link": "CZ00001145",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001145/20191/R/B2/0/0",
+    "observations": 3,
+    "sample_check": true,
+    "sha256": "b7a841a782abd9913556e0fa2bc6ec53532bdc795f2518b6e60e6d8241e702a8"
+  },
+  {
+    "period": "20241",
+    "zone": "D12",
+    "link": "CZ00001155",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00001155/20241/R/D12/0/0",
+    "observations": 3,
+    "sample_check": true,
+    "sha256": "f335862fc7b7021b175c41cb15cb6c32cf5085fb01deed7625038285ed33dbd7"
+  },
+  {
+    "period": "20242",
+    "zone": "E27",
+    "link": "CZ00010650",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00010650/20242/R/E27/0/0",
+    "observations": 3,
+    "sample_check": true,
+    "sha256": "d0a2adbf3176f6315f9ace6472b140b1a83fbcd5b5ad5f3a5314e15e9c2e88b7"
+  },
+  {
+    "period": "20261",
+    "zone": "B5",
+    "link": "CZ00010733",
+    "url": "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/stampaomi.php?M208/CZ00010733/20261/R/B5/0/0",
+    "observations": 3,
+    "sample_check": true,
+    "sha256": "71245029c152ef07991e0de27536fd49b1e1fa40f0ec4a5406aed167e7a22dd5"
+  }
+]

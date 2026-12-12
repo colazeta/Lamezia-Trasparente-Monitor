@@ -1,16 +1,31 @@
+import { lazy, Suspense } from "react";
+import { useSearch } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { GeoLibreAtlasPilot } from "@/components/atlas/GeoLibreAtlasPilot";
 import { isGeoLibrePilotEnabled } from "@/lib/spatial/geoLibrePilot";
 import { AtlanteTerritoriale as LeafletAtlanteTerritoriale } from "./AtlanteTerritorialeExplorer";
+
+const Housing = lazy(() => import("@/components/atlas/housing/Explorer"));
 
 const pilot = isGeoLibrePilotEnabled(
   import.meta.env.VITE_ATLAS_GEOLIBRE_ENABLED,
 );
 
 export function AtlanteTerritoriale() {
-  const params = new URLSearchParams(
-    typeof window === "undefined" ? "" : window.location.search,
-  );
+  const params = new URLSearchParams(useSearch());
+  if (params.get("tema") === "casa") {
+    return (
+      <Suspense
+        fallback={
+          <p role="status" className="p-6">
+            Caricamento delle zone immobiliari…
+          </p>
+        }
+      >
+        <Housing />
+      </Suspense>
+    );
+  }
   if (!pilot || params.get("viewer") !== "geolibre") {
     return <LeafletAtlanteTerritoriale pilot={pilot} />;
   }

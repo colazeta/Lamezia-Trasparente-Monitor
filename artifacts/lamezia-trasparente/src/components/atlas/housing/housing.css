@@ -1,0 +1,957 @@
+.hm {
+  color: var(--ink);
+  background: hsl(var(--background));
+  font-size: 14px;
+  line-height: 1.55;
+  --sea: #05766f;
+  --radius: 15px;
+  --edge: 14px;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 24px;
+}
+.dark .hm {
+  --sea: #79ded4;
+}
+.hm * {
+  box-sizing: border-box;
+}
+.hm button,
+.hm a,
+.hm input,
+.hm select {
+  touch-action: manipulation;
+}
+.hm button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.hm button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.hm a:hover,
+.hm button:hover:not(:disabled) {
+  color: var(--blue);
+}
+.hm label,
+.hm h3 {
+  display: block;
+  color: var(--dim);
+  font-weight: 620;
+  font-size: 13px;
+}
+.hm h2 {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 720;
+  letter-spacing: -0.04em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.hm h3 {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.25;
+}
+.hm .hm-note,
+.hm small,
+.hm-credit {
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.52;
+}
+.hm .hm-credit {
+  font-size: 11px;
+  text-align: center;
+  padding: 0 12px 9px;
+}
+.hm select,
+.hm input[type="number"] {
+  background: var(--sheet);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  display: block;
+  margin-top: 3px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 560;
+  padding: 7px;
+  min-height: 37px;
+  width: 100%;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.hm input[type="range"] {
+  width: 100%;
+  display: block;
+  cursor: pointer;
+  accent-color: var(--blue);
+  height: 22px;
+  margin: 2px 0;
+}
+.hm :is(circle, button, select, input):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.hm-head,
+.hm-options,
+.hm-bottom nav,
+.hm-flex,
+.hm-layout,
+.hm-between,
+.hm-timehead,
+.hm-group,
+.hm-legend,
+.hm-pills,
+.hm-keys,
+.hm-meta,
+.hm-range,
+.hm-zone,
+.hm-quick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hm-head,
+.hm-options {
+  position: relative;
+  z-index: 5;
+  flex-wrap: wrap;
+  padding: 9px clamp(14px, 2.1vw, 38px);
+  background: var(--sheet);
+  border-bottom: 1px solid var(--hair);
+}
+.hm .atlas-switch {
+  margin-right: auto;
+  position: relative;
+}
+.hm .atlas-current {
+  gap: 10px;
+  padding: 3px;
+  text-align: left;
+}
+.hm .atlas-choices {
+  z-index: 100;
+  left: 0;
+  top: calc(100% + 6px);
+  max-width: calc(100vw - 32px);
+  width: 294px;
+}
+.hm .atlas-choices button {
+  justify-content: flex-start;
+}
+.hm-group {
+  padding: 3px;
+  border-radius: 10px;
+  background: hsl(var(--muted));
+  gap: 1px;
+}
+.hm-group button,
+.hm-icon,
+.hm-timehead button,
+.hm-quick button,
+.hm-bottom nav button,
+.hm-pills button,
+.hm-add {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.hm-group button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--sheet);
+  box-shadow: 0 1px 5px #18293f1c;
+}
+.hm .hm-icon,
+.hm-quick button,
+.hm-pills button,
+.hm-add {
+  min-height: 38px;
+  border: 1px solid var(--hair);
+  color: var(--ink);
+}
+.hm-icon[aria-expanded="true"] {
+  background: var(--tint);
+  color: var(--blue);
+}
+.hm-options {
+  z-index: 2;
+  align-items: end;
+  gap: 12px;
+  padding-block: 12px;
+}
+.hm-options label {
+  flex: 1 1 124px;
+}
+.hm-options label:first-child,
+.hm-options label:nth-child(4),
+.hm-options label:has([value="omi"]) {
+  flex-grow: 1.55;
+}
+.hm-pop {
+  position: absolute;
+  background: var(--sheet);
+  max-width: 80%;
+  right: 24px;
+  top: 94%;
+  padding: 12px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  box-shadow: var(--lift);
+}
+.hm-layout,
+.hm-bottom {
+  width: min(1630px, 96%);
+  margin: 16px auto;
+}
+.hm-layout {
+  align-items: stretch;
+  gap: 16px;
+}
+.hm-left,
+.hm-side,
+.hm-bottom {
+  border: 1px solid var(--hair);
+  background: var(--sheet);
+  border-radius: var(--radius);
+  box-shadow: 0 3px 12px #33415508;
+  min-width: 0;
+}
+.hm-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.hm-side {
+  width: clamp(340px, 31vw, 438px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(15px, 1.4vw, 25px);
+}
+.hm-side .hm-plot {
+  margin-top: -6px;
+}
+.hm-meta,
+.hm-between,
+.hm-range,
+.hm-quick,
+.hm-timehead {
+  justify-content: space-between;
+}
+.hm-meta {
+  padding: 3px 17px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hm-meta button,
+.hm-between button,
+.hm-link {
+  font-weight: 650;
+  font-size: 13px;
+  color: var(--blue);
+}
+.hm .hm-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.hm-canvas {
+  display: flex;
+  flex-grow: 1;
+  min-height: clamp(405px, 49vh, 720px);
+  background: hsl(200 66% 88%);
+  position: relative;
+  isolation: isolate;
+}
+.hm .hm-map {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.hm .hm-map .leaflet-container {
+  position: absolute;
+  inset: 0;
+  background: #cbe9f5;
+}
+.dark .hm .hm-map .leaflet-container {
+  background: #112635;
+}
+.hm .hm-map .leaflet-top.leaflet-left {
+  right: 12px;
+  top: 12px;
+}
+.hm .hm-map .leaflet-bottom.leaflet-left {
+  right: 10px;
+  bottom: 22px;
+}
+.hm .hm-map .leaflet-control-zoom a {
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+}
+.hm .leaflet-tooltip {
+  max-width: 260px;
+  white-space: normal;
+}
+.hm-map + .hm-map {
+  border-left: 3px solid var(--sheet);
+}
+.hm-locate,
+.hm-date {
+  position: absolute;
+  z-index: 1;
+  background: var(--sheet);
+  border-radius: 10px;
+  box-shadow: var(--lift);
+  font-size: 13px;
+  top: 12px;
+  left: 12px;
+  padding: 7px 11px;
+}
+.hm-locate {
+  left: auto;
+  top: 90px;
+  right: 12px;
+  padding: 0;
+  width: 34px;
+}
+.hm-empty {
+  max-width: 340px;
+  margin: 18% auto;
+  text-align: center;
+  padding: 35px;
+  color: #213451;
+}
+.hm-empty b {
+  display: block;
+  margin-bottom: 12px;
+}
+.hm-legend,
+.hm-keys,
+.hm-pills {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.hm-legend {
+  justify-content: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hair);
+  font-size: 11px;
+}
+.hm-legend b,
+.hm-keys b {
+  color: var(--ink);
+}
+.hm-legend span,
+.hm-keys span {
+  white-space: nowrap;
+}
+.hm i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: 0;
+}
+.hm-legend i {
+  border-radius: 2px;
+  width: 16px;
+}
+.hm-time {
+  padding: 10px 23px 0;
+}
+.hm-timehead {
+  gap: 6px;
+}
+.hm-timehead label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hm-timehead label:first-child {
+  margin-right: auto;
+}
+.hm-timehead label:last-child {
+  margin-left: auto;
+}
+.hm-timehead select {
+  margin: 0;
+  width: auto;
+  font-size: 13px;
+}
+.hm-timehead button {
+  padding: 5px;
+  width: 34px;
+}
+.hm-timehead .hm-start,
+.hm-quick button:first-child,
+.hm-pills button[aria-pressed="true"] {
+  color: white;
+  background: hsl(219 84% 44%);
+  border-color: transparent;
+}
+.hm .hm-start:hover:not(:disabled),
+.hm .hm-quick button:first-child:hover:not(:disabled),
+.hm-pills button[aria-pressed="true"]:hover:not(:disabled) {
+  color: white;
+  background: hsl(219 81% 34%);
+}
+.hm-time .hm-between {
+  font-size: 11px;
+  color: var(--dim);
+}
+.hm-time .hm-between button {
+  font-size: 12px;
+  min-height: 25px;
+}
+.hm-zone {
+  background: hsl(var(--muted));
+  padding-left: 12px;
+  border-radius: 9px;
+  color: var(--blue);
+}
+.hm-zone select {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+.hm select option {
+  background: var(--sheet);
+}
+.hm-value {
+  font-size: 14px;
+  line-height: 1.08;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.hm-value strong {
+  font-size: clamp(34px, 3vw, 49px);
+  letter-spacing: -0.055em;
+  font-weight: 740;
+  color: var(--sea);
+}
+.hm-value span {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 680;
+}
+.hm-range {
+  font-size: 12px;
+  color: var(--dim);
+}
+.hm-range b {
+  color: var(--ink);
+  margin-left: 3px;
+}
+.hm-rail {
+  height: 5px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #a7e8d8, #168c91, #17406d);
+  position: relative;
+  margin: -2px 0 3px;
+}
+.hm-rail i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--sheet);
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--sea);
+}
+.hm-alert {
+  background: var(--tint);
+  padding: 11px;
+  border-radius: 10px;
+}
+.hm-plot svg,
+.hm-scatter {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.hm-plot text,
+.hm-scatter text {
+  font-size: 12px;
+  font-weight: 550;
+  fill: var(--dim);
+}
+.hm-scatter circle {
+  cursor: pointer;
+}
+.hm-scatter circle:hover {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.hm-keys {
+  font-size: 12px;
+}
+.hm-pills {
+  gap: 6px;
+  align-items: center;
+}
+.hm-pills button,
+.hm .hm-add {
+  padding: 5px 9px;
+  min-height: 32px;
+  font-size: 12px;
+}
+.hm .hm-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--blue);
+  position: relative;
+}
+.hm-add select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.hm-add:focus-within {
+  outline: 2px solid var(--blue);
+}
+.hm-quick {
+  margin-top: auto;
+  gap: 8px;
+}
+.hm-quick button {
+  flex: 1;
+}
+.hm-bottom {
+  scroll-margin: 80px;
+  overflow: hidden;
+}
+.hm-bottom:focus {
+  outline: none;
+}
+.hm-bottom nav {
+  padding: 9px 14px;
+  flex-wrap: wrap;
+  gap: 3px;
+  border-bottom: 1px solid var(--hair);
+}
+.hm-bottom nav button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+}
+.hm-content {
+  padding: 0 clamp(16px, 2.2vw, 40px) 25px;
+}
+.hm-print {
+  padding: 8px 0 15px;
+}
+.hm-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 90px);
+  line-height: 1.65;
+  font-size: 15px;
+}
+.hm-split > * {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+}
+.hm-split > * .hm-plot {
+  max-width: 620px;
+}
+.hm-split > * .hm-note {
+  font-size: 13px;
+}
+.hm-facts {
+  display: grid;
+  grid-template-columns: auto max-content;
+  gap: 0;
+  font-size: 14px;
+}
+.hm-facts > * {
+  border-bottom: 1px solid var(--hair);
+  padding: 8px 0;
+}
+.hm-facts dd {
+  text-align: right;
+  font-weight: 670;
+  padding-left: 9px;
+}
+.hm-overflow {
+  overflow: auto;
+  max-width: 100%;
+}
+.hm table {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  font-size: 13px;
+  border-collapse: collapse;
+  min-width: 100%;
+}
+.hm :is(td, th, caption) {
+  text-align: right;
+  padding: 10px 8px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--hair);
+}
+.hm :is(th:first-child, caption) {
+  text-align: left;
+  white-space: normal;
+}
+.hm :is(th, caption) {
+  font-weight: 640;
+}
+.hm :is(thead, caption) {
+  background: var(--tint);
+}
+.hm tbody tr:hover {
+  background: var(--tint);
+}
+.hm th button {
+  text-align: left;
+  color: var(--blue);
+  font-size: 13px;
+}
+.hm article {
+  font-size: 14px;
+  border-left: 2px solid var(--hair);
+  padding-left: 15px;
+}
+.hm article h3 {
+  margin: 3px 0 5px;
+  color: var(--blue);
+}
+.hm-flex label:first-child {
+  flex: 2;
+  min-width: 0;
+}
+.hm-flex label:last-child {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 980px) {
+  .hm-layout {
+    gap: 10px;
+  }
+  .hm-head {
+    gap: 6px;
+  }
+  .hm-head button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .hm .atlas-name {
+    font-size: 16px;
+  }
+  .hm-side {
+    width: 335px;
+  }
+  .hm-quick button {
+    padding-inline: 6px;
+  }
+  .hm-time {
+    padding-inline: 12px;
+  }
+  .hm-dual {
+    flex-direction: column;
+    min-height: 610px;
+  }
+  .hm-dual .hm-map + .hm-map {
+    border-left: none;
+    border-top: 3px solid var(--sheet);
+  }
+  .hm-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 790px) {
+  .hm-layout {
+    display: block;
+    margin: 10px auto;
+  }
+  .hm-side {
+    margin-top: 10px;
+    width: 100%;
+  }
+  .hm-side .hm-plot {
+    max-width: 500px;
+    align-self: center;
+    width: 100%;
+  }
+  .hm-mode {
+    order: 6;
+    width: 100%;
+  }
+  .hm-mode button {
+    flex: 1;
+  }
+  .hm-head {
+    padding: 7px 10px;
+  }
+  .hm .atlas-name {
+    font-size: 15px;
+  }
+  .hm .atlas-emblem {
+    display: none;
+  }
+  .hm .atlas-subtitle {
+    display: none;
+  }
+  .hm-canvas {
+    min-height: clamp(312px, 45dvh, 480px);
+  }
+  .hm-dual {
+    min-height: 610px;
+  }
+  .hm-legend {
+    gap: 4px 9px;
+  }
+  .hm .hm-meta {
+    font-size: 12px;
+    padding-inline: 12px;
+  }
+  .hm-layout,
+  .hm-bottom {
+    width: calc(100% - 18px);
+  }
+  .hm .hm-options label {
+    flex: 1 1 140px;
+  }
+  .hm select,
+  .hm input[type="number"] {
+    font-size: 16px;
+  }
+  .hm-timehead select {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .hm-timehead label {
+    gap: 3px;
+  }
+  .hm-timehead button {
+    width: 30px;
+  }
+  .hm-timehead {
+    gap: 2px;
+  }
+  .hm-time .hm-between button {
+    font-size: 11px;
+  }
+  .hm-quick button {
+    white-space: normal;
+  }
+  .hm-bottom nav {
+    padding: 8px;
+  }
+  .hm-bottom nav button {
+    padding: 6px 9px;
+  }
+  .hm-split {
+    font-size: 14px;
+  }
+  .hm-facts {
+    font-size: 13px;
+  }
+  .hm .hm-credit {
+    font-size: 10px;
+  }
+  .hm :is(td, th, caption) {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  .hm-side h2 {
+    font-size: 22px;
+  }
+  .hm-side {
+    gap: 10px;
+  }
+}
+@media (max-width: 530px) {
+  .hm-head .atlas-switch {
+    flex: 1 0 50%;
+  }
+  .hm-head .hm-group:first-of-type {
+    order: 4;
+  }
+  .hm-head .hm-mode {
+    width: auto;
+    flex: 1;
+  }
+  .hm-head .hm-icon {
+    order: 5;
+  }
+  .hm-head .hm-icon:last-of-type {
+    order: 4;
+  }
+  .hm .hm-head button {
+    padding: 5px 6px;
+  }
+  .hm-head .hm-mode {
+    order: 6;
+  }
+  .hm-head .atlas-current {
+    padding: 0;
+  }
+  .hm-head .atlas-name {
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .hm-head .atlas-switch {
+    flex-basis: 44%;
+  }
+  .hm-head .atlas-name {
+    font-size: 13px;
+  }
+  .hm .hm-head button {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .hm-timehead label {
+    font-size: 0;
+  }
+  .hm-time .hm-between button {
+    font-size: 10px;
+  }
+  .hm-time .hm-between {
+    font-size: 10px;
+  }
+}
+@media print {
+  .hm-head,
+  .hm-bottom nav,
+  .hm-print,
+  .hm .hm-quick,
+  .hm .hm-pills,
+  .hm .leaflet-control-zoom,
+  .hm button,
+  .hm input[type="range"],
+  .hm-options,
+  .hm .hm-locate {
+    display: none !important;
+  }
+  .hm-layout,
+  .hm-bottom {
+    width: 100%;
+    box-shadow: none;
+  }
+  .hm-split {
+    display: block;
+  }
+  .hm-side {
+    width: 42%;
+    gap: 6px;
+  }
+  .hm-canvas {
+    min-height: 300px;
+  }
+  .hm .hm-content {
+    padding: 16px;
+  }
+  .hm-map {
+    print-color-adjust: exact;
+  }
+  .hm .hm-overflow {
+    overflow: visible;
+  }
+  .hm-bottom {
+    break-before: page;
+  }
+  .hm table {
+    min-width: auto;
+  }
+  .hm :is(td, th, caption) {
+    white-space: normal;
+  }
+  .hm .hm-split > * {
+    break-inside: avoid;
+  }
+}
+.hm select,
+.hm .hm-timehead select {
+  height: 39px;
+  min-height: 39px;
+  line-height: 1.35;
+  padding: 0 6px;
+  font-family: Arial, sans-serif;
+}
+.hm .hm-timehead select {
+  min-width: 80px;
+}
+.hm .hm-zone select {
+  padding: 0 5px;
+}
+.hm .hm-meta button {
+  white-space: nowrap;
+}
+.hm .hm-zonejump {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: -3px;
+}
+.hm .hm-zonejump button {
+  color: var(--blue);
+  font-size: 12px;
+  min-height: 28px;
+  padding: 0 5px;
+}
+.hm .hm-zonejump button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom: 2px solid var(--blue);
+}
+.hm .atlas-emblem {
+  color: #fff;
+}
+.hm .hm-credit button {
+  color: var(--blue);
+  font-size: 11px;
+  min-height: 24px;
+}
+@media (max-width: 380px) {
+  .hm .hm-timehead select {
+    min-width: 72px;
+    font-size: 11px;
+    padding: 0;
+  }
+  .hm .hm-timehead button {
+    width: 26px;
+  }
+}
+
+.hm .hm-story {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 4px 10px;
+}
+.hm .hm-story b {
+  color: var(--sea);
+  font-size: 15px;
+  margin-left: 4px;
+}
+.hm .hm-split summary {
+  color: var(--blue);
+  font-weight: 620;
+  font-size: 14px;
+}
