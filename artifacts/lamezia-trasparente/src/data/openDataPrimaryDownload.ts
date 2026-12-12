@@ -1,8 +1,11 @@
+import { withPublicBasePath } from "@/lib/publicBasePath";
+import istatResidents from "./generated/lameziaIstatResidentsReference.json";
+import istatResidentsUrl from "./generated/lameziaIstatResidentsReference.json?url&no-inline";
 import { LAMEZIA_AIR_TRAFFIC_DOWNLOAD_PATH } from "./lameziaAirTrafficDownloadPath";
-import climateDataUrl from "./generated/lameziaClimateDaily.json?url";
-import familiesChildrenDataUrl from "./generated/lameziaFamiliesChildren.json?url";
-import foreignResidentsDataUrl from "./generated/lameziaForeignResidentsAgeSex.json?url";
-import householdCompositionDataUrl from "../../../api-server/src/data/lameziaHouseholdComposition2023.json?url";
+import climateDataUrl from "./generated/lameziaClimateDaily.json?url&no-inline";
+import familiesChildrenDataUrl from "./generated/lameziaFamiliesChildren.json?url&no-inline";
+import foreignResidentsDataUrl from "./generated/lameziaForeignResidentsAgeSex.json?url&no-inline";
+import householdCompositionDataUrl from "../../../api-server/src/data/lameziaHouseholdComposition2023.json?url&no-inline";
 import type {
   OpenDataDatasetFormat,
   OpenDataThemeDataset,
@@ -12,8 +15,12 @@ export interface OpenDataPrimaryDownload {
   url: string;
   downloadName: string;
   format: OpenDataDatasetFormat;
+  scope?: string;
 }
 
+// Only the annual totals in this extract are available even without a backend.
+// Their coverage differs from the longer series served by the demographic API.
+const residentYears = istatResidents.observations.map(({ year }) => year);
 const SPECIALIST_DOWNLOADS: Record<string, OpenDataPrimaryDownload> = {
   "lamezia-climate-daily": {
     url: climateDataUrl,
@@ -26,9 +33,10 @@ const SPECIALIST_DOWNLOADS: Record<string, OpenDataPrimaryDownload> = {
     format: "JSON",
   },
   "lamezia-demographic-trend": {
-    url: "/api/demographics/series/population-resident-jan1",
+    url: istatResidentsUrl,
     downloadName: "lamezia-popolazione-residente.json",
-    format: "API",
+    format: "JSON",
+    scope: `Residenti al 1° gennaio · estratto ISTAT ${Math.min(...residentYears)}–${Math.max(...residentYears)}`,
   },
   "lamezia-household-composition-2023": {
     url: householdCompositionDataUrl,
@@ -47,21 +55,35 @@ const SPECIALIST_DOWNLOADS: Record<string, OpenDataPrimaryDownload> = {
   },
 };
 
-export function getOpenDataPrimaryDownload(
+// Paths in the repository registry are relative to the public site root.
+// Vite asset imports and external URLs already include their own base.
+export function resolveOpenDataDistributionUrl(url: string) {
+  return url.startsWith("/data/")
+    ? withPublicBasePath(url as `/${string}`)
+    : url;
+}
+
+export function getOpenDataDownloads(
   dataset: OpenDataThemeDataset,
-): OpenDataPrimaryDownload | null {
-  const distribution = dataset.distributions?.[0];
-  if (distribution) {
-    return {
-      url: distribution.url,
+): OpenDataPrimaryDownload[] {
+  if (dataset.distributions?.length) {
+    return dataset.distributions.map((distribution) => ({
+      url: resolveOpenDataDistributionUrl(distribution.url),
       downloadName:
         distribution.downloadName ??
         `${dataset.id}.${extensionFor(distribution.format)}`,
       format: distribution.format,
-    };
+    }));
   }
 
-  return SPECIALIST_DOWNLOADS[dataset.id] ?? null;
+  const download = SPECIALIST_DOWNLOADS[dataset.id];
+  return download ? [download] : [];
+}
+
+export function getOpenDataPrimaryDownload(
+  dataset: OpenDataThemeDataset,
+): OpenDataPrimaryDownload | null {
+  return getOpenDataDownloads(dataset)[0] ?? null;
 }
 
 function extensionFor(format: OpenDataDatasetFormat) {

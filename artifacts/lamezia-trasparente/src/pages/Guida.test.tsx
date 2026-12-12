@@ -7,7 +7,7 @@ import {
   COUNCIL_SESSION_V0_DEMO_PATH,
   PUBLIC_INDEXABLE_PATHS,
 } from "@/data/publicRoutes";
-import { Guida } from "./Guida";
+import { Guida, SITE_SECTIONS } from "./Guida";
 
 function visit(suffix = "") {
   window.history.replaceState(null, "", "/guida/" + suffix);
@@ -31,18 +31,40 @@ afterEach(() => {
   window.history.replaceState(null, "", "/");
 });
 describe("Mappa del sito", () => {
-  it("covers every public section once without requesting a guide", async () => {
+  it("shows six topics and keeps the full public directory searchable without fetching", async () => {
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
-    const { container, links } = visit();
+    const { container, nav, links } = visit();
     const routes = PUBLIC_INDEXABLE_PATHS.filter(
       (path) => !["/", "/guida", COUNCIL_SESSION_V0_DEMO_PATH].includes(path),
     );
     expect(
+      SITE_SECTIONS.flatMap(({ items }) =>
+        items.map(({ href }) => href),
+      ).sort(),
+    ).toEqual([...routes].sort());
+    const secondary = [
+      "/stato-monitoraggio",
+      "/statistiche",
+      "/sviluppatori",
+      "/feeds",
+      "/iscrizioni",
+      "/domande",
+      "/temi",
+      "/roadmap",
+      "/note-legali",
+      "/chi-siamo",
+      "/contatti",
+    ];
+    expect(nav.querySelectorAll("details")).toHaveLength(6);
+    expect(
       links()
         .map((a) => a.getAttribute("href"))
         .sort(),
-    ).toEqual([...routes].sort());
+    ).toEqual(routes.filter((route) => !secondary.includes(route)).sort());
+    expect(
+      within(nav).getByRole("link", { name: "Programma del sindaco" }),
+    ).toHaveAttribute("href", "/promessometro");
     expect(fetch).not.toHaveBeenCalled();
     expect(
       (
@@ -51,6 +73,28 @@ describe("Mappa del sito", () => {
         })
       ).violations,
     ).toEqual([]);
+  });
+  it("finds historical names, technical resources and suppliers in the relevant sections", () => {
+    const { search, links } = visit("?ordine=az");
+    const paths = () => links().map((link) => link.getAttribute("href"));
+    expect(paths()).not.toContain("/sviluppatori");
+    for (const [query, href] of [
+      ["Promessometro", "/promessometro"],
+      ["stato delle fonti", "/stato-monitoraggio"],
+      ["sviluppatori", "/sviluppatori"],
+      ["incarichimetro", "/incarichimetro"],
+      ["cpv", "/contratti"],
+      ["bandi e avvisi", "/contratti"],
+      ["timeline", "/legalita"],
+      ["confronto performance", "/performance"],
+    ]) {
+      fireEvent.change(search, { target: { value: query } });
+      expect(paths()).toContain(href);
+    }
+    fireEvent.change(search, { target: { value: "fornitori" } });
+    expect(paths()).toEqual(
+      expect.arrayContaining(["/contratti", "/incarichimetro"]),
+    );
   });
   it("keeps the query and order in the URL, and restores focus on reset", () => {
     const { links, search } = visit("?q=elezioni");

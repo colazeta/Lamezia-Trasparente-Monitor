@@ -193,7 +193,7 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   },
   {
     path: "/promessometro",
-    rationale: "Modulo pubblico sulle promesse programmatiche monitorate.",
+    rationale: "Proposte del programma elettorale del sindaco e riscontri da cercare.",
   },
   {
     path: "/proposte-civiche",

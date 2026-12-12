@@ -155,6 +155,18 @@ const RAW_NAV_GROUPS: NavSection[] = [
       "Persone, organi, capacità amministrativa e risultati dell'organizzazione comunale.",
     items: [
       {
+        href: "/promessometro",
+        label: "Promessometro",
+        description:
+          "Le proposte del programma elettorale e gli atti disponibili per verificarne l’attuazione.",
+        icon: BookOpenCheck,
+        state: "in_progress",
+        visibility: "primary",
+        hasUsefulPage: true,
+        keywords:
+          "promessometro programma del sindaco proposte elettorali coalizione mandato promesse impegni programmatici atti",
+      },
+      {
         href: "/organi",
         label: "Organi istituzionali",
         description:
@@ -196,7 +208,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "performance indicatori kpi risultati amministrativi",
+        keywords: "performance confronto indicatori kpi risultati amministrativi",
       },
       {
         href: "/interventi-locali",
@@ -208,17 +220,6 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         keywords:
           "interventi evidence based politiche comunali valutazione impatto buone pratiche risultati",
-      },
-      {
-        href: "/promessometro",
-        label: "Promessometro",
-        description:
-          "Collega impegni programmatici, atti e stati documentali senza scoring politico.",
-        icon: BookOpenCheck,
-        state: "in_progress",
-        visibility: "primary",
-        hasUsefulPage: true,
-        keywords: "promessometro programma promesse impegni atti",
       },
       {
         href: "/elezioni-voti",
@@ -242,33 +243,36 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/contratti",
         label: "Contratti pubblici",
         description:
-          "Gare, affidamenti, CIG, importi e fornitori con fonti e limiti di copertura espliciti.",
+          "Segui le fasi dei contratti e cerca per CIG, categoria di spesa o fornitore.",
         icon: FileText,
         state: "available",
         visibility: "primary",
-        keywords: "contratti appalti gare affidamenti fornitori cig spesa",
+        keywords:
+          "contratti appalti gare affidamenti bandi e avvisi fornitori cig cpv categorie di spesa fasi pagamenti",
       },
       {
         href: "/pnrr",
         label: "PNRR",
         description:
-          "Progetti, CUP, finanziamenti, luoghi e informazioni disponibili sullo stato degli interventi.",
+          "Confronta i finanziamenti e la spesa dei progetti, anche per codice CUP.",
         icon: Landmark,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "pnrr cup progetti finanziamenti cantieri",
+        keywords:
+          "pnrr cup progetti finanziamenti cantieri spesa pagamenti missioni fondi europei",
       },
       {
         href: "/incarichimetro",
         label: "Incarichi e consulenze",
         description:
-          "Incarichi, consulenze e ricorrenze come elementi documentali da approfondire.",
+          "Scopri quali fornitori e consulenti ricevono più incarichi dal Comune e per quali importi.",
         icon: ClipboardList,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "incarichi consulenze incarichimetro ricorrenza rotazione operatori",
+        keywords:
+          "incarichi consulenze incarichimetro ricorrenza rotazione operatori fornitori ricorrenti consulenti compensi",
       },
       {
         href: "/bandi",
@@ -378,7 +382,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "legalita memoria antimafia trasparenza storia",
+        keywords: "legalita memoria antimafia trasparenza storia timeline",
       },
       {
         href: "/beni-confiscati",
@@ -424,12 +428,13 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/opendata",
         label: "Open data",
         description:
-          "Catalogo dei dataset e delle risorse aperte disponibili per consultazione e riuso.",
+          "Cerca per tema, consulta i dati e scarica le tabelle disponibili.",
         icon: Database,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "open data dati aperti dataset csv",
+        keywords:
+          "open data opendata dati aperti dataset csv download scaricare tabelle",
       },
       {
         href: "/fonti-dati",
@@ -445,10 +450,10 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/stato-monitoraggio",
         label: "Stato delle fonti",
         description:
-          "Copertura e freschezza delle fonti censite, lette come controllo operativo.",
+          "Verifica la copertura e la data di aggiornamento di ciascuna fonte.",
         icon: Gauge,
         state: "in_progress",
-        visibility: "primary",
+        visibility: "search_only",
         hasUsefulPage: true,
         keywords: "stato fonti monitoraggio copertura freschezza",
       },
@@ -712,7 +717,8 @@ export const COMMAND_PALETTE_GROUPS: NavSection[] = ALL_NAV_GROUPS.map(
 // Keep historical names searchable while using the same public wording
 // in the mobile and desktop menus, search results and directory.
 const sectionLabels: Record<string, string> = {
-  "/promessometro": "Impegni programmatici",
+  "/promessometro": "Programma del sindaco",
+  "/amministratori": "Profili degli amministratori",
   "/interventi-locali": "Interventi locali valutati",
   "/macchina-comunale": "Personale e assunzioni",
   "/performance": "Risultati del Comune",

@@ -724,11 +724,15 @@ describe("OpenData climate territory card", () => {
     expect(document.body).toHaveFocus();
 
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
-    expect(useListOpendataDatasets).toHaveBeenCalledWith({});
-    expect(useGetOpendataFeedStatus).toHaveBeenCalled();
     expect(screen.getByRole("button", {
       name: /Apri scheda dataset Traffico aeroportuale mensile/i,
     })).toHaveFocus();
+    // Returning to the local catalogue should not preload the separate municipal feed.
+    expect(useListOpendataDatasets).not.toHaveBeenCalled();
+    expect(useGetOpendataFeedStatus).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText("Catalogo completo del Comune"));
+    expect(useListOpendataDatasets).toHaveBeenCalledWith({});
+    expect(useGetOpendataFeedStatus).toHaveBeenCalled();
   });
 
   it("offers a direct jump to the curated datasets separately from the municipal portal", () => {

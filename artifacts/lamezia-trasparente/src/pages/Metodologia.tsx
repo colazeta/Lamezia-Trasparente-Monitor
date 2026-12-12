@@ -176,11 +176,12 @@ export function Metodologia() {
           label="Promessometro"
         >
           <p>
-            Il Promessometro collega promesse o linee programmatiche a evidenze
-            amministrative disponibili. Ogni record reale deve avere fonte
-            programmatica, data, mandato di riferimento, sintesi redazionale,
-            cautela interpretativa e ultima verifica. I record modello sono
-            esclusi dai conteggi e servono solo a mostrare lo schema minimo.
+            Le schede sintetizzano il programma elettorale 2025 di Mario
+            Murone e delle liste collegate. Le azioni verificabili separatamente
+            hanno schede distinte. Le ripetizioni sono riunite e le ipotesi sono
+            segnalate. Il conteggio dipende da queste scelte redazionali.
+            Ogni scheda rimanda alla pagina del programma e suggerisce quali
+            documenti cercare per verificare l’attuazione.
           </p>
           <p>
             La classificazione separa promessa dichiarata, atto di indirizzo,

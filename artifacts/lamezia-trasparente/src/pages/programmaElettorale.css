@@ -1,0 +1,177 @@
+.electoral-source,
+.electoral-result,
+.electoral-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+.electoral-source {
+  padding: 1.15rem 0;
+  border-block: var(--promise-rule);
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+.electoral-source h2 {
+  color: hsl(var(--primary));
+  margin: 0 0 0.3rem;
+}
+.electoral-source p {
+  max-width: 57ch;
+}
+.electoral-source a,
+.electoral-links a,
+.electoral-note a {
+  font-size: 0.9rem;
+}
+.electoral-grid {
+  display: grid;
+  grid-template-columns: minmax(14rem, 27%) minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 5rem);
+}
+.electoral-index button {
+  position: relative;
+  width: 100%;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+}
+.electoral-index button span,
+.electoral-result {
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+}
+.electoral-index i {
+  position: absolute;
+  inset: auto auto 0 0;
+  height: 2px;
+  background: hsl(var(--primary) / 0.16);
+}
+.electoral-index button[aria-pressed="true"] {
+  background: hsl(var(--primary) / 0.07);
+  color: hsl(var(--primary));
+  font-weight: 650;
+  border-radius: 0.4rem;
+}
+.electoral-index button[aria-pressed="true"] i {
+  background: hsl(var(--primary));
+}
+.electoral-search {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.electoral-search div {
+  position: relative;
+}
+.electoral-search svg {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.electoral-search input,
+.electoral-search select {
+  display: block;
+  width: 100%;
+  min-height: 2.9rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  padding: 0.6rem 0.8rem;
+  border: 1px solid hsl(var(--muted-foreground) / 0.3);
+  border-radius: 0.65rem;
+}
+.electoral-search input {
+  padding-left: 2.85rem;
+}
+.electoral-search select {
+  display: none;
+}
+.electoral-result {
+  min-height: 3.25rem;
+}
+.electoral-item summary {
+  padding-block: 1.15rem;
+}
+.electoral-item summary > span {
+  display: grid;
+  gap: 0.25rem;
+}
+.electoral-item summary small {
+  color: hsl(var(--primary));
+  font-weight: 600;
+  font-size: 0.81rem;
+}
+.electoral-item small b {
+  margin-left: 0.5rem;
+  border: var(--promise-rule);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.35rem;
+}
+.electoral-item summary strong {
+  font-weight: 650;
+  font-size: clamp(1.15rem, 1.65vw, 1.32rem);
+  line-height: 1.32;
+}
+.electoral-item summary > span > span {
+  font-weight: 400;
+  font-size: 0.98rem;
+  letter-spacing: 0;
+  color: hsl(var(--muted-foreground));
+  max-width: 68ch;
+}
+.electoral-item summary:hover {
+  text-decoration: none;
+}
+.electoral-item summary:hover strong {
+  color: hsl(var(--primary));
+}
+.electoral-evidence {
+  padding: 0.85rem 1.1rem 0.3rem;
+  background: hsl(var(--primary) / 0.045);
+  border-left: 3px solid hsl(var(--primary) / 0.5);
+  margin-bottom: 1.2rem;
+  font-size: 0.94rem;
+}
+.electoral-evidence p {
+  margin-bottom: 0.55rem;
+}
+.electoral-evidence h3 {
+  margin: 0.3rem 0 0.15rem;
+  font-size: 1rem;
+}
+.electoral-links {
+  border-top: var(--promise-rule);
+}
+.electoral .electoral-next {
+  margin-block: 0.65rem;
+}
+.electoral-empty {
+  padding: 2rem 0;
+}
+.electoral-note {
+  margin: 1.6rem 0 0.75rem;
+  font-size: 0.9rem;
+  max-width: 90ch;
+}
+.promise-page .programme-notes[open] details:not([open]) summary svg {
+  transform: none;
+}
+@media (max-width: 800px) {
+  .electoral-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .electoral-index {
+    display: none;
+  }
+  .electoral-search select {
+    display: block;
+  }
+  .electoral-source {
+    gap: 0.6rem;
+  }
+}

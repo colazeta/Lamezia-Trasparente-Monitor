@@ -1,0 +1,197 @@
+.inc-nav {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0.65rem, 3vw, 2.4rem);
+  border-bottom: var(--work-line);
+  margin-bottom: clamp(1.2rem, 2.8vw, 2rem);
+}
+.inc-nav a {
+  justify-content: center;
+  text-align: center;
+  padding: 0.25rem 0.075rem;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.inc-nav a[aria-current] {
+  color: hsl(var(--primary));
+  border-color: currentColor;
+}
+.inc-caption,
+.inc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+.inc-caption {
+  justify-content: space-between;
+  min-height: 3rem;
+}
+.inc-caption small,
+.inc-name small,
+.inc-sum small,
+.inc-head {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+.inc-note {
+  max-width: 90ch;
+  margin-block: 0.45rem 1.15rem;
+}
+.inc-controls {
+  gap: 0.6rem;
+  margin-block: 1.3rem 0.3rem;
+}
+.inc-controls > :is(select, button[aria-pressed]) {
+  border: var(--work-line);
+  border-radius: 0.65rem;
+  min-height: 2.875rem;
+  padding-inline: 0.8rem;
+  background: hsl(var(--background));
+  font-size: 0.925rem;
+}
+.inc-controls > button[aria-pressed="true"] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-color: transparent;
+}
+.inc-controls .work-search:focus-within {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.inc-row {
+  border-bottom: var(--work-line);
+}
+.inc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(9rem, 1fr) minmax(
+      11rem,
+      0.8fr
+    ) 1.125rem;
+  gap: clamp(1rem, 3vw, 2.4rem);
+  padding: 1.15rem 0.65rem;
+  align-items: center;
+}
+.inc-head {
+  padding-block: 0.75rem;
+  border-bottom: var(--work-line);
+}
+.inc-head span:nth-child(3),
+.inc-sum {
+  text-align: right;
+}
+.inc-row summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: hsl(var(--muted-foreground));
+}
+.inc-row summary::-webkit-details-marker {
+  display: none;
+}
+.inc-row summary:hover,
+.inc-row[open] summary {
+  text-decoration: none;
+  background: hsl(var(--primary) / 0.045);
+}
+.inc-row summary svg {
+  color: hsl(var(--primary));
+}
+.inc-row[open] summary svg {
+  transform: rotate(180deg);
+}
+.inc-row summary strong {
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.inc-row summary:hover .inc-name strong,
+.inc-row[open] .inc-name strong {
+  color: hsl(var(--primary));
+}
+.inc-name small,
+.inc-sum small {
+  display: block;
+  margin-top: 0.3rem;
+}
+.inc-name small::first-letter {
+  text-transform: uppercase;
+}
+.inc-track,
+.inc-track span {
+  display: block;
+  height: 0.4rem;
+  border-radius: 1rem;
+  background: hsl(var(--primary) / 0.1);
+}
+.inc-track {
+  margin-top: 0.55rem;
+}
+.inc-track span {
+  background: hsl(var(--primary));
+}
+.inc-evidence {
+  padding-inline: clamp(0.6rem, 3vw, 2.5rem);
+  border-left: 2px solid hsl(var(--primary) / 0.45);
+}
+.inc-evidence .work-entry:first-child {
+  border-top: 0;
+}
+.inc-evidence p + p {
+  margin-top: 0.25rem;
+}
+.inc-evidence .work-links a {
+  font-size: 0.875rem;
+}
+.inc-row + .inc-note {
+  margin-top: 1.2rem;
+}
+@media (max-width: 46rem) {
+  .inc-nav a {
+    font-size: 0.88rem;
+  }
+  .inc-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 1.125rem;
+    gap: 0.8rem;
+    padding-inline: 0;
+  }
+  .inc-head {
+    display: none;
+  }
+  .inc-row {
+    border-top: var(--work-line);
+    border-bottom: 0;
+  }
+  .inc-name {
+    grid-column: 1/3;
+  }
+  .inc-sum {
+    grid-column: 2/4;
+  }
+  .inc-row summary svg {
+    grid-area: 1/3;
+  }
+  .inc-controls .work-search {
+    flex: 1 0 100%;
+  }
+  .inc-controls > :is(select, button[aria-pressed]) {
+    flex: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .inc-row summary strong {
+    font-size: 0.96rem;
+  }
+  .inc-count {
+    font-size: 0.84rem;
+  }
+  .inc-evidence {
+    padding-right: 0;
+  }
+  .inc-evidence .work-entry {
+    gap: 0.65rem;
+  }
+}

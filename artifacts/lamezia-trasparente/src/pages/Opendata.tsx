@@ -8,8 +8,10 @@ import {
 import {
   ArrowDown,
   ArrowLeft,
+  ArrowUpRight,
   Braces,
   ChevronRight,
+  CalendarDays,
   Code2,
   Download,
   ExternalLink,
@@ -23,6 +25,7 @@ import {
 import {
   OpenDataCatalogOverview,
   OpenDataThemeLibrary,
+  OpenDataTopicMark,
   statusDatasetButtonId,
 } from "@/components/opendata/OpenDataThemeLibrary";
 import "./opendata.css";
@@ -31,7 +34,12 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import airportTourismDesk from "@/data/lameziaAirportTourismDesk.json";
 import { LAMEZIA_OPEN_DATA_SERIES_BY_ID } from "@/data/lameziaOpenDataSeriesStatus";
-import { getOpenDataPrimaryDownload } from "@/data/openDataPrimaryDownload";
+import {
+  getOpenDataDownloads,
+  getOpenDataPrimaryDownload,
+  type OpenDataPrimaryDownload,
+} from "@/data/openDataPrimaryDownload";
+import { OPEN_DATA_SOURCE_REGISTRY } from "@/data/openDataDatasetRegistry";
 import {
   OPEN_DATA_THEME_LIBRARY,
   type OpenDataThemeCategory,
@@ -111,6 +119,7 @@ const ForeignResidentsDatasetCard = lazy(async () => ({
 type OpenDataArchiveItem = {
   theme: OpenDataThemeCategory;
   dataset: OpenDataThemeDataset;
+  files: OpenDataPrimaryDownload[];
 };
 
 type OpenDataArchiveFamily = {
@@ -127,9 +136,14 @@ type OpenDataArchiveSelection = {
 
 function getArchiveItems(): OpenDataArchiveItem[] {
   return OPEN_DATA_THEME_LIBRARY.flatMap((theme) =>
-    theme.datasets.map((dataset) => ({ theme, dataset })),
+    theme.datasets.map((dataset) => ({ theme, dataset, files: getOpenDataDownloads(dataset) })),
   );
 }
+
+const archiveItems = getArchiveItems();
+const downloadFormats = [...new Set(
+  archiveItems.flatMap(({ files }) => files.map((file) => file.format)),
+)].sort();
 
 function normaliseSearch(value: string) {
   return value.toLocaleLowerCase("it-IT").normalize("NFD")
@@ -142,15 +156,19 @@ function searchArchive(items: OpenDataArchiveItem[], query: string) {
   const text = normaliseSearch(query);
   if (!text) return items;
   const terms = text.split(" ");
-  return items.filter(({ theme, dataset }) => {
+  return items.filter(({ theme, dataset, files }) => {
     const index = normaliseSearch([
       theme.label, dataset.label, dataset.sourceLabel, dataset.familyLabel,
       dataset.subtheme, dataset.description, dataset.geographicCoverage,
       dataset.temporalCoverage?.label,
       LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id)?.latest_observation_label,
-      ...dataset.formats,
+      ...files.map((file) => file.scope),
     ].join(" "));
-    return terms.every((term) => index.includes(term));
+    return terms.every((term) =>
+      downloadFormats.some((format) => format.toLowerCase() === term) || term === "api"
+        ? dataset.formats.some((format) => format.toLowerCase() === term)
+        : index.includes(term),
+    );
   });
 }
 
@@ -189,7 +207,6 @@ function readOpenDataArchiveSelection(search: string): OpenDataArchiveSelection 
       ? AIR_TRAFFIC_DATASET_ID
       : null);
   const requestedThemeId = params.get("tema");
-  const archiveItems = getArchiveItems();
   const datasetMatch = archiveItems.find(
     (item) => item.dataset.id === requestedDatasetId,
   );
@@ -244,6 +261,7 @@ export function Opendata() {
     fromStatus: boolean;
   } | null>(null);
   const [query, setQuery] = useState("");
+  const [fileFormat, setFileFormat] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const [catalogSearch, setCatalogSearch] = useState("");
   const [debouncedCatalogSearch, setDebouncedCatalogSearch] = useState("");
@@ -256,7 +274,6 @@ export function Opendata() {
     return () => window.clearTimeout(timeout);
   }, [catalogSearch]);
 
-  const archiveItems = useMemo(getArchiveItems, []);
   const selectedArchiveItem =
     archiveItems.find((item) => item.dataset.id === selectedDatasetId) ?? null;
   const selectedTheme = selectedThemeId
@@ -267,13 +284,15 @@ export function Opendata() {
     () => selectedThemeId
       ? archiveItems.filter((item) => item.theme.id === selectedThemeId)
       : archiveItems,
-    [archiveItems, selectedThemeId],
+    [selectedThemeId],
   );
   const visibleArchiveItems = useMemo(
-    () => searchArchive(themeItems, query),
-    [themeItems, query],
+    () => searchArchive(themeItems, query).filter(({ files }) =>
+      !fileFormat || files.some((file) => file.format === fileFormat),
+    ),
+    [themeItems, query, fileFormat],
   );
-  const searching = Boolean(normaliseSearch(query));
+  const searching = Boolean(normaliseSearch(query) || fileFormat);
   const resultsFirst = Boolean(selectedTheme) || searching;
 
   function clearSearch() {
@@ -315,7 +334,10 @@ export function Opendata() {
     datasetOrigin.current = null;
     const returnTheme = origin ? origin.themeId : selectedThemeId;
     // A detail opened by global search can be outside the local result set.
-    if (!origin) setQuery("");
+    if (!origin) {
+      setQuery("");
+      setFileFormat("");
+    }
     if (selectedDatasetId) {
       nextFocus.current = origin?.fromStatus
         ? statusDatasetButtonId(selectedDatasetId)
@@ -331,7 +353,11 @@ export function Opendata() {
       items={visibleArchiveItems}
       onOpenDataset={selectDataset}
       onResetTheme={() => selectTheme(null)}
-      onClear={clearSearch}
+      onClear={() => {
+        setFileFormat("");
+        clearSearch();
+      }}
+      fileFormat={fileFormat}
       searching={searching}
       total={themeItems.length}
       selectedTheme={selectedTheme}
@@ -341,7 +367,14 @@ export function Opendata() {
   return (
     <div className="civic-wrap od-page">
       <header className={selectedArchiveItem ? "sr-only" : "od-head"}>
-        <h1 className="civic-title">Open Data</h1>
+        <div>
+          <h1 className="civic-title">Open Data</h1>
+          {!selectedArchiveItem && (
+            <p className="od-intro">
+              Apri le schede per esplorare i grafici o scarica i file nel formato che preferisci.
+            </p>
+          )}
+        </div>
         {selectedTheme && !selectedArchiveItem && (
           <div className="od-links">
             <button
@@ -388,36 +421,54 @@ export function Opendata() {
       </header>
 
       {selectedArchiveItem ? (
-        <DatasetDetailView item={selectedArchiveItem} onBack={closeDataset} />
+        <DatasetDetailView
+          item={selectedArchiveItem}
+          fileFormat={fileFormat}
+          onBack={closeDataset}
+        />
       ) : (
         <>
-          <div className="od-lookup" role="search" aria-label="Dataset del portale">
-            <Search size={21} aria-hidden="true" />
-            <label htmlFor="od-query" className="sr-only">Cerca tra i dataset del portale</label>
-            <input
-              ref={inputRef}
-              type="search"
-              id="od-query"
-              placeholder="Cerca per tema, fonte o formato"
-              value={query}
-              maxLength={140}
-              onChange={(event) => setQuery(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.nativeEvent.isComposing) return;
-                if (event.key === "Escape" && query) {
-                  event.preventDefault();
-                  clearSearch();
-                }
-                if (event.key === "Enter") {
-                  document.getElementById(DATASET_LIST_HEADING_ID)?.focus();
-                }
-              }}
-            />
-            {query && (
-              <button type="button" aria-label="Cancella ricerca" onClick={clearSearch}>
-                <X size={18} aria-hidden="true" />
-              </button>
-            )}
+          <div className="od-tools" role="search" aria-label="Dataset del portale">
+            <div className="od-lookup">
+              <Search size={21} aria-hidden="true" />
+              <label htmlFor="od-query" className="sr-only">Cerca tra i dataset del portale</label>
+              <input
+                ref={inputRef}
+                type="search"
+                id="od-query"
+                placeholder="Cerca un tema, un dato o una fonte"
+                value={query}
+                maxLength={140}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.nativeEvent.isComposing) return;
+                  if (event.key === "Escape" && query) {
+                    event.preventDefault();
+                    clearSearch();
+                  }
+                  if (event.key === "Enter") {
+                    document.getElementById(DATASET_LIST_HEADING_ID)?.focus();
+                  }
+                }}
+              />
+              {query && (
+                <button type="button" aria-label="Cancella ricerca" onClick={clearSearch}>
+                  <X size={18} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <div className="od-formats" role="group" aria-label="Formato di download">
+              {["", ...downloadFormats].map((format) => (
+                <button
+                  key={format}
+                  type="button"
+                  aria-pressed={fileFormat === format}
+                  onClick={() => setFileFormat(format)}
+                >
+                  {format || <>Tutti<span className="od-long"> i formati</span></>}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="od-browser">
@@ -535,6 +586,16 @@ export function Opendata() {
             <Suspense fallback={null}><NurserySourceReferences /></Suspense>
           )}
 
+          <div className="od-related">
+            <span>Altri dati sulla spesa del Comune</span>
+            <Link className="od-inline-link" href="/contratti">
+              Registro dei contratti <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+            <Link className="od-inline-link" href="/pnrr">
+              Progetti PNRR <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+
           <MunicipalCatalog
             debouncedSearch={debouncedCatalogSearch}
             onSearch={setCatalogSearch}
@@ -554,6 +615,7 @@ function CuratedDatasetList({
   onResetTheme,
   selectedTheme,
   searching,
+  fileFormat,
   onClear,
   total,
 }: {
@@ -562,6 +624,7 @@ function CuratedDatasetList({
   onResetTheme: () => void;
   selectedTheme: OpenDataThemeCategory | null;
   searching: boolean;
+  fileFormat: string;
   onClear: () => void;
   total: number;
 }) {
@@ -584,10 +647,10 @@ function CuratedDatasetList({
         <div className="od-empty">
           <p>
             {searching
-              ? "Nessun dataset trovato. Prova con un altro termine."
+              ? "Nessun dataset trovato. Prova a cambiare tema, formato o termine di ricerca."
               : "Nessun dataset pubblicato in questo tema."}
           </p>
-          {searching && <button type="button" onClick={onClear}>Cancella il testo</button>}
+          {searching && <button type="button" onClick={onClear}>{fileFormat ? "Azzera ricerca e formato" : "Cancella il testo"}</button>}
           {selectedTheme && (
             <button type="button" onClick={onResetTheme}>
               {searching ? "Cerca in tutti i temi" : "Mostra i dataset disponibili"}
@@ -605,38 +668,14 @@ function CuratedDatasetList({
             <span>{family.theme.shortLabel}</span> · {family.label}
           </h3>
           <ul role="list">
-            {family.items.map(({ dataset }) => {
-              const status = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id);
-              const coverage = dataset.temporalCoverage;
-              const period = status
-                ? `Ultimo dato: ${status.latest_observation_label}`
-                : coverage?.from && coverage.to
-                  ? `Periodo: ${coverage.label}`
-                  : null;
-              const metadataId = `${datasetButtonId(dataset.id)}-metadata`;
-              return (
-                <li key={dataset.id}>
-                  <button
-                    aria-describedby={metadataId}
-                    aria-label={`Apri scheda dataset ${dataset.label}`}
-                    id={datasetButtonId(dataset.id)}
-                    className="od-row"
-                    onClick={() => onOpenDataset(dataset.id)}
-                    type="button"
-                  >
-                    <span className="od-name">
-                      <strong>{dataset.label.replace(/ [·-] Lamezia Terme$/, "")}</strong>
-                      <span id={metadataId} className="od-meta">
-                        {period && <span>{period}</span>}
-                        <span>{dataset.sourceLabel}</span>
-                      </span>
-                    </span>
-                    <span className="od-format">{dataset.formats.join(" · ")}</span>
-                    <ChevronRight className="od-arrow" size={19} aria-hidden="true" />
-                  </button>
-                </li>
-              );
-            })}
+            {family.items.map((item) => (
+              <DatasetRow
+                key={item.dataset.id}
+                item={item}
+                fileFormat={fileFormat}
+                onOpen={onOpenDataset}
+              />
+            ))}
           </ul>
         </section>
       ))}
@@ -644,23 +683,91 @@ function CuratedDatasetList({
   );
 }
 
+function datasetPeriod(dataset: OpenDataThemeDataset) {
+  const status = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(dataset.id);
+  if (status?.latest_observation) return `Ultimo dato: ${status.latest_observation_label}`;
+  if (status) return "Anno non indicato dalla fonte";
+  const coverage = dataset.temporalCoverage;
+  if (coverage?.from && coverage.to) return `Periodo: ${coverage.label}`;
+  if (coverage) return coverage.label;
+  return dataset.geographicCoverage;
+}
+
+function DatasetRow({
+  item: { dataset, theme, files },
+  fileFormat,
+  onOpen,
+}: {
+  item: OpenDataArchiveItem;
+  fileFormat: string;
+  onOpen: (datasetId: string) => void;
+}) {
+  const metadataId = `${datasetButtonId(dataset.id)}-metadata`;
+  const source = OPEN_DATA_SOURCE_REGISTRY.find((entry) => entry.id === dataset.sourceId);
+  const title = dataset.label.replace(/ [·-] Lamezia Terme$/, "").replace(/ ed eta$/, " ed età");
+  const period = datasetPeriod(dataset);
+
+  return (
+    <li className="od-entry">
+      <button
+        aria-describedby={metadataId}
+        aria-label={`Apri scheda dataset ${dataset.label}`}
+        id={datasetButtonId(dataset.id)}
+        className="od-row"
+        onClick={() => onOpen(dataset.id)}
+        type="button"
+      >
+        <OpenDataTopicMark themeId={theme.id} />
+        <span className="od-name">
+          <strong>{title} <ChevronRight className="od-arrow" size={16} aria-hidden="true" /></strong>
+          <span id={metadataId} className="od-meta">
+            <span>{source?.label ?? dataset.sourceLabel}</span>
+            <span className="od-period">
+              {period !== dataset.geographicCoverage && <CalendarDays size={14} aria-hidden="true" />}
+              {period}
+            </span>
+            {files[0]?.scope && <span>{files[0].scope}</span>}
+          </span>
+        </span>
+      </button>
+      <div className="od-files">
+        {files.filter((file) => !fileFormat || file.format === fileFormat).map((file) => (
+          <a
+            key={file.url}
+            className="od-file"
+            href={file.url}
+            download={file.downloadName}
+            aria-label={`Scarica ${file.format} · ${title}`}
+            aria-describedby={metadataId}
+          >
+            <Download size={16} aria-hidden="true" />
+            {file.format}
+          </a>
+        ))}
+      </div>
+    </li>
+  );
+}
+
 function DatasetDetailView({
   item,
+  fileFormat,
   onBack,
 }: {
   item: OpenDataArchiveItem;
+  fileFormat: string;
   onBack: () => void;
 }) {
-  const status = LAMEZIA_OPEN_DATA_SERIES_BY_ID.get(item.dataset.id);
   const isAirport = item.dataset.detailKind === "air-traffic-monthly";
   const primaryDownload = isAirport
     ? null
-    : getOpenDataPrimaryDownload(item.dataset);
+    : item.files.find((file) => file.format === fileFormat) ??
+      getOpenDataPrimaryDownload(item.dataset);
 
   return (
     <section
       aria-label={`Scheda dataset: ${item.dataset.label}`}
-      className="scroll-mt-24 space-y-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+      className="od-detail scroll-mt-24 space-y-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
       id={DATASET_DETAIL_FOCUS_ID}
       tabIndex={-1}
     >
@@ -690,11 +797,14 @@ function DatasetDetailView({
               </p>
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                 <span>{item.dataset.sourceLabel}</span>
-                {status ? (
-                  <span>Ultimo dato: {status.latest_observation_label}</span>
-                ) : null}
-                <span>{item.dataset.updateCadence}</span>
+                <span>{datasetPeriod(item.dataset)}</span>
+                {primaryDownload?.scope && <span>{primaryDownload.scope}</span>}
               </div>
+              {item.dataset.id === "lamezia-pnrr-projects" && (
+                <Link href="/pnrr" className="od-inline-link">
+                  Esplora i progetti e le spese PNRR <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              )}
             </div>
 
             {primaryDownload ? (
@@ -704,7 +814,7 @@ function DatasetDetailView({
                   href={primaryDownload.url}
                 >
                   <Download className="h-4 w-4" />
-                  Scarica dati
+                  Scarica dati <span aria-hidden="true">· {primaryDownload.format}</span>
                 </a>
               </Button>
             ) : null}
@@ -804,6 +914,35 @@ function MunicipalCatalog({
   onSearch: (value: string) => void;
   search: string;
 }) {
+  const [activated, setActivated] = useState(false);
+  return (
+    <details className="od-municipal">
+      <summary
+        className="cursor-pointer py-4 font-semibold text-foreground"
+        onClick={() => setActivated(true)}
+      >
+        Catalogo completo del Comune
+      </summary>
+      {activated && (
+        <MunicipalCatalogResults
+          debouncedSearch={debouncedSearch}
+          onSearch={onSearch}
+          search={search}
+        />
+      )}
+    </details>
+  );
+}
+
+function MunicipalCatalogResults({
+  debouncedSearch,
+  onSearch,
+  search,
+}: {
+  debouncedSearch: string;
+  onSearch: (value: string) => void;
+  search: string;
+}) {
   const filters = useMemo(
     () => (debouncedSearch ? { search: debouncedSearch } : {}),
     [debouncedSearch],
@@ -817,10 +956,6 @@ function MunicipalCatalog({
   const { data: feedStatus } = useGetOpendataFeedStatus();
   const lastSync = formatPublicTimeField(feedStatus?.lastUpdatedAt, "dd MMM yyyy, HH:mm");
   return (
-    <details className="od-municipal">
-      <summary className="cursor-pointer py-4 font-semibold text-foreground">
-        Catalogo completo del Comune
-      </summary>
       <div className="pb-5">
         <div className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>
@@ -917,7 +1052,6 @@ function MunicipalCatalog({
           </details>
         )}
       </div>
-    </details>
   );
 }
 
