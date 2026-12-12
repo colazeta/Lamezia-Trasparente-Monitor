@@ -1,3 +1,4 @@
+import { contractProcess, type ContractProcess } from "./contractProcess";
 import type { ContractObservation } from "./buildJourneys";
 import type { Contract } from "@workspace/api-client-react";
 import type { StaticContractsDataset } from "./staticContractsDataset";
@@ -10,6 +11,8 @@ export type ContractReference = {
   source: "Albo" | "ANAC" | "Albo e ANAC";
   tender: number | null;
   publication: string | null;
+  cpvCode?: string | null;
+  cpvDescription?: string | null;
 };
 export type ContractReferences = Record<string, ContractReference>;
 
@@ -37,6 +40,7 @@ export function buildContractIndex(
   );
   const municipal = data.municipal && observation ? data.municipal : undefined;
   const refs: ContractReferences = {};
+  const processes = new Map<string, ContractProcess>();
   for (const contract of data.contracts) {
     if (!contract.cig) continue;
     const record = byCig.get(contract.cig);
@@ -48,14 +52,15 @@ export function buildContractIndex(
     const anac =
       !!record || journey?.events.some((e) => e.source.startsWith("ANAC"));
     if (municipal && latestAct) local.set(contract.cig, act);
-    refs[contract.cig] = {
+    const ref: ContractReference = {
       day:
-        municipal && latestAct
-          ? act
-          : ([act, publication ?? record?.outcomeDate?.slice(0, 10)]
-              .filter(Boolean)
-              .sort()
-              .at(-1) ?? null),
+        [act, publication, record?.outcomeDate?.slice(0, 10)]
+          .filter((d): d is string => !!d)
+          .sort()
+          .at(-1) ?? null,
+      cpvCode: record?.cpvIsPrimary === false ? null : record?.cpvCode,
+      cpvDescription:
+        record?.cpvIsPrimary === false ? null : record?.cpvDescription,
       source: !anac ? "Albo" : local.has(contract.cig) ? "Albo e ANAC" : "ANAC",
       tender:
         record?.tenderAmount != null && record.tenderAmount > 0
@@ -63,23 +68,24 @@ export function buildContractIndex(
           : null,
       publication,
     };
+    const process = contractProcess(contract, journey ?? null, ref);
+    refs[contract.cig] = { ...ref, day: process.lastDay };
+    processes.set(contract.cig, process);
   }
   const latest = data.contracts
     .flatMap(({ id, title, cig }) => {
       const row = cig ? refs[cig] : null;
-      const journey = cig && municipal ? observation?.journeys[cig] : null;
-      const act = journey?.acts?.[0];
-      if (municipal && !act) return [];
+      const process = cig ? processes.get(cig) : null;
+      const act = cig ? observation?.journeys[cig]?.acts?.[0] : null;
       return row?.day && cig
         ? [
             {
               id,
-              title:
-                act && journey?.headline
-                  ? (act.provider === "jcitygov" ? act.label + " · " : "") +
-                    journey.headline
-                  : title,
-              ...(act ? { number: act.number } : {}),
+              title: process?.title || title,
+              categoryLabel: process?.categoryLabel,
+              stageLabel: process?.stageLabel,
+              awardAmount: process?.awardAmount,
+              ...(act?.date === row.day ? { number: act.number } : {}),
               cig,
               day: row.day,
               source: row.source,

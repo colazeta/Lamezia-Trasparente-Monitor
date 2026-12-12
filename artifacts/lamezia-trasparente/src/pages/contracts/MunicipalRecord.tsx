@@ -1,10 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
-import {
-  decisionLabel,
-  type Journey,
-  type MunicipalReference,
-} from "@/lib/contractJourney";
+import type { Journey, MunicipalReference } from "@/lib/contractJourney";
+import type { ContractProcess } from "@/lib/contractProcess";
 import { JCITYGOV_ALBO_OFFICIAL_URL } from "@/lib/jcitygovAlboSnapshot";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { formatDate, formatEuro } from "./contractValues";
@@ -67,89 +64,119 @@ function Publication({ act }: { act: MunicipalReference }) {
   );
 }
 
-export function MunicipalRecord({
-  journey,
-  anac,
+export function ContractSpendingSummary({
+  process,
   tender,
   supplier,
 }: {
-  journey: Journey;
-  anac: string | null;
+  process: ContractProcess;
   tender?: number | null;
   supplier?: string;
 }) {
-  const [latest, ...others] = journey.acts ?? [];
-  if (!latest) return null;
-  const method =
-    journey.localMethod !== latest.label ? journey.localMethod : undefined;
   const hasLot = tender != null && tender > 0;
+  const award = process.awardAmount;
   return (
-    <section className="municipal-record" aria-labelledby="municipal-heading">
-      <h2 id="municipal-heading">
-        Albo pretorio ·{" "}
-        {latest.date ? "Ultimo atto collegato" : "Atto collegato"}
-      </h2>
-      <Publication act={latest} />
-      {others.length > 0 && (
-        <details>
-          <summary>
-            {others.length === 1
-              ? "Un altro atto dell’Albo"
-              : `Altri atti dell’Albo (${others.length})`}
-          </summary>
-          {others.map((act) => (
-            <Publication key={act.provider + act.number} act={act} />
-          ))}
-        </details>
-      )}
-      {(method || supplier) && (
-        <p className="municipal-info">
-          {[method, supplier && "Operatore · " + supplier]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-      )}
-      <div className="municipal-comparison">
+    <section
+      className="contract-spending"
+      aria-label="Spesa e ultimo passaggio"
+    >
+      <div className="contract-spending-lead">
         <div>
-          <h3>Confronto con ANAC</h3>
-          {journey.outcome && <span>{decisionLabel(journey)}</span>}
-          {hasLot && (
-            <span>
-              Valore del lotto <strong>{formatEuro(tender)}</strong>
-            </span>
-          )}
-          {journey.awardAmount != null && (
-            <span>
-              Aggiudicazione <strong>{formatEuro(journey.awardAmount)}</strong>
-            </span>
-          )}
-          {anac && (
-            <a href={anac} target="_blank" rel="noopener noreferrer">
-              Scheda ANAC <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+          <dl className="contract-amounts">
+            <div>
+              <dt>Aggiudicazione</dt>
+              <dd>
+                {award != null ? (
+                  <strong>{formatEuro(award)}</strong>
+                ) : process.stage === "interrotta" ? (
+                  "Non aggiudicata"
+                ) : (
+                  "Importo non disponibile"
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>Valore del lotto</dt>
+              <dd>
+                {hasLot ? (
+                  <strong>{formatEuro(tender)}</strong>
+                ) : (
+                  "Non disponibile"
+                )}
+              </dd>
+            </div>
+          </dl>
+          {(hasLot || award != null) && (
+            <p>Gli importi indicati non attestano un pagamento.</p>
           )}
         </div>
-        {(hasLot || journey.awardAmount != null) && (
-          <p>
-            Gli importi del lotto e dell’aggiudicazione non attestano un
-            pagamento.
-          </p>
-        )}
-        {journey.anacTitle || journey.method ? (
-          <details>
-            <summary>Dettagli della procedura ANAC</summary>
-            {journey.anacTitle && <p>{journey.anacTitle}</p>}
-            {journey.method && <p>{journey.method}</p>}
-          </details>
-        ) : (
-          !journey.events.some((event) => event.source.startsWith("ANAC")) && (
-            <p>
-              Tra i dati ANAC raccolti non abbiamo trovato riscontri per questo
-              CIG.
-            </p>
-          )
-        )}
+        <div className="contract-last-step">
+          <CivicDateStamp value={process.lastDay} compact />
+          <div>
+            <h2>Ultimo passaggio documentato</h2>
+            <p>{process.lastLabel}</p>
+            {process.stageLabel !== process.lastLabel && (
+              <span>
+                {process.stage !== "altro" &&
+                  process.stage !== "interrotta" &&
+                  "Fase · "}
+                {process.stageLabel}
+              </span>
+            )}
+          </div>
+        </div>
       </div>
+      <dl className="contract-parties">
+        <div>
+          <dt>Procedura</dt>
+          <dd>{process.method || "Non indicata"}</dd>
+        </div>
+        <div>
+          <dt>Operatore</dt>
+          <dd>{supplier || "Non indicato"}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+export function MunicipalRecord({
+  journey,
+  anac,
+  description,
+}: {
+  journey: Journey;
+  anac: string | null;
+  description?: string;
+}) {
+  const hasNationalData =
+    journey.anacTitle ||
+    journey.method ||
+    journey.outcome ||
+    journey.events.some((event) => event.source.startsWith("ANAC"));
+  return (
+    <section className="municipal-record" aria-labelledby="municipal-heading">
+      <h2 id="municipal-heading">Documenti e riferimenti</h2>
+      {description && description !== journey.anacTitle && <p>{description}</p>}
+      {journey.acts?.map((act) => (
+        <Publication key={act.provider + act.number} act={act} />
+      ))}
+      {journey.localMethod && (
+        <p>Procedura indicata negli atti comunali · {journey.localMethod}</p>
+      )}
+      {journey.anacTitle && <p>Oggetto in ANAC · {journey.anacTitle}</p>}
+      {journey.method && <p>Procedura in ANAC · {journey.method}</p>}
+      {journey.outcome && <p>Esito in ANAC · {journey.outcome}</p>}
+      {!hasNationalData && (
+        <p>
+          Tra i dati ANAC raccolti non abbiamo trovato riscontri per questo CIG.
+        </p>
+      )}
+      {anac && (
+        <a href={anac} target="_blank" rel="noopener noreferrer">
+          Scheda ANAC <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      )}
     </section>
   );
 }

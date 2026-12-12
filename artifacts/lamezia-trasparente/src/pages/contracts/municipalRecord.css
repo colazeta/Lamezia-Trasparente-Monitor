@@ -1,118 +1,146 @@
-.municipal-record {
+.contract-scope {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.95rem;
+}
+.contract-scope strong {
+  color: hsl(var(--primary));
+  font-weight: 650;
+}
+.contract-scope span {
+  padding-inline-start: 0.8rem;
+  border-inline-start: 1px solid hsl(var(--border));
+}
+.contract-spending {
   border-block: 1px solid hsl(var(--border));
-  padding-block: 1.15rem 0.8rem;
+  padding-block: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.contract-spending-lead,
+.contract-parties {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.4rem 2rem;
+}
+.contract-amounts {
+  display: flex;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+}
+.contract-amounts > div {
+  flex: 1 1 7.5rem;
+  max-width: 100%;
+}
+.contract-spending dt,
+.contract-last-step h2 {
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+.contract-spending dd {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.contract-amounts strong {
+  overflow-wrap: normal;
+  font-size: clamp(1.25rem, 3.3vw, 1.75rem);
+  font-weight: 630;
+  letter-spacing: -0.035em;
+}
+.contract-amounts > div:first-child strong {
+  color: hsl(var(--primary));
+}
+.contract-amounts + p {
+  margin-top: 0.5rem;
+  font-size: 0.825rem;
+  color: hsl(var(--muted-foreground));
+}
+.contract-last-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.contract-last-step p {
+  margin-top: 0.25rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.contract-last-step > div > span {
+  color: hsl(var(--primary));
+  font-size: 0.875rem;
+}
+.contract-parties {
+  margin-top: 1.35rem;
+}
+.municipal-record {
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
 .municipal-record h2 {
-  color: hsl(var(--primary));
-  font-size: 0.88rem;
   font-weight: 600;
+  font-size: 1rem;
 }
 .municipal-publication {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.3rem 1rem;
-  padding-block: 0.9rem 0.35rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid hsl(var(--border));
 }
 .municipal-publication > div:last-of-type {
   flex: 1 1 18rem;
 }
 .municipal-publication h3 {
-  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
-  font-weight: 620;
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -0.025em;
 }
-.municipal-record p,
-.municipal-comparison span {
+.municipal-record p {
   color: hsl(var(--muted-foreground));
   line-height: 1.5;
-  margin-top: 0.2rem;
+  margin-top: 0.35rem;
 }
-.municipal-record strong {
+.municipal-record p strong {
   color: hsl(var(--foreground));
   font-weight: 600;
 }
-.municipal-record a,
-.municipal-record summary {
+.municipal-record a {
   color: hsl(var(--primary));
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   min-height: 44px;
   padding-block: 0.7rem;
   font-weight: 600;
   font-size: 0.875rem;
 }
-.municipal-record a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.municipal-record :is(a, summary):hover {
+.municipal-record a:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
-.municipal-record :is(a, summary):focus-visible {
+.municipal-record a:focus-visible {
   outline: 2px solid hsl(var(--primary));
   outline-offset: 3px;
 }
-.municipal-record details .municipal-publication {
-  border-top: 1px solid hsl(var(--border));
-}
-.municipal-record details h3 {
-  font-size: 1rem;
-}
-.municipal-info {
-  padding-top: 0.25rem;
-}
-.municipal-comparison {
-  border-top: 1px solid hsl(var(--border));
-  margin-top: 0.7rem;
-  padding-top: 0.5rem;
-}
-.municipal-comparison > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1.3rem;
-}
-.municipal-comparison h3 {
-  font-weight: 600;
-}
-.municipal-comparison a {
-  margin-inline-start: auto;
-}
-.municipal-comparison p {
-  font-size: 0.85rem;
-  max-width: 90ch;
-}
-.journey-source {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.4rem;
-  margin-top: 0.45rem;
-  border-bottom: var(--journey-border);
-}
-.journey-source button {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.9rem;
-  font-weight: 550;
-  border-bottom: 2px solid transparent;
-}
-.journey-source button span {
-  color: var(--journey-sub);
-  font-size: 0.85em;
-}
-.journey-source button:hover,
-.journey-source button[aria-pressed="true"] {
-  border-color: var(--journey-ink);
-  color: var(--journey-ink);
-}
-@media (max-width: 40rem) {
+@media (max-width: 44rem) {
+  .contract-spending-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contract-parties {
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contract-amounts {
+    column-gap: 1rem;
+  }
   .municipal-publication {
     column-gap: 0.75rem;
     align-items: flex-start;
@@ -126,19 +154,9 @@
   .municipal-publication p {
     font-size: 0.85rem;
   }
-  .municipal-comparison > div {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .municipal-comparison a {
-    margin-inline-start: 0;
-  }
-  .journey-source {
-    justify-content: space-between;
-    gap: 0.25rem 0.4rem;
-  }
-  .journey-source button {
-    font-size: 0.815rem;
-    gap: 0.25rem;
+}
+@media (max-width: 23rem) {
+  .contract-parties {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

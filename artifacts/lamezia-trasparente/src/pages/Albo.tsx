@@ -970,14 +970,14 @@ export function Albo() {
             {!configuredApiBaseUrl && (
               <p className="mt-2 text-sm text-muted-foreground">
                 <Link
-                  href="/contratti?fonte=albo"
+                  href="/contratti"
                   className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline underline-offset-2"
                 >
-                  Segui i contratti dell’Albo
+                  Esplora i contratti pubblici
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>{" "}
-                Il registro riunisce gli atti collegati allo stesso codice di
-                gara (CIG).
+                Cerca per categoria di spesa o codice di gara (CIG) e segui le
+                fasi di ogni contratto.
               </p>
             )}
           </div>

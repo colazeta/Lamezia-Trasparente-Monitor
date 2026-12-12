@@ -58,6 +58,8 @@ export type JourneyEvent = {
   archive?: string;
   url?: string;
   label?: string;
+  // A dated notice may document a step without dating the step itself.
+  dateLabel?: string;
   note?: string;
   context?: boolean;
 };
@@ -112,7 +114,9 @@ export function isCancelled(journey: Journey) {
   );
 }
 export function isDirect(journey: Journey) {
-  return /^affidamento diretto\b/i.test(journey.method ?? "");
+  return /^affidamento diretto\b/i.test(
+    journey.localMethod ?? journey.method ?? "",
+  );
 }
 export function decisionLabel(journey: Journey) {
   if (isCancelled(journey)) return "Esito senza aggiudicazione";
@@ -121,27 +125,30 @@ export function decisionLabel(journey: Journey) {
     ? "Esito ANAC disponibile"
     : "Esito ANAC non disponibile";
 }
-export function hasEvidence(journey: Journey, key: string) {
+export function hasEvidence(journey: Journey, key: string): boolean {
   if (key === "all") return true;
   if (phaseKeys.includes(key as Phase)) return inPhase(journey, key as Phase);
   switch (key) {
     case "affidamenti":
-      return journey.events.some(
-        (event) =>
-          event.source.startsWith("Albo ") && event.kinds.includes("award"),
-      );
+      return hasStep(journey, "award") || journey.outcome === "AGGIUDICATA";
     case "diretti":
       return isDirect(journey);
     case "aperta":
-      return /^procedura aperta$/i.test(journey.method ?? "");
+      return /^procedura aperta$/i.test(
+        journey.localMethod ?? journey.method ?? "",
+      );
     case "esiti":
-      return !!journey.outcome;
+      return (
+        !!journey.outcome ||
+        hasStep(journey, "award") ||
+        hasStep(journey, "outcome")
+      );
     case "aggiudicata":
       return journey.outcome === "AGGIUDICATA";
     case "interrotta":
       return isCancelled(journey);
     case "senza-esito":
-      return !journey.outcome;
+      return !hasEvidence(journey, "esiti");
     case "importi":
       return journey.awardAmount != null;
     case "urgenza":
@@ -150,8 +157,9 @@ export function hasEvidence(journey: Journey, key: string) {
       return !!journey.criterion;
     case "un-offerente":
       return (
-        /^procedura aperta$/i.test(journey.method ?? "") &&
-        journey.tenderers === 1
+        /^procedura aperta$/i.test(
+          journey.localMethod ?? journey.method ?? "",
+        ) && journey.tenderers === 1
       );
     case "offerenti":
       return journey.tenderers != null;
@@ -192,13 +200,13 @@ export function hasEvidence(journey: Journey, key: string) {
 }
 export const filters = {
   ...phaseName,
-  affidamenti: "Affidamenti nell’Albo",
-  diretti: "Affidamenti diretti ANAC",
-  aperta: "Procedure aperte ANAC",
-  esiti: "Esiti ANAC",
-  aggiudicata: "Aggiudicazioni ANAC",
+  affidamenti: "Affidamenti documentati",
+  diretti: "Affidamenti diretti",
+  aperta: "Procedure aperte",
+  esiti: "Esiti documentati",
+  aggiudicata: "Aggiudicazioni",
   interrotta: "Esiti senza aggiudicazione",
-  "senza-esito": "Esito ANAC non disponibile",
+  "senza-esito": "Esito non documentato",
   importi: "Importo di aggiudicazione",
   offerenti: "Numero di offerenti",
   criterio: "Criterio di aggiudicazione",
@@ -216,7 +224,6 @@ export const filters = {
   liquidazioni: "Liquidazioni",
   pagamenti: "Pagamenti",
   collaudo: "Collaudi e regolare esecuzione",
-  fonti: "ANAC e Albo",
 } satisfies Record<string, string>;
 export type EvidenceFilter = keyof typeof filters;
 export function isFilter(value: string): value is EvidenceFilter {

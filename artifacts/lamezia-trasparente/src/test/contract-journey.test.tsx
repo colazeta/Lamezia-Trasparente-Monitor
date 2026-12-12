@@ -130,7 +130,7 @@ function results() {
     .map((button) => button.textContent);
 }
 
-describe("Albo as the default register", () => {
+describe("Unified register", () => {
   const local: ContractIndex["register"] = {
     ...register,
     albo: {
@@ -190,26 +190,44 @@ describe("Albo as the default register", () => {
       selectedRegister = register;
     }
   });
-  it("opens on the Albo, keeps the source in filters and lets readers inspect ANAC separately", () => {
-    selectedRegister = local;
-    try {
-      list("");
-      expect(results()).toEqual(["Palestra", "Scuola"]);
-      expect(screen.getByText("Albo 2026/472")).toBeVisible();
-      fireEvent.change(screen.getByRole("combobox", { name: /Ultimo atto/ }), {
-        target: { value: "2026" },
-      });
-      expect(window.location.search).toContain("fonte=albo");
-      expect(results()).toEqual(["Palestra"]);
-      fireEvent.click(screen.getByRole("button", { name: /Solo ANAC/ }));
-      expect(window.location.search).not.toContain("anno=");
-      expect(results()).toEqual(["Giardino"]);
-      fireEvent.click(screen.getByRole("button", { name: /Tutte le fonti/ }));
-      expect(results()).toHaveLength(3);
-    } finally {
-      selectedRegister = register;
-    }
-  });
+  it.each(["", "fonte=albo", "fonte=anac"])(
+    "shows every process and filters without choosing a source (%s)",
+    (query) => {
+      selectedRegister = local;
+      try {
+        list(query);
+        expect(results()).toEqual(["Palestra", "Scuola", "Giardino"]);
+        expect(
+          screen.queryByRole("group", { name: "Fonti dei contratti" }),
+        ).toBeNull();
+        expect(
+          screen.getByRole("row", { name: /Scuola/ }),
+        ).not.toHaveTextContent(/Albo|ANAC/);
+        expect(screen.getByRole("row", { name: /Scuola/ })).toHaveTextContent(
+          /15 apr 2026/,
+        );
+        fireEvent.click(
+          screen.getByRole("button", { name: /^Scuola e infanzia/ }),
+        );
+        expect(location.search).toBe("?categoria=scuola");
+        expect(results()).toEqual(["Scuola"]);
+        fireEvent.click(screen.getByRole("button", { name: /^Chiusura/ }));
+        expect(location.search).toBe("?categoria=scuola&stato=chiusura");
+        fireEvent.click(
+          screen.getByRole("button", {
+            name: "Rimuovi filtro Scuola e infanzia",
+          }),
+        );
+        expect(results()).toEqual(["Scuola"]);
+        fireEvent.click(
+          screen.getByRole("button", { name: "Rimuovi filtro Chiusura" }),
+        );
+        expect(results()).toHaveLength(3);
+      } finally {
+        selectedRegister = register;
+      }
+    },
+  );
   it.each([
     ["2025/2599", "Scuola"],
     ["Giardino", "Giardino"],
@@ -238,33 +256,66 @@ describe("Contract observation register", () => {
     },
   );
 
-  it("uses the ANAC publication year, preserves other parameters and restores the selected step", () => {
+  it("facets type, category and latest phase independently of past events", () => {
+    selectedRegister = {
+      ...register,
+      refs: {
+        ...register.refs,
+        B123456780: { ...register.refs.B123456780, cpvCode: "45214100-1" },
+      },
+    };
+    try {
+      list("tipo=lavori&fase=sal&stato=chiusura&categoria=scuola");
+      expect(results()).toEqual(["Scuola"]);
+      expect(screen.getByLabelText("Tipo di acquisto")).toHaveValue("lavori");
+      expect(screen.getByRole("row", { name: /Scuola/ })).toHaveTextContent(
+        "Scuola e infanzia · Lavori",
+      );
+      const ranking = screen.getByRole("button", {
+        name: /^Scuola e infanzia/,
+      });
+      expect(ranking).toHaveTextContent(/1\.?200\s*€/);
+      expect(ranking).not.toHaveTextContent(/1\.?800\s*€/);
+      fireEvent.click(screen.getByRole("button", { name: "Numero" }));
+      expect(ranking).not.toHaveTextContent("€");
+      fireEvent.change(screen.getByLabelText("Tipo di acquisto"), {
+        target: { value: "servizi" },
+      });
+      expect(screen.getByText("Nessun contratto trovato")).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+      expect(results()).toHaveLength(3);
+    } finally {
+      selectedRegister = register;
+    }
+  });
+
+  it("uses the latest event year, preserves other parameters and restores the selected step", () => {
     const page = list("pagina=2&src=home");
+    fireEvent.change(screen.getByLabelText("Anno dell’ultimo passaggio"), {
+      target: { value: "2026" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Tutti i passaggi" }));
     expect(
       screen.getByRole("button", { name: /^Affidamenti diretti/ }),
     ).toHaveTextContent(/1\s*su 2/);
-    fireEvent.change(screen.getByLabelText("Pubblicazione ANAC"), {
-      target: { value: "2025" },
-    });
-    fireEvent.click(
-      screen.getByRole("button", { name: "Esplora tutte le fasi" }),
-    );
     fireEvent.click(
       screen.getByRole("button", { name: /^Stati di avanzamento/ }),
     );
     expect(new URLSearchParams(location.search)).toEqual(
-      new URLSearchParams("src=home&anno=2025&fase=sal"),
+      new URLSearchParams("src=home&anno=2026&fase=sal"),
     );
     expect(results()).toEqual(["Scuola"]);
     page.unmount();
     render(<Contracts />);
-    expect(screen.getByLabelText("Pubblicazione ANAC")).toHaveValue("2025");
+    expect(screen.getByLabelText("Anno dell’ultimo passaggio")).toHaveValue(
+      "2026",
+    );
     fireEvent.click(
       screen.getByRole("button", {
         name: "Rimuovi filtro Stati di avanzamento",
       }),
     );
-    expect(location.search).toBe("?src=home&anno=2025");
+    expect(location.search).toBe("?src=home&anno=2026");
     fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
     expect(location.search).toBe("?src=home");
     expect(results()).toHaveLength(3);
