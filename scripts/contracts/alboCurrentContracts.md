@@ -1,0 +1,20 @@
+# Contratti dal registro comunale
+
+La pagina [Contratti](https://lamezia-trasparente.pages.dev/contratti) si apre sugli atti dell’[Albo pretorio](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713) del Comune di Lamezia Terme. La [pagina del Comune](https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio) identifica anche il gestore precedente. La vista «Tutte le fonti» aggiunge le procedure individuate attraverso il codice fiscale della stazione appaltante. «Solo ANAC» seleziona i CIG senza un riscontro nell’Albo esaminato.
+
+## Cosa viene acquisito
+
+L’aggiornamento separato del registro dei contratti legge in memoria l’elenco pubblico JCityGov e la sua esportazione CSV con gli stessi controlli di completezza, provenienza e finestra temporale del conteggio aggregato. Nessun aggiornamento dello storico Tinnvision o dell’aggregato per categoria dipende da questa selezione.
+
+- Usiamo solo determine di uffici comunali riconosciuti, senza mittente esterno, con un CIG esplicito, formalmente valido e univoco. Escludiamo fattispecie sensibili, CIG multipli o di accordi quadro e casi dubbi. Un atto con azione incerta resta una determina generica.
+- Il registro conserva CIG, anno e numero di pubblicazione, data dell’atto, intervallo di pubblicazione e classificazioni a vocabolario chiuso. L’oggetto è una sintesi. La finalità è consentire il riscontro di fatti amministrativi pubblici. Non presumiamo un diritto generale alla ripubblicazione dei documenti. Escludiamo testo libero, nominativi, allegati, sessioni e collegamenti individuali del nuovo Albo. In caso di dubbi sulla pubblicabilità o di rettifica, sospendere il singolo aggiornamento e riesaminare i riferimenti.
+- L’Albo corrente è temporaneo. Alla scadenza rimangono i riferimenti minimi già verificati. Il link apre l’elenco in cui cercare per numero di pubblicazione. Non assicura accesso permanente. La serie nuova parte dalla prima rilevazione del 12 dicembre 2026 e non ricostruisce le finestre precedenti.
+- Per lo storico, le identità ricavate dal testo e i passaggi citati nei PDF richiedono un documento ammesso, impronta SHA-256 corrispondente e pagina verificata. I richiami ad altri lotti valgono per i soli fatti citati. La data del passaggio può precedere la determina che lo documenta. Un atto può citare più CIG e un CIG può comparire in più atti.
+- La presenza di una decisione non certifica l’esito. Una liquidazione, anche di uno stato di avanzamento, non prova un pagamento. Una proroga richiede un riscontro della decisione effettiva. Un’assenza di dati non esprime un giudizio sul Comune.
+
+## Procedura di aggiornamento
+
+1. Da una copia pulita del ramo principale eseguire `pnpm --dir scripts run sync:albo-contracts` prima dei controlli ANAC, anche a parità di conteggio aggregato. Verificare il solo file `data/public/contracts/albo-current/latest.json`. Un nuovo passaggio a parità di contenuti mantiene la stessa data di acquisizione. Il controllo eseguito va registrato separatamente.
+2. Una registrazione duplicata, una variazione inattesa, la scomparsa anticipata di una voce o una fonte incompleta interrompono il salvataggio. Conservare l’ultima versione verificata e controllare la causa prima di un nuovo rilascio. Non usare il flusso di aggiornamento automatico degli aggregati per questi dati.
+3. Controllare numeri, date, CIG, etichette e pertinenza sul portale. Eseguire `pnpm --dir scripts run test`, `pnpm --dir artifacts/lamezia-trasparente run test`, `pnpm run typecheck` e `pnpm run build`. Proporre la variazione per revisione tramite PR dedicata e verificare dopo la pubblicazione la home, `/contratti?fonte=albo` e almeno una scheda.
+4. Per i nuovi CIG aggiornare il riscontro BDNCP, le [aggiudicazioni](./anacAwards.md) e l’[esecuzione](./anacExecution.md). Il registro comunale è consultabile anche senza corrispondenza nazionale. Il numero dei fascicoli con riscontri in entrambe le fonti include i richiami puntuali nei PDF e i dati ANAC di fase. Può superare l’intersezione fra soli CIG principali dell’Albo e archivio ANAC per stazione appaltante.

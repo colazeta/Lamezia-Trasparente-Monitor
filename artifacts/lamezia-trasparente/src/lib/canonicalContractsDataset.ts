@@ -1,3 +1,5 @@
+import type { MunicipalActs } from "./municipalContractEvents";
+import type { Kind } from "./contractJourney";
 import type {
   Contract,
   ContractStoryline,
@@ -31,6 +33,17 @@ export type ProcurementResolutionStatus =
   | "unresolved_no_cig";
 
 export type CanonicalProcurementEvent = {
+  albo?:
+    | {
+        provider: "jcitygov";
+        published: string;
+        expires: string;
+        kind: Kind;
+        label: string;
+        subject: string;
+        direct: boolean;
+      }
+    | { provider: "pdf"; page: number };
   eventId: string;
   sourceRecordId: string;
   publicationNumber: string | null;
@@ -80,6 +93,7 @@ export type CanonicalContractsCoverage = {
 };
 
 export type CanonicalContractsDataset = {
+  municipal?: { observedAt: string; officialUrl: string; currentItems: number };
   schemaVersion: typeof CANONICAL_CONTRACTS_SCHEMA_VERSION;
   generatedAt: string;
   source: {
@@ -108,16 +122,43 @@ type ContractPhaseDetails = {
 export function buildCanonicalContractsDataset(
   snapshot: AlboPublicSnapshot,
   anacSnapshot: AnacBdncpSyncSnapshot = createPendingAnacBdncpSnapshot(),
+  municipal?: MunicipalActs,
 ): CanonicalContractsDataset {
   const corpus = buildCanonicalAlboCorpus(snapshot);
-  const generatedAt = corpus.generatedAt;
-  const sourceUrl =
+  const generatedAt = municipal && municipal.observedAt > corpus.generatedAt ? municipal.observedAt : corpus.generatedAt;
+  const sourceUrl = municipal?.officialUrl ??
     officialAlboUrl(snapshot.source_url) ??
     "https://albo.tinnvision.cloud/?ente=00301390795";
   const procurementRecords = corpus.records.filter(
     (record) => record.taxonomy.procurementRelevance !== "none",
   );
   const procurementEvents = procurementRecords.map(buildProcurementEvent);
+  // A verified PDF resolves its original reference exactly once. The two
+  // providers maintain distinct registers, even if a number is reused.
+  let currentItems = 0;
+  for (let act of municipal?.events ?? []) {
+    if (act.albo?.provider === "jcitygov") currentItems++;
+    if (act.albo?.provider === "pdf") {
+      const index = procurementEvents.findIndex(
+        (e) => e.publicationNumber === act.publicationNumber && !e.albo,
+      );
+      if (index >= 0) {
+        const original = procurementEvents[index]!;
+        if (original.contractIdentityCigs.length) throw Error("Atto già associato a un CIG");
+        // Preserve the actual action without deriving a tender from the words
+        // 'codice identificativo di gara' or transferring supplier/amount fields.
+        if (original.administrativeActions.includes("liquidazione")) {
+          act = {
+            ...act,
+            administrativeActions: ["liquidazione"],
+            procurementPhase: "pagamento",
+          };
+        }
+        procurementEvents.splice(index, 1);
+      }
+    }
+    procurementEvents.push(act);
+  }
   const grouped = groupEventsByContractCig(procurementEvents);
   const contractEntities = Array.from(grouped.entries())
     .map(([cig, events]) => buildContractEntity(cig, events))
@@ -146,6 +187,7 @@ export function buildCanonicalContractsDataset(
     0,
   );
   const limitations = uniqueStrings([
+    ...(municipal ? ["La selezione delle determine del nuovo Albo è separata dall’archivio storico. Le descrizioni sono sintetiche. La data di riferimento di un fascicolo può indicare il primo atto disponibile, anche se manca un’aggiudicazione documentata."] : []),
     "La vista contratti e' una proiezione del corpus canonico degli atti pubblici correnti: gli atti procurement senza CIG restano censiti come eventi irrisolti e non vengono trasformati in contratti fittizi.",
     "Un contratto canonico aggrega tutti gli atti correnti collegati allo stesso CIG; lo snapshot corrente non costituisce ancora uno storico completo dell'attivita' contrattuale del Comune.",
     "In presenza di un CIG di accordo quadro e di un CIG di contratto specifico nello stesso atto, il contratto specifico e' usato come identita' contrattuale e il CIG dell'accordo quadro resta come identificatore correlato.",
@@ -161,7 +203,7 @@ export function buildCanonicalContractsDataset(
     error: null,
     itemsTotal: contracts.length,
     itemsNew: 0,
-    lastCheckedAt: validIsoDate(snapshot.retrieved_at)
+    lastCheckedAt: municipal ? generatedAt : validIsoDate(snapshot.retrieved_at)
       ? snapshot.retrieved_at
       : generatedAt,
     lastUpdatedAt: generatedAt,
@@ -173,6 +215,7 @@ export function buildCanonicalContractsDataset(
 
   return {
     schemaVersion: CANONICAL_CONTRACTS_SCHEMA_VERSION,
+    ...(municipal ? { municipal: {observedAt:municipal.observedAt, officialUrl:municipal.officialUrl, currentItems} } : {}),
     generatedAt,
     source: {
       id: "canonical_albo_procurement_projection",
@@ -184,8 +227,8 @@ export function buildCanonicalContractsDataset(
       limitations,
     },
     coverage: {
-      sourceItemsObserved: corpus.coverage.sourceItemsObserved,
-      publicOfficialItems: corpus.coverage.publicOfficialItems,
+      sourceItemsObserved: corpus.coverage.sourceItemsObserved + currentItems,
+      publicOfficialItems: corpus.coverage.publicOfficialItems + currentItems,
       procurementEvents: procurementEvents.length,
       procurementConfirmed: procurementEvents.filter(
         (event) => event.procurementRelevance === "confirmed",
@@ -430,16 +473,17 @@ function buildStoryline(
   const firstLiquidationDate = liquidations[0]?.date ?? null;
   const lastLiquidationDate = liquidations.at(-1)?.date ?? null;
   const hasConclusion = timeline.some((item) => item.phase === "collaudo");
+  const datedAward = events.some(e => e.date && isAwardEvent(e)) ? contract.awardDate : null;
   const indicators: StorylineIndicators = {
     evidenceCount: timeline.length,
     phaseCounts,
     firstEvidenceDate,
     lastEvidenceDate,
     daysToFirstLiquidazione: daysBetween(
-      contract.awardDate,
+      datedAward,
       firstLiquidationDate,
     ),
-    daysToLastLiquidazione: daysBetween(contract.awardDate, lastLiquidationDate),
+    daysToLastLiquidazione: daysBetween(datedAward, lastLiquidationDate),
     awardedAmount: contract.amount,
     extraAmount: null,
     extraAmountIsEstimate: false,
@@ -458,6 +502,15 @@ function buildStoryline(
 }
 
 function eventPhase(event: CanonicalProcurementEvent): ContractPhaseDetails {
+  if (event.albo?.provider === "jcitygov") {
+    const { kind, label } = event.albo;
+    const phase: LifecyclePhase =
+      kind === "award" ? "affidamento" :
+      kind === "liquidation" || kind === "progress" ? "liquidazione" :
+      kind === "regularExecution" ? "collaudo" :
+      kind === "change" ? "variante" : "altro";
+    return { phase, label };
+  }
   const actions = event.administrativeActions;
   if (actions.includes("collaudo")) {
     return { phase: "collaudo", label: "Atto di conclusione o verifica" };
@@ -559,7 +612,7 @@ function toTimelineDate(date: string | null): string {
 }
 
 function publicationId(event: CanonicalProcurementEvent): number {
-  const match = event.publicationNumber?.match(/^(\d{4})\/(\d{1,6})$/u);
+  const match = event.albo?.provider !== "jcitygov" && event.publicationNumber?.match(/^(\d{4})\/(\d{1,6})$/u);
   if (match) {
     const year = Number(match[1]);
     const sequence = Number(match[2]);

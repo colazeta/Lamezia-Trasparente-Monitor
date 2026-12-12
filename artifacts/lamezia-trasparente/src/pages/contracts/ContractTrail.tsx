@@ -26,6 +26,7 @@ import { withPublicBasePath } from "@/lib/publicBasePath";
 import { bdncpUrlForCig } from "@/lib/bdncp";
 import { formatDate, formatEuro } from "./contractValues";
 import "./contractJourney.css";
+import "./municipalRecord.css";
 
 const guidance: Record<
   Phase,
@@ -158,16 +159,28 @@ export function ContractTrail({
   journey: Journey;
 }) {
   const [selected, setSelected] = useState<Phase | null>(null);
+  const [source, setSource] = useState<"all" | "albo" | "anac">("all");
+  const bySource = {
+    all: journey.events,
+    albo: journey.events.filter((event) => event.source.startsWith("Albo ")),
+    anac: journey.events.filter((event) => event.source.startsWith("ANAC")),
+  };
+  const filtered = bySource[source];
   const groups = phaseKeys.map((key) => ({
     key,
-    events: journey.events.filter((event) => eventInPhase(event, key)),
+    events: filtered.filter((event) => eventInPhase(event, key)),
   }));
   const active = selected ? groups.find((g) => g.key === selected) : null;
-  const events = active?.events ?? journey.events;
+  const events = active?.events ?? filtered;
   const stopped = isCancelled(journey);
   const downstream = selected === "esecuzione" || selected === "chiusura";
   const guide = selected && guidance[selected];
   const flip = (key: Phase) => setSelected(key === selected ? null : key);
+  const showAll = () => {
+    setSource("all");
+    setSelected(null);
+  };
+  const complete = !selected && source === "all";
   return (
     <section
       id="timeline-contratto"
@@ -177,15 +190,39 @@ export function ContractTrail({
     >
       <div className="journey-header">
         <h2 id="journey-title">Le fasi del contratto</h2>
-        <button
-          type="button"
-          aria-pressed={!selected}
-          onClick={() => setSelected(null)}
-        >
+        <button type="button" aria-pressed={complete} onClick={showAll}>
           <List aria-hidden="true" size={16} />
           Tutta la storia
         </button>
       </div>
+      {bySource.albo.length > 0 &&
+        bySource.albo.length < journey.events.length && (
+          <div
+            className="journey-source"
+            role="group"
+            aria-label="Filtra la storia per fonte"
+          >
+            {(["all", "albo", "anac"] as const).map(
+              (key) =>
+                bySource[key].length > 0 && (
+                  <button
+                    type="button"
+                    key={key}
+                    aria-pressed={source === key}
+                    aria-controls="journey-events"
+                    onClick={() => setSource(key)}
+                  >
+                    {key === "all"
+                      ? "Tutte le fonti"
+                      : key === "albo"
+                        ? "Solo Albo"
+                        : "Solo ANAC"}
+                    <span>{bySource[key].length}</span>
+                  </button>
+                ),
+            )}
+          </div>
+        )}
       <div
         className="journey-steps"
         role="group"
@@ -251,7 +288,8 @@ export function ContractTrail({
           incerti dalla ricostruzione.
         </p>
       )}
-      {journey.project &&
+      {source === "all" &&
+        journey.project &&
         (!selected || selected === "programma" || selected === "progetto") && (
           <Link
             className="journey-project"
@@ -281,18 +319,16 @@ export function ContractTrail({
           </ol>
         ) : (
           <p className="journey-intro">
-            {stopped && downstream
-              ? "Nessun passaggio successivo risulta nelle fonti."
-              : "Non abbiamo collegato atti per questa fase. Potrebbe non essere prevista o non essere visibile nei dati raccolti."}
+            {source !== "all"
+              ? "Nessun riscontro per questa fase nella fonte selezionata. Prova a consultare tutte le fonti."
+              : stopped && downstream
+                ? "Nessun passaggio successivo risulta nelle fonti."
+                : "Non abbiamo collegato atti per questa fase. Potrebbe non essere prevista o non essere visibile nei dati raccolti."}
           </p>
         )}
       </div>
-      {selected && (
-        <button
-          className="journey-all"
-          type="button"
-          onClick={() => setSelected(null)}
-        >
+      {!complete && (
+        <button className="journey-all" type="button" onClick={showAll}>
           Mostra tutta la cronologia
         </button>
       )}

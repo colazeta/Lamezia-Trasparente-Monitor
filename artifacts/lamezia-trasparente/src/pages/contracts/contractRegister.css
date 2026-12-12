@@ -296,3 +296,39 @@ td.ledger-price { font-size: 1.02rem; font-weight: 600; }
 .contract-paging button { color:hsl(var(--primary)); font-weight:600; min-height:2.75rem; min-width:4rem; }
 .contract-paging button:hover:enabled { text-decoration:underline; }
 .contract-paging button:disabled { color:hsl(var(--muted-foreground)); opacity:.7; }
+.contract-source-picker {
+  display: flex;
+  gap: clamp(.625rem, 3vw, 2rem);
+  margin-bottom: 1.15rem;
+  border-bottom: var(--register-rule);
+}
+.contract-source-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 3px solid transparent;
+  min-height: 3rem;
+  font-size: .965rem;
+  font-weight: 600;
+}
+.contract-source-picker button span {
+  font-size: .85rem;
+  font-weight: 500;
+  border-radius: .5rem;
+  padding: .1rem .42rem;
+  background: hsl(var(--muted));
+}
+.contract-source-picker button:is(:hover, [aria-pressed=true]) {
+  color: hsl(var(--primary));
+  border-color: currentColor;
+}
+.contract-source-picker [aria-pressed=true] span {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+@media (max-width: 34rem) {
+  .contract-source-picker { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .25rem; }
+  .contract-source-picker button { flex-flow: column; font-size: .85rem; padding-bottom: .5rem; gap: .25rem; }
+}

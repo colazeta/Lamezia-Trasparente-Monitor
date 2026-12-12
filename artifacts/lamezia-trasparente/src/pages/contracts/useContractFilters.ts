@@ -6,6 +6,7 @@ import { useSearch } from "wouter";
 const defaults = {
   q: "",
   fase: "all",
+  fonte: "auto",
   anno: "all",
   pagina: "1",
   ordine: "recenti",
@@ -26,6 +27,8 @@ function valueOf(params: URLSearchParams, name: Filter) {
   const value = params.get(name);
   if (!value) return defaults[name];
   switch (name) {
+    case "fonte":
+      return ["tutte", "albo", "anac"].includes(value) ? value : "auto";
     case "fase":
       return isFilter(value) ? value : "all";
     case "anno":
@@ -81,8 +84,18 @@ function valueOf(params: URLSearchParams, name: Filter) {
 export function useContractFilters() {
   const params = new URLSearchParams(useSearch());
   const read = (name: Filter) => valueOf(params, name);
-  function update(name?: Filter, value?: string) {
+  // Preserve old links that search the full register. New interactions keep
+  // the visible source explicit, including while clearing an individual field.
+  const source =
+    read("fonte") !== "auto"
+      ? read("fonte")
+      : (Object.keys(defaults) as Filter[]).some((k) => read(k) !== defaults[k])
+        ? "tutte"
+        : "albo";
+  function update(name?: Filter, value?: string, keepSource?: string) {
     const url = new URL(window.location.href);
+    if (name === "fonte") url.searchParams.delete("anno");
+    else if (name && keepSource) url.searchParams.set("fonte", keepSource);
     if (name !== "pagina") url.searchParams.delete("pagina");
     if (!name) {
       for (const key of Object.keys(defaults)) url.searchParams.delete(key);
@@ -93,5 +106,5 @@ export function useContractFilters() {
     }
     window.history.replaceState(window.history.state, "", url);
   }
-  return { read, update };
+  return { read, update, source };
 }

@@ -16,6 +16,12 @@ const overview = [
   ["esecuzione", "Riscontri di esecuzione"],
   ["chiusura", "Riscontri di chiusura"],
 ] as const;
+const municipalOverview = [
+  ["affidamenti", "Affidamenti nell’Albo"],
+  ["liquidazioni", "Liquidazioni"],
+  ["proroghe", "Proroghe tecniche"],
+  ["fonti", "Anche in ANAC"],
+] as const;
 const groups: [string, EvidenceFilter[]][] = [
   [
     "Preparazione e scelta",
@@ -23,6 +29,7 @@ const groups: [string, EvidenceFilter[]][] = [
       "programma",
       "progetto",
       "procedura",
+      "diretti",
       "aperta",
       "offerenti",
       "un-offerente",
@@ -32,6 +39,8 @@ const groups: [string, EvidenceFilter[]][] = [
   [
     "Esito e contratto",
     [
+      "affidamenti",
+      "aggiudicata",
       "esiti",
       "interrotta",
       "senza-esito",
@@ -44,6 +53,8 @@ const groups: [string, EvidenceFilter[]][] = [
   [
     "Lavori, servizi e forniture",
     [
+      "esecuzione",
+      "chiusura",
       "avvio",
       "urgenza",
       "sal",
@@ -51,6 +62,7 @@ const groups: [string, EvidenceFilter[]][] = [
       "varianti",
       "impegni",
       "sospensioni",
+      "proroghe",
       "liquidazioni",
       "pagamenti",
       "collaudo",
@@ -81,6 +93,7 @@ export function SourceCredit({
 
 type Props = {
   rows: Journey[];
+  municipal?: boolean;
   onExample?: () => void;
   years: string[];
   year: string;
@@ -93,6 +106,7 @@ type Props = {
 
 export function ContractObserver({
   rows,
+  municipal,
   onExample,
   years,
   year,
@@ -102,6 +116,7 @@ export function ContractObserver({
   awardsAt,
   executionAt,
 }: Props) {
+  const metrics = municipal ? municipalOverview : overview;
   const [expanded, expand] = useState(false);
   const known = rows.filter((row) => row.method).length;
   const openTenders = rows.filter(
@@ -114,9 +129,11 @@ export function ContractObserver({
   return (
     <section className="journey-observer" aria-labelledby="observation-title">
       <div className="observation-head">
-        <h2 id="observation-title">Come procede Lamezia?</h2>
+        <h2 id="observation-title">
+          {municipal ? "Cosa emerge dagli atti?" : "Come procede Lamezia?"}
+        </h2>
         <label>
-          Pubblicazione ANAC
+          {municipal ? "Ultimo atto dell’Albo" : "Pubblicazione ANAC"}
           <select value={year} onChange={(e) => onYear(e.target.value)}>
             <option value="all">Tutti gli anni</option>
             {years.map((y) => (
@@ -128,7 +145,7 @@ export function ContractObserver({
         </label>
       </div>
       <div className="observation-metrics">
-        {overview.map(([key, label]) => {
+        {metrics.map(([key, label]) => {
           const total = key === "diretti" ? known : rows.length;
           const n = count(key);
           return (
@@ -182,22 +199,24 @@ export function ContractObserver({
           {groups.map(([group, keys]) => (
             <section key={group}>
               <h3>{group}</h3>
-              {keys.map((key) => (
-                <button
-                  type="button"
-                  key={key}
-                  onClick={() => select(key)}
-                  aria-pressed={selected === key}
-                >
-                  {filters[key]}
-                  <strong>
-                    {count(key)}
-                    {key === "un-offerente" && openTenders > 0
-                      ? " su " + openTenders
-                      : ""}
-                  </strong>
-                </button>
-              ))}
+              {keys
+                .filter((key) => !metrics.some(([k]) => k === key))
+                .map((key) => (
+                  <button
+                    type="button"
+                    key={key}
+                    onClick={() => select(key)}
+                    aria-pressed={selected === key}
+                  >
+                    {filters[key]}
+                    <strong>
+                      {count(key)}
+                      {key === "un-offerente" && openTenders > 0
+                        ? " su " + openTenders
+                        : ""}
+                    </strong>
+                  </button>
+                ))}
             </section>
           ))}
         </div>
@@ -216,11 +235,13 @@ export function ContractObserver({
             proroga prevista come opzione non prova che sia stata esercitata.
           </p>
           <p>
-            L’anno si riferisce alla pubblicazione ANAC del CIG. Sono presenti
-            anche procedure di anni precedenti aggiornate di recente. La
-            copertura varia nel tempo. Un conteggio pari a zero significa che
-            qui non abbiamo trovato riscontri. Non misura la regolarità o il
-            rendimento del Comune.
+            {municipal
+              ? "L’anno si riferisce all’ultimo atto collegato al CIG. Le liquidazioni non provano l’effettivo pagamento."
+              : "L’anno si riferisce alla pubblicazione ANAC del CIG."}{" "}
+            Sono presenti anche procedure di anni precedenti aggiornate di
+            recente. La copertura varia nel tempo. Un conteggio pari a zero
+            significa che qui non abbiamo trovato riscontri. Non misura la
+            regolarità o il rendimento del Comune.
           </p>
           <SourceCredit awardsAt={awardsAt} executionAt={executionAt} />
         </div>
