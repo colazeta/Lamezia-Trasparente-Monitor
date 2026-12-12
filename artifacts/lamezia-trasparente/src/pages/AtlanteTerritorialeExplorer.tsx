@@ -13,35 +13,32 @@ import "leaflet/dist/leaflet.css";
 import {
   AlertTriangle,
   Download,
-  PanelLeftClose,
   ArrowLeft,
   ArrowUpRight,
   ChartColumn,
   ChevronDown,
   ChevronRight,
-  Compass,
-  Database,
   FlaskConical,
   History,
-  Map as MapIcon,
   MapPinned,
-  PanelLeftOpen,
-  Scan,
   Table2,
   Trees,
   Vote,
-  Share2,
   Info,
   ExternalLink,
   Layers,
-  Maximize2,
-  Minimize2,
-  Search,
-  X,
 } from "lucide-react";
 import { AtlasSearch, locality } from "@/components/atlas/AtlasSearch";
 import { AreaDetail } from "@/components/atlas/AreaDetail";
-import { AtlasContext } from "@/components/atlas/AtlasContext";
+import {
+  AtlasHeading,
+  AtlasNavigation,
+  AtlasToolbar,
+  AtlasReset,
+  AtlasTableLink,
+  useAtlasShell,
+} from "@/components/atlas/AtlasShell";
+import { AtlasContext, atlasPadding } from "@/components/atlas/AtlasContext";
 import {
   AtlasIndicatorMenu,
   AtlasPicker,
@@ -55,7 +52,6 @@ import {
   atlasViewHref,
   type AtlasCamera,
 } from "@/lib/spatial/atlasView";
-import "./atlasExplorer.css";
 import { MunicipalHistory } from "@/components/atlas/MunicipalHistory";
 import { CensusSectionsDataView } from "@/components/atlas/CensusSectionsDataView";
 import {
@@ -136,7 +132,7 @@ type GeographicBounds = {
 type SectionLayer = {
   bindTooltip?: (
     content: string,
-    options?: { direction?: "top"; sticky?: boolean },
+    options?: { direction?: "auto"; sticky?: boolean },
   ) => unknown;
   getElement?: () => Element | null;
   on: (...args: unknown[]) => unknown;
@@ -560,31 +556,35 @@ function MapExplorer({
   visibleLayerIds: string[];
 }) {
   const [resetSignal, setResetSignal] = useState(0);
-  const [panel, setPanel] = useState(
-    () =>
-      typeof window === "undefined" ||
-      !window.matchMedia?.("(max-width: 760px)").matches,
+  const visibleLayerIdSet = useMemo(
+    () => new Set(visibleLayerIds),
+    [visibleLayerIds],
   );
-  const [tab, setTab] = useState<"Esplora" | "Livelli" | "Dati">(
-    initial.layers.includes("census-sections") ? "Esplora" : "Livelli",
-  );
+  const showMunicipalBoundary = visibleLayerIdSet.has("municipal-boundary");
+  const showCensusSections = visibleLayerIdSet.has("census-sections");
+  const showConfiscatedAssets = visibleLayerIdSet.has("confiscated-assets");
+  const shell = useAtlasShell({
+    edition: "territory",
+    detail: !!(isDetailOpen && selectedFeature && showCensusSections),
+    onCloseDetail,
+    initialTab: initial.layers.includes("census-sections")
+      ? "Esplora"
+      : "Livelli",
+  });
+  const {
+    panel,
+    setPanel,
+    tab,
+    setTab,
+    panelBody,
+    frame,
+    smallScreen,
+    isFullPageMap,
+    setFullPageMap,
+    closeSmallPanel,
+    closeProfile,
+  } = shell;
   const [names, setNames] = useState(initial.names);
-  const panelBody = useRef<HTMLDivElement>(null);
-  const frame = useRef<HTMLElement>(null);
-  const [smallScreen, setSmallScreen] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      !!window.matchMedia?.("(max-width: 760px)").matches,
-  );
-  useEffect(() => {
-    const query = window.matchMedia?.("(max-width: 760px)");
-    const resize = () => {
-      setSmallScreen(query.matches);
-      setPanel(!query.matches);
-    };
-    query?.addEventListener?.("change", resize);
-    return () => query?.removeEventListener?.("change", resize);
-  }, []);
   const [opacity, setOpacity] = useState(initial.opacity);
   const [pins, setPins] = useState(() =>
     initial.pinned.filter((id) => features.some((f) => getSectionId(f) === id)),
@@ -593,7 +593,6 @@ function MapExplorer({
     features.filter((f) => getSectionId(f) === id),
   );
   const camera = useRef<AtlasCamera | null>(initial.camera);
-  const [shared, setShared] = useState("");
   const [focusBounds, setFocusBounds] = useState<LatLngBoundsExpression | null>(
     null,
   );
@@ -671,52 +670,6 @@ function MapExplorer({
       focusOn([focusRequest]);
     }
   }, [focusRequest]);
-  const [isFullPageMap, setFullPageMap] = useState(false);
-  useEffect(() => {
-    if (!isFullPageMap) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [isFullPageMap]);
-  useEffect(() => {
-    if (shared !== "Link copiato") return;
-    const t = window.setTimeout(() => setShared(""), 2400);
-    return () => window.clearTimeout(t);
-  }, [shared]);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (
-        e.defaultPrevented ||
-        e.isComposing ||
-        e.ctrlKey ||
-        e.metaKey ||
-        e.altKey ||
-        !frame.current
-      )
-        return;
-      const map = frame.current;
-      if (map.getBoundingClientRect().bottom < 100) return;
-      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
-      if (e.key !== "Escape") return;
-      if (shared) setShared("");
-      else if (panel && window.matchMedia?.("(max-width: 760px)").matches)
-        closeTools();
-      else if (isDetailOpen && selectedFeature) closeProfile();
-      else if (isFullPageMap) setFullPageMap(false);
-      else if (panel && map.contains(document.activeElement)) closeTools();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-  const visibleLayerIdSet = useMemo(
-    () => new Set(visibleLayerIds),
-    [visibleLayerIds],
-  );
-  const showMunicipalBoundary = visibleLayerIdSet.has("municipal-boundary");
-  const showCensusSections = visibleLayerIdSet.has("census-sections");
-  const showConfiscatedAssets = visibleLayerIdSet.has("confiscated-assets");
   const municipalBoundaryState = useMunicipalBoundaryAtlasLayer(
     showMunicipalBoundary,
   );
@@ -747,48 +700,10 @@ function MapExplorer({
     );
   }
 
-  const isMobile = () => window.matchMedia?.("(max-width: 760px)").matches;
-  const closeSmallPanel = () => {
-    if (isMobile()) setPanel(false);
-  };
   const selectOnMap = (id: string) => {
     onSectionSelect(id);
     if (window.matchMedia?.("(max-width: 1070px)").matches) setPanel(false);
   };
-  function closeProfile() {
-    onCloseDetail();
-    requestAnimationFrame(() =>
-      frame.current
-        ?.querySelector<HTMLButtonElement>(".atlas-reopen")
-        ?.focus({ preventScroll: true }),
-    );
-  }
-  function closeTools() {
-    setPanel(false);
-    requestAnimationFrame(() =>
-      frame.current
-        ?.querySelector<HTMLButtonElement>(".atlas-open")
-        ?.focus({ preventScroll: true }),
-    );
-  }
-  function openTools(which: typeof tab, search = false) {
-    setTab(which);
-    setPanel(true);
-    if (window.matchMedia?.("(max-width: 1070px)").matches) onCloseDetail();
-    if (panelBody.current) panelBody.current.scrollTop = 0;
-    requestAnimationFrame(() => {
-      if (search)
-        frame.current
-          ?.querySelector<HTMLInputElement>(".atlas-search input")
-          ?.focus({ preventScroll: true });
-      else
-        frame.current
-          ?.querySelector<HTMLButtonElement>(
-            ".atlas-panel [aria-pressed=true].atlas-tab",
-          )
-          ?.focus({ preventScroll: true });
-    });
-  }
   function go(id: string) {
     setFullPageMap(false);
     closeSmallPanel();
@@ -815,8 +730,8 @@ function MapExplorer({
   const placeStats = buildAtlanteDistribution(
     placeSections.map((f) => readIndicatorValue(f, activeIndicator)),
   );
-  async function share() {
-    const href =
+  function shareUrl() {
+    return (
       window.location.origin +
       atlasBasePath +
       atlasViewHref(
@@ -834,40 +749,9 @@ function MapExplorer({
           camera: camera.current,
         },
         focusConfiscatedAssetId,
-      );
-    try {
-      await navigator.clipboard.writeText(href);
-      setShared("Link copiato");
-    } catch {
-      setShared(href);
-    }
+      )
+    );
   }
-  const tabs = (mobile = false) => (
-    <div
-      className={mobile ? "atlas-dock" : "atlas-tabs"}
-      role="group"
-      aria-label="Strumenti dell’Atlante"
-    >
-      {(
-        [
-          ["Esplora", Compass],
-          ["Livelli", Layers],
-          ["Dati", Database],
-        ] as const
-      ).map(([name, Icon]) => (
-        <button
-          key={name}
-          type="button"
-          aria-pressed={panel && tab === name}
-          className="atlas-tab"
-          onClick={() => openTools(name)}
-        >
-          <Icon size={17} aria-hidden />
-          {name}
-        </button>
-      ))}
-    </div>
-  );
   const currentLabel =
     activeIndicator.label +
     (dataStatus === "official" && !activeIndicator.period ? " · 2023" : "");
@@ -885,127 +769,39 @@ function MapExplorer({
       <h2 className="sr-only" id="atlante-map-title">
         Mappa interattiva dell’Atlante territoriale
       </h2>
-      {!panel && (
-        <button
-          type="button"
-          className="atlas-open"
-          aria-label="Cerca e scegli livelli"
-          onClick={() =>
-            openTools(
-              showCensusSections ? "Esplora" : "Livelli",
-              !!isMobile() && showCensusSections,
-            )
-          }
-        >
-          <PanelLeftOpen size={19} aria-hidden />
-          <Search size={19} aria-hidden />
-          <span>Atlante territoriale</span>
-          <span>
-            {showCensusSections && dataStatus === "official"
-              ? "Cerca nell’Atlante"
-              : "Apri l’Atlante"}
-          </span>
-        </button>
-      )}
-      <div className="atlas-toolbar" inert={smallScreen && panel}>
-        {dataStatus === "official" && (
-          <button
-            type="button"
-            className="atlas-share-button"
-            aria-label="Copia link alla mappa"
-            title="Copia link alla mappa"
-            onClick={() => void share()}
-          >
-            <Share2 size={17} aria-hidden />
-            <span>Condividi</span>
-          </button>
-        )}
-        {showCensusSections && (
-          <UtilityButton
-            label="Scarica mappa censuaria in SVG"
-            onClick={() =>
-              downloadMapSvg({
-                activeIndicator,
-                bounds,
-                dataStatus,
-                features,
-                metadata,
-                summary,
-                scale,
-                symbols,
-                circles,
-              })
-            }
-          >
-            <Download className="h-3.5 w-3.5" />
-          </UtilityButton>
-        )}
-        <UtilityButton
-          label={isFullPageMap ? "Esci dalla pagina intera" : "Pagina intera"}
-          pressed={isFullPageMap}
-          onClick={() => setFullPageMap(!isFullPageMap)}
-        >
-          {isFullPageMap ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
-        </UtilityButton>
-      </div>
-      {shared && (
-        <div
-          role="status"
-          className="atlas-share rounded-xl border border-border bg-card p-3 text-xs shadow-lg"
-        >
-          {shared.startsWith("http") ? (
-            <input
-              readOnly
-              aria-label="Link alla mappa"
-              onFocus={(e) => e.currentTarget.select()}
-              value={shared}
-            />
-          ) : (
-            shared
-          )}
-          <button
-            className="pl-4 underline"
-            type="button"
-            onClick={() => setShared("")}
-          >
-            Chiudi
-          </button>
-        </div>
-      )}
-      {showCensusSections && (
-        <button
-          className="atlas-skip sr-only focus:not-sr-only"
-          type="button"
-          onClick={() => go("atlante-dati-censuari")}
-        >
-          Salta la mappa e consulta la tabella
-        </button>
-      )}
-      {!panel && !hasDetail && tabs(true)}
+      <AtlasToolbar
+        shell={shell}
+        search={showCensusSections && dataStatus === "official"}
+        href={dataStatus === "official" ? shareUrl : undefined}
+        downloadLabel="Scarica mappa censuaria in SVG"
+        download={
+          showCensusSections
+            ? () =>
+                downloadMapSvg({
+                  activeIndicator,
+                  bounds,
+                  dataStatus,
+                  features,
+                  metadata,
+                  summary,
+                  scale,
+                  symbols,
+                  circles,
+                })
+            : undefined
+        }
+        table={
+          showCensusSections ? () => go("atlante-dati-censuari") : undefined
+        }
+      />
+      {!panel && !hasDetail && <AtlasNavigation shell={shell} mobile />}
       {panel && (
         <div
           className="atlas-panel"
           role="region"
           aria-label="Esplora la città"
         >
-          <div className="atlas-panel-heading">
-            <span className="atlas-emblem">
-              <MapIcon size={22} strokeWidth={1.85} aria-hidden />
-            </span>
-            <div>
-              <p>Atlante territoriale</p>
-              <span>Lamezia Terme</span>
-            </div>
-            <button
-              type="button"
-              aria-label="Nascondi pannello"
-              title="Nascondi pannello"
-              onClick={closeTools}
-            >
-              <PanelLeftClose size={19} />
-              <X size={20} />
-            </button>
-          </div>
+          <AtlasHeading shell={shell} />
           {showCensusSections && dataStatus === "official" && (
             <AtlasSearch
               features={features}
@@ -1042,7 +838,7 @@ function MapExplorer({
               }}
             />
           )}
-          {tabs()}
+          <AtlasNavigation shell={shell} />
           <div ref={panelBody} className="atlas-panel-body">
             {!showCensusSections && tab !== "Dati" && (
               <div className="atlas-restore">
@@ -1320,25 +1116,14 @@ function MapExplorer({
             )}
           </div>
           {showCensusSections && tab !== "Dati" && (
-            <button
-              type="button"
-              className="atlas-table-link"
-              aria-label="Apri tabella accessibile"
-              onClick={() => go("atlante-dati-censuari")}
-            >
-              <Table2 size={17} aria-hidden /> Tabella delle sezioni{" "}
-              <span>{features.length}</span>
-              <ChevronRight size={16} aria-hidden />
-            </button>
+            <AtlasTableLink onClick={() => go("atlante-dati-censuari")}>
+              {features.length}
+            </AtlasTableLink>
           )}
         </div>
       )}
       <div className="atlas-canvas" inert={smallScreen && panel}>
-        <div className="atlas-tools">
-          <UtilityButton label="Reimposta vista" onClick={reset}>
-            <Scan size={20} />
-          </UtilityButton>
-        </div>
+        <AtlasReset reset={reset} />
         <label className="atlas-basemap">
           <Layers className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
           <span>Sfondo</span>
@@ -1782,31 +1567,6 @@ function scaleLabel(
   return (i ? "> " + n(scale[i - 1].max) + " e " : "") + "≤ " + n(scale[i].max);
 }
 
-function UtilityButton({
-  children,
-  label,
-  onClick,
-  pressed,
-}: {
-  children: React.ReactNode;
-  label: string;
-  onClick: () => void;
-  pressed?: boolean;
-}) {
-  return (
-    <button
-      aria-label={label}
-      aria-pressed={pressed}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-      onClick={onClick}
-      title={label}
-      type="button"
-    >
-      {children}
-    </button>
-  );
-}
-
 function MapViewResetter({
   bounds,
   resetSignal,
@@ -1867,22 +1627,7 @@ function MapViewResetter({
       map.fitBounds(focusBounds ?? bounds, {
         maxZoom: 16,
         animate: false,
-        paddingTopLeft: [
-          mobile ? 12 : panel ? left + 12 : 24,
-          mobile ? (focus ? 108 : 68) : focus ? 94 : 35,
-        ],
-        paddingBottomRight: [
-          mobile ? 12 : detail && focus ? 390 : 48,
-          mobile
-            ? detail
-              ? bottom + 18
-              : 170
-            : focus
-              ? 110
-              : size?.x < 1240 && panel
-                ? 120
-                : 48,
-        ],
+        ...atlasPadding(size, panel, detail, focus),
       });
     } else if (map.panBy) {
       const dx = mobile
@@ -2031,11 +1776,17 @@ function bindSectionLayer({
     activeIndicator.unitLabel,
   )}`;
 
-  layer.bindTooltip?.(escapeXml(label), { direction: "top", sticky: true });
+  const touch = window.matchMedia?.(
+    "(hover: none) and (pointer: coarse)",
+  ).matches;
+  if (!touch)
+    layer.bindTooltip?.(escapeXml(label), { direction: "auto", sticky: true });
   layer.on({
     click: () => onSectionSelect(sectionId),
     mouseout: () => setHoveredSectionId(null),
-    mouseover: () => setHoveredSectionId(sectionId),
+    mouseover: () => {
+      if (!touch) setHoveredSectionId(sectionId);
+    },
   });
   layer.on("add", () => {
     const element = layer.getElement?.();
