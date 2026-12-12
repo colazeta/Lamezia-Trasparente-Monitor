@@ -75,18 +75,18 @@ function basis(r: ContractReference) {
 }
 
 export function distributionItems(
-  visible: { id: number; cig?: string | null }[],
+  visible: { id: number; cig?: string | null; title?: string }[],
   refs: ContractReferences,
   journeys: Journeys,
   measure: Measure,
 ) {
-  const selected = new Set<string>(),
+  const selected = new Map<string, string | undefined>(),
     items: Item[] = [];
   for (const contract of visible) {
     const row = getJourney(contract, journeys),
       cig = contract.cig;
     if (!row || !cig || selected.has(cig)) continue;
-    selected.add(cig);
+    selected.set(cig, contract.title);
     if (
       measure === "award" &&
       row.awardAmount &&
@@ -96,7 +96,7 @@ export function distributionItems(
       items.push({
         lots: [{ cig, id: row.id }],
         amount: row.awardAmount,
-        title: row.headline || "Aggiudicazione",
+        title: row.headline || contract.title || "Aggiudicazione",
       });
   }
   if (measure === "award") return items;
@@ -135,7 +135,9 @@ export function distributionItems(
       year: first.year,
       title:
         cigs.length === 1
-          ? journeys[lead].headline || "Gara"
+          ? journeys[lead].headline ||
+            selected.get(lead) ||
+            "Gara " + refs[lead].tenderId
           : "Gara " + refs[lead].tenderId + " · " + cigs.length + " lotti",
       lots: cigs.map((cig) => ({ cig, id: journeys[cig].id })),
     });

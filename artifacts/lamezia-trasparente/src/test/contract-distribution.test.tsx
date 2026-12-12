@@ -1,8 +1,9 @@
-import { it, expect } from "vitest";
+import { it, expect, afterEach } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { distributionItems, histogram } from "@/lib/contractDistribution";
 import type { ContractReference } from "@/lib/contractIndex";
 import { ContractDistribution } from "@/pages/contracts/ContractDistribution";
+afterEach(() => window.history.replaceState({}, "", "/contratti"));
 const lot: ContractReference = {
   day: null,
   source: "ANAC",
@@ -114,5 +115,33 @@ it("links a column to the original files and resets it on metric changes", () =>
     "/contratti/1",
   );
   fireEvent.click(screen.getByRole("button", { name: "Aggiudicazioni" }));
+  expect(screen.queryByRole("link", { name: "CIG A" })).toBeNull();
+});
+
+it("restores shared limits and links to the matching CIG", () => {
+  window.history.replaceState(
+    {},
+    "",
+    "/contratti?grafico=it&fascia=10&soglia=140000",
+  );
+  render(
+    <ContractDistribution
+      contracts={contracts}
+      refs={{ A: { ...lot, tenderTotal: 139999 } }}
+      journeys={journeys}
+    />,
+  );
+  expect(
+    screen.getByRole("button", { name: "Affidamento diretto" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByLabelText("Intervallo del grafico")).toHaveValue("10");
+  fireEvent.click(
+    screen.getByRole("button", { name: /^Da 137\.200.*a meno di 140\.000/ }),
+  );
+  expect(screen.getByRole("link", { name: "CIG A" })).toBeVisible();
+  fireEvent.change(screen.getByLabelText("Intervallo del grafico"), {
+    target: { value: "50" },
+  });
+  expect(new URLSearchParams(window.location.search).get("fascia")).toBe("50");
   expect(screen.queryByRole("link", { name: "CIG A" })).toBeNull();
 });

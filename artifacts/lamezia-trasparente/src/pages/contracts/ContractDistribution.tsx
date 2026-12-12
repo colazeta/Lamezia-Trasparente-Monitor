@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "wouter";
+import { useState, useEffect, useRef } from "react";
+import { Link, useSearch } from "wouter";
 import { ChartColumnIncreasing, X } from "lucide-react";
 import {
   distributionItems,
@@ -23,7 +23,26 @@ type Props = {
 };
 
 export function ContractDistribution(props: Props) {
-  const [mode, setMode] = useState<Measure>("eu");
+  const params = new URLSearchParams(useSearch());
+  const view = params.get("grafico");
+  const mode: Measure = view === "it" || view === "award" ? view : "eu";
+  const firstView = useRef(view);
+  useEffect(() => {
+    if (!firstView.current || !Object.hasOwn(modes, firstView.current)) return;
+    const frame = requestAnimationFrame(() =>
+      document.getElementById("distribuzione-importi")?.scrollIntoView(),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  function change(m: Measure, range?: number, limit?: number) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("grafico", m);
+    if (range) url.searchParams.set("fascia", String(range));
+    else url.searchParams.delete("fascia");
+    if (limit) url.searchParams.set("soglia", String(limit));
+    else url.searchParams.delete("soglia");
+    window.history.replaceState(window.history.state, "", url);
+  }
   return (
     <section
       className="cdist"
@@ -42,7 +61,7 @@ export function ContractDistribution(props: Props) {
               type="button"
               key={m}
               aria-pressed={m === mode}
-              onClick={() => setMode(m)}
+              onClick={() => m !== mode && change(m)}
             >
               {modes[m]}
             </button>
@@ -51,7 +70,9 @@ export function ContractDistribution(props: Props) {
       </div>
       <DistributionChart
         {...props}
-        key={mode + props.contracts.map((c) => c.id).join(",")}
+        key={params.toString() + props.contracts.map((c) => c.id).join(",")}
+        params={params}
+        change={change}
         mode={mode}
       />
       <details className="cdist-method">
@@ -107,18 +128,27 @@ export function ContractDistribution(props: Props) {
 }
 function DistributionChart({
   mode,
+  params,
+  change,
   contracts,
   refs,
   journeys,
-}: Props & { mode: Measure }) {
+}: Props & {
+  mode: Measure;
+  params: URLSearchParams;
+  change: (m: Measure, r: number, t: number) => void;
+}) {
   const awards = mode === "award";
-  const [limit, setLimit] = useState(0),
-    [range, setRange] = useState(awards ? 250000 : 50);
+  const ranges = awards ? [50000, 250000, 1000000, 5000000] : [10, 20, 50, 100];
+  const range =
+    ranges.find((r) => String(r) === params.get("fascia")) ??
+    (awards ? 250000 : 50);
   const [selected, setSelected] = useState<number | null>(null);
   const all = distributionItems(contracts, refs, journeys, mode);
   const limits = [...new Set(all.flatMap((a) => a.threshold ?? []))].sort(
     (a, b) => a - b,
   );
+  const limit = limits.find((t) => String(t) === params.get("soglia")) ?? 0;
   const items = all.filter((a) => !limit || a.threshold === limit);
   const { bins, low, high } = histogram(items, range);
   const peak = Math.max(1, ...bins.map((b) => b.length));
@@ -162,18 +192,20 @@ function DistributionChart({
     <>
       <div className="cdist-controls">
         <p role="status">
-          <strong>{unit(items.length)}</strong>{" "}
-          {awards ? "con importo aggiudicato" : "confrontabili"} ·{" "}
-          {contracts.length} contratti nei filtri
+          <strong>{unit(above + below)} nel grafico</strong> · {items.length}{" "}
+          {awards
+            ? "con importo aggiudicato"
+            : items.length === 1
+              ? "confrontabile"
+              : "confrontabili"}{" "}
+          su {contracts.length}{" "}
+          {contracts.length === 1 ? "contratto" : "contratti"}
         </p>
         {!awards && (
           <select
             aria-label="Soglia di riferimento"
             value={limit}
-            onChange={(e) => {
-              setLimit(Number(e.target.value));
-              setSelected(null);
-            }}
+            onChange={(e) => change(mode, range, Number(e.target.value))}
           >
             <option value={0}>
               {mode === "eu" ? "Tutte le soglie UE" : "Limiti italiani"}
@@ -193,18 +225,13 @@ function DistributionChart({
         <select
           aria-label="Intervallo del grafico"
           value={range}
-          onChange={(e) => {
-            setRange(Number(e.target.value));
-            setSelected(null);
-          }}
+          onChange={(e) => change(mode, Number(e.target.value), limit)}
         >
-          {(awards ? [50000, 250000, 1000000, 5000000] : [10, 20, 50, 100]).map(
-            (r) => (
-              <option key={r} value={r}>
-                {awards ? "Fino a " + formatEuro(r) : "±" + r + "%"}
-              </option>
-            ),
-          )}
+          {ranges.map((r) => (
+            <option key={r} value={r}>
+              {awards ? "Fino a " + formatEuro(r) : "±" + r + "%"}
+            </option>
+          ))}
         </select>
       </div>
       {!awards && (
@@ -321,7 +348,11 @@ function DistributionChart({
                   )}
                   <div>
                     {a.lots.map((l) => (
-                      <Link key={l.cig} href={"/contratti/" + l.id}>
+                      <Link
+                        key={l.cig}
+                        href={"/contratti/" + l.id}
+                        state={{ contractsSearch: window.location.search }}
+                      >
                         CIG {l.cig}
                       </Link>
                     ))}

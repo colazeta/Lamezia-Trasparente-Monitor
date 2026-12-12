@@ -346,11 +346,17 @@ export function ProgrammaElettorale({
                     Nessun riscontro successivo alle elezioni collegato finora.
                   </p>
                 )}
-                <h3>Cosa cercare per verificarla</h3>
+                <h3>
+                  {acts.length
+                    ? "Criterio di verifica"
+                    : "Cosa cercare per verificarla"}
+                </h3>
                 <p>{p.riscontro}</p>
                 <p>
                   {promise.implementationStatus === "non_verificabile"
-                    ? "Attuazione da verificare"
+                    ? matches(acts, "risultato")
+                      ? "Risultato documentato. Resta da verificare l’attuazione complessiva."
+                      : "Attuazione da verificare"
                     : STATUS_LABELS[promise.implementationStatus]}
                 </p>
                 <div className="electoral-links">

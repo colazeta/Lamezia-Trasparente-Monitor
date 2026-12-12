@@ -224,3 +224,40 @@
     margin-top: 0.7rem;
   }
 }
+
+.cdist-head h2 {
+  flex-wrap: nowrap;
+  line-height: 1.16;
+}
+.cdist-head svg {
+  flex: none;
+}
+.cdist-selection > div {
+  flex-wrap: nowrap;
+}
+.cdist-selection button {
+  flex: none;
+}
+.cdist-footer {
+  column-gap: 0.8rem;
+}
+@media (max-width: 380px) {
+  .cdist-head div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 1.2fr);
+    width: 100%;
+    gap: 0;
+  }
+  .cdist-head button {
+    font-size: 0.77rem;
+    padding: 0.1rem;
+    line-height: 1.2;
+  }
+  .cdist-head h2 {
+    font-size: 1.2rem;
+  }
+  .cdist-controls select:first-of-type:not(:last-of-type) {
+    flex: 1;
+    min-width: 0;
+  }
+}

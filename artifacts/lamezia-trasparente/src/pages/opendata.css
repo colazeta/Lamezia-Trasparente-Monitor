@@ -284,15 +284,11 @@
   .od-list, .od-themes, .od-formats { width: 100%; }
   .od-list-heading { flex-wrap: wrap; gap: .3rem .6rem; }
   .od-topics {
-    display: flex;
-    gap: .25rem;
-    overflow-x: auto;
-    padding: .4rem;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: .32rem;
+    padding: .5rem 0;
   }
-  .od-topics .od-topic { flex: none; scroll-snap-align: start; border: var(--od-rule); }
-  .od-topic { min-height: 2.75rem; gap: .45rem; padding: .35rem .5rem; font-size: .875rem; }
+  .od-topic { min-width: 0; min-height: 44px; gap: .45rem; padding: .35rem .5rem; border: var(--od-rule); font-size: .875rem; }
   .od-topic .od-symbol svg { width: 1rem; height: 1rem; }
   .od-amount { font-size: .8rem; }
   .od-head { display: block; }
@@ -309,6 +305,9 @@
 }
 @media (max-width: 24rem) {
   .od-long { display: none; }
+  .od-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .od-topic { font-size: .81rem; gap: .3rem; padding-inline: .35rem; overflow-wrap: anywhere; }
+  .od-topic .od-amount { font-size: .76rem; }
   .od-lookup input::placeholder { font-size: .8rem; }
   .od-files { margin-inline: .7rem; }
   .od-row { padding-inline: .7rem; }
