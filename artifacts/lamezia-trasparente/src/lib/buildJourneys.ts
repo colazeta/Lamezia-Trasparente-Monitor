@@ -22,7 +22,7 @@ import { calvarioActs } from "./contractCalvario";
 import { priorActs } from "./contractPriorActs";
 import { earlierPdf } from "./contractEarlierPdf";
 import { delegatedActs } from "./contractDelegatedActs";
-import { buyerActs, buyerOutcome } from "./contractBuyerActs";
+import { buyerActs, buyerLot, buyerOutcome } from "./contractBuyerActs";
 import { contractPlan } from "./contractPlans";
 
 type Award = {
@@ -243,6 +243,11 @@ export function buildJourneys(
         url: act.url,
       });
     }
+    const lot = buyerLot(cig);
+    if (lot && !row.headline) {
+      row.headline = lot.title;
+      row.tenderTitle = true;
+    }
     if (cig === "93507399EC")
       row.headline =
         "Bonifica e messa in sicurezza dell’ex discarica di località Bagni";
@@ -333,6 +338,7 @@ export function buildJourneys(
             : heading;
       }
     }
+    if (cig === "93507399EC" || cig === "9476260921") row.tenderTitle = true;
     const localFacts = [
       ...earlierPdf(cig),
       ...priorActs(cig),

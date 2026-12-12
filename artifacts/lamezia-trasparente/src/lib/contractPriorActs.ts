@@ -258,12 +258,12 @@ const reviewed: Record<string, Citation[]> = {
       cigPage: 5,
       steps: [
         {
-          kind: "selection",
+          kind: "invitation",
           date: "2025-01-02",
           page: 3,
           label:
             "Invito alla trattativa diretta sul MePA per la direzione lavori allo stadio Rocco Riga",
-          note: "Richiesta di offerta n. 4982684.",
+          note: "Richiesta di offerta n. 4982684. Il CUP sul frontespizio è diverso da quello riportato nella parte dispositiva a pagina 5. Il collegamento è basato sul CIG.",
         },
         {
           kind: "checks",
@@ -366,7 +366,7 @@ const reviewed: Record<string, Citation[]> = {
       cigPage: 3,
       steps: [
         {
-          kind: "selection",
+          kind: "invitation",
           date: "2024-09-10",
           page: 3,
           label:

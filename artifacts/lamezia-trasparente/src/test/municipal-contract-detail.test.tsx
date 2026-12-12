@@ -203,12 +203,14 @@ describe("Contract detail by spending and process", () => {
       cpvCode: "99999999",
       cpvDescription: "CPV generico",
       tenderId,
+      lotCount: 6,
       secondaryCpvs: [{ code: "00000000" }],
     };
     render(<ContractStoryline />);
     const codes = within(screen.getByRole("region", { name: "Dati di gara" }));
     expect(codes.getByText("Non disponibile")).toBeVisible();
     expect(codes.getByText(tenderId)).not.toBeVisible();
+    expect(codes.getByRole("link", { name: "Cerca i 6 lotti della gara" })).toHaveAttribute("href", "/contratti?q=" + tenderId);
     fireEvent.click(codes.getByText("Altri dati di gara"));
     expect(codes.getByRole("link", { name: /Gara 62c87bdd/ })).toHaveAttribute(
       "href",

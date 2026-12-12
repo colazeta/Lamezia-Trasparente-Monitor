@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { buyerActs, buyerPages } from "./contractBuyerActs";
+import { buyerActs, buyerPages, buyerLot } from "./contractBuyerActs";
 import { verifyBuyerPage } from "../../../../scripts/contracts/verifyBuyerActs";
 
 describe("Atti della stazione appaltante", () => {
   it("collega solo CIG espliciti e distingue la pubblicazione sul portale", () => {
     const seen = new Set<string>();
     for (const page of buyerPages) {
+      expect(new Set(page.lots.map((lot) => lot.title)).size).toBe(
+        page.lots.length,
+      );
       for (const { cig } of page.lots) {
         expect(cig).toMatch(/^[A-Z0-9]{10}$/);
         expect(seen.has(cig)).toBe(false);
@@ -39,6 +42,7 @@ describe("Atti della stazione appaltante", () => {
   });
 
   it("tiene separati esiti e avvisi dei sei lotti di Digital Land", () => {
+    expect(buyerLot("BD04E69A2A")?.title).toMatch(/Auto elettriche.*lotto 6/);
     const acts = buyerActs("BD04E69A2A");
     expect(acts.some((act) => act.source.includes("D191026.002"))).toBe(false);
     expect(acts.some((act) => act.kinds.includes("award"))).toBe(false);

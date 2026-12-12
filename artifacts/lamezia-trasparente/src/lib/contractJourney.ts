@@ -83,6 +83,7 @@ export type Journey = {
   anacTitle?: string;
   id: number;
   headline?: string;
+  tenderTitle?: true;
   method: string | null;
   outcome: string | null;
   buyerOutcome?: true;

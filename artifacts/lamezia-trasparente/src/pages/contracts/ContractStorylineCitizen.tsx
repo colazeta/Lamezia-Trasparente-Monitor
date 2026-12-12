@@ -332,7 +332,9 @@ function StorylineContent({
               {source?.contractType
                 ? " Il tipo di contratto è quello dichiarato in ANAC."
                 : process?.type !== "altro" && " Il tipo di contratto è stimato dal CPV o dall’oggetto."}
-              {nationalTitle
+              {journey.tenderTitle
+                ? " Il titolo riassume l’oggetto del lotto indicato negli atti di gara."
+                : nationalTitle
                 ? " Il titolo riprende l’oggetto del lotto in ANAC."
                 : summarized && " Il titolo riassume l’oggetto pubblicato nell’Albo pretorio."}
             </p>

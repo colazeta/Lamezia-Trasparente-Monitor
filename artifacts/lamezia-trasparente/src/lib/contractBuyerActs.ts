@@ -9,6 +9,8 @@ const lamezia = (id: number) =>
 
 type Lot = {
   cig: string;
+  // Short civic title from the lot object. Keep each CIG distinct.
+  title: string;
   acts?: JourneyEvent[];
   award?: [reference: string, date: string];
   notice?: [date: string, title: string];
@@ -108,7 +110,13 @@ export const buyerPages: readonly Page[] = [
   {
     url: reggio(7),
     published: "2024-09-19",
-    lots: [{ cig: "B312BA58C7", award: ["4327", "2024-12-18"] }],
+    lots: [
+      {
+        cig: "B312BA58C7",
+        title: "Mensa nelle scuole dell’infanzia e primarie · 2024–2027",
+        award: ["4327", "2024-12-18"],
+      },
+    ],
     common: [
       {
         kinds: ["programme"],
@@ -135,13 +143,24 @@ export const buyerPages: readonly Page[] = [
     url: reggio(50),
     published: "2024-11-13",
     // The municipal record 2026/2747 already documents the decision and award.
-    lots: [{ cig: "B43A3A975A" }],
+    lots: [
+      {
+        cig: "B43A3A975A",
+        title: "Calabria Food & Tourism Academy · Lavori del primo lotto",
+      },
+    ],
     common: [],
   },
   {
     url: reggio(83),
     published: "2025-01-23",
-    lots: [{ cig: "B54AF21088", award: ["726", "2025-02-26"] }],
+    lots: [
+      {
+        cig: "B54AF21088",
+        title: "Ristrutturazione del Centro per l’impiego in corso Numistrano",
+        award: ["726", "2025-02-26"],
+      },
+    ],
     common: [
       {
         kinds: ["design"],
@@ -171,7 +190,13 @@ export const buyerPages: readonly Page[] = [
   {
     url: reggio(269),
     published: "2025-12-15",
-    lots: [{ cig: "B995BAAB29", award: ["149", "2026-01-19"] }],
+    lots: [
+      {
+        cig: "B995BAAB29",
+        title: "Efficienza energetica del Palazzo di Città",
+        award: ["149", "2026-01-19"],
+      },
+    ],
     common: [
       {
         kinds: ["design"],
@@ -194,9 +219,21 @@ export const buyerPages: readonly Page[] = [
     url: reggio(309),
     published: "2026-03-06",
     lots: [
-      { cig: "BAB04D8A03", award: ["2692", "2026-08-07"] },
-      { cig: "BAB04D9AD6", award: ["2692", "2026-08-07"] },
-      { cig: "BAB04DABA9", award: ["2692", "2026-08-07"] },
+      {
+        cig: "BAB04D8A03",
+        title: "Gestione del nido di via Conforti · Lotto 1",
+        award: ["2692", "2026-08-07"],
+      },
+      {
+        cig: "BAB04D9AD6",
+        title: "Gestione del nido di via Spartivento · Lotto 2",
+        award: ["2692", "2026-08-07"],
+      },
+      {
+        cig: "BAB04DABA9",
+        title: "Gestione del nido di via Giovanni XXIII · Lotto 3",
+        award: ["2692", "2026-08-07"],
+      },
     ],
     common: [
       decision("2025-07-31", 1357),
@@ -209,8 +246,17 @@ export const buyerPages: readonly Page[] = [
     url: reggio(318),
     published: "2026-03-19",
     lots: [
-      { cig: "BADCF087C1", award: ["1817", "2026-05-25"] },
-      { cig: "BADCF09894", award: ["1817", "2026-05-25"] },
+      {
+        cig: "BADCF087C1",
+        title: "Accoglienza e integrazione · Lotto 1, servizi ordinari",
+        award: ["1817", "2026-05-25"],
+      },
+      {
+        cig: "BADCF09894",
+        title:
+          "Accoglienza e integrazione · Lotto 2, minori stranieri non accompagnati",
+        award: ["1817", "2026-05-25"],
+      },
     ],
     common: [
       decision("2025-12-30", 2304),
@@ -222,7 +268,13 @@ export const buyerPages: readonly Page[] = [
   {
     url: reggio(375),
     published: "2026-06-11",
-    lots: [{ cig: "BBFD0397C6", award: ["3304", "2026-10-13"] }],
+    lots: [
+      {
+        cig: "BBFD0397C6",
+        title: "Gestione delle sanzioni della Polizia locale per tre anni",
+        award: ["3304", "2026-10-13"],
+      },
+    ],
     common: [
       {
         kinds: ["design"],
@@ -242,7 +294,13 @@ export const buyerPages: readonly Page[] = [
   {
     url: lamezia(67),
     published: "2026-09-10",
-    lots: [{ cig: "BCE993D62A", award: ["D261026.001", "2026-10-26"] }],
+    lots: [
+      {
+        cig: "BCE993D62A",
+        title: "Gestione dell’area camper in località Capizzaglie",
+        award: ["D261026.001", "2026-10-26"],
+      },
+    ],
     common: [
       {
         ...decision(
@@ -261,36 +319,43 @@ export const buyerPages: readonly Page[] = [
     lots: [
       {
         cig: "BD04E6460B",
+        title: "Sale consiliari · Digital Land, lotto 1",
         acts: digitalCommission,
         award: ["D301026.001", "2026-10-30"],
         notice: ["2026-10-27", "Verbali ed esito del lotto 1"],
       },
       {
         cig: "BD04E656DE",
+        title: "Totem digitali interattivi · Digital Land, lotto 2",
         acts: digitalCommission,
         award: ["D281026.001", "2026-10-28"],
         notice: ["2026-10-23", "Verbali ed esito del lotto 2"],
       },
       {
         cig: "BD04E667B1",
+        title:
+          "Piazze digitali e biciclette elettriche · Digital Land, lotto 3",
         acts: digitalCommission,
         award: ["D291026.002", "2026-10-29"],
         notice: ["2026-10-23", "Verbali ed esito del lotto 3"],
       },
       {
         cig: "BD04E67884",
+        title: "Schermi a LED · Digital Land, lotto 4",
         acts: digitalCommission,
         award: ["D281026.002", "2026-10-28"],
         notice: ["2026-10-21", "Verbali ed esito del lotto 4"],
       },
       {
         cig: "BD04E68957",
+        title: "Videosorveglianza delle aree PIP · Digital Land, lotto 5",
         acts: digitalCommission,
         award: ["D291026.001", "2026-10-29"],
         notice: ["2026-10-23", "Verbali ed esito del lotto 5"],
       },
       {
         cig: "BD04E69A2A",
+        title: "Auto elettriche · Digital Land, lotto 6",
         status: "Deserto",
         notice: [
           "2026-10-05",
@@ -306,6 +371,7 @@ export const buyerPages: readonly Page[] = [
     lots: [
       {
         cig: "BD0E68E7E6",
+        title: "Piattaforma digitale Lametino Digital Land",
         award: ["D281026.003", "2026-10-28"],
         notice: [
           "2026-10-28",
@@ -325,6 +391,7 @@ export const buyerPages: readonly Page[] = [
     lots: [
       {
         cig: "BD5BCB26DE",
+        title: "Prodotti editoriali, grafici e multimediali per Digital Land",
         award: ["D021126.001", "2026-11-02"],
         notice: ["2026-10-28", "Pubblicato il primo verbale di gara"],
       },
@@ -338,15 +405,25 @@ export const buyerPages: readonly Page[] = [
   {
     url: lamezia(110),
     published: "2026-11-28",
-    lots: [{ cig: "BE215BDA1C", status: "Aggiudicazione definitiva" }],
+    lots: [
+      {
+        cig: "BE215BDA1C",
+        title:
+          "Ambiente immersivo per la promozione del territorio e di Smart Arena",
+        status: "Aggiudicazione definitiva",
+      },
+    ],
     common: smartArena,
   },
 ];
 
-export function buyerOutcome(cig: string) {
-  const lot = buyerPages
+export function buyerLot(cig: string) {
+  return buyerPages
     .flatMap((page) => page.lots)
     .find((item) => item.cig === cig);
+}
+export function buyerOutcome(cig: string) {
+  const lot = buyerLot(cig);
   if (lot?.status === "Deserto") return "DESERTA";
   if (lot?.status === "Aggiudicazione definitiva" || lot?.award)
     return "AGGIUDICATA";

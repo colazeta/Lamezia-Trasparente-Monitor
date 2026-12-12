@@ -151,6 +151,13 @@ export function ContractIdentifiers({
             Scheda ANAC <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         )}
+        {tenderId && !shortId && lotCount != null && lotCount > 1 && (
+          <div className="tender-number">
+            <Link href={"/contratti?q=" + encodeURIComponent(tenderId)}>
+              Cerca i {lotCount} lotti della gara
+            </Link>
+          </div>
+        )}
         {shortId && (
           <div className="tender-number">
             Gara <RegisterLink label="Gara" value={shortId} />
