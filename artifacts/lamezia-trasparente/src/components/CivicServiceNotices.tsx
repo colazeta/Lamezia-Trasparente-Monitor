@@ -129,6 +129,12 @@ function RottamazioneNotice() {
         L’avviso riguarda i carichi ammissibili per entrate comunali affidati alla riscossione
         dal 2000 al 2023. La domanda si presenta online sul sito dell’Agenzia delle entrate-Riscossione.
       </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Se fai domanda senza accedere all’area riservata</strong>,
+        conferma subito il link della prima e-mail: dopo 72 ore la richiesta viene annullata.
+        L’e-mail di presa in carico non è la ricevuta: scarica la ricevuta R-DA-2026-ET
+        dal link che AdER ti invia se la documentazione è corretta.
+      </p>
       <div className="mt-1 flex flex-wrap gap-x-5">
         <a className={sourceClass} href={ROTTAMAZIONE_NOTICE}>
           Avviso del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
