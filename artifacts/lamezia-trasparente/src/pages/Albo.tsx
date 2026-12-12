@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, type RefObject } from "react";
-import { useLocation, useSearch } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import {
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -39,6 +40,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import {
   ALBO_ARCHIVED_DOCUMENTS_BY_ID,
   ALBO_PUBLIC_SUPPORT_BODY_HASH,
@@ -965,6 +967,19 @@ export function Albo() {
               non l’elenco corrente. Per gli atti in pubblicazione e i loro
               allegati, apri l’Albo ufficiale.
             </p>
+            {!configuredApiBaseUrl && (
+              <p className="mt-2 text-sm text-muted-foreground">
+                <Link
+                  href="/contratti?fonte=albo"
+                  className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline underline-offset-2"
+                >
+                  Segui i contratti dell’Albo
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>{" "}
+                Il registro riunisce gli atti collegati allo stesso codice di
+                gara (CIG).
+              </p>
+            )}
           </div>
           <div className="albo-actions">
             <Button asChild className="min-h-11 w-full justify-center md:w-auto">

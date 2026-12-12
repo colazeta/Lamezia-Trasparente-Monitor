@@ -65,6 +65,7 @@ const InterventionsMap = lazy(() =>
 const MISSING_EVALUATION_LABEL = "Verifica finale non riscontrata";
 
 function procedureOf(contract: Contract, journey: Journey | null) {
+  if (journey?.localMethod) return "Albo · " + journey.localMethod;
   return journey?.method ? `ANAC: ${journey.method}` : contract.procedureType;
 }
 
@@ -72,7 +73,11 @@ export function Contracts() {
   const listStart = useRef<HTMLDivElement>(null);
   const index = useContractIndex("register");
   const searchInput = useRef<HTMLInputElement>(null);
-  const { read, update } = useContractFilters();
+  const {
+    read,
+    update: setFilter,
+    source: requestedSource,
+  } = useContractFilters();
   const search = read("q");
   const phase = read("fase");
   const year = read("anno");
@@ -128,6 +133,10 @@ export function Contracts() {
   const refs = register?.refs;
   const observation = register?.observation;
   const journeys = observation?.journeys;
+  const source = register?.albo ? requestedSource : "tutte";
+  const municipal = source === "albo";
+  const update = (name?: Parameters<typeof setFilter>[0], value?: string) =>
+    setFilter(name, value, register?.albo ? source : undefined);
   // Static searches also cover verified short titles and CUPs added by the index.
   // An external API remains responsible for its own search and pagination.
   const localSearch = configuredApiBaseUrl
@@ -146,6 +155,14 @@ export function Contracts() {
             contract.cig,
             contract.cup,
             journey?.headline,
+            journey?.anacTitle,
+            journey?.acts
+              ?.map((a) => "Albo " + a.number + " " + a.label)
+              .join(" "),
+            journey?.events
+              .filter((e) => e.source.startsWith("Albo "))
+              .map((e) => e.note)
+              .join(" "),
             journey?.cup,
           ]
             .join(" ")
@@ -177,20 +194,28 @@ export function Contracts() {
     ],
   );
 
-  const publicationYear = (contract: Contract) =>
-    (contract.cig && refs?.[contract.cig]?.publication?.slice(0, 4)) ||
-    "senza-data";
+  const hasAct = (c: Contract) => !!getJourney(c, journeys)?.acts?.length;
+  const fromAlbo = contracts.filter(hasAct).length;
+  const bySource =
+    source === "tutte"
+      ? contracts
+      : contracts.filter((c) => hasAct(c) === municipal);
+  const publicationYear = (contract: Contract) => {
+    const reference = contract.cig ? refs?.[contract.cig] : null;
+    return (
+      (municipal ? reference?.day : reference?.publication)?.slice(0, 4) ||
+      "senza-data"
+    );
+  };
   const years = Array.from(
     new Set([
       ...(year !== "all" ? [year] : []),
-      ...Object.values(refs ?? {}).map(
-        (r) => r.publication?.slice(0, 4) ?? "senza-data",
-      ),
+      ...bySource.map(publicationYear),
     ]),
   ).sort((a, b) =>
     a === "senza-data" ? 1 : b === "senza-data" ? -1 : b.localeCompare(a),
   );
-  const cohort = contracts.filter((contract) => {
+  const cohort = bySource.filter((contract) => {
     if (year !== "all" && publicationYear(contract) !== year) return false;
     const journey = getJourney(contract, journeys);
     if (
@@ -228,7 +253,9 @@ export function Contracts() {
     );
   });
   const selectedRows = cohort.flatMap((c) => getJourney(c, journeys) ?? []);
-  const unavailableFilter = !observation && (phase !== "all" || year !== "all");
+  const unavailableFilter =
+    (!observation && (phase !== "all" || year !== "all")) ||
+    (!register?.albo && (read("fonte") === "albo" || read("fonte") === "anac"));
   const visibleContracts =
     phase === "all"
       ? cohort
@@ -275,9 +302,16 @@ export function Contracts() {
       const second = Date.parse(referenceDay(b, refs) ?? "");
       if (!Number.isFinite(first) || !Number.isFinite(second))
         return Number(Number.isFinite(second)) - Number(Number.isFinite(first));
+      if (first === second && municipal) {
+        const firstAct = getJourney(a, journeys)?.acts?.[0]?.number ?? "";
+        const secondAct = getJourney(b, journeys)?.acts?.[0]?.number ?? "";
+        return (
+          direction * firstAct.localeCompare(secondAct, "it", { numeric: true })
+        );
+      }
       return direction * (first - second);
     });
-  }, [order, refs, journeys, visibleContracts]);
+  }, [order, refs, journeys, visibleContracts, municipal]);
 
   const pageSize = 20;
   const pages = Math.ceil(orderedContracts.length / pageSize);
@@ -360,7 +394,8 @@ export function Contracts() {
     year !== "all" ||
     phase !== "all" ||
     advancedFilterCount ||
-    requestedOrder !== "recenti",
+    requestedOrder !== "recenti" ||
+    (register?.albo && !municipal),
   );
 
   const resetFilters = () => {
@@ -376,8 +411,14 @@ export function Contracts() {
         <div>
           <h1 className="civic-title">Contratti pubblici</h1>
           <h2 className="civic-intro-text">
-            Cosa affida il Comune, a chi e per quanto
-            <span aria-hidden="true">?</span>
+            {register?.albo ? (
+              "Segui le decisioni del Comune, dall’affidamento all’ultimo atto."
+            ) : (
+              <>
+                Cosa affida il Comune, a chi e per quanto
+                <span aria-hidden="true">?</span>
+              </>
+            )}
           </h2>
         </div>
         <Link href="/pnrr" className="contract-related">
@@ -386,7 +427,46 @@ export function Contracts() {
       </header>
 
       <div className="contract-notes">
-        {register?.acquiredAt ? (
+        {register?.albo ? (
+          <details className="contract-sources">
+            <summary>
+              Albo pretorio · ultimo atto{" "}
+              {formatDate(register.lastAct, "short")} · Copertura parziale
+              <ChevronDown size={16} aria-hidden="true" />
+            </summary>
+            <p>
+              L’Albo corrente e lo storico documentano {register.local} CIG.
+              Abbiamo riscontri ANAC per {register.overlap} di questi.
+              L’estratto del nuovo Albo include {register.albo.currentItems}{" "}
+              determine, con ultimo aggiornamento il{" "}
+              {formatDateTime(register.albo.observedAt)}. Mostriamo solo
+              riferimenti verificabili e oggetti sintetici. Le pubblicazioni
+              scadute possono non essere più consultabili sul portale comunale.
+            </p>
+            <p>
+              Per ogni CIG mostriamo la data dell’ultimo atto collegato. Per le
+              procedure senza atti usiamo la pubblicazione ANAC o, se manca, la
+              comunicazione dell’esito. I {register.archives} archivi dei CIG
+              ANAC consultati riportano {register.anac} codici del Comune.
+              Ultima pubblicazione del {formatDate(register.lastPublication)}.
+              Il valore del lotto, l’importo aggiudicato e i pagamenti possono
+              differire.
+            </p>
+            <a
+              href={register.albo.officialUrl}
+              className="font-semibold text-primary underline"
+            >
+              Apri l’Albo pretorio
+            </a>
+            {" · "}
+            <a
+              href={BDNCP_APPALTI_URL}
+              className="font-semibold text-primary underline"
+            >
+              Consulta ANAC
+            </a>
+          </details>
+        ) : register?.acquiredAt ? (
           <details className="contract-sources">
             <summary>
               ANAC · ultima pubblicazione{" "}
@@ -447,6 +527,32 @@ export function Contracts() {
           <h2 id="contratti-titolo" className="sr-only">
             Esplora tutti i contratti
           </h2>
+          {register?.albo && !isLoading && (
+            <div
+              className="contract-source-picker"
+              role="group"
+              aria-label="Fonti dei contratti"
+            >
+              {(
+                [
+                  ["albo", "Albo pretorio", fromAlbo],
+                  ["tutte", "Tutte le fonti", contracts.length],
+                  ["anac", "Solo ANAC", contracts.length - fromAlbo],
+                ] as const
+              ).map(([key, title, count]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={source === key}
+                  onClick={() => {
+                    if (key !== source) update("fonte", key);
+                  }}
+                >
+                  {title} <span>{count}</span>
+                </button>
+              ))}
+            </div>
+          )}
           <div
             data-tour="contracts-search"
             role="search"
@@ -462,10 +568,18 @@ export function Contracts() {
                   ref={searchInput}
                   type="search"
                   maxLength={250}
-                  aria-label="Oggetto, operatore o CIG"
+                  aria-label={
+                    register?.albo
+                      ? "Oggetto, operatore, CIG o numero Albo"
+                      : "Oggetto, operatore o CIG"
+                  }
                   value={search}
                   onChange={(event) => update("q", event.target.value)}
-                  placeholder="Oggetto, operatore o CIG"
+                  placeholder={
+                    register?.albo
+                      ? "Oggetto, CIG o numero Albo"
+                      : "Oggetto, operatore o CIG"
+                  }
                   className="h-12 bg-background pl-12"
                 />
               </div>
@@ -736,9 +850,12 @@ export function Contracts() {
                 </Select>
               </div>
               {lifecycleFilter === "missing-evaluation" && (
-                <p id="contract-final-verification-note" className="mt-2 text-sm text-muted-foreground">
-                  Nelle fonti consultabili non risultano collaudo o regolare esecuzione.
-                  Questo non dimostra un inadempimento.
+                <p
+                  id="contract-final-verification-note"
+                  className="mt-2 text-sm text-muted-foreground"
+                >
+                  Nelle fonti consultabili non risultano collaudo o regolare
+                  esecuzione. Questo non dimostra un inadempimento.
                 </p>
               )}
             </div>
@@ -746,6 +863,7 @@ export function Contracts() {
 
           {observation && !isLoading && (
             <ContractObserver
+              municipal={municipal}
               onExample={example ? () => openContract(example) : undefined}
               rows={selectedRows}
               years={years}
@@ -840,6 +958,17 @@ export function Contracts() {
                   />
                 </details>
               )}
+              {bySource.length === 0 &&
+                contracts.length > 0 &&
+                source !== "tutte" && (
+                  <button
+                    type="button"
+                    className="contract-related"
+                    onClick={() => update("fonte", "tutte")}
+                  >
+                    Cerca in tutte le fonti ({contracts.length})
+                  </button>
+                )}
               <ContractsList
                 contracts={orderedContracts.slice(
                   (currentPage - 1) * pageSize,

@@ -34,7 +34,7 @@ export const HOME_PRIMARY_GATEWAYS = [
   {
     title: "Contratti pubblici",
     question: "Come vengono spesi i soldi?",
-    description: "Gare, importi e fornitori",
+    description: "Atti dell’Albo, fasi e importi",
     href: "/contratti",
     icon: Landmark,
   },
@@ -221,9 +221,12 @@ export function Home() {
 export function HomeContracts() {
   const news = useContractIndex("news");
   if (!news?.latest.length) return null;
+  const fromAlbo = Boolean(news.latest[0]?.number);
   return (
     <section className="home-contracts" aria-labelledby="latest-contracts">
-      <h2 id="latest-contracts">Contratti recenti</h2>
+      <h2 id="latest-contracts">
+        {fromAlbo ? "Contratti dall’Albo pretorio" : "Contratti recenti"}
+      </h2>
       <ul>
         {news.latest.map((row) => (
           <li key={row.cig}>
@@ -235,8 +238,13 @@ export function HomeContracts() {
               }
             >
               <span className="home-contract-meta">
-                <time dateTime={row.day}>{formatDate(row.day, "short")}</time>
-                {row.tender != null ? (
+                <time dateTime={row.day}>
+                  {row.number && "Atto del "}
+                  {formatDate(row.day, "short")}
+                </time>
+                {row.number ? (
+                  <span>Albo {row.number}</span>
+                ) : row.tender != null ? (
                   <span>Lotto {formatEuro(row.tender)}</span>
                 ) : (
                   <span>{row.source}</span>
@@ -250,7 +258,7 @@ export function HomeContracts() {
         ))}
       </ul>
       <Link
-        href="/contratti"
+        href={fromAlbo ? "/contratti?fonte=tutte" : "/contratti"}
         className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
       >
         Tutti i contratti{configuredApiBaseUrl ? "" : ` (${news.count})`}{" "}

@@ -91,7 +91,14 @@ export function CitizenSummary({
             <span>{stats.total === 1 ? "contratto" : "contratti"}</span>
           </span>
           <span>
-            {stats.knownAmountCount ? (
+            {stats.awards ? (
+              <span>
+                <strong>{stats.awards}</strong>{" "}
+                {stats.awards === 1
+                  ? "importo di aggiudicazione"
+                  : "importi di aggiudicazione"}
+              </span>
+            ) : stats.knownAmountCount ? (
               <>
                 <strong>{formatEuro(stats.totalAmount)}</strong>
                 <span>
@@ -135,7 +142,7 @@ export function CitizenSummary({
           </div>
           {journeys && (
             <div>
-              <strong>{stats.awards}</strong>con importo di aggiudicazione
+              <strong>{stats.lots}</strong> con valore del lotto ANAC
             </div>
           )}
         </div>
@@ -298,15 +305,25 @@ export function ContractsList({
               <td className="ledger-stage">
                 {row ? (
                   <>
-                    <span>{decisionLabel(row)}</span>
-                    {row.method && <span>{row.method}</span>}
+                    {row.acts?.[0] ? (
+                      <>
+                        <span>{row.acts[0].label}</span>
+                        <span>Albo {row.acts[0].number}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{decisionLabel(row)}</span>
+                        {row.method && <span>{row.method}</span>}
+                      </>
+                    )}
                   </>
                 ) : ref?.source === "ANAC" ? (
                   <span>{contract.procedureType.replace(/^ANAC: /, "")}</span>
                 ) : (
                   <span>{contract.status}</span>
                 )}
-                {(!row || !row.method) &&
+                {!row?.acts?.length &&
+                  (!row || !row.method) &&
                   ref?.source !== "ANAC" &&
                   contract.procedureType && (
                     <span>
