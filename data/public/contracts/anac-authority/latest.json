@@ -1,9 +1,9 @@
 {
   "schemaVersion": "anac-authority-discovery.v1",
-  "generatedAt": "2026-12-12T07:05:18.892Z",
+  "generatedAt": "2026-12-12T15:00:11.382Z",
   "status": "degraded",
-  "lastAttemptAt": "2026-12-12T07:05:18.892Z",
-  "lastSuccessAt": "2026-12-12T07:05:18.892Z",
+  "lastAttemptAt": "2026-12-12T15:00:11.382Z",
+  "lastSuccessAt": "2026-12-12T15:00:11.382Z",
   "failureCategory": "source-unavailable",
   "targetAuthority": {
     "taxId": "00301390795",
@@ -112,7 +112,7 @@
       "period": "2026-11",
       "year": 2026,
       "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261101-cig_csv.zip",
-      "retrievedAt": "2026-12-12T07:05:18.892Z",
+      "retrievedAt": "2026-12-12T15:00:11.382Z",
       "recordsScanned": 122112,
       "matchedRecords": 7
     },
@@ -120,7 +120,7 @@
       "period": "2026-12",
       "year": 2026,
       "url": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
-      "retrievedAt": "2026-12-12T07:05:18.892Z",
+      "retrievedAt": "2026-12-12T15:00:11.382Z",
       "recordsScanned": 241682,
       "matchedRecords": 9
     }
@@ -543,7 +543,7 @@
       "recordId": "1f53fb72-f97b-4a56-9d24-3c1a7d9ee8e1@1555-G-7",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261101-cig_csv.zip",
       "sourcePeriod": "2026-11",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "B315DC888E",
@@ -3645,7 +3645,7 @@
       "recordId": "CONSIP_RDO_5949893",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
       "sourcePeriod": "2026-12",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "B9DA1248B5",
@@ -4151,7 +4151,7 @@
       "recordId": "34f9e8c1-577c-4207-8332-3e54a261c132@1555-G-318",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261101-cig_csv.zip",
       "sourcePeriod": "2026-11",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BADCF09894",
@@ -4173,7 +4173,7 @@
       "recordId": "34f9e8c1-577c-4207-8332-3e54a261c132@1555-G-318",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261101-cig_csv.zip",
       "sourcePeriod": "2026-11",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BAE6371094",
@@ -4613,7 +4613,7 @@
       "recordId": "8892e7c1-686c-4058-a0cc-77341c68a166@1555-G-375",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261101-cig_csv.zip",
       "sourcePeriod": "2026-11",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BC01063AEF",
@@ -5185,7 +5185,7 @@
       "recordId": "CONSIP_RDO_6546071",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
       "sourcePeriod": "2026-12",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BCE993D62A",
@@ -5251,7 +5251,7 @@
       "recordId": "1d8a0cad-2159-40b1-a5bb-85a23822829a@2188-G-74",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
       "sourcePeriod": "2026-12",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BD04E656DE",
@@ -5471,7 +5471,7 @@
       "recordId": "CONSIP_RDO_6616180",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261101-cig_csv.zip",
       "sourcePeriod": "2026-11",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BD5BCB26DE",
@@ -5493,7 +5493,7 @@
       "recordId": "734e4732-321f-496b-bbd4-9a53c0fca9a7@2188-G-93",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261101-cig_csv.zip",
       "sourcePeriod": "2026-11",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BD675F8B56",
@@ -5515,7 +5515,7 @@
       "recordId": "CONSIP_RDO_6664706",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261101-cig_csv.zip",
       "sourcePeriod": "2026-11",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BD986D6CB7",
@@ -5537,7 +5537,7 @@
       "recordId": "CONSIP_RDO_6654106",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
       "sourcePeriod": "2026-12",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BD9D10221F",
@@ -5559,7 +5559,7 @@
       "recordId": "CONSIP_ORDINE_9256150",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
       "sourcePeriod": "2026-12",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BDC5311A0D",
@@ -5581,7 +5581,7 @@
       "recordId": "CONSIP_ORDINE_9272936",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
       "sourcePeriod": "2026-12",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BDE1CA11BF",
@@ -5603,7 +5603,7 @@
       "recordId": "CONSIP_RDO_6750446",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
       "sourcePeriod": "2026-12",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BDE48B3FEE",
@@ -5625,7 +5625,7 @@
       "recordId": "CONSIP_RDO_6750014",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
       "sourcePeriod": "2026-12",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     },
     {
       "cig": "BDFA79F6F4",
@@ -5647,7 +5647,7 @@
       "recordId": "CONSIP_RDO_6945444",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/cig/filesystem/20261201-cig_csv.zip",
       "sourcePeriod": "2026-12",
-      "acquiredAt": "2026-12-12T07:05:18.892Z"
+      "acquiredAt": "2026-12-12T15:00:11.382Z"
     }
   ],
   "limitations": [
@@ -5655,6 +5655,6 @@
     "Un anno o mese non ancora acquisito resta esplicitamente fuori copertura e non viene interpretato come assenza di contratti.",
     "Il matching usa il codice fiscale della stazione appaltante dichiarato nel dataset ANAC; record con identificativo mancante o differente restano fuori dalla discovery automatica.",
     "I record CIG documentano procedure o lotti presenti nella fonte ANAC e non dimostrano da soli esecuzione, pagamenti, SAL o collaudo.",
-    "3/12 risorse tentate nell'ultima esecuzione non sono state acquisite; la copertura resta esplicitamente parziale."
+    "3/5 risorse tentate nell'ultima esecuzione non sono state acquisite; la copertura resta esplicitamente parziale."
   ]
 }
