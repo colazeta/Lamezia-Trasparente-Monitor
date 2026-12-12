@@ -38,7 +38,7 @@ const CommandPalette = lazy(() =>
 
 const destinations = [
   { href: "/convocazioni", label: "Sedute" },
-  { href: "/contratti", label: "Spesa pubblica" },
+  { href: "/contratti", label: "Contratti" },
   { href: "/organi", label: "Amministratori" },
 ];
 const groups = [

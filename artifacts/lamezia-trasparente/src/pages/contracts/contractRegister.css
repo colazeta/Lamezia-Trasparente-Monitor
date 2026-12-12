@@ -263,3 +263,36 @@ td.ledger-price { font-size: 1.02rem; font-weight: 600; }
   color: hsl(var(--primary));
 }
 .contract-detail { max-width: 62rem; }
+
+.contract-sources { max-width: 46rem; }
+.contract-sources summary {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.contract-sources summary::-webkit-details-marker { display: none; }
+.contract-sources svg { flex: none; }
+.contract-sources[open] svg { transform: rotate(180deg); }
+.contract-sources[open] { padding-bottom: .85rem; }
+.contract-sources p { margin-bottom: .625rem; line-height: 1.6; }
+.ledger-source, .ledger-price small {
+  display: block;
+  margin-top: .2rem;
+  color: hsl(var(--muted-foreground));
+  font-size: .8rem;
+  font-weight: 450;
+}
+.ledger-price:has(small)::before { content: none; }
+@media (max-width: 56rem) {
+  .ledger-price small { display: inline; margin-left: .55rem; }
+  .ledger-source { display: inline; margin-left: .65rem; }
+}
+
+.contract-paging { display:flex; align-items:center; justify-content:space-between; margin-block:1.25rem; font-size:.9375rem; }
+.contract-paging button { color:hsl(var(--primary)); font-weight:600; min-height:2.75rem; min-width:4rem; }
+.contract-paging button:hover:enabled { text-decoration:underline; }
+.contract-paging button:disabled { color:hsl(var(--muted-foreground)); opacity:.7; }

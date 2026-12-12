@@ -69,6 +69,7 @@ async function main(): Promise<void> {
   ]);
   const trackedCigs = currentFormalCigs(alboSnapshot);
   const referenceDate = new Date(attemptedAt);
+  const deadline = Date.now() + 12 * 60_000;
   const fallbackCandidates = buildAnacCigArchiveCandidates(
     referenceDate,
     lookbackMonths,
@@ -89,6 +90,7 @@ async function main(): Promise<void> {
 
   try {
     for (const candidate of candidates) {
+      if (Date.now() >= deadline) break;
       if (successfulArchives.length >= maxSuccessfulArchives) break;
       attemptedArchives += 1;
       const archivePath = path.join(
@@ -257,7 +259,7 @@ async function downloadArchive(
   let lastError: unknown;
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 45_000);
+    const timeout = setTimeout(() => controller.abort(), 120_000);
     try {
       const response = await fetch(url, {
         signal: controller.signal,

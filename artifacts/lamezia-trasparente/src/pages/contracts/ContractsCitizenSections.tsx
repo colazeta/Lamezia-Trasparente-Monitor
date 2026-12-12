@@ -1,3 +1,8 @@
+import {
+  lotOf,
+  referenceDay,
+  type ContractReferences,
+} from "@/lib/contractIndex";
 import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import { formatDate, formatEuro } from "./contractValues";
 import { useMemo, type ReactNode } from "react";
@@ -24,9 +29,11 @@ export function FilterGroup({
 }
 
 export function CitizenSummary({
+  refs,
   contracts,
   loading,
 }: {
+  refs?: ContractReferences;
   contracts: Contract[];
   loading: boolean;
 }) {
@@ -40,13 +47,14 @@ export function CitizenSummary({
       .map((contract) => supplierKey(contract.supplier))
       .filter((value): value is string => Boolean(value));
     const years = contracts
-      .map((contract) => civilDayKey(contract.awardDate))
+      .map((contract) => civilDayKey(referenceDay(contract, refs)))
       .filter((day): day is string => day != null)
       .map((day) => Number(day.slice(0, 4)));
     const minYear = years.length > 0 ? Math.min(...years) : null;
     const maxYear = years.length > 0 ? Math.max(...years) : null;
 
     return {
+      lots: contracts.filter((c) => lotOf(c, refs) != null).length,
       total: contracts.length,
       knownAmountCount: knownAmounts.length,
       totalAmount,
@@ -59,7 +67,7 @@ export function CitizenSummary({
             ? String(minYear)
             : `${minYear}–${maxYear}`,
     };
-  }, [contracts]);
+  }, [contracts, refs]);
 
   if (loading) return <Skeleton className="my-4 h-20" />;
 
@@ -80,6 +88,13 @@ export function CitizenSummary({
                   {stats.knownAmountCount === 1 ? "contratto" : "contratti"}
                 </span>
               </>
+            ) : stats.lots ? (
+              <span>
+                <strong>{stats.lots}</strong>{" "}
+                {stats.lots === 1
+                  ? "lotto con valore ANAC"
+                  : "lotti con valore ANAC"}
+              </span>
             ) : (
               <span>Importi non disponibili</span>
             )}
@@ -159,11 +174,13 @@ export function AttentionContracts({
 }
 
 export function ContractsList({
+  refs,
   contracts,
   signalsByContractId,
   loading,
   onOpen,
 }: {
+  refs?: ContractReferences;
   contracts: Contract[];
   signalsByContractId: Map<number, AttentionSignal[]>;
   loading: boolean;
@@ -195,7 +212,9 @@ export function ContractsList({
 
   // The source may have no monetary coverage. Keep the explicit note in the
   // summary instead of drawing a whole column of identical empty amounts.
-  const showAmounts = contracts.some(({ amount }) => amount > 0);
+  const showAmounts = contracts.some(
+    (c) => c.amount > 0 || lotOf(c, refs) != null,
+  );
   return (
     <table
       className="contract-ledger"
@@ -223,6 +242,7 @@ export function ContractsList({
       </thead>
       <tbody>
         {contracts.map((contract) => {
+          const ref = contract.cig ? refs?.[contract.cig] : null;
           const signals = (signalsByContractId.get(contract.id) ?? []).filter(
             (signal) =>
               signal.key !== "direct-award" ||
@@ -233,7 +253,8 @@ export function ContractsList({
           return (
             <tr key={contract.id} onClick={() => onOpen(contract)}>
               <td className="ledger-date">
-                {formatDate(contract.awardDate, "short")}
+                {formatDate(referenceDay(contract, refs), "short")}
+                {ref && <span className="ledger-source">{ref.source}</span>}
               </td>
               <td className="ledger-title">
                 <button type="button">{contract.title}</button>
@@ -249,8 +270,12 @@ export function ContractsList({
                 )}
               </td>
               <td className="ledger-stage">
-                <span>{contract.status}</span>
-                {contract.procedureType && (
+                {ref?.source === "ANAC" ? (
+                  <span>{contract.procedureType.replace(/^ANAC: /, "")}</span>
+                ) : (
+                  <span>{contract.status}</span>
+                )}
+                {ref?.source !== "ANAC" && contract.procedureType && (
                   <span>
                     {contract.procedureType ===
                     "Non determinabile dagli atti pubblici collegati"
@@ -266,9 +291,16 @@ export function ContractsList({
               </td>
               {showAmounts && (
                 <td className="ledger-price">
-                  {contract.amount > 0
-                    ? formatEuro(contract.amount)
-                    : "Non disponibile"}
+                  {contract.amount > 0 ? (
+                    formatEuro(contract.amount)
+                  ) : ref?.tender != null ? (
+                    <>
+                      <span>{formatEuro(ref.tender)}</span>
+                      <small>Valore del lotto</small>
+                    </>
+                  ) : (
+                    "Non disponibile"
+                  )}
                 </td>
               )}
               <td className="ledger-open">

@@ -13,6 +13,9 @@ import {
   ArrowUpRight,
   Users,
 } from "lucide-react";
+import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
+import { useContractIndex } from "@/lib/useContractIndex";
+import { formatDate, formatEuro } from "./contracts/contractValues";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { PageMeta } from "@/components/seo/PageMeta";
 import panorama from "@/assets/lamezia.svg";
@@ -29,9 +32,9 @@ export const HOME_PRIMARY_GATEWAYS = [
     icon: CalendarDays,
   },
   {
-    title: "Spesa pubblica",
+    title: "Contratti pubblici",
     question: "Come vengono spesi i soldi?",
-    description: "Contratti, importi e fornitori",
+    description: "Gare, importi e fornitori",
     href: "/contratti",
     icon: Landmark,
   },
@@ -145,8 +148,9 @@ export function Home() {
           >
             <HomeSessions />
           </Suspense>
+          <HomeContracts />
+          <HomeCivicJourneys />
           <div className="civic-rail">
-            <HomeCivicJourneys />
             <details className="civic-service-disclosure">
               <summary>
                 Altri argomenti e strumenti <ChevronDown aria-hidden="true" />
@@ -211,6 +215,48 @@ export function Home() {
         </div>
       </div>
     </div>
+  );
+}
+
+export function HomeContracts() {
+  const news = useContractIndex("news");
+  if (!news?.latest.length) return null;
+  return (
+    <section className="home-contracts" aria-labelledby="latest-contracts">
+      <h2 id="latest-contracts">Contratti recenti</h2>
+      <ul>
+        {news.latest.map((row) => (
+          <li key={row.cig}>
+            <Link
+              href={
+                configuredApiBaseUrl
+                  ? `/contratti?q=${encodeURIComponent(row.cig)}`
+                  : `/contratti/${row.id}`
+              }
+            >
+              <span className="home-contract-meta">
+                <time dateTime={row.day}>{formatDate(row.day, "short")}</time>
+                {row.tender != null ? (
+                  <span>Lotto {formatEuro(row.tender)}</span>
+                ) : (
+                  <span>{row.source}</span>
+                )}
+              </span>
+              <strong>{row.title}</strong>
+              <small>CIG {row.cig}</small>
+              <ArrowUpRight aria-hidden="true" size={18} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href="/contratti"
+        className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
+      >
+        Tutti i contratti{configuredApiBaseUrl ? "" : ` (${news.count})`}{" "}
+        <ArrowUpRight aria-hidden="true" size={17} />
+      </Link>
+    </section>
   );
 }
 
