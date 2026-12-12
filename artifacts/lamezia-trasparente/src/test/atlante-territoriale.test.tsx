@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AtlanteTerritoriale } from "../pages/AtlanteTerritoriale";
@@ -449,6 +449,45 @@ describe("Atlante territoriale", () => {
     expect(comparison).toHaveTextContent("dato non disponibile");
     fireEvent.click(screen.getByLabelText("Livello Sezioni censuarie"));
     expect(screen.queryByText(/Non misura i trasferimenti/)).not.toBeInTheDocument();
+  });
+
+  it("keeps the native indicator picker available when tools are collapsed and reopens the same selection", async () => {
+    stubOfficialFetch();
+    render(<AtlanteTerritoriale />);
+    fireEvent.click(await screen.findByLabelText("Nascondi pannello"));
+    expect(screen.queryByLabelText("Esplora la città")).toBeNull();
+    const picker = screen.getByLabelText("Indicatore della mappa censuaria");
+    fireEvent.change(picker, { target: { value: "quota-stranieri" } });
+    expect(picker).toHaveValue("quota-stranieri");
+    fireEvent.click(screen.getByLabelText("Cerca e scegli livelli"));
+    expect(screen.getByLabelText("Indicatore della mappa censuaria")).toHaveValue("quota-stranieri");
+    fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
+    expect(screen.getByLabelText("Nomi delle località")).toBeChecked();
+    fireEvent.click(screen.getByLabelText("Nomi delle località"));
+    fireEvent.click(screen.getByRole("button", { name: "Dati" }));
+    expect(screen.getByRole("button", { name: "Censimenti storici" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
+    expect(screen.getByLabelText("Nomi delle località")).not.toBeChecked();
+    fireEvent.click(screen.getByRole("button", { name: "Esplora" }));
+    expect(screen.getByLabelText("Indicatore della mappa censuaria")).toHaveValue("quota-stranieri");
+  });
+
+  it("starts with a mobile dock and moves focus between the panel and map", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    stubOfficialFetch();
+    render(<AtlanteTerritoriale />);
+    const open = await screen.findByLabelText("Cerca e scegli livelli");
+    vi.spyOn(document.getElementById("atlante-mappa")!, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 64, 390, 780));
+    expect(screen.queryByLabelText("Esplora la città")).toBeNull();
+    fireEvent.click(open);
+    const field = screen.getByLabelText("Cerca via, località, sezione o indicatore");
+    await waitFor(() => expect(field).toHaveFocus());
+    fireEvent.change(field, { target: {value:"0199"} });
+    fireEvent.keyDown(field, {key:"Enter"});
+    expect(screen.getByRole("heading", { name: "Area censuaria 0199" })).toHaveFocus();
+    expect(screen.queryByLabelText("Esplora la città")).toBeNull();
+    fireEvent.keyDown(window, {key:"Escape"});
+    await waitFor(() => expect(screen.getByRole("button", {name:/Area censuaria 0199 .*apri dati/})).toHaveFocus());
   });
 
   it("renders an explicit demo fallback without exposing empty roadmap controls", async () => {
