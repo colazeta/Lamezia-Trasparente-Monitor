@@ -1,3 +1,4 @@
+import type { ContractObservation } from "./buildJourneys";
 import type { Contract } from "@workspace/api-client-react";
 import type { StaticContractsDataset } from "./staticContractsDataset";
 
@@ -22,7 +23,10 @@ export function referenceDay(contract: Contract, refs?: ContractReferences) {
   return ref ? ref.day : contract.awardDate?.slice(0, 10);
 }
 
-export function buildContractIndex(data: StaticContractsDataset) {
+export function buildContractIndex(
+  data: StaticContractsDataset,
+  observation?: ContractObservation,
+) {
   const coverage = data.authorityDiscovery;
   const byCig = new Map(coverage.records.map((record) => [record.cig, record]));
   const local = new Map(
@@ -76,6 +80,7 @@ export function buildContractIndex(data: StaticContractsDataset) {
   return {
     news: { latest, count: data.contracts.length },
     register: {
+      observation,
       generatedAt: data.generatedAt,
       acquiredAt: coverage.lastSuccessAt,
       lastPublication:

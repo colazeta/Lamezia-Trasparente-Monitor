@@ -1,0 +1,224 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { ContractIndex } from "@/lib/contractIndex";
+import type { Journeys } from "@/lib/contractJourney";
+import { Contracts } from "@/pages/Contracts";
+import { ContractTrail } from "@/pages/contracts/ContractTrail";
+
+const stamp = "2026-07-04T00:00:00.000Z";
+const archive =
+  "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/stati-avanzamento_csv.zip";
+const journeys = {
+  B123456780: {
+    id: 1,
+    method: "Affidamento diretto",
+    outcome: "AGGIUDICATA",
+    awardAmount: 1200,
+    cup: "C83I22000170006",
+    events: [
+      {
+        kinds: ["decision", "award"],
+        date: "2025-11-02",
+        source: "Albo comunale",
+        label: "Decisione e affidamento",
+      },
+      {
+        kinds: ["progress"],
+        date: "2026-03-10",
+        source: "ANAC · Esecuzione",
+        archive,
+      },
+      {
+        kinds: ["completion"],
+        date: "2026-04-15",
+        source: "ANAC · Esecuzione",
+      },
+    ],
+  },
+  B123456781: {
+    id: 2,
+    method: "Procedura aperta",
+    outcome: "ANNULLATA/REVOCATA DOPO L'APERTURA DELLE BUSTE",
+    events: [{ kinds: ["outcome"], date: "2026-04-03", source: "ANAC · CIG" }],
+  },
+  B123456782: {
+    id: 3,
+    method: null,
+    outcome: null,
+    events: [
+      { kinds: ["decision"], date: "2026-06-05", source: "Albo comunale" },
+    ],
+  },
+} satisfies Journeys;
+
+const contracts = Object.entries(journeys).map(([cig, row]) => ({
+  id: row.id,
+  cig,
+  title: ["Scuola", "Giardino", "Palestra"][row.id - 1],
+  supplier: "Non disponibile",
+  amount: 0,
+  procedureType:
+    row.id === 2
+      ? "ANAC: Procedura aperta"
+      : "Non determinabile dagli atti pubblici collegati",
+}));
+const register: ContractIndex["register"] = {
+  generatedAt: stamp,
+  acquiredAt: stamp,
+  archives: 1,
+  anac: 2,
+  local: 2,
+  overlap: 1,
+  lastPublication: "2026-04-01",
+  lastAct: "2026-06-05",
+  refs: {
+    B123456780: {
+      source: "Albo e ANAC",
+      day: "2025-11-02",
+      publication: "2025-11-01",
+      tender: 1800,
+    },
+    B123456781: {
+      source: "ANAC",
+      day: "2026-04-01",
+      publication: "2026-04-01",
+      tender: 6000,
+    },
+    B123456782: {
+      source: "Albo",
+      day: "2026-06-05",
+      publication: null,
+      tender: null,
+    },
+  },
+  observation: { journeys, awardsAt: stamp, executionAt: stamp },
+};
+
+vi.mock("@/lib/useContractIndex", () => ({
+  useContractIndex: () => register,
+}));
+vi.mock("@workspace/api-client-react", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@workspace/api-client-react")>()),
+  useListThemes: () => ({ data: [] }),
+  useGetContractsFeedStatus: () => ({ data: { lastUpdatedAt: stamp } }),
+  // The worker only knows the local procedure for a CIG shared by both sources.
+  useListContracts: ({ procedureType }: { procedureType?: string }) => ({
+    data: contracts.filter(
+      (c) => !procedureType || c.procedureType === procedureType,
+    ),
+  }),
+}));
+
+function list(query: string) {
+  window.history.replaceState(null, "", "/contratti?" + query);
+  return render(<Contracts />);
+}
+function results() {
+  return within(screen.getByRole("table", { name: "Contratti pubblici" }))
+    .getAllByRole("button")
+    .map((button) => button.textContent);
+}
+
+describe("Contract observation register", () => {
+  beforeEach(() => {
+    window.history.replaceState(null, "", "/contratti");
+  });
+
+  it("uses the ANAC publication year, preserves other parameters and restores the selected step", () => {
+    const page = list("pagina=2&src=home");
+    expect(
+      screen.getByRole("button", { name: /^Affidamenti diretti/ }),
+    ).toHaveTextContent(/1\s*su 2/);
+    fireEvent.change(screen.getByLabelText("Pubblicazione ANAC"), {
+      target: { value: "2025" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Esplora tutte le fasi" }),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: /^Stati di avanzamento/ }),
+    );
+    expect(new URLSearchParams(location.search)).toEqual(
+      new URLSearchParams("src=home&anno=2025&fase=sal"),
+    );
+    expect(results()).toEqual(["Scuola"]);
+    page.unmount();
+    render(<Contracts />);
+    expect(screen.getByLabelText("Pubblicazione ANAC")).toHaveValue("2025");
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Rimuovi filtro Stati di avanzamento",
+      }),
+    );
+    expect(location.search).toBe("?src=home&anno=2025");
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(location.search).toBe("?src=home");
+    expect(results()).toHaveLength(3);
+  });
+
+  it("filters by the ANAC procedure shown on a row shared with the municipal register", () => {
+    list("procedureType=ANAC%3A+Affidamento+diretto");
+    expect(results()).toEqual(["Scuola"]);
+    expect(screen.getByRole("row", { name: /Scuola/ })).toHaveTextContent(
+      "Affidamento diretto",
+    );
+  });
+
+  it("uses the verified investment identifier when the local contract lacks a CUP", () => {
+    list("identifierFilter=with-cup");
+    expect(results()).toEqual(["Scuola"]);
+  });
+
+  it("keeps a cancelled procedure accessible through its outcome", () => {
+    list("fase=interrotta");
+    expect(results()).toEqual(["Giardino"]);
+    expect(screen.getByRole("row", { name: /Giardino/ })).toHaveTextContent(
+      "Esito senza aggiudicazione",
+    );
+  });
+
+  it.each(["needs-review", "missing-execution", "missing-evaluation"])(
+    "excludes cancelled procedures from %s",
+    (filter) => {
+      list("lifecycleFilter=" + filter);
+      expect(results()).toEqual(["Palestra"]);
+    },
+  );
+
+  it("distinguishes an award amount from the tender and an absent amount", () => {
+    list("minAmount=1000&maxAmount=1500");
+    expect(results()).toEqual(["Scuola"]);
+    expect(screen.getByRole("row", { name: /Scuola/ })).toHaveTextContent(
+      "Aggiudicazione",
+    );
+  });
+
+  it("links a SAL to the original archive and does not infer a payment", () => {
+    render(<ContractTrail cig="B123456780" journey={journeys.B123456780} />);
+    const steps = within(
+      screen.getByRole("group", { name: "Filtra la storia per fase" }),
+    );
+    expect(steps.getAllByRole("button")).toHaveLength(6);
+    fireEvent.click(steps.getByRole("button", { name: /^Esecuzione/ }));
+    expect(screen.getByText("Stato di avanzamento")).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: /Archivio ZIP originale/ }),
+    ).toHaveAttribute("href", archive);
+    expect(screen.queryByText("Pagamento")).toBeNull();
+    expect(screen.queryByText("Ultimazione effettiva")).toBeNull();
+    fireEvent.click(steps.getByRole("button", { name: /^Esito e stipula/ }));
+    expect(screen.getByText("Decisione e affidamento")).toBeVisible();
+    expect(screen.getByText("Procedura · Esito e stipula")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Tutta la storia" }));
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+  });
+
+  it("distinguishes a cancelled procedure from a gap in the documentation", () => {
+    render(<ContractTrail cig="B123456781" journey={journeys.B123456781} />);
+    expect(screen.getAllByText("Non attesa")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: /^Chiusura/ }));
+    expect(
+      screen.getByText(/non ha portato a un’aggiudicazione/i),
+    ).toBeVisible();
+  });
+});

@@ -15,6 +15,15 @@ import {
   X,
 } from "lucide-react";
 import { lotOf, referenceDay } from "@/lib/contractIndex";
+import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
+import {
+  getJourney,
+  hasEvidence,
+  inPhase,
+  isCancelled,
+  type Journey,
+} from "@/lib/contractJourney";
+import { ContractObserver } from "./ContractObserver";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatDateTime } from "./contractValues";
 import { Link, useLocation } from "wouter";
@@ -53,12 +62,18 @@ const InterventionsMap = lazy(() =>
   })),
 );
 
+function procedureOf(contract: Contract, journey: Journey | null) {
+  return journey?.method ? `ANAC: ${journey.method}` : contract.procedureType;
+}
+
 export function Contracts() {
   const listStart = useRef<HTMLDivElement>(null);
   const index = useContractIndex("register");
   const searchInput = useRef<HTMLInputElement>(null);
   const { read, update } = useContractFilters();
   const search = read("q");
+  const phase = read("fase");
+  const year = read("anno");
   const procedureType = read("procedureType");
   const minAmount = read("minAmount");
   const maxAmount = read("maxAmount");
@@ -90,7 +105,8 @@ export function Contracts() {
   const filters = useMemo(() => {
     const next: Record<string, string | number> = {};
     if (debouncedSearch) next.search = debouncedSearch;
-    if (procedureType !== "all") next.procedureType = procedureType;
+    if (configuredApiBaseUrl && procedureType !== "all")
+      next.procedureType = procedureType;
     if (themeId !== "all") next.themeId = Number(themeId);
     if (quartiere !== "all") next.quartiere = quartiere;
     if (acquisitionTool !== "all") next.acquisitionTool = acquisitionTool;
@@ -108,6 +124,8 @@ export function Contracts() {
   const register =
     index?.generatedAt === feedStatus?.lastUpdatedAt ? index : undefined;
   const refs = register?.refs;
+  const observation = register?.observation;
+  const journeys = observation?.journeys;
   const contracts = useMemo(
     () =>
       asApiList<Contract>(contractsData).filter((contract) => {
@@ -115,29 +133,85 @@ export function Contracts() {
         if (from && (!day || day < from)) return false;
         if (to && (!day || day > to)) return false;
         const value =
-          contract.amount > 0 ? contract.amount : lotOf(contract, refs);
+          getJourney(contract, journeys)?.awardAmount ??
+          (contract.amount > 0 ? contract.amount : lotOf(contract, refs));
         if (minAmount && (value == null || value < Number(minAmount)))
           return false;
         if (maxAmount && (value == null || value > Number(maxAmount)))
           return false;
         return true;
       }),
-    [contractsData, refs, minAmount, maxAmount, from, to],
+    [contractsData, refs, journeys, minAmount, maxAmount, from, to],
   );
 
-  // Dossiers are needed only for these two filters, not on initial entry.
-  const visibleContracts = useMemo(() => {
-    if (lifecycleFilter === "all" && identifierFilter === "all")
-      return contracts;
-    return contracts.filter((contract) =>
-      matchesDossierFilters(buildContractDossier({ contract }), {
-        lifecycleFilter,
+  const publicationYear = (contract: Contract) =>
+    (contract.cig && refs?.[contract.cig]?.publication?.slice(0, 4)) ||
+    "senza-data";
+  const years = Array.from(
+    new Set([
+      ...(year !== "all" ? [year] : []),
+      ...Object.values(refs ?? {}).map(
+        (r) => r.publication?.slice(0, 4) ?? "senza-data",
+      ),
+    ]),
+  ).sort((a, b) =>
+    a === "senza-data" ? 1 : b === "senza-data" ? -1 : b.localeCompare(a),
+  );
+  const cohort = contracts.filter((contract) => {
+    if (year !== "all" && publicationYear(contract) !== year) return false;
+    const journey = getJourney(contract, journeys);
+    if (
+      !configuredApiBaseUrl &&
+      procedureType !== "all" &&
+      procedureOf(contract, journey) !== procedureType
+    )
+      return false;
+    if (lifecycleFilter !== "all" && journey) {
+      if (isCancelled(journey)) return false;
+      const both =
+        inPhase(journey, "esecuzione") && inPhase(journey, "chiusura");
+      if (lifecycleFilter === "complete" && !both) return false;
+      if (lifecycleFilter === "needs-review" && both) return false;
+      if (
+        lifecycleFilter === "missing-execution" &&
+        inPhase(journey, "esecuzione")
+      )
+        return false;
+      if (
+        lifecycleFilter === "missing-evaluation" &&
+        inPhase(journey, "chiusura")
+      )
+        return false;
+    }
+    if (identifierFilter === "all" && (journey || lifecycleFilter === "all"))
+      return true;
+    const cup = contract.cup || journey?.cup;
+    return matchesDossierFilters(
+      buildContractDossier({ contract: cup ? { ...contract, cup } : contract }),
+      {
         identifierFilter,
-      }),
+        lifecycleFilter: journey ? "all" : lifecycleFilter,
+      },
     );
-  }, [contracts, identifierFilter, lifecycleFilter]);
-
-  const sortableAmounts = visibleContracts.some(({ amount }) => amount > 0);
+  });
+  const selectedRows = cohort.flatMap((c) => getJourney(c, journeys) ?? []);
+  const unavailableFilter = !observation && (phase !== "all" || year !== "all");
+  const visibleContracts =
+    phase === "all"
+      ? cohort
+      : cohort.filter((c) => {
+          const row = getJourney(c, journeys);
+          return row && hasEvidence(row, phase);
+        });
+  const example =
+    phase === "all" && !search && year === "all"
+      ? visibleContracts.find(
+          (c) => c.cig === "B43A3A975A" && !!getJourney(c, journeys),
+        )
+      : undefined;
+  const sortableAmounts = visibleContracts.some((c) =>
+    journeys ? !!getJourney(c, journeys)?.awardAmount : c.amount > 0,
+  );
   const sortableLots = visibleContracts.some(
     (contract) => lotOf(contract, refs) != null,
   );
@@ -155,8 +229,11 @@ export function Contracts() {
       );
     }
     if (order === "importo") {
-      return rows.sort(
-        (a, b) => (b.amount > 0 ? b.amount : 0) - (a.amount > 0 ? a.amount : 0),
+      return rows.sort((a, b) =>
+        journeys
+          ? (getJourney(b, journeys)?.awardAmount ?? 0) -
+            (getJourney(a, journeys)?.awardAmount ?? 0)
+          : Math.max(0, b.amount) - Math.max(0, a.amount),
       );
     }
     const direction = order === "meno-recenti" ? 1 : -1;
@@ -167,7 +244,7 @@ export function Contracts() {
         return Number(Number.isFinite(second)) - Number(Number.isFinite(first));
       return direction * (first - second);
     });
-  }, [order, refs, visibleContracts]);
+  }, [order, refs, journeys, visibleContracts]);
 
   const pageSize = 20;
   const pages = Math.ceil(orderedContracts.length / pageSize);
@@ -179,22 +256,22 @@ export function Contracts() {
   }
 
   const signalContext = useMemo(
-    () => buildSignalContext(contracts),
-    [contracts],
+    () => buildSignalContext(visibleContracts),
+    [visibleContracts],
   );
   const signalsByContractId = useMemo(
     () =>
       new Map(
-        contracts.map((contract) => [
+        visibleContracts.map((contract) => [
           contract.id,
           attentionSignals(contract, signalContext),
         ]),
       ),
-    [contracts, signalContext],
+    [visibleContracts, signalContext],
   );
   const attentionContracts = useMemo(
     () =>
-      contracts
+      visibleContracts
         .map((contract) => ({
           contract,
           signals: signalsByContractId.get(contract.id) ?? [],
@@ -206,21 +283,22 @@ export function Contracts() {
             Math.max(0, b.contract.amount) - Math.max(0, a.contract.amount),
         )
         .slice(0, 4),
-    [contracts, signalsByContractId],
+    [visibleContracts, signalsByContractId],
   );
 
   const { procedures, tools } = useMemo(() => {
     const procedureSet = new Set<string>();
     const toolSet = new Set<string>();
     for (const contract of contracts) {
-      if (contract.procedureType) procedureSet.add(contract.procedureType);
+      const method = procedureOf(contract, getJourney(contract, journeys));
+      if (method) procedureSet.add(method);
       if (contract.acquisitionTool) toolSet.add(contract.acquisitionTool);
     }
     return {
       procedures: Array.from(procedureSet).sort(),
       tools: Array.from(toolSet).sort(),
     };
-  }, [contracts]);
+  }, [contracts, journeys]);
 
   const locatedContracts = useMemo(
     () =>
@@ -245,7 +323,11 @@ export function Contracts() {
     identifierFilter,
   ].filter((value) => value && value !== "all").length;
   const hasActiveFilters = Boolean(
-    search || advancedFilterCount || requestedOrder !== "recenti",
+    search ||
+    year !== "all" ||
+    phase !== "all" ||
+    advancedFilterCount ||
+    requestedOrder !== "recenti",
   );
 
   const resetFilters = () => {
@@ -289,8 +371,9 @@ export function Contracts() {
             <p>
               Il valore del lotto indicato da ANAC può differire dalla somma
               aggiudicata e da quella pagata. La data in elenco è quella
-              dell’ultimo atto o della pubblicazione della gara. Se la
-              pubblicazione manca, usiamo la data dell’esito, dove disponibile.
+              dell’ultimo atto dell’Albo o della pubblicazione ANAC. Se la
+              pubblicazione manca, usiamo la data di comunicazione dell’esito,
+              dove disponibile.
             </p>
             <a
               href={BDNCP_APPALTI_URL}
@@ -432,9 +515,11 @@ export function Contracts() {
 
                 <FilterGroup
                   label={
-                    register
-                      ? "Importo del contratto o, se assente, del lotto"
-                      : "Importo"
+                    observation
+                      ? "Importo aggiudicato, altrimenti valore indicato o del lotto"
+                      : register
+                        ? "Importo del contratto o, se assente, del lotto"
+                        : "Importo"
                   }
                 >
                   <div className="grid grid-cols-2 gap-2">
@@ -556,18 +641,22 @@ export function Contracts() {
                       {lifecycleFilter === "all"
                         ? "Qualsiasi cronologia"
                         : lifecycleFilter === "complete"
-                          ? "Fasi documentate"
+                          ? "Esecuzione e chiusura documentate"
                           : lifecycleFilter === "missing-execution"
                             ? "Esecuzione da integrare"
                             : lifecycleFilter === "missing-evaluation"
                               ? "Valutazione da integrare"
-                              : "Da verificare"}
+                              : "Esecuzione o chiusura da integrare"}
                     </span>
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Qualsiasi cronologia</SelectItem>
-                    <SelectItem value="complete">Fasi documentate</SelectItem>
-                    <SelectItem value="needs-review">Da verificare</SelectItem>
+                    <SelectItem value="complete">
+                      Esecuzione e chiusura documentate
+                    </SelectItem>
+                    <SelectItem value="needs-review">
+                      Esecuzione o chiusura da integrare
+                    </SelectItem>
                     <SelectItem value="missing-execution">
                       Esecuzione da integrare
                     </SelectItem>
@@ -611,149 +700,181 @@ export function Contracts() {
             </div>
           </div>
 
-          <div
-            className="contract-toolbar scroll-mt-24"
-            ref={listStart}
-            tabIndex={-1}
-          >
-            <CitizenSummary
-              contracts={contracts}
-              loading={isLoading}
-              refs={refs}
+          {observation && !isLoading && (
+            <ContractObserver
+              onExample={example ? () => openContract(example) : undefined}
+              rows={selectedRows}
+              years={years}
+              year={year}
+              selected={phase}
+              onYear={(y) => update("anno", y)}
+              onSelect={(key) => update("fase", key)}
+              awardsAt={observation.awardsAt}
+              executionAt={observation.executionAt}
             />
-            <div
-              className={
-                visibleContracts.length === contracts.length &&
-                visibleContracts.length < 2
-                  ? "sr-only"
-                  : "contract-results"
-              }
-            >
-              <p
-                role="status"
-                className={
-                  visibleContracts.length === contracts.length
-                    ? "sr-only"
-                    : undefined
-                }
-              >
-                {isLoading
-                  ? "Ricerca in corso…"
-                  : `${visibleContracts.length} ${visibleContracts.length === 1 ? "risultato" : "risultati"}`}
-              </p>
-              {visibleContracts.length > 1 && (
-                <select
-                  aria-label="Ordina i contratti"
-                  value={order}
-                  onChange={(event) => update("ordine", event.target.value)}
-                >
-                  <option value="recenti">Più recenti</option>
-                  <option value="meno-recenti">Meno recenti</option>
-                  {sortableLots && (
-                    <option value="lotto">Valore del lotto più alto</option>
-                  )}
-                  {sortableAmounts && (
-                    <option value="importo">Importo maggiore</option>
-                  )}
-                </select>
-              )}
-            </div>
-          </div>
-          {(lifecycleFilter !== "all" || identifierFilter !== "all") && (
-            <p className="mb-3 text-sm leading-6 text-muted-foreground">
-              I filtri per cronologia e identificativo modificano solo l’elenco
-              e la mappa. Il riepilogo e gli approfondimenti tengono conto degli
-              altri filtri.
-            </p>
           )}
-          {attentionContracts.length > 0 && (
-            <details id="lettura-contratti" className="contract-reading">
-              <summary>
-                <span>Da approfondire</span>
-                <span className="font-normal text-muted-foreground">
-                  {" "}
-                  · Criteri di lettura, senza valutazioni di rischio
-                </span>
-              </summary>
-              <AttentionContracts
-                items={attentionContracts}
+          {unavailableFilter ? (
+            <p className="py-5" role="status">
+              I dati sulle fasi non sono ancora disponibili. Puoi{" "}
+              <button
+                type="button"
+                className="underline text-primary"
+                onClick={resetFilters}
+              >
+                azzera i filtri
+              </button>{" "}
+              per consultare il registro.
+            </p>
+          ) : (
+            <>
+              <div
+                className="contract-toolbar scroll-mt-24"
+                ref={listStart}
+                tabIndex={-1}
+              >
+                <CitizenSummary
+                  journeys={journeys}
+                  contracts={visibleContracts}
+                  loading={isLoading}
+                  refs={refs}
+                />
+                <div
+                  className={
+                    visibleContracts.length === contracts.length &&
+                    visibleContracts.length < 2
+                      ? "sr-only"
+                      : "contract-results"
+                  }
+                >
+                  <p
+                    role="status"
+                    className={
+                      visibleContracts.length === contracts.length
+                        ? "sr-only"
+                        : undefined
+                    }
+                  >
+                    {isLoading
+                      ? "Ricerca in corso…"
+                      : `${visibleContracts.length} ${visibleContracts.length === 1 ? "risultato" : "risultati"}`}
+                  </p>
+                  {visibleContracts.length > 1 && (
+                    <select
+                      aria-label="Ordina i contratti"
+                      value={order}
+                      onChange={(event) => update("ordine", event.target.value)}
+                    >
+                      <option value="recenti">Più recenti</option>
+                      <option value="meno-recenti">Meno recenti</option>
+                      {sortableLots && (
+                        <option value="lotto">Valore del lotto più alto</option>
+                      )}
+                      {sortableAmounts && (
+                        <option value="importo">
+                          {observation
+                            ? "Aggiudicazione più alta"
+                            : "Importo maggiore"}
+                        </option>
+                      )}
+                    </select>
+                  )}
+                </div>
+              </div>
+              {!observation && attentionContracts.length > 0 && (
+                <details id="lettura-contratti" className="contract-reading">
+                  <summary>
+                    <span>Da approfondire</span>
+                    <span className="font-normal text-muted-foreground">
+                      {" "}
+                      · Criteri di lettura, senza valutazioni di rischio
+                    </span>
+                  </summary>
+                  <AttentionContracts
+                    items={attentionContracts}
+                    loading={isLoading}
+                    onOpen={openContract}
+                  />
+                </details>
+              )}
+              <ContractsList
+                contracts={orderedContracts.slice(
+                  (currentPage - 1) * pageSize,
+                  currentPage * pageSize,
+                )}
+                refs={refs}
+                showLots={order === "lotto"}
+                journeys={journeys}
+                signalsByContractId={signalsByContractId}
                 loading={isLoading}
                 onOpen={openContract}
               />
-            </details>
-          )}
-          <ContractsList
-            contracts={orderedContracts.slice(
-              (currentPage - 1) * pageSize,
-              currentPage * pageSize,
-            )}
-            refs={refs}
-            signalsByContractId={signalsByContractId}
-            loading={isLoading}
-            onOpen={openContract}
-          />
 
-          {pages > 1 && (
-            <nav aria-label="Pagine dei contratti" className="contract-paging">
-              <button
-                type="button"
-                disabled={currentPage === 1}
-                onClick={() => goToPage(currentPage - 1)}
-              >
-                Indietro
-              </button>
-              <span aria-live="polite">
-                Pagina {currentPage} di {pages}
-              </span>
-              <button
-                type="button"
-                disabled={currentPage === pages}
-                onClick={() => goToPage(currentPage + 1)}
-              >
-                Avanti
-              </button>
-            </nav>
-          )}
-
-          {locatedContracts.length > 0 ? (
-            <div className="mt-6 border-y border-border">
-              <button
-                type="button"
-                aria-expanded={mapOpen}
-                onClick={() => setMapOpen((open) => !open)}
-                className="flex w-full flex-wrap items-center justify-between gap-3 py-4 text-left font-semibold text-foreground"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-primary" />
-                  Vedi gli interventi localizzati sulla mappa
-                </span>
-                <span className="inline-flex items-center gap-2 text-xs font-normal text-muted-foreground">
-                  {locatedContracts.length} localizzati
-                  <ChevronDown
-                    className={`h-4 w-4 transition-transform ${mapOpen ? "rotate-180" : ""}`}
-                  />
-                </span>
-              </button>
-              {mapOpen ? (
-                <div className="border-t border-border p-4 sm:p-5">
-                  <p className="mb-4 text-sm text-muted-foreground">
-                    La mappa include soltanto i contratti per cui è disponibile
-                    una localizzazione riconoscibile. Non è quindi una vista
-                    completa dell’archivio.
-                  </p>
-                  <Suspense
-                    fallback={<p role="status">Caricamento della mappa…</p>}
+              {pages > 1 && (
+                <nav
+                  aria-label="Pagine dei contratti"
+                  className="contract-paging"
+                >
+                  <button
+                    type="button"
+                    disabled={currentPage === 1}
+                    onClick={() => goToPage(currentPage - 1)}
                   >
-                    <InterventionsMap
-                      contracts={locatedContracts}
-                      onSelect={openContract}
-                      className="h-[420px] w-full"
-                    />
-                  </Suspense>
+                    Indietro
+                  </button>
+                  <span aria-live="polite">
+                    Pagina {currentPage} di {pages}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={currentPage === pages}
+                    onClick={() => goToPage(currentPage + 1)}
+                  >
+                    Avanti
+                  </button>
+                </nav>
+              )}
+
+              {locatedContracts.length > 0 ? (
+                <div className="mt-6 border-y border-border">
+                  <button
+                    type="button"
+                    aria-expanded={mapOpen}
+                    onClick={() => setMapOpen((open) => !open)}
+                    className="flex w-full flex-wrap items-center justify-between gap-3 py-4 text-left font-semibold text-foreground"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin className="h-4 w-4 text-primary" />
+                      Vedi gli interventi localizzati sulla mappa
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-xs font-normal text-muted-foreground">
+                      {locatedContracts.length} localizzati
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${mapOpen ? "rotate-180" : ""}`}
+                      />
+                    </span>
+                  </button>
+                  {mapOpen ? (
+                    <div className="border-t border-border p-4 sm:p-5">
+                      <p className="mb-4 text-sm text-muted-foreground">
+                        La mappa include soltanto i contratti per cui è
+                        disponibile una localizzazione riconoscibile. Non è
+                        quindi una vista completa dell’archivio.
+                      </p>
+                      <Suspense
+                        fallback={<p role="status">Caricamento della mappa…</p>}
+                      >
+                        <InterventionsMap
+                          contracts={locatedContracts}
+                          onSelect={openContract}
+                          className="h-[420px] w-full"
+                        />
+                      </Suspense>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
-            </div>
-          ) : null}
+            </>
+          )}
         </section>
       )}
     </div>

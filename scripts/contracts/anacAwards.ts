@@ -1,3 +1,5 @@
+import { AnacAwardsCsvMatcher } from "./anacAwardsStreaming";
+
 export const ANAC_AWARDS_SCHEMA_VERSION = "anac-awards.v1";
 export const ANAC_AWARDS_DATASET_URL =
   "https://dati.anticorruzione.it/opendata/dataset/aggiudicazioni";
@@ -9,6 +11,7 @@ export interface AnacAwardRecord {
   excludedOffers: number | null;
   awardDate: string | null;
   awardAmount: number | null;
+  awardCriterion: string | null;
   outcome: string | null;
   sourceArchiveUrl: string;
   acquiredAt: string;
@@ -22,11 +25,20 @@ export interface AnacAwardsSnapshot {
     label: string;
     datasetUrl: typeof ANAC_AWARDS_DATASET_URL;
     archiveUrl: string;
+    licenceUrl: string;
   };
+  consultedArchives: AnacAwardArchive[];
   trackedCigs: string[];
   recordsScanned: number;
   records: AnacAwardRecord[];
   limitations: string[];
+}
+
+export interface AnacAwardArchive {
+  url: string;
+  sha256: string;
+  recordsScanned: number;
+  matchedCigs: number;
 }
 
 export interface ParsedAnacAwardsCsv {
@@ -39,33 +51,9 @@ export function parseAnacAwardsCsv(
   trackedCigs: ReadonlySet<string>,
   source: { url: string; acquiredAt: string },
 ): ParsedAnacAwardsCsv {
-  const rows = parseDelimited(csv);
-  if (rows.length === 0) throw new Error("ANAC Aggiudicazioni CSV is empty");
-  const headers = rows[0].map(normalizeHeader);
-  const idx = resolveIndexes(headers);
-  const records = new Map<string, AnacAwardRecord>();
-  let recordsScanned = 0;
-
-  for (const row of rows.slice(1)) {
-    if (row.every((value) => !value.trim())) continue;
-    recordsScanned += 1;
-    const cig = clean(row[idx.cig]).toUpperCase();
-    if (!trackedCigs.has(cig)) continue;
-    const next: AnacAwardRecord = {
-      cig,
-      numberOfTenderers: parseNonNegativeInteger(row[idx.numberOfTenderers]),
-      admittedOffers: parseNonNegativeInteger(row[idx.admittedOffers]),
-      excludedOffers: parseNonNegativeInteger(row[idx.excludedOffers]),
-      awardDate: parseDate(row[idx.awardDate]),
-      awardAmount: parseAmount(row[idx.awardAmount]),
-      outcome: nullable(row[idx.outcome]),
-      sourceArchiveUrl: source.url,
-      acquiredAt: source.acquiredAt,
-    };
-    records.set(cig, chooseMoreComplete(records.get(cig), next));
-  }
-
-  return { recordsScanned, records: [...records.values()].sort((a, b) => a.cig.localeCompare(b.cig)) };
+  const matcher = new AnacAwardsCsvMatcher(trackedCigs, source);
+  matcher.push(csv);
+  return matcher.finish();
 }
 
 export function buildAnacAwardsSnapshot(input: {
@@ -73,6 +61,7 @@ export function buildAnacAwardsSnapshot(input: {
   trackedCigs: string[];
   archiveUrl: string;
   parsed: ParsedAnacAwardsCsv;
+  consultedArchives?: AnacAwardArchive[];
 }): AnacAwardsSnapshot {
   return {
     schemaVersion: ANAC_AWARDS_SCHEMA_VERSION,
@@ -82,116 +71,85 @@ export function buildAnacAwardsSnapshot(input: {
       label: "ANAC open data — Aggiudicazioni",
       datasetUrl: ANAC_AWARDS_DATASET_URL,
       archiveUrl: input.archiveUrl,
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     },
+    consultedArchives: input.consultedArchives ?? [],
     trackedCigs: [...new Set(input.trackedCigs)].sort(),
     recordsScanned: input.parsed.recordsScanned,
     records: input.parsed.records,
     limitations: [
       "Il numero di offerenti proviene dal campo ANAC num_imprese_offerenti e non viene ricostruito dal numero di offerte ammesse.",
-      "Il dataset Aggiudicazioni descrive l'esito della procedura; non contiene necessariamente l'identita dei singoli partecipanti.",
+      "I dati sono un estratto ANAC filtrato per CIG, senza nominativi degli operatori. Ogni aggiornamento sostituisce per intero il record precedente dello stesso CIG.",
+      "Solo l’esito esplicito documenta l’aggiudicazione. Importi nulli o pari a zero non documentano un costo o una spesa nulla.",
       "L'assenza di un CIG nel file consultato non prova l'assenza di un'aggiudicazione nella BDNCP.",
     ],
   };
 }
 
-export function awardRecordByCig(snapshot: AnacAwardsSnapshot): ReadonlyMap<string, AnacAwardRecord> {
-  return new Map(snapshot.records.map((record) => [record.cig, record] as const));
+export function awardRecordByCig(
+  snapshot: AnacAwardsSnapshot,
+): ReadonlyMap<string, AnacAwardRecord> {
+  return new Map(
+    snapshot.records.map((record) => [record.cig, record] as const),
+  );
 }
 
-function chooseMoreComplete(previous: AnacAwardRecord | undefined, next: AnacAwardRecord): AnacAwardRecord {
-  if (!previous) return next;
-  const score = (value: AnacAwardRecord) => [
-    value.numberOfTenderers,
-    value.admittedOffers,
-    value.excludedOffers,
-    value.awardDate,
-    value.awardAmount,
-    value.outcome,
-  ].filter((item) => item !== null).length;
-  return score(next) >= score(previous) ? next : previous;
-}
+const baseUrl =
+  "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/";
+export const ANAC_AWARDS_BASE = baseUrl + "aggiudicazioni_csv.zip";
 
-function resolveIndexes(headers: string[]) {
-  const find = (...aliases: string[]) => {
-    for (const alias of aliases) {
-      const index = headers.indexOf(alias);
-      if (index !== -1) return index;
+// The ordinal of the catalogue resources is arbitrary. Always process the
+// consolidated extract first, then its deltas in publication month order.
+export function selectAwardsArchives(payload: unknown): string[] {
+  if (
+    typeof payload !== "object" ||
+    payload === null ||
+    !("success" in payload) ||
+    payload.success !== true ||
+    !("result" in payload)
+  )
+    return [];
+  const pkg = payload.result;
+  if (
+    typeof pkg !== "object" ||
+    pkg === null ||
+    !("name" in pkg) ||
+    pkg.name !== "aggiudicazioni" ||
+    !("resources" in pkg) ||
+    !Array.isArray(pkg.resources)
+  )
+    return [];
+  const archives = new Set<string>();
+  for (const resource of pkg.resources) {
+    const url = resource?.url;
+    if (
+      typeof url === "string" &&
+      url.startsWith(baseUrl) &&
+      /^(?:20\d{2}(?:0[1-9]|1[0-2])01-)?aggiudicazioni_csv\.zip$/u.test(
+        url.slice(baseUrl.length),
+      )
+    ) {
+      archives.add(url);
     }
-    return -1;
-  };
-  const cig = find("cig", "codice_cig");
-  const numberOfTenderers = find("num_imprese_offerenti", "numero_imprese_offerenti");
-  if (cig === -1) throw new Error("ANAC Aggiudicazioni CSV has no CIG column");
-  if (numberOfTenderers === -1) throw new Error("ANAC Aggiudicazioni CSV has no num_imprese_offerenti column");
-  return {
-    cig,
-    numberOfTenderers,
-    admittedOffers: find("numero_offerte_ammesse", "num_offerte_ammesse"),
-    excludedOffers: find("numero_offerte_escluse", "num_offerte_escluse"),
-    awardDate: find("data_aggiudicazione_definitiva", "data_aggiudicazione"),
-    awardAmount: find("importo_aggiudicazione"),
-    outcome: find("esito"),
-  };
-}
-
-function parseDelimited(input: string): string[][] {
-  const delimiter = detectDelimiter(input.split(/\r?\n/u, 1)[0] ?? "");
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = "";
-  let quoted = false;
-  for (let i = 0; i < input.length; i += 1) {
-    const ch = input[i];
-    if (quoted) {
-      if (ch === '"' && input[i + 1] === '"') { field += '"'; i += 1; }
-      else if (ch === '"') quoted = false;
-      else field += ch;
-      continue;
-    }
-    if (ch === '"' && field.length === 0) quoted = true;
-    else if (ch === delimiter) { row.push(field); field = ""; }
-    else if (ch === "\n" || ch === "\r") {
-      if (ch === "\r" && input[i + 1] === "\n") i += 1;
-      row.push(field); field = ""; rows.push(row); row = [];
-    } else field += ch;
   }
-  if (field.length || row.length) { row.push(field); rows.push(row); }
-  if (quoted) throw new Error("ANAC Aggiudicazioni CSV contains an unclosed quote");
-  return rows;
+  if (!archives.delete(ANAC_AWARDS_BASE)) return [];
+  return [ANAC_AWARDS_BASE, ...[...archives].sort()];
 }
 
-function detectDelimiter(header: string): string {
-  const candidates = [";", ",", "\t"].map((value) => ({ value, count: header.split(value).length - 1 }));
-  candidates.sort((a, b) => b.count - a.count);
-  if (candidates[0].count === 0) throw new Error("ANAC Aggiudicazioni CSV delimiter cannot be detected");
-  return candidates[0].value;
-}
-
-function normalizeHeader(value: string): string {
-  return value.replace(/^\uFEFF/u, "").normalize("NFD").replace(/[\u0300-\u036f]/gu, "").trim().toLowerCase().replace(/[^a-z0-9]+/gu, "_").replace(/^_+|_+$/gu, "");
-}
-function clean(value: string | undefined): string { return value?.replace(/\s+/gu, " ").trim() ?? ""; }
-function nullable(value: string | undefined): string | null { return clean(value) || null; }
-function parseNonNegativeInteger(value: string | undefined): number | null {
-  const raw = clean(value);
-  if (!/^\d+$/u.test(raw)) return null;
-  const parsed = Number(raw);
-  return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : null;
-}
-function parseAmount(value: string | undefined): number | null {
-  let raw = clean(value).replace(/[€\s]/gu, "").replace(/[^0-9,.-]/gu, "");
-  if (!raw) return null;
-  const comma = raw.lastIndexOf(","); const dot = raw.lastIndexOf(".");
-  if (comma > dot) raw = raw.replace(/\./gu, "").replace(",", ".");
-  else if (dot > comma && comma !== -1) raw = raw.replace(/,/gu, "");
-  else if (comma !== -1) raw = raw.replace(",", ".");
-  const parsed = Number(raw); return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
-}
-function parseDate(value: string | undefined): string | null {
-  const raw = clean(value);
-  if (!raw) return null;
-  const italian = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/u.exec(raw);
-  if (italian) return `${italian[3]}-${italian[2].padStart(2, "0")}-${italian[1].padStart(2, "0")}`;
-  const iso = /^\d{4}-\d{2}-\d{2}$/u.test(raw) ? raw : null;
-  return iso && !Number.isNaN(Date.parse(`${iso}T00:00:00Z`)) ? iso : null;
+export function mergeAwardsArchives(
+  scans: ParsedAnacAwardsCsv[],
+): ParsedAnacAwardsCsv {
+  const entries = new Map<string, AnacAwardRecord>();
+  let recordsScanned = 0;
+  for (const scan of scans) {
+    if (!scan.recordsScanned)
+      throw new Error("Empty ANAC Aggiudicazioni extract");
+    recordsScanned += scan.recordsScanned;
+    // Do not fill missing fields on a later update with earlier values.
+    for (const record of scan.records) entries.set(record.cig, record);
+  }
+  return {
+    recordsScanned,
+    records: [...entries.values()].sort((a, b) => a.cig.localeCompare(b.cig)),
+  };
 }

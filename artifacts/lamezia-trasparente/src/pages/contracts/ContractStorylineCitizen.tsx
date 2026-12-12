@@ -4,6 +4,7 @@ import "./contractRegister.css";
 import {
   getGetContractStorylineQueryKey,
   useGetContractStoryline,
+  useGetContractsFeedStatus,
   type Contract,
   type StorylineEvent,
   type StorylineIndicators,
@@ -25,6 +26,11 @@ import {
   ShoppingCart,
   Telescope,
 } from "lucide-react";
+import { getJourney, decisionLabel } from "@/lib/contractJourney";
+import { bdncpUrlForCig } from "@/lib/bdncp";
+import { ContractTrail } from "./ContractTrail";
+import { SourceCredit } from "./ContractObserver";
+import { supplierKey } from "./contractCitizenSignals";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatEuro } from "./contractValues";
 
@@ -175,12 +181,18 @@ function StorylineContent({
   timeline: StorylineEvent[];
   indicators: StorylineIndicators;
 }) {
-  const register = useContractIndex("register");
+  const index = useContractIndex("register");
+  const {data:feed} = useGetContractsFeedStatus();
+  const register=index?.generatedAt===feed?.lastUpdatedAt?index:undefined;
+  const observation=register?.observation;
+  const journey=getJourney(contract,observation?.journeys);
+  const anac=bdncpUrlForCig(contract.cig);
   const source = contract.cig ? register?.refs[contract.cig] : null;
   const tender = source?.tender ?? timeline.find(event => event.progressivo === `ANAC:${contract.cig}`)?.estimatedAmount;
   const status = STATUS_META[indicators.status];
-  const signals = detailSignals(contract, indicators);
-  const dossier = buildContractDossier({ contract, timeline, indicators });
+  const signals = journey?[]:detailSignals(contract, indicators);
+  const cup = contract.cup || journey?.cup;
+  const dossier = buildContractDossier({ contract: cup ? { ...contract, cup } : contract, timeline, indicators });
   const primaryOfficialLink = dossier.officialLinks[0] ?? null;
   const macrotemaLabel = contract.macrotema
     ? (MACROTEMA_LABELS[contract.macrotema] ?? null)
@@ -195,7 +207,8 @@ function StorylineContent({
     <div className="space-y-8">
       <header data-tour="contract-detail" className="contract-cover">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge className={`text-xs shadow-none ${status.className}`}>{status.label}</Badge>
+          {journey?<><span className="journey-cigid">CIG {contract.cig}</span>
+          <span className="text-sm font-semibold text-primary">{decisionLabel(journey)}</span></>:<Badge className={`text-xs shadow-none ${status.className}`}>{status.label}</Badge>}
           {macrotemaLabel ? <Badge variant="outline" className="text-xs font-normal shadow-none">{macrotemaLabel}</Badge> : null}
         </div>
         <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-[-.035em] md:text-[2rem]">
@@ -210,8 +223,9 @@ function StorylineContent({
         <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
           <a href="#timeline-contratto" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
             <History className="h-4 w-4" />
-            Segui la storia del contratto
+            {journey?"Segui le fasi":"Segui la storia del contratto"}
           </a>
+          {anac && <a className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline" href={anac} target="_blank" rel="noopener noreferrer">Scheda ANAC <ExternalLink size={15} aria-hidden="true"/></a>}
           <Link href={`/monitoraggio/nuovo?contractId=${contract.id}`} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline" data-testid="link-monitora-contratto">
             <Telescope className="h-4 w-4" />
             Monitora questo contratto
@@ -222,14 +236,18 @@ function StorylineContent({
       <section aria-labelledby="contract-summary-title">
         <h2 id="contract-summary-title" className="sr-only">Le informazioni essenziali</h2>
         <dl className="grid grid-cols-2 gap-6 border-y border-border py-5 lg:grid-cols-4">
+          {journey?<><FactCard icon={Euro} label="Valore del lotto" value={tender!=null&&tender>0?formatEuro(tender):"Non disponibile"} />
+          <FactCard icon={Euro} label="Aggiudicazione" value={journey.awardAmount?formatEuro(journey.awardAmount):"Importo non disponibile"} />
+          <FactCard icon={Building2} label="Operatore" value={supplierKey(contract.supplier)?contract.supplier:"Non indicato nelle fonti raccolte"} />
+          <FactCard icon={Gavel} label="Modalità" value={journey.method||contract.procedureType||"Non indicata"} /></>:<>
           {contract.amount <= 0 && tender != null && tender > 0 ? (
             <FactCard icon={Euro} label="Valore del lotto ANAC" value={formatEuro(tender)} />
           ) : <FactCard icon={Euro} label="Importo" value={contract.amount > 0 ? formatEuro(contract.amount) : "Non disponibile"} />}
           <FactCard icon={Building2} label="Operatore" value={contract.supplier || "Non indicato"} />
           <FactCard icon={Calendar} label={source?.source === "ANAC" ? source.publication ? "Pubblicazione ANAC" : "Esito ANAC" : "Data dell’atto"} value={formatDate(source?.source === "ANAC" ? source.day : contract.awardDate)} />
-          <FactCard icon={Gavel} label="Modalità" value={contract.procedureType || "Non indicata"} />
+          <FactCard icon={Gavel} label="Modalità" value={contract.procedureType || "Non indicata"} /></>}
         </dl>
-        {tender != null && tender > 0 && (
+        {journey?<p className="mt-3 text-sm text-muted-foreground">Gli importi indicano il valore del lotto e la somma aggiudicata. I pagamenti richiedono un riscontro distinto.</p>:tender != null && tender > 0 && (
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             {contract.amount > 0 ? `Valore del lotto ANAC ${formatEuro(tender)}. ` : ""}
             Il valore del lotto può differire dall’importo di aggiudicazione e dalle somme pagate.
@@ -244,8 +262,9 @@ function StorylineContent({
       </section>
 
       {signals.length > 0 ? <SignalsSection signals={signals} /> : null}
+      {journey && contract.cig?<ContractTrail key={contract.cig} journey={journey} cig={contract.cig}/>:<>
       <ContractTimeline title={contract.title} timeline={timeline} indicators={indicators} />
-      <ProgressSection contract={contract} indicators={indicators} />
+      <ProgressSection contract={contract} indicators={indicators} /></>}
       <MonitoringReportsSection subjectType="contract" contractId={contract.id} />
 
       <details className="group border-y border-border">
@@ -264,7 +283,7 @@ function StorylineContent({
         <div className="space-y-6 border-t border-border py-5">
           <div className="flex flex-wrap items-center gap-2">
             {contract.cig ? <Badge variant="outline" className="font-mono text-xs shadow-none">CIG {contract.cig}</Badge> : null}
-            {contract.cup ? <Badge variant="outline" className="font-mono text-xs shadow-none">CUP {contract.cup}</Badge> : null}
+            {cup ? <Badge variant="outline" className="font-mono text-xs shadow-none">CUP {cup}</Badge> : null}
             {primaryOfficialLink ? (
               <a href={primaryOfficialLink.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                 Verifica nella fonte ufficiale
@@ -282,12 +301,19 @@ function StorylineContent({
             </dl>
           </div>
 
+          {journey&&observation?<div className="space-y-3 text-sm leading-6 text-muted-foreground">
+            <h3 className="font-semibold text-foreground">Come leggiamo le fasi</h3>
+            <p>Colleghiamo i dati ANAC e gli atti comunali tramite il CIG. Una stessa decisione può comparire in più fonti. La data di pubblicazione e quella di comunicazione dell’esito possono essere successive all’aggiudicazione. Non le usiamo per calcolare la durata della gara.</p>
+            <p>Un avviso di programmazione riguarda l’investimento identificato dal CUP. Per una selezione di determine abbiamo indicato anche la pagina che richiama gli atti precedenti. Il conteggio dei riscontri include questi richiami. Non tutti i controlli o gli allegati sono pubblici.</p>
+            <p>Le fasi servono a leggere le fonti. Le procedure possono avere passaggi diversi. L’assenza di un riscontro non dimostra omissioni o irregolarità.</p>
+            <SourceCredit awardsAt={observation.awardsAt} executionAt={observation.executionAt}/>
+          </div>:<>
           <ContractLifecycleRail dossier={dossier} />
           <div className="grid gap-4 lg:grid-cols-2">
             <ContractIdentifiersCard dossier={dossier} />
             <ContractWorkAxisCard dossier={dossier} />
           </div>
-          <ContractEvidencePanel dossier={dossier} />
+          <ContractEvidencePanel dossier={dossier} /></>}
           <ContractPublicLimitsBox limits={dossier.publicLimits} />
         </div>
       </details>
