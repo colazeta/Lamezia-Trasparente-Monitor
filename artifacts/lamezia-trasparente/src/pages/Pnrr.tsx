@@ -2118,6 +2118,7 @@ function EvidenceTimelineList({ events }: { events: PnrrEvidenceEvent[] }) {
                 event.kind === "municipal_notice" ||
                 event.kind === "contract_handover" ||
                 event.kind === "contract_signature" ||
+                event.kind === "contract_completion" ||
                 event.kind === "contract_draft_approval" ||
                 event.kind === "contract_advance_liquidation"
               ? FileText

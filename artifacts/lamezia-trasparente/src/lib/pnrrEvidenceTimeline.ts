@@ -15,6 +15,7 @@ export type PnrrEvidenceEventKind =
   | "contract_draft_approval"
   | "contract_handover"
   | "contract_signature"
+  | "contract_completion"
   | "contract_advance_liquidation";
 
 export interface PnrrEvidenceEvent {
@@ -38,6 +39,12 @@ export interface PnrrEvidenceTimeline {
 // or works CUP and acknowledge completion of those contract works. This
 // evidence layer never changes the projects' imported status or funding.
 const sanTeodoroCup = "C84E21000290001";
+const sanTeodoroRoadWorksCup = "C81B21003460001";
+const sanTeodoroRoadWorksCig = "B8F31A5A06";
+const sanTeodoroRoadWorksNotice =
+  "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ad-opponendum_signed.pdf#page=1";
+const sanTeodoroRoadWorksHandover =
+  "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/pnrr/pinqua/2403-viabilita-interna-san-teodoro-lotto-5/verbale-di-consegna-lavori-signed_signed-pdf-2.p7m";
 const sanPietroCup = "C81B21003550001";
 const sanPietroSignedNotice =
   "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/lavori-pubblici/avviso-ai-creditori-san-pietro-lametino_signed.pdf#page=1";
@@ -293,6 +300,50 @@ export function buildPnrrEvidenceTimeline(
     });
   }
 
+  if (project.cup === sanTeodoroRoadWorksCup) {
+    // All four milestones concern the same specific works CIG, not the
+    // framework or other contracts included in the dossier for this CUP.
+    const addRoadWorksEvent = (
+      kind: PnrrEvidenceEventKind,
+      date: string,
+      title: string,
+      description: string,
+      href: string,
+      sourceLabel = "Comune di Lamezia Terme · avviso firmato",
+    ) => add({
+      id: `${kind}-${sanTeodoroRoadWorksCig}`,
+      kind,
+      date,
+      sortTimestamp: Date.parse(date),
+      datePrecision: "day",
+      title,
+      sourceLabel,
+      description,
+      href,
+    });
+    addRoadWorksEvent(
+      "contract_handover", "2025-11-17", "Consegna dei lavori in via d’urgenza",
+      "Il verbale indica il 17 novembre 2025 per la consegna in via d’urgenza dei lavori del lotto 5 (CIG B8F31A5A06), prima della stipula. L’allegato firmato è in formato .p7m.",
+      sanTeodoroRoadWorksHandover, "Comune di Lamezia Terme · verbale di consegna",
+    );
+    addRoadWorksEvent(
+      "contract_signature", "2026-02-24", "Stipula del contratto",
+      "L’avviso riporta la stipula del contratto specifico CIG B8F31A5A06, repertorio 7893. La consegna in via d’urgenza è precedente.",
+      sanTeodoroRoadWorksNotice,
+    );
+    addRoadWorksEvent(
+      "contract_completion", "2026-08-10", "Ultimazione dei lavori del lotto 5",
+      "Il responsabile del procedimento indica il 10 agosto come data di ultimazione dei lavori del CIG B8F31A5A06. L’avviso non attesta collaudo, saldo o apertura al pubblico.",
+      sanTeodoroRoadWorksNotice,
+    );
+    addRoadWorksEvent(
+      "municipal_notice", "2026-10-22", "Pubblicazione dell’avviso ai creditori",
+      "La data è quella della pubblicazione sul sito comunale. L’avviso riguarda soltanto la viabilità interna del lotto 5, non gli altri lotti di San Teodoro.",
+      "https://www.comune.lamezia-terme.cz.it/it/news/2059188",
+      "Comune di Lamezia Terme",
+    );
+  }
+
   if (project.cup === sanPietroCup) {
     const signatureDate = "2025-04-24";
     add({
@@ -323,6 +374,7 @@ export function buildPnrrEvidenceTimeline(
 
   for (const [index, attachment] of project.attachments.entries()) {
     if (getRelatedMunicipalAttachment(project.cup, attachment.url)) continue;
+    if (project.cup === sanTeodoroRoadWorksCup && attachment.url === sanTeodoroRoadWorksHandover) continue;
     // Precise events replace only the matching timeline attachments.
     if (project.cup === anzaroCup && attachment.url === anzaroAdvanceAct) continue;
     if (project.cup === piuServiziCup && (attachment.url === piuServiziAward || attachment.url === piuServiziDraft)) continue;

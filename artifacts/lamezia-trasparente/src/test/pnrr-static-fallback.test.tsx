@@ -444,6 +444,29 @@ describe("PNRR page static feed", () => {
       .some((item) => buildPnrrEvidenceTimeline(item).events.some((event) => event.description.includes("A015882CCD")))).toBe(false);
   });
 
+  it("distinguishes urgent handover, signature, completion and notice for San Teodoro lot 5", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003460001")!;
+    const events = buildPnrrEvidenceTimeline(source).events.filter((event) => event.id.endsWith("B8F31A5A06"));
+    expect(events.map(({ kind, date }) => [kind, date])).toEqual([
+      ["municipal_notice", "2026-10-22"],
+      ["contract_completion", "2026-08-10"],
+      ["contract_signature", "2026-02-24"],
+      ["contract_handover", "2025-11-17"],
+    ]);
+    expect(events[0]).toMatchObject({ href: "https://www.comune.lamezia-terme.cz.it/it/news/2059188" });
+    expect(events[1]).toMatchObject({
+      description: expect.stringMatching(/B8F31A5A06.*non attesta collaudo, saldo o apertura/),
+      href: expect.stringMatching(/avviso-ad-opponendum_signed\.pdf#page=1$/),
+    });
+    expect(events[2].href).toBe(events[1].href);
+    expect(events[3].title).toMatch(/via d’urgenza/);
+    expect(events[3].href).toMatch(/verbale-di-consegna-lavori-signed_signed-pdf-2\.p7m$/);
+    expect(buildPnrrEvidenceTimeline(source).events.filter((event) =>
+      event.kind === "municipal_attachment" && event.href === events[3].href)).toEqual([]);
+    const lot1 = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C84E21000290001")!;
+    expect(buildPnrrEvidenceTimeline(lot1).events.some((event) => event.id.endsWith("B8F31A5A06"))).toBe(false);
+  });
+
   it("orders only dated evidence and keeps year-only dates explicit", () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects[0];
     const timeline = buildPnrrEvidenceTimeline({
