@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   Circle,
   Clock,
+  ExternalLink,
   FileCheck,
   FileSearch,
   FileSignature,
@@ -125,6 +126,7 @@ function TimelineItem({
   const meta = PHASE_META[event.phase] ?? PHASE_META.altro;
   const Icon = meta.icon;
   const retrievable = event.attachments.length > 0;
+  const isAnacRecord = event.progressivo?.startsWith("ANAC:") ?? false;
   const isLast = index === total - 1;
 
   return (
@@ -155,14 +157,14 @@ function TimelineItem({
               : "text-[10px] font-normal text-muted-foreground shadow-none"}
           >
             {retrievable ? <FileCheck className="mr-1 h-3 w-3" /> : <FileSearch className="mr-1 h-3 w-3" />}
-            {retrievable ? "Documento disponibile" : "Solo riferimento"}
+            {retrievable ? (isAnacRecord ? "Scheda ANAC disponibile" : "Documento disponibile") : "Solo riferimento"}
           </Badge>
         </div>
         <div className="mt-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">{event.tipologia}</div>
         <h3 className="mt-1 font-display text-base font-semibold leading-snug text-foreground">{event.oggetto}</h3>
-        {event.estimatedAmount != null && (!event.progressivo?.startsWith("ANAC:") || event.estimatedAmount > 0) ? (
+        {event.estimatedAmount != null && (!isAnacRecord || event.estimatedAmount > 0) ? (
           <div className="mt-2 text-sm font-medium text-foreground">
-            {event.progressivo?.startsWith("ANAC:") ? (
+            {isAnacRecord ? (
               <>Valore del lotto ANAC {formatEuro(event.estimatedAmount)}</>
             ) : (
               <>Importo citato: {formatEuro(event.estimatedAmount)}{" "}
@@ -171,7 +173,24 @@ function TimelineItem({
             )}
           </div>
         ) : null}
-        {retrievable ? (
+        {retrievable && isAnacRecord ? (
+          <ul className="mt-3 space-y-1">
+            {event.attachments.map(({ name, officialUrl }) => (
+              <li key={officialUrl}>
+                <a
+                  href={officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`${name} · Banca dati nazionale dei contratti pubblici`}
+                  className="inline-flex items-start gap-2 text-xs font-medium text-primary hover:text-brand"
+                >
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : retrievable ? (
           <AlboLink attachments={event.attachments} className="mt-3" />
         ) : (
           <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">

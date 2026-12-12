@@ -87,6 +87,38 @@ describe("ContractTimeline", () => {
       "Liquidazione del primo stato di avanzamento",
     );
     expect(items[1]).toHaveTextContent("Documento disponibile");
+    expect(within(items[1]).getByRole("link", { name: /contratto.pdf/ })).toHaveTextContent("Fonte pubblicazione Albo");
+  });
+
+  it("labels the ANAC register link without calling it an Albo attachment", () => {
+    const officialUrl = "https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=BD04E6460B";
+    render(
+      <ContractTimeline
+        title="Smart Arena"
+        indicators={indicators}
+        timeline={[
+          eventFixture({
+            progressivo: "ANAC:BD04E6460B",
+            attachments: [{
+              name: "Scheda ANAC/BDNCP BD04E6460B",
+              tipo: "Fonte ufficiale ANAC",
+              officialUrl,
+              storagePath: null,
+              contentType: null,
+              size: null,
+            }],
+          }),
+        ]}
+      />,
+    );
+
+    const event = screen.getByTestId("timeline-event");
+    expect(event).toHaveTextContent("Scheda ANAC disponibile");
+    const link = within(event).getByRole("link", { name: /Scheda ANAC\/BDNCP BD04E6460B/ });
+    expect(link).toHaveAttribute("href", officialUrl);
+    expect(link).toHaveAttribute("title", expect.stringContaining("Banca dati nazionale dei contratti pubblici"));
+    expect(event).not.toHaveTextContent("Fonte pubblicazione Albo");
+    expect(event).not.toHaveTextContent("Documento disponibile");
   });
 
   it("states the documentary limitation when no event is linked", () => {
