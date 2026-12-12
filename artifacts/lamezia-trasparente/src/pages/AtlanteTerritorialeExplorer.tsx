@@ -28,6 +28,7 @@ import { AtlasSearch, locality } from "@/components/atlas/AtlasSearch";
 import { AtlasComparison } from "@/components/atlas/AtlasComparison";
 import { MunicipalSoil } from "@/components/atlas/MunicipalSoil";
 import {
+  atlasColors,
   atlasFill,
   atlasScale,
   readAtlasView,
@@ -97,9 +98,9 @@ const BASEMAP_PROVIDERS = [
   },
 ] as const;
 
-const MAP_CANVAS_COLOR = "#f0f3f6";
-const MAP_SELECTED_STROKE = "#bd3e11";
-const MAP_SECTION_STROKE = "#fff";
+const MAP_CANVAS_COLOR = atlasColors.canvas;
+const MAP_SELECTED_STROKE = atlasColors.selected;
+const MAP_SECTION_STROKE = atlasColors.sectionEdge;
 
 type BasemapId =
   | (typeof BASEMAP_PROVIDERS)[number]["id"]
@@ -905,9 +906,9 @@ function MapExplorer({
                 className="atlas-symbol"
                 pathOptions={{
                   stroke: true,
-                  color: "#fff",
+                  color: atlasColors.sectionEdge,
                   weight: 0.65,
-                  fillColor: "#075985",
+                  fillColor: atlasColors.symbol,
                   fillOpacity:
                     (opacity / 100) * (place && place !== area ? 0.18 : 0.84),
                 }}
@@ -1966,12 +1967,15 @@ function getFeatureStyle({
       selected || hover
         ? MAP_SELECTED_STROKE
         : pinned
-          ? "#54278f"
+          ? atlasColors.pin
           : value === null
-            ? "#555e70"
+            ? atlasColors.missingEdge
             : MAP_SECTION_STROKE,
     dashArray: pinned ? "6 3" : value === null ? "3 3" : undefined,
-    fillColor: symbols && value !== null ? "#deebf2" : atlasFill(value, scale),
+    fillColor:
+      symbols && value !== null
+        ? atlasColors.symbolArea
+        : atlasFill(value, scale),
     fillOpacity: (opacity / 100) * (dim ? 0.18 : 1),
     lineJoin: "round" as const,
     opacity: 1,
@@ -2107,7 +2111,7 @@ function downloadMapSvg({
     .map((feature) => {
       if (!feature.geometry) return "";
       const value = readIndicatorValue(feature, activeIndicator);
-      return `<path d="${geometryToSvgPath(feature.geometry, project)}" fill="${symbols && value !== null ? "#deebf2" : atlasFill(value, classes)}" fill-rule="evenodd" stroke="hsl(0 0% 100%)" stroke-width="1"><title>${escapeXml(
+      return `<path d="${geometryToSvgPath(feature.geometry, project)}" fill="${symbols && value !== null ? atlasColors.symbolArea : atlasFill(value, classes)}" fill-rule="evenodd" stroke="hsl(0 0% 100%)" stroke-width="1"><title>${escapeXml(
         `${getSectionPublicLabel(feature)}: ${formatAtlanteValue(
           value,
           activeIndicator.unitLabel,
@@ -2130,11 +2134,11 @@ function downloadMapSvg({
   ${circles
     .map(({ point, radius }) => {
       const [cx, cy] = project(point).split(",");
-      return `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="#075985" fill-opacity="0.72" stroke="#fff" stroke-width="0.65"/>`;
+      return `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="${atlasColors.symbol}" fill-opacity="0.72" stroke="${atlasColors.sectionEdge}" stroke-width="0.65"/>`;
     })
     .join("")}
-  <g font-family="Arial, sans-serif" font-size="13" fill="#192434">
-  ${symbols ? `<circle cx="65" cy="690" r="15" fill="#075985"/><text x="90" y="695">${summary.max?.toLocaleString("it-IT")} · area proporzionale al conteggio</text><text x="48" y="723">Sezioni chiare senza cerchio · valore zero</text>` : classes.map((bin, i) => `<rect x="${padding + i * 190}" y="690" width="172" height="12" fill="${bin.color}"/><text x="${padding + i * 190}" y="723">${escapeXml(scaleLabel(classes, i, activeIndicator.id.startsWith("variazione-")))}</text>`).join("")}
+  <g font-family="Arial, sans-serif" font-size="13" fill="${atlasColors.ink}">
+  ${symbols ? `<circle cx="65" cy="690" r="15" fill="${atlasColors.symbol}"/><text x="90" y="695">${summary.max?.toLocaleString("it-IT")} · area proporzionale al conteggio</text><text x="48" y="723">Sezioni chiare senza cerchio · valore zero</text>` : classes.map((bin, i) => `<rect x="${padding + i * 190}" y="690" width="172" height="12" fill="${bin.color}"/><text x="${padding + i * 190}" y="723">${escapeXml(scaleLabel(classes, i, activeIndicator.id.startsWith("variazione-")))}</text>`).join("")}
   <rect x="1010" y="690" width="140" height="12" fill="${atlasFill(null, classes)}"/><text x="1010" y="723">Senza dato</text>
   <text x="48" y="787">${escapeXml(activeIndicator.unitLabel)} · ${symbols ? "Il simbolo rappresenta il totale della sezione. Il punto interno serve soltanto a collocarlo." : activeIndicator.id.startsWith("variazione-") ? "Il confronto risente anche dei cambiamenti di localizzazione ISTAT." : "Classi per quantili. I valori uguali ricadono nella stessa classe."}</text>
   </g>

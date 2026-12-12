@@ -107,7 +107,7 @@
   color: hsl(var(--foreground));
   padding: 0.55rem 0.75rem;
   font-size: 0.75rem;
-  box-shadow: 0 2px 6px #12244318;
+  box-shadow: 0 2px 6px hsl(var(--foreground) / 0.1);
 }
 .atlas-note p:first-child {
   font-weight: 550;
@@ -137,7 +137,7 @@
   outline-offset: 2px;
 }
 .atlas-canvas path[role="button"]:focus-visible {
-  stroke: #e23e0c;
+  stroke: hsl(var(--chart-2));
   stroke-width: 4;
   outline: none;
 }
@@ -153,7 +153,7 @@
     inset: 0 auto 0 0;
     z-index: 4;
     width: min(350px, 94%);
-    box-shadow: 4px 4px 20px #14253830;
+    box-shadow: 4px 4px 20px hsl(var(--foreground) / 0.19);
   }
   .atlas-toolbar {
     padding: 0.4rem;

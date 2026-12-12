@@ -88,13 +88,33 @@ export function atlasViewHref(view: AtlasView, focusAssetId: string | null) {
   return base + (base.includes("?") ? "&" : "?") + params.toString();
 }
 
+// Fixed HSL cartographic tokens keep the map and its standalone SVG identical
+// in both themes. A downloaded SVG cannot reference the app's stylesheet.
+export const atlasColors = {
+  canvas: "hsl(210.00 25.00% 95.29%)",
+  selected: "hsl(15.70 83.50% 40.39%)",
+  sectionEdge: "hsl(0.00 0.00% 100.00%)",
+  pin: "hsl(265.96 57.14% 35.69%)",
+  missingEdge: "hsl(220.00 13.71% 38.63%)",
+  missing: "hsl(225.00 9.76% 67.84%)",
+  symbolArea: "hsl(201.00 43.48% 90.98%)",
+  symbol: "hsl(200.95 90.00% 27.45%)",
+  ink: "hsl(215.56 35.06% 15.10%)",
+} as const;
+
 // Display thresholds are actual observations. Count ties once, and never
 // split identical values across two colour classes.
 export function atlasScale(values: Array<number | null>, change = false) {
   const sorted = values
     .filter((x): x is number => x !== null && Number.isFinite(x))
     .sort((a, b) => a - b);
-  const palette = ["#d9f3eb", "#94dacd", "#44afa9", "#147590", "#163566"];
+  const palette = [
+    "hsl(161.54 52.00% 90.20%)",
+    "hsl(168.86 48.61% 71.76%)",
+    "hsl(176.64 44.03% 47.65%)",
+    "hsl(193.06 75.61% 32.16%)",
+    "hsl(216.75 64.52% 24.31%)",
+  ];
   if (!sorted.length) return [];
   if (change) {
     const magnitudes = sorted
@@ -110,11 +130,14 @@ export function atlasScale(values: Array<number | null>, change = false) {
         )
       : 1;
     return [
-      { max: -mid - 1, color: "#913d13" },
-      { max: -1, color: "#f3a451" },
-      { max: 0, color: "#f5f2da" },
-      { max: mid, color: "#72bfcd" },
-      { max: Math.max(mid + 1, sorted.at(-1)!), color: "#155788" },
+      { max: -mid - 1, color: "hsl(20.00 76.83% 32.16%)" },
+      { max: -1, color: "hsl(30.74 87.10% 63.53%)" },
+      { max: 0, color: "hsl(53.33 57.45% 90.78%)" },
+      { max: mid, color: "hsl(189.23 47.64% 62.55%)" },
+      {
+        max: Math.max(mid + 1, sorted.at(-1)!),
+        color: "hsl(205.57 73.25% 30.78%)",
+      },
     ];
   }
   const limits = [
@@ -139,6 +162,6 @@ export function atlasFill(
   scale: ReturnType<typeof atlasScale>,
 ) {
   return value === null
-    ? "#a5a9b5"
-    : (scale.find((bin) => value <= bin.max)?.color ?? "#a5a9b5");
+    ? atlasColors.missing
+    : (scale.find((bin) => value <= bin.max)?.color ?? atlasColors.missing);
 }

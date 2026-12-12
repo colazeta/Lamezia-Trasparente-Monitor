@@ -70,7 +70,10 @@ export function AtlasComparison({
                         className="h-full rounded"
                         style={{
                           width: (Math.abs(value) / max) * 100 + "%",
-                          background: value < 0 ? "#ae4f19" : "#087d86",
+                          background:
+                            value < 0
+                              ? "hsl(var(--chart-2))"
+                              : "hsl(var(--chart-3))",
                         }}
                       />
                     )}
