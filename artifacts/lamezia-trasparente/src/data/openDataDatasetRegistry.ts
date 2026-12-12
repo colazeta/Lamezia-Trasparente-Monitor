@@ -1,9 +1,16 @@
 import touristStaysCsv from "@/data/lamezia-arrivi-pernottamenti-2025.csv?url&no-inline";
+import assetLayer from "../../../../data/processed/territorio/beni_confiscati_lamezia.geojson?raw";
 import airTrafficMetadata from "./generated/lameziaAirTrafficMonthly.metadata.json";
 import {
   LAMEZIA_OPEN_DATA_SERIES_BY_ID,
   type LameziaOpenDataSeriesStatusItem,
 } from "@/data/lameziaOpenDataSeriesStatus";
+
+// The static distribution can intentionally exclude every location. Only
+// offer it in the map filters once there are publishable geometries.
+const hasAssetPoints = JSON.parse(assetLayer).features.some(
+  (feature: { geometry?: unknown }) => Boolean(feature.geometry),
+);
 
 export type OpenDataThemeStatus = "published" | "ready";
 export type OpenDataDatasetFormat = "JSON" | "CSV" | "API" | "GeoJSON";
@@ -24,6 +31,7 @@ export interface OpenDataDistribution {
   format: OpenDataDatasetFormat;
   url: string;
   downloadName?: string;
+  metadataOnly?: boolean;
   description?: string;
 }
 
@@ -175,7 +183,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     statusLabel: "Disponibile",
     dataType: "Serie annuali versionate e bilancio demografico",
     description:
-      "Archivio canonico della popolazione residente e delle componenti del bilancio demografico di Lamezia Terme, con release ISTAT conservate, revisioni visibili e ricostruzione storica 2002-2018 semanticamente distinta dal 2019+.",
+      "Come cambia la popolazione di Lamezia Terme. Il file scaricabile contiene i totali annuali ISTAT. Nelle serie storiche, gli anni ricostruiti dal 2002 al 2018 restano distinti dai dati dal 2019 in poi.",
     updateCadence:
       "Aggiornamento automatico sulle fonti ISTAT; le release storiche vengono conservate invece di essere sovrascritte.",
     sourceLabel: "ISTAT - archivio demografico versionato",
@@ -201,7 +209,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     statusLabel: "Disponibile",
     dataType: "Benchmark strutturale censuario 2023",
     description:
-      "Benchmark strutturale delle famiglie anagrafiche per 1, 2, 3, 4, 5 e 6 o più componenti, aggregato dalle sezioni ISTAT 2023 e pubblicato come JSON statico con quadratura esatta sul totale comunale.",
+      "Quante famiglie hanno uno, due, tre, quattro, cinque o almeno sei componenti. I dati delle sezioni ISTAT 2023 sono aggregati e verificati sul totale comunale.",
     updateCadence:
       "Rigenerazione verificata quando ISTAT pubblica una nuova edizione compatibile dei dati per sezione di censimento.",
     sourceLabel: "ISTAT - Censimento permanente 2023",
@@ -227,7 +235,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     statusLabel: "Disponibile",
     dataType: "Distribuzione per classi d'eta",
     description:
-      "Residenti stranieri 2025 per sesso e classi d'eta, acquisiti dal CSV del Portale OpenData del Comune e pubblicati come JSON statico.",
+      "Residenti stranieri nel 2025, suddivisi per sesso e classe di età. Il file JSON deriva dal CSV pubblicato dal Comune.",
     updateCadence:
       "Aggiornamento settimanale quando il portale OpenData comunale modifica la risorsa CSV.",
     sourceLabel: "Comune di Lamezia Terme - Portale OpenData",
@@ -253,7 +261,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     statusLabel: "Disponibile",
     dataType: "Approfondimento comunale per numero di figli",
     description:
-      "Distribuzione interna alla risorsa comunale per numero di figli, pubblicata come JSON statico e letta accanto al benchmark strutturale ISTAT 2023 senza calcolare confronti diretti tra perimetri diversi.",
+      "Famiglie per numero di figli nel file del Comune. La fonte non indica l’anno e non identifica esplicitamente le famiglie senza figli.",
     updateCadence:
       "Aggiornamento settimanale quando il portale OpenData comunale modifica la risorsa CSV.",
     sourceLabel: "Comune di Lamezia Terme - Portale OpenData",
@@ -275,7 +283,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     statusLabel: "Disponibile",
     dataType: "Layer territoriale censuario",
     description:
-      "Sezioni di censimento di Lamezia Terme con indicatori ISTAT 2023 collegati alla geometria ufficiale. I valori mancanti restano null e la copertura del join è documentata, senza trasformare l'assenza di dato in zero.",
+      "Le sezioni di censimento di Lamezia Terme, con i confini ISTAT del 2021 e gli indicatori disponibili per il 2021 e il 2023.",
     updateCadence:
       "Rigenerazione verificata quando ISTAT pubblica una nuova edizione compatibile dei dati per sezione di censimento.",
     sourceLabel: "ISTAT - dati per sezioni di censimento",
@@ -294,18 +302,18 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
         url: "/data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
         downloadName: "istat-sezioni-censimento-lamezia-2023.geojson",
         description:
-          "Geometrie delle sezioni con gli indicatori 2023 che hanno superato i gate di pubblicazione.",
+          "Confini e indicatori delle sezioni di censimento, in un formato leggibile dai programmi cartografici.",
       },
     ],
-    geographicCoverage: "Comune di Lamezia Terme · 413 sezioni censuarie",
+    geographicCoverage: "Sezioni censuarie del Comune di Lamezia Terme",
     temporalCoverage: {
-      from: "2023",
+      from: "2021",
       to: "2023",
-      label: "Indicatori 2023 · geometrie di riferimento 2021",
+      label: "Indicatori 2021 e 2023 · confini 2021",
     },
-    licence: null,
+    licence: "CC BY 4.0, salvo diversa indicazione di ISTAT",
     methodNote:
-      "Il layer mantiene separati geometria, valori osservati e null. La copertura del join non è trattata come completa quando una sezione non ha una riga ISTAT 2023 associata.",
+      "Gli indicatori disponibili cambiano tra le due rilevazioni. Una sezione può avere confini documentati e nessun dato per un anno. Un valore mancante resta vuoto e non equivale a zero.",
     layer: "canonical",
   },
   {
@@ -314,7 +322,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     statusLabel: "Disponibile",
     dataType: "Registro documentale e layer territoriale",
     description:
-      "Registro pilota dei beni confiscati ricostruito da evidenze pubbliche e relativo layer territoriale. Non equivale al censimento completo ANBSC: ogni record conserva provenienza, qualità della localizzazione e limiti documentali.",
+      "Registro pilota dei beni confiscati con fonti, stato di riuso e qualità della localizzazione. Riguarda solo i beni che abbiamo potuto documentare.",
     updateCadence:
       "Aggiornamento quando nuove fonti pubbliche consentono di aggiungere, correggere o qualificare un bene documentato.",
     sourceLabel: "ANBSC + fonti comunali e istituzionali documentate",
@@ -336,19 +344,21 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
       },
       {
         id: "geojson",
-        label: "Layer GeoJSON",
+        label: hasAssetPoints ? "Posizioni pubblicabili" : "GeoJSON senza posizioni",
+        metadataOnly: !hasAssetPoints,
         format: "GeoJSON",
         url: "/data/processed/territorio/beni_confiscati_lamezia.geojson",
         downloadName: "beni-confiscati-lamezia-documentati.geojson",
-        description:
-          "Proiezione geografica dei soli record pubblicabili secondo la policy spaziale.",
+        description: hasAssetPoints
+          ? "Posizioni dei beni per cui è disponibile una localizzazione pubblicabile."
+          : "Questo file contiene soltanto i metadati e i criteri di esclusione. Mancano coordinate verificate dei singoli beni. Il centro del Comune non ne indica la posizione.",
       },
     ],
     geographicCoverage: "Comune di Lamezia Terme · perimetro pilota documentato",
     temporalCoverage: null,
     licence: null,
     methodNote:
-      "Il registro è deliberatamente incompleto: documenta soltanto beni supportati dalle fonti raccolte. Coordinate e localizzazioni sono pubblicate solo quando superano i gate della policy spaziale.",
+      "Il registro è deliberatamente incompleto: documenta soltanto beni supportati dalle fonti raccolte. Le posizioni vengono pubblicate solo dopo la verifica delle informazioni geografiche.",
     layer: "canonical",
   },
   {
@@ -357,9 +367,9 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     statusLabel: "Disponibile",
     dataType: "Registro progetti per CUP",
     description:
-      "Dataset canonico dei progetti esposti nella sezione PNRR del Comune, identificati per CUP e arricchiti separatamente con OpenCUP e con evidenze dell'Albo collegate soltanto tramite CUP condiviso.",
+      "Progetti PNRR pubblicati dal Comune. Per ogni codice unico di progetto (CUP) puoi verificare gli importi indicati, i dati di OpenCUP e gli atti dell’Albo che riportano lo stesso codice.",
     updateCadence:
-      "Materializzazione automatica ogni 6 ore; i nuovi CUP attivano l'acquisizione OpenCUP e gli stati fresh, stale o pending restano espliciti.",
+      "Controllo automatico previsto ogni sei ore. La data della copia è riportata nella scheda.",
     sourceLabel: "Comune di Lamezia Terme - PNRR + OpenCUP",
     sourceUrl:
       "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr",
@@ -633,7 +643,7 @@ export function getOpenDataDatasetFormats(
 ): readonly OpenDataDatasetFormat[] {
   if (!dataset.distributions?.length) return dataset.formats;
   return Array.from(
-    new Set(dataset.distributions.map((distribution) => distribution.format)),
+    new Set(dataset.distributions.filter((file) => !file.metadataOnly).map((file) => file.format)),
   );
 }
 

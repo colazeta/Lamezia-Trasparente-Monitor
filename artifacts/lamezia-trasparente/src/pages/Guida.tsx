@@ -14,7 +14,6 @@ import {
   Landmark,
   ListOrdered,
   Map as MapIcon,
-  Scale,
   Search,
   Wallet,
   X,
@@ -25,6 +24,7 @@ import {
   publicSectionLabel,
   type NavItem,
 } from "@/components/layout/navSections";
+import { findPrimaryNavGroupBySourceLabel } from "@/components/layout/primaryNavigation";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { openCivicSearch } from "@/components/search/searchLauncher";
 import mapArt from "@/assets/indice.svg";
@@ -32,74 +32,43 @@ import "./siteMap.css";
 
 const Markdown = lazy(() => import("react-markdown"));
 
-// The palette inventory includes the secondary routes and excludes placeholders,
-// private pages and redirects. A separate list would go stale on the static site.
-const domains = new Map([
-  [
-    "Atti",
-    {
-      icon: FileText,
-      title: "Atti e decisioni",
-      preview: "Sedute, delibere e Albo pretorio",
-    },
-  ],
-  [
-    "Spesa",
-    {
-      icon: Wallet,
-      title: "Spesa e progetti",
-      preview: "Contratti, PNRR e incarichi",
-    },
-  ],
-  [
-    "Comune",
-    {
-      icon: Landmark,
-      title: "Comune e risultati",
-      preview: "Amministratori, organi e obiettivi",
-    },
-  ],
-  [
-    "Territorio",
-    {
-      icon: MapIcon,
-      title: "Territorio",
-      preview: "Mappe, elezioni e problemi segnalati",
-    },
-  ],
-  [
-    "Legalità",
-    {
-      icon: Scale,
-      title: "Legalità e memoria",
-      preview: "Beni confiscati e Trame Festival",
-    },
-  ],
-  [
-    "Partecipa",
-    {
-      icon: HeartHandshake,
-      title: "Partecipa",
-      preview: "Proposte, segnalazioni e accesso civico",
-    },
-  ],
-  [
-    "Dati",
-    {
-      icon: Database,
-      title: "Dati e fonti",
-      preview: "Open Data, statistiche e metodologia",
-    },
-  ],
-  [
-    "Progetto e supporto",
-    {
-      icon: Compass,
-      title: "Il progetto",
-      preview: "Chi siamo, contatti e note legali",
-    },
-  ],
-]);
+const domains = [
+  {
+    title: "Spesa e progetti",
+    icon: Wallet,
+    preview: "Contratti, PNRR e consulenze",
+  },
+  {
+    title: "Decisioni",
+    icon: FileText,
+    preview: "Sedute, delibere e Albo pretorio",
+  },
+  {
+    title: "Dati e fonti",
+    icon: Database,
+    preview: "Open data, fonti e metodo",
+  },
+  {
+    title: "Comune e risultati",
+    icon: Landmark,
+    preview: "Programma del sindaco, persone e risultati",
+  },
+  {
+    title: "Territorio e legalità",
+    icon: MapIcon,
+    preview: "Mappe, elezioni e beni confiscati",
+  },
+  {
+    title: "Partecipa",
+    icon: HeartHandshake,
+    preview: "Segnalazioni, accesso civico e proposte",
+  },
+  {
+    title: "Progetto e supporto",
+    icon: Compass,
+    preview: "Informazioni sul sito",
+  },
+];
 
 const labels: Record<string, string> = {
   "/accesso-civico": "Accesso civico e richieste",
@@ -128,33 +97,36 @@ function normalise(text: string) {
     .trim();
 }
 
-export const SITE_SECTIONS = COMMAND_PALETTE_GROUPS.map(({ label, items }) => ({
-  label,
-  ...(domains.get(label) ?? { title: label, icon: Compass, preview: "" }),
-  items: items
+// Use the same domains as the menu. Technical and support pages remain
+// discoverable by name, without filling the default index or the A–Z view.
+const directory = COMMAND_PALETTE_GROUPS.flatMap(({ label, items }) => {
+  const domain = findPrimaryNavGroupBySourceLabel(label)?.label ?? label;
+  return items
     .filter((item) => item.href !== "/guida")
     .map((item) => ({
       ...item,
+      domain,
+      // Oversight opinions belong with official acts even outside the short menu.
+      listed: item.visibility !== "search_only" || item.href === "/pareri",
       title: nameOf(item),
       terms: normalise(
         [
+          label,
+          domain,
           item.label,
           nameOf(item),
           item.description,
           item.keywords,
           aliases[item.href],
-          label,
-          domains.get(label)?.title,
         ].join(" "),
       ),
-    })),
-}))
-  .filter((section) => section.items.length)
-  .sort(
-    (a, b) =>
-      [...domains.keys()].indexOf(a.label) -
-      [...domains.keys()].indexOf(b.label),
-  );
+    }));
+});
+
+export const SITE_SECTIONS = domains.map((domain) => ({
+  ...domain,
+  items: directory.filter((item) => item.domain === domain.title),
+}));
 type Entry = (typeof SITE_SECTIONS)[number]["items"][number];
 
 function sectionLink(item: Entry, explained: boolean) {
@@ -193,7 +165,9 @@ export function Guida() {
   const groups = SITE_SECTIONS.map((group) => ({
     ...group,
     items: group.items.filter((item) =>
-      terms.every((t) => item.terms.includes(t)),
+      searching
+        ? terms.every((term) => item.terms.includes(term))
+        : item.listed,
     ),
   })).filter((group) => group.items.length);
   const entries = groups.flatMap((group) => group.items);
@@ -225,7 +199,7 @@ export function Guida() {
         <div>
           <h1 className="civic-title">Mappa del sito</h1>
           <p className="civic-intro-text">
-            Trova la pagina che ti serve, anche se non ne ricordi il nome.
+            Scegli un argomento o cerca tra tutte le pagine del sito.
           </p>
         </div>
         <img alt="" src={mapArt} width="330" height="154" />
@@ -239,7 +213,7 @@ export function Guida() {
             aria-label="Cerca una sezione"
             maxLength={100}
             value={query}
-            placeholder="Es. appalti o elezioni"
+            placeholder="Cerca appalti, elezioni, dati…"
             onChange={(event) => change("q", event.currentTarget.value)}
             onKeyDown={(event) => {
               if (event.key === "Escape") {

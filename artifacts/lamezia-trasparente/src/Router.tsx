@@ -220,8 +220,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/promessometro"
                 component={Promessometro}
-                title="Promessometro amministrativo"
-                description="Modulo civico per collegare promesse programmatiche e atti amministrativi con cautele documentali e senza scoring politico."
+                title="Programma del sindaco"
+                description="Le proposte di Mario Murone e delle liste collegate alle elezioni comunali del 2025, con le pagine del programma e gli atti da cercare."
               />
               <PublicRouteWithMeta
                 path="/proposte-civiche"
@@ -302,8 +302,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/pnrr"
                 component={Pnrr}
-                title="Progetti e informazioni PNRR"
-                description="Sezione informativa sui contenuti PNRR disponibili nel monitoraggio civico, con collegamenti da verificare sulle fonti e limiti espliciti."
+                title="Progetti e spesa PNRR"
+                description="Progetti PNRR del Comune di Lamezia Terme per missione, finanziamenti, contratti collegati per CUP e atti di liquidazione."
               />
               <PublicRouteWithMeta
                 path="/opendata"

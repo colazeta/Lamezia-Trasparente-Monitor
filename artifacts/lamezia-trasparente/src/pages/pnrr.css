@@ -89,44 +89,95 @@
 .pnrr-total + p {
   max-width: 49ch;
 }
-.pnrr-missions button {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 24% minmax(1.7rem, max-content);
-  gap: 0.875rem;
-  align-items: center;
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.42rem 0;
-  text-align: left;
+.pnrr-account {
+  margin-block: 1.15rem;
+  padding-left: 1rem;
+  border-left: 3px solid hsl(var(--primary) / 0.32);
   font-size: 0.925rem;
-  line-height: 1.35;
 }
-.pnrr-missions strong {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  font-size: 1rem;
+.pnrr-account h3 {
   font-weight: 600;
 }
-.pnrr-missions button:is(:hover, [aria-pressed="true"]) {
+.pnrr-account strong {
+  display: block;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+.pnrr-account p,
+.pnrr-reading,
+.pnrr-share {
+  font-size: 0.855rem;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+}
+.pnrr-measure {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0.125rem;
+  background: hsl(var(--muted));
+  border-radius: 0.75rem;
+  padding: 0.2rem;
+}
+.pnrr-measure button {
+  min-height: 2.75rem;
+  padding-inline: clamp(0.55rem, 1vw, 0.875rem);
+  font-weight: 550;
+  font-size: 0.875rem;
+  border-radius: 0.55rem;
+}
+.pnrr-measure button:disabled {
+  color: hsl(var(--muted-foreground));
+  cursor: not-allowed;
+}
+.pnrr-measure button[aria-pressed="true"] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.pnrr-missions .pnrr-measure {
+  margin-bottom: 0.625rem;
+}
+.pnrr-mission-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  width: 100%;
+  font-size: 0.925rem;
+  line-height: 1.3;
+  text-align: left;
+  padding: 0.6rem 0;
+  border-radius: 0.5rem;
+}
+.pnrr-mission-row strong {
+  text-align: right;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.pnrr-mission-row:is(:hover, [aria-pressed="true"]) {
   color: hsl(var(--primary));
 }
-.pnrr-missions button[aria-pressed="true"] {
+.pnrr-mission-row[aria-pressed="true"] {
   font-weight: 650;
   text-decoration: underline;
-  text-underline-offset: 0.25rem;
+  text-underline-offset: 0.2rem;
+}
+.pnrr-share {
+  font-size: 0.8rem;
+  text-align: right;
 }
 .pnrr-track,
 .pnrr-track span {
   display: block;
-  height: 0.4rem;
+  height: 0.45rem;
   background: hsl(var(--primary) / 0.1);
   border-radius: 1rem;
 }
 .pnrr-track span {
   background: hsl(var(--primary));
 }
-.pnrr-missions button[aria-pressed="true"] .pnrr-track span {
+.pnrr-mission-row[aria-pressed="true"] .pnrr-track span {
   background: hsl(var(--brand));
 }
 
@@ -403,11 +454,6 @@
     padding-block: 1.15rem 0.65rem;
     gap: 0.65rem;
   }
-  .pnrr-missions button {
-    grid-template-columns: minmax(0, 1fr) 17% minmax(1.7rem, max-content);
-    gap: 0.5rem;
-    font-size: 0.885rem;
-  }
   .pnrr-find {
     margin-top: 1rem;
   }
@@ -463,5 +509,176 @@
   .pnrr-page .pnrr-extra > summary {
     margin: 0.45rem 0 0;
     width: 100%;
+  }
+}
+
+.pnrr-order,
+.pnrr-ledger-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+.pnrr-order {
+  margin-top: 0.875rem;
+}
+.pnrr-page .pnrr-order select {
+  font-size: 0.925rem;
+  max-width: 100%;
+}
+.pnrr-project-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, auto) 12rem;
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+}
+.pnrr-awards strong,
+.pnrr-permalink .pnrr-awards strong {
+  font-size: 1.2rem;
+}
+.pnrr-awards strong,
+.pnrr-money .pnrr-has-act {
+  color: hsl(var(--primary));
+}
+.pnrr-awards span:nth-child(2) {
+  margin-top: 0.25rem;
+}
+.pnrr-acts,
+.pnrr-ledger {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.pnrr-acts {
+  padding: 1rem clamp(0.8rem, 2vw, 1.5rem);
+  margin-block: 0.75rem;
+  border-radius: 0.875rem;
+  background: hsl(var(--primary) / 0.045);
+}
+.pnrr-acts > p,
+.pnrr-ledger > p,
+.pnrr-ledger li > div > span,
+.pnrr-ledger time,
+.pnrr-acts time {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+}
+.pnrr-acts li,
+.pnrr-expense-event,
+.pnrr-contracts > li {
+  display: grid;
+  align-items: baseline;
+  gap: 0.35rem 1.5rem;
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid hsl(var(--border));
+}
+.pnrr-acts li {
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+}
+.pnrr-contracts > li {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.pnrr-acts strong {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.pnrr-contracts details {
+  grid-column: 1/-1;
+}
+.pnrr-expense-event {
+  grid-template-columns: 7rem minmax(0, 1fr);
+}
+.pnrr-contracts > li > div:first-child {
+  display: grid;
+  justify-items: start;
+}
+.pnrr-ledger a,
+.pnrr-acts a,
+.pnrr-contracts summary {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 0.375rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+  list-style: none;
+  cursor: pointer;
+}
+.pnrr-acts a[target],
+.pnrr-expense-event a {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+@media (max-width: 65rem) {
+  .pnrr-project-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .pnrr-project-head > div:first-child {
+    grid-column: 1/-1;
+  }
+  .pnrr-money {
+    text-align: left;
+    display: grid;
+    align-items: start;
+    gap: 0.15rem;
+  }
+  .pnrr-awards span:nth-child(2) {
+    margin-top: 0;
+  }
+}
+@media (max-width: 37rem) {
+  .pnrr-measure {
+    width: 100%;
+  }
+  .pnrr-measure button {
+    flex: auto;
+    padding-inline: 0.35rem;
+    font-size: 0.8125rem;
+  }
+  .pnrr-mission-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    font-size: 0.9rem;
+  }
+  .pnrr-mission-row > span:first-child {
+    grid-column: 1/-1;
+  }
+  .pnrr-mission-row strong {
+    text-align: left;
+  }
+  .pnrr-track {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  .pnrr-share {
+    font-size: 0.75rem;
+  }
+  .pnrr-page .pnrr-order select {
+    width: 100%;
+  }
+  .pnrr-acts li,
+  .pnrr-contracts > li,
+  .pnrr-expense-event {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pnrr-acts strong {
+    grid-row: 2;
+  }
+  .pnrr-money strong,
+  .pnrr-permalink .pnrr-money strong {
+    font-size: clamp(0.95rem, 4.35vw, 1.25rem);
+  }
+}
+@media (max-width: 23rem) {
+  .pnrr-project-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pnrr-mission-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pnrr-share {
+    text-align: left;
+  }
+  .pnrr-track {
+    grid-row: 4;
   }
 }

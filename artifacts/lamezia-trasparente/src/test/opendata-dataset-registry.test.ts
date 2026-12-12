@@ -64,7 +64,8 @@ describe("OpenData canonical dataset registry", () => {
 
     expect(assets).toBeDefined();
     expect(assets?.distributions).toHaveLength(2);
-    expect(getOpenDataDatasetFormats(assets!)).toEqual(["JSON", "GeoJSON"]);
+    expect(assets?.distributions?.[1].metadataOnly).toBe(true);
+    expect(getOpenDataDatasetFormats(assets!)).toEqual(["JSON"]);
     expect(
       assets?.distributions?.map((distribution) => distribution.url),
     ).toEqual(
@@ -115,7 +116,7 @@ describe("OpenData canonical dataset registry", () => {
       count: 8,
     });
     expect(stats.byFormat.find((item) => item.id === "geojson")).toMatchObject({
-      count: 2,
+      count: 1,
     });
   });
 

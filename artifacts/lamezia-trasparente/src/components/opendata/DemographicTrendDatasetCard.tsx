@@ -49,7 +49,7 @@ export function DemographicTrendDatasetCard() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline" size="sm">
-              <a href={POPULATION_API} target="_blank" rel="noreferrer">
+              <a href={apiUrl(POPULATION_API)} target="_blank" rel="noreferrer">
                 <FileJson className="h-4 w-4" />
                 API popolazione
               </a>
@@ -61,13 +61,13 @@ export function DemographicTrendDatasetCard() {
               </a>
             </Button>
             <Button asChild variant="outline" size="sm">
-              <a href={CITIZENSHIP_API} target="_blank" rel="noreferrer">
+              <a href={apiUrl(CITIZENSHIP_API)} target="_blank" rel="noreferrer">
                 <FileJson className="h-4 w-4" />
                 API cittadinanza
               </a>
             </Button>
             <Button asChild variant="outline" size="sm">
-              <a href={BIRTHPLACE_API} target="_blank" rel="noreferrer">
+              <a href={apiUrl(BIRTHPLACE_API)} target="_blank" rel="noreferrer">
                 <FileJson className="h-4 w-4" />
                 API paese di nascita
               </a>
@@ -88,7 +88,7 @@ export function DemographicTrendDatasetCard() {
               </a>
             </Button>
             <Button asChild variant="outline" size="sm">
-              <a href={CHANGE_DRIVERS_API} target="_blank" rel="noreferrer">
+              <a href={apiUrl(CHANGE_DRIVERS_API)} target="_blank" rel="noreferrer">
                 <FileJson className="h-4 w-4" />
                 API bilancio
               </a>

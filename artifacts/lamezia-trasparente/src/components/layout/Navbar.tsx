@@ -20,7 +20,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useCommandPalette } from "@/components/search/searchLauncher";
 import { publicSectionLabel } from "./navSections";
-import { navigationSubgroups } from "./conceptualNavigation";
 import {
   findParticipationNavItemByPath,
   findPrimaryNavGroupByPath,
@@ -44,7 +43,12 @@ const destinations = [
 const groups = [
   ...PRIMARY_NAV_GROUPS,
   { label: "Partecipa", items: PARTICIPATION_ACTIONS },
-];
+].map(({ label, items }) => ({
+  label,
+  items: items.filter(
+    ({ href }) => !destinations.some((link) => link.href === href),
+  ),
+}));
 
 export function Navbar({ helper }: { helper?: ReactNode }) {
   const [location] = useLocation();
@@ -297,23 +301,18 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                       aria-labelledby={buttonId}
                       hidden={!shown}
                     >
-                      {navigationSubgroups(items).map((subgroup) => (
-                        <section key={subgroup.label}>
-                          <h3>{subgroup.label}</h3>
-                          {subgroup.items.map(({ href, label, icon: Icon }) => (
-                            <Link
-                              key={href}
-                              href={href}
-                              onClick={() => setMobile(false)}
-                              aria-current={
-                                activeHref === href ? "page" : undefined
-                              }
-                            >
-                              <Icon size={18} aria-hidden="true" />
-                              {publicSectionLabel(href, label)}
-                            </Link>
-                          ))}
-                        </section>
+                      {items.map(({ href, label, icon: Icon }) => (
+                        <Link
+                          key={href}
+                          href={href}
+                          onClick={() => setMobile(false)}
+                          aria-current={
+                            activeHref === href ? "page" : undefined
+                          }
+                        >
+                          <Icon size={18} aria-hidden="true" />
+                          {publicSectionLabel(href, label)}
+                        </Link>
                       ))}
                     </div>
                   </div>
