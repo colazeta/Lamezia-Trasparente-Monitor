@@ -705,6 +705,19 @@ describe("OpenData climate territory card", () => {
     expect(within(section).queryByRole("button", { name: /Apri scheda dataset/i })).not.toBeInTheDocument();
     expect(within(section).getByText(/Non usare il dato del gestore per prolungare la serie ISPRA/))
       .toBeInTheDocument();
+    const serviceSummary = within(section).getByText("Bonus TARI e compostiera: due misure distinte");
+    const serviceInfo = serviceSummary.closest("details")!;
+    expect(serviceInfo).not.toHaveAttribute("open");
+    fireEvent.click(serviceSummary);
+    expect(serviceInfo).toHaveAttribute("open");
+    expect(within(serviceInfo).getByText(/9.796 €.*20.000 €/)).toBeInTheDocument();
+    expect(within(serviceInfo).getByText(/Non si presenta domanda al Comune/)).toBeInTheDocument();
+    expect(within(serviceInfo).getByText(/con attestazione rilasciata a gennaio, può spostare/)).toBeInTheDocument();
+    expect(within(serviceInfo).getByRole("link", { name: /ARERA/ })).toHaveAttribute("href", expect.stringContaining("www.arera.it/"));
+    expect(within(serviceInfo).getByRole("link", { name: /INPS/ })).toHaveAttribute("href", expect.stringContaining("www.inps.it/"));
+    expect(within(serviceInfo).getByRole("link", { name: "Recapiti ufficiali del Protocollo" }))
+      .toHaveAttribute("href", "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/ufficio-archivio-protocollo");
+    expect(serviceInfo.textContent).not.toMatch(/@pec|protocollo@|riduzione.*10%/i);
     unmount();
 
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
