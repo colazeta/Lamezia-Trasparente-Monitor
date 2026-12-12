@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { programmaMandato, proposteMandato } from "@/data/programmaMandato";
 import { Promessometro } from "./Promessometro";
@@ -70,5 +76,63 @@ describe("Programma del sindaco", () => {
     expect(page.getByRole("status")).toHaveTextContent(
       proposteMandato.length + " proposte",
     );
+  });
+  it("counts proposals once, with separate sources for discussion, acts and observed outcomes", () => {
+    const page = visit("?q=Programmazione+del+Natale");
+    const filters = page.getByRole("group", { name: "Filtra per riscontro" });
+    for (const name of [/Se ne parla/, /Con atti/, /Con risultati/]) {
+      expect(within(filters).getByRole("button", { name })).toHaveTextContent(
+        /^1/,
+      );
+    }
+    fireEvent.click(
+      within(filters).getByRole("button", { name: /Con risultati/ }),
+    );
+    expect(new URLSearchParams(location.search).get("riscontro")).toBe(
+      "risultato",
+    );
+    expect(page.getByRole("status")).toHaveTextContent(
+      "1 proposta · Con risultati",
+    );
+    fireEvent.click(page.getByText("Programmazione del Natale"));
+    const sources = page.getByRole("list", { name: "Riscontri documentati" });
+    expect(within(sources).getAllByRole("listitem")).toHaveLength(3);
+    expect(within(sources).getByText("Risultato")).toBeVisible();
+    expect(within(sources).getByText("Atto")).toBeVisible();
+    expect(within(sources).getByText("Citazione")).toBeVisible();
+    fireEvent.click(page.getByRole("button", { name: /Senza riscontri/ }));
+    expect(page.getByRole("status")).toHaveTextContent("0 proposte");
+    fireEvent.click(page.getByRole("button", { name: /Senza riscontri/ }));
+    expect(location.search).not.toContain("riscontro");
+    expect(page.getByRole("searchbox")).toHaveValue(
+      "Programmazione del Natale",
+    );
+  });
+  it("opens the Albo record and keeps partial results separate from completion", () => {
+    const page = visit("?proposta=murone-2025-19-04");
+    expect(page.getByRole("link", { name: /Giunta 176/ })).toHaveAttribute(
+      "href",
+      "/delibere?q=albo-2026-2038",
+    );
+    expect(
+      page.getByText(/Resta da verificare la piena operatività/),
+    ).toBeVisible();
+    expect(page.queryByText("Completata documentata")).toBeNull();
+  });
+  it("opens current measures in the public reader", () => {
+    const page = visit("?proposta=murone-2025-04-02");
+    expect(page.getByRole("link", { name: /Determina 1341/ })).toHaveAttribute(
+      "href",
+      "/albo/?atto=albo-2026-2727",
+    );
+  });
+  it("does not turn a planning reference into an implementing act", () => {
+    const page = visit("?q=Videosorveglianza&riscontro=citazione");
+    fireEvent.click(page.getByText("Videosorveglianza nelle zone sensibili"));
+    expect(
+      page.getByRole("link", { name: /Schema DUP 2026–2028 · p. 134/ }),
+    ).toHaveAttribute("href", expect.stringContaining("#page=134"));
+    fireEvent.click(page.getByRole("button", { name: /Con atti/ }));
+    expect(page.getByRole("status")).toHaveTextContent("0 proposte");
   });
 });

@@ -136,9 +136,12 @@ export function Incarichimetro() {
   } = useListContracts();
   const contracts = asApiList<Contract>(contractsFailure ? [] : contractsData);
   const awards = useMemo(() => matchSupplierAwards(contracts), [contracts]);
-  const param = new URLSearchParams(useSearch()).get("vista");
-  const section =
-    param === "consulenze" || param === "atti" || param === "fornitori"
+  const search = new URLSearchParams(useSearch());
+  const param = search.get("vista");
+  const isProfile = search.has("fornitore");
+  const section = isProfile
+    ? "fornitori"
+    : param === "consulenze" || param === "atti" || param === "fornitori"
       ? param
       : awards.length || contractsLoading
         ? "fornitori"
@@ -146,38 +149,45 @@ export function Incarichimetro() {
 
   return (
     <div className="civic-wrap civic-workforce">
-      <PageMeta
-        title="Incarichimetro"
-        description="Trova i fornitori più ricorrenti del Comune, consulta le aggiudicazioni e verifica incarichi e consulenze."
-        path="/incarichimetro"
-      />
-      <header className="work-top">
-        <div>
-          <h1 className="civic-title">Incarichi e consulenze</h1>
-          <p className="civic-intro-text">
-            Chi lavora per il Comune di Lamezia Terme? Confronta le gare, gli
-            incarichi esterni e i relativi atti.
-          </p>
-        </div>
-        <Link href="/contratti">
-          Contratti pubblici <ArrowRight size={17} aria-hidden="true" />
-        </Link>
-      </header>
-      <nav className="inc-nav" aria-label="Incarichimetro">
-        {Object.entries({
-          fornitori: "Fornitori",
-          consulenze: "Consulenze",
-          atti: "Atti e affidamenti",
-        }).map(([id, label]) => (
-          <Link
-            key={id}
-            href={"/incarichimetro?vista=" + id}
-            aria-current={section === id ? "page" : undefined}
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
+      {!isProfile && (
+        <>
+          <PageMeta
+            title="Incarichimetro"
+            description="Trova i fornitori più ricorrenti del Comune, consulta le aggiudicazioni e verifica incarichi e consulenze."
+            path="/incarichimetro"
+          />
+          <header className="work-top">
+            <div>
+              <h1 className="civic-title">Incarichi e consulenze</h1>
+              <p className="civic-intro-text">
+                {section === "fornitori"
+                  ? "Confronta le gare e apri un fornitore per verificarne i dati."
+                  : section === "consulenze"
+                    ? "Cerca gli incarichi comunicati dal Comune."
+                    : "Esplora incarichi e affidamenti negli atti del Comune."}
+              </p>
+            </div>
+            <Link href="/contratti">
+              Contratti pubblici <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </header>
+          <nav className="inc-nav" aria-label="Incarichimetro">
+            {Object.entries({
+              fornitori: "Fornitori",
+              consulenze: "Consulenze",
+              atti: "Atti e affidamenti",
+            }).map(([id, label]) => (
+              <Link
+                key={id}
+                href={"/incarichimetro?vista=" + id}
+                aria-current={section === id ? "page" : undefined}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </>
+      )}
       {section === "fornitori" ? (
         contractsLoading ? (
           <p role="status">Caricamento dei contratti…</p>

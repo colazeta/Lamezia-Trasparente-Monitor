@@ -1,10 +1,10 @@
-import { useState } from "react";
-import { Link } from "wouter";
-import { ArrowUpRight, ChevronDown, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useSearch } from "wouter";
+import { ArrowUpRight, ChevronRight, Search } from "lucide-react";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
-import { bdncpUrlForCig } from "@/lib/bdncp";
+import { SchedaFornitore, supplierPath } from "./SchedaFornitore";
+import { riscontriFornitore } from "@/lib/fornitoriRiscontri";
 import {
-  comparableAmount,
   groupSuppliers,
   supplierSnapshot,
   type SupplierAward,
@@ -46,58 +46,6 @@ function SearchBox({
   );
 }
 
-function AwardEvidence({ row }: { row: SupplierAward }) {
-  const archive = supplierSnapshot.archives[row.archive];
-  const bdncp = bdncpUrlForCig(row.cig);
-  const amount = comparableAmount(row);
-  return (
-    <article className="work-entry">
-      {row.date ? (
-        <CivicDateStamp value={row.date} compact />
-      ) : (
-        <small>Senza data</small>
-      )}
-      <div>
-        <div className="work-label">
-          CIG {row.cig} · Gara {row.tenderId} {row.cpv && " · CPV " + row.cpv}
-        </div>
-        <h3>
-          <Link href={"/contratti/" + row.contractId}>
-            {row.title} <ArrowUpRight aria-hidden="true" size={18} />
-          </Link>
-        </h3>
-        <p>
-          {row.name} ·{" "}
-          {row.role === "OPERATORE ECONOMICO MONOSOGGETTIVO"
-            ? "Operatore singolo"
-            : row.role}
-        </p>
-        <p>
-          {amount !== null ? (
-            <strong>{euro.format(amount)} aggiudicati</strong>
-          ) : !row.solo ? (
-            "Più soggetti o ruoli · quota individuale esclusa dal totale"
-          ) : row.lotCount > 1 ? (
-            "Gara con più CIG · importo escluso dal totale"
-          ) : (
-            "Importo non disponibile"
-          )}
-        </p>
-        <div className="work-links">
-          {bdncp && (
-            <a href={bdncp} target="_blank" rel="noopener noreferrer">
-              Scheda ANAC <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          )}
-          <a href={archive.url} title={archive.member}>
-            Aggiudicatari ZIP · record {row.row}
-          </a>
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export function IncarichiFornitori({
   awards,
   total,
@@ -107,10 +55,43 @@ export function IncarichiFornitori({
 }) {
   const [query, setQuery] = useState("");
   const [year, setYear] = useState("");
+  const [registry, setRegistry] = useState("");
   const [onlyRepeated, setOnlyRepeated] = useState(false);
   const [order, setOrder] = useState("gare");
   const [limit, setLimit] = useState(8);
-  const groups = groupSuppliers(awards, query, year, order);
+  const key = new URLSearchParams(useSearch()).get("fornitore");
+  const previous = useRef(key);
+  useEffect(() => {
+    const origin = previous.current;
+    previous.current = key;
+    if (origin === key) return;
+    if (key !== null) {
+      document
+        .getElementById("inc-profile-title")
+        ?.focus({ preventScroll: true });
+      document
+        .querySelector(".supplier-actions")
+        ?.scrollIntoView?.({ block: "start" });
+    } else {
+      (
+        document.getElementById("inc-row-" + origin) ??
+        document.getElementById("inc-ranking")
+      )?.focus();
+    }
+  }, [key]);
+  if (key !== null) {
+    // The full dossier is independent of list filters. Match the exact operator
+    // key against the live register even when a link is opened directly.
+    const supplier = groupSuppliers(
+      awards.filter((row) => row.operatorKey === key),
+    )[0];
+    return <SchedaFornitore key={key} supplier={supplier} />;
+  }
+  const groups = groupSuppliers(awards, query, year, order).filter(({ id }) => {
+    if (!registry) return true;
+    const { agcm, whitelist } = riscontriFornitore(id);
+    return registry === "agcm" ? agcm.length > 0 : whitelist.length > 0;
+  });
   const repeated = groups.filter((s) => s.tenders > 1);
   const shown = onlyRepeated ? repeated : groups;
   const selected = shown.flatMap((s) => s.rows);
@@ -120,8 +101,12 @@ export function IncarichiFornitori({
     .sort()
     .reverse();
   const tenderCount = distinct(selected.map((r) => r.tenderId));
-  const max = Math.max(1, ...shown.map((s) => s.tenders));
-  const filtered = query || year || onlyRepeated || order !== "gare";
+  const max = Math.max(
+    1,
+    ...shown.map((s) => (order === "gare" ? s.tenders : (s.amount ?? 0))),
+  );
+  const filtered =
+    query || year || registry || onlyRepeated || order !== "gare";
 
   if (!awards.length)
     return (
@@ -134,15 +119,32 @@ export function IncarichiFornitori({
   return (
     <section aria-labelledby="inc-ranking">
       <div className="inc-caption">
-        <h2 id="inc-ranking">Fornitori per gare aggiudicate</h2>
-        <small>Aggiornato il {day(supplierSnapshot.checkedAt)}</small>
+        <h2 id="inc-ranking" tabIndex={-1}>
+          Fornitori del Comune
+        </h2>
+        <small>
+          {distinct(awards.map((r) => r.cig))} CIG con fornitore su {total} ·{" "}
+          {day(supplierSnapshot.checkedAt)}
+        </small>
       </div>
-      <p className="inc-note">
-        {distinct(awards.map((r) => r.cig))} CIG su {total} del registro hanno
-        almeno un operatore identificabile tra le società e gli enti
-        selezionati. Una gara con più lotti conta una volta. Apri un nome per
-        verificare ogni CIG.
-      </p>
+      <dl className="inc-stats" aria-label="Riepilogo della selezione">
+        <div>
+          <dt>Fornitori</dt>
+          <dd>{shown.length}</dd>
+        </div>
+        <div>
+          <dt>Con più gare</dt>
+          <dd>{repeated.length}</dd>
+        </div>
+        <div>
+          <dt>Gare distinte</dt>
+          <dd>{tenderCount}</dd>
+        </div>
+        <div>
+          <dt>CIG</dt>
+          <dd>{distinct(selected.map((r) => r.cig))}</dd>
+        </div>
+      </dl>
       <div className="inc-controls">
         <SearchBox
           label="Fornitore, oggetto, CIG o CPV"
@@ -166,6 +168,18 @@ export function IncarichiFornitori({
           ))}
         </select>
         <select
+          aria-label="Riscontri documentali"
+          value={registry}
+          onChange={(e) => {
+            setRegistry(e.target.value);
+            setLimit(8);
+          }}
+        >
+          <option value="">Tutti i fornitori</option>
+          <option value="whitelist">Voci white list</option>
+          <option value="agcm">Rating AGCM</option>
+        </select>
+        <select
           aria-label="Ordina i fornitori"
           value={order}
           onChange={(e) => {
@@ -174,7 +188,7 @@ export function IncarichiFornitori({
           }}
         >
           <option value="gare">Più gare</option>
-          <option value="importo">Importo maggiore</option>
+          <option value="importo">Per importo</option>
         </select>
         <button
           type="button"
@@ -187,21 +201,29 @@ export function IncarichiFornitori({
           Solo ricorrenti
         </button>
       </div>
-      <div className="inc-caption">
-        <p role="status">
-          <strong>
-            {shown.length} {shown.length === 1 ? "operatore" : "operatori"}
-          </strong>{" "}
-          · {repeated.length} con più gare · {tenderCount}{" "}
-          {tenderCount === 1 ? "gara" : "gare"} ·{" "}
-          {distinct(selected.map((r) => r.cig))} CIG
-        </p>
+      <p role="status" className="sr-only">
+        {shown.length} {shown.length === 1 ? "operatore" : "operatori"} ·{" "}
+        {repeated.length} con più gare · {tenderCount}{" "}
+        {tenderCount === 1 ? "gara" : "gare"} ·{" "}
+        {distinct(selected.map((r) => r.cig))} CIG
+      </p>
+      <div className="inc-method">
+        <small>
+          {registry === "whitelist"
+            ? "Comprese istanze e rinnovi. Apri la scheda per leggere stato e data del riscontro."
+            : registry === "agcm"
+              ? "Riscontri nell’elenco consultato. Verifica nella scheda data e durata del rating."
+              : query.trim()
+                ? "Tutte le gare dei fornitori trovati nel periodo selezionato."
+                : "Una gara con più lotti conta una volta. Importi parziali."}
+        </small>
         {filtered && (
           <button
             type="button"
             onClick={() => {
               setQuery("");
               setYear("");
+              setRegistry("");
               setOnlyRepeated(false);
               setOrder("gare");
               setLimit(8);
@@ -211,60 +233,58 @@ export function IncarichiFornitori({
           </button>
         )}
       </div>
-      {query && (
-        <p>
-          La ricerca mostra tutte le gare dei fornitori trovati nel periodo
-          selezionato.
-        </p>
-      )}
       {!shown.length && <p>Nessun operatore corrisponde ai filtri scelti.</p>}
       {!!shown.length && (
         <>
           <div className="inc-grid inc-head" aria-hidden="true">
-            <span>Fornitore e categoria più recente</span>
+            <span>Fornitore · ultima categoria</span>
             <span>Gare distinte</span>
             <span>Importo aggiudicato</span>
           </div>
           {shown.slice(0, limit).map((s) => {
             const latest = s.rows[0];
+            const fill = (order === "gare" ? s.tenders : (s.amount ?? 0)) / max;
+            const bar = (
+              <span className="inc-track" aria-hidden="true">
+                <span style={{ width: fill * 100 + "%" }} />
+              </span>
+            );
             return (
-              <details className="inc-row" key={s.id}>
-                <summary className="inc-grid">
-                  <span className="inc-name">
-                    <strong>{s.name}</strong>
-                    {latest.category && (
-                      <small>{latest.category.toLocaleLowerCase("it")}</small>
-                    )}
-                  </span>
-                  <span className="inc-count">
-                    <strong>
-                      {s.tenders} {s.tenders === 1 ? "gara" : "gare"}
-                    </strong>{" "}
-                    · {s.rows.length} CIG
-                    <span className="inc-track" aria-hidden="true">
-                      <span style={{ width: (s.tenders / max) * 100 + "%" }} />
-                    </span>
-                  </span>
-                  <span className="inc-sum">
-                    <strong>
-                      {s.amount === null ? "—" : euro.format(s.amount)}
-                    </strong>
-                    <small>
-                      {!s.priced
-                        ? "Importo escluso"
-                        : s.priced === s.tenders
-                          ? "Importo aggiudicato"
-                          : "Su " + s.priced + " di " + s.tenders + " gare"}
-                    </small>
-                  </span>
-                  <ChevronDown size={18} aria-hidden="true" />
-                </summary>
-                <div className="inc-evidence">
-                  {s.rows.map((r) => (
-                    <AwardEvidence key={r.cig} row={r} />
-                  ))}
-                </div>
-              </details>
+              <Link
+                className="inc-row inc-grid"
+                key={s.id}
+                id={"inc-row-" + s.id}
+                href={supplierPath(s.id)}
+              >
+                <span className="sr-only">Scheda fornitore</span>
+                <span className="inc-name">
+                  <strong>{s.name}</strong>
+                  {latest.category && (
+                    <small>{latest.category.toLocaleLowerCase("it")}</small>
+                  )}
+                </span>
+                <span className="inc-count">
+                  <strong>
+                    {s.tenders} {s.tenders === 1 ? "gara" : "gare"}
+                  </strong>{" "}
+                  · {s.rows.length} CIG
+                  {order === "gare" && bar}
+                </span>
+                <span className="inc-sum">
+                  <strong>
+                    {s.amount === null ? "—" : euro.format(s.amount)}
+                  </strong>
+                  <small>
+                    {!s.priced
+                      ? "Importo escluso"
+                      : s.priced === s.tenders
+                        ? "Totale aggiudicato"
+                        : "Su " + s.priced + " di " + s.tenders + " gare"}
+                  </small>
+                  {order === "importo" && bar}
+                </span>
+                <ChevronRight size={18} aria-hidden="true" />
+              </Link>
             );
           })}
           {shown.length > limit && (
@@ -274,13 +294,19 @@ export function IncarichiFornitori({
           )}
         </>
       )}
-      <p className="inc-note">
-        Gli importi indicano il valore di aggiudicazione. I pagamenti effettivi
-        possono essere diversi. Escludiamo dalle somme le gare con più CIG nel
-        registro, più soggetti o ruoli e i valori mancanti o pari a zero.
-      </p>
       <details className="work-fold">
         <summary>Come leggiamo le ricorrenze</summary>
+        <p>
+          Gli importi indicano il valore di aggiudicazione. I pagamenti
+          effettivi possono essere diversi. Escludiamo dalle somme le gare con
+          più CIG nel registro, più soggetti o ruoli e i valori mancanti o pari
+          a zero.
+        </p>
+        <p>
+          Il filtro dei riscontri considera le fonti pubbliche consultate,
+          indipendentemente dall’anno di gara. Non ricostruisce la posizione del
+          fornitore alla data di aggiudicazione.
+        </p>
         <p>
           Raggruppiamo società ed enti per identificativo fiscale italiano
           valido a 11 cifre. Nomi uguali con identificativi diversi restano

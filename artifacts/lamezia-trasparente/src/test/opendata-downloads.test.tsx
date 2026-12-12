@@ -24,6 +24,30 @@ describe("Open Data catalogue and files", () => {
     vi.unstubAllGlobals();
   });
 
+  it("previews every dataset with an accessible measurement and no client fetch", () => {
+    const fetchPreview = vi.fn();
+    vi.stubGlobal("fetch", fetchPreview);
+    render(<Opendata />);
+
+    for (const dataset of OPEN_DATA_DATASET_REGISTRY) {
+      const button = screen.getByRole("button", {
+        name: `Apri scheda dataset ${dataset.label}`,
+      });
+      const preview = document.getElementById(`od-visual-${dataset.id}`)!;
+      expect(button).toContainElement(preview);
+      expect(button.getAttribute("aria-describedby")?.split(" ")).toContain(preview.id);
+      expect(preview.querySelector("b")).toHaveTextContent(/\d/);
+      expect(preview.querySelector("svg")).toBeInTheDocument();
+      expect(preview.innerHTML).not.toMatch(/NaN|Infinity|undefined/);
+    }
+
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Arrivi/ }))
+      .toHaveAccessibleDescription(/78\.320 pernottamenti/);
+    expect(screen.getByRole("button", { name: /Apri scheda dataset Beni/ }))
+      .toHaveAccessibleDescription(/Solo il campione/);
+    expect(fetchPreview).not.toHaveBeenCalled();
+  });
+
   it("offers a file for each advertised file format without loading the municipal feed", () => {
     render(<Opendata />);
     for (const dataset of OPEN_DATA_DATASET_REGISTRY) {

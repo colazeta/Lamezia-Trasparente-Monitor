@@ -28,6 +28,7 @@ import {
   procedureName,
   typeLabels,
 } from "@/lib/contractProcess";
+import { ContractDistribution } from "./ContractDistribution";
 import { ContractObserver, SourceCredit } from "./ContractObserver";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatDateTime } from "./contractValues";
@@ -451,6 +452,13 @@ export function Contracts() {
             <button type="button" className="contract-skip" onClick={focusList}>
               Vai all’elenco <ArrowDown size={16} aria-hidden="true" />
             </button>
+          )}
+          {refs && journeys && !isLoading && !unavailableFilter && (
+            <button type="button" className="contract-skip" onClick={()=>{
+              const chart=document.getElementById("distribuzione-importi");
+              chart?.focus({preventScroll:true});
+              chart?.scrollIntoView();
+            }}>Distribuzione <ArrowDown size={16} aria-hidden="true" /></button>
           )}
           <Link href="/pnrr" className="contract-related">
             Progetti PNRR <ArrowUpRight size={17} aria-hidden="true" />
@@ -902,6 +910,9 @@ export function Contracts() {
               selected={phase}
               update={update}
             />
+          )}
+          {refs && journeys && !isLoading && !unavailableFilter && (
+            <ContractDistribution contracts={visibleContracts} refs={refs} journeys={journeys}/>
           )}
           {unavailableFilter ? (
             <p className="py-5" role="status">

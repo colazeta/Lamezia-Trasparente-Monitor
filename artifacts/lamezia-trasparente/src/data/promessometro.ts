@@ -1,3 +1,4 @@
+import { riscontriMandato } from "./programmaRiscontri";
 import { propostePromessometro } from "./programmaMandato";
 
 export const PROMISE_AREAS = [
@@ -77,7 +78,11 @@ export interface ProgrammePromise {
   isPlaceholder?: boolean;
 }
 
+export type EvidenceStage = "citazione" | "atto" | "risultato";
+
 export interface PromiseActLink {
+  /** Una fonte documenta soltanto il passaggio esaminato. */
+  evidenceStage?: EvidenceStage;
   promiseId: string;
   actType: ActType;
   internalId?: string;
@@ -119,6 +124,7 @@ export const PROGRAMME_PROMISES: ProgrammePromise[] = [
 ];
 
 export const PROMISE_ACT_LINKS: PromiseActLink[] = [
+  ...riscontriMandato,
   {
     promiseId: "template-001",
     actType: "altro",

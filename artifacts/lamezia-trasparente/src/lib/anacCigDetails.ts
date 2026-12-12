@@ -51,6 +51,8 @@ const detail = z
     secondary: z.array(cpv).nonempty().optional(),
     procedure: label.optional(),
     tender: z.number().finite().positive().optional(),
+    tenderTotal: z.number().finite().positive().optional(),
+    ordinaryProcurement: z.boolean().optional(),
     creation: day.optional(),
     perfected: day.optional(),
     invitation: day.optional(),
@@ -179,6 +181,14 @@ export function readCigDetail(
     secondary: secondary.length ? secondary : undefined,
     procedure: value(label, b.TIPO_SCELTA_CONTRAENTE),
     tender: value(detail.shape.tender, b.IMPORTO_LOTTO),
+    tenderTotal: value(detail.shape.tenderTotal, b.IMPORTO_COMPLESSIVO_GARA),
+    ordinaryProcurement:
+      b.SETTORE && b.MODALITA_REALIZZAZIONE && b.STATO && b.FLAG_ESCLUSO != null
+        ? b.SETTORE === "SETTORI ORDINARI" &&
+          b.MODALITA_REALIZZAZIONE === "CONTRATTO D'APPALTO" &&
+          b.STATO === "ATTIVO" &&
+          (b.FLAG_ESCLUSO === 0 || b.FLAG_ESCLUSO === "0")
+        : undefined,
     creation: readDay(p.DATA_CREAZIONE),
     perfected: readDay(object(b.DETTAGLIO_STATO).DATA_ULTIMO_PERFEZIONAMENTO),
     invitation: readDay(p.DATA_LETTERA_INVITO),

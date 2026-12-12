@@ -79,3 +79,17 @@ Le date di creazione e perfezionamento riguardano il CIG. La pubblicazione può 
 - `contractEarlierPdf.ts` identifica le determine dell’Albo con numero, impronta e pagina. Per gli altri PDF comunali si veda [la verifica degli atti](contractPriorActs.md).
 - `cd scripts && node --import tsx contracts/verifyBuyerActs.ts` confronta le schede pubbliche TuttoGare di Lamezia Multiservizi e Città metropolitana di Reggio Calabria con i lotti in `contractBuyerActs.ts`. Un errore richiede di verificare la pagina. Il controllo non riscrive il registro.
 - Per gli affidamenti delegati di Bagni e Calvario sono indicati il fascicolo o il documento, le date dei singoli passaggi e le pagine. La lettura di determine, allegati e atti richiamati va ripetuta manualmente quando la documentazione cambia. I riferimenti storici non costituiscono un inventario completo.
+
+## Importi di aggiudicazione e soglie
+
+La proiezione delle schede CIG memorizza anche `IMPORTO_COMPLESSIVO_GARA` e un indicatore congiunto ricavato da settore, modalità, stato e flag di esclusione. Lo script di sincronizzazione aggiorna questi campi ad ogni acquisizione valida. Per il primo popolamento sono state riproiettate le 285 risposte ANAC verificate, mantenendo le date di acquisizione. Le risposte integrali restano fuori dal repository.
+
+La pagina distingue gli importi aggiudicati per CIG dalla stima per numero di gara. Se almeno un lotto è visibile, l’istogramma delle soglie conta l’intero importo una sola volta, dopo aver verificato nella base completa consistenza, numero di lotti e classificazione. Vengono esclusi dati incompleti, importi mancanti, esiti negativi riconosciuti, deleghe, accordi quadro e categorie non coperte. L’elenco positivo di famiglie CPV e servizi specifici è in `lib/contractDistribution.ts`. Un nuovo codice richiede verifica prima di estendere il perimetro. I limiti dei bienni sono espliciti e non si estendono automaticamente oltre il 2027.
+
+Il grafico confronta la distanza percentuale (valore / soglia − 1) in dieci classi della stessa ampiezza, con limite sinistro incluso. Sono consultabili anche le due code. La stima ANAC e la pubblicazione sono approssimazioni. Per accertare valore netto, opzioni, rinnovi, data di avvio e disciplina occorrono gli atti. Il quadro non attribuisce irregolarità, non testa la significatività statistica e non misura pagamenti.
+
+Riferimenti pubblici per la lettura civica dei dati aggregati, consultati il 12 dicembre 2026.
+
+- [Direttiva 2014/24/UE, articoli 4 e 5 e allegato XIV](https://eur-lex.europa.eu/eli/dir/2014/24/oj/ita)
+- [Regolamento delegato 2023/2495](https://eur-lex.europa.eu/eli/reg_del/2023/2495/oj/ita) e [regolamento delegato 2025/2152](https://eur-lex.europa.eu/eli/reg_del/2025/2152/oj/ita)
+- [Articolo 50 del D.Lgs. 36/2023](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36) per il confronto nazionale separato.

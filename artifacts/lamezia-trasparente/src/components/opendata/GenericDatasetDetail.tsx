@@ -49,15 +49,11 @@ export function GenericDatasetDetail({
     <div className="space-y-5">
       <GenericDatasetChart dataset={dataset} />
 
-      <section className="border-t border-border pt-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h3 className="mt-1 font-display text-xl font-bold text-foreground">
-              Come leggere questo dataset
-            </h3>
-          </div>
-        </div>
-
+      <details className="border-t border-border">
+        <summary className="cursor-pointer py-3 font-semibold text-foreground">
+          Come leggere questo dataset
+        </summary>
+        <p className="max-w-prose text-sm text-muted-foreground">{dataset.description}</p>
         <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <MetadataItem label="Fonte" value={dataset.sourceLabel} />
           <MetadataItem label="Tema" value={dataset.subtheme} />
@@ -92,19 +88,18 @@ export function GenericDatasetDetail({
             </p>
           </div>
         ) : null}
-
-        {dataset.sourceUrl ? (
-          <a
-            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-            href={dataset.sourceUrl}
-            rel="noreferrer"
-            target="_blank"
-          >
-            Apri la fonte primaria
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        ) : null}
-      </section>
+      </details>
+      {dataset.sourceUrl ? (
+        <a
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+          href={dataset.sourceUrl}
+          rel="noreferrer"
+          target="_blank"
+        >
+          Apri la fonte primaria
+          <ExternalLink className="h-4 w-4" />
+        </a>
+      ) : null}
 
       <section
         aria-labelledby="opendata-distributions-title"

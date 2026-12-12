@@ -3,6 +3,7 @@ import { useHistoryState } from "wouter/use-browser-location";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import "./civicPeople.css";
+import { OfficialMandate } from "./OfficialMandate";
 import {
   useGetOfficial,
   getGetOfficialQueryKey,
@@ -114,37 +115,35 @@ function Section({
 // The local biography records the municipal profile as a line of plain text.
 // Only turn this specific official source into a link. Leave all other notes intact.
 function LocalProfile({ text }: { text: string }) {
+  const match =
+    /^Scheda personale istituzionale: (https:\/\/www\.comune\.lamezia-terme\.cz\.it\/it\/persone\/[a-zA-Z0-9_-]+)\.$/m.exec(
+      text,
+    );
+  const notes = match ? text.replace(match[0], "").trim() : text;
   return (
-    <div className="space-y-3 leading-relaxed">
-      {text.split("\n").map((line, index) => {
-        const profile =
-          /^Scheda personale istituzionale: (https:\/\/www\.comune\.lamezia-terme\.cz\.it\/it\/persone\/[a-zA-Z0-9_-]+)\.$/.exec(
-            line,
-          );
-        return profile ? (
-          <a
-            key={index}
-            href={profile[1]}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="people-return"
-          >
-            Scheda sul sito del Comune{" "}
-            <ExternalLink size={16} aria-hidden="true" />
-          </a>
-        ) : (
-          <p key={index}>{line}</p>
-        );
-      })}
-    </div>
-  );
-}
-
-function EmptyState({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="py-1 text-sm leading-6 text-muted-foreground">
-      {children}
-    </div>
+    <>
+      {match && (
+        <a
+          href={match[1]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="people-return"
+        >
+          Scheda sul sito del Comune{" "}
+          <ExternalLink size={16} aria-hidden="true" />
+        </a>
+      )}
+      {notes && (
+        <details className="mandate-disclosure">
+          <summary>
+            {match ? "Note e fonti del registro" : "Leggi il profilo"}
+          </summary>
+          <p className="text-sm leading-6 text-muted-foreground whitespace-pre-line">
+            {notes}
+          </p>
+        </details>
+      )}
+    </>
   );
 }
 
@@ -201,7 +200,7 @@ export function AmministratoreDetail() {
     <div className="civic-wrap people-profile">
       <PageMeta
         title={official?.name ?? "Profilo istituzionale"}
-        description="Incarichi, mandati e documenti disponibili nel registro civico di Lamezia Terme."
+        description="Incarichi, documenti, proposte censite e dati elettorali disponibili nel registro civico di Lamezia Terme."
         path={`/amministratori/${encodeURIComponent(routeId)}`}
       />
       <div className="flex flex-wrap gap-x-6">
@@ -273,6 +272,10 @@ export function AmministratoreDetail() {
             </div>
           </header>
 
+          {showVotes && (
+            <OfficialMandate key={official.slug} person={official} />
+          )}
+
           <div>
             {memberships.length > 0 && (
               <Section icon={History} title="Incarichi negli organi">
@@ -317,60 +320,53 @@ export function AmministratoreDetail() {
                           .filter(Boolean)
                           .join(" · ")}
                       </p>
-                      {o.notes && (
-                        <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                          {o.notes}
-                        </p>
-                      )}
-                      {o.sourceUrl ? (
-                        <a
-                          href={o.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline"
-                        >
-                          <ExternalLink
-                            size={15}
-                            className="shrink-0"
-                            aria-hidden="true"
-                          />
-                          {o.sourceLabel || "Fonte dell’incarico"}
-                        </a>
-                      ) : (
-                        o.sourceLabel && (
-                          <p className="mt-2 text-sm text-muted-foreground">
-                            {o.sourceLabel}
-                          </p>
-                        )
-                      )}
+                      <div className="flex flex-wrap items-baseline gap-x-5">
+                        {o.notes && (
+                          <details className="mandate-disclosure">
+                            <summary>Note sull’incarico</summary>
+                            <p className="text-sm leading-6 text-muted-foreground">
+                              {o.notes}
+                            </p>
+                          </details>
+                        )}
+                        {o.sourceUrl ? (
+                          <a
+                            href={o.sourceUrl}
+                            aria-label={
+                              o.sourceLabel
+                                ? "Fonte · " + o.sourceLabel
+                                : undefined
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline"
+                          >
+                            <ExternalLink
+                              size={15}
+                              className="shrink-0"
+                              aria-hidden="true"
+                            />
+                            Fonte
+                          </a>
+                        ) : (
+                          o.sourceLabel && (
+                            <p className="mt-2 text-sm text-muted-foreground">
+                              {o.sourceLabel}
+                            </p>
+                          )
+                        )}
+                      </div>
                     </li>
                   ))}
                 </ol>
               </Section>
             )}
 
-            <Section
-              icon={User}
-              title={
-                isOfficialProfile(officialData)
-                  ? "Curriculum"
-                  : "Profilo e fonti"
-              }
-            >
-              {official.biography ? (
-                isOfficialProfile(officialData) ? (
-                  <p className="text-foreground/90 leading-relaxed whitespace-pre-line">
-                    {official.biography}
-                  </p>
-                ) : (
-                  <LocalProfile text={official.biography} />
-                )
-              ) : (
-                <EmptyState>
-                  Nessun curriculum disponibile per questo soggetto.
-                </EmptyState>
-              )}
-            </Section>
+            {official.biography && (
+              <Section icon={User} title="Profilo e fonti">
+                <LocalProfile text={official.biography} />
+              </Section>
+            )}
 
             {official.activities.length > 0 && (
               <Section icon={Briefcase} title="Attività svolte presso l'ente">

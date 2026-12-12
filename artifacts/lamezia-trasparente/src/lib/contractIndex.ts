@@ -17,6 +17,9 @@ export type ContractReference = {
   cpvDescription?: string | null;
   contractType?: "Lavori" | "Servizi" | "Forniture";
   tenderId?: string;
+  tenderTotal?: number;
+  ordinaryProcurement?: boolean;
+  tenderStart?: string;
   lotCount?: number;
   frameworkCig?: string;
   cui?: string;

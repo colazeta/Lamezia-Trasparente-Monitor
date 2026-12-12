@@ -53,6 +53,8 @@ export function mergeDetails(
         ((old.primary && !r.primary) ||
           (old.contractType && !r.contractType) ||
           (old.creation && !r.creation) ||
+          (old.tenderTotal && !r.tenderTotal) ||
+          (old.ordinaryProcurement != null && r.ordinaryProcurement == null) ||
           (old.tenderId && !r.tenderId) ||
           (old.publication && !r.publication) ||
           (old.outcome && !r.outcome) ||

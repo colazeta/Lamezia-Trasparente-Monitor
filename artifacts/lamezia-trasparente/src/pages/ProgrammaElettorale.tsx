@@ -1,8 +1,15 @@
 import { useRef, useState } from "react";
 import { Link, useSearchParams } from "wouter";
+import { updateAlboReaderSearch } from "@/lib/alboReaderState";
 import {
   ArrowUpRight,
+  Check,
   ChevronDown,
+  CircleCheck,
+  FileSignature,
+  MessageSquareText,
+  Minus,
+  CircleDashed,
   FileText,
   Link2,
   Search,
@@ -15,9 +22,11 @@ import {
 } from "@/data/programmaMandato";
 import {
   STATUS_LABELS,
+  type EvidenceStage,
   type ProgrammePromise,
   type PromiseActLink,
 } from "@/data/promessometro";
+import { schemaDup, ultimaRicognizione } from "@/data/programmaRiscontri";
 import "./programmaElettorale.css";
 
 type IndexedProposal = {
@@ -30,6 +39,74 @@ const pageSize = 10;
 const normalize = (s: string) =>
   s.toLocaleLowerCase("it").normalize("NFD").replace(/\p{M}/gu, "");
 const links = { target: "_blank", rel: "noopener noreferrer" };
+
+const stages = [
+  {
+    key: "citazione",
+    name: "Citazione",
+    filter: "Se ne parla",
+    Icon: MessageSquareText,
+  },
+  { key: "atto", name: "Atto", filter: "Con atti", Icon: FileSignature },
+  {
+    key: "risultato",
+    name: "Risultato",
+    filter: "Con risultati",
+    Icon: CircleCheck,
+  },
+] as const;
+const filters = [
+  ...stages,
+  { key: "nessuno", filter: "Senza riscontri", Icon: CircleDashed },
+] as const;
+const dateFormat = new Intl.DateTimeFormat("it-IT", {
+  dateStyle: "medium",
+  timeZone: "UTC",
+});
+
+function matches(acts: PromiseActLink[], stage: EvidenceStage | "nessuno") {
+  return stage === "nessuno"
+    ? acts.length === 0
+    : acts.some((a) => a.evidenceStage === stage);
+}
+
+function Evidence({ source }: { source: PromiseActLink }) {
+  const stage = stages.find((s) => s.key === source.evidenceStage);
+  // Static readers use two separate public collections. Never send these
+  // identifiers to the database-only /albo/:id page.
+  const reader = !source.internalId
+    ? undefined
+    : source.actType === "delibera"
+      ? "/delibere?q=" + encodeURIComponent(source.internalId)
+      : source.actType === "albo"
+        ? "/albo/?" +
+          updateAlboReaderSearch("", { selectedActId: source.internalId })
+        : undefined;
+  return (
+    <li data-stage={stage?.key}>
+      <div>
+        <b>{stage?.name ?? "Fonte"}</b>
+        <time dateTime={source.date}>
+          {dateFormat.format(new Date(source.date))}
+        </time>
+      </div>
+      <p>{source.technicalComment}</p>
+      {source.externalUrl ? (
+        <a {...links} href={source.externalUrl}>
+          {source.title}
+          <ArrowUpRight size={16} aria-hidden />
+        </a>
+      ) : reader ? (
+        <Link href={reader}>
+          {source.title}
+          <ArrowUpRight size={16} aria-hidden />
+        </Link>
+      ) : (
+        <strong>{source.title}</strong>
+      )}
+    </li>
+  );
+}
 
 export function ProgrammaElettorale({
   records,
@@ -49,7 +126,10 @@ export function ProgrammaElettorale({
   const topic = selected ? "" : params.get("tema") || "";
   const query = selected ? "" : params.get("q") || "";
   const terms = normalize(query.trim()).split(/\s+/);
-  const filtered = records.filter(({ proposal: p, acts }) => {
+  const evidence = selected
+    ? undefined
+    : filters.find((f) => f.key === params.get("riscontro"));
+  const matching = records.filter(({ proposal: p, acts }) => {
     if (selected) return p.id === selected;
     if (topic && topic !== p.tema) return false;
     const words = normalize(
@@ -60,15 +140,20 @@ export function ProgrammaElettorale({
         p.luogo,
         p.scadenza,
         p.riferimento,
-        ...acts.map((a) => a.title),
+        ...acts.flatMap((a) => [a.title, a.technicalComment]),
       ].join(" "),
     );
     return terms.every((t) => words.includes(t));
   });
+  const filtered = evidence
+    ? matching.filter(({ acts }) => matches(acts, evidence.key))
+    : matching;
+  const withEvidence = matching.filter(({ acts }) => acts.length > 0).length;
   function filter(key?: string, value?: string) {
     const next = new URLSearchParams(params);
     next.delete("proposta");
-    if (!key || selected) for (const k of ["q", "tema"]) next.delete(k);
+    if (!key || selected)
+      for (const k of ["q", "tema", "riscontro"]) next.delete(k);
     if (key) {
       if (value) next.set(key, value);
       else next.delete(key);
@@ -85,8 +170,8 @@ export function ProgrammaElettorale({
             {records.length} proposte in {topics.size} temi
           </h2>
           <p>
-            Apri una proposta per vedere dove compare nel programma e quali atti
-            cercare per verificarne l’attuazione.
+            Ogni spunta rimanda a una fonte. Un risultato può riguardare solo
+            parte della proposta.
           </p>
         </div>
         <a href={programmaMandato.pdf} {...links}>
@@ -151,14 +236,42 @@ export function ProgrammaElettorale({
               ))}
             </select>
           </div>
+          {!selected && (
+            <div
+              className="electoral-stages"
+              role="group"
+              aria-label="Filtra per riscontro"
+            >
+              {filters.map(({ key, filter: label, Icon }) => (
+                <button
+                  key={key}
+                  type="button"
+                  data-stage={key}
+                  aria-pressed={evidence?.key === key}
+                  onClick={() =>
+                    filter("riscontro", evidence?.key === key ? "" : key)
+                  }
+                >
+                  <Icon aria-hidden size={19} />
+                  <b>
+                    {matching.filter(({ acts }) => matches(acts, key)).length}
+                  </b>
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+          )}
           <div className="electoral-result">
             <span role="status">
               {filtered.length === 1
                 ? "1 proposta"
                 : filtered.length + " proposte"}
               {topic && " · " + topic}
+              {evidence
+                ? " · " + evidence.filter
+                : !selected && " · " + withEvidence + " con riscontri"}
             </span>
-            {(selected || query || topic) && (
+            {(selected || query || topic || evidence) && (
               <button type="button" onClick={() => filter()}>
                 {selected ? "Tutte le proposte" : "Azzera filtri"}
               </button>
@@ -171,6 +284,14 @@ export function ProgrammaElettorale({
                 : "Nessuna corrispondenza. Prova con un altro luogo o cambia tema."}
             </p>
           )}
+          {filtered.length > 0 && (
+            <div className="electoral-head" aria-hidden>
+              <span>Proposta</span>
+              {stages.map((stage) => (
+                <span key={stage.key}>{stage.name}</span>
+              ))}
+            </div>
+          )}
           {filtered.slice(0, limit).map(({ proposal: p, promise, acts }) => (
             <details
               key={(selected ? "single" : "list") + p.id}
@@ -178,17 +299,38 @@ export function ProgrammaElettorale({
               open={selected === p.id}
             >
               <summary>
-                <span>
+                <span className="electoral-title">
                   <small>
                     {!topic && p.tema + " · "}p. {p.pagina}
                     {p.ipotesi && <b>Ipotesi</b>}
                   </small>
                   <strong>{p.titolo}</strong>
-                  <span>{p.azione}</span>
                 </span>
+                {stages.map(({ key, name }) => {
+                  const present = matches(acts, key);
+                  return (
+                    <span
+                      className="electoral-stage"
+                      key={key}
+                      data-stage={key}
+                      data-checked={present}
+                    >
+                      {present ? (
+                        <Check size={17} strokeWidth={3} aria-hidden />
+                      ) : (
+                        <Minus size={16} aria-hidden />
+                      )}
+                      <span>{name}</span>
+                      <span className="sr-only">
+                        {present ? " con fonte" : " senza riscontro collegato"}
+                      </span>
+                    </span>
+                  );
+                })}
                 <ChevronDown size={20} aria-hidden />
               </summary>
               <div className="electoral-evidence">
+                <p className="electoral-action">{p.azione}</p>
                 {p.luogo && (
                   <p>
                     <strong>Luogo</strong> · {p.luogo}
@@ -199,28 +341,35 @@ export function ProgrammaElettorale({
                     <strong>Tempo indicato</strong> · {p.scadenza}
                   </p>
                 )}
-                <h3>Cosa cercare per verificarla</h3>
+                {acts.length ? (
+                  <ul aria-label="Riscontri documentati">
+                    {[...acts]
+                      .sort((a, b) => b.date.localeCompare(a.date))
+                      .map((a) => (
+                        <Evidence
+                          key={a.internalId ?? a.externalUrl ?? a.title}
+                          source={a}
+                        />
+                      ))}
+                  </ul>
+                ) : (
+                  <p>
+                    Nessun riscontro successivo alle elezioni collegato finora.
+                  </p>
+                )}
+                <h3>
+                  {acts.length
+                    ? "Criterio di verifica"
+                    : "Cosa cercare per verificarla"}
+                </h3>
                 <p>{p.riscontro}</p>
                 <p>
                   {promise.implementationStatus === "non_verificabile"
-                    ? "Attuazione da verificare"
+                    ? matches(acts, "risultato")
+                      ? "Risultato documentato. Resta da verificare l’attuazione complessiva."
+                      : "Attuazione da verificare"
                     : STATUS_LABELS[promise.implementationStatus]}
                 </p>
-                {acts.map((a) => (
-                  <div key={a.internalId ?? a.title}>
-                    {a.externalUrl ? (
-                      <a {...links} href={a.externalUrl}>
-                        {a.title}
-                        <ArrowUpRight size={16} aria-hidden />
-                      </a>
-                    ) : (
-                      <strong>{a.title}</strong>
-                    )}
-                    <p>
-                      {a.date} · {a.technicalComment}
-                    </p>
-                  </div>
-                ))}
                 <div className="electoral-links">
                   <a {...links} href={fonteProposta(p)}>
                     Pagina {p.pagina} · {p.riferimento}
@@ -253,7 +402,33 @@ export function ProgrammaElettorale({
           )}
         </div>
       </div>
-      <div className="electoral-note">
+      <details className="electoral-note">
+        <summary>
+          Come leggere le spunte
+          <ChevronDown size={18} aria-hidden />
+        </summary>
+        <p>
+          “Se ne parla” comprende discussioni pubbliche, dichiarazioni e
+          documenti di programmazione. “Con atti” richiede un provvedimento
+          specifico. “Con risultati” indica un fatto osservabile, anche
+          parziale. Ogni proposta conta una volta per filtro e può comparire in
+          più filtri. Il trattino indica che per quel passaggio manca un
+          riscontro nel registro.
+        </p>
+        <p>
+          Ultima ricognizione del{" "}
+          <time dateTime={ultimaRicognizione}>
+            {dateFormat.format(new Date(ultimaRicognizione))}
+          </time>
+          . Il monitoraggio è redazionale e parziale. Le citazioni dello schema
+          di Documento unico di programmazione (DUP) usano la data della
+          delibera di Giunta n. 65 del 27 febbraio 2026. Alcuni interventi
+          risalgono a mandati precedenti.
+        </p>
+        <a href={schemaDup.pubblicazione} {...links}>
+          Schema DUP 2026–2028 sul sito del Comune{" "}
+          <ArrowUpRight size={16} aria-hidden />
+        </a>
         <p>
           {programmaMandato.metodo} L’assenza di riscontri collegati lascia
           aperta la verifica dell’attuazione.
@@ -262,7 +437,7 @@ export function ProgrammaElettorale({
           Pubblicazione del Comune del 29 aprile 2025
           <ArrowUpRight size={16} aria-hidden />
         </a>
-      </div>
+      </details>
     </section>
   );
 }

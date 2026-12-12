@@ -35,7 +35,7 @@ const percentFormat = new Intl.NumberFormat("it-IT", {
   maximumFractionDigits: 1,
 });
 
-export function HouseholdCompositionDatasetCard() {
+export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 per numero di componenti" }: { title?: string }) {
   const data = LAMEZIA_HOUSEHOLD_COMPOSITION_2023_DATA;
 
   return (
@@ -55,12 +55,10 @@ export function HouseholdCompositionDatasetCard() {
               className="mt-2 text-2xl font-display font-bold text-foreground"
               id="famiglie-componenti-title"
             >
-              Distribuzione 2023 per numero di componenti
+              {title}
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Fotografia censuaria delle famiglie anagrafiche di Lamezia Terme,
-              aggregata dalle sezioni ISTAT e pubblicata come dato statico
-              verificabile anche senza il backend demografico.
+              Famiglie anagrafiche al 31 dicembre 2023 nelle sezioni di censimento ISTAT.
             </p>
           </div>
           <Button

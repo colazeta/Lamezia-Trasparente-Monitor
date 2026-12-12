@@ -113,6 +113,8 @@ function archiveLinkOnEntry() {
   if (month && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)) back.set("mese", month);
   if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) back.set("giorno", day);
   if (kind === "consiglio" || kind === "commissioni") back.set("tipo", kind);
+  const content = filters.get("contenuti");
+  if (content === "articoli" || content === "video") back.set("contenuti", content);
   if (filters.get("senzaData") === "1") back.set("senzaData", "1");
   return back.size ? `/convocazioni?${back}` : "/convocazioni";
 }
@@ -212,8 +214,8 @@ export function SedutaDetail() {
               staticSession.isDemoFixture
                 ? "Fixture dimostrativa per verificare il formato minimo di una scheda seduta. Non rappresenta una convocazione reale."
                 : staticSession.provenance
-                  ? "Scheda fonte-centrica di una convocazione del Consiglio o di una Commissione consiliare, con provenienza, stato di verifica e limiti del dato."
-                  : "Segnalazione editoriale su una possibile seduta consiliare: fonte istituzionale non acquisita e dati ufficiali ancora da verificare."
+                  ? "Data, ordine del giorno, atti ufficiali e rassegna della seduta del Consiglio o della Commissione, quando disponibili."
+                  : "Rassegna su una possibile seduta consiliare. La fonte istituzionale è ancora da acquisire."
             }
             path={`/convocazioni/${staticSession.id}`}
             type="article"
@@ -369,9 +371,10 @@ export function SedutaDetail() {
           </div>
 
           {seduta.summary && (
-            <div className="mb-6 rounded-xl border border-border bg-card p-4 md:p-5 text-sm text-foreground/90 whitespace-pre-line">
-              {seduta.summary}
-            </div>
+            <details className="mb-4 border-y border-border text-sm">
+              <summary className="min-h-11 cursor-pointer py-3 font-semibold">Sintesi della seduta</summary>
+              <p className="whitespace-pre-line pb-4 leading-relaxed">{seduta.summary}</p>
+            </details>
           )}
 
           {sedutaInterventions.length > 0 ? (
@@ -381,21 +384,21 @@ export function SedutaDetail() {
                   <span className="absolute -left-[2.05rem] flex h-8 w-8 items-center justify-center rounded-full border-4 border-background bg-brand/10 text-brand">
                     <User className="h-4 w-4" />
                   </span>
-                  <div className="rounded-xl border border-border bg-card p-4 md:p-5 shadow-sm transition-all hover-elevate">
-                    <div className="mb-2 flex flex-wrap items-baseline gap-2">
+                  <details className="border-b border-border">
+                    <summary className="min-h-11 cursor-pointer py-2 marker:text-primary">
                       <span className="font-display font-bold text-foreground">
                         {intervento.speakerName}
                       </span>
                       {intervento.speakerRole && (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="ml-2 text-xs text-muted-foreground">
                           {intervento.speakerRole}
                         </span>
                       )}
-                    </div>
-                    <p className="text-sm leading-relaxed text-foreground/90 whitespace-pre-line">
+                    </summary>
+                    <p className="pb-4 text-sm leading-relaxed text-foreground/90 whitespace-pre-line">
                       {intervento.content}
                     </p>
-                  </div>
+                  </details>
                 </li>
               ))}
             </ol>

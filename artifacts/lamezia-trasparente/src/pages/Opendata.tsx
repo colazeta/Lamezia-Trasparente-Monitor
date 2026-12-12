@@ -28,6 +28,7 @@ import {
   OpenDataTopicMark,
   statusDatasetButtonId,
 } from "@/components/opendata/OpenDataThemeLibrary";
+import { DatasetVisual } from "@/components/opendata/DatasetVisual";
 import "./opendata.css";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -367,14 +368,7 @@ export function Opendata() {
   return (
     <div className="civic-wrap od-page">
       <header className={selectedArchiveItem ? "sr-only" : "od-head"}>
-        <div>
-          <h1 className="civic-title">Open Data</h1>
-          {!selectedArchiveItem && (
-            <p className="od-intro">
-              Apri le schede per esplorare i grafici o scarica i file nel formato che preferisci.
-            </p>
-          )}
-        </div>
+        <h1 className="civic-title">Open Data</h1>
         {selectedTheme && !selectedArchiveItem && (
           <div className="od-links">
             <button
@@ -630,7 +624,7 @@ function CuratedDatasetList({
 }) {
   const families = groupArchiveItemsByFamily(items);
   return (
-    <section aria-labelledby={DATASET_LIST_HEADING_ID}>
+    <section className="od-library" aria-labelledby={DATASET_LIST_HEADING_ID}>
       <div className="od-list-heading">
         <h2 id={DATASET_LIST_HEADING_ID} tabIndex={-1}>
           {selectedTheme?.id === "mobility-connections"
@@ -708,9 +702,9 @@ function DatasetRow({
   const period = datasetPeriod(dataset);
 
   return (
-    <li className="od-entry">
+    <li className="od-entry" data-theme-id={theme.id}>
       <button
-        aria-describedby={metadataId}
+        aria-describedby={`od-visual-${dataset.id} ${metadataId}`}
         aria-label={`Apri scheda dataset ${dataset.label}`}
         id={datasetButtonId(dataset.id)}
         className="od-row"
@@ -720,17 +714,19 @@ function DatasetRow({
         <OpenDataTopicMark themeId={theme.id} />
         <span className="od-name">
           <strong>{title} <ChevronRight className="od-arrow" size={16} aria-hidden="true" /></strong>
-          <span id={metadataId} className="od-meta">
-            <span>{source?.label ?? dataset.sourceLabel}</span>
-            <span className="od-period">
-              {period !== dataset.geographicCoverage && <CalendarDays size={14} aria-hidden="true" />}
-              {period}
-            </span>
-            {files[0]?.scope && <span>{files[0].scope}</span>}
+        </span>
+        <DatasetVisual id={dataset.id} />
+        <span id={metadataId} className="od-meta">
+          <span className="sr-only">{source?.label ?? dataset.sourceLabel}</span>
+          <span className="od-period">
+            {period !== dataset.geographicCoverage && <CalendarDays size={14} aria-hidden="true" />}
+            {period}
           </span>
+          {files[0]?.scope && <span>{files[0].scope}</span>}
         </span>
       </button>
       <div className="od-files">
+        <span className="od-provider" aria-hidden="true">{source?.label ?? dataset.sourceLabel}</span>
         {files.filter((file) => !fileFormat || file.format === fileFormat).map((file) => (
           <a
             key={file.url}
@@ -759,7 +755,12 @@ function DatasetDetailView({
   onBack: () => void;
 }) {
   const isAirport = item.dataset.detailKind === "air-traffic-monthly";
-  const primaryDownload = isAirport
+  const ownDownload =
+    isAirport ||
+    item.dataset.detailKind === "families-children" ||
+    item.dataset.detailKind === "household-composition-2023" ||
+    item.dataset.detailKind === "foreign-residents-age-sex";
+  const primaryDownload = ownDownload
     ? null
     : item.files.find((file) => file.format === fileFormat) ??
       getOpenDataPrimaryDownload(item.dataset);
@@ -781,21 +782,17 @@ function DatasetDetailView({
 
       {!isAirport ? (
         <header className="border-b border-border pb-4">
-          <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                {item.theme.shortLabel} / {item.dataset.familyLabel}
-              </p>
-              <h2
-                className="mt-1 font-display text-2xl font-bold text-foreground"
-                id="opendata-dataset-detail-title"
-              >
-                {item.dataset.label}
-              </h2>
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-                {item.dataset.description}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              {!item.dataset.detailKind && (
+                <h2
+                  className="font-display text-2xl font-bold text-foreground"
+                  id="opendata-dataset-detail-title"
+                >
+                  {item.dataset.label}
+                </h2>
+              )}
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
                 <span>{item.dataset.sourceLabel}</span>
                 <span>{datasetPeriod(item.dataset)}</span>
                 {primaryDownload?.scope && <span>{primaryDownload.scope}</span>}
@@ -845,11 +842,17 @@ function DatasetDetailView({
         ) : item.dataset.detailKind === "families-children" ? (
           <FamiliesChildrenDatasetCard />
         ) : item.dataset.detailKind === "household-composition-2023" ? (
-          <HouseholdCompositionDatasetCard />
+          <HouseholdCompositionDatasetCard title={item.dataset.label} />
         ) : (
           <GenericDatasetDetail dataset={item.dataset} />
         )}
       </Suspense>
+      {!isAirport && item.dataset.detailKind && (
+        <details className="border-t border-border text-sm text-muted-foreground">
+          <summary className="cursor-pointer py-3 font-semibold text-foreground">Descrizione del dataset</summary>
+          <p className="max-w-prose leading-6">{item.dataset.description}</p>
+        </details>
+      )}
     </section>
   );
 }
