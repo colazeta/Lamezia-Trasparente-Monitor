@@ -58,13 +58,6 @@ interface PaletteItem {
 
 const SUPPORT_ITEMS: PaletteItem[] = [
   { href: "/", label: "Home", icon: Home, group: "Navigazione" },
-  {
-    href: "/guida",
-    label: "Centro guida",
-    icon: BookOpen,
-    group: "Navigazione",
-    keywords: "guida aiuto metodo uso sito",
-  },
 ];
 
 function toPaletteItem(item: NavItem, group: string): PaletteItem {

@@ -1,0 +1,184 @@
+.foia-page {
+  padding-block: clamp(1.75rem, 3.6vw, 3.5rem) 4rem;
+  --foia-rule: 1px solid hsl(var(--border));
+  overflow-wrap: anywhere;
+}
+.foia-page :is(a, button, summary) {
+  color: hsl(var(--primary));
+  font-weight: 600;
+  font-size: .9375rem;
+}
+.foia-page :is(a, button, summary):hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.foia-page :is(input, select, textarea, pre, [tabindex="-1"]):focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.foia-page :is(svg, .civic-date-stamp) { flex-shrink: 0; }
+.foia-page :is(h2,h3,h4) {
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.foia-page h2 { font-size: clamp(1.375rem, 2vw, 1.7rem); }
+.foia-page h3 { font-size: 1.1875rem; }
+.foia-page :is(.foia-quiet, small, .foia-warning, .foia-local, .foia-fields p) {
+  color: hsl(var(--muted-foreground));
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.foia-local, .foia-page .foia-action, .foia-page .foia-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.foia-local { margin-top: .75rem; align-items: baseline; }
+.foia-local svg { align-self: flex-start; margin-top: .125rem; }
+.foia-nav {
+  display: flex;
+  gap: clamp(.875rem, 4vw, 2rem);
+  flex-wrap: wrap;
+  margin-block: 1.5rem clamp(1.25rem, 3vw, 2rem);
+  border-bottom: var(--foia-rule);
+}
+.foia-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 3px solid transparent;
+}
+.foia-nav a[aria-current] {
+  border-color: currentColor;
+  color: hsl(var(--primary));
+}
+.foia-workspace {
+  display: grid;
+  align-items: start;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.foia-page h2[id] { scroll-margin-top: calc(var(--civic-header) + 5.5rem); }
+.foia-fields { display: grid; gap: 1.125rem; margin-block: 1.375rem 0; }
+.foia-fields :is(label,.foia-choice) {
+  display: grid;
+  min-width: 0;
+  gap: .375rem;
+  font-weight: 600;
+  font-size: .9375rem;
+}
+.foia-fields :is(input,select,textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.875rem;
+  padding: .6rem .75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--muted-foreground) / .46);
+  border-radius: .625rem;
+}
+.foia-fields textarea { resize: vertical; }
+.foia-fields small a { font-size: inherit; }
+.foia-line, .foia-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  min-height: 2.75rem;
+}
+.foia-fold { border-block: var(--foia-rule); }
+.foia-fold + .foia-fold { border-top: 0; }
+.foia-fold > summary {
+  padding-block: .875rem;
+  list-style: none;
+  flex-wrap: nowrap;
+}
+.foia-fold > summary::-webkit-details-marker { display:none; }
+.foia-fold[open] > summary svg { transform: rotate(180deg); }
+.foia-fold .foia-fields { margin-block: .5rem 1rem; }
+.foia-page .foia-action, .foia-page .foia-copy { min-height: 2.75rem; }
+.foia-page .foia-copy {
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+  border-radius: .75rem;
+  padding: .5rem 1rem;
+}
+.foia-letter {
+  background: hsl(var(--primary) / .04);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border-radius: 1rem;
+  margin-block: 1rem;
+}
+.foia-letter h3 { font-size: .875rem; color: hsl(var(--primary)); letter-spacing: 0; }
+.foia-letter p { margin-block: .35rem 1rem; font-weight: 600; }
+.foia-letter pre {
+  padding-block-start: 1rem;
+  padding-right: .25rem;
+  border-top: var(--foia-rule);
+  white-space: pre-wrap;
+  max-height: clamp(16rem, 42vh, 30rem);
+  overflow: auto;
+  font: 400 .9375rem/1.6 var(--app-font-sans);
+}
+.foia-warning { margin-block: 1rem .5rem; }
+.foia-register, .foia-templates { max-width: 62rem; }
+.foia-register > p, .foia-templates p, .foia-metrics p {
+  margin-block: .75rem;
+  max-width: 77ch;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.55;
+}
+.foia-register .foia-fields {
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  margin-bottom: .65rem;
+}
+.foia-register .foia-line { font-size: .875rem; font-weight: 600; }
+.foia-entry > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) minmax(0,14rem) auto;
+  gap: .35rem 1.125rem;
+  color: hsl(var(--foreground));
+}
+.foia-entry > summary span:nth-child(3) strong::first-letter { text-transform: uppercase; }
+.foia-entry > summary .foia-quiet { display: block; }
+.foia-entry > summary > span > strong { display: block; font-weight: 600; font-size: 1rem; }
+.foia-entry > summary :is(svg, span:nth-child(3) > strong) { color: hsl(var(--primary)); }
+.foia-page dl { font-size: .9375rem; padding-bottom: 1rem; }
+.foia-page dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) 1fr;
+  gap: .25rem 1rem;
+  padding: .625rem 0;
+  border-top: var(--foia-rule);
+}
+.foia-page dt { font-weight: 600; }
+.foia-page dd { color: hsl(var(--muted-foreground)); }
+.foia-metrics dd {
+  display: grid;
+  grid-template-columns: minmax(2rem, auto) 1fr;
+  gap: .5rem;
+}
+.foia-metrics dd strong { font-size: 1.125rem; color: hsl(var(--primary)); }
+.foia-templates h3 { margin-block: 1.75rem 1rem; }
+.foia-templates .foia-line { padding-block: 1rem; border-top: var(--foia-rule); }
+.foia-templates .foia-line div { flex: 1 1 25rem; }
+.foia-templates .foia-line p { margin-block: .375rem 0; font-size: .9375rem; }
+.foia-back { margin-top: 2.25rem; }
+@media (max-width: 54rem) {
+  .foia-workspace { grid-template-columns: minmax(0, 1fr); }
+  .foia-register .foia-fields { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .foia-entry > summary { grid-template-columns: auto minmax(0,1fr) auto; gap: .5rem .75rem; }
+  .foia-entry > summary > span:first-child { align-self: start; }
+  .foia-entry > summary > span:nth-child(3) { grid-column: 2 / -1; }
+  .foia-entry > summary > svg { grid-column: 3; grid-row: 1; }
+  .foia-page dl > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 24rem) {
+  .foia-nav a { font-size: .875rem; }
+  .foia-nav { gap: .875rem; }
+}

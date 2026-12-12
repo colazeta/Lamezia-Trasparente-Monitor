@@ -51,7 +51,7 @@ const OTHER_TOPICS = [
   ["Legalità e memoria", "/legalita"],
   ["Beni confiscati", "/beni-confiscati"],
   ["Come chiedere un documento", "/accesso-civico"],
-  ["Guida al sito", "/guida"],
+  ["Mappa del sito", "/guida"],
 ] as const;
 
 export function openGlobalSearch() {

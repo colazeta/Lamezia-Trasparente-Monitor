@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import { Link, useLocation } from "wouter";
-import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Map, Menu, Search, X } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import {
@@ -171,28 +171,48 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                 collisionPadding={16}
                 className="civic-index"
               >
-                {groups.map((group) => (
-                  <DropdownMenuGroup key={group.label} aria-label={group.label}>
-                    <DropdownMenuLabel
-                      data-current={activeGroup === group.label}
+                <DropdownMenuItem asChild>
+                  <Link
+                    className="civic-map-jump"
+                    href="/guida"
+                    aria-current={
+                      location.replace(/\/$/, "") === "/guida"
+                        ? "page"
+                        : undefined
+                    }
+                  >
+                    <Map aria-hidden="true" /> Mappa del sito{" "}
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </DropdownMenuItem>
+                {groups.map((group) => {
+                  const Icon = group.items[0]?.icon;
+                  return (
+                    <DropdownMenuGroup
+                      key={group.label}
+                      aria-label={group.label}
                     >
-                      {group.label}
-                    </DropdownMenuLabel>
-                    {group.items.map(({ href, label, icon: Icon }) => (
-                      <DropdownMenuItem key={href} asChild>
-                        <Link
-                          href={href}
-                          aria-current={
-                            activeHref === href ? "page" : undefined
-                          }
-                        >
-                          <Icon aria-hidden="true" />
-                          {label}
-                        </Link>
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuGroup>
-                ))}
+                      <DropdownMenuLabel
+                        data-current={activeGroup === group.label}
+                      >
+                        {Icon && <Icon aria-hidden="true" size={18} />}{" "}
+                        {group.label}
+                      </DropdownMenuLabel>
+                      {group.items.map(({ href, label }) => (
+                        <DropdownMenuItem key={href} asChild>
+                          <Link
+                            href={href}
+                            aria-current={
+                              activeHref === href ? "page" : undefined
+                            }
+                          >
+                            {label}
+                          </Link>
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuGroup>
+                  );
+                })}
               </DropdownMenuContent>
             </DropdownMenu>
           </nav>
@@ -242,8 +262,16 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
           >
             <div className="civic-wrap">
               <div className="civic-shortcuts">{shortcuts}</div>
-              <div className="flex items-center justify-between sm:hidden">
-                Tema <ThemeToggle />
+              <div className="flex items-center justify-between gap-3 pb-2">
+                <Link
+                  href="/guida"
+                  className="civic-map-jump"
+                  onClick={() => setMobile(false)}
+                >
+                  <Map size={19} aria-hidden="true" /> Mappa del sito{" "}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+                <ThemeToggle className="sm:hidden" />
               </div>
               {groups.map(({ label, items }, index) => {
                 const shown = expanded === label;

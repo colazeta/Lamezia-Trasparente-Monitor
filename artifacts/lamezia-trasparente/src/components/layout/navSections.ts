@@ -611,12 +611,12 @@ const RAW_NAV_GROUPS: NavSection[] = [
     items: [
       {
         href: "/guida",
-        label: "Guida",
+        label: "Mappa del sito",
         description: "Guida pratica per orientarsi tra sezioni, fonti e strumenti.",
         icon: BookOpen,
         state: "available",
         visibility: "search_only",
-        keywords: "guida aiuto centro guida",
+        keywords: "mappa sito guida aiuto centro guida indice sezioni navigazione",
       },
       {
         href: "/roadmap",
