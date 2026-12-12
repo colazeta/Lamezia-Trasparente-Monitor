@@ -49,6 +49,7 @@ const groups: [string, EvidenceFilter[]][] = [
       "sal",
       "subappalti",
       "varianti",
+      "impegni",
       "sospensioni",
       "liquidazioni",
       "pagamenti",

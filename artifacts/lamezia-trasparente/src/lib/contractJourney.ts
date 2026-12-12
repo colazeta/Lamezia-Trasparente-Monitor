@@ -38,6 +38,7 @@ export const milestone = {
   change: ["esecuzione", "Approvazione di una variante"],
   suspension: ["esecuzione", "Sospensione"],
   resumption: ["esecuzione", "Ripresa"],
+  commitment: ["esecuzione", "Impegno per una variante"],
   liquidation: ["esecuzione", "Liquidazione"],
   payment: ["esecuzione", "Pagamento"],
   partial: ["esecuzione", "Ultimazione parziale"],
@@ -61,6 +62,7 @@ export type JourneyEvent = {
 };
 export type Journey = {
   id: number;
+  headline?: string;
   method: string | null;
   outcome: string | null;
   withheld?: boolean;
@@ -149,6 +151,8 @@ export function hasEvidence(journey: Journey, key: string) {
       return hasStep(journey, "change");
     case "sospensioni":
       return hasStep(journey, "suspension");
+    case "impegni":
+      return hasStep(journey, "commitment");
     case "liquidazioni":
       return hasStep(journey, "liquidation");
     case "pagamenti":
@@ -186,6 +190,7 @@ export const filters = {
   subappalti: "Subappalti",
   varianti: "Varianti",
   sospensioni: "Sospensioni",
+  impegni: "Impegni per varianti",
   liquidazioni: "Liquidazioni",
   pagamenti: "Pagamenti",
   collaudo: "Collaudi e regolare esecuzione",

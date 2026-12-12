@@ -4,6 +4,7 @@ import {
   ANAC_AWARDS_BASE,
   buildAnacAwardsSnapshot,
   mergeAwardsArchives,
+  sameAwardsContent,
   parseAnacAwardsCsv,
   selectAwardsArchives,
 } from "./anacAwards";
@@ -31,6 +32,24 @@ describe("ANAC Aggiudicazioni enrichment", () => {
     assert.equal(parsed.records[1]?.numberOfTenderers, 1);
     assert.equal(parsed.records[1]?.awardAmount, 10400);
     assert.equal(parsed.records[1]?.awardDate, "2024-09-13");
+  });
+
+  it("ignores acquisition clocks but preserves subsequent corrections", () => {
+    const make = (generatedAt: string, count: number) =>
+      buildAnacAwardsSnapshot({
+        generatedAt,
+        trackedCigs: ["B123456789"],
+        archiveUrl: ANAC_AWARDS_BASE,
+        parsed: parseAnacAwardsCsv(
+          "cig;num_imprese_offerenti\nB123456789;" + count,
+          new Set(["B123456789"]),
+          { url: ANAC_AWARDS_BASE, acquiredAt: generatedAt },
+        ),
+      });
+    const first = make("2026-09-02T18:00:00.000Z", 1);
+    const next = "2026-09-03T18:00:00.000Z";
+    assert.equal(sameAwardsContent(first, make(next, 1)), true);
+    assert.equal(sameAwardsContent(first, make(next, 2)), false);
   });
 
   it("rejects malformed tenderer counts instead of coercing them", () => {

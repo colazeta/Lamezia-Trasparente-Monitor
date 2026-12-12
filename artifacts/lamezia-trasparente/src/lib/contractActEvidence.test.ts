@@ -70,6 +70,18 @@ describe("selected municipal contract evidence", () => {
     }
   });
 
+  it("keeps the approved budget, the commitment and actual payments distinct", () => {
+    const file = contractActEvidence("B43A3A975A");
+    expect(file[0]?.headline).toContain("Calabria Food");
+    expect(file.find((e) => e.kind === "change")?.label).toContain("1.459.000");
+    expect(file.find((e) => e.kind === "commitment")).toMatchObject({
+      date: "2025-10-23",
+      page: 4,
+      label: expect.stringContaining("204.100,15"),
+    });
+    expect(file.some((e) => e.kind === "payment")).toBe(false);
+  });
+
   it("separates the specific works from framework contracts and other assignments", () => {
     expect(contractActEvidence("B280C7CFC7")).toEqual([]);
     expect(contractActEvidence("B4A8CE6CE1")).toEqual([]);

@@ -172,6 +172,7 @@ export function buildJourneys(
         });
     }
     for (const act of contractActEvidence(cig)) {
+      row.headline = act.headline;
       events.push({
         kinds: act.also ? [act.kind, act.also] : [act.kind],
         date: dated(act.date),

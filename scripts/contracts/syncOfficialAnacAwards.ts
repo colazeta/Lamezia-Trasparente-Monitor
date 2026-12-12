@@ -24,6 +24,7 @@ import {
   ANAC_AWARDS_BASE,
   buildAnacAwardsSnapshot,
   mergeAwardsArchives,
+  sameAwardsContent,
   selectAwardsArchives,
   type AnacAwardsSnapshot,
   type AnacAwardArchive,
@@ -128,6 +129,10 @@ async function main(): Promise<void> {
         throw new Error(
           "Previous ANAC awards missing from the new extract, review required",
         );
+      }
+      if (sameAwardsContent(prior, snapshot)) {
+        console.log("ANAC Aggiudicazioni: estratto invariato.");
+        return;
       }
     }
     await writeJsonAtomically(outputPath, snapshot);

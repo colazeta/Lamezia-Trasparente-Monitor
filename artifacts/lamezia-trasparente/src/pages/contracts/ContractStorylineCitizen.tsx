@@ -209,15 +209,15 @@ function StorylineContent({
         <div className="flex flex-wrap items-center gap-2">
           {journey?<><span className="journey-cigid">CIG {contract.cig}</span>
           <span className="text-sm font-semibold text-primary">{decisionLabel(journey)}</span></>:<Badge className={`text-xs shadow-none ${status.className}`}>{status.label}</Badge>}
-          {macrotemaLabel ? <Badge variant="outline" className="text-xs font-normal shadow-none">{macrotemaLabel}</Badge> : null}
+          {macrotemaLabel && !(journey?.headline && contract.macrotema === "altro") ? <Badge variant="outline" className="text-xs font-normal shadow-none">{macrotemaLabel}</Badge> : null}
         </div>
         <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-[-.035em] md:text-[2rem]">
-          {contract.title}
+          {journey?.headline || contract.title}
         </h1>
-        {contract.description && contract.description !== contract.title ? (
+        {journey?.headline || (contract.description && contract.description !== contract.title) ? (
           <details className="mt-2">
             <summary className="min-h-11 py-3 text-sm font-semibold text-primary">Descrizione completa</summary>
-            <p className="max-w-3xl leading-relaxed text-muted-foreground">{contract.description}</p>
+            <p className="max-w-3xl leading-relaxed text-muted-foreground">{contract.description || contract.title}</p>
           </details>
         ) : null}
         <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
@@ -238,7 +238,7 @@ function StorylineContent({
         <dl className="grid grid-cols-2 gap-6 border-y border-border py-5 lg:grid-cols-4">
           {journey?<><FactCard icon={Euro} label="Valore del lotto" value={tender!=null&&tender>0?formatEuro(tender):"Non disponibile"} />
           <FactCard icon={Euro} label="Aggiudicazione" value={journey.awardAmount?formatEuro(journey.awardAmount):"Importo non disponibile"} />
-          <FactCard icon={Building2} label="Operatore" value={supplierKey(contract.supplier)?contract.supplier:"Non indicato nelle fonti raccolte"} />
+          <FactCard icon={Building2} label="Operatore" value={supplierKey(contract.supplier)?contract.supplier:"Da verificare negli atti"} />
           <FactCard icon={Gavel} label="Modalità" value={journey.method||contract.procedureType||"Non indicata"} /></>:<>
           {contract.amount <= 0 && tender != null && tender > 0 ? (
             <FactCard icon={Euro} label="Valore del lotto ANAC" value={formatEuro(tender)} />

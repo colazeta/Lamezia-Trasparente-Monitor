@@ -86,6 +86,16 @@ export function buildAnacAwardsSnapshot(input: {
   };
 }
 
+// Preserve the previously published acquisition when only the run clock changed.
+export function sameAwardsContent(a: AnacAwardsSnapshot, b: AnacAwardsSnapshot) {
+  function stable(snapshot: AnacAwardsSnapshot) {
+    return JSON.stringify(snapshot, (key, value) =>
+      key === "generatedAt" || key === "acquiredAt" ? undefined : value,
+    );
+  }
+  return stable(a) === stable(b);
+}
+
 export function awardRecordByCig(
   snapshot: AnacAwardsSnapshot,
 ): ReadonlyMap<string, AnacAwardRecord> {

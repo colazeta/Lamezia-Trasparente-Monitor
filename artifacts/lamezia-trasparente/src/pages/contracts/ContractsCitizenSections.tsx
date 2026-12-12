@@ -281,7 +281,7 @@ export function ContractsList({
                 {ref && <span className="ledger-source">{ref.source}</span>}
               </td>
               <td className="ledger-title">
-                <button type="button">{contract.title}</button>
+                <button type="button">{row?.headline || contract.title}</button>
                 {supplierKey(contract.supplier) ? (
                   <span>{contract.supplier}</span>
                 ) : (
