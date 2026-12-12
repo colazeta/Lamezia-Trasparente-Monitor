@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(88);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(93);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -715,6 +715,30 @@ describe("councilSessionV0", () => {
       expect(session.contextResearch.searchNote).toMatch(
         /Parallel Search.*Comune.*Albo.*Delibo.*altre otto sedute.*finestre di ricerca restano aperte/is,
       );
+    }
+  });
+
+  it("lists the five IV Commission dates from publication 2026/4054 as scheduled only", () => {
+    const expected = [
+      [14, "11:00", /eventi storicizzati.*Paradiso/i],
+      [15, "15:30", /arti di strada.*Vetromilo.*Mammut Teatro/i],
+      [16, "11:00", /eventi storicizzati.*Paradiso/i],
+      [17, "11:00", /eventi storicizzati.*Paradiso/i],
+      [18, "11:00", /^Regolamento per la disciplina delle arti di strada\.$/i],
+    ] as const;
+    for (const [day, time, item] of expected) {
+      const session = findCouncilSessionV0ReviewedRecord(`albo-2026-292267-commissione-iv-2026-12-${day}`);
+      expect(session?.scheduledAt.value).toBe(`2026-12-${day}T${time}:00+01:00`);
+      expect(session?.sessionStatus.value).toBe("non_verificata");
+      expect(session?.agenda.value).toEqual([expect.stringMatching(item)]);
+      expect(session?.sourceLink.sourceUrl).toContain("id=753152");
+      expect(session?.provenance).toMatchObject({
+        publicationNumber: "2026/4054",
+        documentSha256: "ded7f35386e59dadac50449105fe1a25ea2dd544639c0db8370913625c3e32ef",
+        archivedDocumentUrl: null,
+      });
+      expect(session?.contextResearch.articles).toEqual([]);
+      expect(session?.contextResearch.media).toEqual([]);
     }
   });
 
