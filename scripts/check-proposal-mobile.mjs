@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { readdir } from "node:fs/promises";
+import { createServer } from "node:http";
+import { Readable } from "node:stream";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const app = "http://127.0.0.1:4173";
@@ -1270,24 +1272,50 @@ try {
   assert.equal(snapshot.ok, true, "The built procurement snapshot is required");
   const storyline = (await snapshot.json()).storylines[contractId];
   assert.equal(storyline?.contract?.cig, "BD04E6460B");
-  const storylineStub = await cdp("Page.addScriptToEvaluateOnNewDocument", {
-    source: `(() => {
-      const originalFetch = window.fetch.bind(window);
-      window.fetch = (input, init) => {
-        if (typeof input === "string" && new URL(input, location.href).href ===
-            location.origin + "/api/contracts/${contractId}/storyline" &&
-            (init?.method ?? "GET").toUpperCase() === "GET") {
-          return Promise.resolve(new Response(${JSON.stringify(JSON.stringify(storyline))}, {
-            headers: { "content-type": "application/json" }
-          }));
-        }
-        return originalFetch(input, init);
-      };
-    })();`,
+  const apiPath = `/api/contracts/${contractId}/storyline`;
+  let storylineReads = 0;
+  const contractPreview = createServer(async (req, res) => {
+    try {
+      if (req.method === "GET" && req.url === apiPath) {
+        storylineReads++;
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify(storyline));
+        return;
+      }
+      if (!req.url?.startsWith("/") || req.url.startsWith("//")) {
+        res.writeHead(400).end();
+        return;
+      }
+      const result = await fetch(app + req.url, {
+        headers: { accept: req.headers.accept ?? "*/*" },
+        signal: AbortSignal.timeout(10_000),
+      });
+      const type = result.headers.get("content-type");
+      res.writeHead(result.status, type ? { "content-type": type } : {});
+      if (result.body) Readable.fromWeb(result.body).pipe(res);
+      else res.end();
+    } catch {
+      res.writeHead(502).end();
+    }
+  });
+  await new Promise((resolve, reject) => {
+    contractPreview.once("error", reject);
+    contractPreview.listen(0, "127.0.0.1", resolve);
   });
   try {
-    await request(`${session}/url`, "POST", { url: app + contractPath });
-    await until("ANAC contract detail and official link", () => has(anacLink));
+    await request(`${session}/url`, "POST", {
+      url: `http://127.0.0.1:${contractPreview.address().port}${contractPath}`,
+    });
+    try {
+      await until("ANAC contract detail and official link", () => has(anacLink));
+    } catch (error) {
+      const state = await run(`
+        return {path: location.pathname, headings: [...document.querySelectorAll('h1,h2')]
+          .slice(0,4).map(h => h.textContent), timeline: !!document.querySelector('[data-testid="timeline-event"]')};
+      `);
+      throw new Error(`ANAC preview: ${JSON.stringify({ ...state, storylineReads })}`, { cause: error });
+    }
+    assert.ok(storylineReads > 0, "Must exercise the same-origin built storyline");
     await checkLayout(anacLink);
     assert.equal(await run(`
       const link = document.querySelector(arguments[0]);
@@ -1298,7 +1326,8 @@ try {
         !event.innerText.includes('Fonte pubblicazione Albo');
     `, [anacLink]), true, "ANAC register cards are not Albo attachments");
   } finally {
-    await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: storylineStub.identifier });
+    contractPreview.close();
+    contractPreview.closeAllConnections();
   }
   console.log("Mobile Chrome 390px: ANAC contract detail exposes a reachable 44px source link with the correct provenance.");
 
