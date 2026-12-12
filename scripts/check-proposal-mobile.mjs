@@ -984,7 +984,10 @@ try {
         const card = document.querySelector("${rottamazione}");
         return Boolean(document.querySelector("#albo-comune-rilevazione") &&
           document.querySelector("#voucher-trasporto-scolastico")) && (${visible}
-          ? card?.querySelector("time")?.dateTime === "2026-12-15"
+          ? card?.querySelector("time")?.dateTime === "2026-12-15" &&
+            card.innerText.includes("72 ore") &&
+            card.innerText.includes("presa in carico non è la ricevuta") &&
+            card.innerText.includes("R-DA-2026-ET")
           : !card);
       `));
       if (visible) {
@@ -1001,7 +1004,7 @@ try {
   }
   await checkRottamazioneAt("2026-12-15T22:59:59Z", true);
   await checkRottamazioneAt("2026-12-15T23:00:00Z", false);
-  console.log("Mobile Chrome 390px: Rottamazione deadline, two reachable 44px official links and automatic expiry in Rome.");
+  console.log("Mobile Chrome 390px: Rottamazione deadline, confirmation and receipt, two reachable 44px official links and automatic expiry in Rome.");
 
   const pnrrFinder = 'section[aria-labelledby="v0-section-title"] a[href="#pnrr-filters"]';
   await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
