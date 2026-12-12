@@ -20,6 +20,7 @@ import {
   ChevronRight,
   FlaskConical,
   History,
+  House,
   MapPinned,
   Table2,
   Trees,
@@ -1070,6 +1071,9 @@ function MapExplorer({
                 <button type="button" onClick={() => go("consumo-suolo")}>
                   <Trees /> Consumo di suolo <ChevronRight />
                 </button>
+                <Link href="/atlante-territoriale?tema=casa">
+                  <House /> Abitazioni e affitti <ArrowUpRight />
+                </Link>
                 <Link href="/atlante-elettorale">
                   <Vote /> Elezioni · confini stimati <ArrowUpRight />
                 </Link>
