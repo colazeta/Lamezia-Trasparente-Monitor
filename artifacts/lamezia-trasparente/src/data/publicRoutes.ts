@@ -263,6 +263,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     path: "/atlante-elettorale",
     rationale: "Comunali 2025, scrutinio ufficioso per sezione e mappa sperimentale con confini stimati.",
   },
+  {
+    path: "/atlante-notturno",
+    rationale: "Luce satellitare e stime di traffico su 30 tratti. Le priorità orientano i sopralluoghi e richiedono misure a terra.",
+  },
   { path: "/fonti-dati", rationale: "Pagina pubblica sulle fonti dati." },
   {
     path: "/stato-monitoraggio",

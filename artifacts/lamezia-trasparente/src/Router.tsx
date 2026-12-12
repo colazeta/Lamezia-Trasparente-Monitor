@@ -56,6 +56,7 @@ const Performance = lazyNamed(() => import("./pages/Performance"), "Performance"
 const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "PerformanceDetail");
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
+const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
 const AtlanteElettorale = lazyNamed(() => import("./pages/AtlanteElettorale"), "AtlanteElettorale");
 const AtlanteTerritoriale = lazyNamed(() => import("./pages/AtlanteTerritoriale"), "AtlanteTerritoriale");
 const StatoMonitoraggio = lazyNamed(() => import("./pages/StatoMonitoraggio"), "StatoMonitoraggio");
@@ -378,6 +379,12 @@ export function Router() {
                 component={AtlanteElettorale}
                 title="Atlante elettorale · Comunali 2025"
                 description="I risultati ufficiosi delle comunali di Lamezia Terme nelle 78 sezioni. Confronta affluenza, candidati e liste su una mappa sperimentale dai confini stimati."
+              />
+              <PublicRouteWithMeta
+                path="/atlante-notturno"
+                component={AtlanteNotturno}
+                title="Lamezia di notte · Luce e traffico"
+                description="Confronta il traffico giornaliero stimato e la luce notturna rilevata dal satellite a Lamezia Terme. Esplora la mappa, i 30 dossier e i 60 punti da verificare."
               />
               <PublicRouteWithMeta
                 path="/stato-monitoraggio"

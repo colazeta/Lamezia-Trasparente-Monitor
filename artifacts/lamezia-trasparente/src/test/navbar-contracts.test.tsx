@@ -58,6 +58,9 @@ describe("Navbar public front door", () => {
         menu.getByRole("menuitem", { name: "Atlante elettorale" }),
       ).toHaveAttribute("href", "/atlante-elettorale");
       expect(
+        menu.getByRole("menuitem", { name: "Lamezia di notte" }),
+      ).toHaveAttribute("href", "/atlante-notturno");
+      expect(
         menu.getByRole("menuitem", { name: "Accesso civico" }),
       ).toHaveAttribute("href", "/accesso-civico");
       expect(

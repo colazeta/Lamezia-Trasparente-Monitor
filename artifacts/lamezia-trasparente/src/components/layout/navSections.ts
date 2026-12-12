@@ -16,6 +16,7 @@ import {
   Gavel,
   Landmark,
   MapPinned,
+  MoonStar,
   Megaphone,
   Network,
   Rss,
@@ -318,6 +319,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "elezioni comunali voto voti 2025 affluenza sindaco liste ballottaggio sezioni elettorali mappa",
+      },
+      {
+        href: "/atlante-notturno",
+        label: "Lamezia di notte",
+        description: "Luce notturna, traffico stimato e 30 dossier per i sopralluoghi.",
+        icon: MoonStar,
+        state: "available",
+        visibility: "primary",
+        keywords: "atlante notturno mappa illuminazione pubblica lampioni buio luce traffico strade viabilità satellite dossier",
       },
       {
         href: "/criticita-pubbliche",

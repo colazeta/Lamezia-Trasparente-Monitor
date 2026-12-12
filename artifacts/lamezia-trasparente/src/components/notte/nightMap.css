@@ -1,0 +1,104 @@
+.night-map {
+  background: var(--nt-sea);
+  color: var(--nt-ink);
+  user-select: none;
+}
+.night-map canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.night-map canvas:active {
+  cursor: grabbing;
+}
+.night-map canvas:focus-visible {
+  outline: 3px solid var(--nt-sun);
+  outline-offset: -3px;
+}
+.night-map .night-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  height: 27px;
+  width: 27px;
+  border-radius: 50%;
+  color: var(--nt-ink);
+  background: var(--nt-pin);
+  border: 1.75px solid var(--nt-contrast);
+  font-size: 12px;
+  font-weight: 750;
+  box-shadow: 0 1px 5px var(--nt-shadow);
+  touch-action: manipulation;
+}
+.night-map .night-pin:hover,
+.night-map .night-pin:focus-visible {
+  background: var(--nt-sun);
+  outline: 2px solid var(--nt-halo);
+  outline-offset: 0;
+  z-index: 1;
+}
+.night-zoom {
+  display: grid;
+  position: absolute;
+  right: var(--edge);
+  transform: translateY(-50%);
+  background: var(--sheet);
+  box-shadow: var(--lift);
+  color: var(--ink);
+  overflow: hidden;
+  border-radius: 13px;
+}
+.night-zoom button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  touch-action: manipulation;
+}
+.night-zoom button + button {
+  border-top: 1px solid var(--hair);
+}
+.night-zoom button:hover {
+  background: var(--tint);
+}
+.night-zoom button:focus-visible {
+  outline-offset: -3px;
+}
+.night-scale {
+  pointer-events: none;
+  position: absolute;
+  right: var(--edge);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--nt-halo);
+  display: flex;
+  justify-content: center;
+  text-shadow:
+    0 0 3px var(--nt-sea),
+    0 0 6px var(--nt-sea);
+  border-bottom: 2px solid var(--nt-halo);
+  box-shadow: 0 1px 0 var(--nt-sea);
+}
+.night-scale::before,
+.night-scale::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 2px;
+  background: var(--nt-halo);
+}
+.night-scale::after {
+  left: auto;
+  right: 0;
+}
+@media (max-height: 540px) {
+  .night-zoom button {
+    height: 32px;
+  }
+}
