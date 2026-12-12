@@ -316,11 +316,11 @@ td.ledger-price { font-size: 1.02rem; font-weight: 600; }
 .ledger-event { overflow-wrap:normal; padding-right:.3rem; }
 .contract-register .ledger-date { width:8.25rem; }
 .contract-ledger:has(.ledger-category) .ledger-title button { min-height:2rem; padding:.15rem 0; }
-.contract-register [data-stage=procedura] { --step-color: #7284ad; }
-.contract-register [data-stage=affidamento] { --step-color: #496acb; }
-.contract-register [data-stage=stipula] { --step-color: #8357ac; }
-.contract-register [data-stage=esecuzione] { --step-color: #008080; }
-.contract-register [data-stage=chiusura] { --step-color: #398043; }
+.contract-register [data-stage=procedura] { --step-color: hsl(var(--muted-foreground)); }
+.contract-register [data-stage=affidamento] { --step-color: hsl(var(--chart-1)); }
+.contract-register [data-stage=stipula] { --step-color: hsl(var(--chart-4)); }
+.contract-register [data-stage=esecuzione] { --step-color: hsl(var(--chart-3)); }
+.contract-register [data-stage=chiusura] { --step-color: hsl(var(--success)); }
 .process-panels {
   display:grid;
   grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
@@ -354,7 +354,7 @@ td.ledger-price { font-size: 1.02rem; font-weight: 600; }
 .process-rail i { display:block; height:100%; border-radius:inherit; background:var(--step-color,var(--journey-ink)); }
 .process-stage { grid-template-columns:1.55rem minmax(10.2rem,1fr) minmax(1.2rem,1fr) 2rem; }
 .process-stage .process-rail { grid-column:auto; height:.48rem; }
-.process-stage > span:first-child { position:relative; line-height:1.45rem; font-size:.79rem; border-radius:50%; text-align:center; font-weight:650; color:white; background:color-mix(in srgb,var(--step-color) 85%,black); }
+.process-stage > span:first-child { position:relative; line-height:1.45rem; font-size:.79rem; border-radius:50%; text-align:center; font-weight:650; color:hsl(var(--background)); background:color-mix(in srgb,var(--step-color) 68%,hsl(var(--foreground))); }
 .process-stage:not(:last-child) > span:first-child::after { position:absolute; width:1px; background:hsl(var(--muted-foreground)/.4); top:100%; height:1.55rem; content:""; left:50%; }
 .process-stage strong { text-align:right; }
 .process-more,.process-others button { display:inline-flex; gap:.35rem; align-items:center; min-height:2.75rem; font-size:.86rem; color:var(--journey-ink); font-weight:550; }
