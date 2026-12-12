@@ -19,7 +19,7 @@ describe("CUP context and CIG-specific notices", () => {
 
   it("links Nike SAL 1 only to the works contract and its verified project", () => {
     const subject = contractProjectContext("B63A87D3EA", "C86F24000150006");
-    expect(subject?.events).toEqual([
+    expect(subject?.events.filter((item) => item.kind === "progress")).toEqual([
       expect.objectContaining({
         kind: "progress",
         also: "liquidation",
@@ -32,6 +32,21 @@ describe("CUP context and CIG-specific notices", () => {
     expect(contractProjectContext("B9D855CBB2", "C86F24000150006")?.events).toEqual([]);
     expect(contractProjectContext("B4A8CE6CE1", "C86F24000150006")?.events).toEqual([]);
     expect(contractProjectContext("B63A87D3EA", "C86F25000170004")).toBeNull();
+  });
+
+  it("keeps the Nike creditors notice date distinct from the work end date", () => {
+    const subject = contractProjectContext("B63A87D3EA", "C86F24000150006");
+    expect(subject?.events.filter((item) => item.kind === "completion")).toEqual([
+      expect.objectContaining({
+        date: "2026-12-04",
+        label: "Pubblicato l’avviso ai creditori per i lavori ultimati",
+        url: expect.stringMatching(/avviso-ai-creditori-asilo-nido-nike_signed\.pdf#page=1$/),
+        note: expect.stringMatching(/data di pubblicazione.*non indica quando.*collaudo.*saldo.*apertura/i),
+      }),
+    ]);
+    for (const other of ["B4A8CE6CE1", "B9D855CBB2", "B280C7CFC7"]) {
+      expect(contractProjectContext(other, "C86F24000150006")?.events).toEqual([]);
+    }
   });
 
   it("distinguishes publication concerning one property from whole-lot completion", () => {

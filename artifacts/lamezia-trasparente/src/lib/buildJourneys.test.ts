@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildJourneys } from "./buildJourneys";
-import { hasEvidence, hasStep } from "./contractJourney";
+import { eventInPhase, hasEvidence, hasStep } from "./contractJourney";
 import type { StaticContractsDataset } from "./staticContractsDataset";
 
 type Award = Parameters<typeof buildJourneys>[1]["records"][number];
@@ -88,6 +88,22 @@ describe("contract evidence by CIG", () => {
     })]);
     expect(hasStep(rows[works], "payment")).toBe(false);
     expect(rows[otherLot]?.events.some((event) => event.source.includes("747/2026"))).toBe(false);
+  });
+
+  it("shows a verified closing notice without inventing validation or payment events", () => {
+    const works = "B63A87D3EA";
+    const rows = observe({ contracts: [{ id: 1, cig: works, cup: "C86F24000150006" }] });
+    const row = rows[works];
+    expect(row.events.filter((event) => eventInPhase(event, "chiusura"))).toEqual([
+      expect.objectContaining({
+        kinds: ["completion"],
+        date: "2026-12-04",
+        note: expect.stringContaining("data di pubblicazione"),
+      }),
+    ]);
+    expect(hasStep(row, "inspection")).toBe(false);
+    expect(hasStep(row, "regularExecution")).toBe(false);
+    expect(hasStep(row, "payment")).toBe(false);
   });
 
   it("keeps an outcome notice distinct from the award date and amount", () => {
