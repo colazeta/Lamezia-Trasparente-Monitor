@@ -1,4 +1,5 @@
 import { configuredApiBaseUrl } from "./apiBaseUrl";
+import { withPublicBasePath } from "./publicBasePath";
 import { useEffect, useState } from "react";
 import {
   CONTRACT_INDEX_PATH,
@@ -14,7 +15,10 @@ export function useContractIndex<K extends keyof ContractIndex>(kind: K) {
     if (kind === "register" && configuredApiBaseUrl) return;
     const controller = new AbortController();
     const path = kind === "news" ? CONTRACT_NEWS_PATH : CONTRACT_INDEX_PATH;
-    void fetch(`/${path}`, { signal: controller.signal, cache: "no-cache" })
+    void fetch(withPublicBasePath(`/${path}`), {
+      signal: controller.signal,
+      cache: "no-cache",
+    })
       .then(async (response) => {
         if (!response.ok) return;
         const value = await response.json();

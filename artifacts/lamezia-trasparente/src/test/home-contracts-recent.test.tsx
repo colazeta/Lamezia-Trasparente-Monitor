@@ -1,6 +1,13 @@
-import { render, screen, within } from "@testing-library/react";
+import {
+  render,
+  renderHook,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HomeContracts } from "@/pages/Home";
+import { useContractIndex } from "@/lib/useContractIndex";
 
 const config = vi.hoisted(() => ({
   configuredApiBaseUrl: null as string | null,
@@ -13,10 +20,29 @@ vi.mock("@/lib/apiBaseUrl", async (importOriginal) => ({
 }));
 afterEach(() => {
   config.configuredApiBaseUrl = null;
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
 describe("home procurement links", () => {
+  it.each([
+    ["news", "ultimi.json", { latest: [] }],
+    ["register", "indice.json", { refs: {} }],
+  ] as const)(
+    "loads %s under the GitHub Pages base path",
+    async (kind, file, value) => {
+      vi.stubEnv("BASE_URL", "/Lamezia-Trasparente-Monitor/");
+      const fetch = vi.fn(async () => Response.json(value));
+      vi.stubGlobal("fetch", fetch);
+      const { result } = renderHook(() => useContractIndex(kind));
+      await waitFor(() => expect(result.current).toEqual(value));
+      expect(fetch).toHaveBeenCalledWith(
+        `/Lamezia-Trasparente-Monitor/data/processed/contracts/${file}`,
+        expect.anything(),
+      );
+    },
+  );
+
   it.each([
     [null, "/contratti/44", "Tutti i contratti (25)"],
     ["https://api.example.org", "/contratti?q=B123456789", "Tutti i contratti"],
