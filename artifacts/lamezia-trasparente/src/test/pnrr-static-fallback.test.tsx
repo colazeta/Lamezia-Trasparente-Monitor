@@ -416,6 +416,34 @@ describe("PNRR page static feed", () => {
       .some((project) => buildPnrrEvidenceTimeline(project).events.some((event) => event.id === "albo-san-pietro-lametino-2026-4043"))).toBe(false);
   });
 
+  it("dates the San Pietro Lametino contract and notice without conflating them with the SAL", () => {
+    const project = LAMEZIA_PNRR_STATIC_VIEW.projects.find((item) => item.cup === "C81B21003550001")!;
+    const { events } = buildPnrrEvidenceTimeline(project);
+    const signature = events.find((event) => event.kind === "contract_signature");
+    const handover = events.find((event) => event.kind === "contract_handover");
+    const notice = events.find((event) => event.kind === "municipal_notice");
+    const sal = events.find((event) => event.id === "albo-san-pietro-lametino-2026-4043");
+    expect(signature).toMatchObject({
+      date: "2025-04-24",
+      datePrecision: "day",
+      description: expect.stringMatching(/A015882CCD.*166569/),
+      href: expect.stringMatching(/avviso-ai-creditori-san-pietro-lametino_signed\.pdf#page=1$/),
+    });
+    expect(handover).toMatchObject({ date: "2025-08-27", datePrecision: "day", href: signature?.href });
+    expect(notice).toMatchObject({
+      date: "2026-11-04",
+      datePrecision: "day",
+      description: expect.stringMatching(/A015882CCD.*non quella di fine lavori.*non attesta collaudo, saldo o apertura/),
+      href: "https://www.comune.lamezia-terme.cz.it/it/news/2073453",
+    });
+    expect(sal?.date).toBe("2026-12-10");
+    expect(events.indexOf(sal!)).toBeLessThan(events.indexOf(notice!));
+    expect(events.indexOf(notice!)).toBeLessThan(events.indexOf(handover!));
+    expect(events.indexOf(handover!)).toBeLessThan(events.indexOf(signature!));
+    expect(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((item) => item.cup !== project.cup)
+      .some((item) => buildPnrrEvidenceTimeline(item).events.some((event) => event.description.includes("A015882CCD")))).toBe(false);
+  });
+
   it("orders only dated evidence and keeps year-only dates explicit", () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects[0];
     const timeline = buildPnrrEvidenceTimeline({

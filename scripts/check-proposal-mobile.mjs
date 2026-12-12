@@ -1081,6 +1081,23 @@ try {
   `));
   console.log("Mobile Chrome 390px: San Pietro Lametino SAL determination and partial-work caveat visible.");
 
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("San Pietro Lametino source dates stay separate on mobile", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const pdf = 'a[href$="avviso-ai-creditori-san-pietro-lametino_signed.pdf#page=1"]';
+    const signature = timeline?.querySelector('li[data-event-date="2025-04-24"] ' + pdf);
+    const delivery = timeline?.querySelector('li[data-event-date="2025-08-27"] ' + pdf);
+    const notice = timeline?.querySelector('li[data-event-date="2026-11-04"] a[href$="/news/2073453"]');
+    return Boolean(innerWidth === 390 && signature && delivery && notice &&
+      notice.closest("li").textContent.includes("non quella di fine lavori") &&
+      [signature, delivery, notice].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: San Pietro Lametino distinguishes the contract signature, handover, creditor notice and SAL.");
+
   await request(`${session}/url`, "POST", { url: app + "/proposte-civiche?proposta=teatro-costabile-cronoprogramma-vescio-2026" });
   await until("Costabile dated source and lack of an official reopening date", () => run(`
     const link = document.querySelector('a[href="https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html"]');
