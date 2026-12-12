@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   NAV_GROUPS,
@@ -113,6 +119,26 @@ describe("Lamezia di notte", () => {
     fireEvent.click(dialog.getByRole("button", { name: "Chiudi dossier" }));
     expect(location.hash).toBe("#priorita-25");
   });
+  it("returns to the original table button unless the reader chooses the map", async () => {
+    openPage();
+    await screen.findByText(/Cartografia non disponibile/);
+    const trigger = screen.getByRole("button", {
+      name: "Apri dossier di " + roads[2].titolo,
+    });
+    trigger.focus();
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole("button", { name: "Dossier successivo" }));
+    fireEvent.click(screen.getByRole("button", { name: "Chiudi dossier" }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole("button", { name: "Mappa" }));
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Apri dossier" }),
+      ).toHaveFocus(),
+    );
+    expect(location.hash).toBe("#priorita-3");
+  });
   it("opens the dossier specified by the URL and the correct photo", async () => {
     openPage("#dossier-3");
     const d = within(await screen.findByRole("dialog"));
@@ -130,6 +156,12 @@ describe("Lamezia di notte", () => {
     expect(d.getByRole("link", { name: /Dossier PDF/ })).toHaveAttribute(
       "href",
       "/notte/dossier/" + roads[2].file,
+    );
+    fireEvent.click(d.getByRole("button", { name: "Chiudi dossier" }));
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Apri dossier" }),
+      ).toHaveFocus(),
     );
   });
 });

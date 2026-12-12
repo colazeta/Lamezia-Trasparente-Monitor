@@ -127,12 +127,15 @@ function Dossier({
   open,
   choose,
   close,
+  restoreFocus,
 }: {
   road: Road;
   open: boolean;
   choose: (id: number) => void;
   close: () => void;
+  restoreFocus: (showMap: boolean) => void;
 }) {
+  const showMap = useRef(false);
   const [copied, setCopied] = useState("");
   const ref = useRef<HTMLDivElement>(null);
   const n = road.posizione;
@@ -161,6 +164,11 @@ function Dossier({
         withCloseButton={false}
         aria-modal="true"
         className="nt-report"
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          restoreFocus(showMap.current);
+          showMap.current = false;
+        }}
       >
         <div className="nt-row">
           <span className="nt-eyebrow">Dossier {label(n)} / 30 · 800 m</span>
@@ -204,7 +212,13 @@ function Dossier({
             <FileText size={16} aria-hidden />
             Dossier PDF
           </a>
-          <button type="button" onClick={close}>
+          <button
+            type="button"
+            onClick={() => {
+              showMap.current = true;
+              close();
+            }}
+          >
             <MapPinned size={15} aria-hidden />
             Mappa
           </button>
@@ -379,7 +393,7 @@ function Key({ layer }: { layer: number }) {
 function Comparison({
   onSelect,
 }: {
-  onSelect: (n: number, report: boolean) => void;
+  onSelect: (n: number, opener?: HTMLButtonElement) => void;
 }) {
   const [sort, setSort] = useState<"posizione" | "veicoli_g" | "med23_25">(
     "posizione",
@@ -445,7 +459,7 @@ function Comparison({
               <tr key={r.posizione}>
                 <td>{r.posizione}</td>
                 <th scope="row">
-                  <button onClick={() => onSelect(r.posizione, false)}>
+                  <button onClick={() => onSelect(r.posizione)}>
                     {r.titolo}
                   </button>
                 </th>
@@ -455,7 +469,9 @@ function Comparison({
                 <td>
                   <button
                     aria-label={"Apri dossier di " + r.titolo}
-                    onClick={() => onSelect(r.posizione, true)}
+                    onClick={(event) =>
+                      onSelect(r.posizione, event.currentTarget)
+                    }
                   >
                     <Images size={17} aria-hidden />
                   </button>
@@ -471,6 +487,7 @@ function Comparison({
 
 export function AtlanteNotturno() {
   const [selection, setSelection] = useState(readSelection);
+  const opener = useRef<HTMLButtonElement | null>(null);
   const [geometry, setGeometry] = useState<NightGeometry | null>();
   const [layer, setLayer] = useState(0);
   const [query, setQuery] = useState("");
@@ -525,6 +542,20 @@ export function AtlanteNotturno() {
       norm(v).includes(norm(query)),
     ),
   );
+  function restoreFocus(showMap: boolean) {
+    const trigger = opener.current;
+    opener.current = null;
+    const map = frame.current;
+    if (!map) return;
+    if (!showMap && trigger?.isConnected) {
+      trigger.focus({ preventScroll: true });
+      return;
+    }
+    const button = map.querySelector<HTMLButtonElement>(".nt-open");
+    (button ?? map).focus({ preventScroll: true });
+    if (showMap && !shell.isFullPageMap)
+      map.scrollIntoView?.({ block: "start" });
+  }
   function scrollTo(id: string) {
     shell.setFullPageMap(false);
     shell.closeSmallPanel();
@@ -781,7 +812,10 @@ export function AtlanteNotturno() {
                   <button
                     className="nt-primary nt-open"
                     type="button"
-                    onClick={() => go(n, true)}
+                    onClick={(event) => {
+                      opener.current = event.currentTarget;
+                      go(n, true);
+                    }}
                   >
                     <Images size={16} aria-hidden />
                     Apri dossier
@@ -859,14 +893,16 @@ export function AtlanteNotturno() {
             open={selection.report}
             choose={(id) => go(id, true)}
             close={() => go(n)}
+            restoreFocus={restoreFocus}
           />
         )}
       </section>
       <div className="atlas-library mx-auto max-w-6xl px-3 py-6">
         <Comparison
-          onSelect={(id, report) => {
-            if (!report) scrollTo("atlante-mappa");
-            select(id, report);
+          onSelect={(id, trigger) => {
+            if (trigger) opener.current = trigger;
+            else scrollTo("atlante-mappa");
+            select(id, Boolean(trigger));
           }}
         />
         <SourceNotes />

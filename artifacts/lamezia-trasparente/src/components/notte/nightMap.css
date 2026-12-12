@@ -1,6 +1,6 @@
 .night-map {
-  background: #0b1628;
-  color: #0f2441;
+  background: var(--nt-sea);
+  color: var(--nt-ink);
   user-select: none;
 }
 .night-map canvas {
@@ -14,7 +14,7 @@
   cursor: grabbing;
 }
 .night-map canvas:focus-visible {
-  outline: 3px solid #ffcd68;
+  outline: 3px solid var(--nt-sun);
   outline-offset: -3px;
 }
 .night-map .night-pin {
@@ -25,18 +25,18 @@
   height: 27px;
   width: 27px;
   border-radius: 50%;
-  color: #132d47;
-  background: #f7fbff;
-  border: 1.75px solid #14283b;
+  color: var(--nt-ink);
+  background: var(--nt-pin);
+  border: 1.75px solid var(--nt-contrast);
   font-size: 12px;
   font-weight: 750;
-  box-shadow: 0 1px 5px #071a3555;
+  box-shadow: 0 1px 5px var(--nt-shadow);
   touch-action: manipulation;
 }
 .night-map .night-pin:hover,
 .night-map .night-pin:focus-visible {
-  background: #ffcd68;
-  outline: 2px solid white;
+  background: var(--nt-sun);
+  outline: 2px solid var(--nt-halo);
   outline-offset: 0;
   z-index: 1;
 }
@@ -74,14 +74,14 @@
   white-space: nowrap;
   font-size: 11px;
   font-weight: 600;
-  color: white;
+  color: var(--nt-halo);
   display: flex;
   justify-content: center;
   text-shadow:
-    0 0 3px #0b1628,
-    0 0 6px #0b1628;
-  border-bottom: 2px solid white;
-  box-shadow: 0 1px 0 #0b1628;
+    0 0 3px var(--nt-sea),
+    0 0 6px var(--nt-sea);
+  border-bottom: 2px solid var(--nt-halo);
+  box-shadow: 0 1px 0 var(--nt-sea);
 }
 .night-scale::before,
 .night-scale::after {
@@ -91,7 +91,7 @@
   bottom: 0;
   height: 4px;
   width: 2px;
-  background: white;
+  background: var(--nt-halo);
 }
 .night-scale::after {
   left: auto;

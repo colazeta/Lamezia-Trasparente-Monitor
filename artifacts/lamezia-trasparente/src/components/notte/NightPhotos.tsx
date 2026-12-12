@@ -41,9 +41,13 @@ function RoadLine({
   return (
     <svg aria-hidden="true" viewBox={`0 0 600 ${height}`}>
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <polyline stroke="#081524" strokeWidth="8" points={points.join(" ")} />
         <polyline
-          stroke={compare ? "white" : "#ffd152"}
+          stroke="var(--nt-edge)"
+          strokeWidth="8"
+          points={points.join(" ")}
+        />
+        <polyline
+          stroke={compare ? "var(--nt-halo)" : "var(--nt-sun)"}
           strokeWidth="4"
           points={points.join(" ")}
         />
@@ -52,14 +56,14 @@ function RoadLine({
         <g key={i} transform={`translate(${at})`}>
           <circle
             r={compare ? 17 : 6}
-            fill="#0b203b"
-            stroke="white"
+            fill="var(--nt-contrast)"
+            stroke="var(--nt-halo)"
             strokeWidth="2"
           />
           {compare && (
             <text
               textAnchor="middle"
-              fill="white"
+              fill="var(--nt-halo)"
               y="7"
               fontSize="20"
               fontWeight="700"

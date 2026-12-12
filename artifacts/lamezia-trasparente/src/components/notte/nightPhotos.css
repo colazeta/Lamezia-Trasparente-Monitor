@@ -41,8 +41,8 @@
   margin-inline: auto;
   border-radius: 12px;
   overflow: hidden;
-  color: white;
-  background: #10233b;
+  color: var(--nt-halo);
+  background: var(--nt-contrast);
   user-select: none;
 }
 .nt-photo-frame :is(img, svg) {
@@ -61,8 +61,8 @@
   position: absolute;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 2px solid white;
-  box-shadow: 0 1px 5px #08162688;
+  border: 2px solid var(--nt-halo);
+  box-shadow: 0 1px 5px var(--nt-shadow);
 }
 .nt-photo-pin {
   display: grid;
@@ -71,13 +71,13 @@
   font-weight: 700;
   width: 36px;
   height: 36px;
-  color: white;
-  background: #10233b;
+  color: var(--nt-halo);
+  background: var(--nt-contrast);
 }
 .nt-photos .nt-photo-pin:is(:hover, :focus-visible) {
-  color: #10233b;
-  background: #ffd152;
-  outline-color: #10233b;
+  color: var(--nt-contrast);
+  background: var(--nt-sun);
+  outline-color: var(--nt-contrast);
 }
 .nt-photo-label {
   position: absolute;
@@ -88,7 +88,7 @@
   font-weight: 600;
   padding: 4px 8px;
   border-radius: 6px;
-  background: #081a34e8;
+  background: var(--nt-banner);
   pointer-events: none;
 }
 .nt-photos .nt-photo-note {
@@ -107,10 +107,10 @@
   left: 50%;
   width: 11%;
   aspect-ratio: 1;
-  border-color: #ffdd6b;
+  border-color: var(--nt-sun);
   box-shadow:
-    0 0 0 1px #0e1e35bb,
-    inset 0 0 0 1px #0e1e35bb;
+    0 0 0 1px var(--nt-mask),
+    inset 0 0 0 1px var(--nt-mask);
 }
 .nt-photo-check {
   font-size: 14px;
@@ -160,8 +160,8 @@
   position: absolute;
   inset-block: 0;
   width: 2px;
-  background: white;
-  box-shadow: 0 0 3px #081626;
+  background: var(--nt-halo);
+  box-shadow: 0 0 3px var(--nt-edge);
 }
 .nt-photo-range {
   margin-block: 8px;
@@ -188,12 +188,12 @@
   border-radius: 5px;
   background: linear-gradient(
     to right,
-    #141f3f 0 16.66%,
-    #2b4273 16.66% 33.33%,
-    #655584 33.33% 50%,
-    #b56475 50% 66.66%,
-    #ee934d 66.66% 83.33%,
-    #ffe188 83.33% 100%
+    var(--nt-photo-step-1) 0 16.66%,
+    var(--nt-photo-step-2) 16.66% 33.33%,
+    var(--nt-photo-step-3) 33.33% 50%,
+    var(--nt-photo-step-4) 50% 66.66%,
+    var(--nt-photo-step-5) 66.66% 83.33%,
+    var(--nt-photo-step-6) 83.33% 100%
   );
 }
 @container (max-width: 355px) {

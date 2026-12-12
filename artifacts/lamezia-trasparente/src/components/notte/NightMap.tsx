@@ -23,25 +23,50 @@ type Props = {
   select: (n: number) => void;
   names?: readonly string[];
 };
+// Fixed cartographic scales keep the same meaning in both display themes.
+// The canvas requires resolved colours, including for its label outlines.
+const mapInk = {
+  sea: "hsl(217.24 56.86% 10.00%)",
+  land: "hsl(210.67 51.72% 17.06%)",
+  masked: "hsl(215.29 24.64% 27.06%)",
+  cellEdge: "hsl(207.69 50.65% 15.10% / 0.200)",
+  boundary: "hsl(214.67 23.81% 62.94% / 0.631)",
+  contextNight: "hsl(220.91 56.41% 15.29% / 0.329)",
+  contextDay: "hsl(206.54 29.55% 34.51%)",
+  roadNight: "hsl(218.46 54.93% 13.92% / 0.478)",
+  roadDay: "hsl(206.47 36.17% 36.86%)",
+  lineNight: "hsl(48.00 100.00% 90.20% / 0.624)",
+  lineDay: "hsl(206.00 23.44% 74.90%)",
+  missingFlow: "hsl(207.60 30.86% 31.76%)",
+  outline: "hsl(208.97 64.44% 8.82% / 0.804)",
+  route: "hsl(180.00 100.00% 97.84%)",
+  sectionEdge: "hsl(210.67 67.16% 13.14%)",
+  highlight: "hsl(43.80 100.00% 68.04%)",
+  centre: "hsl(48.75 100.00% 90.59%)",
+  stem: "hsl(212.94 53.68% 18.63%)",
+  label: "hsl(0.00 0.00% 100.00%)",
+  secondary: "hsl(220.00 30.00% 92.16%)",
+  labelEdge: "hsl(217.50 59.26% 10.59%)",
+} as const;
 export const lightColors = [
-  "#1b2b46",
-  "#2b3c67",
-  "#484c81",
-  "#655687",
-  "#8d5f86",
-  "#b86a80",
-  "#e48967",
-  "#f4ac56",
-  "#ffd67a",
-  "#fff2b0",
+  "hsl(217.67 44.33% 19.02%)",
+  "hsl(223.00 41.10% 28.63%)",
+  "hsl(235.79 28.36% 39.41%)",
+  "hsl(258.37 22.17% 43.33%)",
+  "hsl(309.13 19.49% 46.27%)",
+  "hsl(343.08 35.45% 56.86%)",
+  "hsl(16.32 69.83% 64.90%)",
+  "hsl(32.66 87.78% 64.71%)",
+  "hsl(41.50 100.00% 73.92%)",
+  "hsl(50.13 100.00% 84.51%)",
 ];
 export const lightBreaks = [1, 2, 3, 5, 8, 12, 17, 23, 30];
 export const trafficColors = [
-  "#6791bc",
-  "#64bcb7",
-  "#dce68f",
-  "#ffac58",
-  "#ff7165",
+  "hsl(210.35 38.81% 57.06%)",
+  "hsl(176.59 39.64% 56.47%)",
+  "hsl(66.90 63.50% 73.14%)",
+  "hsl(30.18 100.00% 67.25%)",
+  "hsl(4.68 100.00% 69.80%)",
 ];
 export const trafficBreaks = [500, 1500, 3000, 6000];
 const bin = (value: number, breaks: number[]) =>
@@ -130,7 +155,7 @@ function renderMap(
   const { scale, x, y } = c;
   const night = layer !== 4;
   const sw = Math.min(2.5, 0.51 * (scale / homeScale) ** 0.53);
-  ctx.fillStyle = "#0b1628";
+  ctx.fillStyle = mapInk.sea;
   ctx.fillRect(0, 0, width, height);
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
@@ -151,9 +176,9 @@ function renderMap(
   for (const [parts, ...values] of data.grid) {
     const value = values[layer];
     const color = !night
-      ? "#152b42"
+      ? mapInk.land
       : value <= 0
-        ? "#344256"
+        ? mapInk.masked
         : lightColors[bin(value, lightBreaks)];
     for (const rings of parts) {
       const px = x + scale * rings[0][0],
@@ -166,19 +191,21 @@ function renderMap(
       ctx.fillStyle = color;
       ctx.fill("evenodd");
       ctx.lineWidth = 0.85;
-      ctx.strokeStyle = night && scale > 0.12 ? "#13283a33" : color;
+      ctx.strokeStyle = night && scale > 0.12 ? mapInk.cellEdge : color;
       ctx.stroke();
     }
   }
-  stroke(data.boundary.flat(), "#8a9db7a1", 1);
-  stroke(data.context, night ? "#111f3d54" : "#3e5b72", sw);
-  stroke(data.roads, night ? "#101e377a" : "#3c6280", sw * 2.7);
-  stroke(data.roads, night ? "#fff5cd9f" : "#b0c1ce", sw * 1.35);
+  stroke(data.boundary.flat(), mapInk.boundary, 1);
+  stroke(data.context, night ? mapInk.contextNight : mapInk.contextDay, sw);
+  stroke(data.roads, night ? mapInk.roadNight : mapInk.roadDay, sw * 2.7);
+  stroke(data.roads, night ? mapInk.lineNight : mapInk.lineDay, sw * 1.35);
   if (!night) {
     for (const [path, flow] of data.flowMap) {
       stroke(
         [path],
-        flow == null ? "#38536a" : trafficColors[bin(flow, trafficBreaks)],
+        flow == null
+          ? mapInk.missingFlow
+          : trafficColors[bin(flow, trafficBreaks)],
         Math.max(2.2, sw * 2.35),
       );
     }
@@ -205,19 +232,19 @@ function renderMap(
   if (selected) {
     const { line, full } = segments[selected - 1];
     if (night) {
-      stroke([full], "#081725cd", 6);
-      stroke([full], "#f4ffff", 2);
+      stroke([full], mapInk.outline, 6);
+      stroke([full], mapInk.route, 2);
     }
-    stroke([line], "#0b2138", 11);
-    stroke([line], "#ffd35c", 7);
-    stroke([line], "#fff6cf", 2);
+    stroke([line], mapInk.sectionEdge, 11);
+    stroke([line], mapInk.highlight, 7);
+    stroke([line], mapInk.centre, 2);
     for (let i = 0; i < line.length; i += 2) {
       const [a, b] = project(c, [line[i], line[i + 1]]);
       occupied.push([a - 16, b - 16, a + 16, b + 16]);
       if (i !== 0 && i < line.length - 2) continue;
-      dot(a, b, 13, "white");
-      dot(a, b, 11, "#0b2138");
-      ctx.fillStyle = "white";
+      dot(a, b, 13, mapInk.label);
+      dot(a, b, 11, mapInk.sectionEdge);
+      ctx.fillStyle = mapInk.label;
       ctx.font = "700 12px system-ui";
       ctx.fillText(i === 0 ? "A" : "B", a, b);
     }
@@ -235,13 +262,13 @@ function renderMap(
         ctx.beginPath();
         ctx.moveTo(a, b);
         ctx.lineTo(px, py);
-        ctx.strokeStyle = "#162d49";
+        ctx.strokeStyle = mapInk.stem;
         ctx.lineWidth = 2.5;
         ctx.stroke();
-        ctx.strokeStyle = "#fff";
+        ctx.strokeStyle = mapInk.label;
         ctx.lineWidth = 1;
         ctx.stroke();
-        dot(a, b, 2.3, "#fff");
+        dot(a, b, 2.3, mapInk.label);
       }
       markers.push({ x: px, y: py, n: i + 1 });
       return;
@@ -256,8 +283,8 @@ function renderMap(
     const w = ctx.measureText(n).width + 8;
     for (const offset of [0, -21, 21, -37, 37]) {
       if (!free(a - w / 2, b + offset - 10, w, 20)) continue;
-      ctx.fillStyle = major ? "#fff" : "#e5e9f1";
-      ctx.strokeStyle = "#0b172b";
+      ctx.fillStyle = major ? mapInk.label : mapInk.secondary;
+      ctx.strokeStyle = mapInk.labelEdge;
       ctx.lineWidth = 3.8;
       ctx.strokeText(n, a, b + offset);
       ctx.fillText(n, a, b + offset);

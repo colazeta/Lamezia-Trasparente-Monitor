@@ -1,5 +1,28 @@
+/* Photo and map overlays sit on imagery even when the site theme changes. */
+.nt-page,
+.nt-report {
+  --nt-sea: hsl(217.24 56.86% 10%);
+  --nt-ink: hsl(210 57.78% 17.65%);
+  --nt-pin: hsl(210 100% 98.43%);
+  --nt-sun: hsl(44.05 100% 66.08%);
+  --nt-edge: hsl(212.14 63.64% 8.63%);
+  --nt-halo: hsl(0 0% 100%);
+  --nt-banner: hsl(219.31 56.86% 10% / 0.851);
+  --nt-contrast: hsl(211.84 55.06% 17.45%);
+  --nt-traffic: hsl(173.68 82.61% 31.57%);
+  --nt-light: hsl(26.06 69.72% 50.78%);
+  --nt-shadow: hsl(215.22 76.67% 11.76% / 0.333);
+  --nt-panel-shadow: hsl(0 0% 6.67% / 0.133);
+  --nt-mask: hsl(215.38 58.21% 13.14% / 0.733);
+  --nt-photo-step-1: hsl(224.65 51.81% 16.27%);
+  --nt-photo-step-2: hsl(220.83 45.57% 30.98%);
+  --nt-photo-step-3: hsl(260.43 21.66% 42.55%);
+  --nt-photo-step-4: hsl(347.41 35.37% 55.1%);
+  --nt-photo-step-5: hsl(26.09 82.56% 61.76%);
+  --nt-photo-step-6: hsl(44.87 100% 76.67%);
+}
 .nt-page .atlas-frame {
-  background: #0b1628;
+  background: var(--nt-sea);
 }
 .nt-page .nt-search {
   display: flex;
@@ -99,8 +122,8 @@
   background: var(--tint);
 }
 .nt-item[aria-pressed="true"] > span:first-child {
-  background: #ffcf74;
-  color: #162c42;
+  background: var(--nt-sun);
+  color: var(--nt-ink);
 }
 .nt-item b {
   font-size: 13px;
@@ -181,7 +204,7 @@
 .nt-mode button[aria-pressed="true"] {
   background: var(--sheet);
   color: var(--blue);
-  box-shadow: 0 1px 3px #1112;
+  box-shadow: 0 1px 3px var(--nt-panel-shadow);
 }
 .nt-key {
   font-size: 11px;
@@ -207,7 +230,7 @@
   flex: 1;
 }
 .nt-credit {
-  color: #fff;
+  color: var(--nt-halo);
   font-size: 10px;
   line-height: 1.5;
   position: absolute;
@@ -215,7 +238,7 @@
   bottom: 0;
   right: 0;
   padding: 1px 8px;
-  background: #0b1528d9;
+  background: var(--nt-banner);
   pointer-events: none;
 }
 .nt-sheet,
@@ -237,9 +260,9 @@
 .nt-loader {
   top: 26%;
   bottom: auto;
-  color: #fff;
+  color: var(--nt-halo);
   text-align: center;
-  background: #142b45;
+  background: var(--nt-contrast);
 }
 .nt-sheet h2,
 .nt-report .nt-title {
@@ -301,12 +324,12 @@
 }
 .nt-bars em {
   display: block;
-  background: #0e9385;
+  background: var(--nt-traffic);
   height: 100%;
   border-radius: 4px;
 }
 .nt-bars div + div em {
-  background: #d9762a;
+  background: var(--nt-light);
 }
 .nt-bars small {
   display: block;
@@ -419,8 +442,8 @@ body [data-state="open"]:has(+ .nt-report[role="dialog"]) {
   padding: 7px 3px;
 }
 .nt-scenarios > div div:nth-child(2) {
-  background: #152d42;
-  color: white;
+  background: var(--nt-contrast);
+  color: var(--nt-halo);
 }
 .nt-scenarios b {
   display: block;
