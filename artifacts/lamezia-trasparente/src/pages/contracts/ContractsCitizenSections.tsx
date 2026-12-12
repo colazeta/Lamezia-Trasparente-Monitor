@@ -3,6 +3,11 @@ import {
   referenceDay,
   type ContractReferences,
 } from "@/lib/contractIndex";
+import {
+  decisionLabel,
+  getJourney,
+  type Journeys,
+} from "@/lib/contractJourney";
 import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import { formatDate, formatEuro } from "./contractValues";
 import { useMemo, type ReactNode } from "react";
@@ -29,15 +34,20 @@ export function FilterGroup({
 }
 
 export function CitizenSummary({
+  journeys,
   refs,
   contracts,
   loading,
 }: {
   refs?: ContractReferences;
+  journeys?: Journeys;
   contracts: Contract[];
   loading: boolean;
 }) {
   const stats = useMemo(() => {
+    const awards = contracts.filter(
+      (c) => getJourney(c, journeys)?.awardAmount != null,
+    ).length;
     const knownAmounts = contracts.filter((contract) => contract.amount > 0);
     const totalAmount = knownAmounts.reduce(
       (sum, contract) => sum + contract.amount,
@@ -54,6 +64,7 @@ export function CitizenSummary({
     const maxYear = years.length > 0 ? Math.max(...years) : null;
 
     return {
+      awards,
       lots: contracts.filter((c) => lotOf(c, refs) != null).length,
       total: contracts.length,
       knownAmountCount: knownAmounts.length,
@@ -67,7 +78,7 @@ export function CitizenSummary({
             ? String(minYear)
             : `${minYear}–${maxYear}`,
     };
-  }, [contracts, refs]);
+  }, [contracts, refs, journeys]);
 
   if (loading) return <Skeleton className="my-4 h-20" />;
 
@@ -122,6 +133,11 @@ export function CitizenSummary({
             <strong>{stats.period}</strong>
             <span>Periodo osservato</span>
           </div>
+          {journeys && (
+            <div>
+              <strong>{stats.awards}</strong>con importo di aggiudicazione
+            </div>
+          )}
         </div>
       </details>
     </section>
@@ -174,6 +190,8 @@ export function AttentionContracts({
 }
 
 export function ContractsList({
+  showLots,
+  journeys,
   refs,
   contracts,
   signalsByContractId,
@@ -182,6 +200,8 @@ export function ContractsList({
 }: {
   refs?: ContractReferences;
   contracts: Contract[];
+  journeys?: Journeys;
+  showLots?: boolean;
   signalsByContractId: Map<number, AttentionSignal[]>;
   loading: boolean;
   onOpen: (contract: Contract) => void;
@@ -213,7 +233,10 @@ export function ContractsList({
   // The source may have no monetary coverage. Keep the explicit note in the
   // summary instead of drawing a whole column of identical empty amounts.
   const showAmounts = contracts.some(
-    (c) => c.amount > 0 || lotOf(c, refs) != null,
+    (c) =>
+      c.amount > 0 ||
+      lotOf(c, refs) != null ||
+      getJourney(c, journeys)?.awardAmount != null,
   );
   return (
     <table
@@ -242,6 +265,7 @@ export function ContractsList({
       </thead>
       <tbody>
         {contracts.map((contract) => {
+          const row = getJourney(contract, journeys);
           const ref = contract.cig ? refs?.[contract.cig] : null;
           const signals = (signalsByContractId.get(contract.id) ?? []).filter(
             (signal) =>
@@ -257,12 +281,14 @@ export function ContractsList({
                 {ref && <span className="ledger-source">{ref.source}</span>}
               </td>
               <td className="ledger-title">
-                <button type="button">{contract.title}</button>
+                <button type="button">{row?.headline || contract.title}</button>
                 {supplierKey(contract.supplier) ? (
                   <span>{contract.supplier}</span>
                 ) : (
                   <span className="sr-only">
-                    {contract.supplier || "Operatore non indicato"}
+                    {row
+                      ? "Operatore da verificare negli atti"
+                      : contract.supplier || "Operatore non indicato"}
                   </span>
                 )}
                 {contract.cig && (
@@ -270,19 +296,26 @@ export function ContractsList({
                 )}
               </td>
               <td className="ledger-stage">
-                {ref?.source === "ANAC" ? (
+                {row ? (
+                  <>
+                    <span>{decisionLabel(row)}</span>
+                    {row.method && <span>{row.method}</span>}
+                  </>
+                ) : ref?.source === "ANAC" ? (
                   <span>{contract.procedureType.replace(/^ANAC: /, "")}</span>
                 ) : (
                   <span>{contract.status}</span>
                 )}
-                {ref?.source !== "ANAC" && contract.procedureType && (
-                  <span>
-                    {contract.procedureType ===
-                    "Non determinabile dagli atti pubblici collegati"
-                      ? "Procedura non determinabile dagli atti collegati"
-                      : contract.procedureType}
-                  </span>
-                )}
+                {(!row || !row.method) &&
+                  ref?.source !== "ANAC" &&
+                  contract.procedureType && (
+                    <span>
+                      {contract.procedureType ===
+                      "Non determinabile dagli atti pubblici collegati"
+                        ? "Procedura non determinabile dagli atti collegati"
+                        : contract.procedureType}
+                    </span>
+                  )}
                 {signals.length > 0 && (
                   <span className="ledger-signals">
                     {signals.map(({ label }) => label).join(" · ")}
@@ -291,7 +324,12 @@ export function ContractsList({
               </td>
               {showAmounts && (
                 <td className="ledger-price">
-                  {contract.amount > 0 ? (
+                  {row?.awardAmount && !(showLots && ref?.tender != null) ? (
+                    <>
+                      <span>{formatEuro(row.awardAmount)}</span>
+                      <small>Aggiudicazione</small>
+                    </>
+                  ) : contract.amount > 0 ? (
                     formatEuro(contract.amount)
                   ) : ref?.tender != null ? (
                     <>
