@@ -9,6 +9,14 @@ const WASTE_OPERATOR_CALENDAR =
   "https://www.lameziamultiservizi.it/ambiente/raccolta-differenziata/";
 const NICASTRO_EVENING_WASTE_ORDER =
   "https://www.lameziamultiservizi.it/wp-content/uploads/Ordinanza_Sindacale_n_35_2026.pdf#page=2";
+const ARERA_WASTE_BONUS =
+  "https://www.arera.it/consumatori/bonus-sociale/bonus-sociale-per-disagio-economico/bonus-sociale-rifiuti-2-1";
+const INPS_ISEE =
+  "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.Portale-unico-ISEE.html";
+const MUNICIPAL_COMPOST_NOTICE =
+  "https://www.comune.lamezia-terme.cz.it/it/news/compostiera-domestica";
+const MUNICIPAL_PROTOCOL =
+  "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/ufficio-archivio-protocollo";
 const WASTE_ZONE_CALENDARS = [
   ["Lamezia Centro", "viola"],
   ["Lamezia Sud 1", "bianca"],
@@ -78,6 +86,45 @@ export function WasteSourceReferences() {
         </a>
         .
       </p>
+      <details className="mb-4 rounded-lg border border-border px-3" id="rifiuti-tari-compostiera">
+        <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          Bonus TARI e compostiera: due misure distinte
+        </summary>
+        <div className="space-y-3 pb-3 text-sm">
+          <div>
+            <h3 className="font-semibold">Bonus nazionale rifiuti: ISEE 2026</h3>
+            <p className="mt-1 text-muted-foreground">
+              Riduzione del 25% sulla tariffa di riferimento, di norma riconosciuta nel 2027 per
+              l’ISEE 2026. Non si presenta domanda al Comune. Occorrono
+              ISEE fino a 9.796 € (20.000 € con almeno quattro figli a carico)
+              e utenza domestica intestata a un componente del nucleo ISEE.
+            </p>
+            <p className="mt-2 text-muted-foreground">
+              Hai già l’attestazione ISEE 2026 valida? Non serve una seconda DSU per il bonus.
+              ARERA avverte che una DSU presentata dopo il 20 dicembre, con attestazione
+              rilasciata a gennaio, può spostare il riconoscimento di un anno. Non è una
+              scadenza per fare domanda al Comune.
+            </p>
+            <div className="flex flex-wrap gap-x-4">
+              <a className={LINK_CLASS} href={ARERA_WASTE_BONUS}>Come funziona il bonus (ARERA)</a>
+              <a className={LINK_CLASS} href={INPS_ISEE}>Consulta la tua attestazione (INPS)</a>
+            </div>
+          </div>
+          <div className="border-t border-border pt-3">
+            <h3 className="font-semibold">Compostiera domestica e riduzione comunale</h3>
+            <p className="mt-1 text-muted-foreground">
+              L’avviso comunale indica il 2027 per il beneficio legato alla compostiera in comodato.
+              Prima di inviare documenti o allegati, verifica il recapito nella pagina dell’Ufficio
+              Protocollo: la PEC nel modulo non coincide con quella dell’avviso.
+              Non sono confermate la disponibilità, la scadenza o la percentuale del 2027.
+            </p>
+            <div className="flex flex-wrap gap-x-4">
+              <a className={LINK_CLASS} href={MUNICIPAL_COMPOST_NOTICE}>Avviso comunale sulla compostiera</a>
+              <a className={LINK_CLASS} href={MUNICIPAL_PROTOCOL}>Recapiti ufficiali del Protocollo</a>
+            </div>
+          </div>
+        </div>
+      </details>
       <h3 className="border-t border-border pt-3 text-sm font-semibold">Dati sulla raccolta</h3>
       <p className="mt-1 max-w-prose text-sm text-muted-foreground">
         ISPRA pubblica la serie comunale. Lamezia Multiservizi riporta
