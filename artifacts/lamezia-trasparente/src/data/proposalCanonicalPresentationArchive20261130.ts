@@ -2,6 +2,63 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+"polizia-locale-turni-organico-cristiano-villella-2026": {
+  "proposalId": "polizia-locale-turni-organico-cristiano-villella-2026",
+  "version": "1.0",
+  "title": "Organico e disciplina dei turni della Polizia Locale",
+  "request": "Verificare la sostenibilità dei servizi notturni e discutere in Consiglio le misure per affrontare la carenza di personale della Polizia Locale.",
+  "actionTypes": [
+    "organizzazione",
+    "regolazione",
+    "coordinamento",
+    "trasparenza"
+  ],
+  "measures": [
+    "Verificare se l’organico disponibile consente di garantire i servizi tenendo conto delle assenze e delle altre attività.",
+    "Chiarire in Consiglio le misure previste dalla Giunta per affrontare le carenze di personale.",
+    "Sottoporre l’eventuale modifica del regolamento sui turni notturni alla Commissione e al Consiglio comunale.",
+    "Confrontarsi con il personale della Polizia Locale."
+  ],
+  "expectedOutcome": "Disporre di un quadro verificabile dell’organico e del percorso di organizzazione dei servizi.",
+  "editorialNote": "Il comunicato riferisce un’interrogazione presentata, ma il testo protocollato non è acquisito. I dati di organico e la lettura del regolamento sono dichiarazioni dei promotori, non verifiche indipendenti. Nessuna risposta, formalizzazione, modifica regolamentare o attuazione documentata. La misura riguarda l’organizzazione e la disciplina dei turni, distinta dalle richieste Serratore–Vescio e sindacali. Non si presume competenza sulle singole misure."
+},
+"palasparti-cronoprogramma-vitale-2026": {
+  "proposalId": "palasparti-cronoprogramma-vitale-2026",
+  "version": "1.0",
+  "title": "Chiarimenti sui lavori e sulla riapertura del Palasparti",
+  "request": "Ottenere un quadro aggiornato delle risorse, dello stato dei lavori e dei tempi di riapertura del Palasparti.",
+  "actionTypes": [
+    "trasparenza",
+    "organizzazione"
+  ],
+  "measures": [
+    "Comunicare le risorse stanziate e quelle effettivamente spese.",
+    "Chiarire lo stato di ultimazione dei lavori e le cause dei ritardi.",
+    "Indicare gli eventuali interventi ulteriori e gli adempimenti tecnici e amministrativi necessari.",
+    "Comunicare tempi distinti per la ripresa degli allenamenti e delle competizioni aperte al pubblico."
+  ],
+  "expectedOutcome": "Rendere conoscibile il percorso residuo verso la riapertura dell’impianto.",
+  "editorialNote": "Il comunicato dell’11 dicembre riferisce il deposito dell’interrogazione il 10 dicembre; non acquisiti protocollo o testo originale. Importo e scadenze pregresse sono riferiti dalla fonte e non verificati su atti contabili o cronoprogrammi. Distinta per promotore e oggetto dalle proposte MTL e società sportiva già nel filone. Nessuna risposta o riapertura documentata. Competenza non valutata per la misura specifica."
+},
+"trasporto-scolastico-accessibile-progetto-civico-italia-2026": {
+  "proposalId": "trasporto-scolastico-accessibile-progetto-civico-italia-2026",
+  "version": "1.0",
+  "title": "Servizio di trasporto scolastico accessibile agli alunni con disabilità",
+  "request": "Programmare un servizio pubblico di trasporto scolastico accessibile, affiancando ai voucher un’alternativa per le famiglie che non possono organizzare autonomamente gli spostamenti.",
+  "actionTypes": [
+    "attivazione_servizio",
+    "organizzazione",
+    "trasparenza"
+  ],
+  "measures": [
+    "Organizzare un servizio pubblico accessibile per gli alunni con disabilità.",
+    "Prevedere soluzioni personalizzate quando richieste dalle esigenze degli alunni.",
+    "Consentire alle famiglie di scegliere se provvedere autonomamente al trasporto.",
+    "Chiarire come saranno impiegate le risorse per potenziare il servizio."
+  ],
+  "expectedOutcome": "Offrire un’alternativa di trasporto scolastico alle famiglie che ne hanno bisogno.",
+  "editorialNote": "Il comunicato firmato è del giorno 11 dicembre. L’avviso comunale del 7 dicembre documenta il programma voucher per il trasporto scolastico degli alunni con disabilità e identifica il Settore Servizi alla Persona come curatore. L’avviso è anteriore alla proposta, non costituisce risposta o recepimento. La cifra indicata dal promotore non è acquisita come dato ufficiale. Nessuna formalizzazione, risposta o attuazione della nuova richiesta documentata. Competenza parziale sul programma di trasporto, non sulle modalità di un eventuale servizio diretto."
+},
   "isola-ecologica-rotoli-organizzazione-masi-2026": {
   "proposalId": "isola-ecologica-rotoli-organizzazione-masi-2026",
   "version": "1.0",

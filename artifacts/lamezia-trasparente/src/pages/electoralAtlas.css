@@ -1,0 +1,18 @@
+/* Fixed thematic colours keep data, legend and selection consistent across site themes. */
+.electoral-atlas {
+  --vote-murone: hsl(207 64.9% 36.9%);
+  --vote-lo-moro: hsl(354.8 47.2% 51.8%);
+  --vote-bevilacqua: hsl(37.5 74.2% 48.6%);
+  --vote-scale-1: hsl(174 35.7% 89%);
+  --vote-scale-2: hsl(165.8 41.8% 72.4%);
+  --vote-scale-3: hsl(174.5 39.8% 51.8%);
+  --vote-scale-4: hsl(183.6 74.5% 30.8%);
+  --vote-scale-5: hsl(201.7 70.9% 22.9%);
+  --vote-missing: hsl(0 0% 60%);
+  --vote-weak: hsl(23.8 67.8% 45.1%);
+  --vote-low: hsl(40.9 82.5% 64.1%);
+  --vote-medium: hsl(173.6 46.7% 35.3%);
+  --vote-canvas: hsl(180 17.2% 94.3%);
+  --vote-mask: hsl(0 0% 100%);
+  --vote-selection: hsl(199.5 51.3% 15.3%);
+}

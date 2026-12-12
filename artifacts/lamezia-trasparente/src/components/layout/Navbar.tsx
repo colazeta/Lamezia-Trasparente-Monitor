@@ -1,31 +1,26 @@
-import { Link, useLocation } from "wouter";
 import {
-  ChevronDown,
-  Home,
-  Megaphone,
-  Menu,
-  Search,
-  X,
-} from "lucide-react";
-import { Fragment, useEffect, useState } from "react";
-import { navigationSubgroups } from "./conceptualNavigation";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/brand/Logo";
+  lazy,
+  Suspense,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { Link, useLocation } from "wouter";
+import { ArrowRight, ChevronDown, Map, Menu, Search, X } from "lucide-react";
+import { LogoMark } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  CommandPalette,
-  SearchTrigger,
-  useCommandPalette,
-} from "@/components/search/CommandPalette";
-import type { NavSection } from "./navSections";
+import { useCommandPalette } from "@/components/search/searchLauncher";
+import { publicSectionLabel } from "./navSections";
+import { navigationSubgroups } from "./conceptualNavigation";
 import {
   findParticipationNavItemByPath,
   findPrimaryNavGroupByPath,
@@ -33,423 +28,301 @@ import {
   isParticipationPath,
 } from "./navState";
 import { PARTICIPATION_ACTIONS, PRIMARY_NAV_GROUPS } from "./primaryNavigation";
+import "./civicNavigation.css";
 
-export function Navbar() {
+const CommandPalette = lazy(() =>
+  import("@/components/search/CommandPalette").then((module) => ({
+    default: module.CommandPalette,
+  })),
+);
+
+const destinations = [
+  { href: "/convocazioni", label: "Sedute" },
+  { href: "/contratti", label: "Contratti" },
+  { href: "/organi", label: "Amministratori" },
+];
+const groups = [
+  ...PRIMARY_NAV_GROUPS,
+  { label: "Partecipa", items: PARTICIPATION_ACTIONS },
+];
+
+export function Navbar({ helper }: { helper?: ReactNode }) {
   const [location] = useLocation();
-  const isHome = location === "/";
-  const [isOpen, setIsOpen] = useState(false);
-  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
-  const { open: paletteOpen, setOpen: setPaletteOpen } = useCommandPalette();
+  const [mobile, setMobile] = useState(false);
+  const [desktop, setDesktop] = useState(false);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const { open, setOpen, initialQuery } = useCommandPalette();
 
-  const activePrimaryGroup = findPrimaryNavGroupByPath(location);
-  const activePrimaryItem = findPrimaryNavItemByPath(location);
-  const activeParticipationItem = findParticipationNavItemByPath(location);
-  const activePrimaryGroupLabel = activePrimaryGroup?.label ?? null;
-  const activePrimaryItemHref = activePrimaryItem?.href ?? null;
-  const activeParticipationItemHref = activeParticipationItem?.href ?? null;
-  const participationActive = isParticipationPath(location);
+  // Stay mounted after the first opening for focus restoration on close.
+  const [searchMounted, setSearchMounted] = useState(false);
+  useEffect(() => {
+    if (open) setSearchMounted(true);
+  }, [open]);
+
+  const activeGroup = isParticipationPath(location)
+    ? "Partecipa"
+    : (findPrimaryNavGroupByPath(location)?.label ?? null);
+  const activeHref = (
+    findPrimaryNavItemByPath(location) ??
+    findParticipationNavItemByPath(location)
+  )?.href;
+  const direct = destinations.some((item) => item.href === activeHref);
 
   useEffect(() => {
-    setIsOpen(false);
-    setOpenMobileGroup(activePrimaryGroupLabel);
-  }, [location, activePrimaryGroupLabel]);
+    setMobile(false);
+    setDesktop(false);
+  }, [location, open]);
 
-  const isActive = (href: string) =>
-    href === activePrimaryItemHref || href === activeParticipationItemHref;
-  const isGroupActive = (group: NavSection) =>
-    group.label === activePrimaryGroupLabel;
-
-  const groupTriggerClass = (active: boolean) =>
-    cn(
-      "relative flex items-center gap-1 rounded-md px-2 py-2 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
-      active
-        ? "bg-primary/10 text-primary"
-        : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
-    );
-
-  const toggleMobileMenu = () => {
-    if (!isOpen) {
-      setOpenMobileGroup(activePrimaryGroupLabel);
+  useEffect(() => {
+    if (!mobile && !desktop) return;
+    const screen = window.matchMedia("(min-width: 64rem)");
+    function close() {
+      setMobile(false);
+      setDesktop(false);
     }
-    setIsOpen((open) => !open);
-  };
+    function dismiss(event: Event) {
+      if (!mobile || !(event.target instanceof Element)) return;
+      if (
+        !header.current?.contains(event.target) ||
+        event.target.closest(".civic-help-toggle")
+      )
+        close();
+    }
+    function escape(event: KeyboardEvent) {
+      if (mobile && event.key === "Escape") {
+        close();
+        toggle.current?.focus();
+      }
+    }
+    screen.addEventListener("change", close);
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      screen.removeEventListener("change", close);
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [mobile, desktop]);
+
+  const shortcuts = destinations.map(({ href, label }) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={href === activeHref ? "page" : undefined}
+      onClick={() => setMobile(false)}
+    >
+      {label}
+    </Link>
+  ));
 
   return (
     <>
-      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
-
-      <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/92 shadow-[var(--shadow-nav)] backdrop-blur supports-[backdrop-filter]:bg-background/78">
-        <div className="container mx-auto flex h-16 items-center justify-between gap-2 px-3 sm:px-4 md:gap-3 md:px-6">
+      {(open || searchMounted) && (
+        <Suspense
+          fallback={
+            <span className="sr-only" role="status">
+              Apro la ricerca
+            </span>
+          }
+        >
+          <CommandPalette
+            open={open}
+            onOpenChange={setOpen}
+            initialQuery={initialQuery}
+          />
+        </Suspense>
+      )}
+      <header ref={header} className="civic-masthead sticky top-0 z-50">
+        <div className="civic-wrap civic-topbar">
           <Link
             href="/"
             aria-label="Lamezia Trasparente — home"
-            className="min-w-0 shrink rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="civic-identity"
+            onClick={() => setMobile(false)}
           >
-            <Logo textClassName="truncate text-sm leading-none sm:text-lg" subtitle />
+            <LogoMark />
+            <span>
+              Lamezia<span>Trasparente</span>
+            </span>
           </Link>
 
           <nav
-            className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex"
+            className="civic-main-nav hidden lg:flex"
             aria-label="Navigazione principale"
           >
-            {isHome ? (
-              <>
-                <Link href="/convocazioni" className={groupTriggerClass(false)}>
-                  Sedute
-                </Link>
-                <Link href="/contratti" className={groupTriggerClass(false)}>
-                  Spesa pubblica
-                </Link>
-                <Link href="/organi" className={groupTriggerClass(false)}>
-                  Amministratori
-                </Link>
-                <DropdownMenu modal={false}>
-                  <DropdownMenuTrigger className={groupTriggerClass(false)}>
-                    Altri argomenti{" "}
-                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent
-                    align="end"
-                    className="max-h-[70vh] w-[19rem] overflow-y-auto"
+            {shortcuts}
+            <DropdownMenu
+              modal={false}
+              open={desktop}
+              onOpenChange={setDesktop}
+            >
+              <DropdownMenuTrigger
+                aria-label="Esplora altri argomenti"
+                data-current={!direct && !!activeGroup}
+              >
+                Esplora <ChevronDown size={16} aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                sideOffset={10}
+                collisionPadding={16}
+                className="civic-index"
+              >
+                <DropdownMenuItem asChild>
+                  <Link
+                    className="civic-map-jump"
+                    href="/guida"
+                    aria-current={
+                      location.replace(/\/$/, "") === "/guida"
+                        ? "page"
+                        : undefined
+                    }
                   >
-                    {[
-                      ...PRIMARY_NAV_GROUPS,
-                      {
-                        label: "Partecipa",
-                        description: "",
-                        items: PARTICIPATION_ACTIONS,
-                      },
-                    ].map((group) => (
-                      <Fragment key={group.label}>
-                        <DropdownMenuLabel>{group.label}</DropdownMenuLabel>
-                        {group.items
-                          .filter(
-                            (item) =>
-                              ![
-                                "/convocazioni",
-                                "/contratti",
-                                "/organi",
-                              ].includes(item.href),
-                          )
-                          .map((item) => (
-                            <DropdownMenuItem key={item.href} asChild>
-                              <Link href={item.href}>{item.label}</Link>
-                            </DropdownMenuItem>
-                          ))}
-                      </Fragment>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </>
-            ) : (
-              PRIMARY_NAV_GROUPS.map((group) => {
-                const active = isGroupActive(group);
-                return (
-                  <DropdownMenu key={group.label} modal={false}>
-                    <DropdownMenuTrigger className={groupTriggerClass(active)}>
-                      {group.label}
-                      <ChevronDown
-                        className="h-3.5 w-3.5 opacity-70"
-                        aria-hidden="true"
-                      />
-                      {active ? (
-                        <span className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-primary" />
-                      ) : null}
-                    </DropdownMenuTrigger>
-
-                    <DropdownMenuContent
-                      align="start"
-                      className="w-[19rem] p-1.5"
-                      sideOffset={8}
+                    <Map aria-hidden="true" /> Mappa del sito{" "}
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </DropdownMenuItem>
+                {groups.map((group) => {
+                  const Icon = group.items[0]?.icon;
+                  return (
+                    <DropdownMenuGroup
+                      key={group.label}
+                      aria-label={group.label}
                     >
-                      {navigationSubgroups(group.items).map((subgroup) => (
-                        <Fragment key={subgroup.label}>
-                          <DropdownMenuLabel className="px-2.5 pt-3 text-xs font-medium text-muted-foreground">
-                            {subgroup.label}
-                          </DropdownMenuLabel>
-                          {subgroup.items.map((item) => {
-                            const Icon = item.icon;
-                            const itemActive =
-                              item.href === activePrimaryItemHref;
-                            return (
-                              <DropdownMenuItem key={item.href} asChild>
-                                <Link
-                                  href={item.href}
-                                  aria-current={itemActive ? "page" : undefined}
-                                  className={cn(
-                                    "flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2",
-                                    itemActive && "bg-primary/10 text-primary",
-                                  )}
-                                >
-                                  <Icon
-                                    className={cn(
-                                      "h-4 w-4 shrink-0",
-                                      itemActive
-                                        ? "text-primary"
-                                        : "text-muted-foreground",
-                                    )}
-                                    aria-hidden="true"
-                                  />
-                                  <span className="min-w-0 truncate text-sm font-semibold leading-5">
-                                    {item.label}
-                                  </span>
-                                </Link>
-                              </DropdownMenuItem>
-                            );
-                          })}
-                        </Fragment>
+                      <DropdownMenuLabel
+                        data-current={activeGroup === group.label}
+                      >
+                        {Icon && <Icon aria-hidden="true" size={18} />}{" "}
+                        {group.label}
+                      </DropdownMenuLabel>
+                      {group.items.map(({ href, label }) => (
+                        <DropdownMenuItem key={href} asChild>
+                          <Link
+                            href={href}
+                            aria-current={
+                              activeHref === href ? "page" : undefined
+                            }
+                          >
+                            {publicSectionLabel(href, label)}
+                          </Link>
+                        </DropdownMenuItem>
                       ))}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                );
-              })
-            )}
+                    </DropdownMenuGroup>
+                  );
+                })}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-            {!isHome && (
-              <DropdownMenu modal={false}>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant={participationActive ? "default" : "outline"}
-                    size="sm"
-                    className="hidden gap-1.5 sm:inline-flex"
-                    aria-label="Partecipa"
-                  >
-                    <Megaphone className="h-4 w-4" aria-hidden="true" />
-                    Partecipa
-                    <ChevronDown
-                      className="h-3.5 w-3.5 opacity-70"
-                      aria-hidden="true"
-                    />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  className="w-[18rem] p-1.5"
-                  sideOffset={8}
-                >
-                  {PARTICIPATION_ACTIONS.map((item) => {
-                    const Icon = item.icon;
-                    const itemActive =
-                      item.href === activeParticipationItemHref;
-                    return (
-                      <DropdownMenuItem key={item.href} asChild>
-                        <Link
-                          href={item.href}
-                          aria-current={itemActive ? "page" : undefined}
-                          className={cn(
-                            "flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2",
-                            itemActive && "bg-primary/10 text-primary",
-                          )}
-                        >
-                          <Icon
-                            className={cn(
-                              "h-4 w-4 shrink-0",
-                              itemActive
-                                ? "text-primary"
-                                : "text-muted-foreground",
-                            )}
-                            aria-hidden="true"
-                          />
-                          <span className="min-w-0">
-                            <span className="block truncate text-sm font-semibold leading-5">
-                              {item.label}
-                            </span>
-                            <span className="mt-0.5 block line-clamp-2 text-xs leading-4 text-muted-foreground">
-                              {item.description}
-                            </span>
-                          </span>
-                        </Link>
-                      </DropdownMenuItem>
-                    );
-                  })}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
-
-            <SearchTrigger onClick={() => setPaletteOpen(true)} />
-            <Button
+          <div className="civic-nav-tools">
+            <button
               type="button"
-              variant="outline"
-              className="h-11 min-w-11 shrink-0 gap-1 px-2 md:hidden"
-              onClick={() => {
-                setIsOpen(false);
-                setPaletteOpen(true);
-              }}
               aria-label="Cerca nel sito"
               aria-haspopup="dialog"
+              aria-keyshortcuts="Control+K Meta+K /"
+              onClick={() => setOpen(true)}
             >
-              <Search className="h-4 w-4" aria-hidden="true" />
+              <Search size={19} aria-hidden="true" />
               <span className="hidden min-[375px]:inline">Cerca</span>
-            </Button>
-            <ThemeToggle />
-            <Button
+              <kbd className="hidden xl:inline" aria-hidden="true">
+                Ctrl K
+              </kbd>
+            </button>
+            <ThemeToggle className="hidden sm:inline-flex" />
+            {helper}
+            <button
               type="button"
-              variant="outline"
-              size="icon"
-              className="xl:hidden"
-              onClick={toggleMobileMenu}
-              aria-label={isOpen ? "Chiudi menu" : "Apri menu"}
-              aria-expanded={isOpen}
+              ref={toggle}
+              className="lg:hidden"
+              onClick={() => {
+                setExpanded(activeGroup);
+                setMobile(!mobile);
+              }}
+              aria-label={mobile ? "Chiudi menu" : "Apri menu"}
+              aria-expanded={mobile}
               aria-controls="mobile-navigation"
             >
-              {isOpen ? (
-                <X className="h-5 w-5" aria-hidden="true" />
+              {mobile ? (
+                <X size={22} aria-hidden="true" />
               ) : (
-                <Menu className="h-5 w-5" aria-hidden="true" />
+                <Menu size={22} aria-hidden="true" />
               )}
-            </Button>
+            </button>
           </div>
         </div>
 
-        {isOpen ? (
-          <div
+        {mobile && (
+          <nav
             id="mobile-navigation"
-            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background/98 shadow-[var(--shadow-nav)] xl:hidden"
+            aria-label="Navigazione mobile"
+            className="lg:hidden"
           >
-            <nav
-              className="container mx-auto space-y-3 px-4 py-4"
-              aria-label="Navigazione mobile"
-            >
-              <Link
-                href="/"
-                aria-current={location === "/" ? "page" : undefined}
-                className={cn(
-                  "flex items-center gap-3 rounded-lg border px-3 py-3 text-sm font-semibold transition-colors",
-                  location === "/"
-                    ? "border-primary/30 bg-primary/10 text-primary"
-                    : "border-card-border bg-card/80 text-foreground hover:bg-muted/45",
-                )}
-              >
-                <Home className="h-5 w-5 shrink-0" aria-hidden="true" />
-                Home
-              </Link>
-
-              <div className="rounded-xl border border-primary/25 bg-primary/5 p-2">
-                <div className="flex items-center gap-2 px-2 py-2 text-sm font-bold text-primary">
-                  <Megaphone className="h-4 w-4" aria-hidden="true" />
-                  Partecipa
-                </div>
-                <div className="border-t border-primary/15 pt-1">
-                  {PARTICIPATION_ACTIONS.map((item) => (
-                    <MobileSectionLink
-                      key={item.href}
-                      href={item.href}
-                      label={item.label}
-                      icon={item.icon}
-                      active={item.href === activeParticipationItemHref}
-                    />
-                  ))}
-                </div>
+            <div className="civic-wrap">
+              <div className="civic-shortcuts">{shortcuts}</div>
+              <div className="flex items-center justify-between gap-3 pb-2">
+                <Link
+                  href="/guida"
+                  className="civic-map-jump"
+                  onClick={() => setMobile(false)}
+                >
+                  <Map size={19} aria-hidden="true" /> Mappa del sito{" "}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+                <ThemeToggle className="sm:hidden" />
               </div>
-
-              <div className="space-y-2 pt-1">
-                {PRIMARY_NAV_GROUPS.map((group, index) => {
-                  const active = isGroupActive(group);
-                  const expanded = openMobileGroup === group.label;
-                  const triggerId = `mobile-nav-trigger-${index}`;
-                  const panelId = `mobile-nav-panel-${index}`;
-
-                  return (
-                    <div
-                      key={group.label}
-                      className={cn(
-                        "overflow-hidden rounded-xl border bg-card/70",
-                        active ? "border-primary/30" : "border-card-border",
-                      )}
+              {groups.map(({ label, items }, index) => {
+                const shown = expanded === label;
+                const buttonId = "mobile-nav-trigger-" + index;
+                const panelId = "mobile-nav-panel-" + index;
+                return (
+                  <div className="civic-nav-group" key={label}>
+                    <button
+                      id={buttonId}
+                      type="button"
+                      onClick={() => setExpanded(shown ? null : label)}
+                      aria-expanded={shown}
+                      aria-controls={panelId}
+                      data-current={activeGroup === label}
                     >
-                      <button
-                        id={triggerId}
-                        type="button"
-                        onClick={() =>
-                          setOpenMobileGroup((current) =>
-                            current === group.label ? null : group.label,
-                          )
-                        }
-                        className={cn(
-                          "flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left text-sm font-bold transition-colors hover:bg-muted/40",
-                          active && "text-primary",
-                        )}
-                        aria-expanded={expanded}
-                        aria-controls={panelId}
-                      >
-                        {group.label}
-                        <ChevronDown
-                          className={cn(
-                            "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
-                            expanded && "rotate-180",
-                          )}
-                          aria-hidden="true"
-                        />
-                      </button>
-
-                      <div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={triggerId}
-                        hidden={!expanded}
-                        className="border-t border-border/70 px-2 py-2"
-                      >
-                        {navigationSubgroups(group.items).map((subgroup) => (
-                          <section key={subgroup.label}>
-                            <h3 className="px-3 pt-3 pb-1 text-xs font-medium text-muted-foreground">
-                              {subgroup.label}
-                            </h3>
-                            {subgroup.items.map((item) => (
-                              <MobileSectionLink
-                                key={item.href}
-                                href={item.href}
-                                label={item.label}
-                                icon={item.icon}
-                                active={item.href === activePrimaryItemHref}
-                              />
-                            ))}
-                          </section>
-                        ))}
-                      </div>
+                      {label}
+                      <ChevronDown size={18} aria-hidden="true" />
+                    </button>
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      hidden={!shown}
+                    >
+                      {navigationSubgroups(items).map((subgroup) => (
+                        <section key={subgroup.label}>
+                          <h3>{subgroup.label}</h3>
+                          {subgroup.items.map(({ href, label, icon: Icon }) => (
+                            <Link
+                              key={href}
+                              href={href}
+                              onClick={() => setMobile(false)}
+                              aria-current={
+                                activeHref === href ? "page" : undefined
+                              }
+                            >
+                              <Icon size={18} aria-hidden="true" />
+                              {publicSectionLabel(href, label)}
+                            </Link>
+                          ))}
+                        </section>
+                      ))}
                     </div>
-                  );
-                })}
-              </div>
-            </nav>
-          </div>
-        ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          </nav>
+        )}
       </header>
     </>
-  );
-}
-
-function MobileSectionLink({
-  href,
-  label,
-  icon: Icon,
-  active,
-}: {
-  href: string;
-  label: string;
-  icon: React.ElementType;
-  active: boolean;
-}) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "flex items-center gap-3 rounded-lg px-2.5 py-2.5 transition-colors hover:bg-muted/50",
-        active ? "bg-primary/10 text-primary" : "text-foreground",
-      )}
-    >
-      <Icon
-        className={cn(
-          "h-4 w-4 shrink-0",
-          active ? "text-primary" : "text-muted-foreground",
-        )}
-        aria-hidden="true"
-      />
-      <span className="min-w-0 truncate text-sm font-semibold leading-5">
-        {label}
-      </span>
-    </Link>
   );
 }

@@ -114,6 +114,46 @@ describe("PNRR page static feed", () => {
     expect(links[0]).toHaveAttribute("href", `/pnrr/${targetCup}`);
   });
 
+  it("filters by mission and CUP together, keeping the general total separate", () => {
+    renderCivic(<Router><Pnrr /></Router>);
+    const project = LAMEZIA_PNRR_STATIC_VIEW.projects.find((item) => item.cup === "C81B21003550001")!;
+    const projects = screen.getByRole("region", { name: "Progetti PNRR — schede civiche" });
+    const onList = () => within(projects).getAllByRole("link", { name: /Apri la scheda stabile del CUP/ });
+    const total = screen.getByRole("region", { name: /Importi nelle/ });
+    const initialTotal = total.textContent;
+    const mission = screen.getByRole("button", { name: /M5 .*Inclusione e coesione/ });
+    fireEvent.click(mission);
+    expect(mission).toHaveAttribute("aria-pressed", "true");
+    expect(onList()).toHaveLength(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((item) =>
+      item.mission === project.mission,
+    ).length);
+
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: project.cup } });
+    expect(onList()).toHaveLength(1);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      new Intl.NumberFormat("it-IT", { maximumFractionDigits: 2 }).format(project.importoFinanziato!),
+    );
+    expect(total.textContent).toEqual(initialTotal);
+
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(mission).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("searchbox")).toHaveValue("");
+    expect(onList()).toHaveLength(LAMEZIA_PNRR_STATIC_VIEW.projects.length);
+  });
+
+  it("loads the requested evidence without building every project timeline at entry", async () => {
+    renderCivic(<Router><Pnrr /></Router>);
+    const project = LAMEZIA_PNRR_STATIC_VIEW.projects.find((item) => item.cup === "C81B21003550001")!;
+    const timeline = screen.getByTestId(`pnrr-evidence-timeline-${project.id}`);
+    expect(document.querySelectorAll("li[data-event-date]")).toHaveLength(0);
+    fireEvent.click(screen.getByTestId(`pnrr-dossier-toggle-${project.id}`));
+    await waitFor(() => expect(timeline.querySelector("li[data-event-date]")).not.toBeNull());
+    expect(within(timeline).getByRole("link", { name: /liquidazione di due stati di avanzamento/i })).toBeVisible();
+    expect(document.querySelectorAll("li[data-event-date]").length).toEqual(
+      timeline.querySelectorAll("li[data-event-date]").length,
+    );
+  });
+
   it("opens one stable project view per CUP and copies its identifiers", async () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects[0];
     const location = memoryLocation({
@@ -214,6 +254,31 @@ describe("PNRR page static feed", () => {
     });
     expect(notices[0].href?.endsWith(urlSuffix)).toBe(true);
     expect(notices[0].description).toContain("non attesta la data esatta");
+  });
+
+  it.each([
+    ["C81B21003510001", "2025-04-24", "A01B55677B", "riqualificazione-quartiere-anzaro"],
+    ["C81B21003520001", "2025-10-24", "A0187A63A4", "piu-servizi-al-territorio"],
+  ])("dates the separately documented contract handover for %s", (cup, date, cig, fileStem) => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
+    const { events } = buildPnrrEvidenceTimeline(source);
+    const handovers = events.filter((event) => event.kind === "contract_handover");
+    expect(handovers).toHaveLength(1);
+    expect(handovers[0]).toMatchObject({
+      date,
+      datePrecision: "day",
+      href: `https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ai-creditori-${fileStem}_signed.pdf`,
+    });
+    expect(handovers[0].description).toContain(cig);
+    expect(handovers[0].description).toContain("non è la data di fine lavori");
+    const notice = events.find((event) => event.kind === "municipal_notice");
+    expect(notice?.date).toBe("2026-12-04");
+    expect(events.indexOf(notice!)).toBeLessThan(events.indexOf(handovers[0]));
+  });
+
+  it("does not assign a PINQuA works handover to other projects", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
+    expect(buildPnrrEvidenceTimeline(source).events.some((event) => event.kind === "contract_handover")).toBe(false);
   });
 
   it.each([

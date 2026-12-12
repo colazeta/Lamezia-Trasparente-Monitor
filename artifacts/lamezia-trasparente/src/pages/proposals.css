@@ -1,0 +1,210 @@
+.proposal-archive h2, .proposal-heading {
+  font: 700 1.55rem/1.15 var(--civic-serif, Georgia, serif);
+  letter-spacing: -.025em;
+}
+.proposal-tools, .proposal-switch, .proposal-tool, .proposal-calendar-year {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.proposal-tools { gap: .85rem; flex-wrap: wrap; }
+.proposal-switch {
+  padding: .2rem;
+  gap: .2rem;
+  border-radius: .6rem;
+  background: hsl(var(--primary) / .065);
+}
+.proposal-switch button, .proposal-tool, .proposal-calendar-year button {
+  min-height: 2.75rem;
+  padding-inline: .95rem;
+  border-radius: .45rem;
+  font-size: .9rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.proposal-switch button { flex: 1 0 auto; white-space: nowrap; }
+.proposal-tools .proposal-switch { flex-shrink: 0; }
+.proposal-tool { justify-content: center; border: 1px solid hsl(var(--border)); }
+.proposal-tool[aria-expanded="true"], .proposal-tool:hover, .proposal-switch button:hover,
+.proposal-calendar-year button:hover:not(:disabled) { background: hsl(var(--primary) / .09); }
+.proposal-switch [aria-pressed="true"], .proposal-switch [aria-pressed="true"]:hover {
+  color: hsl(var(--background));
+  background: hsl(var(--primary));
+}
+.proposal-toggle { display: none; }
+.proposal-search { position: relative; flex: 1 1 16rem; }
+.proposal-search svg { position: absolute; top: 50%; left: .95rem; transform: translateY(-50%); color: hsl(var(--primary)); }
+.proposal-search input, .proposal-filters select {
+  width: 100%;
+  border: 1px solid hsl(var(--border));
+  border-radius: .45rem;
+  background-color: hsl(var(--background));
+  padding: .65rem;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.proposal-search input { padding-left: 2.75rem; min-height: 3.125rem; }
+.proposal-columns {
+  display: grid;
+  grid-template-columns: minmax(17rem, 27%) minmax(0, 1fr);
+  column-gap: clamp(1.75rem, 4vw, 3.75rem);
+  margin-top: 2rem;
+}
+.proposal-panel { min-width: 0; }
+.proposal-filters { display: grid; gap: .85rem; }
+.proposal-filters label { min-width: 0; font-size: .88rem; font-weight: 600; }
+.proposal-filters select { margin-top: .3rem; text-overflow: ellipsis; }
+.proposal-calendar { margin-bottom: 1.5rem; }
+.proposal-calendar-year { justify-content: space-between; margin-block: .5rem; font-size: 1.125rem; }
+.proposal-calendar-year button {
+  display: grid;
+  place-items: center;
+  border: 1px solid hsl(var(--border));
+  width: 2.75rem;
+  padding: 0;
+}
+.proposal-calendar-year button:disabled { opacity: .4; }
+.proposal-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; }
+.proposal-months button {
+  display: grid;
+  justify-items: center;
+  position: relative;
+  padding: .5rem .125rem .65rem;
+  border-radius: .35rem;
+  background: hsl(var(--primary) / .055);
+  color: hsl(var(--primary));
+  font-size: .8125rem;
+  text-transform: capitalize;
+  font-weight: 550;
+}
+.proposal-months button:disabled { background: hsl(var(--muted) / .5); color: hsl(var(--muted-foreground)); }
+.proposal-months button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
+.proposal-months button[aria-pressed="true"] { background: hsl(var(--primary)); color: hsl(var(--background)); }
+.proposal-months strong { font-size: 1.1rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.proposal-month-bar { position: absolute; height: 3px; bottom: 0; left: 0; background: currentColor; border-radius: .25rem; }
+.proposal-detail { max-width: 57rem; padding-block: 1.5rem 5rem; overflow-wrap: anywhere; }
+.proposal-story { min-width: 0; padding-block: 1.5rem .55rem; border-top: 1px solid hsl(var(--border)); }
+.proposal-story[data-focused="true"] { border: 0; }
+.proposal-lead, .proposal-events li {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: start;
+  gap: 1.125rem;
+}
+.proposal-heading { margin-top: .375rem; font-size: clamp(1.4rem, 2.1vw, 1.8rem); }
+.proposal-detail .proposal-heading { font-size: clamp(1.85rem, 4vw, 3rem); }
+.proposal-intro { margin-block: .8rem; }
+.proposal-detail .proposal-intro { font-size: 1.1rem; margin-block: 1.25rem; }
+.proposal-story summary { min-height: 2.75rem; padding-block: .75rem; }
+.proposal-story [aria-label="Sedute collegate"] {
+  border-radius: 0;
+  background-color: hsl(var(--primary) / .04);
+  border: 0;
+  border-left: 3px solid hsl(var(--primary));
+  padding: 1rem;
+}
+.proposal-history { border-block: 1px solid hsl(var(--border)); }
+.proposal-history > summary { font: 700 1.5rem/1.25 var(--civic-serif, Georgia, serif); }
+.proposal-history > summary::marker { color: hsl(var(--brand)); }
+.proposal-events { margin-block: 1.25rem; }
+.proposal-events li { position: relative; isolation: isolate; }
+.proposal-events li:not(:last-child) { padding-bottom: 1.5rem; }
+.proposal-events li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .5rem auto -.3rem 1.6875rem;
+  width: 1px;
+  background: hsl(var(--border));
+}
+@media (max-width: 54rem) {
+  .proposal-columns { grid-template-columns: minmax(0,1fr); margin-top: 1.25rem; }
+  .proposal-toggle { display: inline-flex; }
+  .proposal-panel[data-open="false"] { display: none; }
+  .proposal-panel { border-bottom: 1px solid hsl(var(--border)); margin-bottom: 1rem; padding-bottom: 1rem; }
+  .proposal-tools { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .proposal-tools :is(.proposal-switch,.proposal-search) { grid-column: 1 / -1; }
+  .proposal-switch button, .proposal-tool { padding-inline: .25rem; font-size: .875rem; }
+  .proposal-months { grid-template-columns: repeat(auto-fit, minmax(3.75rem, 1fr)); }
+  .proposal-filters { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 39.99rem) {
+  .proposal-lead, .proposal-events li { gap: .85rem; }
+  .proposal-detail .proposal-heading { font-size: 1.6rem; }
+  .proposal-heading { font-size: 1.35rem; }
+  .proposal-filters { grid-template-columns: minmax(0,1fr); }
+}
+.proposal-pager, .proposal-pager-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.proposal-pager-end { border-top: 1px solid hsl(var(--border)); padding-block: .75rem; }
+.proposal-pager button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: hsl(var(--primary));
+}
+.proposal-pager button:disabled { color: hsl(var(--muted-foreground) / .55); }
+.proposal-pager button:enabled:hover { background: hsl(var(--primary) / .07); }
+.proposal-pager select {
+  min-height: 2.75rem;
+  font-size: .9375rem;
+  font-weight: 580;
+  padding-inline: .5rem;
+  background: hsl(var(--background));
+  cursor: pointer;
+}
+.proposal-row {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: start;
+  gap: 1rem;
+  border-top: 1px solid hsl(var(--border));
+  padding-block: 1.25rem .5rem;
+}
+.proposal-row h3 {
+  font: 630 clamp(1.125rem,1.52vw,1.35rem)/1.28 var(--app-font-sans);
+  letter-spacing: -.03em;
+}
+.proposal-row h3 a {
+  display:flex;
+  align-items:center;
+  gap:.95rem;
+  justify-content:space-between;
+  min-height: 2.75rem;
+  padding-block: .4rem;
+}
+.proposal-row h3 svg { color: hsl(var(--primary)); flex: none; }
+.proposal-row h3 a:hover, .proposal-row-meta strong { color: hsl(var(--primary)); }
+.proposal-row-meta {
+  display: flex;
+  align-items: baseline;
+  gap: .125rem .85rem;
+  flex-wrap: wrap;
+  color: hsl(var(--muted-foreground));
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.proposal-state { font-weight: 570; color: hsl(var(--foreground)); }
+.proposal-row summary {
+  display: list-item;
+  width: fit-content;
+  min-height: 2.75rem;
+  padding-block: .65rem;
+  color: hsl(var(--primary));
+  font-size: .875rem;
+  font-weight: 550;
+}
+.proposal-row details { font-size: .95rem; line-height: 1.55; }
+.proposal-row details > p { margin-bottom: .65rem; }
+@media (max-width: 39.99rem) {
+  .proposal-row { gap: .75rem; }
+  .proposal-row-meta { font-size: .82rem; gap: .2rem .65rem; }
+  .proposal-row h3 a { gap: .35rem; }
+  .proposal-pager select { padding-inline: .2rem; }
+  .proposal-tools .proposal-switch button { font-size: clamp(.8rem,3.8vw,.9rem); }
+}

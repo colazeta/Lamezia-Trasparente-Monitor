@@ -525,7 +525,8 @@ try {
   const chargingTime = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: `if (location.pathname.startsWith("/opendata")) {
       const RealDate = Date;
-      const fixed = RealDate.parse("2026-12-10T09:00:00+01:00");
+      // Fixed before charging opens, and inside the Acquafredda Albo window.
+      const fixed = RealDate.parse("2026-12-11T09:00:00+01:00");
       window.Date = class extends RealDate {
         constructor(...args) { super(...(args.length ? args : [fixed])); }
         static now() { return fixed; }
@@ -603,6 +604,20 @@ try {
     await checkLayout(`${parking} a[href="${url}"]`);
   }
   console.log("Mobile Chrome 390px: Mobility parking guidance has three reachable official touch links and no horizontal overflow.");
+  const roadWorks = "#opendata-acquafredda-road-works";
+  await until("Acquafredda documented works are reachable", () => has(roadWorks + " summary"));
+  await checkLayout(roadWorks + " summary");
+  await tap(roadWorks + " summary");
+  await until("Acquafredda document drawer opens", () => has(roadWorks + "[open] a"));
+  await checkLayout(roadWorks + " a");
+  assert.equal(await run(`
+    const panel = document.querySelector(arguments[0]);
+    const link = panel.querySelector("a");
+    const temporary = Array.from(document.querySelectorAll("h3")).find(heading => heading.innerText === "Viabilità temporanea");
+    return panel.innerText.includes("Non è un avviso sulla circolazione attuale") &&
+      link.href.endsWith("/292392?p_p_state=pop_up") && !temporary?.parentElement.contains(panel);
+  `, [roadWorks]), true, "The works record must distinguish construction completion from road conditions");
+  console.log("Mobile Chrome 390px: Acquafredda works resolution is reachable and distinct from live road restrictions.");
 
   const germaneto = 'section[aria-labelledby="opendata-germaneto"]';
   await until("The Germaneto interchange is described without a guaranteed connection", () => run(`
@@ -1136,6 +1151,22 @@ try {
   const wasteRegion = 'section[aria-labelledby="opendata-waste-sources"]';
   await request(session + "/url", "POST", { url: app + "/opendata/?tema=climate-territory" });
   await until("Waste collection calendar is reachable", () => has(wasteRegion + " details summary"));
+  const wasteJump = 'a[href="#opendata-waste-calendars"]';
+  await checkLayout(wasteJump);
+  assert.equal(await run(`
+    const link = document.querySelector(arguments[0]);
+    const box = link.getBoundingClientRect();
+    return box.top >= 0 && box.bottom < innerHeight && box.height >= 44;
+  `, [wasteJump]), true, "The waste calendar shortcut must be tappable in the first phone viewport");
+  await tap(wasteJump);
+  await until("The shortcut focuses the waste calendar panel", () => run(`
+    const target = document.getElementById("opendata-waste-calendars");
+    const box = target.getBoundingClientRect();
+    const calendar = target.querySelector("summary").getBoundingClientRect();
+    return location.hash === "#opendata-waste-calendars" && document.activeElement === target &&
+      box.top >= 0 && calendar.bottom <= innerHeight;
+  `));
+  console.log("Mobile Chrome 390px: waste calendars can be reached from Clima e territorio in one tap.");
   const wasteNicastro = wasteRegion + ' a[href$="Ordinanza_Sindacale_n_35_2026.pdf#page=2"]';
   await checkLayout(wasteNicastro);
   assert.equal(await run(`
@@ -1216,6 +1247,16 @@ try {
   `, [closureLink]), true, "Local adaptation distinguishes consultation participation from findings or adoption");
   console.log("Mobile Chrome 390px: Lamezia traffic consultation is closed, with a direct official source.");
 
+
+  await request(`${session}/url`, "POST", { url: app + "/stato-monitoraggio/" });
+  await until("Visible climate provenance in the mobile source card", () => run(`
+    const card = [...document.querySelectorAll("article")].find((item) =>
+      item.getBoundingClientRect().width > 0 &&
+      item.querySelector("h3")?.textContent.includes("anomalie climatiche giornaliere"));
+    return innerWidth === 390 && card?.innerText.includes("Open-Meteo Forecast") &&
+      card.innerText.includes("reanalisi ERA5") && card.innerText.includes("allerte meteo ufficiali");
+  `));
+  console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
   await request(session, "DELETE");
   session = undefined;

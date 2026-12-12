@@ -1,0 +1,302 @@
+{
+  "id": "istat-8milacensus-079160",
+  "scope": "comune",
+  "code": "079160",
+  "name": "Lamezia Terme",
+  "boundaries": 2011,
+  "years": [
+    1991,
+    2001,
+    2011
+  ],
+  "source": "ISTAT · 8milaCensus",
+  "url": "https://www.istat.it/notizia/8milacensus/",
+  "reportUrl": "https://ottomilacensus.istat.it/fileadmin/report/079/report_079160.pdf",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.it",
+  "acquired": "2026-12-12",
+  "method": "Selezione e riformattazione delle tavole comunali storiche da copie indicizzate.",
+  "sha256": "f25d4d531127a56fe73ec3be6778fcdfec35020a4d593c3fff5d084379e9ddd2",
+  "indicators": [
+    {
+      "id": "residenti",
+      "group": "Popolazione",
+      "label": "Residenti",
+      "unit": "persone",
+      "description": "Persone con dimora abituale a Lamezia Terme alla data del censimento.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/1/",
+      "sourceLabel": "Popolazione residente",
+      "values": [
+        70114,
+        70501,
+        70336
+      ]
+    },
+    {
+      "id": "densita",
+      "group": "Popolazione",
+      "label": "Densità demografica",
+      "unit": "ab/km²",
+      "description": "Abitanti per chilometro quadrato di superficie comunale.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/1/",
+      "sourceLabel": "Densità demografica",
+      "values": [
+        431.7,
+        434,
+        433
+      ]
+    },
+    {
+      "id": "under6",
+      "group": "Popolazione",
+      "label": "Bambini sotto i 6 anni",
+      "unit": "%",
+      "description": "Quota della popolazione residente da 0 a 5 anni.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/2/",
+      "sourceLabel": "Incidenza popolazione residente con meno di 6 anni",
+      "values": [
+        8.4,
+        6.2,
+        5.8
+      ]
+    },
+    {
+      "id": "over75",
+      "group": "Popolazione",
+      "label": "Residenti di almeno 75 anni",
+      "unit": "%",
+      "description": "Quota della popolazione residente con 75 anni o più.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/2/",
+      "sourceLabel": "Incidenza popolazione residente di 75 anni e più",
+      "values": [
+        4.5,
+        6.2,
+        8
+      ]
+    },
+    {
+      "id": "vecchiaia",
+      "group": "Popolazione",
+      "label": "Indice di vecchiaia",
+      "unit": "per 100",
+      "description": "Residenti di almeno 65 anni ogni 100 residenti da 0 a 14 anni.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/2/",
+      "sourceLabel": "Indice di vecchiaia",
+      "values": [
+        47.2,
+        81.7,
+        109.4
+      ]
+    },
+    {
+      "id": "minori-stranieri",
+      "group": "Popolazione",
+      "label": "Minori tra i residenti stranieri",
+      "unit": "%",
+      "description": "Percentuale di persone da 0 a 17 anni tra i soli residenti di cittadinanza straniera.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/3/",
+      "sourceLabel": "Incidenza di minori stranieri",
+      "values": [
+        16.1,
+        16.2,
+        18.8
+      ]
+    },
+    {
+      "id": "componenti",
+      "group": "Famiglie",
+      "label": "Componenti per famiglia",
+      "unit": "persone",
+      "description": "Numero medio di persone per famiglia residente.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/4/",
+      "sourceLabel": "Ampiezza media delle famiglie",
+      "values": [
+        3.1,
+        2.9,
+        2.6
+      ]
+    },
+    {
+      "id": "anziani-soli",
+      "group": "Famiglie",
+      "label": "Anziani che vivono soli",
+      "unit": "%",
+      "description": "Persone che vivono da sole tra i residenti di almeno 65 anni.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/6/",
+      "sourceLabel": "Incidenza di anziani soli",
+      "values": [
+        27.3,
+        27.8,
+        27
+      ]
+    },
+    {
+      "id": "numerose",
+      "group": "Famiglie",
+      "label": "Famiglie con almeno 6 componenti",
+      "unit": "%",
+      "description": "Famiglie di sei o più persone sul totale delle famiglie.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/15/",
+      "sourceLabel": "Incidenza delle famiglie numerose",
+      "values": [
+        5.4,
+        2.6,
+        1.6
+      ]
+    },
+    {
+      "id": "centri-nuclei",
+      "group": "Territorio e casa",
+      "label": "Superficie di centri e nuclei abitati",
+      "unit": "%",
+      "description": "Quota della superficie comunale classificata come centri o nuclei abitati. Il consumo di suolo segue una definizione diversa.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/1/",
+      "sourceLabel": "Incidenza superficie centri e nuclei abitati",
+      "values": [
+        9.1,
+        13.9,
+        13.9
+      ]
+    },
+    {
+      "id": "proprieta",
+      "group": "Territorio e casa",
+      "label": "Abitazioni di proprietà",
+      "unit": "%",
+      "description": "Quota delle abitazioni occupate dai residenti a titolo di proprietà sul totale di quelle occupate dai residenti.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/7/",
+      "sourceLabel": "Incidenza delle abitazioni in proprietà",
+      "values": [
+        74.5,
+        70.6,
+        67.4
+      ]
+    },
+    {
+      "id": "superficie",
+      "group": "Territorio e casa",
+      "label": "Superficie media per abitazione",
+      "unit": "m²",
+      "description": "Superficie media delle sole abitazioni occupate.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/7/",
+      "sourceLabel": "Superficie media delle abitazioni occupate",
+      "values": [
+        95.6,
+        101.5,
+        104.5
+      ]
+    },
+    {
+      "id": "affollamento",
+      "group": "Territorio e casa",
+      "label": "Residenti in alloggi affollati",
+      "unit": "%",
+      "description": "Tra i residenti in abitazioni occupate, quota di chi vive in meno di 40 m² con almeno 5 occupanti, in 40–59 m² con almeno 6 o in 60–79 m² con almeno 7.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/15/",
+      "sourceLabel": "Incidenza popolazione in condizione di affollamento",
+      "values": [
+        4.8,
+        1.2,
+        1.2
+      ]
+    },
+    {
+      "id": "diploma",
+      "group": "Istruzione",
+      "label": "Adulti con diploma o laurea",
+      "unit": "%",
+      "description": "Residenti da 25 a 64 anni con diploma o titolo universitario sul totale dei residenti della stessa età.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/10/",
+      "sourceLabel": "Incidenza di adulti con diploma o laurea",
+      "values": [
+        29.5,
+        42.7,
+        53
+      ]
+    },
+    {
+      "id": "occupazione",
+      "group": "Lavoro",
+      "label": "Tasso di occupazione",
+      "unit": "%",
+      "description": "Persone occupate tra i residenti di almeno 15 anni. La fascia di età può differire da quella delle statistiche correnti.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/13/",
+      "sourceLabel": "Tasso di occupazione",
+      "values": [
+        30.7,
+        34.6,
+        38.8
+      ]
+    },
+    {
+      "id": "occupazione-donne",
+      "group": "Lavoro",
+      "label": "Occupazione femminile",
+      "unit": "%",
+      "description": "Donne occupate tra tutte le residenti di almeno 15 anni.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/13/",
+      "sourceLabel": "Tasso di occupazione femminile",
+      "values": [
+        20.6,
+        23,
+        29.4
+      ]
+    },
+    {
+      "id": "occupazione-uomini",
+      "group": "Lavoro",
+      "label": "Occupazione maschile",
+      "unit": "%",
+      "description": "Uomini occupati tra tutti i residenti di sesso maschile di almeno 15 anni.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/13/",
+      "sourceLabel": "Tasso di occupazione maschile",
+      "values": [
+        41,
+        46.7,
+        48.9
+      ]
+    },
+    {
+      "id": "disoccupazione",
+      "group": "Lavoro",
+      "label": "Tasso di disoccupazione",
+      "unit": "%",
+      "description": "Persone in cerca di occupazione sul totale della popolazione attiva, che comprende anche gli occupati.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/12/",
+      "sourceLabel": "Tasso di disoccupazione",
+      "values": [
+        35.3,
+        25.9,
+        21.5
+      ]
+    },
+    {
+      "id": "disoccupazione-donne",
+      "group": "Lavoro",
+      "label": "Disoccupazione femminile",
+      "unit": "%",
+      "description": "Donne in cerca di occupazione sul totale delle donne attive.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/12/",
+      "sourceLabel": "Tasso di disoccupazione femminile",
+      "values": [
+        39.1,
+        33.3,
+        25.4
+      ]
+    },
+    {
+      "id": "disoccupazione-uomini",
+      "group": "Lavoro",
+      "label": "Disoccupazione maschile",
+      "unit": "%",
+      "description": "Uomini in cerca di occupazione sul totale degli uomini attivi.",
+      "url": "https://ottomilacensus.istat.it/sottotema/079/079160/12/",
+      "sourceLabel": "Tasso di disoccupazione maschile",
+      "values": [
+        33.2,
+        21.3,
+        18.7
+      ]
+    }
+  ]
+}

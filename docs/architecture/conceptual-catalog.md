@@ -325,6 +325,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Capacità e programma comunale | Scheda di monitoraggio, Proposta civica | `/macchina-comunale`, `/promessometro` | files | — | local | Dati e dimostrazioni richiedono un modello per obiettivi, impegni, evidenze ed esiti; non diventano giudizi individuali. |
 | Catalogo e serie open data | Fonte, Indicatore, Osservazione, Serie di osservazioni | `/opendata`, `/opendata/:id` | api_and_files | opendata_datasets, opendata_resources, opendata_snapshots, demographic_series, demographic_releases, demographic_observations | local | Traffico aereo, clima, demografia, famiglie e residenti stranieri sono distribuiti da file; lo schema DB non prova l'importazione dei valori. |
 | Atlante territoriale | Luogo, Osservazione, Rappresentazione geografica | `/atlante-territoriale` | files | — | local | Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica. |
+| Atlante elettorale | Luogo, Osservazione, Rappresentazione geografica | `/atlante-elettorale` | files | — | local | Scrutinio ufficioso per sezione. I 77 ambiti stimati sono distinti dai confini ufficiali e dalle sedi. La sezione ospedaliera 78 ha solo dati di voto. |
 | Beni confiscati | Bene, Luogo, Rappresentazione geografica | `/beni-confiscati`, `/beni-confiscati/:slug` | api_and_files | confiscated_assets | local | Il bene, il provvedimento e lo stato di riuso vanno separati mantenendo fonti e limiti di localizzazione. |
 | Legalità ed eventi documentati | Evento documentato, Evidenza di evento, Raggruppamento documentato | `/legalita`, `/legalita/timeline` | api_and_files | crime_events, crime_sources, crime_event_sources, crime_public_events, legality_areas, legality_requirements | local | LTCEDS esiste nel backend; il profilo RDF pubblico non ne copre ancora il modello. Eventi registrati non significa eventi approvati per la pubblicazione. |
 | Trame Festival | Proposta civica, Persona, Documento | `/legalita/trame-festival` | files | — | local | Programmi, persone, video, trascrizioni e schede curate restano fuori dalle tabelle applicative. |
@@ -362,6 +363,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 - **Catalogo e serie open data**: [artifacts/lamezia-trasparente/src/data/openDataDatasetRegistry.ts](../../artifacts/lamezia-trasparente/src/data/openDataDatasetRegistry.ts), [artifacts/lamezia-trasparente/src/data/generated](../../artifacts/lamezia-trasparente/src/data/generated)
 
 - **Atlante territoriale**: [data/processed/territorio](../../data/processed/territorio), [artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx](../../artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx)
+
+- **Atlante elettorale**: [artifacts/lamezia-trasparente/public/data/elezioni/2025/v01](../../artifacts/lamezia-trasparente/public/data/elezioni/2025/v01), [artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx](../../artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx)
 
 - **Beni confiscati**: [data/curated/territorio/beni_confiscati_lamezia_pilot.json](../../data/curated/territorio/beni_confiscati_lamezia_pilot.json), [artifacts/lamezia-trasparente/src/pages/BeniConfiscati.tsx](../../artifacts/lamezia-trasparente/src/pages/BeniConfiscati.tsx)
 

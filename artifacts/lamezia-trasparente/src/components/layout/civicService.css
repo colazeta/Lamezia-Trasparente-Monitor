@@ -1,71 +1,74 @@
-/* Selected civic-service concept. Scoped to the home; other routes retain
-   their existing theme and component contracts. */
+/* Shared public shell. The editorial console and the two map workspaces
+   keep their own surface colours and density. */
 .civic-service-shell {
-  --background: 0 0% 100%;
-  --foreground: 249 65% 12%;
-  --primary: 225 100% 46%;
-  --muted-foreground: 242 17% 36%;
-  --border: 237 15% 82%;
-  --card: 0 0% 100%;
-  --app-font-display: "Inter", system-ui, sans-serif;
-  --font-display: "Inter", system-ui, sans-serif;
-  --shadow-nav: none;
-  background: hsl(var(--background));
+  --civic-serif: var(--app-font-sans);
+  --civic-gutter: clamp(1.25rem, 4vw, 3rem);
+  --civic-header: 4.5rem;
   color: hsl(var(--foreground));
-}
-.dark .civic-service-shell {
-  --background: 240 28% 9%;
-  --foreground: 235 30% 96%;
-  --primary: 220 100% 75%;
-  --muted-foreground: 237 17% 75%;
-  --border: 237 15% 30%;
-  --card: 240 28% 9%;
-}
-.civic-service-shell > header {
-  box-shadow: none;
   background: hsl(var(--background));
 }
-.civic-service-shell > header > div {
-  max-width: 1280px;
+.civic-service-shell[data-atlas="false"] {
+  --app-font-display: "Inter", system-ui, sans-serif;
+  --background: 0 0% 100%;
+  --foreground: 221 56% 15%;
+  --card-foreground: var(--foreground);
+  --primary: 222 87% 47%;
+  --border: 216 24% 89%;
+  --muted-foreground: 218 17% 36%;
+  --brand: 15 91% 41%;
+  --shadow-card: none;
+}
+.dark .civic-service-shell[data-atlas="false"] {
+  --background: 221 52% 9%;
+  --foreground: 219 40% 95%;
+  --primary: 215 100% 74%;
+  --border: 216 26% 27%;
+  --muted-foreground: 215 28% 75%;
+  --brand: 15 100% 66%;
+}
+.civic-wrap {
+  width: min(100% - 2 * var(--civic-gutter), 75rem);
   margin-inline: auto;
-  min-height: 80px;
 }
-.civic-service-shell > header nav {
-  justify-content: flex-end;
+.civic-service-shell :where(a, button, summary, input, select, [id]) {
+  scroll-margin-top: calc(var(--civic-header) + 1rem);
 }
-.civic-service-shell > header nav > a,
-.civic-service-shell > header nav > button {
-  font-size: 15px;
-  padding-inline: 16px;
+.civic-service-shell :where(a, button, summary):focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 3px;
+  border-radius: 0.25rem;
 }
-.civic-service-search:hover {
-  background: hsl(var(--primary) / 0.035);
+.civic-service-shell :where(button, summary) { cursor: pointer; }
+.civic-service-shell button:disabled { cursor: not-allowed; }
+.civic-skip {
+  position: fixed;
+  inset: .5rem auto auto 1rem;
+  z-index: 160;
+  padding: .6rem 1rem;
+  background: hsl(var(--background));
+  font-weight: 600;
+  transform: translateY(-160%);
 }
-.civic-service-paths > a + a {
-  border-top: 1px solid hsl(var(--border));
-  padding-top: 24px;
+.civic-skip:focus { transform: none; }
+.civic-service-shell[data-atlas="true"] { --civic-header: 4rem; }
+@media (max-width: 63.99rem) {
+  .civic-service-shell { --civic-header: 4rem; }
 }
-.civic-service-home .font-display {
-  letter-spacing: -0.035em;
+.civic-service-shell footer a:focus-visible { outline-color: hsl(var(--primary)); }
+.civic-service-shell footer .civic-identity { font-size: 1.125rem; }
+
+.civic-title {
+  font: 650 clamp(2.15rem, 3.8vw, 3.375rem)/1.07 var(--app-font-sans);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
-.civic-service-disclosure summary {
-  font-size: 20px;
+.civic-intro-text {
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.5;
+  margin-top: .75rem;
+  color: hsl(var(--muted-foreground));
+  text-wrap: pretty;
 }
-.civic-service-disclosure summary::marker {
-  color: hsl(var(--primary));
-}
-@media (min-width: 768px) {
-  .civic-service-paths h3 {
-    font-size: clamp(1.125rem, 1.62vw, 1.5rem);
-  }
-  .civic-service-paths > a + a {
-    border-top: 0;
-    border-left: 1px solid hsl(var(--border));
-    padding-top: 8px;
-  }
-}
-@media (max-width: 639px) {
-  .civic-service-shell > header > div {
-    min-height: 64px;
-  }
-}
+.civic-service-shell[data-atlas="false"] :where(main) :where(h2,h3) { text-wrap: pretty; }

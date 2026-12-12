@@ -1,0 +1,71 @@
+{
+  "versione": "LT079160-2025-v01",
+  "crs_misure": 32633,
+  "contorno": "ISTAT 01-01-2025",
+  "stato": "stima indiretta per tutte le sezioni 1-77",
+  "totale_comune_mq": 160843074.74398622,
+  "entro_150_m_mq": 41797543.1074192,
+  "pct_entro_150m": 25.98653574233663,
+  "civici_usati": 21617,
+  "voci_usate": 912,
+  "pct_concordanza_vicino": 94.14389291689905,
+  "supporto": {
+    "medio": 48,
+    "basso": 26,
+    "debole": 3
+  },
+  "modello": {
+    "sezioni": 77,
+    "non_valide": 0,
+    "vuote": 0,
+    "topologia_contigua": true,
+    "area_kmq": 160.843074744,
+    "coppie_sovrapposte": 0,
+    "sovrapposizioni_mq": 0.0,
+    "scoperto_mq": 3e-08,
+    "esterno_mq": 0.0,
+    "buchi": 0,
+    "punti_distinti": 21516,
+    "punti_esterni_alla_sezione": 0
+  },
+  "geojson": {
+    "sezioni": 77,
+    "non_valide": 0,
+    "vuote": 0,
+    "topologia_contigua": true,
+    "area_kmq": 160.843074744,
+    "coppie_sovrapposte": 0,
+    "sovrapposizioni_mq": 0.0,
+    "scoperto_mq": 0.0,
+    "esterno_mq": 0.00045038,
+    "buchi": 0,
+    "punti_distinti": 21516,
+    "punti_esterni_alla_sezione": 0
+  },
+  "zip": {
+    "sezioni": 77,
+    "non_valide": 0,
+    "vuote": 0,
+    "topologia_contigua": true,
+    "area_kmq": 160.843074744,
+    "coppie_sovrapposte": 0,
+    "sovrapposizioni_mq": 0.0,
+    "scoperto_mq": 3e-08,
+    "esterno_mq": 0.0,
+    "buchi": 0,
+    "punti_distinti": 21516,
+    "punti_esterni_alla_sezione": 0
+  },
+  "2011": {
+    "unita": 208,
+    "con_civici": 170,
+    "con_piu_sezioni_su_civici": 98,
+    "con_piu_sezioni_su_area": 138
+  },
+  "2021": {
+    "unita": 318,
+    "con_civici": 203,
+    "con_piu_sezioni_su_civici": 105,
+    "con_piu_sezioni_su_area": 199
+  }
+}

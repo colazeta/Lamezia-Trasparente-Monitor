@@ -1,5 +1,14 @@
+import { CIVIC_RESULT_KIND_LABELS, MIN_CIVIC_QUERY_LENGTH, useCivicMatches } from "./useCivicMatches";
+export { useCommandPalette, openCivicSearch } from "./searchLauncher";
+import { Content as DialogPanel } from "@radix-ui/react-dialog";
 import { defaultFilter } from "cmdk";
-import { useEffect, useState, useCallback } from "react";
+import {
+  useEffect,
+  useState,
+  useCallback,
+  useRef,
+  type ReactNode,
+} from "react";
 import { useLocation } from "wouter";
 import {
   BookOpen,
@@ -11,14 +20,16 @@ import {
   LoaderCircle,
   Search,
   UserRound,
+  X,
 } from "lucide-react";
 import {
   COMMAND_PALETTE_GROUPS,
+  publicSectionLabel,
   getNavItemStateLabel,
   type NavItem,
 } from "@/components/layout/navSections";
 import {
-  CommandDialog,
+  Command,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -26,8 +37,16 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogClose,
+  DialogDescription,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import type { CivicSearchResult } from "@/lib/civicSearchIndex";
+import "./civicSearch.css";
 
 interface PaletteItem {
   href: string;
@@ -40,22 +59,15 @@ interface PaletteItem {
 
 const SUPPORT_ITEMS: PaletteItem[] = [
   { href: "/", label: "Home", icon: Home, group: "Navigazione" },
-  {
-    href: "/guida",
-    label: "Centro guida",
-    icon: BookOpen,
-    group: "Navigazione",
-    keywords: "guida aiuto metodo uso sito",
-  },
 ];
 
 function toPaletteItem(item: NavItem, group: string): PaletteItem {
   return {
     href: item.href,
-    label: item.label,
+    label: publicSectionLabel(item.href, item.label),
     icon: item.icon,
     group,
-    keywords: item.keywords,
+    keywords: [item.label, item.keywords].join(" "),
     statusLabel:
       item.state === "available" ? undefined : getNavItemStateLabel(item),
   };
@@ -74,14 +86,15 @@ const GROUPS = Array.from(new Set(ALL_ITEMS.map((item) => item.group)));
 const RECENTS_STORAGE_KEY = "lt-command-palette-recents";
 const RECENTS_MAX = 5;
 const RECENTS_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
-const MIN_CIVIC_QUERY_LENGTH = 2;
 const CIVIC_SEARCH_LIMIT = 12;
 
 // The civic index has already ranked these results. Keep that order when
 // cmdk also sorts the surrounding, independently matched navigation items.
 const filterPalette: typeof defaultFilter = (value, search, keywords) => {
   const match = /^civic-result:(\d{2}) /.exec(value);
-  return match ? 1 - Number(match[1]) / 100 : defaultFilter(value, search, keywords);
+  return match
+    ? 1 - Number(match[1]) / 100
+    : defaultFilter(value, search, keywords);
 };
 
 const CIVIC_RESULT_ICONS: Record<CivicSearchResult["kind"], React.ElementType> =
@@ -92,14 +105,6 @@ const CIVIC_RESULT_ICONS: Record<CivicSearchResult["kind"], React.ElementType> =
     organo: Landmark,
     persona: UserRound,
   };
-
-const CIVIC_RESULT_KIND_LABELS: Record<CivicSearchResult["kind"], string> = {
-  seduta: "Seduta",
-  proposta: "Proposta civica",
-  dataset: "Dataset",
-  organo: "Organo istituzionale",
-  persona: "Profilo pubblico",
-};
 
 interface RecentEntry {
   href: string;
@@ -151,77 +156,95 @@ function recordRecent(href: string) {
   }
 }
 
-type CivicSearchState =
-  | { status: "idle" }
-  | { status: "loading"; query: string }
-  | { status: "ready"; query: string; results: CivicSearchResult[] }
-  | { status: "error"; query: string };
-
-interface CommandPaletteProps {
+interface SearchDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
+function SearchDialog({
+  open,
+  onOpenChange,
+  children,
+}: SearchDialogProps & { children: ReactNode }) {
+  // There can be several launchers on the same page, including keyboard shortcuts.
+  const launcher = useRef<HTMLElement | null>(null);
+  const openedAt = useRef("");
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogPortal>
+        <DialogOverlay className="z-[150] bg-slate-950/50 backdrop-blur-sm" />
+        <DialogPanel
+          className="civic-search-panel"
+          onOpenAutoFocus={() => {
+            openedAt.current = window.location.href;
+            const active = document.activeElement;
+            launcher.current = active instanceof HTMLElement ? active : null;
+          }}
+          onCloseAutoFocus={(event) => {
+            if (openedAt.current !== window.location.href) {
+              // Radix restores focus after the router has already entered the page.
+              event.preventDefault();
+              if (
+                document.activeElement === document.body ||
+                document.activeElement === launcher.current
+              ) {
+                document
+                  .getElementById("contenuto-principale")
+                  ?.focus({ preventScroll: true });
+              }
+              return;
+            }
+            if (launcher.current?.isConnected) {
+              event.preventDefault();
+              launcher.current.focus({ preventScroll: true });
+            }
+          }}
+        >
+          <DialogTitle className="sr-only">Ricerca globale</DialogTitle>
+          <Command filter={filterPalette} label="Cerca nel sito">
+            {children}
+          </Command>
+          <DialogClose
+            aria-label="Chiudi ricerca"
+            className="absolute right-2 top-2 grid size-11 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            <X className="size-5" aria-hidden="true" />
+          </DialogClose>
+          <DialogDescription className="border-t border-border bg-muted/40 px-5 py-3 leading-5">
+            Cerca tra sedute, titoli di proposte civiche, profili pubblici,
+            organi, dati e sezioni del sito. La ricerca non copre tutti i
+            documenti ufficiali.
+          </DialogDescription>
+        </DialogPanel>
+      </DialogPortal>
+    </Dialog>
+  );
+}
+
+export function CommandPalette({
+  open,
+  onOpenChange,
+  initialQuery = "",
+}: SearchDialogProps & { initialQuery?: string }) {
   const [, navigate] = useLocation();
   const [recents, setRecents] = useState<RecentEntry[]>([]);
-  const [query, setQuery] = useState("");
-  const [civicSearch, setCivicSearch] = useState<CivicSearchState>({
-    status: "idle",
-  });
+  const [query, setQuery] = useState(initialQuery);
   const normalizedQuery = query.trim();
-  // An effect starts the search, but render already rejects the previous query's results.
-  const currentSearch: CivicSearchState =
-    !open || normalizedQuery.length < MIN_CIVIC_QUERY_LENGTH
-      ? { status: "idle" }
-      : civicSearch.status !== "idle" && civicSearch.query === normalizedQuery
-        ? civicSearch
-        : { status: "loading", query: normalizedQuery };
+  const currentSearch = useCivicMatches(open ? normalizedQuery : "", CIVIC_SEARCH_LIMIT);
   const civicSearchStatus = currentSearch.status;
   const civicResults =
     currentSearch.status === "ready" ? currentSearch.results : [];
 
   useEffect(() => {
     if (open) {
+      setQuery(initialQuery);
       setRecents(readRecents());
       return;
     }
 
     setQuery("");
-    setCivicSearch({ status: "idle" });
-  }, [open]);
-
-  useEffect(() => {
-    const normalizedQuery = query.trim();
-    if (!open || normalizedQuery.length < MIN_CIVIC_QUERY_LENGTH) {
-      setCivicSearch({ status: "idle" });
-      return;
-    }
-
-    let active = true;
-    setCivicSearch({ status: "loading", query: normalizedQuery });
-
-    const timeout = window.setTimeout(() => {
-      import("@/lib/civicSearchIndex")
-        .then(({ searchCivicIndex }) => {
-          if (!active) return;
-          setCivicSearch({
-            status: "ready",
-            query: normalizedQuery,
-            results: searchCivicIndex(normalizedQuery, CIVIC_SEARCH_LIMIT),
-          });
-        })
-        .catch(() => {
-          if (!active) return;
-          setCivicSearch({ status: "error", query: normalizedQuery });
-        });
-    }, 120);
-
-    return () => {
-      active = false;
-      window.clearTimeout(timeout);
-    };
-  }, [open, query]);
+  }, [open, initialQuery]);
 
   const runCommand = useCallback(
     (href: string) => {
@@ -246,22 +269,20 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           : "";
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange} commandFilter={filterPalette}>
-      <DialogTitle className="sr-only">Ricerca globale</DialogTitle>
-      <DialogDescription className="sr-only">
-        Cerca nelle sedute pubblicate, nelle sezioni, negli organi, nei profili
-        istituzionali, nei dataset e nei titoli delle proposte civiche con fonti
-        pubbliche. La ricerca non copre tutti i documenti ufficiali.
-      </DialogDescription>
+    <SearchDialog open={open} onOpenChange={onOpenChange}>
       <CommandInput
         onValueChange={setQuery}
         placeholder="Cerca un tema, una seduta, una persona..."
+        enterKeyHint="search"
         value={query}
       />
       <p aria-live="polite" className="sr-only">
         {civicLiveMessage}
       </p>
-      <CommandList className="max-h-[420px]">
+      <CommandList
+        label="Risultati della ricerca"
+        className="max-h-[55dvh] overscroll-contain"
+      >
         {!hasCivicQuery ? (
           <CommandEmpty>
             {query.trim().length === 1
@@ -311,24 +332,29 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             ) : null}
             {civicResults.map((result, rank) => {
               const Icon = CIVIC_RESULT_ICONS[result.kind];
+              // Let cmdk register new results for keyboard selection, even
+              // though the group stays mounted for loading and empty states.
               return (
                 <CommandItem
-                  forceMount
+                  forceMount={false}
                   key={result.id}
                   className="min-h-11"
                   onSelect={() => runCommand(result.href)}
                   value={`civic-result:${String(rank).padStart(2, "0")} ${result.id}`}
                 >
-                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
+                  <Icon
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-primary"
+                  />
                   <span className="min-w-0 flex-1">
-                    <span className="block break-words whitespace-normal font-medium">
+                    <span className="block break-words whitespace-normal font-semibold">
                       {result.label}
                     </span>
-                    <span className="block break-words whitespace-normal text-xs text-muted-foreground">
+                    <span className="mt-1 block break-words whitespace-normal text-sm text-muted-foreground">
                       {result.detail}
                     </span>
                     <span className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                      <span className="font-semibold">
+                      <span className="font-semibold text-primary">
                         {CIVIC_RESULT_KIND_LABELS[result.kind]}
                       </span>
                       <span className="break-words whitespace-normal">
@@ -372,7 +398,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             </CommandItem>
           </CommandGroup>
         ) : null}
-        {recentItems.length > 0 && (
+        {!normalizedQuery && recentItems.length > 0 && (
           <CommandGroup heading="Recenti">
             {recentItems.map((item) => (
               <CommandItem
@@ -382,9 +408,9 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
               >
                 <Clock className="h-4 w-4 text-muted-foreground" />
                 <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-                  <span className="truncate">{item.label}</span>
+                  <span>{item.label}</span>
                   {item.statusLabel ? (
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {item.statusLabel}
                     </span>
                   ) : null}
@@ -425,9 +451,9 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                         >
                           <Icon className="h-4 w-4 text-muted-foreground" />
                           <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
-                            <span className="truncate">{item.label}</span>
+                            <span>{item.label}</span>
                             {item.statusLabel ? (
-                              <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                              <span className="text-xs font-medium text-muted-foreground">
                                 {item.statusLabel}
                               </span>
                             ) : null}
@@ -441,42 +467,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             })
           : null}
       </CommandList>
-    </CommandDialog>
-  );
-}
-
-export function useCommandPalette() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const down = (e: KeyboardEvent) => {
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || e.key === "/") {
-        const target = e.target as HTMLElement;
-        if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") return;
-        e.preventDefault();
-        setOpen((prev) => !prev);
-      }
-    };
-    document.addEventListener("keydown", down);
-    return () => document.removeEventListener("keydown", down);
-  }, []);
-
-  return { open, setOpen };
-}
-
-export function SearchTrigger({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      onClick={onClick}
-      aria-label="Cerca (Ctrl+K)"
-      className="hidden items-center gap-2 rounded-md border border-card-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground shadow-[var(--shadow-card)] transition-colors hover:bg-muted/45 hover:text-foreground md:flex"
-    >
-      <Search className="h-3.5 w-3.5" />
-      <span>Cerca...</span>
-      <kbd className="ml-1 hidden items-center gap-0.5 rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium lg:flex">
-        <span>Ctrl</span>
-        <span>K</span>
-      </kbd>
-    </button>
+    </SearchDialog>
   );
 }

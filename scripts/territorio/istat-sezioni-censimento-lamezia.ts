@@ -59,6 +59,10 @@ const LAMEZIA_COMUNE = 'Lamezia Terme';
 const LAMEZIA_ISTAT_CODE = '079160';
 const geometryZipUrl = 'https://www.istat.it/storage/cartografia/basi_territoriali/2021/R18_21.zip';
 const variablesZipUrl = 'https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip';
+const variables2021Url = 'https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2021.zip';
+const variables2021Name = 'Dati_regionali_2021.zip';
+const workbook2021Name = 'R18_indicatori_2021_sezioni.xlsx';
+const variables2021Dir = path.join(repoRoot, 'data', 'raw', 'territorio', 'istat', 'censimento_2021_sezioni_calabria');
 const geometryZipName = 'R18_21.zip';
 const variablesZipName = 'Dati_regionali_2023.zip';
 const variablesWorkbookName = 'R18_Calabria_2023_sezioni.xlsx';
@@ -88,7 +92,7 @@ function usage(): string {
     '  --geometry-raw-dir <path>         Override geometry raw directory',
     '  --variables-raw-dir <path>        Override variables raw directory',
     '  --processed-dir <path>            Override processed output directory',
-    '  --max-indicators <number>         Maximum variable columns copied into each feature (default: 40)',
+    '  --max-indicators <number>         Exploratory sampler only, requires a separate --processed-dir',
     '  --include-fictitious             Keep ISTAT fictitious sections 888888x and 999999x',
     '  --force                          Redownload, re-extract or overwrite generated outputs',
     '  --help                           Show this help',
@@ -112,6 +116,7 @@ function parseArgs(argv: string[]): CliOptions {
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     const next = argv[index + 1];
+    if (arg === '--') continue;
     if (arg === '--help') {
       console.log(usage());
       process.exit(0);
@@ -192,6 +197,7 @@ async function downloadFile(url: string, targetPath: string, force: boolean): Pr
   await pipeline(Readable.fromWeb(response.body as unknown as ReadableStream<Uint8Array>), createWriteStream(tmpPath));
   const downloaded = await stat(tmpPath);
   if (downloaded.size === 0) throw new Error('Download failed: downloaded file is empty');
+  await runCommand('unzip', ['-tqq', tmpPath]);
   await rename(tmpPath, targetPath);
   console.log(`Saved ${targetPath} (${formatBytes(downloaded.size)})`);
 }
@@ -220,12 +226,12 @@ async function extractZipEntry(zipPath: string, entryName: string, targetPath: s
     await verifyFile(targetPath);
     return;
   }
-  const tempDir = await mkdtemp(path.join(tmpdir(), 'istat-zip-'));
+  await mkdir(path.dirname(targetPath), { recursive: true });
+  const tempDir = await mkdtemp(path.join(path.dirname(targetPath), '.istat-zip-'));
   try {
-    await runCommand('tar', ['-xf', zipPath, '-C', tempDir, entryName]);
+    await runCommand('unzip', ['-q', zipPath, entryName, '-d', tempDir]);
     const extractedPath = path.join(tempDir, ...entryName.split('/'));
-    await mkdir(path.dirname(targetPath), { recursive: true });
-    await rm(targetPath, { force: true });
+    await verifyFile(extractedPath);
     await rename(extractedPath, targetPath);
     await verifyFile(targetPath);
   } finally {
@@ -238,6 +244,9 @@ async function extractSources(options: CliOptions): Promise<void> {
   const variablesZipPath = path.join(options.variablesRawDir, variablesZipName);
   await verifyFile(geometryZipPath);
   await verifyFile(variablesZipPath);
+  const zip2021 = path.join(variables2021Dir, variables2021Name);
+  await verifyFile(zip2021);
+  await extractZipEntry(zip2021, workbook2021Name, path.join(variables2021Dir, workbook2021Name), options.force);
   for (const entryName of geometryEntries) {
     await extractZipEntry(geometryZipPath, entryName, path.join(options.geometryRawDir, 'extracted', ...entryName.split('/')), options.force);
   }
@@ -249,12 +258,19 @@ async function convertGeometry(options: CliOptions): Promise<string> {
   const geoJsonPath = options.geometryGeoJsonPath ?? path.join(options.geometryRawDir, geometryGeoJsonName);
   await verifyFile(sourceShpPath);
   await mkdir(path.dirname(geoJsonPath), { recursive: true });
-  if (options.force) await rm(geoJsonPath, { force: true });
   if (!options.force && (await exists(geoJsonPath))) {
     await verifyFile(geoJsonPath);
     return geoJsonPath;
   }
-  await runCommand('ogr2ogr', ['-f', 'GeoJSON', '-t_srs', 'EPSG:4326', geoJsonPath, sourceShpPath]);
+  const stage = await mkdtemp(path.join(path.dirname(geoJsonPath), '.istat-geometry-'));
+  try {
+    const candidate = path.join(stage, geometryGeoJsonName);
+    await runCommand('ogr2ogr', ['-f', 'GeoJSON', '-where', 'PRO_COM = 79160', '-t_srs', 'EPSG:4326', candidate, sourceShpPath]);
+    await verifyFile(candidate);
+    await rename(candidate, geoJsonPath);
+  } finally {
+    await rm(stage, { recursive: true, force: true });
+  }
   await verifyFile(geoJsonPath);
   return geoJsonPath;
 }
@@ -591,13 +607,26 @@ export async function run(argv = process.argv.slice(2)): Promise<void> {
   if (options.download) {
     await downloadFile(geometryZipUrl, geometryZipPath, options.force);
     await verifyFile(geometryZipPath);
+    await downloadFile(variables2021Url, path.join(variables2021Dir, variables2021Name), options.force);
     await downloadFile(variablesZipUrl, variablesZipPath, options.force);
     await verifyFile(variablesZipPath);
   }
   if (options.extract) await extractSources(options);
   let geometryGeoJsonPath = options.geometryGeoJsonPath ?? path.join(options.geometryRawDir, geometryGeoJsonName);
   if (options.convertGeometry) geometryGeoJsonPath = await convertGeometry(options);
-  if (options.prepare) await prepareProcessedLayer(options, geometryGeoJsonPath);
+  if (!options.prepare) return;
+  if (options.processedDir !== processedDirDefault) {
+    // The exploratory column sampler is confined to a separate output directory.
+    await prepareProcessedLayer(options, geometryGeoJsonPath);
+    return;
+  }
+  if (options.includeFictitious)
+    throw new Error('Review fictitious sections only in a separate --processed-dir');
+  await runCommand(process.execPath, [
+    ...process.execArgv, path.join(path.dirname(scriptPath), 'istat-sezioni-censimento-lamezia-materialize.ts'),
+    '--geometry-geojson', geometryGeoJsonPath,
+    '--variables-xlsx', options.variablesXlsxPath ?? path.join(options.variablesRawDir, variablesWorkbookName),
+  ]);
 }
 
 if (path.resolve(process.argv[1] ?? '') === scriptPath) {

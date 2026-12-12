@@ -51,8 +51,6 @@ const COMMISSION_III_MID_SEPTEMBER_ARCHIVED_DOCUMENT_URL =
   "/data/public/albo/documents/2026/3de7a9e3185b36116474d8ecb3bed1c425b7395af5e85c9bb83bb16ca082e8d0.pdf";
 const COUNCIL_SESSION_EVIDENCE_URL =
   "https://albo.tinnvision.cloud/allegati/2026_2755_6_ALLEG?ente=00301390795";
-const COUNCIL_SESSION_EVIDENCE_ARCHIVE_URL =
-  "/data/public/albo/documents/2026/e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5.pdf";
 const COUNCIL_PROJECTS_OF_LIFE_URL =
   "https://www.comune.lamezia-terme.cz.it/it/news/115163/lamezia-amministrazione-comunale-su-disabilita-sottoscritti-142-progetti-di-vita-ora-rafforziamo-rete-territoriale";
 const COUNCIL_CITY_ONE_RECORDING_URL =
@@ -70,6 +68,10 @@ const COMMISSION_IV_DECEMBER_SPORT_LAMEZIATERME_URL =
   "https://www.lameziaterme.it/natale-piazze-di-lamezia-diventano-palestre-cielo-aperto/";
 const COMMISSION_IV_DECEMBER_SPORT_LAMETINO_URL =
   "https://www.lametino.it/eventi/natale-a-lamezia-tre-domeniche-di-sport-nelle-piazze-per-bambini-e-famiglie.html";
+const COMMISSION_IV_DECEMBER_SPORT_CORRIERE_LAMEZIA_URL =
+  "https://www.corrieredilamezia.it/attualita/2026_12_10/a-natale-le-piazze-di-lamezia-diventano-palestre-a-cielo-aperto-lorena-e-mastroianni-tre-domeniche-di-sport-per-bambini-e-famiglie_69048/";
+const COMMISSION_IV_DECEMBER_SPORT_IL_DISPACCIO_URL =
+  "https://ildispaccio.it/calabria/catanzaro/2026/12/10/a-natale-le-piazze-di-lamezia-diventano-palestre-a-cielo-aperto-lorena-e-mastroianni-tre-domeniche-di-sport-per-bambini-e-famiglie";
 const SERRA_ANNUNZIATA_LAMETINO_URL =
   "https://www.lametino.it/ultime/lamezia-consigliera-serratore-presenta-mozione-su-rifiuti-e-sicurezza-in-localita-serra-e-annunziata.html";
 const COMMISSION_I_MOTION_LAMETINO_URL =
@@ -411,6 +413,8 @@ const DECEMBER_3_EVENING_COMMISSION_RESEARCHED_AT = "2026-12-03T18:15:26+01:00";
 const DECEMBER_4_COMMISSION_RESEARCHED_AT = "2026-12-04T18:17:00+01:00";
 const DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT =
   "2026-12-10T17:31:41+01:00";
+const DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT =
+  "2026-12-12T05:36:04+01:00";
 const COMMISSION_V_NOVEMBER_27_RESEARCHED_AT =
   LATE_NOVEMBER_COMMISSION_RESEARCHED_AT;
 
@@ -445,9 +449,9 @@ const december2And3CommissionContextResearch: CouncilSessionV0ContextResearch =
 const december9To11IVCommissionContextResearch: CouncilSessionV0ContextResearch =
   {
     status: "reviewed_matches",
-    checkedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+    checkedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
     searchNote:
-      "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta delle pagine originali di LameziaInforma, LameziaTerme.it e il Lametino e dal controllo di Comune e Albo. Le tre pagine del 10 dicembre descrivono la stessa iniziativa di tre domeniche sportive nel cartellone natalizio e citano l'assessore allo Sport Salvatore Pirelli, elementi coincidenti con il secondo punto dell'ordine del giorno ufficiale della IV Commissione. Nessuna pagina menziona la Commissione o una data di seduta: i collegamenti sono quindi classificati soltanto `agenda_item` e non provano programmazione, svolgimento, trattazione, votazioni o esiti. Le tre testate riprendono la stessa comunicazione dei consiglieri Antonio Lorena e Davide Mastroianni e non costituiscono conferme indipendenti. La convocazione programma sedute il 9, 10 e 11 dicembre con un'agenda comune senza associare i singoli punti a una data; i collegamenti sono pertanto mostrati nelle tre schede della IV Commissione, senza inferire in quale seduta il tema sia stato trattato. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione. La finestra resta aperta fino alla chiusura dei sette giorni.",
+      "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta delle pagine originali di LameziaInforma, LameziaTerme.it, il Lametino, Corriere di Lamezia e IlDispaccio e dal controllo di Comune e Albo. Le cinque pagine del 10 dicembre descrivono la stessa iniziativa di tre domeniche sportive nel cartellone natalizio e citano l'assessore allo Sport Salvatore Pirelli, elementi coincidenti con il secondo punto dell'ordine del giorno ufficiale della IV Commissione. Nessuna pagina menziona la Commissione o una data di seduta: i collegamenti sono quindi classificati soltanto `agenda_item` e non provano programmazione, svolgimento, trattazione, votazioni o esiti. Le cinque testate riprendono la stessa comunicazione dei consiglieri Antonio Lorena e Davide Mastroianni e non costituiscono conferme indipendenti. La convocazione programma sedute il 9, 10 e 11 dicembre con un'agenda comune senza associare i singoli punti a una data; i collegamenti sono pertanto mostrati nelle tre schede della IV Commissione, senza inferire in quale seduta il tema sia stato trattato. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione. La finestra resta aperta fino alla chiusura dei sette giorni.",
     articles: [
       {
         title:
@@ -458,7 +462,7 @@ const december9To11IVCommissionContextResearch: CouncilSessionV0ContextResearch 
         relationship: "agenda_item",
         relevanceNote:
           "Descrive tre iniziative sportive del cartellone natalizio e cita l'assessore allo Sport Salvatore Pirelli, coincidenti con il secondo punto dell'ordine del giorno ufficiale. Non menziona la Commissione o una seduta e non certifica trattazione o esiti.",
-        reviewedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+        reviewedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
       },
       {
         title:
@@ -469,7 +473,7 @@ const december9To11IVCommissionContextResearch: CouncilSessionV0ContextResearch 
         relationship: "agenda_item",
         relevanceNote:
           "Riprende la stessa iniziativa sulle tre domeniche sportive del cartellone natalizio e cita l'assessore Salvatore Pirelli. La pagina non identifica la IV Commissione o una specifica seduta e resta una fonte editoriale tematica.",
-        reviewedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+        reviewedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
       },
       {
         title:
@@ -480,7 +484,29 @@ const december9To11IVCommissionContextResearch: CouncilSessionV0ContextResearch 
         relationship: "agenda_item",
         relevanceNote:
           "Ripubblica la comunicazione sulle iniziative sportive natalizie con il riferimento all'assessore Salvatore Pirelli. Non collega l'iniziativa ai lavori della Commissione e non prova programmazione, svolgimento o risultati della seduta.",
-        reviewedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+        reviewedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
+      },
+      {
+        title:
+          "A Natale le piazze di Lamezia diventano palestre a cielo aperto. Lorena e Mastroianni: “Tre domeniche di sport per bambini e famiglie”",
+        url: COMMISSION_IV_DECEMBER_SPORT_CORRIERE_LAMEZIA_URL,
+        publisher: "Corriere di Lamezia",
+        publishedAt: "2026-12-10",
+        relationship: "agenda_item",
+        relevanceNote:
+          "Ripubblica la stessa comunicazione sulle tre iniziative sportive del cartellone natalizio e cita l'assessore Salvatore Pirelli. Non menziona la IV Commissione o una specifica seduta e non certifica trattazione o esiti.",
+        reviewedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
+      },
+      {
+        title:
+          "A Natale le piazze di Lamezia diventano palestre a cielo aperto. Lorena e Mastroianni: “Tre domeniche di sport per bambini e famiglie”",
+        url: COMMISSION_IV_DECEMBER_SPORT_IL_DISPACCIO_URL,
+        publisher: "IlDispaccio",
+        publishedAt: "2026-12-10T08:54:00+01:00",
+        relationship: "agenda_item",
+        relevanceNote:
+          "Ripubblica la comunicazione firmata dai consiglieri Antonio Lorena e Davide Mastroianni sulle tre iniziative sportive natalizie con il riferimento all'assessore Salvatore Pirelli. Non collega il contenuto alla IV Commissione o a una seduta e non prova programmazione, svolgimento o risultati.",
+        reviewedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
       },
     ],
     media: [],
@@ -2737,13 +2763,15 @@ const councilProvenance: CouncilSessionV0Provenance = {
       publicationNumber: "2026/2755",
       sourceLabel: "Albo Pretorio Comune di Lamezia Terme",
       sourceUrl: COUNCIL_SESSION_EVIDENCE_URL,
-      archivedDocumentUrl: COUNCIL_SESSION_EVIDENCE_ARCHIVE_URL,
+      // Preserve the digest of the evidence originally checked. The file at
+      // the same official URL changed on 31 August (5f71014e).
+      archivedDocumentUrl: null,
       documentSha256:
         "e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5",
       retrievedAt: COUNCIL_CONTEXT_RESEARCHED_AT,
       reviewedAt: COUNCIL_CONTEXT_RESEARCHED_AT,
       verificationNote:
-        "La determinazione conferma la seduta del 13 agosto 2026 e l'approvazione di uno specifico debito fuori bilancio; non documenta orario, ordine del giorno completo, presenze o tutte le votazioni.",
+        "La determinazione conferma la seduta del 13 agosto 2026 e l’approvazione di uno specifico debito fuori bilancio. Non documenta orario, ordine del giorno completo, presenze o tutte le votazioni. La copia verificata all’epoca non è più disponibile nell’archivio del portale.",
     },
     {
       publicationNumber: "2026/2829",

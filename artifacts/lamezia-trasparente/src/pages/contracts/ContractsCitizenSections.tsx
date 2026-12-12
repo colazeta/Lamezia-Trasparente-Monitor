@@ -1,48 +1,20 @@
-import { useMemo, type ComponentType, type ReactNode } from "react";
+import {
+  lotOf,
+  referenceDay,
+  type ContractReferences,
+} from "@/lib/contractIndex";
+import {
+  decisionLabel,
+  getJourney,
+  type Journeys,
+} from "@/lib/contractJourney";
+import { civilDayKey } from "@/components/civic/CivicDateStamp";
+import { formatDate, formatEuro } from "./contractValues";
+import { useMemo, type ReactNode } from "react";
 import type { Contract } from "@workspace/api-client-react";
-import {
-  AlertCircle,
-  CalendarDays,
-  Euro,
-  FileText,
-  Gavel,
-  Repeat2,
-  Users,
-} from "lucide-react";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
-
-import { Badge } from "@/components/ui/badge";
+import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import {
-  supplierKey,
-  type AttentionSignal,
-} from "./contractCitizenSignals";
-
-function formatEuro(value: number, compact = false): string {
-  return new Intl.NumberFormat("it-IT", {
-    style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: compact ? 1 : 0,
-    notation: compact ? "compact" : "standard",
-  }).format(value);
-}
-
-function formatDate(value: string | null | undefined) {
-  if (!value) return "—";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "—"
-    : format(date, "dd MMM yyyy", { locale: it });
-}
+import { supplierKey, type AttentionSignal } from "./contractCitizenSignals";
 
 export function FilterGroup({
   label,
@@ -53,7 +25,7 @@ export function FilterGroup({
 }) {
   return (
     <div>
-      <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <div className="mb-1.5 text-sm font-semibold text-foreground">
         {label}
       </div>
       {children}
@@ -62,34 +34,43 @@ export function FilterGroup({
 }
 
 export function CitizenSummary({
+  journeys,
+  refs,
   contracts,
   loading,
 }: {
+  refs?: ContractReferences;
+  journeys?: Journeys;
   contracts: Contract[];
   loading: boolean;
 }) {
   const stats = useMemo(() => {
+    const awards = contracts.filter(
+      (c) => getJourney(c, journeys)?.awardAmount != null,
+    ).length;
     const knownAmounts = contracts.filter((contract) => contract.amount > 0);
     const totalAmount = knownAmounts.reduce(
       (sum, contract) => sum + contract.amount,
       0,
     );
-    const suppliers = new Set(
-      contracts
-        .map((contract) => supplierKey(contract.supplier))
-        .filter((value): value is string => Boolean(value)),
-    );
+    const knownSuppliers = contracts
+      .map((contract) => supplierKey(contract.supplier))
+      .filter((value): value is string => Boolean(value));
     const years = contracts
-      .map((contract) => new Date(contract.awardDate).getFullYear())
-      .filter((year) => Number.isFinite(year));
+      .map((contract) => civilDayKey(referenceDay(contract, refs)))
+      .filter((day): day is string => day != null)
+      .map((day) => Number(day.slice(0, 4)));
     const minYear = years.length > 0 ? Math.min(...years) : null;
     const maxYear = years.length > 0 ? Math.max(...years) : null;
 
     return {
+      awards,
+      lots: contracts.filter((c) => lotOf(c, refs) != null).length,
       total: contracts.length,
       knownAmountCount: knownAmounts.length,
       totalAmount,
-      suppliers: suppliers.size,
+      suppliers: new Set(knownSuppliers).size,
+      missingSuppliers: contracts.length - knownSuppliers.length,
       period:
         minYear == null || maxYear == null
           ? "—"
@@ -97,63 +78,69 @@ export function CitizenSummary({
             ? String(minYear)
             : `${minYear}–${maxYear}`,
     };
-  }, [contracts]);
+  }, [contracts, refs, journeys]);
 
-  if (loading) {
-    return (
-      <div className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-28 rounded-2xl" />
-        ))}
-      </div>
-    );
-  }
+  if (loading) return <Skeleton className="my-4 h-20" />;
 
   return (
-    <section aria-label="Quadro sintetico" className="mb-10">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <SummaryCard icon={FileText} label="Contratti nel perimetro" value={String(stats.total)} />
-        <SummaryCard
-          icon={Euro}
-          label="Valore rilevato"
-          value={stats.knownAmountCount > 0 ? formatEuro(stats.totalAmount, true) : "—"}
-          sub={
-            stats.knownAmountCount > 0
-              ? `importo disponibile per ${stats.knownAmountCount} contratti`
-              : "nessun importo esplicito"
-          }
-        />
-        <SummaryCard icon={Users} label="Operatori economici" value={String(stats.suppliers)} />
-        <SummaryCard icon={CalendarDays} label="Periodo osservato" value={stats.period} />
-      </div>
+    <section aria-label="Quadro sintetico" className="contract-stats">
+      <details>
+        <summary>
+          <span>
+            <strong>{stats.total}</strong>{" "}
+            <span>{stats.total === 1 ? "contratto" : "contratti"}</span>
+          </span>
+          <span>
+            {stats.knownAmountCount ? (
+              <>
+                <strong>{formatEuro(stats.totalAmount)}</strong>
+                <span>
+                  Valore rilevato su {stats.knownAmountCount}{" "}
+                  {stats.knownAmountCount === 1 ? "contratto" : "contratti"}
+                </span>
+              </>
+            ) : stats.lots ? (
+              <span>
+                <strong>{stats.lots}</strong>{" "}
+                {stats.lots === 1
+                  ? "lotto con valore ANAC"
+                  : "lotti con valore ANAC"}
+              </span>
+            ) : (
+              <span>Importi non disponibili</span>
+            )}
+          </span>
+          <span className="contract-stats-more">
+            Dettagli <ChevronDown size={16} aria-hidden="true" />
+          </span>
+        </summary>
+        <div
+          className="contract-stats-extra"
+          role="group"
+          aria-label="Contratti nel perimetro"
+        >
+          <div>
+            <strong>{stats.suppliers || "—"}</strong>
+            <span>Operatori economici</span>
+            {stats.missingSuppliers > 0 && (
+              <small>
+                nome assente in {stats.missingSuppliers}{" "}
+                {stats.missingSuppliers === 1 ? "contratto" : "contratti"}
+              </small>
+            )}
+          </div>
+          <div>
+            <strong>{stats.period}</strong>
+            <span>Periodo osservato</span>
+          </div>
+          {journeys && (
+            <div>
+              <strong>{stats.awards}</strong>con importo di aggiudicazione
+            </div>
+          )}
+        </div>
+      </details>
     </section>
-  );
-}
-
-function SummaryCard({
-  icon: Icon,
-  label,
-  value,
-  sub,
-}: {
-  icon: ComponentType<{ className?: string }>;
-  label: string;
-  value: string;
-  sub?: string;
-}) {
-  return (
-    <div className="rounded-2xl border border-card-border bg-card p-5 shadow-sm">
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-        <Icon className="h-4 w-4" />
-      </div>
-      <div className="mt-4 font-display text-2xl font-bold tracking-tight tabular-nums text-foreground">
-        {value}
-      </div>
-      <div className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {label}
-      </div>
-      {sub ? <p className="mt-1 text-xs text-muted-foreground">{sub}</p> : null}
-    </div>
   );
 }
 
@@ -166,246 +153,201 @@ export function AttentionContracts({
   loading: boolean;
   onOpen: (contract: Contract) => void;
 }) {
-  if (loading) {
-    return (
-      <section className="mb-10">
-        <Skeleton className="mb-3 h-7 w-64" />
-        <div className="grid gap-3 lg:grid-cols-2">
-          {Array.from({ length: 4 }).map((_, index) => (
-            <Skeleton key={index} className="h-40 rounded-2xl" />
-          ))}
-        </div>
-      </section>
-    );
-  }
-
+  if (loading) return <Skeleton className="my-4 h-16" />;
   if (items.length === 0) return null;
-
   return (
-    <section id="contratti-da-approfondire" className="mb-10 scroll-mt-24">
-      <div className="mb-4 max-w-3xl">
-        <span className="eyebrow text-primary">
-          <AlertCircle className="h-3.5 w-3.5" />
-          Orientamento
-        </span>
-        <h2 className="mt-1 font-display text-2xl font-bold tracking-tight md:text-3xl">
-          Contratti da approfondire
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Una selezione automatica basata su elementi descrittivi e verificabili:
-          ricorrenza dell’operatore, affidamento diretto dichiarato o importo
-          nella fascia più alta del perimetro corrente. Sono inviti alla lettura,
-          non un indice di rischio e non indicano irregolarità.
-        </p>
-      </div>
-
-      <div className="grid gap-3 lg:grid-cols-2">
-        {items.map(({ contract, signals }) => (
-          <button
-            key={contract.id}
-            type="button"
-            onClick={() => onOpen(contract)}
-            className="group rounded-2xl border border-card-border bg-card p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                <h3 className="font-display font-bold leading-snug text-foreground group-hover:text-primary">
-                  {contract.title}
-                </h3>
-                <p className="mt-1 truncate text-sm text-muted-foreground">
-                  {contract.supplier || "Operatore non indicato"}
-                </p>
-              </div>
-              <div className="shrink-0 text-right">
-                <div className="font-display font-bold tabular-nums text-foreground">
-                  {contract.amount > 0 ? formatEuro(contract.amount, true) : "—"}
-                </div>
-                <div className="mt-1 text-xs text-muted-foreground">
-                  {formatDate(contract.awardDate)}
-                </div>
-              </div>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {signals.map((signal) => (
-                <SignalBadge key={signal.key} signal={signal} />
-              ))}
-            </div>
-          </button>
-        ))}
-      </div>
+    <section id="contratti-da-approfondire">
+      <h2 className="text-xl font-semibold tracking-tight">
+        Contratti da approfondire
+      </h2>
+      <p className="my-3 max-w-3xl text-sm leading-6 text-muted-foreground">
+        La selezione evidenzia gli operatori che ricorrono più volte, gli
+        affidamenti diretti dichiarati e gli importi nella fascia più alta tra
+        quelli rilevati. Questi elementi aiutano a scegliere le schede da
+        leggere. Non misurano il rischio e non indicano irregolarità.
+      </p>
+      {items.map(({ contract, signals }) => (
+        <button
+          key={contract.id}
+          type="button"
+          onClick={() => onOpen(contract)}
+        >
+          <span>
+            <strong>{contract.title}</strong>
+            <span>{contract.supplier || "Operatore non indicato"}</span>
+            <span>{signals.map(({ label }) => label).join(" · ")}</span>
+          </span>
+          <span>
+            {contract.amount > 0 && (
+              <strong>{formatEuro(contract.amount)}</strong>
+            )}
+            <span>{formatDate(contract.awardDate, "short")}</span>
+          </span>
+        </button>
+      ))}
     </section>
   );
 }
 
 export function ContractsList({
+  showLots,
+  journeys,
+  refs,
   contracts,
   signalsByContractId,
   loading,
   onOpen,
 }: {
+  refs?: ContractReferences;
   contracts: Contract[];
+  journeys?: Journeys;
+  showLots?: boolean;
   signalsByContractId: Map<number, AttentionSignal[]>;
   loading: boolean;
   onOpen: (contract: Contract) => void;
 }) {
-  if (loading) {
+  if (loading)
     return (
       <div className="mt-4 space-y-3">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <Skeleton key={index} className="h-24 rounded-2xl" />
+        {Array.from({ length: 5 }, (_, i) => (
+          <Skeleton key={i} className="h-20" />
         ))}
       </div>
     );
-  }
 
-  if (contracts.length === 0) {
+  if (!contracts.length)
     return (
-      <div className="mt-4 flex min-h-48 flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/20 px-6 text-center">
-        <FileText className="h-7 w-7 text-muted-foreground" />
-        <h3 className="mt-3 font-display font-bold">Nessun contratto trovato</h3>
-        <p className="mt-1 max-w-md text-sm text-muted-foreground">
-          Nessun contratto corrisponde ai filtri selezionati. Modifica la ricerca
-          oppure azzera i filtri.
+      <div className="flex flex-col items-center border-t border-border py-12 text-center">
+        <FileText
+          size={22}
+          aria-hidden="true"
+          className="text-muted-foreground"
+        />
+        <h3 className="mt-3 font-semibold">Nessun contratto trovato</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Modifica la ricerca oppure azzera i filtri.
         </p>
       </div>
     );
-  }
 
+  // The source may have no monetary coverage. Keep the explicit note in the
+  // summary instead of drawing a whole column of identical empty amounts.
+  const showAmounts = contracts.some(
+    (c) =>
+      c.amount > 0 ||
+      lotOf(c, refs) != null ||
+      getJourney(c, journeys)?.awardAmount != null,
+  );
   return (
-    <>
-      <div className="mt-4 space-y-3 md:hidden" data-tour="contracts-list">
+    <table
+      className="contract-ledger"
+      data-tour="contracts-list"
+      aria-label="Contratti pubblici"
+    >
+      <thead>
+        <tr>
+          <th scope="col" className="ledger-date">
+            Data
+          </th>
+          <th scope="col">Oggetto e operatore</th>
+          <th scope="col" className="ledger-stage">
+            Stato e procedura
+          </th>
+          {showAmounts && (
+            <th scope="col" className="ledger-price">
+              Importo
+            </th>
+          )}
+          <th scope="col" className="ledger-open">
+            <span className="sr-only">Scheda</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
         {contracts.map((contract) => {
-          const signals = signalsByContractId.get(contract.id) ?? [];
+          const row = getJourney(contract, journeys);
+          const ref = contract.cig ? refs?.[contract.cig] : null;
+          const signals = (signalsByContractId.get(contract.id) ?? []).filter(
+            (signal) =>
+              signal.key !== "direct-award" ||
+              !contract.procedureType
+                ?.toLowerCase()
+                .includes("affidamento diretto"),
+          );
           return (
-            <button
-              key={contract.id}
-              type="button"
-              onClick={() => onOpen(contract)}
-              className="w-full rounded-2xl border border-card-border bg-card p-4 text-left shadow-sm transition hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display font-bold leading-snug text-foreground">
-                  {contract.title}
-                </h3>
-                <span className="shrink-0 font-display font-bold tabular-nums text-foreground">
-                  {contract.amount > 0 ? formatEuro(contract.amount, true) : "—"}
-                </span>
-              </div>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {contract.supplier || "Operatore non indicato"}
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <span>{formatDate(contract.awardDate)}</span>
-                <span aria-hidden="true">·</span>
-                <span>{contract.status}</span>
-              </div>
-              {signals.length > 0 ? (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {signals.slice(0, 2).map((signal) => (
-                    <SignalBadge key={signal.key} signal={signal} />
-                  ))}
-                </div>
-              ) : null}
-            </button>
+            <tr key={contract.id} onClick={() => onOpen(contract)}>
+              <td className="ledger-date">
+                {formatDate(referenceDay(contract, refs), "short")}
+                {ref && <span className="ledger-source">{ref.source}</span>}
+              </td>
+              <td className="ledger-title">
+                <button type="button">{row?.headline || contract.title}</button>
+                {supplierKey(contract.supplier) ? (
+                  <span>{contract.supplier}</span>
+                ) : (
+                  <span className="sr-only">
+                    {row
+                      ? "Operatore da verificare negli atti"
+                      : contract.supplier || "Operatore non indicato"}
+                  </span>
+                )}
+                {contract.cig && (
+                  <span className="ledger-code">CIG {contract.cig}</span>
+                )}
+              </td>
+              <td className="ledger-stage">
+                {row ? (
+                  <>
+                    <span>{decisionLabel(row)}</span>
+                    {row.method && <span>{row.method}</span>}
+                  </>
+                ) : ref?.source === "ANAC" ? (
+                  <span>{contract.procedureType.replace(/^ANAC: /, "")}</span>
+                ) : (
+                  <span>{contract.status}</span>
+                )}
+                {(!row || !row.method) &&
+                  ref?.source !== "ANAC" &&
+                  contract.procedureType && (
+                    <span>
+                      {contract.procedureType ===
+                      "Non determinabile dagli atti pubblici collegati"
+                        ? "Procedura non determinabile dagli atti collegati"
+                        : contract.procedureType}
+                    </span>
+                  )}
+                {signals.length > 0 && (
+                  <span className="ledger-signals">
+                    {signals.map(({ label }) => label).join(" · ")}
+                  </span>
+                )}
+              </td>
+              {showAmounts && (
+                <td className="ledger-price">
+                  {row?.awardAmount && !(showLots && ref?.tender != null) ? (
+                    <>
+                      <span>{formatEuro(row.awardAmount)}</span>
+                      <small>Aggiudicazione</small>
+                    </>
+                  ) : contract.amount > 0 ? (
+                    formatEuro(contract.amount)
+                  ) : ref?.tender != null ? (
+                    <>
+                      <span>{formatEuro(ref.tender)}</span>
+                      <small>Valore del lotto</small>
+                    </>
+                  ) : (
+                    "Non disponibile"
+                  )}
+                </td>
+              )}
+              <td className="ledger-open">
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </td>
+            </tr>
           );
         })}
-      </div>
-
-      <div className="mt-4 hidden overflow-hidden rounded-2xl border border-border bg-card shadow-sm md:block">
-        <div className="overflow-x-auto">
-          <Table data-tour="contracts-list">
-            <TableHeader className="bg-muted/40">
-              <TableRow>
-                <TableHead className="min-w-[280px]">Oggetto</TableHead>
-                <TableHead className="min-w-[180px]">Operatore</TableHead>
-                <TableHead className="text-right">Importo</TableHead>
-                <TableHead>Data</TableHead>
-                <TableHead>Stato</TableHead>
-                <TableHead className="min-w-[210px]">Da approfondire</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {contracts.map((contract) => {
-                const signals = signalsByContractId.get(contract.id) ?? [];
-                return (
-                  <TableRow
-                    key={contract.id}
-                    className="cursor-pointer hover:bg-muted/30"
-                    tabIndex={0}
-                    onClick={() => onOpen(contract)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        onOpen(contract);
-                      }
-                    }}
-                  >
-                    <TableCell>
-                      <div className="font-display font-bold leading-snug text-foreground">
-                        {contract.title}
-                      </div>
-                      {contract.procedureType ? (
-                        <div className="mt-1 text-xs text-muted-foreground">
-                          {contract.procedureType}
-                        </div>
-                      ) : null}
-                    </TableCell>
-                    <TableCell className="text-sm">{contract.supplier || "—"}</TableCell>
-                    <TableCell className="text-right font-display font-bold tabular-nums whitespace-nowrap">
-                      {contract.amount > 0 ? formatEuro(contract.amount) : "—"}
-                    </TableCell>
-                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
-                      {formatDate(contract.awardDate)}
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant="outline" className="font-normal shadow-none">
-                        {contract.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>
-                      {signals.length > 0 ? (
-                        <div className="flex flex-wrap gap-1.5">
-                          {signals.slice(0, 2).map((signal) => (
-                            <SignalBadge key={signal.key} signal={signal} />
-                          ))}
-                          {signals.length > 2 ? (
-                            <Badge variant="outline" className="text-[10px] shadow-none">
-                              +{signals.length - 2}
-                            </Badge>
-                          ) : null}
-                        </div>
-                      ) : (
-                        <span className="text-sm text-muted-foreground">—</span>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </div>
-      </div>
-    </>
-  );
-}
-
-function SignalBadge({ signal }: { signal: AttentionSignal }) {
-  const icon =
-    signal.key === "recurrent-supplier" ? (
-      <Repeat2 className="mr-1 h-3 w-3" />
-    ) : signal.key === "direct-award" ? (
-      <Gavel className="mr-1 h-3 w-3" />
-    ) : (
-      <Euro className="mr-1 h-3 w-3" />
-    );
-
-  return (
-    <Badge
-      variant="outline"
-      className="border-amber-300/70 bg-amber-50 text-[10px] font-medium text-amber-900 shadow-none dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
-    >
-      {icon}
-      {signal.label}
-    </Badge>
+      </tbody>
+    </table>
   );
 }

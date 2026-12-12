@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Router as WouterRouter } from "wouter";
 
@@ -21,45 +21,79 @@ describe("Navbar public front door", () => {
   it("keeps public spending visible as the active primary macro-area", () => {
     const { container } = renderNavbar("/contratti/42");
 
-    const spendingMenu = screen.getByRole("button", {
-      name: /^Spesa e progetti$/i,
-    });
-
-    expect(spendingMenu).toHaveClass("bg-primary/10", "text-primary");
-    expect(container.querySelector("header nav")).toHaveClass("xl:flex");
+    expect(
+      screen.getByRole("link", { name: "Contratti" }),
+    ).toHaveAttribute("aria-current", "page");
+    expect(container.querySelector("header nav")).toHaveClass("lg:flex");
     expect(screen.getByRole("button", { name: "Apri menu" })).toHaveClass(
-      "xl:hidden",
+      "lg:hidden",
     );
   });
 
-  it("keeps the full domain navigation on specialist pages", () => {
-    renderNavbar("/opendata");
-
-    for (const label of [
-      "Decisioni",
-      "Spesa e progetti",
-      "Comune e risultati",
-      "Territorio e legalità",
-      "Dati e fonti",
-    ]) {
-      expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
-    }
-
-    expect(
-      screen.getByRole("button", { name: "Partecipa" }),
-    ).toBeInTheDocument();
-    for (const oldLabel of [
-      "Atti",
-      "Comune",
-      "Spesa",
-      "Territorio",
-      "Legalità",
-      "Dati",
-    ]) {
+  it.each(["/", "/opendata"])(
+    "keeps all five domains and participation in the shared index at %s",
+    async (path) => {
+      renderNavbar(path);
+      const trigger = screen.getByRole("button", { name: "Esplora altri argomenti" });
+      fireEvent.keyDown(trigger, { key: "Enter" });
+      const menu = within(await screen.findByRole("menu"));
       expect(
-        screen.queryByRole("button", { name: oldLabel }),
+        menu
+          .getAllByRole("group")
+          .map((node) => node.getAttribute("aria-label")),
+      ).toEqual([
+        "Decisioni",
+        "Spesa e progetti",
+        "Comune e risultati",
+        "Territorio e legalità",
+        "Dati e fonti",
+        "Partecipa",
+      ]);
+      expect(menu.getByRole("menuitem", { name: "Mappa del sito" })).toHaveAttribute("href", "/guida");
+      const active = menu.getByRole("menuitem", { name: "Open data" });
+      expect(active).toHaveAttribute("href", "/opendata");
+      if (path === "/opendata")
+        expect(active).toHaveAttribute("aria-current", "page");
+      expect(
+        menu.getByRole("menuitem", { name: "Atlante elettorale" }),
+      ).toHaveAttribute("href", "/atlante-elettorale");
+      expect(
+        menu.getByRole("menuitem", { name: "Accesso civico" }),
+      ).toHaveAttribute("href", "/accesso-civico");
+      expect(
+        menu.queryByRole("menuitem", { name: "Elezioni e voti" }),
       ).not.toBeInTheDocument();
-    }
+      expect(
+        menu.queryByRole("menuitem", { name: "Bandi e avvisi" }),
+      ).not.toBeInTheDocument();
+      fireEvent.keyDown(trigger, { key: "Escape" });
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    },
+  );
+
+  it("offers direct routes on mobile, closes on Escape and gives the trigger focus", () => {
+    renderNavbar("/contratti");
+    const trigger = screen.getByRole("button", { name: "Apri menu" });
+    fireEvent.click(trigger);
+    const mobile = within(
+      screen.getByRole("navigation", { name: "Navigazione mobile" }),
+    );
+    expect(mobile.getByRole("link", { name: "Mappa del sito" })).toHaveAttribute("href", "/guida");
+    expect(mobile.getByRole("link", { name: "Sedute" })).toHaveAttribute(
+      "href",
+      "/convocazioni",
+    );
+    expect(
+      mobile.getByRole("link", { name: "Contratti" }),
+    ).toHaveAttribute("aria-current", "page");
+    expect(
+      mobile.getByRole("button", { name: "Spesa e progetti" }),
+    ).toHaveAttribute("aria-expanded", "true");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(trigger).toHaveFocus();
+    expect(
+      screen.queryByRole("navigation", { name: "Navigazione mobile" }),
+    ).not.toBeInTheDocument();
   });
 
   it("gives the home three direct destinations and an expandable index", () => {
@@ -69,13 +103,13 @@ describe("Navbar public front door", () => {
       "/convocazioni",
     );
     expect(
-      screen.getByRole("link", { name: "Spesa pubblica" }),
+      screen.getByRole("link", { name: "Contratti" }),
     ).toHaveAttribute("href", "/contratti");
     expect(
       screen.getByRole("link", { name: "Amministratori" }),
     ).toHaveAttribute("href", "/organi");
     expect(
-      screen.getByRole("button", { name: "Altri argomenti" }),
+      screen.getByRole("button", { name: "Esplora altri argomenti" }),
     ).toHaveAttribute("aria-haspopup", "menu");
     expect(
       screen.queryByRole("button", { name: "Partecipa" }),

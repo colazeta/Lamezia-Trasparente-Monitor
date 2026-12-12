@@ -11,9 +11,17 @@ export type SignalContext = {
   highAmountThreshold: number | null;
 };
 
+// The public snapshots supply explanatory text in place of a missing name.
+const missingSuppliers = new Set([
+  "—",
+  "non disponibile",
+  "non disponibile negli atti pubblici collegati",
+  "non disponibile nel dataset cig anac",
+]);
+
 export function supplierKey(value: string | null | undefined) {
   const key = value?.trim().toLocaleLowerCase("it-IT");
-  if (!key || key === "—" || key === "non disponibile") return null;
+  if (!key || missingSuppliers.has(key)) return null;
   return key;
 }
 

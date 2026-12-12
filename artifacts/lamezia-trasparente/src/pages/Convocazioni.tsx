@@ -7,8 +7,6 @@ import { useListPublications } from "@workspace/api-client-react";
 import type { Seduta } from "@workspace/api-client-react";
 import {
   CalendarClock,
-  Calendar,
-  ChevronRight,
   Building2,
   Layers,
   FileText,
@@ -16,10 +14,10 @@ import {
   Link2,
   ClipboardList,
 } from "lucide-react";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
+import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 
 import { Card } from "@/components/ui/card";
+import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
@@ -60,14 +58,6 @@ function MacrotemasRow({ macrotemi }: { macrotemi: string[] }) {
   );
 }
 
-function formatDate(value: string | null | undefined) {
-  if (!value) return "—";
-  const d = new Date(value);
-  return Number.isNaN(d.getTime())
-    ? "—"
-    : format(d, "dd MMMM yyyy", { locale: it });
-}
-
 const UNGROUPED = "Altre sedute";
 const ALL_ORGANI = "all";
 
@@ -97,9 +87,9 @@ function CoverageBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
+      className={`inline-flex items-center rounded border px-2 py-1 text-xs font-medium ${
         present
-          ? "border-brand/30 bg-brand/10 text-brand"
+          ? "border-primary/20 bg-primary/5 text-primary"
           : "border-border bg-muted/40 text-muted-foreground"
       }`}
     >
@@ -108,13 +98,14 @@ function CoverageBadge({
   );
 }
 
+const COVERAGE_FILTER_NAMES: Record<CoverageFilterKey, string> = {
+  report: "Resoconto",
+  votes: "Votazioni",
+  acts: "Atti collegati",
+};
+
 function coverageFilterLabel(key: CoverageFilterKey, value: CoverageFilter) {
-  const names: Record<CoverageFilterKey, string> = {
-    report: "resoconto",
-    votes: "votazioni",
-    acts: "atti collegati",
-  };
-  return `${names[key]}: ${COVERAGE_FILTER_LABELS[value]}`;
+  return `${COVERAGE_FILTER_NAMES[key]}: ${COVERAGE_FILTER_LABELS[value]}`;
 }
 
 function groupByOrgano(sedute: Seduta[]) {
@@ -139,7 +130,7 @@ function CouncilTranscriptEvidence() {
   return (
     <details
       id="registrazioni-trascrizioni-consiglio"
-      className="rounded-xl border border-border px-3 text-sm text-muted-foreground"
+      className="border-y border-border text-sm text-muted-foreground marker:text-primary"
     >
       <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         Registrazioni e trascrizioni del Consiglio
@@ -269,23 +260,19 @@ export function Convocazioni() {
     isError || (!isLoading && !Array.isArray(seduteData));
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-      <header className="mb-5">
-        <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          Sedute e ordini del giorno
-        </h1>
-        <p className="mt-1 text-sm leading-6 text-muted-foreground">
-          Consiglio comunale e Commissioni. Il portale non è il calendario completo del Comune.
-        </p>
-      </header>
-
+    <CivicDirectory
+      section="Sedute e decisioni"
+      title="Sedute e ordini del giorno"
+      description="Il calendario è parziale. Una convocazione non conferma che la seduta si sia svolta."
+      related={{ href: "/organi", label: "Chi siede in Consiglio e nelle commissioni" }}
+    >
       <ReviewedSessionsArchive
         showAdvancedFilters={hasSupplementarySessions}
         upcoming={
           <UpcomingSessions
             headingId="prossime-convocazioni"
             archiveHref={null}
-            className="py-2"
+            className="py-2 [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:text-sm [&_p]:leading-6"
           />
         }
         sourceNote={<CouncilTranscriptEvidence />}
@@ -295,7 +282,7 @@ export function Convocazioni() {
         <>
           <section
             id="convocazioni-elenco"
-            className="mb-8 rounded-2xl border border-border bg-card/70 p-4 md:p-5"
+            className="mb-5 scroll-mt-24 border-t border-border pt-6"
             aria-labelledby="convocazioni-dashboard-title"
           >
             <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
@@ -312,7 +299,7 @@ export function Convocazioni() {
                   contratti o PNRR.
                 </p>
               </div>
-              <span className="rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+              <span className="shrink-0 text-sm font-semibold text-primary tabular-nums" role="status">
                 {filteredSedute.length} sedute visibili
               </span>
             </div>
@@ -323,26 +310,26 @@ export function Convocazioni() {
               </p>
             )}
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 border-y border-border py-4 sm:grid-cols-3 lg:grid-cols-6">
               {SUMMARY_CARDS.map(({ key, label, icon: Icon }) => (
                 <div
                   key={key}
-                  className="rounded-xl border border-border bg-background p-3"
+                  className="flex flex-col-reverse justify-end"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    <span className="text-sm font-medium text-muted-foreground">
                       {label}
                     </span>
-                    <Icon className="h-4 w-4 text-brand" aria-hidden="true" />
+                    <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   </div>
-                  <p className="mt-2 font-display text-2xl font-bold">
+                  <p className="text-2xl font-semibold tabular-nums">
                     {coverageSummary[key]}
                   </p>
                 </div>
               ))}
             </div>
 
-            <p className="mt-4 rounded-xl bg-muted/40 p-3 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-3 max-w-4xl text-sm leading-6 text-muted-foreground">
               Nota metodologica: un dato non presente nel portale indica assenza
               nella base locale o elemento da verificare sulle fonti, non una
               conclusione sull'ente né sulla completezza della documentazione
@@ -351,7 +338,7 @@ export function Convocazioni() {
           </section>
 
           <section
-            className="mb-8 rounded-2xl border border-border bg-muted/20 p-4"
+            className="mb-8"
             aria-label="Filtri convocazioni"
           >
             <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
@@ -360,7 +347,7 @@ export function Convocazioni() {
                   className="h-10 bg-background"
                   aria-label="Filtra per organo"
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
                     <Building2 className="h-4 w-4 text-muted-foreground shrink-0" />
                     <span className="truncate text-sm">
                       {organoFilter === ALL_ORGANI
@@ -385,7 +372,7 @@ export function Convocazioni() {
                   className="h-10 bg-background"
                   aria-label="Filtra per tema"
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
                     <Layers className="h-4 w-4 text-muted-foreground shrink-0" />
                     <span className="truncate text-sm">
                       {macrotemaFilter === "all"
@@ -419,7 +406,7 @@ export function Convocazioni() {
                 >
                   <SelectTrigger
                     className="h-10 bg-background"
-                    aria-label={`Filtra per ${key}`}
+                    aria-label={`Filtra per ${COVERAGE_FILTER_NAMES[key as CoverageFilterKey].toLowerCase()}`}
                   >
                     <span className="truncate text-sm">
                       {coverageFilterLabel(
@@ -485,63 +472,46 @@ export function Convocazioni() {
                     s.publicationId != null
                       ? (macrotemiByPubId.get(s.publicationId) ?? [])
                       : [];
-                  return (
-                    <Link
-                      key={s.id}
-                      href={
-                        s.publicationId != null
-                          ? `/convocazioni/${s.publicationId}`
-                          : "#"
-                      }
-                      className="block"
-                    >
-                      <Card className="group p-5 transition-all hover:shadow-lg hover:-translate-y-0.5 hover:border-brand/40">
-                        <div className="flex items-center gap-2 text-sm font-semibold text-brand mb-2">
-                          <Calendar className="h-4 w-4" />
-                          {formatDate(s.date)}
-                        </div>
-                        {s.agenda && (
-                          <h3 className="font-display font-bold text-foreground leading-snug group-hover:text-brand transition-colors">
-                            {s.agenda}
-                          </h3>
-                        )}
-                        {macrotemi.length > 0 && (
-                          <MacrotemasRow macrotemi={macrotemi} />
-                        )}
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {(() => {
-                            const flags = getSedutaCoverageFlags(
-                              s,
-                              s.publicationId != null
-                                ? publicationsById.get(s.publicationId)
-                                : undefined,
-                            );
-                            return (
-                              <>
-                                <CoverageBadge
-                                  present={flags.hasReport}
-                                  label="Resoconto"
-                                />
-                                <CoverageBadge
-                                  present={flags.hasVotes}
-                                  label="Votazioni"
-                                />
-                                <CoverageBadge
-                                  present={flags.hasLinkedActs}
-                                  label="Atti collegati"
-                                />
-                              </>
-                            );
-                          })()}
-                        </div>
-                        <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
-                          <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:text-brand transition-colors">
-                            Apri scheda seduta
-                            <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                          </span>
-                        </div>
-                      </Card>
+                  const flags = getSedutaCoverageFlags(
+                    s,
+                    s.publicationId != null
+                      ? publicationsById.get(s.publicationId)
+                      : undefined,
+                  );
+                  const card = (
+                    <Card className="flex flex-row gap-4 rounded-md p-4 shadow-none transition-colors group-hover:border-primary">
+                      <CivicDateStamp value={s.date} compact />
+                      <div className="min-w-0">
+                      {!civilDayKey(s.date) && <p className="text-sm text-muted-foreground">Data da verificare</p>}
+                      {s.agenda && (
+                        <h3 className="font-semibold leading-snug group-hover:text-primary">
+                          {s.agenda}
+                        </h3>
+                      )}
+                      {macrotemi.length > 0 && <MacrotemasRow macrotemi={macrotemi} />}
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        <CoverageBadge present={flags.hasReport} label="Resoconto" />
+                        <CoverageBadge present={flags.hasVotes} label="Votazioni" />
+                        <CoverageBadge present={flags.hasLinkedActs} label="Atti collegati" />
+                      </div>
+                      {s.publicationId != null ? (
+                        <span className="mt-3 block text-sm font-semibold text-primary group-hover:underline">
+                          Apri scheda seduta
+                        </span>
+                      ) : (
+                        <p className="mt-3 text-sm text-muted-foreground">
+                          Nessuna scheda collegata a questa seduta.
+                        </p>
+                      )}
+                      </div>
+                    </Card>
+                  );
+                  return s.publicationId != null ? (
+                    <Link key={s.id} href={`/convocazioni/${s.publicationId}`} className="group block">
+                      {card}
                     </Link>
+                  ) : (
+                    <article key={s.id}>{card}</article>
                   );
                 })}
               </div>
@@ -551,7 +521,7 @@ export function Convocazioni() {
       ) : !hasSupplementarySessions ? (
         <p
           id="convocazioni-elenco"
-          className="rounded-xl border border-border p-3 text-sm text-muted-foreground"
+          className="mt-5 border-l-2 border-border pl-4 text-sm leading-6 text-muted-foreground"
           aria-live="polite"
         >
           {supplementaryUnavailable
@@ -574,6 +544,6 @@ export function Convocazioni() {
           </EmptyHeader>
         </Empty>
       )}
-    </div>
+    </CivicDirectory>
   );
 }

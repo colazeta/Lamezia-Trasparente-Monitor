@@ -22,6 +22,7 @@ const SERVER_INSTRUCTIONS =
   "LameziaTrasparente exposes read-only civic transparency data for Lamezia Terme. " +
   "Use search/list tools before detail tools when the exact identifier is unknown. " +
   "Treat missing, partial or stale data as a documentation limitation, never as evidence that an event, contract or irregularity does not exist. " +
+  "For search_documents and search_contracts, read coverage.state and coverage.scope before interpreting pagination.total. The reference links to a separate collection. " +
   "Do not infer illegality or wrongdoing from amounts, procedure types, missing fields or monitoring indicators. " +
   "Successful structured results include a versioned semantic profile with explicit ontology alignments, SHACL validation shapes and a governed SKOS concept scheme; treat 'reference' and 'describes' mappings as alignments, not OWL equivalence or conformance claims. " +
   "For legal effect, dates and material conclusions, verify the public source links and provenance returned by the records.";
@@ -221,7 +222,7 @@ export function createMcpServer(): McpServer {
     {
       title: "Cerca contratti pubblici",
       description:
-        "Cerca e filtra i contratti pubblici (fonte ANAC) per fornitore, " +
+        "Cerca e filtra i contratti indicizzati dal servizio per fornitore, " +
         "importo, procedura, periodo o tema. Risultati paginati. I filtri e gli " +
         "indicatori non costituiscono prova di irregolarità.",
       inputSchema: z.object({

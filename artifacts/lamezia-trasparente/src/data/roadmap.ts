@@ -71,6 +71,25 @@ export const ROADMAP_MODULES: RoadmapModule[] = [
     hrefs: [{ href: "/albo/", label: "Apri Albo" }],
   },
   {
+    name: "Atlante territoriale",
+    status: "Disponibile",
+    description:
+      "Esplora la città per sezione censuaria e località statistica, confronta i dati del 2021 e del 2023 e consulta le serie sul comune.",
+    sources:
+      "ISTAT, Comune di Lamezia Terme, ANNCSU e SNPA. Fonti e periodi sono specificati nelle rispettive viste.",
+    limits:
+      "Le sezioni confrontabili sono 242 su 317. Le località ISTAT hanno valore statistico. Le inquadrature stradali sono indicative e parziali.",
+    priority:
+      "Verificare sedi dei servizi, luoghi di esecuzione delle opere e inventario dei punti luce prima di misurare la copertura.",
+    hrefs: [
+      { href: "/atlante-territoriale", label: "Esplora la mappa" },
+      {
+        href: "https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/geo/atlante-territoriale.md",
+        label: "Verifiche e prossimi interventi",
+      },
+    ],
+  },
+  {
     name: "PNRR Tracker",
     status: "sperimentale",
     description:

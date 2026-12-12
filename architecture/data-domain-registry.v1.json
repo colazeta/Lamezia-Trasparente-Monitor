@@ -2378,6 +2378,29 @@
         "staticPaths": []
       },
       {
+        "id": "/atlante-elettorale",
+        "label": "Atlante elettorale",
+        "domain": "territory",
+        "concepts": [
+          "place",
+          "observation",
+          "geometry"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/atlante-elettorale"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/public/data/elezioni/2025/v01",
+          "artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx"
+        ],
+        "note": "Scrutinio ufficioso per sezione. I 77 ambiti stimati sono distinti dai confini ufficiali e dalle sedi. La sezione ospedaliera 78 ha solo dati di voto.",
+        "staticPaths": []
+      },
+      {
         "id": "/beni-confiscati",
         "label": "Beni confiscati",
         "domain": "territory",

@@ -1,17 +1,39 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import {
-  HomeCivicJourneys,
+import { HomeCivicJourneys } from "@/pages/Home";
+import HomeSessions, {
   HomeInstitutionalSessions,
   HomeUpcomingSessions,
   selectUpcomingHomeSessions,
-} from "@/pages/Home";
+} from "@/pages/HomeSessions";
 import type { CouncilSessionV0 } from "@/data/councilSessionV0";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 
 describe("HomeInstitutionalSessions", () => {
+  const afterLastNotice = Date.parse("2026-12-12T08:00:00+01:00");
+
+  it("uses a single archive action and protects the meaning of an empty calendar", () => {
+    render(<HomeSessions now={afterLastNotice} />);
+    expect(screen.getByText(/Potrebbero esserci altre sedute in programma/)).toBeVisible();
+    expect(document.querySelectorAll('a[href="/convocazioni"]')).toHaveLength(1);
+    expect(document.querySelectorAll(".civic-archive .civic-date-stamp")).toHaveLength(2);
+    expect(screen.getByRole("heading", { name: "IV Commissione" })).toBeVisible();
+    expect(screen.getByText("11:00")).toBeVisible();
+  });
+
+  it("keeps meetings still to come out of the archive selection", () => {
+    const now = Date.parse("2026-12-10T12:00:00+01:00");
+    render(<HomeSessions now={now} />);
+    const archive = screen.getByRole("region", { name: "Dall’archivio delle sedute" });
+    const upcoming = screen.getByRole("region", { name: "Prossime convocazioni documentate" });
+    expect(within(upcoming).getAllByRole("link").length).toBeGreaterThan(0);
+    for (const link of within(upcoming).getAllByRole("link")) {
+      expect(archive.querySelector(`a[href="${link.getAttribute("href")}"]`)).toBeNull();
+    }
+  });
+
   it("shows three archive examples and links to the complete archive", () => {
-    render(<HomeInstitutionalSessions />);
+    render(<HomeInstitutionalSessions now={afterLastNotice} />);
     const region = screen.getByRole("region", {
       name: "Dall’archivio delle sedute",
     });
@@ -32,12 +54,12 @@ describe("HomeInstitutionalSessions", () => {
     ).toBeInTheDocument();
   });
   it("keeps uncertainty beside the record without operational counts", () => {
-    render(<HomeInstitutionalSessions />);
+    render(<HomeInstitutionalSessions now={afterLastNotice} />);
     expect(screen.getByText(/Data da verificare/)).toBeInTheDocument();
     expect(screen.getByText(/Seduta sospesa/)).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Solo fonti editoriali; convocazione ufficiale non acquisita/,
+        /Solo fonti editoriali\. Convocazione ufficiale non acquisita/,
       ),
     ).toBeInTheDocument();
     expect(

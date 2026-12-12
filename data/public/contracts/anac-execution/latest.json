@@ -1,0 +1,971 @@
+{
+  "schemaVersion": "anac-execution.v1",
+  "generatedAt": "2026-12-12T08:05:54.582Z",
+  "source": {
+    "publisher": "ANAC",
+    "catalogUrl": "https://dati.gov.it/opendata/api/3/action/package_search?fq=organization%3Aanac&rows=100",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "transformation": "Selezione dei CIG del registro e delle sole date documentate, con deduplicazione."
+  },
+  "trackedCigs": 265,
+  "archives": [
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260401-avvio-contratto_csv.zip",
+      "sha256": "cf2c1eaf8f5c14006afcf7a895ec78c9b79a07aaa05e33baeffff1a02f8e5738",
+      "rows": 225355
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260501-avvio-contratto_csv.zip",
+      "sha256": "8b837d5eb87664e10ce9a36bb938369f80d774894c4ae05337e619584d913486",
+      "rows": 98285
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260601-avvio-contratto_csv.zip",
+      "sha256": "823c35205cfc3a927950573658ee0ff349c70ec8e19be7450c7c1d14b6a04acd",
+      "rows": 116172
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260701-avvio-contratto_csv.zip",
+      "sha256": "101190b6eb1d60b1e07542cdb056eacb61d3f616e2dab8b6935677478c06344f",
+      "rows": 64675
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260801-avvio-contratto_csv.zip",
+      "sha256": "e5bab6bee877fe7599f3103f938e073af0ac80ddfa00dd5ecf1384b01389b3b5",
+      "rows": 62543
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260901-avvio-contratto_csv.zip",
+      "sha256": "050f3bf2726952f7030fd82577f8e640dfb46eb6eb1a3b45e2b9d764f3da5ab5",
+      "rows": 69250
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20261001-avvio-contratto_csv.zip",
+      "sha256": "746dce0c7569eebfd15b61c5f24000655856217fc67cd32c8743b3048860fd43",
+      "rows": 154022
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20261101-avvio-contratto_csv.zip",
+      "sha256": "6063555c5d1ff1303163e64411e023c71593c2721fa006e54e7ae29f961bde48",
+      "rows": 53658
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20261201-avvio-contratto_csv.zip",
+      "sha256": "8368a7dd4a003372ef071036c424dcbc1bcfcdfa926c73c105bf02ad7777b371",
+      "rows": 91147
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip",
+      "sha256": "f5b8028ce071031a800c260e64b83dcc8390e66085bc465c02c06df73199eac7",
+      "rows": 1925829
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20260401-collaudo_csv.zip",
+      "sha256": "dbf8d68575a8b733f46c76f90ae4650d7de8983d1f13d4a5a6df19f743d6cdc0",
+      "rows": 28362
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20260501-collaudo_csv.zip",
+      "sha256": "e62545ac8af4c74390f0c4a1b6dadc0edea953baab936f3efa08ca09096d0435",
+      "rows": 13232
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20260601-collaudo_csv.zip",
+      "sha256": "66a336c30f0fd0ba2211b3e8d0be77c4589b73c088e5efc4f1d0e9664672f7f8",
+      "rows": 12679
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20260701-collaudo_csv.zip",
+      "sha256": "170574c3b1f2b59be74856d721bd9242aafdc5a754d8320f4834a24aed8824f2",
+      "rows": 9706
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20260801-collaudo_csv.zip",
+      "sha256": "92f1d281c1406de9895f8c55ef088f2d3a915405b8d2ccc4048a324ecda07e98",
+      "rows": 10793
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20260901-collaudo_csv.zip",
+      "sha256": "fc829e677cacecc54f0405d01448d1506cb9db539ad701d8c4b27cddac6d7239",
+      "rows": 9295
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20261001-collaudo_csv.zip",
+      "sha256": "0b64949cf244a7eee8c72732797b19d58f615a0cfa12940ca2ea035501ff840b",
+      "rows": 11694
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20261101-collaudo_csv.zip",
+      "sha256": "b274896a3eed7fed4133b2b796a2c24bc0dd050c8647a637cfcb949d27febeaa",
+      "rows": 5827
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20261201-collaudo_csv.zip",
+      "sha256": "784ad4aa625cb47bd545648c947e9d02d2b9e679aa73c5399cd52cbf404e3b4e",
+      "rows": 10060
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/collaudo_csv.zip",
+      "sha256": "ca8cb542f42dc599ffa253750f784c521fd1953caea1af8ffd7860c631ea2a4a",
+      "rows": 648862
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260401-fine-contratto_csv.zip",
+      "sha256": "9d45303ead8a8f26f0c9bfa7a7af6d31fc2786fc688d8e3a42fb0e5ae1031244",
+      "rows": 64664
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260501-fine-contratto_csv.zip",
+      "sha256": "96bcf34cd301d5a418a17b1091281caa27031ac98aacc9d2f050c17532a5f328",
+      "rows": 36183
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260601-fine-contratto_csv.zip",
+      "sha256": "67cadf4dc517606e5e51f04cf38791e39a750cf85375394e589a63516a517b02",
+      "rows": 35932
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260701-fine-contratto_csv.zip",
+      "sha256": "f082ad4c8c0ddd66e22862f8ad3ccdb700a8e9bbe2056b3e0e31a7b41734addf",
+      "rows": 28006
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260801-fine-contratto_csv.zip",
+      "sha256": "99a5deabf53f6489771abc2837a10879f17f8b40c1a5f223b4e50364dff207b0",
+      "rows": 33091
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260901-fine-contratto_csv.zip",
+      "sha256": "5756bc59bc703eb9c35417111b7266ae11731c331c6b6a5b659ca45d0c1a9659",
+      "rows": 27967
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20261001-fine-contratto_csv.zip",
+      "sha256": "6a10448346df1a32a3c4a78a2f7e8eaa2a9e1a66e506668c375d5ff0b169b79a",
+      "rows": 41739
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20261101-fine-contratto_csv.zip",
+      "sha256": "beaa771fe33fbaf5f3c0f6f1f2c48c39873656b8dc18dd5aa016583ed8ca7d11",
+      "rows": 12716
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20261201-fine-contratto_csv.zip",
+      "sha256": "c2fcd20f4a4476a5cfc34c9194bce0751a001709f8b9c34cba52400b0c2945b0",
+      "rows": 29934
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/fine-contratto_csv.zip",
+      "sha256": "70a2c982a99d57e0effe2af28fb3d1caa8c00e823bb1371468964bc611aad224",
+      "rows": 1070254
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260401-sospensioni_csv.zip",
+      "sha256": "4f0135d1410ffa9d16c4529fa4e6a17e35dbfa47b563c7e5ccd17452cc770ee0",
+      "rows": 9317
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260501-sospensioni_csv.zip",
+      "sha256": "2aa72064134bf5a528508b0dec1df7aa553ee58bede6c398bc052786a6263300",
+      "rows": 2662
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260601-sospensioni_csv.zip",
+      "sha256": "0f8de40dd3e7b0addc01867f8cd72c3619ebc66cd69fa0f6d5ceda7277d3640a",
+      "rows": 2449
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260701-sospensioni_csv.zip",
+      "sha256": "2f059dd6afaca383a2fff060f0187ded3e50aafdeccae5719527c3d8a29e1cb9",
+      "rows": 2166
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip",
+      "sha256": "9b1a88b5b4570cfd7d7281f4fe27b3094ed1c7f14864acb555d89a5b1ead0d4f",
+      "rows": 8553
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260901-sospensioni_csv.zip",
+      "sha256": "c5561dea18eb340f9dc94b507f4a452bd1e325641dd0e171ae3e9a1f84b93a5d",
+      "rows": 9680
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20261001-sospensioni_csv.zip",
+      "sha256": "979ba94b21e83c2e5707b53210f69b9f469f74b8220921d00dd8b6c91edde4c8",
+      "rows": 3726
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20261101-sospensioni_csv.zip",
+      "sha256": "eb10647c5df831a4370a552e7f24cda9d48c1e8a20395c0110458472ff750389",
+      "rows": 3591
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20261201-sospensioni_csv.zip",
+      "sha256": "bc84f2297688cf713e3182f8e588a07ac23222db6ffdbf2ae85aecfacfd690d9",
+      "rows": 3877
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/sospensioni_csv.zip",
+      "sha256": "de7372e3427ce22d4cba7c9d66f86fb920d89d817427980ca646a476ee4eb3d3",
+      "rows": 227747
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20260401-stati-avanzamento_csv.zip",
+      "sha256": "359c0ae5097679540475a120f482f2c8248409f40a78333cdf73f3e72611c85c",
+      "rows": 184999
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20260501-stati-avanzamento_csv.zip",
+      "sha256": "1de91c688341b8ee394bdcfc0222bbedfd50a6c098c6d388fb477c1099116965",
+      "rows": 105820
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20260601-stati-avanzamento_csv.zip",
+      "sha256": "2803789cf06efbf4adf616400c7c835be9cd362f894f77b2543f314a2e7b53d1",
+      "rows": 109739
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20260701-stati-avanzamento_csv.zip",
+      "sha256": "3231eef413b6bacb9026eba8476a3980bf198f15412a3d9a0f04c103ddc798e0",
+      "rows": 90344
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20260801-stati-avanzamento_csv.zip",
+      "sha256": "bb26728763237e022640855f75eefb0ad17c16612372c45f57517e937eb4e0e3",
+      "rows": 115259
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20260901-stati-avanzamento_csv.zip",
+      "sha256": "bd780cf56f30dc42892bccf7d7b63544bae268b60219dba4af538385f7498931",
+      "rows": 99013
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20261001-stati-avanzamento_csv.zip",
+      "sha256": "126283bcc4d7eec8f38468ae3dbf1d0fac08271a59504f3f300c8fa8308e9fd7",
+      "rows": 94820
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20261101-stati-avanzamento_csv.zip",
+      "sha256": "ae7f9b814e79cbbb688d30a8d9e67a117c97fd946d33745548bfa3d8f6d91391",
+      "rows": 110330
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20261201-stati-avanzamento_csv.zip",
+      "sha256": "e5efec0eae9f1fc860cd9df90f86849b852a7c5187db96b5ea8013917c76cf39",
+      "rows": 108870
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/stati-avanzamento_csv.zip",
+      "sha256": "5d57973cd645c65c88cfab55a0bcda6c97376b882da0d5721a4b4a6f614e2632",
+      "rows": 1274801
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/20260401-subappalti_csv.zip",
+      "sha256": "68a0a24a167c92598acde067ab89905365613701843a9b0695b2fe2e3796a92f",
+      "rows": 44962
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/20260501-subappalti_csv.zip",
+      "sha256": "1d9daa661d3bc27938442f4c1b20b3359ae0da3a7c14dbf296c39905a8c2dd4c",
+      "rows": 30575
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/20260601-subappalti_csv.zip",
+      "sha256": "113f26a12dcac1efd139660a4efef47cd801c6af8fe9466f4e4523bbc72d7bdd",
+      "rows": 23895
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/20260701-subappalti_csv.zip",
+      "sha256": "98e41db58a90b70084694f51a22da0c281439b1ed59acd16d1bb144e6e9ea862",
+      "rows": 18015
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/20260801-subappalti_csv.zip",
+      "sha256": "7cfddf33d136ca8b513fa9c210352f8ffb843cb892a1626926b2d2afd209f2df",
+      "rows": 23391
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/20260901-subappalti_csv.zip",
+      "sha256": "2f2ef4249e9d03914be9ddf077b7d5fd8988e348d1d2453c3a87a9fb9812a4ce",
+      "rows": 16323
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/20261001-subappalti_csv.zip",
+      "sha256": "161117c26111cb11d0df8a4d3bfafacd6cfbbc0c32d9b7a3aedc1b005f5512d3",
+      "rows": 18188
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/20261101-subappalti_csv.zip",
+      "sha256": "f7918fbd11e8ea38851a5cf98ac72717f4325789615d41c1013eeefc6768a86c",
+      "rows": 14830
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/20261201-subappalti_csv.zip",
+      "sha256": "68828b1fa9fbca1036f73cd2a23ff4451b900db9876f9f5bd273a101c5634c6f",
+      "rows": 16190
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/subappalti_csv.zip",
+      "sha256": "8e323a7d1176686125c12f6f430e59b9243821e9a48efe63d63d4b6a1a1c3cdb",
+      "rows": 334301
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/20260401-varianti_csv.zip",
+      "sha256": "53461a2d328de79cdf004389e69a9c7325a3c21229e6e331e9b729960a820938",
+      "rows": 25844
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/20260501-varianti_csv.zip",
+      "sha256": "bf05a0dc2a1e0fa6e9f29b8e3289938d22d26a772244c7a796f051ffa2d9e76b",
+      "rows": 11171
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/20260601-varianti_csv.zip",
+      "sha256": "16d7e0e8b591fbcbe443de196ab791652a739ff56d331b754e5372c79fc41e3f",
+      "rows": 11813
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/20260701-varianti_csv.zip",
+      "sha256": "678b38fe7402bd221bcee858ac0aa7d3dd9a706ca06a4a5dcd6c4df328924f64",
+      "rows": 12135
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/20260801-varianti_csv.zip",
+      "sha256": "4b6e47da768b24d9711dd785a27ada0063c18b7c96989129b2fc4a8b8fab0cb5",
+      "rows": 12369
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/20260901-varianti_csv.zip",
+      "sha256": "016659c8d106bd1989bfd4ef447518ee76dcc2a784c9690a311e771005a675d7",
+      "rows": 10439
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/20261001-varianti_csv.zip",
+      "sha256": "04b53c902a2af40e460ed0f3e07263c024adafc9944f3a94683094175cf6ac8e",
+      "rows": 11932
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/20261101-varianti_csv.zip",
+      "sha256": "5b43136ca838d0e9f5040bd2fe9d57b5282f142d3afa244d0ab0252ab862f0d9",
+      "rows": 10166
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/20261201-varianti_csv.zip",
+      "sha256": "d63fa806bf53b3857551a735b572199dae12b6b5b61b91f4633c994fe211f128",
+      "rows": 10992
+    },
+    {
+      "url": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/varianti_csv.zip",
+      "sha256": "b2609fc90d0e75732bbde57df2f2bbf2127ce8cadd72fea7233810c2ecc994cb",
+      "rows": 321294
+    }
+  ],
+  "withheld": 14,
+  "withheldCigs": [
+    "7466347076",
+    "8363736549",
+    "8364307C7B",
+    "B17919B85C",
+    "B4BA6D98E1",
+    "B506125DA1",
+    "B50D471304",
+    "B5172DCE0C",
+    "BC59BBA1AD"
+  ],
+  "records": [
+    {
+      "cig": "7466347076",
+      "kind": "completion",
+      "date": "2020-08-28",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260401-fine-contratto_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "design",
+      "date": "2018-12-27",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260801-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "signature",
+      "date": "2020-06-18",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260801-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "start",
+      "date": "2020-06-18",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260801-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "suspension",
+      "date": "2020-07-20",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "resumption",
+      "date": "2020-09-30",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "suspension",
+      "date": "2020-10-01",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "resumption",
+      "date": "2020-10-20",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "suspension",
+      "date": "2020-11-17",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "resumption",
+      "date": "2020-12-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "suspension",
+      "date": "2020-12-22",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "resumption",
+      "date": "2021-01-31",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "suspension",
+      "date": "2021-03-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "resumption",
+      "date": "2021-03-23",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/sospensioni/filesystem/20260801-sospensioni_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "completion",
+      "date": "2021-03-31",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260801-fine-contratto_csv.zip"
+    },
+    {
+      "cig": "7959659665",
+      "kind": "inspection",
+      "date": "2022-04-13",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20260801-collaudo_csv.zip"
+    },
+    {
+      "cig": "8043231C2F",
+      "kind": "design",
+      "date": "2018-12-27",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260901-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "8043231C2F",
+      "kind": "signature",
+      "date": "2021-06-30",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260901-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "8043231C2F",
+      "kind": "delivery",
+      "date": "2021-09-09",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260901-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "8043231C2F",
+      "kind": "start",
+      "date": "2021-09-09",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260901-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "8043231C2F",
+      "kind": "change",
+      "date": "2022-08-02",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/varianti/filesystem/20260901-varianti_csv.zip"
+    },
+    {
+      "cig": "8363736549",
+      "kind": "delivery",
+      "date": "2020-12-01",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260401-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "8363736549",
+      "kind": "start",
+      "date": "2020-12-01",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260401-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "8363736549",
+      "kind": "completion",
+      "date": "2020-12-11",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260401-fine-contratto_csv.zip"
+    },
+    {
+      "cig": "8363736549",
+      "kind": "progress",
+      "date": "2021-01-29",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20260401-stati-avanzamento_csv.zip"
+    },
+    {
+      "cig": "8364307C7B",
+      "kind": "completion",
+      "date": "2020-01-28",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260401-fine-contratto_csv.zip"
+    },
+    {
+      "cig": "8364307C7B",
+      "kind": "progress",
+      "date": "2020-01-28",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20260401-stati-avanzamento_csv.zip"
+    },
+    {
+      "cig": "9705430633",
+      "kind": "signature",
+      "date": "2023-11-02",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "9705430633",
+      "kind": "start",
+      "date": "2023-11-06",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "A0187A63A4",
+      "kind": "delivery",
+      "date": "2023-12-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "A0187A63A4",
+      "kind": "start",
+      "date": "2023-12-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "A01D5289C5",
+      "kind": "delivery",
+      "date": "2023-12-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "A01D5289C5",
+      "kind": "start",
+      "date": "2023-12-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B17C45B9B2",
+      "kind": "signature",
+      "date": "2024-07-10",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B17C45B9B2",
+      "kind": "delivery",
+      "date": "2024-07-19",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B17C45B9B2",
+      "kind": "start",
+      "date": "2024-07-19",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B17C45B9B2",
+      "kind": "completion",
+      "date": "2025-02-28",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/fine-contratto_csv.zip"
+    },
+    {
+      "cig": "B17D7E37D4",
+      "kind": "signature",
+      "date": "2024-07-10",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B17D7E37D4",
+      "kind": "start",
+      "date": "2024-07-10",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B17D7E37D4",
+      "kind": "delivery",
+      "date": "2024-07-13",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B17D7E37D4",
+      "kind": "completion",
+      "date": "2024-12-31",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/fine-contratto_csv.zip"
+    },
+    {
+      "cig": "B18F805E26",
+      "kind": "signature",
+      "date": "2024-05-16",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20261001-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B1ABFDB917",
+      "kind": "signature",
+      "date": "2024-05-16",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B2DFC427E8",
+      "kind": "signature",
+      "date": "2024-09-27",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20261001-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B310713B02",
+      "kind": "signature",
+      "date": "2024-09-17",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B310713B02",
+      "kind": "completion",
+      "date": "2024-09-29",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/fine-contratto_csv.zip"
+    },
+    {
+      "cig": "B3E73F4EC4",
+      "kind": "signature",
+      "date": "2024-10-28",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B3FC8CA30F",
+      "kind": "signature",
+      "date": "2024-11-07",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B4262AE5B3",
+      "kind": "signature",
+      "date": "2024-11-21",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B4262AE5B3",
+      "kind": "completion",
+      "date": "2025-01-26",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/fine-contratto_csv.zip"
+    },
+    {
+      "cig": "B43A3A975A",
+      "kind": "delivery",
+      "date": "2025-01-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260501-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B43A3A975A",
+      "kind": "design",
+      "date": "2025-01-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260501-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B43A3A975A",
+      "kind": "start",
+      "date": "2025-01-14",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260501-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B43A3A975A",
+      "kind": "signature",
+      "date": "2025-02-28",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260501-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B43A3A975A",
+      "kind": "completion",
+      "date": "2026-02-03",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260501-fine-contratto_csv.zip"
+    },
+    {
+      "cig": "B43BA70340",
+      "kind": "signature",
+      "date": "2024-11-18",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B43BA70340",
+      "kind": "completion",
+      "date": "2025-01-07",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/fine-contratto_csv.zip"
+    },
+    {
+      "cig": "B46BCA5B8C",
+      "kind": "signature",
+      "date": "2024-12-05",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B46BCA5B8C",
+      "kind": "completion",
+      "date": "2025-01-09",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/fine-contratto_csv.zip"
+    },
+    {
+      "cig": "B46F03153D",
+      "kind": "signature",
+      "date": "2024-12-03",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B470341059",
+      "kind": "signature",
+      "date": "2025-06-23",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B47CD2D1EF",
+      "kind": "signature",
+      "date": "2024-12-03",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B483B94D49",
+      "kind": "signature",
+      "date": "2024-12-04",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B49EDA72E6",
+      "kind": "signature",
+      "date": "2024-12-24",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B4BA6D98E1",
+      "kind": "completion",
+      "date": "2025-01-01",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/fine-contratto_csv.zip"
+    },
+    {
+      "cig": "B4BBD1FA51",
+      "kind": "signature",
+      "date": "2024-12-20",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B4BBD1FA51",
+      "kind": "completion",
+      "date": "2025-01-07",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/fine-contratto_csv.zip"
+    },
+    {
+      "cig": "B506125DA1",
+      "kind": "completion",
+      "date": "2025-02-20",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/fine-contratto/filesystem/20260401-fine-contratto_csv.zip"
+    },
+    {
+      "cig": "B506125DA1",
+      "kind": "inspection",
+      "date": "2025-02-20",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/collaudo/filesystem/20260401-collaudo_csv.zip"
+    },
+    {
+      "cig": "B506125DA1",
+      "kind": "progress",
+      "date": "2025-02-20",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/stati-avanzamento/filesystem/20260401-stati-avanzamento_csv.zip"
+    },
+    {
+      "cig": "B50D471304",
+      "kind": "delivery",
+      "date": "2025-01-15",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260401-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B50D471304",
+      "kind": "signature",
+      "date": "2025-01-15",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260401-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B50D471304",
+      "kind": "start",
+      "date": "2025-01-20",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260401-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B5172DCE0C",
+      "kind": "design",
+      "date": "2024-09-02",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B5172DCE0C",
+      "kind": "signature",
+      "date": "2025-02-05",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B53DF98D14",
+      "kind": "signature",
+      "date": "2025-01-27",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B5AB20E6BA",
+      "kind": "signature",
+      "date": "2025-05-06",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B6C501D828",
+      "kind": "signature",
+      "date": "2025-05-12",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B6E1605B6D",
+      "kind": "signature",
+      "date": "2025-05-16",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B6E1E25FE4",
+      "kind": "signature",
+      "date": "2025-05-20",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B766B8494C",
+      "kind": "signature",
+      "date": "2025-07-04",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B76C806050",
+      "kind": "signature",
+      "date": "2025-07-03",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B774CF96E0",
+      "kind": "signature",
+      "date": "2025-07-04",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B787361A83",
+      "kind": "signature",
+      "date": "2025-07-08",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B791E65AE9",
+      "kind": "signature",
+      "date": "2025-07-10",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B794E31C60",
+      "kind": "start",
+      "date": "2025-09-17",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260401-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B794E31C60",
+      "kind": "subcontract",
+      "date": "2025-11-03",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/subappalti/filesystem/20260501-subappalti_csv.zip"
+    },
+    {
+      "cig": "B7A14748BB",
+      "kind": "signature",
+      "date": "2025-08-01",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260601-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B817BDDD10",
+      "kind": "delivery",
+      "date": "2025-10-03",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260601-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B817BDDD10",
+      "kind": "signature",
+      "date": "2025-10-03",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260601-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B817BDDD10",
+      "kind": "start",
+      "date": "2025-10-03",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260601-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B997784707",
+      "kind": "signature",
+      "date": "2025-12-29",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260601-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B9D23B55E0",
+      "kind": "signature",
+      "date": "2026-06-25",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20261201-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "B9DB97CF82",
+      "kind": "signature",
+      "date": "2026-01-16",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260401-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "BADCF087C1",
+      "kind": "start",
+      "date": "2026-06-01",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20261101-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "BADCF087C1",
+      "kind": "signature",
+      "date": "2026-10-08",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20261101-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "BB787D2810",
+      "kind": "signature",
+      "date": "2026-09-08",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20261001-avvio-contratto_csv.zip"
+    },
+    {
+      "cig": "BCA0E42D5D",
+      "kind": "signature",
+      "date": "2026-08-26",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/avvio-contratto/filesystem/20260901-avvio-contratto_csv.zip"
+    }
+  ],
+  "limitations": [
+    "Copertura parziale. Le date riguardano il CIG e non identificano necessariamente lo stesso contratto esecutivo.",
+    "Le date mancanti non indicano inattività o omissioni. Le date discordanti trattenute richiedono verifica.",
+    "Lo stato di avanzamento non prova un pagamento. La data del certificato non ne attesta l'esito."
+  ]
+}

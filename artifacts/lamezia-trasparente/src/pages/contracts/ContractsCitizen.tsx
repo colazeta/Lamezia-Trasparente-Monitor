@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   useGetContractsFeedStatus,
   useListContracts,
@@ -7,18 +7,30 @@ import {
   type Theme,
 } from "@workspace/api-client-react";
 import {
+  ArrowUpRight,
   ChevronDown,
-  FileText,
   MapPin,
   Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
-import { useLocation } from "wouter";
+import { lotOf, referenceDay } from "@/lib/contractIndex";
+import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
+import {
+  getJourney,
+  hasEvidence,
+  inPhase,
+  isCancelled,
+  type Journey,
+} from "@/lib/contractJourney";
+import { ContractObserver } from "./ContractObserver";
+import { useContractIndex } from "@/lib/useContractIndex";
+import { formatDate, formatDateTime } from "./contractValues";
+import { Link, useLocation } from "wouter";
+import { useContractFilters } from "./useContractFilters";
 
 import { Button } from "@/components/ui/button";
+import "./contractRegister.css";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -26,7 +38,7 @@ import {
   SelectItem,
   SelectTrigger,
 } from "@/components/ui/select";
-import { InterventionsMap } from "@/components/InterventionsMap";
+
 import { SourceAvailabilityNotice } from "@/components/SourceAvailabilityNotice";
 import { asApiList } from "@/lib/apiList";
 import { BDNCP_APPALTI_URL } from "@/lib/bdncp";
@@ -44,29 +56,45 @@ import {
   FilterGroup,
 } from "./ContractsCitizenSections";
 
-function formatDateTime(value: string | null | undefined) {
-  if (!value) return "—";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "—"
-    : format(date, "dd MMM yyyy, HH:mm", { locale: it });
+const InterventionsMap = lazy(() =>
+  import("@/components/InterventionsMap").then(({ InterventionsMap }) => ({
+    default: InterventionsMap,
+  })),
+);
+
+const MISSING_EVALUATION_LABEL = "Verifica finale non riscontrata";
+
+function procedureOf(contract: Contract, journey: Journey | null) {
+  return journey?.method ? `ANAC: ${journey.method}` : contract.procedureType;
 }
 
 export function Contracts() {
-  const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [procedureType, setProcedureType] = useState("all");
-  const [minAmount, setMinAmount] = useState("");
-  const [maxAmount, setMaxAmount] = useState("");
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
-  const [themeId, setThemeId] = useState("all");
-  const [quartiere, setQuartiere] = useState("all");
-  const [acquisitionTool, setAcquisitionTool] = useState("all");
-  const [lifecycleFilter, setLifecycleFilter] = useState("all");
-  const [identifierFilter, setIdentifierFilter] = useState("all");
+  const listStart = useRef<HTMLDivElement>(null);
+  const index = useContractIndex("register");
+  const searchInput = useRef<HTMLInputElement>(null);
+  const { read, update } = useContractFilters();
+  const search = read("q");
+  const phase = read("fase");
+  const year = read("anno");
+  const procedureType = read("procedureType");
+  const minAmount = read("minAmount");
+  const maxAmount = read("maxAmount");
+  const from = read("from");
+  const to = read("to");
+  const themeId = read("themeId");
+  const quartiere = read("quartiere");
+  const acquisitionTool = read("acquisitionTool");
+  const lifecycleFilter = read("lifecycleFilter");
+  const identifierFilter = read("identifierFilter");
+  const [debouncedSearch, setDebouncedSearch] = useState(search);
   const [mapOpen, setMapOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [, navigate] = useLocation();
+  function openContract(contract: Contract) {
+    navigate(`/contratti/${contract.id}`, {
+      state: { contractsSearch: window.location.search },
+    });
+  }
 
   useEffect(() => {
     const handler = setTimeout(() => setDebouncedSearch(search), 350);
@@ -78,72 +106,205 @@ export function Contracts() {
 
   const filters = useMemo(() => {
     const next: Record<string, string | number> = {};
-    if (debouncedSearch) next.search = debouncedSearch;
-    if (procedureType !== "all") next.procedureType = procedureType;
-    if (minAmount && !Number.isNaN(Number(minAmount))) next.minAmount = Number(minAmount);
-    if (maxAmount && !Number.isNaN(Number(maxAmount))) next.maxAmount = Number(maxAmount);
-    if (from) next.from = from;
-    if (to) next.to = to;
+    if (configuredApiBaseUrl && debouncedSearch) next.search = debouncedSearch;
+    if (configuredApiBaseUrl && procedureType !== "all")
+      next.procedureType = procedureType;
     if (themeId !== "all") next.themeId = Number(themeId);
     if (quartiere !== "all") next.quartiere = quartiere;
     if (acquisitionTool !== "all") next.acquisitionTool = acquisitionTool;
     return next;
-  }, [
-    acquisitionTool,
-    debouncedSearch,
-    from,
-    maxAmount,
-    minAmount,
-    procedureType,
-    quartiere,
-    themeId,
-    to,
-  ]);
+  }, [acquisitionTool, debouncedSearch, procedureType, quartiere, themeId]);
 
   const {
     data: contractsData,
     isLoading,
-    isError: contractsUnavailable,
+    isError: contractsError,
   } = useListContracts(filters);
-  const contracts = asApiList<Contract>(contractsData);
+  const contractsUnavailable =
+    contractsError || (!isLoading && !Array.isArray(contractsData));
   const { data: feedStatus } = useGetContractsFeedStatus();
-
-  const dossierByContractId = useMemo(
+  const register =
+    index?.generatedAt === feedStatus?.lastUpdatedAt ? index : undefined;
+  const refs = register?.refs;
+  const observation = register?.observation;
+  const journeys = observation?.journeys;
+  // Static searches also cover verified short titles and CUPs added by the index.
+  // An external API remains responsible for its own search and pagination.
+  const localSearch = configuredApiBaseUrl
+    ? ""
+    : debouncedSearch.trim().toLocaleLowerCase("it");
+  const contracts = useMemo(
     () =>
-      new Map(
-        contracts.map((contract) => [
-          contract.id,
-          buildContractDossier({ contract }),
-        ]),
-      ),
-    [contracts],
+      asApiList<Contract>(contractsData).filter((contract) => {
+        const journey = getJourney(contract, journeys);
+        if (
+          localSearch &&
+          ![
+            contract.title,
+            contract.description,
+            contract.supplier,
+            contract.cig,
+            contract.cup,
+            journey?.headline,
+            journey?.cup,
+          ]
+            .join(" ")
+            .toLocaleLowerCase("it")
+            .includes(localSearch)
+        )
+          return false;
+        const day = referenceDay(contract, refs);
+        if (from && (!day || day < from)) return false;
+        if (to && (!day || day > to)) return false;
+        const value =
+          journey?.awardAmount ??
+          (contract.amount > 0 ? contract.amount : lotOf(contract, refs));
+        if (minAmount && (value == null || value < Number(minAmount)))
+          return false;
+        if (maxAmount && (value == null || value > Number(maxAmount)))
+          return false;
+        return true;
+      }),
+    [
+      contractsData,
+      refs,
+      journeys,
+      localSearch,
+      minAmount,
+      maxAmount,
+      from,
+      to,
+    ],
   );
 
-  const visibleContracts = useMemo(
-    () =>
-      contracts.filter((contract) =>
-        matchesDossierFilters(dossierByContractId.get(contract.id), {
-          lifecycleFilter,
-          identifierFilter,
-        }),
+  const publicationYear = (contract: Contract) =>
+    (contract.cig && refs?.[contract.cig]?.publication?.slice(0, 4)) ||
+    "senza-data";
+  const years = Array.from(
+    new Set([
+      ...(year !== "all" ? [year] : []),
+      ...Object.values(refs ?? {}).map(
+        (r) => r.publication?.slice(0, 4) ?? "senza-data",
       ),
-    [contracts, dossierByContractId, identifierFilter, lifecycleFilter],
+    ]),
+  ).sort((a, b) =>
+    a === "senza-data" ? 1 : b === "senza-data" ? -1 : b.localeCompare(a),
   );
+  const cohort = contracts.filter((contract) => {
+    if (year !== "all" && publicationYear(contract) !== year) return false;
+    const journey = getJourney(contract, journeys);
+    if (
+      !configuredApiBaseUrl &&
+      procedureType !== "all" &&
+      procedureOf(contract, journey) !== procedureType
+    )
+      return false;
+    if (lifecycleFilter !== "all" && journey) {
+      if (isCancelled(journey)) return false;
+      const both =
+        inPhase(journey, "esecuzione") && inPhase(journey, "chiusura");
+      if (lifecycleFilter === "complete" && !both) return false;
+      if (lifecycleFilter === "needs-review" && both) return false;
+      if (
+        lifecycleFilter === "missing-execution" &&
+        inPhase(journey, "esecuzione")
+      )
+        return false;
+      if (
+        lifecycleFilter === "missing-evaluation" &&
+        hasEvidence(journey, "collaudo")
+      )
+        return false;
+    }
+    if (identifierFilter === "all" && (journey || lifecycleFilter === "all"))
+      return true;
+    const cup = contract.cup || journey?.cup;
+    return matchesDossierFilters(
+      buildContractDossier({ contract: cup ? { ...contract, cup } : contract }),
+      {
+        identifierFilter,
+        lifecycleFilter: journey ? "all" : lifecycleFilter,
+      },
+    );
+  });
+  const selectedRows = cohort.flatMap((c) => getJourney(c, journeys) ?? []);
+  const unavailableFilter = !observation && (phase !== "all" || year !== "all");
+  const visibleContracts =
+    phase === "all"
+      ? cohort
+      : cohort.filter((c) => {
+          const row = getJourney(c, journeys);
+          return row && hasEvidence(row, phase);
+        });
+  const example =
+    phase === "all" && !search && year === "all"
+      ? visibleContracts.find(
+          (c) => c.cig === "B43A3A975A" && !!getJourney(c, journeys),
+        )
+      : undefined;
+  const sortableAmounts = visibleContracts.some((c) =>
+    journeys ? !!getJourney(c, journeys)?.awardAmount : c.amount > 0,
+  );
+  const sortableLots = visibleContracts.some(
+    (contract) => lotOf(contract, refs) != null,
+  );
+  const requestedOrder = read("ordine");
+  const order =
+    (requestedOrder === "importo" && !sortableAmounts) ||
+    (requestedOrder === "lotto" && !sortableLots)
+      ? "recenti"
+      : requestedOrder;
+  const orderedContracts = useMemo(() => {
+    const rows = [...visibleContracts];
+    if (order === "lotto") {
+      return rows.sort(
+        (a, b) => (lotOf(b, refs) ?? -1) - (lotOf(a, refs) ?? -1),
+      );
+    }
+    if (order === "importo") {
+      return rows.sort((a, b) =>
+        journeys
+          ? (getJourney(b, journeys)?.awardAmount ?? 0) -
+            (getJourney(a, journeys)?.awardAmount ?? 0)
+          : Math.max(0, b.amount) - Math.max(0, a.amount),
+      );
+    }
+    const direction = order === "meno-recenti" ? 1 : -1;
+    return rows.sort((a, b) => {
+      const first = Date.parse(referenceDay(a, refs) ?? "");
+      const second = Date.parse(referenceDay(b, refs) ?? "");
+      if (!Number.isFinite(first) || !Number.isFinite(second))
+        return Number(Number.isFinite(second)) - Number(Number.isFinite(first));
+      return direction * (first - second);
+    });
+  }, [order, refs, journeys, visibleContracts]);
 
-  const signalContext = useMemo(() => buildSignalContext(contracts), [contracts]);
+  const pageSize = 20;
+  const pages = Math.ceil(orderedContracts.length / pageSize);
+  const currentPage = Math.max(1, Math.min(Number(read("pagina")), pages));
+  function goToPage(page: number) {
+    update("pagina", String(page));
+    listStart.current?.focus({ preventScroll: true });
+    listStart.current?.scrollIntoView?.({ block: "start" });
+  }
+
+  const signalContext = useMemo(
+    () => buildSignalContext(visibleContracts),
+    [visibleContracts],
+  );
   const signalsByContractId = useMemo(
     () =>
       new Map(
-        contracts.map((contract) => [
+        visibleContracts.map((contract) => [
           contract.id,
           attentionSignals(contract, signalContext),
         ]),
       ),
-    [contracts, signalContext],
+    [visibleContracts, signalContext],
   );
   const attentionContracts = useMemo(
     () =>
-      contracts
+      visibleContracts
         .map((contract) => ({
           contract,
           signals: signalsByContractId.get(contract.id) ?? [],
@@ -155,21 +316,22 @@ export function Contracts() {
             Math.max(0, b.contract.amount) - Math.max(0, a.contract.amount),
         )
         .slice(0, 4),
-    [contracts, signalsByContractId],
+    [visibleContracts, signalsByContractId],
   );
 
   const { procedures, tools } = useMemo(() => {
     const procedureSet = new Set<string>();
     const toolSet = new Set<string>();
     for (const contract of contracts) {
-      if (contract.procedureType) procedureSet.add(contract.procedureType);
+      const method = procedureOf(contract, getJourney(contract, journeys));
+      if (method) procedureSet.add(method);
       if (contract.acquisitionTool) toolSet.add(contract.acquisitionTool);
     }
     return {
       procedures: Array.from(procedureSet).sort(),
       tools: Array.from(toolSet).sort(),
     };
-  }, [contracts]);
+  }, [contracts, journeys]);
 
   const locatedContracts = useMemo(
     () =>
@@ -181,215 +343,583 @@ export function Contracts() {
     [visibleContracts],
   );
 
+  const advancedFilterCount = [
+    procedureType,
+    minAmount,
+    maxAmount,
+    from,
+    to,
+    themeId,
+    quartiere,
+    acquisitionTool,
+    lifecycleFilter,
+    identifierFilter,
+  ].filter((value) => value && value !== "all").length;
   const hasActiveFilters = Boolean(
-    debouncedSearch ||
-      procedureType !== "all" ||
-      minAmount ||
-      maxAmount ||
-      from ||
-      to ||
-      themeId !== "all" ||
-      quartiere !== "all" ||
-      acquisitionTool !== "all" ||
-      lifecycleFilter !== "all" ||
-      identifierFilter !== "all",
+    search ||
+    year !== "all" ||
+    phase !== "all" ||
+    advancedFilterCount ||
+    requestedOrder !== "recenti",
   );
 
   const resetFilters = () => {
-    setSearch("");
-    setProcedureType("all");
-    setMinAmount("");
-    setMaxAmount("");
-    setFrom("");
-    setTo("");
-    setThemeId("all");
-    setQuartiere("all");
-    setAcquisitionTool("all");
-    setLifecycleFilter("all");
-    setIdentifierFilter("all");
+    update();
+    setDebouncedSearch("");
+    setFiltersOpen(false);
+    searchInput.current?.focus();
   };
 
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
-      <header className="mb-8 rounded-3xl border border-border bg-card p-6 shadow-sm md:p-8">
-        <span className="eyebrow text-primary">
-          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-          Contratti pubblici
-        </span>
-        <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <div>
-            <h1 className="max-w-3xl font-display text-3xl font-bold tracking-tight md:text-4xl">
-              Cosa affida il Comune, a chi e per quanto
-            </h1>
-            <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              Parti dalle informazioni essenziali e apri il singolo contratto
-              per seguirne gli atti nel tempo. Codici, provenienza e dettagli
-              tecnici restano disponibili quando servono per verificare.
-            </p>
-          </div>
-          <Button asChild className="rounded-full">
-            <a href="#contratti-elenco">Esplora i contratti</a>
-          </Button>
+    <div className="civic-wrap contract-register">
+      <header className="contract-heading">
+        <div>
+          <h1 className="civic-title">Contratti pubblici</h1>
+          <h2 className="civic-intro-text">
+            Cosa affida il Comune, a chi e per quanto
+            <span aria-hidden="true">?</span>
+          </h2>
         </div>
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
-          <span>Ultimo aggiornamento: {formatDateTime(feedStatus?.lastUpdatedAt)}</span>
-          <span>I dati mancanti non sono trattati come zero e non indicano irregolarità.</span>
-        </div>
+        <Link href="/pnrr" className="contract-related">
+          Progetti PNRR <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
       </header>
 
+      <div className="contract-notes">
+        {register?.acquiredAt ? (
+          <details className="contract-sources">
+            <summary>
+              ANAC · ultima pubblicazione{" "}
+              {formatDate(register.lastPublication, "short")} · Copertura
+              parziale
+              <ChevronDown size={16} aria-hidden="true" />
+            </summary>
+            <p>
+              Acquisizione ANAC del {formatDateTime(register.acquiredAt)}. Nei{" "}
+              {register.archives} archivi consultati abbiamo trovato{" "}
+              {register.anac} CIG del Comune. L’Albo storico ne riporta{" "}
+              {register.local}, con {register.overlap} in comune. Ultimo atto
+              dell’Albo del {formatDate(register.lastAct)}.
+            </p>
+            <p>
+              Il valore del lotto indicato da ANAC può differire dalla somma
+              aggiudicata e da quella pagata. La data in elenco è quella
+              dell’ultimo atto dell’Albo o della pubblicazione ANAC. Se la
+              pubblicazione manca, usiamo la data di comunicazione dell’esito,
+              dove disponibile.
+            </p>
+            <a
+              href={BDNCP_APPALTI_URL}
+              className="font-semibold text-primary underline"
+            >
+              Consulta ANAC
+            </a>
+          </details>
+        ) : (
+          <p>
+            Ultimo aggiornamento: {formatDateTime(feedStatus?.lastUpdatedAt)}
+          </p>
+        )}
+        <p>
+          I dati mancanti non sono trattati come zero e non indicano
+          irregolarità.
+        </p>
+      </div>
       {contractsUnavailable ? (
-        <SourceAvailabilityNotice
-          description="Il servizio dati dei contratti non risponde con un payload verificabile. La pagina non mostra valori sostitutivi: il collegamento può essere verificato dalla fonte istituzionale."
-          sourceHref={BDNCP_APPALTI_URL}
-          sourceLabel="Verifica su BDNCP ANAC"
-        />
-      ) : (
         <>
-          <CitizenSummary contracts={contracts} loading={isLoading} />
-          <AttentionContracts
-            items={attentionContracts}
-            loading={isLoading}
-            onOpen={(contract) => navigate(`/contratti/${contract.id}`)}
+          <SourceAvailabilityNotice
+            description="Al momento non possiamo verificare i dati dei contratti. La pagina non mostra valori sostitutivi. Puoi consultare la fonte ufficiale di ANAC."
+            sourceHref={BDNCP_APPALTI_URL}
+            sourceLabel="Verifica su BDNCP ANAC"
           />
-
-          <section id="contratti-elenco" className="scroll-mt-24">
-            <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <span className="eyebrow text-primary">Archivio</span>
-                <h2 className="mt-1 font-display text-2xl font-bold tracking-tight md:text-3xl">
-                  Esplora tutti i contratti
-                </h2>
-                <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-                  Cerca per oggetto o operatore e restringi periodo, importo o
-                  procedura. I filtri specialistici sono separati dalla ricerca
-                  principale.
-                </p>
+          {hasActiveFilters && (
+            <Button variant="outline" type="button" onClick={resetFilters}>
+              Azzera filtri
+            </Button>
+          )}
+        </>
+      ) : (
+        <section
+          id="contratti-elenco"
+          className="scroll-mt-24"
+          aria-labelledby="contratti-titolo"
+        >
+          <h2 id="contratti-titolo" className="sr-only">
+            Esplora tutti i contratti
+          </h2>
+          <div
+            data-tour="contracts-search"
+            role="search"
+            aria-label="Archivio dei contratti"
+          >
+            <div className="contract-query">
+              <div className="relative min-w-0">
+                <Search
+                  className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-primary"
+                  aria-hidden="true"
+                />
+                <Input
+                  ref={searchInput}
+                  type="search"
+                  maxLength={250}
+                  aria-label="Oggetto, operatore o CIG"
+                  value={search}
+                  onChange={(event) => update("q", event.target.value)}
+                  placeholder="Oggetto, operatore o CIG"
+                  className="h-12 bg-background pl-12"
+                />
               </div>
-              <div className="text-sm text-muted-foreground">
-                <strong className="font-display text-lg text-foreground tabular-nums">
-                  {visibleContracts.length}
-                </strong>{" "}
-                {visibleContracts.length === 1 ? "risultato" : "risultati"}
-              </div>
+              <button
+                type="button"
+                aria-expanded={filtersOpen}
+                aria-label={
+                  advancedFilterCount
+                    ? `Filtri avanzati (${advancedFilterCount})`
+                    : "Filtri avanzati"
+                }
+                aria-controls="contract-criteria"
+                onClick={() => setFiltersOpen((open) => !open)}
+              >
+                <SlidersHorizontal size={17} aria-hidden="true" />
+                <span>Filtri</span>
+                {advancedFilterCount > 0 && (
+                  <span>({advancedFilterCount})</span>
+                )}
+              </button>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  className="contract-clear"
+                  onClick={resetFilters}
+                >
+                  <X size={15} aria-hidden="true" />
+                  Azzera filtri
+                </button>
+              )}
             </div>
 
-            <div data-tour="contracts-search" className="rounded-2xl border border-border bg-card p-4 shadow-sm">
-              <div className="grid gap-4 lg:grid-cols-2">
-                <FilterGroup label="Cerca">
-                  <div className="relative">
-                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                    <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Oggetto, operatore o CIG" className="h-11 bg-background pl-9" />
-                  </div>
-                </FilterGroup>
-
+            <div hidden={!filtersOpen} id="contract-criteria">
+              <h3 className="sr-only">Filtri avanzati</h3>
+              <div className="grid gap-4 md:grid-cols-3">
                 <FilterGroup label="Procedura">
-                  <Select value={procedureType} onValueChange={setProcedureType}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per procedura">
-                      <span className="truncate">{procedureType === "all" ? "Tutte le procedure" : procedureType}</span>
+                  <Select
+                    value={procedureType}
+                    onValueChange={(value) => update("procedureType", value)}
+                  >
+                    <SelectTrigger
+                      className="h-11 bg-background"
+                      aria-label="Filtra per procedura"
+                    >
+                      <span className="truncate">
+                        {procedureType === "all"
+                          ? "Tutte le procedure"
+                          : procedureType}
+                      </span>
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">Tutte le procedure</SelectItem>
-                      {procedures.map((procedure) => <SelectItem key={procedure} value={procedure}>{procedure}</SelectItem>)}
+                      {procedures.map((procedure) => (
+                        <SelectItem key={procedure} value={procedure}>
+                          {procedure}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </FilterGroup>
 
                 <FilterGroup label="Periodo">
-                  <div className="grid grid-cols-2 gap-2">
-                    <Input type="date" aria-label="Data iniziale" value={from} onChange={(event) => setFrom(event.target.value)} className="h-11 bg-background" />
-                    <Input type="date" aria-label="Data finale" value={to} onChange={(event) => setTo(event.target.value)} className="h-11 bg-background" />
+                  <div className="grid gap-2 min-[24.375rem]:grid-cols-2">
+                    <Input
+                      type="date"
+                      aria-label="Data iniziale"
+                      value={from}
+                      onChange={(event) => update("from", event.target.value)}
+                      className="h-11 bg-background px-2"
+                    />
+                    <Input
+                      type="date"
+                      aria-label="Data finale"
+                      value={to}
+                      onChange={(event) => update("to", event.target.value)}
+                      className="h-11 bg-background px-2"
+                    />
                   </div>
                 </FilterGroup>
 
-                <FilterGroup label="Importo">
+                <FilterGroup
+                  label={
+                    observation
+                      ? "Importo aggiudicato, altrimenti valore indicato o del lotto"
+                      : register
+                        ? "Importo del contratto o, se assente, del lotto"
+                        : "Importo"
+                  }
+                >
                   <div className="grid grid-cols-2 gap-2">
-                    <Input type="number" inputMode="numeric" placeholder="Min €" aria-label="Importo minimo" value={minAmount} onChange={(event) => setMinAmount(event.target.value)} className="h-11 bg-background" />
-                    <Input type="number" inputMode="numeric" placeholder="Max €" aria-label="Importo massimo" value={maxAmount} onChange={(event) => setMaxAmount(event.target.value)} className="h-11 bg-background" />
+                    <Input
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputMode="decimal"
+                      placeholder="Min €"
+                      aria-label="Importo minimo"
+                      value={minAmount}
+                      onChange={(event) =>
+                        update("minAmount", event.target.value)
+                      }
+                      className="h-11 bg-background"
+                    />
+                    <Input
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputMode="decimal"
+                      placeholder="Max €"
+                      aria-label="Importo massimo"
+                      value={maxAmount}
+                      onChange={(event) =>
+                        update("maxAmount", event.target.value)
+                      }
+                      className="h-11 bg-background"
+                    />
                   </div>
                 </FilterGroup>
               </div>
 
-              <details className="group mt-4 border-t border-border pt-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground">
-                  <span className="inline-flex items-center gap-2"><SlidersHorizontal className="h-4 w-4 text-primary" />Filtri avanzati</span>
-                  <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
-                </summary>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  <Select value={themeId} onValueChange={setThemeId}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per tema"><span className="truncate">{themeId === "all" ? "Tutti i temi" : themes.find((theme) => theme.id.toString() === themeId)?.title ?? "Tema"}</span></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tutti i temi</SelectItem>
-                      {!themesLoading && themes.map((theme) => <SelectItem key={theme.id} value={theme.id.toString()}>{theme.title}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+              <div className="mt-4 grid gap-3 md:grid-cols-3">
+                <Select
+                  value={themeId}
+                  onValueChange={(value) => update("themeId", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per tema"
+                  >
+                    <span className="truncate">
+                      {themeId === "all"
+                        ? "Tutti i temi"
+                        : (themes.find(
+                            (theme) => theme.id.toString() === themeId,
+                          )?.title ?? "Tema")}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Tutti i temi</SelectItem>
+                    {!themesLoading &&
+                      themes.map((theme) => (
+                        <SelectItem key={theme.id} value={theme.id.toString()}>
+                          {theme.title}
+                        </SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
 
-                  <Select value={quartiere} onValueChange={setQuartiere}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per quartiere"><span className="truncate">{quartiere === "all" ? "Tutti i quartieri" : quartiereLabel(quartiere)}</span></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tutti i quartieri</SelectItem>
-                      <SelectItem value="nicastro">Nicastro</SelectItem>
-                      <SelectItem value="sambiase">Sambiase</SelectItem>
-                      <SelectItem value="santeufemia">Sant&apos;Eufemia</SelectItem>
-                    </SelectContent>
-                  </Select>
+                <Select
+                  value={quartiere}
+                  onValueChange={(value) => update("quartiere", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per quartiere"
+                  >
+                    <span className="truncate">
+                      {quartiere === "all"
+                        ? "Tutti i quartieri"
+                        : quartiereLabel(quartiere)}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Tutti i quartieri</SelectItem>
+                    <SelectItem value="nicastro">Nicastro</SelectItem>
+                    <SelectItem value="sambiase">Sambiase</SelectItem>
+                    <SelectItem value="santeufemia">
+                      Sant&apos;Eufemia
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
 
-                  <Select value={acquisitionTool} onValueChange={setAcquisitionTool}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per strumento di acquisto"><span className="truncate">{acquisitionTool === "all" ? "Tutti gli strumenti" : acquisitionTool}</span></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tutti gli strumenti</SelectItem>
-                      {tools.map((tool) => <SelectItem key={tool} value={tool}>{tool}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
+                <Select
+                  value={acquisitionTool}
+                  onValueChange={(value) => update("acquisitionTool", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per strumento di acquisto"
+                  >
+                    <span className="truncate">
+                      {acquisitionTool === "all"
+                        ? "Tutti gli strumenti"
+                        : acquisitionTool}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Tutti gli strumenti</SelectItem>
+                    {tools.map((tool) => (
+                      <SelectItem key={tool} value={tool}>
+                        {tool}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
 
-                  <Select value={lifecycleFilter} onValueChange={setLifecycleFilter}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per completezza della cronologia"><span className="truncate">{lifecycleFilter === "all" ? "Qualsiasi cronologia" : lifecycleFilter === "complete" ? "Fasi documentate" : lifecycleFilter === "missing-execution" ? "Esecuzione da integrare" : lifecycleFilter === "missing-evaluation" ? "Valutazione da integrare" : "Da verificare"}</span></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Qualsiasi cronologia</SelectItem>
-                      <SelectItem value="complete">Fasi documentate</SelectItem>
-                      <SelectItem value="needs-review">Da verificare</SelectItem>
-                      <SelectItem value="missing-execution">Esecuzione da integrare</SelectItem>
-                      <SelectItem value="missing-evaluation">Valutazione da integrare</SelectItem>
-                    </SelectContent>
-                  </Select>
+                <Select
+                  value={lifecycleFilter}
+                  onValueChange={(value) => update("lifecycleFilter", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per completezza della cronologia"
+                    aria-describedby={
+                      lifecycleFilter === "missing-evaluation"
+                        ? "contract-final-verification-note"
+                        : undefined
+                    }
+                  >
+                    <span className="truncate">
+                      {lifecycleFilter === "all"
+                        ? "Qualsiasi cronologia"
+                        : lifecycleFilter === "complete"
+                          ? "Esecuzione e chiusura documentate"
+                          : lifecycleFilter === "missing-execution"
+                            ? "Esecuzione da integrare"
+                            : lifecycleFilter === "missing-evaluation"
+                              ? MISSING_EVALUATION_LABEL
+                              : "Esecuzione o chiusura da integrare"}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Qualsiasi cronologia</SelectItem>
+                    <SelectItem value="complete">
+                      Esecuzione e chiusura documentate
+                    </SelectItem>
+                    <SelectItem value="needs-review">
+                      Esecuzione o chiusura da integrare
+                    </SelectItem>
+                    <SelectItem value="missing-execution">
+                      Esecuzione da integrare
+                    </SelectItem>
+                    <SelectItem value="missing-evaluation">
+                      {MISSING_EVALUATION_LABEL}
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
 
-                  <Select value={identifierFilter} onValueChange={setIdentifierFilter}>
-                    <SelectTrigger className="h-11 bg-background" aria-label="Filtra per identificativo"><span className="truncate">{identifierFilter === "all" ? "Qualsiasi identificativo" : identifierFilter === "with-cig" ? "Con CIG" : identifierFilter === "without-cig" ? "Senza CIG" : identifierFilter === "with-cup" ? "Con CUP" : "Senza CUP"}</span></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Qualsiasi identificativo</SelectItem>
-                      <SelectItem value="with-cig">Con CIG</SelectItem>
-                      <SelectItem value="without-cig">Senza CIG</SelectItem>
-                      <SelectItem value="with-cup">Con CUP</SelectItem>
-                      <SelectItem value="without-cup">Senza CUP</SelectItem>
-                    </SelectContent>
-                  </Select>
+                <Select
+                  value={identifierFilter}
+                  onValueChange={(value) => update("identifierFilter", value)}
+                >
+                  <SelectTrigger
+                    className="h-11 bg-background"
+                    aria-label="Filtra per identificativo"
+                  >
+                    <span className="truncate">
+                      {identifierFilter === "all"
+                        ? "Qualsiasi identificativo"
+                        : identifierFilter === "with-cig"
+                          ? "Con CIG"
+                          : identifierFilter === "without-cig"
+                            ? "Senza CIG"
+                            : identifierFilter === "with-cup"
+                              ? "Con CUP"
+                              : "Senza CUP"}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">
+                      Qualsiasi identificativo
+                    </SelectItem>
+                    <SelectItem value="with-cig">Con CIG</SelectItem>
+                    <SelectItem value="without-cig">Senza CIG</SelectItem>
+                    <SelectItem value="with-cup">Con CUP</SelectItem>
+                    <SelectItem value="without-cup">Senza CUP</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              {lifecycleFilter === "missing-evaluation" && (
+                <p id="contract-final-verification-note" className="mt-2 text-sm text-muted-foreground">
+                  Nelle fonti consultabili non risultano collaudo o regolare esecuzione.
+                  Questo non dimostra un inadempimento.
+                </p>
+              )}
+            </div>
+          </div>
+
+          {observation && !isLoading && (
+            <ContractObserver
+              onExample={example ? () => openContract(example) : undefined}
+              rows={selectedRows}
+              years={years}
+              year={year}
+              selected={phase}
+              onYear={(y) => update("anno", y)}
+              onSelect={(key) => update("fase", key)}
+              awardsAt={observation.awardsAt}
+              executionAt={observation.executionAt}
+            />
+          )}
+          {unavailableFilter ? (
+            <p className="py-5" role="status">
+              I dati sulle fasi non sono ancora disponibili. Puoi{" "}
+              <button
+                type="button"
+                className="underline text-primary"
+                onClick={resetFilters}
+              >
+                azzera i filtri
+              </button>{" "}
+              per consultare il registro.
+            </p>
+          ) : (
+            <>
+              <div
+                className="contract-toolbar scroll-mt-24"
+                ref={listStart}
+                tabIndex={-1}
+              >
+                <CitizenSummary
+                  journeys={journeys}
+                  contracts={visibleContracts}
+                  loading={isLoading}
+                  refs={refs}
+                />
+                <div
+                  className={
+                    visibleContracts.length === contracts.length &&
+                    visibleContracts.length < 2
+                      ? "sr-only"
+                      : "contract-results"
+                  }
+                >
+                  <p
+                    role="status"
+                    className={
+                      visibleContracts.length === contracts.length
+                        ? "sr-only"
+                        : undefined
+                    }
+                  >
+                    {isLoading
+                      ? "Ricerca in corso…"
+                      : `${visibleContracts.length} ${visibleContracts.length === 1 ? "risultato" : "risultati"}`}
+                  </p>
+                  {visibleContracts.length > 1 && (
+                    <select
+                      aria-label="Ordina i contratti"
+                      value={order}
+                      onChange={(event) => update("ordine", event.target.value)}
+                    >
+                      <option value="recenti">Più recenti</option>
+                      <option value="meno-recenti">Meno recenti</option>
+                      {sortableLots && (
+                        <option value="lotto">Valore del lotto più alto</option>
+                      )}
+                      {sortableAmounts && (
+                        <option value="importo">
+                          {observation
+                            ? "Aggiudicazione più alta"
+                            : "Importo maggiore"}
+                        </option>
+                      )}
+                    </select>
+                  )}
                 </div>
-              </details>
+              </div>
+              {!observation && attentionContracts.length > 0 && (
+                <details id="lettura-contratti" className="contract-reading">
+                  <summary>
+                    <span>Da approfondire</span>
+                    <span className="font-normal text-muted-foreground">
+                      {" "}
+                      · Criteri di lettura, senza valutazioni di rischio
+                    </span>
+                  </summary>
+                  <AttentionContracts
+                    items={attentionContracts}
+                    loading={isLoading}
+                    onOpen={openContract}
+                  />
+                </details>
+              )}
+              <ContractsList
+                contracts={orderedContracts.slice(
+                  (currentPage - 1) * pageSize,
+                  currentPage * pageSize,
+                )}
+                refs={refs}
+                showLots={order === "lotto"}
+                journeys={journeys}
+                signalsByContractId={signalsByContractId}
+                loading={isLoading}
+                onOpen={openContract}
+              />
 
-              {hasActiveFilters ? (
-                <div className="mt-4 flex justify-end border-t border-border pt-4">
-                  <Button type="button" variant="ghost" size="sm" onClick={resetFilters} className="text-muted-foreground"><X className="mr-1 h-4 w-4" />Azzera filtri</Button>
+              {pages > 1 && (
+                <nav
+                  aria-label="Pagine dei contratti"
+                  className="contract-paging"
+                >
+                  <button
+                    type="button"
+                    disabled={currentPage === 1}
+                    onClick={() => goToPage(currentPage - 1)}
+                  >
+                    Indietro
+                  </button>
+                  <span aria-live="polite">
+                    Pagina {currentPage} di {pages}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={currentPage === pages}
+                    onClick={() => goToPage(currentPage + 1)}
+                  >
+                    Avanti
+                  </button>
+                </nav>
+              )}
+
+              {locatedContracts.length > 0 ? (
+                <div className="mt-6 border-y border-border">
+                  <button
+                    type="button"
+                    aria-expanded={mapOpen}
+                    onClick={() => setMapOpen((open) => !open)}
+                    className="flex w-full flex-wrap items-center justify-between gap-3 py-4 text-left font-semibold text-foreground"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin className="h-4 w-4 text-primary" />
+                      Vedi gli interventi localizzati sulla mappa
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-xs font-normal text-muted-foreground">
+                      {locatedContracts.length} localizzati
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${mapOpen ? "rotate-180" : ""}`}
+                      />
+                    </span>
+                  </button>
+                  {mapOpen ? (
+                    <div className="border-t border-border p-4 sm:p-5">
+                      <p className="mb-4 text-sm text-muted-foreground">
+                        La mappa include soltanto i contratti per cui è
+                        disponibile una localizzazione riconoscibile. Non è
+                        quindi una vista completa dell’archivio.
+                      </p>
+                      <Suspense
+                        fallback={<p role="status">Caricamento della mappa…</p>}
+                      >
+                        <InterventionsMap
+                          contracts={locatedContracts}
+                          onSelect={openContract}
+                          className="h-[420px] w-full"
+                        />
+                      </Suspense>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
-            </div>
-
-            <ContractsList contracts={visibleContracts} signalsByContractId={signalsByContractId} loading={isLoading} onOpen={(contract) => navigate(`/contratti/${contract.id}`)} />
-
-            {locatedContracts.length > 0 ? (
-              <div className="mt-6 rounded-2xl border border-border bg-card shadow-sm">
-                <button type="button" aria-expanded={mapOpen} onClick={() => setMapOpen((open) => !open)} className="flex w-full items-center justify-between gap-3 p-4 text-left font-semibold text-foreground sm:p-5">
-                  <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" />Vedi gli interventi localizzati sulla mappa</span>
-                  <span className="inline-flex items-center gap-2 text-xs font-normal text-muted-foreground">{locatedContracts.length} localizzati<ChevronDown className={`h-4 w-4 transition-transform ${mapOpen ? "rotate-180" : ""}`} /></span>
-                </button>
-                {mapOpen ? (
-                  <div className="border-t border-border p-4 sm:p-5">
-                    <p className="mb-4 text-sm text-muted-foreground">La mappa include soltanto i contratti per cui è disponibile una localizzazione riconoscibile. Non è quindi una vista completa dell’archivio.</p>
-                    <InterventionsMap contracts={locatedContracts} onSelect={(contract) => navigate(`/contratti/${contract.id}`)} className="h-[420px] w-full" />
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
-          </section>
-        </>
+            </>
+          )}
+        </section>
       )}
     </div>
   );

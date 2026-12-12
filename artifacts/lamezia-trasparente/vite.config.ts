@@ -1,9 +1,12 @@
+import { buildJourneys } from "./src/lib/buildJourneys";
+import { buildContractIndex, CONTRACT_INDEX_PATH, CONTRACT_NEWS_PATH } from "./src/lib/contractIndex";
 import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import canonicalSnapshot from "../../data/public/canonical/civic-snapshot.json";
+import { publicStudies, index as studyIndex } from "./src/lib/evidenceSource";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 
 import {
@@ -128,6 +131,14 @@ function repoPublicDataPlugin(): Plugin {
           return;
         }
 
+        if (requestPath === `/${CONTRACT_INDEX_PATH}` || requestPath === `/${CONTRACT_NEWS_PATH}`) {
+          const index = readContractIndex(readStaticContractsDataset());
+          response.statusCode = 200;
+          response.setHeader("Content-Type", "application/json; charset=utf-8");
+          response.end(JSON.stringify(requestPath === `/${CONTRACT_NEWS_PATH}` ? index.news : index.register));
+          return;
+        }
+
         if (requestPath === `/${STATIC_CONTRACTS_DATA_PATH}`) {
           response.statusCode = 200;
           response.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -216,10 +227,14 @@ function repoPublicDataPlugin(): Plugin {
         source: `${JSON.stringify(readCanonicalAlboCorpus())}\n`,
       });
 
+      const contracts = readStaticContractsDataset();
+      const index = readContractIndex(contracts);
+      this.emitFile({ type: "asset", fileName: CONTRACT_INDEX_PATH, source: JSON.stringify(index.register) });
+      this.emitFile({ type: "asset", fileName: CONTRACT_NEWS_PATH, source: JSON.stringify(index.news) });
       this.emitFile({
         type: "asset",
         fileName: STATIC_CONTRACTS_DATA_PATH,
-        source: `${JSON.stringify(readStaticContractsDataset())}\n`,
+        source: `${JSON.stringify(contracts)}\n`,
       });
 
       this.emitFile({
@@ -250,6 +265,11 @@ function readAlboSnapshot(): AlboPublicSnapshot {
 
 function readCanonicalAlboCorpus() {
   return buildCanonicalAlboCorpus(readAlboSnapshot());
+}
+
+function readContractIndex(contracts: ReturnType<typeof readStaticContractsDataset>) {
+  const snapshot = (name:string) => JSON.parse(readFileSync(path.join(repoRoot,"data/public/contracts",name,"latest.json"),"utf8"));
+  return buildContractIndex(contracts, buildJourneys(contracts,snapshot("anac-awards"),snapshot("anac-execution")));
 }
 
 function readStaticContractsDataset() {
@@ -302,6 +322,30 @@ function contentTypeFor(filePath: string) {
     : "application/json; charset=utf-8";
 }
 
+// Keep study citations, history and detailed evaluations off the first page.
+// Vite fingerprints the files and resolves their URLs against the active base.
+function evidenceDirectoryPlugin(): Plugin {
+  const source = path.resolve(import.meta.dirname, "src/lib/evidenceSource.ts");
+  return {
+    name: "civic-study-directory",
+    apply: "build",
+    load(id) {
+      if (id !== source) return;
+      const resources = publicStudies.map((study) => {
+        const reference = this.emitFile({
+          type: "asset",
+          name: "intervento.json",
+          source: JSON.stringify(study),
+        });
+        return `[${JSON.stringify(study.id)}, import.meta.ROLLUP_FILE_URL_${reference}]`;
+      });
+      return `export const index = ${JSON.stringify(studyIndex)};
+        export const resources = new Map([${resources.join(",")}]);
+        export const localStudy = () => null;`;
+    },
+  };
+}
+
 export default defineConfig({
   base: basePath,
   plugins: [
@@ -309,6 +353,7 @@ export default defineConfig({
     tailwindcss(),
     runtimeErrorOverlay(),
     repoPublicDataPlugin(),
+    evidenceDirectoryPlugin(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [

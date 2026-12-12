@@ -11,6 +11,7 @@ import {
   type AnacAuthorityDiscoverySnapshot,
 } from "./anacAuthorityDiscovery";
 import type { AnacBdncpRecord, AnacBdncpSyncSnapshot } from "./anacBdncpSync";
+import { procurementHeading, procurementText } from "./procurementText";
 import { bdncpUrlForCig } from "./bdncp";
 import {
   buildCanonicalContractsDataset,
@@ -224,19 +225,22 @@ export function contractSourceResolution(
 
 function buildAnacOnlyContract(record: AnacBdncpRecord): Contract {
   const description =
-    record.title?.trim() || `Procedura ANAC/BDNCP con CIG ${record.cig}`;
+    procurementText(record.title ?? "") || `Procedura ANAC/BDNCP con CIG ${record.cig}`;
+  const subject = /^\d+ - LOTTO \d+$/iu.test(description) && record.cpvDescription
+    ? `${procurementText(record.cpvDescription)} · ${description}`
+    : description;
   const procedureType = record.procedureType?.trim();
   const referenceDate = sourceDate(record);
   return {
     id: contractIdForCig(record.cig),
-    title: truncate(description, 180),
+    title: truncate(procurementHeading(subject), 180),
     description,
     supplier: "Non disponibile nel dataset CIG ANAC",
     amount: 0,
     procedureType: procedureType
-      ? `ANAC: ${procedureType}`
+      ? `ANAC: ${procurementHeading(procedureType)}`
       : "Non disponibile nel dataset CIG ANAC",
-    status: "Individuato in ANAC/BDNCP; lifecycle locale da ricostruire",
+    status: "Procedura ANAC senza atti locali collegati",
     awardDate: `${referenceDate}T00:00:00.000Z`,
     cig: record.cig,
     cup: null,
@@ -293,7 +297,7 @@ function buildAnacDiscoveryStoryline(
         matchedBy: "cig",
         tipologia: "Record strutturato ANAC/BDNCP",
         oggetto:
-          record.title?.trim() || `Procedura ANAC/BDNCP con CIG ${record.cig}`,
+          procurementText(record.title ?? "") || `Procedura ANAC/BDNCP con CIG ${record.cig}`,
         date: evidenceDate,
         estimatedAmount: record.tenderAmount,
         attachments: [

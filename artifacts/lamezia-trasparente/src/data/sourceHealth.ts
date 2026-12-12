@@ -331,7 +331,8 @@ const openDataItems: SourceHealthItem[] = [
     expectedDays: 2,
     priority: "alta",
     metricLabel: `${climateMetadata.record_count.toLocaleString("it-IT")} giorni; fino al ${climateMetadata.latest_data_point}`,
-    cautionNote: climateMetadata.caveat,
+    cautionNote:
+      "La serie usa la reanalisi ERA5. Per i giorni più recenti può usare dati Open-Meteo Forecast, in attesa del confronto con ERA5. Questi dati non sostituiscono misurazioni certificate di stazione né allerte meteo ufficiali.",
     evidenceValues: [
       climateMetadata.source_url,
       climateMetadata.generated_at,
