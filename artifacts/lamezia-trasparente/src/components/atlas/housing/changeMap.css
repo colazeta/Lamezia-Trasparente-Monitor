@@ -1,0 +1,108 @@
+.hm .vc-canvas {
+  min-height: clamp(425px, 55vh, 640px);
+}
+.vc-zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--hair);
+}
+.hm .vc-zoom button {
+  color: var(--dim);
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.hm .vc-zoom button:first-child,
+.hm .vc-zoom button:hover {
+  background: var(--tint);
+  color: var(--blue);
+}
+.hm .vc-canvas .vc-fit {
+  position: absolute;
+  right: 12px;
+  top: 92px;
+  z-index: 1;
+  background: var(--sheet);
+  width: 34px;
+  padding: 0;
+  box-shadow: var(--lift);
+}
+.hm .vc-canvas .leaflet-tooltip.vc-tip {
+  line-height: 1.45;
+  max-width: min(242px, 55vw);
+}
+.vc-tip b,
+.vc-tip span {
+  display: block;
+}
+.vc-tip span {
+  color: var(--dim);
+  font-weight: 550;
+}
+.vc-tip b:not(:first-child) {
+  margin-top: 5px;
+}
+.vc-choices {
+  display: grid;
+}
+.vc-choices button {
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.hm .vc-canvas .leaflet-popup-content-wrapper,
+.hm .vc-canvas .leaflet-popup-tip {
+  background: var(--sheet);
+  color: var(--ink);
+}
+.vc-cell {
+  border-radius: 50%;
+  border: 1px solid hsl(0 0% 100% / 0.9);
+  box-shadow: 0 0 0 0.6px hsl(216 35% 15% / 0.55);
+}
+.vc-cell[aria-pressed="true"],
+.vc-cell:hover,
+.vc-cell:focus-visible {
+  outline: 2px solid hsl(266 57% 36%);
+  outline-offset: 0;
+}
+.hm .vc-legend {
+  border-bottom: none;
+  padding: 14px 10px;
+  gap: 8px 14px;
+  font-size: 12px;
+}
+.hm .vc-guide {
+  padding: 0 15px 12px;
+  text-align: center;
+}
+@media (max-width: 670px) {
+  .hm .vc-canvas {
+    min-height: 340px;
+  }
+  .vc-zoom {
+    justify-content: space-between;
+    padding: 6px;
+    gap: 1px;
+  }
+  .hm .vc-zoom button {
+    font-size: clamp(10px, 2.95vw, 12px);
+    padding: 4px 5px;
+  }
+  .hm .vc-zoom svg {
+    display: none;
+  }
+  .hm .vc-legend {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 8px 13px;
+    font-size: 11px;
+  }
+  .hm .vc-canvas .vc-fit {
+    top: 92px;
+  }
+}

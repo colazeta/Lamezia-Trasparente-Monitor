@@ -117,7 +117,8 @@ export const pct = (n: number | null) =>
 export const ratio = (
   n: number | null | undefined,
   b: number | null | undefined,
-) => (n != null && b ? 100 * (n / b - 1) : null);
+) =>
+  n != null && b ? (Math.abs(n - b) < 1e-10 ? 0 : 100 * (n / b - 1)) : null;
 export const unit = (m: Measure) => (m === "sale" ? "€/m²" : "€/m² al mese");
 export const basis = (v?: string) =>
   v === "L" ? "lorda" : v === "N" ? "netta" : "—";

@@ -1,0 +1,30 @@
+# Variazioni delle quotazioni per microarea
+
+[Apri la mappa](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=variazioni). Il confronto iniziale riguarda lo stesso semestre di due anni consecutivi. Dal menu si scelgono i due semestri, le vendite o le locazioni, gli euro correnti oppure gli euro del 2025. I pulsanti da sei mesi a dieci anni indicano la durata che precede la data finale selezionata. L’unità rimane l’euro per metro quadrato, al mese per i canoni. La tipologia è fissa per rendere leggibili i confronti.
+
+## Cosa misura la mappa
+
+L’[Agenzia Entrate - OMI](https://telematici.agenziaentrate.gov.it/pdf/guidaFornitureOMI.pdf) pubblica un intervallo per zona, tipologia e stato. Per le abitazioni civili in stato normale si calcola il punto medio come semisomma degli estremi. I prezzi di rogito, i prezzi richiesti negli annunci e i canoni concordati restano esclusi.
+
+| Vista | Valori confrontati | Denominatore della copertura |
+|---|---|---|
+| Vie, sezioni ISTAT, fogli catastali | Media dei punti medi delle zone in cui ricadono gli stessi accessi alle due date | Civici abbinati all’unità territoriale |
+| Zone OMI | Punto medio ricostruito sui confini del 2026 S1, con ponderazione per superficie se necessaria | Superficie della zona di riferimento |
+
+La variazione è il rapporto tra il secondo valore e il primo, meno uno, in percentuale. Si calcola sulla precisione disponibile prima degli arrotondamenti. La mediana nella scheda riepilogativa dà lo stesso peso a ciascuna unità con confronto disponibile. L’eventuale differenza fra due medie locali non identifica un effetto causale della strada. Se tutti i civici di due aree appartengono alla stessa zona nei due periodi, quelle aree hanno la stessa variazione OMI.
+
+La [ricostruzione delle zone per ciascun accesso](PANEL.md) usa un insieme fisso di 22.585 accessi ANNCSU del primo dicembre 2026. Si richiedono tre accessi confrontabili e il 95% di copertura, sulla stessa base di superficie. Meno di dieci accessi fanno scattare un avviso. Le soglie sono scelte di presentazione del progetto. Ogni ingresso ha peso unitario a prescindere dal numero di abitazioni. I [simboli delle vie](MICRO.md) sono centri di celle con almeno tre accessi della stessa strada. Un simbolo esprime la variazione della via, senza localizzare un affare.
+
+Le zone usano i [raccordi geografici dell’Atlante](GEOGRAFIE.md) e richiedono il 95% di superficie coperta a ciascun estremo. In entrambe le letture gli intervalli con dati insufficienti restano vuoti. Le variazioni delle medie tra periodi diversi possono riguardare insiemi diversi di civici confrontabili. Nel grafico del singolo periodo, invece, gli accessi restano gli stessi anche nei semestri intermedi. L’opzione in euro 2025 applica il [FOI](CONTESTO.md) ai valori di partenza e arrivo.
+
+Le revisioni della qualità e dell’estensione delle zone possono modificare i valori di riferimento. Il conteggio dei cambi riguarda solo codici diversi alle due date, anche al di fuori della revisione del secondo semestre 2024. Un codice uguale non implica necessariamente confini invariati. In via Vincenzo Tucci, per esempio, il passaggio di un solo accesso da D20 a R2 incide sul risultato semestrale. Il filtro dei cambi di zona aiuta a individuare questi casi.
+
+## Controllo con Zornade del 12 dicembre 2026
+
+[Dati elaborati da Zornade](https://app.zornade.com/api/quotazioni-omi/) su Agenzia Entrate - OMI. La [documentazione dell’API](https://app.zornade.com/api/) descrive il campo `series_origin` della sezione `valuation_history`. Sono state verificate altre cinque serie di 23 semestri dal 2015 S1 al 2026 S1, riferite a particelle associate alle attuali B5, D22 ed E21. Il servizio ha sempre restituito origine `omi_zone_facts`, tipologia Abitazioni civili e stato NORMALE. Le 115 righe comprendono 69 chiavi distinte di zona e semestre. Per tutte le 69 chiavi coincidono i due estremi sia delle vendite sia delle locazioni. Anche i punti medi restituiti corrispondono alla semisomma entro mezzo centesimo. La verifica integra il [precedente riscontro](NOTE.md). I conteggi dei due controlli non vanno sommati perché possono sovrapporsi.
+
+Zornade e l’archivio [OMI del progetto](OMI.md) derivano dalla stessa fonte. Il riscontro verifica la trascrizione, senza validare statisticamente i prezzi a livello di strada o il peso dei civici. Il sito usa l’archivio di quotazioni OMI e la cartografia [GeoPOI](https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/index.htm) elaborata localmente. Non redistribuisce risposte grezze, identificativi di particelle o chiavi di accesso. Per ripetere il riscontro usare un accesso autorizzato nel rispetto delle [condizioni di Zornade](https://zornade.com/terms), confrontando tipologia, stato, semestre e codice zona prima dei valori.
+
+## Verifiche
+
+La verifica indipendente su cinque durate di vendita in euro correnti ha riprodotto i risultati per 8.490 combinazioni di area e periodo. 6.113 danno luogo a un confronto, le altre 2.377 conservano una motivazione. I controlli automatici in `change.test.ts` comprendono variazioni di segno opposto nella stessa via, cambi di classificazione, copertura, superficie, arrotondamenti e lettura dei link. I controlli Python e le modalità di aggiornamento sono descritti in [PANEL.md](PANEL.md).
