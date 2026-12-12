@@ -1030,6 +1030,22 @@ try {
   console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
   console.log("Mobile Chrome 390px: the two nursery dossiers keep their creditor notices separate from the approved exterior projects.");
 
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003510001" });
+  await until("Anzaro signature and advance separately sourced", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const signature = timeline?.querySelector('a[href$="1336_prop_2025_2213_1.pdf#page=4"]');
+    const advance = timeline?.querySelector('a[href$="1336_prop_2025_2213_1.pdf#page=6"]');
+    const signedRow = signature?.closest('li[data-event-date="2025-04-22"]');
+    const advanceRow = advance?.closest('li[data-event-date="2025-07-30"]');
+    const delivery = timeline?.querySelector('li[data-event-date="2025-04-24"]');
+    return Boolean(innerWidth === 390 && signedRow && advanceRow && delivery &&
+      !signature.closest("details:not([open])") && !advance.closest("details:not([open])") &&
+      advanceRow.textContent.includes("941.483,69 € IVA inclusa") &&
+      advanceRow.textContent.includes("non attesta l’avvenuto pagamento") &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: Anzaro shows separate dated signature, handover and advance, with official sources and no payment claim.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003550001" });
   await until("San Pietro Lametino partial payment evidence", () => run(`
     const link = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] a[href$="/display/291879?p_p_state=pop_up"]');

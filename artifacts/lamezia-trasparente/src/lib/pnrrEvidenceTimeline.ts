@@ -12,7 +12,9 @@ export type PnrrEvidenceEventKind =
   | "municipal_notice"
   | "albo_publication"
   | "contract_award"
-  | "contract_handover";
+  | "contract_handover"
+  | "contract_signature"
+  | "contract_advance_liquidation";
 
 export interface PnrrEvidenceEvent {
   id: string;
@@ -35,6 +37,9 @@ export interface PnrrEvidenceTimeline {
 // or works CUP and acknowledge completion of those contract works. This
 // evidence layer never changes the projects' imported status or funding.
 const sanTeodoroCup = "C84E21000290001";
+const anzaroCup = "C81B21003510001";
+const anzaroAdvanceAct =
+  "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2390-anzaro/copia_attoesecutivo_n_1336_prop_2025_2213_1.pdf";
 const creditorNoticeByCup = new Map([
   ["C86F24000150006", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/2094442" }],
   ["C86F24000180006", { date: "2026-11-04", href: "https://www.comune.lamezia-terme.cz.it/it/news/2073407" }],
@@ -177,6 +182,35 @@ export function buildPnrrEvidenceTimeline(
     });
   }
 
+  if (project.cup === anzaroCup) {
+    // R.G. 1336 records two distinct dates for the same specific CIG.
+    const sourceLabel = "Comune di Lamezia Terme · determina R.G. 1336/2025";
+    const signatureDate = "2025-04-22";
+    add({
+      id: "contract-signature-anzaro-A01B55677B",
+      kind: "contract_signature",
+      date: signatureDate,
+      sortTimestamp: Date.parse(signatureDate),
+      datePrecision: "day",
+      title: "Stipula del contratto",
+      sourceLabel,
+      description: "La determina riporta la stipula del contratto specifico CIG A01B55677B. La consegna dei lavori ha una data distinta.",
+      href: anzaroAdvanceAct + "#page=4",
+    });
+    const advanceDate = "2025-07-30";
+    add({
+      id: "contract-advance-anzaro-A01B55677B",
+      kind: "contract_advance_liquidation",
+      date: advanceDate,
+      sortTimestamp: Date.parse(advanceDate),
+      datePrecision: "day",
+      title: "Disposta la liquidazione dell’anticipo contrattuale",
+      sourceLabel,
+      description: "La determina, iscritta al Registro generale il 30 luglio, dispone la liquidazione di 941.483,69 € IVA inclusa per il CIG A01B55677B. Non è un SAL né il saldo dei lavori e non attesta l’avvenuto pagamento.",
+      href: anzaroAdvanceAct + "#page=6",
+    });
+  }
+
   const creditorNotice = creditorNoticeByCup.get(project.cup ?? "");
   if (creditorNotice) {
     const isSanTeodoro = project.cup === sanTeodoroCup;
@@ -213,6 +247,8 @@ export function buildPnrrEvidenceTimeline(
 
   for (const [index, attachment] of project.attachments.entries()) {
     if (getRelatedMunicipalAttachment(project.cup, attachment.url)) continue;
+    // The precisely dated evidence above replaces only this timeline entry.
+    if (project.cup === anzaroCup && attachment.url === anzaroAdvanceAct) continue;
     const exactDate = parseExactDate(attachment.documentDate);
     const yearDate = exactDate ? null : parseYear(attachment.documentYear);
     const parsedDate = exactDate ?? yearDate;

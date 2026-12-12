@@ -276,6 +276,32 @@ describe("PNRR page static feed", () => {
     expect(events.indexOf(notice!)).toBeLessThan(events.indexOf(handovers[0]));
   });
 
+  it("dates Anzaro's signature and advance separately from the handover and the creditor notice", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003510001")!;
+    const { events } = buildPnrrEvidenceTimeline(source);
+    const signature = events.find((event) => event.kind === "contract_signature")!;
+    const advance = events.find((event) => event.kind === "contract_advance_liquidation")!;
+    expect(signature).toMatchObject({
+      date: "2025-04-22",
+      datePrecision: "day",
+      href: expect.stringMatching(/1336_prop_2025_2213_1\.pdf#page=4$/),
+      description: expect.stringContaining("A01B55677B"),
+    });
+    expect(advance).toMatchObject({
+      date: "2025-07-30",
+      datePrecision: "day",
+      href: expect.stringMatching(/1336_prop_2025_2213_1\.pdf#page=6$/),
+      description: expect.stringMatching(/941.483,69.*IVA.*non attesta l.avvenuto pagamento/i),
+    });
+    const milestone = (kind: string) => events.findIndex((event) => event.kind === kind);
+    expect(milestone("municipal_notice")).toBeLessThan(milestone("contract_advance_liquidation"));
+    expect(milestone("contract_advance_liquidation")).toBeLessThan(milestone("contract_handover"));
+    expect(milestone("contract_handover")).toBeLessThan(milestone("contract_signature"));
+    expect(events.filter((event) => event.kind === "municipal_attachment" && event.href?.includes("1336_prop_2025_2213_1"))).toEqual([]);
+    const unrelated = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003520001")!;
+    expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.kind === "contract_signature" || event.kind === "contract_advance_liquidation")).toBe(false);
+  });
+
   it("does not assign a PINQuA works handover to other projects", () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
     expect(buildPnrrEvidenceTimeline(source).events.some((event) => event.kind === "contract_handover")).toBe(false);
