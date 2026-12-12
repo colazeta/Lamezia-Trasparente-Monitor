@@ -1,3 +1,4 @@
+import { buildJourneys } from "./src/lib/buildJourneys";
 import { buildContractIndex, CONTRACT_INDEX_PATH, CONTRACT_NEWS_PATH } from "./src/lib/contractIndex";
 import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
@@ -131,7 +132,7 @@ function repoPublicDataPlugin(): Plugin {
         }
 
         if (requestPath === `/${CONTRACT_INDEX_PATH}` || requestPath === `/${CONTRACT_NEWS_PATH}`) {
-          const index = buildContractIndex(readStaticContractsDataset());
+          const index = readContractIndex(readStaticContractsDataset());
           response.statusCode = 200;
           response.setHeader("Content-Type", "application/json; charset=utf-8");
           response.end(JSON.stringify(requestPath === `/${CONTRACT_NEWS_PATH}` ? index.news : index.register));
@@ -227,7 +228,7 @@ function repoPublicDataPlugin(): Plugin {
       });
 
       const contracts = readStaticContractsDataset();
-      const index = buildContractIndex(contracts);
+      const index = readContractIndex(contracts);
       this.emitFile({ type: "asset", fileName: CONTRACT_INDEX_PATH, source: JSON.stringify(index.register) });
       this.emitFile({ type: "asset", fileName: CONTRACT_NEWS_PATH, source: JSON.stringify(index.news) });
       this.emitFile({
@@ -264,6 +265,11 @@ function readAlboSnapshot(): AlboPublicSnapshot {
 
 function readCanonicalAlboCorpus() {
   return buildCanonicalAlboCorpus(readAlboSnapshot());
+}
+
+function readContractIndex(contracts: ReturnType<typeof readStaticContractsDataset>) {
+  const snapshot = (name:string) => JSON.parse(readFileSync(path.join(repoRoot,"data/public/contracts",name,"latest.json"),"utf8"));
+  return buildContractIndex(contracts, buildJourneys(contracts,snapshot("anac-awards"),snapshot("anac-execution")));
 }
 
 function readStaticContractsDataset() {

@@ -271,7 +271,7 @@ function FundProgress({
   return (
     <div className="mt-4 border-t border-border pt-5">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-sm font-semibold text-foreground">Pagamenti rispetto all’importo del contratto</span>
+        <span className="text-sm font-semibold text-foreground">Liquidazioni rispetto all’importo del contratto</span>
         <span className="font-display text-sm font-bold tabular-nums text-foreground">{displayPct}%</span>
       </div>
       <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-muted">
