@@ -110,6 +110,18 @@ function PaolaRailWorksNotice({ today }: { today: string }) {
           </li>
         ))}
       </ul>
+      <p className="mt-1 border-t border-card-border pt-2 text-sm text-muted-foreground">
+        <strong className="text-foreground">Parti dall’aeroporto di Lamezia?</strong>{" "}
+        Alcune corse Ferrovie della Calabria raggiungono Cosenza senza cambio a Paola.
+        Controlla il giorno e la fermata di arrivo.
+      </p>
+      <a
+        className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        href="https://web.ferroviedellacalabria.it/file/orari/sacal-cosenza.pdf"
+      >
+        Orari aeroporto–Cosenza (FdC, PDF)
+        <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
     </section>
   );
 }
