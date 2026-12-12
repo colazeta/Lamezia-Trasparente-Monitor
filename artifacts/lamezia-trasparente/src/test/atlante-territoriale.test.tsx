@@ -472,6 +472,38 @@ describe("Atlante territoriale", () => {
     expect(screen.getByLabelText("Indicatore della mappa censuaria")).toHaveValue("quota-stranieri");
   });
 
+  it("reopens a shared comparison on mobile and retains the indicator and labels when the detail closes", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    stubOfficialFetch();
+    const previousUrl = window.location.href;
+    const previousState = window.history.state;
+    try {
+      window.history.replaceState(
+        null,
+        "",
+        "/atlante-territoriale/?indicatore=famiglie&sezione=0791600000199&confronto=0791600000198&nomi=0",
+      );
+      const { unmount } = render(<AtlanteTerritoriale />);
+      const comparison = await screen.findByRole("region", {
+        name: "Confronto tra sezioni",
+      });
+      expect(comparison).toHaveTextContent("Nicastro centro");
+      expect(comparison).toHaveTextContent("0 famiglie");
+      expect(comparison).toHaveTextContent("Area censuaria 0199 · attiva");
+      expect(comparison).toHaveTextContent("Con dato 2 su 2");
+      expect(comparison).toHaveTextContent("4 famiglie");
+      fireEvent.click(screen.getByLabelText("Chiudi dettaglio area"));
+      expect(
+        screen.getByLabelText("Indicatore della mappa censuaria"),
+      ).toHaveValue("famiglie");
+      fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
+      expect(screen.getByLabelText("Nomi delle località")).not.toBeChecked();
+      unmount();
+    } finally {
+      window.history.replaceState(previousState, "", previousUrl);
+    }
+  });
+
   it("starts with a mobile dock and moves focus between the panel and map", async () => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
     stubOfficialFetch();
