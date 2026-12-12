@@ -88,7 +88,11 @@ export function CitizenSummary({
             Dettagli <ChevronDown size={16} aria-hidden="true" />
           </span>
         </summary>
-        <div className="contract-stats-extra">
+        <div
+          className="contract-stats-extra"
+          role="group"
+          aria-label="Contratti nel perimetro"
+        >
           <div>
             <strong>{stats.suppliers || "—"}</strong>
             <span>Operatori economici</span>
