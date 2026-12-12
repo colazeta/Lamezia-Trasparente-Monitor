@@ -1,5 +1,21 @@
-import { useState } from "react";
-import { ArrowDownRight, ChevronDown, X } from "lucide-react";
+import { useRef, useState } from "react";
+import {
+  BookOpen,
+  HeartHandshake,
+  Route,
+  Trees,
+  Zap,
+  Building2,
+  Drama,
+  Trophy,
+  ShieldCheck,
+  Monitor,
+  Landmark,
+  CircleHelp,
+  ChevronDown,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import {
   filters,
   hasEvidence,
@@ -7,21 +23,30 @@ import {
   type EvidenceFilter,
   type Journey,
 } from "@/lib/contractJourney";
-import { formatDate } from "./contractValues";
+import { spendingLabels, type SpendingKey } from "@/lib/contractSpending";
+import {
+  awardTotals,
+  stageLabels,
+  type ContractProcess,
+  type Stage,
+} from "@/lib/contractProcess";
+import { formatDate, formatEuro } from "./contractValues";
 import "./contractJourney.css";
 
-const overview = [
-  ["diretti", "Affidamenti diretti"],
-  ["aggiudicata", "Aggiudicazioni"],
-  ["esecuzione", "Riscontri di esecuzione"],
-  ["chiusura", "Riscontri di chiusura"],
-] as const;
-const municipalOverview = [
-  ["affidamenti", "Affidamenti nell’Albo"],
-  ["liquidazioni", "Liquidazioni"],
-  ["proroghe", "Proroghe tecniche"],
-  ["fonti", "Anche in ANAC"],
-] as const;
+const icons: Record<SpendingKey, LucideIcon> = {
+  scuola: BookOpen,
+  sociale: HeartHandshake,
+  mobilita: Route,
+  ambiente: Trees,
+  energia: Zap,
+  territorio: Building2,
+  cultura: Drama,
+  sport: Trophy,
+  sicurezza: ShieldCheck,
+  digitale: Monitor,
+  comune: Landmark,
+  altro: CircleHelp,
+};
 const groups: [string, EvidenceFilter[]][] = [
   [
     "Preparazione e scelta",
@@ -39,6 +64,7 @@ const groups: [string, EvidenceFilter[]][] = [
   [
     "Esito e contratto",
     [
+      "esito",
       "affidamenti",
       "aggiudicata",
       "esiti",
@@ -47,7 +73,6 @@ const groups: [string, EvidenceFilter[]][] = [
       "criterio",
       "importi",
       "stipula",
-      "fonti",
     ],
   ],
   [
@@ -93,173 +118,308 @@ export function SourceCredit({
 
 type Props = {
   rows: Journey[];
-  municipal?: boolean;
-  onExample?: () => void;
-  years: string[];
-  year: string;
+  categories: ContractProcess[];
+  stages: ContractProcess[];
+  category: string;
+  stage: string;
   selected: string;
-  onYear: (year: string) => void;
-  onSelect: (key: string) => void;
-  awardsAt: string;
-  executionAt: string;
+  update: (key: "categoria" | "stato" | "fase", value: string) => void;
 };
+
+const stageOrder: Stage[] = [
+  "procedura",
+  "affidamento",
+  "stipula",
+  "esecuzione",
+  "chiusura",
+];
+const exceptions: Stage[] = ["interrotta", "altro"];
 
 export function ContractObserver({
   rows,
-  municipal,
-  onExample,
-  years,
-  year,
+  categories,
+  stages,
+  category,
+  stage,
   selected,
-  onYear,
-  onSelect,
-  awardsAt,
-  executionAt,
+  update,
 }: Props) {
-  const metrics = municipal ? municipalOverview : overview;
+  const reveal = useRef<HTMLButtonElement>(null);
   const [expanded, expand] = useState(false);
-  const known = rows.filter((row) => row.method).length;
+  const [showAll, setShowAll] = useState(false);
+  const [mode, setMode] = useState<"amount" | "count">("amount");
+  const totals = awardTotals(categories);
+  const byValue = mode === "amount" && totals.known > 0;
+  const ranking = (Object.keys(spendingLabels) as SpendingKey[])
+    .map((key) => {
+      const group = categories.filter((row) => row.category === key);
+      const { amount, known } = awardTotals(group);
+      return {
+        key,
+        known,
+        count: group.length,
+        value: byValue ? amount : group.length,
+      };
+    })
+    .filter((item) => item.count > 0 || item.key === category)
+    .sort((a, b) => (b.value ?? -1) - (a.value ?? -1) || b.count - a.count);
+  const max = ranking[0]?.value || 1;
+  const count = (key: Stage) =>
+    stages.filter((row) => row.stage === key).length;
+  const known = rows.filter((row) => row.localMethod || row.method).length;
   const openTenders = rows.filter(
     (row) => hasEvidence(row, "aperta") && row.tenderers != null,
   ).length;
-  const count = (key: EvidenceFilter) =>
-    rows.filter((row) => hasEvidence(row, key)).length;
-  const select = (key: EvidenceFilter) =>
-    onSelect(key === selected ? "all" : key);
+  function selectEvent(key: EvidenceFilter) {
+    update("fase", key === selected ? "all" : key);
+    expand(false);
+    reveal.current?.focus({ preventScroll: true });
+    reveal.current?.scrollIntoView?.({ block: "center" });
+  }
+  const chips = [
+    { name: "categoria", label: spendingLabels[category as SpendingKey] },
+    { name: "stato", label: stageLabels[stage as Stage] },
+    { name: "fase", label: isFilter(selected) ? filters[selected] : undefined },
+  ] as const;
   return (
-    <section className="journey-observer" aria-labelledby="observation-title">
-      <div className="observation-head">
-        <h2 id="observation-title">
-          {municipal ? "Cosa emerge dagli atti?" : "Come procede Lamezia?"}
-        </h2>
-        <label>
-          {municipal ? "Ultimo atto dell’Albo" : "Pubblicazione ANAC"}
-          <select value={year} onChange={(e) => onYear(e.target.value)}>
-            <option value="all">Tutti gli anni</option>
-            {years.map((y) => (
-              <option key={y} value={y}>
-                {y === "senza-data" ? "Senza data" : y}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <div className="observation-metrics">
-        {metrics.map(([key, label]) => {
-          const total = key === "diretti" ? known : rows.length;
-          const n = count(key);
-          return (
-            <button
-              type="button"
-              key={key}
-              aria-pressed={key === selected}
-              disabled={!total && selected !== key}
-              onClick={() => select(key)}
+    <section
+      className="journey-observer"
+      aria-label="Esplora la spesa per categoria e fase"
+    >
+      <div className="process-panels">
+        <section aria-labelledby="process-categories">
+          <div className="process-head">
+            <h2 id="process-categories">Categorie di spesa</h2>
+            <div
+              className="process-metric"
+              role="group"
+              aria-label="Misura per categoria"
             >
-              <span>
-                {label} <ArrowDownRight aria-hidden="true" size={16} />
-              </span>
-              <span>
-                <strong>{total ? n : "—"}</strong>
-                {total > 0 && (
-                  <>
-                    {" "}
-                    su {total} {key === "diretti" ? "con modalità ANAC" : "CIG"}
-                  </>
-                )}
-              </span>
-              <span aria-hidden="true">
-                <i style={{ width: total ? (100 * n) / total + "%" : "0%" }} />
-              </span>
+              <button
+                type="button"
+                aria-pressed={byValue}
+                disabled={!totals.known}
+                onClick={() => setMode("amount")}
+              >
+                Importi
+              </button>
+              <button
+                type="button"
+                aria-pressed={!byValue}
+                onClick={() => setMode("count")}
+              >
+                Numero
+              </button>
+            </div>
+          </div>
+          <p>
+            {byValue
+              ? "Importi aggiudicati per " +
+                totals.known +
+                " CIG su " +
+                categories.length +
+                "."
+              : "Numero di contratti per finalità di spesa."}
+          </p>
+          <div id="process-ranking">
+            {ranking
+              .filter(({ key }, i) => showAll || i < 5 || key === category)
+              .map(({ key, value, known, count }) => {
+                const Icon = icons[key];
+                return (
+                  <button
+                    type="button"
+                    key={key}
+                    className="process-category"
+                    aria-pressed={category === key}
+                    onClick={() =>
+                      update("categoria", category === key ? "all" : key)
+                    }
+                  >
+                    <Icon size={18} aria-hidden="true" />
+                    <span>{spendingLabels[key]}</span>
+                    <strong>
+                      {value == null
+                        ? "n.d."
+                        : byValue
+                          ? formatEuro(value)
+                          : value}
+                    </strong>
+                    {byValue && (
+                      <span className="sr-only">
+                        Importi disponibili per {known} CIG su {count}
+                      </span>
+                    )}
+                    <span className="process-rail" aria-hidden="true">
+                      <i style={{ width: ((value ?? 0) / max) * 100 + "%" }} />
+                    </span>
+                  </button>
+                );
+              })}
+            {!ranking.length && <p>Nessuna categoria tra i risultati.</p>}
+          </div>
+          {ranking.length > 5 && (
+            <button
+              className="process-more"
+              type="button"
+              aria-expanded={showAll}
+              aria-controls="process-ranking"
+              onClick={() => setShowAll(!showAll)}
+            >
+              {showAll
+                ? "Mostra meno"
+                : "Tutte le categorie (" + ranking.length + ")"}{" "}
+              <ChevronDown size={16} aria-hidden="true" />
             </button>
-          );
-        })}
+          )}
+        </section>
+        <section aria-labelledby="process-stages">
+          <div className="process-head">
+            <h2 id="process-stages">Fase del contratto</h2>
+            <span>{stages.length} CIG</span>
+          </div>
+          <p>Ogni contratto compare nella fase più avanzata documentata.</p>
+          <div className="process-path">
+            {stageOrder.map((key, i) => (
+              <button
+                type="button"
+                key={key}
+                className="process-stage"
+                data-stage={key}
+                aria-pressed={stage === key}
+                onClick={() => update("stato", stage === key ? "all" : key)}
+              >
+                <span aria-hidden="true">{i + 1}</span>
+                {stageLabels[key]}
+                <span className="process-rail" aria-hidden="true">
+                  <i
+                    style={{
+                      width:
+                        (count(key) / Math.max(stages.length, 1)) * 100 + "%",
+                    }}
+                  />
+                </span>
+                <strong>{count(key)}</strong>
+              </button>
+            ))}
+          </div>
+          <div className="process-others">
+            {exceptions
+              .filter((key) => count(key) || stage === key)
+              .map((key) => (
+                <button
+                  type="button"
+                  key={key}
+                  aria-pressed={stage === key}
+                  onClick={() => update("stato", stage === key ? "all" : key)}
+                >
+                  {stageLabels[key]} <strong>{count(key)}</strong>
+                </button>
+              ))}
+          </div>
+        </section>
       </div>
       <div className="observation-foot">
-        {onExample ? (
-          <button type="button" className="text-left" onClick={onExample}>
-            Segui un caso · Calabria Food &amp; Tourism Academy{" "}
-            <ArrowDownRight aria-hidden="true" size={16} />
-          </button>
-        ) : (
-          <p>Seleziona un numero per vedere i CIG corrispondenti.</p>
+        {!expanded && selected === "all" && (
+          <div
+            className="process-highlights"
+            role="group"
+            aria-label="Passaggi frequenti"
+          >
+            {(["diretti", "varianti", "proroghe", "liquidazioni"] as const).map(
+              (key) => {
+                const n = rows.filter((row) => hasEvidence(row, key)).length;
+                return (
+                  n > 0 && (
+                    <button
+                      type="button"
+                      key={key}
+                      onClick={() => selectEvent(key)}
+                    >
+                      {key === "proroghe" ? "Proroghe" : filters[key]}{" "}
+                      <strong>{n}</strong>
+                    </button>
+                  )
+                );
+              },
+            )}
+          </div>
         )}
         <button
+          ref={reveal}
           type="button"
           aria-expanded={expanded}
           aria-controls="observation-groups"
           onClick={() => expand(!expanded)}
         >
-          {expanded ? "Chiudi dettaglio" : "Esplora tutte le fasi"}{" "}
-          <ChevronDown size={16} aria-hidden="true" />
+          Tutti i passaggi <ChevronDown size={16} aria-hidden="true" />
         </button>
       </div>
+      <div className="observation-selected">
+        {chips.map(
+          ({ name, label }) =>
+            label && (
+              <button
+                type="button"
+                key={name}
+                onClick={() => update(name, "all")}
+                aria-label={"Rimuovi filtro " + label}
+              >
+                {label} <X size={15} aria-hidden="true" />
+              </button>
+            ),
+        )}
+      </div>
       <div id="observation-groups" hidden={!expanded}>
+        <p className="observation-method">
+          Cerca in tutta la storia dei {rows.length} CIG selezionati, anche
+          nelle fasi precedenti. Uno stesso contratto può avere più passaggi.
+        </p>
         <div className="observation-groups">
           {groups.map(([group, keys]) => (
             <section key={group}>
               <h3>{group}</h3>
-              {keys
-                .filter((key) => !metrics.some(([k]) => k === key))
-                .map((key) => (
+              {keys.map((key) => {
+                const denominator =
+                  key === "diretti"
+                    ? known
+                    : key === "un-offerente"
+                      ? openTenders
+                      : 0;
+                return (
                   <button
                     type="button"
                     key={key}
-                    onClick={() => select(key)}
+                    onClick={() => selectEvent(key)}
                     aria-pressed={selected === key}
                   >
                     {filters[key]}
                     <strong>
-                      {count(key)}
-                      {key === "un-offerente" && openTenders > 0
-                        ? " su " + openTenders
-                        : ""}
+                      {rows.filter((row) => hasEvidence(row, key)).length}
+                      {denominator ? " su " + denominator : ""}
                     </strong>
                   </button>
-                ))}
+                );
+              })}
             </section>
           ))}
         </div>
         <div className="observation-method">
           <p>
-            Contiamo una volta ogni CIG tra i {rows.length} selezionati prima
-            del filtro per fase. Per la programmazione includiamo anche gli
-            investimenti collegati tramite CUP. Gli affidamenti diretti
-            comprendono adesioni e affidamenti in house classificati così da
-            ANAC.
+            La programmazione include gli investimenti collegati tramite CUP. Il
+            confronto sugli affidamenti diretti include adesioni e affidamenti
+            in house tra le procedure note. Per calcolare quante gare aperte
+            hanno avuto un solo offerente consideriamo quelle con un numero di
+            partecipanti noto.
           </p>
           <p>
-            Per le gare aperte con un solo offerente il confronto include solo
-            quelle con un numero di offerenti noto. I riscontri di urgenza
-            riguardano le consegne documentate nelle determine esaminate. Una
-            proroga prevista come opzione non prova che sia stata esercitata.
+            Una proroga prevista come opzione non prova che sia stata
+            esercitata. Zero significa che non abbiamo trovato riscontri nei
+            dati consultati. Non misura la regolarità o il rendimento del
+            Comune.
           </p>
-          <p>
-            {municipal
-              ? "L’anno si riferisce all’ultimo atto collegato al CIG. Le liquidazioni non provano l’effettivo pagamento."
-              : "L’anno si riferisce alla pubblicazione ANAC del CIG."}{" "}
-            Sono presenti anche procedure di anni precedenti aggiornate di
-            recente. La copertura varia nel tempo. Un conteggio pari a zero
-            significa che qui non abbiamo trovato riscontri. Non misura la
-            regolarità o il rendimento del Comune.
-          </p>
-          <SourceCredit awardsAt={awardsAt} executionAt={executionAt} />
         </div>
       </div>
-      {isFilter(selected) && (
-        <div className="observation-selected">
-          <button
-            type="button"
-            onClick={() => onSelect("all")}
-            aria-label={"Rimuovi filtro " + filters[selected]}
-          >
-            {filters[selected]} <X size={15} aria-hidden="true" />
-          </button>
-          <span role="status">
-            {count(selected)} di {rows.length} CIG
-          </span>
-        </div>
-      )}
     </section>
   );
 }

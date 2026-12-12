@@ -43,7 +43,7 @@ describe("home procurement links", () => {
     },
   );
 
-  it("leads with the municipal act and opens all sources from the total", async () => {
+  it("shows spending, stage and award ahead of the lot regardless of source", async () => {
     vi.stubGlobal("fetch", async () =>
       Response.json({
         count: 25,
@@ -54,8 +54,21 @@ describe("home procurement links", () => {
             day: "2026-11-26",
             number: "2026/123",
             title: "Lavori allo stadio",
-            tender: 4.2,
+            tender: 35000,
+            awardAmount: 28900,
+            categoryLabel: "Sport",
+            stageLabel: "Esecuzione",
             source: "Albo e ANAC",
+          },
+          {
+            id: 45,
+            cig: "B123456788",
+            day: "2026-11-25",
+            title: "Mensa scolastica",
+            categoryLabel: "Scuola",
+            stageLabel: "Procedura",
+            source: "ANAC",
+            tender: null,
           },
         ],
       }),
@@ -63,21 +76,27 @@ describe("home procurement links", () => {
     render(<HomeContracts />);
     const section = within(
       await screen.findByRole("region", {
-        name: "Contratti dall’Albo pretorio",
+        name: "Contratti recenti",
       }),
     );
     expect(
       section.getByRole("link", {
-        name: "Atto del 26 nov 2026 Albo 2026/123 Lavori allo stadio CIG B123456789",
+        name: /26 nov 2026 Sport Lavori allo stadio Esecuzione Aggiudicazione 28\.900\s€ CIG B123456789/,
       }),
     ).toHaveAttribute("href", "/contratti/44");
-    expect(section.getByText("Atto del 26 nov 2026")).toHaveAttribute(
+    expect(section.getByText("26 nov 2026")).toHaveAttribute(
       "datetime",
       "2026-11-26",
     );
+    expect(section.queryByText(/Albo|ANAC|lotto/i)).not.toBeInTheDocument();
+    expect(
+      section.getByRole("link", {
+        name: "25 nov 2026 Scuola Mensa scolastica Procedura CIG B123456788",
+      }),
+    ).toHaveAttribute("href", "/contratti/45");
     expect(
       section.getByRole("link", { name: "Tutti i contratti (25)" }),
-    ).toHaveAttribute("href", "/contratti?fonte=tutte");
+    ).toHaveAttribute("href", "/contratti");
   });
 
   it.each([
@@ -109,7 +128,7 @@ describe("home procurement links", () => {
       );
       expect(
         section.getByRole("link", {
-          name: /26 nov 2026 Lotto 4,20\s€ Lavori allo stadio CIG B123456789/,
+          name: /26 nov 2026 Lavori allo stadio Valore del lotto 4,20\s€ CIG B123456789/,
         }),
       ).toHaveAttribute("href", link);
       expect(section.getByRole("link", { name: label })).toHaveAttribute(

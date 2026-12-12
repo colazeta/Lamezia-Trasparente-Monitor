@@ -45,12 +45,16 @@ const journey: Journey = {
   ],
 };
 
+let current = journey;
+let supplier = "Non disponibile";
+let tender: number | null = 1800;
+
 vi.mock("@/lib/useContractIndex", () => ({
   useContractIndex: () => ({
     generatedAt,
-    refs: { B123456780: { tender: 1800 } },
+    refs: { B123456780: { tender } },
     observation: {
-      journeys: { B123456780: journey },
+      journeys: { B123456780: current },
       awardsAt: generatedAt,
       executionAt: generatedAt,
     },
@@ -66,7 +70,7 @@ vi.mock("@workspace/api-client-react", async (importOriginal) => ({
         id: 1,
         cig: "B123456780",
         title: "Liquidazione · Mensa scolastica",
-        supplier: "Non disponibile",
+        supplier,
         procedureType: "Non determinabile dagli atti pubblici collegati",
         amount: 0,
       },
@@ -76,16 +80,91 @@ vi.mock("@workspace/api-client-react", async (importOriginal) => ({
   }),
 }));
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  current = journey;
+  supplier = "Non disponibile";
+  tender = 1800;
+  vi.useRealTimers();
+});
 
-describe("Municipal contract detail", () => {
-  it("leads with the act date and publication window, then compares national data", () => {
+describe("Contract detail by spending and process", () => {
+  it("shows the subject, spending and last documented step before the individual sources", () => {
+    window.history.replaceState(null, "", "/contratti/1");
+    render(<ContractStoryline />);
+    const header = screen.getByRole("banner");
+    expect(header).toHaveTextContent("Scuola e infanzia");
+    expect(header).toHaveTextContent("Servizi");
+    expect(header).toHaveTextContent(journey.headline!);
+    expect(header).not.toHaveTextContent(/Albo|ANAC/);
+    const summary = screen.getByRole("region", {
+      name: "Spesa e ultimo passaggio",
+    });
+    expect(summary).toHaveTextContent(/Aggiudicazione1\.?200\s€/);
+    expect(summary).toHaveTextContent(/Valore del lotto1\.?800\s€/);
+    expect(summary).toHaveTextContent("Procedura aperta");
+    expect(summary).toHaveTextContent("OperatoreNon indicato");
+    expect(summary).toHaveTextContent(/non attestano un pagamento/);
+    expect(summary).toHaveTextContent("mercoledì 1 aprile 2026");
+    expect(summary).toHaveTextContent("Liquidazione");
+    expect(summary).toHaveTextContent("Esecuzione");
+    expect(summary).not.toHaveTextContent(/Albo|ANAC/);
+    expect(screen.queryByText("Confronto con ANAC")).toBeNull();
+  });
+
+  it("uses the same summary when no municipal act is linked, without treating the lot as an award", () => {
+    current = {
+      ...journey,
+      headline: "Mensa scolastica (ANAC)",
+      acts: [],
+      awardAmount: undefined,
+      outcome: null,
+      events: [
+        { source: "ANAC · CIG", kinds: ["publication"], date: "2025-02-01" },
+      ],
+    };
+    supplier = "Cooperativa scolastica";
+    window.history.replaceState(null, "", "/contratti/1");
+    render(<ContractStoryline />);
+    expect(
+      screen.getByRole("heading", { name: "Mensa scolastica" }),
+    ).toBeVisible();
+    const summary = screen.getByRole("region", {
+      name: "Spesa e ultimo passaggio",
+    });
+    expect(summary).toHaveTextContent("AggiudicazioneImporto non disponibile");
+    expect(summary).toHaveTextContent(/Valore del lotto1\.?800\s€/);
+    expect(summary).toHaveTextContent("Cooperativa scolastica");
+    expect(summary).toHaveTextContent("sabato 1 febbraio 2025");
+    expect(summary).not.toHaveTextContent(/Albo|ANAC/);
+    expect(screen.getByText("Scheda ANAC")).not.toBeVisible();
+    expect(
+      screen.getByRole("group", { name: "Filtra la storia per fase" }),
+    ).toBeVisible();
+  });
+
+  it("states a cancelled outcome and missing dates without inventing spending", () => {
+    current = { id: 1, method: null, outcome: "DESERTA", events: [] };
+    tender = null;
+    window.history.replaceState(null, "", "/contratti/1");
+    render(<ContractStoryline />);
+    const summary = screen.getByRole("region", {
+      name: "Spesa e ultimo passaggio",
+    });
+    expect(summary).toHaveTextContent("Esito senza aggiudicazione");
+    expect(summary).toHaveTextContent("Data non disponibile");
+    expect(summary).toHaveTextContent("ProceduraNon indicata");
+    expect(summary).not.toHaveTextContent(/€|pagamento/);
+  });
+
+  it("preserves publication windows, document links and attribution on demand", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-04-18T21:59:00Z"));
     window.history.replaceState(null, "", "/contratti/1");
     render(<ContractStoryline />);
+    expect(screen.getByText("Documenti e riferimenti")).not.toBeVisible();
+    fireEvent.click(screen.getByText("Dati tecnici, identificativi e fonti"));
     const section = within(
-      screen.getByRole("region", { name: /Albo pretorio/ }),
+      screen.getByRole("region", { name: "Documenti e riferimenti" }),
     );
     expect(section.getByText("mercoledì 1 aprile 2026")).toBeInTheDocument();
     expect(section.getByText(/dal 3 apr 2026 al 18 apr 2026/)).toBeVisible();
@@ -98,13 +177,7 @@ describe("Municipal contract detail", () => {
       "href",
       expect.stringContaining("?cig=B123456780"),
     );
-    expect(section.getByText("Servizio mensa per le scuole")).not.toBeVisible();
-    fireEvent.click(section.getByText("Dettagli della procedura ANAC"));
-    expect(section.getByText("Servizio mensa per le scuole")).toBeVisible();
-    expect(section.getByText(/non attestano un pagamento/)).toBeVisible();
-    expect(section.getByText("Apri l’atto (PDF)")).not.toBeVisible();
-    fireEvent.click(section.getByText("Un altro atto dell’Albo"));
-    expect(section.getByText("Apri l’atto (PDF)")).toBeVisible();
+    expect(section.getByText(/Servizio mensa per le scuole/)).toBeVisible();
     expect(section.getByRole("link", { name: /PDF/ })).toHaveAttribute(
       "href",
       pdf,
@@ -136,22 +209,27 @@ describe("Municipal contract detail", () => {
     expect(screen.queryByText("Aggiudicazione")).toBeNull();
   });
 
-  it("intersects phase and source, updates counts and restores the entire chronology", () => {
+  it("shows every source for the selected phase and restores the entire chronology", () => {
     render(<ContractTrail journey={journey} cig="B123456780" />);
     const button = (name: RegExp) => screen.getByRole("button", { name });
-    fireEvent.click(button(/^Solo Albo/));
+    expect(screen.queryByRole("group", { name: /per fonte/ })).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: /Solo Albo|Solo ANAC/ }),
+    ).toBeNull();
+    expect(button(/^Esito e stipula/)).toHaveTextContent("2 riscontri");
+    fireEvent.click(button(/^Esito e stipula/));
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
-    expect(button(/^Esito e stipula/)).toHaveTextContent("1 riscontro");
+    expect(screen.getByRole("link", { name: "Albo 2025/90" })).toHaveAttribute(
+      "href",
+      pdf,
+    );
+    expect(screen.getByText(/ANAC · Esecuzione/)).toBeVisible();
     fireEvent.click(button(/^Esecuzione/));
     expect(screen.getAllByRole("listitem")).toHaveLength(1);
     expect(screen.getByRole("heading", { name: "Liquidazione" })).toBeVisible();
-    fireEvent.click(button(/^Solo ANAC/));
-    expect(
-      screen.getByText(/Nessun riscontro per questa fase nella fonte/),
-    ).toBeVisible();
     expect(button(/^Esecuzione/)).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(button(/^Tutta la storia/));
-    expect(button(/^Tutte le fonti/)).toHaveAttribute("aria-pressed", "true");
+    expect(button(/^Tutta la storia/)).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
   });
 });
