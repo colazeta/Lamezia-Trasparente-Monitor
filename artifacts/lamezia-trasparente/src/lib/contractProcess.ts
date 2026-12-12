@@ -133,6 +133,7 @@ export function contractProcess(
   const steps = new Set<Kind>();
   let lastDay: string | null = null;
   let latest: Kind = "other";
+  let dateLabel: string | undefined;
   for (const event of journey?.events ?? []) {
     if (event.context) continue;
     const day = event.date?.slice(0, 10);
@@ -146,6 +147,11 @@ export function contractProcess(
       ) {
         lastDay = day;
         latest = step;
+        dateLabel =
+          event.dateLabel ??
+          (["completion", "partial", "outcome"].includes(step)
+            ? event.label
+            : undefined);
       }
     }
   }
@@ -172,7 +178,7 @@ export function contractProcess(
     stageLabel: stageLabels[stage],
     lastDay,
     lastLabel: lastDay
-      ? (shortNames[latest] ?? milestone[latest][1])
+      ? (dateLabel ?? shortNames[latest] ?? milestone[latest][1])
       : "Data non disponibile",
     method:
       procedureName(journey?.localMethod) ??

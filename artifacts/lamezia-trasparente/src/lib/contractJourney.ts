@@ -58,6 +58,8 @@ export type JourneyEvent = {
   archive?: string;
   url?: string;
   label?: string;
+  // A dated notice may document a step without dating the step itself.
+  dateLabel?: string;
   note?: string;
   context?: boolean;
 };

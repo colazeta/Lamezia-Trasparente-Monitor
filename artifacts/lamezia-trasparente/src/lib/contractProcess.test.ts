@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { Contract } from "@workspace/api-client-react";
 import type { ContractReference } from "./contractIndex";
 import type { Journey, JourneyEvent } from "./contractJourney";
+import { buildJourneys } from "./buildJourneys";
+import type { StaticContractsDataset } from "./staticContractsDataset";
 import { awardTotals, contractProcess, procedureName } from "./contractProcess";
 
 const contract: Contract = {
@@ -133,6 +135,40 @@ describe("Oggetto e procedura", () => {
 });
 
 describe("Fase più avanzata e ultimo evento documentato", () => {
+  it.each([
+    ["B63A87D3EA", "2026-12-04", "Pubblicato avviso ai creditori", "chiusura"],
+    ["A0187A63A4", "2026-12-04", "Pubblicato avviso ai creditori", "chiusura"],
+    [
+      "A01D5289C5",
+      "2026-12-07",
+      "Pubblicato avviso di fine parziale",
+      "esecuzione",
+    ],
+  ])(
+    "conserva la data dell’avviso senza attribuirla ai lavori di %s",
+    (cig, lastDay, lastLabel, stage) => {
+      const data = {
+        contracts: [{ ...contract, cig }],
+        procurementEvents: [],
+        authorityDiscovery: { records: [] },
+      } as unknown as StaticContractsDataset;
+      const generatedAt = "2026-12-12T08:00:00Z";
+      const { journeys } = buildJourneys(
+        data,
+        { schemaVersion: "anac-awards.v1", generatedAt, records: [] },
+        {
+          schemaVersion: "anac-execution.v1",
+          generatedAt,
+          records: [],
+          withheldCigs: [],
+        },
+      );
+      expect(
+        contractProcess({ ...contract, cig }, journeys[cig]),
+      ).toMatchObject({ lastDay, lastLabel, stage });
+    },
+  );
+
   it("separa la regolare esecuzione dalla liquidazione successiva", () => {
     const events: JourneyEvent[] = [
       {

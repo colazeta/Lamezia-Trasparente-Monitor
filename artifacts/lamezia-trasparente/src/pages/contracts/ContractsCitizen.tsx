@@ -321,7 +321,10 @@ export function Contracts() {
   const pages = Math.ceil(orderedContracts.length / pageSize);
   const currentPage = Math.max(1, Math.min(Number(read("pagina")), pages));
   function goToPage(page: number) {
-    if (page !== currentPage) update("pagina", String(page));
+    update("pagina", String(page));
+    focusList();
+  }
+  function focusList() {
     listStart.current?.focus({ preventScroll: true });
     listStart.current?.scrollIntoView?.({ block: "start" });
   }
@@ -429,9 +432,16 @@ export function Contracts() {
             )}
           </h2>
         </div>
-        <Link href="/pnrr" className="contract-related">
-          Progetti PNRR <ArrowUpRight size={17} aria-hidden="true" />
-        </Link>
+        <div className="contract-heading-links">
+          {observation && !isLoading && !contractsUnavailable && (
+            <button type="button" className="contract-skip" onClick={focusList}>
+              Vai all’elenco <ArrowDown size={16} aria-hidden="true" />
+            </button>
+          )}
+          <Link href="/pnrr" className="contract-related">
+            Progetti PNRR <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
       </header>
 
       <div className="contract-notes">
@@ -497,15 +507,6 @@ export function Contracts() {
             </p>
           </>
         )}
-        {observation && !isLoading && !contractsUnavailable && (
-          <button
-            type="button"
-            className="contract-skip"
-            onClick={() => goToPage(currentPage)}
-          >
-            Vai all’elenco <ArrowDown size={16} aria-hidden="true" />
-          </button>
-        )}
       </div>
       {contractsUnavailable ? (
         <>
@@ -551,11 +552,7 @@ export function Contracts() {
                   }
                   value={search}
                   onChange={(event) => update("q", event.target.value)}
-                  placeholder={
-                    observation
-                      ? "Oggetto, categoria, operatore o CIG"
-                      : "Oggetto, operatore o CIG"
-                  }
+                  placeholder="Oggetto, operatore o CIG"
                   className="h-12 bg-background pl-12"
                 />
               </div>
@@ -569,7 +566,7 @@ export function Contracts() {
                     <option value="all">Tutti i tipi</option>
                     {Object.entries(typeLabels).map(([k, label]) => (
                       <option key={k} value={k}>
-                        {label}
+                        {k === "altro" ? "Da determinare" : label}
                       </option>
                     ))}
                   </select>
