@@ -42,6 +42,36 @@ export const DATA_SOURCES = [
       "Alcuni campi non sono sempre strutturati nel feed e vengono estratti dal testo con regole conservative. Importi, operatori e classificazioni possono richiedere verifica sull'atto originale o sulla BDNCP.",
   },
   {
+    name: "ANAC — Aggiudicatari",
+    description:
+      "Società ed enti individuati negli esiti delle gare censite dal registro dei contratti comunali.",
+    href: "https://dati.anticorruzione.it/opendata/dataset/aggiudicatari",
+    linkLabel: "Apri gli archivi degli aggiudicatari",
+    linkScope: "specifico",
+    linkNote:
+      "L’Incarichimetro riporta l’archivio e la riga per ciascun operatore e CIG. Rielaborazione dei dati ANAC, CC BY-SA 4.0.",
+    dataType: "Estratto",
+    updateFrequency:
+      "Rielaborazione su richiesta degli archivi dopo l’aggiornamento delle gare e delle aggiudicazioni.",
+    limitations:
+      "Copertura parziale. Solo soggetti riconoscibili con identificativo valido e denominazione esplicita. Le gare con più lotti contano una volta per operatore. Gli importi non ripartibili sono esclusi.",
+  },
+  {
+    name: "Funzione pubblica — Consulenti Pubblici",
+    description:
+      "Incarichi esterni comunicati dal Comune di Lamezia Terme e pubblicati nell’Anagrafe delle prestazioni.",
+    href: "https://consulentipubblici.dfp.gov.it/?ente=DFP00011199&tipologiasoggetto=CCE&anno=2024",
+    linkLabel: "Consulta le schede del Comune per il 2024",
+    linkScope: "specifico",
+    linkNote:
+      "Seleziona l’anno nel portale. Rielaborazione dei dati del Dipartimento della funzione pubblica, CC BY-SA 4.0.",
+    dataType: "Estratto",
+    updateFrequency:
+      "Verifica delle annualità dal 2022 al 2026 con revisione manuale delle variazioni prima della pubblicazione.",
+    limitations:
+      "Il codice identifica l’incarico. Nomi uguali possono riferirsi a persone diverse. Gli anni senza schede disponibili non indicano necessariamente assenza di incarichi.",
+  },
+  {
     name: "Portale ANAC / BDNCP sui contratti pubblici",
     description:
       "Fonte nazionale di consultazione sui contratti pubblici e sulle schede collegate ai CIG quando disponibili.",
@@ -162,19 +192,19 @@ export const DATA_SOURCES = [
       "Oggetti, esiti e date possono provenire da CSV o documenti ufficiali con formati non uniformi. Ogni riga deve essere letta insieme al registro o all'atto di provenienza.",
   },
   {
-    name: "Promessometro amministrativo — seed manuale",
+    name: "Programma elettorale di Mario Murone e liste collegate",
     description:
-      "Struttura redazionale locale per collegare promesse programmatiche, fonti della promessa e atti amministrativi pertinenti quando verificati.",
-    href: "https://www.comune.lamezia-terme.cz.it/",
-    linkLabel: "Apri il sito istituzionale del Comune",
-    linkScope: "generico",
+      "Sintesi delle proposte presentate alle elezioni comunali del 2025, con riferimenti puntuali al documento e riscontri da cercare.",
+    href: "https://www.comune.lamezia-terme.cz.it/it/news/bilanci-preventivi-di-spesa-candidati-a-sindaco",
+    linkLabel: "Apri i programmi elettorali sul sito del Comune",
+    linkScope: "specifico",
     linkNote:
-      "Collegamento generico di contesto; non identifica una promessa, un atto o una fonte programmatica specifica.",
-    dataType: "Da verificare",
+      "Tra gli allegati del 29 aprile 2025 seleziona il programma di Mario Murone e liste collegate.",
+    dataType: "Estratto",
     updateFrequency:
-      "Aggiornamento manuale nella versione pubblica: ogni promessa reale richiede fonte programmatica, data, mandato di riferimento, nota di cautela e ultima verifica.",
+      "Lettura redazionale del PDF di 21 pagine. Revisione manuale in caso di rettifiche o nuovi riscontri.",
     limitations:
-      "La versione pubblica contiene un record modello non conteggiato quando non sono disponibili promesse verificate nel repository. I collegamenti ad atti non equivalgono automaticamente a completamento o realizzazione osservabile.",
+      "La suddivisione in proposte è redazionale. Il testo elettorale documenta le intenzioni, l’attuazione richiede riscontri successivi.",
   },
   {
     name: "Atti fondamentali, performance, legalità e pareri",

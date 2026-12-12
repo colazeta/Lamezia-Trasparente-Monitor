@@ -172,7 +172,6 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
 
 const demoPaths = new Set<PublicPath>([
   "/convocazioni/demo-consiglio-comunale-v0",
-  "/promessometro",
   "/macchina-comunale",
 ]);
 const missingPaths = new Set<PublicPath>([

@@ -11,10 +11,13 @@ import {
   Search,
   SlidersHorizontal,
 } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
+import { matchSupplierAwards } from "@/lib/incarichiRicorrenze";
+import { IncarichiFornitori, Consulenze } from "./IncarichiFornitori";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 import { supplierKey } from "./contracts/contractCitizenSignals";
 import "./civicWorkforce.css";
+import "./incarichi.css";
 
 import {
   buildContractRecord,
@@ -131,6 +134,81 @@ export function Incarichimetro() {
     isLoading: contractsLoading,
     isError: contractsFailure,
   } = useListContracts();
+  const contracts = asApiList<Contract>(contractsFailure ? [] : contractsData);
+  const awards = useMemo(() => matchSupplierAwards(contracts), [contracts]);
+  const param = new URLSearchParams(useSearch()).get("vista");
+  const section =
+    param === "consulenze" || param === "atti" || param === "fornitori"
+      ? param
+      : awards.length || contractsLoading
+        ? "fornitori"
+        : "atti";
+
+  return (
+    <div className="civic-wrap civic-workforce">
+      <PageMeta
+        title="Incarichimetro"
+        description="Trova i fornitori più ricorrenti del Comune, consulta le aggiudicazioni e verifica incarichi e consulenze."
+        path="/incarichimetro"
+      />
+      <header className="work-top">
+        <div>
+          <h1 className="civic-title">Incarichi e consulenze</h1>
+          <p className="civic-intro-text">
+            Chi lavora per il Comune di Lamezia Terme? Confronta le gare, gli
+            incarichi esterni e i relativi atti.
+          </p>
+        </div>
+        <Link href="/contratti">
+          Contratti pubblici <ArrowRight size={17} aria-hidden="true" />
+        </Link>
+      </header>
+      <nav className="inc-nav" aria-label="Incarichimetro">
+        {Object.entries({
+          fornitori: "Fornitori",
+          consulenze: "Consulenze",
+          atti: "Atti e affidamenti",
+        }).map(([id, label]) => (
+          <Link
+            key={id}
+            href={"/incarichimetro?vista=" + id}
+            aria-current={section === id ? "page" : undefined}
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
+      {section === "fornitori" ? (
+        contractsLoading ? (
+          <p role="status">Caricamento dei contratti…</p>
+        ) : (
+          <IncarichiFornitori
+            awards={awards}
+            total={new Set(contracts.map((c) => c.cig).filter(Boolean)).size}
+          />
+        )
+      ) : section === "consulenze" ? (
+        <Consulenze />
+      ) : (
+        <ArchivioIncarichi
+          contractsData={contractsData}
+          contractsFailure={contractsFailure}
+          contractsLoading={contractsLoading}
+        />
+      )}
+    </div>
+  );
+}
+
+function ArchivioIncarichi({
+  contractsData,
+  contractsLoading,
+  contractsFailure,
+}: {
+  contractsData: unknown;
+  contractsLoading: boolean;
+  contractsFailure: boolean;
+}) {
   const {
     data: publicationsData,
     isLoading: publicationsLoading,
@@ -235,51 +313,13 @@ export function Incarichimetro() {
   }
 
   return (
-    <div className="civic-wrap civic-workforce">
-      <PageMeta
-        title="Incarichimetro"
-        description="Incarichi, consulenze e affidamenti. Cerca un atto e consulta le ricorrenze degli operatori nei dati disponibili."
-        path="/incarichimetro"
-      />
-      <header className="work-top">
-        <div>
-          <h1 className="civic-title">Incarichi e consulenze</h1>
-          <p className="civic-intro-text">
-            L’Incarichimetro seleziona per parole chiave atti e affidamenti che
-            possono riguardare incarichi esterni e servizi professionali.
-          </p>
-        </div>
-        <Link href="/contratti">
-          Contratti pubblici <ArrowRight size={17} aria-hidden="true" />
-        </Link>
-      </header>
-      <section
-        className="work-caution"
-        aria-labelledby="incarichimetro-avvertenza"
-      >
-        <h2 className="sr-only" id="incarichimetro-avvertenza">
-          Avvertenza metodologica
-        </h2>
-        <p>
-          <strong>Monitoraggio civico sperimentale.</strong> Gli indicatori non
-          sono prove di irregolarità, favoritismi o illeciti. Mostrano soltanto
-          elementi documentali da verificare sulle fonti.
-        </p>
-        <details className="work-fold">
-          <summary>Dettagli sui limiti di lettura</summary>
-          <p>
-            La pagina segnala concentrazione, ricorrenza, rotazione
-            potenzialmente debole, documentazione mancante o riferimenti CIG,
-            CUP e procedura comparativa non rilevati automaticamente.
-          </p>
-          <p>
-            Il registro dei contratti è un insieme di dati locali, senza
-            sincronizzazione ANAC completa. Le informazioni estratte dagli atti
-            dell’Albo vanno verificate nel documento.
-          </p>
-        </details>
-      </section>
-
+    <>
+      <p className="inc-note">
+        Ricerca per parole chiave negli atti dell’Albo e nei contratti. Più
+        schede possono riguardare lo stesso incarico. Qui i nomi ripetuti sono
+        coincidenze testuali, anche in caso di omonimia. Per le identità
+        verificate consulta la sezione Fornitori.
+      </p>
       <section aria-labelledby="filtri-incarichimetro">
         <h2 id="filtri-incarichimetro" className="sr-only">
           Filtri pubblici
@@ -434,7 +474,9 @@ export function Incarichimetro() {
                   </dd>
                 </div>
                 <div>
-                  <dt>Operatori ricorrenti</dt>
+                  <dt>
+                    Operatori ricorrenti<small>Solo coincidenze testuali</small>
+                  </dt>
                   <dd>{identified.length ? repeatedOperators.length : "—"}</dd>
                 </div>
                 <div>
@@ -461,10 +503,8 @@ export function Incarichimetro() {
               Riepilogo per operatore
             </summary>
             <p>
-              Aggregazione per beneficiario o operatore in ordine di ricorrenza.
-              I nomi mancanti non entrano nei conteggi per operatore. I dati
-              estratti o da verificare richiedono un controllo sul documento
-              originario.
+              Nomi raggruppati per dicitura. Verifica eventuali omonimie sul
+              documento originale.
             </p>
             <p>
               Schede con nominativo · {identified.length} su{" "}
@@ -494,8 +534,6 @@ export function Incarichimetro() {
                 </div>
                 <p>
                   {[
-                    item.records > 1 && "Ricorrenza, rotazione da verificare",
-                    item.records > 2 && "Concentrazione",
                     item.directCount > 0 &&
                       "Possibili affidamenti diretti · " + item.directCount,
                     item.missingComparativeCount > 0 &&
@@ -558,9 +596,8 @@ export function Incarichimetro() {
               professionali, incarichi legali e tecnici.
             </li>
             <li>
-              Calcola ricorrenza e concentrazione per beneficiario o operatore
-              senza formulare giudizi soggettivi. Un operatore è ricorrente se
-              compare in più schede della selezione.
+              Conta le diciture presenti in più schede. Le omonimie possono
+              alterare il conteggio. La ricorrenza non dimostra irregolarità.
             </li>
             <li>
               Segnala l’assenza di CIG, CUP o procedura comparativa solo come
@@ -588,6 +625,6 @@ export function Incarichimetro() {
           </p>
         </div>
       </section>
-    </div>
+    </>
   );
 }

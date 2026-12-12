@@ -50,6 +50,13 @@ describe("Navbar public front door", () => {
         "Partecipa",
       ]);
       expect(menu.getByRole("menuitem", { name: "Mappa del sito" })).toHaveAttribute("href", "/guida");
+      const paths = menu.getAllByRole("menuitem").map((item) => item.getAttribute("href"));
+      for (const direct of ["/convocazioni", "/contratti", "/organi"]) {
+        expect(paths).not.toContain(direct);
+      }
+      expect(paths).toEqual(expect.arrayContaining(["/pnrr", "/incarichimetro", "/monitoraggio"]));
+      expect(menu.getByRole("menuitem", { name: "Programma del sindaco" }))
+        .toHaveAttribute("href", "/promessometro");
       const active = menu.getByRole("menuitem", { name: "Open data" });
       expect(active).toHaveAttribute("href", "/opendata");
       if (path === "/opendata")
@@ -92,6 +99,9 @@ describe("Navbar public front door", () => {
     expect(
       mobile.getByRole("button", { name: "Spesa e progetti" }),
     ).toHaveAttribute("aria-expanded", "true");
+    const paths = mobile.getAllByRole("link").map((item) => item.getAttribute("href"));
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(paths).toEqual(expect.arrayContaining(["/pnrr", "/incarichimetro"]));
     fireEvent.keyDown(document, { key: "Escape" });
     expect(trigger).toHaveFocus();
     expect(

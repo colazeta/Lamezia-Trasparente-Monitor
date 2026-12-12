@@ -1,0 +1,135 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useListOpendataDatasets } from "@workspace/api-client-react";
+import { OPEN_DATA_DATASET_REGISTRY } from "@/data/openDataDatasetRegistry";
+import {
+  getOpenDataDownloads,
+  resolveOpenDataDistributionUrl,
+} from "@/data/openDataPrimaryDownload";
+import { Opendata } from "@/pages/Opendata";
+
+vi.mock("@workspace/api-client-react", () => ({
+  useListOpendataDatasets: vi.fn(() => ({ data: [], isLoading: false })),
+  useGetOpendataFeedStatus: vi.fn(() => ({ data: null })),
+}));
+
+describe("Open Data catalogue and files", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    window.history.replaceState({}, "", "/opendata");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("offers a file for each advertised file format without loading the municipal feed", () => {
+    render(<Opendata />);
+    for (const dataset of OPEN_DATA_DATASET_REGISTRY) {
+      const downloads = getOpenDataDownloads(dataset);
+      expect(downloads.map((file) => file.format)).toEqual(
+        dataset.distributions
+          ?.filter((d) => !d.metadataOnly)
+          .map((d) => d.format) ??
+          dataset.formats.filter((format) => format !== "API"),
+      );
+      for (const download of downloads) {
+        expect(download.url).not.toContain("/api/");
+        const file = document.querySelector(
+          `a[download="${download.downloadName}"]`,
+        );
+        expect(file).toHaveAttribute("href", download.url);
+      }
+    }
+    expect(screen.getByText(/estratto ISTAT 2019–/)).toBeVisible();
+    expect(useListOpendataDatasets).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText("Catalogo completo del Comune"));
+    expect(useListOpendataDatasets).toHaveBeenCalledWith({});
+  });
+
+  it("preserves the selected file format through a detail and focus restoration", () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
+    render(<Opendata />);
+    fireEvent.click(screen.getByRole("button", { name: "GeoJSON" }));
+    expect(screen.getByText("1 su 10")).toBeVisible();
+    expect(
+      screen.queryByRole("link", { name: /Scarica GeoJSON · Beni/ }),
+    ).toBeNull();
+    expect(screen.queryByRole("link", { name: /Scarica JSON/ })).toBeNull();
+    const file = screen.getByRole("link", {
+      name: /Scarica GeoJSON · Sezioni/,
+    });
+    const asset = /Apri scheda dataset Sezioni di censimento/;
+    fireEvent.click(screen.getByRole("button", { name: asset }));
+    expect(screen.getByRole("link", { name: "Scarica dati" })).toHaveAttribute(
+      "href",
+      file.getAttribute("href"),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Torna ai dataset" }));
+    expect(screen.getByRole("button", { name: asset })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "GeoJSON" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
+  it("treats JSON and GeoJSON as distinct formats and clears an empty intersection", () => {
+    render(<Opendata />);
+    const search = screen.getByRole("searchbox", { name: /tra i dataset/ });
+    fireEvent.change(search, { target: { value: "JSON" } });
+    expect(screen.getByText("8 su 10")).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: /Apri scheda dataset Sezioni/ }),
+    ).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "CSV" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Azzera ricerca e formato" }),
+    );
+    expect(search).toHaveFocus();
+    expect(search).toHaveValue("");
+    expect(
+      screen.getAllByRole("button", { name: /Apri scheda dataset/ }),
+    ).toHaveLength(10);
+  });
+
+  it("uses the deployment base path for repository files without rewriting remote URLs", () => {
+    vi.stubEnv("BASE_URL", "/monitor/");
+    expect(resolveOpenDataDistributionUrl("/data/file.geojson")).toBe(
+      "/monitor/data/file.geojson",
+    );
+    expect(
+      resolveOpenDataDistributionUrl("https://example.org/data/file.geojson"),
+    ).toBe("https://example.org/data/file.geojson");
+  });
+
+  it("computes coverage and shows zero separately from missing values in the census preview", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          features: [
+            {
+              properties: {
+                sezione_censimento_id: "001",
+                matched_istat_2023_variables: true,
+                indicators_istat_2023: { popolazione_totale: 0 },
+              },
+            },
+            { properties: { sezione_censimento_id: "002" } },
+          ],
+        }),
+      }),
+    );
+    render(<Opendata />);
+    fireEvent.click(
+      screen.getByRole("button", { name: /Apri scheda dataset Sezioni/ }),
+    );
+    expect(await screen.findByText(/Il file contiene 2 sezioni/)).toBeVisible();
+    fireEvent.click(screen.getByText(/Anteprima del file/));
+    const table = screen.getByRole("table", { name: /Prime righe/ });
+    expect(within(table).getByText("0")).toBeVisible();
+    expect(within(table).getAllByText("—")).toHaveLength(3);
+  });
+});

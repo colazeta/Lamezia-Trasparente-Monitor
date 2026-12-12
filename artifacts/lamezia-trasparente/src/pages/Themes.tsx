@@ -9,8 +9,8 @@ const paths = [
   ["/proposte-civiche", "Cosa propongono i cittadini?", "Proposte civiche"],
   [
     "/promessometro",
-    "Quali impegni ha preso il Comune?",
-    "Impegni programmatici",
+    "Che cosa proponeva il sindaco nel 2025?",
+    "Programma del sindaco",
   ],
   ["/delibere", "Quali decisioni hanno preso Giunta e Consiglio?", "Delibere"],
   ["/albo/", "Quali atti ha pubblicato il Comune?", "Albo pretorio"],

@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
 vi.mock("@/lib/apiBaseUrl", () => ({
+  configuredApiBaseUrl: "https://api.example.test",
   apiFetch: vi.fn(async () => new Response(null, { status: 503 })),
 }));
 

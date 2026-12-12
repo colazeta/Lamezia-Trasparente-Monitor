@@ -41,6 +41,14 @@ const THEME_ICONS: Record<string, ReactNode> = {
   "population-society": <Users className="h-4 w-4" />,
 };
 
+export function OpenDataTopicMark({ themeId }: { themeId: string }) {
+  return (
+    <span className="od-topic-mark" data-theme-id={themeId} aria-hidden="true">
+      {THEME_ICONS[themeId] ?? <Database />}
+    </span>
+  );
+}
+
 export const statusDatasetButtonId = (id: string) => `opendata-status-open-${id}`;
 
 interface OpenDataThemeLibraryProps {
@@ -213,57 +221,57 @@ export function OpenDataCatalogOverview() {
         </span>
       </div>
 
-      <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-        <CatalogStat
-          icon={<Database className="h-4 w-4" />}
-          label="Dataset"
-          value={catalogStats.totalDatasets}
-        />
-        <CatalogStat
-          icon={<FileJson className="h-4 w-4" />}
-          label="Famiglie"
-          value={catalogStats.totalFamilies}
-        />
-        <CatalogStat
-          icon={<Users className="h-4 w-4" />}
-          label="Temi"
-          value={catalogStats.publishedThemes}
-        />
-        <CatalogStat
-          icon={<ExternalLink className="h-4 w-4" />}
-          label="Fonti"
-          value={catalogStats.totalSources}
-        />
-        <CatalogStat
-          icon={<CalendarDays className="h-4 w-4" />}
-          label="Copertura"
-          value={catalogStats.temporalCoverage.label}
-        />
-        <CatalogStat
-          icon={<CheckCircle2 className="h-4 w-4" />}
-          label="Metadati"
-          value={`${catalogStats.metadataCompletenessPct}%`}
-        />
-      </dl>
-
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-        <span>
-          {catalogStats.automatedDatasets} dataset con controlli automatici previsti
-        </span>
-        <span>
-          {catalogStats.recentlyUpdated.length} con copia documentata negli ultimi{" "}
-          {catalogStats.recentWindowDays} giorni
-        </span>
-        <span>
-          {catalogStats.missingMetadataFields} campi metadata ancora da
-          completare
-        </span>
-      </div>
-
-      <details className="mt-4 border-t border-border pt-3">
+      <details className="mt-2">
         <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary hover:underline">
           Vedi distribuzione per tema, fonte e formato
         </summary>
+        <dl className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          <CatalogStat
+            icon={<Database className="h-4 w-4" />}
+            label="Dataset"
+            value={catalogStats.totalDatasets}
+          />
+          <CatalogStat
+            icon={<FileJson className="h-4 w-4" />}
+            label="Famiglie"
+            value={catalogStats.totalFamilies}
+          />
+          <CatalogStat
+            icon={<Users className="h-4 w-4" />}
+            label="Temi"
+            value={catalogStats.publishedThemes}
+          />
+          <CatalogStat
+            icon={<ExternalLink className="h-4 w-4" />}
+            label="Fonti"
+            value={catalogStats.totalSources}
+          />
+          <CatalogStat
+            icon={<CalendarDays className="h-4 w-4" />}
+            label="Copertura"
+            value={catalogStats.temporalCoverage.label}
+          />
+          <CatalogStat
+            icon={<CheckCircle2 className="h-4 w-4" />}
+            label="Metadati"
+            value={`${catalogStats.metadataCompletenessPct}%`}
+          />
+        </dl>
+
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+          <span>
+            {catalogStats.automatedDatasets} dataset con controlli automatici previsti
+          </span>
+          <span>
+            {catalogStats.recentlyUpdated.length} con copia documentata negli ultimi{" "}
+            {catalogStats.recentWindowDays} giorni
+          </span>
+          <span>
+            {catalogStats.missingMetadataFields} campi dei metadati ancora da
+            completare
+          </span>
+        </div>
+
         <div className="mt-3 grid gap-5 md:grid-cols-3">
           <DistributionBlock
             items={catalogStats.byTheme}
@@ -282,9 +290,9 @@ export function OpenDataCatalogOverview() {
           />
         </div>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">
-          La completezza misura i metadati strutturali del registry. Un campo
-          non documentato resta esplicitamente mancante: non viene riempito con
-          valori presunti.
+          La completezza indica quanti campi del catalogo sono compilati.
+          Uno stesso dataset può offrire più formati. L’API è un servizio di
+          consultazione, mentre CSV, JSON e GeoJSON sono file scaricabili.
         </p>
       </details>
     </section>
@@ -333,7 +341,7 @@ function DistributionBlock({
           return (
             <li key={item.id}>
               <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="truncate text-foreground">{item.label}</span>
+                <span className="text-foreground">{item.label}</span>
                 <span className="tabular-nums text-muted-foreground">
                   {item.count}
                 </span>

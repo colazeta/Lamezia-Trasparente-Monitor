@@ -26,6 +26,7 @@ import {
   type PromiseActLink,
 } from "@/data/promessometro";
 import "./promessometro.css";
+import { ProgrammaElettorale, propostaById } from "./ProgrammaElettorale";
 
 const sources = [
   ["Delibere", "/delibere"],
@@ -94,25 +95,35 @@ type Entry = ReturnType<typeof prepareRegister>["real"][number];
 export function Promessometro() {
   const { real, examples } = useMemo(prepareRegister, []);
   const hasData = real.length > 0;
+  const programme = real.flatMap(({ promise, acts }) => {
+    const proposal = propostaById.get(promise.id);
+    return proposal ? [{ proposal, promise, acts }] : [];
+  });
+  const other = real.filter(({ promise }) => !propostaById.has(promise.id));
   return (
     <>
       <PageMeta
-        title="Promessometro amministrativo"
-        description="Come verificare gli impegni programmatici del Comune, dalle dichiarazioni agli atti e ai risultati osservabili."
+        title="Programma del sindaco"
+        description="Le proposte di Mario Murone e delle liste collegate alle elezioni comunali del 2025, con le pagine del programma e gli atti da cercare."
         path="/promessometro"
       />
       <CivicDirectory
         section="Promessometro amministrativo"
-        title="Impegni programmatici"
-        description="Il Promessometro collega gli impegni del Comune agli atti e ai risultati documentati."
+        title="Programma del sindaco"
+        description="Mario Murone e liste collegate · Elezioni comunali 2025"
         related={{
           href: "/proposte-civiche",
-          label: "Vai alle proposte civiche",
+          label: "Proposte dei cittadini",
         }}
       >
         <div className="promise-page">
           {hasData ? (
-            <Register records={real} />
+            <>
+              {programme.length > 0 && (
+                <ProgrammaElettorale records={programme} />
+              )}
+              {other.length > 0 && <Register records={other} />}
+            </>
           ) : (
             <section
               id="filtri-promessometro"
@@ -132,64 +143,78 @@ export function Promessometro() {
             </section>
           )}
 
-          <section
-            aria-labelledby="livelli-documentali"
-            className="promise-method"
-          >
-            <h2 id="livelli-documentali">Come si verifica un impegno?</h2>
-            <ol>
-              {DOCUMENTARY_LEVELS.map((level, index) => {
-                const Icon = levelIcons[index] ?? BookOpen;
-                return (
-                  <li key={level.title}>
-                    <span>
-                      <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3>{level.title}</h3>
-                      <p>{level.description}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-            <p className="promise-caveat">
-              Le classificazioni descrivono i documenti disponibili e non
-              assegnano voti politici. Una delibera o un comunicato non
-              dimostrano da soli attuazione, completamento o responsabilità
-              individuali.
-            </p>
-          </section>
-
-          {examples.map((entry) => (
-            <PromiseRow key={entry.promise.id} entry={entry} />
-          ))}
-          <Indicators records={real} />
-
-          <section
-            aria-labelledby="fonti-collegate"
-            className="promise-sources"
-          >
-            <h2 id="fonti-collegate">Dove cercare gli atti</h2>
-            <p>
-              La redazione verifica prima il programma elettorale o le linee di
-              mandato. Poi cerca i documenti collegati, compresi bandi e
-              segnalazioni di criticità pubbliche, e indica che cosa dimostra
-              ogni fonte.
-            </p>
-            <ul>
-              {sources.map(([label, href]) => (
-                <li key={href}>
-                  <Link href={href}>
-                    {label}
-                    <ArrowUpRight size={17} aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {programme.length ? (
+            <details className="programme-notes">
+              <summary>
+                Come verificare le proposte e dove cercare gli atti
+                <ChevronDown size={19} aria-hidden="true" />
+              </summary>
+              <Method examples={[]} real={real} />
+            </details>
+          ) : (
+            <Method real={real} examples={hasData ? [] : examples} />
+          )}
         </div>
       </CivicDirectory>
+    </>
+  );
+}
+
+function Method({ examples, real }: { examples: Entry[]; real: Entry[] }) {
+  return (
+    <>
+      <section aria-labelledby="livelli-documentali" className="promise-method">
+        <h2 id="livelli-documentali">Come si verifica un impegno?</h2>
+        <ol>
+          {DOCUMENTARY_LEVELS.map((level, index) => {
+            const Icon = levelIcons[index] ?? BookOpen;
+            return (
+              <li key={level.title}>
+                <span>
+                  <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>{level.title}</h3>
+                  <p>{level.description}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="promise-caveat">
+          Le classificazioni descrivono i documenti disponibili e non assegnano
+          voti politici. Una delibera o un comunicato non dimostrano da soli
+          attuazione, completamento o responsabilità individuali.
+        </p>
+      </section>
+
+      {examples.map((entry) => (
+        <PromiseRow key={entry.promise.id} entry={entry} />
+      ))}
+      {(!real.length ||
+        real.some(
+          ({ promise }) => promise.implementationStatus !== "non_verificabile",
+        )) && <Indicators records={real} />}
+
+      <section aria-labelledby="fonti-collegate" className="promise-sources">
+        <h2 id="fonti-collegate">Dove cercare gli atti</h2>
+        <p>
+          La redazione verifica prima il programma elettorale o le linee di
+          mandato. Poi cerca i documenti collegati, compresi bandi e
+          segnalazioni di criticità pubbliche, e indica che cosa dimostra ogni
+          fonte.
+        </p>
+        <ul>
+          {sources.map(([label, href]) => (
+            <li key={href}>
+              <Link href={href}>
+                {label}
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }

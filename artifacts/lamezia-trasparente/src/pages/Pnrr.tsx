@@ -54,6 +54,14 @@ import {
   type CantieriometroPresenceFilter,
 } from "@/lib/cantieriometro";
 import { asApiList } from "@/lib/apiList";
+import { useContractIndex } from "@/lib/useContractIndex";
+import {
+  linkPnrrSpending,
+  summarisePnrr,
+  type PnrrSpending,
+  type ProjectSpending,
+} from "@/lib/pnrrSpending";
+import { PnrrOverview, PnrrActExplorer, PnrrContracts } from "./PnrrSpending";
 import {
   buildPnrrEvidenceTimeline,
   type PnrrEvidenceEvent,
@@ -100,17 +108,6 @@ function formatImporto(value: number | null | undefined): string | null {
         currency: "EUR",
         maximumFractionDigits: 2,
       }).format(value)
-    : null;
-}
-
-function projectAmount(projects: PnrrViewProject[]) {
-  const values = projects.flatMap(({ importoFinanziato }) =>
-    importoFinanziato != null && Number.isFinite(importoFinanziato)
-      ? [importoFinanziato]
-      : [],
-  );
-  return values.length
-    ? formatImporto(values.reduce((total, value) => total + value, 0))
     : null;
 }
 
@@ -206,6 +203,16 @@ export function Pnrr() {
   const dataset = snapshot.pnrr as unknown as LameziaPnrrStaticDataset;
   const view = useMemo(() => buildStaticPnrrViewData(dataset), [dataset]);
   const projects = view.projects;
+  const register = useContractIndex("register");
+  const spending = useMemo(
+    () =>
+      linkPnrrSpending(
+        projects,
+        register?.observation?.journeys,
+        register?.refs,
+      ),
+    [projects, register],
+  );
   const uncensored = view.unmatchedEvidence;
   const requestedCup = isProjectRoute ? normaliseCup(routeParams?.cup) : null;
   const requestedProject = useMemo(
@@ -225,6 +232,8 @@ export function Pnrr() {
   const importSourceUrl = dataset.metadata.source_url;
 
   const [search, setSearch] = useState("");
+  const [financeFilter, setFinanceFilter] = useState("all");
+  const [order, setOrder] = useState("original");
   const [compareWorks, setCompareWorks] = useState(false);
   const [amountFilter, setAmountFilter] = useState<AmountFilter>("all");
   const [missionFilter, setMissionFilter] = useState("all");
@@ -236,30 +245,20 @@ export function Pnrr() {
     useState<CantieriometroFilters>(defaultCantieriometroFilters);
 
   const census = useMemo(() => {
-    const missionMap = new Map<string, number>();
-
     let cupCount = 0;
     let linkedActsCount = 0;
     let freshnessVerificationCount = 0;
 
     for (const p of projects) {
-      if (p.mission) {
-        missionMap.set(p.mission, (missionMap.get(p.mission) ?? 0) + 1);
-      }
       if (p.cup) cupCount += 1;
       if (p.documentsCount > 0) linkedActsCount += 1;
       if (p.freshnessAssessment !== "current") freshnessVerificationCount += 1;
     }
 
     return {
-      projectsCount: projects.length,
       cupCount,
       linkedActsCount,
       freshnessVerificationCount,
-      totalImporto: projectAmount(projects),
-      missions: Array.from(missionMap.entries())
-        .map(([mission, count]) => ({ mission, count }))
-        .sort((a, b) => a.mission.localeCompare(b.mission)),
     };
   }, [projects]);
 
@@ -299,10 +298,19 @@ export function Pnrr() {
   const filteredProjects = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
 
-    return projects.filter((project) => {
+    const selected = projects.filter((project) => {
+      const row = spending.get(project.key);
+      if (financeFilter === "contracts" && !row?.contracts.length) return false;
+      if (financeFilter === "liquidation" && !row?.hasLiquidation) return false;
       if (normalizedSearch) {
         const searchable = [
           project.title,
+          ...(row?.contracts ?? []).flatMap((contract) => [
+            contract.cig,
+            contract.cpv,
+            contract.title,
+            contract.type,
+          ]),
           project.cup,
           project.mission,
           project.component,
@@ -332,7 +340,7 @@ export function Pnrr() {
 
       if (
         missionFilter !== "all" &&
-        project.mission !== missionFilter &&
+        (project.mission || "Missione non indicata") !== missionFilter &&
         project.component !== missionFilter &&
         project.investment !== missionFilter
       ) {
@@ -358,7 +366,18 @@ export function Pnrr() {
 
       return true;
     });
+    if (order === "original") return selected;
+    function sortValue(project: PnrrViewProject) {
+      if (order === "amount") return project.importoFinanziato ?? -1;
+      const row = spending.get(project.key);
+      if (order === "awards") return row?.awards.amount ?? -1;
+      return row?.contracts.length ?? 0;
+    }
+    return selected.sort((a, b) => sortValue(b) - sortValue(a));
   }, [
+    spending,
+    financeFilter,
+    order,
     amountFilter,
     actsFilter,
     cupFilter,
@@ -369,6 +388,10 @@ export function Pnrr() {
     statusFilter,
   ]);
 
+  const selectedSpending = useMemo(
+    () => summarisePnrr(filteredProjects, spending),
+    [filteredProjects, spending],
+  );
   const selectedFilters = [
     amountFilter,
     missionFilter,
@@ -377,9 +400,12 @@ export function Pnrr() {
     actsFilter,
     staleFilter,
   ].filter((value) => value !== "all").length;
-  const hasSelection = selectedFilters > 0 || search.trim().length > 0;
+  const hasSelection =
+    selectedFilters > 0 || financeFilter !== "all" || search.trim().length > 0;
 
   function resetProjects() {
+    setFinanceFilter("all");
+    setOrder("original");
     setAmountFilter("all");
     setMissionFilter("all");
     setStatusFilter("all");
@@ -393,6 +419,9 @@ export function Pnrr() {
     return (
       <PnrrProjectPermalinkPage
         project={requestedProject}
+        spending={
+          requestedProject ? spending.get(requestedProject.key) : undefined
+        }
         requestedCup={requestedCup ?? ""}
         sourceLoading={sourceLoading}
         sourceUnavailable={sourceUnavailable}
@@ -414,7 +443,8 @@ export function Pnrr() {
               PNRR e progetti finanziati
             </h1>
             <p className="civic-intro-text">
-              Gli investimenti nelle schede del Comune di Lamezia Terme.
+              Dalle missioni ai singoli interventi di Lamezia Terme, fino agli
+              atti di spesa.
             </p>
           </div>
           {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
@@ -448,64 +478,17 @@ export function Pnrr() {
           </div>
         ) : projects.length > 0 ? (
           <>
-            <section
-              aria-labelledby="pnrr-summary"
-              className="pnrr-overview"
-              data-tour="pnrr-stats"
-            >
-              <div>
-                <h2 id="pnrr-summary">
-                  Importi nelle {census.projectsCount} schede comunali
-                </h2>
-                <p className="pnrr-total">
-                  {census.totalImporto ?? "Non disponibili"}
-                </p>
-                <p>
-                  La somma riguarda gli importi disponibili. I pagamenti e
-                  l’avanzamento dei lavori richiedono riscontri separati.
-                </p>
-              </div>
-
-              {census.missions.length > 0 && (
-                <div
-                  role="group"
-                  aria-labelledby="pnrr-missions"
-                  className="pnrr-missions"
-                >
-                  <h2 id="pnrr-missions">Filtra per missione</h2>
-                  {census.missions.map(({ mission, count }) => (
-                    <button
-                      key={mission}
-                      type="button"
-                      aria-pressed={missionFilter === mission}
-                      onClick={() =>
-                        setMissionFilter(
-                          missionFilter === mission ? "all" : mission,
-                        )
-                      }
-                    >
-                      <span>{mission.replace(" - ", " · ")}</span>
-                      <span className="pnrr-track" aria-hidden="true">
-                        <span
-                          style={{
-                            width: (count / census.projectsCount) * 100 + "%",
-                          }}
-                        />
-                      </span>
-                      <strong>
-                        {count}
-                        <span className="sr-only">
-                          {" "}
-                          {count === 1 ? "progetto" : "progetti"}
-                        </span>
-                      </strong>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </section>
+            <PnrrOverview
+              projects={projects}
+              index={spending}
+              mission={missionFilter}
+              onMission={setMissionFilter}
+              acquired={censusLastUpdatedAt}
+              registerDate={register?.observation && register.generatedAt}
+            />
 
             <div className="pnrr-tools">
+              <PnrrActExplorer acts={selectedSpending.acts} />
               <details className="pnrr-info">
                 <summary>
                   Fonti, codici e copertura{" "}
@@ -559,10 +542,21 @@ export function Pnrr() {
                     </p>
                     <p>
                       {census.cupCount} progetti con CUP,{" "}
-                      {census.linkedActsCount} con atti dell’Albo collegati.
-                      Aggiornamento da verificare per{" "}
+                      {census.linkedActsCount} con atti dell’Albo nel censimento
+                      PNRR. Aggiornamento da verificare per{" "}
                       {census.freshnessVerificationCount} schede.
                     </p>
+                    <p>
+                      Il CIG identifica la singola procedura o il lotto. Il
+                      registro collega gli atti dell’Albo e i dati ANAC per CIG.
+                      Qui compaiono solo i contratti con CUP univoco e
+                      concordante. Ogni CIG contribuisce una volta alle
+                      aggiudicazioni con importo noto. Il valore del lotto e le
+                      liquidazioni restano esclusi.
+                    </p>
+                    <Link href="/contratti">
+                      Apri il registro dei contratti
+                    </Link>
                     <p>
                       {dataset.metadata.reconciliation_rule}{" "}
                       {dataset.metadata.opencup_caveat}
@@ -600,6 +594,7 @@ export function Pnrr() {
                   <ChevronDown size={16} aria-hidden="true" />
                 </summary>
                 <CantieriometroSection
+                  spending={spending}
                   cards={filteredCantieriometroCards}
                   expanded={compareWorks}
                   totalCards={cantieriometroCards.length}
@@ -617,12 +612,12 @@ export function Pnrr() {
                 <label className="pnrr-search">
                   <Search size={19} aria-hidden="true" />
                   <span className="sr-only">
-                    Cerca per titolo, CUP, missione o soggetto
+                    Cerca per titolo, CUP, CIG, CPV, missione o soggetto
                   </span>
                   <input
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
-                    placeholder="Titolo o CUP"
+                    placeholder="Titolo, CUP o CIG"
                     type="search"
                   />
                 </label>
@@ -675,7 +670,7 @@ export function Pnrr() {
                       options={presenceOptions("Tutti")}
                     />
                     <FilterSelect
-                      label="Atti Albo collegati"
+                      label="Atti dell’Albo nel censimento PNRR"
                       value={actsFilter}
                       onChange={(value) =>
                         setActsFilter(value as PresenceFilter)
@@ -697,6 +692,43 @@ export function Pnrr() {
                   </div>
                 </details>
               </div>
+              <div className="pnrr-order">
+                <div
+                  className="pnrr-measure"
+                  role="group"
+                  aria-label="Filtra gli atti di spesa"
+                >
+                  {[
+                    ["all", "Tutti"],
+                    ["contracts", "Con CIG"],
+                    ["liquidation", "Con liquidazioni"],
+                  ].map(([value, label]) => (
+                    <button
+                      type="button"
+                      key={value}
+                      aria-pressed={financeFilter === value}
+                      disabled={value === "contracts" && !register?.observation}
+                      onClick={() => setFinanceFilter(value)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <select
+                  aria-label="Ordina i progetti"
+                  value={order}
+                  onChange={(event) => setOrder(event.target.value)}
+                >
+                  <option value="original">Ordine delle schede</option>
+                  <option value="amount">Importi più alti</option>
+                  {register?.observation && (
+                    <>
+                      <option value="awards">Aggiudicazioni più alte</option>
+                      <option value="contracts">Più CIG collegati</option>
+                    </>
+                  )}
+                </select>
+              </div>
               <div className="pnrr-feedback">
                 <p role="status">
                   {filteredProjects.length === 1
@@ -707,11 +739,22 @@ export function Pnrr() {
                     <strong>
                       {" "}
                       Importi in selezione ·{" "}
-                      {projectAmount(filteredProjects) ?? "Non disponibili"}
+                      {formatImporto(selectedSpending.amount) ??
+                        "Non disponibili"}{" "}
+                      ({selectedSpending.known} su {selectedSpending.count})
+                      {selectedSpending.cigs > 0 && (
+                        <>
+                          {" · "}Aggiudicazioni{" "}
+                          {formatImporto(selectedSpending.awards.amount) ??
+                            "non disponibili"}{" "}
+                          ({selectedSpending.awards.known} su{" "}
+                          {selectedSpending.cigs} CIG)
+                        </>
+                      )}
                     </strong>
                   )}
                 </p>
-                {hasSelection && (
+                {(hasSelection || order !== "original") && (
                   <button type="button" onClick={resetProjects}>
                     Azzera filtri
                   </button>
@@ -726,7 +769,11 @@ export function Pnrr() {
               {filteredProjects.length > 0 ? (
                 <div data-tour="pnrr-list" className="pnrr-list">
                   {filteredProjects.map((project) => (
-                    <PnrrCard key={project.key} project={project} />
+                    <PnrrCard
+                      key={project.key}
+                      project={project}
+                      spending={spending.get(project.key)}
+                    />
                   ))}
                 </div>
               ) : (
@@ -841,11 +888,13 @@ export function Pnrr() {
 
 function PnrrProjectPermalinkPage({
   project,
+  spending,
   requestedCup,
   sourceLoading,
   sourceUnavailable,
 }: {
   project: PnrrViewProject | null;
+  spending?: ProjectSpending;
   requestedCup: string;
   sourceLoading: boolean;
   sourceUnavailable: boolean;
@@ -896,6 +945,7 @@ function PnrrProjectPermalinkPage({
           <>
             <PnrrCard
               project={project}
+              spending={spending}
               headingLevel="h1"
               isPermalink
               defaultDossierOpen
@@ -925,6 +975,7 @@ function PnrrProjectPermalinkPage({
 }
 
 function CantieriometroSection({
+  spending,
   expanded,
   cards,
   totalCards,
@@ -933,6 +984,7 @@ function CantieriometroSection({
 }: {
   expanded: boolean;
   cards: CantieriometroCard[];
+  spending: PnrrSpending;
   totalCards: number;
   filters: CantieriometroFilters;
   onFilterChange: <K extends keyof CantieriometroFilters>(
@@ -973,7 +1025,7 @@ function CantieriometroSection({
             options={presenceOptions("Tutti")}
           />
           <FilterSelect
-            label="Atti Albo collegati"
+            label="Atti dell’Albo nel censimento PNRR"
             value={filters.linkedActs}
             onChange={(value) =>
               onFilterChange(
@@ -1077,12 +1129,18 @@ function CantieriometroSection({
                       value={formatDate(card.lastUpdatedAt)}
                     />
                     <MetaRow
-                      label="Atti Albo collegati"
+                      label="Atti dell’Albo nel censimento PNRR"
                       value={`${card.linkedActsCount}`}
                     />
                     <MetaRow
-                      label="Contratti collegati"
-                      value={`${card.linkedContractsCount}`}
+                      label="CIG collegati nel registro"
+                      value={
+                        spending.get(card.projectKey)?.status === "available"
+                          ? String(
+                              spending.get(card.projectKey)?.contracts.length,
+                            )
+                          : "Non disponibile"
+                      }
                     />
                   </dl>
                   <p className="mt-3 text-xs text-muted-foreground">
@@ -1644,11 +1702,13 @@ function NurseryExteriorProject({ cup }: { cup: PnrrViewProject["cup"] }) {
 
 const PnrrCard = memo(function PnrrCard({
   project,
+  spending,
   headingLevel = "h3",
   isPermalink = false,
   defaultDossierOpen = false,
 }: {
   project: PnrrViewProject;
+  spending?: ProjectSpending;
   headingLevel?: "h1" | "h3";
   isPermalink?: boolean;
   defaultDossierOpen?: boolean;
@@ -1656,9 +1716,6 @@ const PnrrCard = memo(function PnrrCard({
   const attachmentsCount = asApiList<PnrrViewAttachment>(
     project.attachments,
   ).length;
-  const linkedContractsCount = asApiList<
-    PnrrViewProject["linkedContracts"][number]
-  >(project.linkedContracts).length;
   const acquisitionStatus = project.openCupAcquisition?.status;
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
   // Keep the summary and the permanent link available for every result.
@@ -1726,11 +1783,36 @@ const PnrrCard = memo(function PnrrCard({
           </ProjectHeading>
         </div>
         <div className="pnrr-money">
-          <span>Importo esposto</span>
+          <span>Scheda comunale</span>
           <strong>
             {formatImporto(project.importoFinanziato) ?? "Non disponibile"}
           </strong>
         </div>
+        {spending && (
+          <div className="pnrr-money pnrr-awards">
+            <span>Aggiudicazioni</span>
+            {spending.contracts.length ? (
+              <>
+                <strong>
+                  {formatImporto(spending.awards.amount) ?? "Non disponibili"}
+                </strong>
+                <span>
+                  Importi per {spending.awards.known} su{" "}
+                  {spending.contracts.length} CIG
+                </span>
+              </>
+            ) : (
+              <span>
+                {spending.status === "available"
+                  ? "Nessun CIG collegato"
+                  : "Dati non disponibili"}
+              </span>
+            )}
+            {spending.hasLiquidation && (
+              <span className="pnrr-has-act">Liquidazione documentata</span>
+            )}
+          </div>
+        )}
       </div>
       {isPermalink && <NurseryExteriorProject cup={project.cup} />}
 
@@ -1777,12 +1859,16 @@ const PnrrCard = memo(function PnrrCard({
                 </dd>
               </div>
               <div>
-                <dt>Atti dell’Albo collegati</dt>
+                <dt>Atti dell’Albo nel censimento PNRR</dt>
                 <dd>{project.documentsCount}</dd>
               </div>
               <div>
-                <dt>Contratti collegati</dt>
-                <dd>{linkedContractsCount}</dd>
+                <dt>CIG collegati nel registro</dt>
+                <dd>
+                  {spending?.status === "available"
+                    ? spending.contracts.length
+                    : "Non disponibile"}
+                </dd>
               </div>
             </dl>
             <p>
@@ -1829,6 +1915,9 @@ const PnrrCard = memo(function PnrrCard({
               </div>
             )}
           </div>
+          {dossierOpen && spending && (
+            <PnrrContracts spending={spending} project={project} />
+          )}
           <ProjectEvidenceTimeline project={project} expanded={dossierOpen} />
           <OpenCupProjectDetails project={project} expanded={dossierOpen} />
           <MunicipalDocumentArchive project={project} expanded={dossierOpen} />
@@ -2013,13 +2102,16 @@ const PnrrCard = memo(function PnrrCard({
                   </div>
                 ) : (
                   <p className="text-sm text-muted-foreground">
-                    Nessun atto nei dati importati per questo CUP. Gli eventuali
-                    atti verificati separatamente sono nella cronologia.
+                    Nessun atto nei dati importati per questo CUP nel censimento
+                    PNRR. La cronologia e i contratti collegati per CIG possono
+                    riportare ulteriori atti.
                   </p>
                 )}
               </section>
 
-              <LinkedContractsSection project={project} />
+              {!!project.linkedContracts?.length && (
+                <LinkedContractsSection project={project} />
+              )}
             </>
           )}
         </div>

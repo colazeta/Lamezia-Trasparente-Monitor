@@ -275,8 +275,8 @@ const CIVIC_JOURNEYS = [
   },
   {
     href: "/promessometro",
-    title: "Impegni programmatici",
-    description: "Dal programma agli atti del Comune",
+    title: "Programma del sindaco",
+    description: "Impegni programmatici per tema e luogo",
     icon: ClipboardCheck,
   },
 ] as const;
