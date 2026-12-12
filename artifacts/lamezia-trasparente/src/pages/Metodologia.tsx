@@ -1,18 +1,11 @@
-import {
-  AlertTriangle,
-  CalendarClock,
-  CheckCircle2,
-  History,
-  Info,
-  ShieldAlert,
-} from "lucide-react";
+import { CivicReader, Chapter, ReaderScope } from "./CivicReader";
 import { Link } from "wouter";
 import {
   MONITORING_START_LABEL,
   MONITORING_METHODOLOGY_PARAGRAPHS,
 } from "@/lib/monitoring";
 import { PageMeta } from "@/components/seo/PageMeta";
-import { V0SectionLanding } from "@/components/launch/V0SectionLanding";
+
 import { SECONDARY_SOURCES_POLICY } from "@/content/secondarySourcesPolicy";
 import {
   METHODOLOGY_CHANGE_CATEGORIES,
@@ -71,457 +64,264 @@ export function Metodologia() {
         description="Criteri, cautele e stato dei dati usati per leggere gli indicatori civici senza considerarli prove di irregolarità o illeciti."
         path="/metodologia"
       />
-      <div className="container mx-auto max-w-4xl px-4 py-8 md:py-12">
-        <V0SectionLanding
-          eyebrow="Come lavoriamo"
-          icon={Info}
-          title="Metodo del monitoraggio civico"
-          subtitle="Criteri, cautele e regole di lettura per organizzare fonti pubbliche, estrazioni tecniche e indicatori senza trasformarli in conclusioni accusatorie."
-          stateLabel="Pubblicabile"
-          stateDescription="Sezione manuale/documentale: descrive il metodo e le cautele prima dell’uso dei dati."
-          findItems={[
-            "Processo di raccolta, normalizzazione, estrazione e arricchimento civico.",
-            "Distinzione tra dati ufficiali, estratti, arricchiti e interpretativi.",
-            "Regole per leggere indicatori come segnali da verificare.",
-          ]}
-          missingItems={[
-            "Esempi reali più granulari quando le fonti saranno più mature.",
-            "Aggiornamento continuo del changelog metodologico.",
-            "Revisione periodica dei criteri insieme alle sezioni data-driven.",
-          ]}
-          sourceLimit="Il metodo non sostituisce verifiche amministrative, giornalistiche, giuridiche o contabili. Serve a mantenere tracciabilità e prudenza nella consultazione."
-          cta={{ label: "Leggi il metodo", href: "#contenuto-principale" }}
-          secondaryLink={{ label: "Sezione collegata", href: "/note-legali" }}
-        />
-
-        <section
-          id="contenuto-principale"
-          aria-labelledby="avvio-monitoraggio"
-          className="mb-8 rounded-2xl border border-primary/20 bg-primary/5 p-5"
+      <CivicReader
+        title="Metodo del monitoraggio civico"
+        intro="Come raccogliamo i dati, quali periodi coprono e cosa si può dedurre dagli indicatori."
+      >
+        <Chapter
+          id="avvio-monitoraggio"
+          title="Inizio e frequenza del monitoraggio"
+          label="Avvio e frequenza"
         >
-          <div className="flex items-start gap-3">
-            <CalendarClock
-              className="mt-0.5 h-5 w-5 shrink-0 text-primary"
-              aria-hidden="true"
-            />
-            <div>
-              <h2
-                id="avvio-monitoraggio"
-                className="font-display text-xl font-bold text-foreground"
-              >
-                Inizio e frequenza del monitoraggio
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Il monitoraggio continuativo parte dal {MONITORING_START_LABEL}.
-                Da questa data il sistema controlla periodicamente le fonti
-                pubbliche disponibili. La frequenza effettiva dipende sia dai
-                job automatici del sito sia dalla pubblicazione dei dati da
-                parte degli enti titolari.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="copertura" className="mb-8 space-y-4">
-          <h2 id="copertura" className="text-2xl font-display font-bold">
-            Copertura temporale e limiti di recupero
-          </h2>
-          <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
-            {MONITORING_METHODOLOGY_PARAGRAPHS.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="processo" className="mb-8">
-          <h2 id="processo" className="text-2xl font-display font-bold">
-            Processo di trattamento dei dati
-          </h2>
-          <div className="mt-4 grid gap-4">
-            {METHOD_STEPS.map((step, index) => (
-              <article
-                key={step.title}
-                className="rounded-2xl border border-border bg-card p-5 shadow-sm"
-              >
-                <div className="flex gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-lg font-bold">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {step.text}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="stati-informativi"
-          className="mb-8 rounded-2xl border border-border bg-muted/30 p-6"
-        >
-          <h2
-            id="stati-informativi"
-            className="text-2xl font-display font-bold"
-          >
-            Stato informativo: ufficiale, estratto, arricchito, interpretativo
-          </h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {DATA_STATUSES.map((status) => (
-              <article
-                key={status.label}
-                className="rounded-xl border border-border bg-background p-4"
-              >
-                <h3 className="font-display text-base font-bold">
-                  {status.label}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {status.text}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="fonti-secondarie"
-          className="mb-8 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6 shadow-sm"
-        >
-          <div className="flex gap-3">
-            <ShieldAlert
-              className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
-              aria-hidden="true"
-            />
-            <div>
-              <h2
-                id="fonti-secondarie"
-                className="text-2xl font-display font-bold"
-              >
-                {SECONDARY_SOURCES_POLICY.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {SECONDARY_SOURCES_POLICY.summary}
-              </p>
-            </div>
-          </div>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {SECONDARY_SOURCES_POLICY.steps.map((step) => (
-              <article
-                key={step.title}
-                className="rounded-xl border border-border bg-background p-4"
-              >
-                <h3 className="font-display text-base font-bold">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {step.text}
-                </p>
-              </article>
-            ))}
-          </div>
-          <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100">
-            {SECONDARY_SOURCES_POLICY.civicUse}
+          <p>
+            Il monitoraggio continuativo parte dal{" "}
+            <strong>{MONITORING_START_LABEL}</strong>. Da questa data il sistema
+            controlla periodicamente le fonti pubbliche disponibili. La
+            frequenza effettiva dipende sia dai controlli automatici del sito
+            sia dalla pubblicazione dei dati da parte degli enti titolari.
           </p>
-        </section>
-
-        <section
-          aria-labelledby="criteri-indicatori"
-          className="mb-8 rounded-2xl border border-border bg-card p-6 shadow-sm"
+          <ReaderScope
+            findItems={[
+              "Processo di raccolta, normalizzazione, estrazione e arricchimento civico.",
+              "Distinzione tra dati ufficiali, estratti, arricchiti e interpretativi.",
+              "Regole per leggere indicatori come segnali da verificare.",
+            ]}
+            missingItems={[
+              "Esempi più dettagliati, quando le fonti lo consentiranno.",
+              "Aggiornamento continuo del registro metodologico.",
+              "Revisione periodica dei criteri e delle sezioni basate sui dati.",
+            ]}
+            sourceLimit="Il metodo non sostituisce verifiche amministrative, giornalistiche, giuridiche o contabili. Serve a mantenere tracciabilità e prudenza nella consultazione."
+          />
+        </Chapter>
+        <Chapter
+          id="copertura"
+          title="Copertura temporale e limiti di recupero"
+          label="Copertura e limiti"
         >
-          <h2
-            id="criteri-indicatori"
-            className="text-2xl font-display font-bold"
-          >
-            Come leggere gli indicatori
-          </h2>
-          <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
-            <p>
-              Gli indicatori sono costruiti per aiutare cittadine, cittadini,
-              giornalisti, associazioni e amministratori a individuare temi da
-              approfondire. Esempi di lettura prudente sono: concentrazione di
-              affidamenti, ricorrenza di fornitori, rotazione debole,
-              scostamenti temporali, assenza di allegati, documentazione
-              mancante o necessità di ulteriore verifica.
-            </p>
-            <p>
-              Un indicatore non è una diagnosi giuridica o investigativa. Non è
-              prova di illegalità, corruzione, favoritismo, collusione o
-              infiltrazione criminale. Prima di trarre conclusioni occorre
-              consultare le fonti ufficiali, verificare il contesto
-              amministrativo e, se necessario, chiedere chiarimenti con
-              strumenti formali come l'accesso civico.
-            </p>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="promessometro-metodo"
-          className="mb-8 rounded-2xl border border-border bg-card p-6 shadow-sm"
+          {MONITORING_METHODOLOGY_PARAGRAPHS.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </Chapter>
+        <Chapter
+          id="processo"
+          title="Processo di trattamento dei dati"
+          label="Trattamento dei dati"
         >
-          <h2
-            id="promessometro-metodo"
-            className="text-2xl font-display font-bold"
-          >
-            Promessometro amministrativo
-          </h2>
-          <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
-            <p>
-              Il Promessometro collega promesse o linee programmatiche a
-              evidenze amministrative disponibili. Ogni record reale deve avere
-              fonte programmatica, data, mandato di riferimento, sintesi
-              redazionale, cautela interpretativa e ultima verifica. I record
-              modello sono esclusi dai conteggi e servono solo a mostrare lo
-              schema minimo.
-            </p>
-            <p>
-              La classificazione separa promessa dichiarata, atto di indirizzo,
-              atto attuativo/gestionale e realizzazione osservabile. Una
-              delibera, un comunicato o una scheda di finanziamento non vengono
-              trattati automaticamente come completamento della promessa:
-              indicano solo il livello documentale che la fonte consente di
-              osservare.
-            </p>
-            <p>
-              Gli stati sono descrittivi e non costituiscono giudizi politici,
-              accuse o prove di irregolarità. Assenza di atti collegati, atti
-              solo di indirizzo o avanzamento non verificabile sono bisogni di
-              verifica documentale da approfondire sulle fonti ufficiali.
-            </p>
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="registro-metodologico"
-          className="mb-8 rounded-2xl border border-border bg-card p-6 shadow-sm"
-        >
-          <div className="flex items-start gap-3">
-            <History
-              className="mt-1 h-5 w-5 shrink-0 text-primary"
-              aria-hidden="true"
-            />
-            <div>
-              <h2
-                id="registro-metodologico"
-                className="text-2xl font-display font-bold"
-              >
-                Registro metodologico
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Le modifiche rilevanti al metodo sono annotate in un registro
-                versionato. Il registro serve a ricostruire quando cambia una
-                regola di lettura, una fonte o una classificazione, distinguendo
-                questi casi dalla manutenzione ordinaria del sito. Non introduce
-                valutazioni sull'operato di enti, persone o soggetti citati
-                negli atti pubblici.
-              </p>
+          {METHOD_STEPS.map((step, index) => (
+            <div key={step.title} className="reader-step">
+              <span aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
             </div>
-          </div>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-border bg-muted/30 p-4">
-              <h3 className="font-display text-base font-bold">
-                Formato minimo di ogni voce
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {METHODOLOGY_CHANGELOG_FORMAT_FIELDS.map((field) => (
-                  <li
-                    key={field}
-                    className="flex gap-2 text-sm leading-relaxed text-muted-foreground"
-                  >
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                      aria-hidden="true"
-                    />
-                    <span>{field}</span>
-                  </li>
-                ))}
-              </ul>
+          ))}
+        </Chapter>
+        <Chapter
+          id="stati-informativi"
+          title="Stato informativo: ufficiale, estratto, arricchito, interpretativo"
+          label="Stato dei dati"
+        >
+          <dl className="reader-terms">
+            {DATA_STATUSES.map((status) => (
+              <div key={status.label}>
+                <dt>{status.label}</dt>
+                <dd>{status.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </Chapter>
+        <Chapter
+          id="fonti-secondarie"
+          title={SECONDARY_SOURCES_POLICY.title}
+          label="Fonti secondarie"
+        >
+          <p>{SECONDARY_SOURCES_POLICY.summary}</p>
+          {SECONDARY_SOURCES_POLICY.steps.map((step) => (
+            <div key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
             </div>
-
-            <div className="rounded-xl border border-border bg-muted/30 p-4">
-              <h3 className="font-display text-base font-bold">
-                Categorie metodologiche
-              </h3>
-              <dl className="mt-3 space-y-3">
-                {Object.entries(METHODOLOGY_CHANGE_CATEGORIES).map(
-                  ([key, category]) => (
-                    <div key={key}>
-                      <dt className="text-sm font-semibold text-foreground">
-                        {category.label}
-                      </dt>
-                      <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                        {category.description}
-                      </dd>
-                    </div>
-                  ),
+          ))}
+          <p className="reader-note">{SECONDARY_SOURCES_POLICY.civicUse}</p>
+        </Chapter>
+        <Chapter
+          id="criteri-indicatori"
+          title="Come leggere gli indicatori"
+          label="Indicatori"
+        >
+          <p>
+            Gli indicatori sono costruiti per aiutare cittadine, cittadini,
+            giornalisti, associazioni e amministratori a individuare temi da
+            approfondire. Esempi di lettura prudente sono: concentrazione di
+            affidamenti, ricorrenza di fornitori, rotazione debole, scostamenti
+            temporali, assenza di allegati, documentazione mancante o necessità
+            di ulteriore verifica.
+          </p>
+          <p>
+            Un indicatore non è una diagnosi giuridica o investigativa. Non è
+            prova di illegalità, corruzione, favoritismo, collusione o
+            infiltrazione criminale. Prima di trarre conclusioni occorre
+            consultare le fonti ufficiali, verificare il contesto amministrativo
+            e, se necessario, chiedere chiarimenti con strumenti formali come
+            l'accesso civico.
+          </p>
+        </Chapter>
+        <Chapter
+          id="promessometro-metodo"
+          title="Promessometro amministrativo"
+          label="Promessometro"
+        >
+          <p>
+            Il Promessometro collega promesse o linee programmatiche a evidenze
+            amministrative disponibili. Ogni record reale deve avere fonte
+            programmatica, data, mandato di riferimento, sintesi redazionale,
+            cautela interpretativa e ultima verifica. I record modello sono
+            esclusi dai conteggi e servono solo a mostrare lo schema minimo.
+          </p>
+          <p>
+            La classificazione separa promessa dichiarata, atto di indirizzo,
+            atto attuativo/gestionale e realizzazione osservabile. Una delibera,
+            un comunicato o una scheda di finanziamento non vengono trattati
+            automaticamente come completamento della promessa: indicano solo il
+            livello documentale che la fonte consente di osservare.
+          </p>
+          <p>
+            Gli stati sono descrittivi e non costituiscono giudizi politici,
+            accuse o prove di irregolarità. Assenza di atti collegati, atti solo
+            di indirizzo o avanzamento non verificabile sono bisogni di verifica
+            documentale da approfondire sulle fonti ufficiali.
+          </p>
+        </Chapter>
+        <Chapter id="registro-metodologico" title="Registro metodologico">
+          <p>
+            Le modifiche rilevanti al metodo sono annotate in un registro
+            versionato. Il registro serve a ricostruire quando cambia una regola
+            di lettura, una fonte o una classificazione, distinguendo questi
+            casi dalla manutenzione ordinaria del sito. Non introduce
+            valutazioni sull'operato di enti, persone o soggetti citati negli
+            atti pubblici.
+          </p>
+          <details>
+            <summary>Formato minimo di ogni voce</summary>
+            <ul>
+              {METHODOLOGY_CHANGELOG_FORMAT_FIELDS.map((field) => (
+                <li key={field}>{field}</li>
+              ))}
+            </ul>
+          </details>
+          <details>
+            <summary>Categorie metodologiche</summary>
+            <dl className="reader-terms">
+              {Object.entries(METHODOLOGY_CHANGE_CATEGORIES).map(
+                ([key, category]) => (
+                  <div key={key}>
+                    <dt>{category.label}</dt>
+                    <dd>{category.description}</dd>
+                  </div>
+                ),
+              )}
+            </dl>
+          </details>
+          <h3>Voci registrate</h3>
+          {METHODOLOGY_CHANGELOG_ENTRIES.map((entry) => {
+            const category = METHODOLOGY_CHANGE_CATEGORIES[entry.category];
+            const impact = METHODOLOGY_CHANGE_IMPACTS[entry.historicalImpact];
+            return (
+              <article key={entry.version}>
+                <div className="reader-version">
+                  {entry.version} ·{" "}
+                  <time dateTime={entry.date}>
+                    {new Date(entry.date).toLocaleDateString("it-IT", {
+                      day: "2-digit",
+                      month: "long",
+                      year: "numeric",
+                      timeZone: "UTC",
+                    })}
+                  </time>{" "}
+                  · {category.label}
+                </div>
+                <h4 className="mt-1 mb-3 font-semibold">{entry.title}</h4>
+                <p>{entry.description}</p>
+                <details>
+                  <summary>Ambito e impatto storico</summary>
+                  <p>
+                    <strong>Ambito:</strong> {entry.scope}
+                  </p>
+                  <p>
+                    <strong>Nota interpretativa:</strong> {entry.whyItMatters}
+                  </p>
+                  <p>
+                    <strong>Impatto storico:</strong> {impact.label}.{" "}
+                    {impact.description}
+                  </p>
+                  <p>
+                    <strong>Confine con manutenzione ordinaria:</strong>{" "}
+                    {entry.maintenanceBoundary}
+                  </p>
+                </details>
+                {entry.references.length > 0 && (
+                  <p>
+                    <strong>Riferimenti:</strong>{" "}
+                    {entry.references.map((reference, index) => (
+                      <span key={reference.href}>
+                        {index > 0 ? ", " : null}
+                        <a
+                          href={reference.href}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          {reference.label}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
                 )}
-              </dl>
-            </div>
-          </div>
-
-          <div className="mt-6 space-y-4">
-            <h3 className="font-display text-lg font-bold">Voci registrate</h3>
-            {METHODOLOGY_CHANGELOG_ENTRIES.map((entry) => {
-              const category = METHODOLOGY_CHANGE_CATEGORIES[entry.category];
-              const impact = METHODOLOGY_CHANGE_IMPACTS[entry.historicalImpact];
-
-              return (
-                <article
-                  key={entry.version}
-                  className="rounded-xl border border-border bg-background p-4"
-                >
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                        {entry.version} ·{" "}
-                        {new Date(entry.date).toLocaleDateString("it-IT", {
-                          day: "2-digit",
-                          month: "long",
-                          year: "numeric",
-                        })}
-                      </p>
-                      <h4 className="mt-1 font-display text-base font-bold">
-                        {entry.title}
-                      </h4>
-                    </div>
-                    <span className="w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                      {category.label}
-                    </span>
-                  </div>
-
-                  <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
-                    <p>
-                      <span className="font-semibold text-foreground">
-                        Ambito:
-                      </span>{" "}
-                      {entry.scope}
-                    </p>
-                    <p>{entry.description}</p>
-                    <p>
-                      <span className="font-semibold text-foreground">
-                        Nota interpretativa:
-                      </span>{" "}
-                      {entry.whyItMatters}
-                    </p>
-                    <p>
-                      <span className="font-semibold text-foreground">
-                        Impatto storico:
-                      </span>{" "}
-                      {impact.label}. {impact.description}
-                    </p>
-                    <p>
-                      <span className="font-semibold text-foreground">
-                        Confine con manutenzione ordinaria:
-                      </span>{" "}
-                      {entry.maintenanceBoundary}
-                    </p>
-                    {entry.references.length > 0 ? (
-                      <p>
-                        <span className="font-semibold text-foreground">
-                          Riferimenti:
-                        </span>{" "}
-                        {entry.references.map((reference, index) => (
-                          <span key={reference.href}>
-                            {index > 0 ? ", " : null}
-                            <a
-                              href={reference.href}
-                              className="font-semibold underline underline-offset-4"
-                              rel="noreferrer"
-                              target="_blank"
-                            >
-                              {reference.label}
-                            </a>
-                          </span>
-                        ))}
-                      </p>
-                    ) : null}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        <section aria-labelledby="qualita" className="mb-8">
-          <h2 id="qualita" className="text-2xl font-display font-bold">
-            Controlli di qualità e tracciabilità
-          </h2>
-          <ul className="mt-4 space-y-3">
+              </article>
+            );
+          })}
+        </Chapter>
+        <Chapter
+          id="qualita"
+          title="Controlli di qualità e tracciabilità"
+          label="Controlli di qualità"
+        >
+          <ul>
             {[
               "I record pubblici mantengono, quando disponibile, il link alla fonte o al documento originale.",
               "Le pagine di dettaglio privilegiano collegamenti descrittivi e date di aggiornamento quando presenti nei dati.",
               "Le informazioni estratte o arricchite sono trattate come supporto alla consultazione, non come sostituzione della fonte ufficiale.",
               "Eventuali errori o dati obsoleti possono essere segnalati e corretti mantenendo la distinzione tra fonte, estrazione e interpretazione.",
             ].map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
-              >
-                <CheckCircle2
-                  className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                <span>{item}</span>
-              </li>
+              <li key={item}>{item}</li>
             ))}
           </ul>
-        </section>
-
-        <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100">
-          <div className="flex gap-3">
-            <AlertTriangle
-              className="mt-0.5 h-5 w-5 shrink-0"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 className="font-display text-lg font-bold">
-                Cautele essenziali
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed">
-                Usa i dati come punto di partenza per verifica civica e
-                confronto documentale. Le visualizzazioni pubbliche possono
-                evidenziare red flag amministrative, ma non formulano accuse e
-                non accertano condotte illecite.
-              </p>
-              <p className="mt-3 text-sm">
-                Vedi anche{" "}
-                <Link
-                  href="/fonti-dati"
-                  className="font-semibold underline underline-offset-4"
-                >
-                  Fonti dati
-                </Link>{" "}
-                e{" "}
-                <Link
-                  href="/note-legali"
-                  className="font-semibold underline underline-offset-4"
-                >
-                  Note legali e cautele interpretative
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
-        </aside>
-
-        <div className="mt-8 flex items-start gap-3 rounded-xl border border-border bg-muted/40 px-5 py-4">
-          <ShieldAlert
-            className="mt-0.5 h-5 w-5 shrink-0 text-brand"
-            aria-hidden="true"
-          />
-          <p className="text-sm text-muted-foreground">
+        </Chapter>
+        <Chapter id="cautele" title="Cautele essenziali">
+          <p>
+            Usa i dati come punto di partenza per verifica civica e confronto
+            documentale. Le visualizzazioni pubbliche possono evidenziare red
+            flag amministrative, ma non formulano accuse e non accertano
+            condotte illecite.
+          </p>
+          <p>
+            Vedi anche <Link href="/fonti-dati">Fonti dati</Link> e{" "}
+            <Link href="/note-legali">
+              Note legali e cautele interpretative
+            </Link>
+            .
+          </p>
+          <p className="reader-note">
             rendiamoLameziaTrasparente è un progetto civico indipendente gestito
             da cittadini. Non è un sito istituzionale e non ha alcun legame con
             il Comune di Lamezia Terme. Tutti i dati sono raccolti da fonti
             pubbliche o dichiarati come estratti, arricchiti o da verificare.
           </p>
-        </div>
-      </div>
+        </Chapter>
+      </CivicReader>
     </>
   );
 }

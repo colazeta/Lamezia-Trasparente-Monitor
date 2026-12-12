@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { CalendarClock } from "lucide-react";
+import { CalendarClock, Map } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
 import { MONITORING_FOOTER_NOTICE } from "@/lib/monitoring";
 
@@ -55,6 +55,12 @@ export function Footer() {
               istituzionale e non ha alcun legame con il Comune di Lamezia
               Terme.
             </p>
+            <Link
+              href="/guida"
+              className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              <Map size={18} aria-hidden="true" /> Mappa del sito
+            </Link>
           </div>
 
           {FOOTER_GROUPS.map((group) => (

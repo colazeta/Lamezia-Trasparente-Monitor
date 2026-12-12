@@ -365,7 +365,6 @@ export function ProposalDossierCard({
   const displayedEvent = orderedEvents
     .filter(({ date }) => date === displayDate)
     .at(-1);
-  const Title = focused ? "h2" : "h3";
   const costabileContext =
     proposal.id === "teatro-costabile-cronoprogramma-vescio-2026"
       ? orderedEvents.find(
@@ -380,6 +379,65 @@ export function ProposalDossierCard({
   const institutionalState = getProposalInstitutionalState(proposal);
   const competence = getProposalInstitutionalCompetence(proposal);
 
+  const dateLabel =
+    focused || archiveMode === "origins"
+      ? "Prima traccia documentata"
+      : displayedEvent === costabileContext && costabileContext
+        ? "Verifica documentale"
+        : displayedEvent
+          ? PROPOSAL_EVENT_LABELS[displayedEvent.type]
+          : "Ultimo aggiornamento";
+  const locationLabel = georeferenced
+    ? "Georeferenziata"
+    : "Intera città · non georeferenziata";
+  const statusLabel =
+    PROPOSAL_PUBLIC_STATE_LABELS[institutionalState.publicState];
+
+  if (!focused) {
+    return (
+      <article
+        id={proposal.id}
+        className="proposal-row"
+        aria-labelledby={proposal.id + "-title"}
+      >
+        <CivicDateStamp value={displayDate} compact />
+        <div>
+          <div className="proposal-row-meta">
+            <strong>{dateLabel}</strong>
+            <span>{primarySubject.label}</span>
+          </div>
+          <h3 id={proposal.id + "-title"}>
+            <Link
+              href={proposalDossierHref(proposal.id)}
+              aria-label={`Apri scheda: ${canonical.title}`}
+            >
+              <span>{canonical.title}</span>
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </h3>
+          <div className="proposal-row-meta">
+            <span>{proposal.promoter}</span>
+            <span className="proposal-state">{statusLabel}</span>
+          </div>
+          <details>
+            <summary>Sintesi e destinatario</summary>
+            <p>{canonical.request}</p>
+            <p>
+              <strong>A chi è rivolta</strong> · {competence.publicAddressee}
+            </p>
+            <p>{locationLabel}</p>
+            {archiveMode === "events" &&
+              displayedEvent &&
+              displayedEvent.type !== "emersione" && (
+                <p>{displayedEvent.title}</p>
+              )}
+            <ProposalSessionLinks proposalId={proposal.id} />
+          </details>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article
       id={proposal.id}
@@ -389,40 +447,17 @@ export function ProposalDossierCard({
     >
       <div>
         <div className="proposal-lead">
-          <CivicDateStamp value={displayDate} compact={!focused} />
+          <CivicDateStamp value={displayDate} />
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
-              <strong className="text-primary">
-                {focused || archiveMode === "origins"
-                  ? "Prima traccia documentata"
-                  : displayedEvent === costabileContext && costabileContext
-                    ? "Verifica documentale"
-                    : displayedEvent
-                      ? PROPOSAL_EVENT_LABELS[displayedEvent.type]
-                      : "Ultimo aggiornamento"}
-              </strong>
+              <strong className="text-primary">{dateLabel}</strong>
               <span className="text-muted-foreground">
                 {primarySubject.label}
               </span>
             </div>
-            <Title id={`${proposal.id}-title`} className="proposal-heading">
-              {focused ? (
-                canonical.title
-              ) : (
-                <Link
-                  href={proposalDossierHref(proposal.id)}
-                  aria-label={`Apri scheda: ${canonical.title}`}
-                  className="hover:text-primary hover:underline underline-offset-4"
-                >
-                  {canonical.title}
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    size={18}
-                    className="ml-1 inline text-primary"
-                  />
-                </Link>
-              )}
-            </Title>
+            <h2 id={`${proposal.id}-title`} className="proposal-heading">
+              {canonical.title}
+            </h2>
             <p className="mt-1 text-sm font-medium">{proposal.promoter}</p>
           </div>
         </div>
@@ -432,34 +467,20 @@ export function ProposalDossierCard({
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
             <Badge variant={statusBadgeVariant(institutionalState.publicState)}>
-              {PROPOSAL_PUBLIC_STATE_LABELS[institutionalState.publicState]}
+              {statusLabel}
             </Badge>
+            <span>{locationLabel}</span>
             <span>
-              {georeferenced
-                ? "Georeferenziata"
-                : "Intera città · non georeferenziata"}
+              Aggiornato il{" "}
+              <time dateTime={proposal.lastUpdated}>
+                {formatDate(proposal.lastUpdated)}
+              </time>
             </span>
-            {focused && (
-              <span>
-                Aggiornato il{" "}
-                <time dateTime={proposal.lastUpdated}>
-                  {formatDate(proposal.lastUpdated)}
-                </time>
-              </span>
-            )}
           </div>
-          {!focused &&
-            archiveMode === "events" &&
-            displayedEvent &&
-            displayedEvent.type !== "emersione" && (
-              <p className="mt-3 border-l-2 border-primary/40 pl-3 text-sm leading-6">
-                {displayedEvent.title}
-              </p>
-            )}
         </div>
         <ProposalSessionLinks proposalId={proposal.id} />
 
-        {focused && costabileContext?.sourceUrl && (
+        {costabileContext?.sourceUrl && (
           <section
             aria-label="Contesto documentale sul Teatro Costabile"
             className="mt-2 border-t border-border pt-2 text-sm text-muted-foreground"
@@ -477,7 +498,7 @@ export function ProposalDossierCard({
           </section>
         )}
 
-        {focused && proposal.id === TOURISM_DISCLOSURE_PROPOSAL_ID && (
+        {proposal.id === TOURISM_DISCLOSURE_PROPOSAL_ID && (
           <div className="mt-2 border-t border-border pt-2 text-sm text-muted-foreground">
             <Link
               id="tourism-dossier-to-stays"
@@ -490,10 +511,10 @@ export function ProposalDossierCard({
           </div>
         )}
 
-        <details open={focused || undefined} className="proposal-info">
+        <details open className="proposal-info">
           <summary className="cursor-pointer text-sm font-semibold text-primary">
-            {focused ? "Il percorso" : "Apri dossier"} ·{" "}
-            {canonical.measures.length} misure · {orderedEvents.length}{" "}
+            Il percorso · {canonical.measures.length} misure ·{" "}
+            {orderedEvents.length}{" "}
             {orderedEvents.length === 1 ? "evento" : "eventi"}
             {proposal.linkedActs.length > 0
               ? ` · ${proposal.linkedActs.length} ${proposal.linkedActs.length === 1 ? "atto" : "atti"}`
