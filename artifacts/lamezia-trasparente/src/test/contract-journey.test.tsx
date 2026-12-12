@@ -194,13 +194,56 @@ describe("Contract observation register", () => {
     );
   });
 
-  it.each(["needs-review", "missing-execution", "missing-evaluation"])(
+  it.each(["needs-review", "missing-execution"])(
     "excludes cancelled procedures from %s",
     (filter) => {
       list("lifecycleFilter=" + filter);
       expect(results()).toEqual(["Palestra"]);
     },
   );
+
+  it("keeps a completed contract without a verified final check in the evaluation filter", () => {
+    list("lifecycleFilter=missing-evaluation");
+    expect(results().sort()).toEqual(["Palestra", "Scuola"]);
+    expect(screen.queryByRole("row", { name: /Giardino/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Filtri avanzati/ }));
+    expect(screen.getByRole("combobox", { name: "Filtra per completezza della cronologia" }))
+      .toHaveTextContent("Verifica finale non riscontrata");
+    expect(screen.getByText(/Questo non dimostra un inadempimento/)).toBeVisible();
+  });
+
+  it.each(["inspection", "regularExecution"] as const)(
+    "excludes a contract from the evaluation filter when it has %s evidence",
+    (kind) => {
+      const original = register.observation!;
+      const school = original.journeys.B123456780!;
+      register.observation = {
+        ...original,
+        journeys: {
+          ...original.journeys,
+          B123456780: {
+            ...school,
+            events: school.events.filter((event) => !event.kinds.includes("completion")).concat({
+              kinds: [kind],
+              date: "2026-04-15",
+              source: "Albo comunale",
+            }),
+          },
+        },
+      };
+      try {
+        list("lifecycleFilter=missing-evaluation");
+        expect(results()).toEqual(["Palestra"]);
+      } finally {
+        register.observation = original;
+      }
+    },
+  );
+
+  it("still counts a completion notice as broad evidence of closure", () => {
+    list("fase=chiusura");
+    expect(results()).toEqual(["Scuola"]);
+  });
 
   it("distinguishes an award amount from the tender and an absent amount", () => {
     list("minAmount=1000&maxAmount=1500");
