@@ -1109,6 +1109,29 @@ try {
   `));
   console.log("Mobile Chrome 390px: San Pietro Lametino distinguishes the contract signature, handover, creditor notice and SAL.");
 
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003460001" });
+  await until("San Teodoro lot 5 chronology has loaded", () => run(`
+    return Boolean(document.querySelector('[data-testid^="pnrr-evidence-timeline-"] a[href$="avviso-ad-opponendum_signed.pdf#page=1"]'));
+  `));
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("San Teodoro lot 5 dates are properly staged", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const pdf = 'a[href$="avviso-ad-opponendum_signed.pdf#page=1"]';
+    const signature = timeline?.querySelector('li[data-event-date="2026-02-24"] ' + pdf);
+    const completion = timeline?.querySelector('li[data-event-date="2026-08-10"] ' + pdf);
+    const delivery = timeline?.querySelector('li[data-event-date="2025-11-17"] a[href$=".p7m"]');
+    const notice = timeline?.querySelector('li[data-event-date="2026-10-22"] a[href$="/news/2059188"]');
+    return Boolean(innerWidth === 390 && signature && completion && delivery && notice &&
+      completion.closest("li").textContent.includes("non attesta collaudo") &&
+      delivery.textContent.includes("via d’urgenza") &&
+      [signature, completion, delivery, notice].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: San Teodoro lot 5 distinguishes urgent handover, signature, completion and publication of the creditor notice.");
+
   await request(`${session}/url`, "POST", { url: app + "/proposte-civiche?proposta=teatro-costabile-cronoprogramma-vescio-2026" });
   await until("Costabile dated source and lack of an official reopening date", () => run(`
     const link = document.querySelector('a[href="https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html"]');
