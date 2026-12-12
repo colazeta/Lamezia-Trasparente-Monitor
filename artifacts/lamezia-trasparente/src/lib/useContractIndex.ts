@@ -1,3 +1,4 @@
+import { configuredApiBaseUrl } from "./apiBaseUrl";
 import { useEffect, useState } from "react";
 import {
   CONTRACT_INDEX_PATH,
@@ -9,6 +10,8 @@ import {
 export function useContractIndex<K extends keyof ContractIndex>(kind: K) {
   const [data, setData] = useState<ContractIndex[K]>();
   useEffect(() => {
+    // External servers own their record IDs, dates and amounts.
+    if (kind === "register" && configuredApiBaseUrl) return;
     const controller = new AbortController();
     const path = kind === "news" ? CONTRACT_NEWS_PATH : CONTRACT_INDEX_PATH;
     void fetch(`/${path}`, { signal: controller.signal, cache: "no-cache" })

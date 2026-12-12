@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
   Users,
 } from "lucide-react";
+import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatEuro } from "./contracts/contractValues";
 import { HomeSearch } from "@/components/home/HomeSearch";
@@ -226,7 +227,13 @@ export function HomeContracts() {
       <ul>
         {news.latest.map((row) => (
           <li key={row.cig}>
-            <Link href={`/contratti/${row.id}`}>
+            <Link
+              href={
+                configuredApiBaseUrl
+                  ? `/contratti?q=${encodeURIComponent(row.cig)}`
+                  : `/contratti/${row.id}`
+              }
+            >
               <span className="home-contract-meta">
                 <time dateTime={row.day}>{formatDate(row.day, "short")}</time>
                 {row.tender != null ? (
@@ -246,7 +253,7 @@ export function HomeContracts() {
         href="/contratti"
         className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
       >
-        Tutti i contratti ({news.count}){" "}
+        Tutti i contratti{configuredApiBaseUrl ? "" : ` (${news.count})`}{" "}
         <ArrowUpRight aria-hidden="true" size={17} />
       </Link>
     </section>
