@@ -113,6 +113,22 @@ try {
   ));
   console.log("Mobile Chrome 390px: shared dossier URL, touch navigation in both directions, citation and limitation, no horizontal overflow.");
 
+  const touristTaxPath = "/proposte-civiche?proposta=imposta-soggiorno-esenzione-disabilita-nicotera-2026";
+  const taxTimeline = "details.proposal-history";
+  await request(`${session}/url`, "POST", { url: app + touristTaxPath });
+  await until("Visitor-tax dossier history", () => has(taxTimeline + " > summary"));
+  if (!(await has(taxTimeline + "[open]"))) await tap(taxTimeline + " > summary");
+  const taxSource = taxTimeline + ' a[href*="cc=M208"][href*="annosel=2027"]';
+  await until("Visitor-tax official MEF result", () => has(taxSource));
+  await checkLayout(taxSource);
+  assert.equal(await run(`
+    const row = document.querySelector(arguments[0]).closest("li");
+    return row.textContent.includes("decorrenza non confermata") &&
+      row.textContent.includes("dopo la rispettiva pubblicazione sul sito del MEF") &&
+      row.textContent.includes("avrebbero dovuto essere pubblicati entro novembre");
+  `, [taxSource]), true, "The dossier must distinguish a proposed date from effective taxation");
+  console.log("Mobile Chrome 390px: visitor-tax proposed date, publication condition and reachable M208 source.");
+
   const menu = 'button[aria-label="Apri menu"]';
   const trigger = 'header button[aria-label="Cerca nel sito"]';
   const input = '[role="dialog"] input[role="combobox"]';
