@@ -161,6 +161,21 @@ describe("Contracts page public rendering", () => {
     expect(rows()[0]).toHaveTextContent("Lavori 1");
   });
 
+  it("keeps catalogue pages shareable and moves back to page one on a new filter", () => {
+    contractQueryState.data = Array.from({length: 21}, (_, i) => ({
+      id: i+1, title: `Lavori n. ${i+1}`, supplier: "Ditta", amount: i+1,
+      awardDate: `2026-09-${String(i+1).padStart(2,"0")}`, status: "Affidamento",
+    }));
+    renderContractsPage();
+    expect(screen.getAllByRole("row")).toHaveLength(21);
+    fireEvent.click(screen.getByRole("button", { name: "Avanti" }));
+    expect(window.location.search).toContain("pagina=2");
+    expect(screen.getAllByRole("row")).toHaveLength(2);
+    expect(screen.getByRole("row", { name: /Lavori n. 1 / })).toBeVisible();
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Ditta" } });
+    expect(window.location.search).not.toContain("pagina");
+  });
+
   it("restores shared filters on returning to the list and keeps unrelated parameters on reset", () => {
     window.history.replaceState(
       null,

@@ -22,7 +22,7 @@ describe("Navbar public front door", () => {
     const { container } = renderNavbar("/contratti/42");
 
     expect(
-      screen.getByRole("link", { name: "Spesa pubblica" }),
+      screen.getByRole("link", { name: "Contratti" }),
     ).toHaveAttribute("aria-current", "page");
     expect(container.querySelector("header nav")).toHaveClass("lg:flex");
     expect(screen.getByRole("button", { name: "Apri menu" })).toHaveClass(
@@ -84,7 +84,7 @@ describe("Navbar public front door", () => {
       "/convocazioni",
     );
     expect(
-      mobile.getByRole("link", { name: "Spesa pubblica" }),
+      mobile.getByRole("link", { name: "Contratti" }),
     ).toHaveAttribute("aria-current", "page");
     expect(
       mobile.getByRole("button", { name: "Spesa e progetti" }),
@@ -103,7 +103,7 @@ describe("Navbar public front door", () => {
       "/convocazioni",
     );
     expect(
-      screen.getByRole("link", { name: "Spesa pubblica" }),
+      screen.getByRole("link", { name: "Contratti" }),
     ).toHaveAttribute("href", "/contratti");
     expect(
       screen.getByRole("link", { name: "Amministratori" }),

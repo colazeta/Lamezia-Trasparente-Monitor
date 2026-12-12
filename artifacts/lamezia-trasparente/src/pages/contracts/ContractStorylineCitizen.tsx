@@ -25,6 +25,7 @@ import {
   ShoppingCart,
   Telescope,
 } from "lucide-react";
+import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatEuro } from "./contractValues";
 
 import { MonitoringReportsSection } from "@/components/MonitoringReportsSection";
@@ -174,6 +175,9 @@ function StorylineContent({
   timeline: StorylineEvent[];
   indicators: StorylineIndicators;
 }) {
+  const register = useContractIndex("register");
+  const source = contract.cig ? register?.refs[contract.cig] : null;
+  const tender = source?.tender ?? timeline.find(event => event.progressivo === `ANAC:${contract.cig}`)?.estimatedAmount;
   const status = STATUS_META[indicators.status];
   const signals = detailSignals(contract, indicators);
   const dossier = buildContractDossier({ contract, timeline, indicators });
@@ -218,11 +222,19 @@ function StorylineContent({
       <section aria-labelledby="contract-summary-title">
         <h2 id="contract-summary-title" className="sr-only">Le informazioni essenziali</h2>
         <dl className="grid grid-cols-2 gap-6 border-y border-border py-5 lg:grid-cols-4">
-          <FactCard icon={Euro} label="Importo" value={contract.amount > 0 ? formatEuro(contract.amount) : "Non disponibile"} />
+          {contract.amount <= 0 && tender != null && tender > 0 ? (
+            <FactCard icon={Euro} label="Valore del lotto ANAC" value={formatEuro(tender)} />
+          ) : <FactCard icon={Euro} label="Importo" value={contract.amount > 0 ? formatEuro(contract.amount) : "Non disponibile"} />}
           <FactCard icon={Building2} label="Operatore" value={contract.supplier || "Non indicato"} />
-          <FactCard icon={Calendar} label="Data" value={formatDate(contract.awardDate)} />
+          <FactCard icon={Calendar} label={source?.source === "ANAC" ? source.publication ? "Pubblicazione ANAC" : "Esito ANAC" : "Data dell’atto"} value={formatDate(source?.source === "ANAC" ? source.day : contract.awardDate)} />
           <FactCard icon={Gavel} label="Modalità" value={contract.procedureType || "Non indicata"} />
         </dl>
+        {tender != null && tender > 0 && (
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            {contract.amount > 0 ? `Valore del lotto ANAC ${formatEuro(tender)}. ` : ""}
+            Il valore del lotto può differire dall’importo di aggiudicazione e dalle somme pagate.
+          </p>
+        )}
         {locationLabel ? (
           <div className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground">
             <MapPin className="h-4 w-4 text-primary" />

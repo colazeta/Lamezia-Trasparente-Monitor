@@ -4,6 +4,7 @@ import { useSearch } from "wouter";
 // the public WebMCP links, the others refine the same view in the browser.
 const defaults = {
   q: "",
+  pagina: "1",
   ordine: "recenti",
   procedureType: "all",
   minAmount: "",
@@ -22,8 +23,14 @@ function valueOf(params: URLSearchParams, name: Filter) {
   const value = params.get(name);
   if (!value) return defaults[name];
   switch (name) {
+    case "pagina":
+      return /^[1-9]\d{0,5}$/.test(value) ? value : "1";
     case "ordine":
-      return value === "importo" || value === "meno-recenti" ? value : "recenti";
+      return value === "importo" ||
+        value === "lotto" ||
+        value === "meno-recenti"
+        ? value
+        : "recenti";
     case "from":
     case "to": {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return "";
@@ -69,6 +76,7 @@ export function useContractFilters() {
   const read = (name: Filter) => valueOf(params, name);
   function update(name?: Filter, value?: string) {
     const url = new URL(window.location.href);
+    if (name !== "pagina") url.searchParams.delete("pagina");
     if (!name) {
       for (const key of Object.keys(defaults)) url.searchParams.delete(key);
     } else if (!value || value === defaults[name]) {

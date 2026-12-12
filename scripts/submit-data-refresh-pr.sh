@@ -9,7 +9,8 @@ case "$kind" in albo|jcitygov|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsu
 : "${GITHUB_REPOSITORY:?Repository required}"
 : "${GITHUB_RUN_ID:?Workflow run required}"
 exact_recovery=false
-case "$kind" in opendata|climate|pnrr) exact_recovery=true ;; esac
+case "$kind" in opendata|climate|pnrr|anac) exact_recovery=true ;; esac
+prefix="data/refresh-${kind}-"
 
 for snapshot_path in "$@"; do
   case "$kind:$snapshot_path" in
@@ -55,7 +56,45 @@ if git diff --cached --quiet; then
 fi
 # One pending proposal per source family bounds the queue during review.
 # Do not overwrite a reviewed head; the next run reacquires after merge.
-pending_url="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName,url --jq ".[] | select(.headRefName | startswith(\"data/refresh-${kind}-\")) | .url" | head -n 1)"
+if [[ "$kind" == "anac" ]]; then
+  # The acquisition validates both schemas. Require a successful scan in this
+  # run for the municipality, even if another archive was unavailable.
+  authority="data/public/contracts/anac-authority/latest.json"
+  tracked="data/public/contracts/anac-bdncp/latest.json"
+  previous="$(git show "HEAD:$authority" | jq -r '.lastSuccessAt // ""')"
+  if ! git show ":$authority" | jq -e --arg previous "$previous" '
+      .lastSuccessAt as $at |
+      (.status == "current" or .status == "degraded") and
+      ($at != null and $at > $previous and $at == .lastAttemptAt and $at == .generatedAt) and
+      .targetAuthority.taxId == "00301390795" and (.records | length > 0) and
+      any(.consultedArchives[]; .retrievedAt == $at and .recordsScanned > 0)
+    ' >/dev/null; then
+    echo "::error::No successful new ANAC authority scan with municipal records. Retaining the published census." >&2
+    exit 1
+  fi
+  # Acquisition timestamps change twice a day even when coverage and every
+  # procurement field are identical. Keep them intact in the proposed files.
+  anac_content_key() {
+    for path in "$authority" "$tracked"; do
+      git show "$1:$path" | jq -cS 'del(.generatedAt, .lastAttemptAt, .lastSuccessAt,
+        .consultedArchives[].retrievedAt, .records[].acquiredAt)' | git hash-object --stdin || return 1
+    done
+  }
+  published="$(anac_content_key HEAD)"
+  proposed="$(anac_content_key "")"
+  if [[ "$published" == "$proposed" ]]; then
+    echo "ANAC check complete. Only observation timestamps changed."
+    exit 0
+  fi
+  # The retired numeric series includes draft acquisition diagnostics.
+  # Preserve those and all old branches. Keep active reviews and new drafts blocking.
+  prefix="data/refresh-anac-census-"
+  pending_url="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
+    --json headRefName,isDraft,url --jq '[.[] | select(.headRefName | startswith("data/refresh-anac-"))
+      | select(.isDraft != true or (.headRefName | test("^data/refresh-anac-[0-9]+-[0-9]+$") | not))][0].url // empty')"
+else
+  pending_url="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName,url --jq ".[] | select(.headRefName | startswith(\"data/refresh-${kind}-\")) | .url" | head -n 1)"
+fi
 if [[ -n "$pending_url" ]]; then
   echo "::notice::Pending $kind proposal: $pending_url. No new PR; source will be reacquired after review."
   if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
@@ -65,7 +104,7 @@ if [[ -n "$pending_url" ]]; then
 fi
 # A pushed branch can survive a failed PR-creation attempt. Recover that exact
 # proposal before writing another branch, without overwriting its source evidence.
-remote_refs="$(git ls-remote --heads origin "refs/heads/data/refresh-${kind}-*")"
+remote_refs="$(git ls-remote --heads origin "refs/heads/${prefix}*")"
 # Three-dot recovery needs main's history if Actions checked out one commit.
 # Fetch only when a JCityGov candidate exists, not for successful no-op checks.
 if [[ "$kind" == "jcitygov" && -n "$remote_refs" &&
@@ -106,6 +145,20 @@ while IFS= read -r candidate; do
     candidate_base="$(git rev-parse FETCH_HEAD^ 2>/dev/null || true)"
     candidate_tree="$(git rev-parse 'FETCH_HEAD^{tree}')"
     if [[ "$candidate_base" != "$reviewed_base" || "$candidate_tree" != "$reviewed_tree" ]]; then
+      if [[ "$kind" == "anac" ]]; then
+        # A separate PR may have incorporated this census and since advanced
+        # again. Keep the orphan intact and never propose an older subset.
+        if { git show "FETCH_HEAD:$authority"; git show "HEAD:$authority"; } |
+          jq -se '.[0] as $old | .[1] as $main |
+            length == 2 and $old.targetAuthority.taxId == $main.targetAuthority.taxId and
+            $old.lastSuccessAt != null and $main.lastSuccessAt >= $old.lastSuccessAt and
+            ($old.completedPeriods - $main.completedPeriods | length == 0) and
+            ([$old.records[].cig] - [$main.records[].cig] | length == 0)' >/dev/null; then
+          continue
+        fi
+        echo "::error::Different ANAC delivery still pending. No new branch created. Review https://github.com/$GITHUB_REPOSITORY/compare/main...$candidate" >&2
+        exit 1
+      fi
       if [[ "$kind" == "opendata" ]]; then
         echo "::notice::Preserving a different Open Data orphan without proposing it: $candidate"
       else
@@ -122,7 +175,7 @@ if [[ -n "$branch" ]]; then
 else
   git config user.name "github-actions[bot]"
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-  branch="data/refresh-${kind}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT:-1}"
+  branch="${prefix}${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT:-1}"
   git switch -c "$branch"
   git commit -m "$title"
   git push origin "HEAD:refs/heads/$branch"

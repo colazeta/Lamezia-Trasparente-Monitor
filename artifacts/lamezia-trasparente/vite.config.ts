@@ -1,3 +1,4 @@
+import { buildContractIndex, CONTRACT_INDEX_PATH, CONTRACT_NEWS_PATH } from "./src/lib/contractIndex";
 import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
@@ -129,6 +130,14 @@ function repoPublicDataPlugin(): Plugin {
           return;
         }
 
+        if (requestPath === `/${CONTRACT_INDEX_PATH}` || requestPath === `/${CONTRACT_NEWS_PATH}`) {
+          const index = buildContractIndex(readStaticContractsDataset());
+          response.statusCode = 200;
+          response.setHeader("Content-Type", "application/json; charset=utf-8");
+          response.end(JSON.stringify(requestPath === `/${CONTRACT_NEWS_PATH}` ? index.news : index.register));
+          return;
+        }
+
         if (requestPath === `/${STATIC_CONTRACTS_DATA_PATH}`) {
           response.statusCode = 200;
           response.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -217,10 +226,14 @@ function repoPublicDataPlugin(): Plugin {
         source: `${JSON.stringify(readCanonicalAlboCorpus())}\n`,
       });
 
+      const contracts = readStaticContractsDataset();
+      const index = buildContractIndex(contracts);
+      this.emitFile({ type: "asset", fileName: CONTRACT_INDEX_PATH, source: JSON.stringify(index.register) });
+      this.emitFile({ type: "asset", fileName: CONTRACT_NEWS_PATH, source: JSON.stringify(index.news) });
       this.emitFile({
         type: "asset",
         fileName: STATIC_CONTRACTS_DATA_PATH,
-        source: `${JSON.stringify(readStaticContractsDataset())}\n`,
+        source: `${JSON.stringify(contracts)}\n`,
       });
 
       this.emitFile({
