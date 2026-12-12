@@ -1,5 +1,32 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+"polizia-locale-turni-organico-cristiano-villella-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Misura cittadina, senza coordinate. Fonte: https://www.lametino.it/ultime/lamezia-consiglieri-cristiano-e-villella-presentano-interrogazione-su-carenza-personale-polizia-locale-e-sicurezza-urbana.html"
+},
+"palasparti-cronoprogramma-vitale-2026": {
+  "label": "Palazzetto dello Sport Alfio Sparti, Sambiase",
+  "scope": "area",
+  "areas": [
+    "sambiase"
+  ],
+  "points": [],
+  "note": "Localizzazione descrittiva del Palazzetto Alfio Sparti dalla fonte e dal mapping territoriale Sambiase già presente per la proposta MTL. Nessuna nuova coordinata verificata. Fonte: https://www.lameziaterme.it/palasparti-ancora-chiuso-vitale-servono-tempi-certi/"
+},
+"trasporto-scolastico-accessibile-progetto-civico-italia-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Misura cittadina, senza coordinate. Fonte: https://www.corrieredilamezia.it/politica/2026_12_11/lamezia-lucchino-progetto-civico-italia-disabilita-e-trasporto-scolastico-i-voucher-non-bastano-a-fare-inclusione_69107/"
+},
   "isola-ecologica-rotoli-organizzazione-masi-2026": {
   "label": "Centro comunale di raccolta rifiuti, contrada Rotoli",
   "scope": "area",
