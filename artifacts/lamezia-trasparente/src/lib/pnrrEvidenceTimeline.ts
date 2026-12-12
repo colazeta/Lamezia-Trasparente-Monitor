@@ -11,7 +11,8 @@ export type PnrrEvidenceEventKind =
   | "municipal_attachment"
   | "municipal_notice"
   | "albo_publication"
-  | "contract_award";
+  | "contract_award"
+  | "contract_handover";
 
 export interface PnrrEvidenceEvent {
   id: string;
@@ -40,6 +41,21 @@ const creditorNoticeByCup = new Map([
   ["C81B21003510001", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-riqualificazione-quartiere-anzaro-pnrr-m5c2i2-3-pinqua" }],
   ["C81B21003520001", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-piu-servizi-al-territorio-pnrr-m5c2i2-3-pinqua" }],
   [sanTeodoroCup, { date: "2026-12-07", href: "https://comune.lamezia-terme.cz.it/it/news/2094885" }],
+]);
+
+// The dates below are explicitly reported as “CONSEGNA LAVORI” in the
+// signed notices, not inferred from the notice or contract signature date.
+const contractHandoverByCup = new Map([
+  ["C81B21003510001", {
+    date: "2025-04-24",
+    cig: "A01B55677B",
+    href: "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ai-creditori-riqualificazione-quartiere-anzaro_signed.pdf",
+  }],
+  ["C81B21003520001", {
+    date: "2025-10-24",
+    cig: "A0187A63A4",
+    href: "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ai-creditori-piu-servizi-al-territorio_signed.pdf",
+  }],
 ]);
 
 function parseExactDate(value: string | null | undefined) {
@@ -143,6 +159,21 @@ export function buildPnrrEvidenceTimeline(
       description:
         "Data tecnica di acquisizione dei dati: non indica avanzamento fisico, amministrativo o finanziario.",
       href: project.openCup?.source_url ?? null,
+    });
+  }
+
+  const contractHandover = contractHandoverByCup.get(project.cup ?? "");
+  if (contractHandover) {
+    add({
+      id: `contract-handover-${project.cup}`,
+      kind: "contract_handover",
+      date: contractHandover.date,
+      sortTimestamp: Date.parse(contractHandover.date),
+      datePrecision: "day",
+      title: "Consegna dei lavori",
+      sourceLabel: "Comune di Lamezia Terme · avviso firmato",
+      description: `L’avviso ai creditori riporta la data di consegna dei lavori per il contratto specifico CIG ${contractHandover.cig}. Questa non è la data di fine lavori, di collaudo o di apertura al pubblico.`,
+      href: contractHandover.href,
     });
   }
 
