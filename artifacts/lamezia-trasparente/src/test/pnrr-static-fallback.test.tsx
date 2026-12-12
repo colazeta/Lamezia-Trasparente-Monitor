@@ -257,6 +257,31 @@ describe("PNRR page static feed", () => {
   });
 
   it.each([
+    ["C81B21003510001", "2025-04-24", "A01B55677B", "riqualificazione-quartiere-anzaro"],
+    ["C81B21003520001", "2025-10-24", "A0187A63A4", "piu-servizi-al-territorio"],
+  ])("dates the separately documented contract handover for %s", (cup, date, cig, fileStem) => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
+    const { events } = buildPnrrEvidenceTimeline(source);
+    const handovers = events.filter((event) => event.kind === "contract_handover");
+    expect(handovers).toHaveLength(1);
+    expect(handovers[0]).toMatchObject({
+      date,
+      datePrecision: "day",
+      href: `https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ai-creditori-${fileStem}_signed.pdf`,
+    });
+    expect(handovers[0].description).toContain(cig);
+    expect(handovers[0].description).toContain("non è la data di fine lavori");
+    const notice = events.find((event) => event.kind === "municipal_notice");
+    expect(notice?.date).toBe("2026-12-04");
+    expect(events.indexOf(notice!)).toBeLessThan(events.indexOf(handovers[0]));
+  });
+
+  it("does not assign a PINQuA works handover to other projects", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
+    expect(buildPnrrEvidenceTimeline(source).events.some((event) => event.kind === "contract_handover")).toBe(false);
+  });
+
+  it.each([
     ["C86F24000150006", "2026-12-04", "https://comune.lamezia-terme.cz.it/it/news/2094442"],
     ["C86F24000180006", "2026-11-04", "https://www.comune.lamezia-terme.cz.it/it/news/2073407"],
   ])("shows only the creditor notice for the building %s", (cup, publicationDate, source) => {
