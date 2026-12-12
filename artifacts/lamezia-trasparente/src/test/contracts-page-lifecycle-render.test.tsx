@@ -205,6 +205,10 @@ describe("Contracts page public rendering", () => {
     }));
     renderContractsPage();
     const summary = screen.getByRole("region", { name: "Quadro sintetico" });
+    fireEvent.click(screen.getByText("Dettagli"));
+    const details = screen.getByRole("group", { name: "Contratti nel perimetro" });
+    expect(summary).toContainElement(details);
+    expect(details).toHaveTextContent("Periodo osservato");
     expect(summary).toHaveTextContent("1Operatori economici");
     expect(summary).toHaveTextContent("Importi non disponibili");
     expect(screen.queryByRole("columnheader", { name: "Importo" })).toBeNull();
