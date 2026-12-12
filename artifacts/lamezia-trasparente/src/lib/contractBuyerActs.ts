@@ -391,7 +391,8 @@ export const buyerPages: readonly Page[] = [
     lots: [
       {
         cig: "BD5BCB26DE",
-        title: "Prodotti editoriali, grafici e multimediali per Digital Land",
+        title:
+          "Prodotti editoriali, grafici e multimediali per Smart Arena e il Patto territoriale lametino",
         award: ["D021126.001", "2026-11-02"],
         notice: ["2026-10-28", "Pubblicato il primo verbale di gara"],
       },
