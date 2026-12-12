@@ -38,6 +38,9 @@ export interface PnrrEvidenceTimeline {
 // or works CUP and acknowledge completion of those contract works. This
 // evidence layer never changes the projects' imported status or funding.
 const sanTeodoroCup = "C84E21000290001";
+const sanPietroCup = "C81B21003550001";
+const sanPietroSignedNotice =
+  "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/lavori-pubblici/avviso-ai-creditori-san-pietro-lametino_signed.pdf#page=1";
 const anzaroCup = "C81B21003510001";
 const anzaroAdvanceAct =
   "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2390-anzaro/copia_attoesecutivo_n_1336_prop_2025_2213_1.pdf";
@@ -51,12 +54,14 @@ const creditorNoticeByCup = new Map([
   ["C86F24000180006", { date: "2026-11-04", href: "https://www.comune.lamezia-terme.cz.it/it/news/2073407" }],
   ["C81B21003510001", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-riqualificazione-quartiere-anzaro-pnrr-m5c2i2-3-pinqua" }],
   [piuServiziCup, { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-piu-servizi-al-territorio-pnrr-m5c2i2-3-pinqua" }],
+  [sanPietroCup, { date: "2026-11-04", href: "https://www.comune.lamezia-terme.cz.it/it/news/2073453" }],
   [sanTeodoroCup, { date: "2026-12-07", href: "https://comune.lamezia-terme.cz.it/it/news/2094885" }],
 ]);
 
 // The dates below are explicitly reported as “CONSEGNA LAVORI” in the
 // signed notices, not inferred from the notice or contract signature date.
 const contractHandoverByCup = new Map([
+  [sanPietroCup, { date: "2025-08-27", cig: "A015882CCD", href: sanPietroSignedNotice }],
   ["C81B21003510001", {
     date: "2025-04-24",
     cig: "A01B55677B",
@@ -281,12 +286,26 @@ export function buildPnrrEvidenceTimeline(
       sourceLabel: "Comune di Lamezia Terme",
       description: isSanTeodoro
         ? "Il responsabile del procedimento prende atto dell’ultimazione dei lavori su un solo immobile (foglio 9, particella 85; CIG A01D5289C5), non dell’intero lotto. La data indicata è quella dell’avviso sul sito del Comune, non quella di fine lavori. Per le richieste documentate, l’avviso rimanda a 15 giorni dalla pubblicazione all’Albo; non attesta collaudo, saldo o apertura al pubblico."
-        : "Il responsabile del progetto prende atto dell’ultimazione dei lavori del contratto. L’avviso indica 15 giorni dalla pubblicazione per presentare richieste documentate. La data qui indicata è quella di pubblicazione sul sito comunale: l’avviso non attesta la data esatta di fine lavori, il collaudo, il saldo o l’apertura al pubblico.",
+        : project.cup === sanPietroCup
+          ? "Il responsabile del procedimento prende atto dell’ultimazione dei lavori del contratto specifico CIG A015882CCD. Il 4 novembre è la data di pubblicazione sul sito del Comune, non quella di fine lavori. L’avviso non attesta collaudo, saldo o apertura al pubblico."
+          : "Il responsabile del progetto prende atto dell’ultimazione dei lavori del contratto. L’avviso indica 15 giorni dalla pubblicazione per presentare richieste documentate. La data qui indicata è quella di pubblicazione sul sito comunale: l’avviso non attesta la data esatta di fine lavori, il collaudo, il saldo o l’apertura al pubblico.",
       href: creditorNotice.href,
     });
   }
 
-  if (project.cup === "C81B21003550001") {
+  if (project.cup === sanPietroCup) {
+    const signatureDate = "2025-04-24";
+    add({
+      id: "contract-signature-A015882CCD",
+      kind: "contract_signature",
+      date: signatureDate,
+      sortTimestamp: Date.parse(signatureDate),
+      datePrecision: "day",
+      title: "Stipula del contratto",
+      sourceLabel: "Comune di Lamezia Terme · avviso firmato",
+      description: "L’avviso ai creditori riporta la stipula del contratto specifico CIG A015882CCD, repertorio 166569. La consegna dei lavori ha una data distinta.",
+      href: sanPietroSignedNotice,
+    });
     const date = "2026-12-10";
     add({
       id: "albo-san-pietro-lametino-2026-4043",

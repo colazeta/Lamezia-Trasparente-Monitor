@@ -1033,9 +1033,9 @@ try {
   await request(`${session}/url`, "POST", { url: app + "/convocazioni/albo-2026-292267-commissione-iv-2026-12-15" });
   await until("The 15 December street-art hearing is a dated official notice", () => run(`
     const main = document.querySelector("main");
-    const txt = main?.innerText.replace(/\s+/g," ") ?? "";
-    return Boolean(innerWidth === 390 && main?.querySelector("h1")?.innerText.includes("15 dicembre 2026") &&
-      txt.includes("15:30") && txt.includes("Vetromilo") && txt.includes("Mammut Teatro") &&
+    const txt = main?.innerText.replace(/\\s+/g," ") ?? "";
+    return Boolean(innerWidth === 390 && main?.querySelector("h1")?.innerText.includes("IV Commissione") &&
+      txt.includes("15 dicembre 2026") && txt.includes("15:30") && txt.includes("Vetromilo") && txt.includes("Mammut Teatro") &&
       main.querySelector('a[href*="id=753152"]') &&
       document.documentElement.scrollWidth <= innerWidth + 1);
   `));
@@ -1091,6 +1091,23 @@ try {
       document.documentElement.scrollWidth <= innerWidth + 1);
   `));
   console.log("Mobile Chrome 390px: San Pietro Lametino SAL determination and partial-work caveat visible.");
+
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("San Pietro Lametino source dates stay separate on mobile", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const pdf = 'a[href$="avviso-ai-creditori-san-pietro-lametino_signed.pdf#page=1"]';
+    const signature = timeline?.querySelector('li[data-event-date="2025-04-24"] ' + pdf);
+    const delivery = timeline?.querySelector('li[data-event-date="2025-08-27"] ' + pdf);
+    const notice = timeline?.querySelector('li[data-event-date="2026-11-04"] a[href$="/news/2073453"]');
+    return Boolean(innerWidth === 390 && signature && delivery && notice &&
+      notice.closest("li").textContent.includes("non quella di fine lavori") &&
+      [signature, delivery, notice].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: San Pietro Lametino distinguishes the contract signature, handover, creditor notice and SAL.");
 
   await request(`${session}/url`, "POST", { url: app + "/proposte-civiche?proposta=teatro-costabile-cronoprogramma-vescio-2026" });
   await until("Costabile dated source and lack of an official reopening date", () => run(`
