@@ -17,6 +17,8 @@ La [base di confronto](https://github.com/colazeta/Lamezia-Trasparente-Monitor/t
 
 ## Navigazione della mappa
 
+Il titolo apre il selettore degli atlanti, disponibile anche a pannello chiuso. L’[Atlante elettorale](atlante-elettorale-2025.md) usa gli stessi comandi di navigazione e lo stesso fondo di orientamento. Il passaggio tra le mappe apre la vista iniziale della destinazione. Ogni atlante ha una numerazione propria e i confini delle sezioni sono diversi.
+
 - **Esplora** apre la ricerca per sezione, località, via o indicatore e raggruppa le misure per tema. Per i risultati si possono usare le frecce e Invio. Esc cancella la ricerca aperta prima di chiudere la scheda. Sul telefono si cambia indicatore anche toccandone il nome sopra la scala dei colori. Toccare la scala apre la legenda.
 - **Livelli** raccoglie opacità, simboli, toponimi, confine comunale, sezioni, beni e accesso al pilota GeoLibre quando abilitato. Il [fondo locale ISTAT](atlante-contesto.md) permette di leggere la costa e i comuni vicini senza servizi esterni.
 - **Dati** porta alla tabella, alle serie comunali, alle fonti e alle esportazioni. «Torna alla mappa» conserva la selezione. Nella scheda di una sezione si può cambiare indicatore o fissare l’area e cercarne un’altra. Nel confronto delle variazioni la posizione rispetto allo zero distingue cali e aumenti.
