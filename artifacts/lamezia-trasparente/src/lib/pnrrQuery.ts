@@ -1,10 +1,11 @@
 import { useSearchParams } from "wouter";
 import { topics } from "./pnrrTopics";
 
-type Options = { missions: string[]; statuses: string[] };
+type Options = { missions: string[]; statuses: string[]; years: string[] };
 type Field =
   | "q"
   | "tema"
+  | "anno"
   | "vista"
   | "spesa"
   | "ordine"
@@ -17,6 +18,7 @@ type Field =
 const fields: Field[] = [
   "q",
   "tema",
+  "anno",
   "vista",
   "spesa",
   "ordine",
@@ -54,7 +56,7 @@ export function usePnrrQuery(options: Options) {
   }
   function reset() {
     const next = new URLSearchParams(params);
-    for (const key of fields) next.delete(key);
+    for (const key of fields) if (key !== "vista") next.delete(key);
     setParams(next, { replace: true });
   }
   const mission = params.get("mission");
@@ -66,6 +68,7 @@ export function usePnrrQuery(options: Options) {
   ] as const);
   const section = pick("vista", ["liquidazioni", "pagamenti"] as const);
   return {
+    year: section === "liquidazioni" ? pick("anno", options.years) : "all",
     search: params.get("q")?.slice(0, 200) ?? "",
     amountFilter: pick("importo", [
       "under-100k",

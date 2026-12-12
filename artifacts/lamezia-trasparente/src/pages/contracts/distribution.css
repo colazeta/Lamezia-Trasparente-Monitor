@@ -258,7 +258,8 @@
     font-size: 1.2rem;
   }
   .cdist-controls select:first-of-type:not(:last-of-type) {
-    flex: 1;
+    flex: 1 0 100%;
     min-width: 0;
   }
+  .cdist-controls select:last-child { width: 100%; }
 }

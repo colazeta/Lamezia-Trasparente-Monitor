@@ -61,9 +61,15 @@ describe("PNRR page static feed", () => {
     const list = screen.getByRole("region", { name: "Atti di liquidazione" });
     expect(within(list).getAllByRole("listitem")).toHaveLength(47);
     fireEvent.click(within(list).getByRole("button", { name: "2026" }));
-    expect(list.querySelectorAll("li").length).toBeGreaterThan(0);
+    expect(window.location.search).toContain("anno=2026");
+    const cups = new Set(Array.from(list.querySelectorAll("li a[href^='/pnrr/']")).map(a => a.getAttribute("href")));
+    expect(screen.getByRole("status")).toHaveTextContent(cups.size+" progetti visualizzati");
+    expect(list.querySelectorAll("li").length).toBe(20);
     expect(Array.from(list.querySelectorAll("time")).every(t=>t.dateTime.startsWith("2026"))).toBe(true);
     expect(within(list).getByText(/64.816,16/)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(window.location.search).toBe("?vista=liquidazioni");
+    expect(within(list).getAllByRole("listitem")).toHaveLength(47);
   });
 
   it("keeps municipal project sheets visible when the runtime API fails", () => {

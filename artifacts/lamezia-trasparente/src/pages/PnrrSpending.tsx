@@ -296,20 +296,17 @@ function Liquidations({
   );
 }
 
-export function PnrrActExplorer({ acts }: { acts: Acts }) {
-  const [year, setYear] = useState("all");
-  const years = [...new Set(acts.map((a) => a.date.slice(0, 4)))]
-    .sort()
-    .reverse();
-  const active = years.includes(year) ? year : "all";
-  const rows =
-    active === "all" ? acts : acts.filter((a) => a.date.startsWith(active));
-  if (!acts.length)
-    return (
-      <p className="py-5" role="note">
-        Nessun atto con importo verificato per questa selezione.
-      </p>
-    );
+export function PnrrActExplorer({
+  acts: rows,
+  years,
+  year,
+  onYear,
+}: {
+  acts: Acts;
+  years: string[];
+  year: string;
+  onYear: (value: string) => void;
+}) {
   return (
     <section aria-label="Atti di liquidazione">
       <div className="funds-top">
@@ -323,16 +320,22 @@ export function PnrrActExplorer({ acts }: { acts: Acts }) {
             <button
               type="button"
               key={y}
-              aria-pressed={y === active}
-              onClick={() => setYear(y)}
+              aria-pressed={y === year}
+              onClick={() => onYear(y)}
             >
               {y === "all" ? "Tutti gli anni" : y}
             </button>
           ))}
         </div>
-        <ActExport acts={rows} />
+        {!!rows.length && <ActExport acts={rows} />}
       </div>
-      <Liquidations acts={rows} linkProject />
+      {rows.length ? (
+        <Liquidations acts={rows} linkProject />
+      ) : (
+        <p className="py-5" role="note">
+          Nessun atto con importo verificato per questa selezione.
+        </p>
+      )}
     </section>
   );
 }

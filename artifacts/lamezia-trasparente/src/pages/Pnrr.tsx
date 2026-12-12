@@ -64,6 +64,7 @@ import { useContractIndex } from "@/lib/useContractIndex";
 import {
   linkPnrrSpending,
   summarisePnrr,
+  pnrrLiquidations,
   type PnrrSpending,
   type ProjectSpending,
 } from "@/lib/pnrrSpending";
@@ -272,6 +273,9 @@ export function Pnrr() {
     }
 
     return {
+      years: [...new Set(pnrrLiquidations.map((a) => a.date.slice(0, 4)))]
+        .sort()
+        .reverse(),
       missions: Array.from(missions).sort((a, b) => a.localeCompare(b)),
       statuses: Array.from(statuses).sort((a, b) => a.localeCompare(b)),
     };
@@ -288,6 +292,7 @@ export function Pnrr() {
     topic,
     financeFilter,
     view: listing,
+    year,
     order,
     change,
     reset: resetProjects,
@@ -295,6 +300,7 @@ export function Pnrr() {
   function openPayments(authority: string) {
     change({
       vista: "pagamenti",
+      anno: "",
       spesa: authority,
       ordine: "paid",
       q: "",
@@ -448,6 +454,14 @@ export function Pnrr() {
     () => summarisePnrr(filteredProjects, spending),
     [filteredProjects, spending],
   );
+  const visibleActs =
+    year === "all"
+      ? selectedSpending.acts
+      : selectedSpending.acts.filter((a) => a.date.startsWith(year));
+  const visibleCount =
+    listing === "liquidazioni"
+      ? new Set(visibleActs.map((a) => a.cup)).size
+      : filteredProjects.length;
   const selectedFilters = [
     amountFilter,
     missionFilter,
@@ -457,6 +471,7 @@ export function Pnrr() {
     staleFilter,
   ].filter((value) => value !== "all").length;
   const hasSelection =
+    year !== "all" ||
     selectedFilters > 0 ||
     topic !== "all" ||
     financeFilter !== "all" ||
@@ -697,6 +712,7 @@ export function Pnrr() {
                       onClick={() =>
                         change({
                           vista: value,
+                          anno: "",
                           spesa: "",
                           ordine: value === "pagamenti" ? "paid" : "original",
                         })
@@ -726,7 +742,7 @@ export function Pnrr() {
                     value={search}
                     onChange={(event) => change({ q: event.target.value })}
                     maxLength={200}
-                    placeholder="Progetto, luogo, CUP o CIG"
+                    placeholder="Progetto, CUP o CIG"
                     type="search"
                   />
                 </label>
@@ -852,9 +868,9 @@ export function Pnrr() {
               </div>
               <div className="pnrr-feedback">
                 <p role="status">
-                  {filteredProjects.length === 1
+                  {visibleCount === 1
                     ? "1 progetto visualizzato"
-                    : filteredProjects.length + " progetti visualizzati"}{" "}
+                    : visibleCount + " progetti visualizzati"}{" "}
                   su {projects.length}.
                   {listing === "progetti" &&
                     hasSelection &&
@@ -877,9 +893,7 @@ export function Pnrr() {
                       </strong>
                     )}
                 </p>
-                {(hasSelection ||
-                  (order !== "original" && listing === "progetti") ||
-                  listing !== "progetti") && (
+                {(hasSelection || order !== "original") && (
                   <button type="button" onClick={resetProjects}>
                     Azzera filtri
                   </button>
@@ -888,7 +902,12 @@ export function Pnrr() {
             </section>
 
             {listing === "liquidazioni" ? (
-              <PnrrActExplorer acts={selectedSpending.acts} />
+              <PnrrActExplorer
+                acts={visibleActs}
+                years={filterOptions.years}
+                year={year}
+                onYear={(y) => change({ anno: y })}
+              />
             ) : listing === "pagamenti" ? (
               <PaymentList projects={filteredProjects} index={payments} />
             ) : (

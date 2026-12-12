@@ -136,7 +136,8 @@
   .map-search input { font-size: 1rem; height: 3rem; }
   .map-display { gap: .25rem; flex-wrap:wrap; }
   .map-order { flex: 1; }
-  .map-order button { flex: 1; padding-inline: .5rem; }
+  .map-order button { flex: 1 0 auto; padding-inline: .5rem; white-space: nowrap; }
+  .map-order button:last-child { flex-grow: 0.6; }
   .map-explain { font-size:.86rem; padding-inline:.5rem; }
   .map-topics { display: block; }
   .map-topics summary { min-height: 3.875rem; padding-block: .8rem; border: none; gap: .8rem; }
@@ -154,7 +155,7 @@
 @media (max-width:24rem) {
   .map-order button { padding-inline:.28rem; font-size:.85rem; }
   .map-explain { padding-inline:.3rem; }
-  .map-explain svg {display:none;}
+  .map-explain svg, .map-order button svg { display:none; }
   .map-topics summary { gap:.6rem; font-size:1.04rem; }
   .map-topics summary small { font-size:.8rem; }
   .map-topics ul { margin-left:2.95rem; }
