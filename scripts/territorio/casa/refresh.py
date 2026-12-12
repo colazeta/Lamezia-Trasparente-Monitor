@@ -20,6 +20,54 @@ def run(script,*args,**env):
 def sha(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
 
+def check_layers(folder, last, geometry_hash):
+    census = read(folder/'incroci.json')
+    micro = read(folder/'micro.json')
+    sheets = read(folder/'fogli.json')
+    night = read(folder/'notte.json')
+    layers = (
+        ('incroci', census['geography'], census['sources']['geometrySha256']),
+        ('micro', micro['period'], micro['sources']['geometrySha256']),
+        ('fogli', sheets['audit']['period'], sheets['sources']['geometrySha256']),
+        ('notte', night['geography'], night['hash']['geometry']),
+    )
+    for name, period, fingerprint in layers:
+        if period != last or fingerprint != geometry_hash:
+            raise ValueError(f'{name}: semestre o perimetri OMI cambiati, rivedere i raccordi prima della pubblicazione')
+    sources = micro['sources']
+    if sources['displaySha256'] != sha(ROOT/'data/processed/territorio/istat_sezioni_censimento_lamezia.geojson'):
+        raise ValueError('Geometrie ISTAT di visualizzazione cambiate, rivedere il raccordo delle sezioni')
+    for source, file in (('territory', 'R18_21.zip'), ('anncsu', 'anncsu_full.json'), ('census2023', 'census.json')):
+        if sources[source+'Sha256'] != census['sources']['sha256'][file]:
+            raise ValueError(f'Estratti diversi fra sezioni e riparto per zona: {file}')
+    if sources['census2021Sha256'] != census['sources']['extract2021Sha256']:
+        raise ValueError('Estratti ISTAT 2021 incoerenti')
+    zones = set(census['zones'])
+    for name, records in (('sezioni', micro['sections']), ('fogli', sheets['sheets'])):
+        if {p['zone'] for v in records.values() for p in v['parts']} != zones:
+            raise ValueError(f'Zone OMI incoerenti nel raccordo con {name}')
+    return sheets['sources']['sheetsSha256']
+
+def local_layers(stage, cache, mode, last, shape):
+    folder = stage/'incroci'
+    geometry_hash = sha(shape)
+    if last != read(OUTPUT/'market.json')['periods'][-1]:
+        raise ValueError(f'Nuovo semestre {last}, rivedere perimetri, associazioni ed etichette prima della pubblicazione')
+    sheet_hash = check_layers(OUTPUT, last, geometry_hash)
+    run('incroci/night.py', '--geometry', shape, '--output', folder/'notte.json')
+    shared = cache/('census-'+last)
+    for name, script in (('incroci', 'incroci/incroci.py'), ('micro', 'incroci/micro.py'), ('fogli', 'geo/fogli.py')):
+        file = name+'.json'
+        if mode == 'offline':
+            shutil.copyfile(OUTPUT/file, folder/file)
+        else:
+            run(script, '--geometry', shape, '--cache', shared, '--output', folder/file)
+    if check_layers(folder, last, geometry_hash) != sheet_hash:
+        raise ValueError('Cartografia catastale aggiornata, rivedere i fogli prima della pubblicazione')
+    run('incroci/test_micro.py', MICRO_DATA=folder/'micro.json')
+    run('geo/test_fogli.py')
+    run('geo/test_fogli.py', folder/'fogli.json')
+
 def validate(stage, output):
     run('omi/test_omi.py',OMI_DATA=stage/'omi')
     run('geo/test_geografie.py')
@@ -27,8 +75,17 @@ def validate(stage, output):
     run('volumi/test_volumi.py',VOLUMI_DATA=stage/'volumi/volumi.json')
     run(stage/'context/test_context.py',CASA_CONTEXT=stage/'context/context.json')
     build(stage, output)
+    for file in ('micro.json', 'fogli.json'):
+        shutil.copyfile(stage/'incroci'/file, output/file)
+    for file in ('strade.json', 'accordo.json'):
+        shutil.copyfile(OUTPUT/file, output/file)
+    if not set(read(output/'strade.json')) <= set(read(output/'micro.json')['roads']):
+        raise ValueError('Rivedere i collegamenti editoriali delle strade non più presenti')
     data = read(output/'market.json')
     geo = read(output/'geo.json')
+    previous = read(OUTPUT/'geo.json')
+    if geo['index'] != previous['index'] or geo['shapes'] != previous['shapes']:
+        raise ValueError('Copertura o confini storici modificati, rivedere la cartografia prima della pubblicazione')
     for p,s in geo['index'].items():
         if p not in data['raw'] or len(geo['shapes'][s])<20:
             raise ValueError(f'Copertura anomala {p}')
@@ -71,15 +128,7 @@ def candidate(cache, dest, mode, macro):
         run('geo/geografie.py','--cache',cache/'geo','--out',stage/'geo/out','--end',last,
             *(['--offline'] if mode=='offline' else ['--refresh','2']))
         shape=stage/'geo/out'/(last+'.geojson')
-        run('incroci/night.py','--geometry',shape,'--output',stage/'incroci/notte.json')
-        fixed=read(OUTPUT/'incroci.json')
-        if mode=='offline':
-            if fixed['sources']['geometrySha256']!=sha(shape):
-                raise ValueError('Il riparto va ricalcolato sulle nuove geometrie')
-            shutil.copy(OUTPUT/'incroci.json',stage/'incroci/incroci.json')
-        else:
-            run('incroci/incroci.py','--geometry',shape,'--cache',cache/('census-'+last),
-                '--output',stage/'incroci/incroci.json')
+        local_layers(stage, cache, mode, last, shape)
         run('volumi/volumi.py','--raw',raw,'--output',stage/'volumi/volumi.json')
         shutil.copytree(HERE/'context',stage/'context',ignore=shutil.ignore_patterns('__pycache__'))
         if macro:

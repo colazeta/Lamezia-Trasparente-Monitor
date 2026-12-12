@@ -961,3 +961,22 @@
   font-weight: 620;
   font-size: 14px;
 }
+.hm .hm-head .hm-micro {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 8%, var(--sheet));
+  border-color: color-mix(in srgb, var(--blue) 20%, var(--sheet));
+}
+@media (max-width: 740px) {
+  .hm .hm-head .hm-micro {
+    order: 1;
+  }
+}
+@media (max-width: 530px) {
+  .hm-head:has(.hm-micro) .atlas-switch {
+    flex: 1;
+  }
+  .hm .hm-head .hm-micro {
+    padding: 6px;
+    min-height: 34px;
+  }
+}

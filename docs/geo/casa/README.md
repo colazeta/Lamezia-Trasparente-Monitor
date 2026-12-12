@@ -2,6 +2,13 @@
 
 La sezione **Casa** si apre da [Atlante territoriale](https://lameziatrasparente.it/atlante-territoriale?tema=casa). La cartografia indica l'intervallo OMI della zona. Il punto medio è un riferimento per i confronti. Per una stima del singolo immobile servono informazioni aggiuntive.
 
+## Cerca una via
+
+[Apri la mappa di corso Giovanni Nicotera](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=vie&via=CORSO+GIOVANNI+NICOTERA). Per cambiare area si può cercare per strada, sezione ISTAT o foglio catastale. Le percentuali di case senza residenti abituali descrivono le sezioni, anche quando due sezioni ricadono nella stessa zona di mercato.
+
+- [Strade e sezioni, criteri di abbinamento e verifiche](MICRO.md) e [fogli catastali](FOGLI.md).
+- [Dove trovare gli annunci per via](STRADE.md), [canone concordato](ACCORDO.md) e [limiti della precisione geografica](PRECISIONE.md).
+
 ## Come leggere la prima edizione
 
 - [Risultati, confronti e robustezza](RISULTATI.md) e [associazioni con il territorio](RELAZIONI.md). In cinque anni la mediana delle variazioni reali è −13,4% a copertura 95% e −13,3% a copertura 99%. Il salto in C4 e D18 coincide con la revisione del 2024. Evitare di attribuirlo a uno specifico investimento.
@@ -38,9 +45,9 @@ python -B scripts/territorio/casa/refresh.py --mode refresh --macro --cache /tmp
 4. Eseguire i test di regressione e controllare sia la mappa sia le tabelle da tastiera e su telefono. La sezione carica codice e dati su richiesta. Il GeoPackage si scarica separatamente. Le interrogazioni delle fonti non avvengono nel browser del visitatore.
 
 ```sh
-pnpm --filter @workspace/lamezia-trasparente exec vitest run src/components/atlas/housing/housing.test.ts src/test/atlante-territoriale.test.tsx src/test/atlante-accessibility.test.tsx --maxWorkers=1
+pnpm --filter @workspace/lamezia-trasparente exec vitest run src/components/atlas/housing/housing.test.ts src/components/atlas/housing/micro.test.ts src/test/atlante-territoriale.test.tsx src/test/atlante-accessibility.test.tsx --maxWorkers=1
 pnpm run typecheck
 pnpm run build
 ```
 
-Per questa edizione il controllo di ripetibilità offline ha riprodotto i sette oggetti JSON pubblicabili. La verifica interattiva ha incluso le nove viste di dettaglio, le due mappe sincronizzate, i periodi privi di confini, la selezione da tastiera nel grafico, la riproduzione temporale e gli scaricamenti. Le prove a 320, 390, 768, 1.024 e 1.440 pixel riguardano il modulo dell'atlante. Non costituiscono una certificazione di accessibilità dell'intero sito.
+Per questa edizione il controllo di ripetibilità offline ha riprodotto gli undici oggetti JSON pubblicabili. La verifica interattiva ha incluso le nove viste di dettaglio, le due mappe sincronizzate, i periodi privi di confini, la selezione da tastiera nel grafico, la riproduzione temporale e gli scaricamenti. Le prove a 320, 390, 768, 1.024 e 1.440 pixel riguardano il modulo dell'atlante. Non costituiscono una certificazione di accessibilità dell'intero sito.
