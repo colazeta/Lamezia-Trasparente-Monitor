@@ -298,8 +298,41 @@ describe("PNRR page static feed", () => {
     expect(milestone("contract_advance_liquidation")).toBeLessThan(milestone("contract_handover"));
     expect(milestone("contract_handover")).toBeLessThan(milestone("contract_signature"));
     expect(events.filter((event) => event.kind === "municipal_attachment" && event.href?.includes("1336_prop_2025_2213_1"))).toEqual([]);
-    const unrelated = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003520001")!;
+    const unrelated = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
     expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.kind === "contract_signature" || event.kind === "contract_advance_liquidation")).toBe(false);
+  });
+
+  it("distinguishes Più servizi award, draft approval, signature and handover", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003520001")!;
+    const { events } = buildPnrrEvidenceTimeline(source);
+    const award = events.find((event) => event.id === "contract-municipal-award-A0187A63A4");
+    const draft = events.find((event) => event.kind === "contract_draft_approval");
+    const signature = events.find((event) => event.kind === "contract_signature");
+    expect(award).toMatchObject({
+      kind: "contract_award",
+      date: "2023-12-07",
+      datePrecision: "day",
+      href: expect.stringMatching(/attopubblicato_2023_3_1314\.pdf#page=8$/),
+      description: expect.stringMatching(/7.849.415,16.*non attesta un pagamento/),
+    });
+    expect(draft).toMatchObject({
+      date: "2025-04-23",
+      datePrecision: "day",
+      href: expect.stringMatching(/577_prop_2025_1131_1\.pdf#page=6$/),
+      description: expect.stringContaining("non è la stipula"),
+    });
+    expect(signature).toMatchObject({
+      date: "2025-04-24",
+      datePrecision: "day",
+      href: expect.stringMatching(/avviso-ai-creditori-piu-servizi-al-territorio_signed\.pdf#page=1$/),
+      description: expect.stringMatching(/A0187A63A4.*166568/),
+    });
+    expect(events.indexOf(events.find((event) => event.kind === "contract_handover")!)).toBeLessThan(events.indexOf(signature!));
+    expect(events.indexOf(signature!)).toBeLessThan(events.indexOf(draft!));
+    expect(events.indexOf(draft!)).toBeLessThan(events.indexOf(award!));
+    expect(events.filter((event) => event.kind === "municipal_attachment" && /2023_3_1314|577_prop_2025/.test(event.href ?? ""))).toEqual([]);
+    const unrelated = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003510001")!;
+    expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.id.includes("A0187A63A4"))).toBe(false);
   });
 
   it("does not assign a PINQuA works handover to other projects", () => {
