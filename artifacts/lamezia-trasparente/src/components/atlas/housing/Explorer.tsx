@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo } from "react";
+import { lazy, Suspense, useState, useRef, useEffect, useMemo } from "react";
 import type { Map as LeafletMap } from "leaflet";
 import {
   ArrowDownToLine,
@@ -45,6 +45,7 @@ import { HousingMap, features } from "./Map";
 import { Cost, Locality, Cities, Sales, Listings, Timeline } from "./Insights";
 import "./housing.css";
 
+const Micro = lazy(() => import("./Micro"));
 const modes = ["Valori", "Variazione", "Due mappe"] as const;
 const tabs = [
   "Scheda della zona",
@@ -71,6 +72,9 @@ const decimals = (m: string) => (m === "sale" ? 0 : 2);
 export default function Explorer() {
   const url = useMemo(read, []),
     maps = useMemo(() => new Set<LeafletMap>(), []);
+  const [micro, setMicro] = useState(() =>
+    ["vie", "fogli", "sezioni"].includes(url.get("scala") ?? ""),
+  );
   const [s, set] = useState<Settings>(() => ({
     ...defaults,
     kind: groups.includes(url.get("tipo") ?? "")
@@ -337,11 +341,43 @@ export default function Explorer() {
       }
     }
   };
+  if (micro)
+    return (
+      <Suspense fallback={<p role="status">Apertura dello stradario…</p>}>
+        <Micro
+          back={(codes, metric) => {
+            if (codes?.length) {
+              pick(codes);
+              set({ ...defaults, metric: metric ?? "sale" });
+              move(last);
+              from(last - 10);
+              change(0);
+              open(0);
+              focus(codes.length === 1 ? codes[0] : "");
+              indexed(false);
+            }
+            setMicro(false);
+            window.scrollTo(0, 0);
+          }}
+        />
+      </Suspense>
+    );
   return (
     <div ref={top} className="atlas-explorer hm">
       <h1 className="sr-only">Atlante immobiliare di Lamezia Terme</h1>
       <header className="hm-head">
         <AtlasSwitcher edition="housing" />
+        <button
+          className="hm-icon hm-micro"
+          onClick={() => {
+            play(false);
+            show(false);
+            setMicro(true);
+            window.scrollTo(0, 0);
+          }}
+        >
+          <MapPin size={16} /> Cerca una via
+        </button>
         <div className="hm-group">
           {["Vendite", "Affitti"].map((l, i) => (
             <button
