@@ -15,6 +15,14 @@ import { contractProjectContext } from "./contractProjectContext";
 import { contractActEvidence, contractActPdf } from "./contractActEvidence";
 import { JCITYGOV_ALBO_OFFICIAL_URL } from "./jcitygovAlboSnapshot";
 import type { MunicipalReference } from "./contractJourney";
+import type { CigDetails } from "./anacCigDetails";
+import { tenderFacts } from "./contractTender";
+import { bdncpUrlForCig } from "./bdncp";
+import { calvarioActs } from "./contractCalvario";
+import { priorActs } from "./contractPriorActs";
+import { earlierPdf } from "./contractEarlierPdf";
+import { delegatedActs } from "./contractDelegatedActs";
+import { buyerActs, buyerLot, buyerOutcome } from "./contractBuyerActs";
 import { contractPlan } from "./contractPlans";
 
 type Award = {
@@ -117,6 +125,7 @@ export function buildJourneys(
     records: Execution[];
     withheldCigs?: string[];
   },
+  details?: CigDetails,
 ): ContractObservation {
   if (
     awards.schemaVersion !== "anac-awards.v1" ||
@@ -135,22 +144,41 @@ export function buildJourneys(
     executionMap.set(record.cig, rows);
   }
   const byCig = new Map(data.authorityDiscovery.records.map((r) => [r.cig, r]));
+  const cards = new Map(details?.records.map((r) => [r.cig, r]));
   const journeys: Journeys = {};
-  for (const { cig, id, cup, procedureType } of data.contracts) {
+  for (const { cig, id, cup: knownCup, procedureType } of data.contracts) {
     if (!cig) continue;
     const record = byCig.get(cig);
     const award = awardMap.get(cig);
-    const primaryOutcome = record?.outcome?.trim().toUpperCase() || null;
+    const card = cards.get(cig);
+    const {
+      ref,
+      deadline,
+      conflict,
+      cup,
+      outcome: primaryOutcome,
+      outcomeDate,
+    } = tenderFacts(record, card, knownCup);
+    const buyer = buyerActs(cig);
     const awardOutcome = award?.outcome?.trim().toUpperCase() || null;
+    const tenderOutcome = buyerOutcome(cig);
     const disagreement =
-      !!primaryOutcome && !!awardOutcome && primaryOutcome !== awardOutcome;
-    const outcome = disagreement ? null : primaryOutcome || awardOutcome;
+      conflict ||
+      (!!tenderOutcome &&
+        !!(primaryOutcome || awardOutcome) &&
+        (primaryOutcome || awardOutcome) !== tenderOutcome) ||
+      (!!primaryOutcome && !!awardOutcome && primaryOutcome !== awardOutcome);
+    const outcome = disagreement
+      ? null
+      : primaryOutcome || awardOutcome || tenderOutcome;
     const events: JourneyEvent[] = [];
     const row: Journey = {
       id,
-      method: record?.procedureType
-        ? procurementHeading(record.procedureType)
-        : null,
+      method: ref.procedure ?? null,
+      ...(cup ? { cup } : {}),
+      ...(outcome && !primaryOutcome && !awardOutcome && tenderOutcome
+        ? { buyerOutcome: true as const }
+        : {}),
       outcome,
       events,
     };
@@ -215,6 +243,16 @@ export function buildJourneys(
         url: act.url,
       });
     }
+    const lot = buyerLot(cig);
+    if (lot && !row.headline) {
+      row.headline = lot.title;
+      row.tenderTitle = true;
+    }
+    if (cig === "93507399EC")
+      row.headline =
+        "Bonifica e messa in sicurezza dell’ex discarica di località Bagni";
+    if (cig === "9476260921")
+      row.headline = "Messa in sicurezza idrogeologica in località Calvario";
     for (const act of data.procurementEvents) {
       if (
         act.contractIdentityCigs.includes(cig) &&
@@ -300,36 +338,103 @@ export function buildJourneys(
             : heading;
       }
     }
-    if (record) {
-      if (record.submissionDeadline)
-        row.deadline = dated(record.submissionDeadline) ?? undefined;
-      if (record.publicationDate || record.procedureType)
-        events.push({
-          kinds: ["publication"],
-          date: dated(record.publicationDate),
-          source: "ANAC · CIG",
-          archive: archive(record.sourceArchiveUrl),
-          ...(!record.publicationDate
-            ? { label: "Modalità della procedura" }
-            : {}),
-          note: row.method ?? undefined,
-        });
-      if (primaryOutcome || record.outcomeDate)
-        events.push({
-          kinds: ["outcome"],
-          date: dated(record.outcomeDate),
-          source: "ANAC · CIG",
-          archive: archive(record.sourceArchiveUrl),
-          label: record.outcomeDate
-            ? "Comunicazione dell’esito"
-            : "Esito della procedura",
-          note: disagreement
-            ? "Le fonti riportano esiti diversi. Verifica nella banca dati ANAC."
-            : primaryOutcome
-              ? procurementHeading(primaryOutcome)
-              : "Esito non specificato",
-        });
+    if (cig === "93507399EC" || cig === "9476260921") row.tenderTitle = true;
+    const localFacts = [
+      ...earlierPdf(cig),
+      ...priorActs(cig),
+      ...calvarioActs(cig),
+      ...delegatedActs(cig),
+      ...buyer,
+    ];
+    for (const event of localFacts) {
+      // Retain distinct evidence, including separately dated notices and acts.
+      if (
+        !events.some(
+          (e) =>
+            e.url === event.url &&
+            e.date === event.date &&
+            e.label === event.label,
+        )
+      )
+        events.push({ ...event, date: dated(event.date) });
     }
+    const direct = {
+      source: "ANAC · Scheda CIG",
+      url: bdncpUrlForCig(cig) ?? undefined,
+    };
+    const original = record
+      ? { source: "ANAC · CIG", archive: archive(record.sourceArchiveUrl) }
+      : direct;
+    if (deadline) row.deadline = dated(deadline) ?? undefined;
+    if (card?.creation)
+      events.push({
+        ...direct,
+        kinds: ["creation"],
+        date: dated(card.creation),
+        note: "La data riguarda la registrazione del codice. La decisione di contrarre può avere una data diversa.",
+      });
+    if (
+      card?.invitation &&
+      !events.some(
+        (e) =>
+          !e.context &&
+          e.kinds.includes("invitation") &&
+          e.date === card.invitation,
+      )
+    )
+      events.push({
+        ...direct,
+        kinds: ["invitation"],
+        date: dated(card.invitation),
+      });
+    if (
+      card?.perfected &&
+      card.perfected !== ref.publication &&
+      card.perfected !== card.creation
+    )
+      events.push({
+        ...direct,
+        kinds: ["perfected"],
+        label: "Ultimo perfezionamento del CIG",
+        date: dated(card.perfected),
+      });
+    if (ref.publication || row.method) {
+      const combined =
+        !!ref.publication &&
+        card?.perfected === ref.publication &&
+        card.perfected !== card.creation;
+      events.push({
+        ...(record?.publicationDate ||
+        (!ref.publication && record?.procedureType)
+          ? original
+          : direct),
+        kinds: combined ? ["publication", "perfected"] : ["publication"],
+        date: dated(ref.publication),
+        label: !ref.publication
+          ? "Modalità della procedura"
+          : combined
+            ? "Pubblicazione e perfezionamento del CIG"
+            : undefined,
+        dateLabel: combined ? "Pubblicazione" : undefined,
+        note: row.method ?? undefined,
+      });
+    }
+    if (primaryOutcome || outcomeDate || conflict)
+      events.push({
+        ...(record?.outcomeDate || (!outcomeDate && record?.outcome)
+          ? original
+          : direct),
+        kinds: ["outcome"],
+        date: dated(outcomeDate),
+        label: outcomeDate
+          ? "Comunicazione dell’esito"
+          : "Esito della procedura",
+        note: disagreement
+          ? "Le fonti riportano esiti diversi. Verifica nella banca dati ANAC."
+          : primaryOutcome
+            ? procurementHeading(primaryOutcome)
+            : "Esito non specificato",
+      });
     if (award && !disagreement && awardOutcome === "AGGIUDICATA") {
       if (
         award.awardAmount != null &&
@@ -345,13 +450,24 @@ export function buildJourneys(
         row.tenderers = award.numberOfTenderers;
       if (award.awardCriterion)
         row.criterion = procurementHeading(award.awardCriterion);
-      events.push({
-        kinds: ["award"],
-        date: dated(award.awardDate),
-        source: "ANAC · Aggiudicazioni",
-        archive: archive(award.sourceArchiveUrl),
-      });
-    } else if (award && !primaryOutcome && awardOutcome) {
+      const evidence =
+        award.awardDate &&
+        events.find(
+          (e) =>
+            e.date === award.awardDate &&
+            e.kinds.includes("award") &&
+            !e.context &&
+            e.url,
+        );
+      if (evidence) evidence.archive = archive(award.sourceArchiveUrl);
+      else
+        events.push({
+          kinds: ["award"],
+          date: dated(award.awardDate),
+          source: "ANAC · Aggiudicazioni",
+          archive: archive(award.sourceArchiveUrl),
+        });
+    } else if (award && !disagreement && !primaryOutcome && awardOutcome) {
       events.push({
         kinds: ["outcome"],
         date: null,

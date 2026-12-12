@@ -295,6 +295,9 @@ export function ContractsList({
                 {row && process && (
                   <span className="ledger-category">
                     {process.categoryLabel} · {process.typeLabel}
+                    {!ref?.contractType &&
+                      process.type !== "altro" &&
+                      " (stima)"}
                   </span>
                 )}
                 <button type="button">
@@ -310,7 +313,15 @@ export function ContractsList({
                   </span>
                 )}
                 {contract.cig && (
-                  <span className="ledger-code">CIG {contract.cig}</span>
+                  <span className="ledger-code">
+                    CIG {contract.cig}
+                    {ref?.cpvCode && (
+                      <span title={ref.cpvDescription || undefined}>
+                        {" "}
+                        · CPV {ref.cpvCode}
+                      </span>
+                    )}
+                  </span>
                 )}
               </td>
               <td className="ledger-stage">

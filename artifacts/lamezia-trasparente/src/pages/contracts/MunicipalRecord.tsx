@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 import type { Journey, MunicipalReference } from "@/lib/contractJourney";
 import type { ContractProcess } from "@/lib/contractProcess";
+import type { ContractReference } from "@/lib/contractIndex";
 import { JCITYGOV_ALBO_OFFICIAL_URL } from "@/lib/jcitygovAlboSnapshot";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { formatDate, formatEuro } from "./contractValues";
@@ -142,16 +143,20 @@ export function ContractSpendingSummary({
 
 export function MunicipalRecord({
   journey,
-  anac,
+  source,
   description,
 }: {
   journey: Journey;
-  anac: string | null;
+  source?: ContractReference | null;
   description?: string;
 }) {
+  const nationalMethod = source?.procedure || journey.method;
   const hasNationalData =
+    source?.source === "ANAC" ||
+    source?.source === "Albo e ANAC" ||
+    source?.checkedAt ||
     journey.anacTitle ||
-    journey.method ||
+    nationalMethod ||
     journey.outcome ||
     journey.events.some((event) => event.source.startsWith("ANAC"));
   return (
@@ -165,17 +170,12 @@ export function MunicipalRecord({
         <p>Procedura indicata negli atti comunali · {journey.localMethod}</p>
       )}
       {journey.anacTitle && <p>Oggetto in ANAC · {journey.anacTitle}</p>}
-      {journey.method && <p>Procedura in ANAC · {journey.method}</p>}
-      {journey.outcome && <p>Esito in ANAC · {journey.outcome}</p>}
+      {nationalMethod && <p>Procedura in ANAC · {nationalMethod}</p>}
+      {journey.outcome && <p>{journey.buyerOutcome ? "Esito sul portale di gara" : "Esito in ANAC"} · {journey.outcome}</p>}
       {!hasNationalData && (
         <p>
           Tra i dati ANAC raccolti non abbiamo trovato riscontri per questo CIG.
         </p>
-      )}
-      {anac && (
-        <a href={anac} target="_blank" rel="noopener noreferrer">
-          Scheda ANAC <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
       )}
     </section>
   );

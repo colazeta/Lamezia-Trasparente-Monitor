@@ -22,6 +22,11 @@ export const phaseName: Record<Phase, string> = {
 export const milestone = {
   programme: ["programma", "Programmazione dell’intervento"],
   design: ["progetto", "Approvazione del progetto"],
+  allocation: ["procedura", "Impegno di spesa"],
+  creation: ["procedura", "Creazione della scheda CIG"],
+  perfected: ["procedura", "Perfezionamento del CIG"],
+  invitation: ["procedura", "Lettera di invito"],
+  offer: ["procedura", "Presentazione dell’offerta"],
   decision: ["procedura", "Decisione di contrarre"],
   publication: ["procedura", "Pubblicazione registrata da ANAC"],
   selection: ["procedura", "Avvio della procedura"],
@@ -78,8 +83,10 @@ export type Journey = {
   anacTitle?: string;
   id: number;
   headline?: string;
+  tenderTitle?: true;
   method: string | null;
   outcome: string | null;
+  buyerOutcome?: true;
   withheld?: boolean;
   awardAmount?: number;
   criterion?: string;
@@ -129,6 +136,12 @@ export function hasEvidence(journey: Journey, key: string): boolean {
   if (key === "all") return true;
   if (phaseKeys.includes(key as Phase)) return inPhase(journey, key as Phase);
   switch (key) {
+    case "decisioni":
+      return hasStep(journey, "decision");
+    case "inviti":
+      return hasStep(journey, "invitation");
+    case "offerte":
+      return hasStep(journey, "offer");
     case "affidamenti":
       return hasStep(journey, "award") || journey.outcome === "AGGIUDICATA";
     case "diretti":
@@ -200,6 +213,9 @@ export function hasEvidence(journey: Journey, key: string): boolean {
 }
 export const filters = {
   ...phaseName,
+  decisioni: "Decisioni di contrarre",
+  inviti: "Inviti documentati",
+  offerte: "Offerte documentate",
   affidamenti: "Affidamenti documentati",
   diretti: "Affidamenti diretti",
   aperta: "Procedure aperte",

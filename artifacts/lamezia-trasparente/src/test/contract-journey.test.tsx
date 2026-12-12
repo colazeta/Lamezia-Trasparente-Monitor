@@ -256,6 +256,37 @@ describe("Contract observation register", () => {
     },
   );
 
+  it.each([
+    "45214100-1",
+    "452141001",
+    "39160000-1",
+    "mobili",
+    "8492798",
+    "S00301390795202100015",
+  ])("looks up the main or secondary CPV, tender and CUI for %s", (term) => {
+    selectedRegister = {
+      ...register,
+      refs: {
+        ...register.refs,
+        B123456780: {
+          ...register.refs.B123456780,
+          cpvCode: "45214100-1",
+          secondaryCpvs: [
+            { code: "39160000-1", description: "Mobili per scuole" },
+          ],
+          tenderId: "8492798",
+          cui: "S00301390795202100015",
+        },
+      },
+    };
+    try {
+      list("q=" + term);
+      expect(results()).toEqual(["Scuola"]);
+    } finally {
+      selectedRegister = register;
+    }
+  });
+
   it("facets type, category and latest phase independently of past events", () => {
     selectedRegister = {
       ...register,
@@ -416,6 +447,12 @@ describe("Contract observation register", () => {
       screen.getByRole("group", { name: "Filtra la storia per fase" }),
     );
     expect(steps.getAllByRole("button")).toHaveLength(6);
+    fireEvent.click(screen.getByRole("button", { name: "Fasi iniziali" }));
+    expect(screen.getByText("Decisione e affidamento")).toBeVisible();
+    expect(screen.queryByText("Stato di avanzamento")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Tutta la storia" }),
+    ).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(steps.getByRole("button", { name: /^Esecuzione/ }));
     expect(screen.getByText("Stato di avanzamento")).toBeVisible();
     expect(
