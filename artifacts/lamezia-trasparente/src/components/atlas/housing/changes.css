@@ -505,3 +505,51 @@
     font-size: 12px;
   }
 }
+.hm .vr-preset.vr-series button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 76px;
+  font-weight: 550;
+  padding: 5px 8px;
+  line-height: 1.2;
+}
+.hm .vr-preset.vr-series button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.vr-series b {
+  font-size: 15px;
+  font-weight: 720;
+}
+@media (max-width: 900px) {
+  .vr-root .hm-layout {
+    display: flex;
+  }
+  .vr-root .hm-left {
+    flex: 1 0 auto;
+  }
+  .vr-root .vr-side {
+    margin-top: 0;
+  }
+  .vr-period:has(.vr-series) .vr-explain {
+    display: block;
+    width: 100%;
+    margin: 0;
+    text-align: right;
+    font-size: 11px;
+  }
+}
+@media (max-width: 670px) {
+  .hm .vr-preset.vr-series {
+    gap: 1px;
+  }
+  .hm .vr-preset.vr-series button {
+    font-size: 11px;
+    min-width: 0;
+    padding: 5px 1px;
+    flex: 1 1 0;
+  }
+  .vr-series b {
+    font-size: clamp(10px, 3vw, 13px);
+  }
+}

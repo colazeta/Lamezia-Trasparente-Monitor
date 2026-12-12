@@ -29,6 +29,8 @@ import {
   available,
   readView,
   compute,
+  localRow,
+  zoneRow,
   linkTo,
   presets,
   panel,
@@ -41,7 +43,7 @@ import {
   type Row,
   type Level,
 } from "./changeModel";
-import { numberOf, related } from "./microModel";
+import { numberOf, related, roadName } from "./microModel";
 import "./changes.css";
 
 const tone = (n: number | null) =>
@@ -152,7 +154,7 @@ function Card({ r, v, choose }: { r: Row; v: View; choose: Select }) {
     v.layer === "sezioni"
       ? related(v.id)
           .slice(0, 3)
-          .map((a) => a.road.toLocaleLowerCase("it"))
+          .map((a) => roadName(a.road))
           .join(" · ")
       : "";
   return (
@@ -640,6 +642,17 @@ export default function Changes() {
     }
   }
   const r = byId[id];
+  const comparisons = useMemo(
+    () =>
+      presets.map(([n]) => {
+        const range = { ...v, start: end - n };
+        if (!id || !available.includes(end - n)) return null;
+        return layer === "zone"
+          ? zoneRow(id, range)
+          : localRow(layer, id, range);
+      }),
+    [v],
+  );
   if (!ready)
     return (
       <section className="hm">
@@ -745,19 +758,43 @@ export default function Changes() {
               </select>
             </label>
           </div>
-          <div className="vr-preset">
-            {presets.map(([n, s]) => (
+          <div className={"vr-preset" + (r ? " vr-series" : "")}>
+            {presets.map(([n, s], i) => (
               <button
                 key={n}
+                aria-label={s}
+                aria-description={
+                  r
+                    ? comparisons[i]?.change == null
+                      ? "Confronto non disponibile"
+                      : percent(comparisons[i]!.change) +
+                        ((comparisons[i]?.changed ?? 0) > 0
+                          ? " con cambi di codice OMI"
+                          : "")
+                    : undefined
+                }
                 disabled={!available.includes(end - n)}
                 aria-pressed={end - start === n}
                 onClick={() => patch({ start: end - n })}
               >
                 {s}
+                {r && (
+                  <b
+                    aria-hidden="true"
+                    className={tone(comparisons[i]?.change ?? null)}
+                  >
+                    {percent(comparisons[i]?.change ?? null)}
+                    {(comparisons[i]?.changed ?? 0) > 0 ? "*" : ""}
+                  </b>
+                )}
               </button>
             ))}
           </div>
-          <span>Variazioni cumulate · S1 e S2 indicano i semestri</span>
+          <span className="vr-explain">
+            {r && comparisons.some((x) => x?.changed)
+              ? "* Almeno un civico cambia zona OMI"
+              : "Variazioni cumulate · S1 e S2 indicano i semestri"}
+          </span>
         </div>
       </div>
       <div className="hm-layout">
