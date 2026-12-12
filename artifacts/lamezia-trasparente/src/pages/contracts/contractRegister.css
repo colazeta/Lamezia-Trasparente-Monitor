@@ -67,9 +67,18 @@
 }
 #contract-criteria { padding-top: 1.25rem; }
 #contract-criteria .grid > * { min-width: 0; }
-.contract-stats {
-  padding-block: .875rem;
+.contract-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
   border-bottom: var(--register-rule);
+  margin-bottom: .5rem;
+}
+.contract-stats {
+  flex: 1 1 32rem;
+  min-width: 0;
+  padding-block: .75rem;
   color: hsl(var(--muted-foreground));
   font-size: .9375rem;
 }
@@ -108,7 +117,9 @@
   font-size: .8125rem;
 }
 .contract-results {
-  padding-block: .5rem;
+  padding-block: .375rem;
+  margin-left: auto;
+  max-width: 100%;
   font-weight: 600;
   font-size: .9375rem;
 }
@@ -194,6 +205,8 @@ td.ledger-price { font-size: 1.02rem; font-weight: 600; }
 .ledger-open { width: 2.25rem; color: hsl(var(--primary)); }
 .ledger-open svg { margin-left: auto; }
 @media (max-width: 56rem) {
+  .contract-toolbar { column-gap: .875rem; }
+  .contract-stats { flex-basis: 14rem; }
   .contract-stats summary {
     display: grid;
     grid-template-columns: 1fr auto;

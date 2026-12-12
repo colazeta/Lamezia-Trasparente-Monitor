@@ -68,8 +68,8 @@ export function CitizenSummary({
       <details>
         <summary>
           <span>
-            <strong>{stats.total}</strong>
-            <span>Contratti nel perimetro</span>
+            <strong>{stats.total}</strong>{" "}
+            <span>{stats.total === 1 ? "contratto" : "contratti"}</span>
           </span>
           <span>
             {stats.knownAmountCount ? (

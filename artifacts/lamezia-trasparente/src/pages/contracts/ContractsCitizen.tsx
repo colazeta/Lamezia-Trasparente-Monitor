@@ -549,7 +549,43 @@ export function Contracts() {
             </div>
           </div>
 
-          <CitizenSummary contracts={contracts} loading={isLoading} />
+          <div className="contract-toolbar">
+            <CitizenSummary contracts={contracts} loading={isLoading} />
+            <div
+              className={
+                visibleContracts.length === contracts.length &&
+                visibleContracts.length < 2
+                  ? "sr-only"
+                  : "contract-results"
+              }
+            >
+              <p
+                role="status"
+                className={
+                  visibleContracts.length === contracts.length
+                    ? "sr-only"
+                    : undefined
+                }
+              >
+                {isLoading
+                  ? "Ricerca in corso…"
+                  : `${visibleContracts.length} ${visibleContracts.length === 1 ? "risultato" : "risultati"}`}
+              </p>
+              {visibleContracts.length > 1 && (
+                <select
+                  aria-label="Ordina i contratti"
+                  value={order}
+                  onChange={(event) => update("ordine", event.target.value)}
+                >
+                  <option value="recenti">Più recenti</option>
+                  <option value="meno-recenti">Meno recenti</option>
+                  {sortableAmounts && (
+                    <option value="importo">Importo maggiore</option>
+                  )}
+                </select>
+              )}
+            </div>
+          </div>
           {(lifecycleFilter !== "all" || identifierFilter !== "all") && (
             <p className="mb-3 text-sm leading-6 text-muted-foreground">
               I filtri per cronologia e identificativo modificano solo l’elenco
@@ -557,26 +593,6 @@ export function Contracts() {
               altri filtri.
             </p>
           )}
-          <div className="contract-results">
-            <p role="status">
-              {isLoading
-                ? "Ricerca in corso…"
-                : `${visibleContracts.length} ${visibleContracts.length === 1 ? "risultato" : "risultati"}`}
-            </p>
-            {visibleContracts.length > 1 && (
-              <select
-                aria-label="Ordina i contratti"
-                value={order}
-                onChange={(event) => update("ordine", event.target.value)}
-              >
-                <option value="recenti">Più recenti</option>
-                <option value="meno-recenti">Meno recenti</option>
-                {sortableAmounts && (
-                  <option value="importo">Importo maggiore</option>
-                )}
-              </select>
-            )}
-          </div>
           {attentionContracts.length > 0 && (
             <details id="lettura-contratti" className="contract-reading">
               <summary>

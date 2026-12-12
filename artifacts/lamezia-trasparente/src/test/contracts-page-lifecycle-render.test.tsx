@@ -233,6 +233,10 @@ describe("Contracts page public rendering", () => {
       },
     ];
     const page = renderContractsPage();
+    expect(
+      screen.getByRole("region", { name: "Quadro sintetico" }),
+    ).toHaveTextContent("1 contratto");
+    expect(screen.getByText("1 risultato")).toHaveClass("sr-only");
     fireEvent.click(screen.getByRole("row", { name: /Palazzetto/ }));
     expect(window.location.pathname).toBe("/contratti/17");
     expect(window.location.search).toBe("");
