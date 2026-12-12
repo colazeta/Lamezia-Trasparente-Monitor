@@ -91,7 +91,14 @@ export function CitizenSummary({
             <span>{stats.total === 1 ? "contratto" : "contratti"}</span>
           </span>
           <span>
-            {stats.knownAmountCount ? (
+            {stats.awards ? (
+              <span>
+                <strong>{stats.awards}</strong>{" "}
+                {stats.awards === 1
+                  ? "importo di aggiudicazione"
+                  : "importi di aggiudicazione"}
+              </span>
+            ) : stats.knownAmountCount ? (
               <>
                 <strong>{formatEuro(stats.totalAmount)}</strong>
                 <span>
@@ -135,7 +142,7 @@ export function CitizenSummary({
           </div>
           {journeys && (
             <div>
-              <strong>{stats.awards}</strong>con importo di aggiudicazione
+              <strong>{stats.lots}</strong> con valore del lotto ANAC
             </div>
           )}
         </div>

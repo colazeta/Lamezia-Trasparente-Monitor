@@ -168,6 +168,28 @@ describe("Albo as the default register", () => {
       },
     },
   };
+  it("counts award amounts even if the lot has no national publication record", () => {
+    selectedRegister = {
+      ...local,
+      refs: {
+        ...local.refs,
+        B123456780: {
+          ...local.refs.B123456780!,
+          tender: null,
+          publication: null,
+        },
+      },
+    };
+    try {
+      list("fonte=albo&q=Scuola");
+      const summary = screen.getByRole("region", { name: "Quadro sintetico" });
+      expect(summary).toHaveTextContent("1 importo di aggiudicazione");
+      expect(summary).not.toHaveTextContent("Importi non disponibili");
+      expect(results()).toEqual(["Scuola"]);
+    } finally {
+      selectedRegister = register;
+    }
+  });
   it("opens on the Albo, keeps the source in filters and lets readers inspect ANAC separately", () => {
     selectedRegister = local;
     try {
