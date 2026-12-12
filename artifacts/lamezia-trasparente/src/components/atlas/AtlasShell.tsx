@@ -9,6 +9,7 @@ import {
   Download,
   Layers,
   Map as MapIcon,
+  House,
   Maximize2,
   Minimize2,
   MoonStar,
@@ -31,6 +32,14 @@ const atlases = {
     description: "Sezioni censuarie e territorio",
     href: "/atlante-territoriale",
     Icon: MapIcon,
+  },
+  housing: {
+    title: "Atlante immobiliare",
+    short: "Abitare",
+    subtitle: "Lamezia Terme",
+    description: "Vendite, affitti e andamento nel tempo",
+    href: "/atlante-territoriale?tema=casa",
+    Icon: House,
   },
   elections: {
     title: "Atlante elettorale",
@@ -218,7 +227,7 @@ export function useAtlasShell({
 }
 type Shell = ReturnType<typeof useAtlasShell>;
 
-function AtlasSwitcher({
+export function AtlasSwitcher({
   edition,
   compact = false,
 }: {
