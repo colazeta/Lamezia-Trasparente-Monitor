@@ -270,7 +270,9 @@ function readCanonicalAlboCorpus() {
 
 function readContractIndex(contracts: ReturnType<typeof readStaticContractsDataset>) {
   const snapshot = (name:string) => JSON.parse(readFileSync(path.join(repoRoot,"data/public/contracts",name,"latest.json"),"utf8"));
-  return buildContractIndex(contracts, buildJourneys(contracts,snapshot("anac-awards"),snapshot("anac-execution")));
+  const details = validateAnacBdncpSyncSnapshot(snapshot("anac-bdncp")).cigDetails;
+  const observation = buildJourneys(contracts, snapshot("anac-awards"), snapshot("anac-execution"), details);
+  return buildContractIndex(contracts, observation, details);
 }
 
 function readStaticContractsDataset() {

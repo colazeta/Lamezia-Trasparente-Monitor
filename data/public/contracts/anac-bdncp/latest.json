@@ -724,5 +724,5752 @@
     "Un'indisponibilita temporanea della fonte ANAC non implica assenza di contratti: viene conservato l'ultimo snapshot valido.",
     "Gli importi ANAC, quando presenti, sono importi del lotto e non vengono sommati agli importi ricavati dagli atti dell'Albo.",
     "Le date di pubblicazione e scadenza sono conservate come dati sorgente; l'eventuale proiezione in un periodo OCDS e subordinata a una regola semantica esplicita."
-  ]
+  ],
+  "cigDetails": {
+    "source": "https://api.anticorruzione.it/apicig/1.0.0/getSmartCig/",
+    "records": [
+      {
+        "cig": "7466347076",
+        "acquiredAt": "2026-12-12T14:07:43.177Z",
+        "contractType": "Lavori",
+        "tenderId": "7063705",
+        "lotCount": 1,
+        "primary": {
+          "code": "45210000-2",
+          "description": "LAVORI GENERALI DI COSTRUZIONE DI EDIFICI"
+        },
+        "procedure": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+        "tender": 777794,
+        "creation": "2018-04-26",
+        "perfected": "2018-05-03",
+        "publication": "2018-05-03",
+        "deadline": "2018-05-18",
+        "outcomeDate": "2026-02-18",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "7959659665",
+        "acquiredAt": "2026-12-12T14:07:42.155Z",
+        "contractType": "Lavori",
+        "tenderId": "7476271",
+        "lotCount": 1,
+        "cups": [
+          "C81E17000070006"
+        ],
+        "primary": {
+          "code": "45454000-4",
+          "description": "LAVORI DI RISTRUTTURAZIONE"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 186496.93,
+        "creation": "2019-06-27",
+        "perfected": "2019-09-06",
+        "publication": "2019-09-05",
+        "deadline": "2019-10-09",
+        "outcomeDate": "2026-07-20",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "8043231C2F",
+        "acquiredAt": "2026-12-12T14:02:34.343Z",
+        "contractType": "Lavori",
+        "tenderId": "7546772",
+        "lotCount": 1,
+        "cui": "L00301390795201900018",
+        "cups": [
+          "C88E18000170005"
+        ],
+        "primary": {
+          "code": "45214100-1",
+          "description": "LAVORI DI COSTRUZIONE DI SCUOLE PER L'INFANZIA"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 553198.6,
+        "creation": "2019-09-26",
+        "perfected": "2019-09-26",
+        "publication": "2019-09-24",
+        "deadline": "2019-10-28",
+        "outcomeDate": "2026-08-06",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "80442759B9",
+        "acquiredAt": "2026-12-12T14:01:22.027Z",
+        "contractType": "Lavori",
+        "tenderId": "7547739",
+        "lotCount": 1,
+        "cui": "L00301390795201900011",
+        "cups": [
+          "C85I17000050002"
+        ],
+        "primary": {
+          "code": "45214220-8",
+          "description": "LAVORI DI COSTRUZIONE DI SCUOLE SUPERIORI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 580908.22,
+        "creation": "2019-09-26",
+        "perfected": "2019-10-09",
+        "publication": "2019-10-08",
+        "deadline": "2019-11-18",
+        "outcomeDate": "2021-06-07",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "8262800643",
+        "acquiredAt": "2026-12-12T14:01:13.225Z",
+        "contractType": "Servizi",
+        "tenderId": "7731041",
+        "lotCount": 1,
+        "cui": "S0030190795202000019",
+        "primary": {
+          "code": "77313000-7",
+          "description": "SERVIZI DI MANUTENZIONE PARCHI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 642000,
+        "creation": "2020-03-31",
+        "perfected": "2020-06-15",
+        "publication": "2020-06-12",
+        "deadline": "2020-07-20"
+      },
+      {
+        "cig": "8363736549",
+        "acquiredAt": "2026-12-12T14:07:39.573Z",
+        "contractType": "Lavori",
+        "tenderId": "7815643",
+        "lotCount": 1,
+        "frameworkCig": "7466347076",
+        "primary": {
+          "code": "45210000-2",
+          "description": "LAVORI GENERALI DI COSTRUZIONE DI EDIFICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO IN ADESIONE AD ACCORDO QUADRO/CONVENZIONE",
+        "tender": 56718.89,
+        "creation": "2020-07-07",
+        "perfected": "2020-10-15",
+        "publication": "2020-10-13",
+        "deadline": "2020-10-13",
+        "outcomeDate": "2026-02-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "8364307C7B",
+        "acquiredAt": "2026-12-12T14:07:39.216Z",
+        "contractType": "Lavori",
+        "tenderId": "7647948",
+        "lotCount": 1,
+        "frameworkCig": "7466347076",
+        "primary": {
+          "code": "45210000-2",
+          "description": "LAVORI GENERALI DI COSTRUZIONE DI EDIFICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO IN ADESIONE AD ACCORDO QUADRO/CONVENZIONE",
+        "tender": 100085.2,
+        "creation": "2020-07-07",
+        "perfected": "2020-10-06",
+        "publication": "2019-12-31",
+        "deadline": "2019-12-31",
+        "outcomeDate": "2026-02-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "8854501560",
+        "acquiredAt": "2026-12-12T14:01:14.335Z",
+        "contractType": "Lavori",
+        "tenderId": "8240233",
+        "lotCount": 1,
+        "cui": "L00301390795201900010",
+        "cups": [
+          "C89H17000060002"
+        ],
+        "primary": {
+          "code": "45454100-5",
+          "description": "LAVORI DI RESTAURO"
+        },
+        "procedure": "PROCEDURA NEGOZIATA PER AFFIDAMENTI SOTTO SOGLIA",
+        "tender": 3150884.44,
+        "creation": "2021-07-29",
+        "perfected": "2021-08-12",
+        "publication": "2021-08-06",
+        "deadline": "2021-09-06",
+        "outcomeDate": "2025-09-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "9149428AD4",
+        "acquiredAt": "2026-12-12T14:01:38.584Z",
+        "contractType": "Servizi",
+        "tenderId": "8492798",
+        "lotCount": 3,
+        "cui": "S003013907952202100015",
+        "primary": {
+          "code": "85312110-3",
+          "description": "SERVIZI FORNITI DA CENTRI DIURNI PER BAMBINI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 2537501.58,
+        "creation": "2022-03-21",
+        "perfected": "2022-05-11",
+        "publication": "2022-05-11",
+        "deadline": "2022-06-08",
+        "outcomeDate": "2025-04-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "9149468BD6",
+        "acquiredAt": "2026-12-12T14:01:40.189Z",
+        "contractType": "Servizi",
+        "tenderId": "8492798",
+        "lotCount": 3,
+        "cui": "S003013907952202100015",
+        "primary": {
+          "code": "85312110-3",
+          "description": "SERVIZI FORNITI DA CENTRI DIURNI PER BAMBINI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 2514812.94,
+        "creation": "2022-03-21",
+        "perfected": "2022-05-11",
+        "publication": "2022-05-11",
+        "deadline": "2022-06-08",
+        "outcomeDate": "2025-09-23",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "9149490DFD",
+        "acquiredAt": "2026-12-12T14:01:24.419Z",
+        "contractType": "Servizi",
+        "tenderId": "8492798",
+        "lotCount": 3,
+        "cui": "S003013907952202100015",
+        "primary": {
+          "code": "85312110-3",
+          "description": "SERVIZI FORNITI DA CENTRI DIURNI PER BAMBINI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 1825299.6,
+        "creation": "2022-03-21",
+        "perfected": "2022-05-11",
+        "publication": "2022-05-11",
+        "deadline": "2022-06-08",
+        "outcomeDate": "2025-11-06",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "93507399EC",
+        "acquiredAt": "2026-12-12T14:01:38.415Z",
+        "delegated": true,
+        "contractType": "Lavori",
+        "tenderId": "8670690",
+        "lotCount": 1,
+        "cui": "L00301390795201900007",
+        "cups": [
+          "C84J18000000002"
+        ],
+        "primary": {
+          "code": "45112360-6",
+          "description": "LAVORI DI BONIFICA DI TERRENI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 7581333.87,
+        "creation": "2022-08-01",
+        "perfected": "2022-10-19",
+        "publication": "2022-10-14",
+        "deadline": "2022-11-16",
+        "outcomeDate": "2024-01-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "9368175E8F",
+        "acquiredAt": "2026-12-12T14:07:38.550Z",
+        "contractType": "Servizi",
+        "tenderId": "8686839",
+        "lotCount": 1,
+        "cui": "L00301390795202100012",
+        "cups": [
+          "C81B21003460001"
+        ],
+        "primary": {
+          "code": "71240000-2",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E PIANIFICAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 125411.09,
+        "creation": "2022-08-11",
+        "perfected": "2022-09-20",
+        "publication": "2022-09-12",
+        "deadline": "2022-09-18",
+        "outcomeDate": "2026-01-08",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "9476260921",
+        "acquiredAt": "2026-12-12T14:08:44.877Z",
+        "delegated": true,
+        "contractType": "Lavori",
+        "tenderId": "8784603",
+        "lotCount": 1,
+        "cui": "L00301390795202000009",
+        "cups": [
+          "C87B20000610001"
+        ],
+        "primary": {
+          "code": "45240000-1",
+          "description": "LAVORI DI COSTRUZIONE PER OPERE IDRAULICHE"
+        },
+        "procedure": "PROCEDURA NEGOZIATA PER AFFIDAMENTI SOTTO SOGLIA",
+        "tender": 681159.54,
+        "creation": "2022-11-04",
+        "perfected": "2022-11-21",
+        "publication": "2022-11-18",
+        "deadline": "2022-12-07",
+        "outcomeDate": "2024-07-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "9705430633",
+        "acquiredAt": "2026-12-12T14:01:27.000Z",
+        "contractType": "Lavori",
+        "tenderId": "8991736",
+        "lotCount": 1,
+        "cui": "L00301390795202300003",
+        "cups": [
+          "C88C22000350006"
+        ],
+        "primary": {
+          "code": "45454000-4",
+          "description": "LAVORI DI RISTRUTTURAZIONE"
+        },
+        "procedure": "PROCEDURA NEGOZIATA PER AFFIDAMENTI SOTTO SOGLIA",
+        "tender": 1078118.65,
+        "creation": "2023-03-09",
+        "perfected": "2023-03-28",
+        "publication": "2023-03-20",
+        "deadline": "2023-03-30",
+        "outcomeDate": "2023-07-21",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "A015882CCD",
+        "acquiredAt": "2026-12-12T14:01:35.203Z",
+        "contractType": "Lavori",
+        "tenderId": "9345258",
+        "lotCount": 1,
+        "frameworkCig": "91813376F9",
+        "cui": "L00301390795202100017",
+        "cups": [
+          "C81B21003550001"
+        ],
+        "primary": {
+          "code": "45112710-5",
+          "description": "LAVORI DI ARCHITETTURA PAESAGGISTICA PER AREE VERDI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO IN ADESIONE AD ACCORDO QUADRO/CONVENZIONE",
+        "tender": 4700153.45,
+        "creation": "2023-09-26",
+        "perfected": "2023-12-14",
+        "publication": "2023-10-02",
+        "deadline": "2023-10-02",
+        "outcomeDate": "2024-03-25",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "A0187A63A4",
+        "acquiredAt": "2026-12-12T14:01:23.247Z",
+        "contractType": "Lavori",
+        "tenderId": "9356203",
+        "lotCount": 1,
+        "frameworkCig": "91813376F9",
+        "cui": "L00301390795202100006",
+        "cups": [
+          "C81B21003520001"
+        ],
+        "primary": {
+          "code": "45112710-5",
+          "description": "LAVORI DI ARCHITETTURA PAESAGGISTICA PER AREE VERDI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO IN ADESIONE AD ACCORDO QUADRO/CONVENZIONE",
+        "tender": 6419323.44,
+        "creation": "2023-10-02",
+        "perfected": "2023-12-14",
+        "publication": "2023-10-02",
+        "deadline": "2023-10-02",
+        "outcomeDate": "2024-03-25",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "A01D5289C5",
+        "acquiredAt": "2026-12-12T14:01:23.176Z",
+        "contractType": "Lavori",
+        "tenderId": "9375362",
+        "lotCount": 1,
+        "frameworkCig": "9181061337",
+        "cui": "L00301390795202100007",
+        "cups": [
+          "C84E21000290001"
+        ],
+        "primary": {
+          "code": "45215214-0",
+          "description": "LAVORI DI COSTRUZIONE DI CASE RESIDENZIALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO IN ADESIONE AD ACCORDO QUADRO/CONVENZIONE",
+        "tender": 3108045.76,
+        "creation": "2023-10-13",
+        "perfected": "2023-12-18",
+        "publication": "2023-10-13",
+        "deadline": "2023-10-13",
+        "outcomeDate": "2024-03-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B085E1CB21",
+        "acquiredAt": "2026-12-12T14:07:36.044Z",
+        "contractType": "Servizi",
+        "tenderId": "4069339",
+        "lotCount": 1,
+        "primary": {
+          "code": "92600000-7",
+          "description": "SERVIZI SPORTIVI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 20000,
+        "creation": "2024-02-23",
+        "perfected": "2024-02-23",
+        "invitation": "2024-04-04",
+        "publication": "2024-02-23",
+        "deadline": "2024-04-17",
+        "outcomeDate": "2024-06-10",
+        "outcome": "ANNULLATA/REVOCATA DOPO L'APERTURA DELLE BUSTE AMMINISTRATIVE"
+      },
+      {
+        "cig": "B107E4A97D",
+        "acquiredAt": "2026-12-12T14:01:35.731Z",
+        "contractType": "Servizi",
+        "tenderId": "7771123",
+        "lotCount": 1,
+        "frameworkCig": "78106429AC",
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 1467616.52,
+        "creation": "2024-03-28",
+        "perfected": "2024-03-28",
+        "publication": "2024-03-28",
+        "deadline": "2024-03-28",
+        "outcomeDate": "2023-05-02",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B10F05AA17",
+        "acquiredAt": "2026-12-12T14:09:51.166Z",
+        "contractType": "Servizi",
+        "tenderId": "7775546",
+        "lotCount": 1,
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 61874.64,
+        "creation": "2024-04-02",
+        "perfected": "2024-04-02",
+        "publication": "2024-04-03",
+        "deadline": "2024-04-02",
+        "outcomeDate": "2024-04-02",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B17919B85C",
+        "acquiredAt": "2026-12-12T14:07:09.826Z",
+        "contractType": "Servizi",
+        "tenderId": "7834304",
+        "lotCount": 1,
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 10980,
+        "creation": "2024-04-30",
+        "perfected": "2024-04-30",
+        "publication": "2024-11-04",
+        "deadline": "2024-04-30",
+        "outcomeDate": "2024-04-30",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B17C45B9B2",
+        "acquiredAt": "2026-12-12T14:07:35.780Z",
+        "contractType": "Lavori",
+        "tenderId": "4292951",
+        "lotCount": 1,
+        "cui": "L00301390795202300009",
+        "cups": [
+          "C82F22000190006"
+        ],
+        "primary": {
+          "code": "45262500-6",
+          "description": "LAVORI EDILI E DI MURATURA"
+        },
+        "procedure": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+        "tender": 476898.85,
+        "creation": "2024-05-02",
+        "perfected": "2024-05-02",
+        "invitation": "2024-05-02",
+        "publication": "2024-05-02",
+        "deadline": "2024-05-20",
+        "outcomeDate": "2025-03-07",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B17D7E37D4",
+        "acquiredAt": "2026-12-12T14:07:35.330Z",
+        "contractType": "Lavori",
+        "tenderId": "4314408",
+        "lotCount": 1,
+        "cui": "L00301390795202300008",
+        "cups": [
+          "C84D22000000007"
+        ],
+        "primary": {
+          "code": "45262500-6",
+          "description": "LAVORI EDILI E DI MURATURA"
+        },
+        "procedure": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+        "tender": 382779.76,
+        "creation": "2024-05-02",
+        "perfected": "2024-05-02",
+        "invitation": "2024-05-02",
+        "publication": "2024-05-02",
+        "deadline": "2024-05-20",
+        "outcomeDate": "2025-03-07",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B18F805E26",
+        "acquiredAt": "2026-12-12T14:08:20.953Z",
+        "contractType": "Servizi",
+        "tenderId": "4328825",
+        "lotCount": 1,
+        "primary": {
+          "code": "92610000-0",
+          "description": "SERVIZI DI GESTIONE DI IMPIANTI SPORTIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 20000,
+        "creation": "2024-05-07",
+        "perfected": "2024-05-07",
+        "publication": "2024-05-08",
+        "deadline": "2024-05-07",
+        "outcomeDate": "2024-05-07",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B1ABFDB917",
+        "acquiredAt": "2026-12-12T14:07:31.375Z",
+        "contractType": "Lavori",
+        "tenderId": "4351758",
+        "lotCount": 1,
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 13850,
+        "creation": "2024-05-14",
+        "perfected": "2024-05-14",
+        "publication": "2024-05-15",
+        "deadline": "2024-05-14",
+        "outcomeDate": "2024-05-16",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B2000D8479",
+        "acquiredAt": "2026-12-12T14:07:32.045Z",
+        "contractType": "Lavori",
+        "tenderId": "4394421",
+        "lotCount": 1,
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 31940.97,
+        "creation": "2024-06-05",
+        "perfected": "2024-06-05",
+        "publication": "2024-06-06",
+        "deadline": "2024-06-05",
+        "outcomeDate": "2024-06-05",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B23478A179",
+        "acquiredAt": "2026-12-12T14:07:31.996Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4463049",
+        "lotCount": 1,
+        "primary": {
+          "code": "79950000-8",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI MOSTRE, FIERE E CONGRESSI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 44500,
+        "creation": "2024-06-24",
+        "perfected": "2024-06-24",
+        "publication": "2024-06-25",
+        "deadline": "2024-06-24",
+        "outcomeDate": "2024-06-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B24820344C",
+        "acquiredAt": "2026-12-12T14:01:21.768Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_7943287",
+        "lotCount": 1,
+        "primary": {
+          "code": "32551100-1",
+          "description": "CONNESSIONI TELEFONICHE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 46833.36,
+        "creation": "2024-06-28",
+        "perfected": "2024-06-28",
+        "publication": "2024-07-01",
+        "deadline": "2024-06-28",
+        "outcomeDate": "2024-07-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B267AEACE3",
+        "acquiredAt": "2026-12-12T14:07:28.391Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_7960553",
+        "lotCount": 1,
+        "primary": {
+          "code": "32323500-8",
+          "description": "SISTEMA DI VIDEOSORVEGLIANZA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 24470,
+        "creation": "2024-07-09",
+        "perfected": "2024-07-09",
+        "publication": "2024-07-10",
+        "deadline": "2024-07-09",
+        "outcomeDate": "2024-07-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B2A77B5F72",
+        "acquiredAt": "2026-12-12T14:01:08.945Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4542574",
+        "lotCount": 1,
+        "cups": [
+          "C81C24000110004"
+        ],
+        "primary": {
+          "code": "72512000-7",
+          "description": "SERVIZI DI GESTIONE DOCUMENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 139000,
+        "creation": "2024-07-31",
+        "perfected": "2024-07-31",
+        "publication": "2024-08-01",
+        "deadline": "2024-07-31",
+        "outcomeDate": "2024-08-19",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B2DFC427E8",
+        "acquiredAt": "2026-12-12T14:02:40.158Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4574954",
+        "lotCount": 1,
+        "primary": {
+          "code": "64110000-0",
+          "description": "SERVIZI POSTALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 24025.02,
+        "creation": "2024-08-29",
+        "perfected": "2024-08-29",
+        "publication": "2024-08-30",
+        "deadline": "2024-08-29",
+        "outcomeDate": "2024-08-29",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B2FDFBD2F9",
+        "acquiredAt": "2026-12-12T14:07:28.389Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4621156",
+        "lotCount": 1,
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 18190,
+        "creation": "2024-09-10",
+        "perfected": "2024-09-10",
+        "publication": "2024-09-11",
+        "deadline": "2024-09-10",
+        "outcomeDate": "2024-09-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B310713B02",
+        "acquiredAt": "2026-12-12T14:07:26.912Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4643672",
+        "lotCount": 1,
+        "cups": [
+          "C89I24000610006"
+        ],
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 12490,
+        "creation": "2024-09-17",
+        "perfected": "2024-09-17",
+        "publication": "2024-09-18",
+        "deadline": "2024-09-17",
+        "outcomeDate": "2024-09-17",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B312BA58C7",
+        "acquiredAt": "2026-12-12T14:01:59.809Z",
+        "contractType": "Servizi",
+        "tenderId": "1f53fb72-f97b-4a56-9d24-3c1a7d9ee8e1@1555-G-7",
+        "lotCount": 1,
+        "primary": {
+          "code": "55523100-3",
+          "description": "SERVIZI DI MENSA SCOLASTICA"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 10243134,
+        "creation": "2024-09-17",
+        "perfected": "2024-09-17",
+        "publication": "2024-09-18",
+        "deadline": "2024-10-14",
+        "outcomeDate": "2025-04-07",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=7"
+      },
+      {
+        "cig": "B315DC888E",
+        "acquiredAt": "2026-12-12T14:07:25.893Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4631835",
+        "lotCount": 1,
+        "cups": [
+          "C88C22000350006"
+        ],
+        "primary": {
+          "code": "71220000-6",
+          "description": "SERVIZI DI PROGETTAZIONE ARCHITETTONICA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 68002.12,
+        "creation": "2024-09-18",
+        "perfected": "2024-09-18",
+        "publication": "2024-09-19",
+        "deadline": "2024-09-18",
+        "outcomeDate": "2024-09-18",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B319265388",
+        "acquiredAt": "2026-12-12T14:07:24.613Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8057259",
+        "lotCount": 1,
+        "cups": [
+          "C89124000710004"
+        ],
+        "primary": {
+          "code": "34144000-8",
+          "description": "AUTOVEICOLI PER USI SPECIALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 21000,
+        "creation": "2024-09-18",
+        "perfected": "2024-09-18",
+        "publication": "2024-09-19",
+        "deadline": "2024-09-18",
+        "outcomeDate": "2024-09-18",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B32ADECCE8",
+        "acquiredAt": "2026-12-12T14:07:23.035Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8073579",
+        "lotCount": 1,
+        "primary": {
+          "code": "30213000-5",
+          "description": "COMPUTER PERSONALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 38640,
+        "creation": "2024-09-24",
+        "perfected": "2024-09-24",
+        "publication": "2024-09-25",
+        "deadline": "2024-09-24",
+        "outcomeDate": "2024-09-30",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B354892FA4",
+        "acquiredAt": "2026-12-12T14:07:22.006Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4673646",
+        "lotCount": 1,
+        "primary": {
+          "code": "24955000-3",
+          "description": "GABINETTI CHIMICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 838880,
+        "creation": "2024-10-08",
+        "perfected": "2024-10-08",
+        "publication": "2024-10-21",
+        "deadline": "2024-10-08",
+        "outcomeDate": "2024-10-08",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B357639C10",
+        "acquiredAt": "2026-12-12T14:09:25.008Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4685372",
+        "lotCount": 1,
+        "cups": [
+          "C88I21000370001"
+        ],
+        "primary": {
+          "code": "71248000-8",
+          "description": "SUPERVISIONE DI PROGETTI E DOCUMENTAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 100006.34,
+        "creation": "2024-10-08",
+        "perfected": "2024-10-08",
+        "publication": "2024-10-09",
+        "deadline": "2024-10-08",
+        "outcomeDate": "2024-10-08",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B363BC4096",
+        "acquiredAt": "2026-12-12T14:09:16.762Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8104629",
+        "lotCount": 1,
+        "primary": {
+          "code": "48771000-3",
+          "description": "PACCHETI SOFTWARE GENERALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 50487.92,
+        "creation": "2024-10-10",
+        "perfected": "2024-10-10",
+        "publication": "2024-10-11",
+        "deadline": "2024-10-10",
+        "outcomeDate": "2024-10-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B37057624F",
+        "acquiredAt": "2026-12-12T14:07:13.562Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4716344",
+        "lotCount": 1,
+        "primary": {
+          "code": "79417000-0",
+          "description": "SERVIZI DI CONSULENZA IN MATERIA DI SICUREZZA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 20000,
+        "creation": "2024-10-14",
+        "perfected": "2024-10-14",
+        "publication": "2024-10-28",
+        "deadline": "2024-10-14",
+        "outcomeDate": "2024-10-14",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B375447CE2",
+        "acquiredAt": "2026-12-12T14:07:16.281Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_8120074",
+        "lotCount": 1,
+        "primary": {
+          "code": "72600000-6",
+          "description": "SERVIZI DI CONSULENZA E ASSISTENZA INFORMATICA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 34900.02,
+        "creation": "2024-10-15",
+        "perfected": "2024-10-15",
+        "publication": "2024-10-25",
+        "deadline": "2024-10-15",
+        "outcomeDate": "2024-10-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B3E73F4EC4",
+        "acquiredAt": "2026-12-12T14:07:20.754Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4727911",
+        "lotCount": 1,
+        "primary": {
+          "code": "77310000-6",
+          "description": "SERVIZI DI PIANTAGIONE E MANUTENZIONE DI ZONE VERDI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 79800,
+        "creation": "2024-10-21",
+        "perfected": "2024-10-21",
+        "publication": "2024-10-23",
+        "deadline": "2024-10-21",
+        "outcomeDate": "2024-10-21",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B3EA5C1795",
+        "acquiredAt": "2026-12-12T14:07:18.100Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8129324",
+        "lotCount": 1,
+        "primary": {
+          "code": "30213000-5",
+          "description": "COMPUTER PERSONALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 38640,
+        "creation": "2024-10-21",
+        "perfected": "2024-10-21",
+        "publication": "2024-10-23",
+        "deadline": "2024-10-21",
+        "outcomeDate": "2024-10-21",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B3F1EB8A5B",
+        "acquiredAt": "2026-12-12T14:09:15.048Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8138442",
+        "lotCount": 1,
+        "primary": {
+          "code": "48760000-3",
+          "description": "PACCHETTI SOFTWARE DI PROTEZIONE DAI VIRUS"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 50487.92,
+        "creation": "2024-10-22",
+        "perfected": "2024-10-22",
+        "publication": "2024-10-23",
+        "deadline": "2024-10-22",
+        "outcomeDate": "2024-10-22",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B3FB746EBB",
+        "acquiredAt": "2026-12-12T14:07:17.273Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_8144466",
+        "lotCount": 1,
+        "primary": {
+          "code": "32551100-1",
+          "description": "CONNESSIONI TELEFONICHE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 12840,
+        "creation": "2024-10-24",
+        "perfected": "2024-10-24",
+        "publication": "2024-10-25",
+        "deadline": "2024-10-24",
+        "outcomeDate": "2024-10-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B3FB826797",
+        "acquiredAt": "2026-12-12T14:07:15.452Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_8144705",
+        "lotCount": 1,
+        "primary": {
+          "code": "32551100-1",
+          "description": "CONNESSIONI TELEFONICHE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 33175,
+        "creation": "2024-10-24",
+        "perfected": "2024-10-24",
+        "publication": "2024-10-25",
+        "deadline": "2024-10-24",
+        "outcomeDate": "2024-10-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B3FC8CA30F",
+        "acquiredAt": "2026-12-12T14:07:13.666Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4756516",
+        "lotCount": 1,
+        "primary": {
+          "code": "63100000-0",
+          "description": "SERVIZI DI MOVIMENTAZIONE, MAGAZZINAGGIO E SERVIZI AFFINI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 24000,
+        "creation": "2024-10-24",
+        "perfected": "2024-10-24",
+        "publication": "2024-10-25",
+        "deadline": "2024-10-24",
+        "outcomeDate": "2024-10-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B3FD5CDFDF",
+        "acquiredAt": "2026-12-12T14:07:12.226Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4747511",
+        "lotCount": 1,
+        "primary": {
+          "code": "45233292-2",
+          "description": "INSTALLAZIONE DI DISPOSITIVI DI SICUREZZA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 45000,
+        "creation": "2024-10-24",
+        "perfected": "2024-10-24",
+        "publication": "2024-10-28",
+        "deadline": "2024-10-24",
+        "outcomeDate": "2024-10-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B40382147A",
+        "acquiredAt": "2026-12-12T14:07:09.575Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_4751222",
+        "lotCount": 1,
+        "primary": {
+          "code": "35110000-8",
+          "description": "ATTREZZATURE ANTINCENDIO, DI SALVATAGGIO E DI SICUREZZA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 8190,
+        "creation": "2024-10-28",
+        "perfected": "2024-10-28",
+        "publication": "2024-10-29",
+        "deadline": "2024-10-28",
+        "outcomeDate": "2024-10-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4055B6DE7",
+        "acquiredAt": "2026-12-12T14:07:09.904Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4771721",
+        "lotCount": 1,
+        "primary": {
+          "code": "71314200-4",
+          "description": "SERVIZI DI GESTIONE ENERGIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "creation": "2024-10-28",
+        "perfected": "2024-10-28",
+        "publication": "2024-10-29",
+        "deadline": "2024-10-28",
+        "outcomeDate": "2024-10-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B414C2AF11",
+        "acquiredAt": "2026-12-12T14:07:06.938Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_4769988",
+        "lotCount": 1,
+        "primary": {
+          "code": "34928220-6",
+          "description": "ELEMENTI PER RECINZIONI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 136000,
+        "creation": "2024-10-31",
+        "perfected": "2024-10-31",
+        "publication": "2024-11-08",
+        "deadline": "2024-10-31",
+        "outcomeDate": "2024-10-31",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4227B6C14",
+        "acquiredAt": "2026-12-12T14:09:10.292Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4789040",
+        "lotCount": 1,
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 65000,
+        "creation": "2024-11-05",
+        "perfected": "2024-11-05",
+        "publication": "2024-11-06",
+        "deadline": "2024-11-05",
+        "outcomeDate": "2024-11-05",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4262AE5B3",
+        "acquiredAt": "2026-12-12T14:07:06.930Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4784293",
+        "lotCount": 1,
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 46000,
+        "creation": "2024-11-06",
+        "perfected": "2024-11-06",
+        "publication": "2024-11-07",
+        "deadline": "2024-11-06",
+        "outcomeDate": "2024-11-06",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B43A3A975A",
+        "acquiredAt": "2026-12-12T14:02:41.763Z",
+        "contractType": "Lavori",
+        "tenderId": "06d09564-0bdb-42a7-ae7e-2ff206caefc8@1555-G-50",
+        "lotCount": 1,
+        "cups": [
+          "C85H22003140002"
+        ],
+        "primary": {
+          "code": "45262500-6",
+          "description": "LAVORI EDILI E DI MURATURA"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 678985.63,
+        "creation": "2024-11-12",
+        "perfected": "2024-11-12",
+        "publication": "2024-11-13",
+        "deadline": "2024-11-28",
+        "outcomeDate": "2025-04-14",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=50"
+      },
+      {
+        "cig": "B43BA70340",
+        "acquiredAt": "2026-12-12T14:07:04.304Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4816512",
+        "lotCount": 1,
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 64950,
+        "creation": "2024-11-12",
+        "perfected": "2024-11-12",
+        "publication": "2024-11-13",
+        "deadline": "2024-11-12",
+        "outcomeDate": "2024-11-12",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B44DD48648",
+        "acquiredAt": "2026-12-12T14:07:04.350Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4818232",
+        "lotCount": 1,
+        "primary": {
+          "code": "71200000-0",
+          "description": "SERVIZI ARCHITETTONICI E SERVIZI AFFINI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 15950,
+        "creation": "2024-11-15",
+        "perfected": "2024-11-15",
+        "publication": "2024-11-19",
+        "deadline": "2024-11-15",
+        "outcomeDate": "2024-11-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B44EC46580",
+        "acquiredAt": "2026-12-12T14:08:15.705Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4801821",
+        "lotCount": 1,
+        "primary": {
+          "code": "85320000-8",
+          "description": "SERVIZI SOCIALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 24816,
+        "creation": "2024-11-18",
+        "perfected": "2024-11-18",
+        "publication": "2024-11-19",
+        "deadline": "2024-11-18",
+        "outcomeDate": "2024-11-18",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B452C584DC",
+        "acquiredAt": "2026-12-12T14:07:02.584Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_4723657",
+        "lotCount": 1,
+        "primary": {
+          "code": "45262522-6",
+          "description": "LAVORI EDILI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 72500,
+        "creation": "2024-11-18",
+        "perfected": "2024-11-18",
+        "publication": "2024-11-19",
+        "deadline": "2024-11-18",
+        "outcomeDate": "2024-11-18",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4550ED51A",
+        "acquiredAt": "2026-12-12T14:07:01.087Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_8192720",
+        "lotCount": 1,
+        "primary": {
+          "code": "71700000-5",
+          "description": "SERVIZI DI MONITORAGGIO E CONTROLLO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 132000,
+        "creation": "2024-11-19",
+        "perfected": "2024-11-19",
+        "publication": "2024-11-20",
+        "deadline": "2024-11-19",
+        "outcomeDate": "2024-11-19",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B46BCA5B8C",
+        "acquiredAt": "2026-12-12T14:07:00.575Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_4857904",
+        "lotCount": 1,
+        "primary": {
+          "code": "37441000-1",
+          "description": "ATTREZZATURE PER ALLENAMENTO AEROBICO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 29900,
+        "creation": "2024-11-22",
+        "perfected": "2024-11-22",
+        "publication": "2024-11-25",
+        "deadline": "2024-11-22",
+        "outcomeDate": "2024-11-22",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B46F03153D",
+        "acquiredAt": "2026-12-12T14:06:58.863Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4846795",
+        "lotCount": 1,
+        "primary": {
+          "code": "50750000-7",
+          "description": "SERVIZI DI MANUTENZIONE DI ASCENSORI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 16050.96,
+        "creation": "2024-11-25",
+        "perfected": "2024-11-25",
+        "publication": "2024-11-26",
+        "deadline": "2024-11-25",
+        "outcomeDate": "2024-11-25",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B470341059",
+        "acquiredAt": "2026-12-12T14:08:14.659Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_4859195",
+        "lotCount": 1,
+        "cui": "L00301390795202300004",
+        "cups": [
+          "C87G22001010001"
+        ],
+        "primary": {
+          "code": "45312000-7",
+          "description": "LAVORI DI INSTALLAZIONE DI SISTEMI DI ALLARME E DI ANTENNE"
+        },
+        "procedure": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+        "tender": 176500,
+        "creation": "2024-11-25",
+        "perfected": "2024-11-25",
+        "publication": "2024-11-25",
+        "deadline": "2024-12-23",
+        "outcomeDate": "2025-09-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B47CD2D1EF",
+        "acquiredAt": "2026-12-12T14:08:13.932Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4863478",
+        "lotCount": 1,
+        "primary": {
+          "code": "50413200-5",
+          "description": "SERVIZI DI RIPARAZIONE E MANUTENZIONE DI IMPIANTI ANTINCENDIO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 10430,
+        "creation": "2024-11-27",
+        "perfected": "2024-11-27",
+        "publication": "2024-11-28",
+        "deadline": "2024-11-27",
+        "outcomeDate": "2024-11-27",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B483B94D49",
+        "acquiredAt": "2026-12-12T14:08:12.440Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_4874272",
+        "lotCount": 1,
+        "primary": {
+          "code": "22113000-5",
+          "description": "LIBRI PER BIBLIOTECA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 9517.2,
+        "creation": "2024-11-28",
+        "perfected": "2024-11-28",
+        "publication": "2024-11-29",
+        "deadline": "2024-11-28",
+        "outcomeDate": "2024-11-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B492FC4FD1",
+        "acquiredAt": "2026-12-12T14:06:57.157Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4883562",
+        "lotCount": 1,
+        "primary": {
+          "code": "92000000-1",
+          "description": "SERVIZI RICREATIVI, CULTURALI E SPORTIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 71000,
+        "creation": "2024-12-02",
+        "perfected": "2024-12-02",
+        "publication": "2024-12-04",
+        "deadline": "2024-12-02",
+        "outcomeDate": "2024-12-02",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B493159E09",
+        "acquiredAt": "2026-12-12T14:06:56.576Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4824267",
+        "lotCount": 1,
+        "primary": {
+          "code": "71200000-0",
+          "description": "SERVIZI ARCHITETTONICI E SERVIZI AFFINI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 15000,
+        "creation": "2024-12-03",
+        "perfected": "2024-12-03",
+        "publication": "2024-12-04",
+        "deadline": "2024-12-03",
+        "outcomeDate": "2024-12-03",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B498458B9E",
+        "acquiredAt": "2026-12-12T14:06:52.884Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4828216",
+        "lotCount": 1,
+        "cups": [
+          "C86F24000180006"
+        ],
+        "primary": {
+          "code": "71221000-3",
+          "description": "SERVIZI DI PROGETTAZIONE DI EDIFICI"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 208315.73,
+        "creation": "2024-12-03",
+        "perfected": "2024-12-03",
+        "publication": "2024-12-09",
+        "deadline": "2024-12-03",
+        "outcomeDate": "2024-12-03",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B498EC12DB",
+        "acquiredAt": "2026-12-12T14:08:11.212Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8235182",
+        "lotCount": 1,
+        "primary": {
+          "code": "34711200-6",
+          "description": "AEROMOBILI SENZA PILOTA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 10500,
+        "creation": "2024-12-03",
+        "perfected": "2024-12-03",
+        "publication": "2024-12-04",
+        "deadline": "2024-12-03",
+        "outcomeDate": "2024-12-03",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B49965A7EA",
+        "acquiredAt": "2026-12-12T14:06:54.527Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8235203",
+        "lotCount": 1,
+        "primary": {
+          "code": "34144000-8",
+          "description": "AUTOVEICOLI PER USI SPECIALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 10665.7,
+        "creation": "2024-12-03",
+        "perfected": "2024-12-03",
+        "publication": "2024-12-04",
+        "deadline": "2024-12-03",
+        "outcomeDate": "2024-12-03",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B49A4A7512",
+        "acquiredAt": "2026-12-12T14:06:54.481Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_8235456",
+        "lotCount": 1,
+        "primary": {
+          "code": "72320000-4",
+          "description": "SERVIZI DI BANCHE DATI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 6570,
+        "creation": "2024-12-03",
+        "perfected": "2024-12-03",
+        "publication": "2024-12-05",
+        "deadline": "2024-12-03",
+        "outcomeDate": "2024-12-03",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B49EDA72E6",
+        "acquiredAt": "2026-12-12T14:06:53.783Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4866485",
+        "lotCount": 1,
+        "primary": {
+          "code": "79221000-9",
+          "description": "SERVIZI DI CONSULENZA FISCALE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 85800,
+        "creation": "2024-12-04",
+        "perfected": "2024-12-04",
+        "publication": "2024-12-05",
+        "deadline": "2024-12-04",
+        "outcomeDate": "2024-12-04",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4A8CE6CE1",
+        "acquiredAt": "2026-12-12T14:07:51.339Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4836834",
+        "lotCount": 1,
+        "cups": [
+          "C86F24000150006"
+        ],
+        "primary": {
+          "code": "71240000-2",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E PIANIFICAZIONE"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 211537.1,
+        "creation": "2024-12-05",
+        "perfected": "2024-12-05",
+        "publication": "2024-12-09",
+        "deadline": "2024-12-05",
+        "outcomeDate": "2024-12-05",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4B86ABAAA",
+        "acquiredAt": "2026-12-12T14:06:51.841Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4924078",
+        "lotCount": 1,
+        "cui": "S00301390795202200021",
+        "primary": {
+          "code": "79956000-0",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI FIERE ED ESPOSIZIONI"
+        },
+        "procedure": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+        "tender": 135116.66,
+        "creation": "2024-12-11",
+        "perfected": "2024-12-11",
+        "publication": "2024-12-11",
+        "deadline": "2024-12-27"
+      },
+      {
+        "cig": "B4BA6D98E1",
+        "acquiredAt": "2026-12-12T14:06:51.814Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4917762",
+        "lotCount": 1,
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 68500,
+        "creation": "2024-12-11",
+        "perfected": "2024-12-11",
+        "publication": "2024-12-12",
+        "deadline": "2024-12-11",
+        "outcomeDate": "2024-12-11",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4BBD1FA51",
+        "acquiredAt": "2026-12-12T14:08:09.350Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_4905407",
+        "lotCount": 1,
+        "cups": [
+          "C89I22001520003"
+        ],
+        "primary": {
+          "code": "39290000-1",
+          "description": "ARREDAMENTO VARIO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 34000,
+        "creation": "2024-12-11",
+        "perfected": "2024-12-11",
+        "publication": "2024-12-12",
+        "deadline": "2024-12-11",
+        "outcomeDate": "2024-12-11",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4DF607441",
+        "acquiredAt": "2026-12-12T14:06:49.674Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4938467",
+        "lotCount": 1,
+        "cups": [
+          "C89J24002950004"
+        ],
+        "primary": {
+          "code": "71354300-7",
+          "description": "SERVIZI CATASTALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 138105,
+        "creation": "2024-12-17",
+        "perfected": "2024-12-17",
+        "publication": "2024-12-18",
+        "deadline": "2024-12-17",
+        "outcomeDate": "2024-12-17",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4E32E2C71",
+        "acquiredAt": "2026-12-12T14:06:49.820Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8275768",
+        "lotCount": 1,
+        "primary": {
+          "code": "32422000-7",
+          "description": "COMPONENTI DI RETE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 51389,
+        "creation": "2024-12-17",
+        "perfected": "2024-12-17",
+        "publication": "2024-12-18",
+        "deadline": "2024-12-17",
+        "outcomeDate": "2024-12-17",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4E34A7248",
+        "acquiredAt": "2026-12-12T14:06:46.971Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4947530",
+        "lotCount": 1,
+        "primary": {
+          "code": "71631400-4",
+          "description": "SERVIZI DI ISPEZIONE TECNICA DI OPERE DI INGEGNERIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 10837.05,
+        "creation": "2024-12-17",
+        "perfected": "2024-12-17",
+        "publication": "2024-12-24",
+        "deadline": "2024-12-17",
+        "outcomeDate": "2024-12-17",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4E388C906",
+        "acquiredAt": "2026-12-12T14:06:48.899Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4918009",
+        "lotCount": 1,
+        "primary": {
+          "code": "66500000-5",
+          "description": "SERVIZI ASSICURATIVI E PENSIONISTICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 45000,
+        "creation": "2024-12-17",
+        "perfected": "2024-12-17",
+        "publication": "2024-12-20",
+        "deadline": "2024-12-17",
+        "outcomeDate": "2024-12-17",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B4F05C64C2",
+        "acquiredAt": "2026-12-12T14:06:47.579Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_4928810",
+        "lotCount": 1,
+        "primary": {
+          "code": "35811200-4",
+          "description": "UNIFORMI PER LA POLIZIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 44180,
+        "creation": "2024-12-22",
+        "perfected": "2024-12-22",
+        "publication": "2024-12-23",
+        "deadline": "2024-12-22",
+        "outcomeDate": "2024-12-22",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B5058C4388",
+        "acquiredAt": "2026-12-12T14:06:44.627Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_4976287",
+        "lotCount": 1,
+        "primary": {
+          "code": "45233140-2",
+          "description": "LAVORI STRADALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 134474.91,
+        "creation": "2024-12-27",
+        "perfected": "2024-12-27",
+        "publication": "2024-12-30",
+        "deadline": "2024-12-27",
+        "outcomeDate": "2024-12-27",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B506125DA1",
+        "acquiredAt": "2026-12-12T14:06:43.837Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_4975356",
+        "lotCount": 1,
+        "primary": {
+          "code": "45246000-3",
+          "description": "LAVORI DI REGOLAZIONE DI CORSI D'ACQUA E DI CONTROLLO DELLE PIENE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 58000,
+        "creation": "2024-12-27",
+        "perfected": "2024-12-27",
+        "publication": "2024-12-30",
+        "deadline": "2024-12-27",
+        "outcomeDate": "2024-12-27",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B50718C6C3",
+        "acquiredAt": "2026-12-12T14:06:46.015Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4976128",
+        "lotCount": 1,
+        "cups": [
+          "C82D24000280004"
+        ],
+        "primary": {
+          "code": "71311200-3",
+          "description": "SERVIZI DI CONSULENZA IN SISTEMI DI TRASPORTO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 138583,
+        "creation": "2024-12-27",
+        "perfected": "2024-12-27",
+        "publication": "2024-12-31",
+        "deadline": "2024-12-27",
+        "outcomeDate": "2024-12-27",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B50C0F7071",
+        "acquiredAt": "2026-12-12T14:06:42.320Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4977347",
+        "lotCount": 1,
+        "primary": {
+          "code": "71351810-4",
+          "description": "SERVIZI TOPOGRAFICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 22200,
+        "creation": "2024-12-30",
+        "perfected": "2024-12-30",
+        "publication": "2024-12-31",
+        "deadline": "2024-12-30",
+        "outcomeDate": "2024-12-30",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B50CC81627",
+        "acquiredAt": "2026-12-12T14:06:40.465Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4973544",
+        "lotCount": 1,
+        "primary": {
+          "code": "79412000-5",
+          "description": "SERVIZI DI CONSULENZA DI GESTIONE FINANZIARIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 77754.1,
+        "creation": "2024-12-30",
+        "perfected": "2024-12-30",
+        "publication": "2024-12-31",
+        "deadline": "2024-12-30",
+        "outcomeDate": "2024-12-30",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B50D471304",
+        "acquiredAt": "2026-12-12T14:06:40.475Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4973293",
+        "lotCount": 1,
+        "primary": {
+          "code": "32333200-8",
+          "description": "VIDEOCAMERE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 64000,
+        "creation": "2024-12-30",
+        "perfected": "2024-12-30",
+        "publication": "2024-12-31",
+        "deadline": "2024-12-30",
+        "outcomeDate": "2024-12-30",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B50D7ADE4A",
+        "acquiredAt": "2026-12-12T14:06:38.356Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4974552",
+        "lotCount": 1,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 58240,
+        "creation": "2024-12-30",
+        "perfected": "2024-12-30",
+        "publication": "2024-12-31",
+        "deadline": "2024-12-30",
+        "outcomeDate": "2024-12-30",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B50D961619",
+        "acquiredAt": "2026-12-12T14:06:39.310Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4950859",
+        "lotCount": 1,
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 13500,
+        "creation": "2024-12-30",
+        "perfected": "2024-12-30",
+        "publication": "2024-12-31",
+        "deadline": "2024-12-30",
+        "outcomeDate": "2024-12-30",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B512359096",
+        "acquiredAt": "2026-12-12T14:06:37.693Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_4980845",
+        "lotCount": 1,
+        "primary": {
+          "code": "45233141-9",
+          "description": "LAVORI DI MANUTENZIONE STRADALE"
+        },
+        "procedure": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+        "tender": 377120.52,
+        "creation": "2024-12-31",
+        "perfected": "2024-12-31",
+        "invitation": "2024-12-31",
+        "publication": "2024-12-31",
+        "deadline": "2025-01-20",
+        "outcomeDate": "2025-05-20",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B512AF14D2",
+        "acquiredAt": "2026-12-12T14:01:34.989Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4980842",
+        "lotCount": 1,
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 17000,
+        "creation": "2024-12-31",
+        "perfected": "2024-12-31",
+        "deadline": "2024-12-31",
+        "outcomeDate": "2024-12-31",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B5172DCE0C",
+        "acquiredAt": "2026-12-12T14:08:06.909Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4982684",
+        "lotCount": 1,
+        "cups": [
+          "C83I22000170006"
+        ],
+        "primary": {
+          "code": "71247000-1",
+          "description": "SUPERVISIONE DI LAVORI DI COSTRUZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 30114.51,
+        "creation": "2025-01-03",
+        "perfected": "2025-01-03",
+        "publication": "2025-01-07",
+        "deadline": "2025-01-03",
+        "outcomeDate": "2025-01-03",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B53DF98D14",
+        "acquiredAt": "2026-12-12T14:06:28.129Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_4987678",
+        "lotCount": 1,
+        "primary": {
+          "code": "72600000-6",
+          "description": "SERVIZI DI CONSULENZA E ASSISTENZA INFORMATICA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 23668,
+        "creation": "2025-01-17",
+        "perfected": "2025-01-17",
+        "publication": "2025-01-20",
+        "deadline": "2025-01-17",
+        "outcomeDate": "2025-01-17",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B54AF21088",
+        "acquiredAt": "2026-12-12T14:06:29.021Z",
+        "contractType": "Lavori",
+        "tenderId": "9e34936c-f2b9-4f65-a184-b06d92341a62@1555-G-83",
+        "lotCount": 1,
+        "cups": [
+          "C83G22001170002"
+        ],
+        "primary": {
+          "code": "45454000-4",
+          "description": "LAVORI DI RISTRUTTURAZIONE"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 1239606.91,
+        "creation": "2025-01-21",
+        "perfected": "2025-01-21",
+        "publication": "2025-01-23",
+        "deadline": "2025-02-10",
+        "outcomeDate": "2025-03-27",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=83"
+      },
+      {
+        "cig": "B55963D833",
+        "acquiredAt": "2026-12-12T14:06:27.889Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5026497",
+        "lotCount": 1,
+        "primary": {
+          "code": "92610000-0",
+          "description": "SERVIZI DI GESTIONE DI IMPIANTI SPORTIVI"
+        },
+        "procedure": "PROCEDURA DI GARA",
+        "tender": 3000,
+        "creation": "2025-01-24",
+        "perfected": "2025-01-24",
+        "publication": "2025-01-27",
+        "deadline": "2025-02-27"
+      },
+      {
+        "cig": "B559863E11",
+        "acquiredAt": "2026-12-12T14:06:25.484Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5026503",
+        "lotCount": 1,
+        "primary": {
+          "code": "92610000-0",
+          "description": "SERVIZI DI GESTIONE DI IMPIANTI SPORTIVI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 3000,
+        "creation": "2025-01-24",
+        "perfected": "2025-01-24",
+        "publication": "2025-01-27",
+        "deadline": "2025-02-27"
+      },
+      {
+        "cig": "B5643F0F85",
+        "acquiredAt": "2026-12-12T14:06:25.484Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5020242",
+        "lotCount": 1,
+        "primary": {
+          "code": "42933000-5",
+          "description": "DISTRIBUTORI AUTOMATICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 10501,
+        "creation": "2025-01-28",
+        "perfected": "2025-01-28",
+        "publication": "2025-01-29",
+        "deadline": "2025-01-28",
+        "outcomeDate": "2025-01-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B595309B14",
+        "acquiredAt": "2026-12-12T14:01:35.718Z",
+        "contractType": "Servizi",
+        "tenderId": "PCP-20250211-03838",
+        "lotCount": 1,
+        "primary": {
+          "code": "50112200-5",
+          "description": "SERVIZI DI MANUTENZIONE DI AUTOMOBILI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 1813.36,
+        "creation": "2025-02-11",
+        "perfected": "2025-02-11",
+        "publication": "2025-02-11",
+        "deadline": "2025-02-11",
+        "outcomeDate": "2025-02-11",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B5AB20E6BA",
+        "acquiredAt": "2026-12-12T14:06:23.956Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5057726",
+        "lotCount": 1,
+        "cups": [
+          "C86C22000080009"
+        ],
+        "primary": {
+          "code": "71000000-8",
+          "description": "SERVIZI ARCHITETTONICI, DI COSTRUZIONE, INGEGNERIA E ISPEZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 31590,
+        "creation": "2025-02-17",
+        "perfected": "2025-02-17",
+        "publication": "2025-02-18",
+        "deadline": "2025-02-17",
+        "outcomeDate": "2025-02-17",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B5AB395963",
+        "acquiredAt": "2026-12-12T14:06:20.611Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5094888",
+        "lotCount": 1,
+        "primary": {
+          "code": "79220000-2",
+          "description": "SERVIZI FISCALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 500,
+        "creation": "2025-02-17",
+        "perfected": "2025-02-17",
+        "publication": "2025-02-18",
+        "deadline": "2025-02-17",
+        "outcomeDate": "2025-02-17",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B5BD8D264A",
+        "acquiredAt": "2026-12-12T14:06:21.107Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_4956612",
+        "lotCount": 1,
+        "primary": {
+          "code": "45331000-6",
+          "description": "LAVORI DI INSTALLAZIONE DI IMPIANTI DI RISCALDAMENTO, VENTILAZIONE E CLIMATIZZAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 28495,
+        "creation": "2025-02-20",
+        "perfected": "2025-02-20",
+        "publication": "2025-02-21",
+        "deadline": "2025-02-20",
+        "outcomeDate": "2025-02-20",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B5C106C88E",
+        "acquiredAt": "2026-12-12T14:06:18.179Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5104807",
+        "lotCount": 1,
+        "cups": [
+          "C85E22000270009"
+        ],
+        "primary": {
+          "code": "71000000-8",
+          "description": "SERVIZI ARCHITETTONICI, DI COSTRUZIONE, INGEGNERIA E ISPEZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 77000,
+        "creation": "2025-02-21",
+        "perfected": "2025-02-21",
+        "publication": "2025-02-24",
+        "deadline": "2025-02-21",
+        "outcomeDate": "2025-02-21",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B5D9960EFE",
+        "acquiredAt": "2026-12-12T14:06:19.538Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5042797",
+        "lotCount": 1,
+        "cups": [
+          "C86F22000160009"
+        ],
+        "primary": {
+          "code": "71335000-5",
+          "description": "STUDI DI INGEGNERIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 57811.56,
+        "creation": "2025-02-28",
+        "perfected": "2025-02-28",
+        "publication": "2025-03-03",
+        "deadline": "2025-02-28",
+        "outcomeDate": "2025-02-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B5DCA82AB1",
+        "acquiredAt": "2026-12-12T14:06:17.499Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5110756",
+        "lotCount": 1,
+        "cups": [
+          "C85H22003140002"
+        ],
+        "primary": {
+          "code": "39100000-3",
+          "description": "MOBILI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 12400,
+        "creation": "2025-02-28",
+        "perfected": "2025-02-28",
+        "publication": "2025-03-03",
+        "deadline": "2025-02-28",
+        "outcomeDate": "2025-02-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B5E1FED7EA",
+        "acquiredAt": "2026-12-12T14:06:14.815Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5152579",
+        "lotCount": 1,
+        "cups": [
+          "C85E24000220006"
+        ],
+        "primary": {
+          "code": "45223000-6",
+          "description": "LAVORI DI COSTRUZIONE DI STRUTTURE EDILI"
+        },
+        "procedure": "PROCEDURA RISTRETTA",
+        "tender": 391000,
+        "creation": "2025-03-03",
+        "perfected": "2025-03-03",
+        "publication": "2025-03-04",
+        "deadline": "2025-03-19"
+      },
+      {
+        "cig": "B5E30AA802",
+        "acquiredAt": "2026-12-12T14:06:14.809Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5094456",
+        "lotCount": 1,
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "72222300-0",
+          "description": "SERVIZI DI TECNOLOGIA DELL'INFORMAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 130000,
+        "creation": "2025-03-04",
+        "perfected": "2025-03-04",
+        "publication": "2025-03-05",
+        "deadline": "2025-03-04",
+        "outcomeDate": "2025-03-04",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B608331699",
+        "acquiredAt": "2026-12-12T14:06:13.660Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5172708",
+        "lotCount": 1,
+        "primary": {
+          "code": "50750000-7",
+          "description": "SERVIZI DI MANUTENZIONE DI ASCENSORI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 53513,
+        "creation": "2025-03-13",
+        "perfected": "2025-03-13",
+        "publication": "2025-03-14",
+        "deadline": "2025-03-13",
+        "outcomeDate": "2025-03-13",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B61B7DAD7B",
+        "acquiredAt": "2026-12-12T14:06:10.733Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5169372",
+        "lotCount": 1,
+        "cups": [
+          "C88I21000370001"
+        ],
+        "primary": {
+          "code": "71356200-0",
+          "description": "SERVIZI DI ASSISTENZA TECNICA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 125010.92,
+        "creation": "2025-03-18",
+        "perfected": "2025-03-18",
+        "publication": "2025-03-20",
+        "deadline": "2025-03-18",
+        "outcomeDate": "2025-03-18",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B63775A764",
+        "acquiredAt": "2026-12-12T14:06:11.436Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_8464782",
+        "lotCount": 1,
+        "primary": {
+          "code": "72000000-5",
+          "description": "SERVIZI INFORMATICI: CONSULENZA, SVILUPPO DI SOFTWARE, INTERNET E SUPPORTO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 15500,
+        "creation": "2025-03-26",
+        "perfected": "2025-03-26",
+        "publication": "2025-03-27",
+        "deadline": "2025-03-26",
+        "outcomeDate": "2025-03-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B63A87D3EA",
+        "acquiredAt": "2026-12-12T14:02:43.452Z",
+        "contractType": "Lavori",
+        "tenderId": "PCP-20250326-13107",
+        "lotCount": 1,
+        "frameworkCig": "B280C7CFC7",
+        "cups": [
+          "C86F24000150006"
+        ],
+        "primary": {
+          "code": "45454000-4",
+          "description": "LAVORI DI RISTRUTTURAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 790570.99,
+        "creation": "2025-03-26",
+        "perfected": "2025-03-26",
+        "publication": "2025-03-26",
+        "deadline": "2025-03-26",
+        "outcomeDate": "2025-03-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B640D394D8",
+        "acquiredAt": "2026-12-12T14:06:10.508Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5212675",
+        "lotCount": 1,
+        "primary": {
+          "code": "50750000-7",
+          "description": "SERVIZI DI MANUTENZIONE DI ASCENSORI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 5627.48,
+        "creation": "2025-03-28",
+        "perfected": "2025-03-28",
+        "publication": "2025-03-31",
+        "deadline": "2025-03-28",
+        "outcomeDate": "2025-03-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B64F689DF0",
+        "acquiredAt": "2026-12-12T14:06:06.978Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_8472628",
+        "lotCount": 1,
+        "cups": [
+          "C51F24004830006"
+        ],
+        "primary": {
+          "code": "72000000-5",
+          "description": "SERVIZI INFORMATICI: CONSULENZA, SVILUPPO DI SOFTWARE, INTERNET E SUPPORTO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 9000,
+        "creation": "2025-04-01",
+        "perfected": "2025-04-01",
+        "publication": "2025-04-02",
+        "deadline": "2025-04-01",
+        "outcomeDate": "2025-04-01",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B69F49F3AE",
+        "acquiredAt": "2026-12-12T14:06:06.977Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5299460",
+        "lotCount": 1,
+        "primary": {
+          "code": "64110000-0",
+          "description": "SERVIZI POSTALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 8100,
+        "creation": "2025-04-24",
+        "perfected": "2025-04-24",
+        "publication": "2025-04-28",
+        "deadline": "2025-04-24",
+        "outcomeDate": "2025-04-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B6AB2C2B8D",
+        "acquiredAt": "2026-12-12T14:06:06.057Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5312028",
+        "lotCount": 1,
+        "primary": {
+          "code": "45233290-8",
+          "description": "INSTALLAZIONE DI CARTELLI STRADALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 15960,
+        "creation": "2025-04-29",
+        "perfected": "2025-04-29",
+        "publication": "2025-05-02",
+        "deadline": "2025-04-29",
+        "outcomeDate": "2025-04-29",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B6AB2E9BBC",
+        "acquiredAt": "2026-12-12T14:06:03.349Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5311728",
+        "lotCount": 1,
+        "primary": {
+          "code": "98392000-7",
+          "description": "SERVIZI DI TRASLOCO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 24900,
+        "creation": "2025-04-29",
+        "perfected": "2025-04-29",
+        "publication": "2025-05-02",
+        "deadline": "2025-04-29",
+        "outcomeDate": "2025-04-29",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B6B7066AA1",
+        "acquiredAt": "2026-12-12T14:06:03.354Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5296088",
+        "lotCount": 1,
+        "cups": [
+          "C88I21000370001"
+        ],
+        "primary": {
+          "code": "71632000-7",
+          "description": "SERVIZI DI COLLAUDO TECNICO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 95894.58,
+        "creation": "2025-05-05",
+        "perfected": "2025-05-05",
+        "publication": "2025-05-06",
+        "deadline": "2025-05-05",
+        "outcomeDate": "2025-05-05",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B6C501D828",
+        "acquiredAt": "2026-12-12T14:06:01.366Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5316048",
+        "lotCount": 1,
+        "cups": [
+          "C84J22000090009"
+        ],
+        "primary": {
+          "code": "71000000-8",
+          "description": "SERVIZI ARCHITETTONICI, DI COSTRUZIONE, INGEGNERIA E ISPEZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 127530,
+        "creation": "2025-05-08",
+        "perfected": "2025-05-08",
+        "publication": "2025-05-09",
+        "deadline": "2025-05-08",
+        "outcomeDate": "2025-05-08",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B6E1605B6D",
+        "acquiredAt": "2026-12-12T14:05:59.429Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5357821",
+        "lotCount": 1,
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 44500,
+        "creation": "2025-05-15",
+        "perfected": "2025-05-15",
+        "publication": "2025-05-16",
+        "deadline": "2025-05-15",
+        "outcomeDate": "2025-05-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B6E1E25FE4",
+        "acquiredAt": "2026-12-12T14:05:59.445Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5356243",
+        "lotCount": 1,
+        "cups": [
+          "C83I22000170006"
+        ],
+        "primary": {
+          "code": "71000000-8",
+          "description": "SERVIZI ARCHITETTONICI, DI COSTRUZIONE, INGEGNERIA E ISPEZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 16876.14,
+        "creation": "2025-05-15",
+        "perfected": "2025-05-15",
+        "publication": "2025-05-16",
+        "deadline": "2025-05-15",
+        "outcomeDate": "2025-05-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B6E2FA2E6E",
+        "acquiredAt": "2026-12-12T14:08:06.384Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5352570",
+        "lotCount": 1,
+        "primary": {
+          "code": "90911200-8",
+          "description": "SERVIZI DI PULIZIA DI EDIFICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 6000,
+        "creation": "2025-05-15",
+        "perfected": "2025-05-15",
+        "publication": "2025-05-19",
+        "deadline": "2025-05-15",
+        "outcomeDate": "2025-05-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B6E8ABFED4",
+        "acquiredAt": "2026-12-12T14:05:56.483Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5353445",
+        "lotCount": 1,
+        "primary": {
+          "code": "30199770-8",
+          "description": "BUONI PASTO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 95000,
+        "creation": "2025-05-19",
+        "perfected": "2025-05-19",
+        "publication": "2025-05-20",
+        "deadline": "2025-05-19",
+        "outcomeDate": "2025-05-19",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B705577AC9",
+        "acquiredAt": "2026-12-12T14:05:54.601Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5391887",
+        "lotCount": 1,
+        "primary": {
+          "code": "45233141-9",
+          "description": "LAVORI DI MANUTENZIONE STRADALE"
+        },
+        "procedure": "PROCEDURA RISTRETTA",
+        "tender": 420000,
+        "creation": "2025-05-26",
+        "perfected": "2025-05-26",
+        "invitation": "2025-06-23",
+        "publication": "2025-05-26",
+        "deadline": "2025-06-11",
+        "outcomeDate": "2025-08-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B70D991E47",
+        "acquiredAt": "2026-12-12T14:05:53.192Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5395396",
+        "lotCount": 1,
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 20500,
+        "creation": "2025-05-28",
+        "perfected": "2025-05-28",
+        "publication": "2025-05-29",
+        "deadline": "2025-05-28",
+        "outcomeDate": "2025-05-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B714EE726F",
+        "acquiredAt": "2026-12-12T14:05:51.593Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5364472",
+        "lotCount": 1,
+        "primary": {
+          "code": "45120000-4",
+          "description": "TRIVELLAZIONI E PERFORAZIONI DI SONDAGGIO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 32487.29,
+        "creation": "2025-05-29",
+        "perfected": "2025-05-29",
+        "publication": "2025-05-30",
+        "deadline": "2025-05-29",
+        "outcomeDate": "2025-05-29",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B731D7F103",
+        "acquiredAt": "2026-12-12T14:05:49.022Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5380111",
+        "lotCount": 1,
+        "primary": {
+          "code": "44113610-4",
+          "description": "BITUME"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 44660.5,
+        "creation": "2025-06-09",
+        "perfected": "2025-06-09",
+        "publication": "2025-06-10",
+        "deadline": "2025-06-09",
+        "outcomeDate": "2025-06-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B74D364DAB",
+        "acquiredAt": "2026-12-12T14:05:47.777Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5439540",
+        "lotCount": 1,
+        "primary": {
+          "code": "79211000-6",
+          "description": "SERVIZI DI CONTABILITÀ"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 51500,
+        "creation": "2025-06-17",
+        "perfected": "2025-06-17",
+        "publication": "2025-06-18",
+        "deadline": "2025-06-17",
+        "outcomeDate": "2025-06-17",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B752A31F04",
+        "acquiredAt": "2026-12-12T14:05:46.372Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8606291",
+        "lotCount": 1,
+        "primary": {
+          "code": "34114200-1",
+          "description": "AUTOVEICOLI DELLA POLIZIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 6100,
+        "creation": "2025-06-18",
+        "perfected": "2025-06-18",
+        "publication": "2025-06-19",
+        "deadline": "2025-06-18",
+        "outcomeDate": "2025-06-18",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B766B8494C",
+        "acquiredAt": "2026-12-12T14:05:43.634Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5250308",
+        "lotCount": 1,
+        "cups": [
+          "C85H22003140002"
+        ],
+        "primary": {
+          "code": "32351000-8",
+          "description": "ACCESSORI DI APPARECCHIATURE AUDIO E VIDEO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 25558,
+        "creation": "2025-06-24",
+        "perfected": "2025-06-24",
+        "publication": "2025-06-25",
+        "deadline": "2025-06-24",
+        "outcomeDate": "2025-06-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B76C806050",
+        "acquiredAt": "2026-12-12T14:05:42.014Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5454373",
+        "lotCount": 1,
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "79411000-8",
+          "description": "SERVIZI GENERALI DI CONSULENZA GESTIONALE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 63521.6,
+        "creation": "2025-06-26",
+        "perfected": "2025-06-26",
+        "publication": "2025-06-27",
+        "deadline": "2025-06-26",
+        "outcomeDate": "2025-06-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B774CF96E0",
+        "acquiredAt": "2026-12-12T14:05:41.300Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5251425",
+        "lotCount": 1,
+        "cups": [
+          "C85H22003140002"
+        ],
+        "primary": {
+          "code": "39721000-2",
+          "description": "APPARECCHI DOMESTICI PER CUCINARE O RISCALDARE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 139822,
+        "creation": "2025-06-27",
+        "perfected": "2025-06-27",
+        "publication": "2025-06-30",
+        "deadline": "2025-06-27",
+        "outcomeDate": "2025-06-27",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7849546F5",
+        "acquiredAt": "2026-12-12T14:05:37.239Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5459326",
+        "lotCount": 1,
+        "primary": {
+          "code": "34992200-9",
+          "description": "SEGNALETICA STRADALE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 90135,
+        "creation": "2025-07-03",
+        "perfected": "2025-07-03",
+        "publication": "2025-07-04",
+        "deadline": "2025-07-03",
+        "outcomeDate": "2025-07-03",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B787361A83",
+        "acquiredAt": "2026-12-12T14:05:36.184Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5250954",
+        "lotCount": 1,
+        "cups": [
+          "C85H22003140002"
+        ],
+        "primary": {
+          "code": "39314000-6",
+          "description": "ATTREZZATURA PER CUCINA INDUSTRIALE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 50202,
+        "creation": "2025-07-03",
+        "perfected": "2025-07-03",
+        "publication": "2025-07-04",
+        "deadline": "2025-07-03",
+        "outcomeDate": "2025-07-03",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B791E65AE9",
+        "acquiredAt": "2026-12-12T14:05:35.543Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5251331",
+        "lotCount": 1,
+        "cups": [
+          "C85H22003140002"
+        ],
+        "primary": {
+          "code": "39314000-6",
+          "description": "ATTREZZATURA PER CUCINA INDUSTRIALE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 139963,
+        "creation": "2025-07-08",
+        "perfected": "2025-07-08",
+        "publication": "2025-07-09",
+        "deadline": "2025-07-08",
+        "outcomeDate": "2025-07-08",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B794E31C60",
+        "acquiredAt": "2026-12-12T14:01:45.648Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5465398",
+        "lotCount": 1,
+        "primary": {
+          "code": "90921000-9",
+          "description": "SERVIZI DI DISINFEZIONE E DISINFESTAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 49181.5,
+        "creation": "2025-07-09",
+        "perfected": "2025-07-09",
+        "publication": "2025-07-16",
+        "deadline": "2025-07-09",
+        "outcomeDate": "2025-07-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7993E0D95",
+        "acquiredAt": "2026-12-12T14:05:06.532Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5498693",
+        "lotCount": 1,
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 9800,
+        "creation": "2025-07-10",
+        "perfected": "2025-07-10",
+        "publication": "2025-08-01",
+        "deadline": "2025-07-10",
+        "outcomeDate": "2025-07-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B79A77AA92",
+        "acquiredAt": "2026-12-12T14:05:30.486Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5503882",
+        "lotCount": 7,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 27819.25,
+        "creation": "2025-07-10",
+        "perfected": "2025-07-10",
+        "publication": "2025-07-11",
+        "deadline": "2025-07-10",
+        "outcomeDate": "2025-07-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B79A77BB65",
+        "acquiredAt": "2026-12-12T14:05:28.123Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5503882",
+        "lotCount": 7,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 5375,
+        "creation": "2025-07-10",
+        "perfected": "2025-07-10",
+        "publication": "2025-07-11",
+        "deadline": "2025-07-10",
+        "outcomeDate": "2025-07-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B79A77CC38",
+        "acquiredAt": "2026-12-12T14:05:29.328Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5503882",
+        "lotCount": 7,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 30500,
+        "creation": "2025-07-10",
+        "perfected": "2025-07-10",
+        "publication": "2025-07-11",
+        "deadline": "2025-07-10",
+        "outcomeDate": "2025-07-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B79A77DD0B",
+        "acquiredAt": "2026-12-12T14:05:21.634Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5503882",
+        "lotCount": 7,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 2440,
+        "creation": "2025-07-10",
+        "perfected": "2025-07-10",
+        "publication": "2025-07-11",
+        "deadline": "2025-07-10",
+        "outcomeDate": "2025-07-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B79A77EDDE",
+        "acquiredAt": "2026-12-12T14:05:19.579Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5503882",
+        "lotCount": 7,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 12600,
+        "creation": "2025-07-10",
+        "perfected": "2025-07-10",
+        "publication": "2025-07-11",
+        "deadline": "2025-07-10",
+        "outcomeDate": "2025-07-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B79A77FEB1",
+        "acquiredAt": "2026-12-12T14:05:19.429Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5503882",
+        "lotCount": 7,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 12000,
+        "creation": "2025-07-10",
+        "perfected": "2025-07-10",
+        "publication": "2025-07-11",
+        "deadline": "2025-07-10",
+        "outcomeDate": "2025-07-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B79A780F84",
+        "acquiredAt": "2026-12-12T14:05:16.742Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5503882",
+        "lotCount": 7,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 6250,
+        "creation": "2025-07-10",
+        "perfected": "2025-07-10",
+        "publication": "2025-07-11",
+        "deadline": "2025-07-10",
+        "outcomeDate": "2025-07-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7A14748BB",
+        "acquiredAt": "2026-12-12T14:05:14.021Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5486660",
+        "lotCount": 1,
+        "primary": {
+          "code": "85320000-8",
+          "description": "SERVIZI SOCIALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 24960,
+        "creation": "2025-07-14",
+        "perfected": "2025-07-14",
+        "publication": "2025-07-15",
+        "deadline": "2025-07-14",
+        "outcomeDate": "2025-07-14",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7BC101F74",
+        "acquiredAt": "2026-12-12T14:05:13.052Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5526769",
+        "lotCount": 1,
+        "primary": {
+          "code": "33196200-2",
+          "description": "AUSILI PER DISABILI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 19230,
+        "creation": "2025-07-22",
+        "perfected": "2025-07-22",
+        "publication": "2025-07-23",
+        "deadline": "2025-07-22",
+        "outcomeDate": "2025-07-22",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7C1FC96C0",
+        "acquiredAt": "2026-12-12T14:05:12.065Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5517750",
+        "lotCount": 1,
+        "primary": {
+          "code": "30199770-8",
+          "description": "BUONI PASTO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 7798,
+        "creation": "2025-07-24",
+        "perfected": "2025-07-24",
+        "publication": "2025-07-25",
+        "deadline": "2025-07-24",
+        "outcomeDate": "2025-07-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7C2594E8D",
+        "acquiredAt": "2026-12-12T14:05:08.889Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5517795",
+        "lotCount": 1,
+        "primary": {
+          "code": "79823000-9",
+          "description": "SERVIZI DI STAMPA E DI CONSEGNA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 30000,
+        "creation": "2025-07-24",
+        "perfected": "2025-07-24",
+        "publication": "2025-07-25",
+        "deadline": "2025-07-24",
+        "outcomeDate": "2025-07-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7D04B6122",
+        "acquiredAt": "2026-12-12T14:05:08.431Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8640687",
+        "lotCount": 1,
+        "primary": {
+          "code": "34144000-8",
+          "description": "AUTOVEICOLI PER USI SPECIALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 13012.15,
+        "creation": "2025-07-29",
+        "perfected": "2025-07-29",
+        "publication": "2025-07-30",
+        "deadline": "2025-07-29",
+        "outcomeDate": "2025-07-29",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7E52B1D20",
+        "acquiredAt": "2026-12-12T14:05:04.008Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5553338",
+        "lotCount": 1,
+        "cups": [
+          "C86C22000070009"
+        ],
+        "primary": {
+          "code": "71000000-8",
+          "description": "SERVIZI ARCHITETTONICI, DI COSTRUZIONE, INGEGNERIA E ISPEZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 38000,
+        "creation": "2025-08-05",
+        "perfected": "2025-08-05",
+        "publication": "2025-08-06",
+        "deadline": "2025-08-05",
+        "outcomeDate": "2025-08-05",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7EB0CB4D5",
+        "acquiredAt": "2026-12-12T14:05:04.009Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5463780",
+        "lotCount": 1,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 45000,
+        "creation": "2025-08-06",
+        "perfected": "2025-08-06",
+        "publication": "2025-08-08",
+        "deadline": "2025-08-06",
+        "outcomeDate": "2025-08-06",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7ECBBE212",
+        "acquiredAt": "2026-12-12T14:05:01.260Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5554478",
+        "lotCount": 1,
+        "cups": [
+          "C85E22000260009"
+        ],
+        "primary": {
+          "code": "71000000-8",
+          "description": "SERVIZI ARCHITETTONICI, DI COSTRUZIONE, INGEGNERIA E ISPEZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 130000,
+        "creation": "2025-08-07",
+        "perfected": "2025-08-07",
+        "publication": "2025-08-08",
+        "deadline": "2025-08-07",
+        "outcomeDate": "2025-08-07",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7F2AB829E",
+        "acquiredAt": "2026-12-12T14:04:58.814Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5567985",
+        "lotCount": 1,
+        "cups": [
+          "C86C22000080009"
+        ],
+        "primary": {
+          "code": "71351220-1",
+          "description": "SERVIZI DI CONSULENZA GEOLOGICA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 6865.36,
+        "creation": "2025-08-09",
+        "perfected": "2025-08-09",
+        "publication": "2025-08-12",
+        "deadline": "2025-08-09",
+        "outcomeDate": "2025-08-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B7FEC175C8",
+        "acquiredAt": "2026-12-12T14:04:58.846Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5564346",
+        "lotCount": 1,
+        "primary": {
+          "code": "45236100-1",
+          "description": "LAVORI DI SUPERFICIE PER IMPIANTI SPORTIVI VARI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 27500,
+        "creation": "2025-08-20",
+        "perfected": "2025-08-20",
+        "publication": "2025-08-21",
+        "deadline": "2025-08-20",
+        "outcomeDate": "2025-08-20",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B802FF0323",
+        "acquiredAt": "2026-12-12T14:08:04.752Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5538072",
+        "lotCount": 1,
+        "cups": [
+          "C87B22000120009"
+        ],
+        "primary": {
+          "code": "71240000-2",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E PIANIFICAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 138000,
+        "creation": "2025-08-21",
+        "perfected": "2025-08-21",
+        "publication": "2025-08-22",
+        "deadline": "2025-08-21",
+        "outcomeDate": "2025-08-21",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B808C27C3D",
+        "acquiredAt": "2026-12-12T14:01:50.415Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_8663452",
+        "lotCount": 1,
+        "frameworkCig": "B08F7A0A84",
+        "primary": {
+          "code": "65200000-5",
+          "description": "EROGAZIONE DI GAS E SERVIZI CONNESSI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "creation": "2025-08-26",
+        "perfected": "2025-08-26",
+        "publication": "2025-08-26",
+        "deadline": "2025-08-26",
+        "outcomeDate": "2025-08-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B816572D17",
+        "acquiredAt": "2026-12-12T14:04:53.807Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5568611",
+        "lotCount": 1,
+        "primary": {
+          "code": "79823000-9",
+          "description": "SERVIZI DI STAMPA E DI CONSEGNA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 139000,
+        "creation": "2025-09-01",
+        "perfected": "2025-09-01",
+        "publication": "2025-09-02",
+        "deadline": "2025-09-01",
+        "outcomeDate": "2025-09-01",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B817BDDD10",
+        "acquiredAt": "2026-12-12T14:04:54.295Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5528091",
+        "lotCount": 1,
+        "primary": {
+          "code": "45262522-6",
+          "description": "LAVORI EDILI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 87000,
+        "creation": "2025-09-01",
+        "perfected": "2025-09-01",
+        "publication": "2025-09-02",
+        "deadline": "2025-09-01",
+        "outcomeDate": "2025-09-01",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B8233A0230",
+        "acquiredAt": "2026-12-12T14:04:52.964Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5594122",
+        "lotCount": 1,
+        "primary": {
+          "code": "64121100-1",
+          "description": "SERVIZI DI CONSEGNA POSTALE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 8100,
+        "creation": "2025-09-04",
+        "perfected": "2025-09-04",
+        "publication": "2025-09-05",
+        "deadline": "2025-09-04",
+        "outcomeDate": "2025-09-04",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B82A288800",
+        "acquiredAt": "2026-12-12T14:04:49.235Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5607589",
+        "lotCount": 1,
+        "primary": {
+          "code": "45233290-8",
+          "description": "INSTALLAZIONE DI CARTELLI STRADALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 9975,
+        "creation": "2025-09-08",
+        "perfected": "2025-09-08",
+        "publication": "2025-09-09",
+        "deadline": "2025-09-08",
+        "outcomeDate": "2025-09-08",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B82A393457",
+        "acquiredAt": "2026-12-12T14:04:49.230Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5551232",
+        "lotCount": 1,
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 92000,
+        "creation": "2025-09-08",
+        "perfected": "2025-09-08",
+        "publication": "2025-09-09",
+        "deadline": "2025-09-08",
+        "outcomeDate": "2025-09-08",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B82B6D370D",
+        "acquiredAt": "2026-12-12T14:04:48.488Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8692784",
+        "lotCount": 1,
+        "frameworkCig": "B2B7819400",
+        "primary": {
+          "code": "65300000-6",
+          "description": "EROGAZIONE DI ENERGIA ELETTRICA E SERVIZI CONNESSI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "creation": "2025-09-09",
+        "perfected": "2025-09-09",
+        "publication": "2025-09-09",
+        "deadline": "2025-09-09",
+        "outcomeDate": "2025-09-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B839DD379F",
+        "acquiredAt": "2026-12-12T14:09:07.810Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5613238",
+        "lotCount": 1,
+        "primary": {
+          "code": "98392000-7",
+          "description": "SERVIZI DI TRASLOCO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 16000,
+        "creation": "2025-09-12",
+        "perfected": "2025-09-12",
+        "publication": "2025-09-15",
+        "deadline": "2025-09-12",
+        "outcomeDate": "2025-09-12",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B8424654AA",
+        "acquiredAt": "2026-12-12T14:04:44.491Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5617556",
+        "lotCount": 1,
+        "primary": {
+          "code": "90911200-8",
+          "description": "SERVIZI DI PULIZIA DI EDIFICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 8800,
+        "creation": "2025-09-16",
+        "perfected": "2025-09-16",
+        "publication": "2025-09-17",
+        "deadline": "2025-09-16",
+        "outcomeDate": "2025-09-16",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B8551113F8",
+        "acquiredAt": "2026-12-12T14:04:43.218Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5638614",
+        "lotCount": 3,
+        "cups": [
+          "C87B22000120009"
+        ],
+        "primary": {
+          "code": "71240000-2",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E PIANIFICAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 79000,
+        "creation": "2025-09-22",
+        "perfected": "2025-09-22",
+        "publication": "2025-09-23",
+        "deadline": "2025-09-22",
+        "outcomeDate": "2025-09-22",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B8551124CB",
+        "acquiredAt": "2026-12-12T14:04:43.049Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5638614",
+        "lotCount": 3,
+        "cups": [
+          "C84J22000090009"
+        ],
+        "primary": {
+          "code": "71240000-2",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E PIANIFICAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 40000,
+        "creation": "2025-09-22",
+        "perfected": "2025-09-22",
+        "publication": "2025-09-23",
+        "deadline": "2025-09-22",
+        "outcomeDate": "2025-09-22",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B85511359E",
+        "acquiredAt": "2026-12-12T14:08:02.447Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5638614",
+        "lotCount": 3,
+        "cups": [
+          "C86F22000170009"
+        ],
+        "primary": {
+          "code": "71240000-2",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E PIANIFICAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 20000,
+        "creation": "2025-09-22",
+        "perfected": "2025-09-22",
+        "publication": "2025-09-23",
+        "deadline": "2025-09-22",
+        "outcomeDate": "2025-09-22",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B86BF82999",
+        "acquiredAt": "2026-12-12T14:08:01.061Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5658367",
+        "lotCount": 1,
+        "primary": {
+          "code": "45231400-9",
+          "description": "LAVORI GENERALI DI COSTRUZIONE DI LINEE ELETTRICHE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 15500,
+        "creation": "2025-09-29",
+        "perfected": "2025-09-29",
+        "publication": "2025-09-30",
+        "deadline": "2025-09-29",
+        "outcomeDate": "2025-09-29",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B8CF7A9C54",
+        "acquiredAt": "2026-12-12T14:01:16.445Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_8759954",
+        "lotCount": 1,
+        "primary": {
+          "code": "72400000-4",
+          "description": "SERVIZI DI INTERNET"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 17647.5,
+        "creation": "2025-10-27",
+        "perfected": "2025-10-27",
+        "publication": "2025-10-28",
+        "deadline": "2025-10-27",
+        "outcomeDate": "2025-10-27",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B93E8084BC",
+        "acquiredAt": "2026-12-12T14:08:01.469Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5847241",
+        "lotCount": 1,
+        "cui": "L00301390795202200009",
+        "cups": [
+          "C86C22000080009"
+        ],
+        "primary": {
+          "code": "45454000-4",
+          "description": "LAVORI DI RISTRUTTURAZIONE"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 279457.38,
+        "creation": "2025-11-25",
+        "perfected": "2025-11-25",
+        "publication": "2025-11-28",
+        "deadline": "2025-12-11"
+      },
+      {
+        "cig": "B93E85A866",
+        "acquiredAt": "2026-12-12T14:09:05.128Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5850565",
+        "lotCount": 1,
+        "cui": "L00301390795202200008",
+        "cups": [
+          "C86C22000070009"
+        ],
+        "primary": {
+          "code": "45454000-4",
+          "description": "LAVORI DI RISTRUTTURAZIONE"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 230582.75,
+        "creation": "2025-11-26",
+        "perfected": "2025-11-26",
+        "invitation": "2025-11-28",
+        "publication": "2025-11-28",
+        "deadline": "2025-12-11"
+      },
+      {
+        "cig": "B941FB45DB",
+        "acquiredAt": "2026-12-12T14:04:38.775Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5855326",
+        "lotCount": 1,
+        "cui": "L00301390795202200004",
+        "cups": [
+          "C86F22000160009"
+        ],
+        "primary": {
+          "code": "45454000-4",
+          "description": "LAVORI DI RISTRUTTURAZIONE"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 321455.66,
+        "creation": "2025-11-27",
+        "perfected": "2025-11-27",
+        "invitation": "2025-11-27",
+        "publication": "2025-11-28",
+        "deadline": "2025-12-12"
+      },
+      {
+        "cig": "B94F3C7834",
+        "acquiredAt": "2026-12-12T14:01:27.608Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20251128-05036",
+        "lotCount": 1,
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 707343,
+        "creation": "2025-11-28",
+        "perfected": "2025-11-28",
+        "publication": "2025-11-28",
+        "deadline": "2025-11-28"
+      },
+      {
+        "cig": "B98897EAB2",
+        "acquiredAt": "2026-12-12T14:04:37.303Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5874457",
+        "lotCount": 3,
+        "cups": [
+          "C87B22000120009"
+        ],
+        "primary": {
+          "code": "71250000-5",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E MISURAZIONE"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 27000,
+        "creation": "2025-12-11",
+        "perfected": "2025-12-11",
+        "publication": "2025-12-12"
+      },
+      {
+        "cig": "B98897FB85",
+        "acquiredAt": "2026-12-12T14:04:35.968Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5874457",
+        "lotCount": 3,
+        "cups": [
+          "C86F22000160009"
+        ],
+        "primary": {
+          "code": "71250000-5",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E MISURAZIONE"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 4500,
+        "creation": "2025-12-11",
+        "perfected": "2025-12-11",
+        "publication": "2025-12-12"
+      },
+      {
+        "cig": "B988980C58",
+        "acquiredAt": "2026-12-12T14:04:35.083Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5874457",
+        "lotCount": 3,
+        "cups": [
+          "C82H24000150006"
+        ],
+        "primary": {
+          "code": "71240000-2",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E PIANIFICAZIONE"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 15500,
+        "creation": "2025-12-11",
+        "perfected": "2025-12-11",
+        "publication": "2025-12-12"
+      },
+      {
+        "cig": "B98EE1C2E1",
+        "acquiredAt": "2026-12-12T14:04:33.621Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5908747",
+        "lotCount": 1,
+        "cups": [
+          "C86F22000170009"
+        ],
+        "primary": {
+          "code": "45454000-4",
+          "description": "LAVORI DI RISTRUTTURAZIONE"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 488163.63,
+        "creation": "2025-12-11",
+        "perfected": "2025-12-11",
+        "invitation": "2025-12-15",
+        "publication": "2025-12-15",
+        "deadline": "2025-12-29"
+      },
+      {
+        "cig": "B995BAAB29",
+        "acquiredAt": "2026-12-12T14:04:31.104Z",
+        "contractType": "Lavori",
+        "tenderId": "d0069a0e-b67b-40ae-bc59-e6cf199d3842@1555-G-269",
+        "lotCount": 1,
+        "cui": "L00301390795202200009",
+        "cups": [
+          "C84J22000090009"
+        ],
+        "primary": {
+          "code": "45454000-4",
+          "description": "LAVORI DI RISTRUTTURAZIONE"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 1420636.55,
+        "creation": "2025-12-12",
+        "perfected": "2025-12-12",
+        "publication": "2025-12-15",
+        "deadline": "2025-12-30",
+        "outcomeDate": "2026-01-20",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=269"
+      },
+      {
+        "cig": "B997784707",
+        "acquiredAt": "2026-12-12T14:04:29.476Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5894508",
+        "lotCount": 1,
+        "primary": {
+          "code": "39160000-1",
+          "description": "ARREDO SCOLASTICO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 24590,
+        "creation": "2025-12-15",
+        "perfected": "2025-12-15",
+        "publication": "2025-12-16",
+        "deadline": "2025-12-15",
+        "outcomeDate": "2025-12-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B99DCE4F49",
+        "acquiredAt": "2026-12-12T14:01:55.184Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5866065",
+        "lotCount": 1,
+        "primary": {
+          "code": "34144000-8",
+          "description": "AUTOVEICOLI PER USI SPECIALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 98100,
+        "creation": "2025-12-15",
+        "perfected": "2025-12-15",
+        "publication": "2025-12-17",
+        "deadline": "2025-12-15",
+        "outcomeDate": "2025-12-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B99EB99247",
+        "acquiredAt": "2026-12-12T14:01:36.621Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_5870789",
+        "lotCount": 1,
+        "primary": {
+          "code": "34114200-1",
+          "description": "AUTOVEICOLI DELLA POLIZIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 10500,
+        "creation": "2025-12-16",
+        "perfected": "2025-12-16",
+        "publication": "2025-12-17",
+        "deadline": "2025-12-16",
+        "outcomeDate": "2025-12-16",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9C8AB7512",
+        "acquiredAt": "2026-12-12T14:08:47.139Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5946594",
+        "lotCount": 1,
+        "frameworkCig": "B8862F096D",
+        "cups": [
+          "C81B21003460001"
+        ],
+        "primary": {
+          "code": "71351914-3",
+          "description": "SERVIZI ARCHEOLOGICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 6584.76,
+        "creation": "2025-12-23",
+        "perfected": "2025-12-23",
+        "publication": "2025-12-23",
+        "deadline": "2025-12-23",
+        "outcomeDate": "2025-12-23",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9D23B55E0",
+        "acquiredAt": "2026-12-12T14:04:27.773Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5949893",
+        "lotCount": 1,
+        "cups": [
+          "C82B25000840004"
+        ],
+        "primary": {
+          "code": "45262522-6",
+          "description": "LAVORI EDILI"
+        },
+        "secondary": [
+          {
+            "code": "45236230-1",
+            "description": "LAVORI DI SUPERFICIE PER GIARDINI"
+          },
+          {
+            "code": "45231400-9",
+            "description": "LAVORI GENERALI DI COSTRUZIONE DI LINEE ELETTRICHE"
+          }
+        ],
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 147444.83,
+        "creation": "2025-12-29",
+        "perfected": "2025-12-29",
+        "publication": "2025-12-31",
+        "deadline": "2026-12-29",
+        "outcomeDate": "2025-12-29",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DA1248B5",
+        "acquiredAt": "2026-12-12T14:04:25.747Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5951602",
+        "lotCount": 1,
+        "cups": [
+          "C85H22003140002"
+        ],
+        "primary": {
+          "code": "30211300-4",
+          "description": "PIATTAFORME INFORMATICHE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 44400,
+        "creation": "2025-12-31",
+        "perfected": "2025-12-31",
+        "publication": "2026-01-02",
+        "deadline": "2025-12-31",
+        "outcomeDate": "2025-12-31",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DA911319",
+        "acquiredAt": "2026-12-12T14:04:23.828Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5952732",
+        "lotCount": 1,
+        "cups": [
+          "C86C22000080009"
+        ],
+        "primary": {
+          "code": "71000000-8",
+          "description": "SERVIZI ARCHITETTONICI, DI COSTRUZIONE, INGEGNERIA E ISPEZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 27000,
+        "creation": "2025-12-31",
+        "perfected": "2025-12-31",
+        "publication": "2026-01-02",
+        "deadline": "2025-12-31",
+        "outcomeDate": "2025-12-31",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DA98961F",
+        "acquiredAt": "2026-12-12T14:04:24.388Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_5952473",
+        "lotCount": 1,
+        "primary": {
+          "code": "45210000-2",
+          "description": "LAVORI GENERALI DI COSTRUZIONE DI EDIFICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 58000,
+        "creation": "2025-12-31",
+        "perfected": "2025-12-31",
+        "publication": "2026-01-02",
+        "deadline": "2025-12-31",
+        "outcomeDate": "2025-12-31",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DAB540E8",
+        "acquiredAt": "2026-12-12T14:04:20.874Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_UNBOUND_1767175276238",
+        "lotCount": 1,
+        "primary": {
+          "code": "45450000-6",
+          "description": "ALTRI LAVORI DI COMPLETAMENTO DI EDIFICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO A SOCIETA' IN HOUSE",
+        "tender": 1050000,
+        "creation": "2025-12-31",
+        "perfected": "2025-12-31",
+        "publication": "2026-01-02",
+        "deadline": "2025-12-31",
+        "outcomeDate": "2025-12-31",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DB7F5CD9",
+        "acquiredAt": "2026-12-12T14:04:20.586Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5952501",
+        "lotCount": 1,
+        "primary": {
+          "code": "45233294-6",
+          "description": "INSTALLAZIONE DI SEGNALI STRADALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 86963.13,
+        "creation": "2025-12-31",
+        "perfected": "2025-12-31",
+        "publication": "2026-01-02",
+        "deadline": "2025-12-31",
+        "outcomeDate": "2025-12-31",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DB97CF82",
+        "acquiredAt": "2026-12-12T14:04:19.599Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5954421",
+        "lotCount": 1,
+        "primary": {
+          "code": "71356100-9",
+          "description": "SERVIZI DI CONTROLLO TECNICO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 65894.4,
+        "creation": "2025-12-31",
+        "perfected": "2025-12-31",
+        "publication": "2026-01-02",
+        "deadline": "2025-12-31",
+        "outcomeDate": "2025-12-31",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DB9F7506",
+        "acquiredAt": "2026-12-12T14:04:16.550Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5955028",
+        "lotCount": 1,
+        "primary": {
+          "code": "71354300-7",
+          "description": "SERVIZI CATASTALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 15612.8,
+        "creation": "2025-12-31",
+        "perfected": "2025-12-31",
+        "publication": "2026-01-02",
+        "deadline": "2025-12-31",
+        "outcomeDate": "2025-12-31",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DBBDB46F",
+        "acquiredAt": "2026-12-12T14:04:15.204Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5955058",
+        "lotCount": 1,
+        "primary": {
+          "code": "71354300-7",
+          "description": "SERVIZI CATASTALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 9500,
+        "creation": "2025-12-31",
+        "perfected": "2025-12-31",
+        "publication": "2026-01-02",
+        "deadline": "2025-12-31",
+        "outcomeDate": "2025-12-31",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DD071161",
+        "acquiredAt": "2026-12-12T14:04:14.327Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5955836",
+        "lotCount": 1,
+        "frameworkCig": "B8862F096D",
+        "cups": [
+          "C81B21003550001"
+        ],
+        "primary": {
+          "code": "71351914-3",
+          "description": "SERVIZI ARCHEOLOGICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 10561.14,
+        "creation": "2026-01-02",
+        "perfected": "2026-01-02",
+        "publication": "2026-01-02",
+        "deadline": "2026-01-02",
+        "outcomeDate": "2026-01-02",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DD102907",
+        "acquiredAt": "2026-12-12T14:07:57.866Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5955861",
+        "lotCount": 1,
+        "frameworkCig": "B8862F096D",
+        "cups": [
+          "C81B21003520001"
+        ],
+        "primary": {
+          "code": "71351914-3",
+          "description": "SERVIZI ARCHEOLOGICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 11498.63,
+        "creation": "2026-01-02",
+        "perfected": "2026-01-02",
+        "publication": "2026-01-02",
+        "deadline": "2026-01-02",
+        "outcomeDate": "2026-01-02",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9DD13966B",
+        "acquiredAt": "2026-12-12T14:04:11.453Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5955886",
+        "lotCount": 1,
+        "frameworkCig": "B8862F096D",
+        "cups": [
+          "C81B21003510001"
+        ],
+        "primary": {
+          "code": "71351914-3",
+          "description": "SERVIZI ARCHEOLOGICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4900.5,
+        "creation": "2026-01-02",
+        "perfected": "2026-01-02",
+        "publication": "2026-01-02",
+        "deadline": "2026-01-02",
+        "outcomeDate": "2026-01-02",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B9E7D56EB2",
+        "acquiredAt": "2026-12-12T14:02:44.141Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5963835",
+        "lotCount": 1,
+        "frameworkCig": "B8862F096D",
+        "cups": [
+          "C84E21000290001"
+        ],
+        "primary": {
+          "code": "71351914-3",
+          "description": "SERVIZI ARCHEOLOGICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4822.23,
+        "creation": "2026-01-09",
+        "perfected": "2026-01-09",
+        "publication": "2026-01-09",
+        "deadline": "2026-01-09",
+        "outcomeDate": "2026-01-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BA0580575B",
+        "acquiredAt": "2026-12-12T14:04:09.673Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5954003",
+        "lotCount": 1,
+        "cups": [
+          "C82B25000840004"
+        ],
+        "primary": {
+          "code": "71250000-5",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E MISURAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 13319.23,
+        "creation": "2026-01-19",
+        "perfected": "2026-01-19",
+        "publication": "2026-01-20",
+        "deadline": "2026-01-19",
+        "outcomeDate": "2026-01-19",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BA17F7B9CE",
+        "acquiredAt": "2026-12-12T14:01:30.507Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20260123-03966",
+        "lotCount": 1,
+        "primary": {
+          "code": "22113000-5",
+          "description": "LIBRI PER BIBLIOTECA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4223.19,
+        "creation": "2026-01-23",
+        "perfected": "2026-01-23",
+        "publication": "2026-01-23",
+        "deadline": "2026-01-23",
+        "outcomeDate": "2026-01-23",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BA19CCDBF3",
+        "acquiredAt": "2026-12-12T14:01:28.789Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20260123-08686",
+        "lotCount": 1,
+        "primary": {
+          "code": "22113000-5",
+          "description": "LIBRI PER BIBLIOTECA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4223.19,
+        "creation": "2026-01-23",
+        "perfected": "2026-01-23",
+        "publication": "2026-01-23",
+        "deadline": "2026-01-23",
+        "outcomeDate": "2026-01-23",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BA40458244",
+        "acquiredAt": "2026-12-12T14:01:20.130Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20260203-11706",
+        "lotCount": 1,
+        "primary": {
+          "code": "22113000-5",
+          "description": "LIBRI PER BIBLIOTECA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4223.19,
+        "creation": "2026-02-03",
+        "perfected": "2026-02-03",
+        "publication": "2026-02-03",
+        "deadline": "2026-02-03",
+        "outcomeDate": "2026-02-03",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BA558BFAEF",
+        "acquiredAt": "2026-12-12T14:01:36.625Z",
+        "contractType": "Servizi",
+        "tenderId": "PCP-20260209-09350",
+        "lotCount": 1,
+        "primary": {
+          "code": "79550000-4",
+          "description": "SERVIZI DI DATTILOGRAFIA, TRATTAMENTO TESTI ED EDITORIA ELETTRONICA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 3000,
+        "creation": "2026-02-09",
+        "perfected": "2026-02-09",
+        "publication": "2026-02-09",
+        "deadline": "2026-02-09",
+        "outcomeDate": "2026-02-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BA68C7DFE4",
+        "acquiredAt": "2026-12-12T14:04:07.124Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_8947093",
+        "lotCount": 1,
+        "primary": {
+          "code": "64210000-1",
+          "description": "SERVIZI TELEFONICI E DI TRASMISSIONE DATI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 102225.12,
+        "creation": "2026-02-13",
+        "perfected": "2026-02-13",
+        "publication": "2026-02-16",
+        "deadline": "2026-02-13",
+        "outcomeDate": "2026-02-13",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BA73D9B94D",
+        "acquiredAt": "2026-12-12T14:04:03.517Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8963812",
+        "lotCount": 1,
+        "frameworkCig": "B1457D4464",
+        "primary": {
+          "code": "30121100-4",
+          "description": "FOTOCOPIATRICI"
+        },
+        "secondary": [
+          {
+            "code": "48732000-8",
+            "description": "PACCHETTI SOFTWARE DI SICUREZZA DEI DATI"
+          },
+          {
+            "code": "30121410-0",
+            "description": "APPARECCHI FAX-TELEFONO"
+          }
+        ],
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 35643.6,
+        "creation": "2026-02-17",
+        "perfected": "2026-02-17",
+        "publication": "2026-02-17",
+        "deadline": "2026-02-17",
+        "outcomeDate": "2026-02-17",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BA8D54FBCC",
+        "acquiredAt": "2026-12-12T14:04:01.768Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6080977",
+        "lotCount": 1,
+        "primary": {
+          "code": "79340000-9",
+          "description": "SERVIZI PUBBLICITARI E DI MARKETING"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 57000,
+        "creation": "2026-02-24",
+        "perfected": "2026-02-24",
+        "publication": "2026-02-25"
+      },
+      {
+        "cig": "BA9E783361",
+        "acquiredAt": "2026-12-12T14:03:59.084Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_8964551",
+        "lotCount": 1,
+        "frameworkCig": "B5B9C75612",
+        "primary": {
+          "code": "30199770-8",
+          "description": "BUONI PASTO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 115384.5,
+        "creation": "2026-02-27",
+        "perfected": "2026-02-27",
+        "publication": "2026-02-27",
+        "deadline": "2026-02-27",
+        "outcomeDate": "2026-02-27",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BAB04D8A03",
+        "acquiredAt": "2026-12-12T14:03:55.041Z",
+        "contractType": "Servizi",
+        "tenderId": "d4215bb9-20c1-47fd-aa5e-d5c8ce5bf1ed@1555-G-309",
+        "lotCount": 3,
+        "cups": [
+          "C84D25002060004"
+        ],
+        "primary": {
+          "code": "80110000-8",
+          "description": "SERVIZI DI ISTRUZIONE PRESCOLASTICA"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 2677311.65,
+        "creation": "2026-03-04",
+        "perfected": "2026-03-04",
+        "publication": "2026-03-05",
+        "deadline": "2026-03-26",
+        "outcomeDate": "2026-08-26",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=309"
+      },
+      {
+        "cig": "BAB04D9AD6",
+        "acquiredAt": "2026-12-12T14:07:56.457Z",
+        "contractType": "Servizi",
+        "tenderId": "d4215bb9-20c1-47fd-aa5e-d5c8ce5bf1ed@1555-G-309",
+        "lotCount": 3,
+        "cups": [
+          "C84D25002060004"
+        ],
+        "primary": {
+          "code": "80110000-8",
+          "description": "SERVIZI DI ISTRUZIONE PRESCOLASTICA"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 2602654.03,
+        "creation": "2026-03-04",
+        "perfected": "2026-03-04",
+        "publication": "2026-03-05",
+        "deadline": "2026-03-26",
+        "outcomeDate": "2026-08-12",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=309"
+      },
+      {
+        "cig": "BAB04DABA9",
+        "acquiredAt": "2026-12-12T14:03:54.347Z",
+        "contractType": "Servizi",
+        "tenderId": "d4215bb9-20c1-47fd-aa5e-d5c8ce5bf1ed@1555-G-309",
+        "lotCount": 3,
+        "cups": [
+          "C84D25002060004"
+        ],
+        "primary": {
+          "code": "80110000-8",
+          "description": "SERVIZI DI ISTRUZIONE PRESCOLASTICA"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 2118616.28,
+        "creation": "2026-03-04",
+        "perfected": "2026-03-04",
+        "publication": "2026-03-05",
+        "deadline": "2026-03-26",
+        "outcomeDate": "2026-08-12",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=309"
+      },
+      {
+        "cig": "BAC1CB6E28",
+        "acquiredAt": "2026-12-12T14:03:50.721Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6111150",
+        "lotCount": 1,
+        "primary": {
+          "code": "98392000-7",
+          "description": "SERVIZI DI TRASLOCO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 15912,
+        "creation": "2026-03-09",
+        "perfected": "2026-03-09",
+        "publication": "2026-03-10",
+        "deadline": "2026-03-09",
+        "outcomeDate": "2026-03-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BAC1E79259",
+        "acquiredAt": "2026-12-12T14:03:46.944Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6111230",
+        "lotCount": 1,
+        "primary": {
+          "code": "90919200-4",
+          "description": "SERVIZI DI PULIZIA DI UFFICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 8800,
+        "creation": "2026-03-09",
+        "perfected": "2026-03-09",
+        "publication": "2026-03-10",
+        "deadline": "2026-03-09",
+        "outcomeDate": "2026-03-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BADCF087C1",
+        "acquiredAt": "2026-12-12T14:03:46.422Z",
+        "contractType": "Servizi",
+        "tenderId": "34f9e8c1-577c-4207-8332-3e54a261c132@1555-G-318",
+        "lotCount": 2,
+        "cups": [
+          "C89G25001200001"
+        ],
+        "primary": {
+          "code": "85310000-5",
+          "description": "SERVIZI DI ASSISTENZA SOCIALE"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 3838511.86,
+        "creation": "2026-03-16",
+        "perfected": "2026-03-16",
+        "publication": "2026-03-18",
+        "deadline": "2026-04-08",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=318"
+      },
+      {
+        "cig": "BADCF09894",
+        "acquiredAt": "2026-12-12T14:03:43.049Z",
+        "contractType": "Servizi",
+        "tenderId": "34f9e8c1-577c-4207-8332-3e54a261c132@1555-G-318",
+        "lotCount": 2,
+        "cups": [
+          "C89G25001210001"
+        ],
+        "primary": {
+          "code": "85310000-5",
+          "description": "SERVIZI DI ASSISTENZA SOCIALE"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 2180404.07,
+        "creation": "2026-03-16",
+        "perfected": "2026-03-16",
+        "publication": "2026-03-18",
+        "deadline": "2026-04-08",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=318"
+      },
+      {
+        "cig": "BAE6371094",
+        "acquiredAt": "2026-12-12T14:03:40.052Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9012163",
+        "lotCount": 1,
+        "primary": {
+          "code": "72267100-0",
+          "description": "MANUTENZIONE DI SOFTWARE DI TECNOLOGIA DELL'INFORMAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 15620,
+        "creation": "2026-03-18",
+        "perfected": "2026-03-18",
+        "publication": "2026-03-19",
+        "deadline": "2026-03-18",
+        "outcomeDate": "2026-03-18",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BAF09B98CB",
+        "acquiredAt": "2026-12-12T14:03:39.382Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6141470",
+        "lotCount": 1,
+        "primary": {
+          "code": "79220000-2",
+          "description": "SERVIZI FISCALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 7900,
+        "creation": "2026-03-20",
+        "perfected": "2026-03-20",
+        "publication": "2026-03-23",
+        "deadline": "2026-03-20",
+        "outcomeDate": "2026-03-20",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BB04652C8A",
+        "acquiredAt": "2026-12-12T14:03:36.457Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_6174186",
+        "lotCount": 1,
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "38430000-8",
+          "description": "APPARECCHI PER ANALISI E RIVELAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 104522.88,
+        "creation": "2026-03-26",
+        "perfected": "2026-03-26",
+        "publication": "2026-03-27",
+        "deadline": "2026-03-26",
+        "outcomeDate": "2026-03-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BB0501284F",
+        "acquiredAt": "2026-12-12T14:01:49.806Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6174308",
+        "lotCount": 1,
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "50000000-5",
+          "description": "SERVIZI DI RIPARAZIONE E MANUTENZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 40903,
+        "creation": "2026-03-26",
+        "perfected": "2026-03-26",
+        "publication": "2026-03-27",
+        "deadline": "2026-03-26",
+        "outcomeDate": "2026-03-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BB052183C8",
+        "acquiredAt": "2026-12-12T14:03:33.162Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_6174394",
+        "lotCount": 1,
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "72700000-7",
+          "description": "SERVIZI PER RETE INFORMATICA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 104522.88,
+        "creation": "2026-03-26",
+        "perfected": "2026-03-26",
+        "publication": "2026-03-27",
+        "deadline": "2026-03-26",
+        "outcomeDate": "2026-03-26",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BB2D24B2EA",
+        "acquiredAt": "2026-12-12T14:09:02.225Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9041314",
+        "lotCount": 1,
+        "primary": {
+          "code": "48771000-3",
+          "description": "PACCHETI SOFTWARE GENERALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 8271.6,
+        "creation": "2026-04-09",
+        "perfected": "2026-04-09",
+        "publication": "2026-04-10",
+        "deadline": "2026-04-09",
+        "outcomeDate": "2026-04-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BB2E3FFED3",
+        "acquiredAt": "2026-12-12T14:03:31.375Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9041738",
+        "lotCount": 1,
+        "primary": {
+          "code": "72400000-4",
+          "description": "SERVIZI DI INTERNET"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 40000,
+        "creation": "2026-04-09",
+        "perfected": "2026-04-09",
+        "publication": "2026-04-10",
+        "deadline": "2026-04-09",
+        "outcomeDate": "2026-04-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BB4A958C18",
+        "acquiredAt": "2026-12-12T14:03:30.199Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9045166",
+        "lotCount": 1,
+        "frameworkCig": "B5B9C75612",
+        "primary": {
+          "code": "30199770-8",
+          "description": "BUONI PASTO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 5033.7,
+        "creation": "2026-04-16",
+        "perfected": "2026-04-16",
+        "publication": "2026-04-16",
+        "deadline": "2026-04-16",
+        "outcomeDate": "2026-04-16",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BB554A58BD",
+        "acquiredAt": "2026-12-12T14:03:25.226Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6255345",
+        "lotCount": 1,
+        "primary": {
+          "code": "45233141-9",
+          "description": "LAVORI DI MANUTENZIONE STRADALE"
+        },
+        "procedure": "PROCEDURA RISTRETTA",
+        "tender": 242500,
+        "creation": "2026-04-20",
+        "perfected": "2026-04-20",
+        "publication": "2026-04-20",
+        "deadline": "2026-05-07"
+      },
+      {
+        "cig": "BB55910E10",
+        "acquiredAt": "2026-12-12T14:01:08.254Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20260421-00392",
+        "lotCount": 1,
+        "primary": {
+          "code": "03121210-0",
+          "description": "COMPOSIZIONI FLOREALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 1883.27,
+        "creation": "2026-04-21",
+        "perfected": "2026-04-21",
+        "publication": "2026-04-21",
+        "deadline": "2026-04-21",
+        "outcomeDate": "2026-04-21",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BB5E51AE6B",
+        "acquiredAt": "2026-12-12T14:03:24.308Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9057249",
+        "lotCount": 1,
+        "frameworkCig": "6478551D66",
+        "primary": {
+          "code": "71314200-4",
+          "description": "SERVIZI DI GESTIONE ENERGIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "creation": "2026-04-22",
+        "perfected": "2026-04-22",
+        "publication": "2026-04-22",
+        "deadline": "2026-04-22",
+        "outcomeDate": "2026-04-22",
+        "outcome": "AGGIUDICATA",
+        "cancelled": true
+      },
+      {
+        "cig": "BB65FC482D",
+        "acquiredAt": "2026-12-12T14:03:22.307Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6264373",
+        "lotCount": 1,
+        "cups": [
+          "C87G24001540001"
+        ],
+        "primary": {
+          "code": "45312000-7",
+          "description": "LAVORI DI INSTALLAZIONE DI SISTEMI DI ALLARME E DI ANTENNE"
+        },
+        "procedure": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+        "tender": 320920.02,
+        "creation": "2026-04-24",
+        "perfected": "2026-04-24",
+        "publication": "2026-04-24",
+        "deadline": "2026-05-11"
+      },
+      {
+        "cig": "BB787D2810",
+        "acquiredAt": "2026-12-12T14:01:54.229Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6284763",
+        "lotCount": 1,
+        "cups": [
+          "C87G24001540001"
+        ],
+        "primary": {
+          "code": "45312000-7",
+          "description": "LAVORI DI INSTALLAZIONE DI SISTEMI DI ALLARME E DI ANTENNE"
+        },
+        "procedure": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+        "tender": 315316.46,
+        "creation": "2026-04-29",
+        "perfected": "2026-04-29",
+        "publication": "2026-04-29",
+        "deadline": "2026-05-20",
+        "outcomeDate": "2026-09-10",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BB7C9282CD",
+        "acquiredAt": "2026-12-12T14:07:55.721Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6268063",
+        "lotCount": 1,
+        "primary": {
+          "code": "79940000-5",
+          "description": "SERVIZI DI ORGANISMI DI RISCOSSIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 99000,
+        "creation": "2026-04-30",
+        "perfected": "2026-04-30",
+        "publication": "2026-05-04",
+        "deadline": "2026-04-30",
+        "outcomeDate": "2026-04-30",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BBC3298D5D",
+        "acquiredAt": "2026-12-12T14:08:59.017Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9091144",
+        "lotCount": 1,
+        "frameworkCig": "6478551D66",
+        "primary": {
+          "code": "71314200-4",
+          "description": "SERVIZI DI GESTIONE ENERGIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 2880543.96,
+        "creation": "2026-05-21",
+        "perfected": "2026-05-21",
+        "publication": "2026-05-21",
+        "deadline": "2026-05-21",
+        "outcomeDate": "2026-05-21",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BBC8C9B50F",
+        "acquiredAt": "2026-12-12T14:01:43.810Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6338806",
+        "lotCount": 1,
+        "primary": {
+          "code": "71240000-2",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E PIANIFICAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 29400,
+        "creation": "2026-05-25",
+        "perfected": "2026-05-25",
+        "publication": "2026-05-26",
+        "deadline": "2026-05-25",
+        "outcomeDate": "2026-05-25",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BBC90741E9",
+        "acquiredAt": "2026-12-12T14:03:17.749Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6338370",
+        "lotCount": 1,
+        "primary": {
+          "code": "71240000-2",
+          "description": "SERVIZI ARCHITETTONICI, DI INGEGNERIA E PIANIFICAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 29400,
+        "creation": "2026-05-25",
+        "perfected": "2026-05-25",
+        "publication": "2026-05-26",
+        "deadline": "2026-05-25",
+        "outcomeDate": "2026-05-25",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BBD3830D1B",
+        "acquiredAt": "2026-12-12T14:08:48.563Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20260527-03637",
+        "lotCount": 1,
+        "primary": {
+          "code": "79621000-3",
+          "description": "SERVIZI DI FORNITURA DI PERSONALE D'UFFICIO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 950,
+        "creation": "2026-05-27",
+        "perfected": "2026-05-27",
+        "publication": "2026-05-27",
+        "deadline": "2026-05-27",
+        "outcomeDate": "2026-05-27",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BBD93EF334",
+        "acquiredAt": "2026-12-12T14:02:52.447Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6359338",
+        "lotCount": 1,
+        "primary": {
+          "code": "79952000-2",
+          "description": "SERVIZI DI ORGANIZZAZIONE DI EVENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 55000,
+        "creation": "2026-05-28",
+        "perfected": "2026-05-28",
+        "publication": "2026-05-29",
+        "deadline": "2026-05-28",
+        "outcomeDate": "2026-05-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BBE95FD749",
+        "acquiredAt": "2026-12-12T14:03:14.041Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_6358256",
+        "lotCount": 1,
+        "primary": {
+          "code": "50730000-1",
+          "description": "SERVIZI DI RIPARAZIONE E MANUTENZIONE DI GRUPPI DI RAFFREDDAMENTO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 20692,
+        "creation": "2026-06-04",
+        "perfected": "2026-06-04",
+        "publication": "2026-06-05",
+        "deadline": "2026-06-04",
+        "outcomeDate": "2026-06-04",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BBF40C4559",
+        "acquiredAt": "2026-12-12T14:03:09.585Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6376444",
+        "lotCount": 1,
+        "primary": {
+          "code": "45233140-2",
+          "description": "LAVORI STRADALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 32249.89,
+        "creation": "2026-06-08",
+        "perfected": "2026-06-08",
+        "publication": "2026-06-09",
+        "deadline": "2026-06-08",
+        "outcomeDate": "2026-06-08",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BBFD0397C6",
+        "acquiredAt": "2026-12-12T14:03:08.383Z",
+        "contractType": "Servizi",
+        "tenderId": "8892e7c1-686c-4058-a0cc-77341c68a166@1555-G-375",
+        "lotCount": 1,
+        "primary": {
+          "code": "72322000-8",
+          "description": "SERVIZI DI GESTIONE DATI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 254790,
+        "creation": "2026-06-10",
+        "perfected": "2026-06-10",
+        "publication": "2026-06-11",
+        "deadline": "2026-07-08",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=375"
+      },
+      {
+        "cig": "BC01063AEF",
+        "acquiredAt": "2026-12-12T14:07:52.569Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6382023",
+        "lotCount": 1,
+        "cups": [
+          "C82H24000150006"
+        ],
+        "primary": {
+          "code": "71000000-8",
+          "description": "SERVIZI ARCHITETTONICI, DI COSTRUZIONE, INGEGNERIA E ISPEZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 81000,
+        "creation": "2026-06-11",
+        "perfected": "2026-06-11",
+        "publication": "2026-06-12",
+        "deadline": "2026-06-11",
+        "outcomeDate": "2026-06-11",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BC01A560CC",
+        "acquiredAt": "2026-12-12T14:03:06.939Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6375850",
+        "lotCount": 1,
+        "primary": {
+          "code": "45233140-2",
+          "description": "LAVORI STRADALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 64361.94,
+        "creation": "2026-06-11",
+        "perfected": "2026-06-11",
+        "publication": "2026-06-12",
+        "deadline": "2026-06-11",
+        "outcomeDate": "2026-06-11",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BC09A561CE",
+        "acquiredAt": "2026-12-12T14:03:01.724Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6386517",
+        "lotCount": 1,
+        "primary": {
+          "code": "92320000-0",
+          "description": "SERVIZI DI GESTIONE DI INFRASTRUTTURE ARTISTICHE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 5838,
+        "creation": "2026-06-15",
+        "perfected": "2026-06-15",
+        "publication": "2026-06-16",
+        "deadline": "2026-06-15",
+        "outcomeDate": "2026-06-15",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BC0B9FD09D",
+        "acquiredAt": "2026-12-12T14:02:59.000Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6269833",
+        "lotCount": 1,
+        "cups": [
+          "C89I26000670002"
+        ],
+        "primary": {
+          "code": "90511000-2",
+          "description": "SERVIZI DI RACCOLTA DI RIFIUTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 123362.31,
+        "creation": "2026-06-16",
+        "perfected": "2026-06-16",
+        "publication": "2026-06-17",
+        "deadline": "2026-06-16",
+        "outcomeDate": "2026-06-16",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BC29088E82",
+        "acquiredAt": "2026-12-12T14:02:58.236Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6416206",
+        "lotCount": 1,
+        "primary": {
+          "code": "92312240-5",
+          "description": "SERVIZI PRESTATI DA ARTISTI DELLO SPETTACOLO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 32700,
+        "creation": "2026-06-24",
+        "perfected": "2026-06-24",
+        "publication": "2026-06-25",
+        "deadline": "2026-06-24",
+        "outcomeDate": "2026-06-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BC3400E73A",
+        "acquiredAt": "2026-12-12T14:07:52.017Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6248797",
+        "lotCount": 1,
+        "cups": [
+          "C87G24001540001"
+        ],
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 14862.36,
+        "creation": "2026-06-27",
+        "perfected": "2026-06-27",
+        "publication": "2026-06-30",
+        "deadline": "2026-06-27",
+        "outcomeDate": "2026-06-27",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BC399FDE66",
+        "acquiredAt": "2026-12-12T14:02:55.552Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6413542",
+        "lotCount": 1,
+        "cups": [
+          "C86J26000020004"
+        ],
+        "primary": {
+          "code": "45111100-9",
+          "description": "LAVORI DI DEMOLIZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 23421.92,
+        "creation": "2026-06-30",
+        "perfected": "2026-06-30",
+        "publication": "2026-07-01",
+        "deadline": "2026-06-30",
+        "outcomeDate": "2026-06-30",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BC59BBA1AD",
+        "acquiredAt": "2026-12-12T14:02:48.207Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_RDO_6449033",
+        "lotCount": 1,
+        "cups": [
+          "C85E24000220006"
+        ],
+        "primary": {
+          "code": "39150000-8",
+          "description": "ARREDI ED ATTREZZATURE VARIE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 28000,
+        "creation": "2026-07-09",
+        "perfected": "2026-07-09",
+        "publication": "2026-07-10",
+        "deadline": "2026-07-09",
+        "outcomeDate": "2026-07-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BC89409ED8",
+        "acquiredAt": "2026-12-12T14:02:53.659Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6358561",
+        "lotCount": 1,
+        "cui": "L00301390795202600003",
+        "cups": [
+          "C84H24000630005"
+        ],
+        "primary": {
+          "code": "45223300-9",
+          "description": "LAVORI DI COSTRUZIONE DI PARCHEGGI"
+        },
+        "procedure": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+        "tender": 243129.38,
+        "creation": "2026-07-27",
+        "perfected": "2026-07-27",
+        "invitation": "2026-07-27",
+        "publication": "2026-07-27",
+        "deadline": "2026-07-30"
+      },
+      {
+        "cig": "BC8D785F73",
+        "acquiredAt": "2026-12-12T14:01:08.216Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_UNBOUND_1785252676438",
+        "lotCount": 1,
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4990,
+        "creation": "2026-07-28",
+        "perfected": "2026-07-28",
+        "publication": "2026-07-28",
+        "deadline": "2026-07-28"
+      },
+      {
+        "cig": "BCA0E42D5D",
+        "acquiredAt": "2026-12-12T14:02:51.443Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6502835",
+        "lotCount": 1,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 94138.72,
+        "creation": "2026-08-04",
+        "perfected": "2026-08-04",
+        "publication": "2026-08-05",
+        "deadline": "2026-08-04",
+        "outcomeDate": "2026-08-04",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BCB6219F35",
+        "acquiredAt": "2026-12-12T14:02:48.542Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6507490",
+        "lotCount": 1,
+        "primary": {
+          "code": "45262600-7",
+          "description": "LAVORI SPECIALIZZATI DI COSTRUZIONE VARI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 94443.75,
+        "creation": "2026-08-13",
+        "perfected": "2026-08-13",
+        "publication": "2026-08-14",
+        "deadline": "2026-08-13",
+        "outcomeDate": "2026-08-13",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BCB6301EA9",
+        "acquiredAt": "2026-12-12T14:08:57.832Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6518946",
+        "lotCount": 1,
+        "cups": [
+          "C88H26000050004"
+        ],
+        "primary": {
+          "code": "45262600-7",
+          "description": "LAVORI SPECIALIZZATI DI COSTRUZIONE VARI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 78042.81,
+        "creation": "2026-08-13",
+        "perfected": "2026-08-13",
+        "publication": "2026-08-14",
+        "deadline": "2026-08-13",
+        "outcomeDate": "2026-08-13",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BCB680D8DC",
+        "acquiredAt": "2026-12-12T14:02:46.624Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9170844",
+        "lotCount": 1,
+        "frameworkCig": "B5B9C7995E",
+        "primary": {
+          "code": "30199770-8",
+          "description": "BUONI PASTO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "creation": "2026-08-13",
+        "perfected": "2026-08-13",
+        "publication": "2026-08-13",
+        "deadline": "2026-08-13",
+        "outcomeDate": "2026-08-13",
+        "outcome": "AGGIUDICATA",
+        "cancelled": true
+      },
+      {
+        "cig": "BCBA16AF4C",
+        "acquiredAt": "2026-12-12T14:09:24.518Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6525014",
+        "lotCount": 1,
+        "cups": [
+          "C84H24000630005"
+        ],
+        "primary": {
+          "code": "71311220-9",
+          "description": "SERVIZI DI INGEGNERIA STRADALE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 19800,
+        "creation": "2026-08-18",
+        "perfected": "2026-08-18",
+        "publication": "2026-08-19",
+        "deadline": "2026-08-18",
+        "outcomeDate": "2026-08-18",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BCBA630FB9",
+        "acquiredAt": "2026-12-12T14:01:19.268Z",
+        "contractType": "Servizi",
+        "tenderId": "PCP-20260818-01286",
+        "lotCount": 1,
+        "cups": [
+          "C89I24000160006"
+        ],
+        "procedure": "PARTERNARIATO PER L'INNOVAZIONE",
+        "tender": 650000,
+        "creation": "2026-08-18",
+        "perfected": "2026-08-18",
+        "publication": "2026-08-18",
+        "deadline": "2026-08-18"
+      },
+      {
+        "cig": "BCC389A2DD",
+        "acquiredAt": "2026-12-12T14:02:38.518Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6530946",
+        "lotCount": 1,
+        "cups": [
+          "C82C22000050006"
+        ],
+        "primary": {
+          "code": "71314300-5",
+          "description": "SERVIZI DI CONSULENZA IN EFFICIENZA ENERGETICA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4600,
+        "creation": "2026-08-24",
+        "perfected": "2026-08-24",
+        "publication": "2026-08-26",
+        "deadline": "2026-08-24",
+        "outcomeDate": "2026-08-24",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BCC50BDDEC",
+        "acquiredAt": "2026-12-12T14:02:37.870Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6517234",
+        "lotCount": 1,
+        "primary": {
+          "code": "79823000-9",
+          "description": "SERVIZI DI STAMPA E DI CONSEGNA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 18475,
+        "creation": "2026-08-25",
+        "perfected": "2026-08-25",
+        "publication": "2026-08-26",
+        "deadline": "2026-08-25",
+        "outcomeDate": "2026-08-25",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BCD358274C",
+        "acquiredAt": "2026-12-12T14:02:34.987Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6536095",
+        "lotCount": 1,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 10000,
+        "creation": "2026-09-01",
+        "perfected": "2026-09-01",
+        "publication": "2026-09-02",
+        "deadline": "2026-09-01",
+        "outcomeDate": "2026-09-01",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BCDCDFDBFE",
+        "acquiredAt": "2026-12-12T14:02:32.963Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6551376",
+        "lotCount": 8,
+        "cups": [
+          "C81B21003550001"
+        ],
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 23582.86,
+        "creation": "2026-09-03",
+        "perfected": "2026-09-03",
+        "invitation": "2026-09-03",
+        "publication": "2026-09-03",
+        "deadline": "2026-09-04"
+      },
+      {
+        "cig": "BCDCDFECD1",
+        "acquiredAt": "2026-12-12T14:02:30.249Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6551376",
+        "lotCount": 8,
+        "cups": [
+          "C81B21003520001"
+        ],
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 13336.47,
+        "creation": "2026-09-03",
+        "perfected": "2026-09-03",
+        "invitation": "2026-09-03",
+        "publication": "2026-09-03",
+        "deadline": "2026-09-04"
+      },
+      {
+        "cig": "BCDCDFFDA4",
+        "acquiredAt": "2026-12-12T14:02:29.087Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6551376",
+        "lotCount": 8,
+        "cups": [
+          "C81B21003510001"
+        ],
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 15150.51,
+        "creation": "2026-09-03",
+        "perfected": "2026-09-03",
+        "invitation": "2026-09-03",
+        "publication": "2026-09-03",
+        "deadline": "2026-09-04"
+      },
+      {
+        "cig": "BCDCE00E77",
+        "acquiredAt": "2026-12-12T14:02:27.821Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6551376",
+        "lotCount": 8,
+        "cups": [
+          "C85E22000130006"
+        ],
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 6128.19,
+        "creation": "2026-09-03",
+        "perfected": "2026-09-03",
+        "invitation": "2026-09-03",
+        "publication": "2026-09-03",
+        "deadline": "2026-09-04"
+      },
+      {
+        "cig": "BCDCE01F4A",
+        "acquiredAt": "2026-12-12T14:02:25.977Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6551376",
+        "lotCount": 8,
+        "cups": [
+          "C86F24000150006"
+        ],
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 9693.68,
+        "creation": "2026-09-03",
+        "perfected": "2026-09-03",
+        "invitation": "2026-09-03",
+        "publication": "2026-09-03",
+        "deadline": "2026-09-04"
+      },
+      {
+        "cig": "BCDCE02022",
+        "acquiredAt": "2026-12-12T14:02:24.671Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6551376",
+        "lotCount": 8,
+        "cups": [
+          "C86F24000180006"
+        ],
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 9667.04,
+        "creation": "2026-09-03",
+        "perfected": "2026-09-03",
+        "invitation": "2026-09-03",
+        "publication": "2026-09-03",
+        "deadline": "2026-09-04"
+      },
+      {
+        "cig": "BCDCE030F5",
+        "acquiredAt": "2026-12-12T14:02:23.073Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6551376",
+        "lotCount": 8,
+        "cups": [
+          "C88E18000170005"
+        ],
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 6147.23,
+        "creation": "2026-09-03",
+        "perfected": "2026-09-03",
+        "invitation": "2026-09-03",
+        "publication": "2026-09-03",
+        "deadline": "2026-09-04"
+      },
+      {
+        "cig": "BCDCE041C8",
+        "acquiredAt": "2026-12-12T14:02:21.370Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6551376",
+        "lotCount": 8,
+        "cups": [
+          "C81E17000060006"
+        ],
+        "primary": {
+          "code": "71300000-1",
+          "description": "SERVIZI DI INGEGNERIA"
+        },
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 14989.77,
+        "creation": "2026-09-03",
+        "perfected": "2026-09-03",
+        "invitation": "2026-09-03",
+        "publication": "2026-09-03",
+        "deadline": "2026-09-04"
+      },
+      {
+        "cig": "BCE6EAE753",
+        "acquiredAt": "2026-12-12T14:02:02.961Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6546071",
+        "lotCount": 1,
+        "cups": [
+          "C82D24000300005"
+        ],
+        "primary": {
+          "code": "45262522-6",
+          "description": "LAVORI EDILI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 54721.94,
+        "creation": "2026-09-08",
+        "perfected": "2026-09-08",
+        "publication": "2026-11-06",
+        "deadline": "2026-09-08",
+        "outcomeDate": "2026-09-08",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BCE993D62A",
+        "acquiredAt": "2026-12-12T14:01:47.452Z",
+        "contractType": "Servizi",
+        "tenderId": "f24ab91a-1039-4029-8229-483e1305a991@2188-G-67_v2",
+        "lotCount": 1,
+        "cui": "L00301390795202600003",
+        "cups": [
+          "C84H24000630005"
+        ],
+        "primary": {
+          "code": "55221000-5",
+          "description": "SERVIZI DI ALLOGGIO IN AREE PER ROULOTTE"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 239200,
+        "creation": "2026-09-09",
+        "perfected": "2026-09-09",
+        "publication": "2026-09-10",
+        "deadline": "2026-09-24",
+        "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=67"
+      },
+      {
+        "cig": "BCFE9A30FE",
+        "acquiredAt": "2026-12-12T14:02:19.943Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6570015",
+        "lotCount": 1,
+        "cups": [
+          "C82H24000150006"
+        ],
+        "primary": {
+          "code": "79411000-8",
+          "description": "SERVIZI GENERALI DI CONSULENZA GESTIONALE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 30000,
+        "creation": "2026-09-16",
+        "perfected": "2026-09-16",
+        "publication": "2026-09-17",
+        "deadline": "2026-09-16",
+        "outcomeDate": "2026-09-16",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BD04E6460B",
+        "acquiredAt": "2026-12-12T14:02:20.802Z",
+        "contractType": "Forniture",
+        "tenderId": "1d8a0cad-2159-40b1-a5bb-85a23822829a@2188-G-74",
+        "lotCount": 6,
+        "cui": "F00301390795202500001",
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "32322000-6",
+          "description": "ATTREZZATURE MULTIMEDIALI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 1073930,
+        "creation": "2026-09-17",
+        "perfected": "2026-09-17",
+        "publication": "2026-09-21",
+        "deadline": "2026-10-19",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=74"
+      },
+      {
+        "cig": "BD04E656DE",
+        "acquiredAt": "2026-12-12T14:07:49.289Z",
+        "contractType": "Forniture",
+        "tenderId": "1d8a0cad-2159-40b1-a5bb-85a23822829a@2188-G-74",
+        "lotCount": 6,
+        "cui": "F00301390795202500001",
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "32322000-6",
+          "description": "ATTREZZATURE MULTIMEDIALI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 440200,
+        "creation": "2026-09-17",
+        "perfected": "2026-09-17",
+        "publication": "2026-09-21",
+        "deadline": "2026-10-19",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=74"
+      },
+      {
+        "cig": "BD04E667B1",
+        "acquiredAt": "2026-12-12T14:01:43.454Z",
+        "contractType": "Forniture",
+        "tenderId": "1d8a0cad-2159-40b1-a5bb-85a23822829a@2188-G-74",
+        "lotCount": 6,
+        "cui": "F00301390795202500001",
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "32322000-6",
+          "description": "ATTREZZATURE MULTIMEDIALI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 719160,
+        "creation": "2026-09-17",
+        "perfected": "2026-09-17",
+        "publication": "2026-09-21",
+        "deadline": "2026-10-19",
+        "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=74"
+      },
+      {
+        "cig": "BD04E67884",
+        "acquiredAt": "2026-12-12T14:02:16.970Z",
+        "contractType": "Forniture",
+        "tenderId": "1d8a0cad-2159-40b1-a5bb-85a23822829a@2188-G-74",
+        "lotCount": 6,
+        "cui": "F00301390795202500001",
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "32322000-6",
+          "description": "ATTREZZATURE MULTIMEDIALI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 921000,
+        "creation": "2026-09-17",
+        "perfected": "2026-09-17",
+        "publication": "2026-09-21",
+        "deadline": "2026-10-19",
+        "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=74"
+      },
+      {
+        "cig": "BD04E68957",
+        "acquiredAt": "2026-12-12T14:01:42.992Z",
+        "contractType": "Forniture",
+        "tenderId": "1d8a0cad-2159-40b1-a5bb-85a23822829a@2188-G-74",
+        "lotCount": 6,
+        "cui": "F00301390795202500001",
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "32323500-8",
+          "description": "SISTEMA DI VIDEOSORVEGLIANZA"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 890700,
+        "creation": "2026-09-17",
+        "perfected": "2026-09-17",
+        "publication": "2026-09-21",
+        "deadline": "2026-10-19",
+        "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=74"
+      },
+      {
+        "cig": "BD04E69A2A",
+        "acquiredAt": "2026-12-12T14:02:15.651Z",
+        "contractType": "Forniture",
+        "tenderId": "1d8a0cad-2159-40b1-a5bb-85a23822829a@2188-G-74",
+        "lotCount": 6,
+        "cui": "F00301390795202500001",
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "34144900-7",
+          "description": "VEICOLI ELETTRICI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 861350,
+        "creation": "2026-09-17",
+        "perfected": "2026-09-17",
+        "publication": "2026-09-21",
+        "deadline": "2026-10-19",
+        "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=74"
+      },
+      {
+        "cig": "BD0E68E7E6",
+        "acquiredAt": "2026-12-12T14:01:46.133Z",
+        "contractType": "Servizi",
+        "tenderId": "ae5d5763-a694-417c-9ab0-007c88062964@2188-G-76",
+        "lotCount": 1,
+        "cui": "F00301390795202500001",
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "79340000-9",
+          "description": "SERVIZI PUBBLICITARI E DI MARKETING"
+        },
+        "procedure": "PROCEDURA NEGOZIATA PREVIA PUBBLICAZIONE",
+        "tender": 180000,
+        "creation": "2026-09-22",
+        "perfected": "2026-09-23",
+        "invitation": "2026-09-22",
+        "publication": "2026-09-23",
+        "deadline": "2026-10-12",
+        "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=76"
+      },
+      {
+        "cig": "BD20C47B1F",
+        "acquiredAt": "2026-12-12T14:02:14.739Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6599286",
+        "lotCount": 1,
+        "cups": [
+          "C89I24000160006",
+          "C89I24000170006",
+          "C89G24000020006"
+        ],
+        "primary": {
+          "code": "98000000-3",
+          "description": "ALTRI SERVIZI DI COMUNITÀ, SOCIALI E PERSONALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 88200,
+        "creation": "2026-09-28",
+        "perfected": "2026-09-28",
+        "publication": "2026-09-29",
+        "deadline": "2026-09-28",
+        "outcomeDate": "2026-09-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BD22EA35D1",
+        "acquiredAt": "2026-12-12T14:02:12.011Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6511514",
+        "lotCount": 1,
+        "primary": {
+          "code": "66510000-8",
+          "description": "SERVIZI ASSICURATIVI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 45000,
+        "creation": "2026-09-28",
+        "perfected": "2026-09-28",
+        "publication": "2026-09-29",
+        "deadline": "2026-09-28",
+        "outcomeDate": "2026-09-28",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BD2566FD36",
+        "acquiredAt": "2026-12-12T14:02:11.556Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6594826",
+        "lotCount": 1,
+        "primary": {
+          "code": "79211000-6",
+          "description": "SERVIZI DI CONTABILITÀ"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 11000,
+        "creation": "2026-09-29",
+        "perfected": "2026-09-29",
+        "publication": "2026-09-30",
+        "deadline": "2026-09-29",
+        "outcomeDate": "2026-09-29",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BD3715C785",
+        "acquiredAt": "2026-12-12T14:02:10.506Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6616180",
+        "lotCount": 1,
+        "primary": {
+          "code": "92610000-0",
+          "description": "SERVIZI DI GESTIONE DI IMPIANTI SPORTIVI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 20000,
+        "creation": "2026-10-02",
+        "perfected": "2026-10-02",
+        "publication": "2026-10-06",
+        "deadline": "2026-11-03"
+      },
+      {
+        "cig": "BD5BCB26DE",
+        "acquiredAt": "2026-12-12T14:02:06.800Z",
+        "contractType": "Servizi",
+        "tenderId": "734e4732-321f-496b-bbd4-9a53c0fca9a7@2188-G-93",
+        "lotCount": 1,
+        "cui": "F00301390795202500001",
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "79824000-6",
+          "description": "SERVIZI DI STAMPA E DI DISTRIBUZIONE"
+        },
+        "procedure": "PROCEDURA NEGOZIATA SENZA PREVIA PUBBLICAZIONE",
+        "tender": 189292.74,
+        "creation": "2026-10-14",
+        "perfected": "2026-10-14",
+        "invitation": "2026-10-14",
+        "publication": "2026-10-15",
+        "deadline": "2026-10-27",
+        "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=93"
+      },
+      {
+        "cig": "BD675F8B56",
+        "acquiredAt": "2026-12-12T14:01:54.862Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6664706",
+        "lotCount": 1,
+        "primary": {
+          "code": "92000000-1",
+          "description": "SERVIZI RICREATIVI, CULTURALI E SPORTIVI"
+        },
+        "procedure": "PROCEDURA APERTA",
+        "tender": 33950,
+        "creation": "2026-10-16",
+        "perfected": "2026-10-16",
+        "invitation": "2026-10-22",
+        "publication": "2026-10-20",
+        "deadline": "2026-11-02"
+      },
+      {
+        "cig": "BD986D6CB7",
+        "acquiredAt": "2026-12-12T14:02:07.151Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6654106",
+        "lotCount": 1,
+        "primary": {
+          "code": "90470000-2",
+          "description": "SERVIZI DI PULIZIA DELLE FOGNATURE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 39780,
+        "creation": "2026-10-30",
+        "perfected": "2026-10-30",
+        "publication": "2026-11-02",
+        "deadline": "2026-10-30",
+        "outcomeDate": "2026-10-30",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BD9D10221F",
+        "acquiredAt": "2026-12-12T14:02:05.607Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_9256150",
+        "lotCount": 1,
+        "frameworkCig": "B5B5D35403",
+        "primary": {
+          "code": "09130000-9",
+          "description": "PETROLIO E DISTILLATI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 39000,
+        "creation": "2026-11-02",
+        "perfected": "2026-11-02",
+        "publication": "2026-11-02",
+        "deadline": "2026-11-02",
+        "outcomeDate": "2026-11-02",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BDC5311A0D",
+        "acquiredAt": "2026-12-12T14:02:03.335Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9272936",
+        "lotCount": 1,
+        "primary": {
+          "code": "72400000-4",
+          "description": "SERVIZI DI INTERNET"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 50499.84,
+        "creation": "2026-11-12",
+        "perfected": "2026-11-12",
+        "publication": "2026-11-13",
+        "deadline": "2026-11-12",
+        "outcomeDate": "2026-11-12",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BDE1CA11BF",
+        "acquiredAt": "2026-12-12T14:02:01.937Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6750446",
+        "lotCount": 1,
+        "cups": [
+          "C82H25001210001"
+        ],
+        "primary": {
+          "code": "45450000-6",
+          "description": "ALTRI LAVORI DI COMPLETAMENTO DI EDIFICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 64021.31,
+        "creation": "2026-11-19",
+        "perfected": "2026-11-19",
+        "publication": "2026-11-20",
+        "deadline": "2026-11-19",
+        "outcomeDate": "2026-11-19",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BDE48B3FEE",
+        "acquiredAt": "2026-12-12T14:01:58.986Z",
+        "contractType": "Lavori",
+        "tenderId": "CONSIP_RDO_6750014",
+        "lotCount": 1,
+        "cups": [
+          "C82F26000010001"
+        ],
+        "primary": {
+          "code": "45450000-6",
+          "description": "ALTRI LAVORI DI COMPLETAMENTO DI EDIFICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4.2,
+        "creation": "2026-11-19",
+        "perfected": "2026-11-19",
+        "publication": "2026-11-20",
+        "deadline": "2026-11-19",
+        "outcomeDate": "2026-11-19",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BDE5776E76",
+        "acquiredAt": "2026-12-12T14:01:15.818Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20261119-13539",
+        "lotCount": 1,
+        "primary": {
+          "code": "22110000-4",
+          "description": "LIBRI STAMPATI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 2940.8,
+        "creation": "2026-11-19",
+        "perfected": "2026-11-19",
+        "publication": "2026-11-19",
+        "deadline": "2026-11-19",
+        "outcomeDate": "2026-11-19",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BDFA79F6F4",
+        "acquiredAt": "2026-12-12T14:01:59.007Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_6945444",
+        "lotCount": 1,
+        "primary": {
+          "code": "79823000-9",
+          "description": "SERVIZI DI STAMPA E DI CONSEGNA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 136220,
+        "creation": "2026-11-25",
+        "perfected": "2026-11-25",
+        "publication": "2026-11-26",
+        "deadline": "2026-11-25",
+        "outcomeDate": "2026-11-25",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BE215BDA1C",
+        "acquiredAt": "2026-12-12T14:01:04.935Z",
+        "contractType": "Forniture",
+        "tenderId": "4b96ce0d-e139-49b7-b046-ea5ecc9fc75d@2188-G-110",
+        "lotCount": 1,
+        "cups": [
+          "C86G24000130001"
+        ],
+        "primary": {
+          "code": "32322000-6",
+          "description": "ATTREZZATURE MULTIMEDIALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 83832,
+        "creation": "2026-12-03",
+        "perfected": "2026-12-03",
+        "publication": "2026-12-04",
+        "deadline": "2026-12-03",
+        "outcomeDate": "2026-12-03",
+        "outcome": "AGGIUDICATA",
+        "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=110"
+      },
+      {
+        "cig": "BE246E7C67",
+        "acquiredAt": "2026-12-12T14:01:13.090Z",
+        "contractType": "Servizi",
+        "tenderId": "PCP-20261204-03046",
+        "lotCount": 1,
+        "procedure": "ALTRA PROCEDURA A FASE UNICA",
+        "tender": 1500,
+        "creation": "2026-12-04",
+        "perfected": "2026-12-04",
+        "publication": "2026-12-04",
+        "deadline": "2026-12-04"
+      },
+      {
+        "cig": "BE2D08E48E",
+        "acquiredAt": "2026-12-12T14:01:05.562Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20261209-00944",
+        "lotCount": 1,
+        "primary": {
+          "code": "30192000-1",
+          "description": "MATERIALE PER UFFICIO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 810,
+        "creation": "2026-12-09",
+        "perfected": "2026-12-09",
+        "publication": "2026-12-09",
+        "deadline": "2026-12-09",
+        "outcomeDate": "2026-12-09",
+        "outcome": "AGGIUDICATA"
+      }
+    ]
+  }
 }

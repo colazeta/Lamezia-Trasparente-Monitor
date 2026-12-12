@@ -9,6 +9,8 @@
 .observation-foot, .journey-header, .journey-group-label, .observation-selected {
   display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;
 }
+.journey-views {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;}
+.journey-views button {padding:0 .8rem;}
 .journey-header h2 {font-size:clamp(1.3rem,2vw,1.65rem);letter-spacing:-.04em;font-weight:650;}
 .observation-foot,.observation-method,.journey-intro,.journey-credit,.journey-warning {font-size:.875rem;line-height:1.55;color:var(--journey-sub);}
 .observation-foot button,.journey-header button,.journey-all,.journey-project,.observation-selected button {

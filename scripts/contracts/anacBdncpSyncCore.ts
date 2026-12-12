@@ -205,6 +205,7 @@ export function mergeAnacSyncAttempt(input: {
   const hasFreshArchive = input.successfulArchives.length > 0;
   return {
     schemaVersion: ANAC_BDNCP_SYNC_SCHEMA_VERSION,
+    ...(input.previous.cigDetails ? {cigDetails:input.previous.cigDetails}:{}),
     generatedAt: input.attemptedAt,
     status: hasFreshArchive
       ? "current"

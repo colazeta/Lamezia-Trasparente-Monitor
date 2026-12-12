@@ -1,3 +1,5 @@
+import { tenderFacts } from "./contractTender";
+import type { CigDetails } from "./anacCigDetails";
 import { contractProcess, type ContractProcess } from "./contractProcess";
 import type { ContractObservation } from "./buildJourneys";
 import type { Contract } from "@workspace/api-client-react";
@@ -13,6 +15,17 @@ export type ContractReference = {
   publication: string | null;
   cpvCode?: string | null;
   cpvDescription?: string | null;
+  contractType?: "Lavori" | "Servizi" | "Forniture";
+  tenderId?: string;
+  lotCount?: number;
+  frameworkCig?: string;
+  cui?: string;
+  secondaryCpvs?: { code: string; description?: string }[];
+  procedure?: string;
+  checkedAt?: string;
+  buyerUrl?: string;
+  discrepancies?: string[];
+  delegated?: boolean;
 };
 export type ContractReferences = Record<string, ContractReference>;
 
@@ -29,7 +42,9 @@ export function referenceDay(contract: Contract, refs?: ContractReferences) {
 export function buildContractIndex(
   data: StaticContractsDataset,
   observation?: ContractObservation,
+  details?: CigDetails,
 ) {
+  const cards = new Map(details?.records.map((r) => [r.cig, r]));
   const coverage = data.authorityDiscovery;
   const byCig = new Map(coverage.records.map((record) => [record.cig, record]));
   const local = new Map(
@@ -44,29 +59,26 @@ export function buildContractIndex(
   for (const contract of data.contracts) {
     if (!contract.cig) continue;
     const record = byCig.get(contract.cig);
-    const publication = record?.publicationDate?.slice(0, 10) ?? null;
+    const card = cards.get(contract.cig);
+    const facts = tenderFacts(record, card, contract.cup);
+    const { publication } = facts.ref;
     const journey = observation?.journeys[contract.cig];
     const latestAct = journey?.acts?.[0];
     const act =
       latestAct?.date ?? local.get(contract.cig)?.slice(0, 10) ?? null;
     const anac =
-      !!record || journey?.events.some((e) => e.source.startsWith("ANAC"));
+      !!card ||
+      !!record ||
+      journey?.events.some((e) => e.source.startsWith("ANAC"));
     if (municipal && latestAct) local.set(contract.cig, act);
     const ref: ContractReference = {
       day:
-        [act, publication, record?.outcomeDate?.slice(0, 10)]
+        [act, publication, facts.outcomeDate]
           .filter((d): d is string => !!d)
           .sort()
           .at(-1) ?? null,
-      cpvCode: record?.cpvIsPrimary === false ? null : record?.cpvCode,
-      cpvDescription:
-        record?.cpvIsPrimary === false ? null : record?.cpvDescription,
+      ...facts.ref,
       source: !anac ? "Albo" : local.has(contract.cig) ? "Albo e ANAC" : "ANAC",
-      tender:
-        record?.tenderAmount != null && record.tenderAmount > 0
-          ? record.tenderAmount
-          : null,
-      publication,
     };
     const process = contractProcess(contract, journey ?? null, ref);
     refs[contract.cig] = { ...ref, day: process.lastDay };
@@ -119,6 +131,14 @@ export function buildContractIndex(
       lastAct: [...local.values()].filter(Boolean).sort().at(-1) ?? null,
       archives: coverage.completedPeriods.length,
       anac: byCig.size,
+      ...(details
+        ? {
+            cigProfiles: Object.values(refs).filter((r) => r.checkedAt).length,
+            cpvCount: Object.values(refs).filter((r) => r.cpvCode).length,
+            declaredTypes: Object.values(refs).filter((r) => r.contractType)
+              .length,
+          }
+        : {}),
       local: local.size,
       overlap: municipal
         ? Object.values(refs).filter((r) => r.source === "Albo e ANAC").length

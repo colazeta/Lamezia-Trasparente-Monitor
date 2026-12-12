@@ -1,3 +1,5 @@
+import { collectDetails } from "./anacCigDetailsSync";
+import {validateAnacAuthorityDiscoverySnapshot} from "../../artifacts/lamezia-trasparente/src/lib/anacAuthorityDiscovery";
 import { spawn } from "node:child_process";
 import {
   open,
@@ -171,6 +173,14 @@ async function main(): Promise<void> {
     successfulArchives,
     failureCategory,
   });
+  // The municipal Albo remains the first input. Include the last verified
+  // authority census so records without a local act are revisited as well.
+  const census = validateAnacAuthorityDiscoverySnapshot(await readJson<unknown>(
+    path.join(repoRoot,"data/public/contracts/anac-authority/latest.json")
+  ));
+  next.cigDetails=await collectDetails(
+    [...trackedCigs,...census.records.map(r=>r.cig)],previous.cigDetails,attemptedAt,
+  );
   validateAnacBdncpSyncSnapshot(next);
   await writeJsonAtomically(outputPath, next);
 

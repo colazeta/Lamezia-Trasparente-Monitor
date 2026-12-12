@@ -14,6 +14,15 @@
   padding-inline-start: 0.8rem;
   border-inline-start: 1px solid hsl(var(--border));
 }
+@media (max-width: 27rem) {
+  .contract-scope {
+    gap: 0.1rem 1rem;
+  }
+  .contract-scope span {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
 .contract-spending {
   border-block: 1px solid hsl(var(--border));
   padding-block: 1.4rem;
