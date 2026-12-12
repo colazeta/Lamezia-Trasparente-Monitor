@@ -80,6 +80,17 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+"trasporto-scolastico-accessibile-progetto-civico-italia-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Settore Servizi alla Persona",
+    "level": "municipal",
+    "sourceLabel": "Comune di Lamezia Terme — avviso per l’assegnazione di voucher per trasporto degli alunni con disabilità, 7 dicembre 2026",
+    "sourceUrl": "https://comune.lamezia-terme.cz.it/it/news/115171/avviso-pubblico-per-l-assegnazione-di-voucher-per-trasporto-degli-alunni-con-disabilita"
+  },
+  "note": "L’avviso ufficiale documenta il ruolo del Comune e del Settore Servizi alla Persona nella procedura di potenziamento del trasporto scolastico tramite voucher. Non stabilisce il riparto delle responsabilità per un diverso modello di erogazione diretta o personalizzata del servizio. L’avviso precede il comunicato e non costituisce risposta o recepimento; nessuna inferenza dal destinatario."
+},
   "isola-ecologica-rotoli-organizzazione-masi-2026": {
   "status": "partially_verified",
   "primaryAuthority": {
