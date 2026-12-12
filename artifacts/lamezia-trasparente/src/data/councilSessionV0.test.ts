@@ -726,19 +726,54 @@ describe("councilSessionV0", () => {
       [17, "11:00", /eventi storicizzati.*Paradiso/i],
       [18, "11:00", /^Regolamento per la disciplina delle arti di strada\.$/i],
     ] as const;
+    const calendarCoverageDays = new Set([14, 16, 17]);
     for (const [day, time, item] of expected) {
-      const session = findCouncilSessionV0ReviewedRecord(`albo-2026-292267-commissione-iv-2026-12-${day}`);
-      expect(session?.scheduledAt.value).toBe(`2026-12-${day}T${time}:00+01:00`);
+      const session = findCouncilSessionV0ReviewedRecord(
+        `albo-2026-292267-commissione-iv-2026-12-${day}`,
+      );
+      expect(session?.scheduledAt.value).toBe(
+        `2026-12-${day}T${time}:00+01:00`,
+      );
       expect(session?.sessionStatus.value).toBe("non_verificata");
       expect(session?.agenda.value).toEqual([expect.stringMatching(item)]);
       expect(session?.sourceLink.sourceUrl).toContain("id=753152");
       expect(session?.provenance).toMatchObject({
         publicationNumber: "2026/4054",
-        documentSha256: "ded7f35386e59dadac50449105fe1a25ea2dd544639c0db8370913625c3e32ef",
+        documentSha256:
+          "ded7f35386e59dadac50449105fe1a25ea2dd544639c0db8370913625c3e32ef",
         archivedDocumentUrl: null,
       });
-      expect(session?.contextResearch.articles).toEqual([]);
+      expect(session?.contextResearch.checkedAt).toBe(
+        "2026-12-12T17:31:46+01:00",
+      );
       expect(session?.contextResearch.media).toEqual([]);
+      if (calendarCoverageDays.has(day)) {
+        expect(session?.contextResearch).toEqual(
+          expect.objectContaining({
+            status: "reviewed_matches",
+            articles: [
+              expect.objectContaining({
+                publisher: "LameziaInforma",
+                publishedAt: "2026-12-11T14:26:27+01:00",
+                relationship: "same_session",
+              }),
+            ],
+          }),
+        );
+        expect(session?.contextResearch.searchNote).toMatch(
+          /Parallel Search.*articolo originale.*14, 16 e 17 dicembre.*same_session.*non certifica/is,
+        );
+      } else {
+        expect(session?.contextResearch).toEqual(
+          expect.objectContaining({
+            status: "checked_no_match",
+            articles: [],
+          }),
+        );
+        expect(session?.contextResearch.searchNote).toMatch(
+          /Parallel Search.*15 e 18 dicembre.*non sono emersi articoli.*non esclude future pubblicazioni/is,
+        );
+      }
     }
   });
 
