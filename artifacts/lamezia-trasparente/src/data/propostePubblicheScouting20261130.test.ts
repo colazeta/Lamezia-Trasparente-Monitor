@@ -611,3 +611,110 @@ describe("Teatro Costabile: contesto ministeriale senza seguito inferito", () =>
     });
   });
 });
+
+
+describe("Scouting 12 dicembre — servizi, sport e Polizia Locale", () => {
+  const cases12 = [
+  {
+    "id": "polizia-locale-turni-organico-cristiano-villella-2026",
+    "primary": "8",
+    "secondary": [],
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "assessment": "not_assessed",
+    "recipient": "Giunta e Consiglio comunale di Lamezia Terme",
+    "promoterId": "massimo-cristiano-carmine-villella-futuro-nazionale",
+    "url": "https://www.lametino.it/ultime/lamezia-consiglieri-cristiano-e-villella-presentano-interrogazione-su-carenza-personale-polizia-locale-e-sicurezza-urbana.html",
+    "measures": 4,
+    "authorityUrl": null
+  },
+  {
+    "id": "palasparti-cronoprogramma-vitale-2026",
+    "primary": "10",
+    "secondary": [
+      "5"
+    ],
+    "scope": "area",
+    "areas": [
+      "sambiase"
+    ],
+    "assessment": "not_assessed",
+    "recipient": "Amministrazione comunale di Lamezia Terme",
+    "promoterId": "annita-vitale",
+    "url": "https://www.lameziaterme.it/palasparti-ancora-chiuso-vitale-servono-tempi-certi/",
+    "measures": 4,
+    "authorityUrl": null
+  },
+  {
+    "id": "trasporto-scolastico-accessibile-progetto-civico-italia-2026",
+    "primary": "4",
+    "secondary": [
+      "1",
+      "2"
+    ],
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "assessment": "partially_verified",
+    "recipient": "Amministrazione comunale di Lamezia Terme",
+    "promoterId": "progetto-civico-italia-lamezia",
+    "url": "https://www.corrieredilamezia.it/politica/2026_12_11/lamezia-lucchino-progetto-civico-italia-disabilita-e-trasporto-scolastico-i-voucher-non-bastano-a-fare-inclusione_69107/",
+    "measures": 4,
+    "authorityUrl": "https://comune.lamezia-terme.cz.it/it/news/115171/avviso-pubblico-per-l-assegnazione-di-voucher-per-trasporto-degli-alunni-con-disabilita"
+  }
+];
+  it("preserva il catalogo ufficiale integrale e l'unicità degli ID", () => {
+    const catalogue = getAllPaPublicServiceSubjects();
+    expect(catalogue).toHaveLength(15);
+    expect(new Set(catalogue.map(x => x.code)).size).toBe(15);
+    catalogue.forEach(x => expect(x.label && x.uri && x.schemeUri && x.authority).toBeTruthy());
+    expect(new Set(PUBLIC_PROPOSALS.map(p => p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+  });
+  for (const c of cases12) {
+    it("valida tutti i livelli per " + c.id, () => {
+      const matches = PUBLIC_PROPOSALS.filter(p => p.id === c.id);
+      expect(matches).toHaveLength(1);
+      const p = matches[0]!;
+      expect(p.sourceUrl).toBe(c.url);
+      expect(p.promoterId).toBe(c.promoterId);
+      expect(p.institutionalRecipient).toBe(c.recipient);
+      expect(p.firstSeen).toBe("2026-12-11");
+      expect(p.lastUpdated).toBe("2026-12-11");
+      expect(p.status).toBe("proposta_emersa");
+      expect(p.events.map(e => e.type)).toEqual(["emersione"]);
+      expect(p.events[0]?.sourceUrl).toBe(c.url);
+      expect(getCanonicalProposalPresentationIds()).toContain(c.id);
+      const presentation = getCanonicalProposalPresentation(p);
+      expect(presentation.proposalId).toBe(c.id);
+      expect(presentation.request).toBeTruthy();
+      expect(presentation.measures).toHaveLength(c.measures);
+      const primary = getProposalPrimaryPaSubject(p);
+      expect(primary.code).toBe(c.primary);
+      expect(primary.source).toBe("schema.gov.it / AgID");
+      const secondary = getProposalSecondaryPaSubjects(p).map(s => s.code);
+      expect(secondary).toEqual(c.secondary);
+      expect(secondary).not.toContain(primary.code);
+      const assessment = getProposalInstitutionalCompetence(p);
+      expect(assessment.sourceAddressee).toBe(c.recipient);
+      expect(assessment.publicAddressee).toBeTruthy();
+      expect(assessment.assessmentStatus).toBe(c.assessment);
+      if (c.authorityUrl) expect(assessment.primaryAuthority?.sourceUrl).toBe(c.authorityUrl);
+      else expect(assessment.primaryAuthority).toBeUndefined();
+      expect(getProposalInstitutionalCompetence({id:"unrelated-12-dec",institutionalRecipient:p.institutionalRecipient}).assessmentStatus).toBe("not_assessed");
+      const state = getProposalInstitutionalState(p);
+      expect(state.publicState).toBe("segnalata");
+      expect(state.hasFormalization).toBe(false);
+      expect(state.implementation).toBe("none");
+      expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+      expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+      const geography = getProposalGeography(c.id)!;
+      expect(geography.scope).toBe(c.scope);
+      expect(geography.areas).toEqual(c.areas);
+      expect(geography.points).toHaveLength(0);
+      expect(isProposalGeoreferenced(c.id)).toBe(false);
+    });
+  }
+});
