@@ -11,6 +11,7 @@ export type AtlasView = {
   section: string | null;
   detailOpen: boolean;
   symbols: boolean;
+  names: boolean;
   place: string | null;
   pinned: string[];
   basemap: string;
@@ -44,6 +45,7 @@ export function readAtlasView(search: string): AtlasView {
   return {
     layers,
     symbols: params.get("simboli") === "1",
+    names: params.get("nomi") !== "0",
     detailOpen:
       Boolean(params.get("sezione")) && params.get("scheda") !== "chiusa",
     place: params.get("localita"),
@@ -74,6 +76,7 @@ export function atlasViewHref(view: AtlasView, focusAssetId: string | null) {
     opacita: String(view.opacity),
   });
   if (view.symbols) params.set("simboli", "1");
+  if (!view.names) params.set("nomi", "0");
   if (view.indicator) params.set("indicatore", view.indicator);
   if (view.place) params.set("localita", view.place);
   if (view.section) params.set("sezione", view.section);

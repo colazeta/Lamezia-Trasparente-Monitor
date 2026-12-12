@@ -15,6 +15,12 @@ La [base di confronto](https://github.com/colazeta/Lamezia-Trasparente-Monitor/t
 - Il dizionario originario abilitava 15 misure del 2023. Cinque altre letture sono ricavabili dai campi documentati. Per il 2021 occorreva unire il foglio ufficiale e distinguere gli zeri del DBF privi di riscontro. Il modulo espone 20 misure del 2023, 4 del 2021 e 3 differenze. La [scheda delle serie](atlante-serie.md) spiega numeratori, denominatori e limiti. I dati annuali comunali, i 20 indicatori dei censimenti 1991, 2001 e 2011 e i 12 intervalli SNPA 2006–2025 restano serie distinte.
 - Nel percorso precedente la ricerca era interna alla scheda di una sezione. Il cambio di evidenziazione poteva ricreare i poligoni e far perdere il fuoco. Ora il pannello offre ricerca iniziale, selezione temporale, livelli, opacità e percorsi guidati. Su mobile lascia la mappa in primo piano. Si può passare direttamente alla tabella o fissare tre sezioni e confrontarle con quella attiva. Le viste si condividono su richiesta. Il testo digitato nella ricerca resta fuori dall'URL.
 
+## Navigazione della mappa
+
+- **Esplora** apre la ricerca per sezione, località, via o indicatore e raggruppa le misure per tema. Per i risultati si possono usare le frecce e Invio. Esc cancella la ricerca aperta prima di chiudere la scheda. Sul telefono si cambia indicatore anche toccandone il nome sopra la scala dei colori. Toccare la scala apre la legenda.
+- **Livelli** raccoglie opacità, simboli, toponimi, confine comunale, sezioni, beni e accesso al pilota GeoLibre quando abilitato. Il [fondo locale ISTAT](atlante-contesto.md) permette di leggere la costa e i comuni vicini senza servizi esterni.
+- **Dati** porta alla tabella, alle serie comunali, alle fonti e alle esportazioni. «Torna alla mappa» conserva la selezione. Nella scheda di una sezione si può cambiare indicatore o fissare l’area e cercarne un’altra. Nel confronto delle variazioni la posizione rispetto allo zero distingue cali e aumenti.
+
 ## Dieci dimensioni di maturità
 
 P0 indica un vincolo di correttezza da controllare a ogni pubblicazione. P1 identifica il prossimo ciclo di lavoro. P2 riguarda sviluppi da avviare dopo averne misurato l'utilità. La colonna del vincolo distingue le operazioni tecniche dalle fonti da acquisire.
