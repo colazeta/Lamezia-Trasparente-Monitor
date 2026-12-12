@@ -1,9 +1,12 @@
+import { isFilter } from "@/lib/contractJourney";
 import { useSearch } from "wouter";
 
 // Keep a single list entry in browser history. The six main filters follow
 // the public WebMCP links, the others refine the same view in the browser.
 const defaults = {
   q: "",
+  fase: "all",
+  anno: "all",
   pagina: "1",
   ordine: "recenti",
   procedureType: "all",
@@ -23,6 +26,10 @@ function valueOf(params: URLSearchParams, name: Filter) {
   const value = params.get(name);
   if (!value) return defaults[name];
   switch (name) {
+    case "fase":
+      return isFilter(value) ? value : "all";
+    case "anno":
+      return /^(?:20\d\d|senza-data)$/.test(value) ? value : "all";
     case "pagina":
       return /^[1-9]\d{0,5}$/.test(value) ? value : "1";
     case "ordine":
