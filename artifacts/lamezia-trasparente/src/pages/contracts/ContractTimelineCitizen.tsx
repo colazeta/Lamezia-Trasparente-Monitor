@@ -182,7 +182,7 @@ function TimelineItem({
                   target="_blank"
                   rel="noopener noreferrer"
                   title={`${name} · Banca dati nazionale dei contratti pubblici`}
-                  className="inline-flex items-start gap-2 text-xs font-medium text-primary hover:text-brand"
+                  className="inline-flex min-h-11 items-center gap-2 py-2 text-xs font-medium text-primary hover:text-brand"
                 >
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {name}

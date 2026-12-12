@@ -1258,6 +1258,22 @@ try {
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
+  const contractPath = "/contratti/1153843516077420";
+  const anacUrl = "https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=BD04E6460B";
+  const anacLink = `[data-testid="timeline-event"] a[href="${anacUrl}"]`;
+  await request(`${session}/url`, "POST", { url: app + contractPath });
+  await until("ANAC contract detail and official link", () => has(anacLink));
+  await checkLayout(anacLink);
+  assert.equal(await run(`
+    const link = document.querySelector(arguments[0]);
+    const event = link.closest('[data-testid="timeline-event"]');
+    return link.innerText.includes('Scheda ANAC/BDNCP BD04E6460B') &&
+      link.title.includes('Banca dati nazionale dei contratti pubblici') &&
+      event.innerText.includes('Scheda ANAC disponibile') &&
+      !event.innerText.includes('Fonte pubblicazione Albo');
+  `, [anacLink]), true, "ANAC register cards are not Albo attachments");
+  console.log("Mobile Chrome 390px: ANAC contract detail exposes a reachable 44px source link with the correct provenance.");
+
   await request(session, "DELETE");
   session = undefined;
   const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
