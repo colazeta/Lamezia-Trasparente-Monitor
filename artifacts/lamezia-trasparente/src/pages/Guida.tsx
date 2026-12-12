@@ -21,6 +21,12 @@ import {
 import { findPrimaryNavGroupBySourceLabel } from "@/components/layout/primaryNavigation";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { openCivicSearch } from "@/components/search/searchLauncher";
+import { atlases } from "@/components/atlas/editions";
+import {
+  findSections,
+  normalise,
+  sectionAliases,
+} from "@/components/search/sectionSearch";
 import mapArt from "@/assets/indice.svg";
 import "./siteMap.css";
 
@@ -44,37 +50,8 @@ const labels: Record<string, string> = {
   "/organi": "Consiglio, Giunta e commissioni",
   "/legalita": "Legalità e trasparenza",
 };
-const aliases: Record<string, string> = {
-  "/convocazioni":
-    "calendario eventi riunioni orari video rassegna stampa articoli",
-  "/albo/": "atti pubblicazioni ordinanze determine concorsi",
-  "/contratti":
-    "gare appalti cig fornitori pagamenti soglie europee ue istogramma importi affidamento diretto",
-  "/incarichimetro":
-    "white list whitelist prefettura rating legalità agcm imprese operatori economici",
-  "/promessometro":
-    "promesse elettorali programma sindaco impegni riscontri risultati",
-  "/atlante-territoriale":
-    "immobiliare casa immobili affitti prezzi abitare zone omi",
-  "/pnrr": "opere finanziate fondi europei cup",
-  "/accesso-civico": "richiesta documenti foia chiedere un documento",
-  "/atlante-elettorale": "elezioni voti sezioni risultati comunali mappa",
-  "/amministratori":
-    "sindaco assessori consiglieri giunta preferenze sezioni voti proposte",
-  "/segnalazioni": "segnalare un problema disservizio buche",
-  "/opendata": "aeroporto clima popolazione famiglie turismo mobilità dataset",
-};
 const nameOf = (item: NavItem) =>
   labels[item.href] ?? publicSectionLabel(item.href, item.label);
-function normalise(text: string) {
-  return text
-    .toLocaleLowerCase("it")
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
 // Use the same domains as the menu. Technical and support pages remain
 // discoverable by name, without filling the default index or the A–Z view.
 const directory = COMMAND_PALETTE_GROUPS.flatMap(({ label, items }) => {
@@ -95,7 +72,7 @@ const directory = COMMAND_PALETTE_GROUPS.flatMap(({ label, items }) => {
           nameOf(item),
           item.description,
           item.keywords,
-          aliases[item.href],
+          sectionAliases[item.href],
         ].join(" "),
       ),
     }));
@@ -141,13 +118,20 @@ export function Guida() {
   const alphabetical = params.get("ordine") === "az";
   const terms = normalise(query).split(" ").filter(Boolean);
   const searching = terms.length > 0;
+  const housing = findSections(query)?.shortcut?.href === atlases.housing.href;
   const groups = SITE_SECTIONS.map((group) => ({
     ...group,
-    items: group.items.filter((item) =>
-      searching
-        ? terms.every((term) => item.terms.includes(term))
-        : item.listed,
-    ),
+    items: group.items
+      .filter((item) =>
+        searching
+          ? terms.every((term) => item.terms.includes(term))
+          : item.listed,
+      )
+      .map((item) =>
+        housing && item.href === atlases.territory.href
+          ? { ...item, ...atlases.housing }
+          : item,
+      ),
   })).filter((group) => group.items.length);
   const entries = groups.flatMap((group) => group.items);
   const chapters = (

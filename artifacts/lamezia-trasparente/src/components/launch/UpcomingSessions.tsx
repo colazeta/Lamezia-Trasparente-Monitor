@@ -132,7 +132,10 @@ export function UpcomingSessions({
           id={headingId}
           className="font-display text-2xl font-bold sm:text-3xl"
         >
-          Prossime convocazioni documentate
+          Prossime convocazioni{" "}
+          <span className={compact ? "max-sm:sr-only" : undefined}>
+            documentate
+          </span>
         </h2>
         {archiveHref?.startsWith("#") ? (
           <a

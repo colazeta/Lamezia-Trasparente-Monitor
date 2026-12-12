@@ -131,6 +131,11 @@
   --accent: 216 84% 95%;
   --accent-foreground: 219 89% 40%;
 
+  --panorama-paper: 50 38% 97%;
+  --atlas-panel: 217 69% 20%;
+  --atlas-panel-foreground: 0 0% 100%;
+  --atlas-panel-accent: 211 100% 83%;
+
   --brand: 14 88% 44%;
   --brand-foreground: 0 0% 100%;
 
@@ -216,6 +221,7 @@
   --accent: 222 34% 20%;
   --accent-foreground: 216 94% 74%;
 
+  --panorama-paper: 218 56% 14%;
   --brand: 14 92% 60%;
   --brand-foreground: 224 60% 8%;
 
