@@ -96,10 +96,13 @@ function SchoolTransportVoucherNotice() {
         frequentanti infanzia, primaria o secondaria di primo grado. Le famiglie devono avere già
         organizzato il trasporto senza aver richiesto né utilizzato il servizio comunale.
       </p>
+      <ul aria-label="Fasce ISEE e importi massimi" className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
+        <li><strong className="text-foreground">Fino a 800 €</strong> · ISEE fino a 15.000 €</li>
+        <li><strong className="text-foreground">Fino a 550 €</strong> · ISEE da 15.000,01 € a 30.000 €</li>
+        <li><strong className="text-foreground">Fino a 300 €</strong> · ISEE oltre 30.000 € o assente</li>
+      </ul>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-        Massimi di 800, 550 o 300 euro secondo l’ISEE. Senza ISEE si applica il massimo di 300 euro.
-        Gli importi possono diminuire in base alle risorse disponibili; sono previsti importi
-        inferiori per ulteriori figli ammessi nello stesso nucleo.
+        Gli importi possono diminuire: dipendono dalle risorse e si riducono per ulteriori figli ammessi nello stesso nucleo.
       </p>
       <div className="mt-1 flex flex-wrap gap-x-5">
         <a className={sourceClass} href={VOUCHER_NOTICE}>

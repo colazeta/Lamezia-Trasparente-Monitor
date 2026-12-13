@@ -40,7 +40,12 @@ describe("school transport voucher civic notice", () => {
     const card = within(screen.getByRole("region", { name }));
     expect(card.getByText("venerdì 29 gennaio 2027")).toHaveAttribute("datetime", "2027-01-29");
     expect(card.getByText(/senza aver richiesto né utilizzato il servizio comunale/i)).toBeInTheDocument();
-    expect(card.getByText(/massimi di 800, 550 o 300 euro.*possono diminuire/smi)).toBeInTheDocument();
+    const bands = within(card.getByRole("list", { name: /fasce isee e importi massimi/i })).getAllByRole("listitem");
+    expect(bands).toHaveLength(3);
+    expect(bands[0]).toHaveTextContent("Fino a 800 € · ISEE fino a 15.000 €");
+    expect(bands[1]).toHaveTextContent("Fino a 550 € · ISEE da 15.000,01 € a 30.000 €");
+    expect(bands[2]).toHaveTextContent("Fino a 300 € · ISEE oltre 30.000 € o assente");
+    expect(card.getByText(/gli importi possono diminuire/i)).toBeInTheDocument();
     expect(card.getByRole("link", { name: /requisiti e allegati/i })).toHaveAttribute(
       "href", "https://comune.lamezia-terme.cz.it/it/news/2094924",
     );
