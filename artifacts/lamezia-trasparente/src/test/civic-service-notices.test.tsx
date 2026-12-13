@@ -174,8 +174,13 @@ describe("contribution for October 2024 business damage", () => {
     expect(card.getByRole("link", { name: /avviso del Comune/i })).toHaveAttribute(
       "href", "https://comune.lamezia-terme.cz.it/it/news/contributi-per-gli-eventi-occorsi-negli-anni-2023-e-2024-a-favore-delle-attivita-economiche-e-produttive",
     );
-    expect(card.getByRole("link", { name: /moduli e istruzioni della Regione/i })).toHaveAttribute(
+    expect(card.getByRole("link", { name: /^istruzioni della Regione$/i })).toHaveAttribute(
       "href", "https://www.regione.calabria.it/o-c-d-p-c-n-1219-del-18-settembre-2026-disposizioni-operative-a-definire-le-modalita-di-applicazione-delle-procedure-contenute-nellordinanza-del-capo-del-dipartimento-della-protez/",
+    );
+    expect(section).toHaveTextContent(/domanda C\.1, dichiarazione sostitutiva e perizia asseverata/i);
+    expect(section).toHaveTextContent(/Se alla data della domanda i lavori sono stati eseguiti e la spesa sostenuta, allega anche il modulo di rendicontazione/i);
+    expect(card.getByRole("link", { name: /scarica i moduli della Regione \(ZIP\)/i })).toHaveAttribute(
+      "href", "https://www.regione.calabria.it/wp-content/uploads/2026/11/modulistica-AEP.zip",
     );
     expect(card.queryByText(/via PEC|Euro|febbraio 2026/i)).not.toBeInTheDocument();
   });
