@@ -8,9 +8,36 @@ const id = z.string().regex(/^[A-Z]{3,4}-\d{2}$/);
 const firma = z.string().regex(/^[a-f0-9]{32}$/);
 const numero = z.number().finite().nonnegative();
 const testo = z.string().trim().min(1);
+const esito = z.enum(["riscontrato", "da_verificare", "non_osservabile"]);
+// La finestra di estrazione può avanzare. Il perimetro identifica la
+// popolazione, incluse eventuali restrizioni a un esercizio specifico.
+const prova = z.object({
+  scheda: id,
+  id: testo,
+  unita: testo,
+  regola: testo,
+  perimetro: testo,
+  casi: z.array(
+    z.object({
+      id: testo,
+      stato: esito,
+      fatto: testo,
+      atti: z
+        .array(
+          z.object({
+            url: testo,
+            data: data.or(z.literal("")),
+            dataOsservazione: z.literal(true).optional(),
+          }),
+        )
+        .refine((atti) => atti.some((a) => a.data)),
+    }),
+  ),
+});
 const lettura = z.object({
   generata: data,
   schede: z.array(z.object({ id })).min(1),
+  prove: z.array(prova).optional(),
   documenti: z.array(z.object({ scheda: id, url: testo })),
   misure: z.array(
     z.object({
@@ -27,11 +54,18 @@ const lettura = z.object({
 });
 type Lettura = z.input<typeof lettura>;
 
+const serieCasi = z
+  .object({
+    base: firma,
+    casi: z.record(firma, z.object({ stato: esito, evidenza: firma }).strict()),
+  })
+  .strict();
 const stato = z
   .object({
     scheda: id,
     documenti: z.array(firma),
     misure: z.record(firma, numero),
+    prove: z.record(firma, serieCasi).optional(),
   })
   .strict();
 const archivio = z
@@ -61,6 +95,42 @@ function origine(url: string) {
   }
   u.searchParams.sort();
   return u.href;
+}
+
+function ordina<T>(record: Record<string, T>) {
+  return Object.fromEntries(
+    Object.keys(record)
+      .sort()
+      .map((k) => [k, record[k]]),
+  );
+}
+
+function acquisisciCasi(p: z.infer<typeof prova>, giorno: string) {
+  const casi: z.infer<typeof serieCasi>["casi"] = {};
+  for (const c of p.casi) {
+    const chiave = impronta([p.scheda, p.id, c.id]);
+    if (Object.hasOwn(casi, chiave))
+      throw Error("Caso duplicato nella stessa verifica");
+    const fonti = c.atti.map((atto) => {
+      if (atto.data > giorno) throw Error("Atto futuro nello storico");
+      // La sola data di consultazione o estrazione non aggiorna il caso.
+      return impronta([
+        origine(atto.url),
+        atto.dataOsservazione ? null : atto.data,
+      ]);
+    });
+    casi[chiave] = {
+      stato: c.stato,
+      evidenza: impronta([
+        c.fatto.replace(/\s+/g, " "),
+        [...new Set(fonti)].sort(),
+      ]),
+    };
+  }
+  return {
+    base: impronta([p.unita, p.regola, p.perimetro]),
+    casi: ordina(casi),
+  };
 }
 
 function acquisisci(v: Lettura): Mappa {
@@ -97,15 +167,55 @@ function acquisisci(v: Lettura): Mappa {
       throw Error("Numeratore incompatibile");
     s.misure[chiave] = m.valore;
   }
+  for (const p of v.prove ?? []) {
+    const s = per(p.scheda);
+    s.prove ??= {};
+    const chiave = impronta([p.scheda, p.id]);
+    if (Object.hasOwn(s.prove, chiave))
+      throw Error("Verifica duplicata per la stessa scheda");
+    s.prove[chiave] = acquisisciCasi(p, v.generata);
+  }
   for (const s of mappa.values()) {
     s.documenti.sort();
-    s.misure = Object.fromEntries(
-      Object.keys(s.misure)
-        .sort()
-        .map((k) => [k, s.misure[k]]),
-    );
+    s.misure = ordina(s.misure);
+    if (s.prove) s.prove = ordina(s.prove);
   }
   return mappa;
+}
+
+type DeltaCasi = {
+  casiEntrati?: number;
+  casiUsciti?: number;
+  casiAggiornati?: number;
+  casiConNuovoRiscontro?: number;
+};
+
+function variazioneCasi(a: Stato, b: Stato): DeltaCasi {
+  let casiEntrati = 0,
+    casiUsciti = 0,
+    casiAggiornati = 0,
+    casiConNuovoRiscontro = 0;
+  // L'esordio di una regola fissa la prima base. Un nuovo perimetro
+  // interrompe il confronto anche se gli identificativi coincidono.
+  for (const [id, prima] of Object.entries(a.prove ?? {})) {
+    const dopo = b.prove?.[id];
+    if (dopo && prima.base !== dopo.base) continue;
+    for (const chiave of Object.keys(prima.casi))
+      if (!dopo?.casi[chiave]) casiUsciti++;
+    if (!dopo) continue;
+    for (const [chiave, c] of Object.entries(dopo.casi)) {
+      const vecchio = prima.casi[chiave];
+      if (!vecchio) {
+        casiEntrati++;
+      } else if (vecchio.stato !== c.stato || vecchio.evidenza !== c.evidenza) {
+        casiAggiornati++;
+        if (vecchio.stato !== c.stato && c.stato === "riscontrato")
+          casiConNuovoRiscontro++;
+      }
+    }
+  }
+  if (!casiEntrati && !casiUsciti && !casiAggiornati) return {};
+  return { casiEntrati, casiUsciti, casiAggiornati, casiConNuovoRiscontro };
 }
 
 function variazione(a: Stato, b: Stato) {
@@ -122,6 +232,7 @@ function variazione(a: Stato, b: Stato) {
     misureVariate: dopo.filter(
       (k) => Object.hasOwn(a.misure, k) && a.misure[k] !== b.misure[k],
     ).length,
+    ...variazioneCasi(a, b),
   };
 }
 export type VariazionePresidio = ReturnType<typeof variazione>;
@@ -131,7 +242,10 @@ function cambiata(v: VariazionePresidio) {
       v.documentiRimossi +
       v.misureAggiunte +
       v.misureRimosse +
-      v.misureVariate >
+      v.misureVariate +
+      (v.casiEntrati ?? 0) +
+      (v.casiUsciti ?? 0) +
+      (v.casiAggiornati ?? 0) >
     0
   );
 }
@@ -202,7 +316,22 @@ function leggiStorico(input: unknown, base: Lettura, salva: boolean) {
   if (stessoGiorno) registro.giorni.pop();
   const schede = [...attuale.values()].filter((s) => {
     const a = allineato.get(s.scheda);
-    return !a || cambiata(variazione(a, s));
+    // Un'edizione senza il campo prove non svuota serie già osservate.
+    // Un array esplicito, anche vuoto, descrive il campione corrente.
+    if (!presente.prove) {
+      const attiva = stessoGiorno
+        ? (ultima.schede.find((v) => v.scheda === s.scheda) ?? a)
+        : a;
+      if (attiva?.prove) s.prove = attiva.prove;
+    }
+    // Conservare anche l'avvio o la ridefinizione di una serie priva
+    // di variazioni conteggiabili. Servirà come base del giorno seguente.
+    if (!a || cambiata(variazione(a, s))) return true;
+    const regole = Object.keys(s.prove ?? {});
+    return (
+      regole.length !== Object.keys(a.prove ?? {}).length ||
+      regole.some((k) => a.prove?.[k]?.base !== s.prove?.[k]?.base)
+    );
   });
   // Un nuovo build senza novità non è una rilevazione. Una lettura
   // deliberatamente registrata senza variazioni conserva la propria data.

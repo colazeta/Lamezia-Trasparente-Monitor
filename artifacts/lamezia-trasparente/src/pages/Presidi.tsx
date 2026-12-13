@@ -58,14 +58,25 @@ import {
   type Livello,
   type Filtri,
 } from "@/lib/presidi/osservatorio";
-import { data, Lettura, Segui, type Salva } from "./presidi/Lettura";
+import { Lettura, Segui, type Salva } from "./presidi/Lettura";
+import { data } from "./presidi/Fonte";
+import { Casi, type ApriCaso } from "./presidi/Casi";
+import { conta, stati } from "@/lib/presidi/fatto";
 import { Fonti, Metodo } from "./presidi/Fonti";
+import { Mandato } from "./presidi/Mandato";
+import {
+  leggiMandato,
+  inizioMandato,
+  type VistaMandato,
+} from "@/lib/presidi/periodi";
+import { perMandato } from "@/lib/presidi/selezioneMandato";
 import "./presidi.css";
 
 const indirizzo = withPublicBasePath("/data/presidi.json");
 const chiave = "lt-presidi-salvate-v1";
 const viste = [
   ["quadro", "Quadro", LayoutGrid],
+  ["casi", "Casi", ScanSearch],
   ["schede", "Schede", ClipboardList],
   ["fonti", "Fonti e novità", Activity],
   ["salvate", "Salvate", Bookmark],
@@ -91,6 +102,7 @@ const simboli: Record<string, LucideIcon> = {
   COO: MessagesSquare,
 };
 const notazione: Record<Livello, LucideIcon> = {
+  fatti: ScanSearch,
   fonti: FileText,
   lacune: CircleDashed,
   interne: LockKeyhole,
@@ -125,7 +137,13 @@ function leggi(params: URLSearchParams): Filtri {
     cerca: "",
   };
 }
-function Scarica({ righe }: { righe: Quadro[] }) {
+function Scarica({
+  righe,
+  mandato,
+}: {
+  righe: Quadro[];
+  mandato: VistaMandato;
+}) {
   return (
     <button
       className="po-action"
@@ -133,11 +151,14 @@ function Scarica({ righe }: { righe: Quadro[] }) {
       type="button"
       onClick={() => {
         const url = URL.createObjectURL(
-          new Blob([esporta(righe)], { type: "text/csv;charset=utf-8" }),
+          new Blob([esporta(righe, mandato)], {
+            type: "text/csv;charset=utf-8",
+          }),
         );
         const a = document.createElement("a");
         a.href = url;
-        a.download = "presidi-lamezia-" + righe.length + "-schede.csv";
+        a.download =
+          "presidi-lamezia-" + mandato + "-" + righe.length + "-schede.csv";
         a.click();
         window.setTimeout(() => URL.revokeObjectURL(url), 2000);
       }}
@@ -165,7 +186,7 @@ function Copertura({
   );
   return (
     <section className="po-cover">
-      <h2>Copertura delle fonti</h2>
+      <h2>Cosa possiamo verificare</h2>
       <div className="po-cover-body">
         <div className="po-wheel" aria-hidden="true">
           <svg viewBox="0 0 200 200" focusable="false">
@@ -214,8 +235,7 @@ function Copertura({
         </div>
       </div>
       <p>
-        Un tratto per scheda. Un riscontro può documentare anche solo una parte
-        del controllo.
+        Un tratto per scheda. Una verifica può riguardare un solo passaggio.
       </p>
     </section>
   );
@@ -230,7 +250,7 @@ function QuadroGenerale({
 }: {
   elenco: Quadro[];
   d: Edizione;
-  apri: Salva;
+  apri: (id: string, prova?: string) => void;
   imposta: (f: Partial<Filtri>) => void;
   vai: Salva;
 }) {
@@ -246,24 +266,77 @@ function QuadroGenerale({
       <div className="po-hero">
         <Copertura elenco={elenco} filtra={(gruppo) => imposta({ gruppo })} />
         <section className="po-open">
-          <h2>Verifiche in primo piano</h2>
-          {selezione.map((v) => (
-            <button type="button" key={v.id} onClick={() => apri(v.id)}>
-              <span>
-                <span className="po-sub">
-                  {v.tipo} · {v.id}
-                </span>
-                <strong>{v.titolo}</strong>
-                <span className="po-task">{v.riga}</span>
-              </span>
-              <ArrowUpRight />
-            </button>
-          ))}
-          {!selezione.length && (
-            <p>Al momento non ci sono verifiche in primo piano.</p>
-          )}
+          <h2>In primo piano</h2>
+          {[
+            ["anac-avvio", "Avvii prima della stipula"],
+            ["pareri-preventivi", "Pareri prima della seduta"],
+            ["pnrr-sal", "Liquidazioni su stato di avanzamento"],
+            ["anac-chiusura", "Certificazioni dopo l’ultimazione"],
+            ["riuso-lavori", "Fine lavori registrata"],
+            ["pnrr-pagamenti", "Progetti con importo noto"],
+            ["riuso-attivita", "Siti con attività datata"],
+          ]
+            .filter(([id]) => d.prove.some((p) => p.id === id))
+            .slice(0, 3)
+            .map(([id, titolo]) => {
+              const p = d.prove?.find((v) => v.id === id);
+              if (!p) return null;
+              const n = conta(p.casi);
+              const anticipo = id === "anac-avvio";
+              const num = anticipo ? n.da_verificare : n.riscontrato;
+              const den = anticipo ? num + n.riscontrato : p.casi.length;
+              return (
+                <button
+                  type="button"
+                  key={id}
+                  onClick={() => apri(p.scheda, id)}
+                >
+                  <span className="pf-fraction">
+                    {den ? (
+                      <>
+                        {num}
+                        <small> / {den}</small>
+                      </>
+                    ) : (
+                      "n.d."
+                    )}
+                  </span>
+                  <span>
+                    <strong>{titolo}</strong>
+                    <span className="po-task">
+                      {anticipo
+                        ? "CIG con date confrontabili"
+                        : id === "pnrr-sal"
+                          ? "Progetti con liquidazioni esaminate"
+                          : id === "pareri-preventivi"
+                            ? "Delibere esaminate"
+                            : p.unita + " esaminati"}{" "}
+                      · {p.scheda}
+                    </span>
+                  </span>
+                  <ArrowUpRight />
+                </button>
+              );
+            })}
+          {!d.prove?.length && <p>Verifiche per caso in aggiornamento.</p>}
         </section>
       </div>
+      {!!selezione.length && (
+        <div className="pf-follow">
+          <b>Seguiti aperti</b>
+          {selezione.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              className="po-back"
+              title={v.riga}
+              onClick={() => apri(v.id)}
+            >
+              {v.titolo} <ArrowUpRight />
+            </button>
+          ))}
+        </div>
+      )}
       <div className="po-heading po-switch">
         <h2>Esplora i controlli</h2>
         <div
@@ -298,9 +371,7 @@ function QuadroGenerale({
                 {livelli[copertura(anteprima)]}
               </>
             ) : (
-              <>
-                Seleziona una funzione o apri una singola scheda dal suo numero.
-              </>
+              <>Seleziona una funzione o un numero.</>
             )}
           </div>
           <div className="po-map">
@@ -412,14 +483,14 @@ function QuadroGenerale({
         })}
       </div>
       <p className="po-note">
-        I conteggi riguardano le schede e possono sovrapporsi. Un segnale
-        richiede una verifica sul singolo procedimento.
+        Le categorie possono sovrapporsi. Ogni esito riguarda il singolo
+        procedimento.
       </p>
       <button type="button" className="po-band" onClick={() => vai("fonti")}>
         <Clock3 />
         <span>
-          <b>Amministrazione trasparente</b> {rilevazione.valide} rubriche lette
-          su {d.serie.fonti.length} · {rilevazione.vuote} con griglia vuota
+          <b>Rubriche del portale</b> {rilevazione.valide} rubriche lette su{" "}
+          {d.serie.fonti.length} · {rilevazione.vuote} con griglia vuota
         </span>
         <ArrowRight />
       </button>
@@ -427,12 +498,37 @@ function QuadroGenerale({
   );
 }
 
-export function Quaderno({ d }: { d: Edizione }) {
+export function Quaderno({ d: archivio }: { d: Edizione }) {
   const search = useSearch();
   const [, navigate] = useLocation();
   const params = new URLSearchParams(search);
   const cod = params.get("scheda");
   const [cerca, scrivi] = useState("");
+  const prova = params.get("prova") ?? "",
+    caso = params.get("caso") ?? "";
+  // I vecchi link diretti non contengono il parametro mandato. Aprono
+  // comunque il caso nel suo periodo, senza contaminarne i conteggi.
+  const destinazione = archivio.prove
+    .find((p) => p.scheda === cod && p.id === prova)
+    ?.casi.find((c) => c.id === caso);
+  const richiesto = leggiMandato(params.get("mandato"));
+  const mandato =
+    richiesto === "tutti"
+      ? richiesto
+      : (destinazione?.tempo?.ambito ?? richiesto);
+  const d = useMemo(() => perMandato(archivio, mandato), [archivio, mandato]);
+  const ereditati =
+    mandato === "attuale" && params.get("origine") === "precedente";
+  const filtroCasi = {
+    cerca,
+    stato: Object.hasOwn(stati, params.get("stato") ?? "")
+      ? params.get("stato")!
+      : "",
+    eredita: ereditati,
+    scheda: d.prove?.some((p) => p.scheda === params.get("controllo"))
+      ? params.get("controllo")!
+      : "",
+  };
   const [salvate, aggiorna] = useState(preferiti);
   const [errore, avvisa] = useState(false);
   const testata = useRef<HTMLDivElement>(null);
@@ -459,15 +555,38 @@ export function Quaderno({ d }: { d: Edizione }) {
       testata.current.scrollIntoView?.({ block: "start" });
     }
     prima.current = false;
-  }, [attiva, cod]);
-  function percorsoUrl(v: string, f: Filtri, id?: string) {
+  }, [attiva, cod, prova, caso, mandato, ereditati]);
+  function scegliMandato(v: VistaMandato) {
+    if (v === mandato) return;
+    const u = new URLSearchParams(search);
+    u.delete("prova");
+    u.delete("caso");
+    u.delete("origine");
+    if (v === "attuale") u.delete("mandato");
+    else u.set("mandato", v);
+    navigate("/presidi" + (u.size ? "?" + u.toString() : ""));
+  }
+  function continuita() {
+    scrivi("");
+    navigate(
+      "/presidi?vista=casi" +
+        (ereditati && attiva === "casi" ? "" : "&origine=precedente"),
+    );
+  }
+  function percorsoUrl(v: string, f: Filtri, id?: string, periodo = mandato) {
     const u = new URLSearchParams();
     if (v !== "quadro") u.set("vista", v);
+    if (periodo !== "attuale") u.set("mandato", periodo);
     if (f.area) u.set("funzione", f.area);
     if (f.natura) u.set("natura", f.natura);
     if (f.gruppo) u.set("gruppo", f.gruppo);
     if (f.percorso) u.set("percorso", f.percorso);
     if (id) u.set("scheda", id);
+    if (v === "casi" && attiva === "casi" && periodo === mandato) {
+      if (ereditati) u.set("origine", "precedente");
+      if (filtroCasi.stato) u.set("stato", filtroCasi.stato);
+      if (filtroCasi.scheda) u.set("controllo", filtroCasi.scheda);
+    }
     return "/presidi" + (u.size ? "?" + u.toString() : "");
   }
   function cambia(v: string, f: Partial<Filtri> = {}, replace = false) {
@@ -477,9 +596,27 @@ export function Quaderno({ d }: { d: Edizione }) {
   function modifica(f: Partial<Filtri>) {
     navigate(percorsoUrl(attiva, { ...filtri, ...f }), { replace: true });
   }
-  function apri(id: string) {
-    navigate(percorsoUrl(attiva, filtri, id), { replace: !!cod });
+  function apri(id: string, controllo?: string) {
+    const parametro = controllo
+      ? "&prova=" + encodeURIComponent(controllo)
+      : "";
+    navigate(percorsoUrl(attiva, filtri, id) + parametro, { replace: !!cod });
   }
+  const apriCaso: ApriCaso = ({ prova: p, caso: c }) => {
+    const f =
+      percorso && !percorso.passi.some(([k]) => k === p.scheda)
+        ? { ...filtri, percorso: "" }
+        : filtri;
+    const periodo =
+      mandato === "tutti" ? mandato : (c.tempo?.ambito ?? mandato);
+    if (periodo !== mandato) scrivi("");
+    navigate(
+      percorsoUrl(attiva, f, p.scheda, periodo) +
+        "&" +
+        new URLSearchParams({ prova: p.id, caso: c.id }).toString(),
+      { replace: !!cod },
+    );
+  };
   function chiudi() {
     navigate(percorsoUrl(attiva, filtri), { replace: true });
   }
@@ -505,45 +642,53 @@ export function Quaderno({ d }: { d: Edizione }) {
         </p>
       )}
       {item ? (
-        <Lettura
-          key={item.s.id}
-          q={item}
-          chiudi={chiudi}
-          ritorno={
-            attiva === "schede"
-              ? "Torna alle schede"
-              : attiva === "fonti"
-                ? "Torna alle fonti"
-                : attiva === "salvate"
-                  ? "Torna alle salvate"
-                  : "Torna al quadro"
-          }
-          salvata={salvate.includes(item.s.id)}
-          salva={salva}
-          adiacenti={sequenza}
-          apri={apri}
-          percorso={percorso}
-        />
+        <>
+          <Mandato
+            valore={mandato}
+            prove={archivio.prove.filter((p) => p.scheda === item.s.id)}
+            scegli={scegliMandato}
+          />
+          <Lettura
+            key={JSON.stringify([item.s.id, prova, caso])}
+            mandato={mandato}
+            prove={archivio.prove}
+            apriCaso={apriCaso}
+            prova={prova}
+            caso={caso}
+            q={item}
+            chiudi={chiudi}
+            ritorno={
+              attiva === "casi"
+                ? "Torna ai casi"
+                : attiva === "schede"
+                  ? "Torna alle schede"
+                  : attiva === "fonti"
+                    ? "Torna alle fonti"
+                    : attiva === "salvate"
+                      ? "Torna alle salvate"
+                      : "Torna al quadro"
+            }
+            salvata={salvate.includes(item.s.id)}
+            salva={salva}
+            adiacenti={sequenza}
+            apri={apri}
+            percorso={percorso}
+          />
+        </>
       ) : (
         <>
           <div className="po-header">
             <div>
-              <div className="po-kicker">
-                Lamezia Terme <span>·</span> Monitor civico
-              </div>
               <h1 className="civic-title">Presìdi comunali</h1>
-              <p className="civic-intro-text">
-                Quali controlli spettano al Comune? Segui gli atti, le lacune e
-                le risposte.
-              </p>
             </div>
             <div className="po-head-right">
               <div className="po-meta">
                 {elenco.length} schede · {Object.keys(funzioni).length} funzioni
               </div>
               <span>
-                Rubriche del{" "}
-                {ultima.data ? data(ultima.data) : "periodo non disponibile"}
+                {ultima.data
+                  ? "Rubriche · " + data(ultima.data)
+                  : "Rubriche non disponibili"}
               </span>
               <button
                 className="po-back"
@@ -559,17 +704,33 @@ export function Quaderno({ d }: { d: Edizione }) {
               <button
                 key={id}
                 type="button"
+                aria-label={nome}
                 aria-current={attiva === id ? "page" : undefined}
                 onClick={() => cambia(id)}
               >
                 <Icon />
-                <span>{nome}</span>
+                <span>
+                  {id === "fonti" ? (
+                    <>
+                      Fonti<span className="pf-wide"> e novità</span>
+                    </>
+                  ) : (
+                    nome
+                  )}
+                </span>
                 {id === "salvate" && salvateQui.length > 0 && (
                   <b>{salvateQui.length}</b>
                 )}
               </button>
             ))}
           </nav>
+          <Mandato
+            valore={mandato}
+            prove={archivio.prove}
+            scegli={scegliMandato}
+            continuita={continuita}
+            ereditati={ereditati && attiva === "casi"}
+          />
           {cod && !item && (
             <p role="alert">
               Il codice richiesto non corrisponde a una scheda del repertorio.
@@ -582,6 +743,24 @@ export function Quaderno({ d }: { d: Edizione }) {
               apri={apri}
               imposta={(f) => cambia("schede", f)}
               vai={cambia}
+            />
+          )}
+          {attiva === "casi" && (
+            <Casi
+              key={mandato + String(ereditati)}
+              elenco={elenco}
+              prove={d.prove ?? []}
+              apri={apriCaso}
+              f={filtroCasi}
+              cambia={(f) => {
+                scrivi(f.cerca);
+                const u = new URLSearchParams({ vista: "casi" });
+                if (mandato !== "attuale") u.set("mandato", mandato);
+                if (f.eredita) u.set("origine", "precedente");
+                if (f.stato) u.set("stato", f.stato);
+                if (f.scheda) u.set("controllo", f.scheda);
+                navigate("/presidi?" + u.toString(), { replace: true });
+              }}
             />
           )}
           {attiva === "metodo" && <Metodo d={d} />}
@@ -682,7 +861,7 @@ export function Quaderno({ d }: { d: Edizione }) {
                       >
                         <RotateCcw /> Azzera
                       </button>
-                      <Scarica righe={righe} />
+                      <Scarica mandato={mandato} righe={righe} />
                     </div>
                   </div>
                 </>
@@ -714,6 +893,7 @@ export function Quaderno({ d }: { d: Edizione }) {
                   const { s } = q;
                   const passo =
                     percorso?.passi.findIndex(([id]) => id === s.id) ?? -1;
+                  const numero = q.prove.reduce((n, p) => n + p.casi.length, 0);
                   const livello = copertura(q),
                     Icon = notazione[livello];
                   return (
@@ -738,7 +918,13 @@ export function Quaderno({ d }: { d: Edizione }) {
                             {s.funzione} · {nature[s.natura]}
                           </small>
                           <b>{s.titolo}</b>
-                          <span>{s.domanda}</span>
+                          {q.prove.length > 0 && (
+                            <span>
+                              {q.prove.length === 1
+                                ? q.prove[0].domanda
+                                : q.prove.length + " controlli per caso"}
+                            </span>
+                          )}
                         </span>
                         <span className="po-info">
                           <span className={"po-tag " + livello}>
@@ -746,12 +932,15 @@ export function Quaderno({ d }: { d: Edizione }) {
                           </span>
                           <small>
                             {[
-                              q.documenti.length
-                                ? q.documenti.length + " rif."
-                                : "",
-                              q.misure.length
-                                ? q.misure.length + " misure"
-                                : "",
+                              q.prove.length
+                                ? numero === 1
+                                  ? "1 verifica"
+                                  : numero + " verifiche"
+                                : q.documenti.length
+                                  ? q.documenti.length + " rif."
+                                  : q.misure.length
+                                    ? q.misure.length + " misure"
+                                    : "",
                               q.novita ? "Aggiornata" : "",
                             ]
                               .filter(Boolean)
@@ -787,7 +976,12 @@ export function Presidi() {
       const res = await fetch(indirizzo, { signal, cache: "no-cache" });
       if (!res.ok) throw Error();
       const d: Edizione = await res.json();
-      if (d.versione !== "0.4" || !d.schede?.length || !d.cronologia?.periodi)
+      if (
+        d.mandati?.inizio !== inizioMandato ||
+        d.versione !== "0.4" ||
+        !d.schede?.length ||
+        !d.cronologia?.periodi
+      )
         throw Error();
       return d;
     },

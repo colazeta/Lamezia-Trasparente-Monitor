@@ -5,6 +5,7 @@ export function osservazioni(d: Edizione, s: Scheda) {
   const documenti = d.documenti
     .filter(filtro)
     .sort((a, b) => a.data.localeCompare(b.data));
+  const prove = (d.prove ?? []).filter(filtro);
   const misure = d.misure.filter(filtro);
   const rubriche = d.serie.fonti
     .filter((f) => f.schede.includes(s.id))
@@ -20,6 +21,7 @@ export function osservazioni(d: Edizione, s: Scheda) {
     esiti.some((v) => v.criticita);
   // A directory count (even positive) never serves as evidence of a control.
   const tracce = Boolean(
+    prove.length ||
     documenti.length ||
     misure.length ||
     esiti.some((v) => v.prova !== "insufficiente"),
@@ -42,6 +44,7 @@ export function osservazioni(d: Edizione, s: Scheda) {
               : "Verifica riservata";
   return {
     s,
+    prove,
     documenti,
     misure,
     rubriche,
