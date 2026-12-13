@@ -182,7 +182,7 @@ async function bodyOf(response, expected) {
   }
   return new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks));
 }
-export async function acquire(fetcher = fetch, now = () => new Date()) {
+async function checkedExport(fetcher, now) {
   const options = { redirect: "error", signal: AbortSignal.timeout(60000) };
   const page = await fetcher(OFFICIAL_URL, options);
   // Fixed HTTPS origin, redirect disabled; forward only well-formed same-host session cookies.
@@ -201,7 +201,41 @@ export async function acquire(fetcher = fetch, now = () => new Date()) {
   const grid = parseOfficialGrid(html);
   const exportResponse = await fetcher(grid.exportUrl, { ...options, headers: { cookie: [...cookies.values()].join("; ") } });
   const csv = await bodyOf(exportResponse, "text/csv");
-  return buildPublicSnapshot(html, csv, now());
+  const instant = now();
+  return { snapshot: buildPublicSnapshot(html, csv, instant), csv, today: localToday(instant) };
+}
+
+export async function acquire(fetcher = fetch, now = () => new Date()) {
+  return (await checkedExport(fetcher, now)).snapshot;
+}
+
+// Separate opt-in reader. No CSV, subject, name, attachment or URL escapes.
+// Keep the aggregate snapshot, CLI, logging and its publication gate unchanged.
+const bodies = new Map([
+  ["DELIBERA DI GIUNTA", "giunta"],
+  ["DELIBERA DI GIUNTA COMUNALE", "giunta"],
+  ["DELIBERA DI CONSIGLIO", "consiglio"],
+  ["DELIBERA DI CONSIGLIO COMUNALE", "consiglio"],
+]);
+export function projectDelibera(row, observedOn) {
+  if (row[18] !== "ATTI AMMINISTRATIVI" || row[13].trim()) return null;
+  const organ = bodies.get(row[19].trim().toUpperCase());
+  if (!organ) {
+    if (/^DELIBER/i.test(row[19].trim())) fail("unrecognised-deliberation-type");
+    return null;
+  }
+  const actDate = italianDate(row[16]);
+  if (row[3] !== actDate.slice(0, 4) || !/^[1-9]\d{0,6}$/.test(row[4]) ||
+      !/^20\d\d$/.test(row[5]) || !/^[1-9]\d{0,9}$/.test(row[6])) fail("invalid-deliberation");
+  return {
+    organ, number: row[4], actDate, registration: row[5] + "/" + row[6],
+    start: italianDate(row[22]), end: italianDate(row[23]), observedOn,
+  };
+}
+
+export async function acquireDelibere(fetcher = fetch, now = () => new Date()) {
+  const { csv, today } = await checkedExport(fetcher, now);
+  return parseCsv(csv).map(row => projectDelibera(row, today)).filter(Boolean);
 }
 
 const DAY = 24 * 60 * 60 * 1000;

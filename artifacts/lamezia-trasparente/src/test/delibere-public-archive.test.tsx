@@ -26,6 +26,7 @@ vi.mock("@/hooks/useCanonicalCivicSnapshot", async () => {
   };
 });
 
+import { delibereRecenti } from "@/data/delibereRecenti";
 import {
   DELIBERE_ARCHIVE_ITEMS,
   DELIBERE_ARCHIVE_SUMMARY,
@@ -598,7 +599,7 @@ describe("archivio pubblico delle delibere", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        `${DELIBERE_ARCHIVE_SUMMARY.counts.total} atti osservati`,
+        `${mergeDelibere(DELIBERE_ARCHIVE_ITEMS, [], delibereRecenti).length} delibere`,
       ),
     ).toBeInTheDocument();
     expect(screen.getAllByTestId("delibera-card")).toHaveLength(
@@ -619,6 +620,95 @@ describe("archivio pubblico delle delibere", () => {
         ),
       );
       expect(screen.getByRole("heading", { name: "Risultati" })).toHaveFocus();
+    }
+  });
+
+  it("integra il nuovo Albo, distingue i richiami e protegge le copie storiche", () => {
+    const all = mergeDelibere(DELIBERE_ARCHIVE_ITEMS, [], delibereRecenti);
+    for (const old of DELIBERE_ARCHIVE_ITEMS) {
+      expect(all.find((r) => r.publicId === old.id)?.archivedDocumentPath).toBe(
+        old.archived_document?.platform_path ?? null,
+      );
+    }
+    const observed = all.filter((r) => r.origin === "jcitygov");
+    const initial = observed.filter(
+      (r) =>
+        r.organ === "giunta" &&
+        r.actDate?.startsWith("2026") &&
+        Number(r.actNumber) >= 279 &&
+        Number(r.actNumber) <= 306,
+    );
+    expect(initial).toHaveLength(28);
+    expect(initial[0]).toMatchObject({
+      actNumber: "306",
+      actDate: "2026-12-10",
+      publicationStart: "2026-12-11",
+    });
+    expect(
+      initial.filter((r) => r.subject.includes("proposta al Consiglio")),
+    ).toHaveLength(4);
+    expect(
+      initial.filter((r) => r.publicVisibility === "metadata_only"),
+    ).toHaveLength(10);
+    expect(
+      initial.every(
+        (r) => !r.archivedDocumentPath && r.attachments.length === 0,
+      ),
+    ).toBe(true);
+    const duplicate = {
+      ...initial[0]!,
+      origin: "citation" as const,
+      publicId: "citation-copy",
+    };
+    expect(mergeDelibere([], [], [duplicate, ...initial])).toEqual(initial);
+  });
+
+  it("filtra le citazioni del Consiglio per fonte e data, senza inventare pubblicazioni", () => {
+    window.history.replaceState(
+      {},
+      "",
+      "/delibere?fonte=citazioni&organo=consiglio",
+    );
+    render(<Delibere />);
+    expect(
+      screen.getByRole("combobox", { name: "Filtra per fonte" }),
+    ).toHaveValue("citazioni");
+    expect(
+      screen.getByText(
+        "Approvazione del piano di riequilibrio finanziario pluriennale",
+      ),
+    ).toBeInTheDocument();
+    for (const row of screen.getAllByTestId("delibera-card")) {
+      expect(row).toHaveTextContent("Citata in un altro atto");
+      expect(row).toHaveTextContent("Documento che la cita");
+      expect(row).not.toHaveTextContent(
+        /Pubbl\.|Inizio pubblicazione|PDF archiviato/,
+      );
+    }
+    fireEvent.change(screen.getByRole("combobox", { name: "Mese" }), {
+      target: { value: "2026-11" },
+    });
+    expect(new URLSearchParams(location.search).get("fonte")).toBe("citazioni");
+    fireEvent.click(screen.getByRole("button", { name: /Azzera filtri/ }));
+    expect(location.search).toBe("");
+  });
+
+  it("mostra l’atto e la data di pubblicazione separati e disattiva il link scaduto", () => {
+    window.history.replaceState({}, "", "/delibere?fonte=albo&q=2026%2F4059");
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2026-12-26T22:59:00Z"));
+      const page = render(<Delibere />);
+      const card = screen.getByTestId("delibera-card");
+      expect(card).toHaveTextContent("Delibera n. 306");
+      expect(card).toHaveTextContent("Inizio pubblicazione 11 dic 2026");
+      expect(card.querySelector("a")?.href).toMatch(/display\/292298$/);
+      vi.setSystemTime(new Date("2026-12-26T23:00:00Z"));
+      page.rerender(<Delibere />);
+      expect(card).toHaveTextContent("Pubblicazione conclusa");
+      expect(card.querySelector("a")).toBeNull();
+    } finally {
+      vi.useRealTimers();
     }
   });
 
