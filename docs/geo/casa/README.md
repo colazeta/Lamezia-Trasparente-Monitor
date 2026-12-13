@@ -1,14 +1,14 @@
 # Quanto costa abitare a Lamezia Terme?
 
-La sezione **Casa** si apre da [Atlante territoriale](https://lameziatrasparente.it/atlante-territoriale?tema=casa). La cartografia indica l'intervallo OMI della zona. Il punto medio è un riferimento per i confronti. Per una stima del singolo immobile servono informazioni aggiuntive.
+[Apri Casa](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa). La mappa mostra le variazioni delle quotazioni medie di riferimento per foglio catastale. Cerca un codice come B-75, una località o una via. Per i risultati della ricerca conta il foglio intero. I riferimenti locali aiutano a orientarsi.
 
-## Variazioni per microarea
+## Variazioni per foglio catastale
 
-[Apri la mappa delle variazioni](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=variazioni). Leggi il [metodo e i riscontri con Zornade](VARIAZIONI.md) e il [calcolo sugli stessi civici](PANEL.md).
+[Centro di Sambiase · B-75](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=variazioni&livello=fogli&area=B-75&dal=20251&al=20261) e [Sant’Eufemia · C-14](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=variazioni&livello=fogli&area=C-14&dal=20251&al=20261) hanno lo stesso valore di partenza, 885 €/m² nel primo semestre 2025. Un anno dopo i punti medi ponderati sono 930 e 840 €/m². Leggi il [metodo e i riscontri con Zornade](VARIAZIONI.md) e il [calcolo sugli stessi civici](PANEL.md).
 
-## Cerca una via
+## Collegamenti delle edizioni precedenti
 
-[Apri la mappa di corso Giovanni Nicotera](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=vie&via=CORSO+GIOVANNI+NICOTERA). Per cambiare area si può cercare per strada, sezione ISTAT o foglio catastale. Le percentuali di case senza residenti abituali descrivono le sezioni, anche quando due sezioni ricadono nella stessa zona di mercato.
+Restano disponibili le [analisi per zona OMI](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&modo=0) e i collegamenti già condivisi come [corso Giovanni Nicotera](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=vie&via=CORSO+GIOVANNI+NICOTERA). La scelta delle diverse geografie non compare più nel percorso principale.
 
 - [Strade e sezioni, criteri di abbinamento e verifiche](MICRO.md) e [fogli catastali](FOGLI.md).
 - [Dove trovare gli annunci per via](STRADE.md), [canone concordato](ACCORDO.md) e [limiti della precisione geografica](PRECISIONE.md).
