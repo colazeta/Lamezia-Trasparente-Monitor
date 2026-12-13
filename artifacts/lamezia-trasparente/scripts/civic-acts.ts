@@ -468,6 +468,74 @@ export function sectionOfPoint(point: Point, sections: Section[]): string[] {
     : [];
 }
 
+type SheetMap = Record<string, { geometry: Section["geometry"] }>;
+const cadastral = JSON.parse(
+  readFileSync(new URL("../src/data/casa/fogli.json", import.meta.url), "utf8"),
+) as { sheets: SheetMap; sources: { catalog: string } };
+
+// The web outlines are simplified by 1–3 m. Reject proximity to ANY edge,
+// including holes or another sheet, even when only one polygon contains
+// the point. Local tangent-plane distances suffice for the 10 m exclusion.
+function nearEdge([lon, lat]: Point, ring: Point[]) {
+  const east = 111320 * Math.cos((lat * Math.PI) / 180);
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const x = (ring[j][0] - lon) * east,
+      y = (ring[j][1] - lat) * 111000;
+    const dx = (ring[i][0] - ring[j][0]) * east,
+      dy = (ring[i][1] - ring[j][1]) * 111000;
+    const lengthSq = dx * dx + dy * dy;
+    const t = lengthSq
+      ? Math.min(1, Math.max(0, -(x * dx + y * dy) / lengthSq))
+      : 0;
+    if ((x + t * dx) ** 2 + (y + t * dy) ** 2 <= 100) return true;
+  }
+  return false;
+}
+export function sheetOfPoint(
+  point: Point,
+  maps: SheetMap = cadastral.sheets,
+): string | undefined {
+  if (!point.every(Number.isFinite)) return;
+  let hit: string | undefined;
+  for (const [code, { geometry: g }] of Object.entries(maps)) {
+    const parts = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+    for (const part of parts) {
+      if (part.some((ring) => nearEdge(point, ring))) return;
+      const [outer, ...holes] = part;
+      if (
+        inRing(point, outer) !== true ||
+        holes.some((ring) => inRing(point, ring) !== false)
+      )
+        continue;
+      if (hit && hit !== code) return;
+      hit = code;
+    }
+  }
+  return hit;
+}
+
+function sheetHints(cuts: { lon: number; lat: number }[]): GeoHint[] {
+  const ids = new Set(cuts.map((p) => sheetOfPoint([p.lon, p.lat])));
+  return [...ids].flatMap((id) =>
+    id
+      ? [
+          {
+            method: "intersezione" as const,
+            text: "",
+            placeId: "foglio:" + id,
+            source: {
+              label:
+                "Punto di osservazione del dossier nel foglio " +
+                id +
+                " · Agenzia delle Entrate tramite AgID",
+              url: cadastral.sources.catalog,
+            },
+          },
+        ]
+      : [],
+  );
+}
+
 function nightReports(): CivicInput[] {
   const path = new URL(
     "../../../data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
@@ -485,6 +553,7 @@ function nightReports(): CivicInput[] {
       road.strada,
       road.localita === "Case sparse" ? "" : road.localita,
     ].join(" · "),
+    geoHints: sheetHints(road.cuts),
     geoIds: [
       ...new Set(
         road.cuts.flatMap((p) => sectionOfPoint([p.lon, p.lat], features)),
@@ -495,7 +564,7 @@ function nightReports(): CivicInput[] {
     body: "Lamezia di notte",
     phase: "menzione",
     phaseEvidence:
-      "Tratto da verificare. Le sezioni si riferiscono ai punti di osservazione del dossier.",
+      "Tratto da verificare. Le sezioni e gli eventuali fogli riguardano solo i punti di osservazione del dossier.",
     sources: [
       {
         label: "Dossier · " + road.posizione,

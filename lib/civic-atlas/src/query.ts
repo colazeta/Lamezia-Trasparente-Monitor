@@ -48,12 +48,14 @@ export function placeIdsForRecord(data: CivicIndex, record: CivicRecord) {
     if (
       p?.kind === "edificio" &&
       p.precision === "punto" &&
-      p.sectionId &&
-      data.places["sez:" + p.sectionId] &&
       record.placeIds.includes(id) &&
       !record.placeEvidence?.[id]?.via
-    )
-      ids.add("sez:" + p.sectionId);
+    ) {
+      if (p.sectionId && data.places["sez:" + p.sectionId])
+        ids.add("sez:" + p.sectionId);
+      if (p.sheetId && data.places["foglio:" + p.sheetId])
+        ids.add("foglio:" + p.sheetId);
+    }
     if (p?.street && data.places[p.street.id]) ids.add(p.street.id);
     const parent = p?.parentId;
     if (parent) ids.add(parent);

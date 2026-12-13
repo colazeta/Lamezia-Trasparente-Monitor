@@ -5,7 +5,7 @@ import snapshot from "../../../data/public/canonical/civic-snapshot.json";
 import { buildCivicIndex } from "../../../lib/civic-atlas/src/index";
 import { identity, linkedRecords } from "../../../lib/civic-atlas/src/query";
 import { civicPublications } from "./civic-publications";
-import { civicOtherActs, sectionOfPoint } from "./civic-acts";
+import { civicOtherActs, sectionOfPoint, sheetOfPoint } from "./civic-acts";
 import { proposteMandato } from "../src/data/programmaMandato";
 import roads from "../src/components/notte/tratti.json";
 
@@ -199,4 +199,74 @@ test("section containment rejects boundaries, holes and overlapping features", (
   assert.deepEqual(sectionOfPoint([3, 3], [section]), []);
   assert.deepEqual(sectionOfPoint([5, 2], [section]), []);
   assert.deepEqual(sectionOfPoint([6, 3], [section]), []);
+});
+
+test("sheet membership excludes holes, overlaps and a 10 m strip on either side of every ring", () => {
+  type Point = [number, number];
+  function square(x: number, y: number, d: number): Point[] {
+    return [
+      [x, y],
+      [x + d, y],
+      [x + d, y + d],
+      [x, y + d],
+      [x, y],
+    ];
+  }
+  const outer = square(16.2, 38.9, 0.01);
+  const polygon = {
+    geometry: {
+      type: "Polygon" as const,
+      coordinates: [outer, square(16.203, 38.903, 0.001)],
+    },
+  };
+  const sheets = { "A-1": polygon };
+  assert.equal(sheetOfPoint([16.202, 38.902], sheets), "A-1");
+  assert.equal(sheetOfPoint([16.20005, 38.902], sheets), undefined);
+  assert.equal(sheetOfPoint([16.2035, 38.9035], sheets), undefined);
+  assert.equal(sheetOfPoint([16.20294, 38.9035], sheets), undefined);
+  assert.equal(
+    sheetOfPoint([16.202, 38.902], { ...sheets, "A-1_Z": polygon }),
+    undefined,
+  );
+  const neighbour = {
+    geometry: {
+      type: "MultiPolygon" as const,
+      coordinates: [
+        [square(16.20206, 38.901, 0.001)],
+        [square(16.22, 38.92, 0.005)],
+      ],
+    },
+  };
+  assert.equal(
+    sheetOfPoint([16.202, 38.9015], { ...sheets, "B-1": neighbour }),
+    undefined,
+  );
+  assert.equal(
+    sheetOfPoint([16.222, 38.922], { ...sheets, "B-1": neighbour }),
+    "B-1",
+  );
+  assert.equal(sheetOfPoint([Number.NaN, 38.922], sheets), undefined);
+});
+test("the public night survey attributes distinct sheets only from unambiguous observation points", () => {
+  let mapped = 0;
+  for (const road of roads) {
+    const ids = new Set(
+      road.cuts
+        .map((p) => sheetOfPoint([p.lon, p.lat]))
+        .filter(Boolean)
+        .map((id) => "foglio:" + id),
+    );
+    const record = byKey.get("segnalazione:notte:" + road.posizione)!;
+    assert.deepEqual(
+      new Set(record.placeIds.filter((id) => id.startsWith("foglio:"))),
+      ids,
+    );
+    for (const id of ids) {
+      mapped++;
+      assert.equal(record.placeConfidence[id], "media");
+      assert.equal(record.placeEvidence?.[id]?.method, "intersezione");
+      assert.match(record.placeEvidence![id].source.url, /dati\.gov\.it/);
+    }
+  }
+  assert.ok(mapped > 0);
 });

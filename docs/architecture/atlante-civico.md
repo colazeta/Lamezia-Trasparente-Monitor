@@ -40,6 +40,12 @@ Gli scarti sono in punti percentuali. Un valore positivo indica una quota di att
 
 Per i progetti comunali verificati, il CUP univoco e il soggetto attuatore collegano le quote PNRR ai [pagamenti cumulati di Italia Domani](https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data/pagamenti-dei-progetti-del-pnrr.html). Si somma una volta per CUP a parità di data di riferimento, indicando quanti progetti hanno pagamenti disponibili. Il filtro temporale seleziona schede, senza ricostruire flussi di cassa. Ogni luogo mostra l’intero importo del progetto multisito. Sommare gli importi tra luoghi duplicherebbe le risorse. I lotti conclusi si contano separatamente per CIG.
 
+### Incroci cartografici con i fogli
+
+Usiamo i [237 perimetri INSPIRE già disponibili](../geo/casa/FOGLI.md), Agenzia delle Entrate tramite AgID, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Intersezioni e semplificazione di Lamezia Trasparente. Il generatore confronta i soli punti di strutture pubbliche e punti di osservazione dei dossier notturni con i poligoni, inclusi gli anelli interni. Esclude sovrapposizioni, punti esterni e punti a circa 10 metri o meno da un bordo qualsiasi, come margine prudenziale per la semplificazione della cartografia web. Ricalcola le associazioni a ogni edizione. Il foglio attuale può differire da quello storico.
+
+Il metodo `intersezione` ha confidenza media. Identifica la posizione indicativa del punto e resta separato dalle citazioni testuali in JSON-LD. Non si estende al tracciato di una strada, a una particella o a una proprietà. Centroidi, inquadrature e collegamenti tramite CUP o CIG non generano intersezioni. Le osservazioni notturne rimangono escluse dalle richieste civiche. Nella verifica del 13 dicembre 2026 sono ammissibili 38 punti di osservazione su 60 e tre punti di strutture pubbliche.
+
 ## Fonti e responsabilità
 
 - `scripts/civic-publications.ts` nel frontend proietta la vista pubblica dell’Albo, l’archivio delle delibere, i riscontri pubblici aggiuntivi e i progetti PNRR. Per gli oggetti oscurati conserva i soli dati di presentazione ammessi. I collegamenti temporanei dell’Albo cedono il posto al registro e agli estremi dell’atto.

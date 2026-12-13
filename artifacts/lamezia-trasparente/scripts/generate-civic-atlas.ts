@@ -8,7 +8,7 @@ import { populationContext } from "./civic-population";
 import { registeredPlaces } from "../../../lib/civic-atlas/src/geography";
 import { withGeoFrame } from "../../../lib/civic-atlas/src/geo-frames";
 import { civicGraph } from "../../../lib/civic-atlas/src/jsonld";
-import { civicOtherActs, sectionOfPoint } from "./civic-acts";
+import { civicOtherActs, sectionOfPoint, sheetOfPoint } from "./civic-acts";
 import { civicPublications } from "./civic-publications";
 import { civicSessions, linkSessionDecisions } from "./civic-sessions";
 
@@ -60,7 +60,10 @@ for (const p of Object.values(index.places)) {
   )
     continue;
   const [section] = sectionOfPoint([p.lon, p.lat], polygons);
-  if (section) index.places[p.id] = { ...p, sectionId: section.slice(4) };
+  const sheetId = sheetOfPoint([p.lon, p.lat]);
+  if (sheetId)
+    assert(index.places["foglio:" + sheetId], "Foglio non censito " + sheetId);
+  index.places[p.id] = { ...p, sectionId: section?.slice(4), sheetId };
 }
 const ids = new Set<string>();
 for (const row of index.records) {

@@ -22,11 +22,11 @@ export type CivicSource = { label: string; url: string };
 export type GeoHint = {
   text: string;
   source: CivicSource;
-  method: "documento" | "repertorio";
+  method: "documento" | "repertorio" | "intersezione";
   placeId?: string;
 };
 export type PlaceEvidence = {
-  method: "testo" | "documento" | "repertorio" | "CUP" | "CIG";
+  method: "testo" | "documento" | "repertorio" | "intersezione" | "CUP" | "CIG";
   source: CivicSource;
   via?: string;
 };

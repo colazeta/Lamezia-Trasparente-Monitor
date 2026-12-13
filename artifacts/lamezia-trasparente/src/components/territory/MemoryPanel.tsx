@@ -466,6 +466,16 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
           </span>
         )}
       </div>
+      {p.level === "fogli" && (
+        <p>
+          Il foglio può includere punti di osservazione e sedi pubbliche
+          individuati sulla mappa. Il collegamento è indicativo e non identifica
+          particelle.{" "}
+          <a href={place.sourceUrl}>Agenzia delle Entrate tramite AgID</a> ·{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+          intersezioni e semplificazione di Lamezia Trasparente.
+        </p>
+      )}
       {p.records.length === 0 && (
         <p>
           {all.length
@@ -553,6 +563,14 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
         <div className="tm-related">
           <Population profile={p} index={index} />
           <Activity profile={p} query={query} />
+          {place.sheetId &&
+            place.precision === "punto" &&
+            place.kind === "edificio" && (
+              <Link href={profileUrl(query, "foglio:" + place.sheetId)}>
+                Foglio {place.sheetId} · incrocio indicativo{" "}
+                <ArrowRight size={14} aria-hidden />
+              </Link>
+            )}
           {upper && (
             <Link href={profileUrl(query, upper.id)}>
               Memoria di {upper.label} <ArrowRight size={14} aria-hidden />

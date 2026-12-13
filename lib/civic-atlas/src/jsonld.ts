@@ -64,6 +64,17 @@ export function civicGraph(data: CivicIndex) {
             }
           : undefined,
         "dct:identifier": p.id,
+        "lt:mapSheet":
+          p.kind === "edificio" && p.precision === "punto" && p.sheetId
+            ? {
+                "schema:about": { "@id": iri("luogo", "foglio:" + p.sheetId) },
+                "dct:type": "intersezione",
+                "schema:value": "media",
+                "prov:wasDerivedFrom": {
+                  "@id": data.places["foglio:" + p.sheetId].sourceUrl,
+                },
+              }
+            : undefined,
         "lt:siteStreet": p.street
           ? {
               "schema:about": { "@id": iri("luogo", p.street.id) },

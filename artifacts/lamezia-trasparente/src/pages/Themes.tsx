@@ -278,7 +278,9 @@ function Entry({
                           ? "Nel testo"
                           : evidence.method === "documento"
                             ? "Documento"
-                            : "Repertorio"}{" "}
+                            : evidence.method === "intersezione"
+                              ? "Incrocio cartografico"
+                              : "Repertorio"}{" "}
                       ·{" "}
                       {row.sources.some(
                         (s) =>
@@ -317,6 +319,23 @@ function Entry({
                     </>
                   )}
                   {!p.bounds && p.lat == null && " · Solo nome"}
+                  {p.kind === "edificio" &&
+                    p.precision === "punto" &&
+                    p.sheetId &&
+                    !evidence?.via && (
+                      <>
+                        {" "}
+                        ·{" "}
+                        <button
+                          type="button"
+                          className="underline"
+                          onClick={() => change("luogo", "foglio:" + p.sheetId)}
+                        >
+                          Foglio {p.sheetId}
+                        </button>{" "}
+                        · incrocio cartografico, confidenza media
+                      </>
+                    )}
                   {p.kind === "edificio" &&
                     p.precision === "punto" &&
                     p.sectionId &&

@@ -158,16 +158,19 @@ test("rolls sites up only, with no sibling, centroid, inherited or parent-to-sec
       parentId: a,
       precision: "punto",
       sectionId: "1",
+      sheetId: "A-1",
       lat: 39,
       lon: 16,
       street: { id: street, source: "via", url: "/via" },
     }),
     place(section, "microarea", { parentId: a }),
+    place("foglio:A-1", "microarea"),
     place("sez:2", "microarea", { parentId: a }),
     place(street, "strada"),
     place("edificio:other", "edificio", {
       parentId: a,
       sectionId: "1",
+      sheetId: "A-1",
       precision: "centroide",
     }),
   ];
@@ -195,6 +198,10 @@ test("rolls sites up only, with no sibling, centroid, inherited or parent-to-sec
     ["exact"],
   );
   assert.deepEqual(profile(data, "sez:2").records, []);
+  assert.deepEqual(
+    profile(data, "foglio:A-1").records.map((r) => r.id),
+    ["exact"],
+  );
   assert.throws(() => profile(data, "__proto__"), /Luogo assente/);
 });
 

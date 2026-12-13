@@ -12,7 +12,7 @@ import type {
   CivicRecord,
 } from "./types";
 
-export const civicAtlasVersion = "1+geo.3+" + CIVIC_CLASSIFICATION_VERSION;
+export const civicAtlasVersion = "1+geo.4+" + CIVIC_CLASSIFICATION_VERSION;
 
 const unique = <T>(values: T[]) => [...new Set(values)];
 
@@ -160,7 +160,8 @@ export function buildCivicIndex(
     const add = (match: GeoMatch, evidence: PlaceEvidence) => {
       if (placeConfidence[match.id]) return;
       register(match);
-      placeConfidence[match.id] = match.confidence;
+      placeConfidence[match.id] =
+        evidence.method === "intersezione" ? "media" : match.confidence;
       placeEvidence[match.id] = evidence;
     };
     const exact = (key: string) => {

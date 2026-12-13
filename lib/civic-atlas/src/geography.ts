@@ -33,6 +33,8 @@ export type GeoMatch = {
   parentId?: string;
   loc21?: string;
   sectionId?: string;
+  /** Indicative INSPIRE map sheet of a public building point, not a parcel. */
+  sheetId?: string;
   street?: SiteStreet;
   housingStreet?: boolean;
   /** A frame is for navigation only. No spatial join from a frame or centroid. */

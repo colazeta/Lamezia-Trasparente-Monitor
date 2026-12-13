@@ -510,6 +510,13 @@ function Summary({ model, place }: { model: Model; place: GeoMatch }) {
         </strong>
         <p className="break-all">{model.interpretation}</p>
       </div>
+      {place.id.startsWith("foglio:") && (
+        <p>
+          Foglio indicativo. I punti di osservazione o le sedi ricadenti
+          nell’area possono essere associati senza una citazione esplicita del
+          foglio.
+        </p>
+      )}
       {records.length > 0 && model.data && (
         <MemorySnapshot data={model.data} filters={filters} place={place} />
       )}

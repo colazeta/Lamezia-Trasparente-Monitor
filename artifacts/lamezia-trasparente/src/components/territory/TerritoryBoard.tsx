@@ -423,6 +423,13 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
             <Link href={residentLink}>località e frazioni ISTAT</Link>.
           </p>
         )}
+        {level === "fogli" && (
+          <p>
+            Le associazioni cartografiche ai fogli indicano dove si trovano
+            punti di osservazione o strutture. Possono mancare citazioni
+            esplicite negli atti.
+          </p>
+        )}
         {diverging && (
           <div className="tm-scale">
             <span>− Quota di attenzione minore</span>
