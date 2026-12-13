@@ -23,6 +23,7 @@ const OFFICE_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/modifica-t
 const AEP_CHECKED_DATE = "2026-12-11";
 const AEP_DEADLINE_DATE = "2026-12-25";
 const AEP_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/contributi-per-gli-eventi-occorsi-negli-anni-2023-e-2024-a-favore-delle-attivita-economiche-e-produttive";
+const AEP_FORMS = "https://www.regione.calabria.it/wp-content/uploads/2026/11/modulistica-AEP.zip";
 const AEP_REGION = "https://www.regione.calabria.it/o-c-d-p-c-n-1219-del-18-settembre-2026-disposizioni-operative-a-definire-le-modalita-di-applicazione-delle-procedure-contenute-nellordinanza-del-capo-del-dipartimento-della-protez/";
 const SERVICE_FRAGMENT_IDS = {
   card: "civic-service-notice",
@@ -96,10 +97,13 @@ function SchoolTransportVoucherNotice() {
         frequentanti infanzia, primaria o secondaria di primo grado. Le famiglie devono avere già
         organizzato il trasporto senza aver richiesto né utilizzato il servizio comunale.
       </p>
+      <ul aria-label="Fasce ISEE e importi massimi" className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
+        <li><strong className="text-foreground">Fino a 800 €</strong> · ISEE fino a 15.000 €</li>
+        <li><strong className="text-foreground">Fino a 550 €</strong> · ISEE da 15.000,01 € a 30.000 €</li>
+        <li><strong className="text-foreground">Fino a 300 €</strong> · ISEE oltre 30.000 € o assente</li>
+      </ul>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-        Massimi di 800, 550 o 300 euro secondo l’ISEE. Senza ISEE si applica il massimo di 300 euro.
-        Gli importi possono diminuire in base alle risorse disponibili; sono previsti importi
-        inferiori per ulteriori figli ammessi nello stesso nucleo.
+        Gli importi possono diminuire: dipendono dalle risorse e si riducono per ulteriori figli ammessi nello stesso nucleo.
       </p>
       <div className="mt-1 flex flex-wrap gap-x-5">
         <a className={sourceClass} href={VOUCHER_NOTICE}>
@@ -128,6 +132,12 @@ function RottamazioneNotice() {
         Il Comune indica come termine <time dateTime={ROTTAMAZIONE_DEADLINE_DATE}>martedì 15 dicembre 2026</time>.
         L’avviso riguarda i carichi ammissibili per entrate comunali affidati alla riscossione
         dal 2000 al 2023. La domanda si presenta online sul sito dell’Agenzia delle entrate-Riscossione.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Se fai domanda senza accedere all’area riservata</strong>,
+        conferma subito il link della prima e-mail: dopo 72 ore la richiesta viene annullata.
+        L’e-mail di presa in carico non è la ricevuta: scarica la ricevuta R-DA-2026-ET
+        dal link che AdER ti invia se la documentazione è corretta.
       </p>
       <div className="mt-1 flex flex-wrap gap-x-5">
         <a className={sourceClass} href={ROTTAMAZIONE_NOTICE}>
@@ -214,12 +224,20 @@ function BusinessDamageContributionNotice() {
         Occorre presentare una nuova domanda al Comune entro{" "}
         <time dateTime={AEP_DEADLINE_DATE}>venerdì 25 dicembre 2026</time>.
       </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Da preparare:</strong> domanda C.1, dichiarazione
+        sostitutiva e perizia asseverata. Se alla data della domanda i lavori sono stati
+        eseguiti e la spesa sostenuta, allega anche il modulo di rendicontazione.
+      </p>
       <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={AEP_FORMS}>
+          Scarica i moduli della Regione (ZIP) <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
         <a className={sourceClass} href={AEP_NOTICE}>
           Avviso del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
         <a className={sourceClass} href={AEP_REGION}>
-          Moduli e istruzioni della Regione <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+          Istruzioni della Regione <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
       </div>
     </section>
@@ -284,14 +302,16 @@ function visibleServices(now: Date) {
   return services.filter(({ start, end }) => start <= today && today <= end);
 }
 
-export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
+export function CivicServiceAgenda({
+  now = new Date(),
+  compact = false,
+}: { now?: Date; compact?: boolean } = {}) {
   const visible = visibleServices(now);
   if (!visible.length) return null;
-  return (
-    <nav className="albo-agenda" aria-labelledby="albo-agenda-title">
-      <h2 id="albo-agenda-title" tabIndex={-1}>Scadenze e avvisi di servizio</h2>
+  function entries(items: typeof visible) {
+    return (
       <ul>
-        {visible.map(({ key, title, action, end }) => (
+        {items.map(({ key, title, action, end }) => (
           <li key={key}>
             <a href={`#${SERVICE_FRAGMENT_IDS[key]}`}>
               {key === "offices" ? (
@@ -310,6 +330,24 @@ export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
           </li>
         ))}
       </ul>
+    );
+  }
+  return (
+    <nav className="albo-agenda" aria-labelledby="albo-agenda-title">
+      <h2 id="albo-agenda-title" tabIndex={-1}>
+        Scadenze e avvisi di servizio
+      </h2>
+      {compact && visible.length > 1 ? (
+        <>
+          {entries(visible.slice(0, 1))}
+          <details className="albo-context">
+            <summary>Tutti gli avvisi ({visible.length})</summary>
+            {entries(visible.slice(1))}
+          </details>
+        </>
+      ) : (
+        entries(visible)
+      )}
     </nav>
   );
 }

@@ -113,6 +113,22 @@ try {
   ));
   console.log("Mobile Chrome 390px: shared dossier URL, touch navigation in both directions, citation and limitation, no horizontal overflow.");
 
+  const touristTaxPath = "/proposte-civiche?proposta=imposta-soggiorno-esenzione-disabilita-nicotera-2026";
+  const taxTimeline = "details.proposal-history";
+  await request(`${session}/url`, "POST", { url: app + touristTaxPath });
+  await until("Visitor-tax dossier history", () => has(taxTimeline + " > summary"));
+  if (!(await has(taxTimeline + "[open]"))) await tap(taxTimeline + " > summary");
+  const taxSource = taxTimeline + ' a[href*="cc=M208"][href*="annosel=2027"]';
+  await until("Visitor-tax official MEF result", () => has(taxSource));
+  await checkLayout(taxSource);
+  assert.equal(await run(`
+    const row = document.querySelector(arguments[0]).closest("li");
+    return row.textContent.includes("decorrenza non confermata") &&
+      row.textContent.includes("dopo la rispettiva pubblicazione sul sito del MEF") &&
+      row.textContent.includes("avrebbero dovuto essere pubblicati entro novembre");
+  `, [taxSource]), true, "The dossier must distinguish a proposed date from effective taxation");
+  console.log("Mobile Chrome 390px: visitor-tax proposed date, publication condition and reachable M208 source.");
+
   const menu = 'button[aria-label="Apri menu"]';
   const trigger = 'header button[aria-label="Cerca nel sito"]';
   const input = '[role="dialog"] input[role="combobox"]';
@@ -233,7 +249,7 @@ try {
     const census = document.querySelector("#famiglie-componenti-title");
     return reference?.innerText.includes("28.885 famiglie") &&
       reference.innerText.includes("Non è una misura della variazione dal 2023") &&
-      census?.innerText.includes("Distribuzione 2023") &&
+      census?.innerText.includes("Famiglie per numero di componenti 2023") &&
       reference.querySelector("a")?.href === "https://www.opendata.maggioli.cloud/dataset/comune-di-lamezia-terme---famiglie-totali";
   `, [municipalHouseholds]));
   await checkLayout(`${municipalHouseholds} a`);
@@ -644,6 +660,21 @@ try {
   await checkLayout(`${intercityHoliday} a[href="https://www.trenitalia.com/it.html"]`);
   console.log("Mobile Chrome 390px: holiday Intercity directions and two reachable operator links.");
 
+  const railShortcuts = 'ul[aria-label="Orari ferroviari e avvisi ufficiali"]';
+  await until("Date-based train search precedes the Paola works and is distinct from live departures", () => run(`
+    const shortcuts = document.querySelector(arguments[0]);
+    const work = document.querySelector('[aria-labelledby="opendata-paola-rail-works"]');
+    const links = Array.from(shortcuts?.querySelectorAll('a') ?? []);
+    return Boolean(innerWidth === 390 && links.length === 3 && work &&
+      (shortcuts.compareDocumentPosition(work) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      links[0].textContent.includes("Cerca un treno per data") &&
+      links[1].textContent.includes("Partenze in tempo reale da Lamezia Centrale") &&
+      links[1].href.includes("PlaceId=75"));
+  `, [railShortcuts]));
+  await checkLayout(railShortcuts + ' a[href="https://www.trenitalia.com/it.html"]');
+  await checkLayout(railShortcuts + ' a[href*="PlaceId=75"]');
+  console.log("Mobile Chrome 390px: direct official plan-by-date and live rail-board links appear before the local works.");
+
   const paolaWorks = 'section[aria-labelledby="opendata-paola-rail-works"]';
   await until("The Paola replacement-bus notice shows the exact transfer stop and works dates", () => run(`
     const notice = document.querySelector(arguments[0]);
@@ -655,7 +686,14 @@ try {
   `, [paolaWorks]));
   await checkLayout(`${paolaWorks} a[href="https://www.rfi.it/it/news-e-media/infomobilita/avvisi/2026/12/13/linea-paola---cosenza-.html"]`);
   await checkLayout(`${paolaWorks} a[href="https://www.trenitalia.com/it.html"]`);
+  await checkLayout(`${paolaWorks} a[href="https://web.ferroviedellacalabria.it/file/orari/sacal-cosenza.pdf"]`);
+  assert.equal(await run(`
+    const text = document.querySelector(arguments[0]).innerText;
+    return text.includes("Parti dall’aeroporto di Lamezia?") &&
+      text.includes("senza cambio a Paola") && text.includes("Controlla il giorno e la fermata");
+  `, [paolaWorks]), true, "The airport alternative and transfer at Paola remain distinct");
   console.log("Mobile Chrome 390px: Paola–Cosenza replacement bus dates, transfer stop and reachable source links.");
+  console.log("Mobile Chrome 390px: distinct airport departure option and official timetable.");
 
   const terminalWorks = 'section[aria-labelledby="opendata-airport-terminal-works"]';
   await until("One dated and sourced terminal contract, not a start or payment", () => run(`
@@ -837,7 +875,10 @@ try {
   await until("Current Albo and school transport voucher deadline", () => run(`
     return Boolean(document.querySelector("#albo-comune-rilevazione")) &&
       document.querySelector("${voucher} time")?.dateTime === "2027-01-29" &&
-      document.querySelector("${voucher}")?.textContent.includes("Gli importi possono diminuire");
+      document.querySelector("${voucher}")?.textContent.includes("Gli importi possono diminuire") &&
+      [...document.querySelectorAll("${voucher} ul[aria-label='Fasce ISEE e importi massimi'] li")]
+        .map(row => row.innerText.trim().replace(/\\s+/g, " ")).join("|") ===
+        "Fino a 800 € · ISEE fino a 15.000 €|Fino a 550 € · ISEE da 15.000,01 € a 30.000 €|Fino a 300 € · ISEE oltre 30.000 € o assente";
   `));
   for (const url of [
     "https://comune.lamezia-terme.cz.it/it/news/2094924",
@@ -935,15 +976,23 @@ try {
       return Boolean(location.hash === arguments[0] && heading && nav &&
         innerWidth === 390 && heading.top >= nav.bottom && heading.bottom < innerHeight / 2 &&
         scrollY > 0 && card.querySelector("strong")?.textContent.includes("Modulo C1") &&
-        card.querySelector("time")?.dateTime === "2026-12-25" && card.querySelectorAll("a").length === 2);
+        card.querySelector("time")?.dateTime === "2026-12-25" && card.querySelectorAll("a").length === 3);
     `, [aep]));
     await checkLayout(aep + ' a[href*="contributi-per-gli-eventi-occorsi"]');
-    await checkLayout(aep + ' a[href^="https://www.regione.calabria.it/"]');
-    console.log("Mobile Chrome 390px: business damage deadline, prior C1 and two reachable official links.");
+    await checkLayout(aep + ' a[href="https://www.regione.calabria.it/wp-content/uploads/2026/11/modulistica-AEP.zip"]');
+    await checkLayout(aep + ' a[href^="https://www.regione.calabria.it/o-c-d-p-c-"]');
+    await until("Business damage form kit and conditional documentation", () => run(`
+      const card = document.querySelector(arguments[0]);
+      const firstLink = card?.querySelector("a");
+      return firstLink?.textContent.includes("Scarica i moduli della Regione") &&
+        card.innerText.includes("perizia asseverata") &&
+        card.innerText.includes("la spesa sostenuta");
+    `, [aep]));
+    console.log("Mobile Chrome 390px: business damage deadline, prior C1, documents and direct regional form kit.");
   } finally {
     await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: officesClock.identifier });
   }
-  console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
+  console.log("Mobile Chrome 390px: voucher on the Albo with deadline, exact ISEE bands, official notice and form, reachable 44px links and no overflow.");
 
   const rottamazione = "#rottamazione-quinquies";
   async function checkRottamazioneAt(day, visible) {
@@ -961,7 +1010,10 @@ try {
         const card = document.querySelector("${rottamazione}");
         return Boolean(document.querySelector("#albo-comune-rilevazione") &&
           document.querySelector("#voucher-trasporto-scolastico")) && (${visible}
-          ? card?.querySelector("time")?.dateTime === "2026-12-15"
+          ? card?.querySelector("time")?.dateTime === "2026-12-15" &&
+            card.innerText.includes("72 ore") &&
+            card.innerText.includes("presa in carico non è la ricevuta") &&
+            card.innerText.includes("R-DA-2026-ET")
           : !card);
       `));
       if (visible) {
@@ -978,7 +1030,7 @@ try {
   }
   await checkRottamazioneAt("2026-12-15T22:59:59Z", true);
   await checkRottamazioneAt("2026-12-15T23:00:00Z", false);
-  console.log("Mobile Chrome 390px: Rottamazione deadline, two reachable 44px official links and automatic expiry in Rome.");
+  console.log("Mobile Chrome 390px: Rottamazione deadline, confirmation and receipt, two reachable 44px official links and automatic expiry in Rome.");
 
   const pnrrFinder = 'section[aria-labelledby="v0-section-title"] a[href="#pnrr-filters"]';
   await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
@@ -1030,6 +1082,99 @@ try {
   console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
   console.log("Mobile Chrome 390px: the two nursery dossiers keep their creditor notices separate from the approved exterior projects.");
 
+  await request(`${session}/url`, "POST", { url: app + "/convocazioni/albo-2026-292267-commissione-iv-2026-12-15" });
+  await until("The 15 December street-art hearing is a dated official notice", () => run(`
+    const main = document.querySelector("main");
+    const txt = main?.innerText.replace(/\\s+/g," ") ?? "";
+    return Boolean(innerWidth === 390 && main?.querySelector("h1")?.innerText.includes("IV Commissione") &&
+      txt.includes("15 dicembre 2026") && txt.includes("15:30") && txt.includes("Vetromilo") && txt.includes("Mammut Teatro") &&
+      main.querySelector('a[href*="id=753152"]') &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: 15 December IV Commission hearing shows the exact calendar, time and agenda.");
+
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003510001" });
+  await until("Anzaro signature and advance separately sourced", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const signature = timeline?.querySelector('a[href$="1336_prop_2025_2213_1.pdf#page=4"]');
+    const advance = timeline?.querySelector('a[href$="1336_prop_2025_2213_1.pdf#page=6"]');
+    const signedRow = signature?.closest('li[data-event-date="2025-04-22"]');
+    const advanceRow = advance?.closest('li[data-event-date="2025-07-30"]');
+    const delivery = timeline?.querySelector('li[data-event-date="2025-04-24"]');
+    return Boolean(innerWidth === 390 && signedRow && advanceRow && delivery &&
+      !signature.closest("details:not([open])") && !advance.closest("details:not([open])") &&
+      advanceRow.textContent.includes("941.483,69 € IVA inclusa") &&
+      advanceRow.textContent.includes("non attesta l’avvenuto pagamento") &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: Anzaro shows separate dated signature, handover and advance, with official sources and no payment claim.");
+
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C84E21000290001" });
+  await until("San Teodoro tourism sources", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    return Boolean(timeline?.querySelector('a[href$="copia_attoesecutivo_n_1770_prop_2025_3106_1.pdf#page=6"]'));
+  `));
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("San Teodoro tourism lot and specific building scope are separate", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const conference = timeline?.querySelector('a[href$="copia_attoesecutivo_n_1770_prop_2025_3106_1.pdf#page=6"]');
+    const signature = timeline?.querySelector('a[href$="avviso-ai-creditori_san-teodoro-signed-1.pdf#page=1"]');
+    return Boolean(innerWidth === 390 &&
+      conference?.closest('li[data-event-date="2025-10-17"]')?.textContent.includes("non prova l’avvio dei lavori") &&
+      signature?.closest('li[data-event-date="2025-12-24"]')?.textContent.includes("A01D5289C5") &&
+      [conference, signature].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: San Teodoro tourism shows the consultation and exact single-building contract on separate dates.");
+
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003560001" });
+  await until("Mitoio dated award and landscape review costs", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    return Boolean(timeline?.querySelector('a[href*="/2386-mitoio/"][href$="#page=7"]'));
+  `));
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("Mitoio distinguishes award from planning review", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const award = timeline?.querySelector('a[href*="/2386-mitoio/"][href$="#page=7"]');
+    const review = timeline?.querySelector('a[href*="/2386-mitoio/"][href$="#page=5"]');
+    return Boolean(innerWidth === 390 &&
+      award?.closest('li[data-event-date="2023-12-06"]')?.textContent.includes("4.130.439,22 €") &&
+      review?.closest('li[data-event-date="2025-04-08"]')?.textContent.includes("non attesta il rilascio del parere") &&
+      [award, review].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: Mitoio shows separately dated award and landscape review costs without inferring approval.");
+
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003520001" });
+  await until("Più servizi exact contract sources on the docket", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    return Boolean(timeline?.querySelector('a[href$="attopubblicato_2023_3_1314.pdf#page=8"]'));
+  `));
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("Più servizi keeps award, draft, signature and handover distinct on mobile", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const award = timeline?.querySelector('a[href$="attopubblicato_2023_3_1314.pdf#page=8"]');
+    const draft = timeline?.querySelector('a[href$="577_prop_2025_1131_1.pdf#page=6"]');
+    const signature = timeline?.querySelector('a[href$="avviso-ai-creditori-piu-servizi-al-territorio_signed.pdf#page=1"]');
+    const delivery = timeline?.querySelector('li[data-event-date="2025-10-24"]');
+    return Boolean(innerWidth === 390 && delivery &&
+      award?.closest('li[data-event-date="2023-12-07"]')?.textContent.includes("7.849.415,16 €") &&
+      draft?.closest('li[data-event-date="2025-04-23"]')?.textContent.includes("non è la stipula") &&
+      signature?.closest('li[data-event-date="2025-04-24"]') &&
+      [award, draft, signature].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: Più servizi shows sourced award, draft approval, signature and distinct handover.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003550001" });
   await until("San Pietro Lametino partial payment evidence", () => run(`
     const link = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] a[href$="/display/291879?p_p_state=pop_up"]');
@@ -1040,6 +1185,46 @@ try {
       document.documentElement.scrollWidth <= innerWidth + 1);
   `));
   console.log("Mobile Chrome 390px: San Pietro Lametino SAL determination and partial-work caveat visible.");
+
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("San Pietro Lametino source dates stay separate on mobile", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const pdf = 'a[href$="avviso-ai-creditori-san-pietro-lametino_signed.pdf#page=1"]';
+    const signature = timeline?.querySelector('li[data-event-date="2025-04-24"] ' + pdf);
+    const delivery = timeline?.querySelector('li[data-event-date="2025-08-27"] ' + pdf);
+    const notice = timeline?.querySelector('li[data-event-date="2026-11-04"] a[href$="/news/2073453"]');
+    return Boolean(innerWidth === 390 && signature && delivery && notice &&
+      notice.closest("li").textContent.includes("non quella di fine lavori") &&
+      [signature, delivery, notice].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: San Pietro Lametino distinguishes the contract signature, handover, creditor notice and SAL.");
+
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003460001" });
+  await until("San Teodoro lot 5 chronology has loaded", () => run(`
+    return Boolean(document.querySelector('[data-testid^="pnrr-evidence-timeline-"] a[href$="avviso-ad-opponendum_signed.pdf#page=1"]'));
+  `));
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("San Teodoro lot 5 dates are properly staged", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const pdf = 'a[href$="avviso-ad-opponendum_signed.pdf#page=1"]';
+    const signature = timeline?.querySelector('li[data-event-date="2026-02-24"] ' + pdf);
+    const completion = timeline?.querySelector('li[data-event-date="2026-08-10"] ' + pdf);
+    const delivery = timeline?.querySelector('li[data-event-date="2025-11-17"] a[href$=".p7m"]');
+    const notice = timeline?.querySelector('li[data-event-date="2026-10-22"] a[href$="/news/2059188"]');
+    return Boolean(innerWidth === 390 && signature && completion && delivery && notice &&
+      completion.closest("li").textContent.includes("non attesta collaudo") &&
+      delivery.textContent.includes("via d’urgenza") &&
+      [signature, completion, delivery, notice].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: San Teodoro lot 5 distinguishes urgent handover, signature, completion and publication of the creditor notice.");
 
   await request(`${session}/url`, "POST", { url: app + "/proposte-civiche?proposta=teatro-costabile-cronoprogramma-vescio-2026" });
   await until("Costabile dated source and lack of an official reopening date", () => run(`
@@ -1192,6 +1377,31 @@ try {
       Boolean(root.querySelector('a[href*="catasto-rifiuti.isprambiente.it"]'));
   `, [wasteCentre]), true, "Waste collection zones go to the operator; statistics remain separate");
   console.log("Mobile Chrome 390px: eight waste collection calendars and a separate map and statistics.");
+
+  const tari = "details#rifiuti-tari-compostiera";
+  await checkLayout(tari + " > summary");
+  await tap(tari + " > summary");
+  const protocol = tari + '[open] a[href$="/ufficio-archivio-protocollo"]';
+  await until("Waste service guidance opens on touch", () => has(protocol));
+  await checkLayout(protocol);
+  await checkLayout(tari + ' a[href*="www.arera.it/"]');
+  assert.equal(await run(`
+    const text = document.querySelector(arguments[0]).innerText;
+    return text.includes("Non si presenta domanda al Comune") &&
+      text.includes("non coincide con quella dell’avviso") && !text.includes("@pec");
+  `, [tari]), true, "Keep national automatic bonus and municipal compost paperwork distinct");
+  console.log("Mobile Chrome 390px: waste bonus and compost guidance show separate official routes.");
+
+  const tariTariffs = "#rifiuti-tari-2027";
+  await checkLayout(tariTariffs + ' a[href$="/display/288053"]');
+  await checkLayout(tariTariffs + ' a[href*="annosel=2027"]');
+  assert.equal(await run(`
+    const text = document.querySelector(arguments[0]).innerText;
+    return text.includes("tariffe definitive non confermate") &&
+      text.includes("Giunta ha proposto al Consiglio") &&
+      text.includes("avviso di pagamento del Comune");
+  `, [tariTariffs]), true, "TARI 2027 proposal is readable without opening separate benefits");
+  console.log("Mobile Chrome 390px: TARI 2027 proposal and official sources are visible.");
 
   // A separate non-emulated session keeps the existing mobile assertions intact.
   // The key climate values must render without opening the methods or panning the chart.

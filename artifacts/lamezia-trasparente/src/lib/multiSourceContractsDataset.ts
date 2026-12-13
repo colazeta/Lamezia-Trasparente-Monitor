@@ -1,3 +1,4 @@
+import type { MunicipalActs } from "./municipalContractEvents";
 import type {
   Contract,
   ContractStoryline,
@@ -85,10 +86,12 @@ export function buildMultiSourceContractsDataset(
   trackedAnacSnapshot: AnacBdncpSyncSnapshot,
   authoritySnapshot: AnacAuthorityDiscoverySnapshot =
     createPendingAnacAuthorityDiscoverySnapshot(),
+  municipal?: MunicipalActs,
 ): MultiSourceContractsDataset {
   const canonical = buildCanonicalContractsDataset(
     alboSnapshot,
     trackedAnacSnapshot,
+    municipal,
   );
   const localByCig = new Map(
     canonical.contracts

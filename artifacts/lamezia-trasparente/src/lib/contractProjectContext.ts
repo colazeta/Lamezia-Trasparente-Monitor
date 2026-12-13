@@ -7,6 +7,7 @@ type ProjectEvent = {
   source?: string;
   note?: string;
   label: string;
+  dateLabel?: string;
   date: string;
   url: string;
 };
@@ -28,6 +29,7 @@ const municipalSources: Record<string, Omit<ProjectContext, "title">> = {
       },
       {
         kind: "completion",
+        dateLabel: "Pubblicato avviso ai creditori",
         label: "Pubblicato l’avviso ai creditori per i lavori ultimati",
         date: "2026-12-04",
         note: "Il 4 dicembre è la data di pubblicazione dell’avviso. Il documento non indica quando siano terminati i lavori e non attesta collaudo, saldo o apertura del nido.",
@@ -47,6 +49,7 @@ const municipalSources: Record<string, Omit<ProjectContext, "title">> = {
       },
       {
         kind: "completion",
+        dateLabel: "Pubblicato avviso ai creditori",
         label: "Pubblicato l’avviso ai creditori per i lavori ultimati",
         date: "2026-12-04",
         note: "Il 4 dicembre è la data di pubblicazione dell’avviso. Il documento non indica quando siano terminati i lavori e non attesta collaudo, saldo o apertura al pubblico.",
@@ -71,6 +74,7 @@ const municipalSources: Record<string, Omit<ProjectContext, "title">> = {
     events: [
       {
         kind: "partial",
+        dateLabel: "Pubblicato avviso di fine parziale",
         label:
           "Pubblicato l’avviso di ultimazione per un solo immobile del lotto (foglio 9, particella 85)",
         date: "2026-12-07",

@@ -1,5 +1,12 @@
 import { memo, useMemo, useState } from "react";
 import "./pnrr.css";
+import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
+import { normalizePnrrComparableText } from "@/lib/pnrrCivicTwin";
+import { usePnrrQuery } from "@/lib/pnrrQuery";
+import { topics, describeProject } from "@/lib/pnrrTopics";
+import { matchPayments, type PaymentRecord } from "@/lib/pnrrPayments";
+import { PaymentList, ProjectPayment } from "./PnrrPayments";
+import { ProjectExport } from "./PnrrExport";
 import { Link, useRoute } from "wouter";
 import {
   SlidersHorizontal,
@@ -54,6 +61,15 @@ import {
   type CantieriometroPresenceFilter,
 } from "@/lib/cantieriometro";
 import { asApiList } from "@/lib/apiList";
+import { useContractIndex } from "@/lib/useContractIndex";
+import {
+  linkPnrrSpending,
+  summarisePnrr,
+  pnrrLiquidations,
+  type PnrrSpending,
+  type ProjectSpending,
+} from "@/lib/pnrrSpending";
+import { PnrrOverview, PnrrActExplorer, PnrrContracts } from "./PnrrSpending";
 import {
   buildPnrrEvidenceTimeline,
   type PnrrEvidenceEvent,
@@ -74,7 +90,6 @@ const COMUNE_PNRR_URL =
   "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr";
 
 type AmountFilter = CantieriometroAmountFilter;
-type PresenceFilter = CantieriometroPresenceFilter;
 type LocationQuality = PnrrViewProject["locationQuality"];
 
 const amountFilters: { value: AmountFilter; label: string }[] = [
@@ -100,17 +115,6 @@ function formatImporto(value: number | null | undefined): string | null {
         currency: "EUR",
         maximumFractionDigits: 2,
       }).format(value)
-    : null;
-}
-
-function projectAmount(projects: PnrrViewProject[]) {
-  const values = projects.flatMap(({ importoFinanziato }) =>
-    importoFinanziato != null && Number.isFinite(importoFinanziato)
-      ? [importoFinanziato]
-      : [],
-  );
-  return values.length
-    ? formatImporto(values.reduce((total, value) => total + value, 0))
     : null;
 }
 
@@ -206,6 +210,18 @@ export function Pnrr() {
   const dataset = snapshot.pnrr as unknown as LameziaPnrrStaticDataset;
   const view = useMemo(() => buildStaticPnrrViewData(dataset), [dataset]);
   const projects = view.projects;
+  const verification = pnrrVerificationFor(dataset);
+  const payments = useMemo(() => matchPayments(projects), [projects]);
+  const register = useContractIndex("register");
+  const spending = useMemo(
+    () =>
+      linkPnrrSpending(
+        projects,
+        register?.observation?.journeys,
+        register?.refs,
+      ),
+    [projects, register],
+  );
   const uncensored = view.unmatchedEvidence;
   const requestedCup = isProjectRoute ? normaliseCup(routeParams?.cup) : null;
   const requestedProject = useMemo(
@@ -224,42 +240,25 @@ export function Pnrr() {
   const importSourceLabel = dataset.metadata.source;
   const importSourceUrl = dataset.metadata.source_url;
 
-  const [search, setSearch] = useState("");
   const [compareWorks, setCompareWorks] = useState(false);
-  const [amountFilter, setAmountFilter] = useState<AmountFilter>("all");
-  const [missionFilter, setMissionFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [cupFilter, setCupFilter] = useState<PresenceFilter>("all");
-  const [actsFilter, setActsFilter] = useState<PresenceFilter>("all");
-  const [staleFilter, setStaleFilter] = useState<PresenceFilter>("all");
   const [cantieriometroFilters, setCantieriometroFilters] =
     useState<CantieriometroFilters>(defaultCantieriometroFilters);
 
   const census = useMemo(() => {
-    const missionMap = new Map<string, number>();
-
     let cupCount = 0;
     let linkedActsCount = 0;
     let freshnessVerificationCount = 0;
 
     for (const p of projects) {
-      if (p.mission) {
-        missionMap.set(p.mission, (missionMap.get(p.mission) ?? 0) + 1);
-      }
       if (p.cup) cupCount += 1;
       if (p.documentsCount > 0) linkedActsCount += 1;
       if (p.freshnessAssessment !== "current") freshnessVerificationCount += 1;
     }
 
     return {
-      projectsCount: projects.length,
       cupCount,
       linkedActsCount,
       freshnessVerificationCount,
-      totalImporto: projectAmount(projects),
-      missions: Array.from(missionMap.entries())
-        .map(([mission, count]) => ({ mission, count }))
-        .sort((a, b) => a.mission.localeCompare(b.mission)),
     };
   }, [projects]);
 
@@ -275,11 +274,47 @@ export function Pnrr() {
     }
 
     return {
+      years: [...new Set(pnrrLiquidations.map((a) => a.date.slice(0, 4)))]
+        .sort()
+        .reverse(),
       missions: Array.from(missions).sort((a, b) => a.localeCompare(b)),
       statuses: Array.from(statuses).sort((a, b) => a.localeCompare(b)),
     };
   }, [projects]);
 
+  const {
+    search,
+    amountFilter,
+    missionFilter,
+    statusFilter,
+    actsFilter,
+    cupFilter,
+    staleFilter,
+    topic,
+    financeFilter,
+    view: listing,
+    year,
+    order,
+    change,
+    reset: resetProjects,
+  } = usePnrrQuery(filterOptions);
+  function openPayments(authority: string) {
+    change({
+      vista: "pagamenti",
+      anno: "",
+      spesa: authority,
+      ordine: "paid",
+      q: "",
+      tema: "",
+      mission: "",
+      importo: "",
+      atti: "",
+      status: "",
+      cup: "",
+      verifica: "",
+    });
+    document.getElementById("pnrr-filters")?.focus();
+  }
   const cantieriometroCards = useMemo(
     () => buildCantieriometroCards(projects),
     [projects],
@@ -297,12 +332,51 @@ export function Pnrr() {
   };
 
   const filteredProjects = useMemo(() => {
-    const normalizedSearch = search.trim().toLowerCase();
+    const normalizedSearch = normalizePnrrComparableText(search);
+    // A shared annex may name multiple CUPs. An exact CUP selects its own
+    // dossier, even when the other dossiers reference the same document.
+    const exactCup = normalizedSearch
+      .match(/^(?:cup )?([a-z][0-9]{2}[a-z][0-9]{11})$/)?.[1]
+      ?.toUpperCase();
 
-    return projects.filter((project) => {
-      if (normalizedSearch) {
+    const selected = projects.filter((project) => {
+      const row = spending.get(project.key);
+      const short = describeProject(project);
+      const payment = payments.get(project.key);
+      if (topic !== "all" && short.topic !== topic) return false;
+      if (listing === "pagamenti" && !payment) return false;
+      if (listing === "liquidazioni" && !row?.acts.length) return false;
+      if (
+        financeFilter === "comune" &&
+        (payment?.implementer !== "Comune di Lamezia Terme" ||
+          payment.paidPnrr == null)
+      )
+        return false;
+      if (
+        financeFilter === "regione" &&
+        (payment?.implementer !== "Regione Calabria" ||
+          payment.paidPnrr == null)
+      )
+        return false;
+      if (financeFilter === "missing" && payment?.paidPnrr != null)
+        return false;
+      if (financeFilter === "contracts" && !row?.contracts.length) return false;
+      if (financeFilter === "liquidation" && !row?.hasLiquidation) return false;
+      if (exactCup) {
+        if (normaliseCup(project.cup) !== exactCup) return false;
+      } else if (normalizedSearch) {
         const searchable = [
+          short.name,
+          short.topic && topics[short.topic],
+          payment?.clp,
+          ...(row?.acts ?? []).flatMap((a) => [a.scope, a.source, a.title]),
           project.title,
+          ...(row?.contracts ?? []).flatMap((contract) => [
+            contract.cig,
+            contract.cpv,
+            contract.title,
+            contract.type,
+          ]),
           project.cup,
           project.mission,
           project.component,
@@ -323,16 +397,16 @@ export function Pnrr() {
           ...project.documents.map((document) => document.oggetto),
         ]
           .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-        if (!searchable.includes(normalizedSearch)) return false;
+          .join(" ");
+        if (!normalizePnrrComparableText(searchable).includes(normalizedSearch))
+          return false;
       }
 
       if (!projectMatchesAmount(project, amountFilter)) return false;
 
       if (
         missionFilter !== "all" &&
-        project.mission !== missionFilter &&
+        (project.mission || "Missione non indicata") !== missionFilter &&
         project.component !== missionFilter &&
         project.investment !== missionFilter
       ) {
@@ -358,7 +432,22 @@ export function Pnrr() {
 
       return true;
     });
+    if (order === "original") return selected;
+    function sortValue(project: PnrrViewProject) {
+      if (order === "paid") return payments.get(project.key)?.paidPnrr ?? -1;
+      if (order === "amount") return project.importoFinanziato ?? -1;
+      const row = spending.get(project.key);
+      if (order === "awards") return row?.awards.amount ?? -1;
+      return row?.contracts.length ?? 0;
+    }
+    return selected.sort((a, b) => sortValue(b) - sortValue(a));
   }, [
+    spending,
+    payments,
+    topic,
+    listing,
+    financeFilter,
+    order,
     amountFilter,
     actsFilter,
     cupFilter,
@@ -369,6 +458,18 @@ export function Pnrr() {
     statusFilter,
   ]);
 
+  const selectedSpending = useMemo(
+    () => summarisePnrr(filteredProjects, spending),
+    [filteredProjects, spending],
+  );
+  const visibleActs =
+    year === "all"
+      ? selectedSpending.acts
+      : selectedSpending.acts.filter((a) => a.date.startsWith(year));
+  const visibleCount =
+    listing === "liquidazioni"
+      ? new Set(visibleActs.map((a) => a.cup)).size
+      : filteredProjects.length;
   const selectedFilters = [
     amountFilter,
     missionFilter,
@@ -377,22 +478,23 @@ export function Pnrr() {
     actsFilter,
     staleFilter,
   ].filter((value) => value !== "all").length;
-  const hasSelection = selectedFilters > 0 || search.trim().length > 0;
-
-  function resetProjects() {
-    setAmountFilter("all");
-    setMissionFilter("all");
-    setStatusFilter("all");
-    setCupFilter("all");
-    setActsFilter("all");
-    setStaleFilter("all");
-    setSearch("");
-  }
+  const hasSelection =
+    year !== "all" ||
+    selectedFilters > 0 ||
+    topic !== "all" ||
+    financeFilter !== "all" ||
+    search.trim().length > 0;
 
   if (isProjectRoute) {
     return (
       <PnrrProjectPermalinkPage
         project={requestedProject}
+        payment={
+          requestedProject ? payments.get(requestedProject.key) : undefined
+        }
+        spending={
+          requestedProject ? spending.get(requestedProject.key) : undefined
+        }
         requestedCup={requestedCup ?? ""}
         sourceLoading={sourceLoading}
         sourceUnavailable={sourceUnavailable}
@@ -413,8 +515,15 @@ export function Pnrr() {
             <h1 className="civic-title" id="v0-section-title">
               PNRR e progetti finanziati
             </h1>
-            <p className="civic-intro-text">
-              Gli investimenti nelle schede del Comune di Lamezia Terme.
+            <p className="funds-verified">
+              {verification ? (
+                <>
+                  Comune e OpenCUP · Verifica del{" "}
+                  {formatDate(verification.checkedAt)}
+                </>
+              ) : (
+                <>Edizione comunale del {formatDate(censusLastUpdatedAt)}</>
+              )}
             </p>
           </div>
           {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
@@ -448,68 +557,22 @@ export function Pnrr() {
           </div>
         ) : projects.length > 0 ? (
           <>
-            <section
-              aria-labelledby="pnrr-summary"
-              className="pnrr-overview"
-              data-tour="pnrr-stats"
-            >
-              <div>
-                <h2 id="pnrr-summary">
-                  Importi nelle {census.projectsCount} schede comunali
-                </h2>
-                <p className="pnrr-total">
-                  {census.totalImporto ?? "Non disponibili"}
-                </p>
-                <p>
-                  La somma riguarda gli importi disponibili. I pagamenti e
-                  l’avanzamento dei lavori richiedono riscontri separati.
-                </p>
-              </div>
-
-              {census.missions.length > 0 && (
-                <div
-                  role="group"
-                  aria-labelledby="pnrr-missions"
-                  className="pnrr-missions"
-                >
-                  <h2 id="pnrr-missions">Filtra per missione</h2>
-                  {census.missions.map(({ mission, count }) => (
-                    <button
-                      key={mission}
-                      type="button"
-                      aria-pressed={missionFilter === mission}
-                      onClick={() =>
-                        setMissionFilter(
-                          missionFilter === mission ? "all" : mission,
-                        )
-                      }
-                    >
-                      <span>{mission.replace(" - ", " · ")}</span>
-                      <span className="pnrr-track" aria-hidden="true">
-                        <span
-                          style={{
-                            width: (count / census.projectsCount) * 100 + "%",
-                          }}
-                        />
-                      </span>
-                      <strong>
-                        {count}
-                        <span className="sr-only">
-                          {" "}
-                          {count === 1 ? "progetto" : "progetti"}
-                        </span>
-                      </strong>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </section>
+            <PnrrOverview
+              projects={projects}
+              index={spending}
+              mission={missionFilter}
+              onMission={(value) => change({ mission: value })}
+              payments={payments}
+              onPayment={openPayments}
+              authorityFilter={financeFilter}
+              acquired={censusLastUpdatedAt}
+              registerDate={register?.observation && register.generatedAt}
+            />
 
             <div className="pnrr-tools">
               <details className="pnrr-info">
                 <summary>
-                  Fonti, codici e copertura{" "}
-                  <ChevronDown size={16} aria-hidden="true" />
+                  Fonti e metodo <ChevronDown size={16} aria-hidden="true" />
                 </summary>
                 <div className="pnrr-notes">
                   <div>
@@ -518,10 +581,17 @@ export function Pnrr() {
                       {dataset.metadata.coverage_note} {dataset.metadata.caveat}
                     </p>
                     <p>
-                      Le date riguardano le fonti acquisite.{" "}
+                      {verification && (
+                        <>
+                          Controllo del {formatDate(verification.checkedAt)} su{" "}
+                          {verification.projects} schede comunali e{" "}
+                          {verification.openCup} schede OpenCUP. I PDF e i
+                          movimenti finanziari hanno date proprie.{" "}
+                        </>
+                      )}
                       {censusLastUpdatedAt && (
                         <>
-                          Schede comunali acquisite il{" "}
+                          Edizione comunale del{" "}
                           {formatDate(censusLastUpdatedAt)}.
                         </>
                       )}
@@ -559,14 +629,32 @@ export function Pnrr() {
                     </p>
                     <p>
                       {census.cupCount} progetti con CUP,{" "}
-                      {census.linkedActsCount} con atti dell’Albo collegati.
-                      Aggiornamento da verificare per{" "}
-                      {census.freshnessVerificationCount} schede.
+                      {census.linkedActsCount} con atti dell’Albo nel censimento
+                      PNRR. Per {census.freshnessVerificationCount} schede resta
+                      da verificare l’aggiornamento dichiarato dal Comune.
                     </p>
                     <p>
-                      {dataset.metadata.reconciliation_rule}{" "}
-                      {dataset.metadata.opencup_caveat}
+                      Il CIG identifica la procedura o il lotto. Per le
+                      aggiudicazioni contiamo ogni CIG una volta, con CUP
+                      univoco e concordante.{" "}
+                      {register?.generatedAt && (
+                        <>Registro al {formatDate(register.generatedAt)}.</>
+                      )}{" "}
+                      Gli importi delle schede, le aggiudicazioni, le
+                      liquidazioni e i pagamenti hanno perimetri diversi e non
+                      si sommano.
                     </p>
+                    <Link href="/contratti">
+                      Apri il registro dei contratti
+                    </Link>
+                    <p>
+                      Titoli brevi e temi sono sintesi redazionali. Il dossier
+                      contiene il titolo originale e la missione ufficiale. Le
+                      liquidazioni includono solo atti con importo verificato.
+                      Il filtro «Con liquidazioni» include anche le citazioni
+                      nei contratti.
+                    </p>
+                    <p>{dataset.metadata.opencup_caveat}</p>
                     {dataset.coverage.projects_with_opencup > 0 && (
                       <>
                         <a
@@ -596,10 +684,11 @@ export function Pnrr() {
                 onToggle={(event) => setCompareWorks(event.currentTarget.open)}
               >
                 <summary>
-                  Confronta opere e documenti{" "}
+                  Confronta le opere{" "}
                   <ChevronDown size={16} aria-hidden="true" />
                 </summary>
                 <CantieriometroSection
+                  spending={spending}
                   cards={filteredCantieriometroCards}
                   expanded={compareWorks}
                   totalCards={cantieriometroCards.length}
@@ -610,19 +699,58 @@ export function Pnrr() {
             </div>
 
             <section aria-labelledby="pnrr-filters" className="pnrr-find">
-              <h2 id="pnrr-filters" tabIndex={-1}>
-                Filtra i progetti
-              </h2>
+              <div className="funds-tabs">
+                <h2
+                  id="pnrr-filters"
+                  tabIndex={-1}
+                  className="funds-find-target"
+                >
+                  Filtra i progetti
+                </h2>
+                <div role="group" aria-label="Consulta il PNRR">
+                  {[
+                    ["progetti", "Progetti"],
+                    ["pagamenti", "Pagamenti"],
+                    ["liquidazioni", "Liquidazioni"],
+                  ].map(([value, label]) => (
+                    <button
+                      type="button"
+                      aria-pressed={listing === value}
+                      key={value}
+                      onClick={() =>
+                        change({
+                          vista: value,
+                          anno: "",
+                          spesa: "",
+                          ordine: value === "pagamenti" ? "paid" : "original",
+                        })
+                      }
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {listing !== "liquidazioni" && filteredProjects.length > 0 && (
+                  <ProjectExport
+                    projects={filteredProjects}
+                    payments={payments}
+                    spending={spending}
+                    edition={censusLastUpdatedAt}
+                    registerDate={register?.generatedAt}
+                  />
+                )}
+              </div>
               <div className="pnrr-controls">
                 <label className="pnrr-search">
                   <Search size={19} aria-hidden="true" />
                   <span className="sr-only">
-                    Cerca per titolo, CUP, missione o soggetto
+                    Cerca per titolo, CUP, CIG, CPV, missione o soggetto
                   </span>
                   <input
                     value={search}
-                    onChange={(event) => setSearch(event.target.value)}
-                    placeholder="Titolo o CUP"
+                    onChange={(event) => change({ q: event.target.value })}
+                    maxLength={200}
+                    placeholder="Progetto, CUP o CIG"
                     type="search"
                   />
                 </label>
@@ -637,15 +765,13 @@ export function Pnrr() {
                     <FilterSelect
                       label="Importo"
                       value={amountFilter}
-                      onChange={(value) =>
-                        setAmountFilter(value as AmountFilter)
-                      }
+                      onChange={(value) => change({ importo: value })}
                       options={amountFilters}
                     />
                     <FilterSelect
                       label="Missione / componente / misura"
                       value={missionFilter}
-                      onChange={setMissionFilter}
+                      onChange={(value) => change({ mission: value })}
                       options={[
                         { value: "all", label: "Tutte" },
                         ...filterOptions.missions.map((value) => ({
@@ -657,7 +783,7 @@ export function Pnrr() {
                     <FilterSelect
                       label="Stato progetto"
                       value={statusFilter}
-                      onChange={setStatusFilter}
+                      onChange={(value) => change({ status: value })}
                       options={[
                         { value: "all", label: "Tutti gli stati" },
                         ...filterOptions.statuses.map((value) => ({
@@ -669,25 +795,19 @@ export function Pnrr() {
                     <FilterSelect
                       label="Presenza CUP"
                       value={cupFilter}
-                      onChange={(value) =>
-                        setCupFilter(value as PresenceFilter)
-                      }
+                      onChange={(value) => change({ cup: value })}
                       options={presenceOptions("Tutti")}
                     />
                     <FilterSelect
-                      label="Atti Albo collegati"
+                      label="Atti dell’Albo nel censimento PNRR"
                       value={actsFilter}
-                      onChange={(value) =>
-                        setActsFilter(value as PresenceFilter)
-                      }
+                      onChange={(value) => change({ atti: value })}
                       options={presenceOptions("Tutti")}
                     />
                     <FilterSelect
                       label="Verifica aggiornamento"
                       value={staleFilter}
-                      onChange={(value) =>
-                        setStaleFilter(value as PresenceFilter)
-                      }
+                      onChange={(value) => change({ verifica: value })}
                       options={[
                         { value: "all", label: "Tutti" },
                         { value: "no", label: "Aggiornamento disponibile" },
@@ -697,21 +817,91 @@ export function Pnrr() {
                   </div>
                 </details>
               </div>
+              <div className="pnrr-order">
+                <select
+                  aria-label="Tema del progetto"
+                  value={topic}
+                  onChange={(event) => change({ tema: event.target.value })}
+                >
+                  <option value="all">Tutti i temi</option>
+                  {Object.entries(topics).map(([key, label]) => (
+                    <option key={key} value={key}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+                {listing !== "liquidazioni" && (
+                  <select
+                    aria-label="Filtra gli atti di spesa"
+                    value={financeFilter}
+                    onChange={(event) => change({ spesa: event.target.value })}
+                  >
+                    <option value="all">Tutti i progetti</option>
+                    <option value="contracts" disabled={!register?.observation}>
+                      Con CIG
+                    </option>
+                    <option value="liquidation">Con liquidazioni</option>
+                    <option value="comune">Pagamenti · Comune</option>
+                    <option value="regione">Pagamenti · Regione</option>
+                    <option value="missing">Senza dato sui pagamenti</option>
+                  </select>
+                )}
+                {listing !== "liquidazioni" && (
+                  <select
+                    aria-label="Ordina i progetti"
+                    value={order}
+                    onChange={(event) => change({ ordine: event.target.value })}
+                  >
+                    <option value="original">Ordine delle schede</option>
+                    <option value="amount">Importo comunale ↓</option>
+                    <option value="paid">Pagamenti PNRR ↓</option>
+                    {register?.observation && (
+                      <>
+                        <option value="awards">Aggiudicazioni ↓</option>
+                        <option value="contracts">Numero di CIG ↓</option>
+                      </>
+                    )}
+                  </select>
+                )}
+                {missionFilter !== "all" && (
+                  <button
+                    className="funds-reset"
+                    type="button"
+                    onClick={() => change({ mission: "" })}
+                  >
+                    {missionFilter.split(" - ")[0]} ×{" "}
+                    <span className="sr-only">Rimuovi filtro missione</span>
+                  </button>
+                )}
+              </div>
               <div className="pnrr-feedback">
                 <p role="status">
-                  {filteredProjects.length === 1
+                  {visibleCount === 1
                     ? "1 progetto visualizzato"
-                    : filteredProjects.length + " progetti visualizzati"}{" "}
-                  su {projects.length} schede disponibili.
-                  {hasSelection && filteredProjects.length > 0 && (
-                    <strong>
-                      {" "}
-                      Importi in selezione ·{" "}
-                      {projectAmount(filteredProjects) ?? "Non disponibili"}
-                    </strong>
-                  )}
+                    : visibleCount + " progetti visualizzati"}{" "}
+                  su {projects.length}.
+                  {listing === "progetti" &&
+                    hasSelection &&
+                    filteredProjects.length > 0 && (
+                      <strong>
+                        {" "}
+                        Importi in selezione ·{" "}
+                        {formatImporto(selectedSpending.amount) ??
+                          "Non disponibili"}{" "}
+                        ({selectedSpending.known} su {selectedSpending.count})
+                        {selectedSpending.cigs > 0 && (
+                          <>
+                            {" · "}Aggiudicazioni{" "}
+                            {formatImporto(selectedSpending.awards.amount) ??
+                              "non disponibili"}{" "}
+                            ({selectedSpending.awards.known} su{" "}
+                            {selectedSpending.cigs} CIG)
+                          </>
+                        )}
+                      </strong>
+                    )}
                 </p>
-                {hasSelection && (
+                {(hasSelection || order !== "original") && (
                   <button type="button" onClick={resetProjects}>
                     Azzera filtri
                   </button>
@@ -719,36 +909,52 @@ export function Pnrr() {
               </div>
             </section>
 
-            <section aria-labelledby="pnrr-projects">
-              <h2 id="pnrr-projects" className="sr-only">
-                Progetti PNRR — schede civiche
-              </h2>
-              {filteredProjects.length > 0 ? (
-                <div data-tour="pnrr-list" className="pnrr-list">
-                  {filteredProjects.map((project) => (
-                    <PnrrCard key={project.key} project={project} />
-                  ))}
-                </div>
-              ) : (
-                <Empty className="mb-12 border border-dashed border-border bg-muted/20">
-                  <EmptyHeader>
-                    <EmptyMedia
-                      variant="icon"
-                      className="bg-brand/10 text-brand"
-                    >
-                      <Search className="h-6 w-6" aria-hidden="true" />
-                    </EmptyMedia>
-                    <EmptyTitle className="font-display">
-                      Nessun progetto per i filtri selezionati
-                    </EmptyTitle>
-                    <EmptyDescription>
-                      Modifica i filtri per consultare altre schede PNRR
-                      disponibili.
-                    </EmptyDescription>
-                  </EmptyHeader>
-                </Empty>
-              )}
-            </section>
+            {listing === "liquidazioni" ? (
+              <PnrrActExplorer
+                acts={visibleActs}
+                years={filterOptions.years}
+                year={year}
+                onYear={(y) => change({ anno: y })}
+              />
+            ) : listing === "pagamenti" ? (
+              <PaymentList projects={filteredProjects} index={payments} />
+            ) : (
+              <section aria-labelledby="pnrr-projects">
+                <h2 id="pnrr-projects" className="sr-only">
+                  Progetti PNRR — schede civiche
+                </h2>
+                {filteredProjects.length > 0 ? (
+                  <div data-tour="pnrr-list" className="pnrr-list">
+                    {filteredProjects.map((project) => (
+                      <PnrrCard
+                        key={project.key}
+                        project={project}
+                        spending={spending.get(project.key)}
+                        payment={payments.get(project.key)}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <Empty className="mb-12 border border-dashed border-border bg-muted/20">
+                    <EmptyHeader>
+                      <EmptyMedia
+                        variant="icon"
+                        className="bg-brand/10 text-brand"
+                      >
+                        <Search className="h-6 w-6" aria-hidden="true" />
+                      </EmptyMedia>
+                      <EmptyTitle className="font-display">
+                        Nessun progetto per i filtri selezionati
+                      </EmptyTitle>
+                      <EmptyDescription>
+                        Modifica i filtri per consultare altre schede PNRR
+                        disponibili.
+                      </EmptyDescription>
+                    </EmptyHeader>
+                  </Empty>
+                )}
+              </section>
+            )}
 
             {uncensored.length > 0 && (
               <section
@@ -841,11 +1047,15 @@ export function Pnrr() {
 
 function PnrrProjectPermalinkPage({
   project,
+  spending,
+  payment,
   requestedCup,
   sourceLoading,
   sourceUnavailable,
 }: {
   project: PnrrViewProject | null;
+  spending?: ProjectSpending;
+  payment?: PaymentRecord;
   requestedCup: string;
   sourceLoading: boolean;
   sourceUnavailable: boolean;
@@ -896,6 +1106,8 @@ function PnrrProjectPermalinkPage({
           <>
             <PnrrCard
               project={project}
+              spending={spending}
+              payment={payment}
               headingLevel="h1"
               isPermalink
               defaultDossierOpen
@@ -925,6 +1137,7 @@ function PnrrProjectPermalinkPage({
 }
 
 function CantieriometroSection({
+  spending,
   expanded,
   cards,
   totalCards,
@@ -933,6 +1146,7 @@ function CantieriometroSection({
 }: {
   expanded: boolean;
   cards: CantieriometroCard[];
+  spending: PnrrSpending;
   totalCards: number;
   filters: CantieriometroFilters;
   onFilterChange: <K extends keyof CantieriometroFilters>(
@@ -973,7 +1187,7 @@ function CantieriometroSection({
             options={presenceOptions("Tutti")}
           />
           <FilterSelect
-            label="Atti Albo collegati"
+            label="Atti dell’Albo nel censimento PNRR"
             value={filters.linkedActs}
             onChange={(value) =>
               onFilterChange(
@@ -1077,12 +1291,18 @@ function CantieriometroSection({
                       value={formatDate(card.lastUpdatedAt)}
                     />
                     <MetaRow
-                      label="Atti Albo collegati"
+                      label="Atti dell’Albo nel censimento PNRR"
                       value={`${card.linkedActsCount}`}
                     />
                     <MetaRow
-                      label="Contratti collegati"
-                      value={`${card.linkedContractsCount}`}
+                      label="CIG collegati nel registro"
+                      value={
+                        spending.get(card.projectKey)?.status === "available"
+                          ? String(
+                              spending.get(card.projectKey)?.contracts.length,
+                            )
+                          : "Non disponibile"
+                      }
                     />
                   </dl>
                   <p className="mt-3 text-xs text-muted-foreground">
@@ -1644,11 +1864,15 @@ function NurseryExteriorProject({ cup }: { cup: PnrrViewProject["cup"] }) {
 
 const PnrrCard = memo(function PnrrCard({
   project,
+  spending,
+  payment,
   headingLevel = "h3",
   isPermalink = false,
   defaultDossierOpen = false,
 }: {
   project: PnrrViewProject;
+  spending?: ProjectSpending;
+  payment?: PaymentRecord;
   headingLevel?: "h1" | "h3";
   isPermalink?: boolean;
   defaultDossierOpen?: boolean;
@@ -1656,15 +1880,13 @@ const PnrrCard = memo(function PnrrCard({
   const attachmentsCount = asApiList<PnrrViewAttachment>(
     project.attachments,
   ).length;
-  const linkedContractsCount = asApiList<
-    PnrrViewProject["linkedContracts"][number]
-  >(project.linkedContracts).length;
   const acquisitionStatus = project.openCupAcquisition?.status;
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
   // Keep the summary and the permanent link available for every result.
   // Mount the full timeline, archive and data tables only for an open dossier.
   const [dossierOpen, setDossierOpen] = useState(defaultDossierOpen);
   const ProjectHeading = headingLevel;
+  const short = describeProject(project);
   const projectPermalink = project.cup ? pnrrProjectPath(project.cup) : null;
 
   const handleCopy = async (value: string, successMessage: string) => {
@@ -1697,11 +1919,17 @@ const PnrrCard = memo(function PnrrCard({
       <div className="pnrr-project-head">
         <div>
           <div className="pnrr-id">
-            {project.mission && <span>{project.mission.split(" ")[0]}</span>}
+            {project.mission && (
+              <span>
+                {project.mission.split(" ")[0]}
+                {short.topic && " · " + topics[short.topic]}
+              </span>
+            )}
             <span>
               {project.cup ? (
                 <>
-                  <span>CUP · ID progetto</span> {project.cup}
+                  <span className="sr-only">CUP · ID progetto</span>
+                  <span aria-hidden="true">CUP</span> {project.cup}
                 </>
               ) : (
                 "CUP non disponibile"
@@ -1717,20 +1945,64 @@ const PnrrCard = memo(function PnrrCard({
                 href={projectPermalink}
                 aria-label={`Apri la scheda stabile del CUP ${project.cup}: ${project.title}`}
               >
-                <span>{project.title}</span>
+                <span>{short.name}</span>
                 <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             ) : (
-              project.title
+              <>
+                {short.name !== project.title && (
+                  <span aria-hidden="true">{short.name}</span>
+                )}
+                <span
+                  className={
+                    short.name !== project.title ? "sr-only" : undefined
+                  }
+                >
+                  {project.title}
+                </span>
+              </>
             )}
           </ProjectHeading>
         </div>
         <div className="pnrr-money">
-          <span>Importo esposto</span>
+          <span>Scheda comunale</span>
           <strong>
             {formatImporto(project.importoFinanziato) ?? "Non disponibile"}
           </strong>
         </div>
+        {spending && (
+          <div className="pnrr-money pnrr-awards">
+            <span>Aggiudicazioni</span>
+            {spending.contracts.length ? (
+              <>
+                <strong>
+                  {formatImporto(spending.awards.amount) ?? "Non disponibili"}
+                </strong>
+                <span>
+                  Importi per {spending.awards.known} su{" "}
+                  {spending.contracts.length} CIG
+                </span>
+              </>
+            ) : (
+              <span>
+                {spending.status === "available"
+                  ? "Nessun CIG collegato"
+                  : "Dati non disponibili"}
+              </span>
+            )}
+            {spending.hasLiquidation && (
+              <span className="pnrr-has-act">
+                {spending.acts.length
+                  ? spending.acts.length +
+                    " " +
+                    (spending.acts.length === 1
+                      ? "liquidazione"
+                      : "liquidazioni")
+                  : "Liquidazione citata"}
+              </span>
+            )}
+          </div>
+        )}
       </div>
       {isPermalink && <NurseryExteriorProject cup={project.cup} />}
 
@@ -1744,7 +2016,8 @@ const PnrrCard = memo(function PnrrCard({
           aria-label={`Dossier completo del progetto: ${project.title}${project.cup ? ` — CUP ${project.cup}` : ""}`}
         >
           <ChevronDown size={16} aria-hidden="true" />
-          <span>Dossier completo del progetto</span>
+          <span className="sr-only">Dossier completo del progetto</span>
+          <span aria-hidden="true">Dossier</span>
           <span>
             {attachmentsCount}{" "}
             {attachmentsCount === 1 ? "allegato" : "allegati"}
@@ -1754,7 +2027,11 @@ const PnrrCard = memo(function PnrrCard({
           className="pnrr-details"
           data-testid={`pnrr-dossier-${project.id}`}
         >
+          {dossierOpen && payment && (
+            <ProjectPayment row={payment} amount={project.importoFinanziato} />
+          )}
           <div className="pnrr-facts">
+            {!isPermalink && <p className="funds-original">{project.title}</p>}
             <dl>
               <div data-testid={`pnrr-declared-status-${project.id}`}>
                 <dt>Stato dichiarato del progetto</dt>
@@ -1777,17 +2054,24 @@ const PnrrCard = memo(function PnrrCard({
                 </dd>
               </div>
               <div>
-                <dt>Atti dell’Albo collegati</dt>
-                <dd>{project.documentsCount}</dd>
+                <dt>Atti dell’Albo nel censimento PNRR</dt>
+                <dd>
+                  {project.documentsCount ||
+                    "Nessun atto nei dati importati per questo CUP nel censimento PNRR."}
+                </dd>
               </div>
               <div>
-                <dt>Contratti collegati</dt>
-                <dd>{linkedContractsCount}</dd>
+                <dt>CIG collegati nel registro</dt>
+                <dd>
+                  {spending?.status === "available"
+                    ? spending.contracts.length
+                    : "Non disponibile"}
+                </dd>
               </div>
             </dl>
             <p>
               Lo stato del CUP non rappresenta lo stato di avanzamento dei
-              lavori. I documenti collegati non bastano a determinarlo.
+              lavori.
             </p>
             {project.cup && projectPermalink && (
               <div className="pnrr-copy">
@@ -1829,118 +2113,131 @@ const PnrrCard = memo(function PnrrCard({
               </div>
             )}
           </div>
+          {dossierOpen && spending && (
+            <PnrrContracts spending={spending} project={project} />
+          )}
           <ProjectEvidenceTimeline project={project} expanded={dossierOpen} />
           <OpenCupProjectDetails project={project} expanded={dossierOpen} />
           <MunicipalDocumentArchive project={project} expanded={dossierOpen} />
 
           {dossierOpen && (
             <>
-              <section
-                className="rounded-xl border border-border/70 bg-card p-4"
-                aria-labelledby={`pnrr-overview-${project.id}`}
-              >
-                <h4
-                  id={`pnrr-overview-${project.id}`}
-                  className="mb-3 flex items-center gap-2 text-sm font-display font-bold text-foreground"
+              <details className="funds-extras">
+                <summary>
+                  Progetto e fonti <ChevronDown size={16} aria-hidden />
+                </summary>
+                {isPermalink && (
+                  <p className="funds-original">{project.title}</p>
+                )}
+                <section
+                  className="rounded-xl border border-border/70 bg-card p-4"
+                  aria-labelledby={`pnrr-overview-${project.id}`}
                 >
-                  <Layers className="h-4 w-4 text-brand" aria-hidden="true" />
-                  Quadro del progetto
-                </h4>
-                <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-                  <MetaRow
-                    label={
-                      project.dataOrigin === "static-municipal"
-                        ? "Scheda Comune"
-                        : "ID interno"
-                    }
-                    value={String(project.id)}
-                  />
-                  <MetaRow
-                    label="Acquisizione OpenCUP"
-                    value={
-                      acquisitionStatus === "fresh"
-                        ? "OpenCUP acquisito"
-                        : acquisitionStatus === "stale"
-                          ? "OpenCUP, ultimo dato valido"
-                          : acquisitionStatus === "pending"
-                            ? "OpenCUP in acquisizione"
-                            : dataStatus(project)
-                    }
-                  />
-                  <MetaRow
-                    label="Missione"
-                    value={project.mission}
-                    fallback="Non disponibile"
-                  />
-                  <MetaRow
-                    label="Componente"
-                    value={project.component}
-                    fallback="Non disponibile"
-                  />
-                  <MetaRow
-                    label="Misura / investimento"
-                    value={project.investment}
-                    fallback="Non disponibile"
-                  />
-                  <MetaRow
-                    label="Intervento"
-                    value={project.intervention}
-                    fallback="Non disponibile"
-                  />
-                  <MetaRow
-                    label="Importo finanziato"
-                    value={formatImporto(project.importoFinanziato)}
-                    fallback="Importo non disponibile"
-                  />
-                  <MetaRow
-                    label="Fonte finanziamento"
-                    value={
-                      project.dataOrigin === "static-municipal"
-                        ? "PNRR — scheda ufficiale del Comune"
-                        : "PNRR — censimento e fonti disponibili"
-                    }
-                  />
-                  <MetaRow
-                    label="Soggetto titolare"
-                    value={project.holder}
-                    fallback="Non disponibile"
-                  />
-                  <MetaRow
-                    label="Soggetto attuatore"
-                    value={project.attuatore}
-                    fallback="Non disponibile"
-                  />
-                  <MetaRow
-                    label="Soggetto sub-attuatore"
-                    value={project.subAttuatore}
-                  />
-                  <MetaRow
-                    label="Localizzazione"
-                    value={project.location}
-                    fallback="Localizzazione non disponibile"
-                  />
-                  <MetaRow
-                    label="Qualità localizzazione"
-                    value={locationQualityLabel(project.locationQuality)}
-                  />
-                  <MetaRow
-                    label="Stato procedurale / lavori"
-                    value={project.status}
-                    fallback="Stato non disponibile"
-                  />
-                  <MetaRow
-                    label="Scadenza / milestone"
-                    value={project.endDate ? formatDate(project.endDate) : null}
-                    fallback="Scadenza non disponibile"
-                  />
-                  <MetaRow
-                    label="Disponibilità dati"
-                    value={dataStatus(project)}
-                  />
-                </dl>
-              </section>
+                  <h4
+                    id={`pnrr-overview-${project.id}`}
+                    className="mb-3 flex items-center gap-2 text-sm font-display font-bold text-foreground"
+                  >
+                    <Layers className="h-4 w-4 text-brand" aria-hidden="true" />
+                    Quadro del progetto
+                  </h4>
+                  <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                    <MetaRow
+                      label={
+                        project.dataOrigin === "static-municipal"
+                          ? "Scheda Comune"
+                          : "ID interno"
+                      }
+                      value={String(project.id)}
+                    />
+                    <MetaRow
+                      label="Acquisizione OpenCUP"
+                      value={
+                        acquisitionStatus === "fresh"
+                          ? "OpenCUP acquisito"
+                          : acquisitionStatus === "stale"
+                            ? "OpenCUP, ultimo dato valido"
+                            : acquisitionStatus === "pending"
+                              ? "OpenCUP in acquisizione"
+                              : dataStatus(project)
+                      }
+                    />
+                    <MetaRow
+                      label="Missione"
+                      value={project.mission}
+                      fallback="Non disponibile"
+                    />
+                    <MetaRow
+                      label="Componente"
+                      value={project.component}
+                      fallback="Non disponibile"
+                    />
+                    <MetaRow
+                      label="Misura / investimento"
+                      value={project.investment}
+                      fallback="Non disponibile"
+                    />
+                    <MetaRow
+                      label="Intervento"
+                      value={project.intervention}
+                      fallback="Non disponibile"
+                    />
+                    <MetaRow
+                      label="Importo finanziato"
+                      value={formatImporto(project.importoFinanziato)}
+                      fallback="Importo non disponibile"
+                    />
+                    <MetaRow
+                      label="Fonte finanziamento"
+                      value={
+                        project.dataOrigin === "static-municipal"
+                          ? "PNRR — scheda ufficiale del Comune"
+                          : "PNRR — censimento e fonti disponibili"
+                      }
+                    />
+                    <MetaRow
+                      label="Soggetto titolare"
+                      value={project.holder}
+                      fallback="Non disponibile"
+                    />
+                    <MetaRow
+                      label="Soggetto attuatore"
+                      value={project.attuatore}
+                      fallback="Non disponibile"
+                    />
+                    <MetaRow
+                      label="Soggetto sub-attuatore"
+                      value={project.subAttuatore}
+                    />
+                    <MetaRow
+                      label="Localizzazione"
+                      value={project.location}
+                      fallback="Localizzazione non disponibile"
+                    />
+                    <MetaRow
+                      label="Qualità localizzazione"
+                      value={locationQualityLabel(project.locationQuality)}
+                    />
+                    <MetaRow
+                      label="Stato procedurale / lavori"
+                      value={project.status}
+                      fallback="Stato non disponibile"
+                    />
+                    <MetaRow
+                      label="Scadenza / milestone"
+                      value={
+                        project.endDate ? formatDate(project.endDate) : null
+                      }
+                      fallback="Scadenza non disponibile"
+                    />
+                    <MetaRow
+                      label="Disponibilità dati"
+                      value={dataStatus(project)}
+                    />
+                  </dl>
+                </section>
 
-              <SourceTraceability project={project} />
+                <SourceTraceability project={project} />
+              </details>
 
               {project.dataOrigin !== "static-municipal" && (
                 <section className="rounded-xl border border-border/70 bg-card p-4">
@@ -2013,13 +2310,14 @@ const PnrrCard = memo(function PnrrCard({
                   </div>
                 ) : (
                   <p className="text-sm text-muted-foreground">
-                    Nessun atto nei dati importati per questo CUP. Gli eventuali
-                    atti verificati separatamente sono nella cronologia.
+                    Consulta anche la cronologia e i contratti.
                   </p>
                 )}
               </section>
 
-              <LinkedContractsSection project={project} />
+              {!!project.linkedContracts?.length && (
+                <LinkedContractsSection project={project} />
+              )}
             </>
           )}
         </div>
@@ -2060,9 +2358,8 @@ function ProjectEvidenceTimeline({
             Cronologia delle evidenze pubblicate
           </h4>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            Ordina soltanto schede, acquisizioni e documenti per le date
-            disponibili. Non rappresenta l'avanzamento fisico, amministrativo o
-            finanziario del progetto.
+            Le date riguardano i documenti. L’avanzamento dei lavori richiede
+            una verifica separata.
           </p>
         </div>
       </div>
@@ -2116,7 +2413,11 @@ function EvidenceTimelineList({ events }: { events: PnrrEvidenceEvent[] }) {
             ? Paperclip
             : event.kind === "albo_publication" ||
                 event.kind === "municipal_notice" ||
-                event.kind === "contract_handover"
+                event.kind === "contract_handover" ||
+                event.kind === "contract_signature" ||
+                event.kind === "contract_completion" ||
+                event.kind === "contract_draft_approval" ||
+                event.kind === "contract_advance_liquidation"
               ? FileText
               : event.kind === "contract_award"
                 ? Link2

@@ -2,6 +2,18 @@
 
 La pagina [Atlante elettorale](../../artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx) è raggiungibile da `/atlante-elettorale/`, dall’Atlante territoriale, dalla home, dal menu «Territorio e legalità» e dalla ricerca. Esempio di collegamento persistente per il ballottaggio nella sezione 12 con l’affluenza selezionata: `/atlante-elettorale/?turno=2&sezione=12&tema=turnout`. Le ricerche per via restano nel browser.
 
+## Navigazione condivisa
+
+Il selettore accanto al nome dell’Atlante apre anche l’[Atlante territoriale](atlante-territoriale.md). La nuova pagina riparte dalla propria vista comunale. Numeri di sezione, selezioni e filtri appartengono alla singola edizione. Il [fondo locale ISTAT](atlante-contesto.md) fornisce i riferimenti geografici per entrambe le mappe. Le etichette di Nicastro, Sambiase e Sant’Eufemia servono a inquadrare la mappa.
+
+- **Esplora** consente di cercare una sezione, una via, un indicatore, una lista o un candidato. Se una via compare in più sezioni, controllare gli intervalli dei civici nello stradario di ottobre 2020. La scelta di dove recarsi a votare richiede una verifica presso il Comune.
+- **Livelli** contiene i nomi delle località, l’opacità e le inquadrature. Le tinte attenuate oltre 150 m dai civici segnalano la distanza dai riferimenti usati per la stima. Il colore di una sezione esprime lo stesso risultato su tutta l’area.
+- **Dati** apre la tabella delle 78 sezioni, il metodo e i file originali dell’edizione. La tabella rimane disponibile se la cartografia non viene caricata. Se la verifica dei conteggi fallisce, restano consultabili le fonti e i file.
+
+Su uno schermo stretto si possono cambiare turno e indicatore sopra la legenda. La scheda consente di fissare fino a tre sezioni e di confrontarle con quella aperta. Al passaggio al ballottaggio un indicatore relativo a una lista o a un candidato presente solo al primo turno torna a «Candidato prevalente».
+
+Il comando **Condividi** copia il collegamento ai risultati selezionati. Un esempio è [il confronto dell’affluenza al ballottaggio fra le sezioni 12 e 56](https://lamezia-trasparente.pages.dev/atlante-elettorale/?turno=2&tema=turnout&sezione=56&confronto=12). Il collegamento conserva anche le preferenze su nomi, opacità, attenuazione e apertura della scheda. I termini digitati nella ricerca e l’inquadratura manuale non sono inclusi.
+
 ## Decisione di pubblicazione · 11 dicembre 2026
 
 Per la richiesta [#2156](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2156) il responsabile del progetto ha scelto la pubblicazione dei risultati e della **mappa sperimentale con avviso permanente sui confini stimati**. La decisione riguarda solo LT079160-2025-v01. Nessun perimetro di sezione è confermato dal Comune. La stima completa è una superficie di analisi. Il voto è osservato per sezione, senza informazioni su come abbiano votato una famiglia, un edificio, una strada o una frazione.

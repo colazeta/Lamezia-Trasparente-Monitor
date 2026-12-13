@@ -1,6 +1,6 @@
 {
   "schemaVersion": "anac-awards.v1",
-  "generatedAt": "2026-12-12T08:02:19.653Z",
+  "generatedAt": "2026-12-12T11:47:17.812Z",
   "source": {
     "id": "anac-open-data-aggiudicazioni",
     "label": "ANAC open data — Aggiudicazioni",
@@ -13,7 +13,7 @@
       "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
       "sha256": "70f2e7ccad625f3db3d3a2285c65aaa8eac35bf70b25570774224ac869f8d631",
       "recordsScanned": 4862077,
-      "matchedCigs": 165
+      "matchedCigs": 175
     },
     {
       "url": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
@@ -75,13 +75,22 @@
     "7959659665",
     "8043231C2F",
     "80442759B9",
+    "8262800643",
     "8363736549",
     "8364307C7B",
+    "8854501560",
+    "9149428AD4",
+    "9149468BD6",
+    "9149490DFD",
+    "93507399EC",
     "9368175E8F",
+    "9476260921",
     "9705430633",
+    "A015882CCD",
     "A0187A63A4",
     "A01D5289C5",
     "B085E1CB21",
+    "B107E4A97D",
     "B10F05AA17",
     "B17919B85C",
     "B17C45B9B2",
@@ -92,6 +101,7 @@
     "B23478A179",
     "B24820344C",
     "B267AEACE3",
+    "B2A77B5F72",
     "B2DFC427E8",
     "B2FDFBD2F9",
     "B310713B02",
@@ -152,12 +162,14 @@
     "B50D7ADE4A",
     "B50D961619",
     "B512359096",
+    "B512AF14D2",
     "B5172DCE0C",
     "B53DF98D14",
     "B54AF21088",
     "B55963D833",
     "B559863E11",
     "B5643F0F85",
+    "B595309B14",
     "B5AB20E6BA",
     "B5AB395963",
     "B5BD8D264A",
@@ -226,6 +238,7 @@
     "B8551124CB",
     "B85511359E",
     "B86BF82999",
+    "B8CF7A9C54",
     "B93E8084BC",
     "B93E85A866",
     "B941FB45DB",
@@ -237,6 +250,7 @@
     "B995BAAB29",
     "B997784707",
     "B99DCE4F49",
+    "B99EB99247",
     "B9C8AB7512",
     "B9D23B55E0",
     "B9DA1248B5",
@@ -276,6 +290,7 @@
     "BB2E3FFED3",
     "BB4A958C18",
     "BB554A58BD",
+    "BB55910E10",
     "BB5E51AE6B",
     "BB65FC482D",
     "BB787D2810",
@@ -297,6 +312,7 @@
     "BC399FDE66",
     "BC59BBA1AD",
     "BC89409ED8",
+    "BC8D785F73",
     "BCA0E42D5D",
     "BCB6219F35",
     "BCB6301EA9",
@@ -335,7 +351,12 @@
     "BDC5311A0D",
     "BDE1CA11BF",
     "BDE48B3FEE",
-    "BDFA79F6F4"
+    "BDE5776E76",
+    "BDFA79F6F4",
+    "BE215BDA1C",
+    "BE246E7C67",
+    "BE2D08E48E",
+    "BE3B37DA0F"
   ],
   "recordsScanned": 6808938,
   "records": [
@@ -349,7 +370,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "PREZZO PIU' BASSO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "7959659665",
@@ -361,7 +382,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260801-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "8043231C2F",
@@ -373,7 +394,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: MIGLIOR RAPPORTO QUALITÀ / PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "80442759B9",
@@ -385,7 +406,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: MIGLIOR RAPPORTO QUALITÀ / PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "8363736549",
@@ -397,7 +418,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "8364307C7B",
@@ -409,7 +430,55 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
+    },
+    {
+      "cig": "8854501560",
+      "numberOfTenderers": 5,
+      "admittedOffers": 5,
+      "excludedOffers": 0,
+      "awardDate": "2021-12-30",
+      "awardAmount": 2183493.31,
+      "outcome": "AGGIUDICATA",
+      "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
+    },
+    {
+      "cig": "9149428AD4",
+      "numberOfTenderers": 9,
+      "admittedOffers": 8,
+      "excludedOffers": 0,
+      "awardDate": "2022-09-19",
+      "awardAmount": 1095000,
+      "outcome": "AGGIUDICATA",
+      "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: MIGLIOR RAPPORTO QUALITÀ / PREZZO",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
+    },
+    {
+      "cig": "9149468BD6",
+      "numberOfTenderers": 9,
+      "admittedOffers": 7,
+      "excludedOffers": 0,
+      "awardDate": "2022-09-19",
+      "awardAmount": 1095000,
+      "outcome": "AGGIUDICATA",
+      "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: MIGLIOR RAPPORTO QUALITÀ / PREZZO",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
+    },
+    {
+      "cig": "9149490DFD",
+      "numberOfTenderers": 9,
+      "admittedOffers": 9,
+      "excludedOffers": 0,
+      "awardDate": "2022-09-19",
+      "awardAmount": 836595.66,
+      "outcome": "AGGIUDICATA",
+      "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: MIGLIOR RAPPORTO QUALITÀ / PREZZO",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "9368175E8F",
@@ -421,7 +490,19 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
+    },
+    {
+      "cig": "9476260921",
+      "numberOfTenderers": 6,
+      "admittedOffers": 6,
+      "excludedOffers": 0,
+      "awardDate": "2023-02-27",
+      "awardAmount": 460212.55,
+      "outcome": "AGGIUDICATA",
+      "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "9705430633",
@@ -433,7 +514,19 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
+    },
+    {
+      "cig": "A015882CCD",
+      "numberOfTenderers": 0,
+      "admittedOffers": 0,
+      "excludedOffers": 0,
+      "awardDate": "2023-10-02",
+      "awardAmount": 4700153.45,
+      "outcome": "AGGIUDICATA",
+      "awardCriterion": null,
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "A0187A63A4",
@@ -445,7 +538,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "A01D5289C5",
@@ -457,7 +550,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B085E1CB21",
@@ -469,7 +562,19 @@
       "outcome": "ANNULLATA/REVOCATA DOPO L'APERTURA DELLE BUSTE AMMINISTRATIVE",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
+    },
+    {
+      "cig": "B107E4A97D",
+      "numberOfTenderers": null,
+      "admittedOffers": null,
+      "excludedOffers": null,
+      "awardDate": "2023-05-02",
+      "awardAmount": 1467616.52,
+      "outcome": "AGGIUDICATA",
+      "awardCriterion": null,
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B10F05AA17",
@@ -481,7 +586,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B17919B85C",
@@ -493,7 +598,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B17C45B9B2",
@@ -505,7 +610,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B17D7E37D4",
@@ -517,7 +622,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B18F805E26",
@@ -529,7 +634,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261001-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B1ABFDB917",
@@ -541,7 +646,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B2000D8479",
@@ -553,7 +658,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B23478A179",
@@ -565,7 +670,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B24820344C",
@@ -577,7 +682,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B267AEACE3",
@@ -589,7 +694,19 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
+    },
+    {
+      "cig": "B2A77B5F72",
+      "numberOfTenderers": null,
+      "admittedOffers": null,
+      "excludedOffers": null,
+      "awardDate": "2024-08-19",
+      "awardAmount": 139000,
+      "outcome": "AGGIUDICATA",
+      "awardCriterion": null,
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B2DFC427E8",
@@ -601,7 +718,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261001-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B2FDFBD2F9",
@@ -613,7 +730,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B310713B02",
@@ -625,7 +742,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B312BA58C7",
@@ -637,7 +754,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: COMPETIZIONE SOLO IN BASE A CRITERI QUALITATIVI",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261101-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B315DC888E",
@@ -649,7 +766,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B319265388",
@@ -661,7 +778,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B32ADECCE8",
@@ -673,7 +790,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B354892FA4",
@@ -685,7 +802,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B357639C10",
@@ -697,7 +814,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B363BC4096",
@@ -709,7 +826,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B37057624F",
@@ -721,7 +838,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B375447CE2",
@@ -733,7 +850,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B3E73F4EC4",
@@ -745,7 +862,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B3EA5C1795",
@@ -757,7 +874,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B3F1EB8A5B",
@@ -769,7 +886,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B3FB746EBB",
@@ -781,7 +898,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B3FB826797",
@@ -793,7 +910,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B3FC8CA30F",
@@ -805,7 +922,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B3FD5CDFDF",
@@ -817,7 +934,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B40382147A",
@@ -829,7 +946,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4055B6DE7",
@@ -841,7 +958,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B414C2AF11",
@@ -853,7 +970,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4227B6C14",
@@ -865,7 +982,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4262AE5B3",
@@ -877,7 +994,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B43A3A975A",
@@ -889,7 +1006,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260501-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B43BA70340",
@@ -901,7 +1018,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B44DD48648",
@@ -913,7 +1030,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B44EC46580",
@@ -925,7 +1042,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B452C584DC",
@@ -937,7 +1054,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4550ED51A",
@@ -949,7 +1066,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B46BCA5B8C",
@@ -961,7 +1078,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B46F03153D",
@@ -973,7 +1090,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B470341059",
@@ -985,7 +1102,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B47CD2D1EF",
@@ -997,7 +1114,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B483B94D49",
@@ -1009,7 +1126,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B492FC4FD1",
@@ -1021,7 +1138,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B493159E09",
@@ -1033,7 +1150,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B498458B9E",
@@ -1045,7 +1162,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B498EC12DB",
@@ -1057,7 +1174,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B49965A7EA",
@@ -1069,7 +1186,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B49A4A7512",
@@ -1081,7 +1198,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B49EDA72E6",
@@ -1093,7 +1210,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4A8CE6CE1",
@@ -1105,7 +1222,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4BA6D98E1",
@@ -1117,7 +1234,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4BBD1FA51",
@@ -1129,7 +1246,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4DF607441",
@@ -1141,7 +1258,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4E32E2C71",
@@ -1153,7 +1270,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4E34A7248",
@@ -1165,7 +1282,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4E388C906",
@@ -1177,7 +1294,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B4F05C64C2",
@@ -1189,7 +1306,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B5058C4388",
@@ -1201,7 +1318,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B506125DA1",
@@ -1213,7 +1330,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B50718C6C3",
@@ -1225,7 +1342,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B50C0F7071",
@@ -1237,7 +1354,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B50CC81627",
@@ -1249,7 +1366,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B50D471304",
@@ -1261,7 +1378,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B50D7ADE4A",
@@ -1273,7 +1390,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B50D961619",
@@ -1285,7 +1402,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B512359096",
@@ -1297,7 +1414,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B5172DCE0C",
@@ -1309,7 +1426,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B53DF98D14",
@@ -1321,7 +1438,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B54AF21088",
@@ -1333,7 +1450,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B5643F0F85",
@@ -1345,7 +1462,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B5AB20E6BA",
@@ -1357,7 +1474,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B5AB395963",
@@ -1369,7 +1486,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B5BD8D264A",
@@ -1381,7 +1498,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B5C106C88E",
@@ -1393,7 +1510,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B5D9960EFE",
@@ -1405,7 +1522,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B5DCA82AB1",
@@ -1417,7 +1534,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B5E30AA802",
@@ -1429,7 +1546,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B608331699",
@@ -1441,7 +1558,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B61B7DAD7B",
@@ -1453,7 +1570,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B63A87D3EA",
@@ -1465,7 +1582,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B640D394D8",
@@ -1477,7 +1594,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B64F689DF0",
@@ -1489,7 +1606,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B69F49F3AE",
@@ -1501,7 +1618,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B6AB2C2B8D",
@@ -1513,7 +1630,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B6AB2E9BBC",
@@ -1525,7 +1642,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B6B7066AA1",
@@ -1537,7 +1654,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B6C501D828",
@@ -1549,7 +1666,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B6E1605B6D",
@@ -1561,7 +1678,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B6E1E25FE4",
@@ -1573,7 +1690,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B6E2FA2E6E",
@@ -1585,7 +1702,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B6E8ABFED4",
@@ -1597,7 +1714,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B705577AC9",
@@ -1609,7 +1726,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B70D991E47",
@@ -1621,7 +1738,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B714EE726F",
@@ -1633,7 +1750,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B731D7F103",
@@ -1645,7 +1762,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B74D364DAB",
@@ -1657,7 +1774,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B752A31F04",
@@ -1669,7 +1786,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B766B8494C",
@@ -1681,7 +1798,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B76C806050",
@@ -1693,7 +1810,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B774CF96E0",
@@ -1705,7 +1822,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7849546F5",
@@ -1717,7 +1834,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B787361A83",
@@ -1729,7 +1846,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B791E65AE9",
@@ -1741,7 +1858,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B794E31C60",
@@ -1753,7 +1870,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B79A77AA92",
@@ -1765,7 +1882,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B79A77BB65",
@@ -1777,7 +1894,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B79A77CC38",
@@ -1789,7 +1906,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B79A77DD0B",
@@ -1801,7 +1918,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B79A77EDDE",
@@ -1813,7 +1930,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B79A77FEB1",
@@ -1825,7 +1942,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B79A780F84",
@@ -1837,7 +1954,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7A14748BB",
@@ -1849,7 +1966,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7BC101F74",
@@ -1861,7 +1978,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7C1FC96C0",
@@ -1873,7 +1990,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7C2594E8D",
@@ -1885,7 +2002,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7D04B6122",
@@ -1897,7 +2014,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7E52B1D20",
@@ -1909,7 +2026,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7EB0CB4D5",
@@ -1921,7 +2038,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7ECBBE212",
@@ -1933,7 +2050,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7F2AB829E",
@@ -1945,7 +2062,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B7FEC175C8",
@@ -1957,7 +2074,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B802FF0323",
@@ -1969,7 +2086,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B808C27C3D",
@@ -1981,7 +2098,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B816572D17",
@@ -1993,7 +2110,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B817BDDD10",
@@ -2005,7 +2122,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B8233A0230",
@@ -2017,7 +2134,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B82A288800",
@@ -2029,7 +2146,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B82A393457",
@@ -2041,7 +2158,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B82B6D370D",
@@ -2053,7 +2170,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B839DD379F",
@@ -2065,7 +2182,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B8424654AA",
@@ -2077,7 +2194,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B8551113F8",
@@ -2089,7 +2206,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B8551124CB",
@@ -2101,7 +2218,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B85511359E",
@@ -2113,7 +2230,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B86BF82999",
@@ -2125,7 +2242,19 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
+    },
+    {
+      "cig": "B8CF7A9C54",
+      "numberOfTenderers": null,
+      "admittedOffers": null,
+      "excludedOffers": null,
+      "awardDate": "2025-10-27",
+      "awardAmount": 17647.5,
+      "outcome": "AGGIUDICATA",
+      "awardCriterion": null,
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B995BAAB29",
@@ -2137,7 +2266,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B997784707",
@@ -2149,7 +2278,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B99DCE4F49",
@@ -2161,7 +2290,19 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
+    },
+    {
+      "cig": "B99EB99247",
+      "numberOfTenderers": null,
+      "admittedOffers": null,
+      "excludedOffers": null,
+      "awardDate": "2025-12-15",
+      "awardAmount": 10500,
+      "outcome": "AGGIUDICATA",
+      "awardCriterion": null,
+      "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9C8AB7512",
@@ -2173,7 +2314,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9D23B55E0",
@@ -2185,7 +2326,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261201-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DA1248B5",
@@ -2197,7 +2338,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DA911319",
@@ -2209,7 +2350,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DA98961F",
@@ -2221,7 +2362,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DAB540E8",
@@ -2233,7 +2374,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DB7F5CD9",
@@ -2245,7 +2386,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DB97CF82",
@@ -2257,7 +2398,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DB9F7506",
@@ -2269,7 +2410,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DBBDB46F",
@@ -2281,7 +2422,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DD071161",
@@ -2293,7 +2434,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DD102907",
@@ -2305,7 +2446,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9DD13966B",
@@ -2317,7 +2458,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "B9E7D56EB2",
@@ -2329,7 +2470,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BA0580575B",
@@ -2341,7 +2482,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BA68C7DFE4",
@@ -2353,7 +2494,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BA73D9B94D",
@@ -2365,7 +2506,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BA9E783361",
@@ -2377,7 +2518,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BAB04D9AD6",
@@ -2389,7 +2530,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BAB04DABA9",
@@ -2401,7 +2542,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BAC1CB6E28",
@@ -2413,7 +2554,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BAC1E79259",
@@ -2425,7 +2566,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BADCF087C1",
@@ -2437,7 +2578,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: COMPETIZIONE SOLO IN BASE A CRITERI QUALITATIVI",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BADCF09894",
@@ -2449,7 +2590,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BAE6371094",
@@ -2461,7 +2602,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BAF09B98CB",
@@ -2473,7 +2614,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BB04652C8A",
@@ -2485,7 +2626,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BB0501284F",
@@ -2497,7 +2638,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BB052183C8",
@@ -2509,7 +2650,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260401-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BB2D24B2EA",
@@ -2521,7 +2662,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260501-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BB2E3FFED3",
@@ -2533,7 +2674,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260501-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BB4A958C18",
@@ -2545,7 +2686,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260501-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BB5E51AE6B",
@@ -2557,7 +2698,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260501-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BB787D2810",
@@ -2569,7 +2710,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261001-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BB7C9282CD",
@@ -2581,7 +2722,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BBC3298D5D",
@@ -2593,7 +2734,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BBC8C9B50F",
@@ -2605,7 +2746,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BBC90741E9",
@@ -2617,7 +2758,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BBD93EF334",
@@ -2629,7 +2770,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260601-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BBE95FD749",
@@ -2641,7 +2782,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260701-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BBF40C4559",
@@ -2653,7 +2794,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260701-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BC01063AEF",
@@ -2665,7 +2806,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260701-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BC01A560CC",
@@ -2677,7 +2818,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260701-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BC09A561CE",
@@ -2689,7 +2830,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260701-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BC0B9FD09D",
@@ -2701,7 +2842,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260701-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BC29088E82",
@@ -2713,7 +2854,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260701-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BC3400E73A",
@@ -2725,7 +2866,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260701-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BC399FDE66",
@@ -2737,7 +2878,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260701-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BC59BBA1AD",
@@ -2749,7 +2890,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260801-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BCA0E42D5D",
@@ -2761,7 +2902,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BCB6219F35",
@@ -2773,7 +2914,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BCB6301EA9",
@@ -2785,7 +2926,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BCB680D8DC",
@@ -2797,7 +2938,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BCBA16AF4C",
@@ -2809,7 +2950,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BCC389A2DD",
@@ -2821,7 +2962,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BCC50BDDEC",
@@ -2833,7 +2974,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20260901-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BCD358274C",
@@ -2845,7 +2986,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261001-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BCFE9A30FE",
@@ -2857,7 +2998,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261001-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BD04E6460B",
@@ -2869,7 +3010,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": "OFFERTA ECONOMICAMENTE PIÙ VANTAGGIOSA: CRITERIO DEL MINOR PREZZO",
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261201-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BD20C47B1F",
@@ -2881,7 +3022,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261001-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BD22EA35D1",
@@ -2893,7 +3034,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261001-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BD2566FD36",
@@ -2905,7 +3046,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261001-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BD9D10221F",
@@ -2917,7 +3058,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261201-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BDC5311A0D",
@@ -2929,7 +3070,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261201-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BDE1CA11BF",
@@ -2941,7 +3082,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261201-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BDE48B3FEE",
@@ -2953,7 +3094,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261201-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     },
     {
       "cig": "BDFA79F6F4",
@@ -2965,7 +3106,7 @@
       "outcome": "AGGIUDICATA",
       "awardCriterion": null,
       "sourceArchiveUrl": "https://dati.anticorruzione.it/opendata/download/dataset/aggiudicazioni/filesystem/20261201-aggiudicazioni_csv.zip",
-      "acquiredAt": "2026-12-12T08:02:19.653Z"
+      "acquiredAt": "2026-12-12T11:47:17.812Z"
     }
   ],
   "limitations": [

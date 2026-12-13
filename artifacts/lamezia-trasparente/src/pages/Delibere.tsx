@@ -31,7 +31,6 @@ import { ALBO_VERIFICATION_LABELS } from "@/data/alboStatus";
 import {
   ALL_DELIBERE_THEMES,
   DEFAULT_DELIBERA_FILTERS,
-  deliberaDocumentSummary,
   deliberaOrganCounts,
   deliberaThemeOptions,
   deliberaYearOptions,
@@ -141,7 +140,6 @@ function activeFilterCount(filters: DeliberaFilterState): number {
 }
 
 function DeliberaCard({ item }: { item: DeliberaListItem }) {
-  const documents = deliberaDocumentSummary(item);
   const longTitle = item.subject.length > LONG_TITLE_LENGTH;
   const titleId = `delibera-${item.publicId.replace(/[^a-z0-9-]/giu, "-")}`;
 
@@ -160,9 +158,9 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
           {item.actNumber && (
             <span className="font-semibold">Delibera n. {item.actNumber}</span>
           )}
-          <span className="text-muted-foreground">
-            {item.themeLabel ?? "Area non disponibile"}
-          </span>
+          {item.themeLabel && (
+            <span className="text-muted-foreground">{item.themeLabel}</span>
+          )}
           {item.isNew && (
             <span className="font-semibold text-brand">Nuovo</span>
           )}
@@ -180,21 +178,17 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
           </details>
         )}
         <div className="decision-dates">
-          {actDay ? (
-            <span>
-              Data dell’atto <time dateTime={actDay}>{formatDate(actDay)}</time>
-            </span>
-          ) : (
+          {!actDay && (
             <span className="font-medium">Data dell’atto non disponibile</span>
           )}
-          {published && (
+          {published && published !== actDay && (
             <span>
               Inizio pubblicazione{" "}
               <time dateTime={published}>{formatDate(published)}</time>
             </span>
           )}
           {item.publicationNumber && (
-            <span>Pubblicazione {item.publicationNumber}</span>
+            <span>Pubbl. {item.publicationNumber}</span>
           )}
         </div>
       </div>
@@ -216,9 +210,6 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
           <a href={item.archivedDocumentPath} target="_blank" rel="noreferrer">
             <Download className="h-4 w-4" aria-hidden="true" /> PDF archiviato
           </a>
-        ) : !item.attachments.length &&
-          item.publicVisibility === "publishable" ? (
-          <span>{documents.label}</span>
         ) : null}
         {item.sourceUrl && (
           <a href={item.sourceUrl} target="_blank" rel="noreferrer">
@@ -234,10 +225,25 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
         <details className="decision-source">
           <summary>Tracciabilità del record</summary>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-            <span>Identificativo: {item.publicId}</span>
+            <span>ID · {item.publicId}</span>
+            {actDay && (
+              <span>
+                Data dell’atto{" "}
+                <time dateTime={actDay}>{formatDate(actDay)}</time>
+              </span>
+            )}
+            {published && published === actDay && (
+              <span>
+                Inizio pubblicazione{" "}
+                <time dateTime={published}>{formatDate(published)}</time>
+              </span>
+            )}
+            {!item.archivedDocumentPath && !item.attachments.length && (
+              <span>Nessuna copia in archivio</span>
+            )}
             {item.verificationStatus && (
               <span>
-                Stato: {ALBO_VERIFICATION_LABELS[item.verificationStatus]}
+                Verifica · {ALBO_VERIFICATION_LABELS[item.verificationStatus]}
               </span>
             )}
             {item.lastObservedAt && (
@@ -266,19 +272,23 @@ export function Delibere() {
   );
   const DELIBERE_ARCHIVE_SUMMARY = archive.summary;
   const dateKind = readDateKind(search);
+  const pdfOnly = new URLSearchParams(search).get("pdf") === "1";
   const allItems = useMemo(
     () => mergeDelibere(archive.items, []),
     [archive.items],
   );
   const delibere = useMemo(() => {
-    if (dateKind === "tutte") return allItems;
-    return allItems.filter((item) =>
+    const records = pdfOnly
+      ? allItems.filter((item) => Boolean(item.archivedDocumentPath))
+      : allItems;
+    if (dateKind === "tutte") return records;
+    return records.filter((item) =>
       dateKind === "atto"
         ? Boolean(civilDayKey(item.actDate))
         : !civilDayKey(item.actDate) &&
           Boolean(civilDayKey(item.publicationStart)),
     );
-  }, [allItems, dateKind]);
+  }, [allItems, dateKind, pdfOnly]);
   const months = useMemo(
     () =>
       Array.from(
@@ -344,7 +354,8 @@ export function Delibere() {
   const selectedTheme = themeOptions.find(
     (option) => option.id === filters.theme,
   );
-  const filterCount = activeFilterCount(filters) + Number(dateKind !== "tutte");
+  const filterCount =
+    activeFilterCount(filters) + Number(dateKind !== "tutte") + Number(pdfOnly);
   const selectedMonth = months.find((month) => {
     const { dateFrom, dateTo } = monthRange(month);
     return filters.dateFrom === dateFrom && filters.dateTo === dateTo;
@@ -352,13 +363,14 @@ export function Delibere() {
 
   function updateReaderState(
     patch: DeliberaReaderStatePatch,
-    options: { replace?: boolean; kind?: DateKind } = {},
+    options: { replace?: boolean; kind?: DateKind; pdf?: boolean } = {},
   ) {
     const params = new URLSearchParams(
       updateDeliberaReaderSearch(search, patch),
     );
     const kind = options.kind ?? dateKind;
     if (kind !== "tutte") params.set("data", kind);
+    if (options.pdf ?? pdfOnly) params.set("pdf", "1");
     // Keep an in-progress second word possible in the controlled search field.
     if (patch.query?.trim()) params.set("q", patch.query);
     const nextSearch = params.toString();
@@ -370,7 +382,7 @@ export function Delibere() {
   function resetFilters() {
     updateReaderState(
       { ...DEFAULT_DELIBERA_FILTERS, page: 1 },
-      { kind: "tutte" },
+      { kind: "tutte", pdf: false },
     );
     searchInputRef.current?.focus();
   }
@@ -415,58 +427,53 @@ export function Delibere() {
       <CivicDirectory
         section="Decisioni del Comune"
         title="Archivio delle delibere"
-        description="Cerca le decisioni della Giunta e del Consiglio per oggetto, numero o periodo. Ogni scheda rimanda alla fonte ufficiale."
+        description="Giunta e Consiglio · Archivio parziale"
         related={{ href: "/convocazioni", label: "Consulta le sedute" }}
       >
         <section
           aria-label="Copertura dell'archivio"
           className="decision-coverage"
         >
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <strong className="text-lg">
+          <div className="decision-period">
+            <strong>
               {DELIBERE_ARCHIVE_SUMMARY.counts.total} atti osservati
             </strong>
-            <span>
-              {DELIBERE_ARCHIVE_SUMMARY.counts.giunta} Giunta ·{" "}
-              {DELIBERE_ARCHIVE_SUMMARY.counts.consiglio} Consiglio ·{" "}
-              {DELIBERE_ARCHIVE_SUMMARY.counts.archived_documents} PDF
-              {DELIBERE_ARCHIVE_SUMMARY.counts.archived_documents === 1
-                ? " archiviato"
-                : " archiviati"}
-            </span>
-            <a
-              href={DELIBERE_ARCHIVE_SUMMARY.source_url}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline md:ml-auto"
-            >
-              Fonte ufficiale{" "}
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-          <p>
             {DELIBERE_ARCHIVE_SUMMARY.coverage.first_act_date &&
               DELIBERE_ARCHIVE_SUMMARY.coverage.last_act_date && (
-                <>
-                  Periodo del registro dal{" "}
+                <span>
                   {formatDate(DELIBERE_ARCHIVE_SUMMARY.coverage.first_act_date)}{" "}
-                  al{" "}
+                  –{" "}
                   {formatDate(DELIBERE_ARCHIVE_SUMMARY.coverage.last_act_date)}
-                  .{" "}
-                </>
+                </span>
               )}
-            L’archivio è parziale e mostra solo i documenti autorizzati per la
-            pubblicazione.
-          </p>
-          <details className="mt-1 text-sm text-muted-foreground">
-            <summary className="w-fit min-h-11 py-3 cursor-pointer font-semibold">
-              Metodo e limiti
-            </summary>
-            <ul className="mt-2 list-disc space-y-1 pl-5 leading-5">
-              {DELIBERE_ARCHIVE_SUMMARY.known_limits.map((limit) => (
-                <li key={limit}>{limit}</li>
-              ))}
-            </ul>
+          </div>
+          <a
+            href={DELIBERE_ARCHIVE_SUMMARY.source_url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Fonte ufficiale <ExternalLink size={15} aria-hidden />
+          </a>
+          <details>
+            <summary>Metodo e limiti</summary>
+            <div className="decision-limit-copy">
+              <p>
+                Le date seguono il giorno dell’atto o, quando manca, l’inizio
+                della pubblicazione. L’archivio mostra i soli documenti
+                autorizzati.
+              </p>
+              <p>
+                {DELIBERE_ARCHIVE_SUMMARY.counts.giunta} delibere di Giunta ·{" "}
+                {DELIBERE_ARCHIVE_SUMMARY.counts.consiglio} di Consiglio ·{" "}
+                {DELIBERE_ARCHIVE_SUMMARY.counts.archived_documents} PDF
+                archiviati
+              </p>
+              <ul className="list-disc space-y-1 pl-5">
+                {DELIBERE_ARCHIVE_SUMMARY.known_limits.map((limit) => (
+                  <li key={limit}>{limit}</li>
+                ))}
+              </ul>
+            </div>
           </details>
         </section>
 
@@ -484,37 +491,13 @@ export function Delibere() {
           className="decision-controls"
           aria-labelledby="delibere-filter-heading"
         >
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2
-                id="delibere-filter-heading"
-                className="font-display text-xl font-bold text-foreground"
-              >
-                Cerca e filtra
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Le date seguono il giorno dell’atto. Se manca, usiamo il primo
-                giorno di pubblicazione.
-              </p>
-            </div>
-            {filterCount > 0 && (
-              <Button
-                type="button"
-                variant="ghost"
-                className="min-h-11"
-                size="sm"
-                onClick={resetFilters}
-              >
-                <RotateCcw className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
-                Azzera filtri
-              </Button>
-            )}
-          </div>
-
+          <h2 id="delibere-filter-heading" className="sr-only">
+            Cerca e filtra
+          </h2>
           <div className="decision-fields">
             <label className="min-w-0 text-sm font-semibold text-foreground">
-              Ricerca
-              <span className="relative mt-1 block">
+              <span className="sr-only">Ricerca</span>
+              <span className="relative block">
                 <Search
                   className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                   aria-hidden="true"
@@ -535,10 +518,10 @@ export function Delibere() {
             </label>
 
             <label className="min-w-0 text-sm font-semibold text-foreground">
-              Area tematica
+              <span className="sr-only">Area tematica</span>
               <select
                 aria-label="Filtra per area tematica"
-                className={cn(SELECT_CLASS, "mt-1")}
+                className={SELECT_CLASS}
                 value={filters.theme}
                 onChange={(event) =>
                   updateReaderState({ theme: event.target.value, page: 1 })
@@ -554,9 +537,9 @@ export function Delibere() {
             </label>
 
             <label className="min-w-0 text-sm font-semibold">
-              Tipo di data
+              <span className="sr-only">Tipo di data</span>
               <select
-                className={cn(SELECT_CLASS, "mt-1")}
+                className={SELECT_CLASS}
                 aria-label="Tipo di data"
                 value={dateKind}
                 onChange={(event) =>
@@ -574,9 +557,9 @@ export function Delibere() {
               </select>
             </label>
             <label className="min-w-0 text-sm font-semibold">
-              Mese
+              <span className="sr-only">Mese</span>
               <select
-                className={cn(SELECT_CLASS, "mt-1")}
+                className={SELECT_CLASS}
                 aria-label="Mese"
                 value={selectedMonth ?? ""}
                 onChange={(event) =>
@@ -602,79 +585,88 @@ export function Delibere() {
             </label>
           </div>
 
-          <details
-            className="my-1 border-b border-border"
-            open={
-              !selectedMonth &&
-              (filters.year || filters.dateFrom || filters.dateTo)
-                ? true
-                : undefined
-            }
-          >
-            <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
-              Intervallo personalizzato
-            </summary>
-            <div className="grid gap-3 pb-4 sm:grid-cols-3">
-              <label className="min-w-0 text-sm font-semibold text-foreground">
-                Anno
-                <select
-                  aria-label="Filtra per anno"
-                  className={cn(SELECT_CLASS, "mt-1")}
-                  value={filters.year}
-                  onChange={(event) =>
-                    updateReaderState({
-                      year: event.target.value,
-                      dateFrom: "",
-                      dateTo: "",
-                      page: 1,
-                    })
-                  }
-                >
-                  <option value="">Tutti gli anni</option>
-                  {yearOptions.map((year) => (
-                    <option key={year} value={year}>
-                      {year}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="min-w-0 text-sm font-semibold text-foreground">
-                Dal
-                <Input
-                  type="date"
-                  value={filters.dateFrom}
-                  max={filters.dateTo || undefined}
-                  onChange={(event) =>
-                    updateReaderState({
-                      dateFrom: event.target.value,
-                      year: "",
-                      page: 1,
-                    })
-                  }
-                  className="mt-1"
-                />
-              </label>
-              <label className="min-w-0 text-sm font-semibold text-foreground">
-                Al
-                <Input
-                  type="date"
-                  value={filters.dateTo}
-                  min={filters.dateFrom || undefined}
-                  onChange={(event) =>
-                    updateReaderState({
-                      dateTo: event.target.value,
-                      year: "",
-                      page: 1,
-                    })
-                  }
-                  className="mt-1"
-                />
-              </label>
-            </div>
-          </details>
+          <div className="decision-tools">
+            <button
+              type="button"
+              className="decision-pdf"
+              aria-pressed={pdfOnly}
+              onClick={() => updateReaderState({ page: 1 }, { pdf: !pdfOnly })}
+            >
+              <Download size={16} aria-hidden /> Solo con PDF
+            </button>
+            <details
+              open={
+                !selectedMonth &&
+                (filters.year || filters.dateFrom || filters.dateTo)
+                  ? true
+                  : undefined
+              }
+            >
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">
+                Intervallo personalizzato
+              </summary>
+              <div className="grid gap-3 pb-4 sm:grid-cols-3">
+                <label className="min-w-0 text-sm font-semibold text-foreground">
+                  Anno
+                  <select
+                    aria-label="Filtra per anno"
+                    className={SELECT_CLASS}
+                    value={filters.year}
+                    onChange={(event) =>
+                      updateReaderState({
+                        year: event.target.value,
+                        dateFrom: "",
+                        dateTo: "",
+                        page: 1,
+                      })
+                    }
+                  >
+                    <option value="">Tutti gli anni</option>
+                    {yearOptions.map((year) => (
+                      <option key={year} value={year}>
+                        {year}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="min-w-0 text-sm font-semibold text-foreground">
+                  Dal
+                  <Input
+                    type="date"
+                    value={filters.dateFrom}
+                    max={filters.dateTo || undefined}
+                    onChange={(event) =>
+                      updateReaderState({
+                        dateFrom: event.target.value,
+                        year: "",
+                        page: 1,
+                      })
+                    }
+                    className="mt-1"
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-semibold text-foreground">
+                  Al
+                  <Input
+                    type="date"
+                    value={filters.dateTo}
+                    min={filters.dateFrom || undefined}
+                    onChange={(event) =>
+                      updateReaderState({
+                        dateTo: event.target.value,
+                        year: "",
+                        page: 1,
+                      })
+                    }
+                    className="mt-1"
+                  />
+                </label>
+              </div>
+            </details>
+          </div>
 
           <div
-            className="mt-2 flex flex-wrap gap-1"
+            className="decision-tabs"
             role="group"
             aria-label="Filtra per organo"
           >
@@ -685,13 +677,23 @@ export function Delibere() {
                 aria-pressed={filters.organ === tab.value}
                 onClick={() => updateReaderState({ organ: tab.value, page: 1 })}
                 className={cn(
-                  "min-h-11 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-semibold transition-colors sm:px-4",
+                  "min-h-11 rounded-md text-sm font-semibold transition-colors",
                   filters.organ === tab.value
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                {tab.label} ({organCounts[tab.value]})
+                {tab.label} <span>({organCounts[tab.value]})</span>
+                <span aria-hidden className="decision-ratio">
+                  <span
+                    style={{
+                      width:
+                        (organCounts.all
+                          ? (100 * organCounts[tab.value]) / organCounts.all
+                          : 0) + "%",
+                    }}
+                  />
+                </span>
               </button>
             ))}
           </div>
@@ -702,9 +704,17 @@ export function Delibere() {
               role="group"
               aria-label="Filtri attivi"
             >
-              <span className="min-w-0 text-sm font-semibold text-foreground">
-                Filtri attivi:
-              </span>
+              <Button
+                type="button"
+                variant="ghost"
+                className="min-h-11"
+                size="sm"
+                onClick={resetFilters}
+              >
+                <RotateCcw className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                Azzera filtri
+              </Button>
+              {pdfOnly && <Badge variant="outline">Con PDF</Badge>}
               {dateKind !== "tutte" && (
                 <Badge variant="outline">
                   {dateKind === "atto"
@@ -746,7 +756,7 @@ export function Delibere() {
         </section>
 
         <section className="mt-6" aria-labelledby="delibere-results-heading">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div className="decision-results-header">
             <div>
               <h2
                 id="delibere-results-heading"
@@ -767,7 +777,7 @@ export function Delibere() {
             </div>
             {filteredDelibere.length > 0 && (
               <span className="text-xs text-muted-foreground">
-                Dal più recente
+                Per data dell’atto o pubblicazione
               </span>
             )}
           </div>
@@ -800,13 +810,6 @@ export function Delibere() {
                   <EmptyDescription>
                     Prova una ricerca più breve oppure azzera i filtri.
                   </EmptyDescription>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={resetFilters}
-                  >
-                    Azzera filtri
-                  </Button>
                 </EmptyHeader>
               </Empty>
             )}

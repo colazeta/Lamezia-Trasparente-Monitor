@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useSyncExternalStore } from "react";
+import { lazy, Suspense, useRef, useState, useSyncExternalStore } from "react";
 import { Link, useSearch } from "wouter";
 import {
   ArrowRight,
@@ -6,155 +6,82 @@ import {
   Bot,
   ChevronDown,
   Columns3,
-  Compass,
-  Database,
-  FileText,
-  HeartHandshake,
   Info,
-  Landmark,
   ListOrdered,
-  Map as MapIcon,
-  Scale,
   Search,
-  Wallet,
   X,
 } from "lucide-react";
+import { DirectorySymbol } from "@/components/layout/DirectorySymbol";
 import { useCivicHelper } from "@/components/helper/CivicHelperContext";
 import {
   COMMAND_PALETTE_GROUPS,
   publicSectionLabel,
   type NavItem,
 } from "@/components/layout/navSections";
+import { findPrimaryNavGroupBySourceLabel } from "@/components/layout/primaryNavigation";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { openCivicSearch } from "@/components/search/searchLauncher";
+import { atlases } from "@/components/atlas/editions";
+import {
+  findSections,
+  normalise,
+  sectionAliases,
+} from "@/components/search/sectionSearch";
 import mapArt from "@/assets/indice.svg";
 import "./siteMap.css";
 
 const Markdown = lazy(() => import("react-markdown"));
 
-// The palette inventory includes the secondary routes and excludes placeholders,
-// private pages and redirects. A separate list would go stale on the static site.
-const domains = new Map([
-  [
-    "Atti",
-    {
-      icon: FileText,
-      title: "Atti e decisioni",
-      preview: "Sedute, delibere e Albo pretorio",
-    },
-  ],
-  [
-    "Spesa",
-    {
-      icon: Wallet,
-      title: "Spesa e progetti",
-      preview: "Contratti, PNRR e incarichi",
-    },
-  ],
-  [
-    "Comune",
-    {
-      icon: Landmark,
-      title: "Comune e risultati",
-      preview: "Amministratori, organi e obiettivi",
-    },
-  ],
-  [
-    "Territorio",
-    {
-      icon: MapIcon,
-      title: "Territorio",
-      preview: "Mappe, elezioni e problemi segnalati",
-    },
-  ],
-  [
-    "Legalità",
-    {
-      icon: Scale,
-      title: "Legalità e memoria",
-      preview: "Beni confiscati e Trame Festival",
-    },
-  ],
-  [
-    "Partecipa",
-    {
-      icon: HeartHandshake,
-      title: "Partecipa",
-      preview: "Proposte, segnalazioni e accesso civico",
-    },
-  ],
-  [
-    "Dati",
-    {
-      icon: Database,
-      title: "Dati e fonti",
-      preview: "Open Data, statistiche e metodologia",
-    },
-  ],
-  [
-    "Progetto e supporto",
-    {
-      icon: Compass,
-      title: "Il progetto",
-      preview: "Chi siamo, contatti e note legali",
-    },
-  ],
-]);
+const domains = [
+  { title: "Spesa e progetti", preview: "Contratti, PNRR, fornitori" },
+  { title: "Decisioni", preview: "Sedute, delibere, Albo" },
+  { title: "Dati e fonti", preview: "Open Data e metodo" },
+  { title: "Comune e risultati", preview: "Persone e programma" },
+  {
+    title: "Territorio e legalità",
+    preview: "Atlanti, elezioni, beni confiscati",
+  },
+  { title: "Partecipa", preview: "Proposte, richieste, segnalazioni" },
+  { title: "Progetto e supporto", preview: "Informazioni sul sito" },
+];
 
 const labels: Record<string, string> = {
   "/accesso-civico": "Accesso civico e richieste",
   "/organi": "Consiglio, Giunta e commissioni",
   "/legalita": "Legalità e trasparenza",
 };
-const aliases: Record<string, string> = {
-  "/convocazioni": "calendario eventi riunioni orari",
-  "/albo/": "atti pubblicazioni ordinanze determine concorsi",
-  "/contratti": "gare appalti cig fornitori pagamenti",
-  "/pnrr": "opere finanziate fondi europei cup",
-  "/accesso-civico": "richiesta documenti foia chiedere un documento",
-  "/atlante-elettorale": "elezioni voti sezioni risultati comunali mappa",
-  "/amministratori": "sindaco assessori consiglieri giunta",
-  "/segnalazioni": "segnalare un problema disservizio buche",
-  "/opendata": "aeroporto clima popolazione famiglie turismo mobilità dataset",
-};
 const nameOf = (item: NavItem) =>
   labels[item.href] ?? publicSectionLabel(item.href, item.label);
-function normalise(text: string) {
-  return text
-    .toLocaleLowerCase("it")
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-export const SITE_SECTIONS = COMMAND_PALETTE_GROUPS.map(({ label, items }) => ({
-  label,
-  ...(domains.get(label) ?? { title: label, icon: Compass, preview: "" }),
-  items: items
+// Use the same domains as the menu. Technical and support pages remain
+// discoverable by name, without filling the default index or the A–Z view.
+const directory = COMMAND_PALETTE_GROUPS.flatMap(({ label, items }) => {
+  const domain = findPrimaryNavGroupBySourceLabel(label)?.label ?? label;
+  return items
     .filter((item) => item.href !== "/guida")
     .map((item) => ({
       ...item,
+      domain,
+      // Oversight opinions belong with official acts even outside the short menu.
+      listed: item.visibility !== "search_only" || item.href === "/pareri",
       title: nameOf(item),
       terms: normalise(
         [
+          label,
+          domain,
           item.label,
           nameOf(item),
           item.description,
           item.keywords,
-          aliases[item.href],
-          label,
-          domains.get(label)?.title,
+          sectionAliases[item.href],
         ].join(" "),
       ),
-    })),
-}))
-  .filter((section) => section.items.length)
-  .sort(
-    (a, b) =>
-      [...domains.keys()].indexOf(a.label) -
-      [...domains.keys()].indexOf(b.label),
-  );
+    }));
+});
+
+export const SITE_SECTIONS = domains.map((domain) => ({
+  ...domain,
+  items: directory.filter((item) => item.domain === domain.title),
+}));
 type Entry = (typeof SITE_SECTIONS)[number]["items"][number];
 
 function sectionLink(item: Entry, explained: boolean) {
@@ -184,17 +111,33 @@ export function Guida() {
     () => false,
   );
   const { guideContents, openIntro, openAssistant } = useCivicHelper();
+  const [explained, setExplained] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const params = new URLSearchParams(useSearch());
   const query = (params.get("q") ?? "").slice(0, 100);
   const alphabetical = params.get("ordine") === "az";
   const terms = normalise(query).split(" ").filter(Boolean);
   const searching = terms.length > 0;
+  const shortcut = findSections(query)?.shortcut;
   const groups = SITE_SECTIONS.map((group) => ({
     ...group,
-    items: group.items.filter((item) =>
-      terms.every((t) => item.terms.includes(t)),
-    ),
+    items: group.items
+      .filter((item) =>
+        searching
+          ? terms.every((term) => item.terms.includes(term))
+          : item.listed,
+      )
+      .map((item) =>
+        item.href === atlases.territory.href &&
+        shortcut?.href.startsWith(atlases.housing.href)
+          ? {
+              ...item,
+              title: shortcut.label,
+              href: shortcut.href,
+              description: atlases.housing.description,
+            }
+          : item,
+      ),
   })).filter((group) => group.items.length);
   const entries = groups.flatMap((group) => group.items);
   const chapters = (
@@ -222,12 +165,7 @@ export function Guida() {
         path="/guida"
       />
       <header className="map-intro">
-        <div>
-          <h1 className="civic-title">Mappa del sito</h1>
-          <p className="civic-intro-text">
-            Trova la pagina che ti serve, anche se non ne ricordi il nome.
-          </p>
-        </div>
+        <h1 className="civic-title">Mappa del sito</h1>
         <img alt="" src={mapArt} width="330" height="154" />
       </header>
       <div className="map-controls">
@@ -239,7 +177,7 @@ export function Guida() {
             aria-label="Cerca una sezione"
             maxLength={100}
             value={query}
-            placeholder="Es. appalti o elezioni"
+            placeholder="Cerca appalti, elezioni, dati…"
             onChange={(event) => change("q", event.currentTarget.value)}
             onKeyDown={(event) => {
               if (event.key === "Escape") {
@@ -254,22 +192,36 @@ export function Guida() {
             </button>
           )}
         </div>
-        <div className="map-order" role="group" aria-label="Ordina le sezioni">
+        <div className="map-display">
+          <div
+            className="map-order"
+            role="group"
+            aria-label="Ordina le sezioni"
+          >
+            <button
+              type="button"
+              aria-pressed={!alphabetical}
+              onClick={() => change("ordine", "")}
+            >
+              <Columns3 aria-hidden="true" size={17} />
+              Argomenti
+            </button>
+            <button
+              type="button"
+              aria-pressed={alphabetical}
+              onClick={() => change("ordine", "az")}
+            >
+              <ListOrdered aria-hidden="true" size={18} />
+              A–Z
+            </button>
+          </div>
           <button
             type="button"
-            aria-pressed={!alphabetical}
-            onClick={() => change("ordine", "")}
+            className="map-explain"
+            aria-pressed={explained}
+            onClick={() => setExplained(!explained)}
           >
-            <Columns3 aria-hidden="true" size={17} />
-            Argomenti
-          </button>
-          <button
-            type="button"
-            aria-pressed={alphabetical}
-            onClick={() => change("ordine", "az")}
-          >
-            <ListOrdered aria-hidden="true" size={18} />
-            A–Z
+            <Info size={16} aria-hidden="true" /> Descrizioni
           </button>
         </div>
       </div>
@@ -285,24 +237,27 @@ export function Guida() {
           <ul className="map-alpha">
             {entries
               .sort((a, b) => a.title.localeCompare(b.title, "it"))
-              .map((item) => sectionLink(item, searching))}
+              .map((item) => sectionLink(item, explained))}
           </ul>
         ) : (
           <div className="map-topics">
-            {groups.map(({ title, icon: Icon, items, preview }) => (
+            {groups.map(({ title, items, preview }) => (
               <details
-                key={title + String(searching) + String(compact)}
-                open={searching || !compact}
+                key={title + String(searching || explained || !compact)}
+                open={searching || explained || !compact}
               >
                 <summary>
-                  <Icon aria-hidden="true" size={22} />
+                  <DirectorySymbol label={title} />
                   <span>
                     {title}
                     {!searching && <small>{preview}</small>}
                   </span>
+                  <span className="map-size" aria-hidden="true">
+                    {items.length}
+                  </span>
                   <ChevronDown size={18} aria-hidden="true" />
                 </summary>
-                <ul>{items.map((item) => sectionLink(item, searching))}</ul>
+                <ul>{items.map((item) => sectionLink(item, explained))}</ul>
               </details>
             ))}
           </div>

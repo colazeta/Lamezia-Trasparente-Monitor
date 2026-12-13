@@ -95,8 +95,10 @@ const register: ContractIndex["register"] = {
   observation: { journeys, awardsAt: stamp, executionAt: stamp },
 };
 
+let selectedRegister = register;
+
 vi.mock("@/lib/useContractIndex", () => ({
-  useContractIndex: () => register,
+  useContractIndex: () => selectedRegister,
 }));
 vi.mock("@workspace/api-client-react", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@workspace/api-client-react")>()),
@@ -128,9 +130,167 @@ function results() {
     .map((button) => button.textContent);
 }
 
+describe("Unified register", () => {
+  const local: ContractIndex["register"] = {
+    ...register,
+    albo: {
+      observedAt: stamp,
+      currentItems: 1,
+      officialUrl: "https://example.test/",
+    },
+    observation: {
+      ...register.observation!,
+      journeys: {
+        ...journeys,
+        B123456780: {
+          ...journeys.B123456780,
+          anacTitle: "Oggetto nazionale",
+          acts: [
+            {
+              number: "2025/2599",
+              label: "Affidamento",
+              provider: "archive",
+              date: "2025-11-02",
+            },
+          ],
+        },
+        B123456782: {
+          ...journeys.B123456782,
+          acts: [
+            {
+              number: "2026/472",
+              label: "Determina",
+              provider: "jcitygov",
+              date: "2026-06-05",
+            },
+          ],
+        },
+      },
+    },
+  };
+  it("counts award amounts even if the lot has no national publication record", () => {
+    selectedRegister = {
+      ...local,
+      refs: {
+        ...local.refs,
+        B123456780: {
+          ...local.refs.B123456780!,
+          tender: null,
+          publication: null,
+        },
+      },
+    };
+    try {
+      list("fonte=albo&q=Scuola");
+      const summary = screen.getByRole("region", { name: "Quadro sintetico" });
+      expect(summary).toHaveTextContent("1 importo di aggiudicazione");
+      expect(summary).not.toHaveTextContent("Importi non disponibili");
+      expect(results()).toEqual(["Scuola"]);
+    } finally {
+      selectedRegister = register;
+    }
+  });
+  it.each(["", "fonte=albo", "fonte=anac"])(
+    "shows every process and filters without choosing a source (%s)",
+    (query) => {
+      selectedRegister = local;
+      try {
+        list(query);
+        expect(results()).toEqual(["Palestra", "Scuola", "Giardino"]);
+        expect(
+          screen.queryByRole("group", { name: "Fonti dei contratti" }),
+        ).toBeNull();
+        expect(
+          screen.getByRole("row", { name: /Scuola/ }),
+        ).not.toHaveTextContent(/Albo|ANAC/);
+        expect(screen.getByRole("row", { name: /Scuola/ })).toHaveTextContent(
+          /15 apr 2026/,
+        );
+        fireEvent.click(
+          screen.getByRole("button", { name: /^Scuola e infanzia/ }),
+        );
+        expect(location.search).toBe("?categoria=scuola");
+        expect(results()).toEqual(["Scuola"]);
+        fireEvent.click(screen.getByRole("button", { name: /^Chiusura/ }));
+        expect(location.search).toBe("?categoria=scuola&stato=chiusura");
+        fireEvent.click(
+          screen.getByRole("button", {
+            name: "Rimuovi filtro Scuola e infanzia",
+          }),
+        );
+        expect(results()).toEqual(["Scuola"]);
+        fireEvent.click(
+          screen.getByRole("button", { name: "Rimuovi filtro Chiusura" }),
+        );
+        expect(results()).toHaveLength(3);
+      } finally {
+        selectedRegister = register;
+      }
+    },
+  );
+  it.each([
+    ["2025/2599", "Scuola"],
+    ["Giardino", "Giardino"],
+    ["Oggetto nazionale", "Scuola"],
+  ])("searches %s across the full index in old links", (query, expected) => {
+    selectedRegister = local;
+    try {
+      list("q=" + encodeURIComponent(query));
+      expect(results()).toEqual([expected]);
+    } finally {
+      selectedRegister = register;
+    }
+  });
+});
+
 describe("Contract observation register", () => {
   beforeEach(() => {
     window.history.replaceState(null, "", "/contratti");
+  });
+
+  it("keeps the filtered register reachable from every view", () => {
+    list("fase=sal&src=home");
+    const views = within(
+      screen.getByRole("group", { name: "Vista contratti" }),
+    );
+    expect(views.getByRole("button", { name: "Spese e fasi" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.queryByText("Distribuzione degli importi")).toBeNull();
+    fireEvent.click(views.getByRole("button", { name: "Distribuzione" }));
+    expect(screen.getByText("Distribuzione degli importi")).toBeVisible();
+    expect(screen.queryByText("Categorie di spesa")).toBeNull();
+    expect(results()).toEqual(["Scuola"]);
+    fireEvent.click(views.getByRole("button", { name: "Elenco" }));
+    expect(screen.queryByText("Distribuzione degli importi")).toBeNull();
+    expect(results()).toEqual(["Scuola"]);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Rimuovi filtro Stati di avanzamento",
+      }),
+    );
+    expect(results()).toHaveLength(3);
+    expect(new URLSearchParams(location.search).get("src")).toBe("home");
+  });
+
+  it("opens a shared chart and restores its metric and range after switching views", () => {
+    list("grafico=it&fascia=10&soglia=140000&tipo=lavori");
+    const views = within(
+      screen.getByRole("group", { name: "Vista contratti" }),
+    );
+    expect(
+      views.getByRole("button", { name: "Distribuzione" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(views.getByRole("button", { name: "Spese e fasi" }));
+    expect(screen.getByText("Categorie di spesa")).toBeVisible();
+    fireEvent.click(views.getByRole("button", { name: "Distribuzione" }));
+    expect(
+      screen.getByRole("button", { name: "Affidamento diretto" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(new URLSearchParams(location.search)).toEqual(
+      new URLSearchParams("grafico=it&fascia=10&soglia=140000&tipo=lavori"),
+    );
   });
 
   it.each(["scuola", "PLESSO", "C83I22000170006", "B123456780"])(
@@ -141,33 +301,97 @@ describe("Contract observation register", () => {
     },
   );
 
-  it("uses the ANAC publication year, preserves other parameters and restores the selected step", () => {
+  it.each([
+    "45214100-1",
+    "452141001",
+    "39160000-1",
+    "mobili",
+    "8492798",
+    "S00301390795202100015",
+  ])("looks up the main or secondary CPV, tender and CUI for %s", (term) => {
+    selectedRegister = {
+      ...register,
+      refs: {
+        ...register.refs,
+        B123456780: {
+          ...register.refs.B123456780,
+          cpvCode: "45214100-1",
+          secondaryCpvs: [
+            { code: "39160000-1", description: "Mobili per scuole" },
+          ],
+          tenderId: "8492798",
+          cui: "S00301390795202100015",
+        },
+      },
+    };
+    try {
+      list("q=" + term);
+      expect(results()).toEqual(["Scuola"]);
+    } finally {
+      selectedRegister = register;
+    }
+  });
+
+  it("facets type, category and latest phase independently of past events", () => {
+    selectedRegister = {
+      ...register,
+      refs: {
+        ...register.refs,
+        B123456780: { ...register.refs.B123456780, cpvCode: "45214100-1" },
+      },
+    };
+    try {
+      list("tipo=lavori&fase=sal&stato=chiusura&categoria=scuola");
+      expect(results()).toEqual(["Scuola"]);
+      expect(screen.getByLabelText("Tipo di acquisto")).toHaveValue("lavori");
+      expect(screen.getByRole("row", { name: /Scuola/ })).toHaveTextContent(
+        "Scuola e infanzia · Lavori",
+      );
+      const ranking = screen.getByRole("button", {
+        name: /^Scuola e infanzia/,
+      });
+      expect(ranking).toHaveTextContent(/1\.?200\s*€/);
+      expect(ranking).not.toHaveTextContent(/1\.?800\s*€/);
+      fireEvent.click(screen.getByRole("button", { name: "Numero" }));
+      expect(ranking).not.toHaveTextContent("€");
+      fireEvent.change(screen.getByLabelText("Tipo di acquisto"), {
+        target: { value: "servizi" },
+      });
+      expect(screen.getByText("Nessun contratto trovato")).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+      expect(results()).toHaveLength(3);
+    } finally {
+      selectedRegister = register;
+    }
+  });
+
+  it("uses the latest event year, preserves other parameters and restores the selected step", () => {
     const page = list("pagina=2&src=home");
+    fireEvent.change(screen.getByLabelText("Anno dell’ultimo passaggio"), {
+      target: { value: "2026" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Tutti i passaggi" }));
     expect(
       screen.getByRole("button", { name: /^Affidamenti diretti/ }),
     ).toHaveTextContent(/1\s*su 2/);
-    fireEvent.change(screen.getByLabelText("Pubblicazione ANAC"), {
-      target: { value: "2025" },
-    });
-    fireEvent.click(
-      screen.getByRole("button", { name: "Esplora tutte le fasi" }),
-    );
     fireEvent.click(
       screen.getByRole("button", { name: /^Stati di avanzamento/ }),
     );
     expect(new URLSearchParams(location.search)).toEqual(
-      new URLSearchParams("src=home&anno=2025&fase=sal"),
+      new URLSearchParams("src=home&anno=2026&fase=sal"),
     );
     expect(results()).toEqual(["Scuola"]);
     page.unmount();
     render(<Contracts />);
-    expect(screen.getByLabelText("Pubblicazione ANAC")).toHaveValue("2025");
+    expect(screen.getByLabelText("Anno dell’ultimo passaggio")).toHaveValue(
+      "2026",
+    );
     fireEvent.click(
       screen.getByRole("button", {
         name: "Rimuovi filtro Stati di avanzamento",
       }),
     );
-    expect(location.search).toBe("?src=home&anno=2025");
+    expect(location.search).toBe("?src=home&anno=2026");
     fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
     expect(location.search).toBe("?src=home");
     expect(results()).toHaveLength(3);
@@ -205,11 +429,18 @@ describe("Contract observation register", () => {
   it("keeps a completed contract without a verified final check in the evaluation filter", () => {
     list("lifecycleFilter=missing-evaluation");
     expect(results().sort()).toEqual(["Palestra", "Scuola"]);
-    expect(screen.queryByRole("row", { name: /Giardino/ })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("row", { name: /Giardino/ }),
+    ).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /^Filtri avanzati/ }));
-    expect(screen.getByRole("combobox", { name: "Filtra per completezza della cronologia" }))
-      .toHaveTextContent("Verifica finale non riscontrata");
-    expect(screen.getByText(/Questo non dimostra un inadempimento/)).toBeVisible();
+    expect(
+      screen.getByRole("combobox", {
+        name: "Filtra per completezza della cronologia",
+      }),
+    ).toHaveTextContent("Verifica finale non riscontrata");
+    expect(
+      screen.getByText(/Questo non dimostra un inadempimento/),
+    ).toBeVisible();
   });
 
   it.each(["inspection", "regularExecution"] as const)(
@@ -223,11 +454,13 @@ describe("Contract observation register", () => {
           ...original.journeys,
           B123456780: {
             ...school,
-            events: school.events.filter((event) => !event.kinds.includes("completion")).concat({
-              kinds: [kind],
-              date: "2026-04-15",
-              source: "Albo comunale",
-            }),
+            events: school.events
+              .filter((event) => !event.kinds.includes("completion"))
+              .concat({
+                kinds: [kind],
+                date: "2026-04-15",
+                source: "Albo comunale",
+              }),
           },
         },
       };
@@ -259,6 +492,12 @@ describe("Contract observation register", () => {
       screen.getByRole("group", { name: "Filtra la storia per fase" }),
     );
     expect(steps.getAllByRole("button")).toHaveLength(6);
+    fireEvent.click(screen.getByRole("button", { name: "Fasi iniziali" }));
+    expect(screen.getByText("Decisione e affidamento")).toBeVisible();
+    expect(screen.queryByText("Stato di avanzamento")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Tutta la storia" }),
+    ).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(steps.getByRole("button", { name: /^Esecuzione/ }));
     expect(screen.getByText("Stato di avanzamento")).toBeVisible();
     expect(

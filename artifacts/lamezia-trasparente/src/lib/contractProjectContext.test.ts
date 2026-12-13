@@ -39,6 +39,7 @@ describe("CUP context and CIG-specific notices", () => {
     expect(subject?.events.filter((item) => item.kind === "completion")).toEqual([
       expect.objectContaining({
         date: "2026-12-04",
+        dateLabel: "Pubblicato avviso ai creditori",
         label: "Pubblicato l’avviso ai creditori per i lavori ultimati",
         url: expect.stringMatching(/avviso-ai-creditori-asilo-nido-nike_signed\.pdf#page=1$/),
         note: expect.stringMatching(/data di pubblicazione.*non indica quando.*collaudo.*saldo.*apertura/i),
@@ -56,6 +57,7 @@ describe("CUP context and CIG-specific notices", () => {
       ["completion", "2026-12-04"],
     ]);
     expect(subject?.events[1]).toMatchObject({
+      dateLabel: "Pubblicato avviso ai creditori",
       url: expect.stringMatching(/avviso-ai-creditori-piu-servizi-al-territorio_signed\.pdf#page=1$/),
       note: expect.stringMatching(/data di pubblicazione.*non indica quando.*collaudo.*saldo/i),
     });
@@ -68,6 +70,7 @@ describe("CUP context and CIG-specific notices", () => {
     expect(subject?.events).toEqual([
       {
         kind: "partial",
+        dateLabel: "Pubblicato avviso di fine parziale",
         label: expect.stringMatching(/Pubblicato.*un solo immobile/),
         date: "2026-12-07",
         url: "https://comune.lamezia-terme.cz.it/it/news/2094885",

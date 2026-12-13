@@ -79,10 +79,10 @@ const HUB_MODULES = [
     id: "programma-sotto-verifica",
     title: "Cosa era stato promesso",
     label: "Programma sotto verifica",
-    links: [{ href: "/promessometro", label: "Apri modulo" }],
-    status: "modulo in predisposizione",
+    links: [{ href: "/promessometro", label: "Apri il programma" }],
+    status: "Programma elettorale 2025",
     description:
-      "Spazio previsto per collegare impegni programmatici, stato documentale e atti disponibili senza duplicare la roadmap.",
+      "Leggi le proposte di Mario Murone e delle liste collegate e scopri quali atti cercare per verificarne l’attuazione.",
     icon: ListChecks,
   },
   {

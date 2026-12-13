@@ -1,4 +1,8 @@
-import { CIVIC_RESULT_KIND_LABELS, MIN_CIVIC_QUERY_LENGTH, useCivicMatches } from "./useCivicMatches";
+import {
+  CIVIC_RESULT_KIND_LABELS,
+  MIN_CIVIC_QUERY_LENGTH,
+  useCivicMatches,
+} from "./useCivicMatches";
 export { useCommandPalette, openCivicSearch } from "./searchLauncher";
 import { Content as DialogPanel } from "@radix-ui/react-dialog";
 import { defaultFilter } from "cmdk";
@@ -22,12 +26,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import {
-  COMMAND_PALETTE_GROUPS,
-  publicSectionLabel,
-  getNavItemStateLabel,
-  type NavItem,
-} from "@/components/layout/navSections";
+import { findSections, searchSections } from "./sectionSearch";
 import {
   Command,
   CommandEmpty,
@@ -61,22 +60,7 @@ const SUPPORT_ITEMS: PaletteItem[] = [
   { href: "/", label: "Home", icon: Home, group: "Navigazione" },
 ];
 
-function toPaletteItem(item: NavItem, group: string): PaletteItem {
-  return {
-    href: item.href,
-    label: publicSectionLabel(item.href, item.label),
-    icon: item.icon,
-    group,
-    keywords: [item.label, item.keywords].join(" "),
-    statusLabel:
-      item.state === "available" ? undefined : getNavItemStateLabel(item),
-  };
-}
-
-const SECTION_ITEMS: PaletteItem[] = COMMAND_PALETTE_GROUPS.flatMap((group) =>
-  group.items.map((item) => toPaletteItem(item, group.label)),
-);
-
+const SECTION_ITEMS: PaletteItem[] = searchSections;
 const ALL_ITEMS: PaletteItem[] = [...SUPPORT_ITEMS, ...SECTION_ITEMS];
 const QUICK_ITEMS = ["/convocazioni", "/contratti", "/organi"]
   .map((href) => SECTION_ITEMS.find((item) => item.href === href))
@@ -91,6 +75,8 @@ const CIVIC_SEARCH_LIMIT = 12;
 // The civic index has already ranked these results. Keep that order when
 // cmdk also sorts the surrounding, independently matched navigation items.
 const filterPalette: typeof defaultFilter = (value, search, keywords) => {
+  if (value.startsWith("section:")) return 1;
+  if (value.startsWith("related-section:")) return 0.8;
   const match = /^civic-result:(\d{2}) /.exec(value);
   return match
     ? 1 - Number(match[1]) / 100
@@ -231,7 +217,10 @@ export function CommandPalette({
   const [recents, setRecents] = useState<RecentEntry[]>([]);
   const [query, setQuery] = useState(initialQuery);
   const normalizedQuery = query.trim();
-  const currentSearch = useCivicMatches(open ? normalizedQuery : "", CIVIC_SEARCH_LIMIT);
+  const currentSearch = useCivicMatches(
+    open ? normalizedQuery : "",
+    CIVIC_SEARCH_LIMIT,
+  );
   const civicSearchStatus = currentSearch.status;
   const civicResults =
     currentSearch.status === "ready" ? currentSearch.results : [];
@@ -259,6 +248,11 @@ export function CommandPalette({
     .map((entry) => ALL_ITEMS.find((item) => item.href === entry.href))
     .filter((item): item is PaletteItem => item != null);
   const hasCivicQuery = query.trim().length >= MIN_CIVIC_QUERY_LENGTH;
+  const sections = hasCivicQuery ? findSections(normalizedQuery) : undefined;
+  const directSection = sections?.shortcut;
+  const navigation = sections?.related ?? ALL_ITEMS;
+  const sectionOnly =
+    sections && civicSearchStatus === "ready" && civicResults.length === 0;
   const civicLiveMessage =
     civicSearchStatus === "loading"
       ? "Ricerca nei dati pubblici in corso"
@@ -290,7 +284,30 @@ export function CommandPalette({
               : "Nessun risultato trovato."}
           </CommandEmpty>
         ) : null}
-        {hasCivicQuery ? (
+        {directSection && (
+          <CommandGroup heading="Vai alla sezione">
+            <CommandItem
+              key={directSection.href}
+              value={`section:${directSection.href}`}
+              className="min-h-11"
+              onSelect={() => runCommand(directSection.href)}
+            >
+              <directSection.icon
+                className="h-4 w-4 text-primary"
+                aria-hidden="true"
+              />
+              <span className="flex-1 font-semibold">
+                {directSection.label}
+              </span>
+              {directSection.statusLabel && (
+                <span className="text-xs text-muted-foreground">
+                  {directSection.statusLabel}
+                </span>
+              )}
+            </CommandItem>
+          </CommandGroup>
+        )}
+        {hasCivicQuery && !sectionOnly ? (
           <CommandGroup
             className="border-b border-border pb-2"
             forceMount
@@ -368,6 +385,7 @@ export function CommandPalette({
           </CommandGroup>
         ) : null}
         {hasCivicQuery &&
+        !sections &&
         ((civicSearchStatus === "ready" && civicResults.length === 0) ||
           civicSearchStatus === "error") ? (
           <CommandGroup heading="Continua la ricerca" forceMount>
@@ -435,7 +453,7 @@ export function CommandPalette({
         ) : null}
         {query.trim()
           ? GROUPS.map((group, i) => {
-              const items = ALL_ITEMS.filter((item) => item.group === group);
+              const items = navigation.filter((item) => item.group === group);
               if (items.length === 0) return null;
               return (
                 <div key={group}>
@@ -446,7 +464,11 @@ export function CommandPalette({
                       return (
                         <CommandItem
                           key={item.href}
-                          value={`${item.label} ${item.keywords ?? ""} ${group}`}
+                          value={
+                            sections
+                              ? `related-section:${item.href}`
+                              : `${item.label} ${item.keywords ?? ""} ${group}`
+                          }
                           onSelect={() => runCommand(item.href)}
                         >
                           <Icon className="h-4 w-4 text-muted-foreground" />

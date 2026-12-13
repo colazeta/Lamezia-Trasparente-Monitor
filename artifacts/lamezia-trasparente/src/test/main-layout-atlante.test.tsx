@@ -56,6 +56,7 @@ const INTERNAL_PUBLIC_ROUTES = [
   "/stato-monitoraggio",
   "/metodologia",
   "/atlante-territoriale",
+  "/atlante-notturno",
   "/legalita",
   "/legalita/timeline",
   "/legalita/trame-festival",

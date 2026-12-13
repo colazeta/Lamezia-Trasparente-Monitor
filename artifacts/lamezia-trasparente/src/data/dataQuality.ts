@@ -43,6 +43,24 @@ const DATA_QUALITY_NOTES = [
       "Documentato/manuale: gli allegati vanno verificati sugli atti collegati; quota non calcolata dal feed sintetico.",
   },
   {
+    sourceName: "ANAC — Aggiudicatari",
+    lastKnownUpdate:
+      "Data di acquisizione degli archivi riportata nella vista Fornitori.",
+    identifierCoverage:
+      "CIG e numero gara collegano l’esito al registro. Una chiave ricavata dall’identificativo dell’operatore raggruppa le partecipazioni senza pubblicare il codice fiscale.",
+    attachmentAvailability:
+      "Archivio ZIP e posizione del record per ogni attribuzione consultabile.",
+  },
+  {
+    sourceName: "Funzione pubblica — Consulenti Pubblici",
+    lastKnownUpdate:
+      "Verifica del 12 dicembre 2026. La ricerca restituisce schede per il periodo 2022–2024.",
+    identifierCoverage:
+      "Un identificativo per ogni incarico. Il destinatario non ha una chiave pubblica utilizzabile per il raggruppamento.",
+    attachmentAvailability:
+      "Rinvio alla ricerca annuale dell’ente. Documenti personali e allegati esclusi dalla copia locale.",
+  },
+  {
     sourceName: "Portale ANAC / BDNCP sui contratti pubblici",
     lastKnownUpdate:
       "Documentato: aggiornamento secondo flussi nazionali ANAC; nessun timestamp locale calcolato in questa sezione.",
@@ -112,13 +130,13 @@ const DATA_QUALITY_NOTES = [
   },
 
   {
-    sourceName: "Promessometro amministrativo — seed manuale",
+    sourceName: "Programma elettorale di Mario Murone e liste collegate",
     lastKnownUpdate:
-      "Documentato/manuale: seed redazionale aggiornabile solo dopo verifica di fonte programmatica, data, mandato di riferimento e nota di cautela.",
+      "Documentato/manuale: programma pubblicato il 29 aprile 2025. Testo consultato il 12 dicembre 2026.",
     identifierCoverage:
-      "Documentato/manuale: eventuali promesse reali richiedono fonte e atto pertinente verificati; nessuna copertura aggregata è calcolata da questa matrice.",
+      "Ogni proposta ha un identificativo redazionale, una pagina del PDF e un riferimento al testo. La verifica degli atti di attuazione è distinta.",
     attachmentAvailability:
-      "Documentato/manuale: i collegamenti ad atti o fonti programmatiche vanno verificati caso per caso; quota di allegati non calcolata qui.",
+      "Il programma originale è disponibile in PDF. I rimandi nelle schede aprono la pagina pertinente nei lettori compatibili.",
   },
   {
     sourceName: "Atti fondamentali, performance, legalità e pareri",

@@ -722,6 +722,26 @@ describe("archivio pubblico delle delibere", () => {
     expect(screen.getAllByTestId("delibera-card").length).toBeGreaterThan(0);
   });
 
+  it("mostra solo le copie PDF pubbliche e conserva il filtro in URL", () => {
+    render(<Delibere />);
+    const button = screen.getByRole("button", { name: "Solo con PDF" });
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-pressed", "true");
+    expect(new URLSearchParams(location.search).get("pdf")).toBe("1");
+    const count = Math.min(
+      PAGE_SIZE_FOR_TEST,
+      DELIBERE_ARCHIVE_SUMMARY.counts.archived_documents,
+    );
+    expect(screen.queryAllByTestId("delibera-card")).toHaveLength(count);
+    expect(
+      screen.queryAllByRole("link", { name: /PDF archiviato/ }),
+    ).toHaveLength(count);
+    fireEvent.click(screen.getByRole("button", { name: /Giunta \(/i }));
+    expect(new URLSearchParams(location.search).get("pdf")).toBe("1");
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(location.search).toBe("");
+  });
+
   it("preserva lo spazio fra due parole durante la digitazione", () => {
     render(<Delibere />);
     const search = screen.getByPlaceholderText(

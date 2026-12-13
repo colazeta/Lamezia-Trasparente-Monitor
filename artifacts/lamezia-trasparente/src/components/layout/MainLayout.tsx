@@ -9,7 +9,7 @@ import { CivicHelperOverlays } from "@/components/helper/CivicHelperOverlays";
 
 export function MainLayout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
-  const isAtlas = /^\/atlante-(territoriale|elettorale)\/?$/.test(location);
+  const isAtlas = /^\/atlante-(territoriale|elettorale|notturno)\/?$/.test(location);
   const main = useRef<HTMLElement>(null);
 
   // Wouter emits pushState for new journeys. Leave history restoration,

@@ -704,13 +704,13 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "channel": "comunicato",
     "sourceLabel": "Corriere di Lamezia — dichiarazione di Giancarlo Nicotera",
     "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_12_01/lamezia-nicotera-udc-nessuna-esenzione-sulla-tassa-di-soggiorno-per-le-persone-con-disabilita_68817/",
-    "verificationNote": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 3 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. L’annuncio del consigliere non prova deposito, discussione, approvazione o attuazione della richiesta, distinta da quelle di Federalberghi e ACU.",
+    "verificationNote": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 12 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. In via ordinaria, regolamento e tariffe hanno effetto dal primo giorno del secondo mese dopo la rispettiva pubblicazione sul sito del MEF (art. 13, comma 15-quater, D.L. 201/2011): per partire il 1° gennaio gli atti necessari avrebbero dovuto essere pubblicati entro novembre. L’annuncio del consigliere non prova deposito, discussione, approvazione o attuazione della richiesta, distinta da quelle di Federalberghi e ACU.",
     "year": "2026",
     "status": "proposta_emersa",
     "linkedActs": [],
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-12-01",
-    "lastUpdated": "2026-12-04",
+    "lastUpdated": "2026-12-12",
     "events": [
       {
         "id": "imposta-soggiorno-esenzione-disabilita-nicotera-2026-emersione",
@@ -730,6 +730,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "summary": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 3 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno.",
         "sourceLabel": "Albo pretorio del Comune di Lamezia Terme — Delibera di Giunta n. 285 e schema di regolamento",
         "sourceUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/288049?p_p_state=pop_up",
+        "evidenceLevel": "fonte_ufficiale"
+      },
+      {
+        "id": "imposta-soggiorno-esenzione-disabilita-nicotera-2026-mef-2026-12-12",
+        "date": "2026-12-12",
+        "type": "aggiornamento",
+        "title": "Imposta di soggiorno: decorrenza non confermata",
+        "summary": "Al 12 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. In via ordinaria, regolamento e tariffe hanno effetto dal primo giorno del secondo mese dopo la rispettiva pubblicazione sul sito del MEF (art. 13, comma 15-quater, D.L. 201/2011): per partire il 1° gennaio gli atti necessari avrebbero dovuto essere pubblicati entro novembre.",
+        "sourceLabel": "Dipartimento delle Finanze — scheda Lamezia Terme (M208), anno 2027",
+        "sourceUrl": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_at/risultato.htm?DOWNLOAD=Procedi&cc=M208&lista=1&pagina=sceltaregione.htm&r=2&tipo_trib=tutti&annosel=2027",
         "evidenceLevel": "fonte_ufficiale"
       }
     ]

@@ -37,6 +37,12 @@ describe("Viste condivise dell'Atlante", () => {
       view,
     );
   });
+  it("keeps place names on for earlier links and preserves a hidden label layer", () => {
+    const view = readAtlasView("?indicatore=quota-anziani&nomi=0");
+    expect(view.names).toBe(false);
+    expect(readAtlasView("?indicatore=quota-anziani").names).toBe(true);
+    expect(readAtlasView(new URL(atlasViewHref(view, null), "https://example.test").search)).toEqual(view);
+  });
   it("ripristina i parametri predefiniti per viste non valide", () => {
     expect(
       readAtlasView("?opacita=0&vistaMappa=0,0,9&sezione=5"),

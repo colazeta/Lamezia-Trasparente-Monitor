@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
-import { Search, X } from "lucide-react";
+import { Newspaper, Search, Video, X } from "lucide-react";
 import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import { SessionsCalendar, labelForMonth } from "./SessionsCalendar";
 import "./sessionsCalendar.css";
@@ -124,6 +124,8 @@ export function ReviewedSessionsArchive({
   const query = (params.get("q") ?? "").slice(0, 160);
   const type =
     typeOptions.find(([key]) => key === params.get("tipo"))?.[0] ?? "";
+  const requestedContent = params.get("contenuti");
+  const content = requestedContent === "articoli" || requestedContent === "video" ? requestedContent : "";
   const onlyUndated = params.get("senzaData") === "1";
   const requested = params.get("giorno") ?? "";
   const selectedDay =
@@ -151,6 +153,9 @@ export function ReviewedSessionsArchive({
       entry.record.kind !== (type === "consiglio" ? "council" : "commission")
     )
       continue;
+    const { articles, media } = entry.record.contextResearch;
+    if (content === "articoli" && !articles.length) continue;
+    if (content === "video" && !media.some((item) => item.availability !== "unavailable")) continue;
     if (entry.days.includes(requestedDay)) exact.push(entry);
     else if (tokens.every((term) => entry.text.includes(term)))
       other.push(entry);
@@ -169,7 +174,7 @@ export function ReviewedSessionsArchive({
         : !selectedMonth || day?.startsWith(selectedMonth + "-"),
   );
   const hasSelection = Boolean(selectedMonth || onlyUndated);
-  const filtered = hasSelection || !!type || tokens.length > 0;
+  const filtered = hasSelection || !!content || !!type || tokens.length > 0;
   const rangeLabel = onlyUndated
     ? "Senza data verificata"
     : selectedDay
@@ -240,7 +245,7 @@ export function ReviewedSessionsArchive({
             className="sessions-clear"
             type="button"
             onClick={() => {
-              update({ q: "", tipo: "" }, true);
+              update({ q: "", tipo: "", contenuti: "" }, true);
               searchInput.current?.focus();
             }}
           >
@@ -253,7 +258,7 @@ export function ReviewedSessionsArchive({
         <div className="sessions-calendar-column">
           {month && (
             <SessionsCalendar
-              key={type + "-" + Boolean(query)}
+              key={type + "-" + content + "-" + Boolean(query)}
               records={allMatches}
               month={month}
               months={months}
@@ -282,6 +287,16 @@ export function ReviewedSessionsArchive({
           )}
         </div>
         <div className="sessions-results">
+          <div className="sessions-media-filter" role="group" aria-label="Copertura editoriale">
+            <button type="button" aria-pressed={content === "articoli"}
+              onClick={() => update({ contenuti: content === "articoli" ? "" : "articoli" })}>
+              <Newspaper size={16} aria-hidden="true" />Con articoli
+            </button>
+            <button type="button" aria-pressed={content === "video"}
+              onClick={() => update({ contenuti: content === "video" ? "" : "video" })}>
+              <Video size={16} aria-hidden="true" />Con video
+            </button>
+          </div>
           {rangeLabel && (
             <div className="sessions-selected">
               <strong>{rangeLabel}</strong>

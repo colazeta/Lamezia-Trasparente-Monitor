@@ -21,7 +21,12 @@ export const phaseName: Record<Phase, string> = {
 
 export const milestone = {
   programme: ["programma", "Programmazione dell’intervento"],
-  design: ["progetto", "Approvazione del progetto esecutivo"],
+  design: ["progetto", "Approvazione del progetto"],
+  allocation: ["procedura", "Impegno di spesa"],
+  creation: ["procedura", "Creazione della scheda CIG"],
+  perfected: ["procedura", "Perfezionamento del CIG"],
+  invitation: ["procedura", "Lettera di invito"],
+  offer: ["procedura", "Presentazione dell’offerta"],
   decision: ["procedura", "Decisione di contrarre"],
   publication: ["procedura", "Pubblicazione registrata da ANAC"],
   selection: ["procedura", "Avvio della procedura"],
@@ -31,12 +36,13 @@ export const milestone = {
   signature: ["esito", "Stipula del contratto"],
   start: ["esecuzione", "Inizio effettivo"],
   urgent: ["esecuzione", "Consegna in via d’urgenza"],
-  delivery: ["esecuzione", "Verbale di consegna definitiva"],
+  delivery: ["esecuzione", "Consegna dei lavori o del servizio"],
   executionChecks: ["esecuzione", "Verifiche durante l’esecuzione"],
   progress: ["esecuzione", "Stato di avanzamento"],
   subcontract: ["esecuzione", "Autorizzazione al subappalto"],
-  change: ["esecuzione", "Approvazione di una variante"],
+  change: ["esecuzione", "Varianti e modifiche del contratto"],
   suspension: ["esecuzione", "Sospensione"],
+  extension: ["esecuzione", "Proroga tecnica"],
   resumption: ["esecuzione", "Ripresa"],
   commitment: ["esecuzione", "Impegno per una variante"],
   liquidation: ["esecuzione", "Liquidazione"],
@@ -57,14 +63,30 @@ export type JourneyEvent = {
   archive?: string;
   url?: string;
   label?: string;
+  // A dated notice may document a step without dating the step itself.
+  dateLabel?: string;
   note?: string;
   context?: boolean;
 };
+export type MunicipalReference = {
+  number: string;
+  date: string | null;
+  label: string;
+  provider: "jcitygov" | "archive";
+  published?: string;
+  expires?: string;
+  url?: string;
+};
 export type Journey = {
+  acts?: MunicipalReference[];
+  localMethod?: string;
+  anacTitle?: string;
   id: number;
   headline?: string;
+  tenderTitle?: true;
   method: string | null;
   outcome: string | null;
+  buyerOutcome?: true;
   withheld?: boolean;
   awardAmount?: number;
   criterion?: string;
@@ -99,7 +121,9 @@ export function isCancelled(journey: Journey) {
   );
 }
 export function isDirect(journey: Journey) {
-  return /^affidamento diretto\b/i.test(journey.method ?? "");
+  return /^affidamento diretto\b/i.test(
+    journey.localMethod ?? journey.method ?? "",
+  );
 }
 export function decisionLabel(journey: Journey) {
   if (isCancelled(journey)) return "Esito senza aggiudicazione";
@@ -108,22 +132,36 @@ export function decisionLabel(journey: Journey) {
     ? "Esito ANAC disponibile"
     : "Esito ANAC non disponibile";
 }
-export function hasEvidence(journey: Journey, key: string) {
+export function hasEvidence(journey: Journey, key: string): boolean {
   if (key === "all") return true;
   if (phaseKeys.includes(key as Phase)) return inPhase(journey, key as Phase);
   switch (key) {
+    case "decisioni":
+      return hasStep(journey, "decision");
+    case "inviti":
+      return hasStep(journey, "invitation");
+    case "offerte":
+      return hasStep(journey, "offer");
+    case "affidamenti":
+      return hasStep(journey, "award") || journey.outcome === "AGGIUDICATA";
     case "diretti":
       return isDirect(journey);
     case "aperta":
-      return /^procedura aperta$/i.test(journey.method ?? "");
+      return /^procedura aperta$/i.test(
+        journey.localMethod ?? journey.method ?? "",
+      );
     case "esiti":
-      return !!journey.outcome;
+      return (
+        !!journey.outcome ||
+        hasStep(journey, "award") ||
+        hasStep(journey, "outcome")
+      );
     case "aggiudicata":
       return journey.outcome === "AGGIUDICATA";
     case "interrotta":
       return isCancelled(journey);
     case "senza-esito":
-      return !journey.outcome;
+      return !hasEvidence(journey, "esiti");
     case "importi":
       return journey.awardAmount != null;
     case "urgenza":
@@ -132,8 +170,9 @@ export function hasEvidence(journey: Journey, key: string) {
       return !!journey.criterion;
     case "un-offerente":
       return (
-        /^procedura aperta$/i.test(journey.method ?? "") &&
-        journey.tenderers === 1
+        /^procedura aperta$/i.test(
+          journey.localMethod ?? journey.method ?? "",
+        ) && journey.tenderers === 1
       );
     case "offerenti":
       return journey.tenderers != null;
@@ -149,6 +188,8 @@ export function hasEvidence(journey: Journey, key: string) {
       return hasStep(journey, "subcontract");
     case "varianti":
       return hasStep(journey, "change");
+    case "proroghe":
+      return hasStep(journey, "extension");
     case "sospensioni":
       return hasStep(journey, "suspension");
     case "impegni":
@@ -172,12 +213,16 @@ export function hasEvidence(journey: Journey, key: string) {
 }
 export const filters = {
   ...phaseName,
-  diretti: "Affidamenti diretti ANAC",
-  aperta: "Procedure aperte ANAC",
-  esiti: "Esiti ANAC",
-  aggiudicata: "Aggiudicazioni ANAC",
+  decisioni: "Decisioni di contrarre",
+  inviti: "Inviti documentati",
+  offerte: "Offerte documentate",
+  affidamenti: "Affidamenti documentati",
+  diretti: "Affidamenti diretti",
+  aperta: "Procedure aperte",
+  esiti: "Esiti documentati",
+  aggiudicata: "Aggiudicazioni",
   interrotta: "Esiti senza aggiudicazione",
-  "senza-esito": "Esito ANAC non disponibile",
+  "senza-esito": "Esito non documentato",
   importi: "Importo di aggiudicazione",
   offerenti: "Numero di offerenti",
   criterio: "Criterio di aggiudicazione",
@@ -189,12 +234,12 @@ export const filters = {
   sal: "Stati di avanzamento",
   subappalti: "Subappalti",
   varianti: "Varianti",
+  proroghe: "Proroghe documentate",
   sospensioni: "Sospensioni",
   impegni: "Impegni per varianti",
   liquidazioni: "Liquidazioni",
   pagamenti: "Pagamenti",
   collaudo: "Collaudi e regolare esecuzione",
-  fonti: "ANAC e Albo",
 } satisfies Record<string, string>;
 export type EvidenceFilter = keyof typeof filters;
 export function isFilter(value: string): value is EvidenceFilter {

@@ -48,7 +48,7 @@ export function ForeignResidentsDatasetCard() {
           <div className="max-w-3xl">
             <span className="eyebrow text-primary">
               <Users className="h-3.5 w-3.5" />
-              Popolazione e societa
+              Popolazione e società
             </span>
             <h2
               className="mt-2 text-2xl font-display font-bold text-foreground"
@@ -56,18 +56,14 @@ export function ForeignResidentsDatasetCard() {
             >
               Stranieri per sesso ed eta - Lamezia Terme
             </h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Distribuzione aggregata dei residenti stranieri per classi d'eta e
-              sesso, pubblicata dal Portale OpenData del Comune.
-            </p>
           </div>
-          <a href={LAMEZIA_FOREIGN_RESIDENTS_DATA_URL} download>
-            <Button variant="outline" size="sm" className="w-full md:w-auto">
+          <Button asChild variant="outline" size="sm" className="w-full md:w-auto">
+            <a href={LAMEZIA_FOREIGN_RESIDENTS_DATA_URL} download>
               <FileJson className="h-4 w-4" />
               Scarica JSON
               <Download className="h-4 w-4 opacity-70" />
-            </Button>
-          </a>
+            </a>
+          </Button>
         </div>
       </div>
 

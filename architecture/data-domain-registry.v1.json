@@ -2401,6 +2401,29 @@
         "staticPaths": []
       },
       {
+        "id": "/atlante-notturno",
+        "label": "Lamezia di notte",
+        "domain": "territory",
+        "concepts": [
+          "place",
+          "observation",
+          "geometry"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/atlante-notturno"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/public/notte",
+          "artifacts/lamezia-trasparente/src/pages/AtlanteNotturno.tsx"
+        ],
+        "note": "Confronto sperimentale fra radianza VIIRS e traffico stimato. I 30 tratti sono priorità di sopralluogo. Servono conteggi serali e misure sulla carreggiata.",
+        "staticPaths": []
+      },
+      {
         "id": "/beni-confiscati",
         "label": "Beni confiscati",
         "domain": "territory",

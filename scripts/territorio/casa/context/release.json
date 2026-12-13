@@ -1,0 +1,14 @@
+{
+  "ipab": {
+    "url": "https://esploradati.istat.it/SDMXWS/rest/data/143_497/?format=csv",
+    "sha256": "d38c6dd6e0f0a3976ea780bff7eff5ce532637a8c008f61b7a043a423359806f"
+  },
+  "taeg": {
+    "url": "https://data-api.ecb.europa.eu/service/data/MIR/M.IT.B.A2C.A.C.A.2250.EUR.N?format=csvdata",
+    "sha256": "f15b688d064f89d09b6ab7d353bbbabd922274fe34317d8d297c1621671bc055"
+  },
+  "foi": {
+    "url": "https://rivaluta.istat.it/Rivaluta/Widget/TavoleStream.action?meseA=Ottobre&annoA=2026&tav=7&ultimoAnno=2026&ultimoMese=Ottobre",
+    "sha256": "f80419fb62b781cbd5d25f4704a8dfe5467dae24e8a1077f1f8cc3f40cb9caa1"
+  }
+}

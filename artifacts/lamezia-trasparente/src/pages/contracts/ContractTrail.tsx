@@ -90,7 +90,7 @@ function EventLine({
     .map((k) => phaseName[k])
     .join(" · ");
   const awarded =
-    event.source === "ANAC · Aggiudicazioni" && event.kinds.includes("award");
+    !!event.archive && event.kinds.includes("award");
   return (
     <li className="journey-event">
       {event.date ? (
@@ -112,9 +112,7 @@ function EventLine({
             )}
             {journey.criterion && <span>{journey.criterion}</span>}
             {journey.tenderers != null && (
-              <span>
-                Imprese offerenti indicate da ANAC · {journey.tenderers}
-              </span>
+              <span>Imprese offerenti · {journey.tenderers}</span>
             )}
           </div>
         )}
@@ -122,8 +120,7 @@ function EventLine({
           journey.deadline &&
           !isDirect(journey) && (
             <p>
-              Termine per le offerte riportato da ANAC ·{" "}
-              {formatDate(journey.deadline, "short")}
+              Termine per le offerte · {formatDate(journey.deadline, "short")}
             </p>
           )}
         <div className="journey-links">
@@ -158,16 +155,31 @@ export function ContractTrail({
   journey: Journey;
 }) {
   const [selected, setSelected] = useState<Phase | null>(null);
+  const [early, setEarly] = useState(false);
+  const initial = journey.events.filter(
+    (event) =>
+      eventInPhase(event, "programma") ||
+      eventInPhase(event, "progetto") ||
+      eventInPhase(event, "procedura"),
+  );
   const groups = phaseKeys.map((key) => ({
     key,
     events: journey.events.filter((event) => eventInPhase(event, key)),
   }));
   const active = selected ? groups.find((g) => g.key === selected) : null;
-  const events = active?.events ?? journey.events;
+  const events = early ? initial : (active?.events ?? journey.events);
   const stopped = isCancelled(journey);
   const downstream = selected === "esecuzione" || selected === "chiusura";
   const guide = selected && guidance[selected];
-  const flip = (key: Phase) => setSelected(key === selected ? null : key);
+  const flip = (key: Phase) => {
+    setEarly(false);
+    setSelected(key === selected ? null : key);
+  };
+  const showAll = () => {
+    setSelected(null);
+    setEarly(false);
+  };
+  const complete = !selected && !early;
   return (
     <section
       id="timeline-contratto"
@@ -177,14 +189,28 @@ export function ContractTrail({
     >
       <div className="journey-header">
         <h2 id="journey-title">Le fasi del contratto</h2>
-        <button
-          type="button"
-          aria-pressed={!selected}
-          onClick={() => setSelected(null)}
-        >
-          <List aria-hidden="true" size={16} />
-          Tutta la storia
-        </button>
+        <div className="journey-views">
+          <button
+            type="button"
+            aria-pressed={early}
+            aria-controls="journey-events"
+            onClick={() => {
+              setSelected(null);
+              setEarly(!early);
+            }}
+          >
+            Fasi iniziali
+          </button>
+          <button
+            type="button"
+            aria-pressed={complete}
+            aria-controls="journey-events"
+            onClick={showAll}
+          >
+            <List aria-hidden="true" size={16} />
+            Tutta la storia
+          </button>
+        </div>
       </div>
       <div
         className="journey-steps"
@@ -223,7 +249,13 @@ export function ContractTrail({
           );
         })}
       </div>
-      {guide ? (
+      {early ? (
+        <p className="journey-intro">
+          Qui trovi programmazione, progetto e scelta dell’operatore. Gli atti
+          che riguardano l’intero investimento sono indicati come contesto. La
+          registrazione del CIG da sola non documenta la decisione di contrarre.
+        </p>
+      ) : guide ? (
         <div className="journey-guidance">
           <h3>
             {stopped && downstream
@@ -263,7 +295,13 @@ export function ContractTrail({
         )}
       <div id="journey-events">
         <div className="journey-group-label">
-          <h3>{selected ? phaseName[selected] : "Cronologia"}</h3>
+          <h3>
+            {early
+              ? "Dalla programmazione alla scelta"
+              : selected
+                ? phaseName[selected]
+                : "Cronologia"}
+          </h3>
           <span role="status">
             {events.length} {events.length === 1 ? "riscontro" : "riscontri"}
           </span>
@@ -287,12 +325,8 @@ export function ContractTrail({
           </p>
         )}
       </div>
-      {selected && (
-        <button
-          className="journey-all"
-          type="button"
-          onClick={() => setSelected(null)}
-        >
+      {!complete && (
+        <button className="journey-all" type="button" onClick={showAll}>
           Mostra tutta la cronologia
         </button>
       )}

@@ -1,7 +1,14 @@
 import { readFileSync } from "node:fs";
+import axe from "axe-core";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   getActiveAtlasSpatialLayers,
@@ -41,6 +48,7 @@ function openPage(search = "", noMap = false) {
   render(<AtlanteElettorale />);
 }
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
   window.history.replaceState({}, "", "/");
 });
@@ -157,4 +165,111 @@ describe("Atlante elettorale 2025", () => {
     fireEvent.click(screen.getByText("CORSO G. NICOTERA"));
     expect(screen.getByLabelText("Comune o sezione")).toHaveValue("1");
   });
+  it("uses the same navigation on mobile and shares only validated view settings", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    openPage(
+      "?turno=2&tema=turnout&sezione=56&confronto=1,1,100,78&nomi=0&attenua=0&q=Nicastro",
+    );
+    await screen.findByText("77 stime integrali");
+    const frame = document.getElementById("atlante-mappa")!;
+    vi.spyOn(frame, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 64, 390, 780),
+    );
+    expect(
+      screen.getByLabelText("Confronto tra sezioni elettorali"),
+    ).toHaveTextContent("2 di 3 fissate");
+    expect(
+      screen.getByLabelText("Confronto tra sezioni elettorali"),
+    ).toHaveTextContent("n.d.");
+    fireEvent.click(screen.getByLabelText("Copia link alla mappa"));
+    const link = new URL(
+      ((await screen.findByLabelText("Link alla mappa")) as HTMLInputElement)
+        .value,
+    );
+    expect(link.searchParams.get("confronto")).toBe("1,78");
+    expect(link.searchParams.get("sezione")).toBe("56");
+    expect(link.searchParams.get("tema")).toBe("turnout");
+    expect(link.searchParams.has("q")).toBe(false);
+    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() =>
+      expect(screen.getByLabelText("Sezione 56 · apri dati")).toHaveFocus(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
+    expect(screen.getByLabelText("Nomi delle località")).not.toBeChecked();
+    fireEvent.click(screen.getByLabelText("Attenua oltre 150 m"));
+    expect(screen.getByText("77 stime attenuate")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Dati" }));
+    expect(
+      screen.getByRole("link", { name: "Atlante territoriale" }),
+    ).toHaveAttribute("href", "/atlante-territoriale");
+    expect(
+      screen.getByText("Risultati ufficiosi e confini stimati."),
+    ).toBeVisible();
+    fireEvent.click(screen.getByLabelText("Nascondi pannello"));
+    expect(screen.getByLabelText("Indicatore")).toHaveValue("turnout");
+    fireEvent.change(screen.getByLabelText("Cambia turno"), {
+      target: { value: "1" },
+    });
+    expect(window.location.search).not.toContain("turno=2");
+    expect(screen.getByLabelText("Indicatore")).toHaveValue("turnout");
+  });
+  it("keeps the census link independent of electoral settings and restores focus on Escape", async () => {
+    openPage("?sezione=12&tema=l02");
+    const trigger = await screen.findByRole("button", {
+      name: "Cambia atlante · Atlante elettorale",
+    });
+    fireEvent.click(trigger);
+    const menu = screen.getByRole("navigation", {
+      name: "Atlanti di Lamezia Terme",
+    });
+    const link = within(menu).getByRole("link", {
+      name: /Atlante territoriale/,
+    });
+    expect(link).toHaveAttribute("href", "/atlante-territoriale");
+    link.focus();
+    fireEvent.keyDown(link, { key: "Escape" });
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByLabelText("Comune o sezione")).toHaveValue("12");
+    fireEvent.click(screen.getByLabelText("Pagina intera"));
+    expect(document.body.style.overflow).toBe("hidden");
+    fireEvent.click(screen.getByLabelText("Esci dalla pagina intera"));
+    expect(document.body.style.overflow).not.toBe("hidden");
+  });
+  it("allows a section picked in the table to be compared with the next search result", async () => {
+    openPage("?tema=turnout");
+    await screen.findByText("77 stime attenuate");
+    const data = within(screen.getByLabelText("Dati delle sezioni"));
+    fireEvent.click(data.getByRole("button", { name: "Sezione 12" }));
+    fireEvent.click(screen.getByText("Fissa per il confronto"));
+    fireEvent.click(screen.getByText("Cerca un’altra sezione"));
+    const search = screen.getByRole("searchbox");
+    fireEvent.change(search, { target: { value: "sezione 56" } });
+    fireEvent.keyDown(search, { key: "Enter" });
+    const comparison = screen.getByLabelText(
+      "Confronto tra sezioni elettorali",
+    );
+    expect(comparison).toHaveTextContent("Sezione 12");
+    expect(comparison).toHaveTextContent("Sezione 56");
+    expect(window.location.search).toContain("sezione=56");
+    expect(window.location.search).toContain("confronto=12");
+  });
+  it.sequential(
+    "has no serious or critical accessibility violations in the electoral tools and profile",
+    async () => {
+      openPage("?sezione=56&tema=turnout");
+      await screen.findByText("77 stime attenuate");
+      const results = await axe.run(document.getElementById("atlante-mappa")!, {
+        resultTypes: ["violations"],
+        rules: { "color-contrast": { enabled: false } },
+      });
+      expect(
+        results.violations.filter((v) =>
+          ["critical", "serious"].includes(v.impact ?? ""),
+        ),
+      ).toEqual([]);
+    },
+    15000,
+  );
 });

@@ -13,12 +13,22 @@ describe("HomeInstitutionalSessions", () => {
   const afterLastNotice = Date.parse("2026-12-12T08:00:00+01:00");
 
   it("uses a single archive action and protects the meaning of an empty calendar", () => {
-    render(<HomeSessions now={afterLastNotice} />);
+    const afterCalendar = Date.parse("2026-12-19T08:00:00+01:00");
+    render(<HomeSessions now={afterCalendar} />);
     expect(screen.getByText(/Potrebbero esserci altre sedute in programma/)).toBeVisible();
     expect(document.querySelectorAll('a[href="/convocazioni"]')).toHaveLength(1);
     expect(document.querySelectorAll(".civic-archive .civic-date-stamp")).toHaveLength(2);
     expect(screen.getByRole("heading", { name: "IV Commissione" })).toBeVisible();
     expect(screen.getByText("11:00")).toBeVisible();
+  });
+
+  it("shows the calendar linked to publication 2026/4054 before its first meetings", () => {
+    render(<HomeSessions now={afterLastNotice} />);
+    const upcoming = screen.getByRole("region", { name: "Prossime convocazioni documentate" });
+    for (const day of [14, 15, 16]) {
+      expect(upcoming.querySelector(`a[href="/convocazioni/albo-2026-292267-commissione-iv-2026-12-${day}"]`)).toBeVisible();
+    }
+    expect(document.querySelectorAll('a[href="/convocazioni"]')).toHaveLength(1);
   });
 
   it("keeps meetings still to come out of the archive selection", () => {

@@ -5,6 +5,21 @@ import { MobilityTravelInformation } from "@/components/opendata/MobilityTravelI
 const headline = "Paola–Cosenza: bus al posto dei treni";
 
 describe("The Paola–Cosenza railway works notice", () => {
+  it("offers a date-based search and a live board ahead of service notices", () => {
+    render(<MobilityTravelInformation now={new Date("2026-12-13T12:00:00Z")} />);
+    const shortcuts = screen.getByRole("list", { name: "Orari ferroviari e avvisi ufficiali" });
+    const links = within(shortcuts).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "https://www.trenitalia.com/it.html",
+      "https://iechub.rfi.it/ArriviPartenze/ArrivalsDepartures/Monitor?Arrivals=False&PlaceId=75&Search=",
+      "https://www.trenitalia.com/it/informazioni/lavori-programmati.html?region-lp=calabria",
+    ]);
+    expect(links[0]).toHaveAccessibleName("Cerca un treno per data");
+    expect(links[1]).toHaveAccessibleName("Partenze in tempo reale da Lamezia Centrale");
+    expect(links.every((link) => link.classList.contains("min-h-11"))).toBe(true);
+    expect(shortcuts.compareDocumentPosition(screen.getByRole("region", { name: headline })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("shows scope, dates, actual transfer stop and official links in the advance notice", () => {
     render(<MobilityTravelInformation now={new Date("2026-12-10T12:00:00Z")} />);
     const notice = screen.getByRole("region", { name: headline });
@@ -19,6 +34,11 @@ describe("The Paola–Cosenza railway works notice", () => {
     expect(planner).toHaveAttribute("href", "https://www.trenitalia.com/it.html");
     expect(rfi).toHaveClass("min-h-11");
     expect(planner).toHaveClass("min-h-11");
+    const airportBus = within(notice).getByRole("link", { name: "Orari aeroporto–Cosenza (FdC, PDF)" });
+    expect(airportBus).toHaveAttribute("href", "https://web.ferroviedellacalabria.it/file/orari/sacal-cosenza.pdf");
+    expect(airportBus).toHaveClass("min-h-11");
+    expect(notice).toHaveTextContent(/Parti dall’aeroporto di Lamezia\?.*senza cambio a Paola/);
+    expect(notice).toHaveTextContent("Controlla il giorno e la fermata di arrivo.");
   });
 
   it("does not display before verification or after the last day in Rome", () => {

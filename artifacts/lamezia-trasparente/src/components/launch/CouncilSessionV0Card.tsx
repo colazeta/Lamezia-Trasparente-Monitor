@@ -1,4 +1,5 @@
-import { useId } from "react";
+import { useId, useState } from "react";
+import { SessionCoverage, SessionPlayer } from "./SessionCoverage";
 import { Link } from "wouter";
 import {
   AlertTriangle,
@@ -20,9 +21,6 @@ import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import "./sessionProgramme.css";
 import {
   councilSessionV0DemoFixture,
-  councilSessionV0ContextMediaAvailabilityLabels,
-  councilSessionV0ContextMediaTypeLabels,
-  councilSessionV0ContextRelationshipLabels,
   councilSessionV0FieldStatusLabels,
   councilSessionV0StatusLabels,
   type CouncilSessionV0,
@@ -46,16 +44,6 @@ function formatDate(value: string | null) {
           timeZone: "Europe/Rome",
         },
   ).format(date);
-}
-
-function formatPublishedDate(value: string | null) {
-  if (!value) return "Data non disponibile";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("it-IT", {
-    dateStyle: "long",
-    timeZone: "Europe/Rome",
-  }).format(date);
 }
 
 function sourceReviewLabel(
@@ -361,7 +349,13 @@ export function CouncilSessionV0SummaryCard({
               ? "Consulta l’allegato ufficiale archiviato nella scheda."
               : "Il documento è consultabile presso il Comune, finché disponibile.";
 
-  const contextCount = contextMediaCount + contextArticleCount;
+  const availableVideoCount = session.contextResearch.media.filter(
+    (item) => item.availability !== "unavailable",
+  ).length;
+  const archiveState = archiveQuery || archiveSearch ? {
+    sessionArchiveQuery: archiveQuery,
+    sessionArchiveSearch: archiveSearch,
+  } : undefined;
   // Keep the scope of a multi-date notice and the availability of the
   // document in the list. Longer verification notes are one click away.
   const showNote = isDemo || !verifiedDate || review !== "reviewed_against_official_attachment" ||
@@ -386,10 +380,7 @@ export function CouncilSessionV0SummaryCard({
             className="session-open"
             href={`/convocazioni/${session.id}`}
             aria-describedby={titleId}
-            state={archiveQuery || archiveSearch ? {
-              sessionArchiveQuery: archiveQuery,
-              sessionArchiveSearch: archiveSearch,
-            } : undefined}
+            state={archiveState}
           >
             <span className="sr-only">{isDemo ? "Apri scheda demo" : "Apri scheda"}</span>
             <ArrowRight size={21} aria-hidden="true" />
@@ -410,6 +401,27 @@ export function CouncilSessionV0SummaryCard({
           </p>
         )}
         <div className="session-actions">
+          {(contextArticleCount > 0 || availableVideoCount > 0) && (
+            <Link
+              href={`/convocazioni/${session.id}#contenuti-collegati`}
+              aria-describedby={titleId}
+              state={archiveState}
+              className="session-media-link"
+            >
+              {contextArticleCount > 0 && (
+                <>
+                  <Newspaper size={16} aria-hidden="true" />
+                  <span>{contextArticleCount} {contextArticleCount === 1 ? "articolo" : "articoli"}</span>
+                </>
+              )}
+              {availableVideoCount > 0 && (
+                <>
+                  <Video size={16} aria-hidden="true" />
+                  <span>{availableVideoCount} video</span>
+                </>
+              )}
+            </Link>
+          )}
           {session.sourceLink.sourceUrl ? (
             <a href={session.sourceLink.sourceUrl} target="_blank" rel="noreferrer">
               Fonte ufficiale
@@ -421,7 +433,7 @@ export function CouncilSessionV0SummaryCard({
           {!isDemo && (
             <details className="session-context">
               <summary>
-                Verifiche e contesto{contextCount > 0 ? ` (${contextCount})` : ""}
+                Verifiche e contesto
                 <ChevronDown size={15} aria-hidden="true" />
               </summary>
               {verifiedDate && (
@@ -456,6 +468,24 @@ export function CouncilSessionV0SummaryCard({
 
 export function CouncilSessionV0DemoSummaryCard() {
   return <CouncilSessionV0SummaryCard session={councilSessionV0DemoFixture} />;
+}
+
+function SessionAgenda({ field }: { field: CouncilSessionV0["agenda"] }) {
+  const [expanded, setExpanded] = useState(false);
+  const items = field.value ?? [];
+  const previewSize = 4;
+  return (
+    <div className="session-agenda-items">
+      <FieldValue field={expanded ? field : { ...field, value: items.slice(0, previewSize) }} />
+      {items.length > previewSize && (
+        <button type="button" className="session-expand" aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}>
+          {expanded ? "Mostra meno punti" : `Tutti i punti (${items.length})`}
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  );
 }
 
 export function CouncilSessionV0Detail({
@@ -515,17 +545,6 @@ export function CouncilSessionV0Detail({
     : [];
   const hasDocuments = decisionSources.length > 0 || availableFollowUpDocuments.length > 0;
   const sectionLinkClass = "session-jump";
-
-  const contextStatusLabel =
-    session.contextResearch.status === "checked_no_match"
-      ? "Nessun risultato"
-      : session.contextResearch.status === "not_run"
-        ? "Da controllare"
-        : contextItemCount === 0
-          ? "Ricerca eseguita"
-          : contextItemCount === 1
-            ? "1 collegamento"
-            : `${contextItemCount} collegamenti`;
 
   const documents = (
     <section
@@ -614,6 +633,10 @@ export function CouncilSessionV0Detail({
                   {field.value}
                 </span>
               )}
+              {field.sourceStatus === "verificato" && field.sourceUrl &&
+                (field.key === "recording" || field.key === "liveStreaming") && (
+                  <SessionPlayer url={field.sourceUrl} title={field.value ?? field.label} />
+                )}
             </li>
           ))}
         </ul>
@@ -716,9 +739,7 @@ export function CouncilSessionV0Detail({
                       : "Non disponibile"}
               </Badge>
             </div>
-            <div className="session-agenda-items">
-              <FieldValue field={session.agenda} />
-            </div>
+            <SessionAgenda key={session.id} field={session.agenda} />
             {session.agenda.sourceLinkLabel && (
               <p className="mt-3 text-sm leading-6 text-muted-foreground">{session.agenda.limit}</p>
             )}
@@ -743,237 +764,7 @@ export function CouncilSessionV0Detail({
 
       {hasDocuments && documents}
 
-      <section
-        id="contenuti-collegati"
-        aria-labelledby="session-context-title"
-        className="session-section scroll-mt-36"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <h2
-              id="session-context-title"
-              className="font-display text-xl font-bold tracking-tight"
-            >
-              Copertura della seduta
-            </h2>
-          </div>
-          <Badge variant="outline" className="whitespace-normal">
-            {contextStatusLabel}
-          </Badge>
-        </div>
-
-        {hasContextItems ? (
-          <div className="mt-5 space-y-6">
-            {hasContextMedia && (
-              <div aria-labelledby="session-media-title">
-                <h3
-                  id="session-media-title"
-                  className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground"
-                >
-                  <Video className="h-4 w-4 text-brand" aria-hidden="true" />
-                  Video e interviste
-                </h3>
-
-                <ul className="mt-3 divide-y divide-border">
-                  {session.contextResearch.media.map((media) => (
-                    <li key={media.url} className="py-4">
-                      <a
-                        href={media.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-start gap-1.5 font-semibold text-foreground hover:text-brand hover:underline"
-                      >
-                        {media.title}
-                        <ExternalLink
-                          className="mt-1 h-3.5 w-3.5 shrink-0"
-                          aria-hidden="true"
-                        />
-                      </a>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        {media.publisher} ·{" "}
-                        {formatPublishedDate(media.publishedAt)}
-                      </p>
-                      <p className="mt-2 text-xs text-muted-foreground">
-                        {
-                          councilSessionV0ContextMediaTypeLabels[
-                            media.mediaType
-                          ]
-                        }{" "}
-                        ·{" "}
-                        {
-                          councilSessionV0ContextMediaAvailabilityLabels[
-                            media.availability
-                          ]
-                        }
-                        {media.availability === "live"
-                          ? ` al controllo del ${formatDate(media.reviewedAt)}`
-                          : ""}
-                      </p>
-                      <details className="mt-2 text-xs text-muted-foreground">
-                        <summary className="cursor-pointer font-semibold text-brand">
-                          Perché è collegato
-                        </summary>
-                        <p className="mt-2 leading-relaxed">
-                          {media.relevanceNote}
-                        </p>
-                      </details>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {hasContextArticles && (
-              <div aria-labelledby="session-articles-title">
-                <h3
-                  id="session-articles-title"
-                  className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-foreground"
-                >
-                  <Newspaper
-                    className="h-4 w-4 text-brand"
-                    aria-hidden="true"
-                  />
-                  Articoli e contesto
-                </h3>
-
-                <ul className="mt-3 divide-y divide-border">
-                  {session.contextResearch.articles.map((article) => (
-                    <li key={article.url} className="py-4">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge
-                          variant="secondary"
-                          className="whitespace-normal"
-                        >
-                          {
-                            councilSessionV0ContextRelationshipLabels[
-                              article.relationship
-                            ]
-                          }
-                        </Badge>
-                        <span className="text-xs text-muted-foreground">
-                          {article.publisher} ·{" "}
-                          {formatPublishedDate(article.publishedAt)}
-                        </span>
-                      </div>
-                      <a
-                        href={article.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-2 inline-flex items-start gap-1.5 font-semibold leading-snug text-foreground hover:text-brand hover:underline"
-                      >
-                        {article.title}
-                        <ExternalLink
-                          className="mt-1 h-3.5 w-3.5 shrink-0"
-                          aria-hidden="true"
-                        />
-                      </a>
-                      <details className="mt-2 text-xs text-muted-foreground">
-                        <summary className="cursor-pointer font-semibold text-brand">
-                          Perché è collegato
-                        </summary>
-                        <p className="mt-2 leading-relaxed">
-                          {article.relevanceNote}
-                        </p>
-                      </details>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        ) : (
-          <p className="mt-4 text-sm text-muted-foreground">
-            {session.contextResearch.status === "not_run"
-              ? "Nessun contenuto ancora revisionato."
-              : "Nessun articolo o video pertinente trovato."}
-          </p>
-        )}
-
-        {hasContextItems && !hasContextMedia && (
-          <p className="mt-3 text-xs text-muted-foreground">
-            Nessun video verificabile trovato.
-          </p>
-        )}
-        {hasContextItems && !hasContextArticles && (
-          <p className="mt-3 text-xs text-muted-foreground">
-            Nessun articolo pertinente trovato.
-          </p>
-        )}
-
-        {hasEditorialAgenda && (
-          <div className="mt-6 border-t border-border pt-5">
-            <h3 className="text-sm font-bold uppercase tracking-wide text-foreground">
-              Temi emersi dalla copertura
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Ricostruzione editoriale distinta dall&apos;ordine del giorno
-              ufficiale: non certifica trattazione, votazioni o risultati.
-            </p>
-            <ul className="mt-3 divide-y divide-border">
-              {session.contextResearch.editorialAgenda?.map((item) => (
-                <li key={item.title} className="py-4">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <p className="font-semibold leading-snug text-foreground">
-                      {item.title}
-                    </p>
-                    <Badge variant="secondary" className="whitespace-normal">
-                      Confidenza{" "}
-                      {item.confidence === "high"
-                        ? "alta"
-                        : item.confidence === "medium"
-                          ? "media"
-                          : "bassa"}
-                    </Badge>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    {item.reason}
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-3">
-                    {item.sourceUrls.map((url, index) => (
-                      <a
-                        key={url}
-                        href={url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
-                      >
-                        Fonte editoriale {index + 1}
-                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <div
-          className={
-            "flex flex-col gap-3 text-xs text-muted-foreground sm:flex-row sm:items-start sm:justify-between " +
-            (hasContextItems ? "mt-5 border-t border-border pt-4" : "mt-3")
-          }
-        >
-          {hasContextItems && (
-            <p>Articoli e video non sostituiscono le fonti ufficiali.</p>
-          )}
-          <details className="shrink-0 sm:max-w-xl">
-            <summary className="cursor-pointer font-semibold text-brand">
-              Dettagli della ricerca
-            </summary>
-            <p className="mt-2 leading-relaxed">
-              {session.contextResearch.searchNote}
-            </p>
-            {session.contextResearch.checkedAt && (
-              <p className="mt-2">
-                Controllata il {formatDate(session.contextResearch.checkedAt)}.
-              </p>
-            )}
-          </details>
-        </div>
-      </section>
-
-      {!hasDocuments && documents}
+      <SessionCoverage key={session.id} session={session} />
 
       <details
         id="fonti-limiti-v0"
@@ -989,6 +780,8 @@ export function CouncilSessionV0Detail({
             Nascondi dettagli
           </span>
         </summary>
+
+        {!hasDocuments && documents}
 
         <div className="border-t border-border py-5 md:py-6">
           {isDemo ? (

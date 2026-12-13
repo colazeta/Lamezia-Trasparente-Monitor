@@ -1,12 +1,13 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
 vi.mock("@/lib/apiBaseUrl", () => ({
+  configuredApiBaseUrl: "https://api.example.test",
   apiFetch: vi.fn(async () => new Response(null, { status: 503 })),
 }));
 
@@ -34,6 +35,43 @@ import { buildPnrrEvidenceTimeline } from "@/lib/pnrrEvidenceTimeline";
 import { OpenCupProjectDetails, Pnrr } from "@/pages/Pnrr";
 
 describe("PNRR page static feed", () => {
+  afterEach(() => window.history.replaceState({}, "", "/pnrr"));
+  it("separates regional and municipal payments, keeps the query shareable and opens the right CUP", () => {
+    window.history.replaceState({}, "", "/pnrr?vista=pagamenti&spesa=regione");
+    renderCivic(<Router><Pnrr /></Router>);
+    const balance = screen.getByRole("region", { name: "Pagamenti PNRR" });
+    expect(balance).toHaveTextContent("51.160,35");
+    expect(balance).toHaveTextContent("senza riparto locale");
+    const list = screen.getByRole("region", { name: /Pagamenti registrati/ });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(1);
+    expect(list.querySelector("li a")).toHaveAttribute("href", "/pnrr/C83J23000100006");
+    fireEvent.click(within(balance).getByRole("button", { name: "Comune" }));
+    expect(balance).toHaveTextContent("15.563.187,44");
+    fireEvent.click(within(balance).getByRole("button", { name: "Vedi i 16 progetti" }));
+    expect(within(list).getAllByRole("listitem")).toHaveLength(16);
+    expect(window.location.search).toContain("spesa=comune");
+    fireEvent.change(screen.getByLabelText("Tema del progetto"), {target:{value:"sport"}});
+    expect(window.location.search).toContain("tema=sport");
+  });
+
+  it("locates 47 verified acts for twelve projects and filters by year", () => {
+    window.history.replaceState({}, "", "/pnrr?vista=liquidazioni");
+    renderCivic(<Router><Pnrr /></Router>);
+    expect(screen.getByRole("status")).toHaveTextContent("12 progetti visualizzati");
+    const list = screen.getByRole("region", { name: "Atti di liquidazione" });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(47);
+    fireEvent.click(within(list).getByRole("button", { name: "2026" }));
+    expect(window.location.search).toContain("anno=2026");
+    const cups = new Set(Array.from(list.querySelectorAll("li a[href^='/pnrr/']")).map(a => a.getAttribute("href")));
+    expect(screen.getByRole("status")).toHaveTextContent(cups.size+" progetti visualizzati");
+    expect(list.querySelectorAll("li").length).toBe(20);
+    expect(Array.from(list.querySelectorAll("time")).every(t=>t.dateTime.startsWith("2026"))).toBe(true);
+    expect(within(list).getByText(/64.816,16/)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(window.location.search).toBe("?vista=liquidazioni");
+    expect(within(list).getAllByRole("listitem")).toHaveLength(47);
+  });
+
   it("keeps municipal project sheets visible when the runtime API fails", () => {
     renderCivic(
       <Router>
@@ -112,6 +150,19 @@ describe("PNRR page static feed", () => {
     const links = within(projects).getAllByRole("link", { name: /Apri la scheda stabile del CUP/i });
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveAttribute("href", `/pnrr/${targetCup}`);
+  });
+
+  it("keeps a shared annex from pulling other projects into an exact CUP selection", () => {
+    renderCivic(<Router><Pnrr /></Router>);
+    const field = screen.getByRole("searchbox");
+    const list = screen.getByRole("region", { name: "Progetti PNRR — schede civiche" });
+    for (const code of ["C87H21000540001", "C87H21000530001", "C84E21000290001", "C87H21000520001"]) {
+      fireEvent.change(field, { target: { value: "CUP: " + code.toLowerCase() } });
+      expect(within(list).getAllByRole("article")).toHaveLength(1);
+      expect(list.querySelector(".pnrr-title a")).toHaveAttribute("href", "/pnrr/" + code);
+    }
+    fireEvent.change(field, { target: { value: "qualita dell'abitare" } });
+    expect(within(list).getAllByRole("article").length).toBeGreaterThan(1);
   });
 
   it("filters by mission and CUP together, keeping the general total separate", () => {
@@ -214,7 +265,7 @@ describe("PNRR page static feed", () => {
   ])("separates shared works from the building chronology for %s", (cup, buildingSal) => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
     const timeline = buildPnrrEvidenceTimeline(source);
-    expect(timeline.events.some((event) => event.href?.endsWith(buildingSal))).toBe(true);
+    expect(timeline.events.some((event) => event.href?.split("#")[0].endsWith(buildingSal))).toBe(true);
     const isSharedOriginal = (url: string) =>
       /(?:26-01-2026|17-02-2026|31-12-2025)\.pdf$/.test(url);
     expect(timeline.events.some((event) => event.href && isSharedOriginal(event.href))).toBe(false);
@@ -274,6 +325,110 @@ describe("PNRR page static feed", () => {
     const notice = events.find((event) => event.kind === "municipal_notice");
     expect(notice?.date).toBe("2026-12-04");
     expect(events.indexOf(notice!)).toBeLessThan(events.indexOf(handovers[0]));
+  });
+
+  it("dates Anzaro's signature and advance separately from the handover and the creditor notice", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003510001")!;
+    const { events } = buildPnrrEvidenceTimeline(source);
+    const signature = events.find((event) => event.kind === "contract_signature")!;
+    const advance = events.find((event) => event.kind === "contract_advance_liquidation")!;
+    expect(signature).toMatchObject({
+      date: "2025-04-22",
+      datePrecision: "day",
+      href: expect.stringMatching(/1336_prop_2025_2213_1\.pdf#page=4$/),
+      description: expect.stringContaining("A01B55677B"),
+    });
+    expect(advance).toMatchObject({
+      date: "2025-07-30",
+      datePrecision: "day",
+      href: expect.stringMatching(/1336_prop_2025_2213_1\.pdf#page=6$/),
+      description: expect.stringMatching(/941.483,69.*IVA.*non attesta l.avvenuto pagamento/i),
+    });
+    const milestone = (kind: string) => events.findIndex((event) => event.kind === kind);
+    expect(milestone("municipal_notice")).toBeLessThan(milestone("contract_advance_liquidation"));
+    expect(milestone("contract_advance_liquidation")).toBeLessThan(milestone("contract_handover"));
+    expect(milestone("contract_handover")).toBeLessThan(milestone("contract_signature"));
+    expect(events.filter((event) => event.kind === "municipal_attachment" && event.href?.includes("1336_prop_2025_2213_1"))).toEqual([]);
+    const unrelated = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
+    expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.kind === "contract_signature" || event.kind === "contract_advance_liquidation")).toBe(false);
+  });
+
+  it("keeps San Teodoro tourism project approvals and single-building signature distinct", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C84E21000290001")!;
+    const { events } = buildPnrrEvidenceTimeline(source);
+    expect(events.find((event) => event.id === "municipal-conference-san-teodoro-tourism-rg1770")).toMatchObject({
+      kind: "municipal_attachment",
+      date: "2025-10-17",
+      href: expect.stringMatching(/1770_prop_2025_3106_1\.pdf#page=6$/),
+      description: expect.stringContaining("non prova l’avvio dei lavori"),
+    });
+    expect(events.find((event) => event.kind === "contract_signature")).toMatchObject({
+      date: "2025-12-24",
+      href: expect.stringMatching(/avviso-ai-creditori_san-teodoro-signed-1\.pdf#page=1$/),
+      description: expect.stringMatching(/A01D5289C5.*167363.*29 dicembre 2025.*non attesta la consegna/),
+    });
+    expect(events.filter((event) => event.href?.includes("1770_prop_2025_3106_1"))).toHaveLength(1);
+    expect(events.find((event) => event.kind === "municipal_notice")?.date).toBe("2026-12-07");
+    expect(events.some((event) => event.kind === "contract_handover")).toBe(false);
+    const roads = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003460001")!;
+    expect(buildPnrrEvidenceTimeline(roads).events.some((event) => event.id.includes("san-teodoro-tourism"))).toBe(false);
+  });
+
+  it("dates Mitoio's award and landscape review costs without certifying later stages", () => {
+    const cup = "C81B21003560001";
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
+    const timeline = buildPnrrEvidenceTimeline(source);
+    expect(timeline.events.filter((event) => event.id.includes("A020F9C675"))).toEqual([
+      expect.objectContaining({
+        kind: "contract_award",
+        date: "2023-12-06",
+        href: expect.stringMatching(/2386-mitoio\/impegno-spesa.*\.pdf#page=7$/),
+        description: expect.stringMatching(/4.130.439,22.*non attesta stipula, consegna o pagamento/),
+      }),
+    ]);
+    const review = timeline.events.filter((event) => (event.href ?? "").includes("liquidazione-spese-istruttorie-autorizzazione-paesaggistica"));
+    expect(review).toEqual([expect.objectContaining({
+      kind: "municipal_attachment",
+      date: "2025-04-08",
+      href: expect.stringMatching(/\.pdf#page=5$/),
+      description: expect.stringMatching(/300 €.*non attesta il rilascio del parere o l’avvenuto pagamento/),
+    })]);
+    expect(timeline.events.some((event) => event.kind === "contract_handover" || event.kind === "contract_completion")).toBe(false);
+    const unrelated = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003510001")!;
+    expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.href?.includes("/2386-mitoio/"))).toBe(false);
+  });
+
+  it("distinguishes Più servizi award, draft approval, signature and handover", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003520001")!;
+    const { events } = buildPnrrEvidenceTimeline(source);
+    const award = events.find((event) => event.id === "contract-municipal-award-A0187A63A4");
+    const draft = events.find((event) => event.kind === "contract_draft_approval");
+    const signature = events.find((event) => event.kind === "contract_signature");
+    expect(award).toMatchObject({
+      kind: "contract_award",
+      date: "2023-12-07",
+      datePrecision: "day",
+      href: expect.stringMatching(/attopubblicato_2023_3_1314\.pdf#page=8$/),
+      description: expect.stringMatching(/7.849.415,16.*non attesta un pagamento/),
+    });
+    expect(draft).toMatchObject({
+      date: "2025-04-23",
+      datePrecision: "day",
+      href: expect.stringMatching(/577_prop_2025_1131_1\.pdf#page=6$/),
+      description: expect.stringContaining("non è la stipula"),
+    });
+    expect(signature).toMatchObject({
+      date: "2025-04-24",
+      datePrecision: "day",
+      href: expect.stringMatching(/avviso-ai-creditori-piu-servizi-al-territorio_signed\.pdf#page=1$/),
+      description: expect.stringMatching(/A0187A63A4.*166568/),
+    });
+    expect(events.indexOf(events.find((event) => event.kind === "contract_handover")!)).toBeLessThan(events.indexOf(signature!));
+    expect(events.indexOf(signature!)).toBeLessThan(events.indexOf(draft!));
+    expect(events.indexOf(draft!)).toBeLessThan(events.indexOf(award!));
+    expect(events.filter((event) => event.kind === "municipal_attachment" && /2023_3_1314|577_prop_2025/.test(event.href ?? ""))).toEqual([]);
+    const unrelated = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003510001")!;
+    expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.id.includes("A0187A63A4"))).toBe(false);
   });
 
   it("does not assign a PINQuA works handover to other projects", () => {
@@ -355,6 +510,57 @@ describe("PNRR page static feed", () => {
     expect(screen.getByText(/Nessun atto nei dati importati per questo CUP/)).toBeVisible();
     expect(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((project) => project.cup !== cup)
       .some((project) => buildPnrrEvidenceTimeline(project).events.some((event) => event.id === "albo-san-pietro-lametino-2026-4043"))).toBe(false);
+  });
+
+  it("dates the San Pietro Lametino contract and notice without conflating them with the SAL", () => {
+    const project = LAMEZIA_PNRR_STATIC_VIEW.projects.find((item) => item.cup === "C81B21003550001")!;
+    const { events } = buildPnrrEvidenceTimeline(project);
+    const signature = events.find((event) => event.kind === "contract_signature");
+    const handover = events.find((event) => event.kind === "contract_handover");
+    const notice = events.find((event) => event.kind === "municipal_notice");
+    const sal = events.find((event) => event.id === "albo-san-pietro-lametino-2026-4043");
+    expect(signature).toMatchObject({
+      date: "2025-04-24",
+      datePrecision: "day",
+      description: expect.stringMatching(/A015882CCD.*166569/),
+      href: expect.stringMatching(/avviso-ai-creditori-san-pietro-lametino_signed\.pdf#page=1$/),
+    });
+    expect(handover).toMatchObject({ date: "2025-08-27", datePrecision: "day", href: signature?.href });
+    expect(notice).toMatchObject({
+      date: "2026-11-04",
+      datePrecision: "day",
+      description: expect.stringMatching(/A015882CCD.*non quella di fine lavori.*non attesta collaudo, saldo o apertura/),
+      href: "https://www.comune.lamezia-terme.cz.it/it/news/2073453",
+    });
+    expect(sal?.date).toBe("2026-12-10");
+    expect(events.indexOf(sal!)).toBeLessThan(events.indexOf(notice!));
+    expect(events.indexOf(notice!)).toBeLessThan(events.indexOf(handover!));
+    expect(events.indexOf(handover!)).toBeLessThan(events.indexOf(signature!));
+    expect(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((item) => item.cup !== project.cup)
+      .some((item) => buildPnrrEvidenceTimeline(item).events.some((event) => event.description.includes("A015882CCD")))).toBe(false);
+  });
+
+  it("distinguishes urgent handover, signature, completion and notice for San Teodoro lot 5", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003460001")!;
+    const events = buildPnrrEvidenceTimeline(source).events.filter((event) => event.id.endsWith("B8F31A5A06"));
+    expect(events.map(({ kind, date }) => [kind, date])).toEqual([
+      ["municipal_notice", "2026-10-22"],
+      ["contract_completion", "2026-08-10"],
+      ["contract_signature", "2026-02-24"],
+      ["contract_handover", "2025-11-17"],
+    ]);
+    expect(events[0]).toMatchObject({ href: "https://www.comune.lamezia-terme.cz.it/it/news/2059188" });
+    expect(events[1]).toMatchObject({
+      description: expect.stringMatching(/B8F31A5A06.*non attesta collaudo, saldo o apertura/),
+      href: expect.stringMatching(/avviso-ad-opponendum_signed\.pdf#page=1$/),
+    });
+    expect(events[2].href).toBe(events[1].href);
+    expect(events[3].title).toMatch(/via d’urgenza/);
+    expect(events[3].href).toMatch(/verbale-di-consegna-lavori-signed_signed-pdf-2\.p7m$/);
+    expect(buildPnrrEvidenceTimeline(source).events.filter((event) =>
+      event.kind === "municipal_attachment" && event.href === events[3].href)).toEqual([]);
+    const lot1 = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C84E21000290001")!;
+    expect(buildPnrrEvidenceTimeline(lot1).events.some((event) => event.id.endsWith("B8F31A5A06"))).toBe(false);
   });
 
   it("orders only dated evidence and keeps year-only dates explicit", () => {

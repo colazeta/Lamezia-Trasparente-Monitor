@@ -1,6 +1,7 @@
 import { ArrowRight, Search, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link } from "wouter";
+import { findSections } from "@/components/search/sectionSearch";
 import { openCivicSearch } from "@/components/search/searchLauncher";
 import {
   CIVIC_RESULT_KIND_LABELS,
@@ -14,7 +15,8 @@ export function HomeSearch() {
   const [expanded, setExpanded] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const region = useRef<HTMLDivElement>(null);
-  const matches = useCivicMatches(expanded ? query : "", 3);
+  const shortcut = expanded ? findSections(query)?.shortcut : undefined;
+  const matches = useCivicMatches(expanded ? query : "", shortcut ? 2 : 3);
   const showResults = expanded && matches.status !== "idle";
 
   function change(term: string) {
@@ -78,7 +80,7 @@ export function HomeSearch() {
           value={query}
           aria-label="Cerca un tema, una seduta o una persona"
           aria-controls={showResults ? "home-matches" : undefined}
-          placeholder="Temi, sedute, persone"
+          placeholder="Cerca sedute, temi, persone"
           onChange={(event) => change(event.currentTarget.value)}
           onFocus={() => setExpanded(true)}
           onClick={() => setExpanded(true)}
@@ -102,21 +104,35 @@ export function HomeSearch() {
           aria-haspopup="dialog"
           aria-label="Cerca un argomento o una persona"
         >
-          <ArrowRight size={24} strokeWidth={2} aria-hidden="true" />
+          <span>Cerca</span>
+          <ArrowRight size={20} aria-hidden="true" />
         </button>
       </form>
       {showResults && (
         <div className="home-matches" id="home-matches">
+          {shortcut && (
+            <Link href={shortcut.href} className="home-section-match">
+              <shortcut.icon size={21} aria-hidden="true" />
+              <span>
+                <strong>{shortcut.label}</strong>
+                <small>
+                  Sezione · {shortcut.group}
+                  {shortcut.statusLabel && " · " + shortcut.statusLabel}
+                </small>
+              </span>
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          )}
           <p
             role="status"
             className={
-              matches.status === "ready" && matches.results.length
+              matches.status === "ready" && (matches.results.length || shortcut)
                 ? "sr-only"
                 : undefined
             }
           >
             {matches.status === "ready"
-              ? matches.results.length
+              ? matches.results.length || shortcut
                 ? "Suggerimenti disponibili"
                 : "Nessuna corrispondenza tra le schede. Prova nelle sezioni del sito."
               : matches.status === "error"
@@ -141,7 +157,7 @@ export function HomeSearch() {
         </div>
       )}
       <div className="home-examples">
-        <span>Prova con</span>
+        <span>Prova</span>
         {examples.map((term) => (
           <button
             key={term}

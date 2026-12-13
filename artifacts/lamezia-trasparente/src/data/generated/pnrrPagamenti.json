@@ -1,0 +1,199 @@
+{
+  "checkedAt": "2026-12-12",
+  "referenceDate": "2026-06-13",
+  "sourceUrl": "https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data/pagamenti-dei-progetti-del-pnrr.html",
+  "mirrorUrl": "https://github.com/dataciviclab/open-pnrr",
+  "notesUrl": "https://github.com/dataciviclab/open-pnrr/blob/fbe04c24bc4bfe0ec4bf4b85dab93ae964638148/datasets/pnrr-pagamenti/notes.md",
+  "projects": [
+    {
+      "cup": "C34H22000300006",
+      "clp": "C34H22000300006",
+      "submeasure": "M5C2I1.02.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 332423.76,
+      "fundedPnrr": 332423.76,
+      "paidTotal": null,
+      "paidPnrr": null
+    },
+    {
+      "cup": "C51F24004830006",
+      "clp": "PRJ_144COM0724X_003418",
+      "submeasure": "M1C1I1.04.04",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 16274.8,
+      "fundedPnrr": 16274.8,
+      "paidTotal": 16274.8,
+      "paidPnrr": 16274.8
+    },
+    {
+      "cup": "C81B21003460001",
+      "clp": "C81B21003460001",
+      "submeasure": "M5C2I2.03.01",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 5148464.0,
+      "fundedPnrr": 4290386.67,
+      "paidTotal": 1413546.42,
+      "paidPnrr": 1405846.42
+    },
+    {
+      "cup": "C81B21003510001",
+      "clp": "C81B21003510001",
+      "submeasure": "M5C2I2.03.01",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 6837798.77,
+      "fundedPnrr": 5698165.64,
+      "paidTotal": 3024600.59,
+      "paidPnrr": 3024600.59
+    },
+    {
+      "cup": "C81B21003520001",
+      "clp": "C81B21003520001",
+      "submeasure": "M5C2I2.03.01",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 10374158.92,
+      "fundedPnrr": 8645132.43,
+      "paidTotal": 816716.24,
+      "paidPnrr": 816716.24
+    },
+    {
+      "cup": "C81B21003550001",
+      "clp": "C81B21003550001",
+      "submeasure": "M5C2I2.03.01",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 7800000.0,
+      "fundedPnrr": 6500000.0,
+      "paidTotal": 2850143.19,
+      "paidPnrr": 2850143.19
+    },
+    {
+      "cup": "C81C22001090006",
+      "clp": "PRJ_120COM0422X_003836",
+      "submeasure": "M1C1I1.02.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 419124.0,
+      "fundedPnrr": 419124.0,
+      "paidTotal": 419124.0,
+      "paidPnrr": 419124.0
+    },
+    {
+      "cup": "C81E23000070006",
+      "clp": "2111A5398",
+      "submeasure": "M2C1I1.01.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 975643.76,
+      "fundedPnrr": 975643.76,
+      "paidTotal": null,
+      "paidPnrr": null
+    },
+    {
+      "cup": "C81F22000650006",
+      "clp": "PRJ_141COM0422X_002496",
+      "submeasure": "M1C1I1.04.01",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 328160.0,
+      "fundedPnrr": 328160.0,
+      "paidTotal": 328160.0,
+      "paidPnrr": 328160.0
+    },
+    {
+      "cup": "C82C22000050006",
+      "clp": "NGSOSRIQ-PNRRUNICA-31832",
+      "submeasure": "M2C3I1.01.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 2568500.0,
+      "fundedPnrr": 2335000.0,
+      "paidTotal": 1028177.95,
+      "paidPnrr": 1028177.95
+    },
+    {
+      "cup": "C83I22000170006",
+      "clp": "C83I22000170006/1",
+      "submeasure": "M5C2I3.01.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 1000000.0,
+      "fundedPnrr": 1000000.0,
+      "paidTotal": 617437.23,
+      "paidPnrr": 617437.23
+    },
+    {
+      "cup": "C83J23000100006",
+      "clp": "C83J23000100006",
+      "submeasure": "M1C1I1.07.02",
+      "implementer": "Regione Calabria",
+      "fundedTotal": 308817.67,
+      "fundedPnrr": 308817.67,
+      "paidTotal": 51160.35,
+      "paidPnrr": 51160.35
+    },
+    {
+      "cup": "C84E21000290001",
+      "clp": "C84E21000290001",
+      "submeasure": "M5C2I2.03.01",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 1725209.29,
+      "fundedPnrr": 840945.83,
+      "paidTotal": 117027.4,
+      "paidPnrr": 117027.4
+    },
+    {
+      "cup": "C85E22000130006",
+      "clp": "NGNIDOINF-ASILI2-NG-35223",
+      "submeasure": "M4C1I1.01.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 1907234.4,
+      "fundedPnrr": 1679304.0,
+      "paidTotal": 1201661.22,
+      "paidPnrr": 1201661.22
+    },
+    {
+      "cup": "C85E24000220006",
+      "clp": "NGMENSE2-AMMESSI-97843",
+      "submeasure": "M4C1I1.02.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 480000.0,
+      "fundedPnrr": 480000.0,
+      "paidTotal": 321606.08,
+      "paidPnrr": 321606.08
+    },
+    {
+      "cup": "C86F24000150006",
+      "clp": "NGNUOASILI-ADESING-97483",
+      "submeasure": "M4C1I1.01.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 1512000.0,
+      "fundedPnrr": 1512000.0,
+      "paidTotal": 470562.73,
+      "paidPnrr": 470562.73
+    },
+    {
+      "cup": "C86F24000180006",
+      "clp": "NGNUOASILI-ADESING-97485",
+      "submeasure": "M4C1I1.01.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 1512000.0,
+      "fundedPnrr": 1512000.0,
+      "paidTotal": 475855.91,
+      "paidPnrr": 475855.91
+    },
+    {
+      "cup": "C88C22000350006",
+      "clp": "C88C22000350006/1",
+      "submeasure": "M5C2I3.01.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 1500000.0,
+      "fundedPnrr": 1500000.0,
+      "paidTotal": 877484.24,
+      "paidPnrr": 877484.24
+    },
+    {
+      "cup": "C88I21000370001",
+      "clp": "MWBDAP#391018",
+      "submeasure": "M5C2I2.01.00",
+      "implementer": "Comune di Lamezia Terme",
+      "fundedTotal": 10945000.0,
+      "fundedPnrr": 5823116.15,
+      "paidTotal": 2702621.01,
+      "paidPnrr": 1592509.44
+    }
+  ]
+}

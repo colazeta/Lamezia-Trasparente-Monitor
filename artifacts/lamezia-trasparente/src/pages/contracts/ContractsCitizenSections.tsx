@@ -3,11 +3,8 @@ import {
   referenceDay,
   type ContractReferences,
 } from "@/lib/contractIndex";
-import {
-  decisionLabel,
-  getJourney,
-  type Journeys,
-} from "@/lib/contractJourney";
+import { getJourney, type Journeys } from "@/lib/contractJourney";
+import { awardTotals, type ContractProcess } from "@/lib/contractProcess";
 import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import { formatDate, formatEuro } from "./contractValues";
 import { useMemo, type ReactNode } from "react";
@@ -45,9 +42,9 @@ export function CitizenSummary({
   loading: boolean;
 }) {
   const stats = useMemo(() => {
-    const awards = contracts.filter(
-      (c) => getJourney(c, journeys)?.awardAmount != null,
-    ).length;
+    const { known: awards, amount: awarded } = awardTotals(
+      contracts.flatMap((c) => getJourney(c, journeys) ?? []),
+    );
     const knownAmounts = contracts.filter((contract) => contract.amount > 0);
     const totalAmount = knownAmounts.reduce(
       (sum, contract) => sum + contract.amount,
@@ -65,6 +62,7 @@ export function CitizenSummary({
 
     return {
       awards,
+      awarded,
       lots: contracts.filter((c) => lotOf(c, refs) != null).length,
       total: contracts.length,
       knownAmountCount: knownAmounts.length,
@@ -91,7 +89,14 @@ export function CitizenSummary({
             <span>{stats.total === 1 ? "contratto" : "contratti"}</span>
           </span>
           <span>
-            {stats.knownAmountCount ? (
+            {stats.awards ? (
+              <span>
+                <strong>{formatEuro(stats.awarded!)}</strong> · {stats.awards}{" "}
+                {stats.awards === 1
+                  ? "importo di aggiudicazione"
+                  : "aggiudicazioni con importo"}
+              </span>
+            ) : stats.knownAmountCount ? (
               <>
                 <strong>{formatEuro(stats.totalAmount)}</strong>
                 <span>
@@ -102,9 +107,7 @@ export function CitizenSummary({
             ) : stats.lots ? (
               <span>
                 <strong>{stats.lots}</strong>{" "}
-                {stats.lots === 1
-                  ? "lotto con valore ANAC"
-                  : "lotti con valore ANAC"}
+                {stats.lots === 1 ? "lotto con valore" : "lotti con valore"}
               </span>
             ) : (
               <span>Importi non disponibili</span>
@@ -135,7 +138,7 @@ export function CitizenSummary({
           </div>
           {journeys && (
             <div>
-              <strong>{stats.awards}</strong>con importo di aggiudicazione
+              <strong>{stats.lots}</strong> con valore del lotto
             </div>
           )}
         </div>
@@ -190,6 +193,7 @@ export function AttentionContracts({
 }
 
 export function ContractsList({
+  processes,
   showLots,
   journeys,
   refs,
@@ -202,6 +206,7 @@ export function ContractsList({
   contracts: Contract[];
   journeys?: Journeys;
   showLots?: boolean;
+  processes?: Map<number, ContractProcess>;
   signalsByContractId: Map<number, AttentionSignal[]>;
   loading: boolean;
   onOpen: (contract: Contract) => void;
@@ -247,11 +252,11 @@ export function ContractsList({
       <thead>
         <tr>
           <th scope="col" className="ledger-date">
-            Data
+            {journeys ? "Ultimo passaggio" : "Data"}
           </th>
           <th scope="col">Oggetto e operatore</th>
           <th scope="col" className="ledger-stage">
-            Stato e procedura
+            {journeys ? "Fase e procedura" : "Stato e procedura"}
           </th>
           {showAmounts && (
             <th scope="col" className="ledger-price">
@@ -266,6 +271,7 @@ export function ContractsList({
       <tbody>
         {contracts.map((contract) => {
           const row = getJourney(contract, journeys);
+          const process = processes?.get(contract.id);
           const ref = contract.cig ? refs?.[contract.cig] : null;
           const signals = (signalsByContractId.get(contract.id) ?? []).filter(
             (signal) =>
@@ -277,11 +283,26 @@ export function ContractsList({
           return (
             <tr key={contract.id} onClick={() => onOpen(contract)}>
               <td className="ledger-date">
-                {formatDate(referenceDay(contract, refs), "short")}
-                {ref && <span className="ledger-source">{ref.source}</span>}
+                {formatDate(
+                  process?.lastDay ?? referenceDay(contract, refs),
+                  "short",
+                )}
+                {row && process?.lastDay && (
+                  <span className="ledger-event">{process.lastLabel}</span>
+                )}
               </td>
               <td className="ledger-title">
-                <button type="button">{row?.headline || contract.title}</button>
+                {row && process && (
+                  <span className="ledger-category">
+                    {process.categoryLabel} · {process.typeLabel}
+                    {!ref?.contractType &&
+                      process.type !== "altro" &&
+                      " (stima)"}
+                  </span>
+                )}
+                <button type="button">
+                  {process?.title || row?.headline || contract.title}
+                </button>
                 {supplierKey(contract.supplier) ? (
                   <span>{contract.supplier}</span>
                 ) : (
@@ -292,31 +313,39 @@ export function ContractsList({
                   </span>
                 )}
                 {contract.cig && (
-                  <span className="ledger-code">CIG {contract.cig}</span>
+                  <span className="ledger-code">
+                    CIG {contract.cig}
+                    {ref?.cpvCode && (
+                      <span title={ref.cpvDescription || undefined}>
+                        {" "}
+                        · CPV {ref.cpvCode}
+                      </span>
+                    )}
+                  </span>
                 )}
               </td>
               <td className="ledger-stage">
-                {row ? (
+                {row && process ? (
                   <>
-                    <span>{decisionLabel(row)}</span>
-                    {row.method && <span>{row.method}</span>}
-                  </>
-                ) : ref?.source === "ANAC" ? (
-                  <span>{contract.procedureType.replace(/^ANAC: /, "")}</span>
-                ) : (
-                  <span>{contract.status}</span>
-                )}
-                {(!row || !row.method) &&
-                  ref?.source !== "ANAC" &&
-                  contract.procedureType && (
-                    <span>
-                      {contract.procedureType ===
-                      "Non determinabile dagli atti pubblici collegati"
-                        ? "Procedura non determinabile dagli atti collegati"
-                        : contract.procedureType}
+                    <span className="ledger-phase" data-stage={process.stage}>
+                      {process.stageLabel}
                     </span>
-                  )}
-                {signals.length > 0 && (
+                    {process.method && <span>{process.method}</span>}
+                  </>
+                ) : (
+                  <>
+                    <span>{contract.status}</span>
+                    {contract.procedureType && (
+                      <span>
+                        {contract.procedureType ===
+                        "Non determinabile dagli atti pubblici collegati"
+                          ? "Procedura non determinabile dagli atti collegati"
+                          : contract.procedureType}
+                      </span>
+                    )}
+                  </>
+                )}
+                {!row && signals.length > 0 && (
                   <span className="ledger-signals">
                     {signals.map(({ label }) => label).join(" · ")}
                   </span>
@@ -328,6 +357,11 @@ export function ContractsList({
                     <>
                       <span>{formatEuro(row.awardAmount)}</span>
                       <small>Aggiudicazione</small>
+                    </>
+                  ) : showLots && ref?.tender != null ? (
+                    <>
+                      <span>{formatEuro(ref.tender)}</span>
+                      <small>Valore del lotto</small>
                     </>
                   ) : contract.amount > 0 ? (
                     formatEuro(contract.amount)

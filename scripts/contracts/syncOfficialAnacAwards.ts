@@ -15,6 +15,11 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
 import { validateAnacBdncpSyncSnapshot } from "../../artifacts/lamezia-trasparente/src/lib/anacBdncpSync";
+import { municipalContractEvents } from "../../artifacts/lamezia-trasparente/src/lib/municipalContractEvents";
+import {
+  buildStaticContractsDataset,
+  type AlboPublicSnapshot,
+} from "../../artifacts/lamezia-trasparente/src/lib/staticContractsDataset";
 import { ANAC_CKAN_PACKAGE_SHOW_URL } from "./anacCkanDiscovery";
 import {
   LAMEZIA_CONTRACTING_AUTHORITY_TAX_ID,
@@ -34,6 +39,10 @@ import { AnacAwardsCsvMatcher } from "./anacAwardsStreaming";
 
 const execFileAsync = promisify(execFile);
 const repoRoot = path.resolve(import.meta.dirname, "..", "..");
+const civicSnapshotPath = path.join(
+  repoRoot,
+  "data/public/canonical/civic-snapshot.json",
+);
 const procurementPath = path.join(
   repoRoot,
   "data/public/contracts/anac-bdncp/latest.json",
@@ -66,10 +75,22 @@ async function main(): Promise<void> {
   ) {
     throw new Error("Unexpected contracting authority");
   }
-  const tracked = new Set([
-    ...procurement.trackedCigs,
-    ...authority.records.map((r) => r.cig),
-  ]);
+  // A new Albo CIG may predate the next BDNCP cache refresh.
+  const { albo } = JSON.parse(await readFile(civicSnapshotPath, "utf8")) as {
+    albo: AlboPublicSnapshot;
+  };
+  const contracts = buildStaticContractsDataset(
+    albo,
+    procurement,
+    authority,
+    municipalContractEvents(albo),
+  );
+  const tracked = new Set(
+    contracts.contracts.flatMap(({ cig }) =>
+      cig && /^[A-Z0-9]{10}$/.test(cig) ? [cig] : [],
+    ),
+  );
+  if (!tracked.size) throw new Error("Empty municipal perimeter");
   const urls = await discoverAwardsArchives();
   const tempDirectory = await mkdtemp(
     path.join(tmpdir(), "lamezia-anac-awards-"),

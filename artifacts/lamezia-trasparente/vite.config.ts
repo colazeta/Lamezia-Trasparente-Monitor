@@ -1,3 +1,5 @@
+import { openDataPreviews } from "./open-data-previews";
+import { municipalContractEvents } from "./src/lib/municipalContractEvents";
 import { buildJourneys } from "./src/lib/buildJourneys";
 import { buildContractIndex, CONTRACT_INDEX_PATH, CONTRACT_NEWS_PATH } from "./src/lib/contractIndex";
 import { existsSync, readFileSync } from "node:fs";
@@ -269,7 +271,9 @@ function readCanonicalAlboCorpus() {
 
 function readContractIndex(contracts: ReturnType<typeof readStaticContractsDataset>) {
   const snapshot = (name:string) => JSON.parse(readFileSync(path.join(repoRoot,"data/public/contracts",name,"latest.json"),"utf8"));
-  return buildContractIndex(contracts, buildJourneys(contracts,snapshot("anac-awards"),snapshot("anac-execution")));
+  const details = validateAnacBdncpSyncSnapshot(snapshot("anac-bdncp")).cigDetails;
+  const observation = buildJourneys(contracts, snapshot("anac-awards"), snapshot("anac-execution"), details);
+  return buildContractIndex(contracts, observation, details);
 }
 
 function readStaticContractsDataset() {
@@ -312,7 +316,7 @@ function readStaticContractsDataset() {
     );
   }
 
-  return buildStaticContractsDataset(snapshot, anacSnapshot, authoritySnapshot);
+  return buildStaticContractsDataset(snapshot, anacSnapshot, authoritySnapshot, municipalContractEvents(snapshot));
 }
 
 function contentTypeFor(filePath: string) {
@@ -349,6 +353,7 @@ function evidenceDirectoryPlugin(): Plugin {
 export default defineConfig({
   base: basePath,
   plugins: [
+    openDataPreviews(),
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),

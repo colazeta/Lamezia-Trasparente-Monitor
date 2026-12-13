@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(88);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(93);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -611,7 +611,6 @@ describe("councilSessionV0", () => {
       expect(session.contextResearch).toEqual(
         expect.objectContaining({
           status: "reviewed_matches",
-          checkedAt: "2026-12-12T05:36:04+01:00",
           media: [],
           articles: expect.arrayContaining([
             expect.objectContaining({
@@ -642,10 +641,39 @@ describe("councilSessionV0", () => {
           ]),
         }),
       );
-      expect(session.contextResearch.articles).toHaveLength(5);
       expect(session.contextResearch.searchNote).toMatch(
-        /Parallel Search.*pagine originali.*agenda_item.*non costituiscono conferme indipendenti.*tre schede della IV Commissione/is,
+        /Parallel Search.*(pagine|articolo) original.*(agenda_item|same_session)/is,
       );
+    }
+
+    const december10IvSession = latestIvSessions.find(
+      (session) => session.scheduledAt.value === "2026-12-10T11:00:00+01:00",
+    );
+    expect(december10IvSession?.contextResearch).toEqual(
+      expect.objectContaining({
+        checkedAt: "2026-12-12T11:31:42+01:00",
+        articles: expect.arrayContaining([
+          expect.objectContaining({
+            publisher: "LameziaInforma",
+            relationship: "same_session",
+            publishedAt: "2026-12-11T14:26:27+01:00",
+          }),
+        ]),
+      }),
+    );
+    expect(december10IvSession?.contextResearch.articles).toHaveLength(6);
+    expect(december10IvSession?.contextResearch.searchNote).toMatch(
+      /10 dicembre.*same_session.*14, 16 e 17 dicembre.*non sono state create nuove schede/is,
+    );
+
+    const otherLatestIvSessions = latestIvSessions.filter(
+      (session) => session.scheduledAt.value !== "2026-12-10T11:00:00+01:00",
+    );
+    for (const session of otherLatestIvSessions) {
+      expect(session.contextResearch.checkedAt).toBe(
+        "2026-12-12T05:36:04+01:00",
+      );
+      expect(session.contextResearch.articles).toHaveLength(5);
     }
 
     const latestVSession = sessions.find(
@@ -687,6 +715,65 @@ describe("councilSessionV0", () => {
       expect(session.contextResearch.searchNote).toMatch(
         /Parallel Search.*Comune.*Albo.*Delibo.*altre otto sedute.*finestre di ricerca restano aperte/is,
       );
+    }
+  });
+
+  it("lists the five IV Commission dates from publication 2026/4054 as scheduled only", () => {
+    const expected = [
+      [14, "11:00", /eventi storicizzati.*Paradiso/i],
+      [15, "15:30", /arti di strada.*Vetromilo.*Mammut Teatro/i],
+      [16, "11:00", /eventi storicizzati.*Paradiso/i],
+      [17, "11:00", /eventi storicizzati.*Paradiso/i],
+      [18, "11:00", /^Regolamento per la disciplina delle arti di strada\.$/i],
+    ] as const;
+    const calendarCoverageDays = new Set([14, 16, 17]);
+    for (const [day, time, item] of expected) {
+      const session = findCouncilSessionV0ReviewedRecord(
+        `albo-2026-292267-commissione-iv-2026-12-${day}`,
+      );
+      expect(session?.scheduledAt.value).toBe(
+        `2026-12-${day}T${time}:00+01:00`,
+      );
+      expect(session?.sessionStatus.value).toBe("non_verificata");
+      expect(session?.agenda.value).toEqual([expect.stringMatching(item)]);
+      expect(session?.sourceLink.sourceUrl).toContain("id=753152");
+      expect(session?.provenance).toMatchObject({
+        publicationNumber: "2026/4054",
+        documentSha256:
+          "ded7f35386e59dadac50449105fe1a25ea2dd544639c0db8370913625c3e32ef",
+        archivedDocumentUrl: null,
+      });
+      expect(session?.contextResearch.checkedAt).toBe(
+        "2026-12-12T17:31:46+01:00",
+      );
+      expect(session?.contextResearch.media).toEqual([]);
+      if (calendarCoverageDays.has(day)) {
+        expect(session?.contextResearch).toEqual(
+          expect.objectContaining({
+            status: "reviewed_matches",
+            articles: [
+              expect.objectContaining({
+                publisher: "LameziaInforma",
+                publishedAt: "2026-12-11T14:26:27+01:00",
+                relationship: "same_session",
+              }),
+            ],
+          }),
+        );
+        expect(session?.contextResearch.searchNote).toMatch(
+          /Parallel Search.*articolo originale.*14, 16 e 17 dicembre.*same_session.*non certifica/is,
+        );
+      } else {
+        expect(session?.contextResearch).toEqual(
+          expect.objectContaining({
+            status: "checked_no_match",
+            articles: [],
+          }),
+        );
+        expect(session?.contextResearch.searchNote).toMatch(
+          /Parallel Search.*15 e 18 dicembre.*non sono emersi articoli.*non esclude future pubblicazioni/is,
+        );
+      }
     }
   });
 

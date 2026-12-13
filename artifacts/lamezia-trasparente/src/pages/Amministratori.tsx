@@ -10,6 +10,7 @@ import {
   isOfficialList,
   listStaticOfficials,
 } from "@/lib/institutionalStaticData";
+import { electionFor } from "@/lib/officialElection";
 import "./civicPeople.css";
 
 const ROLES = [
@@ -77,7 +78,7 @@ export function Amministratori() {
     <CivicDirectory
       section="Rubrica civica"
       title="Amministratori e personale"
-      description="Consulta incarichi, mandati e fonti di ciascuna persona."
+      description="Incarichi, proposte e risultati ufficiosi delle comunali 2025, sezione per sezione."
       related={{ href: "/organi", label: "Consulta gli organi del Comune" }}
     >
       <div role="search" aria-label="Rubrica civica" className="people-tools">
@@ -160,34 +161,48 @@ export function Amministratori() {
         </div>
       ) : officials.length ? (
         <ul className="people-list">
-          {officials.map((o) => (
-            <li key={o.id}>
-              <Link
-                href={`/amministratori/${o.id}`}
-                state={{ peopleSearch: window.location.search }}
-                className="people-line"
-              >
-                <span aria-hidden="true" className="people-initials">
-                  {initials(o.name)}
-                </span>
-                <div>
-                  <h2>{o.name}</h2>
-                  <p className="mt-1 text-sm first-letter:uppercase">
-                    {o.roleTitle || o.role}
-                  </p>
-                  {o.group && (
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {o.group}
+          {officials.map((o) => {
+            const result = electionFor(o);
+            return (
+              <li key={o.id}>
+                <Link
+                  href={`/amministratori/${o.id}`}
+                  state={{ peopleSearch: window.location.search }}
+                  className="people-line"
+                >
+                  <span aria-hidden="true" className="people-initials">
+                    {initials(o.name)}
+                  </span>
+                  <div>
+                    <h2>{o.name}</h2>
+                    <p className="mt-1 text-sm first-letter:uppercase">
+                      {o.roleTitle || o.role}
+                      {result && (
+                        <span className="font-medium text-primary">
+                          {" · "}
+                          {result.total.toLocaleString("it-IT")}{" "}
+                          {result.list
+                            ? "preferenze"
+                            : "voti per la candidatura a sindaco · Primo turno"}
+                        </span>
+                      )}
                     </p>
-                  )}
-                  {o.status === "cessato" && (
-                    <span className="people-historical">Incarico cessato</span>
-                  )}
-                </div>
-                <ChevronRight aria-hidden="true" size={18} />
-              </Link>
-            </li>
-          ))}
+                    {o.group && (
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {o.group}
+                      </p>
+                    )}
+                    {o.status === "cessato" && (
+                      <span className="people-historical">
+                        Incarico cessato
+                      </span>
+                    )}
+                  </div>
+                  <ChevronRight aria-hidden="true" size={18} />
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <div className="border-y border-border py-8">

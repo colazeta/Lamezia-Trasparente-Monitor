@@ -65,7 +65,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(1);
     expect(screen.getByText("1 su 10")).toBeVisible();
     fireEvent.keyDown(search, { key: "Enter" });
-    expect(screen.getByRole("heading", { name: "Famiglie di dataset" })).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "Dati disponibili" })).toHaveFocus();
     const airport = /Apri scheda dataset Traffico aeroportuale mensile/;
     fireEvent.click(screen.getByRole("button", { name: airport }));
     expect(window.location.search).toBe("?tema=mobility-connections&dataset=lamezia-air-traffic-monthly");
@@ -203,7 +203,7 @@ describe("OpenData climate territory card", () => {
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
 
     expect(
-      screen.getByRole("heading", { name: "Famiglie di dataset" }),
+      screen.getByRole("heading", { name: "Dati disponibili" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /Popolazione e societa/i }),
@@ -238,7 +238,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getAllByText("Popolazione").length).toBeGreaterThan(0);
 
     const archiveHeading = screen.getByRole("heading", {
-      name: "Famiglie di dataset",
+      name: "Dati disponibili",
     });
     expect(archiveHeading).toBeInTheDocument();
     expect(
@@ -319,7 +319,7 @@ describe("OpenData climate territory card", () => {
       screen.getByRole("button", { name: /Torna ai dataset/i }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("heading", { name: "Famiglie di dataset" }),
+      screen.queryByRole("heading", { name: "Dati disponibili" }),
     ).not.toBeInTheDocument();
 
     const climateHeadings = screen.getAllByRole("heading", {
@@ -423,7 +423,7 @@ describe("OpenData climate territory card", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
     expect(
-      screen.getByRole("heading", { name: "Famiglie di dataset" }),
+      screen.getByRole("heading", { name: "Dati disponibili" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /Clima e territorio/i }),
@@ -514,7 +514,7 @@ describe("OpenData climate territory card", () => {
     const themes = screen.getByRole("group", { name: "Filtri per tema Open Data" });
     fireEvent.click(within(themes).getByRole("button", { name: /Turismo/i }));
     const dataset = screen.getByRole("button", { name: /Apri scheda dataset.*pernottamenti/i });
-    const archive = screen.getByRole("heading", { name: "Famiglie di dataset" });
+    const archive = screen.getByRole("heading", { name: "Dati disponibili" });
     expect(archive).toHaveFocus();
     expect(dataset.compareDocumentPosition(screen.getByRole("group", {
       name: "Filtri per tema Open Data",
@@ -705,6 +705,30 @@ describe("OpenData climate territory card", () => {
     expect(within(section).queryByRole("button", { name: /Apri scheda dataset/i })).not.toBeInTheDocument();
     expect(within(section).getByText(/Non usare il dato del gestore per prolungare la serie ISPRA/))
       .toBeInTheDocument();
+    const tariff = within(section).getByRole("heading", {
+      name: "TARI 2027: tariffe definitive non confermate",
+    }).parentElement!;
+    expect(within(tariff).getByText(/la Giunta ha proposto al Consiglio/)).toBeVisible();
+    expect(within(tariff).getByText(/avviso di pagamento del Comune/)).toBeVisible();
+    expect(within(tariff).getByRole("link", { name: /Proposta di Giunta n. 287/ }))
+      .toHaveAttribute("href", expect.stringMatching(/display\/288053$/));
+    const mef = new URL(within(tariff).getByRole("link", { name: /Verifica le delibere 2027/ }).getAttribute("href")!);
+    expect(mef.hostname).toBe("www1.finanze.gov.it");
+    expect(mef.searchParams.get("cc")).toBe("M208");
+    expect(mef.searchParams.get("annosel")).toBe("2027");
+    const serviceSummary = within(section).getByText("Bonus TARI e compostiera: due misure distinte");
+    const serviceInfo = serviceSummary.closest("details")!;
+    expect(serviceInfo).not.toHaveAttribute("open");
+    fireEvent.click(serviceSummary);
+    expect(serviceInfo).toHaveAttribute("open");
+    expect(within(serviceInfo).getByText(/9.796 €.*20.000 €/)).toBeInTheDocument();
+    expect(within(serviceInfo).getByText(/Non si presenta domanda al Comune/)).toBeInTheDocument();
+    expect(within(serviceInfo).getByText(/con attestazione rilasciata a gennaio, può spostare/)).toBeInTheDocument();
+    expect(within(serviceInfo).getByRole("link", { name: /ARERA/ })).toHaveAttribute("href", expect.stringContaining("www.arera.it/"));
+    expect(within(serviceInfo).getByRole("link", { name: /INPS/ })).toHaveAttribute("href", expect.stringContaining("www.inps.it/"));
+    expect(within(serviceInfo).getByRole("link", { name: "Recapiti ufficiali del Protocollo" }))
+      .toHaveAttribute("href", "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/ufficio-archivio-protocollo");
+    expect(serviceInfo.textContent).not.toMatch(/@pec|protocollo@|riduzione.*10%/i);
     unmount();
 
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
@@ -724,18 +748,22 @@ describe("OpenData climate territory card", () => {
     expect(document.body).toHaveFocus();
 
     fireEvent.click(screen.getByRole("button", { name: /Torna ai dataset/i }));
-    expect(useListOpendataDatasets).toHaveBeenCalledWith({});
-    expect(useGetOpendataFeedStatus).toHaveBeenCalled();
     expect(screen.getByRole("button", {
       name: /Apri scheda dataset Traffico aeroportuale mensile/i,
     })).toHaveFocus();
+    // Returning to the local catalogue should not preload the separate municipal feed.
+    expect(useListOpendataDatasets).not.toHaveBeenCalled();
+    expect(useGetOpendataFeedStatus).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText("Catalogo completo del Comune"));
+    expect(useListOpendataDatasets).toHaveBeenCalledWith({});
+    expect(useGetOpendataFeedStatus).toHaveBeenCalled();
   });
 
   it("offers a direct jump to the curated datasets separately from the municipal portal", () => {
     render(<Opendata />);
     const shortcut = screen.getByRole("link", { name: "Vai ai dataset raccolti qui" });
     const official = screen.getByRole("link", { name: "Cerca sul portale Open Data del Comune" });
-    const heading = screen.getByRole("heading", { name: "Famiglie di dataset" });
+    const heading = screen.getByRole("heading", { name: "Dati disponibili" });
     expect(shortcut).toHaveAttribute("href", `#${heading.id}`);
     expect(heading).toHaveAttribute("tabindex", "-1");
     expect(shortcut.compareDocumentPosition(official) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -768,7 +796,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByRole("link", { name: "Portale comunale" })).toHaveAttribute(
       "href", "https://opendata.comune.lamezia-terme.cz.it",
     );
-    expect(screen.getByRole("heading", { name: "Famiglie di dataset" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Dati disponibili" })).toBeVisible();
   });
 
   it("keeps a reader's query editable if the filtered request fails", async () => {

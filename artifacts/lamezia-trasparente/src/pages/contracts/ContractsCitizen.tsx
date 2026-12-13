@@ -8,25 +8,37 @@ import {
 } from "@workspace/api-client-react";
 import {
   ArrowUpRight,
+  ChartColumnIncreasing,
+  ChartNoAxesGantt,
   ChevronDown,
+  List,
   MapPin,
   Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { lotOf, referenceDay } from "@/lib/contractIndex";
+import { lotOf } from "@/lib/contractIndex";
 import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import {
   getJourney,
   hasEvidence,
   inPhase,
   isCancelled,
-  type Journey,
 } from "@/lib/contractJourney";
-import { ContractObserver } from "./ContractObserver";
+import {
+  contractProcess,
+  procedureName,
+  typeLabels,
+} from "@/lib/contractProcess";
+import { ContractDistribution } from "./ContractDistribution";
+import {
+  ContractObserver,
+  ObservationSelection,
+  SourceCredit,
+} from "./ContractObserver";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatDateTime } from "./contractValues";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { useContractFilters } from "./useContractFilters";
 
 import { Button } from "@/components/ui/button";
@@ -64,8 +76,41 @@ const InterventionsMap = lazy(() =>
 
 const MISSING_EVALUATION_LABEL = "Verifica finale non riscontrata";
 
-function procedureOf(contract: Contract, journey: Journey | null) {
-  return journey?.method ? `ANAC: ${journey.method}` : contract.procedureType;
+const views = [
+  { key: "spese", label: "Spese e fasi", Icon: ChartNoAxesGantt },
+  { key: "distribuzione", label: "Distribuzione", Icon: ChartColumnIncreasing },
+  { key: "elenco", label: "Elenco", Icon: List },
+] as const;
+type RegisterView = (typeof views)[number]["key"];
+
+function useRegisterView() {
+  const params = new URLSearchParams(useSearch());
+  const explicit = params.get("vista");
+  const metric = params.get("grafico");
+  const hasChart = metric === "eu" || metric === "it" || metric === "award";
+  const view: RegisterView =
+    explicit === "elenco" || explicit === "spese"
+      ? explicit
+      : hasChart
+        ? "distribuzione"
+        : "spese";
+
+  function choose(next: RegisterView) {
+    if (view === next) return;
+    const url = new URL(window.location.href);
+    // Keep the selected threshold and range when reading the register or
+    // filtering by category. Existing chart URLs work without a view key.
+    if (next === "distribuzione") {
+      url.searchParams.delete("vista");
+      if (!hasChart) url.searchParams.set("grafico", "eu");
+    } else if (next === "spese" && !hasChart) {
+      url.searchParams.delete("vista");
+    } else {
+      url.searchParams.set("vista", next);
+    }
+    window.history.replaceState(window.history.state, "", url);
+  }
+  return { view, choose };
 }
 
 export function Contracts() {
@@ -73,10 +118,16 @@ export function Contracts() {
   const index = useContractIndex("register");
   const searchInput = useRef<HTMLInputElement>(null);
   const { read, update } = useContractFilters();
+  const { view, choose } = useRegisterView();
+  const category = read("categoria");
+  const stage = read("stato");
+  const type = read("tipo");
   const search = read("q");
   const phase = read("fase");
   const year = read("anno");
-  const procedureType = read("procedureType");
+  const procedureType = configuredApiBaseUrl
+    ? read("procedureType")
+    : (procedureName(read("procedureType")) ?? "all");
   const minAmount = read("minAmount");
   const maxAmount = read("maxAmount");
   const from = read("from");
@@ -128,6 +179,20 @@ export function Contracts() {
   const refs = register?.refs;
   const observation = register?.observation;
   const journeys = observation?.journeys;
+  const processes = useMemo(
+    () =>
+      new Map(
+        asApiList<Contract>(contractsData).map((contract) => [
+          contract.id,
+          contractProcess(
+            contract,
+            getJourney(contract, journeys),
+            contract.cig ? refs?.[contract.cig] : null,
+          ),
+        ]),
+      ),
+    [contractsData, journeys, refs],
+  );
   // Static searches also cover verified short titles and CUPs added by the index.
   // An external API remains responsible for its own search and pagination.
   const localSearch = configuredApiBaseUrl
@@ -137,15 +202,37 @@ export function Contracts() {
     () =>
       asApiList<Contract>(contractsData).filter((contract) => {
         const journey = getJourney(contract, journeys);
+        const ref = contract.cig ? refs?.[contract.cig] : undefined;
         if (
           localSearch &&
           ![
             contract.title,
             contract.description,
+            processes.get(contract.id)?.categoryLabel,
+            processes.get(contract.id)?.typeLabel,
+            processes.get(contract.id)?.title,
             contract.supplier,
             contract.cig,
             contract.cup,
+            ref?.cpvCode,
+            ref?.cpvCode?.replace("-", ""),
+            ref?.cpvDescription,
+            ref?.secondaryCpvs
+              ?.map((c) =>
+                [c.code, c.code.replace("-", ""), c.description].join(" "),
+              )
+              .join(" "),
+            ref?.tenderId,
+            ref?.cui,
+            ref?.frameworkCig,
             journey?.headline,
+            journey?.anacTitle,
+            journey?.acts
+              ?.map((a) => "Albo " + a.number + " " + a.label)
+              .join(" "),
+            journey?.events
+              .map((e) => [e.label, e.note, e.source].join(" "))
+              .join(" "),
             journey?.cup,
           ]
             .join(" ")
@@ -153,7 +240,7 @@ export function Contracts() {
             .includes(localSearch)
         )
           return false;
-        const day = referenceDay(contract, refs);
+        const day = processes.get(contract.id)?.lastDay;
         if (from && (!day || day < from)) return false;
         if (to && (!day || day > to)) return false;
         const value =
@@ -170,6 +257,7 @@ export function Contracts() {
       refs,
       journeys,
       localSearch,
+      processes,
       minAmount,
       maxAmount,
       from,
@@ -177,26 +265,22 @@ export function Contracts() {
     ],
   );
 
-  const publicationYear = (contract: Contract) =>
-    (contract.cig && refs?.[contract.cig]?.publication?.slice(0, 4)) ||
-    "senza-data";
+  const eventYear = (contract: Contract) =>
+    processes.get(contract.id)?.lastDay?.slice(0, 4) || "senza-data";
   const years = Array.from(
-    new Set([
-      ...(year !== "all" ? [year] : []),
-      ...Object.values(refs ?? {}).map(
-        (r) => r.publication?.slice(0, 4) ?? "senza-data",
-      ),
-    ]),
+    new Set([...(year !== "all" ? [year] : []), ...contracts.map(eventYear)]),
   ).sort((a, b) =>
     a === "senza-data" ? 1 : b === "senza-data" ? -1 : b.localeCompare(a),
   );
   const cohort = contracts.filter((contract) => {
-    if (year !== "all" && publicationYear(contract) !== year) return false;
+    if (type !== "all" && processes.get(contract.id)?.type !== type)
+      return false;
+    if (year !== "all" && eventYear(contract) !== year) return false;
     const journey = getJourney(contract, journeys);
     if (
       !configuredApiBaseUrl &&
       procedureType !== "all" &&
-      procedureOf(contract, journey) !== procedureType
+      processes.get(contract.id)?.method !== procedureType
     )
       return false;
     if (lifecycleFilter !== "all" && journey) {
@@ -227,21 +311,27 @@ export function Contracts() {
       },
     );
   });
-  const selectedRows = cohort.flatMap((c) => getJourney(c, journeys) ?? []);
-  const unavailableFilter = !observation && (phase !== "all" || year !== "all");
-  const visibleContracts =
+  // Each explorer respects every other selection while keeping its own alternatives available.
+  const matchesCategory = (c: Contract) =>
+    category === "all" || processes.get(c.id)?.category === category;
+  const matchesStage = (c: Contract) =>
+    stage === "all" || processes.get(c.id)?.stage === stage;
+  const selectedRows = cohort
+    .filter((c) => matchesCategory(c) && matchesStage(c))
+    .flatMap((c) => getJourney(c, journeys) ?? []);
+  const unavailableFilter =
+    !observation &&
+    [phase, year, category, stage, type].some((v) => v !== "all");
+  const byEvent =
     phase === "all"
       ? cohort
       : cohort.filter((c) => {
           const row = getJourney(c, journeys);
           return row && hasEvidence(row, phase);
         });
-  const example =
-    phase === "all" && !search && year === "all"
-      ? visibleContracts.find(
-          (c) => c.cig === "B43A3A975A" && !!getJourney(c, journeys),
-        )
-      : undefined;
+  const forStages = byEvent.filter(matchesCategory);
+  const forCategories = byEvent.filter(matchesStage);
+  const visibleContracts = forStages.filter(matchesStage);
   const sortableAmounts = visibleContracts.some((c) =>
     journeys ? !!getJourney(c, journeys)?.awardAmount : c.amount > 0,
   );
@@ -271,19 +361,29 @@ export function Contracts() {
     }
     const direction = order === "meno-recenti" ? 1 : -1;
     return rows.sort((a, b) => {
-      const first = Date.parse(referenceDay(a, refs) ?? "");
-      const second = Date.parse(referenceDay(b, refs) ?? "");
+      const first = Date.parse(processes.get(a.id)?.lastDay ?? "");
+      const second = Date.parse(processes.get(b.id)?.lastDay ?? "");
       if (!Number.isFinite(first) || !Number.isFinite(second))
         return Number(Number.isFinite(second)) - Number(Number.isFinite(first));
+      if (first === second) {
+        const firstAct = getJourney(a, journeys)?.acts?.[0]?.number ?? "";
+        const secondAct = getJourney(b, journeys)?.acts?.[0]?.number ?? "";
+        return (
+          direction * firstAct.localeCompare(secondAct, "it", { numeric: true })
+        );
+      }
       return direction * (first - second);
     });
-  }, [order, refs, journeys, visibleContracts]);
+  }, [order, refs, journeys, visibleContracts, processes]);
 
   const pageSize = 20;
   const pages = Math.ceil(orderedContracts.length / pageSize);
   const currentPage = Math.max(1, Math.min(Number(read("pagina")), pages));
   function goToPage(page: number) {
     update("pagina", String(page));
+    focusList();
+  }
+  function focusList() {
     listStart.current?.focus({ preventScroll: true });
     listStart.current?.scrollIntoView?.({ block: "start" });
   }
@@ -323,7 +423,9 @@ export function Contracts() {
     const procedureSet = new Set<string>();
     const toolSet = new Set<string>();
     for (const contract of contracts) {
-      const method = procedureOf(contract, getJourney(contract, journeys));
+      const method = configuredApiBaseUrl
+        ? contract.procedureType
+        : processes.get(contract.id)?.method;
       if (method) procedureSet.add(method);
       if (contract.acquisitionTool) toolSet.add(contract.acquisitionTool);
     }
@@ -331,7 +433,7 @@ export function Contracts() {
       procedures: Array.from(procedureSet).sort(),
       tools: Array.from(toolSet).sort(),
     };
-  }, [contracts, journeys]);
+  }, [contracts, processes]);
 
   const locatedContracts = useMemo(
     () =>
@@ -360,7 +462,10 @@ export function Contracts() {
     year !== "all" ||
     phase !== "all" ||
     advancedFilterCount ||
-    requestedOrder !== "recenti",
+    requestedOrder !== "recenti" ||
+    category !== "all" ||
+    stage !== "all" ||
+    type !== "all",
   );
 
   const resetFilters = () => {
@@ -375,55 +480,96 @@ export function Contracts() {
       <header className="contract-heading">
         <div>
           <h1 className="civic-title">Contratti pubblici</h1>
-          <h2 className="civic-intro-text">
-            Cosa affida il Comune, a chi e per quanto
-            <span aria-hidden="true">?</span>
-          </h2>
+          {!observation && (
+            <h2 className="civic-intro-text">
+              Cosa affida il Comune, a chi e per quanto
+              <span aria-hidden="true">?</span>
+            </h2>
+          )}
         </div>
-        <Link href="/pnrr" className="contract-related">
-          Progetti PNRR <ArrowUpRight size={17} aria-hidden="true" />
-        </Link>
+        <div className="contract-heading-links">
+          <Link
+            href="/incarichimetro?vista=fornitori"
+            className="contract-related"
+          >
+            Fornitori <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+          <Link href="/pnrr" className="contract-related">
+            Progetti PNRR <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
       </header>
 
       <div className="contract-notes">
-        {register?.acquiredAt ? (
+        {register ? (
           <details className="contract-sources">
             <summary>
-              ANAC · ultima pubblicazione{" "}
-              {formatDate(register.lastPublication, "short")} · Copertura
-              parziale
+              Copertura parziale · Fonti e metodo{" "}
               <ChevronDown size={16} aria-hidden="true" />
             </summary>
             <p>
-              Acquisizione ANAC del {formatDateTime(register.acquiredAt)}. Nei{" "}
-              {register.archives} archivi consultati abbiamo trovato{" "}
-              {register.anac} CIG del Comune. L’Albo storico ne riporta{" "}
-              {register.local}, con {register.overlap} in comune. Ultimo atto
-              dell’Albo del {formatDate(register.lastAct)}.
+              Ogni CIG compare una volta, nella fase più avanzata documentata.
+              L’anno si riferisce all’ultimo passaggio noto. Lo stato attuale
+              può variare. I dati mancanti non sono trattati come zero e non
+              indicano irregolarità.
             </p>
             <p>
-              Il valore del lotto indicato da ANAC può differire dalla somma
-              aggiudicata e da quella pagata. La data in elenco è quella
-              dell’ultimo atto dell’Albo o della pubblicazione ANAC. Se la
-              pubblicazione manca, usiamo la data di comunicazione dell’esito,
-              dove disponibile.
+              La categoria, stimata da oggetto e CPV, può differire dal capitolo
+              di bilancio. Per lavori, servizi e forniture usiamo il tipo
+              dichiarato in gara o, se assente, una stima da CPV o oggetto.
             </p>
-            <a
-              href={BDNCP_APPALTI_URL}
-              className="font-semibold text-primary underline"
-            >
-              Consulta ANAC
-            </a>
+            <p>
+              Sommiamo solo gli importi di aggiudicazione disponibili. Il valore
+              del lotto può essere diverso. Aggiudicazioni e liquidazioni non
+              dimostrano l’effettivo pagamento.
+            </p>
+            <p>
+              L’Albo pretorio documenta {register.local} CIG, di cui{" "}
+              {register.overlap} con riscontri ANAC. Ultimo atto del{" "}
+              {formatDate(register.lastAct)}.{" "}
+              {register.albo && (
+                <>
+                  L’estratto dell’Albo corrente comprende{" "}
+                  {register.albo.currentItems} determine, rilevate il{" "}
+                  {formatDateTime(register.albo.observedAt)}. Le pubblicazioni
+                  scadute possono non essere più consultabili.{" "}
+                  <a href={register.albo.officialUrl}>Apri l’Albo pretorio</a>.
+                </>
+              )}
+            </p>
+            <p>
+              I {register.archives} archivi ANAC consultati includono{" "}
+              {register.anac} CIG del Comune. Ultima pubblicazione del{" "}
+              {formatDate(register.lastPublication)}. Acquisizione del{" "}
+              {formatDateTime(register.acquiredAt)}.{" "}
+              <a href={BDNCP_APPALTI_URL}>Consulta ANAC</a>.
+            </p>
+            {register.cigProfiles != null && (
+              <p>
+                {register.cigProfiles} schede CIG verificate ·{" "}
+                {register.declaredTypes} contratti con tipo dichiarato ·{" "}
+                {register.cpvCount} con CPV principale. I lotti di una gara
+                hanno ciascuno la propria cronologia.
+              </p>
+            )}
+            {observation && (
+              <SourceCredit
+                awardsAt={observation.awardsAt}
+                executionAt={observation.executionAt}
+              />
+            )}
           </details>
         ) : (
-          <p>
-            Ultimo aggiornamento: {formatDateTime(feedStatus?.lastUpdatedAt)}
-          </p>
+          <>
+            <p>
+              Ultimo aggiornamento: {formatDateTime(feedStatus?.lastUpdatedAt)}
+            </p>
+            <p>
+              I dati mancanti non sono trattati come zero e non indicano
+              irregolarità.
+            </p>
+          </>
         )}
-        <p>
-          I dati mancanti non sono trattati come zero e non indicano
-          irregolarità.
-        </p>
       </div>
       {contractsUnavailable ? (
         <>
@@ -462,13 +608,49 @@ export function Contracts() {
                   ref={searchInput}
                   type="search"
                   maxLength={250}
-                  aria-label="Oggetto, operatore o CIG"
+                  aria-label={
+                    observation
+                      ? "Oggetto, categoria, operatore, CIG, CUP, CPV, gara o numero di atto"
+                      : "Oggetto, operatore o CIG"
+                  }
                   value={search}
                   onChange={(event) => update("q", event.target.value)}
-                  placeholder="Oggetto, operatore o CIG"
+                  placeholder={
+                    observation
+                      ? "Oggetto, impresa, CIG o CUP"
+                      : "Oggetto, operatore o CIG"
+                  }
                   className="h-12 bg-background pl-12"
                 />
               </div>
+              {observation && (
+                <>
+                  <select
+                    aria-label="Tipo di acquisto"
+                    value={type}
+                    onChange={(e) => update("tipo", e.target.value)}
+                  >
+                    <option value="all">Tutti i tipi</option>
+                    {Object.entries(typeLabels).map(([k, label]) => (
+                      <option key={k} value={k}>
+                        {k === "altro" ? "Da determinare" : label}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    aria-label="Anno dell’ultimo passaggio"
+                    value={year}
+                    onChange={(e) => update("anno", e.target.value)}
+                  >
+                    <option value="all">Tutti gli anni</option>
+                    {years.map((y) => (
+                      <option key={y} value={y}>
+                        {y === "senza-data" ? "Senza data" : y}
+                      </option>
+                    ))}
+                  </select>
+                </>
+              )}
               <button
                 type="button"
                 aria-expanded={filtersOpen}
@@ -527,7 +709,9 @@ export function Contracts() {
                   </Select>
                 </FilterGroup>
 
-                <FilterGroup label="Periodo">
+                <FilterGroup
+                  label={observation ? "Ultimo passaggio" : "Periodo"}
+                >
                   <div className="grid gap-2 min-[24.375rem]:grid-cols-2">
                     <Input
                       type="date"
@@ -736,27 +920,66 @@ export function Contracts() {
                 </Select>
               </div>
               {lifecycleFilter === "missing-evaluation" && (
-                <p id="contract-final-verification-note" className="mt-2 text-sm text-muted-foreground">
-                  Nelle fonti consultabili non risultano collaudo o regolare esecuzione.
-                  Questo non dimostra un inadempimento.
+                <p
+                  id="contract-final-verification-note"
+                  className="mt-2 text-sm text-muted-foreground"
+                >
+                  Nelle fonti consultabili non risultano collaudo o regolare
+                  esecuzione. Questo non dimostra un inadempimento.
                 </p>
               )}
             </div>
           </div>
 
           {observation && !isLoading && (
+            <>
+              <div
+                role="group"
+                aria-label="Vista contratti"
+                className="register-views"
+              >
+                {views.map(({ key, label, Icon }) => (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-pressed={view === key}
+                    onClick={() => choose(key)}
+                  >
+                    <Icon aria-hidden="true" size={18} />
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <ObservationSelection
+                category={category}
+                stage={stage}
+                selected={phase}
+                update={update}
+              />
+            </>
+          )}
+          {observation && !isLoading && view === "spese" && (
             <ContractObserver
-              onExample={example ? () => openContract(example) : undefined}
               rows={selectedRows}
-              years={years}
-              year={year}
+              categories={forCategories.map((c) => processes.get(c.id)!)}
+              stages={forStages.map((c) => processes.get(c.id)!)}
+              category={category}
+              stage={stage}
               selected={phase}
-              onYear={(y) => update("anno", y)}
-              onSelect={(key) => update("fase", key)}
-              awardsAt={observation.awardsAt}
-              executionAt={observation.executionAt}
+              update={update}
             />
           )}
+          {refs &&
+            journeys &&
+            !isLoading &&
+            !unavailableFilter &&
+            view === "distribuzione" && (
+              <ContractDistribution
+                contracts={visibleContracts}
+                refs={refs}
+                journeys={journeys}
+              />
+            )}
           {unavailableFilter ? (
             <p className="py-5" role="status">
               I dati sulle fasi non sono ancora disponibili. Puoi{" "}
@@ -790,14 +1013,7 @@ export function Contracts() {
                       : "contract-results"
                   }
                 >
-                  <p
-                    role="status"
-                    className={
-                      visibleContracts.length === contracts.length
-                        ? "sr-only"
-                        : undefined
-                    }
-                  >
+                  <p role="status" className="sr-only">
                     {isLoading
                       ? "Ricerca in corso…"
                       : `${visibleContracts.length} ${visibleContracts.length === 1 ? "risultato" : "risultati"}`}
@@ -846,6 +1062,7 @@ export function Contracts() {
                   currentPage * pageSize,
                 )}
                 refs={refs}
+                processes={processes}
                 showLots={order === "lotto"}
                 journeys={journeys}
                 signalsByContractId={signalsByContractId}

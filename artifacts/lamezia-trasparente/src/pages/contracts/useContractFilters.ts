@@ -1,3 +1,5 @@
+import { spendingLabels } from "@/lib/contractSpending";
+import { stageLabels, typeLabels } from "@/lib/contractProcess";
 import { isFilter } from "@/lib/contractJourney";
 import { useSearch } from "wouter";
 
@@ -6,6 +8,9 @@ import { useSearch } from "wouter";
 const defaults = {
   q: "",
   fase: "all",
+  categoria: "all",
+  stato: "all",
+  tipo: "all",
   anno: "all",
   pagina: "1",
   ordine: "recenti",
@@ -26,6 +31,12 @@ function valueOf(params: URLSearchParams, name: Filter) {
   const value = params.get(name);
   if (!value) return defaults[name];
   switch (name) {
+    case "categoria":
+      return Object.hasOwn(spendingLabels, value) ? value : "all";
+    case "stato":
+      return Object.hasOwn(stageLabels, value) ? value : "all";
+    case "tipo":
+      return Object.hasOwn(typeLabels, value) ? value : "all";
     case "fase":
       return isFilter(value) ? value : "all";
     case "anno":
@@ -83,6 +94,8 @@ export function useContractFilters() {
   const read = (name: Filter) => valueOf(params, name);
   function update(name?: Filter, value?: string) {
     const url = new URL(window.location.href);
+    // Retire the old source selection but retain all other shareable filters.
+    url.searchParams.delete("fonte");
     if (name !== "pagina") url.searchParams.delete("pagina");
     if (!name) {
       for (const key of Object.keys(defaults)) url.searchParams.delete(key);

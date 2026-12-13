@@ -58,7 +58,7 @@
 }
 .civic-nav-tools button:first-child {
   display: inline-flex;
-  border-radius: 2rem;
+  border-radius: .7rem;
   background: hsl(var(--muted));
   padding: 0 1rem;
   margin-right: .25rem;
@@ -67,44 +67,114 @@
   color: hsl(var(--muted-foreground));
   font: 500 .75rem var(--app-font-sans);
   margin-left: .3rem;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  padding: .22rem .35rem;
+  border-radius: .32rem;
 }
 .civic-nav-tools button:hover { background: hsl(var(--muted)); }
 .civic-index[role="menu"] {
   display: grid;
-  width: min(57rem, 94vw);
+  width: min(60rem, 94vw);
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: .75rem 1.6rem;
-  padding: 1rem 1.25rem;
-  border-radius: .75rem;
-  box-shadow: 0 16px 38px hsl(219 67% 16% / .14);
+  gap: 1.15rem 2rem;
+  padding: 1.2rem 1.65rem 1.4rem;
+  border-radius: 1rem;
+  box-shadow: 0 16px 48px hsl(219 67% 16% / .17);
   max-height: min(87dvh, var(--radix-dropdown-menu-content-available-height));
   overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 151;
+}
+.civic-index-heading, .mobile-index-heading {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.civic-index-heading > span, .mobile-index-heading strong {
+  margin-right: auto;
+  font: 670 1.55rem/1.2 var(--app-font-sans);
+  letter-spacing: -.045em;
 }
 .civic-index [data-current] {
   display: flex;
   align-items: center;
   gap: .55rem;
   border-bottom: 1px solid hsl(var(--border));
-  font-weight: 750;
+  font-size: 1rem;
+  padding: .25rem 0 .6rem;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  font-weight: 650;
   margin-bottom: .35rem;
 }
-.civic-index a[role="menuitem"] { min-height: 2.125rem; cursor: pointer; }
-.civic-index [data-current] svg { color: hsl(var(--primary)); }
-.civic-index a.civic-map-jump, #mobile-navigation a.civic-map-jump {
+.civic-index a[role="menuitem"] {
+  min-height: 2.25rem;
+  cursor: pointer;
+  font-size: .94rem;
+  border-radius: .45rem;
+}
+.civic-index [role="group"] a {
+  margin-inline: -.5rem;
+  padding: .38rem .5rem;
+  line-height: 1.35;
+}
+.civic-index [role="group"] a:is([aria-current], :focus-visible) {
+  box-shadow: inset 3px 0 currentColor;
+  padding-left: .85rem;
+}
+.civic-atlas-links {
   grid-column: 1/-1;
-  flex: 1;
-  background: hsl(var(--primary) / .07);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: .25rem;
+  background: hsl(var(--primary) / .062);
+  padding: .5rem;
+  border-radius: .8rem;
+}
+.civic-index .civic-atlas-links a, #mobile-navigation .civic-atlas-links a {
+  color: hsl(var(--foreground));
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  font-size: .92rem;
+  letter-spacing: -.02em;
+  font-weight: 580;
+  line-height: 1.25;
+  padding: .4rem .8rem;
+  border-radius: .5rem;
+  min-height: 2.75rem;
+}
+.civic-atlas-links a svg { flex: none; color: hsl(var(--primary)); }
+:is(.civic-index,#mobile-navigation) .civic-atlas-links a:is(:hover, :focus, [aria-current]) {
   color: hsl(var(--primary));
-  font-weight: 650;
-  gap: .6rem;
-  padding: .6rem .8rem;
-  border-radius: .55rem;
+  background: hsl(var(--card));
 }
-.civic-index a.civic-map-jump:is(:focus, :hover), #mobile-navigation a.civic-map-jump:hover {
-  background: hsl(var(--primary) / .14);
+.directory-symbol {
+  --directory-tint: var(--primary);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: .65rem;
+  background: hsl(var(--directory-tint) / .085);
+  color: color-mix(in srgb,hsl(var(--directory-tint)) 75%,hsl(var(--foreground)));
 }
-.civic-map-jump svg:last-child { margin-left: auto; }
+.directory-symbol[data-topic="Spesa e progetti"] { --directory-tint: var(--chart-3); }
+.directory-symbol[data-topic="Comune e risultati"] { --directory-tint: var(--chart-4); }
+.directory-symbol[data-topic="Dati e fonti"] { --directory-tint: var(--chart-2); }
+.directory-symbol[data-topic="Territorio e legalità"] { --directory-tint: var(--success); }
+.directory-symbol[data-topic="Partecipa"] { --directory-tint: var(--chart-5); }
+.civic-index a.civic-map-jump, #mobile-navigation a.civic-map-jump {
+  color: hsl(var(--primary));
+  font-weight: 600;
+  gap: .55rem;
+  font-size: .92rem;
+  padding-inline: .5rem;
+}
 .civic-index a svg { color: hsl(var(--primary)); }
 .civic-index a:is([aria-current], :focus, :hover) {
   color: hsl(var(--accent-foreground));
@@ -144,15 +214,33 @@
   color: hsl(var(--primary));
   padding-bottom: .5rem;
 }
+.mobile-index-heading { border-top: 1px solid hsl(var(--border)); padding-block: .6rem; }
+.mobile-index-heading strong { font-size: 1.25rem; }
+#mobile-navigation .civic-atlas-links { margin: 0 0 .8rem; }
+#mobile-navigation .civic-nav-group a { padding-inline: .5rem; border-radius: .5rem; }
+#mobile-navigation .civic-nav-group a[aria-current] { background: hsl(var(--primary) / .075); }
+@media (max-width: 57rem) {
+  #mobile-navigation .civic-atlas-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: .25rem;
+    gap: 0;
+  }
+  #mobile-navigation .civic-atlas-links a {
+    padding: .4rem;
+    font-size: .875rem;
+    gap: .45rem;
+  }
+}
+@media (max-width: 26rem) {
+  .mobile-index-heading { gap: .5rem; }
+  #mobile-navigation a.civic-map-jump { font-size: .85rem; gap: .35rem; padding-inline: 0; }
+  #mobile-navigation .civic-atlas-links a { flex-direction: column; text-align: center; font-size: .825rem; padding: .55rem .1rem; }
+}
 .civic-shortcuts a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
 .civic-nav-group { border-top: 1px solid hsl(var(--border)); }
-.civic-nav-group > button { width: 100%; justify-content: space-between; }
-.civic-nav-group section { padding: .25rem .5rem .75rem; }
-.civic-nav-group h3 {
-  font: 500 .875rem var(--app-font-sans);
-  color: hsl(var(--muted-foreground));
-  letter-spacing: 0;
-}
+.civic-nav-group > button { width: 100%; text-align: left; padding-block:.4rem; }
+.civic-nav-group > button > svg { margin-left:auto; }
+.civic-nav-group [role="region"] { padding: 0 .5rem .5rem; }
 .civic-nav-group a { font-size: .9375rem; }
 .civic-nav-group a svg { color: hsl(var(--primary)); }
 @media (max-width: 39.99rem) {
@@ -172,7 +260,7 @@
   .civic-topbar .civic-identity { font-size: .9rem; }
 }
 
-.civic-service-shell:has(.civic-panorama) .civic-masthead { border-color: transparent; }
+
 .civic-help-toggle {
   display: grid;
   place-items: center;
