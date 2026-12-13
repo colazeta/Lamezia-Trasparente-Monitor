@@ -351,7 +351,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         icon: ShieldCheck,
         state: "available",
         visibility: "primary",
-        keywords: "presidi monitoraggio prevenzione controlli responsabilità amministrazione trasparente",
+        keywords: "controlli obblighi facoltà prevenzione monitoraggio",
       },
       {
         href: "/monitoraggio",
