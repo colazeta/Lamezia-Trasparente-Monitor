@@ -4,17 +4,18 @@ set -euo pipefail
 kind="$1"
 title="$2"
 shift 2
-case "$kind" in albo|jcitygov|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsupported refresh kind" >&2; exit 1 ;; esac
+case "$kind" in albo|jcitygov|jcitygov-delibere|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsupported refresh kind" >&2; exit 1 ;; esac
 : "${GH_TOKEN:?GitHub token required}"
 : "${GITHUB_REPOSITORY:?Repository required}"
 : "${GITHUB_RUN_ID:?Workflow run required}"
 exact_recovery=false
-case "$kind" in opendata|climate|pnrr|anac) exact_recovery=true ;; esac
+case "$kind" in opendata|climate|pnrr|anac|jcitygov-delibere) exact_recovery=true ;; esac
 prefix="data/refresh-${kind}-"
 
 for snapshot_path in "$@"; do
   case "$kind:$snapshot_path" in
     jcitygov:data/public/albo/jcitygov-current.json) ;;
+    jcitygov-delibere:data/public/albo/delibere-jcitygov.json) ;;
     opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaDemographicTrend.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaForeignResidentsAgeSex.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaFamiliesChildren.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaIstatResidentsReference.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.metadata.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|albo:data/public/albo|albo:data/public/albo/*|pnrr:artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json|anac:data/public/contracts/anac-bdncp/latest.json|anac:data/public/contracts/anac-authority/latest.json|civic:data/public/canonical/civic-snapshot.json|civic:artifacts/lamezia-trasparente/src/data/generated/canonicalAlboSupport.json|civic:architecture/current-data-inventory.json) ;;
     *) echo "Unexpected refresh path: $snapshot_path" >&2; exit 1 ;;
   esac
@@ -23,6 +24,22 @@ done
 if [[ "$kind" == "jcitygov" ]]; then
   node --input-type=module -e 'import { requireSafeSnapshot } from "./scripts/albo-jcitygov-current.mjs"; import { readFileSync } from "node:fs"; try { const snapshot = JSON.parse(readFileSync("./data/public/albo/jcitygov-current.json", "utf8")); requireSafeSnapshot(snapshot); const elapsed = Date.now() - Date.parse(snapshot.observedAt); if (elapsed < 0 || elapsed >= 86400000) process.exit(1); } catch { process.exit(1); }' ||
     { echo "Invalid or stale JCityGov current aggregate" >&2; exit 1; }
+fi
+if [[ "$kind" == "jcitygov-delibere" ]]; then
+  [[ "$#" == 1 && "$1" == "data/public/albo/delibere-jcitygov.json" ]] || exit 1
+  node scripts/delibere-jcitygov.mjs --validate
+  # Only an append-only, fresh observation can enter this review queue.
+  git show "HEAD:$1" | node --input-type=module -e '
+    import { readFileSync } from "node:fs";
+    import { appendObserved, requireSafeIndex } from "./scripts/delibere-jcitygov.mjs";
+    import { isDeepStrictEqual } from "node:util";
+    try {
+      const prior = requireSafeIndex(JSON.parse(readFileSync(0, "utf8")));
+      const next = requireSafeIndex(JSON.parse(readFileSync(process.argv[1], "utf8")));
+      const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(new Date());
+      const added = next.records.filter(r => r.observedOn === today);
+      if (!isDeepStrictEqual(next, appendObserved(prior, added))) process.exit(1);
+    } catch { process.exit(1); }' "$1" || { echo "Invalid delibere increment" >&2; exit 1; }
 fi
 git add -- "$@"
 if [[ "$kind" == "jcitygov" ]]; then
@@ -92,6 +109,11 @@ if [[ "$kind" == "anac" ]]; then
   pending_url="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
     --json headRefName,isDraft,url --jq '[.[] | select(.headRefName | startswith("data/refresh-anac-"))
       | select(.isDraft != true or (.headRefName | test("^data/refresh-anac-[0-9]+-[0-9]+$") | not))][0].url // empty')"
+elif [[ "$kind" == "jcitygov" ]]; then
+  # The two JCityGov feeds have independent queues and both need manual review.
+  pending_url="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
+    --json headRefName,url --jq '[.[] | select(.headRefName | startswith("data/refresh-jcitygov-"))
+      | select(.headRefName | startswith("data/refresh-jcitygov-delibere-") | not)][0].url // empty')"
 else
   pending_url="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName,url --jq ".[] | select(.headRefName | startswith(\"data/refresh-${kind}-\")) | .url" | head -n 1)"
 fi
@@ -123,6 +145,7 @@ while IFS= read -r candidate; do
   [[ -n "$candidate" ]] || continue
   candidate="${candidate#refs/heads/}"
   if [[ "$kind" == "jcitygov" ]]; then
+    [[ "$candidate" == data/refresh-jcitygov-delibere-* ]] && continue
     git fetch --no-tags origin "refs/heads/$candidate"
     if ! candidate_paths="$(git diff --name-only HEAD...FETCH_HEAD)"; then
       echo "::error::JCityGov recovery could not verify the candidate's changed paths; no new branch was created." >&2
@@ -183,6 +206,7 @@ fi
 body_file="$(mktemp)"
 trap 'rm -f "$body_file"' EXIT
 issue_number=1649
+if [[ "$kind" == "jcitygov-delibere" ]]; then issue_number=768; fi
 if [[ "$kind" == "civic" ]]; then issue_number=1655; fi
 if [[ "$kind" == "climate" || "$kind" == "opendata" ]]; then issue_number=1803; fi
 cat > "$body_file" <<EOF
@@ -196,6 +220,14 @@ Validation: the acquisition workflow completed its preceding checks; CI,
 PR hook guard and static fallback smoke are explicitly dispatched for this head.
 Review the source changes and required checks before merging. No protected-main bypass.
 EOF
+if [[ "$kind" == "jcitygov-delibere" ]]; then
+  cat >> "$body_file" <<'EOF'
+
+## Human Decision Ledger
+Review new references against the municipal register before merging.
+The cumulative index covers observed decisions only. No raw titles or attachments.
+EOF
+fi
 if ! pr_url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "$title" --body-file "$body_file")"; then
   compare_url="https://github.com/$GITHUB_REPOSITORY/compare/main...$branch"
   echo "::error::PR creation failed; the proposal remains on $branch. Check the repository Actions PR-creation policy."
@@ -211,9 +243,9 @@ pr_number="${pr_url##*/}"
 gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
 gh workflow run hook-guard.yml --repo "$GITHUB_REPOSITORY" --ref "$branch" -f "pr_number=$pr_number"
 gh workflow run v0-static-fallback-smoke.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
-# Keep JCityGov aggregate proposals in ordinary review. The established paths
+# Keep JCityGov aggregate and delibere proposals in ordinary review. The established paths
 # for other sources still rely on GitHub required checks and reviews.
-if [[ "$kind" != "jcitygov" ]] && ! gh pr merge "$pr_number" --repo "$GITHUB_REPOSITORY" --auto --squash; then
+if [[ "$kind" != "jcitygov" && "$kind" != "jcitygov-delibere" ]] && ! gh pr merge "$pr_number" --repo "$GITHUB_REPOSITORY" --auto --squash; then
   echo "::warning::Auto-merge could not be armed; proposal remains open for review: $pr_url"
 fi
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then

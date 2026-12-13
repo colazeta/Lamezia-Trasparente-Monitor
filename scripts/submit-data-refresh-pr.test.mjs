@@ -260,3 +260,142 @@ esac
     assert.equal(git("rev-parse", "main^"), base);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test("delibere proposes only a fresh append on its own manual JCityGov branch", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "lamezia-delibere-refresh-"));
+  try {
+    const cwd = path.join(root, "work"),
+      bin = path.join(root, "bin");
+    mkdirSync(cwd);
+    mkdirSync(bin);
+    const git = (...args) =>
+      execFileSync("git", args, {
+        cwd,
+        encoding: "utf8",
+        stdio: "pipe",
+      }).trim();
+    git("init", "--bare", path.join(root, "remote.git"));
+    git("init", "-b", "main");
+    git("config", "user.name", "Test");
+    git("config", "user.email", "test@example.invalid");
+    mkdirSync(path.join(cwd, "scripts"));
+    for (const name of ["albo-jcitygov-current.mjs", "delibere-jcitygov.mjs"]) {
+      writeFileSync(
+        path.join(cwd, "scripts", name),
+        readFileSync(new URL("./" + name, import.meta.url)),
+      );
+    }
+    const snapshot = "data/public/albo/delibere-jcitygov.json";
+    const source = JSON.parse(
+      readFileSync(new URL("../" + snapshot, import.meta.url), "utf8"),
+    );
+    const first = source.records.find((r) => r.registration === "2026/4059");
+    const today = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "Europe/Rome",
+    }).format(new Date());
+    const next = {
+      ...first,
+      registration: today.slice(0, 4) + "/7000",
+      number: "777",
+      start: today,
+      end: today,
+      observedOn: today,
+      actDate: today,
+    };
+    const persist = (records) =>
+      writeFileSync(
+        path.join(cwd, snapshot),
+        JSON.stringify({ ...source, records }) + "\n",
+      );
+    mkdirSync(path.join(cwd, "data/public/albo"), { recursive: true });
+    persist([first]);
+    git("add", ".");
+    git("commit", "-m", "baseline");
+    git("remote", "add", "origin", path.join(root, "remote.git"));
+    git("push", "origin", "main");
+    const sha = git("rev-parse", "HEAD");
+    const log = path.join(root, "calls");
+    writeFileSync(
+      path.join(bin, "gh"),
+      '#!/bin/sh\nprintf "%s\\n" "$*" >> "$TEST_GH_LOG"\nif [ "$1 $2" = "pr create" ]; then echo "https://github.com/test/project/pull/42"; fi\n',
+      { mode: 0o755 },
+    );
+    const env = {
+      ...process.env,
+      PATH: bin + ":" + process.env.PATH,
+      TEST_GH_LOG: log,
+      GH_TOKEN: "fixture",
+      GITHUB_REPOSITORY: "test/project",
+      GITHUB_RUN_ID: "71",
+    };
+    const invoke = (...paths) =>
+      execFileSync("bash", [script, "jcitygov-delibere", "Refresh", ...paths], {
+        cwd,
+        env,
+        stdio: "pipe",
+        encoding: "utf8",
+      });
+    assert.match(invoke(snapshot), /No jcitygov-delibere snapshot changes/);
+    assert.throws(() => invoke("data/public/albo/jcitygov-current.json"));
+    for (const invalid of [
+      [],
+      [next],
+      [first, { ...next, subject: "raw" }],
+      [
+        first,
+        {
+          ...first,
+          registration: "2026/9000",
+          number: "888",
+          observedOn: first.start,
+        },
+      ],
+    ]) {
+      persist(invalid);
+      assert.throws(() => invoke(snapshot));
+    }
+    persist([first, next]);
+    writeFileSync(path.join(cwd, "extra.txt"), "unrelated");
+    git("add", "extra.txt");
+    assert.throws(() => invoke(snapshot));
+    git("reset", "HEAD", "--", "extra.txt");
+    invoke(snapshot);
+    assert.equal(
+      git("branch", "--show-current"),
+      "data/refresh-jcitygov-delibere-71-1",
+    );
+    assert.equal(git("diff", "--name-only", "HEAD^", "HEAD"), snapshot);
+    assert.equal(git("rev-parse", "main"), sha);
+    const calls = readFileSync(log, "utf8");
+    assert.match(
+      calls,
+      /pr create.*--head data\/refresh-jcitygov-delibere-71-1/,
+    );
+    assert.match(calls, /workflow run ci.yml/);
+    assert.doesNotMatch(calls, /pr merge/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("daily delibere intake runs from main and submits only the checked register", () => {
+  const workflow = readFileSync(
+    new URL("../.github/workflows/delibere-ingestion.yml", import.meta.url),
+    "utf8",
+  );
+  assert.match(workflow, /cron: "37 17 \* \* \*"\s+timezone: "Europe\/Rome"/);
+  assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/);
+  assert.match(workflow, /runs-on: ubuntu-latest/);
+  assert.match(
+    workflow,
+    /run: node scripts\/delibere-jcitygov\.mjs\s+- name: Propose/,
+  );
+  assert.match(
+    workflow,
+    /submit-data-refresh-pr\.sh jcitygov-delibere\s+"[^"]+"\s+data\/public\/albo\/delibere-jcitygov\.json\s*$/,
+  );
+  assert.doesNotMatch(
+    workflow,
+    /git push|pr merge|jcitygov-current\.json|pull_request_target/,
+  );
+});
