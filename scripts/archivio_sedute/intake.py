@@ -1,7 +1,7 @@
 """Private acquisition and request tracking. Never copy a manifest wholesale."""
 import re
 import uuid
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .vault import now, require
@@ -96,7 +96,7 @@ def ingest(store, inbox, rows):
     ids = []
     for r in rows:
         require(set(r) == {"file", "session", "kind", "origin", "visibility", "provenance",
-                           "basis", "days", "request", "parent", "sha256"})
+                           "basis", "received", "days", "request", "parent", "sha256"})
         require(re.fullmatch(r"[A-Za-z0-9_-]{1,64}\.(txt|pdf|wav|mp3|m4a|mp4|webm|mov|p7m|docx|odt)", r["file"]))
         fmt = r["file"].split(".")[-1]
         require(r["kind"] in DOCUMENTS and r["origin"] in ORIGINS)
@@ -109,12 +109,15 @@ def ingest(store, inbox, rows):
         if r["request"] is not None:
             store.one("SELECT * FROM requested WHERE request=? AND session=? AND kind=?",
                       r["request"], s["id"], r["kind"])
-        stamp = now()
+        stamp = datetime.fromisoformat(r["received"])
+        require(stamp.tzinfo is not None)
+        stamp = stamp.astimezone(timezone.utc).replace(microsecond=0)
         expiry = (stamp + timedelta(days=r["days"])).isoformat()
+        require(stamp <= now() and expiry > now().isoformat())
         if r["parent"] is not None:
             parent = store.one("SELECT * FROM documents WHERE id=? AND session=? AND parent IS NULL",
                                r["parent"], s["id"])
-            require(parent["expires"] > stamp.isoformat())
+            require(parent["expires"] > now().isoformat())
             expiry = min(expiry, parent["expires"])
             if parent["visibility"] != "public":
                 require(r["visibility"] != "public")

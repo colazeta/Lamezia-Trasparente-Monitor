@@ -2255,7 +2255,8 @@
         "navigationGroup": "Sedute",
         "routes": [
           "/convocazioni",
-          "/convocazioni/:id"
+          "/convocazioni/:id",
+          "/archivio-sedute"
         ],
         "tables": [
           "sedute",
@@ -2265,9 +2266,12 @@
         ],
         "evidence": [
           "artifacts/lamezia-trasparente/src/pages/Convocazioni.tsx",
-          "artifacts/lamezia-trasparente/src/data/councilSessionV0.ts"
+          "artifacts/lamezia-trasparente/src/data/councilSessionV0.ts",
+          "artifacts/lamezia-trasparente/src/pages/ArchivioSedute.tsx",
+          "lib/api-spec/archivio-sedute.openapi.yaml",
+          "scripts/archivio_sedute/schema.sql"
         ],
-        "note": "Convocazione, verbale, intervento e voto sono oggetti collegati; la fixture demo non è una seduta reale.",
+        "note": "La convocazione è distinta dallo svolgimento. Le tabelle storiche di resoconti, interventi e voti restano escluse dalla lettura pubblica. L’archivio riceve solo estratti firmati e a scadenza. Originali e decisioni restano locali. La dimostrazione è sintetica.",
         "staticPaths": []
       },
       {

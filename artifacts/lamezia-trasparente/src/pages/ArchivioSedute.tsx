@@ -462,11 +462,7 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
                 focusReader();
               }}
             >
-              <CivicDateStamp
-                value={day}
-                compact
-                tone={record.kind === "commission" ? "primary" : "brand"}
-              />
+              <CivicDateStamp value={day} compact />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold">
                   {heading(record.title.value)}
@@ -609,7 +605,7 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
         La ricerca avviene in questa pagina. I testi pubblicati sono copie di
         consultazione, anche parziali e con omissioni.{" "}
         <Link href="/contatti" className="text-primary underline">
-          Segnala un errore o chiedi una rettifica
+          Canali e limiti per le segnalazioni
         </Link>
       </p>
     </>

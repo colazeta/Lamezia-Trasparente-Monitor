@@ -68,7 +68,7 @@ class Flow(unittest.TestCase):
         path.chmod(0o600)
         return dict(dict(file=name, sha256=sha(content), session=SESSION["id"], kind="transcript",
                          origin="technical", visibility="public", provenance="TEST/1", basis="TEST/2",
-                         request=None, days=8, parent=None), **changes)
+                         request=None, received=now().isoformat(), days=8, parent=None), **changes)
 
     def draft(self, doc):
         return dict(document=doc, kind="speech", metadata=dict(
@@ -217,6 +217,28 @@ class Flow(unittest.TestCase):
                 ed.purge(s)
             self.assertIn("transcript",intake.inventory(s)[0]["not_acquired"])
             self.assertEqual(intake.requests(s),[])
+
+    def test_source_change_withdrawal_and_rejection(self):
+        with self.open() as s:
+            candidate = self.fixture(s)
+            ed.approve(s, self.key, decision(candidate))
+            intake.sync(s, [dict(SESSION, status="sospesa")])
+            with self.assertRaises(ValueError):
+                ed.release(s, self.key)
+            ed.withdraw(s, candidate["item"]["id"], "TEST-CHANGE")
+            doc = s.one("SELECT id FROM documents")["id"]
+            new = ed.prepare(s, self.draft(doc))
+            ed.withdraw(s, new["item"]["id"], "TEST-REJECT", reject=True)
+            with self.assertRaises(ValueError):
+                ed.approve(s, self.key, decision(new))
+
+    def test_contract_request_and_expired_receipt(self):
+        with self.open() as s:
+            intake.track(s,dict(id="CIG-TEST",reference="TEST",state="draft",due=None,targets=[]))
+            self.assertEqual(intake.requests(s)[0]["targets"],[])
+            for value in ("2020-01-01T10:00:00+00:00", "2020-01-01", "2099-12-01T10:00:00+00:00"):
+                with self.assertRaises(ValueError):
+                    intake.ingest(s,self.inbox,[self.record(received=value)])
 
     def test_separate_editor_key(self):
         secret = os.urandom(32)

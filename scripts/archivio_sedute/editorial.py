@@ -15,7 +15,8 @@ from .vault import BLOCK, b64, encode, now, require, sha
 KINDS = DOCUMENTS | {"speech", "present", "absent", "vote", "pledge"}
 CHECKS = {"institutional", "public_segment", "attribution", "context", "accuracy",
           "minimisation", "legal_basis", "reuse", "internal_search", "redactions",
-          "indirect_identification", "no_individual_vote", "links", "notice_given"}
+          "indirect_identification", "no_individual_vote", "links", "notice_given",
+          "public_statistics", "source_rights", "identity_search"}
 EDITABLE = {"source", "topic", "person", "context", "page", "start", "end", "related",
             "offset", "length"}
 

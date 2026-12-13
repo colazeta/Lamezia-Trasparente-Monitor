@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import editorial, intake
 from .privacy import detect
-from .vault import archive, keygen, private, require, save, unlock
+from .vault import archive, keygen, private, require, save, sha, unlock
 
 ACTIONS = ("keygen", "init", "sync", "inventory", "import", "request", "requests",
            "inspect", "prepare", "preview", "approve", "reject", "withdraw", "delete",
@@ -120,9 +120,11 @@ def command(args):
             outbox = private(args.outbox, True)
             require(outbox != store.base and store.base not in outbox.parents)
             confirm("FIRMA-EDIZIONE")
+            editorial.purge(store)
             result = editorial.release(store, editor)
     if result is not None:
         save(outbox / "current.ltrelease", result)
+        print("SHA-256 edizione", sha(result))
     print("Operazione completata localmente. Nessun invio.")
 
 

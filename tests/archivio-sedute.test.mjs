@@ -86,3 +86,47 @@ const shell = await worker.fetch(
 );
 assert.equal(await shell.text(), "/");
 assert.match(shell.headers.get("x-robots-tag"), /noindex/);
+
+// Validate and replace the whole edition, including the empty revocation.
+// No network or provider account in tests.
+const { publish } = await import("../scripts/publish-session-edition.mjs");
+const { createHash } = await import("node:crypto");
+const digest = (value) => createHash("sha256").update(value).digest("hex");
+let held;
+const stub = async (target, options) => {
+  const url = new URL(target);
+  assert.equal(url.host, "api.cloudflare.com");
+  assert.ok(url.pathname.endsWith("/values/current"));
+  if (options.method === "PUT") {
+    assert.ok(Number(url.searchParams.get("expiration")) > Date.now() / 1000);
+    held = options.body;
+    return Response.json({ success: true });
+  }
+  return new Response(held);
+};
+const config = {
+  publicKey,
+  account: "a".repeat(32),
+  namespace: "b".repeat(32),
+  token: "SYNTHETIC",
+  digest: digest(first),
+};
+assert.equal((await publish(first, config, stub)).sent, false);
+assert.equal(held, undefined);
+await assert.rejects(
+  publish(
+    synthetic,
+    { ...config, send: true, digest: digest(synthetic) },
+    stub,
+  ),
+);
+await assert.rejects(publish(withdrawn, { ...config, send: true }, stub));
+assert.equal(held, undefined);
+await publish(first, { ...config, send: true }, stub);
+assert.equal(held, first);
+await publish(
+  withdrawn,
+  { ...config, send: true, digest: digest(withdrawn) },
+  stub,
+);
+assert.equal(held, withdrawn);
