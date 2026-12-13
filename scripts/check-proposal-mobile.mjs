@@ -261,8 +261,10 @@ try {
   const schoolActs = "#opendata-maggiore-perri";
   await until("Maggiore Perri has a compact school reference before source links", () => run(`
     const s = document.querySelector("${schoolActs}");
+    const top = s?.getBoundingClientRect().top;
     return s?.innerText.includes("non attestano una data di riapertura") &&
-      s.querySelector("details")?.open === false;
+      s.querySelector("details")?.open === false &&
+      top >= 0 && top < innerHeight;
   `));
   await checkLayout(`${schoolActs} summary`);
   await tap(`${schoolActs} summary`);
