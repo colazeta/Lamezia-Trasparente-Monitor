@@ -99,3 +99,6 @@ archivio-riservato/
 **/archivio_sedute/inbox/
 **/archivio_sedute/outbox/
 **/archivio_sedute/vault/
+
+# Generated semantic coverage projection.
+/artifacts/lamezia-trasparente/public/data/knowledge-coverage.json
