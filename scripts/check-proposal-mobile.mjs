@@ -1086,6 +1086,27 @@ try {
   `));
   console.log("Mobile Chrome 390px: Anzaro shows separate dated signature, handover and advance, with official sources and no payment claim.");
 
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C84E21000290001" });
+  await until("San Teodoro tourism sources", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    return Boolean(timeline?.querySelector('a[href$="copia_attoesecutivo_n_1770_prop_2025_3106_1.pdf#page=6"]'));
+  `));
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("San Teodoro tourism lot and specific building scope are separate", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const conference = timeline?.querySelector('a[href$="copia_attoesecutivo_n_1770_prop_2025_3106_1.pdf#page=6"]');
+    const signature = timeline?.querySelector('a[href$="avviso-ai-creditori_san-teodoro-signed-1.pdf#page=1"]');
+    return Boolean(innerWidth === 390 &&
+      conference?.closest('li[data-event-date="2025-10-17"]')?.textContent.includes("non prova l’avvio dei lavori") &&
+      signature?.closest('li[data-event-date="2025-12-24"]')?.textContent.includes("A01D5289C5") &&
+      [conference, signature].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: San Teodoro tourism shows the consultation and exact single-building contract on separate dates.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003560001" });
   await until("Mitoio dated award and landscape review costs", () => run(`
     const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');

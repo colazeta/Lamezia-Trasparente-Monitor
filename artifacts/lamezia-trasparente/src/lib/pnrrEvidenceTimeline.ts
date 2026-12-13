@@ -40,6 +40,10 @@ export interface PnrrEvidenceTimeline {
 // or works CUP and acknowledge completion of those contract works. This
 // evidence layer never changes the projects' imported status or funding.
 const sanTeodoroCup = "C84E21000290001";
+const sanTeodoroTourismNotice =
+  "https://comune.lamezia-terme.cz.it/s3/3458/allegati/lavori-pubblici/avviso-ai-creditori_san-teodoro-signed-1.pdf";
+const sanTeodoroTourismConference =
+  "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2398-san-teodoro-lotto-1/copia_attoesecutivo_n_1770_prop_2025_3106_1.pdf";
 const sanTeodoroRoadWorksCup = "C81B21003460001";
 const sanTeodoroRoadWorksCig = "B8F31A5A06";
 const sanTeodoroRoadWorksNotice =
@@ -243,6 +247,33 @@ export function buildPnrrEvidenceTimeline(
     });
   }
 
+  if (project.cup === sanTeodoroCup) {
+    const conferenceDate = "2025-10-17";
+    add({
+      id: "municipal-conference-san-teodoro-tourism-rg1770",
+      kind: "municipal_attachment",
+      date: conferenceDate,
+      sortTimestamp: Date.parse(conferenceDate),
+      datePrecision: "day",
+      title: "Conclusa la conferenza dei servizi del Lotto 1",
+      sourceLabel: "Comune di Lamezia Terme · determina R.G. 1770/2025",
+      description: "La determina chiude con esito positivo la conferenza dei servizi del progetto di accoglienza turistica. Non comporta un impegno di spesa e non prova l’avvio dei lavori.",
+      href: sanTeodoroTourismConference + "#page=6",
+    });
+    const signatureDate = "2025-12-24";
+    add({
+      id: "contract-signature-san-teodoro-tourism-A01D5289C5",
+      kind: "contract_signature",
+      date: signatureDate,
+      sortTimestamp: Date.parse(signatureDate),
+      datePrecision: "day",
+      title: "Stipula del contratto per un immobile",
+      sourceLabel: "Comune di Lamezia Terme · avviso ai creditori firmato",
+      description: "L’avviso riporta la stipula del contratto CIG A01D5289C5, repertorio 167363, per l’immobile di foglio 9, particella 85. La registrazione è del 29 dicembre 2025; l’atto non attesta la consegna né la stipula per tutto il lotto.",
+      href: sanTeodoroTourismNotice + "#page=1",
+    });
+  }
+
   if (project.cup === mitoioCup) {
     const awardDate = "2023-12-06";
     add({
@@ -423,6 +454,10 @@ export function buildPnrrEvidenceTimeline(
     if (project.cup === sanTeodoroRoadWorksCup && attachment.url === sanTeodoroRoadWorksHandover) continue;
     // Precise events replace only the matching timeline attachments.
     if (project.cup === anzaroCup && attachment.url === anzaroAdvanceAct) continue;
+    if (
+      project.cup === sanTeodoroCup &&
+      attachmentKey(attachment.url) === attachmentKey(sanTeodoroTourismConference)
+    ) continue;
     if (
       project.cup === mitoioCup &&
       [mitoioAward, mitoioLandscapeCosts].some((url) => attachmentKey(url) === attachmentKey(attachment.url))
