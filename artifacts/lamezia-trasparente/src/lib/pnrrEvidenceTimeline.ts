@@ -52,6 +52,11 @@ const sanPietroSignedNotice =
 const anzaroCup = "C81B21003510001";
 const anzaroAdvanceAct =
   "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2390-anzaro/copia_attoesecutivo_n_1336_prop_2025_2213_1.pdf";
+const mitoioCup = "C81B21003560001";
+const mitoioDocuments =
+  "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/pnrr/pinqua/2386-mitoio/";
+const mitoioAward = mitoioDocuments + "impegno-spesa-e-presa-d-atto-dell-aq3-lamezia-terme-3-cup-c81b21003560001.pdf";
+const mitoioLandscapeCosts = mitoioDocuments + "liquidazione-spese-istruttorie-autorizzazione-paesaggistica.pdf";
 const piuServiziCup = "C81B21003520001";
 const piuServiziDocuments =
   "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2388-piu-servizi-al-territorio/";
@@ -238,6 +243,33 @@ export function buildPnrrEvidenceTimeline(
     });
   }
 
+  if (project.cup === mitoioCup) {
+    const awardDate = "2023-12-06";
+    add({
+      id: "contract-municipal-award-A020F9C675",
+      kind: "contract_award",
+      date: awardDate,
+      sortTimestamp: Date.parse(awardDate),
+      datePrecision: "day",
+      title: "Affidamento dell’appalto integrato",
+      sourceLabel: "Comune di Lamezia Terme · determina R.G. 1306/2023",
+      description: "La determina dispone l’affidamento per 4.130.439,22 € complessivi, inclusi oneri e IVA, per progettazione, indagini e lavori (CIG specifico A020F9C675, distinto dall’accordo quadro). L’atto prevede verifiche sui requisiti e non attesta stipula, consegna o pagamento.",
+      href: mitoioAward + "#page=7",
+    });
+    const landscapeCostsDate = "2025-04-08";
+    add({
+      id: "municipal-landscape-review-costs-mitoio-rg508",
+      kind: "municipal_attachment",
+      date: landscapeCostsDate,
+      sortTimestamp: Date.parse(landscapeCostsDate),
+      datePrecision: "day",
+      title: "Liquidazione per l’istruttoria paesaggistica",
+      sourceLabel: "Comune di Lamezia Terme · determina R.G. 508/2025",
+      description: "Il Comune dispone la liquidazione di 300 € per la richiesta del parere paesaggistico alla Provincia di Catanzaro. L’atto non attesta il rilascio del parere o l’avvenuto pagamento; non riguarda un avanzamento dei lavori.",
+      href: mitoioLandscapeCosts + "#page=5",
+    });
+  }
+
   if (project.cup === piuServiziCup && contractHandover) {
     // The municipal determinations refer to the specific CIG. The signed
     // notice gives the signature and handover on different dates.
@@ -391,6 +423,10 @@ export function buildPnrrEvidenceTimeline(
     if (project.cup === sanTeodoroRoadWorksCup && attachment.url === sanTeodoroRoadWorksHandover) continue;
     // Precise events replace only the matching timeline attachments.
     if (project.cup === anzaroCup && attachment.url === anzaroAdvanceAct) continue;
+    if (
+      project.cup === mitoioCup &&
+      [mitoioAward, mitoioLandscapeCosts].some((url) => attachmentKey(url) === attachmentKey(attachment.url))
+    ) continue;
     if (project.cup === piuServiziCup && (attachment.url === piuServiziAward || attachment.url === piuServiziDraft)) continue;
     const act = liquidations.get(attachmentKey(attachment.url));
     if (act) {
