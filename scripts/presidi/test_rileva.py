@@ -1,6 +1,7 @@
 """Esempi sintetici, senza richieste al portale comunale."""
 import json
 import unittest
+from copy import deepcopy
 from unittest.mock import Mock
 
 if __package__:
@@ -95,6 +96,68 @@ class RilevazioneTest(unittest.TestCase):
         self.assertTrue(all(set(x) == {"data", "id", "totale"} for x in serie["letture"]))
         with self.assertRaises(ValueError):
             r.aggiorna(serie, "2026-01-30", valori)
+
+    def test_perimetro_inatteso_e_storico_incoerente_bloccano_la_rete(self):
+        serie = {"fonti": r.FONTI_INIZIALI, "letture": []}
+        leggi = Mock()
+        with self.assertRaises(ValueError):
+            r.rileva(serie, "2026-02-01", leggi=leggi)
+        for campo, valore in [("id", "1234"), ("url", "https://altro.invalid/"),
+                              ("titolo", "Altro"), ("schede", ["DAT-01"])]:
+            errata = deepcopy(serie)
+            errata["fonti"][0][campo] = valore
+            with self.assertRaises(ValueError):
+                r.rileva(errata, "2026-02-01", estendi=True, leggi=leggi)
+        for fonti in [r.FONTI_INIZIALI[:-1], r.FONTI_INIZIALI[::-1], r.FONTI[:-1]]:
+            with self.assertRaises(ValueError):
+                r.rileva(dict(serie, fonti=fonti), "2026-02-01", estendi=True, leggi=leggi)
+        serie["letture"] = [{"data": "2026-02-01", "id": r.AGGIUNTE[0]["id"], "totale": 5}]
+        with self.assertRaises(ValueError):
+            r.rileva(serie, "2026-02-01", estendi=True, leggi=leggi)
+        leggi.assert_not_called()
+
+    def test_estensione_additiva_senza_riscritture_ne_retrodatazioni(self):
+        indice = r.Pagina("<html>" + "".join(
+            f'<a data-mainurl="{f["url"][len(r.ORIGIN):]}" data-resource="{f["titolo"]}"></a>'
+            for f in r.FONTI
+        ) + "</html>")
+        controllo = next(f["url"] for f in r.FONTI_INIZIALI if f["id"] == "4729")
+        iniziali = {f["id"] for f in r.FONTI_INIZIALI}
+        serie = {"fonti": r.FONTI_INIZIALI, "letture": []}
+        for giorno in ("2026-02-01", "2026-02-02"):
+            r.aggiorna(serie, giorno, dict.fromkeys(iniziali, 3))
+        prima = deepcopy(serie)
+
+        def simula(url):
+            if url == r.MENU:
+                return indice
+            if "/pas/-/pas/" in url:
+                return r.Pagina(f'<html><link rel="canonical" href="{url}">'
+                                '<div class="jcitygov-albo-soggetti">'
+                                '<div class="alert-info">Nessun soggetto presente</div></div></html>')
+            return r.Pagina(griglia(url, 99 if url == controllo else 0))
+
+        for errore in [controllo, r.AGGIUNTE[0]["url"]]:
+            with self.assertRaises(ValueError):
+                r.rileva(serie, giorno, estendi=True,
+                         leggi=lambda url: None if url == errore else simula(url))
+            self.assertEqual(serie, prima)
+        leggi = Mock(side_effect=simula)
+        valori, delta = r.rileva(serie, giorno, estendi=True, leggi=leggi)
+        self.assertCountEqual([c.args[0] for c in leggi.call_args_list],
+                              [r.MENU, controllo] + [f["url"] for f in r.AGGIUNTE])
+        self.assertEqual([x for x in serie["letture"] if x["id"] in iniziali], prima["letture"])
+        self.assertEqual(serie["fonti"], r.FONTI)
+        self.assertEqual(valori, {f["id"]: 0 for f in r.AGGIUNTE})
+        self.assertEqual(delta, dict.fromkeys(valori))
+        self.assertEqual([x for x in serie["letture"] if x["id"] not in iniziali],
+                         [dict(data=giorno, id=i, totale=0) for i in sorted(valori)])
+        leggi.reset_mock()
+        self.assertEqual(r.rileva(serie, giorno, estendi=True, leggi=leggi), ({}, {}))
+        leggi.assert_not_called()
+        successivi = dict.fromkeys(iniziali | set(valori), 5)
+        delta = r.aggiorna(serie, "2026-02-03", successivi)
+        self.assertEqual(delta, {i: 2 if i in iniziali else 5 for i in successivi})
 
     def test_file_pubblico(self):
         serie = json.loads(r.FILE.read_text(encoding="utf-8"))

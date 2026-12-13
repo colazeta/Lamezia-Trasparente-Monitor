@@ -7,7 +7,8 @@ import {
   ListChecks,
   LockKeyhole,
 } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
+import { richiestaPresidio } from "@/lib/presidi/richieste";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 import { PageMeta } from "@/components/seo/PageMeta";
 import "./accessoCivico.css";
@@ -47,6 +48,7 @@ type ProblemCategoryId =
   | "incompleto";
 
 type GeneratorState = {
+  presidio?: string;
   requestKind: RequestKind;
   category: ProblemCategoryId;
   requesterName: string;
@@ -207,6 +209,9 @@ function buildSubject(form: GeneratorState) {
   const item =
     form.documentTarget.trim() || "[documento/atto/progetto da indicare]";
 
+  if (form.presidio) {
+    return `${foiaRequestTypeLabels[form.requestKind]} — ${item}`;
+  }
   if (form.requestKind === "semplice") {
     return `Richiesta di accesso civico semplice: ${category.subjectPrefix} — ${item}`;
   }
@@ -247,6 +252,27 @@ function buildRequestText(form: GeneratorState) {
       : form.requestKind === "generalizzato"
         ? "chiede di ricevere copia o indicazione puntuale dei dati/documenti detenuti dall'amministrazione"
         : "chiede un chiarimento e, ove possibile, l'integrazione della pubblicazione o l'indicazione del documento completo/accessibile";
+
+  // Una traccia non presuppone che l’atto esista o che sia stato omesso.
+  if (form.presidio) {
+    return [
+      `Al ${DEFAULT_ENTE}`,
+      recipient,
+      `Oggetto: ${subject}`,
+      "",
+      `Il/La sottoscritto/a ${requester}, contattabile a ${contact}, ${legalReference}, ${requestAction} con riferimento a quanto segue.`,
+      "",
+      item,
+      `Riferimento: ${dateReference}`,
+      form.details.trim(),
+      "",
+      "La richiesta riguarda esclusivamente documenti già formati e detenuti dal Comune. È sufficiente il collegamento puntuale, se già pubblicati. Si chiede di valutare l’accesso parziale ove necessario, con oscuramento delle informazioni da proteggere.",
+      "",
+      "Distinti saluti,",
+      requester,
+      "Data: [data di invio]",
+    ].join("\n");
+  }
 
   return [
     `Destinatario: ${DEFAULT_ENTE}`,
@@ -291,8 +317,33 @@ function GeneratorSection({
   onAddDraft: (entry: FoiaRegisterEntry) => void;
 }) {
   const [form, setForm] = useState<GeneratorState>(initialGenerator);
+  const codici = new URLSearchParams(useSearch()).getAll("presidio");
+  const codice = codici.length === 1 ? codici[0] : "";
+  const traccia = richiestaPresidio(codice);
+  const [cig, setCig] = useState("");
+  const daIdentificare = traccia?.periodo === null;
+  const valido = !daIdentificare || /^[A-Z0-9]{10}$/.test(cig);
+  const modifica =
+    form.documentTarget ||
+    form.dateReference ||
+    form.details ||
+    form.recipientOffice !== DEFAULT_OFFICE;
+  function inserisciTraccia() {
+    if (!traccia || !valido) return;
+    setForm((current) => ({
+      ...current,
+      presidio: codice,
+      category: daIdentificare ? "contratto" : "atto",
+      requestKind: "generalizzato",
+      documentTarget: traccia.documento,
+      dateReference: traccia.periodo ?? `CIG ${cig}`,
+      recipientOffice: traccia.ufficio,
+      details: traccia.dettagli,
+    }));
+    document.getElementById("document-target")?.focus();
+  }
   const field = (
-    key: keyof Omit<GeneratorState, "requestKind" | "category">,
+    key: keyof Omit<GeneratorState, "requestKind" | "category" | "presidio">,
   ) => ({
     value: form[key],
     onChange: (
@@ -349,6 +400,63 @@ function GeneratorSection({
         <h2 id="generator-title" tabIndex={-1}>
           Prepara una richiesta
         </h2>
+        {traccia && (
+          <section aria-label="Traccia dal presidio" className="foia-letter">
+            <Link href={`/presidi/?scheda=${codice}`}>
+              Presìdi comunali · {codice}
+            </Link>
+            <p>{traccia.titolo}</p>
+            {form.presidio === codice ? (
+              <span role="status">
+                Traccia inserita. Verifica gli estremi, il tipo di richiesta e
+                il destinatario prima di usare la bozza.
+              </span>
+            ) : (
+              <>
+                <span>{traccia.documento}.</span>
+                {daIdentificare && (
+                  <div className="foia-fields">
+                    <label htmlFor="presidio-cig">CIG della procedura</label>
+                    <input
+                      id="presidio-cig"
+                      value={cig}
+                      autoComplete="off"
+                      aria-describedby="presidio-cig-help"
+                      onChange={(e) =>
+                        setCig(e.currentTarget.value.trim().toUpperCase())
+                      }
+                    />
+                    <small id="presidio-cig-help">
+                      Inserisci il codice di 10 lettere o cifre riportato nella
+                      fonte, senza altri dati.
+                    </small>
+                  </div>
+                )}
+                <p className="foia-quiet">
+                  Controlla prima se l’atto è già disponibile. Puoi modificare
+                  la traccia di accesso generalizzato in ogni campo.
+                </p>
+                {modifica && (
+                  <p>
+                    La traccia sostituirà i campi della richiesta. Nome e
+                    contatto restano invariati.
+                  </p>
+                )}
+                <button
+                  type="button"
+                  className="foia-action disabled:opacity-50"
+                  onClick={inserisciTraccia}
+                  disabled={!valido}
+                >
+                  {modifica
+                    ? "Sostituisci i dati della richiesta"
+                    : "Usa questa traccia"}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </button>
+              </>
+            )}
+          </section>
+        )}
         <div className="foia-fields">
           <div className="foia-choice">
             <label htmlFor="foia-category">Cosa cerchi?</label>

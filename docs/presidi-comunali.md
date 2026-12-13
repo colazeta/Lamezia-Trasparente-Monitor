@@ -14,6 +14,16 @@ Nel percorso `artifacts/lamezia-trasparente/src/lib/presidi/`, `repertorio.json`
 
 Il parametro `?scheda=APP-09` mostra la rotazione. La delibera [ANAC 335/2025, pp. 13–14](https://www.anticorruzione.it/documents/91439/279767323/Delibera%2Bn.%2B335%2Bdel%2B23%2Bluglio%2B2025.pdf/ad6a7e36-2935-d5e6-b0df-9c9d5c9fcb8d?t=1758105043603#page=13) riguarda specifici affidamenti di servizi legali nel regime previgente. L’avviso e l’elenco successivi consentono di seguire la procedura. Restano da verificare il riscontro all’Autorità e gli affidamenti effettivi. Le ricorrenze aggregate della stessa scheda riguardano un campione diverso e non confermano quel rilievo.
 
+## Usare l’osservatorio
+
+Il [quadro](https://lamezia-trasparente.pages.dev/presidi/) assegna ogni scheda a una delle tre fasce di copertura. Una fonte o una misura puntuale, anche indiretta, basta per la prima. In assenza di riscontri, si separano le lacune pubbliche dai controlli che richiedono dati interni. Una competenza descritta nel portale del Comune non attesta che l’ufficio abbia svolto il controllo. Fra i riscontri possono comparire attività riservate per cui si osserva solo la regola generale.
+
+- Nella mappa si sceglie una funzione oppure il numero della scheda. I sei percorsi di `osservatorio.ts` collegano le verifiche sugli appalti, sul riuso, sull’urbanistica, sui contributi, sui servizi pubblici e sulla prevenzione. Per esempio, nel [ciclo di un appalto](https://lamezia-trasparente.pages.dev/presidi/?vista=schede&percorso=contratto) occorre prima stabilire quali tappe riguardino lo stesso contratto. La sequenza non collega automaticamente pratiche diverse.
+- In **Schede** si combinano funzione, natura, tipo di riscontro e ricerca testuale. Il CSV comprende le sole schede filtrate, con limiti, fonti e domanda da rivolgere al Comune. Il collegamento copiato dalla singola scheda è stabile. Il testo cercato resta fuori dall’indirizzo.
+- **Salvate** conserva nel browser soltanto i codici scelti. La pagina mostra le schede correnti e offre il filtro per le variazioni dell’ultima edizione. Non c’è sincronizzazione fra dispositivi.
+- Nei casi pubblici previsti da `richieste.ts` si può aprire il generatore di accesso civico. Occorre scegliere esplicitamente la traccia e, per la singola procedura, inserire un CIG valido nel formato. Il formato non conferma l’esistenza del contratto. Verificare oggetto, ufficio, data, eventuale disponibilità online e limiti di accesso prima di usare la bozza. Nessun invio automatico. I controlli interni restano esclusi dalle tracce.
+- In [Fonti e novità](https://lamezia-trasparente.pages.dev/presidi/?vista=fonti) si confrontano le edizioni, si filtrano le rubriche e si cercano gli atti. Il conteggio dei riferimenti puntuali può superare quello degli URL distinti per scheda, ad esempio per due pagine diverse dello stesso PDF.
+
 ## Tre livelli di osservazione
 
 | Livello | Fonte e unità | Aggiornamento e limite |
@@ -31,6 +41,16 @@ In `quadro.ts` una lacuna riguarda la copertura dell’osservatorio, anche se la
 - L’estratto dei contratti dell’Albo è distinto dalla finestra corrente. Le fasi PNRR sono classificate per titolo degli allegati e includono progetti in corso. I siti di riuso non sono unità catastali. La copertura dell’estrazione degli obiettivi riguarda il lavoro dell’osservatorio. Ogni misura reca fonte, periodo, unità e limiti propri.
 - Per gli atti puntuali usare solo informazioni pubbliche pertinenti, brevi sintesi e collegamenti istituzionali. Niente copie integrali, elenchi di persone, dati di beneficiari, segnalanti, comunicazioni UIF, istruttorie antimafia o atti riservati. L’accessibilità online non autorizza ogni riuso. Non inserire mai informazioni protette nel repository, neppure nei test o nella cronologia.
 
+### Cosa cambia tra due rilevazioni
+
+La prima estensione delle rubriche da 23 a 37 usa `rileva.py --estendi`. Il comando verifica le nuove griglie insieme a una griglia di controllo, mantiene le vecchie letture e non attribuisce valori retroattivi. Una volta migrata la serie, usare il comando ordinario su tutte le rubriche. Se la rete impedisce la lettura, documentare l’errore ed evitare di presentare la vecchia misura come corrente.
+
+In `approfondimenti.ts` i titoli degli atti dell’Albo forniscono indizi sulla nomina del RUP e sulle perizie. Per i pagamenti PNRR si cercano atti con CUP univoco e un CIG interpretabile e si verifica l’abbinamento nell’estratto ANAC. Un mancato abbinamento può dipendere dalla copertura dell’estratto. L’opzione di rinnovo in un avviso non prova il rinnovo. Per i CIG e le relative annualità consultare i denominatori mostrati in scheda. Nessuno di questi confronti assegna una valutazione.
+
+`presidi:registra` rigenera l’edizione, salva in `storico.json` solo i cambiamenti del giorno di Roma e ricostruisce i dati pubblici. Rilanciare il comando nello stesso giorno aggiorna quella data. La prima osservazione non ha un confronto. Le rilevazioni deliberate senza variazioni mantengono la data. La build ordinaria può mostrare differenze sul giorno corrente ma non scrive lo storico. Dopo aver verificato il perimetro, includere lo storico nel ramo di aggiornamento insieme alle fonti. Le edizioni intermedie non registrate non sono ricostruite.
+
+`storico.ts` confronta per scheda le impronte degli indirizzi senza frammenti di pagina e parametri promozionali. L’aggiunta o rimozione di un URL riguarda il repertorio. Non data la pubblicazione, non rileva da sola una sostituzione del PDF sullo stesso URL e non prova il ritiro di un atto. Le misure si confrontano a parità di fonte, titolo, unità, periodo, perimetro descritto e denominatore. Se cambia una di queste dimensioni, si indicano l’uscita e l’ingresso di letture distinte. I conteggi per edizione coprono documenti e misure. Le serie delle rubriche e la storia delle valutazioni hanno registri indipendenti.
+
 ### Valutazioni e riesame
 
 In `valutazioni.ts` ogni unità richiede competenza, eccezioni, regola vigente al fatto, evento, termine, prova, spiegazioni, risposta e due letture distinte. I codici dei revisori sono esclusi dall’esportazione. Il validatore verifica la coerenza dei campi, la revisione resta responsabilità delle persone. Per il giudizio negativo serve un accertamento pubblico esplicito pertinente. La criticità organizzativa richiede un riscontro specifico. La maturità da 0 a 4 distingue assenza accertata, disegno, attuazione, calibrazione e riesame. Il dato mancante resta indeterminato. Nessuna somma fra presìdi.
@@ -46,8 +66,8 @@ La raccolta è separata dalla build. Il ciclo programmato avvia il raccoglitore 
 ```sh
 python -B scripts/presidi/rileva.py
 python -B -m unittest discover -s scripts/presidi
-pnpm --filter @workspace/lamezia-trasparente run presidi
-pnpm --filter @workspace/lamezia-trasparente run test src/lib/presidi src/pages/Presidi.test.tsx
+pnpm --filter @workspace/lamezia-trasparente run presidi:registra
+pnpm --filter @workspace/lamezia-trasparente run test src/lib/presidi src/pages/Presidi.test.tsx src/pages/AccessoCivico.test.tsx
 pnpm run typecheck
 pnpm run build
 ```
