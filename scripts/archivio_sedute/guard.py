@@ -14,6 +14,7 @@ import unicodedata
 
 CHUNK = 1024 * 1024
 MAGIC = b"LT-SEDUTE-" + b"VAULT-1"
+KEY_MAGIC = b"LT-SEDUTE-" + b"KEY-2\0"
 CANARY = b"LT_PRIVATE_" + b"CANARY_92751"
 PRIVATE = re.compile(r"\.(?:ltvault|ltblob|ltkey|ltrelease|ltin|sqlite\d*|pem|key)(?:$|[./~ _-])")
 MEDIA = re.compile(r"\.(?:wav|mp3|m4a|mp4|mov|webm|flac|ogg|srt|vtt|p7m)$")
@@ -29,13 +30,15 @@ SECRET = re.compile(
 )
 FIELD = re.compile(
     rb'"(version|expires|items|payload|signature|session|related|organ|origin|context|'
-    rb'visibility|provenance|basis|sha256)"\s{0,32}:'
+    rb'visibility|provenance|basis|sha256|targets|due|reference|state|phase|scope|evidence|revoked)"\s{0,32}:'
 )
 PRIVATE_SHAPES = (
     {b"version", b"expires", b"items"},
     {b"payload", b"signature"},
     {b"session", b"related", b"organ", b"origin", b"context"},
     {b"visibility", b"provenance", b"basis", b"sha256"},
+    {b"targets", b"due", b"reference", b"state"},
+    {b"phase", b"scope", b"evidence", b"revoked"},
 )
 
 
@@ -52,7 +55,7 @@ def check_name(name, build):
     if normalized.startswith("scripts/archivio_sedute/") and not build:
         file = normalized.split("/", 2)[2]
         if (not re.fullmatch(r"[a-z_][a-z0-9_]*\.py", file)
-                and file not in {"requirements.txt", "schema.sql", "inventory.mjs"}):
+                and file not in {"requirements.txt", "schema.sql", "migration_2.sql", "inventory.mjs"}):
             raise ValueError
         return
     if normalized.startswith("docs/archivio-sedute/") and not build:
@@ -81,8 +84,8 @@ def scan(stream, size, name, build):
             raise ValueError
         size -= len(block)
         data = carry + block
-        if MAGIC in data and (build or name != "scripts/archivio_sedute/vault.py"
-                              or MAGIC + b"\0" in data):
+        if KEY_MAGIC in data or (MAGIC in data and (build or name != "scripts/archivio_sedute/vault.py"
+                              or MAGIC + b"\0" in data)):
             raise ValueError
         if CANARY in data and not synthetic_test:
             raise ValueError

@@ -9,13 +9,14 @@ import sys
 import warnings
 from pathlib import Path
 
-from . import editorial, intake
+from . import activation, editorial, intake, kit
 from .privacy import detect
 from .vault import archive, keygen, private, require, save, sha, unlock
 
 ACTIONS = ("keygen", "init", "sync", "inventory", "import", "request", "requests",
            "inspect", "prepare", "preview", "approve", "reject", "withdraw", "delete",
-           "purge", "release", "ledger", "verify")
+           "purge", "release", "ledger", "verify", "readiness",
+           "allow-receipt", "allow-web", "revoke", "start-pilot", "propose-minutes")
 
 
 def password(prompt):
@@ -41,12 +42,67 @@ def show(value):
     print(json.dumps(value, ensure_ascii=True, indent=2))
 
 
+def start_pilot(args):
+    """Populate only the notice catalog and unsent cases in a fresh vault."""
+    directory = private(args.directory, True)
+    activation.environment(directory)
+    signer = private(args.key).parent
+    activation.environment(signer)
+    require(not any(directory.iterdir()) and directory != signer and signer not in directory.parents)
+    forms = kit._templates(args.input)
+    print("Nuovo deposito di produzione chiuso. Nessun verbale, invio o autorizzazione.")
+    print("Includere nelle bozze solo i punti che restano da verificare.")
+    draft = forms["pilota.ltin"]
+    draft["targets"] = [t for t in draft["targets"]
+                        if input(kit.TARGETS[t[0]]["date"] + " · includi nella bozza? [si/no] ") == "si"]
+    require(draft["targets"])
+    show(draft)
+    confirm("SOLO-BOZZE")
+    editor_secret = password("Passphrase della chiave di produzione")
+    key = unlock(args.key, editor_secret, production=True)
+    init = ("production", key.public_key().public_bytes_raw(), os.urandom(16).hex())
+    phrase = password("Nuova passphrase del deposito")
+    require(phrase != editor_secret and phrase == password("Ripeti"))
+    with archive(directory, phrase, args.actor, init) as store:
+        intake.sync(store, read(args.input))
+        intake.track(store, forms["contratto.ltin"])
+        intake.track(store, draft)
+        activation.scope(store, "receive", draft["id"])
+        status = activation.status(store)
+    show(status)
+    print("Deposito pronto per la pianificazione. Nessun invio.")
+
+
+def propose_minutes(store, doc_id, page):
+    """Avoid drafting a cleartext JSON file containing proposed editorial fields."""
+    doc = store.one("SELECT * FROM documents WHERE id=?", doc_id)
+    require(doc["request"] == kit.PILOT_ID and store.config["mode"] == "production")
+    text = editorial.extract(store, doc, page)
+    show({"text": text, "length": len(text)})
+    meta = dict(source=input("Fonte pubblica breve: "), topic=input("Tema: "),
+                context=input("Contesto: "), page=page, start=None, end=None,
+                person=None, related=[], offset=int(input("Posizione di inizio, da zero: ")),
+                length=int(input("Numero di caratteri selezionati (1-2000): ")))
+    masks = []
+    count = int(input("Numero di ulteriori omissioni manuali: "))
+    require(0 <= count <= 2000)
+    for _ in range(count):
+        masks.append(dict(kind="manual", start=int(input("Inizio relativo, incluso: ")),
+                          end=int(input("Fine relativa, esclusa: "))))
+    confirm("PROPONI")
+    return editorial.prepare(store, dict(document=doc_id, kind="minutes", metadata=meta, manual=masks))
+
+
 def command(args):
     action = args.action
+    if action == "start-pilot":
+        return start_pilot(args)
     if action == "keygen":
+        if args.mode == "production":
+            activation.environment(args.directory)
         phrase = password("Nuova passphrase del revisore")
         require(phrase == password("Ripeti"))
-        print(keygen(args.directory, phrase))
+        print(keygen(args.directory, phrase, args.mode == "production"))
         return
     init = None
     if action == "init":
@@ -54,8 +110,8 @@ def command(args):
         require(mode in {"synthetic", "production"})
         key = base64.b64decode(input("Chiave pubblica del revisore: "), validate=True)
         if mode == "production":
-            confirm("G01-VALIDATO")
-            authority = input("Rif. verbale di attivazione: ")
+            confirm("DEPOSITO-CHIUSO")
+            authority = os.urandom(16).hex()
         else:
             authority = "SYNTHETIC"
         init = (mode, key, authority)
@@ -65,12 +121,31 @@ def command(args):
     result = None
     with archive(args.directory, phrase, args.actor, init) as store:
         print("Ambiente", store.config["mode"])
-        if action in ("approve", "release"):
+        if action in ("approve", "release", "allow-receipt", "allow-web"):
             require(private(args.key).parent != store.base)
             editor_secret = password("Passphrase del revisore")
             require(editor_secret != phrase)
-            editor = unlock(args.key, editor_secret)
-        if action == "sync":
+            editor = unlock(args.key, editor_secret, store.config["mode"] == "production")
+        if action == "readiness":
+            show(activation.status(store))
+        elif action in ("allow-receipt", "allow-web"):
+            reception = action == "allow-receipt"
+            phase = "receive" if reception else "web"
+            show(activation.scope(store, phase, args.id))
+            if not reception:
+                show(editorial.preview(store, args.id))
+            print("Solo dopo la decisione del titolare. Inserire riferimenti privati, senza generalità.")
+            code = input("Codice univoco della decisione: ")
+            criteria = activation.RECEIVE if reception else activation.WEB
+            evidence = {k: input(label + " · riferimento: ") for k, label in criteria.items()}
+            days = int(input("Validità della ricezione in giorni (1-90): ")) if reception else 1
+            confirm("AUTORIZZA-RICEZIONE" if reception else "AUTORIZZA-WEB")
+            print("Termine UTC", activation.grant(store, editor, phase, args.id, code, evidence, days))
+        elif action == "revoke":
+            confirm("REVOCA")
+            show(activation.revoke(store, args.id, input("Rif. motivazione: ")))
+            print("Bloccare il canale pubblico o sostituire subito l’edizione. Verificare anche la cancellazione.")
+        elif action == "sync":
             intake.sync(store, read(args.input))
         elif action == "inventory":
             show(intake.inventory(store))
@@ -89,6 +164,8 @@ def command(args):
             else:
                 body = editorial.extract(store, doc, args.page)
                 show({"text": body, "length": len(body), "findings": detect(body)})
+        elif action == "propose-minutes":
+            show(propose_minutes(store, args.id, args.page))
         elif action == "prepare":
             show(editorial.prepare(store, read(args.input)))
         elif action == "preview":
@@ -114,7 +191,8 @@ def command(args):
         elif action == "ledger":
             for query in ("SELECT * FROM events ORDER BY seq",
                           "SELECT item,actor,action,digest,reason,at,until,checks FROM decisions ORDER BY id",
-                          "SELECT id,document,kind,digest,state,policy FROM items"):
+                          "SELECT id,document,kind,digest,state,policy FROM items",
+                          "SELECT code,phase,target,scope,actor,at,until,evidence,revoked,reason FROM authorisations"):
                 show([dict(r) for r in store.db.execute(query)])
         elif action == "release":
             outbox = private(args.outbox, True)

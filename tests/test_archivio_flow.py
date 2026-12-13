@@ -12,7 +12,7 @@ from unittest.mock import patch
 from cryptography.exceptions import InvalidSignature, InvalidTag
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from scripts.archivio_sedute import editorial as ed, intake
+from scripts.archivio_sedute import activation, editorial as ed, intake
 from scripts.archivio_sedute.vault import archive, b64, keygen, now, private, sha, unlock
 
 HIDDEN = "LT_PRIVATE_CANARY_92751"
@@ -255,13 +255,25 @@ class Flow(unittest.TestCase):
             intake.sync(s,[SESSION])
             ed.approve(s,self.key,decision(self.fixture(s)))
             synthetic = ed.release(s,self.key)
-        with tempfile.TemporaryDirectory() as isolated:
+        with tempfile.TemporaryDirectory() as isolated, patch.object(
+                activation.workstation, "check", return_value={"simulation": True}):
             with archive(isolated,self.secret,"tester",("production",self.pub,"TEST-ONLY")) as s:
-                fake = dict(SESSION,id="albo-test",url="https://albo.tinnvision.cloud/test")
+                fake = dict(SESSION,id="albo-test",url="https://albo.tinnvision.cloud/test",status="svolta")
                 intake.sync(s,[fake])
-                doc, = intake.ingest(s,self.inbox,[self.record(session=fake["id"])])
+                case = dict(id="TEST-CASE", targets=[[fake["id"], "transcript"]],
+                            reference="TEST-REF", due="2030-01-02", state="draft")
+                intake.track(s, case)
+                activation.grant(s, self.key, "receive", case["id"], "TEST/2",
+                                 {k:"TEST-LOCAL" for k in activation.RECEIVE}, 20)
+                for state in ("sent","received"):
+                    intake.track(s, dict(case, state=state))
+                doc, = intake.ingest(s,self.inbox,[self.record(session=fake["id"], request=case["id"])])
                 approved = decision(ed.prepare(s,self.draft(doc)))
                 ed.approve(s,self.key,approved)
+                with self.assertRaises(ValueError):
+                    ed.release(s,self.key)
+                activation.grant(s, self.key, "web", approved["item"], "TEST-RELEASE",
+                                 {k:"TEST-WEB" for k in activation.WEB}, 1)
                 first = ed.release(s,self.key)
                 ed.withdraw(s,approved["item"],"TEST-REMOVE")
                 second = ed.release(s,self.key)
