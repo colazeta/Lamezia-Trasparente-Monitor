@@ -67,6 +67,9 @@ def track(store, change):
     old = store.db.execute("SELECT state FROM requests WHERE id=?", (key,)).fetchone()
     require(state in STATES[old[0]] if old else state == "draft")
     require(due or state not in {"sent", "review"})
+    if old and store.config["mode"] == "production":
+        targets = store.db.execute("SELECT session,kind FROM requested WHERE request=?", (key,))
+        require(sorted(map(tuple, change["targets"])) == sorted(map(tuple, targets)))
     require(type(change["targets"]) is list and (change["targets"] or key.startswith("CIG-")))
     stamp = now()
     store.db.execute("""
@@ -114,20 +117,32 @@ def ingest(store, inbox, rows):
         stamp = stamp.astimezone(timezone.utc).replace(microsecond=0)
         expiry = (stamp + timedelta(days=r["days"])).isoformat()
         require(stamp <= now() and expiry > now().isoformat())
+        from .activation import admission
+        clearance = admission(store, r, stamp, Path(inbox))
+        if clearance:
+            expiry = min(expiry, clearance["until"])
         if r["parent"] is not None:
             parent = store.one("SELECT * FROM documents WHERE id=? AND session=? AND parent IS NULL",
                                r["parent"], s["id"])
             require(parent["expires"] > now().isoformat())
+            if clearance:
+                require(parent["clearance"] == clearance["code"])
             expiry = min(expiry, parent["expires"])
             if parent["visibility"] != "public":
                 require(r["visibility"] != "public")
         doc = uuid.uuid4().hex
         size, digest, key = store.store_file(Path(inbox) / r["file"], doc)
         require(r["sha256"] == digest)
-        store.db.execute("INSERT INTO documents VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+        store.db.execute("INSERT INTO documents VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
             doc, s["id"], r["kind"], r["origin"], fmt, r["visibility"], stamp.isoformat(),
             ref(r["provenance"]), ref(r["basis"]), r["parent"], r["request"], expiry,
-            size, digest, key, s["hash"]))
+            size, digest, key, s["hash"], clearance and clearance["code"]))
+        if clearance:
+            from .kit import PILOT_ID
+            if r["request"] == PILOT_ID:
+                from .editorial import extract
+                # Check all pages before the encrypted transaction can commit.
+                extract(store, store.one("SELECT * FROM documents WHERE id=?", doc), 1)
         store.event("ingest", doc)
         ids.append(doc)
     return ids
