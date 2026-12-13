@@ -23,6 +23,7 @@ const OFFICE_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/modifica-t
 const AEP_CHECKED_DATE = "2026-12-11";
 const AEP_DEADLINE_DATE = "2026-12-25";
 const AEP_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/contributi-per-gli-eventi-occorsi-negli-anni-2023-e-2024-a-favore-delle-attivita-economiche-e-produttive";
+const AEP_FORMS = "https://www.regione.calabria.it/wp-content/uploads/2026/11/modulistica-AEP.zip";
 const AEP_REGION = "https://www.regione.calabria.it/o-c-d-p-c-n-1219-del-18-settembre-2026-disposizioni-operative-a-definire-le-modalita-di-applicazione-delle-procedure-contenute-nellordinanza-del-capo-del-dipartimento-della-protez/";
 const SERVICE_FRAGMENT_IDS = {
   card: "civic-service-notice",
@@ -223,12 +224,20 @@ function BusinessDamageContributionNotice() {
         Occorre presentare una nuova domanda al Comune entro{" "}
         <time dateTime={AEP_DEADLINE_DATE}>venerdì 25 dicembre 2026</time>.
       </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <strong className="text-foreground">Da preparare:</strong> domanda C.1, dichiarazione
+        sostitutiva e perizia asseverata. Se alla data della domanda i lavori sono stati
+        eseguiti e la spesa sostenuta, allega anche il modulo di rendicontazione.
+      </p>
       <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={AEP_FORMS}>
+          Scarica i moduli della Regione (ZIP) <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
         <a className={sourceClass} href={AEP_NOTICE}>
           Avviso del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
         <a className={sourceClass} href={AEP_REGION}>
-          Moduli e istruzioni della Regione <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+          Istruzioni della Regione <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
       </div>
     </section>

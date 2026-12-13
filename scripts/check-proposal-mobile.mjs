@@ -979,8 +979,16 @@ try {
         card.querySelector("time")?.dateTime === "2026-12-25" && card.querySelectorAll("a").length === 2);
     `, [aep]));
     await checkLayout(aep + ' a[href*="contributi-per-gli-eventi-occorsi"]');
-    await checkLayout(aep + ' a[href^="https://www.regione.calabria.it/"]');
-    console.log("Mobile Chrome 390px: business damage deadline, prior C1 and two reachable official links.");
+    await checkLayout(aep + ' a[href="https://www.regione.calabria.it/wp-content/uploads/2026/11/modulistica-AEP.zip"]');
+    await checkLayout(aep + ' a[href^="https://www.regione.calabria.it/o-c-d-p-c-"]');
+    await until("Business damage form kit and conditional documentation", () => run(`
+      const card = document.querySelector(arguments[0]);
+      const firstLink = card?.querySelector("a");
+      return firstLink?.textContent.includes("Scarica i moduli della Regione") &&
+        card.innerText.includes("perizia asseverata") &&
+        card.innerText.includes("la spesa sostenuta");
+    `, [aep]));
+    console.log("Mobile Chrome 390px: business damage deadline, prior C1, documents and direct regional form kit.");
   } finally {
     await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: officesClock.identifier });
   }
