@@ -1,6 +1,6 @@
 import type { PnrrViewProject } from "@/data/lameziaPnrr";
 import { getRelatedMunicipalAttachment } from "@/lib/pnrrRelatedMunicipalAttachments";
-import { pnrrLiquidations } from "./pnrrSpending";
+import { nikeSurveyLiquidation, pnrrLiquidations } from "./pnrrSpending";
 
 export type PnrrEvidenceDatePrecision = "day" | "year";
 
@@ -222,6 +222,20 @@ export function buildPnrrEvidenceTimeline(
   }
 
   if (project.cup === nikeBuildingCup) {
+    const act = nikeSurveyLiquidation;
+    const gross = act.amount.toLocaleString("it-IT", { minimumFractionDigits: 2 });
+    add({
+      id: "albo-nike-survey-2026-4080",
+      kind: "albo_publication",
+      date: act.date,
+      sortTimestamp: Date.parse(act.date),
+      datePrecision: "day",
+      title: "Disposta la liquidazione per indagini e rilievi di progettazione",
+      sourceLabel: act.source,
+      description: `${gross} € IVA inclusa per rilievo topografico, sondaggi geologici e prove di laboratorio (CIG B4A8CE6CE1). È una spesa per servizi, non un SAL dei lavori. L’atto non attesta l’avvenuto pagamento.`,
+      href: act.url,
+    });
+
     // The signed Giunta act (p. 3) recites these building milestones
     // separately from the municipal exterior project it approves (pp. 4–5).
     const addNikeEvent = (
@@ -534,6 +548,7 @@ export function buildPnrrEvidenceTimeline(
   }
 
   for (const document of project.documents) {
+    if (project.cup === nikeBuildingCup && document.publicId === "albo-2026-4080") continue;
     const publicationDate = parseExactDate(document.pubStart);
     if (!publicationDate) {
       undatedEvidenceCount += 1;
