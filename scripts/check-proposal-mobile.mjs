@@ -911,6 +911,30 @@ try {
   `));
   console.log("Mobile Chrome 390px: copy and reopen the correct official-source-linked commission agenda without sharing the archive search.");
 
+  await request(`${session}/url`, "POST", { url: app + "/albo/" });
+  const publishedDecisionsShortcut = 'header a[href="/delibere?fonte=albo"]';
+  await until("Published delibere are reachable from the Albo header", () => has(publishedDecisionsShortcut));
+  await checkLayout(publishedDecisionsShortcut);
+  assert.equal(await run(`
+    const r = document.querySelector(arguments[0]).getBoundingClientRect();
+    return r.top >= 0 && r.bottom <= innerHeight;
+  `, [publishedDecisionsShortcut]), true, "The Delibere shortcut must be in the first viewport");
+  await tap(publishedDecisionsShortcut);
+  await until("Delibere opens with the official Albo document filter", () => run(`
+    const source = document.querySelector('select[aria-label="Filtra per fonte"]');
+    return location.pathname.replace(/\\/$/, "") === "/delibere" &&
+      new URLSearchParams(location.search).get("fonte") === "albo" &&
+      source?.value === "albo" &&
+      document.querySelector("main h1")?.textContent.toLowerCase().includes("delibere");
+  `));
+  await request(`${session}/back`, "POST", {});
+  await until("Back returns to the independent Albo and official source link", () => run(`
+    return location.pathname.replace(/\\/$/, "") === "/albo" &&
+      Boolean(document.querySelector('header a[href*="trasparenza-valutazione-merito.it"]')) &&
+      Boolean(document.querySelector(arguments[0]));
+  `, [publishedDecisionsShortcut]));
+  console.log("Mobile Chrome 390px: from the Albo header to source-filtered Delibere in one tap, with return to Albo.");
+
   const voucherDay = await cdp("Page.addScriptToEvaluateOnNewDocument", {
     source: `if (location.pathname.replace(/\\/$/, "") === "/albo") {
       const actualDate = Date;
