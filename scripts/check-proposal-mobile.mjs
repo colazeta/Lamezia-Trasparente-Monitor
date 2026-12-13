@@ -1614,6 +1614,10 @@ try {
             label.scrollWidth <= label.clientWidth + 1;
         }),
         partial: root.innerText.includes("Totale parziale"),
+        expectedPartial: [...list.children].some(row => {
+          const coverage = row.querySelector("span.block")?.textContent.match(/(\\d+)\\s*\\/\\s*(\\d+) giorni/);
+          return coverage && Number(coverage[1]) < Number(coverage[2]);
+        }),
         source: root.innerText.includes("non misure di un pluviometro locale")
       };
     `, [rainRegion, rainMonths]);
@@ -1623,7 +1627,8 @@ try {
     assert.equal(metrics.observed, 12);
     assert.ok(metrics.reference > 0 && metrics.width > 0 && metrics.widthDifference <= 1,
       "All rainfall bars, including the climate normal, must use the same physical track width");
-    assert.ok(metrics.partial && metrics.source, "Current-year partial coverage and source limits must remain visible");
+    assert.equal(metrics.partial, metrics.expectedPartial, "Partial coverage must match the month counts");
+    assert.ok(metrics.source, "Source limits must remain visible");
     console.log("Precipitation monthly layout " + expectedViewport + ": " + JSON.stringify(metrics));
   }
   await checkRainLayout("mobile");
@@ -1763,6 +1768,14 @@ try {
   console.log("Desktop Chrome keyboard: native Tab, Shift+Tab and Enter on both civic links, with focus-visible state and evidence preserved.");
 
   await request(session + "/url", "POST", { url: app + climatePath });
+  await until("Desktop climate year selector", () => has('select[aria-label="Anno del dataset climatico"]'));
+  assert.equal(await run(`
+    const year = document.querySelector('select[aria-label="Anno del dataset climatico"]');
+    year.value = "2026";
+    year.dispatchEvent(new Event('change', { bubbles: true }));
+    return year.value;
+  `), "2026");
+  await until("Desktop rainfall 2026", () => run('return document.getElementById("precipitation-series-title")?.textContent.includes("2026")'));
   await checkRainLayout("desktop");
   await clickDesktop(rainDaily);
   await until("Daily rainfall on desktop", () => has(rainDays));
@@ -1781,6 +1794,14 @@ try {
   await clickDesktop(rainMonthly);
   await checkRainLayout("desktop");
   await request(session + "/refresh", "POST", {});
+  await until("Climate year selector after refresh", () => has('select[aria-label="Anno del dataset climatico"]'));
+  assert.equal(await run(`
+    const year = document.querySelector('select[aria-label="Anno del dataset climatico"]');
+    year.value = "2026";
+    year.dispatchEvent(new Event('change', { bubbles: true }));
+    return year.value;
+  `), "2026");
+  await until("Desktop rainfall 2026 after refresh", () => run('return document.getElementById("precipitation-series-title")?.textContent.includes("2026")'));
   await checkRainLayout("desktop");
   assert.equal(new URL(await request(session + "/url")).searchParams.get("dataset"), "lamezia-climate-daily");
   await clickDesktop("#opendata-dataset-navigation button");
