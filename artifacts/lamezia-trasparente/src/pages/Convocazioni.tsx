@@ -13,6 +13,8 @@ import {
   Vote,
   Link2,
   ClipboardList,
+  BookOpen,
+  ArrowUpRight,
 } from "lucide-react";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 
@@ -266,6 +268,14 @@ export function Convocazioni() {
       description="Il calendario è parziale. Una convocazione non conferma che la seduta si sia svolta."
       related={{ href: "/organi", label: "Chi siede in Consiglio e nelle commissioni" }}
     >
+      <Link
+        href="/archivio-sedute"
+        className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary/5 px-3 text-sm font-semibold text-primary hover:underline"
+      >
+        <BookOpen size={18} aria-hidden="true" />
+        Archivio consiliare · verbali e interventi
+        <ArrowUpRight size={17} aria-hidden="true" />
+      </Link>
       <ReviewedSessionsArchive
         showAdvancedFilters={hasSupplementarySessions}
         upcoming={

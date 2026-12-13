@@ -2230,6 +2230,7 @@ export interface OdgPoint {
 }
 
 export type SedutaDetail = Publication & ({
+  /** Always false here. Summary is null and both interventions and votes are empty. */
   hasReport: boolean;
   /** @nullable */
   summary: string | null;
@@ -2310,6 +2311,7 @@ export interface Seduta {
   date: string | null;
   /** @nullable */
   agenda: string | null;
+  /** Always false on this legacy endpoint, independent of the signed archive. */
   hasReport: boolean;
   /** @nullable */
   publicationId: number | null;
@@ -2328,19 +2330,6 @@ export type OrganoDetail = Organo & {
   terms: OrganoTerm[];
   sedute: Seduta[];
 };
-
-export type SedutaReportInputInterventionsItem = {
-  /** @minLength 1 */
-  speakerName: string;
-  speakerRole?: string;
-  /** @minLength 1 */
-  content: string;
-};
-
-export interface SedutaReportInput {
-  summary?: string;
-  interventions: SedutaReportInputInterventionsItem[];
-}
 
 export interface SetPublicationBriefInput {
   /** Hand-written "In breve" summary. A non-empty value sets briefManual=true; an empty/whitespace value clears the summary and re-enables automatic generation. */
@@ -2785,6 +2774,8 @@ export type DeliberaVotesTally = {
 };
 
 export interface DeliberaVotes {
+  /** False means counts are placeholders for compatibility, not evidence that no vote took place. */
+  votesAvailable: boolean;
   delibera: Publication;
   tally: DeliberaVotesTally;
   votes: DeliberaVoteEntry[];
@@ -2841,6 +2832,11 @@ export interface OfficialInput {
   activities?: OfficialInputActivitiesItem[];
   remunerations?: OfficialInputRemunerationsItem[];
   declarations?: OfficialInputDeclarationsItem[];
+  /**
+     * Legacy field. Non-empty input is rejected.
+     * @deprecated
+     * @maxItems 0
+     */
   votes?: OfficialInputVotesItem[];
 }
 

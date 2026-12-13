@@ -16,6 +16,7 @@
   "/amministratori/:id": "Persone e organi",
   "/convocazioni": "Sedute",
   "/convocazioni/:id": "Sedute",
+  "/archivio-sedute": "Sedute",
   "/performance": "Risultati",
   "/performance/:id": "Risultati",
   "/performance/confronta": "Risultati",
