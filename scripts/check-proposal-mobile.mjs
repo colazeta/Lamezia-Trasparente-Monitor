@@ -660,6 +660,21 @@ try {
   await checkLayout(`${intercityHoliday} a[href="https://www.trenitalia.com/it.html"]`);
   console.log("Mobile Chrome 390px: holiday Intercity directions and two reachable operator links.");
 
+  const railShortcuts = 'ul[aria-label="Orari ferroviari e avvisi ufficiali"]';
+  await until("Date-based train search precedes the Paola works and is distinct from live departures", () => run(`
+    const shortcuts = document.querySelector(arguments[0]);
+    const work = document.querySelector('[aria-labelledby="opendata-paola-rail-works"]');
+    const links = Array.from(shortcuts?.querySelectorAll('a') ?? []);
+    return Boolean(innerWidth === 390 && links.length === 3 && work &&
+      (shortcuts.compareDocumentPosition(work) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      links[0].textContent.includes("Cerca un treno per data") &&
+      links[1].textContent.includes("Partenze in tempo reale da Lamezia Centrale") &&
+      links[1].href.includes("PlaceId=75"));
+  `, [railShortcuts]));
+  await checkLayout(railShortcuts + ' a[href="https://www.trenitalia.com/it.html"]');
+  await checkLayout(railShortcuts + ' a[href*="PlaceId=75"]');
+  console.log("Mobile Chrome 390px: direct official plan-by-date and live rail-board links appear before the local works.");
+
   const paolaWorks = 'section[aria-labelledby="opendata-paola-rail-works"]';
   await until("The Paola replacement-bus notice shows the exact transfer stop and works dates", () => run(`
     const notice = document.querySelector(arguments[0]);
