@@ -36,6 +36,7 @@
   "/archivio-proposte": "Proposte e valutazioni",
   "/interventi-locali": "Proposte e valutazioni",
   "/interventi-locali/:id": "Proposte e valutazioni",
+  "/presidi": "Verifiche civiche",
   "/monitoraggio": "Verifiche civiche",
   "/monitoraggio/nuovo": "Verifiche civiche",
   "/monitoraggio/:id": "Verifiche civiche",

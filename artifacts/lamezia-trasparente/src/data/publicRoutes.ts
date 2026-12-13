@@ -188,6 +188,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   },
   { path: "/accesso-civico", rationale: "Guida pubblica sull'accesso civico." },
   {
+    path: "/presidi",
+    rationale: "Controlli comunali, obblighi, scelte e relative evidenze.",
+  },
+  {
     path: "/monitoraggio",
     rationale: "Indice pubblico del monitoraggio civico.",
   },

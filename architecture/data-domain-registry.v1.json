@@ -2553,6 +2553,31 @@
         "staticPaths": []
       },
       {
+        "id": "/presidi",
+        "label": "Presìdi comunali",
+        "domain": "monitoring",
+        "concepts": [
+          "monitoring_case",
+          "indicator",
+          "observation",
+          "evidence",
+          "evaluation"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Verifiche civiche",
+        "routes": [
+          "/presidi"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/lib/presidi/edizione.ts",
+          "scripts/presidi/rileva.py"
+        ],
+        "note": "La raccolta distingue gli indicatori, le fonti pubbliche e le verifiche di singoli requisiti con riesame redazionale.",
+        "staticPaths": []
+      },
+      {
         "id": "/monitoraggio",
         "label": "Segnalazioni e monitoraggio",
         "domain": "monitoring",

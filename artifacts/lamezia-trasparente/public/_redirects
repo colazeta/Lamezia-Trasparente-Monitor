@@ -34,6 +34,8 @@
 /beni-confiscati/*    /index.html    200
 /accesso-civico    /accesso-civico/    301
 /accesso-civico/*    /index.html    200
+/presidi    /presidi/    301
+/presidi/*    /index.html    200
 /monitoraggio    /monitoraggio/    301
 /monitoraggio/*    /index.html    200
 /promessometro    /promessometro/    301

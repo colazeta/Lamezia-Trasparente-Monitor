@@ -37,6 +37,7 @@ const AttiFondamentali = lazyNamed(() => import("./pages/AttiFondamentali"), "At
 const BeniConfiscati = lazyNamed(() => import("./pages/BeniConfiscati"), "BeniConfiscati");
 const BeneConfiscatoDetail = lazyNamed(() => import("./pages/BeneConfiscatoDetail"), "BeneConfiscatoDetail");
 const AccessoCivico = lazyNamed(() => import("./pages/AccessoCivico"), "AccessoCivico");
+const Presidi = lazyNamed(() => import("./pages/Presidi"), "Presidi");
 const Monitoraggio = lazyNamed(() => import("./pages/Monitoraggio"), "Monitoraggio");
 const MonitoraggioDetail = lazyNamed(() => import("./pages/MonitoraggioDetail"), "MonitoraggioDetail");
 const MonitoraggioNuovo = lazyNamed(() => import("./pages/MonitoraggioNuovo"), "MonitoraggioNuovo");
@@ -206,6 +207,12 @@ export function Router() {
                 component={BeneConfiscatoDetail}
               />
               <Route path="/accesso-civico" component={AccessoCivico} />
+              <PublicRouteWithMeta
+                path="/presidi"
+                component={Presidi}
+                title="Presìdi comunali"
+                description="I controlli del Comune di Lamezia Terme, gli atti disponibili e le domande ancora aperte su appalti, territorio, servizi e organizzazione."
+              />
               <PublicRouteWithMeta
                 path="/monitoraggio"
                 component={Monitoraggio}
