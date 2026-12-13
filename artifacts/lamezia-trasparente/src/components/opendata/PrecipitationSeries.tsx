@@ -18,7 +18,7 @@ function Bar({ value, maximum, reference = false }: {
   reference?: boolean;
 }) {
   return (
-    <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-sm bg-muted">
+    <div aria-hidden="true" data-precipitation-track={reference ? "normal" : "observed"} className="h-2.5 overflow-hidden rounded-sm bg-muted">
       {value !== null ? (
         <div
           className={`h-full rounded-sm ${reference ? "bg-muted-foreground" : "bg-primary"}`}
@@ -76,8 +76,8 @@ export function PrecipitationSeries({
       {mode === "monthly" ? (
         <>
           <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            Barre su una scala comune in mm: precipitazioni del mese e normale 1991–2020
-            (media dei 30 totali mensili completi). Nessun confronto con mesi incompleti.
+            Scala comune: 0–{mm(monthlyMax)}. Normale 1991–2020: media dei 30 totali mensili completi.
+            Nessun confronto con mesi incompleti.
           </p>
           <ul aria-label="Totali mensili delle precipitazioni" className="mt-3 divide-y divide-border">
             {summary.map((item) => (
@@ -90,14 +90,14 @@ export function PrecipitationSeries({
                   </span>
                 </div>
                 <div className="min-w-0 space-y-2">
-                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+                  <div className="grid grid-cols-[minmax(0,1fr)_8.5rem] items-center gap-2">
                     <Bar value={item.total} maximum={monthlyMax} />
-                    <span className="text-xs tabular-nums text-foreground">{mm(item.total)}</span>
+                    <span className="text-right text-xs tabular-nums text-foreground">{mm(item.total)}</span>
                   </div>
                   {item.normal !== null ? (
-                    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+                    <div className="grid grid-cols-[minmax(0,1fr)_8.5rem] items-center gap-2">
                       <Bar value={item.normal} maximum={monthlyMax} reference />
-                      <span className="text-xs tabular-nums text-muted-foreground">Normale {mm(item.normal)}</span>
+                      <span className="text-right text-xs tabular-nums text-muted-foreground">Normale {mm(item.normal)}</span>
                     </div>
                   ) : null}
                 </div>
@@ -119,10 +119,10 @@ export function PrecipitationSeries({
           </p>
           <ul aria-label="Precipitazioni giornaliere del mese" className="mt-3 divide-y divide-border">
             {selected.days.map((day) => (
-              <li key={day.date} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-2 py-2 text-sm">
+              <li key={day.date} className="grid grid-cols-[2rem_minmax(0,1fr)_7rem] items-center gap-2 py-2 text-sm">
                 <time dateTime={day.date}>{Number(day.date.slice(-2))}</time>
                 <Bar value={day.millimeters} maximum={dailyMax} />
-                <span className="tabular-nums">{mm(day.millimeters)}</span>
+                <span className="text-right tabular-nums">{mm(day.millimeters)}</span>
               </li>
             ))}
           </ul>

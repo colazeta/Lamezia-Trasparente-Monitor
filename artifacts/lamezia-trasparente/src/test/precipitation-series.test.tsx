@@ -58,6 +58,20 @@ describe("precipitation series", () => {
     expect(within(list).getAllByText("Non disponibile")).toHaveLength(29);
   });
 
+  it("uses a single scale for observed and reference bars across months", () => {
+    const reference = Array.from({ length: 30 }, (_, i) => monthRecords(1991 + i, 1, 1)).flat();
+    render(<PrecipitationSeries year={2026} records={[...reference, ...monthRecords(2026, 1, 2)]} />);
+    const section = screen.getByRole("region", { name: "Precipitazioni · 2026" });
+    const tracks = within(section).getByRole("list", { name: "Totali mensili delle precipitazioni" })
+      .querySelectorAll("[data-precipitation-track]");
+    const observed = tracks[0];
+    const normal = tracks[1];
+    expect(observed.firstElementChild).toHaveStyle({ width: "100%" });
+    expect(normal.firstElementChild).toHaveStyle({ width: "50%" });
+    expect(observed.parentElement?.className).toContain("grid-cols-[minmax(0,1fr)_8.5rem]");
+    expect(normal.parentElement?.className).toBe(observed.parentElement?.className);
+  });
+
   it("shows the precipitation series in the actual climate card and follows its year selector", () => {
     render(<ClimateTerritoryDatasetCard />);
     expect(screen.getByRole("region", { name: /Precipitazioni ·/ })).toBeVisible();

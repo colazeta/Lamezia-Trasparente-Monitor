@@ -1587,6 +1587,68 @@ try {
   await checkLayout(octoberClimate + ' a[href*="arpacal.it"]');
   console.log("Mobile Chrome 390px: October regional comparison with distinct grid and ARPACAL sources.");
 
+  const rainRegion = 'section[aria-labelledby="precipitation-series-title"]';
+  const rainMonths = rainRegion + ' ul[aria-label="Totali mensili delle precipitazioni"]';
+  const rainDays = rainRegion + ' ul[aria-label="Precipitazioni giornaliere del mese"]';
+  const rainDaily = rainRegion + ' button:nth-of-type(2)';
+  const rainMonthly = rainRegion + ' button:first-of-type';
+  async function checkRainLayout(expectedViewport) {
+    await until("Monthly precipitation chart", () => has(rainMonths));
+    const metrics = await run(`
+      const root = document.querySelector(arguments[0]);
+      const list = document.querySelector(arguments[1]);
+      const widths = [...list.querySelectorAll('[data-precipitation-track]')]
+        .map(bar => bar.getBoundingClientRect().width);
+      const labels = [...list.querySelectorAll('li span')];
+      return {
+        viewport: innerWidth,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        rows: list.children.length,
+        observed: list.querySelectorAll('[data-precipitation-track="observed"]').length,
+        reference: list.querySelectorAll('[data-precipitation-track="normal"]').length,
+        width: Math.min(...widths),
+        widthDifference: Math.max(...widths) - Math.min(...widths),
+        labelsVisible: labels.every(label => {
+          const r = label.getBoundingClientRect();
+          return r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1 &&
+            label.scrollWidth <= label.clientWidth + 1;
+        }),
+        partial: root.innerText.includes("Totale parziale"),
+        source: root.innerText.includes("non misure di un pluviometro locale")
+      };
+    `, [rainRegion, rainMonths]);
+    assert.ok(expectedViewport === "mobile" ? metrics.viewport === 390 : metrics.viewport >= 1200);
+    assert.ok(metrics.overflow <= 1 && metrics.labelsVisible, "Rainfall labels must fit without horizontal overflow");
+    assert.equal(metrics.rows, 12);
+    assert.equal(metrics.observed, 12);
+    assert.ok(metrics.reference > 0 && metrics.width > 0 && metrics.widthDifference <= 1,
+      "All rainfall bars, including the climate normal, must use the same physical track width");
+    assert.ok(metrics.partial && metrics.source, "Current-year partial coverage and source limits must remain visible");
+    console.log("Precipitation monthly layout " + expectedViewport + ": " + JSON.stringify(metrics));
+  }
+  await checkRainLayout("mobile");
+  await checkLayout(rainDaily);
+  await checkLayout(rainMonthly);
+  await tap(rainDaily);
+  await until("Daily rainfall on mobile", () => has(rainDays));
+  await checkLayout(rainRegion + " select");
+  assert.equal(await run(`
+    const select = document.querySelector(arguments[0] + " select");
+    select.value = "2";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    return select.value;
+  `, [rainRegion]), "2");
+  await until("February daily rainfall", () => run(`
+    const list = document.querySelector(arguments[0]);
+    return list?.children.length === 28 &&
+      list.querySelector("time")?.dateTime === "2026-02-01" &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `, [rainDays]));
+  await tap(rainMonthly);
+  await checkRainLayout("mobile");
+  console.log("Mobile Chrome 390px: precipitation monthly/daily touch navigation, month selection and equal chart scale.");
+
+
   await request(session + "/url", "POST", {
     url: app + "/interventi-locali/allegheny-county-discounted-fares-pilot-2022",
   });
@@ -1699,6 +1761,35 @@ try {
   await pressKey("\uE007");
   await checkDossier();
   console.log("Desktop Chrome keyboard: native Tab, Shift+Tab and Enter on both civic links, with focus-visible state and evidence preserved.");
+
+  await request(session + "/url", "POST", { url: app + climatePath });
+  await checkRainLayout("desktop");
+  await clickDesktop(rainDaily);
+  await until("Daily rainfall on desktop", () => has(rainDays));
+  assert.equal(await run(`
+    const select = document.querySelector(arguments[0] + " select");
+    select.value = "2";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    return select.value;
+  `, [rainRegion]), "2");
+  await until("February daily rainfall on desktop", () => run(`
+    const list = document.querySelector(arguments[0]);
+    return list?.children.length === 28 &&
+      list.querySelector("time")?.dateTime === "2026-02-01" &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `, [rainDays]));
+  await clickDesktop(rainMonthly);
+  await checkRainLayout("desktop");
+  await request(session + "/refresh", "POST", {});
+  await checkRainLayout("desktop");
+  assert.equal(new URL(await request(session + "/url")).searchParams.get("dataset"), "lamezia-climate-daily");
+  await clickDesktop("#opendata-dataset-navigation button");
+  await until("Return to the climate dataset catalog", async () =>
+    new URL(await request(session + "/url")).searchParams.get("tema") === "climate-territory" &&
+    !new URL(await request(session + "/url")).searchParams.has("dataset") &&
+    await has("#opendata-open-lamezia-climate-daily"));
+  console.log("Desktop Chrome: precipitation layout, daily/monthly controls, shared dataset refresh and return to catalog.");
+
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();
