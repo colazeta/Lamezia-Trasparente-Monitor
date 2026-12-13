@@ -627,6 +627,27 @@ try {
   `, [tripHeading]);
   await until("A tap lands on the travel heading below the sticky navigation", atTravelHeading);
   console.log("Mobile Chrome 390px: one tap skips from the Mobility datasets to travel notices and avoids the sticky navigation.");
+  const shuttleTickets = 'ul[aria-label="Biglietti della navetta 90"]';
+  await until("Both Linea 90 ticket options are reachable", () => has(shuttleTickets));
+  for (const url of [
+    "https://www.lameziamultiservizi.it/trasporti/biglietti-ed-abbonamenti/",
+    "https://www.trenitalia.com/it/regionale/collegamenti-regionale/lamezia-airlink.html",
+  ]) {
+    await checkLayout(`${shuttleTickets} a[href="${url}"]`);
+  }
+  assert.equal(await run(`
+    const tickets = document.querySelector(arguments[0]);
+    const [single, combined] = Array.from(tickets.children);
+    const timetable = tickets.previousElementSibling;
+    const rail = tickets.nextElementSibling;
+    return timetable.textContent.includes("Orari navetta 90") &&
+      single.innerText.includes("edicola/tabacchi") && single.innerText.includes("MooneyGo") &&
+      single.innerText.includes("attivalo prima di salire") &&
+      combined.innerText.includes("Lamezia Terme Aeroporto") &&
+      combined.innerText.includes("della sola navetta") &&
+      rail.textContent.includes("Treni e bus sostitutivi");
+  `, [shuttleTickets]), true, "Keep timetable first, then distinguish shuttle-only and combined tickets");
+  console.log("Mobile Chrome 390px: two official touch links clarify how to buy Linea 90 tickets.");
   for (const url of [
     "https://sacal.it/it/services/parcheggio-lamezia-terme/",
     "https://www.apcoa.it/sosta-breve/sedi/lamezia-terme-airport",

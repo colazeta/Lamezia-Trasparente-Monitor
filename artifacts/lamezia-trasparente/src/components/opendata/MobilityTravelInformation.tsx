@@ -222,6 +222,30 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
           </li>
         ))}
       </ul>
+      <ul aria-label="Biglietti della navetta 90" className="mt-2 grid max-w-prose gap-2 text-sm text-muted-foreground">
+        <li>
+          <strong className="text-foreground">Solo navetta:</strong> biglietto urbano di Lamezia
+          Multiservizi. In aeroporto lo trovi all’edicola/tabacchi. Se lo compri
+          su MooneyGo, attivalo prima di salire.{" "}
+          <a
+            className="inline-flex min-h-11 items-center rounded-md font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="https://www.lameziamultiservizi.it/trasporti/biglietti-ed-abbonamenti/"
+          >
+            Guida del gestore
+          </a>
+        </li>
+        <li>
+          <strong className="text-foreground">Treno + navetta:</strong> cerca “Lamezia Terme
+          Aeroporto” come partenza o destinazione. Trenitalia non vende il biglietto
+          della sola navetta.{" "}
+          <a
+            className="inline-flex min-h-11 items-center rounded-md font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="https://www.trenitalia.com/it/regionale/collegamenti-regionale/lamezia-airlink.html"
+          >
+            Lamezia Airlink su Trenitalia
+          </a>
+        </li>
+      </ul>
       <div className="mt-3 border-t border-card-border pt-3">
         <h3 className="text-sm font-bold text-foreground">
           Treni e bus sostitutivi
