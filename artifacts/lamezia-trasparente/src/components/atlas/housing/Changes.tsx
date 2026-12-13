@@ -849,10 +849,15 @@ export default function Changes() {
         <div className="vr-title">
           <div>
             <h1>
-              {metric === "sale" ? "Prezzi" : "Affitti"}{" "}
+              {metric === "sale" ? "Quotazioni OMI" : "Canoni OMI"}{" "}
               {sheet ? "per foglio catastale" : "· " + layers[layer]}
             </h1>
-            <p>Agenzia Entrate - OMI · Abitazioni civili in stato normale</p>
+            <p>
+              {metric === "sale"
+                ? "Stime da zone OMI, non prezzi di rogito."
+                : "Stime da zone OMI, non canoni effettivi."}{" "}
+              Agenzia delle Entrate · Abitazioni civili in stato normale.
+            </p>
           </div>
           <div className="vr-controls">
             <Finder rows={rows} v={v} choose={choose} key={layer + id} />
