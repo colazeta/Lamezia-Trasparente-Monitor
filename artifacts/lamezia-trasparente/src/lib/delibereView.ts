@@ -11,7 +11,13 @@ import type { AlboOperationalStatus } from "@/data/alboStatus";
 
 export type DeliberaOrgan = "giunta" | "consiglio" | "altro";
 export type DeliberaOrganFilter = "all" | DeliberaOrgan;
-export type DeliberaOrigin = "archive" | "api" | "archive+api";
+export type DeliberaOrigin =
+  | "archive"
+  | "api"
+  | "archive+api"
+  | "jcitygov"
+  | "trasparenza"
+  | "citation";
 export type DeliberaDocumentStatus = "archived" | "available" | "not_archived";
 
 export const ALL_DELIBERE_THEMES = "all";
@@ -52,6 +58,7 @@ export type DeliberaListItem = {
   searchText: string;
   actDate: string | null;
   publicationStart: string | null;
+  publicationEnd?: string;
   themeId: string | null;
   themeLabel: string | null;
   isNew: boolean;
@@ -230,6 +237,7 @@ export function apiDeliberaItem(
 export function mergeDelibere(
   archiveItems: DeliberaArchiveItem[],
   apiPublications: Publication[],
+  additions: DeliberaListItem[] = [],
 ): DeliberaListItem[] {
   const merged = new Map(
     archiveItems.map((item) => {
@@ -264,6 +272,27 @@ export function mergeDelibere(
     });
   }
 
+  // Keep the canonical archive (including its PDF decisions) authoritative.
+  // Suppress a citation as soon as the act itself is available at the Albo.
+  const actKey = (item: DeliberaListItem) =>
+    item.actNumber && item.actDate
+      ? [item.organ, item.actDate.slice(0, 4), item.actNumber].join("/")
+      : null;
+  const acts = new Set([...merged.values()].map(actKey).filter(Boolean));
+  for (const origin of ["jcitygov", "trasparenza", "citation"]) {
+    for (const item of additions) {
+      const key = actKey(item);
+      if (
+        item.origin !== origin ||
+        !key ||
+        acts.has(key) ||
+        merged.has(item.publicId)
+      )
+        continue;
+      merged.set(item.publicId, item);
+      acts.add(key);
+    }
+  }
   return [...merged.values()].sort(compareDelibere);
 }
 
