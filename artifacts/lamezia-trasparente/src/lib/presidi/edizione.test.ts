@@ -43,6 +43,7 @@ describe("Edizione pubblica dei presìdi", () => {
       ...d,
       attuali: [],
       misure: [],
+      prove: [],
       storico: [],
       indicatori: [],
     };

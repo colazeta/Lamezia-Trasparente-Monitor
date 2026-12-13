@@ -71,10 +71,10 @@ const HUB_MODULES = [
     label: "Presìdi comunali",
     links: [
       { href: "/presidi", label: "Esplora i controlli" },
-      { href: "/presidi?vista=fonti", label: "Fonti e novità" },
+      { href: "/presidi?vista=casi&stato=da_verificare", label: "Casi da chiarire" },
     ],
     status: "Dati e documenti",
-    description: "Confronta le responsabilità di ogni ufficio con gli atti disponibili e segui le risposte ai rilievi.",
+    description: "Confronta date, atti e seguiti per ogni caso.",
     icon: ShieldCheck,
   },
   {

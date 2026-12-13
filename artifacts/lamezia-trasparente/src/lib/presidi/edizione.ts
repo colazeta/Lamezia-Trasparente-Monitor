@@ -1,4 +1,6 @@
 // Build only. Never send source payloads or internal evaluations to the browser.
+import { verifiche } from "./verifiche";
+import { livelliDocumento } from "./fatto";
 import { z } from "zod";
 import canonica from "../../../../../data/public/canonical/civic-snapshot.json";
 import albo from "../../../../../data/public/albo/jcitygov-current.json";
@@ -218,6 +220,8 @@ export function edizione(oggi: string) {
         limite: z.string().min(1),
         tipo: z.enum(["documento", "rilievo", "organizzazione"]),
         seguito: z.string().optional(),
+        livello: z.string().refine((s) => Object.hasOwn(livelliDocumento, s)),
+        passaggio: z.string().min(1).optional(),
       })
       .strict(),
   ).parse(documenti);
@@ -253,7 +257,9 @@ export function edizione(oggi: string) {
         throw Error("Documento incompleto");
     }
   }
+  const prove = verifiche(serie, codici, oggi);
   return {
+    prove,
     versione: "0.4",
     ente: "Comune di Lamezia Terme",
     generata: oggi,
@@ -262,6 +268,7 @@ export function edizione(oggi: string) {
     misure,
     serie,
     cronologia: cronologia(archivio, {
+      prove,
       generata: oggi,
       schede,
       documenti,

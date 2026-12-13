@@ -1,5 +1,11 @@
 import { describe, it, expect, afterEach, beforeEach } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { Quaderno } from "./Presidi";
 import repertorio from "../lib/presidi/repertorio.json";
 import documenti from "../lib/presidi/documenti.json";
@@ -16,6 +22,7 @@ const d: Edizione = {
   documenti: documenti.filter((f) => f.scheda !== "SPL-03"),
   serie,
   misure: [],
+  prove: [],
   attuali: [],
   storico: [],
   indicatori: [],
@@ -116,5 +123,79 @@ describe("Presìdi comunali", () => {
       target: { value: "variate" },
     });
     expect(screen.getByText(/Nessuna rubrica/)).toBeTruthy();
+  });
+});
+
+describe("Navigazione delle verifiche", () => {
+  const caso = {
+    id: "A123456789",
+    titolo: "CIG A123456789",
+    stato: "da_verificare" as const,
+    fatto: "Date da chiarire.",
+    atti: [
+      {
+        data: "2026-01-02",
+        titolo: "Atto verificato",
+        url: "/data/atto.pdf#page=2",
+      },
+    ],
+  };
+  const prova = {
+    id: "anac-avvio",
+    scheda: "APP-14",
+    domanda: "Quale data risulta?",
+    regola: "Confronto date",
+    unita: "CIG",
+    periodo: "2026",
+    perimetro: "Appalti",
+    limite: "La data può essere rettificata.",
+    prossimo: "Cercare il verbale.",
+    fonti: [{ titolo: "Portale", url: "/contratti" }],
+    casi: [
+      caso,
+      {
+        ...caso,
+        id: "B234567890",
+        titolo: "CIG B234567890",
+        stato: "non_osservabile" as const,
+      },
+    ],
+  };
+  const dati = { ...d, prove: [prova] };
+  it("mantiene filtri e caso, rende leggibili gli atti e apre il PDF fuori dalla navigazione interna", () => {
+    render(<Quaderno d={dati} />);
+    clic("Casi");
+    clic(/Da chiarire 1/);
+    fireEvent.change(screen.getByLabelText("Cerca nei casi"), {
+      target: { value: "A12345" },
+    });
+    clic(/CIG A123456789/);
+    expect(window.location.search).toContain("caso=A123456789");
+    const opened = within(
+      document.querySelector(".pf-cases details[open]")! as HTMLElement,
+    );
+    expect(
+      opened
+        .getByRole("link", { name: /Atto verificato/ })
+        .getAttribute("target"),
+    ).toBe("_blank");
+    expect(
+      opened.getByText("Cercare il verbale.", { exact: false }),
+    ).toBeTruthy();
+    clic("Torna ai casi");
+    expect(screen.queryByText("CIG B234567890")).toBeNull();
+    expect(screen.getByLabelText("Cerca nei casi")).toHaveProperty(
+      "value",
+      "A12345",
+    );
+  });
+  it("avvisa se il link punta a un caso uscito senza assegnare il risultato a un’altra unità", () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/presidi/?scheda=APP-14&prova=anac-avvio&caso=nonpresente",
+    );
+    render(<Quaderno d={dati} />);
+    expect(screen.getByText(/caso richiesto non è presente/)).toBeTruthy();
   });
 });

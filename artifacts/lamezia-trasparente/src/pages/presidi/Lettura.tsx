@@ -1,8 +1,11 @@
-import { useState, type ReactNode } from "react";
+import { Fonte, data } from "./Fonte";
+import { DettagliCasi, type ApriCaso } from "./Casi";
+import { livelliDocumento, type ProvaFattuale } from "@/lib/presidi/fatto";
+import { linkCaso } from "@/lib/presidi/osservatorio";
+import { useState } from "react";
 import { Link } from "wouter";
 import {
   ArrowUpRight,
-  ExternalLink,
   Copy,
   Check,
   ArrowLeft,
@@ -25,34 +28,10 @@ import {
 import { richiestaPresidio } from "@/lib/presidi/richieste";
 const numero = (n: number) =>
   n.toLocaleString("it-IT", { maximumFractionDigits: 2 });
-export const data = (giorno: string) =>
-  giorno
-    ? new Date(giorno + "T00:00:00Z").toLocaleDateString("it-IT", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        timeZone: "UTC",
-      })
-    : "Data non indicata";
 const percentuale = (n: number | null) =>
   n === null
     ? "n.d."
     : (100 * n).toLocaleString("it-IT", { maximumFractionDigits: 1 }) + "%";
-
-export function Fonte({ url, children }: { url: string; children: ReactNode }) {
-  if (/^\/(?!\/)/.test(url))
-    return (
-      <Link href={url}>
-        {children} <ArrowUpRight size={14} />
-      </Link>
-    );
-  if (!/^https:\/\//.test(url)) return <span>{children}</span>;
-  return (
-    <a href={url} target="_blank" rel="noopener noreferrer">
-      {children} <ExternalLink size={13} />
-    </a>
-  );
-}
 
 function SerieMisure({ misure }: { misure: Misura[] }) {
   const gruppi = new Map<string, Misura[]>();
@@ -296,6 +275,10 @@ export function Segui({
 }
 export function Lettura({
   q,
+  prove,
+  apriCaso,
+  prova,
+  caso,
   chiudi,
   ritorno,
   salvata,
@@ -305,6 +288,10 @@ export function Lettura({
   percorso,
 }: {
   q: Quadro;
+  prove: ProvaFattuale[];
+  apriCaso: ApriCaso;
+  prova: string;
+  caso: string;
   chiudi: () => void;
   ritorno: string;
   salvata: boolean;
@@ -314,8 +301,14 @@ export function Lettura({
   percorso?: Percorso;
 }) {
   const { s, misure, documenti, rubriche } = q;
+  const selezione = q.prove.find((p) => p.id === prova);
+  const singolo = selezione?.casi.find((c) => c.id === caso);
   const url = new URL(
-    withPublicBasePath("/presidi/") + "?scheda=" + s.id,
+    withPublicBasePath(
+      singolo && selezione
+        ? linkCaso({ prova: selezione, caso: singolo })
+        : `/presidi/?scheda=${s.id}`,
+    ),
     window.location.origin,
   ).href;
   const richiesta = !q.interno && richiestaPresidio(s.id);
@@ -346,12 +339,18 @@ export function Lettura({
             {s.funzione}
             <span className={"po-tag " + copertura(q)}>{statoScheda(q)}</span>
           </div>
-          <h1>{s.domanda}</h1>
+          <h1>{q.prove.length ? s.titolo : s.domanda}</h1>
           <p className="pr-atteso">
-            <b>{nature[s.natura]}</b> · {s.presidio}
+            <b>{nature[s.natura]}</b> ·{" "}
+            {q.prove.length ? s.responsabile : s.presidio}
           </p>
           <details className="pr-base">
-            <summary>Quando si applica e chi ne risponde</summary>
+            <summary>Controllo atteso e condizioni</summary>
+            {q.prove.length > 0 && (
+              <p>
+                {s.domanda} {s.presidio}
+              </p>
+            )}
             <dl>
               <dt>Condizioni</dt>
               <dd>{s.quando}</dd>
@@ -368,54 +367,70 @@ export function Lettura({
             <a href="#controllo">Verifica</a>
             <a href="#prossimo">Prossimo passo</a>
           </nav>
-          <h3 id="riscontri">Cosa risulta a Lamezia</h3>
+          <div id="riscontri">
+            {(caso || prova) && !singolo && (
+              <p role="status">
+                Il caso richiesto non è presente in questa edizione.
+              </p>
+            )}
+            {q.prove.length > 0 ? (
+              <DettagliCasi
+                q={q}
+                prove={prove}
+                apri={apriCaso}
+                prova={prova}
+                caso={caso}
+              />
+            ) : q.tracce ? (
+              <p className="pr-caveat">
+                Fonti disponibili · Attuazione da verificare.
+              </p>
+            ) : null}
+          </div>
           {!q.tracce && (
             <p className="pr-caveat">
               {q.interno
-                ? "La verifica richiede fonti interne o riservate. Restano osservabili le regole pubbliche e gli eventuali resoconti aggregati."
-                : "Nelle fonti esaminate manca un riscontro specifico. L’attuazione resta da verificare."}
+                ? "Verifica riservata agli uffici."
+                : "Nelle fonti esaminate manca un riscontro specifico."}
             </p>
           )}
           {!!documenti.length && (
-            <ol className="pr-time">
-              {documenti.map((f) => (
-                <li key={f.url + f.titolo}>
-                  <small>
-                    {f.data ? data(f.data) : "Pagina senza data verificata"} ·{" "}
-                    {f.tipo === "rilievo"
-                      ? "Rilievo dell’autorità"
-                      : f.tipo === "organizzazione"
+            <section className="pf-dossier">
+              <h3>Documenti · {documenti.length}</h3>
+              {[...documenti].reverse().map((f) => (
+                <details
+                  key={f.url + f.titolo}
+                  open={f.tipo !== "documento" || documenti.length === 1}
+                >
+                  <summary>
+                    <small>
+                      {f.data ? data(f.data) : "Senza data"} ·{" "}
+                      {f.tipo === "organizzazione"
                         ? "Criticità riferita dal Comune"
-                        : "Fonte pubblica"}
-                  </small>
-                  <h4>
-                    <Fonte url={f.url}>{f.titolo}</Fonte>
-                  </h4>
+                        : (livelliDocumento[f.livello] ?? "Documento")}
+                    </small>
+                    <span>{f.titolo}</span>
+                  </summary>
                   <p>{f.fatto}</p>
                   <p className="pr-muted">{f.limite}</p>
-                  <small>Fonte consultata il {data(f.osservata)}</small>
-                </li>
+                  {f.seguito && !q.prove.length && <p>{f.seguito}</p>}
+                  <small>
+                    <Fonte url={f.url}>Apri la fonte</Fonte> · verificata il{" "}
+                    {data(f.osservata)}
+                  </small>
+                </details>
               ))}
-            </ol>
-          )}
-          {documenti.map(
-            (f) =>
-              f.seguito && (
-                <div key={f.url + f.titolo} className="pr-seguito">
-                  <b>Seguito da verificare</b>
-                  <p>{f.seguito}</p>
-                </div>
-              ),
+            </section>
           )}
           {!!misure.length && (
-            <>
-              <h3>Indicatori descrittivi</h3>
+            <details className="pf-disclose" open={!q.prove.length}>
+              <summary>Indicatori descrittivi · {misure.length}</summary>
               <SerieMisure misure={misure} />
-            </>
+            </details>
           )}
           {!!rubriche.length && (
-            <section className="pr-at">
-              <h3>Amministrazione trasparente</h3>
+            <details className="pr-at pf-disclose">
+              <summary>Amministrazione trasparente · {rubriche.length}</summary>
               {rubriche.map((f) => (
                 <details key={f.id}>
                   <summary>
@@ -448,10 +463,10 @@ export function Lettura({
                 zero risultati possono esistere testi, allegati o pubblicazioni
                 in altri archivi.
               </small>
-            </section>
+            </details>
           )}
-          <section className="pr-test">
-            <h3 id="controllo">Come verificare il controllo</h3>
+          <details className="pr-test pf-disclose" id="controllo">
+            <summary>Vulnerabilità e criteri di verifica</summary>
             <dl>
               <dt>Vulnerabilità</dt>
               <dd>{s.rischio}</dd>
@@ -475,8 +490,16 @@ export function Lettura({
               <dt>Limite</dt>
               <dd>{s.limite}</dd>
             </dl>
-          </section>
-          <Esiti q={q} />
+          </details>
+          {q.esiti.length || q.indicatori.length || q.storico.length ? (
+            <Esiti q={q} />
+          ) : (
+            <p className="pr-muted pf-none">
+              {s.natura === "obbligo"
+                ? "Conformità non valutata."
+                : "Misura volontaria."}
+            </p>
+          )}
           <div className="po-address">
             {s.id} · {url}
           </div>
@@ -487,12 +510,18 @@ export function Lettura({
               <ClipboardCheck size={17} /> Il prossimo riscontro
             </div>
             <h3>{s.conto}</h3>
-            <h4>Ufficio o organo competente</h4>
-            <p>{s.responsabile}</p>
+            {!q.prove.length && (
+              <>
+                <h4>Competenza</h4>
+                <p>{s.responsabile}</p>
+              </>
+            )}
             <h4>{q.interno ? "Cosa si può osservare" : "Atti da cercare"}</h4>
             <p>{s.documenti}</p>
-            <h4>Possibile risposta amministrativa</h4>
-            <p>{s.risposta}</p>
+            <details className="pf-reply">
+              <summary>Possibile risposta</summary>
+              <p>{s.risposta}</p>
+            </details>
             <div className="po-tools">
               {richiesta && (
                 <Link
@@ -505,15 +534,8 @@ export function Lettura({
               <Copia testo={promemoria(s)} />
             </div>
             {richiesta ? (
-              <small>
-                Bozza modificabile · {richiesta.titolo}. Nessun invio
-                automatico.
-              </small>
-            ) : q.interno ? (
-              <small>
-                La verifica dei singoli casi resta riservata agli uffici.
-              </small>
-            ) : (
+              <small>Bozza modificabile. Nessun invio automatico.</small>
+            ) : q.interno ? null : (
               <Link className="po-guida" href="/accesso-civico">
                 Guida all’accesso civico <ArrowUpRight size={14} />
               </Link>
@@ -521,18 +543,20 @@ export function Lettura({
           </section>
           {!!altri.length && (
             <nav aria-label="Passa a un’altra scheda" className="po-altre">
-              <h3>{percorso?.titolo ?? "Nella stessa funzione"}</h3>
-              {adiacenti.map(({ s: v }, i) => (
-                <button
-                  type="button"
-                  key={v.id}
-                  aria-current={i === indice ? "step" : undefined}
-                  onClick={() => apri(v.id)}
-                >
-                  <span className="po-code">{v.id}</span>
-                  {v.titolo}
-                </button>
-              ))}
+              <details open={!!percorso}>
+                <summary>{percorso?.titolo ?? "Nella stessa funzione"}</summary>
+                {adiacenti.map(({ s: v }, i) => (
+                  <button
+                    type="button"
+                    key={v.id}
+                    aria-current={i === indice ? "step" : undefined}
+                    onClick={() => apri(v.id)}
+                  >
+                    <span className="po-code">{v.id}</span>
+                    {v.titolo}
+                  </button>
+                ))}
+              </details>
             </nav>
           )}
         </aside>

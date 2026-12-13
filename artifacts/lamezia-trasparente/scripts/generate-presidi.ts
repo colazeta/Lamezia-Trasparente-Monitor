@@ -18,5 +18,9 @@ console.log(
   dati.documenti.length,
   "documenti e riferimenti,",
   dati.serie.fonti.length,
-  "rubriche",
+  "rubriche,",
+  dati.prove.length,
+  "verifiche,",
+  dati.prove.reduce((s, p) => s + p.casi.length, 0),
+  "osservazioni",
 );

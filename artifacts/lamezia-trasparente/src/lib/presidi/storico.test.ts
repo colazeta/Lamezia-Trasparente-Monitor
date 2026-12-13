@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
+import type { ProvaFattuale, CasoFattuale } from "./fatto";
 import { registra, cronologia } from "./storico";
 
 const vuoto = { versione: 1, giorni: [] };
@@ -148,5 +149,206 @@ describe("Cronologia documentale dei presìdi", () => {
     expect(() =>
       registra({ ...prima, giorni: [{ data: uno.generata, schede: [] }] }, uno),
     ).toThrow();
+  });
+});
+
+const caso = (
+  id: string,
+  stato: CasoFattuale["stato"] = "non_osservabile",
+): CasoFattuale => ({
+  id,
+  titolo: "Caso di prova",
+  stato,
+  fatto: "Verifica sintetica iniziale",
+  atti: [
+    {
+      url: "https://example.org/atto.pdf",
+      titolo: "Primo documento",
+      data: "2026-01-03",
+    },
+    { url: "/contratti", titolo: "Secondo documento", data: "2026-02-04" },
+  ],
+});
+const verifica: ProvaFattuale = {
+  id: "prova-sintetica",
+  scheda: "APP-01",
+  domanda: "Quale riscontro?",
+  unita: "CIG",
+  periodo: "Rilevazione di marzo",
+  perimetro: "Solo affidamenti diretti",
+  regola: "Allineare le fonti per codice",
+  limite: "Copertura parziale",
+  prossimo: "Controllare la fonte",
+  fonti: [{ url: "https://example.org", titolo: "Catalogo" }],
+  casi: [caso("CASO-A"), caso("CASO-B", "da_verificare")],
+};
+const primaConCasi = registra(vuoto, { ...uno, prove: [verifica] });
+
+describe("Confronto dei singoli casi", () => {
+  it("introduce una base su uno storico esistente senza false novità e non espone le impronte", () => {
+    const aggiornato = registra(prima, { ...due, prove: [verifica] });
+    expect(aggiornato.giorni[0]).toEqual(prima.giorni[0]);
+    expect(aggiornato.giorni[1].schede).toHaveLength(1);
+    expect(JSON.stringify(aggiornato)).not.toMatch(
+      /CASO-|prova-sintetica|example.org|affidamenti|Verifica|contratti/,
+    );
+    const c = cronologia(aggiornato, { ...tre, prove: [verifica] });
+    expect(c.date).toEqual([uno.generata, due.generata]);
+    expect(c.periodi.map((v) => v.variazioni)).toEqual([[], []]);
+    expect(JSON.stringify(c)).not.toMatch(/[0-9a-f]{32}/);
+  });
+  it("non registra l’ordine di regole, casi o atti, URL equivalenti o testi descrittivi", () => {
+    const r = { ...verifica, id: "seconda" };
+    const iniziale = registra(vuoto, { ...uno, prove: [verifica, r] });
+    const v = {
+      ...verifica,
+      domanda: "Altra formulazione",
+      casi: [...verifica.casi].reverse().map((c) => ({
+        ...c,
+        titolo: "Nuovo titolo",
+        fatto: "Verifica  sintetica iniziale",
+        atti: [...c.atti].reverse().concat({
+          ...c.atti[0],
+          url: c.atti[0].url + "?utm_source=x#page=5",
+        }),
+      })),
+    };
+    expect(registra(iniziale, { ...uno, prove: [r, v] })).toEqual(iniziale);
+    expect(cronologia(iniziale, { ...due, prove: [r, v] }).date).toEqual([
+      uno.generata,
+    ]);
+  });
+  it("separa unità entrate e uscite, nuovi riscontri ed evidenze riviste", () => {
+    const v = {
+      ...verifica,
+      periodo: "Rilevazione successiva",
+      casi: [caso("CASO-A", "riscontrato"), caso("CASO-C", "riscontrato")],
+    };
+    const r = registra(primaConCasi, { ...due, prove: [v] });
+    const w = {
+      ...v,
+      casi: [
+        caso("CASO-A", "da_verificare"),
+        { ...v.casi[1], fatto: "Nuova evidenza del controllo" },
+      ],
+    };
+    const c = cronologia(r, { ...tre, prove: [w] });
+    expect(c.periodi[1].variazioni).toMatchObject([
+      {
+        scheda: "APP-01",
+        casiEntrati: 1,
+        casiUsciti: 1,
+        casiAggiornati: 1,
+        casiConNuovoRiscontro: 1,
+      },
+    ]);
+    expect(c.periodi[0].variazioni).toMatchObject([
+      {
+        casiEntrati: 0,
+        casiUsciti: 0,
+        casiAggiornati: 2,
+        casiConNuovoRiscontro: 0,
+      },
+    ]);
+    expect(registra(r, { ...due, prove: [v] })).toEqual(r);
+    expect(registra(r, { ...due, prove: [verifica] })).toEqual(
+      registra(primaConCasi, { ...due, prove: [verifica] }),
+    );
+  });
+  it("distingue la consultazione dalla data effettiva di un atto", () => {
+    const estratto = (
+      data: string,
+      url = "/estratto",
+      dataAtto = "2026-03-01",
+    ) => ({
+      ...verifica,
+      casi: [
+        {
+          ...verifica.casi[0],
+          atti: [
+            { ...verifica.casi[0].atti[0], data: dataAtto },
+            {
+              titolo: "Estrazione",
+              url,
+              data,
+              dataOsservazione: true as const,
+            },
+          ],
+        },
+      ],
+    });
+    const iniziale = registra(vuoto, {
+      ...uno,
+      prove: [estratto(uno.generata)],
+    });
+    expect(
+      cronologia(iniziale, { ...due, prove: [estratto(due.generata)] }).date,
+    ).toEqual([uno.generata]);
+    for (const prova of [
+      estratto(due.generata, "/nuovo"),
+      estratto(due.generata, "/estratto", due.generata),
+    ]) {
+      expect(
+        cronologia(iniziale, { ...due, prove: [prova] }).periodi[0].variazioni,
+      ).toMatchObject([{ casiAggiornati: 1, casiConNuovoRiscontro: 0 }]);
+    }
+  });
+  it("rileva la sostituzione di un atto senza inferire un cambio di stato", () => {
+    const v = {
+      ...verifica,
+      casi: verifica.casi.map((c) => ({
+        ...c,
+        atti: [{ ...c.atti[0], url: c.atti[0].url + "?id=5" }],
+      })),
+    };
+    const c = cronologia(primaConCasi, { ...due, prove: [v] });
+    expect(c.periodi[0].variazioni).toMatchObject([
+      { casiAggiornati: 2, casiConNuovoRiscontro: 0 },
+    ]);
+  });
+  it.each([
+    { regola: "Altro criterio" },
+    { perimetro: "Campione diverso" },
+    { unita: "CUP" },
+  ])("riparte da una base diversa senza attribuire progressi %o", (cambio) => {
+    const v = { ...verifica, ...cambio, casi: [caso("CASO-A", "riscontrato")] };
+    const r = registra(primaConCasi, { ...due, prove: [v] });
+    expect(r.giorni[1].schede).toHaveLength(1);
+    const c = cronologia(r, {
+      ...tre,
+      prove: [{ ...v, casi: [...v.casi, caso("CASO-B", "riscontrato")] }],
+    });
+    expect(c.periodi[1].variazioni).toEqual([]);
+    expect(c.periodi[0].variazioni).toMatchObject([
+      { casiEntrati: 1, casiAggiornati: 0, casiConNuovoRiscontro: 0 },
+    ]);
+  });
+  it("distingue input senza prove dalla rimozione dei casi", () => {
+    expect(registra(primaConCasi, uno)).toEqual(primaConCasi);
+    expect(cronologia(primaConCasi, due).date).toEqual([uno.generata]);
+    const r = registra(primaConCasi, { ...due, prove: [] });
+    expect(cronologia(r, tre).periodi[0].variazioni).toMatchObject([
+      { casiUsciti: 2, casiAggiornati: 0, casiConNuovoRiscontro: 0 },
+    ]);
+  });
+  it("blocca duplicati, casi privi di atti datati, date future e stati non ammessi", () => {
+    const a = verifica.casi[0];
+    for (const prove of [
+      [verifica, verifica],
+      [{ ...verifica, scheda: "GOV-99" }],
+      [{ ...verifica, casi: [a, a] }],
+      [{ ...verifica, casi: [{ ...a, atti: [] }] }],
+      [{ ...verifica, casi: [{ ...a, atti: [{ ...a.atti[0], data: "" }] }] }],
+      [
+        {
+          ...verifica,
+          casi: [{ ...a, atti: [{ ...a.atti[0], data: "2030-01-01" }] }],
+        },
+      ],
+      [{ ...verifica, casi: [{ ...a, stato: "inadempimento" }] }],
+    ])
+      expect(() =>
+        registra(prima, { ...due, prove: prove as ProvaFattuale[] }),
+      ).toThrow();
   });
 });

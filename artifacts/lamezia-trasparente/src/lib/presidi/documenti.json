@@ -8,7 +8,9 @@
     "limite": "Il dispositivo riguarda le procedure esaminate nel regime previgente. Per verificare il seguito occorrono data di ricezione, risposta del Comune ed eventuali atti successivi.",
     "osservata": "2026-12-13",
     "tipo": "rilievo",
-    "seguito": "Quali atti hanno modificato la selezione degli incarichi legali dopo la delibera ANAC 335/2025? Cercare il riscontro dell’Avvocatura e della Segreteria, la disciplina adottata e gli affidamenti successivi."
+    "seguito": "Quali atti hanno modificato la selezione degli incarichi legali dopo la delibera ANAC 335/2025? Cercare il riscontro dell’Avvocatura e della Segreteria, la disciplina adottata e gli affidamenti successivi.",
+    "livello": "autorita",
+    "passaggio": "anac-335"
   },
   {
     "scheda": "AUT-02",
@@ -18,7 +20,8 @@
     "fatto": "Il Comune assegna al SUAP la gestione delle pratiche su CalabriaSUAP, comprese le verifiche delle SCIA e il rilascio delle autorizzazioni di competenza.",
     "limite": "La descrizione dell’ufficio non documenta l’instradamento o i tempi di una singola pratica.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "competenza"
   },
   {
     "scheda": "URB-01",
@@ -28,7 +31,8 @@
     "fatto": "Il Comune rende consultabili la delibera di approvazione, la dichiarazione di sintesi, la relazione illustrativa e gli elaborati di recepimento dei pareri.",
     "limite": "La pagina non basta per stabilire quando ciascun elaborato sia stato reso disponibile nei diversi passaggi del procedimento.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "decisione"
   },
   {
     "scheda": "PAT-01",
@@ -38,7 +42,8 @@
     "fatto": "L’avviso indica una procedura aperta, la destinazione dell’immobile e il criterio dell’offerta economicamente più vantaggiosa.",
     "limite": "Per ricostruire il rapporto servono l’esito della procedura, la concessione e i controlli sull’uso del bene.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "avviso"
   },
   {
     "scheda": "PAT-02",
@@ -48,7 +53,8 @@
     "fatto": "La delibera approva il piano 2026–2028. Le tabelle allegate riportano descrizioni, valori e modalità previste per i beni interessati.",
     "limite": "Il piano riguarda una selezione di beni. Da solo non documenta l’intero inventario, i canoni o le vendite concluse.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "piano"
   },
   {
     "scheda": "BEN-01",
@@ -58,7 +64,8 @@
     "fatto": "L’avviso allegato, a pagina 3, riporta una soglia ISEE, la verifica della frequenza scolastica e l’istruttoria per le graduatorie.",
     "limite": "Per verificare l’applicazione dei criteri occorrono riscontri aggregati, senza identificare gli studenti o le famiglie.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "avviso"
   },
   {
     "scheda": "CONF-02",
@@ -68,7 +75,8 @@
     "fatto": "Il Comune ha pubblicato una selezione rivolta a enti e associazioni per la concessione gratuita di un immobile ai sensi dell’art. 48 del Codice antimafia.",
     "limite": "La pubblicazione dell’avviso non dimostra l’assegnazione, la consegna né l’effettivo avvio delle attività.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "avviso"
   },
   {
     "scheda": "SPL-01",
@@ -78,7 +86,8 @@
     "fatto": "La relazione allegata alla delibera consiliare n. 169 richiama il piano tecnico economico e motiva la prosecuzione temporanea della gestione in house con la continuità del servizio in attesa del nuovo gestore.",
     "limite": "Il quadro descritto riguarda il 2024. Vanno verificati il titolo applicabile, le competenze regionali e gli atti successivi. Copia storica indicizzata. Il collegamento originario potrebbe non essere più attivo.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "resoconto"
   },
   {
     "scheda": "SPL-02",
@@ -88,7 +97,8 @@
     "fatto": "La relazione 2024 del settore tecnico individua quattro servizi in house oggetto di vigilanza, dall’igiene urbana al servizio idrico, al trasporto pubblico e ai servizi cimiteriali.",
     "limite": "Il perimetro del settore tecnico non rappresenta necessariamente tutti i servizi dell’ente. Le annualità successive vanno esaminate separatamente. Copia storica indicizzata. Il collegamento originario potrebbe non essere più attivo.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "resoconto"
   },
   {
     "scheda": "SOC-02",
@@ -98,7 +108,8 @@
     "fatto": "Il Consiglio approva l’analisi delle partecipazioni riferita all’esercizio 2023 e dispone la comunicazione dell’esito e la trasmissione alle società partecipate.",
     "limite": "Per accertare l’esecuzione occorrono le ricevute delle trasmissioni e i riscontri sulle azioni eventualmente previste. Copia storica indicizzata. Il collegamento originario potrebbe non essere più attivo.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "decisione"
   },
   {
     "scheda": "SOC-01",
@@ -108,7 +119,8 @@
     "fatto": "Il Comune indica l’ufficio che coordina il controllo analogo sulle società in house e il controllo sugli altri organismi partecipati.",
     "limite": "La scheda organizzativa non dà conto delle relazioni ricevute, delle istruttorie né delle eventuali misure adottate.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "competenza"
   },
   {
     "scheda": "GOV-02",
@@ -119,7 +131,9 @@
     "limite": "È una valutazione organizzativa storica dell’ente. Occorre confrontarla con le misure e i risultati dei cicli successivi. Copia storica indicizzata. Il collegamento originario potrebbe non essere più attivo.",
     "osservata": "2026-12-13",
     "tipo": "organizzazione",
-    "seguito": "Nel PIAO successivo quali processi sono entrati nella mappatura e quali risorse sono state assegnate al responsabile della prevenzione?"
+    "seguito": "Nel PIAO successivo quali processi sono entrati nella mappatura e quali risorse sono state assegnate al responsabile della prevenzione?",
+    "livello": "resoconto",
+    "passaggio": "riesame-2023"
   },
   {
     "scheda": "CTL-02",
@@ -129,7 +143,8 @@
     "fatto": "Per la liquidazione del primo stato di avanzamento dell’intervento PNRR, le pagine 6–7 riportano il visto tecnico del 12 marzo e quello contabile del 17 marzo 2026.",
     "limite": "I visti riguardano il singolo atto. Non attestano il pagamento effettivo o la conclusione dei lavori.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "atto"
   },
   {
     "scheda": "CTL-03",
@@ -139,7 +154,8 @@
     "fatto": "Il Comune include il controllo successivo di regolarità amministrativa degli atti fra le attribuzioni dell’ufficio della Segreteria generale.",
     "limite": "Per ricostruire l’attività svolta servono almeno il metodo di selezione e gli esiti aggregati dei controlli.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "competenza"
   },
   {
     "scheda": "AML-01",
@@ -149,7 +165,8 @@
     "fatto": "Il piano comunale attribuisce il ruolo di gestore alla dirigenza del settore economico-finanziario.",
     "limite": "Il documento descrive il ruolo in quel ciclo. Non consente di verificarne l’attuale operatività o di conoscere singole comunicazioni. Copia storica indicizzata. Il collegamento originario potrebbe non essere più attivo.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "piano"
   },
   {
     "scheda": "FOI-01",
@@ -159,7 +176,9 @@
     "fatto": "Nel riesame il Comune riferisce di aver istituito il registro degli accessi per tutti i settori e le unità organizzative autonome, con indicazione degli esiti.",
     "limite": "Per valutare la tempestività occorrono le date delle singole fasi e le eventuali sospensioni, senza dati dei richiedenti. Copia storica indicizzata. Il collegamento originario potrebbe non essere più attivo.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "resoconto",
+    "passaggio": "registro-dichiarato"
   },
   {
     "scheda": "WHB-01",
@@ -169,7 +188,8 @@
     "fatto": "L’avviso comunica l’adesione al progetto WhistleblowingPA e indica il collegamento al canale informatico.",
     "limite": "L’avviso è storico. Non verifica l’operatività attuale, la gestione dei tempi o le tutele nei singoli casi.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "avviso"
   },
   {
     "scheda": "COO-01",
@@ -179,7 +199,8 @@
     "fatto": "Il Comune ha invitato la società civile a presentare osservazioni entro il 21 novembre sulla programmazione in materia di rischi corruttivi e trasparenza.",
     "limite": "Per valutare l’incidenza della consultazione occorre una restituzione sugli apporti ricevuti e sulle scelte conseguenti.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "avviso"
   },
   {
     "scheda": "AMF-02",
@@ -189,7 +210,8 @@
     "fatto": "Per le attività sensibili l’avviso richiama l’iscrizione nella white list o la presentazione della domanda.",
     "limite": "La clausola riguarda la fase di invito. Per verificare la consultazione occorre l’istruttoria relativa alla singola decisione.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "regola"
   },
   {
     "scheda": "POL-01",
@@ -199,7 +221,8 @@
     "fatto": "La scheda del Comune attribuisce all’ufficio compiti di vigilanza edilizia e programmazione dei controlli ambientali.",
     "limite": "Restano da verificare i passaggi tra uffici, i tempi e gli esiti in forma aggregata.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "competenza"
   },
   {
     "scheda": "APP-09",
@@ -209,7 +232,8 @@
     "fatto": "La Giunta dà indirizzo all’Avvocatura per la costituzione di un elenco di professionisti esterni. L’avviso richiama il criterio di rotazione.",
     "limite": "Data dell’indirizzo. La successione temporale non prova il nesso con la delibera ANAC.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "decisione"
   },
   {
     "scheda": "APP-09",
@@ -219,7 +243,8 @@
     "fatto": "Il Comune comunica l’approvazione dell’elenco per i servizi legali indicati nell’art. 56 del nuovo codice, con determina 235 del 19 febbraio 2026.",
     "limite": "Il nuovo elenco non prova la risposta ad ANAC o la rotazione nelle scelte effettive. Verificare anche la qualificazione dei singoli incarichi.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "resoconto"
   },
   {
     "scheda": "CONF-01",
@@ -229,7 +254,8 @@
     "fatto": "La determina richiama il decreto ANBSC n. 13377 del 14 marzo 2017, che trasferisce un immobile al patrimonio indisponibile del Comune, e il comodato gratuito regolato dalla convenzione del 5 luglio 2018.",
     "limite": "Il caso permette di cercare il bene nell’elenco mensile. Non documenta l’aggiornamento dell’elenco, la validità attuale del comodato o l’uso odierno. Copia storica indicizzata, accesso diretto da riconfermare.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "atto"
   },
   {
     "scheda": "URB-02",
@@ -239,7 +265,8 @@
     "fatto": "Il Consiglio approva il piano attuativo con le modifiche accolte dopo le osservazioni. Gli elaborati comprendono le destinazioni d’uso e la localizzazione delle aree a standard per unità minima di intervento.",
     "limite": "Per misurare il beneficio pubblico occorre confrontare le tavole prima e dopo le modifiche, le eventuali varianti successive e gli impegni effettivamente assunti.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "decisione"
   },
   {
     "scheda": "URB-02",
@@ -249,7 +276,8 @@
     "fatto": "Lo schema di convenzione assegna ai privati i costi delle opere di urbanizzazione primaria e prevede la cessione gratuita al Comune delle aree per strade, parcheggi e verde pubblico.",
     "limite": "La data è quella riportata in copertina. Le superfici dello schema sono da compilare. Il confronto richiede gli atti sottoscritti e i titoli di trasferimento per ciascun comparto.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "piano"
   },
   {
     "scheda": "URB-03",
@@ -259,7 +287,8 @@
     "fatto": "Lo schema prevede l’avvio delle opere di urbanizzazione entro un anno dalla stipula e il completamento entro tre anni dall’inizio dei lavori. Prevede inoltre il collaudo per la presa in gestione anticipata delle reti.",
     "limite": "La data è quella della relazione. Nessun termine decorre dalla sola pubblicazione del modello. Per ogni comparto servono convenzione firmata, data di avvio, proroghe e verbali di collaudo.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "piano"
   },
   {
     "scheda": "BEN-02",
@@ -269,7 +298,8 @@
     "fatto": "La rubrica comunale riporta per il 2026 un mandato di pagamento con il riferimento alla determina n. 1964 del 4 dicembre e l’importo di 342.173,90 euro.",
     "limite": "Verificare il titolo originario e distinguere l’importo del mandato dal vantaggio concesso. Questa scheda non permette di ricostruire il cumulo annuale o il totale degli atti dovuti.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "atto"
   },
   {
     "scheda": "AUT-03",
@@ -279,7 +309,8 @@
     "fatto": "Per il 2023 il Comune attribuisce priorità alta ai controlli sui pubblici esercizi nelle zone della vita notturna. Prevede verifiche ripetute soprattutto nei fine settimana, ordini di servizio e comunicazioni agli uffici o sanzioni.",
     "limite": "La programmazione riguarda un ambito circoscritto. Per verificare l’esecuzione occorre il consuntivo aggregato dello stesso periodo. Copia storica indicizzata, collegamento originario non disponibile all’ultima verifica.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "piano"
   },
   {
     "scheda": "ORG-03",
@@ -289,7 +320,8 @@
     "fatto": "Il piano prevede un controllo prima del conferimento e l’aggiornamento annuale della dichiarazione. Distingue il rapporto tra dichiarazioni e incarichi da quello tra verifiche e dichiarazioni.",
     "limite": "I valori indicati sono obiettivi. Per verificarne il raggiungimento occorre il consuntivo, chiarendo il perimetro dei controlli a campione. Copia storica indicizzata, collegamento originario non disponibile all’ultima verifica.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "piano"
   },
   {
     "scheda": "ORG-02",
@@ -299,7 +331,8 @@
     "fatto": "Il piano include la formazione delle commissioni tra le attività per cui acquisire la dichiarazione sulle cause ostative. Individua come indicatore il rapporto tra controlli e nomine o conferimenti.",
     "limite": "La misura comprende anche altri incarichi. Occorre isolare le nomine nelle commissioni di concorso e documentare le verifiche in forma aggregata. Copia storica indicizzata, collegamento originario non disponibile all’ultima verifica.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "piano"
   },
   {
     "scheda": "ORG-02",
@@ -309,7 +342,8 @@
     "fatto": "Il Comune riserva la selezione al personale interno. L’avviso prevede una commissione e assegna fino a 60 punti per l’esperienza, 20 per i titoli di studio e 20 per le competenze professionali.",
     "limite": "Si tratta di una progressione tra aree. Per ricostruire la selezione occorre controllare le rettifiche, la nomina della commissione e i criteri applicati nei verbali.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "avviso"
   },
   {
     "scheda": "AUT-03",
@@ -319,7 +353,8 @@
     "fatto": "La scheda comunale attribuisce all’ufficio i controlli su esercizi pubblici, commercio, attività su area pubblica, strutture ricettive e artigianato.",
     "limite": "La data riguarda l’aggiornamento della pagina. L’elenco delle competenze aiuta a individuare l’ufficio a cui chiedere il consuntivo, senza provare l’esecuzione dei controlli.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "competenza"
   },
   {
     "scheda": "ORG-03",
@@ -329,7 +364,8 @@
     "fatto": "L’avviso prevede controlli prima del conferimento e subordina la firma del disciplinare alla dichiarazione su conflitto di interessi, incompatibilità e inconferibilità.",
     "limite": "La data riguarda la rettifica pubblicata. Distinguere gli incarichi professionali da quelli dirigenziali. L’inserimento in elenco non attesta un incarico o una verifica conclusa.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "avviso"
   },
   {
     "scheda": "ORG-03",
@@ -339,7 +375,8 @@
     "fatto": "Il Comune comunica la rettifica della procedura comparativa per l’elenco destinato agli incarichi professionali esterni nell’Ambito territoriale sociale di Lamezia Terme.",
     "limite": "Per verificare le condizioni applicate a un affidamento occorre confrontare gli avvisi, il disciplinare e l’atto di conferimento effettivo.",
     "osservata": "2026-12-13",
-    "tipo": "documento"
+    "tipo": "documento",
+    "livello": "decisione"
   },
   {
     "scheda": "APP-04",
@@ -349,7 +386,8 @@
     "fatto": "Il Settore tecnico ha pubblicato l’avviso di adozione e allegato il programma LP003013907952026001. L’elenco annuale permette di cercare gli interventi per CUI e CUP e di confrontarne gli importi con gli atti di gara.",
     "limite": "È la data dell’avviso. Per ciascun intervento occorre acquisire l’elenco approvato e le variazioni vigenti alla data di avvio della procedura. La fonte riguarda i lavori pubblici.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "piano"
   },
   {
     "scheda": "APP-09",
@@ -359,7 +397,8 @@
     "fatto": "L’avviso pubblicato il 2 ottobre ordina i criteri di scelta. Prima vengono specializzazione ed esperienza, poi il foro competente, la complementarità con incarichi sullo stesso oggetto e infine la rotazione.",
     "limite": "Per verificare le scelte occorrono le delibere di conferimento e le relative motivazioni, distinguendo gli incarichi collegati a una stessa controversia.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "regola"
   },
   {
     "scheda": "APP-09",
@@ -369,7 +408,9 @@
     "fatto": "Il Comune approva l’elenco biennale per cinque ambiti. Su 105 domande ne indica 97 nei termini, 6 tardive e 2 seguite da una richiesta di non iscrizione. Per i compensi rinvia a impegni separati dopo la sottoscrizione delle convenzioni.",
     "limite": "Data del registro generale. Le domande non misurano il numero di incarichi. Gli atti di impegno sono la traccia da cercare per ricostruire gli affidamenti. Rimane da verificare il riscontro ad ANAC.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "decisione",
+    "passaggio": "elenco-235"
   },
   {
     "scheda": "GOV-02",
@@ -379,7 +420,8 @@
     "fatto": "Fra le strutture della Segreteria generale il Comune indica due uffici di supporto, uno per l’anticorruzione e uno per il PIAO.",
     "limite": "Data di aggiornamento della pagina. L’organigramma non quantifica il personale in servizio, le ore assegnate o i processi effettivamente verificati.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "competenza"
   },
   {
     "scheda": "GOV-02",
@@ -389,7 +431,8 @@
     "fatto": "L’indice riporta la pubblicazione, il 7 marzo, di un’integrazione dell’ufficio di supporto e, il 9 giugno, del PIAO approvato dalla Giunta con delibera n. 197 del 6 giugno 2025.",
     "limite": "Indice storico consultato in copia indicizzata. Il collegamento può essere indisponibile. Per misurare il cambiamento servono gli allegati sulla mappatura e i dati sulle risorse effettive.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "resoconto"
   },
   {
     "scheda": "GOV-02",
@@ -399,7 +442,8 @@
     "fatto": "Il responsabile anticorruzione apre alla partecipazione pubblica la verifica della sezione sul valore pubblico, inclusa la programmazione dei rischi corruttivi e della trasparenza.",
     "limite": "L’avviso documenta l’avvio della consultazione. Restano da verificare i contributi ricevuti e le modifiche accolte.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "avviso"
   },
   {
     "scheda": "GOV-02",
@@ -409,7 +453,9 @@
     "fatto": "Nel provvedimento di scorrimento di una graduatoria il settore richiama l’approvazione del PIAO 2026–2028 con delibera di Giunta n. 241 del 30 settembre 2026 e attesta il rispetto del piano.",
     "limite": "Il richiamo permette di individuare il piano da acquisire. L’attestazione sul singolo atto non documenta né l’ampiezza della mappatura né gli esiti del monitoraggio.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "richiamo",
+    "passaggio": "richiamo-241"
   },
   {
     "scheda": "FOI-01",
@@ -419,7 +465,9 @@
     "fatto": "Il regolamento prevede la pubblicazione del registro in Amministrazione trasparente e l’aggiornamento semestrale. Per ciascuna istanza indica oggetto, data, esito e data della decisione.",
     "limite": "Per ogni semestre cercare il registro oscurato, distinguere i tipi di accesso e verificare eventuali sospensioni. Il regolamento da solo non prova l’aggiornamento effettivo.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "regola",
+    "passaggio": "regola-accessi"
   },
   {
     "scheda": "FOI-01",
@@ -429,7 +477,8 @@
     "fatto": "La pagina comunale distingue accesso civico semplice, generalizzato e documentale. Rinvia a servizi separati anche per le opposizioni e il riesame delle domande di accesso generalizzato.",
     "limite": "Data di aggiornamento della pagina. La presenza dei collegamenti non documenta il funzionamento dei canali o le date delle risposte.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "competenza"
   },
   {
     "scheda": "CTL-03",
@@ -439,6 +488,8 @@
     "fatto": "Nella relazione di fine mandato il Comune riferisce di avere svolto regolarmente i controlli successivi di regolarità amministrativa.",
     "limite": "Data di firma della relazione. Il passaggio non indica il numero di atti campionabili, estratti o controllati. Per confrontarli occorre il referto per periodo e categoria. Copia storica indicizzata, collegamento potenzialmente indisponibile.",
     "tipo": "documento",
-    "osservata": "2026-12-13"
+    "osservata": "2026-12-13",
+    "livello": "resoconto",
+    "passaggio": "controlli-dichiarati"
   }
 ]

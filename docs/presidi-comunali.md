@@ -16,23 +16,40 @@ Il parametro `?scheda=APP-09` mostra la rotazione. La delibera [ANAC 335/2025, p
 
 ## Usare l’osservatorio
 
-Il [quadro](https://lamezia-trasparente.pages.dev/presidi/) assegna ogni scheda a una delle tre fasce di copertura. Una fonte o una misura puntuale, anche indiretta, basta per la prima. In assenza di riscontri, si separano le lacune pubbliche dai controlli che richiedono dati interni. Una competenza descritta nel portale del Comune non attesta che l’ufficio abbia svolto il controllo. Fra i riscontri possono comparire attività riservate per cui si osserva solo la regola generale.
+Il [quadro](https://lamezia-trasparente.pages.dev/presidi/) conta ciascuna scheda una volta. **Casi osservati** richiede almeno un passaggio riscontrato o da chiarire. **Altre fonti** raccoglie le schede sostenute solo da regole, dichiarazioni, atti, indicatori o verifiche ancora senza dati sufficienti. **Da documentare** e **Solo interne** separano le lacune di copertura pubblica dai controlli che richiedono dati interni. La descrizione di una competenza prova l’attribuzione e lascia aperta la verifica di ciò che è stato fatto.
 
+- In [Casi](https://lamezia-trasparente.pages.dev/presidi/?vista=casi) ogni riga corrisponde a una domanda su una singola unità. Si può cercare per CIG, CUP, atto o tema, filtrare per scheda ed esito, esportare le righe filtrate e seguire nel tempo lo stesso caso da un collegamento diretto. La cronologia distingue le date dei fatti dalla consultazione. Da una verifica si raggiungono le altre sullo stesso identificativo e unità.
 - Nella mappa si sceglie una funzione oppure il numero della scheda. I sei percorsi di `osservatorio.ts` collegano le verifiche sugli appalti, sul riuso, sull’urbanistica, sui contributi, sui servizi pubblici e sulla prevenzione. Per esempio, nel [ciclo di un appalto](https://lamezia-trasparente.pages.dev/presidi/?vista=schede&percorso=contratto) occorre prima stabilire quali tappe riguardino lo stesso contratto. La sequenza non collega automaticamente pratiche diverse.
 - In **Schede** si combinano funzione, natura, tipo di riscontro e ricerca testuale. Il CSV comprende le sole schede filtrate, con limiti, fonti e domanda da rivolgere al Comune. Il collegamento copiato dalla singola scheda è stabile. Il testo cercato resta fuori dall’indirizzo.
 - **Salvate** conserva nel browser soltanto i codici scelti. La pagina mostra le schede correnti e offre il filtro per le variazioni dell’ultima edizione. Non c’è sincronizzazione fra dispositivi.
 - Nei casi pubblici previsti da `richieste.ts` si può aprire il generatore di accesso civico. Occorre scegliere esplicitamente la traccia e, per la singola procedura, inserire un CIG valido nel formato. Il formato non conferma l’esistenza del contratto. Verificare oggetto, ufficio, data, eventuale disponibilità online e limiti di accesso prima di usare la bozza. Nessun invio automatico. I controlli interni restano esclusi dalle tracce.
 - In [Fonti e novità](https://lamezia-trasparente.pages.dev/presidi/?vista=fonti) si confrontano le edizioni, si filtrano le rubriche e si cercano gli atti. Il conteggio dei riferimenti puntuali può superare quello degli URL distinti per scheda, ad esempio per due pagine diverse dello stesso PDF.
 
-## Tre livelli di osservazione
+## Quattro livelli di osservazione
 
 | Livello | Fonte e unità | Aggiornamento e limite |
 | --- | --- | --- |
 | Disponibilità | [Amministrazione trasparente](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/trasparenza), righe o schede nella griglia identificata dal portale | Acquisizione periodica delle sole consistenze. Una griglia può avere testo, allegati o rinvii esterni anche se espone zero risultati. Un saldo invariato può nascondere sostituzioni. |
 | Descrizione | Archivi pubblici del progetto su ANAC, Albo, PNRR, obiettivi e beni confiscati, oltre alle fonti comunali puntuali | A ogni build si ricalcolano gli indicatori sulle edizioni disponibili. Le date delle singole fonti prevalgono sulla data di generazione. Le letture dei documenti sono curate separatamente. |
+| Riscontro fattuale | Regola e unità identificata in `prove`, con atti datati, criterio, limiti e passo successivo | Il ricalcolo a ogni build confronta i dati pubblici disponibili. Alcune date provengono dalla lettura puntuale dello stesso atto. Non tutte le fonti sono indipendenti. |
 | Valutazione | Singolo requisito per fascicolo o per ente e periodo, con perimetro enumerato | Solo dopo doppia lettura. Le revisioni si aggiungono in sequenza in `registro.ts`. Un registro vuoto non consente di stimare quanti siano gli adempimenti o gli inadempimenti. |
 
 In `quadro.ts` una lacuna riguarda la copertura dell’osservatorio, anche se la rubrica è popolata. Le verifiche esclusivamente interne o riservate sono separate. Le categorie possono sovrapporsi. Un atto pubblicato e un segnale quantitativo non equivalgono a un controllo realizzato. Non si calcola una graduatoria di rischio, non si inferiscono infiltrazioni o responsabilità individuali.
+
+### Verifiche per caso
+
+**Riscontrato** riguarda soltanto il passaggio descritto. **Da chiarire** segnala una differenza da riconciliare o una circostanza da approfondire. **Dati insufficienti** mantiene visibili anche le domande ancora senza risposta. Il 13 dicembre 2026 la prima rilevazione comprende 19 controlli su 17 schede e 92 coppie controllo-unità, di cui 48 con riscontro, 8 da chiarire e 36 con dati insufficienti. Il campione varia per domanda. Non sommare le righe per stimare il numero di procedure distinte o la quota di adempimenti.
+
+| Modulo | Come ripetere il confronto | Limite da rispettare |
+| --- | --- | --- |
+| `fattiContratti.ts` | Per CIG si leggono le date di stipula e avvio, ultimazione e certificazione, varianti, aggiudicazione, subappalto, regolare esecuzione e liquidazione. A seconda della domanda si usano fasi ANAC, indice e atti pubblici dell’Albo, TuttoGare o atti della stazione delegata. | I dati possono riflettere registri diversi. Per [8043231C2F](https://lamezia-trasparente.pages.dev/presidi/?scheda=APP-03&prova=anac-varianti&caso=8043231C2F) leggere la pagina 2 del PDF. La data ANAC corrisponde al registro generale. Per un avvio anticipato cercare il verbale e la motivazione. |
+| `fattiPnrr.ts` | Incrociare CUP univoco e attuatore con l’estratto dei pagamenti ReGiS. Per gli stati di avanzamento leggere il dispositivo delle determine di liquidazione. Verificare anche la corrispondenza fra CUP di determina e relazione. | Importo aggregato, liquidazione e pagamento della singola spesa sono fatti distinti. Un codice discordante richiede riesame prima di attribuire il rendiconto a un progetto. |
+| `fattiBeni.ts` | Collegare sito pilota, CUP e singolo lotto di lavori. Confrontare fine contratto ANAC e comunicazione istituzionale. Cercare fonti datate del gestore o dell’ente erogatore. | Registrare in `supports` la forma `attività svolta il AAAA-MM-GG` solo se la fonte documenta quel giorno di svolgimento successivo alla comunicazione. La presenza di una sede o di un avviso non prova l’attività. |
+| `fattiInventario.ts` | `inventario.py` consulta la rubrica 4893 e i dettagli pubblici. Verifica stato, identificativo, titolo e date, conserva solo i metadati indispensabili e raggruppa le registrazioni per mese di riferimento. | Il numero di registrazioni non misura i beni. Verificare il contenuto degli allegati e possibili rinvii. Se la pagina è incompleta o il formato cambia, conservare l’ultima acquisizione valida con la data originaria e segnalare l’errore. |
+| `fattiGoverno.ts` | Trascrivere dai PDF pubblicabili le date e le pagine dei pareri, con impronta SHA-256, organo, anno e numero. Verificare anche la pubblicazione del piano e la decisione sulla partecipata. | Una nuova copia richiede nuova lettura. Non si validano le firme. Un ripiano deliberato richiede un riscontro distinto del versamento. |
+| `fattiSeguiti.ts` | Per ogni fonte in `documenti.json` specificare `livello`. Per collegare il seguito serve un documento pertinente e datato, con `tipo` uguale a `documento`, `livello` uguale ad `atto` e `passaggio` esplicito scelto dopo lettura. | Sono distinti la risposta trasmessa ad ANAC (`risposta-anac-335`), la mappa del piano approvato (`mappa-piao-2026`), il registro oscurato del primo semestre (`registro-2026-1`) e il campione dei controlli (`campione-fine-mandato-2025`). Una citazione o un totale della griglia non chiudono il seguito. |
+
+Il validatore `verifiche.ts` rifiuta riferimenti futuri, collegamenti non ammessi, controlli o unità duplicati e riscontri basati sulla sola consultazione. Prima di ampliare il campione controllare anche la pertinenza delle fonti e la pubblicabilità dei metadati. I documenti completi restano nelle sedi di provenienza o negli archivi già soggetti alle regole di pubblicazione del progetto.
 
 ### Serie e perimetri
 
@@ -51,6 +68,8 @@ In `approfondimenti.ts` i titoli degli atti dell’Albo forniscono indizi sulla 
 
 `storico.ts` confronta per scheda le impronte degli indirizzi senza frammenti di pagina e parametri promozionali. L’aggiunta o rimozione di un URL riguarda il repertorio. Non data la pubblicazione, non rileva da sola una sostituzione del PDF sullo stesso URL e non prova il ritiro di un atto. Le misure si confrontano a parità di fonte, titolo, unità, periodo, perimetro descritto e denominatore. Se cambia una di queste dimensioni, si indicano l’uscita e l’ingresso di letture distinte. I conteggi per edizione coprono documenti e misure. Le serie delle rubriche e la storia delle valutazioni hanno registri indipendenti.
 
+Per i casi lo storico conserva impronte ed esito per scheda, controllo e identificativo. Confronta le entrate, le uscite e le modifiche a parità di regola, unità e perimetro. I nuovi riscontri sono il sottoinsieme dei casi già presenti che passano a «Riscontrato». Una nuova base di calcolo o il primo inserimento di un controllo non costituiscono un miglioramento. Una nuova data di consultazione, da sola, non modifica un caso. Conservare identificativi stabili e distinguere i periodi di competenza nelle chiavi quando l’unità è periodica.
+
 ### Valutazioni e riesame
 
 In `valutazioni.ts` ogni unità richiede competenza, eccezioni, regola vigente al fatto, evento, termine, prova, spiegazioni, risposta e due letture distinte. I codici dei revisori sono esclusi dall’esportazione. Il validatore verifica la coerenza dei campi, la revisione resta responsabilità delle persone. Per il giudizio negativo serve un accertamento pubblico esplicito pertinente. La criticità organizzativa richiede un riscontro specifico. La maturità da 0 a 4 distingue assenza accertata, disegno, attuazione, calibrazione e riesame. Il dato mancante resta indeterminato. Nessuna somma fra presìdi.
@@ -65,6 +84,7 @@ La raccolta è separata dalla build. Il ciclo programmato avvia il raccoglitore 
 
 ```sh
 python -B scripts/presidi/rileva.py
+python -B scripts/presidi/inventario.py
 python -B -m unittest discover -s scripts/presidi
 pnpm --filter @workspace/lamezia-trasparente run presidi:registra
 pnpm --filter @workspace/lamezia-trasparente run test src/lib/presidi src/pages/Presidi.test.tsx src/pages/AccessoCivico.test.tsx
