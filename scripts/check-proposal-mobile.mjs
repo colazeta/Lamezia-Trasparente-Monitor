@@ -1233,6 +1233,20 @@ try {
   `));
   console.log("Mobile Chrome 390px: Mitoio shows separately dated award and landscape review costs without inferring approval.");
 
+  const rendaSource = '[data-testid^="pnrr-evidence-timeline-"] a[href*="/display/290202"]';
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C88C22000350006" });
+  await until("Renda reporting decision with attachment scope on mobile", () => run(`
+    const link = document.querySelector(arguments[0]);
+    const entry = link?.closest('li[data-event-date="2026-12-07"]');
+    const r = link?.getBoundingClientRect();
+    return Boolean(innerWidth === 390 && r?.height > 0 && r.left >= 0 &&
+      r.right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1 &&
+      entry?.innerText.includes("Il Comune approva la rendicontazione finale") &&
+      entry.innerText.includes("CUP diverso") &&
+      entry.innerText.includes("né l’apertura al pubblico"));
+  `, [rendaSource]));
+  console.log("Mobile Chrome 390px: Renda has the original decision and a clear caveat on the conflicting attachment.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003520001" });
   await until("Più servizi exact contract sources on the docket", () => run(`
     const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');

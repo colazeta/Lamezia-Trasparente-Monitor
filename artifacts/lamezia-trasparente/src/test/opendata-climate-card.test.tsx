@@ -534,6 +534,13 @@ describe("OpenData climate territory card", () => {
   });
 
   it("shows official local bus timetables and rail notices only in the mobility topic", async () => {
+    // All three real panels share a Suspense boundary. Keep cold module
+    // transformation under CI load outside the DOM assertion’s polling window.
+    await Promise.all([
+      import("@/components/opendata/MobilityTravelInformation"),
+      import("@/components/opendata/DomesticChargingGrantNotice"),
+      import("@/components/opendata/AirportTerminalWorks"),
+    ]);
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     const { unmount } = render(<Opendata />);
 
