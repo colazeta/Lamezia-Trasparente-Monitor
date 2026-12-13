@@ -180,7 +180,22 @@ try {
       work.querySelector('a[href^="https://calabriaeuropa.regione.calabria.it/"]') &&
       rect.left >= 0 && rect.right <= innerWidth + 1;
   `));
-  console.log("Mobile Chrome 390px: dated Scordovillo employment update, separate sources for reported activity and programme, housing unchanged.");
+  console.log("Mobile Chrome 390px: dated Scordovillo employment update with separate sources.");
+  await request(`${session}/url`, "POST", { url: app + "/proposte-civiche/#scordovillo-avviso-aterp" });
+  await until("Scordovillo housing call shows three direct forms with mobile-sized targets", () => run(`
+    const housing = document.querySelector('[aria-labelledby="scordovillo-avviso-aterp"]');
+    const forms = [...(housing?.querySelectorAll('[aria-label="Moduli ufficiali ATERP"] a') ?? [])];
+    return housing?.querySelector('time')?.dateTime === '2026-12-18T23:59:00+01:00' &&
+      housing.innerText.includes('documenti tecnici') &&
+      forms.length === 3 && forms.every((form, i) => {
+        const rect = form.getBoundingClientRect();
+        return form.innerText.trim().startsWith('A.' + (i + 1)) &&
+          form.href.startsWith('https://www.aterpcalabria.it/wp-content/uploads/') &&
+          form.href.endsWith('.docx') && rect.height >= 44 &&
+          rect.left >= 0 && rect.right <= innerWidth + 1;
+      });
+  `));
+  console.log("Mobile Chrome 390px: three direct official housing forms; deadline and additional documents visible.");
   await request(`${session}/url`, "POST", { url: app + "/" });
   await request(`${session}/url`, "POST", { url: app + "/proposte-civiche/#scordovillo-lavoro" });
   await until("A cold employment link puts the heading below the sticky navigation and gives it focus", () => run(`
