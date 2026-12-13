@@ -43,7 +43,8 @@ class GuardTests(unittest.TestCase):
                      json.dumps(dict(items=[], expires="TEST", version=1)).encode(),
                      json.dumps(dict(visibility="TEST", provenance="", basis="", sha256="")).encode(),
                      json.dumps(dict(session="", organ="", related=[], origin="", context="")).encode(),
-                     guard.MAGIC + b"\0TEST", b"SQLite format 3\0"):
+                     guard.MAGIC + b"\0TEST", guard.KEY_MAGIC + b"TEST",
+                     json.dumps(dict(targets=[], due=None, reference="TEST", state="draft")).encode(), b"SQLite format 3\0"):
             for build in (True, False):
                 with self.assertRaises(ValueError):
                     check("copy.dat", data, build=build)

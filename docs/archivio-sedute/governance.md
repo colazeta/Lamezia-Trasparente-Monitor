@@ -1,6 +1,8 @@
 # Archivio delle sedute · regole e responsabilità
 
-**Edizione 0.1 · 13 dicembre 2026 · proposta da validare.** Il codice può essere collaudato con dati sintetici. Il trattamento di documenti reali resta sospeso in attesa delle verifiche qui indicate. Questo fascicolo copre il nuovo archivio di Consiglio e commissioni. Non certifica gli altri archivi del sito, il Comune o il suo fornitore.
+**Edizione 0.2 · 13 dicembre 2026 · proposta da validare.** Il codice può essere collaudato con dati sintetici. Il trattamento di documenti reali resta sospeso in attesa delle verifiche qui indicate. Questo fascicolo copre il nuovo archivio di Consiglio e commissioni. Non certifica gli altri archivi del sito, il Comune o il suo fornitore.
+
+**Situazione documentata.** Il titolare ha indicato nome, Paese e casella di progetto per l’archivio. Sono riportati nell’[informativa per avvisi e richieste](https://lamezia-trasparente.pages.dev/contatti#privacy-archivio). Il recapito serve per richiedere assistenza o esercitare i diritti. La prova della ricezione, la configurazione effettiva dei fornitori e le deleghe restano da documentare. Il modulo G02 qui sotto prepara l’estensione ai futuri documenti. Il [primo lotto](pilota.md) applica G03–G05 a due soli punti. La [console v2](attivazione.md) richiede due decisioni a scadenza, una sul perimetro da acquisire e una per ciascuna copia da diffondere, oltre alla convalida editoriale. Non ci sono autorizzazioni precompilate.
 
 La versione e la data valgono per ciascuna delle schede seguenti. Ogni modifica sostanziale richiede una nuova edizione con autore, motivazione, ambito, data di efficacia e scadenza del riesame. Conservare le approvazioni e i registri compilati in ambiente riservato. In Git mantenere solo regole, modelli vuoti e prove sintetiche.
 

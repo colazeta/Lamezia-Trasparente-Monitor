@@ -77,7 +77,8 @@ describe("Reading civic documentation", () => {
     ).toHaveAttribute("href", "/note-legali");
   });
 
-  it("keeps all three distinct paths in Contacts without inventing addresses", () => {
+  it("separates private archive requests from public suggestions and official requests", () => {
+    window.history.replaceState(null, "", "/contatti#privacy-archivio");
     const { container } = render(<Contatti />);
     const paths = screen.getByRole("region", { name: "A chi rivolgersi" });
     expect(
@@ -85,11 +86,25 @@ describe("Reading civic documentation", () => {
         .getAllByRole("link")
         .map((item) => item.getAttribute("href")),
     ).toEqual(["/segnalazioni", "/accesso-civico", "/note-legali"]);
+    expect(document.getElementById("privacy-archivio")).toHaveFocus();
+    const notice = screen.getByRole("region", {
+      name: "Privacy e rettifiche dell’archivio consiliare",
+    });
+    const mail = within(notice).getByRole("link", { name: /@gmail\.com$/ });
+    expect(mail).toHaveAttribute("href", `mailto:${mail.textContent}`);
+    expect(container.querySelectorAll("a[href^='mailto:']")).toHaveLength(1);
+    expect(container.querySelector("a[href^='tel:'],form")).toBeNull();
+    expect(within(notice).getByText("Non inviare allegati")).toBeVisible();
     expect(
-      container.querySelector("a[href^='mailto:'],a[href^='tel:']"),
-    ).toBeNull();
-    expect(
-      screen.getByText(/non ha ancora un recapito pubblico verificato/),
+      within(notice).getByRole("heading", { name: "Diritto di opposizione" }),
     ).toBeVisible();
+    expect(
+      within(notice).getByRole("link", { name: /Garante/ }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringContaining("www.garanteprivacy.it/"),
+    );
+    fireEvent.click(within(notice).getByText(/Conservazione, destinatari/));
+    expect(within(notice).getByText(/365 giorni/)).toBeVisible();
   });
 });
