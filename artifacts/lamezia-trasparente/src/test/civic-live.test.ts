@@ -3,6 +3,9 @@ import type {
   MonitoringReport,
   FundamentalAct,
 } from "@workspace/api-client-react";
+import { webcrypto } from "node:crypto";
+import snapshot from "../../../../data/public/canonical/civic-snapshot.json";
+import { apiFetch } from "@/lib/apiBaseUrl";
 import { buildCivicIndex } from "../../../../lib/civic-atlas/src";
 import { liveInputs, refreshAtlas } from "@/lib/civicLive";
 
@@ -95,5 +98,41 @@ describe("Rinnovo dell’indice pubblico", () => {
     });
     const withdrawn = await refreshAtlas(base, new AbortController().signal);
     expect(withdrawn.records).toEqual(base.records);
+  });
+
+  it("sostituisce l’intera edizione canonica solo dopo aver verificato il contenuto", async () => {
+    const shared = {
+      title: "Atto",
+      kind: "atto" as const,
+      href: "/albo/",
+      sources: [{ url: "/albo/", label: "Albo" }],
+    };
+    const base = buildCivicIndex(
+      [
+        { ...shared, id: "atto:precedente", edition: "canonical" },
+        { ...shared, id: "atto:separato" },
+      ],
+      "previous",
+    );
+    vi.stubGlobal("crypto", webcrypto);
+    try {
+      vi.mocked(apiFetch).mockResolvedValueOnce(
+        Response.json({ ...snapshot, body_hash: "0".repeat(64) }),
+      );
+      const invalid = await refreshAtlas(base, new AbortController().signal);
+      expect(invalid.live?.canonical).toBe(false);
+      expect(invalid.records).toEqual(base.records);
+      vi.mocked(apiFetch).mockResolvedValueOnce(Response.json(snapshot));
+      const current = await refreshAtlas(base, new AbortController().signal);
+      expect(current.live?.canonical).toBe(true);
+      expect(current.sourceHash).toBe(snapshot.body_hash);
+      const ids = current.records.map((r) => r.id);
+      expect(ids).not.toContain("atto:precedente");
+      expect(ids).toContain("atto:separato");
+      expect(current.records.some((r) => r.kind === "progetto")).toBe(true);
+      expect(new Set(ids).size).toBe(ids.length);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

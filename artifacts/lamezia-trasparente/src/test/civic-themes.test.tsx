@@ -95,6 +95,17 @@ describe("Atlante dei temi", () => {
     expect(screen.queryAllByRole("article")).toHaveLength(0);
     expect(screen.getByText(/Nessun riferimento disponibile/)).toBeVisible();
   });
+  it("links studies on the selected topic without counting them as local events", () => {
+    window.history.replaceState({}, "", "/temi?argomento=scuola_educazione");
+    render(<Themes />);
+    const count = screen.getAllByRole("article").length;
+    fireEvent.click(screen.getByText("Interventi valutati in altre città"));
+    expect(screen.getByRole("link", { name: /istruzione/i })).toHaveAttribute(
+      "href",
+      "/interventi-locali?area=istruzione_giovani",
+    );
+    expect(screen.getAllByRole("article")).toHaveLength(count);
+  });
   it("keeps reports out until publication and never indexes names, private locations or unsafe links", () => {
     const r = {
       id: 4,

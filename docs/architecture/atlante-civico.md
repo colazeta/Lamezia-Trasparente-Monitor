@@ -26,6 +26,8 @@ Le fasi qualificano il singolo riferimento. Un progetto può avere più atti con
 - `src/lib/civicLive.ts` interroga i servizi pubblici disponibili sul sito. Aggiorna segnalazioni, monitoraggi pubblicati, temi redazionali e atti fondamentali manuali. Gli atti automatici rimangono nel flusso dell’Albo. Nessun campo autore, allegato, descrizione libera o nota di moderazione entra nell’indice. Un aggiornamento della vista canonica Albo e PNRR richiede la verifica dell’impronta SHA-256. Se un servizio manca, resta consultabile l’edizione statica.
 - `lib/civic-atlas/src/geo-registry.mjs` compila le località e sezioni ISTAT 2021, lo stradario ANNCSU e i fogli catastali INSPIRE già disponibili nel progetto. La data di `atlas-streets.json` identifica l’edizione dello stradario. I luoghi pubblici e gli altri nomi locali hanno fonti in `geo-landmarks.ts`. I nomi ambigui e gli indirizzi sensibili non generano una collocazione puntuale.
 
+Le 16 aree degli studi di valutazione sono collegate ai temi locali attraverso `src/lib/civicEvidence.ts`. Un confronto con interventi sperimentati altrove non entra nei conteggi locali.
+
 La confidenza geografica misura la qualità dell’abbinamento al repertorio. Una strada può essere identificata senza avere coordinate. Le inquadrature e i centroidi servono alla navigazione. Per attribuire un punto a una sezione si verifica l’appartenenza a un unico poligono, inclusi i fori. Una menzione generica di quartiere non si distribuisce sulle sue sezioni. I riferimenti senza luogo e quelli senza tema verificabile sono filtrabili.
 
 ## Identità, riuso e aggiornamenti

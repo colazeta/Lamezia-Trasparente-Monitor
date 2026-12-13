@@ -27,6 +27,7 @@ import {
   type CivicIndex,
   type CivicRecord,
 } from "@/lib/civicAtlas";
+import { evidenceForTopic } from "@/lib/civicEvidence";
 import "./themes.css";
 
 const format = (n: number) => n.toLocaleString("it-IT");
@@ -353,6 +354,7 @@ function Explorer({
   const map = new URLSearchParams(query);
   map.delete("pagina");
   map.set("menzioni", "1");
+  const studies = evidenceForTopic(topic);
   const heading =
     place?.label ||
     (area === "nd" ? "Senza luogo" : catalogue.themes.get(topic)) ||
@@ -491,6 +493,24 @@ function Explorer({
           change={change}
         />
       </div>
+      {studies.length > 0 && (
+        <details className="ct-method">
+          <summary>Interventi valutati in altre città</summary>
+          <p>
+            Gli studi collegati al tema sono esclusi dai conteggi di Lamezia
+            Terme.
+          </p>
+          <ul>
+            {studies.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href}>
+                  {label} <ArrowUpRight size={14} aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <details className="ct-method">
         <summary>Come leggere i dati e scaricare l’indice</summary>
         <p>
