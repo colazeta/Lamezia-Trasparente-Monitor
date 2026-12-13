@@ -658,6 +658,30 @@ describe("OpenData climate territory card", () => {
     expect(panel.queryByRole("button", { name: /Apri scheda dataset/ })).not.toBeInTheDocument();
   });
 
+  it("separates Maggiore Perri’s two technical incentive advances from reopening", () => {
+    window.history.replaceState({}, "", "/opendata/?tema=population-society");
+    const { unmount } = render(<Opendata />);
+    const school = screen.getByRole("region", { name: /Maggiore Perri/i });
+    expect(school).toHaveTextContent(/non attestano una data di riapertura/i);
+    const details = school.querySelector("details")!;
+    expect(details.open).toBe(false);
+    fireEvent.click(within(school).getByText("Importi e atti del Comune"));
+    expect(details.open).toBe(true);
+    for (const [cup, amount, act, href] of [
+      ["C89H17000060002", "2.277,13 €", 2033, "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292582?p_p_state=pop_up"],
+      ["C85E25000000004", "4.402,07 €", 2032, "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292580?p_p_state=pop_up"],
+    ] as const) {
+      const link = within(school).getByRole("link", { name: `Determina n. ${act}` });
+      expect(link).toHaveAttribute("href", href);
+      expect(link.closest("dl > div")).toHaveTextContent(cup);
+      expect(link.closest("dl > div")).toHaveTextContent(amount);
+    }
+    unmount();
+    window.history.replaceState({}, "", "/opendata/?tema=tourism-stays");
+    render(<Opendata />);
+    expect(screen.queryByRole("region", { name: /Maggiore Perri/i })).not.toBeInTheDocument();
+  });
+
   it("does not display nursery references in the mobility theme", () => {
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     render(<Opendata />);
