@@ -226,18 +226,24 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
         <h3 className="text-sm font-bold text-foreground">
           Treni e bus sostitutivi
         </h3>
+        <ul aria-label="Orari ferroviari e avvisi ufficiali" className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
+          {[
+            ["https://www.trenitalia.com/it.html", "Cerca un treno per data"],
+            ["https://iechub.rfi.it/ArriviPartenze/ArrivalsDepartures/Monitor?Arrivals=False&PlaceId=75&Search=", "Partenze in tempo reale da Lamezia Centrale"],
+            ["https://www.trenitalia.com/it/informazioni/lavori-programmati.html?region-lp=calabria", "Avvisi Trenitalia per la Calabria"],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href={href}
+              >
+                {label}
+                <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
+            </li>
+          ))}
+        </ul>
         <PaolaRailWorksNotice today={today} />
-        <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-          Per le variazioni programmate dei treni e gli eventuali bus
-          sostitutivi, consulta gli avvisi ufficiali prima di partire.
-        </p>
-        <a
-          className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          href="https://www.trenitalia.com/it/informazioni/lavori-programmati.html?region-lp=calabria"
-        >
-          Avvisi Trenitalia per la Calabria
-          <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
-        </a>
         <HolidayIntercityNotice today={today} />
       </div>
       <section aria-labelledby="opendata-germaneto" className="mt-3 border-t border-card-border pt-3">
