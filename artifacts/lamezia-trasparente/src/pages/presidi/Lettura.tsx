@@ -1,3 +1,4 @@
+import { suffisso, type VistaMandato } from "@/lib/presidi/periodi";
 import { Fonte, data } from "./Fonte";
 import { DettagliCasi, type ApriCaso } from "./Casi";
 import { livelliDocumento, type ProvaFattuale } from "@/lib/presidi/fatto";
@@ -274,6 +275,7 @@ export function Segui({
   );
 }
 export function Lettura({
+  mandato,
   q,
   prove,
   apriCaso,
@@ -287,6 +289,7 @@ export function Lettura({
   apri,
   percorso,
 }: {
+  mandato: VistaMandato;
   q: Quadro;
   prove: ProvaFattuale[];
   apriCaso: ApriCaso;
@@ -303,11 +306,14 @@ export function Lettura({
   const { s, misure, documenti, rubriche } = q;
   const selezione = q.prove.find((p) => p.id === prova);
   const singolo = selezione?.casi.find((c) => c.id === caso);
+  const parametro = selezione
+    ? "&prova=" + encodeURIComponent(selezione.id)
+    : "";
   const url = new URL(
     withPublicBasePath(
       singolo && selezione
         ? linkCaso({ prova: selezione, caso: singolo })
-        : `/presidi/?scheda=${s.id}`,
+        : `/presidi/?scheda=${s.id}${suffisso(mandato)}${parametro}`,
     ),
     window.location.origin,
   ).href;
@@ -368,7 +374,7 @@ export function Lettura({
             <a href="#prossimo">Prossimo passo</a>
           </nav>
           <div id="riscontri">
-            {(caso || prova) && !singolo && (
+            {(caso || (prova && !selezione)) && !singolo && (
               <p role="status">
                 Il caso richiesto non è presente in questa edizione.
               </p>
@@ -391,7 +397,7 @@ export function Lettura({
             <p className="pr-caveat">
               {q.interno
                 ? "Verifica riservata agli uffici."
-                : "Nelle fonti esaminate manca un riscontro specifico."}
+                : "Per il periodo scelto manca un riscontro specifico."}
             </p>
           )}
           {!!documenti.length && (
@@ -404,13 +410,20 @@ export function Lettura({
                 >
                   <summary>
                     <small>
-                      {f.data ? data(f.data) : "Senza data"} ·{" "}
+                      {f.data ? data(f.data) : "Senza data"} · {f.gestione} ·{" "}
                       {f.tipo === "organizzazione"
                         ? "Criticità riferita dal Comune"
                         : (livelliDocumento[f.livello] ?? "Documento")}
                     </small>
                     <span>{f.titolo}</span>
                   </summary>
+                  {f.dataFatto !== f.data && (
+                    <p>
+                      <b>Affidamenti precedenti</b> · Proroga del{" "}
+                      {data(f.dataFatto)}. Il seguito richiesto al Comune ricade
+                      nel mandato successivo.
+                    </p>
+                  )}
                   <p>{f.fatto}</p>
                   <p className="pr-muted">{f.limite}</p>
                   {f.seguito && !q.prove.length && <p>{f.seguito}</p>}
@@ -430,7 +443,7 @@ export function Lettura({
           )}
           {!!rubriche.length && (
             <details className="pr-at pf-disclose">
-              <summary>Amministrazione trasparente · {rubriche.length}</summary>
+              <summary>Rubriche del portale · {rubriche.length}</summary>
               {rubriche.map((f) => (
                 <details key={f.id}>
                   <summary>
@@ -459,9 +472,9 @@ export function Lettura({
                 </details>
               ))}
               <small>
-                Il conteggio riguarda solo l’elenco della rubrica. Anche con
-                zero risultati possono esistere testi, allegati o pubblicazioni
-                in altri archivi.
+                Le rubriche riguardano il portale nel suo insieme,
+                indipendentemente dal mandato. Anche con zero risultati possono
+                esistere testi, allegati o pubblicazioni in altri archivi.
               </small>
             </details>
           )}
@@ -531,7 +544,7 @@ export function Lettura({
                   Prepara una richiesta <ArrowRight />
                 </Link>
               )}
-              <Copia testo={promemoria(s)} />
+              <Copia testo={promemoria(s, mandato)} />
             </div>
             {richiesta ? (
               <small>Bozza modificabile. Nessun invio automatico.</small>

@@ -143,6 +143,7 @@ export function fattiSeguiti(
       casi: [
         {
           id: d.avvio[0],
+          evento: d.dal,
           titolo: d.titolo,
           stato: ritorno ? "riscontrato" : "non_osservabile",
           fatto: ritorno?.fatto ?? d.fatto,

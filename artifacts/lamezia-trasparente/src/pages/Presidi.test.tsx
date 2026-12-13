@@ -11,7 +11,35 @@ import repertorio from "../lib/presidi/repertorio.json";
 import documenti from "../lib/presidi/documenti.json";
 import serie from "../lib/presidi/serie.json";
 import { funzioni, type Edizione } from "../lib/presidi/tipi";
+import {
+  gestione,
+  periodi,
+  inizioMandato,
+  fontiMandati,
+} from "../lib/presidi/periodi";
+const riepilogo = {
+  misure: [],
+  cronologia: {
+    date: ["2026-12-13"],
+    periodi: [
+      {
+        data: "2026-12-13",
+        precedente: null,
+        conRiscontri: 20,
+        documenti: 22,
+        misure: 0,
+        variazioni: [],
+      },
+    ],
+  },
+};
 const d: Edizione = {
+  mandati: {
+    inizio: inizioMandato,
+    periodi,
+    fonti: fontiMandati,
+    ambiti: { attuale: riepilogo, precedenti: riepilogo, incerti: riepilogo },
+  },
   versione: "0.4",
   ente: "Comune di Lamezia Terme",
   generata: "2026-12-13",
@@ -19,7 +47,13 @@ const d: Edizione = {
     ...s,
     funzione: funzioni[s.id.split("-")[0]],
   })),
-  documenti: documenti.filter((f) => f.scheda !== "SPL-03"),
+  documenti: documenti
+    .filter((f) => f.scheda !== "SPL-03")
+    .map((f) => {
+      const dataFatto = f.passaggio === "anac-335" ? "2024-03-22" : f.data;
+      const g = gestione(dataFatto);
+      return { ...f, dataFatto, ambito: g.ambito, gestione: g.nome };
+    }),
   serie,
   misure: [],
   prove: [],
@@ -54,6 +88,8 @@ describe("Presìdi comunali", () => {
   it("distingue i rilievi e apre la scheda su richiesta esplicita", () => {
     render(<Quaderno d={d} />);
     expect(screen.getByText("59 schede · 18 funzioni")).toBeTruthy();
+    expect(screen.queryByText(/ANAC, delibera n. 335/)).toBeNull();
+    clic(/^Precedenti/);
     clic(/Incarichi legali e rotazione/);
     expect(screen.getByText(/ANAC, delibera n. 335/)).toBeTruthy();
     expect(
@@ -130,6 +166,13 @@ describe("Navigazione delle verifiche", () => {
   const caso = {
     id: "A123456789",
     titolo: "CIG A123456789",
+    evento: "2026-01-02",
+    tempo: {
+      ambito: "attuale" as const,
+      gestione: "Murone",
+      data: "2026-01-02",
+      criterio: "Avvio",
+    },
     stato: "da_verificare" as const,
     fatto: "Date da chiarire.",
     atti: [
@@ -157,11 +200,78 @@ describe("Navigazione delle verifiche", () => {
         ...caso,
         id: "B234567890",
         titolo: "CIG B234567890",
+        evento: "2025-01-02",
+        tempo: {
+          ambito: "precedenti" as const,
+          gestione: "Mascaro",
+          data: "2025-01-02",
+          criterio: "Avvio",
+        },
         stato: "non_osservabile" as const,
       },
     ],
   };
   const dati = { ...d, prove: [prova] };
+  it("parte dai passaggi attuali, separa le gestioni e conserva il filtro nelle schede", () => {
+    render(<Quaderno d={dati} />);
+    clic("Casi");
+    expect(screen.getByText("CIG A123456789")).toBeTruthy();
+    expect(screen.queryByText("CIG B234567890")).toBeNull();
+    clic(/^Precedenti 1/);
+    expect(screen.queryByText("CIG A123456789")).toBeNull();
+    clic(/CIG B234567890/);
+    expect(window.location.search).toContain("mandato=precedenti");
+    clic("Torna ai casi");
+    expect(screen.getByText("CIG B234567890")).toBeTruthy();
+    clic("Schede");
+    expect(window.location.search).toContain("mandato=precedenti");
+    clic("Casi");
+    clic(/^Tutti 2/);
+    expect(screen.getByText("CIG A123456789")).toBeTruthy();
+    expect(screen.getByText("CIG B234567890")).toBeTruthy();
+    clic(/^Attuale 1/);
+    expect(window.location.search).not.toContain("mandato=");
+  });
+  it("apre il controllo in primo piano senza richiedere un singolo caso", () => {
+    render(<Quaderno d={dati} />);
+    clic(/Avvii prima della stipula/);
+    expect(window.location.search).toContain("prova=anac-avvio");
+    expect(screen.queryByText(/caso richiesto non è presente/)).toBeNull();
+    expect(screen.getByText(prova.domanda)).toBeTruthy();
+  });
+  it("segue lo stesso contratto oltre il cambio di amministrazione senza filtri residui", () => {
+    const altra = {
+      ...prova,
+      scheda: "APP-18",
+      domanda: "Quando si è concluso?",
+      id: "anac-chiusura",
+      casi: [{ ...prova.casi[1], id: caso.id, titolo: caso.titolo }],
+    };
+    render(<Quaderno d={{ ...dati, prove: [prova, altra] }} />);
+    clic("Casi");
+    clic(/Da chiarire 1/);
+    clic(/CIG A123456789/);
+    clic(/Mascaro .*APP-18/);
+    expect(window.location.search).toContain("mandato=precedenti");
+    expect(window.location.search).not.toContain("stato=");
+    clic("Torna ai casi");
+    expect(screen.getByText("CIG A123456789")).toBeTruthy();
+  });
+  it("apre anche un vecchio link storico nel suo mandato", () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/presidi/?scheda=APP-14&prova=anac-avvio&caso=B234567890",
+    );
+    render(<Quaderno d={dati} />);
+    expect(
+      screen
+        .getByRole("button", { name: /^Precedenti 1/ })
+        .getAttribute("aria-pressed"),
+    ).toBe("true");
+    expect(screen.getByText("CIG B234567890")).toBeTruthy();
+    expect(screen.queryByText("CIG A123456789")).toBeNull();
+  });
   it("mantiene filtri e caso, rende leggibili gli atti e apre il PDF fuori dalla navigazione interna", () => {
     render(<Quaderno d={dati} />);
     clic("Casi");

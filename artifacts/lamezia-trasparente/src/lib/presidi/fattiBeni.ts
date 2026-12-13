@@ -146,7 +146,13 @@ export function verificaSiti(
         data(notizia.published_at) +
         ".";
     }
-    lavori.push({ ...base, stato, fatto, atti });
+    lavori.push({
+      ...base,
+      stato,
+      fatto,
+      atti,
+      evento: cig && fine.size === 1 ? [...fine][0] : null,
+    });
 
     // L'etichetta «riutilizzato», un avviso e perfino una pubblicazione recente
     // non datano un’attività. Solo la fonte può attestare il giorno effettivo.
@@ -193,6 +199,7 @@ export function verificaSiti(
     }
     servizi.push({
       ...base,
+      evento: attivita?.svolta ?? null,
       stato: attivita ? "riscontrato" : "non_osservabile",
       fatto: attivita
         ? "Attività successiva alla comunicazione · " +

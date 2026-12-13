@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { gestione } from "@/lib/presidi/periodi";
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -45,6 +46,14 @@ function titolo(c: CasoFattuale) {
     <>
       <b>{c.titolo}</b>
       {/^[A-Z0-9]{15}$/.test(c.id) && <small>CUP {c.id}</small>}
+      {c.tempo && (
+        <small className="pm-stamp">
+          {c.tempo.data
+            ? c.tempo.gestione + " · " + data(c.tempo.data)
+            : "Non attribuibile"}
+          {c.tempo.precedente && c.tempo.data && <span>Più gestioni</span>}
+        </small>
+      )}
     </>
   );
 }
@@ -58,7 +67,12 @@ function download(righe: RigaCaso[]) {
   window.setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-type FiltriCasi = { cerca: string; stato: string; scheda: string };
+type FiltriCasi = {
+  cerca: string;
+  stato: string;
+  scheda: string;
+  eredita: boolean;
+};
 export function Casi({
   elenco,
   prove,
@@ -72,8 +86,10 @@ export function Casi({
   f: FiltriCasi;
   cambia: (v: FiltriCasi) => void;
 }) {
-  const righe = righeCasi(prove, f.cerca, f.stato, f.scheda);
-  const base = righeCasi(prove, f.cerca, "", f.scheda);
+  const base = righeCasi(prove, f.cerca, "", f.scheda).filter(
+    (r) => !f.eredita || r.caso.tempo?.precedente,
+  );
+  const righe = base.filter((r) => !f.stato || f.stato === r.caso.stato);
   const n = conta(base.map((r) => r.caso));
   const [limite, mostra] = useState(15);
   const filtra = (mod: Partial<FiltriCasi>) => {
@@ -180,7 +196,9 @@ export function Casi({
         <button
           type="button"
           className="po-back pf-more"
-          onClick={() => filtra({ cerca: "", stato: "", scheda: "" })}
+          onClick={() =>
+            filtra({ cerca: "", stato: "", scheda: "", eredita: false })
+          }
         >
           Azzera filtri
         </button>
@@ -202,10 +220,38 @@ function Atti({
 }) {
   // Il collegamento è ammesso solo per unità omogenee e chiavi esatte.
   const vicine = righeCasi(
-    prove.filter((v) => v.id !== p.id && v.unita === p.unita),
+    prove.filter(
+      (v) =>
+        v.id !== p.id &&
+        (v.unita === p.unita ||
+          (v.id.startsWith("pnrr-") && p.id.startsWith("pnrr-"))),
+    ),
   ).filter((r) => r.caso.id === c.id);
+  const t = c.tempo;
+  const traccia = t?.precedente ?? t?.primaTraccia;
   return (
     <div className="pf-acts">
+      {t && (
+        <div className="pm-history">
+          <div>
+            <b>{t.criterio}</b>
+            {t.data ? " · " + data(t.data) : " · periodo non assegnato"}
+          </div>
+          {traccia && (
+            <div>
+              {t.precedente ? "Antecedente" : "Prima traccia"} ·{" "}
+              {gestione(traccia.data).nome} · {data(traccia.data)}{" "}
+              <Fonte url={traccia.url}>{traccia.titolo}</Fonte>
+            </div>
+          )}
+          {t.anagrafica && (
+            <div>
+              <Fonte url={t.anagrafica.url}>Registrazione CUP</Fonte> ·{" "}
+              {data(t.anagrafica.data)}
+            </div>
+          )}
+        </div>
+      )}
       <ol>
         {[...c.atti]
           .sort((a, b) => a.data.localeCompare(b.data))
@@ -215,7 +261,17 @@ function Atti({
                 {a.dataOsservazione ? "Consultato il " : ""}
                 {data(a.data)}
               </time>
-              <Fonte url={a.url}>{a.titolo}</Fonte>
+              <span>
+                <Fonte url={a.url}>{a.titolo}</Fonte>
+                {!a.dataOsservazione &&
+                  t &&
+                  a.data &&
+                  gestione(a.data).nome !== t.gestione &&
+                  p.id !== "pnrr-pagamenti" &&
+                  a.titolo !== "Scheda comunale" && (
+                    <small className="pm-then">{gestione(a.data).nome}</small>
+                  )}
+              </span>
             </li>
           ))}
       </ol>
@@ -229,6 +285,10 @@ function Atti({
           className="po-back"
           onClick={() => apri(r)}
         >
+          {r.caso.tempo
+            ? (r.caso.tempo.data ? r.caso.tempo.gestione : "Non attribuibile") +
+              " · "
+            : ""}
           {r.prova.scheda} · {r.prova.domanda} <ArrowRight size={15} />
         </button>
       ))}

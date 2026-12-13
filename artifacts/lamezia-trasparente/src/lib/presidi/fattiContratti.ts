@@ -13,6 +13,7 @@ import { contractActEvidence } from "../contractActEvidence";
 import { buyerActs } from "../contractBuyerActs";
 import { delegatedActs } from "../contractDelegatedActs";
 import type { ProvaFattuale, CasoFattuale } from "./fatto";
+import { gestione } from "./periodi";
 import type { Riferimento } from "./tipi";
 
 const it = (d: string) => d.split("-").reverse().join("/");
@@ -45,8 +46,16 @@ function caso(
   stato: CasoFattuale["stato"],
   fatto: string,
   atti: Riferimento[],
+  evento: string | null,
 ): CasoFattuale {
-  return { id, titolo: "CIG " + id, stato, fatto, atti: atti.sort(ordine) };
+  return {
+    id,
+    evento,
+    titolo: "CIG " + id,
+    stato,
+    fatto,
+    atti: atti.sort(ordine),
+  };
 }
 
 // Lo stesso evento può ricomparire in più edizioni. Non scegliere arbitrariamente
@@ -120,7 +129,16 @@ function variante(
             : "Variante del " +
               it(nazionali[0].data) +
               " in ANAC. Atto comunale da reperire.";
-  return caso(cig, stato, sintesi, [...nazionali, ...locali]);
+  const riferimenti = [...nazionali, ...locali];
+  const date = riferimenti.map((r) => r.data).sort();
+  const coerenti = new Set(date.map((d) => gestione(d).nome)).size === 1;
+  return caso(
+    cig,
+    stato,
+    sintesi,
+    riferimenti,
+    comune?.data ?? (coerenti ? date[0] : null),
+  );
 }
 
 export function fattiContratti(): ProvaFattuale[] {
@@ -203,6 +221,7 @@ export function fattiContratti(): ProvaFattuale[] {
               : "riscontrato",
           fatto,
           atti,
+          avvio,
         ),
       );
     }
@@ -243,6 +262,7 @@ export function fattiContratti(): ProvaFattuale[] {
                 ? " · solo riferimenti anteriori"
                 : " · certificazione da reperire"),
           [anac(cig, "ultimazione", fine), ...certificati],
+          seguito?.data ?? fine,
         ),
       );
     }
@@ -315,6 +335,7 @@ export function fattiContratti(): ProvaFattuale[] {
                 it(ultimo)
               : " · aggiudicazione da reperire"),
           [...attiAggiudicazione, ...autorizzazioni],
+          prima,
         ),
       );
     }
@@ -335,6 +356,7 @@ export function fattiContratti(): ProvaFattuale[] {
               ? " · liquidazione " + it(liquidazione.actDate)
               : " · liquidazione successiva non osservata"),
           atti,
+          liquidazione?.actDate ?? regolare.actDate,
         ),
       );
     }
@@ -348,6 +370,7 @@ export function fattiContratti(): ProvaFattuale[] {
             anac(cig, "aggiudicazione", esito),
             { titolo: atto.source, data: atto.date, url: atto.url },
           ],
+          gestione(atto.date).nome === gestione(esito).nome ? esito : null,
         ),
       );
   }

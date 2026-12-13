@@ -1908,3 +1908,144 @@
     display: none;
   }
 }
+
+/* Il periodo selezionato vale per il quadro, le schede e le esportazioni. */
+.pm-period,
+.pm-choices,
+.pm-choices button,
+.pm-scope,
+.pm-stamp {
+  display: flex;
+  align-items: center;
+}
+.pm-period {
+  gap: 0.65rem 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 1.55rem;
+}
+.po-nav:has(+ .pm-period) {
+  margin-bottom: 1.12rem;
+}
+.pm-choices {
+  gap: 0.2rem;
+  background: var(--tint);
+  padding: 0.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.8rem;
+}
+.pm-choices button {
+  color: var(--dim);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.45rem 0.8rem;
+  min-height: 2.4rem;
+  gap: 0.47rem;
+  border-radius: 0.58rem;
+  justify-content: center;
+}
+.pm-choices button b {
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.pm-choices button:hover {
+  color: var(--blue);
+  background: var(--paper);
+}
+.pm-choices button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--blue);
+}
+.pm-scope {
+  gap: 0.4rem 1.15rem;
+  flex-wrap: wrap;
+}
+.pm-scope strong,
+.pm-scope .po-back {
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+.pm-scope .po-back svg {
+  width: 1rem;
+  height: 1rem;
+}
+.pm-stamp {
+  gap: 0.3rem 0.6rem;
+  flex-wrap: wrap;
+}
+.pm-stamp span {
+  font-weight: 600;
+  color: var(--blue);
+  border-radius: 0.32rem;
+  background: var(--tint);
+  padding: 0.12rem 0.4rem;
+  font-size: 0.77rem;
+}
+.pm-history {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--tint);
+  border-radius: 0.5rem;
+  line-height: 1.55;
+  margin: 0 0 0.85rem;
+}
+.presidi .pm-then {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+}
+@media (max-width: 1020px) {
+  .pm-period {
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+  .pm-scope {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.35rem;
+    min-height: 1.9rem;
+  }
+}
+@media (max-width: 650px) {
+  .pm-choices {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1.55fr 0.85fr;
+    gap: 0.05rem;
+    padding: 0.15rem;
+  }
+  .pm-choices button {
+    flex-direction: column-reverse;
+    gap: 0.12rem;
+    align-self: stretch;
+    font-size: clamp(0.65rem, 2.95vw, 0.82rem);
+    padding: 0.36rem 0.08rem;
+    line-height: 1.3;
+  }
+  .pm-choices button b {
+    font-size: 1rem;
+  }
+  .pm-scope .po-back,
+  .pm-scope strong {
+    font-size: 0.79rem;
+  }
+  .pm-scope .po-back {
+    min-height: 1.9rem;
+  }
+  .pm-scope .po-back svg:first-child {
+    display: none;
+  }
+  .po-nav:has(+ .pm-period) {
+    margin-bottom: 0.82rem;
+  }
+}
+@media print {
+  .pm-choices button[aria-pressed="false"],
+  .pm-scope button {
+    display: none;
+  }
+  .pm-choices button[aria-pressed="true"] {
+    color: black;
+  }
+}

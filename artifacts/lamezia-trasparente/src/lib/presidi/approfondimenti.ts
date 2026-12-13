@@ -7,6 +7,12 @@ import {
   validateAnacAuthorityDiscoverySnapshot,
 } from "../anacAuthorityDiscovery";
 import { bdncpUrlForCig } from "../bdncp";
+import {
+  coortiAnnuali,
+  intervallo,
+  nelPeriodo,
+  type AmbitoMisure,
+} from "./appalti";
 import type { Misura } from "./tipi";
 
 const { pnrr, albo } = civico;
@@ -47,7 +53,7 @@ function riferimenti(atti: Atto[]) {
   }));
 }
 
-export function approfondimenti(): Misura[] {
+export function approfondimenti(ambito?: AmbitoMisure): Misura[] {
   const elenco: Misura[] = [];
   if (
     civico.reconciliation.status !== "verified" ||
@@ -60,7 +66,8 @@ export function approfondimenti(): Misura[] {
       ...p,
       ...tracceProgetto(p.attachments.map((a) => a.title)),
     }));
-  if (progetti.length) {
+  // La data della scheda non permette di datare una nomina o una variante.
+  if (!ambito && progetti.length) {
     for (const [scheda, chiave, nome, limite] of [
       [
         "APP-06",
@@ -100,6 +107,7 @@ export function approfondimenti(): Misura[] {
 
   const atti = albo.items.filter(
     (r) =>
+      nelPeriodo(r.act_date, ambito) &&
       r.public_visibility === "publishable" &&
       r.privacy_risk === "low" &&
       r.verification_status === "official_source_acquired" &&
@@ -121,7 +129,9 @@ export function approfondimenti(): Misura[] {
       fonte: "Albo · estratto storico comunale",
       url: "/albo/",
       osservata: data(albo.retrieved_at),
-      periodo: "Estratto del " + data(albo.retrieved_at),
+      periodo: ambito
+        ? "Determine · " + intervallo(diretti.map((r) => r.act_date!))
+        : "Estratto del " + data(albo.retrieved_at),
       valore: opzioni.length,
       totale: diretti.length,
       unita: "determine",
@@ -168,7 +178,9 @@ export function approfondimenti(): Misura[] {
       fonte: "Albo, progetti PNRR e " + anac,
       url: "/contratti",
       osservata: lettura,
-      periodo: "Albo del " + data(albo.retrieved_at),
+      periodo: ambito
+        ? "Determine · " + intervallo(liquidazioni.map((r) => r.act_date!))
+        : "Albo del " + data(albo.retrieved_at),
       valore: riscontri.length,
       totale: liquidazioni.length,
       unita: "determine",
@@ -198,21 +210,20 @@ export function approfondimenti(): Misura[] {
       esito.awardAmount <= 0
     )
       return [];
-    return [{ anno: esito.awardDate.slice(0, 4), importo: r.tenderAmount }];
+    return [{ data: esito.awardDate, importo: r.tenderAmount }];
   });
-  const anni = [...new Set(direttiAnac.map((r) => r.anno))]
-    .sort()
-    .reverse()
-    .slice(0, 3);
-  for (const anno of anni) {
-    const coorte = direttiAnac.filter((r) => r.anno === anno);
+  for (const { periodo, coorte } of coortiAnnuali(
+    direttiAnac,
+    (r) => r.data,
+    ambito,
+  )) {
     elenco.push({
       scheda: "APP-11",
       titolo: "Affidamenti diretti con importo di gara sotto 40.000 euro",
       fonte: anac + " · procedure e aggiudicazioni",
       url: "/contratti",
       osservata: data(esiti.generatedAt),
-      periodo: anno,
+      periodo,
       valore: coorte.filter((r) => r.importo < 40000).length,
       totale: coorte.length,
       unita: "CIG",

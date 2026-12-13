@@ -139,6 +139,7 @@ export function fattiGoverno(righe: Riga[] = archivio): ProvaFattuale[] {
         id,
         titolo,
         stato: "non_osservabile",
+        evento: data,
         fatto: "Date dei due pareri da estrarre da questa versione del PDF.",
         atti: [{ titolo: "Delibera", data, url }],
       });
@@ -150,6 +151,7 @@ export function fattiGoverno(righe: Riga[] = archivio): ProvaFattuale[] {
     pareri.push({
       id,
       titolo,
+      evento: data,
       stato: verificaDatePareri(data, tecnico, contabile),
       fatto:
         "Parere tecnico del " +
@@ -192,6 +194,7 @@ export function fattiGoverno(righe: Riga[] = archivio): ProvaFattuale[] {
           {
             id: "protocollo-2026-56657",
             titolo: "Ripiano della perdita 2020",
+            evento: data,
             stato: data > protocollo ? "riscontrato" : "da_verificare",
             fatto:
               "Nota protocollata il " +
@@ -234,6 +237,7 @@ export function fattiGoverno(righe: Riga[] = archivio): ProvaFattuale[] {
           {
             id,
             titolo,
+            evento: data,
             stato:
               !inizio || !dataValida(inizio)
                 ? "non_osservabile"
