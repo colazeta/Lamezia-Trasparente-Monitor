@@ -1101,6 +1101,15 @@ try {
   console.log("Mobile Chrome 390px: the two nursery dossiers keep their creditor notices separate from the approved exterior projects.");
   await request(`${session}/url`, "POST", { url: app + "/pnrr/C86F24000150006" });
   await until("Nike building chronology loads", () => has('[data-testid^="pnrr-evidence-timeline-"]'));
+  await until("Nike source-backed engineering liquidation is visible and distinct from works", () => run(`
+    const ledger = document.querySelector('section[aria-labelledby^="pnrr-ledger-"]');
+    const source = ledger?.querySelector('a[href*="/display/292547?"]');
+    const event = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] li[data-event-date="2026-12-11"]');
+    return Boolean(innerWidth === 390 && source && event && !source.closest('details:not([open])') &&
+      /5[.]?490,00/.test(ledger.textContent) && event.textContent.includes('non un SAL') &&
+      event.textContent.includes('non attesta l’avvenuto pagamento'));
+  `));
+  console.log("Mobile Chrome 390px: Nike engineering liquidation, not works or confirmed payment, linked to the exact municipal act.");
   await run(`
     const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
     if (history && !history.open) history.querySelector('summary')?.click();
