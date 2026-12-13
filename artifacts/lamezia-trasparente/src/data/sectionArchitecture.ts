@@ -164,6 +164,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/criticita-pubbliche": "Criticita pubbliche",
   "/atti-fondamentali": "Atti fondamentali",
   "/beni-confiscati": "Beni confiscati",
+  "/presidi": "Presìdi comunali",
   "/legalita": "Legalita",
   "/legalita/trame-festival": "Trame - Festival",
   "/proposte-civiche": "Proposte civiche",
@@ -727,7 +728,7 @@ function groupFor(path: PublicPath) {
   if (path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-notturno") return GROUPS.places;
   if (/^\/(beni-confiscati|legalita)/.test(path)) return GROUPS.memory;
   if (
-    /^\/(accesso-civico|monitoraggio|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
+    /^\/(accesso-civico|monitoraggio|presidi|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
       path,
     )
   ) {
@@ -791,6 +792,7 @@ function relatedFor(path: PublicPath) {
     "/beni-confiscati": ["/legalita", "/legalita/trame-festival", "/fonti-dati"],
     "/legalita/trame-festival": ["/legalita", "/beni-confiscati", "/fonti-dati"],
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],
+    "/presidi": ["/monitoraggio", "/legalita", "/accesso-civico"],
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
     "/atlante-notturno": ["/atlante-territoriale", "/fonti-dati", "/metodologia"],
     "/atlante-territoriale": ["/atlante-elettorale", "/atlante-notturno", "/fonti-dati", "/metodologia"],

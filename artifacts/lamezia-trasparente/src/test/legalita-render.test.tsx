@@ -62,7 +62,12 @@ describe("Legalita page", () => {
     renderPage();
 
     expect(screen.getByText("Legalità e Trasparenza")).toBeInTheDocument();
-    expect(screen.getByText("Sezione in preparazione")).toBeInTheDocument();
+    expect(
+      screen.getByText("Valutazioni redazionali in preparazione"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Presìdi comunali" }),
+    ).toHaveAttribute("href", "/presidi");
   });
 
   it("treats an undefined payload (still loading) without showing the empty state", () => {
@@ -73,7 +78,7 @@ describe("Legalita page", () => {
 
     expect(screen.getByText("Legalità e Trasparenza")).toBeInTheDocument();
     expect(
-      screen.queryByText("Sezione in preparazione"),
+      screen.queryByText("Valutazioni redazionali in preparazione"),
     ).not.toBeInTheDocument();
   });
 
@@ -137,7 +142,7 @@ describe("Legalita page", () => {
 
     // The empty state must not appear when there is content.
     expect(
-      screen.queryByText("Sezione in preparazione"),
+      screen.queryByText("Valutazioni redazionali in preparazione"),
     ).not.toBeInTheDocument();
   });
 
