@@ -385,6 +385,20 @@ export function CommandPalette({
             })}
           </CommandGroup>
         ) : null}
+        {hasCivicQuery && !sections && civicSearchStatus === "ready" && (
+          <CommandItem
+            forceMount
+            className="min-h-11"
+            value="esplora riferimenti nell'atlante dei temi"
+            onSelect={() => {
+              onOpenChange(false);
+              navigate("/temi?q=" + encodeURIComponent(query.trim()));
+            }}
+          >
+            <Search className="h-4 w-4" aria-hidden />
+            Cerca anche nell’Atlante dei temi
+          </CommandItem>
+        )}
         {hasCivicQuery &&
         !sections &&
         ((civicSearchStatus === "ready" && civicResults.length === 0) ||

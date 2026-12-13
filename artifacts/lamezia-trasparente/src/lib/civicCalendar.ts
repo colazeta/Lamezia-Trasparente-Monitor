@@ -8,6 +8,7 @@ export type MemoryPlace = {
   areas: string[];
   locality: string | null;
   street?: string;
+  atlasIds?: string[];
 };
 export const calendar: {
   reviewedAt: string;
@@ -69,6 +70,17 @@ export function dayInRome(now: Date) {
     civil.find((p) => p.type === "day")!.value
   );
 }
+// Exact references only. The statistical locality is a separate, wider filter.
+export function storiesAtAtlasPlace(id: string) {
+  return calendar.episodes.filter((e) =>
+    calendar.places[e.place].atlasIds?.includes(id),
+  );
+}
+export function placeProfile(place: MemoryPlace) {
+  const id =
+    place.atlasIds?.[0] ?? (place.locality ? "loc:" + place.locality : null);
+  return id ? "/temi?" + new URLSearchParams({ luogo: id }) : null;
+}
 export function storiesInLocality(locality: string) {
   return calendar.episodes.filter(
     (e) => calendar.places[e.place].locality === locality,
@@ -94,18 +106,27 @@ export const fold = (q: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
-export const filters = ["tema", "luogo", "epoca", "localita", "q"] as const;
+export const filters = [
+  "tema",
+  "luogo",
+  "epoca",
+  "localita",
+  "sito",
+  "q",
+] as const;
 export function filterMemories(params: URLSearchParams) {
   const query = fold(params.get("q") ?? "");
   const theme = params.get("tema"),
     area = params.get("luogo"),
     locality = params.get("localita"),
+    site = params.get("sito"),
     era = params.get("epoca");
   return calendar.episodes.filter((e) => {
     const place = calendar.places[e.place];
     if (
       (theme && theme !== e.theme) ||
       (area && !place.areas.includes(area)) ||
+      (site && !place.atlasIds?.includes(site)) ||
       (locality && locality !== place.locality)
     )
       return false;

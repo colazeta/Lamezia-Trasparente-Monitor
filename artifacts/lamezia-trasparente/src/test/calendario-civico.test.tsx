@@ -7,6 +7,8 @@ import {
   screen,
 } from "@testing-library/react";
 import axe from "axe-core";
+import { geoEntity } from "../../../../lib/civic-atlas/src/geography";
+import { territoryDestinations } from "@/lib/territoryDestinations";
 import AccaddeOggi from "@/components/calendar/AccaddeOggi";
 import { CalendarioCivico } from "@/pages/CalendarioCivico";
 import {
@@ -17,6 +19,7 @@ import {
   days,
   filterMemories,
   onDay,
+  placeProfile,
   readingFor,
   storiesInLocality,
   storyPath,
@@ -124,6 +127,29 @@ describe("Calendario civico lametino", () => {
     expect(filterMemories(new URLSearchParams("epoca=tradizione"))).toContain(
       episode("santa-lucia"),
     );
+  });
+  it("connects the same registered sites in both directions without new administrative records", () => {
+    for (const e of calendar.episodes) {
+      const place = calendar.places[e.place];
+      for (const id of place.atlasIds ?? []) {
+        const destination = geoEntity(id);
+        expect(destination, id).toBeDefined();
+        const href = territoryDestinations(destination!).find(
+          (l) => l.label === "Calendario civico",
+        )?.href;
+        expect(href, id).toBeTruthy();
+        expect(
+          filterMemories(new URL(href!, "https://example.test").searchParams),
+        ).toContain(e);
+      }
+    }
+    const stadium = calendar.places.stadio;
+    expect(placeProfile(stadium)).toBe(
+      "/temi?luogo=edificio%3Astadio-dippolito",
+    );
+    expect(
+      filterMemories(new URLSearchParams("sito=edificio%3Astadio-dippolito")),
+    ).not.toContain(snow);
   });
   it("exports a valid graph, bidirectional place, topic and source links", () => {
     const { graph, issues } = buildCalendarGraph();

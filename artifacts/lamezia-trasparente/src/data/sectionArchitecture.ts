@@ -158,6 +158,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/note-legali": "Note legali",
   "/chi-siamo": "Chi siamo",
   "/accesso-civico": "Accesso civico",
+  "/temi": "Atlante dei temi",
   "/atlante-territoriale": "Atlante territoriale",
   "/atlante-elettorale": "Atlante elettorale",
   "/calendario-civico": "Calendario civico lametino",
@@ -715,7 +716,7 @@ function titleFor(path: PublicPath) {
 }
 
 function groupFor(path: PublicPath) {
-  if (path === "/" || ["/domande", "/temi", "/statistiche"].includes(path)) {
+  if (path === "/" || ["/domande", "/statistiche"].includes(path)) {
     return GROUPS.orient;
   }
   if (/^\/(convocazioni|delibere|albo|atti-fondamentali|pareri)/.test(path)) {
@@ -727,7 +728,7 @@ function groupFor(path: PublicPath) {
     return GROUPS.works;
   }
   if (path === "/calendario-civico") return GROUPS.places;
-  if (path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-notturno") return GROUPS.places;
+  if (path === "/temi" || path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-notturno") return GROUPS.places;
   if (/^\/(beni-confiscati|legalita)/.test(path)) return GROUPS.memory;
   if (
     /^\/(accesso-civico|monitoraggio|presidi|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
@@ -799,7 +800,8 @@ function relatedFor(path: PublicPath) {
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
     "/calendario-civico": ["/atlante-territoriale", "/legalita/trame-festival", "/fonti-dati"],
     "/atlante-notturno": ["/atlante-territoriale", "/fonti-dati", "/metodologia"],
-    "/atlante-territoriale": ["/atlante-elettorale", "/atlante-notturno", "/fonti-dati", "/metodologia"],
+    "/temi": ["/atlante-territoriale", "/delibere", "/convocazioni", "/proposte-civiche"],
+    "/atlante-territoriale": ["/temi", "/atlante-elettorale", "/atlante-notturno", "/fonti-dati", "/metodologia"],
     "/atlante-elettorale": ["/atlante-territoriale", "/organi", "/metodologia"],
     "/fonti-dati": ["/stato-monitoraggio", "/metodologia", "/opendata"],
   };

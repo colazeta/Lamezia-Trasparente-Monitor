@@ -52,6 +52,7 @@ export function buildCalendarGraph() {
         "memory_at_place",
         node("place", "istat-2021-" + place.locality, place.locality, {
           loc21_id: place.locality,
+          atlasId: "loc:" + place.locality,
         }),
       );
     relate(

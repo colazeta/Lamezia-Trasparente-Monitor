@@ -513,6 +513,13 @@ describe("PNRR page static feed", () => {
     expect(context).toHaveTextContent("Progetto esecutivo approvato");
     expect(context).toHaveTextContent(budget);
     expect(context).toHaveTextContent(exteriorCup);
+    const building = LAMEZIA_PNRR_STATIC_VIEW.projects.find((p) => p.cup === cup)!;
+    expect(within(context).getByRole("link", { name: /Temi e luoghi/ })).toHaveAttribute(
+      "href", "/temi?rif=progetto%3A" + exteriorCup,
+    );
+    expect(screen.getByTestId(`pnrr-dossier-${building.id}`).querySelector('a[href^="/temi?"]')).toHaveAttribute(
+      "href", "/temi?rif=progetto%3Apnrr%3A" + building.sourceId,
+    );
     expect(context).not.toHaveTextContent("C86F25000170004");
     expect(context).toHaveTextContent("distinto dall’edificio finanziato dal PNRR");
     expect(context).toHaveTextContent(/non indica quando il nido aprirà né quando inizieranno le iscrizioni/);

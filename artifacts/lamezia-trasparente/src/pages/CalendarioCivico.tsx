@@ -82,7 +82,10 @@ export function CalendarioCivico() {
     const next = new URLSearchParams(params);
     next.delete("giorno");
     next.delete("storia");
-    if (key === "luogo") next.delete("localita");
+    if (key === "luogo") {
+      next.delete("localita");
+      next.delete("sito");
+    }
     if (value) next.set(key, value);
     else next.delete(key);
     open(next, false, key === "q");
@@ -335,6 +338,7 @@ export function CalendarioCivico() {
           </div>
           {filtered && (
             <p className="memory-result" role="status">
+              {params.has("sito") && "Luogo dell’Atlante · "}
               {locality &&
                 (places.places[locality as keyof typeof places.places] ??
                   "Località") + " · "}

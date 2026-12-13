@@ -14,6 +14,7 @@ import { withPublicBasePath } from "@/lib/publicBasePath";
 import {
   calendar,
   dateLabel,
+  placeProfile,
   storyPath,
   type Memory,
   type MemoryPlace,
@@ -109,6 +110,7 @@ export function Story({
   const place = calendar.places[event.place],
     other = otherSections[event.id];
   const nearby = samePlace(event);
+  const profile = placeProfile(place);
   const area = place.locality
     ? localities.places[place.locality as keyof typeof localities.places]
     : undefined;
@@ -168,6 +170,11 @@ export function Story({
                   ? "Inquadratura indicativa dalla via nell’indirizzario ANNCSU."
                   : ""}
               </p>
+              {profile && (
+                <p>
+                  <Link href={profile}>Memoria amministrativa del luogo ↗</Link>
+                </p>
+              )}
               {other && (
                 <Link href={other[1]}>{other[0]} su Lamezia Trasparente ↗</Link>
               )}

@@ -175,8 +175,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/temi"
                 component={Themes}
-                title="Temi monitorati"
-                description="Raccolta di temi civici che aggregano documenti, atti e contratti per facilitare la consultazione pubblica."
+                title="Atlante dei temi"
+                description="Luoghi e temi negli atti di Lamezia Terme. Esplora le fonti e confronta le fasi documentate per periodo, luogo e argomento."
               />
               <Route path="/temi/:id" component={ThemeDetail} />
               <PublicRouteWithMeta

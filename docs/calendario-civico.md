@@ -31,7 +31,12 @@ stabilisce quale si legge per prima. Non cambiare gli ID quando si ritocca un ti
 La memoria rinvia al luogo narrato, alla località ISTAT se pertinente, a un tema del
 calendario e ai documenti. Le schede nello stesso luogo si richiamano a vicenda. La
 ricerca civica indicizza ogni storia con il collegamento stabile. La vista dell'Atlante
-rinvia alle memorie della località. Lo scaricamento JSON comprende repertorio e grafo.
+rinvia alle memorie della località. Il campo `atlasIds` elenca gli identificativi verificati del repertorio geografico
+condiviso, a partire dal più specifico. Il parametro `sito` riapre le sole storie
+riferite al luogo. Per esempio, `?sito=edificio%3Astadio-dippolito` seleziona
+lo stadio. Dal profilo in Memoria amministrativa si torna al calendario. Le storie
+sono collegamenti di contesto e non contribuiscono agli indicatori di attenzione
+o di equità. Lo scaricamento JSON comprende repertorio e grafo.
 
 I codici LOC21 e le vie ANNCSU sono riferimenti odierni. Nicastro e Sambiase condividono
 una località statistica, ma restano distinguibili nell'album. Usare il livello comunale

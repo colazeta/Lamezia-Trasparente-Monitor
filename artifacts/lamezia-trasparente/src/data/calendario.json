@@ -53,7 +53,10 @@
       "areas": [
         "nicastro"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:nicastro"
+      ]
     },
     "centri": {
       "label": "Nicastro e Sambiase",
@@ -68,21 +71,30 @@
       "areas": [
         "sambiase"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:sambiase"
+      ]
     },
     "santuario": {
       "label": "Santuario di San Francesco · Sambiase",
       "areas": [
         "sambiase"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:sambiase"
+      ]
     },
     "corso": {
       "label": "Corso Vittorio Emanuele · Sambiase",
       "areas": [
         "sambiase"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:sambiase"
+      ]
     },
     "cattedrale": {
       "label": "Cattedrale · Nicastro",
@@ -90,7 +102,11 @@
         "nicastro"
       ],
       "locality": "07916010008",
-      "street": "CORSO NUMISTRANO"
+      "street": "CORSO NUMISTRANO",
+      "atlasIds": [
+        "anncsu:1245701",
+        "quartiere:nicastro"
+      ]
     },
     "lucia": {
       "label": "Rione Santa Lucia · Nicastro",
@@ -98,7 +114,11 @@
         "nicastro"
       ],
       "locality": "07916010008",
-      "street": "VIA SANTA LUCIA"
+      "street": "VIA SANTA LUCIA",
+      "atlasIds": [
+        "anncsu:1245878",
+        "quartiere:nicastro"
+      ]
     },
     "domenico": {
       "label": "San Domenico · Nicastro",
@@ -106,49 +126,75 @@
         "nicastro"
       ],
       "locality": "07916010008",
-      "street": "CORSO NUMISTRANO"
+      "street": "CORSO NUMISTRANO",
+      "atlasIds": [
+        "anncsu:1245701",
+        "quartiere:nicastro"
+      ]
     },
     "palazzonicotera": {
       "label": "Palazzo Nicotera · Nicastro",
       "areas": [
         "nicastro"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "edificio:biblioteca-comunale",
+        "quartiere:nicastro"
+      ]
     },
     "grandinetti": {
       "label": "Teatro Grandinetti · Nicastro",
       "areas": [
         "nicastro"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "edificio:teatro-grandinetti",
+        "quartiere:nicastro"
+      ]
     },
     "stadio": {
       "label": "Stadio Guido D’Ippolito · Nicastro",
       "areas": [
         "nicastro"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "edificio:stadio-dippolito",
+        "quartiere:nicastro"
+      ]
     },
     "renda": {
       "label": "Stadio Gianni Renda · Sambiase",
       "areas": [
         "sambiase"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "edificio:stadio-renda",
+        "quartiere:sambiase"
+      ]
     },
     "capizzaglie": {
       "label": "Capizzaglie",
       "areas": [
         "capizzaglie"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:capizzaglie"
+      ]
     },
     "parco": {
       "label": "Via degli Itali · Capizzaglie",
       "areas": [
         "capizzaglie"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:capizzaglie"
+      ]
     },
     "bella": {
       "label": "Piazza Roma · Bella",
@@ -156,21 +202,31 @@
         "bella"
       ],
       "locality": "07916010008",
-      "street": "PIAZZA ROMA"
+      "street": "PIAZZA ROMA",
+      "atlasIds": [
+        "anncsu:1245811",
+        "quartiere:bella"
+      ]
     },
     "mercato": {
       "label": "Mercato di Nicastro",
       "areas": [
         "nicastro"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:nicastro"
+      ]
     },
     "museo": {
       "label": "Museo archeologico · Nicastro",
       "areas": [
         "nicastro"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:nicastro"
+      ]
     },
     "eufemia": {
       "label": "Sant’Eufemia Lamezia",
@@ -233,7 +289,11 @@
       "areas": [
         "stretto"
       ],
-      "locality": null
+      "locality": null,
+      "atlasIds": [
+        "edificio:nuovo-palazzetto",
+        "area:stretto"
+      ]
     },
     "palazzo": {
       "label": "Palazzo Maddamme",
@@ -248,7 +308,10 @@
         "longo"
       ],
       "locality": "07916010008",
-      "street": "VIA LUIGI LONGO"
+      "street": "VIA LUIGI LONGO",
+      "atlasIds": [
+        "anncsu:1245585"
+      ]
     },
     "galilei": {
       "label": "Liceo scientifico Galileo Galilei",
@@ -256,14 +319,21 @@
         "nicastro"
       ],
       "locality": "07916010008",
-      "street": "VIA LEONARDO DA VINCI"
+      "street": "VIA LEONARDO DA VINCI",
+      "atlasIds": [
+        "anncsu:1245572",
+        "quartiere:nicastro"
+      ]
     },
     "ospedale": {
       "label": "Ospedale Giovanni Paolo II",
       "areas": [
         "ospedale"
       ],
-      "locality": "07916010008"
+      "locality": "07916010008",
+      "atlasIds": [
+        "edificio:ospedale-giovanni-paolo-ii"
+      ]
     },
     "centro": {
       "label": "Centro di Lamezia Terme",
@@ -278,7 +348,11 @@
         "nicastro"
       ],
       "locality": "07916010008",
-      "street": "CORSO NUMISTRANO"
+      "street": "CORSO NUMISTRANO",
+      "atlasIds": [
+        "anncsu:1245701",
+        "quartiere:nicastro"
+      ]
     }
   },
   "photos": {

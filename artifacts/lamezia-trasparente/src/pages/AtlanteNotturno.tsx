@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useEffect, useRef, useState } from "react";
 import {
   CarFront,
@@ -249,6 +250,10 @@ function Dossier({
             )}
           </div>
         )}
+        <CivicRecordLink
+          recordId={`segnalazione:notte:${n}`}
+          title={road.titolo}
+        />
         <NightPhotos key={n} road={road} />
         <div className="nt-scenarios">
           <h3>Quanto conta la stima del traffico?</h3>

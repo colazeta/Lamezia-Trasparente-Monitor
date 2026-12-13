@@ -171,7 +171,7 @@ export type PublicIndexableRoute = {
 export const PUBLIC_INDEXABLE_ROUTES = [
   { path: "/", rationale: "Home page pubblica." },
   { path: "/domande", rationale: "Indice pubblico delle domande civiche." },
-  { path: "/temi", rationale: "Indice statico dei temi monitorati." },
+  { path: "/temi", rationale: "Atlante dei temi e dei luoghi citati nelle fonti pubbliche." },
   { path: "/contratti", rationale: "Indice pubblico dei contratti." },
   {
     path: "/incarichimetro",
