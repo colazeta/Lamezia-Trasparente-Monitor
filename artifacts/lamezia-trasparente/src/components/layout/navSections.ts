@@ -345,6 +345,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "criticita pubbliche segnalazioni verifiche fonti territorio",
       },
       {
+        href: "/presidi",
+        label: "Presìdi comunali",
+        description: "Obblighi, scelte e controlli da verificare negli atti del Comune.",
+        icon: ShieldCheck,
+        state: "available",
+        visibility: "primary",
+        keywords: "presidi monitoraggio prevenzione controlli responsabilità amministrazione trasparente",
+      },
+      {
         href: "/monitoraggio",
         label: "Monitor civico",
         description:
