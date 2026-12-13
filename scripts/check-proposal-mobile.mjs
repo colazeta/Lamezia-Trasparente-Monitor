@@ -1063,6 +1063,15 @@ try {
           card.innerText.includes("13766");
       `));
       await checkLayout(`${imu} a[href="https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/tributi/id-prospetto-imu.pdf"]`);
+      const street = "#viabilita-via-ss-salvatore";
+      await until("Via SS. Salvatore ordinance, dates and different hours on mobile", () => run(`
+        const card = document.querySelector("${street}");
+        return Boolean(document.querySelector('nav a[href="${street}"]')) &&
+          card?.innerText.includes("13:00–16:00") &&
+          card.innerText.includes("07:30–13:00") &&
+          card.innerText.includes("segnaletica temporanea");
+      `));
+      await checkLayout(`${street} a[href*="/display/292588"]`);
       if (visible) {
         for (const url of [
           "https://comune.lamezia-terme.cz.it/it/news/2053720",
