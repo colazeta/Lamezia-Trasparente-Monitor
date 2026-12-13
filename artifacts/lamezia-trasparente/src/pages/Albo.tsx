@@ -969,6 +969,12 @@ export function Albo() {
                 Cerca atti
               </a>
             </Button>
+            <Button asChild variant="outline" className="min-h-11">
+              <Link href="/delibere?fonte=albo">
+                <FileText size={16} aria-hidden />
+                Delibere dall’Albo
+              </Link>
+            </Button>
             {!configuredApiBaseUrl && (
               <Link
                 href="/contratti"
