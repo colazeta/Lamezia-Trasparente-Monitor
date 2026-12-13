@@ -600,13 +600,15 @@ const studiosProject: CivicInput = {
   themeIds: ["cultura_sport_turismo"],
   phase: "finanziato",
   phaseEvidence: "Fondi regionali; trasferimento anticipato autorizzato. Esito del collaudo non attestato.",
-  geoHints: [{
-    text: "Area ex SIR",
-    placeId: "area:industriale-papa",
-    source: studiosRegistry,
-    method: "documento",
-  }],
-  relations: ["cig:935705560E"],
+  geoHints: [
+    {
+      text: "Area ex SIR",
+      placeId: "area:industriale-papa",
+      source: studiosRegistry,
+      method: "documento",
+    },
+  ],
+  relations: ["contratto:935705560E"],
 };
 
 export function civicOtherActs(): CivicInput[] {
