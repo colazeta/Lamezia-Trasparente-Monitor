@@ -30,6 +30,14 @@ import {
   Layers,
 } from "lucide-react";
 import { AtlasSearch, locality } from "@/components/atlas/AtlasSearch";
+import {
+  CivicControls,
+  CivicMarkers,
+  CivicProfile,
+  CivicSection,
+  civicBounds,
+  useCivicLayer,
+} from "@/components/atlas/CivicMapLayer";
 import { AreaDetail } from "@/components/atlas/AreaDetail";
 import {
   AtlasHeading,
@@ -486,6 +494,7 @@ export function AtlanteTerritoriale({
             <a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/geo/atlante-territoriale.md">
               Metodo e prossimi interventi ↗
             </a>
+            <Link href="/temi">Atlante dei temi</Link>
             <Link href="/contratti">Contratti pubblici</Link>
             <Link href="/pnrr">Progetti PNRR</Link>
             <Link href="/beni-confiscati">Beni confiscati</Link>
@@ -564,10 +573,21 @@ function MapExplorer({
   const showMunicipalBoundary = visibleLayerIdSet.has("municipal-boundary");
   const showCensusSections = visibleLayerIdSet.has("census-sections");
   const showConfiscatedAssets = visibleLayerIdSet.has("confiscated-assets");
+  const civic = useCivicLayer(
+    dataStatus === "official",
+    Boolean(isDetailOpen && selectedFeature && showCensusSections),
+  );
+  const hasDetail =
+    !!civic.selectedId ||
+    !!(isDetailOpen && selectedFeature && showCensusSections);
+  function closeDetails() {
+    civic.select("");
+    onCloseDetail();
+  }
   const shell = useAtlasShell({
     edition: "territory",
-    detail: !!(isDetailOpen && selectedFeature && showCensusSections),
-    onCloseDetail,
+    detail: hasDetail,
+    onCloseDetail: closeDetails,
     initialTab: initial.layers.includes("census-sections")
       ? "Esplora"
       : "Livelli",
@@ -598,6 +618,9 @@ function MapExplorer({
     null,
   );
   const [focusLabel, setFocusLabel] = useState("");
+  useEffect(() => {
+    if (civic.selected) setFocusBounds(civicBounds(civic.selected));
+  }, [civic.selected]);
   const [place, setPlace] = useState<string | null>(
     initial.place &&
       features.some(
@@ -665,6 +688,7 @@ function MapExplorer({
   };
   useEffect(() => {
     if (focusRequest) {
+      civic.select("");
       setFocusLabel("");
       setPlace(null);
       if (window.matchMedia?.("(max-width: 1070px)").matches) setPanel(false);
@@ -701,7 +725,17 @@ function MapExplorer({
     );
   }
 
+  const chooseCivic = (id: string) => {
+    setFocusLabel("");
+    setPlace(null);
+    onCloseDetail();
+    civic.toggle(true);
+    civic.select(id);
+    if (id && window.matchMedia?.("(max-width: 1070px)").matches)
+      setPanel(false);
+  };
   const selectOnMap = (id: string) => {
+    civic.select("");
     onSectionSelect(id);
     if (window.matchMedia?.("(max-width: 1070px)").matches) setPanel(false);
   };
@@ -721,9 +755,8 @@ function MapExplorer({
     setFocusLabel("");
     setPlace(null);
     setResetSignal((v) => v + 1);
-    onCloseDetail();
+    closeDetails();
   };
-  const hasDetail = !!(isDetailOpen && selectedFeature && showCensusSections);
   const sectionsOn = () => {
     onLayerVisibilityChange("census-sections", true);
     setTab("Esplora");
@@ -750,7 +783,8 @@ function MapExplorer({
           camera: camera.current,
         },
         focusConfiscatedAssetId,
-      )
+      ) +
+      civic.query()
     );
   }
   const currentLabel =
@@ -815,6 +849,10 @@ function MapExplorer({
               }}
               onIndicator={choose}
               onLocality={(code) => {
+                if (civic.enabled && civic.index?.groups.has("loc:" + code)) {
+                  chooseCivic("loc:" + code);
+                  return;
+                }
                 const areas = features.filter(
                   (f) => f.properties?.istat_location_2021?.loc21_id === code,
                 );
@@ -825,22 +863,35 @@ function MapExplorer({
                   locality(areas[0]) + " · località statistica ISTAT 2021",
                 );
                 focusOn(areas);
-                onCloseDetail();
+                closeDetails();
                 closeSmallPanel();
               }}
               onStreet={(street) => {
+                const road =
+                  civic.enabled &&
+                  civic.index?.ranked.find(
+                    ({ place }) =>
+                      place.kind === "strada" && place.label === street.name,
+                  );
+                if (road) {
+                  chooseCivic(road.place.id);
+                  return;
+                }
                 setPlace(null);
                 setFocusLabel(
                   street.name + " · inquadratura indicativa ANNCSU",
                 );
                 setFocusBounds(street.bounds as [number, number][]);
-                onCloseDetail();
+                closeDetails();
                 closeSmallPanel();
               }}
             />
           )}
           <AtlasNavigation shell={shell} />
           <div ref={panelBody} className="atlas-panel-body">
+            {dataStatus === "official" && tab !== "Dati" && (
+              <CivicControls model={civic} choose={chooseCivic} />
+            )}
             {!showCensusSections && tab !== "Dati" && (
               <div className="atlas-restore">
                 <p>
@@ -875,6 +926,13 @@ function MapExplorer({
                       Località statistica ISTAT 2021. I confini amministrativi
                       dei quartieri restano da verificare.
                     </p>
+                    <button
+                      className="min-h-10 font-semibold text-primary"
+                      type="button"
+                      onClick={() => chooseCivic("loc:" + place)}
+                    >
+                      Consulta le menzioni della località
+                    </button>
                     <details className="mt-1">
                       <summary className="cursor-pointer font-semibold text-primary">
                         Profilo della località
@@ -1071,6 +1129,9 @@ function MapExplorer({
                 <button type="button" onClick={() => go("consumo-suolo")}>
                   <Trees /> Consumo di suolo <ChevronRight />
                 </button>
+                <Link href="/temi">
+                  <MapPinned /> Atlante dei temi <ArrowUpRight />
+                </Link>
                 <Link href="/atlante-territoriale?tema=casa">
                   <House /> Abitazioni e affitti <ArrowUpRight />
                 </Link>
@@ -1239,6 +1300,9 @@ function MapExplorer({
               state={confiscatedAssetsState}
             />
           ) : null}
+          {civic.enabled && civic.index && (
+            <CivicMarkers model={civic} choose={chooseCivic} />
+          )}
         </MapContainer>
 
         {dataStatus === "demo" && (
@@ -1247,17 +1311,37 @@ function MapExplorer({
           </strong>
         )}
         {dataStatus === "official" &&
-          showCensusSections &&
-          (focusLabel || place || isChange) && (
+          (civic.enabled ||
+            (showCensusSections && (focusLabel || place || isChange))) && (
             <div className="atlas-note">
-              {(focusLabel || placeSections.length > 0) && (
-                <p>
-                  {focusLabel ||
-                    locality(placeSections[0]) +
-                      " · località statistica ISTAT 2021"}
+              {civic.enabled && (
+                <p role="status">
+                  {civic.status || (
+                    <>
+                      <span
+                        className="mr-1 inline-block size-2.5 rounded-full bg-indigo-900"
+                        aria-hidden
+                      />
+                      Documenti per luogo · posizioni indicative
+                      {civic.interpretation && (
+                        <span className="break-words">
+                          {" "}
+                          · {civic.interpretation}
+                        </span>
+                      )}
+                    </>
+                  )}
                 </p>
               )}
-              {place && (
+              {showCensusSections &&
+                (focusLabel || placeSections.length > 0) && (
+                  <p>
+                    {focusLabel ||
+                      locality(placeSections[0]) +
+                        " · località statistica ISTAT 2021"}
+                  </p>
+                )}
+              {showCensusSections && place && (
                 <p>
                   {placeStats.availableCount}/{placeSections.length} sezioni con
                   dato ·{" "}
@@ -1272,7 +1356,7 @@ function MapExplorer({
                   )}
                 </p>
               )}
-              {isChange && (
+              {showCensusSections && isChange && (
                 <p>
                   La differenza risente anche dei cambiamenti nella
                   localizzazione ISTAT. Non misura i trasferimenti di residenza.
@@ -1300,8 +1384,19 @@ function MapExplorer({
             />
           </div>
         )}
-        {showCensusSections && selectedFeature && isDetailOpen ? (
+        {civic.selectedId ? (
+          <CivicProfile model={civic} close={closeProfile} />
+        ) : showCensusSections && selectedFeature && isDetailOpen ? (
           <AreaDetail
+            civic={
+              dataStatus === "official" && (
+                <CivicSection
+                  section={getSectionId(selectedFeature)}
+                  model={civic}
+                  choose={chooseCivic}
+                />
+              )
+            }
             activeIndicator={activeIndicator}
             availableIndicators={availableIndicators}
             official={dataStatus === "official"}

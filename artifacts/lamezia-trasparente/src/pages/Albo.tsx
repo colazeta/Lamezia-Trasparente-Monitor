@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import {
@@ -254,6 +255,10 @@ function AlboRecordDialog({
           </DialogHeader>
 
           <div className="flex flex-wrap items-center gap-2">
+            <CivicRecordLink
+              recordId={`albo:${item.id}`}
+              title={item.presentation.display_title}
+            />
             {item.presentation.labels.map((label) => (
               <Badge key={label} variant="outline" className="text-xs">
                 {label}

@@ -721,11 +721,18 @@ describe("archivio pubblico delle delibere", () => {
       const card = screen.getByTestId("delibera-card");
       expect(card).toHaveTextContent("Delibera n. 306");
       expect(card).toHaveTextContent("Inizio pubblicazione 11 dic 2026");
-      expect(card.querySelector("a")?.href).toMatch(/display\/292298$/);
+      const atlas = "/temi?rif=delibera%3Aalbo-2026-4059";
+      expect(card.querySelector('a[href^="https:"]')).toHaveAttribute(
+        "href",
+        expect.stringMatching(/display\/292298$/),
+      );
+      expect(card.querySelector('a[href^="/temi?"]')).toHaveAttribute("href", atlas);
       vi.setSystemTime(new Date("2026-12-26T23:00:00Z"));
       page.rerender(<Delibere />);
       expect(card).toHaveTextContent("Pubblicazione conclusa");
-      expect(card.querySelector("a")).toBeNull();
+      // The public reference remains available. The expired official link does not.
+      expect(card.querySelectorAll("a")).toHaveLength(1);
+      expect(card.querySelector("a")).toHaveAttribute("href", atlas);
     } finally {
       vi.useRealTimers();
     }

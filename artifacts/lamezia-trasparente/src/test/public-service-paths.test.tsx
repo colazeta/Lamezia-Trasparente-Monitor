@@ -11,6 +11,11 @@ const api = vi.hoisted(() => ({
   request: vi.fn(),
   mutate: vi.fn(),
 }));
+// Exercise the original editorial service when the atlas edition cannot load.
+vi.mock("@/lib/civicAtlas", async (original) => ({
+  ...(await original<typeof import("@/lib/civicAtlas")>()),
+  useCivicAtlas: () => ({ data: undefined, isError: true, refreshing: false }),
+}));
 vi.mock("@workspace/api-client-react", () => ({
   useListQuestions: () => api,
   useListThemes: () => api,

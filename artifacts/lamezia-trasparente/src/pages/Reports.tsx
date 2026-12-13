@@ -1,8 +1,9 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useMemo, useRef, useState } from "react";
 import { useForm, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { toast } from "sonner";
 import {
   ArrowUpRight,
@@ -370,7 +371,17 @@ function normalise(text: string) {
   return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 }
 
+function hasPublicReference(report: Report) {
+  return (
+    Number.isSafeInteger(report.id) &&
+    report.title.trim() !== "" &&
+    !!report.publishedAt &&
+    Number.isFinite(Date.parse(report.publishedAt))
+  );
+}
+
 function ReportRegistry({ reports }: { reports: Report[] }) {
+  const selectedId = new URLSearchParams(useSearch()).get("segnalazione");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Partial<Record<Filter, string>>>({});
   const active = filters.filter((key) => selected[key]).length;
@@ -385,6 +396,23 @@ function ReportRegistry({ reports }: { reports: Report[] }) {
       })),
     [reports],
   );
+  if (selectedId !== null) {
+    const report = reports.find(
+      (row) => hasPublicReference(row) && String(row.id) === selectedId,
+    );
+    return (
+      <section aria-label="Scheda della segnalazione">
+        <Link className="reports-link" href="/criticita-pubbliche">
+          Tutte le segnalazioni pubbliche
+        </Link>
+        {report ? (
+          <ReportRow key={report.id} report={report} expanded />
+        ) : (
+          <p role="status">Scheda non disponibile nel registro pubblico.</p>
+        )}
+      </section>
+    );
+  }
   const words = normalise(query).trim().split(/\s+/).filter(Boolean);
   const results = reports.filter((report) => {
     if (
@@ -491,7 +519,13 @@ function ReportRegistry({ reports }: { reports: Report[] }) {
   );
 }
 
-function ReportRow({ report }: { report: Report }) {
+function ReportRow({
+  report,
+  expanded = false,
+}: {
+  report: Report;
+  expanded?: boolean;
+}) {
   const updateDay = civilDayKey(report.updatedAt ?? report.createdAt);
   const fields = [
     ["Ultimo aggiornamento", formatMaybeDate(updateDay)],
@@ -529,7 +563,7 @@ function ReportRow({ report }: { report: Report }) {
     ],
   ];
   return (
-    <details className="reports-row">
+    <details className="reports-row" open={expanded}>
       <summary>
         {updateDay && (
           <span>
@@ -568,6 +602,12 @@ function ReportRow({ report }: { report: Report }) {
         <p className="reports-caution">
           {report.interpretiveCaution || DEFAULT_CAUTION}
         </p>
+        {hasPublicReference(report) && (
+          <CivicRecordLink
+            recordId={`segnalazione:${report.id}`}
+            title={report.title}
+          />
+        )}
         {report.foiaLink &&
           /^(?:https?:\/\/|\/(?!\/))/i.test(report.foiaLink) && (
             <a className="reports-link" href={report.foiaLink}>

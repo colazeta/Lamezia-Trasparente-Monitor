@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useEffect, useMemo, useRef } from "react";
 import { useCanonicalCivicSnapshot } from "@/hooks/useCanonicalCivicSnapshot";
 import {
@@ -231,6 +232,10 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         )}
+        <CivicRecordLink
+          recordId={`delibera:${item.publicId}`}
+          title={item.subject}
+        />
         {item.archivedDocumentPath ? (
           <a href={item.archivedDocumentPath} target="_blank" rel="noreferrer">
             <Download className="h-4 w-4" aria-hidden="true" /> PDF archiviato

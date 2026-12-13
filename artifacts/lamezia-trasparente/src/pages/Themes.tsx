@@ -1,9 +1,601 @@
 import { useListThemes } from "@workspace/api-client-react";
-import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
-import { CivicDirectory } from "@/components/layout/CivicDirectory";
 import { ThemeCard } from "@/components/theme/ThemeCard";
+import { ArrowRight } from "lucide-react";
 import "./servicePaths.css";
+import { useMemo, useState } from "react";
+import { Link, useLocation, useSearch } from "wouter";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  MapPinned,
+  Search,
+  X,
+} from "lucide-react";
+import { CivicDirectory } from "@/components/layout/CivicDirectory";
+import {
+  atlasUrl,
+  civicKinds,
+  civicPhases,
+  distribution,
+  filterAtlas,
+  identity,
+  linkedRecords,
+  placeIdsForRecord,
+  useCivicAtlas,
+  type CivicIndex,
+  type CivicRecord,
+} from "@/lib/civicAtlas";
+import "./themes.css";
+
+const format = (n: number) => n.toLocaleString("it-IT");
+const day = new Intl.DateTimeFormat("it-IT", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+const months = [
+  "gen",
+  "feb",
+  "mar",
+  "apr",
+  "mag",
+  "giu",
+  "lug",
+  "ago",
+  "set",
+  "ott",
+  "nov",
+  "dic",
+];
+const confidence = { high: "alta", medium: "media", low: "bassa" };
+const size = 10;
+const label = (n: number) =>
+  n === 1 ? "1 riferimento" : format(n) + " riferimenti";
+type Change = (key: string, value: string) => void;
+
+function Ranking({
+  title,
+  items,
+  names,
+  active,
+  select,
+}: {
+  title: string;
+  items: [string, number][];
+  names: Map<string, string>;
+  active: string;
+  select: (id: string) => void;
+}) {
+  const [more, setMore] = useState(false);
+  return (
+    <section>
+      <div className="ct-head">
+        <h2>{title}</h2>
+        {items.length > 5 && (
+          <button
+            type="button"
+            aria-expanded={more}
+            onClick={() => setMore(!more)}
+          >
+            {more ? "Mostra meno" : "Mostra tutti (" + items.length + ")"}
+          </button>
+        )}
+      </div>
+      <div className="ct-rank">
+        {items.slice(0, more ? items.length : 5).map(([id, count]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={id === active}
+            onClick={() => select(id === active ? "" : id)}
+          >
+            <span>{names.get(id)}</span>
+            <strong>{format(count)}</strong>
+            <i
+              aria-hidden
+              style={{ width: (100 * count) / items[0][1] + "%" }}
+            />
+          </button>
+        ))}
+        {!items.length && <p>Nessun dato con questi filtri.</p>}
+      </div>
+    </section>
+  );
+}
+
+function Timeline({
+  rows,
+  year,
+  month,
+  change,
+}: {
+  rows: CivicRecord[];
+  year: string;
+  month: string;
+  change: Change;
+}) {
+  const dated = rows.filter((r) => r.date);
+  const monthly = !!year && year !== "nd";
+  const values = new Map(
+    distribution(dated, (r) => [r.date!.slice(0, monthly ? 7 : 4)]),
+  );
+  const ticks = monthly
+    ? months.map((_, i) => year + "-" + String(i + 1).padStart(2, "0"))
+    : [...values.keys()].sort();
+  const max = Math.max(1, ...values.values());
+  return (
+    <section className="ct-time">
+      <div className="ct-head">
+        <h2>{monthly ? "Mesi del " + year : "Andamento per anno"}</h2>
+        {year && (
+          <button type="button" onClick={() => change("anno", "")}>
+            Tutti gli anni
+          </button>
+        )}
+      </div>
+      <div className="ct-bars">
+        {ticks.map((tick, i) => {
+          const value = values.get(tick) ?? 0;
+          const active = month === tick;
+          return (
+            <button
+              type="button"
+              key={tick}
+              disabled={!value}
+              aria-pressed={active}
+              aria-label={
+                (monthly ? months[i] + " " + year : tick) + ", " + label(value)
+              }
+              onClick={() =>
+                change(monthly ? "mese" : "anno", active ? "" : tick)
+              }
+            >
+              <strong>{format(value)}</strong>
+              <span>
+                <i style={{ height: (100 * value) / max + "%" }} />
+              </span>
+              {monthly ? months[i] : tick}
+            </button>
+          );
+        })}
+        {!ticks.length && <p>Nessuna data disponibile.</p>}
+      </div>
+      {rows.length > dated.length && (
+        <button
+          type="button"
+          className="ct-undated"
+          aria-pressed={year === "nd"}
+          onClick={() => change("anno", year === "nd" ? "" : "nd")}
+        >
+          {label(rows.length - dated.length)} senza data
+        </button>
+      )}
+    </section>
+  );
+}
+
+function Entry({
+  index,
+  row,
+  change,
+  focus,
+}: {
+  index: CivicIndex;
+  row: CivicRecord;
+  change: Change;
+  focus: boolean;
+}) {
+  const connected = linkedRecords(index.records, row.id).length - 1;
+  return (
+    <article className="ct-entry" data-focused={focus}>
+      <div className="ct-meta">
+        <span>
+          {row.date ? (
+            <time dateTime={row.date}>{day.format(new Date(row.date))}</time>
+          ) : (
+            "Senza data"
+          )}
+        </span>
+        <span>{civicKinds[row.kind]}</span>
+        <span className="ct-phase" data-phase={row.phase}>
+          {civicPhases[row.phase]}
+        </span>
+      </div>
+      <div>
+        <h3>
+          <Link href={row.href}>
+            {row.title} <ArrowUpRight size={16} aria-hidden />
+          </Link>
+        </h3>
+        {row.body && <p>{row.body}</p>}
+        <div className="ct-tags">
+          {row.themes.map((t) => (
+            <button
+              type="button"
+              key={t.id}
+              onClick={() => change("argomento", t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+          {row.placeIds.map((id) => (
+            <button type="button" key={id} onClick={() => change("luogo", id)}>
+              <MapPinned size={14} aria-hidden />
+              {index.places[id].label}
+            </button>
+          ))}
+        </div>
+        <div className="ct-actions">
+          <details open={focus || undefined}>
+            <summary>Fonti e criteri ({row.sources.length})</summary>
+            <p>
+              <b>{civicPhases[row.phase]}</b> · {row.phaseEvidence}
+            </p>
+            {row.themes.map((t) => (
+              <p key={t.id}>
+                {t.label} · confidenza {confidence[t.confidence]} · {t.evidence}
+              </p>
+            ))}
+            {row.placeIds.map((id) => {
+              const p = index.places[id];
+              return (
+                <p key={id}>
+                  {p.label} · {p.kind === "localita" ? "località" : p.kind} ·
+                  confidenza {row.placeConfidence[id]} ·{" "}
+                  {p.sourceUrl ? (
+                    <a href={p.sourceUrl}>{p.source}</a>
+                  ) : (
+                    p.source
+                  )}
+                </p>
+              );
+            })}
+            {!row.placeIds.length && (
+              <p>Nessun luogo attribuibile dai dati pubblici.</p>
+            )}
+            <ul>
+              {row.sources.map((s) => (
+                <li key={JSON.stringify([s.url, s.label])}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <small>{row.id}</small>
+          </details>
+          {connected > 0 && !focus && (
+            <Link href={"/temi?rif=" + encodeURIComponent(row.id)}>
+              {connected} {connected === 1 ? "collegamento" : "collegamenti"}
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Explorer({
+  index,
+  query,
+  refreshing,
+}: {
+  index: CivicIndex;
+  query: URLSearchParams;
+  refreshing: boolean;
+}) {
+  const [, navigate] = useLocation();
+  const ref = query.get("rif") ?? "";
+  const year = query.get("anno") ?? "";
+  const month = query.get("mese") ?? "";
+  const area = query.get("luogo") ?? "";
+  const topic = query.get("argomento") ?? "";
+  const phase = query.get("fase") ?? "";
+  const type = query.get("tipo") ?? "";
+  const q = query.get("q") ?? "";
+  const selected = index.records.find((r) => identity(r).includes(ref));
+  const change: Change = (key, value) => {
+    const params = new URLSearchParams(query);
+    params.delete("pagina");
+    if (key === "anno") params.delete("mese");
+    if (value) params.set(key, value);
+    else params.delete(key);
+    navigate("/temi" + (params.size ? "?" + params : ""), {
+      replace: key === "q",
+    });
+  };
+  function except(...keys: string[]) {
+    const params = new URLSearchParams(query);
+    for (const key of keys) params.delete(key);
+    return filterAtlas(index, params);
+  }
+  const rows = filterAtlas(index, query);
+  if (selected && rows.includes(selected)) {
+    rows.splice(rows.indexOf(selected), 1);
+    rows.unshift(selected);
+  }
+  const pages = Math.ceil(rows.length / size);
+  const page = Math.max(
+    1,
+    Math.min(pages, Math.trunc(Number(query.get("pagina"))) || 1),
+  );
+  const phases = new Map(distribution(except("fase"), (r) => [r.phase]));
+  const kinds = new Map(distribution(except("tipo"), (r) => [r.kind]));
+  const topics = distribution(rows, (r) => r.themes.map((t) => t.id));
+  const places = distribution(rows, (r) => placeIdsForRecord(index, r));
+  const geocoded = rows.filter((r) => r.placeIds.length).length;
+  const catalogue = useMemo(() => {
+    const themes = new Map(
+      index.records.flatMap((r) =>
+        r.themes.map((t) => [t.id, t.label] as const),
+      ),
+    );
+    const locations = new Map(
+      [
+        ...new Set(index.records.flatMap((r) => placeIdsForRecord(index, r))),
+      ].map((id) => [id, index.places[id].label]),
+    );
+    const alphabetical = (entries: Map<string, string>) =>
+      [...entries].sort((a, b) =>
+        a[1].localeCompare(b[1], "it", { numeric: true }),
+      );
+    return {
+      themes,
+      locations,
+      topicChoices: alphabetical(themes),
+      areaChoices: alphabetical(locations),
+    };
+  }, [index]);
+  const place = Object.hasOwn(index.places, area) ? index.places[area] : null;
+  const map = new URLSearchParams(query);
+  map.delete("pagina");
+  map.set("menzioni", "1");
+  const heading =
+    place?.label ||
+    (area === "nd" ? "Senza luogo" : catalogue.themes.get(topic)) ||
+    (ref ? "Riferimenti collegati" : "Lamezia Terme");
+  return (
+    <div className="ct">
+      <div className="ct-filters">
+        <label>
+          <span>Cerca nei riferimenti</span>
+          <span className="ct-query">
+            <Search size={17} aria-hidden />
+            <input
+              type="search"
+              value={q}
+              placeholder="Titolo, luogo, CUP o CIG"
+              onChange={(e) => change("q", e.target.value)}
+            />
+          </span>
+        </label>
+        <label>
+          Tema
+          <select
+            value={topic}
+            onChange={(e) => change("argomento", e.target.value)}
+          >
+            <option value="">Tutti i temi</option>
+            {catalogue.topicChoices.map(([id, name]) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Luogo
+          <select
+            value={area}
+            onChange={(e) => change("luogo", e.target.value)}
+          >
+            <option value="">Tutti i luoghi</option>
+            <option value="nd">Senza luogo</option>
+            {place && !catalogue.locations.has(area) && (
+              <option value={area}>{place.label}</option>
+            )}
+            {catalogue.areaChoices.map(([id, name]) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Tipo di riferimento
+          <select value={type} onChange={(e) => change("tipo", e.target.value)}>
+            <option value="">Tutti i tipi</option>
+            {Object.entries(civicKinds).map(([id, name]) => (
+              <option key={id} value={id}>
+                {name} ({kinds.get(id) ?? 0})
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {query.size > 0 && (
+        <div className="ct-chips">
+          {ref && (
+            <button type="button" onClick={() => change("rif", "")}>
+              {selected?.title || "Documenti collegati"}{" "}
+              <X size={15} aria-label="Rimuovi riferimento" />
+            </button>
+          )}
+          {year && (
+            <button type="button" onClick={() => change("anno", "")}>
+              {month || (year === "nd" ? "Senza data" : year)}{" "}
+              <X size={15} aria-label="Rimuovi periodo" />
+            </button>
+          )}
+          <Link href="/temi">Azzera filtri</Link>
+        </div>
+      )}
+      <div className="ct-summary">
+        <div>
+          <h2>{heading}</h2>
+          <p role="status">
+            {label(rows.length)} · {format(geocoded)} con un luogo associato
+          </p>
+          {place && (
+            <p>
+              {place.kind === "localita" ? "località" : place.kind} ·{" "}
+              {place.source}
+            </p>
+          )}
+        </div>
+        {geocoded > 0 && (
+          <Link href={"/atlante-territoriale?" + map}>
+            <MapPinned size={18} aria-hidden /> Vedi sulla mappa
+          </Link>
+        )}
+      </div>
+      <div className="ct-phases" role="group" aria-label="Fase documentata">
+        {Object.entries(civicPhases).map(([id, name]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={id === phase}
+            onClick={() => change("fase", phase === id ? "" : id)}
+          >
+            <span>{name}</span>
+            <strong>{format(phases.get(id) ?? 0)}</strong>
+          </button>
+        ))}
+      </div>
+      <p className="ct-note">
+        Seleziona una fase per filtrare. Ogni riferimento conta una volta, anche
+        se cita più luoghi. La fase riguarda il singolo atto o lotto.
+      </p>
+      <div className="ct-overview">
+        <Ranking
+          title="Temi"
+          items={topics}
+          names={catalogue.themes}
+          active={topic}
+          select={(id) => change("argomento", id)}
+        />
+        <Ranking
+          title="Luoghi"
+          items={places}
+          names={catalogue.locations}
+          active={area}
+          select={(id) => change("luogo", id)}
+        />
+        <Timeline
+          rows={except("anno", "mese")}
+          year={year}
+          month={month}
+          change={change}
+        />
+      </div>
+      <details className="ct-method">
+        <summary>Come leggere i dati e scaricare l’indice</summary>
+        <p>
+          Un riferimento è un atto, un punto all’ordine del giorno, una
+          discussione documentata o una scheda. I duplicati riconosciuti hanno
+          un’unica identità. Un documento associato a più temi o luoghi compare
+          in ciascun gruppo. Il totale dei gruppi può superare quello dei
+          riferimenti.
+        </p>
+        <p>
+          I luoghi comprendono i siti ricondotti all’area da una fonte. Il nome
+          di un quartiere da solo non identifica una sezione censuaria. I casi
+          incerti restano senza luogo o con tema da verificare. La confidenza
+          misura la corrispondenza con il repertorio.
+        </p>
+        <p>
+          Il grafico usa la data dell’atto, della seduta o della scheda
+          disponibile. Per i contratti può essere la data dell’ultimo riscontro.
+          Una convocazione non dimostra lo svolgimento della discussione. I
+          periodi possono avere copertura diversa e l’assenza di riferimenti non
+          dimostra l’assenza di attività.
+        </p>
+        <p>
+          {refreshing
+            ? "Verifica delle fonti in corso."
+            : index.live?.reports
+              ? "Registro delle segnalazioni collegato."
+              : "Registro delle segnalazioni non disponibile. Restano consultabili i dossier territoriali."}{" "}
+          {!refreshing &&
+            !index.live?.themes &&
+            "Schede redazionali in linea non disponibili."}{" "}
+          {!refreshing &&
+            !index.live?.monitoring &&
+            "Monitoraggi civici in linea non disponibili."}{" "}
+          {!refreshing &&
+            !index.live?.fundamental &&
+            "Atti fondamentali in linea non disponibili."}{" "}
+          {!refreshing &&
+            !index.live?.canonical &&
+            "Per Albo e PNRR è disponibile l’edizione statica."}
+        </p>
+        <p>Edizione statica, senza gli aggiornamenti in linea</p>
+        <a href={atlasUrl} download>
+          <Download size={15} aria-hidden /> Indice JSON
+        </a>
+        <a href={atlasUrl + "ld"} download>
+          <Download size={15} aria-hidden /> Grafo JSON-LD
+        </a>
+      </details>
+      <div id="riferimenti" className="ct-head">
+        <h2>Riferimenti</h2>
+        <span>
+          {rows.length ? (page - 1) * size + 1 : 0}–
+          {Math.min(page * size, rows.length)} di {format(rows.length)}
+        </span>
+      </div>
+      {!rows.length && (
+        <div className="ct-empty">
+          <p>
+            {refreshing
+              ? "Verifica delle schede in linea…"
+              : "Nessun riferimento disponibile per questa selezione."}
+          </p>
+          <Link href="/temi">Mostra tutti i riferimenti</Link>
+        </div>
+      )}
+      {rows.slice((page - 1) * size, page * size).map((r) => (
+        <Entry
+          key={r.id}
+          index={index}
+          row={r}
+          change={change}
+          focus={r === selected}
+        />
+      ))}
+      {pages > 1 && (
+        <nav className="ct-pagination" aria-label="Pagine dei riferimenti">
+          {[-1, 1].map((n) => (
+            <button
+              key={n}
+              type="button"
+              disabled={n === -1 ? page === 1 : page === pages}
+              onClick={() => {
+                change("pagina", String(page + n));
+                requestAnimationFrame(() =>
+                  document.getElementById("riferimenti")?.scrollIntoView(),
+                );
+              }}
+            >
+              {n === -1 ? (
+                <>
+                  <ChevronLeft size={17} aria-hidden /> Precedente
+                </>
+              ) : (
+                <>
+                  Successiva <ChevronRight size={17} aria-hidden />
+                </>
+              )}
+            </button>
+          ))}
+        </nav>
+      )}
+    </div>
+  );
+}
 
 const paths = [
   ["/proposte-civiche", "Cosa propongono i cittadini?", "Proposte civiche"],
@@ -16,7 +608,7 @@ const paths = [
   ["/albo/", "Quali atti ha pubblicato il Comune?", "Albo pretorio"],
 ];
 
-export function Themes() {
+function EditorialFallback() {
   const {
     data: themes,
     isLoading,
@@ -35,48 +627,75 @@ export function Themes() {
     );
 
   return (
-    <CivicDirectory
-      section="Osservatorio civico"
-      title="Temi monitorati"
-      description="Segui le vicende della città attraverso atti, decisioni e contratti."
-      related={{ label: "Mappa del sito", href: "/guida" }}
-    >
-      <div data-tour="themes-filter">
-        {isLoading ? (
-          <p role="status">Caricamento dei temi…</p>
-        ) : available && themes.length ? (
-          <div
+    <div data-tour="themes-filter">
+      <p className="mb-4">
+        Indice territoriale temporaneamente non disponibile.{" "}
+        <Link className="underline" href="/guida">
+          Mappa del sito
+        </Link>
+      </p>
+      {isLoading ? (
+        <p role="status">Caricamento dei temi…</p>
+      ) : available && themes.length ? (
+        <div
+          data-tour="themes-list"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
+        >
+          {themes.map((theme) => (
+            <ThemeCard key={theme.id} theme={theme} />
+          ))}
+        </div>
+      ) : (
+        <>
+          <p role="status" className="mb-4 text-muted-foreground">
+            {available
+              ? "Nessun tema pubblicato."
+              : "L’elenco dei temi monitorati non è disponibile."}{" "}
+            Puoi consultare direttamente queste sezioni.
+          </p>
+          <nav
+            aria-label="Percorsi per argomento"
+            className="service-paths"
             data-tour="themes-list"
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
           >
-            {themes.map((theme) => (
-              <ThemeCard key={theme.id} theme={theme} />
+            {paths.map(([href, question, label]) => (
+              <Link key={href} href={href}>
+                <strong>{question}</strong>
+                <span>{label}</span>
+                <ArrowRight size={19} aria-hidden="true" />
+              </Link>
             ))}
-          </div>
-        ) : (
-          <>
-            <p role="status" className="mb-4 text-muted-foreground">
-              {available
-                ? "Nessun tema pubblicato."
-                : "L’elenco dei temi monitorati non è disponibile."}{" "}
-              Puoi consultare direttamente queste sezioni.
-            </p>
-            <nav
-              aria-label="Percorsi per argomento"
-              className="service-paths"
-              data-tour="themes-list"
-            >
-              {paths.map(([href, question, label]) => (
-                <Link key={href} href={href}>
-                  <strong>{question}</strong>
-                  <span>{label}</span>
-                  <ArrowRight size={19} aria-hidden="true" />
-                </Link>
-              ))}
-            </nav>
-          </>
-        )}
-      </div>
+          </nav>
+        </>
+      )}
+    </div>
+  );
+}
+
+export function Themes() {
+  const search = useSearch();
+  const { data, isError, refreshing } = useCivicAtlas();
+  return (
+    <CivicDirectory
+      section="Territorio"
+      title="Atlante dei temi"
+      description="Esplora i luoghi citati negli atti, nelle proposte e nelle sedute del Comune."
+      related={{
+        label: "Atlante territoriale",
+        href: "/atlante-territoriale?menzioni=1",
+      }}
+    >
+      {data ? (
+        <Explorer
+          index={data}
+          query={new URLSearchParams(search)}
+          refreshing={refreshing}
+        />
+      ) : isError ? (
+        <EditorialFallback />
+      ) : (
+        <p role="status">Caricamento dei riferimenti…</p>
+      )}
     </CivicDirectory>
   );
 }

@@ -86,6 +86,30 @@ describe("Reports navigation", () => {
     expect(screen.getByRole("button", { name: "Copia bozza" })).toBeVisible();
   });
 
+  it("opens a public reference from the atlas and links back by ID only", () => {
+    api.data = [
+      { ...example, publishedAt: "2026-11-16T08:00:00Z" },
+      { ...example, id: 2, title: "Altro dossier" },
+    ];
+    openPage("/criticita-pubbliche?segnalazione=1");
+    expect(screen.getByText(example.description)).toBeVisible();
+    expect(screen.queryByText("Altro dossier")).toBeNull();
+    expect(screen.getByRole("link", { name: /Temi e luoghi/ })).toHaveAttribute(
+      "href",
+      "/temi?rif=segnalazione%3A1",
+    );
+    fireEvent.click(screen.getByText("Tutte le segnalazioni pubbliche"));
+    expect(screen.getByRole("status")).toHaveTextContent("2 schede");
+  });
+
+  it("does not offer an unpublished reference as an atlas destination", () => {
+    api.data = [{ ...example, publishedAt: null }];
+    openPage("/criticita-pubbliche?segnalazione=1");
+    expect(screen.getByRole("status")).toHaveTextContent(/Scheda non disponibile/);
+    expect(screen.queryByText(example.title)).toBeNull();
+    expect(screen.queryByRole("link", { name: /Temi e luoghi/ })).toBeNull();
+  });
+
   it("shows a real empty registry without search controls", () => {
     api.data = [];
     openPage("/criticita-pubbliche");
