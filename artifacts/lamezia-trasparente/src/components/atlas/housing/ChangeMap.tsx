@@ -1,6 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapContainer, useMap } from "react-leaflet";
 import {
+  DomEvent,
+  DomUtil,
   geoJSON,
   featureGroup,
   marker,
@@ -14,7 +16,10 @@ import {
 } from "leaflet";
 import { LocateFixed, Scan } from "lucide-react";
 import { AtlasContext } from "../AtlasContext";
-import { atlasColors, atlasScale } from "@/lib/spatial/atlasView";
+import { atlasColors } from "@/lib/spatial/atlasView";
+import { symbolPosition } from "@/lib/spatial/atlasSymbols";
+import type { AtlanteGeometry } from "@/data/atlanteTerritoriale";
+import { percent } from "./changeModel";
 import { features } from "./Map";
 import { last, fmt } from "./model";
 import { sections, sheets, dots, roads } from "./microModel";
@@ -25,11 +30,13 @@ type Row = {
   change: number | null;
   before: number | null;
   after: number | null;
+  included?: number | null;
 };
 type Props = {
   layer: "sezioni" | "zone" | "fogli" | "vie";
   rows: Record<string, Row>;
   active: string;
+  visible?: ReadonlySet<string>;
   select: (id: string) => void;
   unit: string;
 };
@@ -51,12 +58,24 @@ const places = [
   },
   { name: "Sant’Eufemia", lat: 38.9202, lon: 16.2529, tier: 1 },
 ];
-const palette = atlasScale([-10, -1, 0, 1, 10], true).map((b) => b.color);
-const legend = ["≤ −5%", "−5% < Δ < 0", "0%", "0 < Δ < +5%", "≥ +5%", "N.d."];
+// Fixed across periods. Only colour saturates, never the number on a sheet.
+const limit = 8;
 function color(n: number | null) {
-  if (n == null) return atlasColors.missing;
-  return palette[n <= -5 ? 0 : n < 0 ? 1 : n === 0 ? 2 : n < 5 ? 3 : 4];
+  if (n == null) return "hsl(215 13% 84%)";
+  if (n === 0) return "hsl(47 64% 87%)";
+  const t = Math.min(1, Math.abs(n) / limit);
+  return n > 0
+    ? "hsl(" + (193 + 25 * t) + " 75% " + (80 - 51 * t) + "%)"
+    : "hsl(" + (34 - 21 * t) + " 89% " + (78 - 45 * t) + "%)";
 }
+function ramp(sign: number) {
+  const tones = Array.from({ length: limit + 1 }, (_, i) =>
+    color(sign > 0 ? i || 0.001 : i - limit || -0.001),
+  );
+  return "linear-gradient(to right, " + tones.join(",") + ")";
+}
+const cooling = ramp(-1),
+  warming = ramp(1);
 const zones = Object.fromEntries(
   features(last, true).features.map((f) => [
     String(f.properties?.zona),
@@ -82,13 +101,15 @@ function roadCells() {
 function message(row: Row, unit: string) {
   const n = row.change;
   if (n == null) return "Confronto non disponibile";
-  const sign = n > 0 ? "+" : n < 0 ? "−" : "";
-  const rate =
-    sign +
-    (Math.abs(n) > 0 && Math.abs(n) < 0.01 ? "<0,01" : fmt(Math.abs(n), 2)) +
-    "%";
+  const precision = unit.includes("mese") ? 3 : 2;
   return (
-    rate + "  ·  " + fmt(row.before, 2) + " → " + fmt(row.after, 2) + " " + unit
+    percent(n) +
+    "  ·  " +
+    fmt(row.before, precision) +
+    " → " +
+    fmt(row.after, precision) +
+    " " +
+    unit
   );
 }
 function applyViewingBox(map: LeafletMap, bounds: LatLngBounds, maxZoom = 17) {
@@ -116,7 +137,116 @@ function selectionBox(layer: Props["layer"], id: string) {
     if (shapes[k]) bounds.extend(geoJSON(shapes[k].geometry).getBounds());
   return bounds.isValid() ? bounds : city;
 }
-type Control = { jump: (spot: number) => void };
+// Use the atlas' interior point algorithm, including for concave sheets and
+// polygons with holes. Only screen positions change when the map moves.
+const anchors = Object.entries(sheets).flatMap(([id, sheet]) => {
+  const point = symbolPosition(sheet.geometry as AtlanteGeometry);
+  return point ? [{ id, lon: point[0], lat: point[1] }] : [];
+});
+function SheetLabels({ p }: { p: Props }) {
+  const map = useMap() as unknown as LeafletMap;
+  const { active, rows, visible } = p;
+  const pick = useRef(p.select);
+  pick.current = p.select;
+  useEffect(() => {
+    const host = DomUtil.create(
+      "div",
+      "leaflet-zoom-hide vc-labels",
+      map.getPane("markerPane"),
+    );
+    // The corresponding keyboard-accessible SVG paths carry the same data.
+    host.setAttribute("aria-hidden", "true");
+    const rank = (id: string) =>
+      id === active ? Infinity : (rows[id]?.included ?? 0);
+    const items = anchors.filter(({ id }) => !visible || visible.has(id));
+    const hasData = items.some(({ id }) => rows[id]?.change != null);
+    items.sort((a, b) => rank(b.id) - rank(a.id));
+    const draw = () => {
+      const area = map.getContainer();
+      const bounds = area.getBoundingClientRect();
+      // Reserve the actual rendered atlas names, zoom buttons and scale bar.
+      const blocked = Array.from(
+        area.parentElement!.querySelectorAll(
+          ".atlas-place, .leaflet-control, .vc-fit",
+        ),
+        (node) => {
+          const rect = node.getBoundingClientRect();
+          return {
+            x: rect.left - bounds.left + rect.width / 2,
+            y: rect.top - bounds.top + rect.height / 2,
+            w: rect.width / 2,
+            h: rect.height / 2,
+          };
+        },
+      );
+      const next = document.createDocumentFragment();
+      const narrow = bounds.width < 520;
+      const overview = map.getZoom() < 12.5;
+      const max = narrow ? (overview ? 4 : 7) : overview ? 9 : 16;
+      for (const { id, lat, lon } of items) {
+        if (next.childElementCount >= max) break;
+        const n = rows[id]?.change ?? null;
+        if (n == null && hasData && id !== active) continue;
+        const point = map.latLngToContainerPoint([lat, lon]);
+        const label = n == null ? "N.d." : percent(n);
+        const w = Math.max(
+          narrow ? 22 : 24,
+          5 + 3.6 * Math.max(id.length, label.length),
+        );
+        const x = point.x;
+        if (x < w + 5 || x > bounds.width - w - 5) continue;
+        // A short pointer keeps the anchor unambiguous in the overview.
+        const y = [point.y - 22, point.y + 22].find(
+          (y) =>
+            y >= 20 &&
+            y <= bounds.height - 20 &&
+            !blocked.some(
+              (b) =>
+                Math.abs(x - b.x) < w + b.w + 6 && Math.abs(y - b.y) < 22 + b.h,
+            ),
+        );
+        if (y == null) continue;
+        const pos = map.containerPointToLayerPoint([x, y]);
+        const badge = document.createElement("span");
+        badge.className =
+          "vc-label" +
+          (id === active ? " vc-selected" : "") +
+          (y > point.y ? " vc-below" : "");
+        badge.style.left = pos.x + "px";
+        badge.style.top = pos.y + "px";
+        badge.style.width = w * 2 + "px";
+        badge.textContent = id;
+        const value = DomUtil.create(
+          "b",
+          !n ? "flat" : n > 0 ? "up" : "down",
+          badge,
+        );
+        value.textContent = label;
+        DomEvent.disableClickPropagation(badge);
+        badge.onclick = () => pick.current(id);
+        next.append(badge);
+        blocked.push({
+          x,
+          y,
+          w: w + (overview ? 15 : 5),
+          h: overview ? 32 : 23,
+        });
+      }
+      host.replaceChildren(next);
+    };
+    draw();
+    map.on("moveend resize", draw);
+    return () => {
+      map.off("moveend resize", draw);
+      host.remove();
+    };
+  }, [active, rows, visible, map]);
+  return null;
+}
+type Control = {
+  jump: (spot: number) => void;
+  mark: (spot: number | null) => void;
+};
 function Paint({ p, control }: { p: Props; control: Control }) {
   const map = useMap() as unknown as LeafletMap;
   const { layer, active, rows, unit } = p;
@@ -124,7 +254,12 @@ function Paint({ p, control }: { p: Props; control: Control }) {
   current.current = p;
   const draw = useRef<(() => void)[]>([]);
   useEffect(() => {
-    let refit = () => applyViewingBox(map, selectionBox(layer, active));
+    const clear = () => control.mark(null);
+    map.on("movestart", clear);
+    let refit = () => {
+      applyViewingBox(map, selectionBox(layer, active));
+      control.mark(active ? -2 : -1);
+    };
     control.jump = (spot) => {
       refit = () => {
         if (spot === -2) applyViewingBox(map, selectionBox(layer, active));
@@ -135,6 +270,7 @@ function Paint({ p, control }: { p: Props; control: Control }) {
             animate: false,
           });
         }
+        control.mark(spot);
       };
       refit();
     };
@@ -150,7 +286,10 @@ function Paint({ p, control }: { p: Props; control: Control }) {
       }
     });
     observer.observe(map.getContainer());
-    return () => observer.disconnect();
+    return () => {
+      map.off("movestart", clear);
+      observer.disconnect();
+    };
   }, [map, layer, active, control]);
   useEffect(() => {
     const group = featureGroup().addTo(map);
@@ -166,6 +305,11 @@ function Paint({ p, control }: { p: Props; control: Control }) {
     ) {
       const values = () =>
         ids.map((id) => current.current.rows[id]).filter(Boolean);
+      const detail = (row: Row) => {
+        const { visible, unit } = current.current;
+        const muted = layer !== "vie" && visible && !visible.has(ids[0]);
+        return message(row, unit) + (muted ? " · Fuori filtro" : "");
+      };
       const index = controls.length;
       controls.push({ node, cursor: centre });
       item.on("click", pick);
@@ -176,7 +320,7 @@ function Paint({ p, control }: { p: Props; control: Control }) {
             const name = document.createElement("b"),
               value = document.createElement("span");
             name.textContent = row.name;
-            value.textContent = message(row, current.current.unit);
+            value.textContent = detail(row);
             body.append(name, value);
           }
           return body;
@@ -225,7 +369,7 @@ function Paint({ p, control }: { p: Props; control: Control }) {
         node.setAttribute(
           "aria-label",
           values()
-            .map((row) => row.name + " · " + message(row, current.current.unit))
+            .map((row) => row.name + " · " + detail(row))
             .join(" / "),
         );
       });
@@ -252,16 +396,18 @@ function Paint({ p, control }: { p: Props; control: Control }) {
             roads[active]?.some((r) => r[0] === id)
           : id === active;
         const n = rows[id]?.change ?? null;
+        const filter = current.current.visible;
+        const muted = !road && filter && !filter.has(id);
         path.setStyle({
-          fillColor: road ? atlasColors.canvas : color(n),
-          fillOpacity: road ? 0.76 : n == null ? 0.45 : 0.94,
+          fillColor: road || muted ? atlasColors.canvas : color(n),
+          fillOpacity: muted ? 0.45 : road ? 0.76 : 0.94,
           weight: selected ? 3 : road ? 0.65 : layer === "zone" ? 1.3 : 0.85,
           color: selected
             ? atlasColors.pin
             : road
               ? atlasColors.missing
               : atlasColors.sectionEdge,
-          opacity: selected ? 1 : road ? 0.5 : 0.88,
+          opacity: selected ? 1 : road || muted ? 0.5 : 0.88,
         });
         if (selected) path.bringToFront();
       };
@@ -355,21 +501,31 @@ function Paint({ p, control }: { p: Props; control: Control }) {
   useEffect(() => {
     map.closePopup();
     for (const refresh of draw.current) refresh();
-  }, [active, rows, layer, unit, map]);
+  }, [active, rows, layer, unit, map, p.visible]);
   return null;
 }
 export function ChangeMap(p: Props) {
-  const control = useRef<Control>({ jump: () => {} }).current;
+  const [spot, mark] = useState<number | null>(p.active ? -2 : -1);
+  const control = useRef<Control>({ jump: () => {}, mark }).current;
   const unmapped = p.layer === "vie" && p.active && !dots[p.active]?.length;
   return (
     <>
       <div className="vc-zoom" role="group" aria-label="Inquadra sulla mappa">
-        <button type="button" onClick={() => control.jump(-1)}>
+        <button
+          type="button"
+          aria-pressed={spot === -1}
+          onClick={() => control.jump(-1)}
+        >
           <LocateFixed size={15} />
           Tutta la città
         </button>
         {places.map((c, i) => (
-          <button type="button" key={c.name} onClick={() => control.jump(i)}>
+          <button
+            type="button"
+            aria-pressed={spot === i}
+            key={c.name}
+            onClick={() => control.jump(i)}
+          >
             {c.name}
           </button>
         ))}
@@ -388,11 +544,13 @@ export function ChangeMap(p: Props) {
           >
             <AtlasContext base names places={places} />
             <Paint p={p} control={control} />
+            {p.layer === "fogli" && <SheetLabels p={p} />}
           </MapContainer>
           {p.active && (
             <button
               type="button"
               className="hm-icon vc-fit"
+              aria-pressed={spot === -2}
               title="Inquadra la selezione"
               aria-label="Inquadra la selezione"
               onClick={() => control.jump(-2)}
@@ -402,13 +560,29 @@ export function ChangeMap(p: Props) {
           )}
         </div>
       </div>
-      <div className="hm-legend vc-legend" aria-label="Variazione percentuale">
-        {legend.map((name, i) => (
-          <span key={name}>
-            <i style={{ background: palette[i] ?? atlasColors.missing }} />
-            {name}
-          </span>
-        ))}
+      <div
+        className="vc-legend"
+        role="group"
+        aria-label="Variazione percentuale"
+      >
+        <div className="vc-ramp">
+          <div className="vc-steps" aria-hidden="true">
+            <span style={{ background: cooling }} />
+            <span style={{ background: color(0) }} />
+            <span style={{ background: warming }} />
+          </div>
+          <div className="vc-ticks">
+            <span>≤ −{limit}%</span>
+            <span>−{limit / 2}%</span>
+            <span>0%</span>
+            <span>+{limit / 2}%</span>
+            <span>≥ +{limit}%</span>
+          </div>
+        </div>
+        <span className="vc-na">
+          <i style={{ background: color(null) }} />
+          N.d.
+        </span>
       </div>
       {p.layer === "vie" && (
         <p className="hm-note vc-guide">

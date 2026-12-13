@@ -71,8 +71,35 @@ const option = (s: string) =>
 const decimals = (m: string) => (m === "sale" ? 0 : 2);
 
 export default function Explorer() {
-  const url = useMemo(read, []),
-    maps = useMemo(() => new Set<LeafletMap>(), []);
+  const url = useMemo(read, []);
+  useEffect(() => {
+    const old = document.title;
+    document.title =
+      "Atlante immobiliare di Lamezia Terme · Lamezia Trasparente";
+    return () => {
+      document.title = old;
+    };
+  }, []);
+  // Preserve published bookmarks to the earlier street, census and OMI reports.
+  const scale = url.get("scala");
+  if (
+    scale === "vie" ||
+    scale === "sezioni" ||
+    (!scale && ["zone", "tipo", "modo", "confini"].some((k) => url.has(k)))
+  ) {
+    return <ZoneExplorer url={url} />;
+  }
+  return (
+    <Suspense
+      fallback={<p role="status">Calcolo delle variazioni per foglio…</p>}
+    >
+      <Changes />
+    </Suspense>
+  );
+}
+
+function ZoneExplorer({ url }: { url: URLSearchParams }) {
+  const maps = useMemo(() => new Set<LeafletMap>(), []);
   const [micro, setMicro] = useState(() =>
     ["vie", "fogli", "sezioni"].includes(url.get("scala") ?? ""),
   );
@@ -175,14 +202,6 @@ export default function Explorer() {
       data: (index ? asIndex(vals, first) : vals).slice(offset),
     };
   });
-  useEffect(() => {
-    const old = document.title;
-    document.title =
-      "Atlante immobiliare di Lamezia Terme · Lamezia Trasparente";
-    return () => {
-      document.title = old;
-    };
-  }, []);
   useEffect(() => {
     if (!playing) return;
     const timer = window.setTimeout(() => {
@@ -342,14 +361,6 @@ export default function Explorer() {
       }
     }
   };
-  if (url.get("scala") === "variazioni")
-    return (
-      <Suspense
-        fallback={<p role="status">Calcolo delle variazioni locali…</p>}
-      >
-        <Changes />
-      </Suspense>
-    );
   if (micro)
     return (
       <Suspense fallback={<p role="status">Apertura dello stradario…</p>}>
@@ -384,7 +395,7 @@ export default function Explorer() {
             (s.real ? "&euro=2025" : "")
           }
         >
-          Variazioni per microarea
+          Fogli catastali
         </a>
         <button
           className="hm-icon hm-micro"

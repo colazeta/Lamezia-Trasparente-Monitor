@@ -83,8 +83,8 @@ export type Row = {
 };
 export const readView = (q: URLSearchParams): View => {
   const z = q.get("livello") as Level,
-    layer = levels.includes(z) ? z : "sezioni";
-  const area = q.get("area") ?? "",
+    area = q.get("area") ?? q.get("foglio") ?? "",
+    layer = levels.includes(z) && areaIds[z].includes(area) ? z : "fogli",
     id = areaIds[layer].includes(area) ? area : "";
   const i = times.indexOf(q.get("al") ?? ""),
     j = times.indexOf(q.get("dal") ?? "");
@@ -100,7 +100,7 @@ export const readView = (q: URLSearchParams): View => {
     id,
     start,
     end,
-    metric: q.get("mercato") === "rent" ? "rent" : "sale",
+    metric: (q.get("mercato") ?? q.get("mappa")) === "rent" ? "rent" : "sale",
     real: q.get("euro") === "2025",
   };
 };
