@@ -96,3 +96,5 @@
 /iscrizioni/*    /index.html    200
 /guida    /guida/    301
 /guida/*    /index.html    200
+/archivio-sedute    /index.html    200
+/archivio-sedute/*    /index.html    200

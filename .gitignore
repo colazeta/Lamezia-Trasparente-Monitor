@@ -79,3 +79,18 @@ data/raw/comune-lamezia-opendata/*.json
 data/snapshots/albo/
 data/processed/albo/
 data/.albo-publication-transaction/
+
+# Archivio sedute. Work only on a separate, encrypted local volume.
+__pycache__/
+*.ltvault
+*.ltblob
+*.ltkey
+*.ltrelease
+*.ltin
+*.sqlite*
+*.sqlite3*
+.lt-sedute/
+archivio-riservato/
+**/archivio_sedute/inbox/
+**/archivio_sedute/outbox/
+**/archivio_sedute/vault/

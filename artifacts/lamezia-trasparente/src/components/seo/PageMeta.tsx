@@ -8,6 +8,7 @@ type PageMetaProps = {
   description: string;
   path?: string;
   image?: string;
+  noIndex?: boolean;
   type?: "website" | "article";
 };
 
@@ -60,6 +61,7 @@ export function PageMeta({
   description,
   path,
   image = DEFAULT_IMAGE,
+  noIndex = false,
   type = "website",
 }: PageMetaProps) {
   useEffect(() => {
@@ -71,7 +73,7 @@ export function PageMeta({
 
     document.title = fullTitle;
     setMetaByName("description", description);
-    setMetaByName("robots", "index, follow");
+    setMetaByName("robots", noIndex ? "noindex, nofollow, noarchive, nosnippet" : "index, follow");
     setMetaByProperty("og:site_name", SITE_NAME);
     setMetaByProperty("og:title", fullTitle);
     setMetaByProperty("og:description", description);
@@ -83,7 +85,7 @@ export function PageMeta({
     setMetaByName("twitter:description", description);
     setMetaByName("twitter:image", imageUrl);
     setCanonical(canonicalUrl);
-  }, [description, image, path, title, type]);
+  }, [description, image, noIndex, path, title, type]);
 
   return null;
 }

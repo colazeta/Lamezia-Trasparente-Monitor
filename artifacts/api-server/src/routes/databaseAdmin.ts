@@ -10,6 +10,14 @@ import {
 } from "@workspace/db/inspection";
 import { requireDatabaseOwner } from "../middlewares/requireDatabaseOwner";
 
+// A database console session is not an editorial authorisation to read
+// historical council texts or individual votes over HTTP.
+const offlineOnly = new Set([
+  "session_reports",
+  "session_interventions",
+  "official_votes",
+]);
+
 export function createDatabaseAdminRouter(pool: Pick<Pool, "connect">) {
   const router = Router();
   let active = 0;
@@ -18,6 +26,10 @@ export function createDatabaseAdminRouter(pool: Pick<Pool, "connect">) {
   router.get(
     ["/catalog", "/tables/:name", "/tables/:name/record"],
     async (req, res) => {
+      if (offlineOnly.has(String(req.params.name))) {
+        res.status(403).json({ error: "Contenuti esclusi dalla consultazione online" });
+        return;
+      }
       if (active >= 2) {
         res
           .set("Retry-After", "2")

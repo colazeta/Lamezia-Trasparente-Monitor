@@ -14,7 +14,6 @@ import {
   Briefcase,
   Euro,
   FileText,
-  Vote,
   User,
   ExternalLink,
   ChevronRight,
@@ -42,16 +41,6 @@ const ROLE_LABELS: Record<string, string> = {
   consigliere: "Consigliere",
   dirigente: "Dirigente",
   dipendente: "Dipendente",
-};
-
-const VOTE_VARIANTS: Record<
-  string,
-  "success" | "destructive" | "warning" | "outline"
-> = {
-  favorevole: "success",
-  contrario: "destructive",
-  astenuto: "warning",
-  assente: "outline",
 };
 
 const displayDate = new Intl.DateTimeFormat("it-IT", {
@@ -177,7 +166,7 @@ export function AmministratoreDetail() {
     : fallbackOfficial;
   const showLoading = isLoading && !official;
 
-  const showVotes =
+  const showMandate =
     official?.role === "consigliere" ||
     official?.role === "assessore" ||
     official?.role === "sindaco";
@@ -187,7 +176,7 @@ export function AmministratoreDetail() {
         !official.activities.length && "attività presso l’ente",
         !official.remunerations.length && "compensi",
         !official.declarations.length && "dichiarazioni",
-        showVotes && !official.votes.length && "voti sulle delibere",
+        showMandate && "voti sulle delibere",
       ].filter((item): item is string => typeof item === "string")
     : [];
 
@@ -272,8 +261,17 @@ export function AmministratoreDetail() {
             </div>
           </header>
 
-          {showVotes && (
-            <OfficialMandate key={official.slug} person={official} />
+          {showMandate && (
+            <>
+              <OfficialMandate key={official.slug} person={official} />
+              <Link
+                href="/archivio-sedute"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              >
+                Consulta l’attività documentata nell’archivio consiliare
+                <ChevronRight size={16} aria-hidden="true" />
+              </Link>
+            </>
           )}
 
           <div>
@@ -464,37 +462,6 @@ export function AmministratoreDetail() {
               </Section>
             )}
 
-            {showVotes && official.votes.length > 0 && (
-              <Section icon={Vote} title="Come ha votato sulle delibere">
-                <ul className="space-y-2">
-                  {official.votes.map((v) => (
-                    <li
-                      key={v.publicationId}
-                      className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-foreground leading-snug">
-                          {v.oggetto}
-                        </p>
-                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                          {v.subcategory && (
-                            <span className="capitalize">{v.subcategory}</span>
-                          )}
-                          {v.numRegGen && <span>N. {v.numRegGen}</span>}
-                          {v.dataAtto && <span>{formatDate(v.dataAtto)}</span>}
-                        </div>
-                      </div>
-                      <Badge
-                        variant={VOTE_VARIANTS[v.vote] ?? "outline"}
-                        className="capitalize shrink-0"
-                      >
-                        {v.vote}
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
-              </Section>
-            )}
             {gaps.length > 0 && (
               <p className="border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
                 Per questo profilo il registro non contiene dati su{" "}

@@ -249,8 +249,6 @@ export * from './reportVerificationStatus';
 export * from './seduta';
 export * from './sedutaDetail';
 export * from './sedutaIntervention';
-export * from './sedutaReportInput';
-export * from './sedutaReportInputInterventionsItem';
 export * from './sedutaVote';
 export * from './sedutaVoteVote';
 export * from './setPublicationBriefInput';

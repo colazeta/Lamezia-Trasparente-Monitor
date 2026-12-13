@@ -68,6 +68,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Reject restricted archives before building
+        run: python3 scripts/archivio_sedute/guard.py --git
+
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:

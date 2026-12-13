@@ -20,6 +20,7 @@ const Albo = lazyNamed(() => import("./pages/Albo"), "Albo");
 const AlboDetail = lazyNamed(() => import("./pages/AlboDetail"), "AlboDetail");
 const Delibere = lazyNamed(() => import("./pages/Delibere"), "Delibere");
 const Convocazioni = lazyNamed(() => import("./pages/Convocazioni"), "Convocazioni");
+const ArchivioSedute = lazyNamed(() => import("./pages/ArchivioSedute"), "ArchivioSedute");
 const SedutaDetail = lazyNamed(() => import("./pages/SedutaDetail"), "SedutaDetail");
 const Organi = lazyNamed(() => import("./pages/Organi"), "Organi");
 const OrganoDetail = lazyNamed(() => import("./pages/OrganoDetail"), "OrganoDetail");
@@ -280,6 +281,7 @@ export function Router() {
                 title="Sedute e ordini del giorno"
                 description="Calendario e schede di Consiglio e commissioni, organizzate per orientare la consultazione e distinguere fonte, stato e limiti della versione pubblica."
               />
+              <Route path="/archivio-sedute" component={ArchivioSedute} />
               <Route path="/convocazioni/:id" component={SedutaDetail} />
               <PublicRouteWithMeta
                 path="/organi"
