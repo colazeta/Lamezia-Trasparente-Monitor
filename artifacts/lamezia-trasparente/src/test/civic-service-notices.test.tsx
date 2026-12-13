@@ -112,6 +112,11 @@ describe("Natale Insieme civic notice", () => {
     expect(card.getByText("31 gennaio 2027")).toHaveAttribute("datetime", "2027-01-31");
     expect(card.getByText(/proposte via pec entro il/i)).toBeInTheDocument();
     expect(card.getByText(/non il calendario degli eventi/i)).toBeInTheDocument();
+    expect(card.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "https://comune.lamezia-terme.cz.it/it/eventi",
+      "https://comune.lamezia-terme.cz.it/it/news/2089337",
+    ]);
+    expect(card.getByRole("link", { name: /eventi pubblicati dal Comune/i })).toBeVisible();
     expect(card.getByRole("link", { name: /requisiti e modulo/i })).toHaveAttribute(
       "href", "https://comune.lamezia-terme.cz.it/it/news/2089337",
     );

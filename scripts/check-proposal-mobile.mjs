@@ -906,8 +906,11 @@ try {
     return card?.querySelector("time")?.dateTime === "2027-01-31" &&
       card.textContent.includes("non il calendario degli eventi");
   `));
+  const holidayEvents = '#natale-insieme-proposte a[href="https://comune.lamezia-terme.cz.it/it/eventi"]';
+  await checkLayout(holidayEvents);
+  assert.equal(await run(`return document.querySelector('#natale-insieme-proposte a') === document.querySelector('${holidayEvents}')`), true);
   await checkLayout('#natale-insieme-proposte a[href="https://comune.lamezia-terme.cz.it/it/news/2089337"]');
-  console.log("Mobile Chrome 390px: Natale Insieme official application link, date, and scope.");
+  console.log("Mobile Chrome 390px: Natale Insieme visitor calendar link first, with separate official application link and deadline.");
   const searchShortcut = 'header a[href="#archivio-corrente-heading"]';
   await checkLayout(searchShortcut);
   await tap(searchShortcut);

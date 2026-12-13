@@ -17,6 +17,7 @@ const ROTTAMAZIONE_ADER = "https://www.agenziaentrateriscossione.gov.it/link-est
 const HOLIDAY_CHECKED_DATE = "2026-12-09";
 const HOLIDAY_DEADLINE_DATE = "2027-01-31";
 const HOLIDAY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2089337";
+const MUNICIPAL_EVENTS = "https://comune.lamezia-terme.cz.it/it/eventi";
 const OFFICE_NOTICE_DATE = "2026-12-10";
 const OFFICE_NOTICE_END = "2026-12-31";
 const OFFICE_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/modifica-temporanea-per-festivita-natalizie-orari-uffici-comunali?type=1";
@@ -162,6 +163,10 @@ function HolidayProposalsNotice() {
       <h2 id="natale-insieme-proposte-title" className="mt-2 text-lg font-bold text-foreground">
         Natale Insieme: proponi un evento
       </h2>
+      <a className={sourceClass} href={MUNICIPAL_EVENTS}>
+        Cerchi un appuntamento? Vedi gli eventi pubblicati dal Comune
+        <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
         <strong className="text-foreground">Proposte via PEC entro il{" "}
           <time dateTime={HOLIDAY_DEADLINE_DATE}>31 gennaio 2027</time>
