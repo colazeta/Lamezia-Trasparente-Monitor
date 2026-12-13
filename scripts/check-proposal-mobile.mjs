@@ -976,7 +976,7 @@ try {
       return Boolean(location.hash === arguments[0] && heading && nav &&
         innerWidth === 390 && heading.top >= nav.bottom && heading.bottom < innerHeight / 2 &&
         scrollY > 0 && card.querySelector("strong")?.textContent.includes("Modulo C1") &&
-        card.querySelector("time")?.dateTime === "2026-12-25" && card.querySelectorAll("a").length === 2);
+        card.querySelector("time")?.dateTime === "2026-12-25" && card.querySelectorAll("a").length === 3);
     `, [aep]));
     await checkLayout(aep + ' a[href*="contributi-per-gli-eventi-occorsi"]');
     await checkLayout(aep + ' a[href="https://www.regione.calabria.it/wp-content/uploads/2026/11/modulistica-AEP.zip"]');
