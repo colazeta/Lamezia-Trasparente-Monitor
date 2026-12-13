@@ -2405,6 +2405,32 @@
         "staticPaths": []
       },
       {
+        "id": "/calendario-civico",
+        "label": "Calendario civico lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/calendario-civico"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/calendario.json",
+          "artifacts/lamezia-trasparente/src/pages/CalendarioCivico.tsx",
+          "docs/calendario-civico.md"
+        ],
+        "note": "Memorie datate e tradizioni documentate, con rinvii a fonti, fotografie, temi e località. Copertura storica parziale.",
+        "staticPaths": []
+      },
+      {
         "id": "/atlante-notturno",
         "label": "Lamezia di notte",
         "domain": "territory",

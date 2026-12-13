@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { calendarPath, storiesInLocality } from "@/lib/civicCalendar";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { symbolPosition, symbolRadius } from "@/lib/spatial/atlasSymbols";
 import {
@@ -927,6 +928,14 @@ function MapExplorer({
                       Località statistica ISTAT 2021. I confini amministrativi
                       dei quartieri restano da verificare.
                     </p>
+                    {place && storiesInLocality(place).length > 0 && (
+                      <Link
+                        className="flex min-h-10 items-center text-primary underline"
+                        href={calendarPath + "?localita=" + place}
+                      >
+                        Memorie della località ({storiesInLocality(place).length})
+                      </Link>
+                    )}
                     <button
                       className="min-h-10 font-semibold text-primary"
                       type="button"

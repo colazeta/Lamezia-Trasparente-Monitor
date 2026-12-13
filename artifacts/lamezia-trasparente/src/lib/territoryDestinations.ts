@@ -1,3 +1,4 @@
+import { calendarPath, storiesAtAtlasPlace, storiesInLocality } from "./civicCalendar";
 import type { CivicRecord, GeoMatch } from "./civicAtlas";
 import {
   locations,
@@ -120,6 +121,19 @@ export function territoryDestinations(
       label,
       href: "/temi?" + new URLSearchParams({ luogo: id, argomento }),
       detail: "Riferimenti del luogo · tutti gli anni",
+    });
+  }
+  // Context only. Never count historical stories as administrative references.
+  const loc = id.startsWith("loc:") ? id.slice(4) : null;
+  const memories = loc ? storiesInLocality(loc) : storiesAtAtlasPlace(id);
+  if (memories.length) {
+    const params = loc
+      ? new URLSearchParams({ localita: loc })
+      : new URLSearchParams({ sito: id });
+    links.push({
+      label: "Calendario civico",
+      href: calendarPath + "?" + params,
+      detail: memories.length === 1 ? "1 storia" : memories.length + " storie",
     });
   }
   return links;

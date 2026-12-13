@@ -1,0 +1,2072 @@
+{
+  "reviewedAt": "2026-12-13",
+  "themes": {
+    "natura": "Natura",
+    "citta": "Storia civica",
+    "aperture": "Inaugurazioni",
+    "feste": "Feste e riti",
+    "sport": "Sport",
+    "cultura": "Cultura",
+    "comunita": "Comunità"
+  },
+  "areas": {
+    "nicastro": "Nicastro",
+    "sambiase": "Sambiase",
+    "eufemia": "Sant’Eufemia Lamezia",
+    "vetere": "Sant’Eufemia Vetere",
+    "marinella": "Marinella",
+    "capizzaglie": "Capizzaglie",
+    "bella": "Bella",
+    "aeroporto": "Aeroporto",
+    "stretto": "Stretto",
+    "piana": "Piana e golfo",
+    "longo": "Via Luigi Longo",
+    "centro": "Centro cittadino",
+    "ospedale": "Ospedale"
+  },
+  "places": {
+    "tre": {
+      "label": "Nicastro, Sambiase e Sant’Eufemia",
+      "areas": [
+        "nicastro",
+        "sambiase",
+        "eufemia"
+      ],
+      "locality": null
+    },
+    "piana": {
+      "label": "Piana di Lamezia",
+      "areas": [
+        "piana"
+      ],
+      "locality": null
+    },
+    "golfo": {
+      "label": "Golfo di Sant’Eufemia",
+      "areas": [
+        "piana"
+      ],
+      "locality": null
+    },
+    "nicastro": {
+      "label": "Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:nicastro"
+      ]
+    },
+    "centri": {
+      "label": "Nicastro e Sambiase",
+      "areas": [
+        "nicastro",
+        "sambiase"
+      ],
+      "locality": "07916010008"
+    },
+    "sambiase": {
+      "label": "Centro storico di Sambiase",
+      "areas": [
+        "sambiase"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:sambiase"
+      ]
+    },
+    "santuario": {
+      "label": "Santuario di San Francesco · Sambiase",
+      "areas": [
+        "sambiase"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:sambiase"
+      ]
+    },
+    "corso": {
+      "label": "Corso Vittorio Emanuele · Sambiase",
+      "areas": [
+        "sambiase"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:sambiase"
+      ]
+    },
+    "cattedrale": {
+      "label": "Cattedrale · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "street": "CORSO NUMISTRANO",
+      "atlasIds": [
+        "anncsu:1245701",
+        "quartiere:nicastro"
+      ]
+    },
+    "lucia": {
+      "label": "Rione Santa Lucia · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "street": "VIA SANTA LUCIA",
+      "atlasIds": [
+        "anncsu:1245878",
+        "quartiere:nicastro"
+      ]
+    },
+    "domenico": {
+      "label": "San Domenico · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "street": "CORSO NUMISTRANO",
+      "atlasIds": [
+        "anncsu:1245701",
+        "quartiere:nicastro"
+      ]
+    },
+    "palazzonicotera": {
+      "label": "Palazzo Nicotera · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "edificio:biblioteca-comunale",
+        "quartiere:nicastro"
+      ]
+    },
+    "grandinetti": {
+      "label": "Teatro Grandinetti · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "edificio:teatro-grandinetti",
+        "quartiere:nicastro"
+      ]
+    },
+    "stadio": {
+      "label": "Stadio Guido D’Ippolito · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "edificio:stadio-dippolito",
+        "quartiere:nicastro"
+      ]
+    },
+    "renda": {
+      "label": "Stadio Gianni Renda · Sambiase",
+      "areas": [
+        "sambiase"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "edificio:stadio-renda",
+        "quartiere:sambiase"
+      ]
+    },
+    "capizzaglie": {
+      "label": "Capizzaglie",
+      "areas": [
+        "capizzaglie"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:capizzaglie"
+      ]
+    },
+    "parco": {
+      "label": "Via degli Itali · Capizzaglie",
+      "areas": [
+        "capizzaglie"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:capizzaglie"
+      ]
+    },
+    "bella": {
+      "label": "Piazza Roma · Bella",
+      "areas": [
+        "bella"
+      ],
+      "locality": "07916010008",
+      "street": "PIAZZA ROMA",
+      "atlasIds": [
+        "anncsu:1245811",
+        "quartiere:bella"
+      ]
+    },
+    "mercato": {
+      "label": "Mercato di Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:nicastro"
+      ]
+    },
+    "museo": {
+      "label": "Museo archeologico · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:nicastro"
+      ]
+    },
+    "eufemia": {
+      "label": "Sant’Eufemia Lamezia",
+      "areas": [
+        "eufemia"
+      ],
+      "locality": "07916010011"
+    },
+    "vetere": {
+      "label": "Abbazia di Sant’Eufemia Vetere",
+      "areas": [
+        "vetere"
+      ],
+      "locality": "07916010012"
+    },
+    "centrale": {
+      "label": "Stazione Centrale · Sant’Eufemia",
+      "areas": [
+        "eufemia"
+      ],
+      "locality": "07916010011"
+    },
+    "lungomare": {
+      "label": "Lungomare Falcone e Borsellino",
+      "areas": [
+        "marinella"
+      ],
+      "locality": "07916010007"
+    },
+    "marinella": {
+      "label": "Spiaggia della Marinella",
+      "areas": [
+        "marinella"
+      ],
+      "locality": "07916010007"
+    },
+    "aeroporto": {
+      "label": "Aeroporto di Lamezia Terme",
+      "areas": [
+        "aeroporto"
+      ],
+      "locality": "07916030011"
+    },
+    "svincolo": {
+      "label": "SS 280 e Statale 18",
+      "areas": [
+        "piana"
+      ],
+      "locality": null
+    },
+    "sir": {
+      "label": "Area ex SIR",
+      "areas": [
+        "piana"
+      ],
+      "locality": null
+    },
+    "stretto": {
+      "label": "Palasport · Località Stretto",
+      "areas": [
+        "stretto"
+      ],
+      "locality": null,
+      "atlasIds": [
+        "edificio:nuovo-palazzetto",
+        "area:stretto"
+      ]
+    },
+    "palazzo": {
+      "label": "Palazzo Maddamme",
+      "areas": [
+        "piana"
+      ],
+      "locality": null
+    },
+    "scarpino": {
+      "label": "Parco Lorenzo Scarpino · Via Luigi Longo",
+      "areas": [
+        "longo"
+      ],
+      "locality": "07916010008",
+      "street": "VIA LUIGI LONGO",
+      "atlasIds": [
+        "anncsu:1245585"
+      ]
+    },
+    "galilei": {
+      "label": "Liceo scientifico Galileo Galilei",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "street": "VIA LEONARDO DA VINCI",
+      "atlasIds": [
+        "anncsu:1245572",
+        "quartiere:nicastro"
+      ]
+    },
+    "ospedale": {
+      "label": "Ospedale Giovanni Paolo II",
+      "areas": [
+        "ospedale"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "edificio:ospedale-giovanni-paolo-ii"
+      ]
+    },
+    "centro": {
+      "label": "Centro di Lamezia Terme",
+      "areas": [
+        "centro"
+      ],
+      "locality": "07916010008"
+    },
+    "numistrano": {
+      "label": "Corso Numistrano · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "street": "CORSO NUMISTRANO",
+      "atlasIds": [
+        "anncsu:1245701",
+        "quartiere:nicastro"
+      ]
+    }
+  },
+  "photos": {
+    "veduta": {
+      "caption": "San Teodoro e il castello di Nicastro, ottobre 2026",
+      "author": "Dispe",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Castello_Normanno-Svevo_e_rione_di_San_Teodoro_a_Nicastro_-_Lamezia_Terme_(CZ)_-_Italy_-_18.10.2026_-_01.jpg",
+      "date": null,
+      "episode": null
+    },
+    "pana": {
+      "caption": "Lamezia dalla collina del Soccorso",
+      "author": "Francesco Cataudo (Lametino)",
+      "license": "Pubblico dominio",
+      "source": "https://commons.wikimedia.org/wiki/File:PanoramaLamezia.jpg",
+      "date": null,
+      "episode": null
+    },
+    "eolie": {
+      "caption": "Le Eolie viste da Lamezia al crepuscolo",
+      "author": "Federico Esposito",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Eolie_-_view_from_Lamezia_Terme.jpg",
+      "date": "2012-11-08",
+      "episode": "eolie"
+    },
+    "etna": {
+      "caption": "L’Etna oltre le luci di Lamezia",
+      "author": "Francesco Cataudo",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:LameziaEtnaFotoCataudo.jpg",
+      "date": "2004-03-30",
+      "episode": "etna"
+    },
+    "mare": {
+      "caption": "La spiaggia della Marinella, ottobre 2026",
+      "author": "Dispe",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Spiaggia_nella_localit%C3%A0_lido_della_Marinella_-_Lamezia_Terme_(CZ)_-_Italy_-_17.10.2026_-_04.jpg",
+      "date": null,
+      "episode": null
+    },
+    "snow": {
+      "caption": "La neve sui tetti e sulle colline lametine",
+      "author": "Francesco Cataudo (Lametino)",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Scorcio_panoramico_di_Lamezia_durante_la_nevicata_dell%278_marzo_2005.jpg",
+      "date": "2005-03-08",
+      "episode": "neve-a-sambiase"
+    },
+    "nicotera": {
+      "caption": "Corso Vittorio Emanuele e il monumento a Giovanni Nicotera sotto la neve",
+      "author": "Francesco Cataudo",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:NeveSambiase2005Cataudo.jpg",
+      "date": "2005-03-08",
+      "episode": "neve-a-sambiase"
+    },
+    "color": {
+      "caption": "Il pubblico del Color Fest al tramonto sul lungomare",
+      "author": "Paolo Ascioti",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Color_Fest_2025,_pubblico_davanti_al_palco_principale_al_tramonto.jpg",
+      "date": "2025-08-12",
+      "episode": "color-tramonto"
+    },
+    "color2": {
+      "caption": "Il concerto mattutino di Cosmo nella pineta al Color Fest",
+      "author": "Paolo Ascioti",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Color_Fest_2026,_concerto_al_mattino_di_Cosmo.jpg",
+      "date": "2026-08-12",
+      "episode": "color-mattino"
+    },
+    "space": {
+      "caption": "La piana di Lamezia dalla Stazione spaziale internazionale",
+      "author": "NASA, Earth Science and Remote Sensing Unit, Johnson Space Center",
+      "license": "Pubblico dominio",
+      "source": "https://commons.wikimedia.org/wiki/File:ISS018-E-34185_-_View_of_Italy_-_Calabria_in_winter_-_Lamezia_Terme_(cropped).jpg",
+      "date": "2009-02-20",
+      "episode": "dalla-stazione-spaziale"
+    },
+    "sambiase": {
+      "caption": "I tetti di Sambiase, settembre 2022",
+      "author": "AlMo18",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Centro_storico_di_Sambiase.jpg",
+      "date": null,
+      "episode": null
+    },
+    "pala1": {
+      "caption": "Il palasport e lo stadio Carlei dall’alto, ottobre 2026",
+      "author": "Dispe",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:PalaLamezia_e_Stadio_Antonio_Carlei_-_Lamezia_Terme_(CZ)_-_Foto_aerea_-_Italy_-_16.10.2026_-_01.jpg",
+      "date": null,
+      "episode": null
+    },
+    "aero": {
+      "caption": "Pista e terminal dell’aeroporto di Lamezia, 2007",
+      "author": "Mike",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aeroporto_Lamezia.jpg",
+      "date": null,
+      "episode": null
+    },
+    "ab1": {
+      "caption": "Ruderi dell’abbazia benedettina di Sant’Eufemia, maggio 2022",
+      "author": "Dario Crespi",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Abbazia_benedettina_di_Sant%27Eufemia_in_Lamezia_Terme_19.jpg",
+      "date": null,
+      "episode": null
+    },
+    "dome": {
+      "caption": "San Domenico a Nicastro, maggio 2022",
+      "author": "Dario Crespi",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Domenico,_Nicastro,_Lamezia_Terme_01.jpg",
+      "date": null,
+      "episode": null
+    },
+    "duomo": {
+      "caption": "La cattedrale dei Santi Pietro e Paolo, settembre 2023",
+      "author": "Sailko",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lamezia_terme,_nicastro,_duomo_dei_santi_pietro_e_paolo,_esterno,_01.JPG",
+      "date": null,
+      "episode": null
+    },
+    "fr": {
+      "caption": "Il Frecciarossa in arrivo a Lamezia Terme Centrale",
+      "author": "Nickymasi",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Frecciarossa_a_Lamezia_Terme.jpg",
+      "date": "2020-06-03",
+      "episode": "frecciarossa"
+    },
+    "infermiere": {
+      "caption": "Infermiere britanniche al mercato di Nicastro",
+      "author": "L. Chetwyn, War Office, IWM TR 1401",
+      "license": "Pubblico dominio",
+      "source": "https://commons.wikimedia.org/wiki/File:British_Army_Nursing_Sisters_in_Italy,_22_September_1943_TR1401.jpg",
+      "date": "1943-09-22",
+      "episode": "fichi-india"
+    },
+    "mercato": {
+      "caption": "Il mercato di Nicastro in una cartolina del 1941",
+      "author": "Autore ignoto",
+      "license": "Pubblico dominio",
+      "source": "https://commons.wikimedia.org/wiki/File:CZ-Nicastro-1941-mercato.jpg",
+      "date": null,
+      "episode": null
+    },
+    "museo1": {
+      "caption": "Una sala del Museo archeologico lametino, settembre 2023",
+      "author": "Sailko",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Museo_archeologico_lametino,_una_sala_01.JPG",
+      "date": null,
+      "episode": null
+    },
+    "piazza": {
+      "caption": "Piazza Italia a Sant’Eufemia Lamezia, aprile 2022",
+      "author": "Phyrexian",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sant%27Eufemia_Lamezia_-_Piazza_Italia_0502.jpg",
+      "date": null,
+      "episode": null
+    },
+    "samfr": {
+      "caption": "Il santuario di San Francesco di Paola a Sambiase",
+      "author": "LolloCol",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:San_Francesco_Sambiase.jpg",
+      "date": null,
+      "episode": null
+    },
+    "station": {
+      "caption": "La stazione di Lamezia Terme Centrale, aprile 2022",
+      "author": "Superchilum",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lamezia_Terme_Centrale.jpg",
+      "date": null,
+      "episode": null
+    },
+    "vigore": {
+      "caption": "Vigor Lamezia e Cosenza in campo al D’Ippolito",
+      "author": "Nicholas Gemini",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Vigor_Lamezia_-_Cosenza_(29_-_03_-_2015).png",
+      "date": "2015-03-29",
+      "episode": "derby"
+    },
+    "fontana": {
+      "caption": "Fontana di corso Numistrano, ottobre 2026",
+      "author": "Dispe",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fontana_di_Corso_Numistrano_-_Nicastro_-_Lamezia_Terme_(CZ)_-_Italy_-_17.10.2026_-_01.jpg",
+      "date": null,
+      "episode": null
+    },
+    "libro": {
+      "caption": "Incisioni del Settecento conservate alla Casa del libro antico di Lamezia",
+      "author": "Autore ignoto, Casa del libro antico",
+      "license": "Pubblico dominio",
+      "source": "https://commons.wikimedia.org/wiki/File:Esempi_di_illustrazioni_contenute_su_libri_conservati_alla_Casa_Del_libro_antico.jpg",
+      "date": null,
+      "episode": null
+    }
+  },
+  "sources": {
+    "capodanno": {
+      "label": "il Lametino · La corsa di Capodanno",
+      "url": "https://www.lametino.it/sport/lamezia-corsa-e-tuffo-di-inizio-anno-per-l-asd-nik-run-for-nicholas-green.html"
+    },
+    "legge": {
+      "label": "Normattiva · Legge 4 gennaio 1968, n. 6, art. 1",
+      "url": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.codiceRedazionale=068U0006&atto.dataPubblicazioneGazzetta=1968-01-19&qId=&tipoDettaglio=multivigenza"
+    },
+    "camera": {
+      "label": "Camera dei deputati · Leggi della IV legislatura",
+      "url": "https://legislature.camera.it/altre_sezionism/9766/9796/11161/documentotesto.asp?anno=1968&legislatura=4&tipo=ordinarie"
+    },
+    "magi": {
+      "label": "il Lametino · La XII edizione del presepe, con video",
+      "url": "https://www.lametino.it/ultimora/lamezia-arrivano-i-re-magi-nel-centro-storico-di-sambiase-e-si-chiude-la-xii-edizione-del-presepe-vivente.html"
+    },
+    "pala": {
+      "label": "il Lametino · L’inaugurazione del palasport",
+      "url": "https://www.lametino.it/sport/lamezia-sport-e-inclusione-in-citta-taglio-ufficiale-del-nastro-per-il-palasport-di-localita-stretto.html"
+    },
+    "pala2": {
+      "label": "il Lametino · La data del taglio del nastro",
+      "url": "https://www.lametino.it/sport/coppa-italia-l-icierre-lamezia-batte-il-palermo-c5-e-accede-ai-quarti-della-fase-nazionale.html"
+    },
+    "fiera": {
+      "label": "il Lametino · Il primo giorno di fiera, con fotografie",
+      "url": "https://www.lametino.it/ultimora/lamezia-tanti-visitatori-nel-giorno-d-apertura-della-tradizionale-fiera-di-san-biagio.html"
+    },
+    "corteo": {
+      "label": "il Lametino · Il percorso del corteo a Capizzaglie",
+      "url": "https://www.lametino.it/ultimora/lamezia-marcia-per-la-legalita-a-sostegno-di-don-panizza.html"
+    },
+    "alogon": {
+      "label": "Comunità Progetto Sud · Alogon 89, i temi delle scuole",
+      "url": "https://www.comunitaprogettosud.it/wp-content/uploads/alogon/alogon%2089.pdf#page=14"
+    },
+    "libera": {
+      "label": "il Lametino · La lettura dei nomi",
+      "url": "https://www.lametino.it/ultimora/lamezia-la-giornata-della-memoria-per-ricordare-le-vittime-innocenti-delle-mafie.html"
+    },
+    "abbazia": {
+      "label": "Comune · Rapporto ambientale 2012, Sant’Eufemia Vetere",
+      "url": "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/documenti-psc/ra_rapporto_ambientale_dic_2012.pdf#page=93"
+    },
+    "eufemia": {
+      "label": "Gazzetta Ufficiale · Legge 8 aprile 1935, n. 639",
+      "url": "https://www.gazzettaufficiale.it/eli/gu/1935/05/22/120/sg/pdf#page=2"
+    },
+    "stazione": {
+      "label": "Viaggio fantastico nelle scuole · La stazione",
+      "url": "https://www.museumebook.it/wp-content/uploads/2016/11/181123_LameziaRevWeb.pdf#page=16"
+    },
+    "archivio": {
+      "label": "Archivio di Stato di Catanzaro · La sezione lametina",
+      "url": "https://archiviodistatocatanzaro.cultura.gov.it/istituto/sez-archivio-di-stato-di-lamezia-terme"
+    },
+    "rassegna": {
+      "label": "Rassegna degli Archivi di Stato · Decreto del 1965",
+      "url": "https://dgagaeta.cultura.gov.it/public/uploads/documents/Rassegna/65487a92c4620.pdf#page=88"
+    },
+    "sambiase": {
+      "label": "Corriere di Lamezia · La partita al Renda",
+      "url": "https://www.corrieredilamezia.it/sport/2024_04_14/il-sambiase-e-in-serie-d-festa-giallorossa_46579/"
+    },
+    "sambVideo": {
+      "label": "RTC Sport · Il tifo sugli spalti, video",
+      "url": "https://www.youtube.com/watch?v=b5JUoIWOn3M"
+    },
+    "vigor": {
+      "label": "il Lametino · La festa al D’Ippolito",
+      "url": "https://www.lametino.it/sport/la-vigor-lamezia-festeggia-la-promozione-nella-serie-c.html"
+    },
+    "comune": {
+      "label": "il Lametino · La Vigor in Comune",
+      "url": "https://www.lametino.it/sport/lamezia-la-vigor-ricevuta-in-comune-dopo-promozione-in-campionato.html"
+    },
+    "bici": {
+      "label": "il Lametino · Il passaggio del Giro, con fotografie",
+      "url": "https://www.lametino.it/sport/il-giro-ditalia-sfreccia-da-lamezia-emozione-e-memoria-alla-stele-degli-otto-ciclisti.html"
+    },
+    "parco": {
+      "label": "il Lametino · Il parco di via degli Itali",
+      "url": "https://www.lametino.it/ultimora/lamezia-inaugurato-parco-giochi-in-via-degli-itali.html"
+    },
+    "riscossa": {
+      "label": "Lucio Leone · La Riscossa alla vigilia del referendum",
+      "url": "https://www.lameziaterzomillennio.it/?p=1195"
+    },
+    "santo": {
+      "label": "il Lametino · Il percorso del 2 giugno",
+      "url": "https://www.lametino.it/ultimora/lamezia-la-statua-di-san-francesco-sfila-a-bordo-di-un-furgoncino-lungo-alcune-vie-della-citta.html"
+    },
+    "freccia": {
+      "label": "LaC News24 · L’arrivo del treno, con video",
+      "url": "https://www.lacnews24.it/cronaca/il-primo-frecciarossa-e-arrivato-in-calabria-sulla-tratta-piu-lunga-deuropa-mr8a38f1"
+    },
+    "ferrovie": {
+      "label": "il Lametino · Le voci dei viaggiatori",
+      "url": "https://www.lametino.it/ultimora/il-debutto-del-frecciarossa-in-calabria-nel-giorno-del-via-libera-a-spostamenti-tra-regioni-ci-voleva-il-virus.html"
+    },
+    "aereo": {
+      "label": "l’Unità · Cronaca da Catanzaro, 15 giugno 1976",
+      "url": "https://archivio.unita.news/assets/derived/1976/06/15/issue_full.pdf#page=25"
+    },
+    "aerofoto": {
+      "label": "il Lametino · Fotografie di Mimmo Rochira del 1976",
+      "url": "https://www.lametino.it/ultimora/lamezia-45-anni-fa-l-inaugurazione-dell-aeroporto-dai-primi-voli-itavia-fino-alla-nascita-di-sacal.html"
+    },
+    "trame": {
+      "label": "Trame · Cronaca dell’apertura",
+      "url": "https://www.tramefestival.it/cms/2011/2011/06/22/si-respira-aria-di-trame-a-lamezia-terme/"
+    },
+    "trame2": {
+      "label": "Trame · Archivio della prima edizione",
+      "url": "https://www.tramefestival.it/cms/2011/il-festival-2/"
+    },
+    "patroni": {
+      "label": "il Lametino · Pietro e Paolo, con fotografie",
+      "url": "https://www.lametino.it/ultimora/lamezia-omaggia-e-festeggia-i-suoi-santi-patroni-pietro-e-paolo.html"
+    },
+    "lea": {
+      "label": "il Lametino · Il ritorno di Lea, con fotografie",
+      "url": "https://www.lametino.it/ultimora/lamezia-la-tartaruga-lea-torna-a-nuotare-dopo-le-cure-la-liberazione-sulla-spiaggia-della-marinella.html"
+    },
+    "titolo": {
+      "label": "Presidenza del Consiglio · Scheda territoriale",
+      "url": "https://www.commissariobonificadiscariche.governo.it/media/ov4m4ih1/531-scheda-geografica-lamezia.pdf#page=1"
+    },
+    "statuto": {
+      "label": "Comune · Statuto, titolo di Città",
+      "url": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/documento-pubblico/statuto.pdf#page=9"
+    },
+    "costume": {
+      "label": "il Lametino · La sfilata al teatro Loi",
+      "url": "https://www.lametino.it/ultimora/lamezia-sfilata-di-abiti-tipici-della-tradizione-calabrese-sul-lungomare-falcone-borsellino.html"
+    },
+    "costume2": {
+      "label": "Corriere di Lamezia · Il programma del 30 luglio",
+      "url": "https://www.corrieredilamezia.it/cultura/2023_07_28/lamezia-il-30-luglio-il-festival-del-costume-calabrese-sul-lungomare-falcone-borsellino_38667/"
+    },
+    "luna": {
+      "label": "il Lametino · Sequenza fotografica dell’eclissi",
+      "url": "https://www.lametino.it/eventi/lamezia-lo-spettacolo-dell-eclissi-parziale-di-luna.html"
+    },
+    "cosmo": {
+      "label": "Color Fest · Il programma del mattino",
+      "url": "https://colorfest.it/lineup-2026/cosmo-concerti-2026"
+    },
+    "banda": {
+      "label": "Storia dei complessi musicali lametini · La banda di Nicastro",
+      "url": "https://www.tesionline.it/tesiteca_preview/13721/preview.pdf#page=4"
+    },
+    "sisma": {
+      "label": "INGV · Catalogo dei forti terremoti, 1905",
+      "url": "https://storing.ingv.it/cfti/cfti4/quakes/19344.html"
+    },
+    "cronache": {
+      "label": "Sambiase.com · Rassegna di cronache e fotografie",
+      "url": "https://www.sambiase.com/index.php?Itemid=25&catid=41%3Aeventi-storici&id=22%3Ail-terremoto-del-1905-a-nicastro-sambiase-e-martirano-nelle-cronache-del-tempo&option=com_content&view=article"
+    },
+    "bella": {
+      "label": "il Lametino · La sera della festa a Bella",
+      "url": "https://www.lametino.it/ultimora/lamezia-processione-conclude-la-festa-della-nativita-della-beata-vergine-maria-a-bella.html"
+    },
+    "visita": {
+      "label": "Santa Sede · Omelia a Lamezia Terme",
+      "url": "https://www.vatican.va/content/benedict-xvi/it/homilies/2011/documents/hf_ben-xvi_hom_20111009_lamezia-terme.html"
+    },
+    "senato": {
+      "label": "Senato · Resoconto della 68ª seduta, p. 3531",
+      "url": "https://www.senato.it/service/PDF/PDFServer/BGT/425870.pdf#page=3"
+    },
+    "aula": {
+      "label": "Senato · Prima Commissione, 105ª seduta",
+      "url": "https://www.senato.it/service/PDF/PDFServer/DF/262919.pdf#page=2"
+    },
+    "museo": {
+      "label": "il Lametino · Il racconto della direttrice",
+      "url": "https://www.lametino.it/ultimora/lamezia-primi-bilanci-dopo-riapertura-del-museo-archeologico-ottima-ripartenza-siamo-presidio-a-servizio-della-comunita.html"
+    },
+    "mic": {
+      "label": "Ministero della Cultura · Il programma di riapertura",
+      "url": "https://cultura.gov.it/index.php/evento/il-museo-patrimonio-di-comunita-riapertura-del-museo-archeologico-lametino"
+    },
+    "liff": {
+      "label": "Maria D’Auria, ViviCentro · I premi del LIFF6",
+      "url": "https://vivicentro.it/eventi/liff6-i-vincitori-del-lamezia-international-film-fest/"
+    },
+    "programmaliff": {
+      "label": "LIFF6 · Programma e sedi della sesta edizione",
+      "url": "https://www.thinkmovies.it/liff6-annunciate-le-nomination-del-premio-paolo-villaggio/"
+    },
+    "studenti": {
+      "label": "LameziaInforma · La matinée del Grandinetti",
+      "url": "https://www.lameziainforma.it/scuola-e-universita/2026/11/19/si-e-aperta-ufficialmente-la-stagione-teatrale-della-compagnia-a-regola-darte/70339/"
+    },
+    "porta": {
+      "label": "il Lametino · L’apertura della Porta Santa",
+      "url": "https://www.lametino.it/ultimora/lamezia-cerimonia-per-l-apertura-della-porta-santa.html"
+    },
+    "diocesi": {
+      "label": "In caritate Christi · Cronaca del Giubileo a Lamezia",
+      "url": "https://www.elisabettine.it/download/in-caritate-christi-n-1-gennaio-marzo-2016/?wpdmdl=12492#page=12"
+    },
+    "coro": {
+      "label": "il Lametino · Concerto su corso Numistrano",
+      "url": "https://www.lametino.it/ultimora/lamezia-suoni-ed-emozioni-su-corso-numistrano-per-il-concerto-di-natale-dell-istituto-gatti-manzoni-augruso.html"
+    },
+    "bimbi": {
+      "label": "il Lametino · Il coro della scuola Fusco",
+      "url": "https://www.lametino.it/ultimora/lamezia-concerto-di-natale-in-cattedrale-per-i-piccoli-alunni-della-scuola-tommaso-maria-fusco.html"
+    },
+    "albero": {
+      "label": "il Lametino · L’albero di Capizzaglie",
+      "url": "https://www.lametino.it/ultimora/lamezia-addobbato-e-acceso-l-albero-di-natale-nel-parco-giochi-di-via-degli-itali.html"
+    },
+    "presepe": {
+      "label": "il Lametino · La XV edizione del presepe",
+      "url": "https://www.lametino.it/eventi/lamezia-il-centro-storico-di-sambiase-si-anima-con-il-presepe-vivente-grande-partecipazione-alla-xv-edizione.html"
+    },
+    "fiocchi": {
+      "label": "il Lametino · Le foto dei fiocchi in città",
+      "url": "https://www.lametino.it/ultimora/lamezia-qualche-fiocco-di-neve-anche-in-citta.html"
+    },
+    "lucia": {
+      "label": "Anna Colistra, italiani.it · Santa Lucia a Nicastro",
+      "url": "https://www.italiani.it/santa-lucia-una-festa-antica-molto-sentita-nel-centro-storico-di-lamezia/"
+    },
+    "nasa": {
+      "label": "NASA · Fotogramma ISS018-E-34185",
+      "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=34185&mission=ISS018&roll=E"
+    },
+    "derby": {
+      "label": "NtaCalabria · Il tabellino del derby",
+      "url": "https://www.ntacalabria.it/sport-calabrese/lega-pro-c-il-cosenza-si-aggiudica-il-derby-con-la-vigor.html"
+    },
+    "banda1926": {
+      "label": "Storia dei complessi musicali lametini · La festa dello Statuto",
+      "url": "https://www.tesionline.it/tesiteca_preview/13721/preview.pdf#page=5"
+    },
+    "nicotera": {
+      "label": "Francesco Cataudo · Scheda fotografica",
+      "url": "https://commons.wikimedia.org/wiki/File:NeveSambiase2005Cataudo.jpg"
+    },
+    "snow": {
+      "label": "Francesco Cataudo (Lametino) · Scheda fotografica",
+      "url": "https://commons.wikimedia.org/wiki/File:Scorcio_panoramico_di_Lamezia_durante_la_nevicata_dell%278_marzo_2005.jpg"
+    },
+    "vigore": {
+      "label": "Nicholas Gemini · Scheda fotografica",
+      "url": "https://commons.wikimedia.org/wiki/File:Vigor_Lamezia_-_Cosenza_(29_-_03_-_2015).png"
+    },
+    "etna": {
+      "label": "Francesco Cataudo · Scheda fotografica",
+      "url": "https://commons.wikimedia.org/wiki/File:LameziaEtnaFotoCataudo.jpg"
+    },
+    "fr": {
+      "label": "Nickymasi · Scheda fotografica",
+      "url": "https://commons.wikimedia.org/wiki/File:Frecciarossa_a_Lamezia_Terme.jpg"
+    },
+    "color": {
+      "label": "Paolo Ascioti · Scheda fotografica",
+      "url": "https://commons.wikimedia.org/wiki/File:Color_Fest_2025,_pubblico_davanti_al_palco_principale_al_tramonto.jpg"
+    },
+    "color2": {
+      "label": "Paolo Ascioti · Scheda fotografica",
+      "url": "https://commons.wikimedia.org/wiki/File:Color_Fest_2026,_concerto_al_mattino_di_Cosmo.jpg"
+    },
+    "infermiere": {
+      "label": "L. Chetwyn, War Office, IWM TR 1401 · Scheda fotografica",
+      "url": "https://commons.wikimedia.org/wiki/File:British_Army_Nursing_Sisters_in_Italy,_22_September_1943_TR1401.jpg"
+    },
+    "eolie": {
+      "label": "Federico Esposito · Scheda fotografica",
+      "url": "https://commons.wikimedia.org/wiki/File:Eolie_-_view_from_Lamezia_Terme.jpg"
+    },
+    "stele": {
+      "label": "il Lametino · La cerimonia in via Luigi Longo",
+      "url": "https://www.lametino.it/cultura/lamezia-inaugurato-monumento-in-ricordo-del-giovane-avvocato-lorenzo-scarpino.html"
+    },
+    "dataparco": {
+      "label": "il Lametino · La data di inaugurazione del parco",
+      "url": "https://www.lametino.it/ultimora/lamezia-ancora-atti-vandalici-al-parco-lorenzo-scarpino.html"
+    },
+    "saladino": {
+      "label": "il Lametino · La mostra di Antonio Saladino",
+      "url": "https://www.lametino.it/ultimora/lamezia-prorogata-al-30-aprile-la-mostra-essenza-duale-del-maestro-antonio-saladino.html"
+    },
+    "scienzapiano": {
+      "label": "il Lametino · Il programma del festival",
+      "url": "https://www.lametino.it/ultimora/lamezia-al-liceo-galilei-parte-il-festival-della-scienza-tra-laboratori-e-convegni-online.html"
+    },
+    "scienzacronaca": {
+      "label": "il Lametino · Il concorso fotografico del Galilei",
+      "url": "https://www.lametino.it/ultimora/lamezia-al-liceo-galilei-la-premiazione-del-concorso-fotografico-scene-di-vita-quotidiana.html"
+    },
+    "babbi": {
+      "label": "LameziaTerme.it · Il corteo dei Babbi Natale",
+      "url": "https://www.lameziaterme.it/lamezia-babbi-natale-in-moto-regalano-un-sorriso-grandi-piccoli/"
+    },
+    "compatti": {
+      "label": "il Lametino · Le tappe e i doni del 2023",
+      "url": "https://www.lametino.it/ultimora/lamezia-babbo-natale-in-moto-per-le-vie-della-citta-e-in-ospedale.html"
+    },
+    "visone": {
+      "label": "Ferdinando Gaetano · Il racconto dal D’Ippolito",
+      "url": "https://www.lametino.it/sport/calcio-la-vigor-lamezia-ne-fa-quattro-allebolitana.html"
+    },
+    "tabellino": {
+      "label": "BeSoccer · Vigor Lamezia ed Ebolitana",
+      "url": "https://www.besoccer.com/match/vigor-lamezia/ebolitana/2012279099"
+    },
+    "vigilia": {
+      "label": "il Lametino · Le vie del centro alla Vigilia",
+      "url": "https://www.lametino.it/ultimora/lamezia-vigilia-di-natale-uno-sguardo-alle-vie-del-centro.html"
+    },
+    "auguri": {
+      "label": "il Lametino · Gli auguri sul corso",
+      "url": "https://www.lametino.it/ultimora/lamezia-rinnovata-tradizione-dello-scambio-dauguri-di-natale-in-citta.html"
+    },
+    "brindisi": {
+      "label": "il Lametino · Il brindisi del pomeriggio",
+      "url": "https://www.lametino.it/ultimora/lamezia-musica-e-brindisi-alla-vigilia-di-capodanno-si-rinnova-anche-in-citta-il-rito-dell-aperitivo-aspettando-il-2025.html"
+    }
+  },
+  "episodes": [
+    {
+      "id": "primo-tuffo",
+      "day": "01-01",
+      "year": 2019,
+      "theme": "sport",
+      "place": "lungomare",
+      "title": "Dopo la corsa, il mare",
+      "story": "Il primo traguardo dell’anno è l’anfiteatro sul lungomare Falcone e Borsellino. Lì il gruppo Nik Run è partito, lì è tornato dopo la corsa. Per finire, un bagno nel golfo in pieno gennaio.",
+      "photos": [
+        "mare"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Il gruppo racconta al Lametino una corsa fra amici, durata circa un’ora e venti.",
+        "sources": [
+          "capodanno"
+        ]
+      }
+    },
+    {
+      "id": "tre-comuni",
+      "day": "01-04",
+      "year": 1968,
+      "theme": "citta",
+      "place": "tre",
+      "title": "Tre comuni, un nome nuovo",
+      "story": "Nell’articolo 1 di una legge di poche righe, Nicastro, Sambiase e Santa Eufemia Lamezia si leggono ancora come tre comuni distinti. Subito dopo viene il nome che oggi scriviamo sulle buste, sui biglietti del treno, sui certificati.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Atto",
+        "note": "La legge n. 6 porta la data del 4 gennaio. Pubblicata il 19 gennaio, entrò in vigore il 3 febbraio.",
+        "sources": [
+          "legge",
+          "camera"
+        ]
+      }
+    },
+    {
+      "id": "magi",
+      "day": "01-06",
+      "year": 2018,
+      "theme": "feste",
+      "place": "sambiase",
+      "title": "I Magi per i vicoli di Sambiase",
+      "story": "Nel centro storico arrivano i Re Magi. Chi aveva già percorso quelle strade a Santo Stefano può tornare sui propri passi e scoprire altri presepi, dalla Matrice all’Annunziata, fino al santuario di San Francesco.",
+      "photos": [
+        "sambiase"
+      ],
+      "evidence": {
+        "kind": "Video",
+        "note": "Il servizio sulla dodicesima edizione segue i visitatori lungo la Via dei presepi.",
+        "sources": [
+          "magi"
+        ]
+      }
+    },
+    {
+      "id": "braciere",
+      "day": "01-19",
+      "year": 2026,
+      "theme": "aperture",
+      "place": "stretto",
+      "title": "Un braciere davanti al palasport",
+      "story": "La prima scena della cerimonia si svolge fuori. Il nuotatore paralimpico Gianvittorio Longo accende il braciere. A Stretto si ritrovano atleti di discipline che di solito si allenano lontani gli uni dagli altri, dalla pallanuoto alla danza aerea.",
+      "photos": [
+        "pala1"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Il resoconto distingue il taglio del nastro dalle partite di calcio a cinque già ospitate dall’impianto.",
+        "sources": [
+          "pala",
+          "pala2"
+        ]
+      }
+    },
+    {
+      "id": "fiera-san-biagio",
+      "day": "02-01",
+      "year": 2020,
+      "theme": "feste",
+      "place": "sambiase",
+      "title": "Si alzano i tendoni di San Biagio",
+      "story": "Di buon mattino, una strada dopo l’altra, le bancarelle aprono i tendoni. È il primo dei tre giorni della fiera di San Biagio. Per chi attraversa Sambiase a piedi il percorso lo decide ciò che si ferma a guardare.",
+      "photos": [
+        "sambiase"
+      ],
+      "evidence": {
+        "kind": "Fotocronaca",
+        "note": "Le fotografie del sabato di apertura mostrano gli stand e i visitatori della fiera.",
+        "sources": [
+          "fiera"
+        ]
+      }
+    },
+    {
+      "id": "dalla-stazione-spaziale",
+      "day": "02-20",
+      "year": 2009,
+      "theme": "natura",
+      "place": "piana",
+      "title": "La piana da una finestra nello spazio",
+      "story": "Dall’alto si riconosce prima la curva del golfo. Poi, fra il mare e i rilievi imbiancati, la piana. Durante la spedizione 18 una macchina fotografica sulla Stazione spaziale internazionale ha fermato questo pezzo d’inverno calabrese.",
+      "photos": [
+        "space"
+      ],
+      "evidence": {
+        "kind": "Fotografia",
+        "note": "L’archivio NASA data il fotogramma alle 10.23 UTC. Qui si vede il dettaglio lametino pubblicato su Commons.",
+        "sources": [
+          "nasa"
+        ]
+      }
+    },
+    {
+      "id": "giorno-che-non-ce",
+      "day": "02-29",
+      "year": 2012,
+      "theme": "comunita",
+      "place": "capizzaglie",
+      "title": "Il giorno che non c’è, a Capizzaglie",
+      "story": "Dalla scuola Don Saverio Gatti alla sede di Progetto Sud, poi fino alla chiesa di San Giovanni Calabria. Il 29 febbraio, il giorno che quasi sempre manca, diventa la data scelta per camminare insieme contro la ’ndrangheta.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Voci",
+        "note": "Nei temi raccolti da Alogon prima e dopo la marcia, si legge della scelta di scendere in strada insieme a compagni e genitori.",
+        "sources": [
+          "corteo",
+          "alogon"
+        ]
+      }
+    },
+    {
+      "id": "neve-a-sambiase",
+      "day": "03-08",
+      "year": 2005,
+      "theme": "natura",
+      "place": "corso",
+      "title": "La neve sui gradini di Sambiase",
+      "story": "Il bianco disegna una riga su ogni gradino. In corso Vittorio Emanuele, davanti al monumento a Giovanni Nicotera, basta seguire quelle curve per riconoscere Sambiase. Da più lontano, i tetti e le colline hanno quasi lo stesso colore.",
+      "photos": [
+        "nicotera",
+        "snow"
+      ],
+      "evidence": {
+        "kind": "Fotografie",
+        "note": "Due inquadrature datate 8 marzo. Francesco Cataudo identifica il corso e il monumento nella didascalia dello scatto.",
+        "sources": [
+          "nicotera",
+          "snow"
+        ]
+      }
+    },
+    {
+      "id": "nomi",
+      "day": "03-21",
+      "year": 2016,
+      "theme": "comunita",
+      "place": "cattedrale",
+      "title": "La città legge i nomi",
+      "story": "Vicino alla cattedrale, la primavera comincia con una lettura ad alta voce. I volontari di Libera e Avviso Pubblico si alternano per ricordare, una per una, le vittime innocenti delle mafie.",
+      "photos": [
+        "duomo"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Il resoconto della ventunesima Giornata della memoria e dell’impegno parla di un elenco di circa novecento persone.",
+        "sources": [
+          "libera"
+        ]
+      }
+    },
+    {
+      "id": "abbazia",
+      "day": "03-27",
+      "year": 1638,
+      "theme": "natura",
+      "place": "vetere",
+      "title": "Le mura rimaste a Sant’Eufemia",
+      "story": "I ruderi dell’abbazia benedettina aiutano a immaginare la dimensione dell’antico abitato. Il terremoto del 27 marzo distrusse il centro di Sant’Eufemia. Nella storia del borgo c’è anche il lavoro di chi dovette ricominciare a costruire.",
+      "photos": [
+        "ab1"
+      ],
+      "evidence": {
+        "kind": "Documento",
+        "note": "Il rapporto ambientale del Comune ricostruisce il crollo dell’abbazia e della chiesa priorale e descrive il nuovo impianto urbano.",
+        "sources": [
+          "abbazia"
+        ]
+      }
+    },
+    {
+      "id": "derby",
+      "day": "03-29",
+      "year": 2015,
+      "theme": "sport",
+      "place": "stadio",
+      "title": "Il derby visto dalla tribuna",
+      "story": "Il rettangolo di sole sul campo, l’ombra della tribuna, il pallone ancora in gioco. Al D’Ippolito il derby fra Vigor e Cosenza rimane in equilibrio fino al 41º della ripresa. Poi Calderini segna per gli ospiti.",
+      "photos": [
+        "vigore"
+      ],
+      "evidence": {
+        "kind": "Fotografia",
+        "note": "La fotografia di Nicholas Gemini conserva il punto di vista dagli spalti. Il tabellino registra lo 0 a 1.",
+        "sources": [
+          "derby",
+          "vigore"
+        ]
+      }
+    },
+    {
+      "id": "etna",
+      "day": "03-30",
+      "year": 2004,
+      "theme": "natura",
+      "place": "piana",
+      "title": "Da Lamezia si vede l’Etna",
+      "story": "Oltre le luci della città e il golfo, un piccolo cono interrompe la linea del cielo. Nella fotografia di Francesco Cataudo le scritte aiutano a fare una cosa che riesce solo nelle serate particolarmente limpide, riconoscere la Sicilia da Lamezia.",
+      "photos": [
+        "etna"
+      ],
+      "evidence": {
+        "kind": "Fotografia",
+        "note": "Cataudo identifica l’Etna e indica la collina del Soccorso fra i punti da cui si può scorgerlo.",
+        "sources": [
+          "etna"
+        ]
+      }
+    },
+    {
+      "id": "santa-eufemia",
+      "day": "04-08",
+      "year": 1935,
+      "theme": "citta",
+      "place": "eufemia",
+      "title": "Un comune intorno alla stazione",
+      "story": "I treni si fermavano qui già da decenni quando Sant’Eufemia Lamezia divenne comune. Per disegnarne il territorio occorse mettere insieme porzioni di Gizzeria, Nicastro, Maida, San Pietro a Maida e Curinga.",
+      "photos": [
+        "station",
+        "piazza"
+      ],
+      "evidence": {
+        "kind": "Atto",
+        "note": "La legge n. 639 dell’8 aprile elenca i cinque comuni e rimanda alla planimetria allegata. La Gazzetta la pubblicò il 22 maggio.",
+        "sources": [
+          "eufemia",
+          "stazione"
+        ]
+      }
+    },
+    {
+      "id": "archivio",
+      "day": "04-12",
+      "year": 1954,
+      "theme": "aperture",
+      "place": "nicastro",
+      "title": "Un archivio per le carte di Nicastro",
+      "story": "Dietro un atto notarile ci sono spesso una casa, una famiglia, il nome di una contrada. Un decreto istituisce a Nicastro una sottosezione dell’Archivio di Stato di Catanzaro. Fra i fondi che oggi custodisce ci sono le carte dei notai del distretto.",
+      "photos": [
+        "mercato"
+      ],
+      "evidence": {
+        "kind": "Documento",
+        "note": "L’Archivio indica il 12 aprile come data del decreto, con effetto dal primo gennaio. Non è documentata qui una cerimonia di apertura.",
+        "sources": [
+          "archivio",
+          "rassegna"
+        ]
+      }
+    },
+    {
+      "id": "sambiase-in-d",
+      "day": "04-14",
+      "year": 2024,
+      "theme": "sport",
+      "place": "renda",
+      "title": "Il Renda si veste di giallorosso",
+      "story": "Una punizione di Crucitti nel recupero del primo tempo apre la strada. Il Sambiase batte la Paolana per tre a zero e da Rende arriva il risultato che mancava. Con due giornate d’anticipo, gli spalti del Gianni Renda possono festeggiare la Serie D.",
+      "photos": [
+        "sambiase"
+      ],
+      "evidence": {
+        "kind": "Video",
+        "note": "Le riprese di RTC Sport conservano il suono della festa dalla parte dei tifosi.",
+        "sources": [
+          "sambiase",
+          "sambVideo"
+        ]
+      }
+    },
+    {
+      "id": "vigor-in-c",
+      "day": "04-27",
+      "year": 2014,
+      "theme": "sport",
+      "place": "stadio",
+      "title": "Al D’Ippolito si aspetta un altro risultato",
+      "story": "Per sapere se è fatta bisogna guardare lontano dal campo della Vigor. Quando si chiude in parità la partita fra Aprilia e Tuttocuoio, al D’Ippolito comincia la festa. I biancoverdi hanno un posto nella Lega Pro unica.",
+      "photos": [
+        "vigore"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Il cronista del Lametino racconta l’attesa del risultato dagli altri campi. La fotografia mostra lo stesso stadio nel 2015.",
+        "sources": [
+          "vigor"
+        ]
+      }
+    },
+    {
+      "id": "sezione",
+      "day": "05-01",
+      "year": 1965,
+      "theme": "citta",
+      "place": "nicastro",
+      "title": "Una parola in meno per l’Archivio",
+      "story": "Nella denominazione dell’ufficio di Nicastro scompare il prefisso «sotto». Da questo giorno la città ha una Sezione dell’Archivio di Stato. Tre anni più tardi, il suo nome cambierà ancora, insieme a quello del comune.",
+      "photos": [
+        "mercato"
+      ],
+      "evidence": {
+        "kind": "Atto",
+        "note": "Il decreto del 31 marzo, pubblicato nella Rassegna degli Archivi di Stato, fissa espressamente la decorrenza al primo maggio.",
+        "sources": [
+          "rassegna",
+          "archivio"
+        ]
+      }
+    },
+    {
+      "id": "vigor-in-comune",
+      "day": "05-02",
+      "year": 2014,
+      "theme": "sport",
+      "place": "palazzo",
+      "title": "La Vigor entra in municipio",
+      "story": "Cinque giorni dopo la festa allo stadio la squadra si ritrova nella sala riunioni di Palazzo Maddamme. Questa volta tocca alla città ringraziare chi ha portato i colori biancoverdi nella nuova serie.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Voci",
+        "note": "Nel resoconto dell’incontro l’assessore Rosario Piccioni ricorda le difficoltà superate dalla società nel corso della stagione.",
+        "sources": [
+          "comune"
+        ]
+      }
+    },
+    {
+      "id": "giro",
+      "day": "05-12",
+      "year": 2026,
+      "theme": "sport",
+      "place": "svincolo",
+      "title": "La strada del Giro verso il mare",
+      "story": "Dallo svincolo della Statale 280 il gruppo sale sul sovrappasso vicino all’aeroporto e imbocca la 18. Per qualche minuto una strada percorsa ogni giorno in macchina diventa il tracciato del Giro d’Italia.",
+      "photos": [
+        "mare"
+      ],
+      "evidence": {
+        "kind": "Fotocronaca",
+        "note": "Il servizio fotografico del Lametino distingue la tappa dal giro in centro fatto da alcuni corridori il giorno prima.",
+        "sources": [
+          "bici"
+        ]
+      }
+    },
+    {
+      "id": "parco",
+      "day": "05-24",
+      "year": 2014,
+      "theme": "aperture",
+      "place": "parco",
+      "title": "Un posto per giocare in via degli Itali",
+      "story": "A Capizzaglie si taglia il nastro di un parco giochi. Una piccola conquista di quartiere, con uno spazio per i bambini e un posto dove fermarsi anche per gli adulti. Otto anni dopo qui si accenderà un albero di Natale.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "L’associazione di quartiere curò la cerimonia del sabato. Il resoconto uscì il lunedì successivo.",
+        "sources": [
+          "parco"
+        ]
+      }
+    },
+    {
+      "id": "riscossa",
+      "day": "05-31",
+      "year": 1946,
+      "theme": "comunita",
+      "place": "nicastro",
+      "title": "Il referendum in tipografia",
+      "story": "«Qualche giorno ancora e poi?» A Nicastro il settimanale La Riscossa va in stampa alla tipografia Nucci con l’Italia ancora in bilico fra monarchia e repubblica. Mancano due giorni al voto.",
+      "photos": [
+        "mercato"
+      ],
+      "evidence": {
+        "kind": "Voce",
+        "note": "Lucio Leone riprende il fondo di Gegè Davoli dal numero del 31 maggio. È la voce di un giornale schierato.",
+        "sources": [
+          "riscossa"
+        ]
+      }
+    },
+    {
+      "id": "francesco",
+      "day": "06-02",
+      "year": 2021,
+      "theme": "feste",
+      "place": "santuario",
+      "title": "San Francesco passa sotto le finestre",
+      "story": "Poco dopo le otto e mezza di sera a Sambiase si aspetta un furgoncino. Porta la statua di San Francesco di Paola per le vie del quartiere. Il percorso non prevede soste, così molte persone attendono il passaggio da casa.",
+      "photos": [
+        "samfr",
+        "sambiase"
+      ],
+      "evidence": {
+        "kind": "Fotocronaca",
+        "note": "Il Lametino ricostruisce l’itinerario fino al rientro al santuario e documenta le precauzioni adottate per evitare assembramenti.",
+        "sources": [
+          "santo"
+        ]
+      }
+    },
+    {
+      "id": "frecciarossa",
+      "day": "06-03",
+      "year": 2020,
+      "theme": "aperture",
+      "place": "centrale",
+      "title": "Il treno dei ritorni",
+      "story": "Partito da Torino, il primo Frecciarossa diretto in Calabria entra a Lamezia Terme Centrale nel giorno in cui riprendono gli spostamenti tra regioni. A chi scende qui, il viaggio restituisce anche la possibilità di tornare a casa.",
+      "photos": [
+        "fr"
+      ],
+      "evidence": {
+        "kind": "Voci",
+        "note": "LaC conta circa cento persone scese a Lamezia. Il Lametino raccoglie le parole di una viaggiatrice che aspettava da tempo quel collegamento.",
+        "sources": [
+          "freccia",
+          "ferrovie",
+          "fr"
+        ]
+      }
+    },
+    {
+      "id": "banda-guzzi",
+      "day": "06-06",
+      "year": 1926,
+      "theme": "cultura",
+      "place": "nicastro",
+      "title": "Sessantadue musicisti per Nicastro",
+      "story": "Alla festa dello Statuto si presenta la nuova banda diretta da Sebastiano Guzzi. Sono in sessantadue. Per chi vuole ascoltarli ancora ci saranno le sere dei concerti sul palco di corso Numistrano e gli acuti del flicornino di Tommaso Colloca.",
+      "photos": [
+        "mercato"
+      ],
+      "evidence": {
+        "kind": "Ricostruzione",
+        "note": "La storia dei complessi musicali indica la prima domenica di giugno del 1926, che cadeva il 6. Il corso è la sede dei concerti successivi.",
+        "sources": [
+          "banda1926"
+        ]
+      }
+    },
+    {
+      "id": "primo-aereo",
+      "day": "06-14",
+      "year": 1976,
+      "theme": "aperture",
+      "place": "aeroporto",
+      "title": "Il primo aereo, poco prima dell’una",
+      "story": "C’è chi aspetta dalle nove. Quando il piccolo aereo arrivato da Milano si ferma, la gente corre incontro a chi scende. Sulla piana di Sant’Eufemia lo scalo è ancora un cantiere, ma sulla pista è già atterrato un aereo.",
+      "photos": [
+        "aero"
+      ],
+      "evidence": {
+        "kind": "Cronaca d’epoca",
+        "note": "La corrispondenza del 14 giugno, pubblicata il 15, descrive il primo atterraggio. I voli di linea verranno più tardi.",
+        "sources": [
+          "aereo",
+          "aerofoto"
+        ]
+      }
+    },
+    {
+      "id": "trame",
+      "day": "06-22",
+      "year": 2011,
+      "theme": "cultura",
+      "place": "palazzonicotera",
+      "title": "La prima mattina di Trame",
+      "story": "La sala di Palazzo Nicotera è piena. Si apre la prima edizione di Trame, cinque giorni in cui il centro di Lamezia diventa un luogo di incontro fra autori e lettori di libri sulle mafie.",
+      "photos": [
+        "dome",
+        "libro"
+      ],
+      "evidence": {
+        "kind": "Voce",
+        "note": "Nella cronaca del festival Tano Grasso ricorda quanto poco tempo ci fosse stato per mettere in piedi l’iniziativa.",
+        "sources": [
+          "trame",
+          "trame2"
+        ]
+      }
+    },
+    {
+      "id": "patroni",
+      "day": "06-29",
+      "year": 2018,
+      "theme": "feste",
+      "place": "cattedrale",
+      "title": "Una città nelle mani di San Pietro",
+      "story": "Per un momento Lamezia entra tutta nelle mani di una statua. Nella cattedrale di Nicastro un plastico della città viene consegnato a San Pietro, nel giorno della festa che condivide con San Paolo.",
+      "photos": [
+        "duomo"
+      ],
+      "evidence": {
+        "kind": "Fotocronaca",
+        "note": "Il resoconto della festa patronale descrive la consegna del modellino come gesto di affidamento della città.",
+        "sources": [
+          "patroni"
+        ]
+      }
+    },
+    {
+      "id": "lea",
+      "day": "07-18",
+      "year": 2025,
+      "theme": "natura",
+      "place": "marinella",
+      "title": "Lea torna nel golfo",
+      "story": "Sulla spiaggia della Marinella i bambini guardano una tartaruga raggiungere il mare. Lea, una Caretta caretta soccorsa da una famiglia di pescatori di Gizzeria, ha finito la riabilitazione a Montepaone. Dal bagnasciuga in poi nuota da sola.",
+      "photos": [
+        "mare"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Stefania Giglio, del centro di recupero, la accompagna fino all’acqua. Il resoconto del 19 luglio colloca il rilascio nella sera precedente.",
+        "sources": [
+          "lea"
+        ]
+      }
+    },
+    {
+      "id": "titolo-citta",
+      "day": "07-21",
+      "year": 1972,
+      "theme": "citta",
+      "place": "tre",
+      "title": "Da oggi si può scrivere «Città»",
+      "story": "Prima del nome Lamezia Terme, sugli atti e sul sigillo comunale, si può ora leggere una parola in più. Il decreto del Presidente della Repubblica riconosce al comune il titolo di città, quattro anni dopo l’unione.",
+      "photos": [
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Atto",
+        "note": "Lo statuto distingue la data del decreto, 21 luglio, dalla registrazione alla Corte dei conti il giorno seguente.",
+        "sources": [
+          "statuto",
+          "titolo"
+        ]
+      }
+    },
+    {
+      "id": "costumi",
+      "day": "07-30",
+      "year": 2023,
+      "theme": "feste",
+      "place": "lungomare",
+      "title": "Sedici costumi sul lungomare",
+      "story": "Il teatro Loi diventa una passerella. Fra i sedici costumi della tradizione calabrese sfilano quelli di Nicastro e Sambiase, insieme alle fogge arbëreshë di Vena di Maida e Caraffa.",
+      "photos": [
+        "mare"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Il programma fissa la serata al 30 luglio. La cronaca del 31 descrive gli abiti e le comunità rappresentate.",
+        "sources": [
+          "costume",
+          "costume2"
+        ]
+      }
+    },
+    {
+      "id": "eclissi",
+      "day": "08-07",
+      "year": 2017,
+      "theme": "natura",
+      "place": "piana",
+      "title": "Alla luna manca uno spicchio",
+      "story": "Subito dopo il tramonto si guarda a est. La luna piena spunta già intaccata dall’ombra della Terra. Anche dalla piana, per distinguere il piccolo morso sul bordo, bastano gli occhi.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Fotocronaca",
+        "note": "Il servizio dell’8 agosto si riferisce alla sera precedente e conserva le immagini del fenomeno.",
+        "sources": [
+          "luna"
+        ]
+      }
+    },
+    {
+      "id": "color-tramonto",
+      "day": "08-12",
+      "year": 2025,
+      "theme": "cultura",
+      "place": "lungomare",
+      "title": "Il palco fra il sole e il mare",
+      "story": "Sono le 19.35 secondo l’orologio della macchina fotografica. Sul lungomare del Color Fest il pubblico guarda verso il palco, con il mare dietro. In primo piano si distinguono le singole persone, più avanti le teste diventano una trama sola.",
+      "photos": [
+        "color"
+      ],
+      "evidence": {
+        "kind": "Fotografia",
+        "note": "Paolo Ascioti ha datato e descritto lo scatto del pubblico al tramonto. L’ora è quella registrata nei metadati.",
+        "sources": [
+          "color"
+        ]
+      }
+    },
+    {
+      "id": "color-mattino",
+      "day": "08-12",
+      "year": 2026,
+      "theme": "cultura",
+      "place": "lungomare",
+      "title": "Il concerto del mattino",
+      "story": "Fra i tronchi della pineta, oltre la transenna, c’è già una folla. Al Color Fest la giornata di Cosmo comincia quando di solito una serata di musica è finita da poche ore.",
+      "photos": [
+        "color2"
+      ],
+      "evidence": {
+        "kind": "Fotografia",
+        "note": "Paolo Ascioti fotografa il concerto del 12 agosto. Il programma prevedeva una sessione mattutina dalle 7.30.",
+        "sources": [
+          "color2",
+          "cosmo"
+        ]
+      }
+    },
+    {
+      "id": "banda-in-viaggio",
+      "day": "08-28",
+      "year": 1860,
+      "theme": "cultura",
+      "place": "nicastro",
+      "title": "La banda che partì da Nicastro",
+      "story": "Mentre Garibaldi si sposta da Maida verso Tiriolo, il Comune di Nicastro manda la banda a rendergli omaggio. La storia musicale del paese conserva anche un dettaglio poco solenne. Ai suonatori la divisa d’ordinanza rendeva difficile muoversi.",
+      "photos": [
+        "mercato"
+      ],
+      "evidence": {
+        "kind": "Ricostruzione",
+        "note": "La fonte ricostruisce la partecipazione della banda nicastrese. Non identifica Nicastro come luogo di passaggio di Garibaldi.",
+        "sources": [
+          "banda"
+        ]
+      }
+    },
+    {
+      "id": "terremoto",
+      "day": "09-08",
+      "year": 1905,
+      "theme": "natura",
+      "place": "centri",
+      "title": "Una notte nelle cronache di due paesi",
+      "story": "La terra trema nel cuore della notte. Per ritrovare quel giorno nella storia di Lamezia bisogna cercare i nomi di allora, Nicastro e Sambiase. Fra le immagini dei soccorsi resta anche il deposito di viveri allestito a Nicastro.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Documenti",
+        "note": "Il catalogo INGV raccoglie gli effetti per località. La rassegna storica conserva una fotografia dei soccorsi dell’ottobre successivo.",
+        "sources": [
+          "sisma",
+          "cronache"
+        ]
+      }
+    },
+    {
+      "id": "bella",
+      "day": "09-08",
+      "year": 2026,
+      "theme": "feste",
+      "place": "bella",
+      "title": "Dopo la processione, piazza Roma",
+      "story": "La festa della Natività di Maria attraversa Bella. Alle sette e mezza di sera parte la processione. Al rientro, il quartiere si ritrova in piazza Roma per il concerto dei Tarantella Disco Folk.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Il resoconto del 9 settembre colloca la conclusione della festa nella serata precedente.",
+        "sources": [
+          "bella"
+        ]
+      }
+    },
+    {
+      "id": "fichi-india",
+      "day": "09-22",
+      "year": 1943,
+      "theme": "comunita",
+      "place": "mercato",
+      "title": "Fichi d’India al mercato di Nicastro",
+      "story": "In mezzo ai cesti, alcune infermiere britanniche si fermano a comprare fichi d’India. È settembre del 1943. Fra le immagini di guerra conservate negli archivi britannici ne è rimasta una che racconta una spesa al mercato di Nicastro.",
+      "photos": [
+        "infermiere",
+        "mercato"
+      ],
+      "evidence": {
+        "kind": "Fotografia d’epoca",
+        "note": "La didascalia del fotogramma TR 1401 del War Office identifica il luogo, le infermiere e il frutto. La seconda immagine è una cartolina del 1941.",
+        "sources": [
+          "infermiere"
+        ]
+      }
+    },
+    {
+      "id": "piana",
+      "day": "10-09",
+      "year": 2011,
+      "theme": "feste",
+      "place": "sir",
+      "title": "Una messa nella zona industriale",
+      "story": "Per una domenica la spianata dell’ex SIR diventa il luogo in cui si riunisce la diocesi. Benedetto XVI celebra la messa a Lamezia, prima di proseguire il viaggio verso Serra San Bruno.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Voce",
+        "note": "All’inizio dell’omelia il pontefice saluta i presenti e ricorda che è la sua prima volta in Calabria.",
+        "sources": [
+          "visita"
+        ]
+      }
+    },
+    {
+      "id": "commissione",
+      "day": "10-18",
+      "year": 1967,
+      "theme": "citta",
+      "place": "tre",
+      "title": "Tre paesi sui banchi del Senato",
+      "story": "Prima che Lamezia abbia un solo nome, ci sono tre superfici, tre cifre per gli abitanti e tre storie amministrative. La prima Commissione del Senato esamina il progetto di riunire Nicastro, Sambiase e Sant’Eufemia Lamezia.",
+      "photos": [
+        "sambiase",
+        "piazza",
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Verbale",
+        "note": "Il resoconto parlamentare del 18 ottobre riporta separatamente i dati dei tre centri. Sono le cifre utilizzate nel dibattito.",
+        "sources": [
+          "aula"
+        ]
+      }
+    },
+    {
+      "id": "museo",
+      "day": "10-24",
+      "year": 2026,
+      "theme": "aperture",
+      "place": "museo",
+      "title": "Si riaprono le porte del museo",
+      "story": "Si torna a camminare fra le vetrine del Museo archeologico lametino. A riaprire, dopo i lavori per rendere più accessibili le sale, è uno dei luoghi in cui si può andare a cercare la storia della piana molto prima dei suoi nomi attuali.",
+      "photos": [
+        "museo1"
+      ],
+      "evidence": {
+        "kind": "Voce",
+        "note": "La direttrice Simona Bruni ricorda circa cinquecento presenze nella giornata inaugurale. La fotografia mostra le sale prima dei lavori.",
+        "sources": [
+          "museo",
+          "mic"
+        ]
+      }
+    },
+    {
+      "id": "disegno",
+      "day": "10-30",
+      "year": 1963,
+      "theme": "citta",
+      "place": "tre",
+      "title": "Lamezia ha già un numero, il 262",
+      "story": "Al Senato, fra gli annunci del pomeriggio, si legge un nome che sulle carte comunali ancora non c’è. È Lamezia Terme, nel titolo del disegno di legge presentato da Arturo Perugini. Porta il numero 262.",
+      "photos": [
+        "piazza",
+        "sambiase"
+      ],
+      "evidence": {
+        "kind": "Verbale",
+        "note": "Il resoconto del 30 ottobre attesta l’annuncio in aula. La legge arriverà nel gennaio del 1968.",
+        "sources": [
+          "senato"
+        ]
+      }
+    },
+    {
+      "id": "eolie",
+      "day": "11-08",
+      "year": 2012,
+      "theme": "natura",
+      "place": "golfo",
+      "title": "Le isole all’orizzonte",
+      "story": "Si spengono i colori della terra e si accendono le luci sulla piana. Nella striscia arancione che resta fra il mare e le nuvole si distinguono i profili delle Eolie. Per una sera di novembre, da Lamezia, sembrano vicinissime.",
+      "photos": [
+        "eolie"
+      ],
+      "evidence": {
+        "kind": "Fotografia",
+        "note": "Federico Esposito identifica le isole nella didascalia. I dati della fotocamera riportano l’8 novembre 2012.",
+        "sources": [
+          "eolie"
+        ]
+      }
+    },
+    {
+      "id": "liff",
+      "day": "11-16",
+      "year": 2019,
+      "theme": "cultura",
+      "place": "domenico",
+      "title": "L’ultima sera del festival del cinema",
+      "story": "Si chiude la sesta edizione del Lamezia International Film Fest. Accanto ai nomi di Isabella Ferrari, Mario Martone e Jean-Jacques Annaud c’è uno spazio per chi ha pochi minuti per raccontare una storia, il concorso di cortometraggi Colpo d’occhio.",
+      "photos": [
+        "dome"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Maria D’Auria ricostruisce i premi dell’edizione. Il programma indica fra le sedi il complesso di San Domenico.",
+        "sources": [
+          "liff",
+          "programmaliff"
+        ]
+      }
+    },
+    {
+      "id": "grandinetti",
+      "day": "11-18",
+      "year": 2026,
+      "theme": "cultura",
+      "place": "grandinetti",
+      "title": "Una platea di studenti al Grandinetti",
+      "story": "Al teatro Grandinetti prendono posto le scuole di Lamezia. Le giovani attrici di A Regola d’Arte portano in scena «72 ore. Finché morte non ci separi», un lavoro sul riconoscimento della violenza contro le donne.",
+      "photos": [
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "LameziaInforma distingue lo spettacolo del 18 novembre dal debutto della stagione, la sera prima.",
+        "sources": [
+          "studenti"
+        ]
+      }
+    },
+    {
+      "id": "santa-lucia",
+      "day": "12-13",
+      "year": null,
+      "theme": "feste",
+      "place": "lucia",
+      "title": "Le case aperte di Santa Lucia",
+      "story": "A Nicastro, il regalo di Santa Lucia era una giornata intera per strada. Nel rione si giocava fra i banchi del mercato, dalle case uscivano le grispelle e le porte restavano aperte. Poi la statua, portata a spalla, faceva il giro del quartiere.",
+      "photos": [
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Memoria di quartiere",
+        "note": "Anna Colistra ricorda nel 2018 le candele comprate al mercatino e il cibo offerto ai vicini. Racconta un’usanza del 13 dicembre, senza fissarla a un singolo anno.",
+        "sources": [
+          "lucia"
+        ]
+      }
+    },
+    {
+      "id": "porta-santa",
+      "day": "12-13",
+      "year": 2015,
+      "theme": "feste",
+      "place": "cattedrale",
+      "title": "Corso Numistrano diventa una chiesa",
+      "story": "La messa si celebra all’aperto, sul corso. Davanti alla cattedrale di Nicastro si apre la Porta Santa per il Giubileo della Misericordia. Fra i presenti, i volontari dell’Unitalsi accompagnano le persone malate.",
+      "photos": [
+        "duomo"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Le fotografie del Lametino e il racconto delle suore elisabettine documentano la cerimonia della domenica mattina.",
+        "sources": [
+          "porta",
+          "diocesi"
+        ]
+      }
+    },
+    {
+      "id": "scarpino",
+      "day": "12-14",
+      "year": 2014,
+      "theme": "aperture",
+      "place": "scarpino",
+      "title": "Le moto d’epoca nel parco",
+      "story": "Nel verde di via Luigi Longo ci sono anche le moto d’epoca. Le hanno portate i volontari di Qnarota per l’inaugurazione della stele dedicata a Lorenzo Scarpino. Del parco, insieme alla famiglia e al Comune, si prenderanno cura proprio loro.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Cronaca e fotografie",
+        "note": "Il servizio della cerimonia mostra la stele e le motociclette. Una seconda cronaca conferma il giorno di apertura del parco.",
+        "sources": [
+          "stele",
+          "dataparco"
+        ]
+      }
+    },
+    {
+      "id": "essenza-duale",
+      "day": "12-15",
+      "year": 2022,
+      "theme": "cultura",
+      "place": "palazzonicotera",
+      "title": "Al posto del cuore",
+      "story": "Nelle sale della biblioteca comunale si entra per vedere una mostra. Le figure di ceramica di Antonio Saladino hanno un particolare in comune. Dove ci aspetteremmo il cuore, l’artista ha lasciato un omaggio a un altro artista.",
+      "photos": [
+        "dome",
+        "libro"
+      ],
+      "evidence": {
+        "kind": "Resoconto della mostra",
+        "note": "La notizia della proroga di «Essenza duale», pubblicata nel marzo 2023, fa risalire l’inaugurazione al 15 dicembre precedente.",
+        "sources": [
+          "saladino"
+        ]
+      }
+    },
+    {
+      "id": "scienza-in-rete",
+      "day": "12-16",
+      "year": 2020,
+      "theme": "cultura",
+      "place": "galilei",
+      "title": "La scuola entra nelle case",
+      "story": "Il liceo Galilei apre la quinta edizione del Festival della Scienza. Nel dicembre delle lezioni a distanza, laboratori e incontri passano dagli schermi. Tra le iniziative c’è un concorso per fotografare la vita quotidiana.",
+      "photos": [
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Programma e cronaca",
+        "note": "Il resoconto della premiazione, avvenuta il 19, conferma che il festival è iniziato il 16. Il liceo è la sede organizzatrice.",
+        "sources": [
+          "scienzacronaca",
+          "scienzapiano"
+        ]
+      }
+    },
+    {
+      "id": "babbi-in-moto",
+      "day": "12-17",
+      "year": 2022,
+      "theme": "feste",
+      "place": "tre",
+      "title": "In moto da Sant’Eufemia a Nicastro",
+      "story": "A Sant’Eufemia parte una carovana di Babbi Natale in moto. Passa per Sambiase e arriva nel centro di Nicastro. Lungo il tragitto c’è chi alza il telefono per riprendere la scena e chi si avvicina per una foto insieme.",
+      "photos": [
+        "piazza",
+        "sambiase",
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Testimonianza",
+        "note": "Riccardo Cristiano racconta il percorso seguito dalla redazione e gli incontri con le famiglie lungo la strada.",
+        "sources": [
+          "babbi"
+        ]
+      }
+    },
+    {
+      "id": "in-ospedale",
+      "day": "12-17",
+      "year": 2023,
+      "theme": "comunita",
+      "place": "ospedale",
+      "title": "Una tappa in Pediatria",
+      "story": "Un anno dopo i Babbi Natale arrivano in moto. Dopo Sant’Eufemia e Sambiase si fermano all’ospedale Giovanni Paolo II. Tra i doni per il reparto di Pediatria ci sono un otoscopio e due stetoscopi a misura di bambino.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Racconto degli organizzatori",
+        "note": "Il gruppo dei Compatti ha descritto il percorso e i doni in una nota ripresa il 19 dicembre.",
+        "sources": [
+          "compatti"
+        ]
+      }
+    },
+    {
+      "id": "visone",
+      "day": "12-18",
+      "year": 2011,
+      "theme": "sport",
+      "place": "stadio",
+      "title": "La prima da titolare, due gol",
+      "story": "Il tempo tiene molti tifosi a casa. Al D’Ippolito, poco più di settecento spettatori vedono Alessandro Visone partire titolare per la prima volta con la maglia della Vigor e segnare due volte. Con l’Ebolitana finisce quattro a zero.",
+      "photos": [
+        "vigore"
+      ],
+      "evidence": {
+        "kind": "Cronaca sportiva",
+        "note": "Ferdinando Gaetano racconta la domenica del centrocampista. La fotografia mostra lo stesso campo in una partita del 2015.",
+        "sources": [
+          "visone",
+          "tabellino"
+        ]
+      }
+    },
+    {
+      "id": "concerto",
+      "day": "12-19",
+      "year": 2025,
+      "theme": "cultura",
+      "place": "domenico",
+      "title": "Quando il corso si ferma ad ascoltare",
+      "story": "Davanti a San Domenico si fermano anche i passanti. A cantare sono i bambini delle primarie, a suonare gli studenti delle medie. Per il concerto di Natale dell’istituto Gatti-Manzoni-Augruso, il pubblico si allarga a chi stava solo attraversando il corso.",
+      "photos": [
+        "dome",
+        "fontana"
+      ],
+      "evidence": {
+        "kind": "Voce",
+        "note": "La nota della scuola, ripresa il 20 dicembre, racconta la serata precedente e nomina i plessi Pietà, Augruso e Manzi.",
+        "sources": [
+          "coro"
+        ]
+      }
+    },
+    {
+      "id": "coro-fusco",
+      "day": "12-21",
+      "year": 2024,
+      "theme": "cultura",
+      "place": "cattedrale",
+      "title": "Un coro di voci piccole in cattedrale",
+      "story": "È il sabato prima di Natale. Nella cattedrale di Lamezia i bambini della primaria Tommaso Maria Fusco fanno gli auguri alle famiglie e agli insegnanti con una selezione di canti preparati a scuola.",
+      "photos": [
+        "duomo"
+      ],
+      "evidence": {
+        "kind": "Voce",
+        "note": "La nota pubblicata il 23 dicembre ricorda il lavoro quotidiano del coro con il maestro Orlando Vescio.",
+        "sources": [
+          "bimbi"
+        ]
+      }
+    },
+    {
+      "id": "albero",
+      "day": "12-23",
+      "year": 2022,
+      "theme": "comunita",
+      "place": "parco",
+      "title": "Un albero per Capizzaglie",
+      "story": "Nel parco giochi di via degli Itali l’albero lo portano gli abitanti. Insieme all’associazione di quartiere lo addobbano e accendono le luci. Ci sono musica natalizia e grispelle da condividere.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Fotocronaca",
+        "note": "Il Lametino del 24 dicembre racconta il pomeriggio precedente e il contributo di una famiglia e degli amici riuniti nel parco.",
+        "sources": [
+          "albero"
+        ]
+      }
+    },
+    {
+      "id": "vigilia",
+      "day": "12-24",
+      "year": 2013,
+      "theme": "comunita",
+      "place": "centro",
+      "title": "La Vigilia in libreria",
+      "story": "Alla vigilia di Natale le strade dello shopping sono più tranquille del previsto. Eppure in libreria c’è folla. E al supermercato si aspetta in fila con l’ultimo ingrediente per la cena.",
+      "photos": [
+        "fontana"
+      ],
+      "evidence": {
+        "kind": "Cronaca di strada",
+        "note": "Il reportage del 24 dicembre registra un’impressione raccolta in centro, senza contare i passanti.",
+        "sources": [
+          "vigilia"
+        ]
+      }
+    },
+    {
+      "id": "auguri-in-bici",
+      "day": "12-25",
+      "year": 2013,
+      "theme": "feste",
+      "place": "numistrano",
+      "title": "Gli auguri in bicicletta",
+      "story": "Il giorno di Natale gli auguri si scambiano davanti alle chiese e sul corso. Fa così mite che fra la gente a passeggio, su corso Numistrano, spunta anche una comitiva di ciclisti.",
+      "photos": [
+        "duomo",
+        "fontana"
+      ],
+      "evidence": {
+        "kind": "Cronaca e fotografie",
+        "note": "Il servizio del giorno di Natale ricorda il gruppo in bicicletta e gli incontri all’uscita dalla messa.",
+        "sources": [
+          "auguri"
+        ]
+      }
+    },
+    {
+      "id": "presepe",
+      "day": "12-26",
+      "year": 2025,
+      "theme": "feste",
+      "place": "sambiase",
+      "title": "Betlemme fra i vicoli di Sambiase",
+      "story": "Da corso Vittorio Emanuele si passa per la Matrice e si entra nei vicoli fino all’Addolorata. La sera di Santo Stefano la strada che si fa tutti i giorni diventa il percorso del presepe vivente.",
+      "photos": [
+        "sambiase"
+      ],
+      "evidence": {
+        "kind": "Fotocronaca",
+        "note": "Il servizio dalla quindicesima edizione ricostruisce il tragitto lungo le strade del centro storico.",
+        "sources": [
+          "presepe"
+        ]
+      }
+    },
+    {
+      "id": "fiocchi",
+      "day": "12-29",
+      "year": 2016,
+      "theme": "natura",
+      "place": "piana",
+      "title": "I fiocchi scendono dalle colline",
+      "story": "Al mattino la neve è sui rilievi. Nel primo pomeriggio, a pochi giorni da Capodanno, i fiocchi raggiungono anche le strade di Lamezia. Per vedere il bianco non occorre più guardare verso la montagna.",
+      "photos": [
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Fotocronaca",
+        "note": "Le immagini della giornata sono nel servizio del Lametino. La cronaca non quantifica l’accumulo.",
+        "sources": [
+          "fiocchi"
+        ]
+      }
+    },
+    {
+      "id": "brindisi",
+      "day": "12-31",
+      "year": 2024,
+      "theme": "comunita",
+      "place": "centro",
+      "title": "Prima del cenone",
+      "story": "L’ultimo giorno dell’anno porta in centro famiglie e gruppi di amici, prima ancora di sedersi a tavola. Si brinda nei locali, si ripassano i mesi appena finiti e si fanno progetti per quelli che vengono.",
+      "photos": [
+        "dome"
+      ],
+      "evidence": {
+        "kind": "Cronaca cittadina",
+        "note": "Il resoconto del 31 dicembre descrive il ritrovo nei locali del centro. La fonte lascia aperta la localizzazione delle singole scene.",
+        "sources": [
+          "brindisi"
+        ]
+      }
+    }
+  ]
+}

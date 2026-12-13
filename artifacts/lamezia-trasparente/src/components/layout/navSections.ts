@@ -6,6 +6,7 @@ import {
   BookOpenCheck,
   Building2,
   CalendarClock,
+  CalendarDays,
   CircleDotDashed,
   ClipboardList,
   Code2,
@@ -332,6 +333,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "elezioni comunali voto voti 2025 affluenza sindaco liste ballottaggio sezioni elettorali mappa",
+      },
+      {
+        href: "/calendario-civico",
+        label: "Calendario civico lametino",
+        description: "Accadde oggi, fotografie e storie dei luoghi di Lamezia.",
+        icon: CalendarDays,
+        state: "available",
+        visibility: "primary",
+        keywords: "accadde oggi memoria storia ricorrenze fotografie neve nicastro sambiase sant’eufemia",
       },
       {
         href: "/atlante-notturno",

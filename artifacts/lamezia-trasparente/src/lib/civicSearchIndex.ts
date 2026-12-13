@@ -9,7 +9,9 @@ import { councilSessionV0StatusLabels } from "@/data/councilSessionV0";
 import { PUBLIC_PROPOSALS, type PublicProposal } from "@/data/propostePubbliche";
 import { proposalDossierHref } from "@/data/proposalSessionRelations";
 
-export type CivicSearchKind = "dataset" | "organo" | "persona" | "seduta" | "proposta";
+import { calendar, dateLabel, storyPath } from "./civicCalendar";
+
+export type CivicSearchKind = "memoria" | "dataset" | "organo" | "persona" | "seduta" | "proposta";
 
 export interface CivicSearchItem {
   id: string;
@@ -31,6 +33,7 @@ const KIND_PRIORITY: Record<CivicSearchKind, number> = {
   organo: 2,
   dataset: 3,
   proposta: 4,
+  memoria: 5,
 };
 
 const DATASET_SEARCH_ALIASES: Record<string, readonly string[]> = {
@@ -152,7 +155,16 @@ export function buildCivicSearchIndex(): CivicSearchItem[] {
       statusLabel: "Scheda e fonti",
     }));
 
-  return [...sessions, ...officials, ...organi, ...datasets, ...proposals];
+  const memories: CivicSearchItem[] = calendar.episodes.map((event) => ({
+    id: "memoria:" + event.id,
+    kind: "memoria",
+    label: event.title,
+    detail: dateLabel(event) + " · " + calendar.places[event.place].label,
+    href: storyPath(event),
+    keywords: "calendario accadde oggi " + calendar.themes[event.theme] + " " + event.story,
+    statusLabel: event.year === null ? "Tradizione" : "Memoria documentata",
+  }));
+  return [...sessions, ...officials, ...organi, ...datasets, ...proposals, ...memories];
 }
 
 export const CIVIC_SEARCH_INDEX = buildCivicSearchIndex();
@@ -180,10 +192,10 @@ function scoreItem(item: CivicSearchItem, normalizedQuery: string): number {
     else if (keywords.includes(token)) score += 10;
   }
 
-  // One-word topic matches in long proposal titles must not displace existing
+  // One-word topic matches in proposals or historical accounts must not displace existing
   // archive results. A full proposal title or a more specific query keeps
   // its normal relevance score.
-  if (item.kind === "proposta" && tokens.length === 1 && label !== normalizedQuery) {
+  if ((item.kind === "proposta" || item.kind === "memoria") && tokens.length === 1 && label !== normalizedQuery) {
     return Math.min(score, 9);
   }
   return score;
