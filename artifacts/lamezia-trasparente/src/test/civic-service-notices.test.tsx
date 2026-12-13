@@ -232,7 +232,7 @@ describe("via SS. Salvatore traffic notice", () => {
     expect(card).toHaveTextContent(/15 dicembre · 13:00–16:00/);
     expect(card).toHaveTextContent(/16 dicembre · 07:30–13:00/);
     expect(card).toHaveTextContent(/segnaletica temporanea/);
-    expect(within(card).getByRole("link", { name: /ordinanza comunale n. 329/ })).toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292588?p_p_state=pop_up");
+    expect(within(card).getByRole("link", { name: /ordinanza comunale n. 329/i })).toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292588?p_p_state=pop_up");
     rerender(view(new Date("2026-12-16T23:00:00Z")));
     expect(screen.queryByRole("region", { name: /via ss. salvatore/i })).not.toBeInTheDocument();
     expect(within(agenda).queryByRole("link", { name: /via ss. salvatore/i })).not.toBeInTheDocument();
