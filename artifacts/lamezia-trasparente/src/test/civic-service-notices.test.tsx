@@ -220,6 +220,25 @@ describe("saldo IMU 2026", () => {
   });
 });
 
+describe("via SS. Salvatore traffic notice", () => {
+  it("links from the agenda, shows distinct hours and expires locally", () => {
+    const view = (now: Date) => <><CivicServiceAgenda now={now} /><CivicServiceNotices now={now} /></>;
+    const { rerender } = render(view(new Date("2026-12-15T12:00:00Z")));
+    const agenda = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
+    const shortcut = within(agenda).getByRole("link", { name: /via ss. salvatore/i });
+    expect(shortcut).toHaveAttribute("href", "#viabilita-via-ss-salvatore");
+    expect(shortcut.querySelector("time")).toBeNull();
+    const card = screen.getByRole("region", { name: /via ss. salvatore/i });
+    expect(card).toHaveTextContent(/15 dicembre · 13:00–16:00/);
+    expect(card).toHaveTextContent(/16 dicembre · 07:30–13:00/);
+    expect(card).toHaveTextContent(/segnaletica temporanea/);
+    expect(within(card).getByRole("link", { name: /ordinanza comunale n. 329/ })).toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292588?p_p_state=pop_up");
+    rerender(view(new Date("2026-12-16T23:00:00Z")));
+    expect(screen.queryByRole("region", { name: /via ss. salvatore/i })).not.toBeInTheDocument();
+    expect(within(agenda).queryByRole("link", { name: /via ss. salvatore/i })).not.toBeInTheDocument();
+  });
+});
+
 describe("agenda of service notices", () => {
   it("keeps the first deadline visible in compact mode and makes the rest expandable", () => {
     render(<CivicServiceAgenda compact now={new Date("2026-12-12T10:00:00Z")} />);
