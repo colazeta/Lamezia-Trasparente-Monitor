@@ -1,660 +1,781 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useSearch, useLocation } from "wouter";
+import { useLocation, useSearch } from "wouter";
 import {
   ArrowDownToLine,
+  ArrowRight,
   ArrowUpRight,
-  ArrowUp,
+  Bookmark,
+  BookmarkCheck,
+  BookOpen,
   ChevronRight,
+  CircleDashed,
+  Clock3,
+  FileText,
+  FolderSearch,
+  LayoutGrid,
+  LockKeyhole,
   Search,
-  ExternalLink,
+  X,
+  type LucideIcon,
+  ClipboardList,
+  Landmark,
+  Scale,
+  Map,
+  ShieldCheck,
+  Building2,
+  HandCoins,
+  KeyRound,
+  Network,
+  UsersRound,
+  ScanSearch,
+  Database,
+  MessagesSquare,
+  Workflow,
+  BriefcaseBusiness,
+  FileCheck2,
+  Route,
   RotateCcw,
-  Link2,
-  Check,
+  Activity,
+  FolderOpen,
 } from "lucide-react";
 import { withPublicBasePath } from "@/lib/publicBasePath";
+import { funzioni, nature, type Edizione } from "@/lib/presidi/tipi";
+import { osservazioni, type Quadro } from "@/lib/presidi/quadro";
 import {
-  funzioni,
-  nature,
-  type Edizione,
-  type Misura,
-} from "@/lib/presidi/tipi";
-import { normalizza, osservazioni, type Quadro } from "@/lib/presidi/quadro";
-import { riscontri } from "@/lib/presidi/riscontri";
+  colori,
+  copertura,
+  daSeguire,
+  esporta,
+  gruppi,
+  lettura,
+  livelli,
+  nelle,
+  percorsi,
+  seleziona,
+  statoScheda,
+  type Gruppo,
+  type Livello,
+  type Filtri,
+} from "@/lib/presidi/osservatorio";
+import { data, Lettura, Segui, type Salva } from "./presidi/Lettura";
+import { Fonti, Metodo } from "./presidi/Fonti";
 import "./presidi.css";
 
 const indirizzo = withPublicBasePath("/data/presidi.json");
-const numero = (n: number) =>
-  n.toLocaleString("it-IT", { maximumFractionDigits: 2 });
-const data = (giorno: string) =>
-  giorno
-    ? new Date(giorno + "T00:00:00Z").toLocaleDateString("it-IT", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        timeZone: "UTC",
-      })
-    : "Data non indicata";
-const percentuale = (n: number | null) =>
-  n === null
-    ? "n.d."
-    : (100 * n).toLocaleString("it-IT", { maximumFractionDigits: 1 }) + "%";
-
-function Fonte({ url, children }: { url: string; children: ReactNode }) {
-  if (/^\/(?!\/)/.test(url))
-    return (
-      <Link href={url}>
-        {children} <ArrowUpRight size={14} />
-      </Link>
-    );
-  if (!/^https:\/\//.test(url)) return <span>{children}</span>;
-  return (
-    <a href={url} target="_blank" rel="noopener noreferrer">
-      {children} <ExternalLink size={13} />
-    </a>
-  );
-}
-
-function SerieMisure({ misure }: { misure: Misura[] }) {
-  const gruppi = new Map<string, Misura[]>();
-  for (const m of misure) {
-    const key = [m.titolo, m.fonte, m.unita].join("|");
-    gruppi.set(key, [...(gruppi.get(key) ?? []), m]);
+const chiave = "lt-presidi-salvate-v1";
+const viste = [
+  ["quadro", "Quadro", LayoutGrid],
+  ["schede", "Schede", ClipboardList],
+  ["fonti", "Fonti e novità", Activity],
+  ["salvate", "Salvate", Bookmark],
+] as const;
+const simboli: Record<string, LucideIcon> = {
+  AMF: ShieldCheck,
+  APP: BriefcaseBusiness,
+  AUT: FileCheck2,
+  URB: Map,
+  POL: ShieldCheck,
+  PAT: Building2,
+  BEN: HandCoins,
+  CONF: KeyRound,
+  SPL: Network,
+  SOC: Landmark,
+  GOV: ClipboardList,
+  ORG: UsersRound,
+  CTL: ScanSearch,
+  AML: Scale,
+  DAT: Database,
+  FOI: FolderSearch,
+  WHB: LockKeyhole,
+  COO: MessagesSquare,
+};
+const notazione: Record<Livello, LucideIcon> = {
+  fonti: FileText,
+  lacune: CircleDashed,
+  interne: LockKeyhole,
+};
+const preferiti = (): string[] => {
+  try {
+    const a: unknown = JSON.parse(localStorage.getItem(chiave) ?? "[]");
+    return Array.isArray(a)
+      ? Array.from(
+          new Set(
+            a.filter(
+              (x) => typeof x === "string" && /^[A-Z]{3,4}-\d{2}$/.test(x),
+            ),
+          ),
+        )
+      : [];
+  } catch {
+    return [];
   }
+};
+const tutti = { area: "", gruppo: "", natura: "", percorso: "", cerca: "" };
+function leggi(params: URLSearchParams): Filtri {
+  const area = params.get("funzione") ?? "",
+    gruppo = params.get("gruppo") ?? "",
+    natura = params.get("natura") ?? "",
+    percorso = params.get("percorso") ?? "";
+  return {
+    area: Object.hasOwn(funzioni, area) ? area : "",
+    gruppo: Object.hasOwn(gruppi, gruppo) ? gruppo : "",
+    natura: Object.hasOwn(nature, natura) ? natura : "",
+    percorso: percorsi.some((p) => p.id === percorso) ? percorso : "",
+    cerca: "",
+  };
+}
+function Scarica({ righe }: { righe: Quadro[] }) {
   return (
-    <>
-      {Array.from(gruppi, ([chiave, righe]) => {
-        const m = righe[0];
-        const max = Math.max(...righe.map((r) => r.valore), 1);
-        return (
-          <section className="pr-misure" key={chiave}>
-            <h4>{m.titolo}</h4>
-            {righe.map((r) => (
-              <div key={r.periodo} className="pr-dato">
-                <span>{r.periodo}</span>
-                <strong>
-                  {numero(r.valore)}
-                  {r.totale !== null && " / " + numero(r.totale)} {r.unita}
-                </strong>
-                {r.totale !== null && <b>{percentuale(r.valore / r.totale)}</b>}
-                {(r.totale !== null || righe.length > 1) && (
-                  <div aria-hidden className="pr-bar">
-                    <i
-                      style={{
-                        width: (100 * r.valore) / (r.totale ?? max) + "%",
-                      }}
-                    />
-                  </div>
-                )}
-              </div>
-            ))}
-            <small>
-              <Fonte url={m.url}>{m.fonte}</Fonte> · {data(m.osservata)}
-            </small>
-            {righe.length === 1 ? (
-              <p>{m.limite}</p>
-            ) : (
-              <details>
-                <summary>Campioni e limiti per anno</summary>
-                {righe.map((r) => (
-                  <p key={r.periodo}>
-                    <b>{r.periodo}</b> · {r.limite}
-                  </p>
-                ))}
-              </details>
-            )}
-            {m.riferimenti?.length ? (
-              <details>
-                <summary>Riferimenti puntuali ({m.riferimenti.length})</summary>
-                {m.riferimenti.map((r, i) => (
-                  <p key={i}>
-                    <Fonte url={r.url}>{r.titolo}</Fonte> · {data(r.data)}
-                  </p>
-                ))}
-              </details>
-            ) : null}
-          </section>
+    <button
+      className="po-action"
+      disabled={!righe.length}
+      type="button"
+      onClick={() => {
+        const url = URL.createObjectURL(
+          new Blob([esporta(righe)], { type: "text/csv;charset=utf-8" }),
         );
-      })}
-    </>
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "presidi-lamezia-" + righe.length + "-schede.csv";
+        a.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }}
+    >
+      <ArrowDownToLine /> Scarica CSV
+    </button>
   );
 }
 
-function Esiti({ q }: { q: Quadro }) {
+function Copertura({
+  elenco,
+  filtra,
+}: {
+  elenco: Quadro[];
+  filtra: (g: Gruppo) => void;
+}) {
+  const [hover, scegli] = useState<Livello | null>(null);
+  const n = elenco.length;
+  const blocchi = colori.map((key) => ({
+    key,
+    tot: elenco.filter((q) => copertura(q) === key).length,
+  }));
+  const spicchi = blocchi.flatMap(({ key, tot }) =>
+    Array<Livello>(tot).fill(key),
+  );
   return (
-    <section className="pr-esiti">
-      <h3>Verifiche per requisito</h3>
-      {!q.esiti.length && (
-        <p>
-          {q.s.natura === "obbligo"
-            ? "Conformità non determinata. Nessun fascicolo valutato con doppia lettura."
-            : "Nessun giudizio di conformità su questa misura volontaria."}{" "}
-          Maturità organizzativa non valutata.
-        </p>
-      )}
-      {q.esiti.map((v, i) => (
-        <div key={i}>
-          <h4>
-            {v.requisito} · {v.periodo}
-          </h4>
-          <p>
-            {v.unita} · {v.applicabilita} ·{" "}
-            {v.conformita ?? "Misura volontaria"} ·{" "}
-            {v.maturita === null
-              ? "Maturità non valutata"
-              : "Maturità " + v.maturita + "/4"}
-          </p>
-          <p>
-            <Fonte url={v.fonte}>
-              {v.accertamento
-                ? v.accertamento.autorita + " · " + v.accertamento.estremi
-                : "Fonte della verifica"}
-            </Fonte>{" "}
-            · {data(v.osservata)}
-          </p>
-          <p>
-            {v.fatto} {v.criticita} {v.lacuna} {v.motivazioneMaturita}
-          </p>
-          <details>
-            <summary>Applicabilità e seguito</summary>
-            <p>
-              {v.regola} {v.competenza} {v.eccezioni} {v.spiegazioni}
-            </p>
-            <p>
-              Evento del {data(v.evento)} · termine{" "}
-              {v.termine ? data(v.termine) : "da verificare"}
-            </p>
-            <p>
-              {v.responsabile} · {v.rimedio}
-            </p>
-            {v.seguito && (
-              <p>
-                <Fonte url={v.seguito.fonte}>{data(v.seguito.data)}</Fonte> ·{" "}
-                {v.seguito.riscontro}
-              </p>
-            )}
-            {!!v.agenda.length && (
-              <>
-                <h4>Calendario indicativo del riesame</h4>
-                {v.agenda.map((t) => (
-                  <p key={t.data}>
-                    {data(t.data)} · {t.azione}
-                  </p>
-                ))}
-              </>
-            )}
-          </details>
+    <section className="po-cover">
+      <h2>Copertura delle fonti</h2>
+      <div className="po-cover-body">
+        <div className="po-wheel" aria-hidden="true">
+          <svg viewBox="0 0 200 200" focusable="false">
+            {spicchi.map((k, i) => (
+              <line
+                key={i}
+                x1={100}
+                x2={100}
+                y1={5}
+                y2={hover === k ? 31 : 26}
+                strokeWidth={6}
+                strokeLinecap="round"
+                transform={"rotate(" + (i * 360) / n + " 100 100)"}
+                className={k}
+                opacity={hover && hover !== k ? 0.26 : 1}
+              />
+            ))}
+          </svg>
+          <div>
+            <strong>
+              {hover ? blocchi.find((b) => b.key === hover)?.tot : n}
+            </strong>
+            <span>{hover ? livelli[hover] : "schede"}</span>
+          </div>
         </div>
-      ))}
-      {q.indicatori.map((v, i) => (
-        <details key={i}>
-          <summary>
-            {v.periodo} · {v.requisito} · copertura {percentuale(v.copertura)}
-          </summary>
-          <p>
-            Unità maturate {v.N ?? "ignote"} · osservabili {v.osservabili} ·
-            positive {v.positive} · negative {v.negative} · indeterminate fra
-            quelle censite {v.indeterminate}.
-          </p>
-          <p>
-            Attuazione tra osservabili {percentuale(v.attuazione)} · intervallo
-            sull’insieme {v.intervallo?.map(percentuale).join(" – ") ?? "n.d."}.
-          </p>
-        </details>
-      ))}
-      {!!q.storico.length && (
-        <details>
-          <summary>Versioni precedenti</summary>
-          {q.storico.map((v, i) => (
-            <p key={i}>
-              <Fonte url={v.fonte}>
-                {v.requisito} · {data(v.osservata)}
-              </Fonte>{" "}
-              · {v.conformita} · {v.fatto}
-            </p>
-          ))}
-        </details>
-      )}
+        <div className="po-key">
+          {blocchi.map(({ key, tot }) => {
+            const Icon = notazione[key];
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => filtra(key)}
+                onFocus={() => scegli(key)}
+                onBlur={() => scegli(null)}
+                onMouseEnter={() => scegli(key)}
+                onMouseLeave={() => scegli(null)}
+              >
+                <Icon className={key} />
+                <span>{livelli[key]}</span>
+                <b>{tot}</b>
+                <ChevronRight size={16} />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <p>
+        Un tratto per scheda. Un riscontro può documentare anche solo una parte
+        del controllo.
+      </p>
     </section>
   );
 }
 
-function Dettaglio({ q }: { q: Quadro }) {
-  const { s, misure, documenti, rubriche } = q;
-  const [copiato, setCopiato] = useState(false);
-  const url = withPublicBasePath("/presidi/") + "?scheda=" + s.id;
+function QuadroGenerale({
+  elenco,
+  d,
+  apri,
+  imposta,
+  vai,
+}: {
+  elenco: Quadro[];
+  d: Edizione;
+  apri: Salva;
+  imposta: (f: Partial<Filtri>) => void;
+  vai: Salva;
+}) {
+  const [sezione, cambia] = useState<"aree" | "percorsi">("aree");
+  const [anteprima, mostra] = useState<Quadro | null>(null);
+  const selezione = daSeguire(elenco);
+  const rilevazione = lettura(d);
+  const formali = d.attuali.some(
+    (r) => r.conformita === "conforme" || r.conformita === "non conforme",
+  );
   return (
     <>
-      <div className="pr-line">
-        <span className="pr-kicker">
-          {s.id} · {s.funzione}
-        </span>
-        <a
-          className="pr-copy"
-          href={url}
-          onClick={async (e) => {
-            if (!navigator.clipboard) return;
-            e.preventDefault();
-            try {
-              await navigator.clipboard.writeText(
-                new URL(url, window.location.origin).href,
-              );
-              setCopiato(true);
-            } catch {
-              window.location.assign(url);
-            }
-          }}
-        >
-          {copiato ? <Check size={14} /> : <Link2 size={14} />}{" "}
-          {copiato ? "Link copiato" : "Copia link"}
-        </a>
-      </div>
-      <h2>{s.domanda}</h2>
-      <p className="pr-atteso">
-        <b>{nature[s.natura]}</b> · {s.presidio}
-      </p>
-      <details className="pr-base">
-        <summary>Quando si applica e chi ne risponde</summary>
-        <dl>
-          <dt>Condizioni</dt>
-          <dd>{s.quando}</dd>
-          <dt>Competenza</dt>
-          <dd>{s.responsabile}</dd>
-          <dt>Riferimento</dt>
-          <dd>{s.fonte}</dd>
-          <dt>Verifica</dt>
-          <dd>{s.cadenza}</dd>
-        </dl>
-      </details>
-      <h3>Cosa risulta a Lamezia</h3>
-      {!q.tracce && (
-        <p className="pr-caveat">
-          {q.interno
-            ? "La verifica richiede fonti interne o riservate. Restano osservabili le regole pubbliche e gli eventuali resoconti aggregati."
-            : "Nelle fonti esaminate manca un riscontro specifico. L’attuazione resta da verificare."}
-        </p>
-      )}
-      {!!documenti.length && (
-        <ol className="pr-time">
-          {documenti.map((f) => (
-            <li key={f.url}>
-              <small>
-                {f.data ? data(f.data) : "Pagina senza data verificata"} ·{" "}
-                {f.tipo === "rilievo"
-                  ? "Rilievo dell’autorità"
-                  : f.tipo === "organizzazione"
-                    ? "Criticità riferita dal Comune"
-                    : "Fonte pubblica"}
-              </small>
-              <h4>
-                <Fonte url={f.url}>{f.titolo}</Fonte>
-              </h4>
-              <p>{f.fatto}</p>
-              <p className="pr-muted">{f.limite}</p>
-              <small>Fonte consultata il {data(f.osservata)}</small>
-            </li>
+      <div className="po-hero">
+        <Copertura elenco={elenco} filtra={(gruppo) => imposta({ gruppo })} />
+        <section className="po-open">
+          <h2>Verifiche in primo piano</h2>
+          {selezione.map((v) => (
+            <button type="button" key={v.id} onClick={() => apri(v.id)}>
+              <span>
+                <span className="po-sub">
+                  {v.tipo} · {v.id}
+                </span>
+                <strong>{v.titolo}</strong>
+                <span className="po-task">{v.riga}</span>
+              </span>
+              <ArrowUpRight />
+            </button>
           ))}
-        </ol>
-      )}
-      {documenti.map(
-        (f) =>
-          f.seguito && (
-            <div key={f.url} className="pr-seguito">
-              <b>Seguito da verificare</b>
-              <p>{f.seguito}</p>
-            </div>
-          ),
-      )}
-      {!!misure.length && (
-        <>
-          <h3>Indicatori descrittivi</h3>
-          <SerieMisure misure={misure} />
-        </>
-      )}
-      {!!rubriche.length && (
-        <section className="pr-at">
-          <h3>Amministrazione trasparente</h3>
-          {rubriche.map((f) => (
-            <details key={f.id}>
-              <summary>
-                {f.titolo} ·{" "}
-                {f.tentativo?.totale == null
-                  ? "lettura non disponibile"
-                  : f.tentativo.totale + " in elenco"}
-                {f.delta !== null && f.tentativo?.totale != null
-                  ? " (" + (f.delta > 0 ? "+" : "") + f.delta + ")"
-                  : ""}
-              </summary>
-              <p>
-                <Fonte url={f.url}>Apri la rubrica comunale</Fonte>
-              </p>
-              {f.letture.map((l) => (
-                <p key={l.data}>
-                  {data(l.data)} · {l.totale ?? "Lettura non disponibile"}
-                </p>
-              ))}
-              {f.precedente && (
-                <p>
-                  Variazione tra le ultime due letture valide, dal{" "}
-                  {data(f.precedente.data)} al {data(f.ultima.data)}.
-                </p>
-              )}
-            </details>
-          ))}
-          <small>
-            Il conteggio riguarda solo l’elenco della rubrica. Anche con zero
-            risultati possono esistere testi, allegati o pubblicazioni in altri
-            archivi.
-          </small>
-        </section>
-      )}
-      <section className="pr-test">
-        <h3>Come verificare il controllo</h3>
-        <dl>
-          <dt>Vulnerabilità</dt>
-          <dd>{s.rischio}</dd>
-          <dt>Fonti pubbliche da cercare</dt>
-          <dd>
-            {s.documenti} · {s.accesso}
-          </dd>
-          {riscontri[s.id] && (
-            <>
-              <dt>Riscontro interno</dt>
-              <dd>
-                {riscontri[s.id]} Questi dati restano presso gli uffici
-                competenti.
-              </dd>
-            </>
+          {!selezione.length && (
+            <p>Al momento non ci sono verifiche in primo piano.</p>
           )}
-          <dt>Unità di analisi</dt>
-          <dd>{s.unita}</dd>
-          <dt>Segnale da verificare</dt>
-          <dd>{s.segnale}</dd>
-          <dt>Limite</dt>
-          <dd>{s.limite}</dd>
-        </dl>
-      </section>
-      <Esiti q={q} />
-      <div className="pr-next">
-        <h3>Possibile risposta amministrativa</h3>
-        <p>{s.risposta}</p>
-        <h3>La domanda al Comune</h3>
-        <p>{s.conto}</p>
-        {!q.interno && (
-          <Link href="/accesso-civico">
-            Guida all’accesso civico <ArrowUpRight size={15} />
-          </Link>
-        )}
+        </section>
       </div>
-      <a className="pr-back" href="#elenco-presidi">
-        <ArrowUp size={15} /> Torna alle schede
-      </a>
+      <div className="po-heading po-switch">
+        <h2>Esplora i controlli</h2>
+        <div
+          role="group"
+          aria-label="Organizza le verifiche"
+          className="po-pick"
+        >
+          <button
+            type="button"
+            aria-pressed={sezione === "aree"}
+            onClick={() => cambia("aree")}
+          >
+            <LayoutGrid />
+            Per funzione
+          </button>
+          <button
+            type="button"
+            aria-pressed={sezione === "percorsi"}
+            onClick={() => cambia("percorsi")}
+          >
+            <Route />
+            Per percorso
+          </button>
+        </div>
+      </div>
+      {sezione === "aree" ? (
+        <>
+          <div className="po-tip" aria-live="polite">
+            {anteprima ? (
+              <>
+                <b>{anteprima.s.id}</b> {anteprima.s.titolo} ·{" "}
+                {livelli[copertura(anteprima)]}
+              </>
+            ) : (
+              <>
+                Seleziona una funzione o apri una singola scheda dal suo numero.
+              </>
+            )}
+          </div>
+          <div className="po-map">
+            {Object.entries(funzioni).map(([codice, nome]) => {
+              const area = elenco
+                .filter((q) => q.s.id.startsWith(codice + "-"))
+                .sort((a, b) => a.s.id.localeCompare(b.s.id));
+              const Icon = simboli[codice] ?? Landmark;
+              return (
+                <div
+                  key={codice}
+                  className={"po-area" + (area.length > 6 ? " po-wide" : "")}
+                >
+                  <button
+                    type="button"
+                    className="po-name"
+                    onClick={() => imposta({ area: codice })}
+                  >
+                    <Icon />
+                    <span>{nome}</span>
+                    <ChevronRight />
+                  </button>
+                  <div className="po-cells">
+                    {area.map((q) => {
+                      const label =
+                        q.s.id +
+                        " · " +
+                        q.s.titolo +
+                        " · " +
+                        livelli[copertura(q)];
+                      return (
+                        <button
+                          type="button"
+                          key={q.s.id}
+                          className={copertura(q)}
+                          title={label}
+                          aria-label={label}
+                          onFocus={() => mostra(q)}
+                          onBlur={() => mostra(null)}
+                          onMouseEnter={() => mostra(q)}
+                          onMouseLeave={() => mostra(null)}
+                          onClick={() => apri(q.s.id)}
+                        >
+                          {q.s.id.split("-")[1]}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="po-legend">
+            {colori.map((c) => (
+              <span className={c} key={c}>
+                {livelli[c]}
+              </span>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="po-paths">
+          {percorsi.map((p) => (
+            <button
+              type="button"
+              key={p.id}
+              onClick={() => imposta({ percorso: p.id })}
+            >
+              <span className="po-kicker">
+                <Workflow size={15} /> {p.passi.length} tappe
+              </span>
+              <strong>
+                {p.titolo} <ArrowRight />
+              </strong>
+              <span>{p.intro}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="po-heading">
+        <h2>Che cosa sappiamo</h2>
+        <button className="po-back" onClick={() => vai("metodo")}>
+          Come leggere i risultati <ArrowRight />
+        </button>
+      </div>
+      <div className="po-responses">
+        {(
+          [
+            ["autorita", "Rilievi delle autorità"],
+            ["organizzazione", "Criticità organizzative"],
+            ["carenza", "Carenze informative"],
+            ["valutati", "Inadempimenti accertati"],
+          ] as const
+        ).map(([g, t]) => {
+          const nd = g === "valutati" && !formali;
+          return (
+            <button
+              key={g}
+              type="button"
+              onClick={() => (nd ? vai("metodo") : imposta({ gruppo: g }))}
+            >
+              <small>{t}</small>
+              <strong>
+                {nd ? "Non valutati" : elenco.filter((q) => nelle(q, g)).length}
+              </strong>
+              <ArrowUpRight />
+            </button>
+          );
+        })}
+      </div>
+      <p className="po-note">
+        I conteggi riguardano le schede e possono sovrapporsi. Un segnale
+        richiede una verifica sul singolo procedimento.
+      </p>
+      <button type="button" className="po-band" onClick={() => vai("fonti")}>
+        <Clock3 />
+        <span>
+          <b>Amministrazione trasparente</b> {rilevazione.valide} rubriche lette
+          su {d.serie.fonti.length} · {rilevazione.vuote} con griglia vuota
+        </span>
+        <ArrowRight />
+      </button>
     </>
   );
 }
 
-const gruppi = [
-  ["Tutte", (_: Quadro) => true],
-  ["Rilievi delle autorità", (q: Quadro) => q.autorita],
-  [
-    "Inadempimenti accertati",
-    (q: Quadro) => q.esiti.some((v) => v.conformita === "non conforme"),
-  ],
-  ["Criticità organizzative", (q: Quadro) => q.organizzazione],
-  ["Carenze informative", (q: Quadro) => q.carenza],
-  ["Verifiche interne", (q: Quadro) => q.interno],
-  ["Indicatori calcolati", (q: Quadro) => q.misure.length > 0],
-] as const;
-
 export function Quaderno({ d }: { d: Edizione }) {
-  const [testo, cerca] = useState("");
-  const [area, funzione] = useState("");
-  const [natura, impostaNatura] = useState("");
-  const [gruppo, filtra] = useState(0);
-  const [, navigate] = useLocation();
   const search = useSearch();
-  const codice = new URLSearchParams(search).get("scheda");
-  const box = useRef<HTMLElement>(null);
-  const elenco = useRef<HTMLDivElement>(null);
-  const tutte = useMemo(
-    () =>
-      d.schede
-        .map((s) => osservazioni(d, s))
-        .sort(
-          (a, b) =>
-            Number(b.autorita) - Number(a.autorita) ||
-            Number(b.organizzazione) - Number(a.organizzazione),
-        ),
-    [d],
-  );
-  const righe = tutte.filter(
-    (q) =>
-      gruppi[gruppo][1](q) &&
-      (!natura || q.s.natura === natura) &&
-      (!area || q.s.id.startsWith(area + "-")) &&
-      (!testo ||
-        normalizza(
-          [
-            ...Object.values(q.s),
-            ...q.documenti.map((f) => f.titolo + " " + f.fatto),
-            ...q.misure.map((m) => m.titolo),
-          ].join(" "),
-        ).includes(normalizza(testo))),
-  );
+  const [, navigate] = useLocation();
+  const params = new URLSearchParams(search);
+  const cod = params.get("scheda");
+  const [cerca, scrivi] = useState("");
+  const [salvate, aggiorna] = useState(preferiti);
+  const [errore, avvisa] = useState(false);
+  const testata = useRef<HTMLDivElement>(null);
+  const prima = useRef(true);
+  const elenco = useMemo(() => d.schede.map((s) => osservazioni(d, s)), [d]);
+  const salvateQui = elenco.filter((q) => salvate.includes(q.s.id));
+  const vista = params.get("vista") ?? "quadro";
   const attiva =
-    righe.find((q) => q.s.id === codice) ??
-    righe.find((q) => q.autorita) ??
-    righe[0];
+    viste.some((v) => v[0] === vista) || vista === "metodo" ? vista : "quadro";
+  const filtri = { ...leggi(params), cerca };
+  const item = elenco.find((q) => q.s.id === cod);
+  const percorso = percorsi.find((p) => p.id === filtri.percorso);
+  const base = attiva === "salvate" ? salvateQui : elenco;
+  const righe = seleziona(base, filtri);
+  const categoria = item?.s.id.split("-")[0];
+  const sequenza = percorso
+    ? seleziona(elenco, { ...tutti, percorso: percorso.id })
+    : elenco.filter((q) => q.s.id.startsWith(categoria + "-"));
+  const ultima = lettura(d);
+  const mostra = attiva === "schede" || attiva === "salvate";
   useEffect(() => {
-    const lista = elenco.current;
-    const selezionata = lista?.querySelector("button[aria-current]");
-    if (!lista || !selezionata) return;
-    const r = selezionata.getBoundingClientRect();
-    const l = lista.getBoundingClientRect();
-    if (r.top < l.top || r.bottom > l.bottom) lista.scrollTop += r.top - l.top;
-  }, [attiva, righe.length]);
-  const recente = d.serie.letture
-    .map((l) => l.data)
-    .sort()
-    .at(-1);
-  const valide = d.serie.letture.filter(
-    (l) => l.data === recente && l.totale !== null,
-  ).length;
-  function reset() {
-    cerca("");
-    funzione("");
-    impostaNatura("");
-    filtra(0);
-    navigate("/presidi", { replace: true });
+    if (!prima.current && testata.current) {
+      testata.current.focus({ preventScroll: true });
+      testata.current.scrollIntoView?.({ block: "start" });
+    }
+    prima.current = false;
+  }, [attiva, cod]);
+  function percorsoUrl(v: string, f: Filtri, id?: string) {
+    const u = new URLSearchParams();
+    if (v !== "quadro") u.set("vista", v);
+    if (f.area) u.set("funzione", f.area);
+    if (f.natura) u.set("natura", f.natura);
+    if (f.gruppo) u.set("gruppo", f.gruppo);
+    if (f.percorso) u.set("percorso", f.percorso);
+    if (id) u.set("scheda", id);
+    return "/presidi" + (u.size ? "?" + u.toString() : "");
   }
+  function cambia(v: string, f: Partial<Filtri> = {}, replace = false) {
+    scrivi("");
+    navigate(percorsoUrl(v, { ...tutti, ...f }), { replace });
+  }
+  function modifica(f: Partial<Filtri>) {
+    navigate(percorsoUrl(attiva, { ...filtri, ...f }), { replace: true });
+  }
+  function apri(id: string) {
+    navigate(percorsoUrl(attiva, filtri, id), { replace: !!cod });
+  }
+  function chiudi() {
+    navigate(percorsoUrl(attiva, filtri), { replace: true });
+  }
+  function salva(id: string) {
+    const next = salvate.includes(id)
+      ? salvate.filter((v) => v !== id)
+      : [...salvate, id];
+    aggiorna(next);
+    try {
+      localStorage.setItem(chiave, JSON.stringify(next));
+      avvisa(false);
+    } catch {
+      avvisa(true);
+    }
+  }
+
   return (
-    <div className="civic-wrap presidi">
-      <div className="pr-intro">
-        <div>
-          <div className="pr-kicker">Lamezia Terme · Monitor civico</div>
-          <h1 className="civic-title">Presìdi comunali</h1>
-          <p className="civic-intro-text">
-            Quali controlli spettano al Comune? Confronta gli atti disponibili
-            con gli obblighi, le scelte possibili e le risposte ancora da
-            verificare.
-          </p>
-        </div>
-        <div className="pr-edizione">
-          <strong>
-            {tutte.length} schede · {Object.keys(funzioni).length} funzioni
-          </strong>
-          <span>
-            Rubriche lette {valide} su {d.serie.fonti.length} ·{" "}
-            {recente ? data(recente) : "data non disponibile"}
-          </span>
-          <a href={indirizzo} download="lamezia-presidi.json">
-            <ArrowDownToLine size={16} /> Scarica dati e fonti
-          </a>
-        </div>
-      </div>
-      <details className="pr-metodo">
-        <summary>Come leggere i risultati</summary>
-        <p>
-          Le schede applicano il repertorio v{d.versione} del manuale{" "}
-          <i>
-            La responsabilità degli enti locali nel contrasto alla criminalità
-            organizzata
-          </i>
-          , §§ 9–10. La norma va verificata alla data di ogni fatto. Le cadenze
-          di osservazione sono indicazioni di metodo, salvo i termini previsti
-          dalla disciplina applicabile.
+    <div className="civic-wrap presidi" ref={testata} tabIndex={-1}>
+      {errore && (
+        <p role="status">
+          Memoria del browser non disponibile. La selezione resta solo in questa
+          pagina.
         </p>
-        <p>
-          <b>Conformità.</b> Si valuta un requisito per volta, dopo aver
-          verificato competenza, eccezioni e termine. Un inadempimento richiede
-          un accertamento documentato. I rilievi delle autorità sono riportati
-          nel loro perimetro storico. I dati non misurano infiltrazioni o
-          responsabilità individuali.
-        </p>
-        <p>
-          {d.attuali.length ? (
-            <>
-              Requisiti esaminati con doppia lettura, per unità e periodo ·{" "}
-              {d.attuali.length}. Inadempimenti accertati nel campione ·{" "}
-              {d.attuali.filter((v) => v.conformita === "non conforme").length}.
-            </>
-          ) : (
-            <b>
-              Inadempimenti accertati nel campione · dato non disponibile.
-              Nessun fascicolo ha ancora ricevuto la doppia lettura.
-            </b>
-          )}
-        </p>
-        <p>
-          <b>Organizzazione.</b> Una criticità richiede un riscontro sul
-          funzionamento di un ufficio. La maturità, se valutata, va da 0
-          (assenza accertata) a 4 (riesame), passando per disegno, attuazione e
-          calibrazione. Non si sommano i livelli.
-        </p>
-        <p>
-          <b>Evidenze.</b> “Da documentare” indica una lacuna dell’osservatorio.
-          Le verifiche interne e riservate restano separate. Un indicatore è un
-          punto di partenza. Ogni data riguarda la propria fonte, le categorie
-          possono sovrapporsi e le letture non disponibili non valgono zero.
-        </p>
-        <p>
-          Edizione del {data(d.generata)}. Dati ANAC rielaborati su licenza{" "}
-          <Fonte url="https://creativecommons.org/licenses/by-sa/4.0/">
-            CC BY-SA 4.0
-          </Fonte>
-          . <Link href="/metodologia">Metodo del progetto</Link>
-        </p>
-      </details>
-      <div className="pr-tabs" role="group" aria-label="Tipo di riscontro">
-        {gruppi.map(([nome, test], i) =>
-          nome === "Inadempimenti accertati" &&
-          !d.attuali.some(
-            (v) =>
-              v.conformita !== null &&
-              (v.conformita === "conforme" || v.conformita === "non conforme"),
-          ) ? null : (
-            <button
-              type="button"
-              key={nome}
-              aria-pressed={i === gruppo}
-              onClick={() => filtra(i)}
-            >
-              {nome} <b>{tutte.filter(test).length}</b>
-            </button>
-          ),
-        )}
-      </div>
-      <div id="elenco-presidi" className="pr-controls">
-        <label>
-          <Search size={17} />
-          <input
-            aria-label="Cerca fra le schede"
-            value={testo}
-            onChange={(e) => cerca(e.target.value)}
-            placeholder="Cerca per tema, atto o codice"
-          />
-        </label>
-        <select
-          aria-label="Funzione comunale"
-          value={area}
-          onChange={(e) => funzione(e.target.value)}
-        >
-          <option value="">Tutte le funzioni</option>
-          {Object.entries(funzioni).map(([id, f]) => (
-            <option key={id} value={id}>
-              {f}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="Natura della misura"
-          value={natura}
-          onChange={(e) => impostaNatura(e.target.value)}
-        >
-          <option value="">Tutte le misure</option>
-          {Object.entries(nature).map(([id, n]) => (
-            <option key={id} value={id}>
-              {n}
-            </option>
-          ))}
-        </select>
-        <button onClick={reset} type="button">
-          <RotateCcw size={15} /> Azzera
-        </button>
-      </div>
-      {!attiva ? (
-        <p className="pr-nulla" role="status">
-          Nessuna scheda per questi filtri.{" "}
-          <button onClick={reset}>Mostra tutte</button>
-        </p>
+      )}
+      {item ? (
+        <Lettura
+          key={item.s.id}
+          q={item}
+          chiudi={chiudi}
+          ritorno={
+            attiva === "schede"
+              ? "Torna alle schede"
+              : attiva === "fonti"
+                ? "Torna alle fonti"
+                : attiva === "salvate"
+                  ? "Torna alle salvate"
+                  : "Torna al quadro"
+          }
+          salvata={salvate.includes(item.s.id)}
+          salva={salva}
+          adiacenti={sequenza}
+          apri={apri}
+          percorso={percorso}
+        />
       ) : (
-        <div className="pr-layout">
-          <aside aria-label="Schede per funzione">
-            <div className="pr-line">
-              <b role="status">
-                {righe.length} {righe.length === 1 ? "scheda" : "schede"}
-              </b>{" "}
-              <span>Per funzione</span>
+        <>
+          <div className="po-header">
+            <div>
+              <div className="po-kicker">
+                Lamezia Terme <span>·</span> Monitor civico
+              </div>
+              <h1 className="civic-title">Presìdi comunali</h1>
+              <p className="civic-intro-text">
+                Quali controlli spettano al Comune? Segui gli atti, le lacune e
+                le risposte.
+              </p>
             </div>
-            <div ref={elenco} className="pr-list">
-              {righe.map(({ s, stato }) => (
-                <button
-                  type="button"
-                  key={s.id}
-                  aria-current={attiva.s.id === s.id ? "true" : undefined}
-                  aria-controls="scheda-presidio"
-                  onClick={() => {
-                    navigate("/presidi?scheda=" + s.id);
-                    requestAnimationFrame(() => {
-                      box.current?.focus({ preventScroll: true });
-                      box.current?.scrollIntoView({ block: "start" });
-                    });
-                  }}
-                >
-                  <small>
-                    {s.id} · {s.funzione}
-                  </small>
-                  <strong>{s.titolo}</strong>
-                  <span>{stato}</span>
-                  <ChevronRight size={17} />
-                </button>
-              ))}
+            <div className="po-head-right">
+              <div className="po-meta">
+                {elenco.length} schede · {Object.keys(funzioni).length} funzioni
+              </div>
+              <span>
+                Rubriche del{" "}
+                {ultima.data ? data(ultima.data) : "periodo non disponibile"}
+              </span>
+              <button
+                className="po-back"
+                type="button"
+                onClick={() => cambia("metodo")}
+              >
+                <BookOpen /> Metodo e dati
+              </button>
             </div>
-          </aside>
-          <article
-            id="scheda-presidio"
-            tabIndex={-1}
-            ref={box}
-            aria-label={attiva.s.titolo}
-          >
-            <Dettaglio key={attiva.s.id} q={attiva} />
-          </article>
-        </div>
+          </div>
+          <nav className="po-nav" aria-label="Presìdi comunali">
+            {viste.map(([id, nome, Icon]) => (
+              <button
+                key={id}
+                type="button"
+                aria-current={attiva === id ? "page" : undefined}
+                onClick={() => cambia(id)}
+              >
+                <Icon />
+                <span>{nome}</span>
+                {id === "salvate" && salvateQui.length > 0 && (
+                  <b>{salvateQui.length}</b>
+                )}
+              </button>
+            ))}
+          </nav>
+          {cod && !item && (
+            <p role="alert">
+              Il codice richiesto non corrisponde a una scheda del repertorio.
+            </p>
+          )}
+          {attiva === "quadro" && (
+            <QuadroGenerale
+              elenco={elenco}
+              d={d}
+              apri={apri}
+              imposta={(f) => cambia("schede", f)}
+              vai={cambia}
+            />
+          )}
+          {attiva === "metodo" && <Metodo d={d} />}
+          {attiva === "fonti" && <Fonti d={d} apri={apri} />}
+          {mostra && (
+            <>
+              {attiva === "salvate" && (
+                <p className="po-note">
+                  <BookmarkCheck size={17} /> Le schede salvate sono disponibili
+                  su questo browser.{" "}
+                  {d.cronologia.periodi[0]?.precedente
+                    ? "Schede aggiornate nell’ultima edizione tra quelle salvate · " +
+                      salvateQui.filter((q) => q.novita).length
+                    : "Vedrai qui le novità dalle prossime rilevazioni."}
+                </p>
+              )}
+              {percorso && (
+                <div className="po-itinerary">
+                  <span className="po-kicker">
+                    <Route size={16} /> Percorso · {percorso.passi.length} tappe
+                  </span>
+                  <h2>{percorso.titolo}</h2>
+                  <p>
+                    {percorso.intro} Verifica quali tappe si applicano allo
+                    stesso caso.
+                  </p>
+                </div>
+              )}
+              {(attiva !== "salvate" || !!salvateQui.length) && (
+                <>
+                  <div className="po-filters">
+                    <label className="po-find">
+                      <Search />
+                      <input
+                        placeholder="Tema, atto, CIG o codice"
+                        aria-label="Cerca fra le schede"
+                        value={cerca}
+                        onChange={(e) => scrivi(e.target.value)}
+                      />
+                      {cerca && (
+                        <button
+                          type="button"
+                          aria-label="Cancella ricerca"
+                          onClick={() => scrivi("")}
+                        >
+                          <X size={15} />
+                        </button>
+                      )}
+                    </label>
+                    <select
+                      aria-label="Funzione comunale"
+                      value={filtri.area}
+                      onChange={(e) => modifica({ area: e.target.value })}
+                    >
+                      <option value="">Tutte le funzioni</option>
+                      {Object.entries(funzioni).map(([id, f]) => (
+                        <option key={id} value={id}>
+                          {f}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      aria-label="Tipo di riscontro"
+                      value={filtri.gruppo}
+                      onChange={(e) => modifica({ gruppo: e.target.value })}
+                    >
+                      <option value="">Tutti i riscontri</option>
+                      {Object.entries(gruppi).map(([id, g]) => (
+                        <option key={id} value={id}>
+                          {g}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      aria-label="Natura della misura"
+                      value={filtri.natura}
+                      onChange={(e) => modifica({ natura: e.target.value })}
+                    >
+                      <option value="">Tutte le misure</option>
+                      {Object.entries(nature).map(([id, n]) => (
+                        <option key={id} value={id}>
+                          {n}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="po-heading po-results">
+                    <span role="status">
+                      {righe.length === 1
+                        ? "1 scheda"
+                        : righe.length + " schede"}
+                    </span>
+                    <div className="po-tools">
+                      <button
+                        type="button"
+                        className="po-back"
+                        onClick={() => cambia(attiva, {}, true)}
+                      >
+                        <RotateCcw /> Azzera
+                      </button>
+                      <Scarica righe={righe} />
+                    </div>
+                  </div>
+                </>
+              )}
+              {!righe.length && (
+                <div className="po-empty">
+                  <FolderOpen />
+                  <h2>
+                    {attiva === "salvate" && !salvateQui.length
+                      ? "Nessuna scheda salvata"
+                      : "Nessuna scheda per questi filtri"}
+                  </h2>
+                  {attiva === "salvate" && !salvateQui.length && (
+                    <p>
+                      Usa il segnalibro sulla scheda che vuoi ritrovare qui.
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    className="po-back"
+                    onClick={() => cambia("schede")}
+                  >
+                    Mostra tutte <ArrowRight />
+                  </button>
+                </div>
+              )}
+              <div className="po-list">
+                {righe.map((q) => {
+                  const { s } = q;
+                  const passo =
+                    percorso?.passi.findIndex(([id]) => id === s.id) ?? -1;
+                  const livello = copertura(q),
+                    Icon = notazione[livello];
+                  return (
+                    <div key={s.id} className="po-entry">
+                      <button
+                        className="po-openitem"
+                        type="button"
+                        onClick={() => apri(s.id)}
+                      >
+                        <span className="po-refno">
+                          {passo >= 0 ? (
+                            <span className="po-step">
+                              {String(passo + 1).padStart(2, "0")}
+                            </span>
+                          ) : (
+                            <Icon size={20} />
+                          )}
+                          <span>{s.id}</span>
+                        </span>
+                        <span className="po-text">
+                          <small>
+                            {s.funzione} · {nature[s.natura]}
+                          </small>
+                          <b>{s.titolo}</b>
+                          <span>{s.domanda}</span>
+                        </span>
+                        <span className="po-info">
+                          <span className={"po-tag " + livello}>
+                            {statoScheda(q)}
+                          </span>
+                          <small>
+                            {[
+                              q.documenti.length
+                                ? q.documenti.length + " rif."
+                                : "",
+                              q.misure.length
+                                ? q.misure.length + " misure"
+                                : "",
+                              q.novita ? "Aggiornata" : "",
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </small>
+                        </span>
+                        <ChevronRight />
+                      </button>
+                      <Segui
+                        q={q}
+                        salva={salva}
+                        salvata={salvate.includes(s.id)}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </>
       )}
     </div>
   );
 }
-
 export function Presidi() {
   const {
     data: d,
@@ -663,10 +784,11 @@ export function Presidi() {
   } = useQuery({
     queryKey: ["presidi", indirizzo],
     queryFn: async ({ signal }) => {
-      const res = await fetch(indirizzo, { signal });
+      const res = await fetch(indirizzo, { signal, cache: "no-cache" });
       if (!res.ok) throw Error();
       const d: Edizione = await res.json();
-      if (d.versione !== "0.4" || !d.schede?.length) throw Error();
+      if (d.versione !== "0.4" || !d.schede?.length || !d.cronologia?.periodi)
+        throw Error();
       return d;
     },
   });

@@ -676,7 +676,7 @@ export function Pnrr() {
                       </>
                     )}
                   </div>
-                  <CivicMonitorReturn context="Gli atti, gli affidamenti e le richieste di accesso collegati al progetto vanno verificati nelle fonti." />
+                  <CivicMonitorReturn percorso="contratto" context="Gli atti, gli affidamenti e le richieste di accesso collegati al progetto vanno verificati nelle fonti." />
                 </div>
               </details>
               <details
