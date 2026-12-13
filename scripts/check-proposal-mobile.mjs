@@ -1236,13 +1236,15 @@ try {
   const rendaSource = '[data-testid^="pnrr-evidence-timeline-"] a[href*="/display/290202"]';
   await request(`${session}/url`, "POST", { url: app + "/pnrr/C88C22000350006" });
   await until("Renda reporting decision with attachment scope on mobile", () => run(`
-    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
-    return Boolean(timeline?.querySelector(arguments[0])) &&
-      timeline.innerText.includes("Il Comune approva la rendicontazione finale") &&
-      timeline.innerText.includes("CUP diverso") &&
-      timeline.innerText.includes("né l’apertura al pubblico");
-  `, ['a[href*="/display/290202"]']));
-  await checkLayout(rendaSource);
+    const link = document.querySelector(arguments[0]);
+    const entry = link?.closest('li[data-event-date="2026-12-07"]');
+    const r = link?.getBoundingClientRect();
+    return Boolean(innerWidth === 390 && r?.height > 0 && r.left >= 0 &&
+      r.right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1 &&
+      entry?.innerText.includes("Il Comune approva la rendicontazione finale") &&
+      entry.innerText.includes("CUP diverso") &&
+      entry.innerText.includes("né l’apertura al pubblico"));
+  `, [rendaSource]));
   console.log("Mobile Chrome 390px: Renda has the original decision and a clear caveat on the conflicting attachment.");
 
   await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003520001" });
