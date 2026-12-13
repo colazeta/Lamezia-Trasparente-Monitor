@@ -1,3 +1,5 @@
+import { CivicPublicationLink } from "@/components/CivicPublicationLink";
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useState } from "react";
 import { useRoute, Link } from "wouter";
 import {
@@ -145,6 +147,13 @@ export function SedutaDetail() {
       ? councilSessionV0DemoFixture
       : undefined);
   const isStaticRoute = staticSession !== undefined;
+  const hasPublicReference =
+    reviewedSession &&
+    !reviewedSession.isDemoFixture &&
+    (reviewedSession.provenance?.sourceUrl ||
+      reviewedSession.contextResearch.editorialAgenda?.some(
+        (point) => point.sourceUrls.length,
+      ));
   const id = routeId && !isStaticRoute ? Number(routeId) : NaN;
 
   const {
@@ -193,6 +202,12 @@ export function SedutaDetail() {
     <div className="session-detail-page civic-wrap">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <SessionReturnLink key={routeId} />
+        {hasPublicReference && (
+          <CivicRecordLink
+            recordId={`seduta:${reviewedSession.id}`}
+            title={reviewedSession.title.value ?? "la seduta"}
+          />
+        )}
         {reviewedSession?.provenance && (
           <SessionShareLink key={reviewedSession.id} sessionId={reviewedSession.id} />
         )}
@@ -287,6 +302,12 @@ export function SedutaDetail() {
               )}
               <div className="pt-1">
                 <AlboLink />
+                {seduta.publicId && (
+                  <CivicPublicationLink
+                    publicId={seduta.publicId}
+                    title={seduta.oggetto}
+                  />
+                )}
               </div>
             </div>
           </header>

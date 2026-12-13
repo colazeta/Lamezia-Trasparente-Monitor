@@ -1,0 +1,164 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { assertCivicPublicSnapshot } from "@workspace/publication-standardisation/canonical-public";
+import snapshot from "../../../data/public/canonical/civic-snapshot.json";
+import {
+  geoEntity,
+  resolveGeography,
+} from "../../../lib/civic-atlas/src/geography";
+import payments from "../src/data/generated/pnrrPagamenti.json";
+import { civicPublications, projectFunding } from "./civic-publications";
+
+function publications(data: unknown) {
+  assertCivicPublicSnapshot(data);
+  return civicPublications(data);
+}
+
+function read(data: unknown) {
+  const items = publications(data);
+  return (cup: string) => items.find((i) => i.id === "progetto:" + cup)!;
+}
+const current = read(snapshot);
+function places(cup: string) {
+  return current(cup).geoHints?.flatMap((h) =>
+    h.placeId
+      ? [geoEntity(h.placeId)?.id]
+      : resolveGeography(h.text).map((g) => g.id),
+  );
+}
+
+test("OpenCUP uses reviewed public works locations only, keeping administrative addresses out", () => {
+  assert.deepEqual(places("C81B21003520001"), ["quartiere:sambiase"]);
+  assert.deepEqual(places("C88I21000370001"), [
+    "anncsu:1245923",
+    "edificio:concattedrale-san-benedetto",
+  ]);
+  assert.deepEqual(places("C86F24000150006"), ["anncsu:1245261"]);
+  assert.deepEqual(places("C86F24000180006"), ["anncsu:1245261"]);
+  assert.deepEqual(places("C83I22000170006"), ["anncsu:1246007"]);
+  assert.deepEqual(places("C85E22000130006"), ["area:piano-api"]);
+  assert.deepEqual(places("C81F22000650006"), []);
+  assert.deepEqual(places("C83J23000100006"), [
+    "anncsu:1245416",
+    "anncsu:1245020",
+    "anncsu:1245064",
+    "edificio:ospedale-giovanni-paolo-ii",
+  ]);
+  assert.ok(
+    current("C83J23000100006").geoHints?.every((h) =>
+      h.source.url.startsWith("https://www.regione.calabria.it/"),
+    ),
+  );
+  assert.equal(current("C81F22000650006").citywide, true);
+  assert.equal(current("C51F24004830006").citywide, true);
+  assert.deepEqual(places("C34H22000300006"), []);
+  assert.equal(current("C81C22001090006").citywide, true);
+  assert.equal(current("C81E23000070006").citywide, true);
+  assert.doesNotMatch(
+    JSON.stringify(current("C83I22000170006").geoHints),
+    /SNC|88046/,
+  );
+});
+
+test("cycle-route labels are independent from street names and tied to the exact municipal decisions", () => {
+  const cup = "C81B21003540001";
+  assert.deepEqual(places(cup), [
+    "area:ciclabile-tre-borghi",
+    "area:ciclabile-mare",
+    "area:ciclabile-ulivi",
+    "area:ciclabile-scavi-terme",
+  ]);
+  const edited = structuredClone(snapshot);
+  const project = edited.pnrr.projects.find((p) => p.cup === cup)!;
+  const withdrawn = project.attachments.findIndex((a) =>
+    a.url.includes("_693_"),
+  );
+  assert.ok(withdrawn >= 0);
+  project.attachments.splice(withdrawn, 1);
+  assert.deepEqual(read(edited)(cup).geoHints, current(cup).geoHints!.slice(1));
+});
+
+test("discard OpenCUP hints for a stale source, mismatched CUP, different municipality or changed address", () => {
+  const edited = structuredClone(snapshot);
+  const cup = "C86F24000150006";
+  const project = edited.pnrr.projects.find((p) => p.cup === cup)!;
+  project.opencup_acquisition.status = "stale";
+  assert.deepEqual(read(edited)(cup).geoHints, []);
+  project.opencup_acquisition.status = "fresh";
+  project.opencup.cup = "C86F24000180006";
+  assert.deepEqual(read(edited)(cup).geoHints, []);
+  project.opencup.cup = cup;
+  project.opencup.location.municipality = "ROMA";
+  assert.deepEqual(read(edited)(cup).geoHints, []);
+  project.opencup.location.municipality = "LAMEZIA TERME";
+  project.opencup.reference_address = "Via della Vittoria 31";
+  assert.deepEqual(read(edited)(cup).geoHints, []);
+});
+
+test("only primary CUP records carry the PNRR shares and the dated Italia Domani source", () => {
+  const rows = publications(snapshot);
+  const funded = rows.filter((row) => row.funding);
+  assert.equal(funded.length, payments.projects.length);
+  assert.equal(new Set(funded.map((r) => r.funding!.cup)).size, funded.length);
+  for (const row of funded) {
+    const f = row.funding!;
+    assert.equal(row.kind, "progetto");
+    assert.equal(row.id, "progetto:" + f.cup);
+    assert.equal(row.phase, "finanziato");
+    assert.equal(f.asOf, payments.referenceDate);
+    assert.equal(f.source.url, payments.sourceUrl);
+    assert.ok(row.sources.includes(f.source));
+  }
+  // The full payment includes other funding sources.
+  const mixed = current("C88I21000370001").funding!;
+  assert.equal(mixed.funded, 5823116.15);
+  assert.equal(mixed.paid, 1592509.44);
+  assert.notEqual(
+    mixed.paid,
+    payments.projects.find((p) => p.cup === mixed.cup)!.paidTotal,
+  );
+});
+
+test("case and whitespace do not change the implementer, missing payment never becomes zero", () => {
+  const cup = "C34H22000300006";
+  const project = snapshot.pnrr.projects.find((p) => p.cup === cup)!;
+  const payment = payments.projects.find((p) => p.cup === cup)!;
+  const row = current(cup);
+  assert.equal(row.phase, "finanziato");
+  assert.equal(row.funding?.funded, 332423.76);
+  assert.ok(!("paid" in row.funding!));
+  const upper = { ...project, attuatore: " COMUNE DI LAMEZIA TERME " };
+  assert.deepEqual(projectFunding(upper), row.funding);
+  const paid = (paidPnrr: number | null) =>
+    projectFunding(project, [{ ...payment, paidPnrr }])?.paid;
+  assert.equal(paid(0), 0);
+  for (const missing of [null, -1, NaN, Infinity, payment.fundedPnrr + 1])
+    assert.equal(paid(missing), undefined);
+});
+
+test("reject funding for ambiguous codes, unverified projects or different implementers", () => {
+  const cup = "C83J23000100006";
+  const project = snapshot.pnrr.projects.find((p) => p.cup === cup)!;
+  const payment = payments.projects.find((p) => p.cup === cup)!;
+  assert.equal(current(cup).body, "Regione Calabria");
+  assert.equal(current(cup).funding?.paid, 51160.35);
+  assert.equal(
+    projectFunding({ ...project, attuatore: "Comune di Lamezia Terme" }),
+    undefined,
+  );
+  assert.equal(
+    projectFunding({ ...project, verification_status: "pending" }),
+    undefined,
+  );
+  assert.equal(
+    projectFunding(project, [payment, { ...payment, cup: cup.toLowerCase() }]),
+    undefined,
+  );
+  const duplicate = structuredClone(snapshot);
+  duplicate.pnrr.projects.find((p) => p.cup !== cup)!.cup = cup;
+  const rows = publications(duplicate);
+  assert.equal(
+    rows.some((r) => r.funding?.cup === cup),
+    false,
+  );
+});

@@ -304,6 +304,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
       "Mappe, criticità documentali e percorsi di monitoraggio collegati ai luoghi della città.",
     items: [
       {
+        href: "/temi",
+        label: "Atlante dei temi",
+        description: "Memoria amministrativa e confronto tra territori, per tema e periodo.",
+        icon: FileSearch,
+        state: "available",
+        visibility: "primary",
+        keywords: "temi argomenti categorie menzioni quartieri frazioni strade interventi documenti equità territoriale attenzione amministrativa",
+      },
+      {
         href: "/atlante-territoriale",
         label: "Atlante territoriale",
         description:
@@ -592,17 +601,6 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "search_only",
         hasUsefulPage: true,
         keywords: "domande civiche orientamento",
-      },
-      {
-        href: "/temi",
-        label: "Temi",
-        description:
-          "Indice tematico trasversale usato come supporto alla navigazione e alla ricerca.",
-        icon: FileSearch,
-        state: "in_progress",
-        visibility: "search_only",
-        hasUsefulPage: true,
-        keywords: "temi argomenti categorie",
       },
       {
         href: "/archivio-proposte",

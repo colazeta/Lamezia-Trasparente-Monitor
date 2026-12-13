@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useListFundamentalActs } from "@workspace/api-client-react";
 import { FileText, ScrollText, Info } from "lucide-react";
 
@@ -11,6 +12,7 @@ import {
   EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { AlboLink } from "@/components/AlboLink";
 import { IstatDimensionChips } from "@/components/istat/IstatPaLens";
 import { getIstatActTags } from "@/data/istatPaLens";
@@ -18,6 +20,18 @@ import { formatPublicTimeField } from "@/lib/time";
 
 export function AttiFondamentali() {
   const { data: acts, isLoading } = useListFundamentalActs();
+
+  // The target does not exist when the page first loads from the atlas.
+  useEffect(() => {
+    if (!acts?.length || !window.location.hash.startsWith("#atto-")) return;
+    const target = acts.find(
+      (act) => window.location.hash === "#atto-" + encodeURIComponent(act.slug),
+    );
+    if (!target) return;
+    const card = document.getElementById("atto-" + target.slug);
+    card?.focus({ preventScroll: true });
+    card?.scrollIntoView?.({ block: "start" });
+  }, [acts]);
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -69,11 +83,19 @@ export function AttiFondamentali() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {acts.map((act) => {
             const istatTags = getIstatActTags(act.slug);
+            const manual =
+              act.source === "manual" &&
+              !!act.slug?.trim() &&
+              !!act.attachments?.length &&
+              Number.isFinite(Date.parse(act.updatedAt));
+            const title = act.title?.trim() || act.label;
 
             return (
               <Card
                 key={act.id}
-                className="flex flex-col gap-3 p-5"
+                id={manual ? `atto-${act.slug}` : undefined}
+                tabIndex={manual ? -1 : undefined}
+                className="flex scroll-mt-24 flex-col gap-3 p-5 target:ring-2 target:ring-primary"
                 data-testid={`card-atto-${act.slug}`}
               >
                 <div className="flex items-start gap-3">
@@ -82,7 +104,7 @@ export function AttiFondamentali() {
                   </div>
                   <div className="min-w-0 space-y-1">
                     <h2 className="font-display text-base font-semibold leading-tight">
-                      {act.title?.trim() ? act.title : act.label}
+                      {title}
                     </h2>
                     {act.title?.trim() && (
                       <p className="text-xs text-muted-foreground">{act.label}</p>
@@ -122,6 +144,12 @@ export function AttiFondamentali() {
                     )}
                   </div>
                   <AlboLink attachments={act.attachments} />
+                  {manual && (
+                    <CivicRecordLink
+                      recordId={`atto-manuale:${act.slug}`}
+                      title={title}
+                    />
+                  )}
                 </div>
               </Card>
             );

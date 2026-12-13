@@ -11,6 +11,7 @@ import {
   View,
 } from "react-native";
 
+import { CivicAtlasList } from "@/components/CivicAtlasList";
 import { ThemeCard } from "@/components/ThemeCard";
 import { HelperMenuButton } from "@/components/HelperMenu";
 import { EmptyState, ScreenHeader, Skeleton } from "@/components/ui";
@@ -18,7 +19,43 @@ import { useColors } from "@/hooks/useColors";
 import { THEME_SORTS } from "@/lib/civic";
 import { useListCategories, useListThemes } from "@workspace/api-client-react";
 
+const views = [
+  ["luogo", "Luoghi"],
+  ["argomento", "Argomenti"],
+  ["redazione", "Redazione"],
+] as const;
+
 export default function ThemesScreen() {
+  const colors = useColors();
+  const [mode, setMode] = useState<(typeof views)[number][0]>("luogo");
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <ScreenHeader
+        eyebrow="Archivio civico"
+        title={mode === "redazione" ? "Temi monitorati" : "Atlante dei temi"}
+        right={<HelperMenuButton />}
+      />
+      <View style={[styles.segment, styles.tabs, { backgroundColor: colors.muted, borderRadius: colors.radius }]}>
+        {views.map(([key, label]) => (
+          <Pressable
+            key={key}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: key === mode }}
+            onPress={() => setMode(key)}
+            style={[styles.segmentItem, styles.tab, { borderRadius: colors.radius - 2, backgroundColor: key === mode ? colors.primary : "transparent" }]}
+          >
+            <Text style={[styles.segmentText, { color: key === mode ? colors.primaryForeground : colors.foreground }]}>
+              {label}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+      {mode === "redazione" ? <EditorialThemes /> : <CivicAtlasList key={mode} mode={mode} />}
+    </View>
+  );
+}
+
+function EditorialThemes() {
   const colors = useColors();
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
@@ -42,14 +79,7 @@ export default function ThemesScreen() {
   const themes = useListThemes(params);
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScreenHeader
-        eyebrow="Archivio civico"
-        title="Temi monitorati"
-        subtitle="Sfoglia le inchieste e i fascicoli aperti"
-        right={<HelperMenuButton />}
-      />
-
+    <View style={{ flex: 1 }}>
       {/* Search */}
       <View style={styles.controls}>
         <View
@@ -200,6 +230,8 @@ function Chip({
 }
 
 const styles = StyleSheet.create({
+  tabs: { marginHorizontal: 20, marginTop: 12 },
+  tab: { justifyContent: "center", minHeight: 44 },
   controls: {
     paddingHorizontal: 20,
     paddingTop: 14,

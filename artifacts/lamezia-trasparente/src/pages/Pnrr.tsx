@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { memo, useMemo, useState } from "react";
 import "./pnrr.css";
 import { pnrrVerificationFor } from "@/data/lameziaPnrrVerification";
@@ -1858,6 +1859,10 @@ function NurseryExteriorProject({ cup }: { cup: PnrrViewProject["cup"] }) {
       <p className="text-xs text-muted-foreground">
         Albo pretorio del Comune: pubblicazione fino al 24 dicembre 2026.
       </p>
+      <CivicRecordLink
+        recordId={`progetto:${exterior.cup}`}
+        title={`accessi e spazi esterni · CUP ${exterior.cup}`}
+      />
     </section>
   );
 }
@@ -2073,6 +2078,12 @@ const PnrrCard = memo(function PnrrCard({
               Lo stato del CUP non rappresenta lo stato di avanzamento dei
               lavori.
             </p>
+            {dossierOpen && project.sourceId && (
+              <CivicRecordLink
+                recordId={`progetto:pnrr:${project.sourceId}`}
+                title={project.title}
+              />
+            )}
             {project.cup && projectPermalink && (
               <div className="pnrr-copy">
                 <Button
