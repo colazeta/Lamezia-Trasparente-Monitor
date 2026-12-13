@@ -7,6 +7,10 @@ info:
 servers:
   - url: /api
     description: Base API path
+# Worker-only GET /api/archivio-sedute. Keep this outside paths and Orval
+# so the generated React Query client cannot cache a withdrawn edition.
+x-edge-contracts:
+  archivio-sedute: ./archivio-sedute.openapi.yaml
 tags:
   - name: health
     description: Health operations
@@ -104,7 +108,7 @@ paths:
         "401":
           description: Verified Clerk session required
         "403":
-          description: Session subject or authorised origin does not match the sole owner
+          description: Session or origin unauthorised, or legacy council text and vote rows excluded from online inspection
         "429":
           description: At most two concurrent inspection requests per API process
         "503":
@@ -138,7 +142,7 @@ paths:
         "401":
           description: Verified Clerk session required
         "403":
-          description: Session subject or authorised origin does not match the sole owner
+          description: Session or origin unauthorised, or legacy council text and vote rows excluded from online inspection
         "429":
           description: At most two concurrent inspection requests per API process
         "503":
@@ -1494,7 +1498,7 @@ paths:
     get:
       operationId: getSeduta
       tags: [publications]
-      summary: Get a single seduta with its stenographic report
+      summary: Get meeting metadata without unverified reports, speeches or votes
       parameters:
         - name: id
           in: path
@@ -1515,49 +1519,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
-  /convocazioni/{id}/report:
-    post:
-      operationId: upsertSedutaReport
-      tags: [publications]
-      summary: Create or replace the stenographic report of a seduta
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/SedutaReportInput"
-      responses:
-        "200":
-          description: Updated seduta detail
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SedutaDetail"
-        "400":
-          description: Invalid input
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-        "404":
-          description: Not found
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-
+  # The former POST /convocazioni/{id}/report is retired (410 before parsing).
+  # The signed archive is separate. No report upload client is generated.
   /organi:
     get:
       operationId: listOrgani
@@ -1765,7 +1728,7 @@ paths:
     get:
       operationId: getDeliberaVotes
       tags: [officials]
-      summary: Voting breakdown for a single delibera
+      summary: Get the act and availability of validated votes
       parameters:
         - name: id
           in: path
@@ -7229,6 +7192,7 @@ components:
           properties:
             hasReport:
               type: boolean
+              description: Always false here. Summary is null and both interventions and votes are empty.
             summary:
               type: ["string", "null"]
             interventions:
@@ -7448,6 +7412,7 @@ components:
           type: ["string", "null"]
         hasReport:
           type: boolean
+          description: Always false on this legacy endpoint, independent of the signed archive.
         publicationId:
           type: ["integer", "null"]
         organo:
@@ -7476,27 +7441,6 @@ components:
         vote:
           type: string
           enum: [favorevole, contrario, astenuto, assente]
-
-    SedutaReportInput:
-      type: object
-      required: [interventions]
-      properties:
-        summary:
-          type: string
-        interventions:
-          type: array
-          items:
-            type: object
-            required: [speakerName, content]
-            properties:
-              speakerName:
-                type: string
-                minLength: 1
-              speakerRole:
-                type: string
-              content:
-                type: string
-                minLength: 1
 
     SetPublicationBriefInput:
       type: object
@@ -8073,8 +8017,11 @@ components:
 
     DeliberaVotes:
       type: object
-      required: [delibera, tally, votes]
+      required: [delibera, tally, votes, votesAvailable]
       properties:
+        votesAvailable:
+          type: boolean
+          description: False means counts are placeholders for compatibility, not evidence that no vote took place.
         delibera:
           $ref: "#/components/schemas/Publication"
         tally:
@@ -8159,6 +8106,9 @@ components:
                 type: string
         votes:
           type: array
+          deprecated: true
+          maxItems: 0
+          description: Legacy field. Non-empty input is rejected.
           items:
             type: object
             required: [publicationId, vote]
