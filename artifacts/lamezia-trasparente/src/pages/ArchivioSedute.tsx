@@ -604,8 +604,11 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
       <p className="mt-6 max-w-prose text-sm leading-6 text-muted-foreground">
         La ricerca avviene in questa pagina. I testi pubblicati sono copie di
         consultazione, anche parziali e con omissioni.{" "}
-        <Link href="/contatti" className="text-primary underline">
-          Canali e limiti per le segnalazioni
+        <Link
+          href="/contatti#privacy-archivio"
+          className="text-primary underline"
+        >
+          Privacy e richieste di rettifica
         </Link>
       </p>
     </>

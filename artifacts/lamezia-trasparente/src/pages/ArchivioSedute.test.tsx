@@ -155,6 +155,9 @@ describe("Archivio consiliare · solo dati sintetici", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     render(<ArchivioSedute />);
     expect(await screen.findByText(/Nessun testo validato/)).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Privacy e richieste di rettifica" }),
+    ).toHaveAttribute("href", "/contatti#privacy-archivio");
     expect(screen.queryByRole("article")).not.toBeInTheDocument();
     expect(screen.queryByText("Presenze")).not.toBeInTheDocument();
     expect(document.querySelector("meta[name=robots]")).toHaveAttribute(

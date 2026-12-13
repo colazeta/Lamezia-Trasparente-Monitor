@@ -48,7 +48,10 @@ jobs:
           python -m pip install --disable-pip-version-check --requirement scripts/archivio_sedute/requirements.txt
           python scripts/archivio_sedute/guard.py --git
           python -m unittest discover -s tests -p 'test_archivio_*.py'
-          (cd scripts && node --import tsx archivio_sedute/inventory.mjs) > /dev/null
+          node --test tests/check-session-edition.test.mjs tests/package-session-console.test.mjs
+          bundle=$(mktemp -d)
+          node scripts/package-session-console.mjs "$bundle" "$(git rev-parse HEAD)"
+          (cd "$bundle" && sha256sum --strict -c SHA256SUMS && python -B -m scripts.archivio_sedute --help >/dev/null)
 
       - name: Install semantic validators
         run: python -m pip install --disable-pip-version-check --requirement scripts/semantic/requirements.txt

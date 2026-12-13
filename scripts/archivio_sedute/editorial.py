@@ -8,6 +8,7 @@ from datetime import timedelta
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
+from . import activation
 from .intake import DOCUMENTS, ref
 from .privacy import POLICY_VERSION, MARKER, detect, redact
 from .vault import BLOCK, b64, encode, now, require, sha
@@ -28,12 +29,35 @@ def _limits():
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
 
+def _pilot_pdf(data):
+    # Reject common metadata channels and interactive documents. The PDF
+    # itself is never served. This is not a forensic check of the binary.
+    result = subprocess.run(
+        ["/usr/bin/pdfinfo", "-enc", "UTF-8", "-"], input=data,
+        capture_output=True, check=True, timeout=20, cwd="/", preexec_fn=_limits,
+        env={"LANG": "C", "HOME": "/nonexistent"})
+    require(not result.stderr and len(result.stdout) < 65536)
+    info = {}
+    for line in result.stdout.decode().splitlines():
+        field, sep, value = line.partition(":")
+        require(sep and field not in info)
+        info[field] = value.strip()
+    for label in ("Author", "Title", "Subject", "Keywords"):
+        require(not info.get(label))
+    for label in ("Metadata Stream", "Custom Metadata", "UserProperties", "JavaScript", "Encrypted"):
+        require(info.get(label) == "no")
+    require(info.get("Form") == "none")
+
+
 def extract(store, doc, page):
     """No OCR, author properties, annotations, attachments or command line filenames."""
     require(doc["visibility"] == "public" and doc["expires"] > now().isoformat())
+    pilot = store.config["mode"] == "production" and doc["request"] == activation.PILOT_ID
     data = store.read_file(doc, extract=True)
     if doc["format"] == "pdf":
         require(data.startswith(b"%PDF-") and type(page) is int and page >= 1)
+        if pilot:
+            _pilot_pdf(data)
         result = subprocess.run(
             ["/usr/bin/pdftotext", "-enc", "UTF-8", "-", "-"],
             input=data, capture_output=True, check=True, timeout=20, cwd="/",
@@ -43,12 +67,14 @@ def extract(store, doc, page):
     else:
         require(page is None or (type(page) is int and page >= 1))
     text = data.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
-    require(len(text) <= 2_000_000 and MARKER not in text)
+    require(len(text) <= 2_000_000 and (pilot or MARKER not in text))
     pages = text.split("\f")
     if pages[-1] == "":
         pages.pop()
     require(pages and (page is not None or len(pages) == 1) and (page or 1) <= len(pages))
     findings = detect("\n".join(pages))
+    if pilot:
+        require(not findings)
     require(not any(f["kind"] == "reserved" for f in findings))
     body = pages[(page or 1)-1]
     require(body.strip())
@@ -66,6 +92,10 @@ def _build(store, uid, doc_id, kind, meta, manual):
     doc = store.one("SELECT * FROM documents WHERE id=?", doc_id)
     s = store.one("SELECT * FROM sessions WHERE id=? AND current=1", doc["session"])
     require(s["hash"] == doc["source_hash"] and s["date"] and s["date"] <= now().date().isoformat())
+    authority = activation.source(store, doc)
+    if authority and doc["request"] == activation.PILOT_ID:
+        require(kind == "minutes" and meta["person"] is None and not meta["related"])
+        require(meta["start"] is None and meta["end"] is None and meta["length"] <= 2000)
     parent = None
     if doc["parent"]:
         parent = store.one("SELECT * FROM documents WHERE id=?", doc["parent"])
@@ -125,6 +155,8 @@ def _build(store, uid, doc_id, kind, meta, manual):
                  received=doc["received"], expires=doc["expires"], basis=doc["basis"],
                  ref=doc["provenance"], authority=store.config["authority"], mode=store.config["mode"],
                  session=s, policy=POLICY_VERSION, masks=masks, offset=offset, length=length)
+    if authority:
+        proof.update(clearance=authority, request=doc["request"])
     return item, masks, sha(encode(proof).encode())
 
 
@@ -224,6 +256,8 @@ def purge(store, delete=None):
     store.remove.extend(p for p in store.base.glob("*.ltblob") if p.stem not in known)
     store.db.execute("DELETE FROM requests WHERE expires<=?", (ts,))
     cutoff = (instant-timedelta(days=365)).isoformat()
+    store.db.execute("DELETE FROM authorisations WHERE at<=? AND NOT EXISTS "
+                     "(SELECT 1 FROM documents WHERE clearance=authorisations.code)", (cutoff,))
     for table in ("events", "decisions"):
         store.db.execute(f"DELETE FROM {table} WHERE at<=?", (cutoff,))
     return len(docs)
@@ -242,6 +276,8 @@ def release(store, key):
         checked = preview(store, uid)
         require(d["digest"] == checked["digest"])
         expiry = min(expiry, d["until"])
+        if store.config["mode"] == "production":
+            expiry = min(expiry, activation.web_expiry(store, uid))
         items.append(checked["item"])
     require(expiry > now().isoformat())
     payload = encode(dict(version=1, mode=store.config["mode"], expires=expiry, items=items))
