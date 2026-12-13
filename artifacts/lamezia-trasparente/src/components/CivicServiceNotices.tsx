@@ -16,6 +16,7 @@ const IMU_RATES = "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/t
 const SALVATORE_CHECKED_DATE = "2026-12-13";
 const SALVATORE_END_DATE = "2026-12-16";
 const SALVATORE_NOTICE = "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292588?p_p_state=pop_up";
+const TRENTO_NOTICE = "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292573?p_p_state=pop_up";
 const ROTTAMAZIONE_CHECKED_DATE = "2026-12-09";
 const ROTTAMAZIONE_DEADLINE_DATE = "2026-12-15";
 const ROTTAMAZIONE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2053720";
@@ -147,13 +148,14 @@ function ImuBalanceNotice() {
   );
 }
 
-function SalvatoreTrafficNotice() {
+function StreetTrafficNotice() {
   return (
     <section id={SERVICE_FRAGMENT_IDS.salvatore} aria-labelledby="viabilita-via-ss-salvatore-title" className="albo-notice">
       <p className="eyebrow text-primary">Viabilità temporanea · ordinanza comunale</p>
       <h2 id="viabilita-via-ss-salvatore-title" className="mt-2 text-lg font-bold text-foreground">
-        Via SS. Salvatore: divieti di transito e sosta
+        Via SS. Salvatore e via Trento: divieti del 15 e 16 dicembre
       </h2>
+      <h3 className="mt-3 text-sm font-bold text-foreground">Via SS. Salvatore · divieto di transito e sosta</h3>
       <ul aria-label="Orari dei divieti" className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
         <li><strong className="text-foreground"><time dateTime="2026-12-15">Martedì 15 dicembre</time></strong> · 13:00–16:00</li>
         <li><strong className="text-foreground"><time dateTime={SALVATORE_END_DATE}>Mercoledì 16 dicembre</time></strong> · 07:30–13:00</li>
@@ -165,6 +167,16 @@ function SalvatoreTrafficNotice() {
       <a className={sourceClass} href={SALVATORE_NOTICE}>
         Ordinanza comunale n. 329/2026 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
       </a>
+      <div className="mt-2 border-t border-border pt-3">
+        <h3 className="text-sm font-bold text-foreground">Via Trento · solo divieto di sosta</h3>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+          <strong className="text-foreground"><time dateTime={SALVATORE_END_DATE}>Mercoledì 16 dicembre</time> · 07:00–13:00.</strong>{" "}
+          Rimozione forzata nel tratto segnalato, eccetto veicoli di polizia e di emergenza.
+        </p>
+        <a className={sourceClass} href={TRENTO_NOTICE}>
+          Ordinanza comunale n. 327/2026 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </div>
     </section>
   );
 }
@@ -323,9 +335,9 @@ const services = [
     key: "salvatore",
     start: SALVATORE_CHECKED_DATE,
     end: SALVATORE_END_DATE,
-    title: "Via SS. Salvatore",
+    title: "Via SS. Salvatore e via Trento",
     action: "Divieti il 15 e 16 dicembre",
-    Content: SalvatoreTrafficNotice,
+    Content: StreetTrafficNotice,
   },
   {
     key: "card",
