@@ -507,7 +507,7 @@ export function Delibere() {
     <>
       <PageMeta
         title="Archivio delle delibere"
-        description="Delibere di Giunta e Consiglio di Lamezia Terme dall’Albo, da Amministrazione trasparente e da citazioni in altri atti comunali. Cerca per data, numero, fonte o tema."
+        description="Delibere di Giunta e Consiglio di Lamezia Terme dall’Albo, da Amministrazione trasparente e da citazioni in altri atti istituzionali. Cerca per data, numero, fonte o tema."
         path="/delibere"
       />
       <CivicDirectory
