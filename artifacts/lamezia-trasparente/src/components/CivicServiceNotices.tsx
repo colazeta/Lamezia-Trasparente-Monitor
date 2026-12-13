@@ -10,6 +10,9 @@ const VOUCHER_NOTICE_DATE = "2026-12-07";
 const VOUCHER_DEADLINE_DATE = "2027-01-29";
 const VOUCHER_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2094924";
 const VOUCHER_FORM = "https://comune.lamezia-terme.cz.it/s3/3458/allegati/servizi-sociali/allegato-a-modello-di-domanda.pdf";
+const IMU_CHECKED_DATE = "2026-12-13";
+const IMU_DEADLINE_DATE = "2026-12-16";
+const IMU_RATES = "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/tributi/id-prospetto-imu.pdf";
 const ROTTAMAZIONE_CHECKED_DATE = "2026-12-09";
 const ROTTAMAZIONE_DEADLINE_DATE = "2026-12-15";
 const ROTTAMAZIONE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2053720";
@@ -30,6 +33,7 @@ const SERVICE_FRAGMENT_IDS = {
   card: "civic-service-notice",
   voucher: "voucher-trasporto-scolastico",
   tax: "rottamazione-quinquies",
+  imu: "saldo-imu-2026",
   holiday: "natale-insieme-proposte",
   offices: "orari-uffici-natale-2026",
   aep: "contributi-attivita-ottobre-2024",
@@ -112,6 +116,27 @@ function SchoolTransportVoucherNotice() {
         </a>
         <a className={sourceClass} href={VOUCHER_FORM}>
           Modulo del Comune (PDF) <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function ImuBalanceNotice() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.imu} aria-labelledby="saldo-imu-2026-title" className="albo-notice">
+      <p className="eyebrow text-primary">Scadenza tributaria</p>
+      <h2 id="saldo-imu-2026-title" className="mt-2 text-lg font-bold text-foreground">
+        Saldo IMU 2026: 16 dicembre
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Per chi deve versare il saldo, la scadenza ordinaria è{" "}
+        <time dateTime={IMU_DEADLINE_DATE}>mercoledì 16 dicembre 2026</time>.
+        Il prospetto n. 13766 riporta le aliquote 2026 deliberate dal Comune di Lamezia Terme.
+      </p>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a className={sourceClass} href={IMU_RATES}>
+          Prospetto IMU 2026 del Comune (PDF) <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
       </div>
     </section>
@@ -259,6 +284,14 @@ const services = [
     title: "Rottamazione quinquies",
     action: "Termine per la domanda",
     Content: RottamazioneNotice,
+  },
+  {
+    key: "imu",
+    start: IMU_CHECKED_DATE,
+    end: IMU_DEADLINE_DATE,
+    title: "Saldo IMU 2026",
+    action: "Versamento, se dovuto",
+    Content: ImuBalanceNotice,
   },
   {
     key: "card",

@@ -1055,6 +1055,14 @@ try {
             card.innerText.includes("R-DA-2026-ET")
           : !card);
       `));
+      const imu = "#saldo-imu-2026";
+      await until("IMU still visible around the separate Rottamazione deadline", () => run(`
+        const card = document.querySelector("${imu}");
+        return card?.querySelector("time")?.dateTime === "2026-12-16" &&
+          card.innerText.includes("Per chi deve versare il saldo") &&
+          card.innerText.includes("13766");
+      `));
+      await checkLayout(`${imu} a[href="https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/tributi/id-prospetto-imu.pdf"]`);
       if (visible) {
         for (const url of [
           "https://comune.lamezia-terme.cz.it/it/news/2053720",

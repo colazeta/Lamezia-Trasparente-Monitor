@@ -201,6 +201,25 @@ describe("contribution for October 2024 business damage", () => {
   });
 });
 
+describe("saldo IMU 2026", () => {
+  it("links the municipal 2026 rates and expires independently in Rome", () => {
+    const title = /saldo imu 2026: 16 dicembre/i;
+    const { rerender } = render(<CivicServiceNotices now={new Date("2026-12-12T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name: title })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-16T22:59:59Z")} />);
+    const section = screen.getByRole("region", { name: title });
+    expect(section).toHaveAttribute("id", "saldo-imu-2026");
+    expect(section).toHaveTextContent(/Per chi deve versare il saldo/);
+    expect(section).toHaveTextContent("13766");
+    expect(section.querySelector("time")).toHaveAttribute("datetime", "2026-12-16");
+    expect(within(section).getByRole("link", { name: /prospetto imu 2026 del comune/i }))
+      .toHaveAttribute("href", "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/tributi/id-prospetto-imu.pdf");
+    expect(screen.queryByRole("region", { name: /rottamazione quinquies/i })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-16T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name: title })).not.toBeInTheDocument();
+  });
+});
+
 describe("agenda of service notices", () => {
   it("keeps the first deadline visible in compact mode and makes the rest expandable", () => {
     render(<CivicServiceAgenda compact now={new Date("2026-12-12T10:00:00Z")} />);
