@@ -56,6 +56,9 @@ const sanPietroSignedNotice =
 const anzaroCup = "C81B21003510001";
 const anzaroAdvanceAct =
   "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2390-anzaro/copia_attoesecutivo_n_1336_prop_2025_2213_1.pdf";
+const rendaCup = "C88C22000350006";
+const rendaReportingDecision =
+  "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/290202?p_p_state=pop_up";
 const mitoioCup = "C81B21003560001";
 const mitoioDocuments =
   "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/pnrr/pinqua/2386-mitoio/";
@@ -317,6 +320,21 @@ export function buildPnrrEvidenceTimeline(
       sourceLabel: "Comune di Lamezia Terme · avviso ai creditori firmato",
       description: "L’avviso riporta la stipula del contratto CIG A01D5289C5, repertorio 167363, per l’immobile di foglio 9, particella 85. La registrazione è del 29 dicembre 2025; l’atto non attesta la consegna né la stipula per tutto il lotto.",
       href: sanTeodoroTourismNotice + "#page=1",
+    });
+  }
+
+  if (project.cup === rendaCup) {
+    const reportingDate = "2026-12-07";
+    add({
+      id: "municipal-reporting-renda-rg1975",
+      kind: "municipal_attachment",
+      date: reportingDate,
+      sortTimestamp: Date.parse(reportingDate),
+      datePrecision: "day",
+      title: "Il Comune approva la rendicontazione finale",
+      sourceLabel: "Comune di Lamezia Terme · determina R.G. 1975/2026",
+      description: "Il dispositivo approva la rendicontazione per il CUP del Renda. La relazione allegata riporta in intestazione un CUP diverso, associato allo stadio Rocco Riga: il riscontro contabile resta da chiarire. La determina non attesta l’accettazione da parte dell’ente competente né l’apertura al pubblico.",
+      href: rendaReportingDecision,
     });
   }
 
