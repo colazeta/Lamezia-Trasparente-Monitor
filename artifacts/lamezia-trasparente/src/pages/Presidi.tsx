@@ -58,7 +58,10 @@ import {
   type Livello,
   type Filtri,
 } from "@/lib/presidi/osservatorio";
-import { data, Lettura, Segui, type Salva } from "./presidi/Lettura";
+import { Lettura, Segui, type Salva } from "./presidi/Lettura";
+import { data } from "./presidi/Fonte";
+import { Casi, type ApriCaso } from "./presidi/Casi";
+import { conta, stati } from "@/lib/presidi/fatto";
 import { Fonti, Metodo } from "./presidi/Fonti";
 import "./presidi.css";
 
@@ -66,6 +69,7 @@ const indirizzo = withPublicBasePath("/data/presidi.json");
 const chiave = "lt-presidi-salvate-v1";
 const viste = [
   ["quadro", "Quadro", LayoutGrid],
+  ["casi", "Casi", ScanSearch],
   ["schede", "Schede", ClipboardList],
   ["fonti", "Fonti e novità", Activity],
   ["salvate", "Salvate", Bookmark],
@@ -91,6 +95,7 @@ const simboli: Record<string, LucideIcon> = {
   COO: MessagesSquare,
 };
 const notazione: Record<Livello, LucideIcon> = {
+  fatti: ScanSearch,
   fonti: FileText,
   lacune: CircleDashed,
   interne: LockKeyhole,
@@ -165,7 +170,7 @@ function Copertura({
   );
   return (
     <section className="po-cover">
-      <h2>Copertura delle fonti</h2>
+      <h2>Cosa possiamo verificare</h2>
       <div className="po-cover-body">
         <div className="po-wheel" aria-hidden="true">
           <svg viewBox="0 0 200 200" focusable="false">
@@ -214,8 +219,7 @@ function Copertura({
         </div>
       </div>
       <p>
-        Un tratto per scheda. Un riscontro può documentare anche solo una parte
-        del controllo.
+        Un tratto per scheda. Una verifica può riguardare un solo passaggio.
       </p>
     </section>
   );
@@ -246,24 +250,64 @@ function QuadroGenerale({
       <div className="po-hero">
         <Copertura elenco={elenco} filtra={(gruppo) => imposta({ gruppo })} />
         <section className="po-open">
-          <h2>Verifiche in primo piano</h2>
-          {selezione.map((v) => (
-            <button type="button" key={v.id} onClick={() => apri(v.id)}>
-              <span>
-                <span className="po-sub">
-                  {v.tipo} · {v.id}
+          <h2>In primo piano</h2>
+          {[
+            ["anac-avvio", "Avvii prima della stipula"],
+            ["pareri-preventivi", "Pareri prima della seduta"],
+            ["pnrr-sal", "Liquidazioni su stato di avanzamento"],
+          ].map(([id, titolo]) => {
+            const p = d.prove?.find((v) => v.id === id);
+            if (!p) return null;
+            const n = conta(p.casi);
+            const anticipo = id === "anac-avvio";
+            const num = anticipo ? n.da_verificare : n.riscontrato;
+            const den = anticipo ? num + n.riscontrato : p.casi.length;
+            return (
+              <button type="button" key={id} onClick={() => apri(p.scheda)}>
+                <span className="pf-fraction">
+                  {den ? (
+                    <>
+                      {num}
+                      <small> / {den}</small>
+                    </>
+                  ) : (
+                    "n.d."
+                  )}
                 </span>
-                <strong>{v.titolo}</strong>
-                <span className="po-task">{v.riga}</span>
-              </span>
-              <ArrowUpRight />
-            </button>
-          ))}
-          {!selezione.length && (
-            <p>Al momento non ci sono verifiche in primo piano.</p>
-          )}
+                <span>
+                  <strong>{titolo}</strong>
+                  <span className="po-task">
+                    {anticipo
+                      ? "CIG con date confrontabili"
+                      : id === "pnrr-sal"
+                        ? "Progetti con liquidazioni esaminate"
+                        : "Delibere esaminate"}{" "}
+                    · {p.scheda}
+                  </span>
+                </span>
+                <ArrowUpRight />
+              </button>
+            );
+          })}
+          {!d.prove?.length && <p>Verifiche per caso in aggiornamento.</p>}
         </section>
       </div>
+      {!!selezione.length && (
+        <div className="pf-follow">
+          <b>Seguiti aperti</b>
+          {selezione.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              className="po-back"
+              title={v.riga}
+              onClick={() => apri(v.id)}
+            >
+              {v.titolo} <ArrowUpRight />
+            </button>
+          ))}
+        </div>
+      )}
       <div className="po-heading po-switch">
         <h2>Esplora i controlli</h2>
         <div
@@ -298,9 +342,7 @@ function QuadroGenerale({
                 {livelli[copertura(anteprima)]}
               </>
             ) : (
-              <>
-                Seleziona una funzione o apri una singola scheda dal suo numero.
-              </>
+              <>Seleziona una funzione o un numero.</>
             )}
           </div>
           <div className="po-map">
@@ -412,8 +454,8 @@ function QuadroGenerale({
         })}
       </div>
       <p className="po-note">
-        I conteggi riguardano le schede e possono sovrapporsi. Un segnale
-        richiede una verifica sul singolo procedimento.
+        Le categorie possono sovrapporsi. Ogni esito riguarda il singolo
+        procedimento.
       </p>
       <button type="button" className="po-band" onClick={() => vai("fonti")}>
         <Clock3 />
@@ -433,6 +475,17 @@ export function Quaderno({ d }: { d: Edizione }) {
   const params = new URLSearchParams(search);
   const cod = params.get("scheda");
   const [cerca, scrivi] = useState("");
+  const prova = params.get("prova") ?? "",
+    caso = params.get("caso") ?? "";
+  const filtroCasi = {
+    cerca,
+    stato: Object.hasOwn(stati, params.get("stato") ?? "")
+      ? params.get("stato")!
+      : "",
+    scheda: d.prove?.some((p) => p.scheda === params.get("controllo"))
+      ? params.get("controllo")!
+      : "",
+  };
   const [salvate, aggiorna] = useState(preferiti);
   const [errore, avvisa] = useState(false);
   const testata = useRef<HTMLDivElement>(null);
@@ -459,7 +512,7 @@ export function Quaderno({ d }: { d: Edizione }) {
       testata.current.scrollIntoView?.({ block: "start" });
     }
     prima.current = false;
-  }, [attiva, cod]);
+  }, [attiva, cod, prova, caso]);
   function percorsoUrl(v: string, f: Filtri, id?: string) {
     const u = new URLSearchParams();
     if (v !== "quadro") u.set("vista", v);
@@ -468,6 +521,10 @@ export function Quaderno({ d }: { d: Edizione }) {
     if (f.gruppo) u.set("gruppo", f.gruppo);
     if (f.percorso) u.set("percorso", f.percorso);
     if (id) u.set("scheda", id);
+    if (v === "casi" && attiva === "casi") {
+      if (filtroCasi.stato) u.set("stato", filtroCasi.stato);
+      if (filtroCasi.scheda) u.set("controllo", filtroCasi.scheda);
+    }
     return "/presidi" + (u.size ? "?" + u.toString() : "");
   }
   function cambia(v: string, f: Partial<Filtri> = {}, replace = false) {
@@ -480,6 +537,18 @@ export function Quaderno({ d }: { d: Edizione }) {
   function apri(id: string) {
     navigate(percorsoUrl(attiva, filtri, id), { replace: !!cod });
   }
+  const apriCaso: ApriCaso = ({ prova: p, caso: c }) => {
+    const f =
+      percorso && !percorso.passi.some(([k]) => k === p.scheda)
+        ? { ...filtri, percorso: "" }
+        : filtri;
+    navigate(
+      percorsoUrl(attiva, f, p.scheda) +
+        "&" +
+        new URLSearchParams({ prova: p.id, caso: c.id }).toString(),
+      { replace: !!cod },
+    );
+  };
   function chiudi() {
     navigate(percorsoUrl(attiva, filtri), { replace: true });
   }
@@ -506,17 +575,23 @@ export function Quaderno({ d }: { d: Edizione }) {
       )}
       {item ? (
         <Lettura
-          key={item.s.id}
+          key={JSON.stringify([item.s.id, prova, caso])}
+          prove={d.prove ?? []}
+          apriCaso={apriCaso}
+          prova={prova}
+          caso={caso}
           q={item}
           chiudi={chiudi}
           ritorno={
-            attiva === "schede"
-              ? "Torna alle schede"
-              : attiva === "fonti"
-                ? "Torna alle fonti"
-                : attiva === "salvate"
-                  ? "Torna alle salvate"
-                  : "Torna al quadro"
+            attiva === "casi"
+              ? "Torna ai casi"
+              : attiva === "schede"
+                ? "Torna alle schede"
+                : attiva === "fonti"
+                  ? "Torna alle fonti"
+                  : attiva === "salvate"
+                    ? "Torna alle salvate"
+                    : "Torna al quadro"
           }
           salvata={salvate.includes(item.s.id)}
           salva={salva}
@@ -528,22 +603,16 @@ export function Quaderno({ d }: { d: Edizione }) {
         <>
           <div className="po-header">
             <div>
-              <div className="po-kicker">
-                Lamezia Terme <span>·</span> Monitor civico
-              </div>
               <h1 className="civic-title">Presìdi comunali</h1>
-              <p className="civic-intro-text">
-                Quali controlli spettano al Comune? Segui gli atti, le lacune e
-                le risposte.
-              </p>
             </div>
             <div className="po-head-right">
               <div className="po-meta">
                 {elenco.length} schede · {Object.keys(funzioni).length} funzioni
               </div>
               <span>
-                Rubriche del{" "}
-                {ultima.data ? data(ultima.data) : "periodo non disponibile"}
+                {ultima.data
+                  ? "Rubriche · " + data(ultima.data)
+                  : "Rubriche non disponibili"}
               </span>
               <button
                 className="po-back"
@@ -559,11 +628,20 @@ export function Quaderno({ d }: { d: Edizione }) {
               <button
                 key={id}
                 type="button"
+                aria-label={nome}
                 aria-current={attiva === id ? "page" : undefined}
                 onClick={() => cambia(id)}
               >
                 <Icon />
-                <span>{nome}</span>
+                <span>
+                  {id === "fonti" ? (
+                    <>
+                      Fonti<span className="pf-wide"> e novità</span>
+                    </>
+                  ) : (
+                    nome
+                  )}
+                </span>
                 {id === "salvate" && salvateQui.length > 0 && (
                   <b>{salvateQui.length}</b>
                 )}
@@ -582,6 +660,21 @@ export function Quaderno({ d }: { d: Edizione }) {
               apri={apri}
               imposta={(f) => cambia("schede", f)}
               vai={cambia}
+            />
+          )}
+          {attiva === "casi" && (
+            <Casi
+              elenco={elenco}
+              prove={d.prove ?? []}
+              apri={apriCaso}
+              f={filtroCasi}
+              cambia={(f) => {
+                scrivi(f.cerca);
+                const u = new URLSearchParams({ vista: "casi" });
+                if (f.stato) u.set("stato", f.stato);
+                if (f.scheda) u.set("controllo", f.scheda);
+                navigate("/presidi?" + u.toString(), { replace: true });
+              }}
             />
           )}
           {attiva === "metodo" && <Metodo d={d} />}
@@ -714,6 +807,7 @@ export function Quaderno({ d }: { d: Edizione }) {
                   const { s } = q;
                   const passo =
                     percorso?.passi.findIndex(([id]) => id === s.id) ?? -1;
+                  const numero = q.prove.reduce((n, p) => n + p.casi.length, 0);
                   const livello = copertura(q),
                     Icon = notazione[livello];
                   return (
@@ -738,7 +832,13 @@ export function Quaderno({ d }: { d: Edizione }) {
                             {s.funzione} · {nature[s.natura]}
                           </small>
                           <b>{s.titolo}</b>
-                          <span>{s.domanda}</span>
+                          {q.prove.length > 0 && (
+                            <span>
+                              {q.prove.length === 1
+                                ? q.prove[0].domanda
+                                : q.prove.length + " controlli per caso"}
+                            </span>
+                          )}
                         </span>
                         <span className="po-info">
                           <span className={"po-tag " + livello}>
@@ -746,12 +846,15 @@ export function Quaderno({ d }: { d: Edizione }) {
                           </span>
                           <small>
                             {[
-                              q.documenti.length
-                                ? q.documenti.length + " rif."
-                                : "",
-                              q.misure.length
-                                ? q.misure.length + " misure"
-                                : "",
+                              q.prove.length
+                                ? numero === 1
+                                  ? "1 verifica"
+                                  : numero + " verifiche"
+                                : q.documenti.length
+                                  ? q.documenti.length + " rif."
+                                  : q.misure.length
+                                    ? q.misure.length + " misure"
+                                    : "",
                               q.novita ? "Aggiornata" : "",
                             ]
                               .filter(Boolean)

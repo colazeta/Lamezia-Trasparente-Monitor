@@ -8,7 +8,8 @@ import {
 import { andamento, type Edizione } from "@/lib/presidi/tipi";
 import { normalizza } from "@/lib/presidi/quadro";
 import { lettura } from "@/lib/presidi/osservatorio";
-import { data, Fonte, type Salva } from "./Lettura";
+import { data, Fonte } from "./Fonte";
+import type { Salva } from "./Lettura";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 
 export function Metodo({ d }: { d: Edizione }) {
@@ -27,20 +28,30 @@ export function Metodo({ d }: { d: Edizione }) {
         </i>
         , §§ 9–10. La norma va verificata alla data di ogni fatto.
       </p>
-      <h3>Che cosa si può osservare</h3>
+      <h3>Che cosa provano gli atti</h3>
       <p>
-        Ogni scheda rientra in una sola fascia di copertura. Basta una fonte
-        puntuale o una misura descrittiva per avere un riscontro, anche
-        parziale. Se mancano entrambi, distinguiamo le verifiche interne dalle
-        lacune nelle fonti pubbliche. Il conteggio di una rubrica da solo non
-        basta.
+        <b>Riscontrato</b> · Le fonti documentano il passaggio indicato nella
+        domanda. Una liquidazione, per esempio, non prova un pagamento.
       </p>
       <p>
-        Le etichette di approfondimento si possono sovrapporre. Una procedura
-        può avere regole pubbliche e richiedere verifiche riservate. Le
-        criticità organizzative si riportano con fonte e periodo. Le indicazioni
-        in primo piano sono scelte di approfondimento, senza punteggi di
-        rischio.
+        <b>Da chiarire</b> · Date, codici o passaggi da riconciliare. Sono
+        possibili spiegazioni amministrative.
+      </p>
+      <p>
+        <b>Dati insufficienti</b> · Le fonti esaminate non permettono di
+        rispondere. Il fatto può essere avvenuto.
+      </p>
+      <p>
+        La mappa conta ogni scheda una volta. «Casi osservati» richiede almeno
+        un passaggio riscontrato o da chiarire. «Altre fonti» comprende regole,
+        dichiarazioni, atti e indicatori senza quel riscontro. Seguono lacune
+        pubbliche e verifiche interne.
+      </p>
+      <p>
+        La vista Casi conta gli abbinamenti tra controllo e unità. Ogni domanda
+        ha un proprio campione. Uno stesso CIG può essere osservato in più fasi.
+        I controlli si ricalcolano sugli archivi disponibili. La lettura dei
+        singoli documenti richiede verifica redazionale.
       </p>
       <h3>Inadempimenti accertati</h3>
       <p>
@@ -150,7 +161,7 @@ export function Fonti({ d, apri }: { d: Edizione; apri: Salva }) {
         <section className="po-edition">
           <div className="po-stats">
             {[
-              [attuale.conRiscontri, "Schede con riscontri"],
+              [attuale.conRiscontri, "Schede con atti o misure"],
               [attuale.documenti, "Fonti distinte per scheda"],
               [attuale.misure, "Letture quantitative"],
             ].map(([n, t]) => (
@@ -177,6 +188,11 @@ export function Fonti({ d, apri }: { d: Edizione; apri: Salva }) {
                   <b>{titolo(v.scheda)}</b>
                   <p>
                     {[
+                      v.casiEntrati && "Nuovi casi " + v.casiEntrati,
+                      v.casiUsciti && "Usciti dal campione " + v.casiUsciti,
+                      v.casiAggiornati && "Casi aggiornati " + v.casiAggiornati,
+                      v.casiConNuovoRiscontro &&
+                        "Di cui con nuovo riscontro " + v.casiConNuovoRiscontro,
                       v.documentiAggiunti &&
                         "Riferimenti aggiunti " + v.documentiAggiunti,
                       v.documentiRimossi &&
@@ -192,7 +208,8 @@ export function Fonti({ d, apri }: { d: Edizione; apri: Salva }) {
               ))}
               <p>
                 Una variazione di periodo, perimetro o denominatore apre una
-                nuova lettura. Il confronto misura le variazioni dell’archivio.
+                nuova lettura. I casi già presenti sono confrontati a parità di
+                regola e perimetro.
               </p>
             </>
           ) : (
@@ -226,9 +243,8 @@ export function Fonti({ d, apri }: { d: Edizione; apri: Salva }) {
         </select>
       </div>
       <p className="po-note">
-        I conteggi riguardano le righe della griglia. Testi, allegati o archivi
-        precedenti possono contenere altri atti. Il saldo fra due date non
-        rileva le sostituzioni a parità di numero.
+        Si contano solo le righe. Anche una rubrica vuota può avere allegati o
+        rimandi.
       </p>
       <div className="po-table">
         <div className="po-gridline po-label" aria-hidden>

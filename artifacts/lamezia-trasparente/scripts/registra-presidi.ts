@@ -13,6 +13,7 @@ if (
   dati.versione !== "0.4" ||
   dati.schede?.length !== 59 ||
   !dati.documenti?.length ||
+  !dati.prove?.length ||
   !dati.misure?.length
 )
   throw Error(
