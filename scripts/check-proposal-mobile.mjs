@@ -256,6 +256,30 @@ try {
   console.log("Mobile Chrome 390px: Open Data freshness card opens the airport detail and restores the same visible control on return.");
 
   await request(`${session}/url`, "POST", {
+    url: app + "/opendata/?tema=population-society#opendata-maggiore-perri",
+  });
+  const schoolActs = "#opendata-maggiore-perri";
+  await until("Maggiore Perri has a compact school reference before source links", () => run(`
+    const s = document.querySelector("${schoolActs}");
+    const top = s?.getBoundingClientRect().top;
+    return s?.innerText.includes("non attestano una data di riapertura") &&
+      s.querySelector("details")?.open === false &&
+      top >= 0 && top < innerHeight;
+  `));
+  await checkLayout(`${schoolActs} summary`);
+  await tap(`${schoolActs} summary`);
+  const schoolMain = `${schoolActs} a[href*="/display/292582"]`;
+  const schoolSupplement = `${schoolActs} a[href*="/display/292580"]`;
+  await until("Both Maggiore Perri sources are reachable after one tap", () => run(`
+    const s = document.querySelector("${schoolActs}");
+    return Boolean(s?.querySelector("details")?.open &&
+      s.innerText.includes("2.277,13 €") && s.innerText.includes("4.402,07 €"));
+  `));
+  await checkLayout(schoolMain);
+  await checkLayout(schoolSupplement);
+  console.log("Mobile Chrome 390px: Maggiore Perri separates technical advances and opens the two municipal decisions.");
+
+  await request(`${session}/url`, "POST", {
     url: app + "/opendata/?tema=population-society&dataset=lamezia-household-composition-2023",
   });
   const municipalHouseholds = 'section[aria-labelledby="municipal-households-reference"]';
