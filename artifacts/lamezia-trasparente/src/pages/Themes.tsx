@@ -32,6 +32,11 @@ import {
 } from "@/lib/civicAtlas";
 import { evidenceForTopic } from "@/lib/civicEvidence";
 import "./themes.css";
+import { MemoryPanel, RecordContext } from "@/components/territory/MemoryPanel";
+import { TerritoryBoard } from "@/components/territory/TerritoryBoard";
+import { comparisonUrl, profileUrl } from "@/components/territory/display";
+import { memoryGroups, inGroup, type MemoryGroup } from "@/lib/territoryMemory";
+import "@/components/territory/territoryMemory.css";
 
 const format = (n: number) => n.toLocaleString("it-IT");
 const day = new Intl.DateTimeFormat("it-IT", {
@@ -215,6 +220,7 @@ function Entry({
           </Link>
         </h3>
         {row.body && <p>{row.body}</p>}
+        <RecordContext row={row} />
         <div className="ct-tags">
           {row.themes.map((t) => (
             <button
@@ -375,6 +381,7 @@ function Explorer({
   const change: Change = (key, value) => {
     const params = new URLSearchParams(query);
     params.delete("pagina");
+    if (key !== "registro" && key !== "pagina") params.delete("registro");
     if (key === "anno") params.delete("mese");
     if (value) params.set(key, value);
     else params.delete(key);
@@ -392,7 +399,22 @@ function Explorer({
     rows.splice(rows.indexOf(selected), 1);
     rows.unshift(selected);
   }
-  const pages = Math.ceil(rows.length / size);
+  const place = Object.hasOwn(index.places, area) ? index.places[area] : null;
+  const group = query.get("registro") ?? "";
+  const selectedGroup =
+    place && Object.hasOwn(memoryGroups, group) ? (group as MemoryGroup) : null;
+  const shown = selectedGroup
+    ? rows.filter((row) => inGroup(row, selectedGroup))
+    : rows;
+  function openGroup(key: MemoryGroup) {
+    change("registro", key);
+    requestAnimationFrame(() => {
+      const target = document.getElementById("riferimenti");
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView?.({ block: "start" });
+    });
+  }
+  const pages = Math.ceil(shown.length / size);
   const page = Math.max(
     1,
     Math.min(pages, Math.trunc(Number(query.get("pagina"))) || 1),
@@ -430,9 +452,9 @@ function Explorer({
       areaChoices: alphabetical(locations),
     };
   }, [index]);
-  const place = Object.hasOwn(index.places, area) ? index.places[area] : null;
   const map = new URLSearchParams(query);
   map.delete("pagina");
+  map.delete("registro");
   map.set("menzioni", "1");
   const studies = evidenceForTopic(topic);
   const heading =
@@ -552,13 +574,21 @@ function Explorer({
             </p>
           )}
         </div>
-        {geocoded > 0 && (
+        {(geocoded > 0 || place) && (
           <Link href={"/atlante-territoriale?" + map}>
             <MapPinned size={18} aria-hidden />{" "}
             {mapped ? "Vedi sulla mappa" : "Apri l’Atlante territoriale"}
           </Link>
         )}
       </div>
+      {place && (
+        <MemoryPanel
+          index={index}
+          place={place}
+          query={query}
+          open={openGroup}
+        />
+      )}
       <div className="ct-phases" role="group" aria-label="Fase documentata">
         {Object.entries(civicPhases).map(([id, name]) => (
           <button
@@ -668,14 +698,26 @@ function Explorer({
           <Download size={15} aria-hidden /> Grafo JSON-LD
         </a>
       </details>
-      <div id="riferimenti" className="ct-head">
-        <h2>Riferimenti</h2>
+      <div id="riferimenti" tabIndex={-1} className="ct-head">
+        <h2>{selectedGroup ? memoryGroups[selectedGroup] : "Riferimenti"}</h2>
+        {selectedGroup && (
+          <button type="button" onClick={() => change("registro", "")}>
+            Tutti i riferimenti <X size={15} aria-hidden />
+          </button>
+        )}
         <span>
-          {rows.length ? (page - 1) * size + 1 : 0}–
-          {Math.min(page * size, rows.length)} di {format(rows.length)}
+          {shown.length ? (page - 1) * size + 1 : 0}–
+          {Math.min(page * size, shown.length)} di {format(shown.length)}
         </span>
       </div>
-      {!rows.length && (
+      {selectedGroup === "attenzione" &&
+        shown.some((r) => r.sessionEvidence) && (
+          <p className="ct-note">
+            I singoli punti sono elencati separatamente. La stessa seduta conta
+            una volta nell’indicatore.
+          </p>
+        )}
+      {!shown.length && (
         <div className="ct-empty">
           <p>
             {refreshing
@@ -685,7 +727,7 @@ function Explorer({
           <Link href="/temi">Mostra tutti i riferimenti</Link>
         </div>
       )}
-      {rows.slice((page - 1) * size, page * size).map((r) => (
+      {shown.slice((page - 1) * size, page * size).map((r) => (
         <Entry
           key={r.id}
           index={index}
@@ -802,23 +844,59 @@ function EditorialFallback() {
 
 export function Themes() {
   const search = useSearch();
+  const query = new URLSearchParams(search);
+  const board = query.get("vista") === "territori";
+  const id = query.get("luogo") || "";
   const { data, isError, refreshing } = useCivicAtlas();
   return (
     <CivicDirectory
       section="Territorio"
-      title="Atlante dei temi"
-      description="Esplora i luoghi citati negli atti, nelle proposte e nelle sedute del Comune."
+      title={board ? "Confronto territoriale" : "Atlante dei temi"}
+      description={
+        board
+          ? "Confronta l’attenzione amministrativa con le richieste civiche e con i residenti."
+          : "Esplora i luoghi citati negli atti, nelle proposte e nelle sedute del Comune."
+      }
       related={{
         label: "Atlante territoriale",
         href: "/atlante-territoriale?menzioni=1",
       }}
     >
       {data ? (
-        <Explorer
-          index={data}
-          query={new URLSearchParams(search)}
-          refreshing={refreshing}
-        />
+        <>
+          <nav className="ct tm-nav" aria-label="Viste dell’atlante">
+            <Link
+              href={profileUrl(query, id)}
+              aria-current={!board ? "page" : undefined}
+            >
+              Temi e documenti
+            </Link>
+            <Link
+              href={
+                board
+                  ? "/temi?" + query
+                  : comparisonUrl(
+                      query,
+                      Object.hasOwn(data.places, id)
+                        ? data.places[id]
+                        : undefined,
+                    )
+              }
+              aria-current={board ? "page" : undefined}
+            >
+              Confronta territori
+            </Link>
+          </nav>
+          {board ? (
+            <TerritoryBoard
+              index={data}
+              query={query}
+              refreshing={refreshing}
+            />
+          ) : (
+            <Explorer index={data} query={query} refreshing={refreshing} />
+          )}
+        </>
       ) : isError ? (
         <EditorialFallback />
       ) : (

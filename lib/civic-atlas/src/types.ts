@@ -1,4 +1,5 @@
 import type { CivicClassification, CivicPhase } from "./classification";
+import type { PopulationContext } from "./population";
 import type { GeoMatch } from "./geography";
 
 export const civicKinds = {
@@ -35,7 +36,19 @@ export type GeographicScope =
   | "generale"
   | "limitato"
   | "da_verificare";
+export type ProjectFunding = {
+  cup: string;
+  funded: number;
+  paid?: number;
+  asOf: string;
+  source: CivicSource;
+};
 export type CivicInput = {
+  funding?: ProjectFunding;
+  proponent?: string;
+  firstReported?: string;
+  reportStatus?: string;
+  sessionEvidence?: "agenda" | "reported" | "discussion" | "notice";
   /** Stable, namespaced identifier, e.g. proposta:<id>. */
   id: string;
   kind: CivicKind;
@@ -75,6 +88,7 @@ export type CivicRecord = Omit<
 export type CivicIndex = {
   version: string;
   sourceHash: string;
+  population?: PopulationContext;
   live?: {
     reports: boolean;
     themes: boolean;

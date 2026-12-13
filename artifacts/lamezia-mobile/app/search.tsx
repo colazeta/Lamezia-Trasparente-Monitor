@@ -31,7 +31,7 @@ type SectionEntry = {
 };
 
 const ALL_SECTIONS: SectionEntry[] = [
-  { title: "Atlante dei temi", subtitle: "Luoghi, argomenti e temi monitorati", icon: "map", href: "/themes", category: "Archivio" },
+  { title: "Atlante dei temi", subtitle: "Memoria amministrativa dei luoghi, temi ed equità territoriale", icon: "map", href: "/themes", category: "Archivio" },
   { title: "Appalti", subtitle: "Contratti e affidamenti pubblici", icon: "briefcase", href: "/contratti", category: "Appalti e risorse" },
   { title: "PNRR", subtitle: "Progetti Recovery Plan", icon: "trending-up", href: "/pnrr", category: "Appalti e risorse" },
   { title: "Delibere", subtitle: "Deliberazioni di Giunta e Consiglio", icon: "file-text", href: "/delibere", category: "Istituzioni" },

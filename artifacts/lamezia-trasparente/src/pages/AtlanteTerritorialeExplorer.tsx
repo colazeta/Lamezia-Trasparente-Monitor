@@ -36,6 +36,7 @@ import {
   CivicProfile,
   CivicSection,
   civicBounds,
+  uniqueCivicStreet,
   useCivicLayer,
 } from "@/components/atlas/CivicMapLayer";
 import { AreaDetail } from "@/components/atlas/AreaDetail";
@@ -849,7 +850,11 @@ function MapExplorer({
               }}
               onIndicator={choose}
               onLocality={(code) => {
-                if (civic.enabled && civic.index?.groups.has("loc:" + code)) {
+                if (
+                  civic.enabled &&
+                  civic.data &&
+                  Object.hasOwn(civic.data.places, "loc:" + code)
+                ) {
                   chooseCivic("loc:" + code);
                   return;
                 }
@@ -868,13 +873,9 @@ function MapExplorer({
               }}
               onStreet={(street) => {
                 const road =
-                  civic.enabled &&
-                  civic.index?.ranked.find(
-                    ({ place }) =>
-                      place.kind === "strada" && place.label === street.name,
-                  );
+                  civic.enabled && uniqueCivicStreet(civic.data, street.name);
                 if (road) {
-                  chooseCivic(road.place.id);
+                  chooseCivic(road.id);
                   return;
                 }
                 setPlace(null);

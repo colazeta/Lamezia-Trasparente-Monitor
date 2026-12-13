@@ -18,6 +18,28 @@ Ogni scheda espone il tipo di documento, la data disponibile, l’eventuale orga
 
 Le fasi qualificano il singolo riferimento. Un progetto può avere più atti con fasi e date diverse. Una liquidazione, la risoluzione di una segnalazione o l’assenza di aggiornamenti non certificano la fine dei lavori.
 
+## Memoria amministrativa ed equità territoriale
+
+Ogni luogo del repertorio ha una scheda, anche senza riferimenti. Lo zero indica ciò che risulta dalle fonti selezionate. `lib/civic-atlas/src/memory.ts` confronta luoghi dello stesso livello mantenendo i filtri documentali e togliendo solo `luogo` dal calcolo della base di confronto.
+
+| Misura | Calcolo |
+| --- | --- |
+| Atti e sedute | Un’unità per delibera, determina o altro atto. Ogni seduta di Consiglio o commissione con punti ufficiali o discussioni documentate conta una volta. L’ordine del giorno non prova la discussione. Sono escluse semplici convocazioni e ricostruzioni redazionali. |
+| Richieste civiche | Proposte e segnalazioni pubbliche distinte. Restano separati monitoraggi, impegni di mandato e rilevazioni dell’Atlante notturno. |
+| Attenzione e richieste | Quota di atti e sedute meno quota di richieste. Servono almeno due aree, cinque unità per ciascuna serie nel livello e almeno un atto, seduta o richiesta nell’area. |
+| Attenzione e residenti | Quota di atti e sedute meno quota di residenti. Entrambe le quote usano le stesse aree con popolazione osservata positiva, almeno due. |
+| Atti e sedute per 1.000 residenti | Attenzione ponderata dell’area × 1.000 / residenti osservati. Minimo 100 residenti nell’area. |
+
+Attenzione e richieste richiedono una localizzazione diretta. La scheda conserva ogni riferimento per intero. Per quote e tassi, un’unità che riguarda tre luoghi dello stesso livello pesa un terzo in ciascuno. Le due misure demografiche richiedono almeno cinque unità ponderate nelle aree con residenti. Le soglie limitano l’instabilità. Le quote con denominatore disponibile restano consultabili.
+
+Gli scarti sono in punti percentuali. Un valore positivo indica una quota di attenzione documentata superiore alla quota di confronto. La partecipazione e la copertura delle fonti possono variare tra aree. Lo scarto da solo non dimostra disparità nei servizi, fabbisogni insoddisfatti o esiti favorevoli.
+
+### Residenti e risorse
+
+`scripts/civic-population.ts` aggrega i [dati ISTAT](https://www.istat.it/notizia/dati-per-sezioni-di-censimento/) per sezione e località sui confini 2021. La base 2023 resta fissa anche filtrando gli atti per anno. Copre 246 sezioni su 317, con 67.240 residenti osservati, incluse le fasce 0–14 e 65+. I valori mancanti restano distinti dallo zero. Il confronto con il 2021 usa le 242 sezioni presenti in entrambe le edizioni. Le case sparse concorrono solo alle sezioni e al totale osservato comunale. Il dato congiunto di Nicastro e Sambiase resta alla località ISTAT. Si vedano i [controlli di copertura](../data-sources/istat-sezioni-censimento-lamezia-qa.md).
+
+Per i progetti comunali verificati, il CUP univoco e il soggetto attuatore collegano le quote PNRR ai [pagamenti cumulati di Italia Domani](https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data/pagamenti-dei-progetti-del-pnrr.html). Si somma una volta per CUP a parità di data di riferimento, indicando quanti progetti hanno pagamenti disponibili. Il filtro temporale seleziona schede, senza ricostruire flussi di cassa. Ogni luogo mostra l’intero importo del progetto multisito. Sommare gli importi tra luoghi duplicherebbe le risorse. I lotti conclusi si contano separatamente per CIG.
+
 ## Fonti e responsabilità
 
 - `scripts/civic-publications.ts` nel frontend proietta la vista pubblica dell’Albo, l’archivio delle delibere, i riscontri pubblici aggiuntivi e i progetti PNRR. Per gli oggetti oscurati conserva i soli dati di presentazione ammessi. I collegamenti temporanei dell’Albo cedono il posto al registro e agli estremi dell’atto.
@@ -66,18 +88,22 @@ Il sito ricostruisce tutto il corpus disponibile a ogni compilazione. Anche una 
 
 | Risorsa | Uso |
 | --- | --- |
-| `/data/atlante-civico.json` | Indice per applicazioni con versione, impronta della vista canonica, riferimenti, luoghi e sezioni. |
+| `/data/atlante-civico.json` | Indice per applicazioni con versione, impronta della vista canonica, riferimenti, luoghi, sezioni, copertura demografica e dati PNRR. |
 | `/data/atlante-civico.jsonld` | Grafo con identità pubbliche, concetti SKOS, fonti PROV, luoghi e asserzioni qualificate. |
-| `/temi?luogo=quartiere%3Anicastro` | Riferimenti e distribuzioni del quartiere. |
+| `/temi?luogo=quartiere%3Anicastro` | Memoria amministrativa, riferimenti e distribuzioni del quartiere. |
+| `/temi?vista=territori&livello=localita&misura=populationGap` | Confronto tra quote di attenzione e di residenti nelle località ISTAT. |
 | `/atlante-territoriale?menzioni=1&luogo=quartiere%3Anicastro` | Stesso luogo nella mappa. Entrambi gli atlanti accettano anche `argomento`, `tipo`, `anno`, `mese`, `fase`, `q` e `rif`. |
 
 ### Rigenerazione e controlli dalla radice
+
+Per aggiornare la popolazione, verificare insieme GeoJSON e metadati in `data/processed/territorio/` e le annualità in `civic-population.ts`. Per i fondi seguire la [procedura di riconciliazione PNRR](pnrr-pagamenti.md). Il comando `atlante` ricostruisce repertori, indice e grafo su tutto lo storico disponibile. Il sito ricalcola gli indicatori anche al cambio dei filtri o dei dati pubblici in linea.
 
 ```sh
 pnpm --filter @workspace/lamezia-trasparente run atlante
 node lib/civic-atlas/src/geo-registry.mjs --check
 node lib/civic-atlas/src/generate-geo-frames.mjs --check
 pnpm --filter @workspace/civic-atlas run test
+pnpm --filter @workspace/lamezia-mobile run test
 pnpm --filter @workspace/lamezia-trasparente run test src/test/civic-themes.test.tsx src/test/civic-live.test.ts src/test/civic-sessions.test.ts src/test/atlante-riferimenti.test.tsx
 pnpm run typecheck
 pnpm run build

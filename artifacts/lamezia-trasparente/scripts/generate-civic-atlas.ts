@@ -4,6 +4,9 @@ import snapshot from "../../../data/public/canonical/civic-snapshot.json";
 import { assertCivicPublicSnapshot } from "@workspace/publication-standardisation/canonical-public";
 import { buildCivicIndex } from "../../../lib/civic-atlas/src/index";
 import { geoFilters, geoMode } from "../../../lib/civic-atlas/src/query";
+import { populationContext } from "./civic-population";
+import { registeredPlaces } from "../../../lib/civic-atlas/src/geography";
+import { withGeoFrame } from "../../../lib/civic-atlas/src/geo-frames";
 import { civicGraph } from "../../../lib/civic-atlas/src/jsonld";
 import { civicOtherActs, sectionOfPoint } from "./civic-acts";
 import { civicPublications } from "./civic-publications";
@@ -32,7 +35,23 @@ const polygons = JSON.parse(
     "utf8",
   ),
 ).features;
+index.population = populationContext(polygons);
+const streetCounts = new Map<string, number>();
+for (const place of registeredPlaces()) {
+  index.places[place.id] ??= withGeoFrame(place);
+  if (place.id.startsWith("anncsu:"))
+    streetCounts.set(place.label, (streetCounts.get(place.label) ?? 0) + 1);
+}
+const housingRoads = JSON.parse(
+  readFileSync(new URL("../src/data/casa/micro.json", import.meta.url), "utf8"),
+).roads;
 for (const p of Object.values(index.places)) {
+  if (
+    p.id.startsWith("anncsu:") &&
+    streetCounts.get(p.label) === 1 &&
+    Object.hasOwn(housingRoads, p.label)
+  )
+    index.places[p.id] = { ...p, housingStreet: true };
   if (
     p.kind !== "edificio" ||
     p.precision !== "punto" ||
@@ -81,6 +100,9 @@ emit("jsonld", civicGraph(index));
 console.log("Atlante civico", {
   inputs: rows.length,
   references: index.records.length,
+  profiles: Object.keys(index.places).length,
+  denominators: Object.keys(index.population.byPlace).length,
+  fundedProjects: index.records.filter((r) => r.funding).length,
   georeferenced: index.records.filter((r) => r.placeIds.length).length,
   fromReferences: index.records.filter((r) => geoMode(r) === "collegato")
     .length,

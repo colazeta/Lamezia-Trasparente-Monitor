@@ -306,11 +306,11 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/temi",
         label: "Atlante dei temi",
-        description: "Atti, proposte e interventi per luogo, tema e periodo.",
+        description: "Memoria amministrativa e confronto tra territori, per tema e periodo.",
         icon: FileSearch,
         state: "available",
         visibility: "primary",
-        keywords: "temi argomenti categorie menzioni quartieri frazioni strade interventi documenti",
+        keywords: "temi argomenti categorie menzioni quartieri frazioni strade interventi documenti equità territoriale attenzione amministrativa",
       },
       {
         href: "/atlante-territoriale",

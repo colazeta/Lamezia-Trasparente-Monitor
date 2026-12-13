@@ -14,6 +14,7 @@ import {
   getProposalOfficialPaSubjects,
   PUBLIC_PROPOSALS,
   type PublicProposal,
+  type ProposalEvent,
 } from "../src/data/propostePubbliche";
 import { getProposalGeography } from "../src/data/proposalGeography";
 import {
@@ -175,6 +176,7 @@ function agenda(s: CouncilSessionV0): CivicInput[] {
         id: `seduta:${s.id}`,
         kind: s.kind === "commission" ? "commissione" : "consiglio",
         title: s.title.value,
+        sessionEvidence: "notice",
         date: scheduledDay(s),
         href: `/convocazioni/${s.id}`,
         sources: [
@@ -209,6 +211,7 @@ function agenda(s: CouncilSessionV0): CivicInput[] {
       return {
         id,
         geoHints: agendaGeography(id, title, sources),
+        sessionEvidence: official ? "agenda" : "reported",
         kind: s.kind === "commission" ? "commissione" : "consiglio",
         title,
         body: [
@@ -250,6 +253,40 @@ function stableSources(row: CivicInput): CivicInput {
     return { label: source.label, url: ALBO_DELIBERE_URL };
   });
   return { ...row, sources, relations: [...links] };
+}
+
+// Use only the principal public attribution from the reviewed proposal.
+// Co-signatures lack their own role field. A private petitioner, a named
+// supporter or a spokesperson is never turned into a public office holder.
+function proposalProponent(p: PublicProposal): string | undefined {
+  const name = p.promoter.trim();
+  if (!name || /@|https?:|[\r\n]/i.test(name)) return undefined;
+  switch (p.promoterType) {
+    case "consigliere":
+    case "associazione":
+    case "categoria":
+      return name;
+    case "amministrazione":
+      return /\b(?:sindac[oa]|assessor[ea]|giunta|comune di)\b/i.test(name)
+        ? name
+        : undefined;
+    case "forza_politica": {
+      // The public political label may name an individual without a public
+      // mandate. Retain the declared affiliation only, not a party endorsement.
+      const match =
+        /(?:\((UDC|PD Lamezia)\)| — (Forza Italia Lamezia Terme|Partito Democratico di Lamezia Terme))$/u.exec(
+          name,
+        );
+      if (match) return "Esponente · " + (match[1] ?? match[2]);
+      return /^(?:Grupp[oi] (?:consiliar[ei]|territoriale)|Commissione Sanità PD|Movimento Territorio e Lavoro|Fratelli d'Italia|I Liberali Lamezia Terme|La Casa di Vetro|Nuovo CDU|Progetto Civico Italia|Lamezia Bene Comune|Azione Lamezia Terme|Italia delle Identità|Giovani Democratici|Partito della Rifondazione Comunista)(?:\s|$)/u.test(
+        name,
+      )
+        ? name
+        : undefined;
+    }
+    default:
+      return undefined;
+  }
 }
 
 function proposalInput(p: PublicProposal, sourceUrl: string): CivicInput {
@@ -332,6 +369,7 @@ function proposalInput(p: PublicProposal, sourceUrl: string): CivicInput {
       .filter(Boolean)
       .join(" · "),
     themeIds: getProposalOfficialPaSubjects(p).map(({ code }) => `pa:${code}`),
+    proponent: proposalProponent(p),
     body: p.institutionalRecipient,
     date: p.firstSeen,
     href: proposalDossierHref(p.id),
@@ -346,6 +384,47 @@ function proposalInput(p: PublicProposal, sourceUrl: string): CivicInput {
     phaseEvidence:
       "Proposta alla prima emersione pubblica. Gli sviluppi successivi sono nel dossier.",
   };
+}
+
+// Bind a discussion only to an identified sitting. Neither an equal date
+// nor a shared title is enough. Sources describing a second call can refer
+// to the same dossier even though its header gives the first call's date.
+function discussionMatches(s: CouncilSessionV0, event: ProposalEvent) {
+  const day = scheduledDay(s);
+  const sameSource = s.contextResearch.articles.find(
+    (a) => a.relationship === "same_session" && a.url === event.sourceUrl,
+  );
+  if (sameSource && (!day || event.date === day)) return true;
+  if (
+    sameSource?.publishedAt === event.date &&
+    event.id === "polizia-locale-mobilita-serratore-vescio-2026-discussione" &&
+    event.date === "2026-10-12" &&
+    s.id === "albo-2026-3221-consiglio-comunale-2026-10-09" &&
+    day === "2026-10-09" &&
+    s.scheduledAt.limit?.includes(
+      "seconda convocazione è fissata al 12 ottobre 2026",
+    ) &&
+    s.agenda.value?.some((t) =>
+      t.includes("mobilità per agenti di Polizia Locale"),
+    )
+  )
+    return true;
+  // The published editorial reconstruction names the ex cinema specifically.
+  // The Teatro comunale Grandinetti in a different item is a separate venue.
+  return (
+    event.id === "grandinetti-mozione-approvata-13-agosto" &&
+    event.sourceUrl ===
+      "https://www.lameziaterme.it/ex-cinema-grandinetti-vescio-mozione-da-primi-risultati/" &&
+    event.date === "2026-08-13" &&
+    day === event.date &&
+    s.id === "albo-2026-2673-consiglio-comunale" &&
+    s.contextResearch.editorialAgenda?.some(
+      (item) =>
+        item.title.includes("ex Cinema Grandinetti") &&
+        item.confidence === "high" &&
+        item.sourceUrls.length >= 2,
+    ) === true
+  );
 }
 
 export function civicSessions(): CivicInput[] {
@@ -396,16 +475,13 @@ export function civicSessions(): CivicInput[] {
       const linked = sessions.filter(
         (s) =>
           (s.kind === "council") === (organ === "consiglio") &&
-          (!scheduledDay(s) || event.date === scheduledDay(s)) &&
-          s.contextResearch.articles.some(
-            (a) =>
-              a.relationship === "same_session" && a.url === event.sourceUrl,
-          ),
+          discussionMatches(s, event),
       );
       const session = linked.length === 1 ? linked[0] : null;
       discussions.set(event.id, {
         id: `discussione:${event.id}`,
         kind: organ,
+        sessionEvidence: "discussion",
         title: `Discussione · ${proposal.title}`,
         date: event.date,
         body:

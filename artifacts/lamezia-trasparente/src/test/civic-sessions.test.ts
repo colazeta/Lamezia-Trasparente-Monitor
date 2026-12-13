@@ -52,6 +52,70 @@ describe("Pubblicazione di sedute e proposte nell’atlante", () => {
     }
   });
 
+  it("espone solo l’attribuzione principale pubblica delle proposte senza identificare cittadini o firmatari", () => {
+    for (const p of PUBLIC_PROPOSALS as readonly PublicProposal[]) {
+      const row = byId.get("proposta:" + p.id);
+      if (!row) continue;
+      if (
+        p.promoterType === "cittadino_comitato" ||
+        p.promoterType === "altro"
+      ) {
+        expect(row.proponent).toBeUndefined();
+      } else if (
+        p.promoterType === "consigliere" ||
+        p.promoterType === "associazione"
+      ) {
+        expect(row.proponent).toBe(p.promoter);
+      }
+    }
+    const group = byId.get(
+      "proposta:teatro-costabile-cronoprogramma-progetto-civico-2026",
+    );
+    expect(group?.proponent).toBe("Progetto Civico Italia — Lamezia Terme");
+    const person = (PUBLIC_PROPOSALS as readonly PublicProposal[]).find(
+      (p) => p.promoterId === "domenico-taverna-pd-lamezia",
+    )!;
+    expect(byId.get("proposta:" + person.id)?.proponent).toBe(
+      "Esponente · PD Lamezia",
+    );
+    expect(
+      rows.filter((r) => r.kind !== "proposta").every((r) => !r.proponent),
+    ).toBe(true);
+  });
+
+  it("assegna la provenienza di ogni riferimento consiliare e distingue la seconda convocazione", () => {
+    for (const r of rows.filter(
+      (r) => r.kind === "consiglio" || r.kind === "commissione",
+    )) {
+      const evidence = r.id.startsWith("discussione:")
+        ? "discussion"
+        : r.id.includes(":odg:")
+          ? "agenda"
+          : r.id.includes(":ricostruzione:")
+            ? "reported"
+            : "notice";
+      expect(r.sessionEvidence).toBe(evidence);
+      if (evidence === "discussion") expect(r.phase).toBe("menzione");
+    }
+    const october = byId.get(
+      "discussione:polizia-locale-mobilita-serratore-vescio-2026-discussione",
+    )!;
+    expect(october.date).toBe("2026-10-12");
+    expect(october.relations).toContain(
+      "seduta:albo-2026-3221-consiglio-comunale-2026-10-09",
+    );
+    const cinema = byId.get(
+      "discussione:grandinetti-mozione-approvata-13-agosto",
+    )!;
+    expect(cinema.relations).toContain(
+      "seduta:albo-2026-2673-consiglio-comunale",
+    );
+    expect(resolveGeography(cinema.title).map((p) => p.id)).toEqual([
+      "edificio:ex-cinema-grandinetti",
+    ]);
+    expect(cinema.phaseEvidence).toContain("Non certifica");
+  });
+
   it("distingue la portata comunale dai luoghi citati in una misura puntuale", () => {
     const transport = byId.get(
       "proposta:trasporto-pubblico-serale-progetto-civico-italia-2026",

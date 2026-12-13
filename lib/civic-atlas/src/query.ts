@@ -122,6 +122,7 @@ export function filterAtlas(data: CivicIndex, query: URLSearchParams) {
         [
           row.title,
           row.body,
+          row.proponent,
           ...identity(row),
           ...(row.relations ?? []),
           ...row.themes.map((t) => t.label),

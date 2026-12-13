@@ -3,6 +3,14 @@ import { divIcon } from "leaflet";
 import { Marker, type MarkerProps, Tooltip, useMap } from "react-leaflet";
 import { ArrowUpRight, MapPin, X } from "lucide-react";
 import { Link } from "wouter";
+import { territoryProfile } from "@/lib/territoryMemory";
+import {
+  comparisonUrl,
+  dateLabel,
+  euros,
+  gapText,
+  indicators,
+} from "@/components/territory/display";
 import {
   civicKinds,
   civicPhases,
@@ -47,6 +55,17 @@ export function civicBounds(place: GeoMatch): [Point, Point] | null {
     [lat - 0.003, lon - 0.003],
     [lat + 0.003, lon + 0.003],
   ];
+}
+
+// Search results carry a name and a frame, but no ANNCSU identifier.
+// Check the full register before applying any document filters: two streets
+// may share a name even if only one of them has references.
+export function uniqueCivicStreet(data: CivicIndex | undefined, name: string) {
+  if (!data) return;
+  const matches = Object.values(data.places).filter(
+    (place) => place.id.startsWith("anncsu:") && place.label === name,
+  );
+  return matches.length === 1 ? matches[0] : undefined;
 }
 
 function parameters(filters: Filters, id = "") {
@@ -289,6 +308,11 @@ export function CivicControls({ model, choose }: Controls) {
             </Link>
           </>
         ))}
+      {!model.selected && (
+        <Link className={link} href={comparisonUrl(parameters(filters))}>
+          Confronta i territori <ArrowUpRight aria-hidden size={16} />
+        </Link>
+      )}
     </div>
   );
 }
@@ -305,10 +329,12 @@ export function CivicMarkers({ model, choose }: Controls) {
       map.off("zoomend", update);
     };
   }, [map]);
-  const { index, selectedId } = model;
+  const { index, selectedId, selected: place } = model;
   const markers = useMemo(() => {
     if (!index) return [];
-    const selected = index.groups.get(selectedId);
+    const selected =
+      index.groups.get(selectedId) ??
+      (place && { place, point: centre(place), records: [] });
     const ranked = selected
       ? [selected, ...index.ranked.filter((item) => item !== selected)]
       : index.ranked;
@@ -344,7 +370,7 @@ export function CivicMarkers({ model, choose }: Controls) {
       }) as unknown as MarkerProps["icon"];
       return [{ point, id: place.id, title, icon }];
     });
-  }, [index, map, zoom, selectedId]);
+  }, [index, map, zoom, selectedId, place]);
   return (
     <>
       {markers.map(({ point, id, title, icon }) => (
@@ -375,6 +401,94 @@ export function CivicMarkers({ model, choose }: Controls) {
   );
 }
 
+const counts = ["attention", "requests", "delivered"] as const;
+
+function MemorySnapshot({
+  data,
+  filters,
+  place,
+}: {
+  data: CivicIndex;
+  filters: Filters;
+  place: GeoMatch;
+}) {
+  const memory = useMemo(
+    () => territoryProfile(data, parameters(filters), place.id),
+    [data, filters, place.id],
+  );
+  const gaps = [
+    ["residenti", memory.populationGap],
+    ["richieste", memory.demandGap],
+  ] as const;
+  const hasGap = gaps.some(([, value]) => value != null);
+  if (
+    memory.linked === memory.records.length &&
+    !memory.delivered &&
+    memory.funded == null
+  )
+    return null;
+  return (
+    <div className="my-2 rounded-xl bg-muted/50 p-2.5">
+      <dl className="grid grid-cols-3 gap-x-1 text-center leading-4">
+        {counts.map((key) => (
+          <div
+            key={key}
+            className="flex min-w-0 flex-col-reverse justify-end gap-1"
+          >
+            <dt>{indicators[key]}</dt>
+            <dd className="font-display text-lg font-bold leading-6">
+              {integer(memory[key])}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {memory.funded != null && (
+        <p className="mt-2 flex flex-wrap items-baseline justify-between gap-x-2 border-t border-border pt-1.5">
+          {indicators.funded} <strong>{euros(memory.funded)}</strong>
+        </p>
+      )}
+      {hasGap && (
+        <div className="mt-2 border-t border-border pt-1.5">
+          <p className="font-semibold">Quota di attenzione</p>
+          {gaps.map(([label, n]) =>
+            n == null ? null : (
+              <p className="flex flex-wrap justify-between gap-x-1" key={label}>
+                Rispetto alla quota di {label}
+                <strong className="whitespace-nowrap">{gapText(n)}</strong>
+              </p>
+            ),
+          )}
+        </div>
+      )}
+      <details className="mt-1 text-muted-foreground">
+        <summary className="min-h-9 cursor-pointer py-2 underline">
+          Come leggere i valori
+        </summary>
+        <p>
+          Atti, sedute e richieste civiche (proposte e segnalazioni) contano una
+          sola volta e solo con riferimenti diretti. L’ordine del giorno non
+          prova la discussione. Per i lotti serve un riscontro di ultimazione.
+        </p>
+        {memory.funded != null && (
+          <p className="mt-1">
+            Importo PNRR complessivo dei progetti collegati
+            {memory.asOf && " al " + dateLabel(memory.asOf)}. Può includere
+            altre zone e non misura la spesa nel periodo.
+          </p>
+        )}
+        {hasGap && (
+          <p className="mt-1">
+            Lo scarto in punti percentuali (p.p.) è la quota di atti e sedute
+            meno quella dei residenti o delle richieste. Se un atto, una seduta
+            o una richiesta riguarda più aree dello stesso livello, il suo peso
+            si divide tra loro.
+          </p>
+        )}
+      </details>
+    </div>
+  );
+}
+
 function Summary({ model, place }: { model: Model; place: GeoMatch }) {
   const records = model.index?.groups.get(place.id)?.records ?? [];
   const [shown, setShown] = useState(4);
@@ -389,15 +503,23 @@ function Summary({ model, place }: { model: Model; place: GeoMatch }) {
   return (
     <div className="text-xs leading-5 tabular-nums">
       <div aria-live="polite">
+        <h3 className="font-semibold">Memoria amministrativa</h3>
         <strong className="font-display text-xl">
           {integer(records.length)}{" "}
           {records.length === 1 ? "riferimento" : "riferimenti"}
         </strong>
         <p className="break-all">{model.interpretation}</p>
       </div>
+      {records.length > 0 && model.data && (
+        <MemorySnapshot data={model.data} filters={filters} place={place} />
+      )}
+      <Link href={comparisonUrl(parameters(filters), place)} className={link}>
+        Confronta i territori <ArrowUpRight size={16} aria-hidden />
+      </Link>
       <p className="mt-1 text-muted-foreground">
-        Un documento conta una volta per luogo, incluse le aree collegate. Una
-        citazione da sola non attesta un intervento.
+        {records.length
+          ? "Ogni riferimento conta una volta per luogo. Una citazione da sola non attesta un intervento."
+          : "L’assenza di riferimenti nella selezione non esclude interventi sul territorio."}
       </p>
       {linked > 0 && (
         <div className="flex flex-wrap gap-x-3">
@@ -569,16 +691,17 @@ export function CivicProfile({
       >
         {place ? (
           <>
-            <p className="mb-2 text-muted-foreground">
-              {place.kind === "localita" ? "località" : place.kind} ·{" "}
-              {centre(place)
-                ? place.precision === "punto"
-                  ? "Punto di riferimento"
-                  : place.precision === "inquadratura"
-                    ? "Inquadratura indicativa"
-                    : "Posizione indicativa"
-                : "Posizione non disponibile"}{" "}
-              ·{" "}
+            <details className="mb-2 text-muted-foreground">
+              <summary className="cursor-pointer py-1.5">
+                {place.kind === "localita" ? "località" : place.kind} ·{" "}
+                {centre(place)
+                  ? place.precision === "punto"
+                    ? "Punto di riferimento"
+                    : place.precision === "inquadratura"
+                      ? "Inquadratura indicativa"
+                      : "Posizione indicativa"
+                  : "Posizione non disponibile"}
+              </summary>
               {place.sourceUrl ? (
                 <a className="underline" href={place.sourceUrl}>
                   {place.source}
@@ -595,7 +718,7 @@ export function CivicProfile({
                   </a>
                 </>
               )}
-            </p>
+            </details>
             <Summary
               key={JSON.stringify(model.filters)}
               model={model}
@@ -628,13 +751,14 @@ export function CivicSection({
       </p>
     );
   const id = "sez:" + section;
+  const place = data.places[id];
   const exact = index.groups.get(id);
   const broader = (data.sections[section] ?? []).filter(
     (key) => key !== id && index.groups.has(key),
   );
   return (
     <div className="mt-3 rounded-xl border border-border p-3 text-xs leading-5">
-      <h3 className="font-semibold">Documenti e temi</h3>
+      <h3 className="font-semibold">Memoria amministrativa</h3>
       {exact ? (
         <button
           className={link + " w-full"}
@@ -667,10 +791,21 @@ export function CivicSection({
       })}
       <Link
         className={link}
-        href={themesHref(model.filters, exact ? id : broader[0])}
+        href={themesHref(model.filters, place?.id ?? broader[0])}
       >
-        Atlante dei temi <ArrowUpRight size={16} aria-hidden />
+        {place
+          ? "Scheda della sezione nell’Atlante dei temi"
+          : "Atlante dei temi"}{" "}
+        <ArrowUpRight size={16} aria-hidden />
       </Link>
+      {place && (
+        <Link
+          className={link}
+          href={comparisonUrl(parameters(model.filters), place)}
+        >
+          Confronta le sezioni <ArrowUpRight size={16} aria-hidden />
+        </Link>
+      )}
     </div>
   );
 }

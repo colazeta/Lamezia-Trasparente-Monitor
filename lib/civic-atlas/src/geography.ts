@@ -34,6 +34,7 @@ export type GeoMatch = {
   loc21?: string;
   sectionId?: string;
   street?: SiteStreet;
+  housingStreet?: boolean;
   /** A frame is for navigation only. No spatial join from a frame or centroid. */
   precision?: "punto" | "centroide" | "inquadratura";
   bounds?: GeoBounds;
@@ -44,6 +45,12 @@ export type GeoMatch = {
 type Confidence = GeoMatch["confidence"];
 const rank = { alta: 3, media: 2, bassa: 1 };
 const directory = new Map<string, GeoMatch>();
+
+// Empty profiles are part of the gazetteer too. Presence in the directory
+// never creates a mention. Enumerate once, in the static build only.
+export function registeredPlaces(): Iterable<GeoMatch> {
+  return directory.values();
+}
 
 export function geoEntity(id: string): GeoMatch | undefined {
   return directory.get(id);

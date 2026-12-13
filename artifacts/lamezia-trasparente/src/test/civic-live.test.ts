@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import type {
+  Report,
   MonitoringReport,
   FundamentalAct,
 } from "@workspace/api-client-react";
@@ -33,6 +34,58 @@ const published = {
 } as MonitoringReport;
 
 describe("Rinnovo dell’indice pubblico", () => {
+  it("espone la prima emersione valida e l’esito pubblico senza dedurre il completamento di opere", () => {
+    const report = {
+      id: 402,
+      title: "Riparazione marciapiedi",
+      category: "viabilita",
+      location: "Sambiase",
+      publicEmergenceDate: "2025-08-03T00:00:00.000Z",
+      publishedAt: "2026-01-15T12:00:00.000Z",
+      createdAt: "2025-01-05",
+      outcome: "risolta",
+      description: "Appunto personale",
+      status: "presa_in_carico",
+    } as Report;
+    const entries = liveInputs(
+      [
+        report,
+        { ...report, id: 403, publicEmergenceDate: "2025-02-31" },
+        {
+          ...report,
+          id: 404,
+          publicEmergenceDate: "2026-12-31",
+          outcome: "parzialmente_risolta",
+        },
+        { ...report, id: 405, publishedAt: null },
+        { ...report, id: 406, location: "abitazione in via Garibaldi" },
+        { ...report, id: 407, outcome: "nota privata" as Report["outcome"] },
+      ],
+      [],
+    );
+    expect(entries).toHaveLength(5);
+    const index = buildCivicIndex(entries, "test");
+    const row = (id: number) =>
+      index.records.find((r) => r.id === "segnalazione:" + id)!;
+    expect(row(402)).toMatchObject({
+      date: "2025-08-03",
+      firstReported: "2025-08-03",
+      reportStatus: "Risolta",
+      phase: "menzione",
+    });
+    for (const id of [403, 404, 406]) {
+      expect(row(id).date).toBe("2026-01-15");
+      expect(row(id).firstReported).toBeUndefined();
+    }
+    expect(row(404).reportStatus).toBe("Parzialmente risolta");
+    expect(row(406).reportStatus).toBeUndefined();
+    expect(row(406).placeIds).toEqual([]);
+    expect(row(407).reportStatus).toBeUndefined();
+    expect(JSON.stringify(index.records)).not.toMatch(
+      /Appunto personale|presa_in_carico|nota privata|Garibaldi|2025-01-05/,
+    );
+  });
+
   it("collega soltanto monitoraggi pubblicati e schede manuali con un allegato", () => {
     const act = {
       source: "manual",
@@ -66,6 +119,8 @@ describe("Rinnovo dell’indice pubblico", () => {
     ]);
     expect(records[0].placeIds).toContain("quartiere:nicastro");
     expect(records[0].phase).toBe("menzione");
+    expect(records[0].reportStatus).toBe("Monitoraggio pubblicato");
+    expect(records[0].firstReported).toBeUndefined();
     expect(records[1].href).toBe("/atti-fondamentali#atto-bilancio");
     expect(JSON.stringify(records)).not.toMatch(
       /Note riservate|Nome non indicizzato/,
@@ -84,9 +139,26 @@ describe("Rinnovo dell’indice pubblico", () => {
       ],
       "test",
     );
+    base.population = {
+      byPlace: {},
+      source: { url: "/dati", label: "Prova" },
+      city: {
+        population: 100,
+        previous: 103,
+        children: 20,
+        seniors: 30,
+        sections: 1,
+        covered: 1,
+        previousCovered: 1,
+        matched: 1,
+        comparablePopulation: 100,
+        comparablePrevious: 103,
+      },
+    };
     apis.listThemes.mockRejectedValueOnce(new Error("assente"));
     apis.listMonitoringReports.mockResolvedValueOnce([published]);
     const refreshed = await refreshAtlas(base, new AbortController().signal);
+    expect(refreshed.population).toBe(base.population);
     expect(refreshed.records.map((r) => r.id)).toEqual([
       "monitoraggio:700",
       "atto:1",

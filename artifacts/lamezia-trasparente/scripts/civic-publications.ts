@@ -367,6 +367,55 @@ function projectGeography(
   return { geoHints, citywide };
 }
 
+// Only the PNRR shares belong in this projection. The national snapshot is
+// cumulative at referenceDate, never a transaction on the publication date.
+// The caller has already checked CUP uniqueness in the municipal register.
+export function projectFunding(
+  project: Pick<
+    LameziaPnrrStaticProject,
+    "cup" | "attuatore" | "verification_status"
+  >,
+  entries: readonly Pick<
+    (typeof payments.projects)[number],
+    "cup" | "implementer" | "fundedPnrr" | "paidPnrr"
+  >[] = payments.projects,
+): CivicInput["funding"] {
+  const cup = clean(project.cup).toUpperCase();
+  const implementer = clean(project.attuatore).toLowerCase();
+  if (
+    project.verification_status !== "official_municipal_project_page" ||
+    !/^[A-Z]\d{2}[A-Z]\d{11}$/.test(cup) ||
+    !implementer
+  )
+    return undefined;
+  const matches = entries.filter((row) => clean(row.cup).toUpperCase() === cup);
+  if (matches.length !== 1) return undefined;
+  const {
+    implementer: authority,
+    fundedPnrr: funded,
+    paidPnrr: paid,
+  } = matches[0];
+  // Same case-insensitive comparison as scripts/pnrr/project_payments.py.
+  if (
+    clean(authority).toLowerCase() !== implementer ||
+    !Number.isFinite(funded) ||
+    funded <= 0
+  )
+    return undefined;
+  return {
+    cup,
+    funded,
+    ...(paid != null && Number.isFinite(paid) && paid >= 0 && paid <= funded
+      ? { paid }
+      : {}),
+    asOf: payments.referenceDate,
+    source: {
+      label: "Italia Domani · " + payments.referenceDate + " · CUP " + cup,
+      url: payments.sourceUrl,
+    },
+  };
+}
+
 function projects(snapshot: CivicPublicSnapshot): CivicInput[] {
   const data = snapshot.pnrr.projects as unknown as LameziaPnrrStaticProject[];
   const evidence = new Set(snapshot.pnrr.albo_evidence.map((row) => row.id));
@@ -377,13 +426,7 @@ function projects(snapshot: CivicPublicSnapshot): CivicInput[] {
       data.filter((p) => clean(p.cup).toUpperCase() === cup).length === 1;
     const { name, topic } = describeProject(project);
     const area = unique ? projectGeography(project, cup) : undefined;
-    const funds = unique ? payments.projects.filter((p) => p.cup === cup) : [];
-    // Neither the project budget nor its payments or CUP status establish
-    // that the intervention has been delivered. Match the implementer too.
-    const funded =
-      funds.length === 1 &&
-      funds[0].implementer === project.attuatore &&
-      funds[0].fundedPnrr > 0;
+    const funding = unique ? projectFunding(project) : undefined;
     return {
       id: unique ? "progetto:" + cup : "progetto:pnrr:" + project.source_id,
       aliases: unique ? ["progetto:pnrr:" + project.source_id] : [],
@@ -392,6 +435,7 @@ function projects(snapshot: CivicPublicSnapshot): CivicInput[] {
       title: name,
       text: project.title,
       ...area,
+      ...(funding ? { funding } : {}),
       date: project.published_at,
       href: unique ? "/pnrr/" + cup : "/pnrr",
       themeIds: topic ? [topic] : [],
@@ -412,19 +456,13 @@ function projects(snapshot: CivicPublicSnapshot): CivicInput[] {
               },
             ]
           : []),
-        ...(funded
-          ? [
-              {
-                label: "Italia Domani · " + payments.referenceDate,
-                url: payments.sourceUrl,
-              },
-            ]
-          : []),
+        ...(funding ? [funding.source] : []),
       ],
-      phase: funded ? "finanziato" : "menzione",
-      phaseEvidence: funded
+      // Neither a payment nor the funding of a project establishes delivery.
+      phase: funding ? "finanziato" : "menzione",
+      phaseEvidence: funding
         ? "Finanziamento PNRR registrato per il CUP al " +
-          payments.referenceDate +
+          funding.asOf +
           ". La data della scheda è quella di pubblicazione."
         : "Il progetto compare nel registro comunale. Fase da verificare.",
     };

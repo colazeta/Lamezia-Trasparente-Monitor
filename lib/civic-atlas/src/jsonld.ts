@@ -55,6 +55,14 @@ export function civicGraph(data: CivicIndex) {
         "@id": iri("luogo", p.id),
         "@type": "lt:PlaceIdentity",
         "dct:title": p.label,
+        "lt:censusContext": data.population?.byPlace[p.id]
+          ? {
+              "lt:residents2023": data.population.byPlace[p.id].population,
+              "lt:coveredSections2023": data.population.byPlace[p.id].covered,
+              "lt:totalSections": data.population.byPlace[p.id].sections,
+              "prov:wasDerivedFrom": { "@id": data.population.source.url },
+            }
+          : undefined,
         "dct:identifier": p.id,
         "lt:siteStreet": p.street
           ? {
@@ -89,6 +97,20 @@ export function civicGraph(data: CivicIndex) {
         "dct:identifier": [r.id, ...(r.aliases ?? [])],
         "dct:title": r.title,
         "dct:date": r.date,
+        "lt:sessionEvidence": r.sessionEvidence,
+        "lt:proponent": r.proponent,
+        "lt:firstReported": r.firstReported,
+        "lt:reportStatus": r.reportStatus,
+        "lt:projectFunding": r.funding
+          ? {
+              "dct:identifier": r.funding.cup,
+              "schema:currency": "EUR",
+              "lt:fundedPNRR": r.funding.funded,
+              "lt:paidPNRR": r.funding.paid,
+              "dct:date": r.funding.asOf,
+              "prov:wasDerivedFrom": { "@id": r.funding.source.url },
+            }
+          : undefined,
         "schema:url": { "@id": r.href },
         "prov:wasDerivedFrom": r.sources.map((s) => ({ "@id": s.url })),
         "dct:relation": r.relations?.map((id) => ref(canonical.get(id) ?? id)),

@@ -24,8 +24,27 @@ import {
   reconcileGeography,
 } from "../../../../lib/civic-atlas/src";
 
-const isoDay = (date: string | null | undefined) =>
-  date && Number.isFinite(Date.parse(date)) ? date.slice(0, 10) : null;
+function isoDay(date: string | null | undefined) {
+  if (
+    typeof date !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(date) ||
+    !Number.isFinite(Date.parse(date))
+  )
+    return null;
+  const day = date.slice(0, 10);
+  return new Date(day).toISOString().slice(0, 10) === day ? day : null;
+}
+
+// Mirror the public register's outcome labels. Workflow and moderation
+// fields are distinct from the user-visible outcome of a report.
+const reportOutcomes: Record<Report["outcome"], string> = {
+  aperta: "Aperta",
+  risolta: "Risolta",
+  parzialmente_risolta: "Parzialmente risolta",
+  non_risolta: "Non risolta",
+  non_verificabile: "Non verificabile",
+  archiviata: "Archiviata",
+};
 
 // Never inspect form drafts, identities, free-form descriptions, or legacy
 // transcripts. A resolved report cannot establish delivery of public works.
@@ -37,10 +56,11 @@ export function liveInputs(
 ): CivicInput[] {
   const inputs: CivicInput[] = [];
   for (const r of reports) {
+    const published = isoDay(r?.publishedAt);
     if (
       !r ||
       !Number.isSafeInteger(r.id) ||
-      !isoDay(r.publishedAt) ||
+      !published ||
       typeof r.title !== "string" ||
       !r.title.trim()
     )
@@ -50,11 +70,20 @@ export function liveInputs(
       /@|\b(?:minori|vittima|famiglia|abitazione|domicilio|privat[oa]|residenza|assistenza|disabili|violenza|sanitari[oa]|paziente|civico|n[.]?\s*\d+)\b/iu.test(
         r.title + " " + r.location,
       );
+    const emergence = restricted ? null : isoDay(r.publicEmergenceDate);
+    // A publication date is an observation date, not the onset of a problem.
+    const firstReported =
+      emergence && emergence <= published ? emergence : undefined;
     inputs.push({
       id: "segnalazione:" + r.id,
       kind: "segnalazione",
       href,
-      date: isoDay(r.publicEmergenceDate) ?? isoDay(r.publishedAt),
+      date: firstReported ?? published,
+      firstReported,
+      reportStatus:
+        !restricted && Object.hasOwn(reportOutcomes, r.outcome)
+          ? reportOutcomes[r.outcome]
+          : undefined,
       title: restricted ? "Segnalazione pubblica " + r.id : r.title,
       themeIds: [r.category],
       text: restricted ? "" : r.location,
@@ -117,6 +146,7 @@ export function liveInputs(
       kind: "monitoraggio",
       href,
       date: isoDay(item.publishedAt),
+      reportStatus: limited ? undefined : "Monitoraggio pubblicato",
       title: limited ? "Monitoraggio civico " + item.id : item.title,
       text: limited ? "" : [item.subjectTitle, identifiers].join(" · "),
       noGeo: limited,
@@ -227,6 +257,7 @@ export async function refreshAtlas(
   );
   return reconcileGeography({
     ...current,
+    population: base.population,
     live,
     places: { ...current.places, ...base.places },
     records: sortRecords([...retained, ...current.records]),

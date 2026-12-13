@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { MapContainer } from "react-leaflet";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -7,6 +13,7 @@ import {
   CivicProfile,
   CivicSection,
   groupCivicPlaces,
+  uniqueCivicStreet,
   useCivicLayer,
 } from "@/components/atlas/CivicMapLayer";
 import type { CivicIndex, CivicRecord } from "@/lib/civicAtlas";
@@ -14,7 +21,7 @@ import type { CivicIndex, CivicRecord } from "@/lib/civicAtlas";
 vi.mock("@/lib/civicAtlas", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/civicAtlas")>()),
   useCivicAtlas: (enabled: boolean) => ({
-    data: enabled ? data : undefined,
+    data: enabled ? archive : undefined,
     isError: false,
   }),
 }));
@@ -41,6 +48,15 @@ const data: CivicIndex = {
   version: "1+test",
   sourceHash: "test",
   places: {
+    ["sez:" + section]: {
+      id: "sez:" + section,
+      label: "Sezione 1",
+      kind: "microarea",
+      sectionId: section,
+      confidence: "alta",
+      source: "ISTAT",
+      parentId: locality,
+    },
     [locality]: {
       id: locality,
       label: "Fronti",
@@ -78,6 +94,7 @@ const data: CivicIndex = {
     proposal,
   ],
 };
+let archive = data;
 
 function Harness() {
   const model = useCivicLayer(true, true);
@@ -102,7 +119,11 @@ function Harness() {
   );
 }
 
-afterEach(() => window.history.replaceState({}, "", "/"));
+afterEach(() => {
+  cleanup();
+  archive = data;
+  window.history.replaceState({}, "", "/");
+});
 
 describe("Riferimenti nell’Atlante territoriale", () => {
   it("counts a record only once under the locality and never allocates it to every census section", () => {
@@ -113,6 +134,18 @@ describe("Riferimenti nell’Atlante territoriale", () => {
     expect(
       screen.getByText(/Nessun riferimento specifico alla sezione/),
     ).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Confronta i territori" }),
+    ).toHaveAttribute("href", "/temi?vista=territori");
+    expect(
+      screen.getByRole("link", { name: /Scheda della sezione/ }),
+    ).toHaveAttribute("href", "/temi?luogo=sez%3A0791600000001");
+    expect(
+      screen.getByRole("link", { name: "Confronta le sezioni" }),
+    ).toHaveAttribute(
+      "href",
+      "/temi?vista=territori&luogo=sez%3A0791600000001&livello=sezioni",
+    );
     fireEvent.click(
       screen.getByRole("button", { name: /Intera località · Fronti 2/ }),
     );
@@ -120,6 +153,20 @@ describe("Riferimenti nell’Atlante territoriale", () => {
       screen.getByRole("complementary", { name: "Riferimenti del luogo" }),
     );
     expect(panel.getByText("2 riferimenti")).toBeVisible();
+    expect(
+      panel.getByRole("heading", { name: "Memoria amministrativa" }),
+    ).toBeVisible();
+    expect(
+      panel.getByText("Atti e sedute").nextElementSibling,
+    ).toHaveTextContent("1");
+    expect(
+      panel.getByText("Richieste civiche").nextElementSibling,
+    ).toHaveTextContent("1");
+    expect(
+      panel.getByText("Lotti conclusi").nextElementSibling,
+    ).toHaveTextContent("0");
+    expect(panel.queryByText("Quota di attenzione")).toBeNull();
+    expect(panel.queryByText(/Fondi PNRR collegati/)).toBeNull();
     expect(panel.getByText("Riferimenti per anno")).toBeVisible();
     expect(panel.getByRole("link", { name: /Deliberato 1/ })).toHaveAttribute(
       "href",
@@ -156,6 +203,12 @@ describe("Riferimenti nell’Atlante territoriale", () => {
       "href",
       "/temi?luogo=edificio%3Atest&argomento=scuola&anno=2025&tipo=proposta&mese=2025-01&ambito=diretto",
     );
+    expect(
+      panel.getByRole("link", { name: "Confronta i territori" }),
+    ).toHaveAttribute(
+      "href",
+      "/temi?argomento=scuola&anno=2025&tipo=proposta&mese=2025-01&ambito=diretto&vista=territori&luogo=edificio%3Atest&livello=edifici",
+    );
     fireEvent.click(screen.getByText("Rimuovi filtri"));
     fireEvent.change(screen.getByLabelText("Anno delle menzioni"), {
       target: { value: "2026" },
@@ -173,5 +226,88 @@ describe("Riferimenti nell’Atlante territoriale", () => {
       screen.getByRole("heading", { name: "Scuola di prova" }),
     ).toHaveFocus();
     expect(screen.getByText("0 riferimenti")).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Scuola di prova · 0 riferimenti" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Atti e sedute")).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "Confronta i territori" }),
+    ).toHaveAttribute(
+      "href",
+      "/temi?anno=2024&vista=territori&luogo=edificio%3Atest&livello=edifici",
+    );
+  });
+  it("uses the complete ANNCSU register for uncited streets and rejects homonyms", () => {
+    const street = {
+      ...data.places[building],
+      kind: "strada" as const,
+      label: "VIA DI PROVA",
+      id: "anncsu:1",
+    };
+    const duplicate = { ...street, id: "anncsu:2" };
+    const places = { ...data.places, [street.id]: street };
+    expect(uniqueCivicStreet({ ...data, places }, street.label)).toEqual(
+      street,
+    );
+    expect(
+      uniqueCivicStreet(
+        { ...data, places: { ...places, [duplicate.id]: duplicate } },
+        street.label,
+      ),
+    ).toBeUndefined();
+  });
+  it("shows a supported difference in percentage points and distinguishes funding from expenditure", () => {
+    const other = "loc:2";
+    const series = (r: CivicRecord, countHere: number) =>
+      Array.from({ length: 5 }, (_, i) => ({
+        ...r,
+        id: r.id + i,
+        placeIds: [i < countHere ? locality : other],
+      }));
+    archive = {
+      ...data,
+      places: {
+        ...data.places,
+        [other]: {
+          ...data.places[locality],
+          id: other,
+          label: "Seconda località",
+        },
+      },
+      records: [
+        ...series(data.records[0], 2),
+        ...series(proposal, 3),
+        {
+          ...proposal,
+          id: "progetto:A",
+          kind: "progetto",
+          phase: "finanziato",
+          funding: {
+            cup: "A",
+            funded: 15000,
+            paid: 49,
+            asOf: "2025-01-03",
+            source: proposal.sources[0],
+          },
+        },
+      ],
+    };
+    window.history.replaceState(
+      {},
+      "",
+      "/atlante-territoriale?luogo=loc%3A07916010005",
+    );
+    render(<Harness />);
+    const panel = within(screen.getByRole("complementary"));
+    expect(panel.getByText("Quota di attenzione")).toBeVisible();
+    expect(
+      panel.getByText("Rispetto alla quota di richieste"),
+    ).toHaveTextContent("-20 p.p.");
+    expect(panel.queryByText("Rispetto alla quota di residenti")).toBeNull();
+    expect(panel.getByText("Fondi PNRR collegati")).toHaveTextContent(
+      "15.000,00 €",
+    );
+    fireEvent.click(panel.getByText("Come leggere i valori"));
+    expect(panel.getByText(/non misura la spesa nel periodo/)).toBeVisible();
   });
 });

@@ -12,7 +12,7 @@ import type {
   CivicRecord,
 } from "./types";
 
-export const civicAtlasVersion = "1+geo.2+" + CIVIC_CLASSIFICATION_VERSION;
+export const civicAtlasVersion = "1+geo.3+" + CIVIC_CLASSIFICATION_VERSION;
 
 const unique = <T>(values: T[]) => [...new Set(values)];
 
@@ -106,6 +106,24 @@ export function buildCivicIndex(
     );
     const primary = rows[0];
     const { id, kind, title, href, body, date, edition } = primary;
+    const funding = primary.funding;
+    if (
+      funding &&
+      (kind !== "progetto" ||
+        id !== "progetto:" + funding.cup ||
+        !/^[A-Z]\d{2}[A-Z]\d{11}$/.test(funding.cup) ||
+        !publicLink(funding.source.url) ||
+        !Number.isFinite(funding.funded) ||
+        funding.funded <= 0 ||
+        (funding.paid != null &&
+          (!Number.isFinite(funding.paid) ||
+            funding.paid < 0 ||
+            funding.paid > funding.funded)) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(funding.asOf) ||
+        !Number.isFinite(Date.parse(funding.asOf)) ||
+        new Date(funding.asOf).toISOString().slice(0, 10) !== funding.asOf)
+    )
+      throw new Error("Invalid funding evidence for " + id);
     const sources = [
       ...new Map(
         rows
@@ -190,6 +208,17 @@ export function buildCivicIndex(
       body,
       sources,
       edition,
+      ...(funding && !blocked && { funding }),
+      ...(primary.proponent &&
+        !blocked &&
+        kind === "proposta" && { proponent: primary.proponent }),
+      ...(primary.firstReported &&
+        !blocked && { firstReported: primary.firstReported }),
+      ...(primary.reportStatus &&
+        !blocked && { reportStatus: primary.reportStatus }),
+      ...(primary.sessionEvidence && {
+        sessionEvidence: primary.sessionEvidence,
+      }),
       aliases,
       relations,
       ...classification,
