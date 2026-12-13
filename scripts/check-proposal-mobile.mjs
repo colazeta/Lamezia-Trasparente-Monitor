@@ -860,7 +860,10 @@ try {
   await until("Current Albo and school transport voucher deadline", () => run(`
     return Boolean(document.querySelector("#albo-comune-rilevazione")) &&
       document.querySelector("${voucher} time")?.dateTime === "2027-01-29" &&
-      document.querySelector("${voucher}")?.textContent.includes("Gli importi possono diminuire");
+      document.querySelector("${voucher}")?.textContent.includes("Gli importi possono diminuire") &&
+      [...document.querySelectorAll("${voucher} ul[aria-label='Fasce ISEE e importi massimi'] li")]
+        .map(row => row.innerText.trim().replace(/\\s+/g, " ")).join("|") ===
+        "Fino a 800 € · ISEE fino a 15.000 €|Fino a 550 € · ISEE da 15.000,01 € a 30.000 €|Fino a 300 € · ISEE oltre 30.000 € o assente";
   `));
   for (const url of [
     "https://comune.lamezia-terme.cz.it/it/news/2094924",
@@ -966,7 +969,7 @@ try {
   } finally {
     await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: officesClock.identifier });
   }
-  console.log("Mobile Chrome 390px: voucher on the Albo with deadline, official notice and form, reachable 44px links and no overflow.");
+  console.log("Mobile Chrome 390px: voucher on the Albo with deadline, exact ISEE bands, official notice and form, reachable 44px links and no overflow.");
 
   const rottamazione = "#rottamazione-quinquies";
   async function checkRottamazioneAt(day, visible) {
