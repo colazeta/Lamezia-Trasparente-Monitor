@@ -7,11 +7,19 @@ export const CIVIC_NODE_TYPES = [
   "speech",
   "source_document",
   "topic",
+  "memory",
+  "place",
 ] as const;
 
 export type CivicNodeType = (typeof CIVIC_NODE_TYPES)[number];
 
 export const CIVIC_EDGE_TYPES = [
+  "memory_at_place",
+  "place_has_memory",
+  "memory_on_topic",
+  "topic_has_memory",
+  "memory_from_source",
+  "source_documents_memory",
   "participates_in",
   "has_participant",
   "proposal_results_in_act",
@@ -88,6 +96,12 @@ type AllowedRelation = Readonly<{
 export const CIVIC_ALLOWED_RELATIONS: Readonly<
   Record<CivicEdgeType, AllowedRelation>
 > = {
+  memory_at_place: { source: "memory", target: "place" },
+  place_has_memory: { source: "place", target: "memory" },
+  memory_on_topic: { source: "memory", target: "topic" },
+  topic_has_memory: { source: "topic", target: "memory" },
+  memory_from_source: { source: "memory", target: "source_document" },
+  source_documents_memory: { source: "source_document", target: "memory" },
   participates_in: { source: "person", target: "session" },
   has_participant: { source: "session", target: "person" },
   proposal_results_in_act: { source: "proposal", target: "act" },
@@ -104,6 +118,12 @@ export const CIVIC_ALLOWED_RELATIONS: Readonly<
 
 export const CIVIC_INVERSE_EDGE_TYPES: Readonly<Record<CivicEdgeType, CivicEdgeType>> =
   {
+    memory_at_place: "place_has_memory",
+    place_has_memory: "memory_at_place",
+    memory_on_topic: "topic_has_memory",
+    topic_has_memory: "memory_on_topic",
+    memory_from_source: "source_documents_memory",
+    source_documents_memory: "memory_from_source",
     participates_in: "has_participant",
     has_participant: "participates_in",
     proposal_results_in_act: "act_originates_from_proposal",

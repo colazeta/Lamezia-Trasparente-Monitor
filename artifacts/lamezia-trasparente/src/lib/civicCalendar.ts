@@ -1,0 +1,149 @@
+import records from "@/data/calendario.json";
+import { withPublicBasePath } from "./publicBasePath";
+
+export type Memory = (typeof records.episodes)[number];
+export type Photo = (typeof records.photos)[keyof typeof records.photos];
+export type MemoryPlace = {
+  label: string;
+  areas: string[];
+  locality: string | null;
+  street?: string;
+};
+export const calendar: {
+  reviewedAt: string;
+  places: Record<string, MemoryPlace>;
+  photos: Record<string, Photo>;
+  sources: Record<string, { label: string; url: string }>;
+  themes: Record<string, string>;
+  areas: Record<string, string>;
+  episodes: Memory[];
+} = records;
+export const calendarPath = "/calendario-civico";
+export const months = [
+  "gennaio",
+  "febbraio",
+  "marzo",
+  "aprile",
+  "maggio",
+  "giugno",
+  "luglio",
+  "agosto",
+  "settembre",
+  "ottobre",
+  "novembre",
+  "dicembre",
+];
+const pad = (n: number) => String(n).padStart(2, "0");
+// A civil day key is independent of the current year, weekday and UTC offset.
+export const days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31].flatMap(
+  (n, m) => Array.from({ length: n }, (_, i) => pad(m + 1) + "-" + pad(i + 1)),
+);
+export const dayLabel = (key: string) =>
+  Number(key.slice(3)) + " " + months[Number(key.slice(0, 2)) - 1];
+export const dateLabel = (e: Memory) =>
+  dayLabel(e.day) + (e.year ? " " + e.year : " · Tradizione");
+export const storyPath = (e: Memory) =>
+  calendarPath + "?giorno=" + e.day + "&storia=" + e.id;
+export const imagePath = (key: string) =>
+  withPublicBasePath(`/memorie/${key}.webp`);
+export function photoType(e: Memory, photo: Photo) {
+  return photo.episode === e.id && photo.date === e.year + "-" + e.day
+    ? "Foto del giorno"
+    : "Foto di contesto";
+}
+export function photoCredit(e: Memory) {
+  const photo = calendar.photos[e.photos[0]];
+  return [photo.caption, photo.author, photo.license, "Wikimedia Commons"].join(
+    " · ",
+  );
+}
+export function dayInRome(now: Date) {
+  const civil = new Intl.DateTimeFormat("it-IT", {
+    timeZone: "Europe/Rome",
+    day: "2-digit",
+    month: "2-digit",
+  }).formatToParts(now);
+  return (
+    civil.find((p) => p.type === "month")!.value +
+    "-" +
+    civil.find((p) => p.type === "day")!.value
+  );
+}
+export function storiesInLocality(locality: string) {
+  return calendar.episodes.filter(
+    (e) => calendar.places[e.place].locality === locality,
+  );
+}
+export function onDay(day: string, pool = calendar.episodes) {
+  return pool.filter((e) => e.day === day);
+}
+export function dailyReading(day: string) {
+  const events = onDay(day);
+  // A different archival selection on unfilled days, always carrying its own date.
+  return {
+    events,
+    reading:
+      events[0] ??
+      calendar.episodes[days.indexOf(day) % calendar.episodes.length],
+  };
+}
+export const fold = (q: string) =>
+  q
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+export const filters = ["tema", "luogo", "epoca", "localita", "q"] as const;
+export function filterMemories(params: URLSearchParams) {
+  const query = fold(params.get("q") ?? "");
+  const theme = params.get("tema"),
+    area = params.get("luogo"),
+    locality = params.get("localita"),
+    era = params.get("epoca");
+  return calendar.episodes.filter((e) => {
+    const place = calendar.places[e.place];
+    if (
+      (theme && theme !== e.theme) ||
+      (area && !place.areas.includes(area)) ||
+      (locality && locality !== place.locality)
+    )
+      return false;
+    if (era === "prima" && !(e.year && e.year < 1968)) return false;
+    if (era === "dopo" && !(e.year && e.year >= 1968)) return false;
+    if (era === "tradizione" && e.year !== null) return false;
+    if (!query) return true;
+    const haystack = fold(
+      [
+        e.title,
+        e.story,
+        dateLabel(e),
+        place.label,
+        ...place.areas.map((key) => calendar.areas[key]),
+        calendar.themes[e.theme],
+        e.evidence.note,
+        ...e.evidence.sources.map((k) => calendar.sources[k].label),
+      ].join(" "),
+    );
+    return query.split(" ").every((part) => haystack.includes(part));
+  });
+}
+export function readingFor(params: URLSearchParams, today: string) {
+  const pool = filterMemories(params);
+  const preferred = pool.find((e) => e.id === params.get("storia"));
+  const request = params.get("giorno");
+  const filtered = filters.some((k) => params.get(k));
+  const day =
+    preferred?.day ??
+    (request && days.includes(request)
+      ? request
+      : filtered && pool.length
+        ? pool[0].day
+        : today);
+  const events = onDay(day, pool);
+  const selected = preferred ?? events[0];
+  const next = pool.find((e) => e.day > day) ?? pool[0];
+  const reading =
+    selected ?? (!filtered && day === today ? dailyReading(day).reading : next);
+  return { pool, filtered, day, events, reading };
+}

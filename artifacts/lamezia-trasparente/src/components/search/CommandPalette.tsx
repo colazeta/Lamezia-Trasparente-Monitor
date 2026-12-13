@@ -85,6 +85,7 @@ const filterPalette: typeof defaultFilter = (value, search, keywords) => {
 
 const CIVIC_RESULT_ICONS: Record<CivicSearchResult["kind"], React.ElementType> =
   {
+    memoria: BookOpen,
     seduta: Calendar,
     proposta: BookOpen,
     dataset: Database,

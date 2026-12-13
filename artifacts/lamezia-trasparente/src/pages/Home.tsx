@@ -28,6 +28,7 @@ import { atlases } from "@/components/atlas/editions";
 import panorama from "@/assets/lamezia.svg";
 import "./home.css";
 
+const AccaddeOggi = lazy(() => import("@/components/calendar/AccaddeOggi"));
 const HomeSessions = lazy(() => import("./HomeSessions"));
 
 export const HOME_PRIMARY_GATEWAYS = [
@@ -213,6 +214,9 @@ export function Home() {
             <HomeCivicJourneys />
           </div>
         </div>
+        <Suspense fallback={null}>
+          <AccaddeOggi />
+        </Suspense>
         <nav className="home-atlases" aria-labelledby="atlanti">
           <h2 id="atlanti" tabIndex={-1}>
             Gli atlanti di Lamezia
