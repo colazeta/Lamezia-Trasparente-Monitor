@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { resolveGeography } from "../../../../lib/civic-atlas/src/geography";
 import type { CivicInput } from "../../../../lib/civic-atlas/src/types";
 import {
   civicSessions,
@@ -49,6 +50,105 @@ describe("Pubblicazione di sedute e proposte nell’atlante", () => {
       else if (session.agenda.sourceStatus === "verificato")
         expect(count).toBe(session.agenda.value?.length);
     }
+  });
+
+  it("distingue la portata comunale dai luoghi citati in una misura puntuale", () => {
+    const transport = byId.get(
+      "proposta:trasporto-pubblico-serale-progetto-civico-italia-2026",
+    )!;
+    expect(transport.citywide).toBe(true);
+    const measure = transport.geoHints!.find(({ text }) =>
+      text.includes("Nicastro e Sambiase"),
+    )!;
+    expect(measure.method).toBe("documento");
+    expect(measure.source.url).toBe(transport.href);
+    expect(resolveGeography(measure.text).map((g) => g.id)).toEqual(
+      expect.arrayContaining(["quartiere:nicastro", "quartiere:sambiase"]),
+    );
+    const roads = byId.get("proposta:illuminazione-bucolia-branca-raso-2026")!;
+    expect(
+      roads.geoHints?.some((h) => h.text.includes("via dei Bizantini")),
+    ).toBe(true);
+    expect(byId.get("proposta:" + MICROFOREST_PROPOSAL_ID)?.citywide).toBe(
+      true,
+    );
+    for (const id of [
+      "tutela-cane-kira-progetto-gestione-controllata-solla-2026",
+      "beni-confiscati-fug-libera-lamezia-2026",
+      "petizione-preintese-autonomia-differenziata-comitato-2026",
+    ]) {
+      const record = byId.get("proposta:" + id)!;
+      expect(record).toBeDefined();
+      expect(record.citywide).toBeUndefined();
+    }
+  });
+
+  it("esclude la sede di raccolta, le ipotesi e le strade solo rappresentative", () => {
+    const places = (id: string) => {
+      const row = byId.get("proposta:" + id)!;
+      expect(row).toBeDefined();
+      return (row.geoHints ?? []).flatMap((h) =>
+        resolveGeography(h.text).map((g) => g.label),
+      );
+    };
+    expect(places("scuole-posticipo-apertura-petizione-2026")).not.toContain(
+      "CORSO GIOVANNI NICOTERA",
+    );
+    expect(places("palestre-allenamento-raffaele-arpaia-lamezia-2026")).toEqual(
+      [],
+    );
+    // The street is expressly named in the request, independent of a
+    // representative point from a third-party private address directory.
+    const bella = byId.get("proposta:quartiere-bella-manutenzione-masi-2026")!;
+    expect(places("quartiere-bella-manutenzione-masi-2026")).toContain(
+      "VIA LAZIO",
+    );
+    expect(bella.geoHints?.every((h) => h.method === "documento")).toBe(true);
+    expect(
+      bella.geoHints?.some((h) => h.source.url.includes("impresaitalia")),
+    ).toBe(false);
+    expect(
+      places("ex-cinema-grandinetti-gestione-salvatore-vescio-2026"),
+    ).not.toContain("Teatro comunale Grandinetti");
+    expect(
+      places("tutela-cane-kira-progetto-gestione-controllata-solla-2026"),
+    ).toEqual([]);
+    const hospital = byId.get(
+      "proposta:emodinamica-h24-giovanni-paolo-ii-2026",
+    );
+    expect(hospital?.geoHints).toContainEqual({
+      method: "repertorio",
+      text: expect.stringMatching(/via Senatore Arturo Perugini/),
+      source: expect.objectContaining({
+        url: expect.stringContaining("www.regione.calabria.it/"),
+      }),
+    });
+  });
+
+  it("circoscrive i riscontri documentali al punto della seduta cui si riferiscono", () => {
+    const october = "seduta:albo-2026-3221-consiglio-comunale-2026-10-09:odg:";
+    const august = "seduta:albo-2026-2673-consiglio-comunale:ricostruzione:";
+    const sites = (id: string) => {
+      const row = byId.get(id)!;
+      expect(row.phase).toBe("menzione");
+      return (row.geoHints ?? []).flatMap((h) =>
+        resolveGeography(h.text).map((g) => g.id),
+      );
+    };
+    expect(sites(october + "12")).toEqual(["loc:07916030011"]);
+    expect(byId.get(october + "12")?.geoHints?.[0].source.url).toContain(
+      "senato.it",
+    );
+    expect(sites(august + "9")).toEqual([
+      "area:parco-barisco",
+      "anncsu:1245513",
+    ]);
+    expect(byId.get(august + "9")?.geoHints?.[0].source.label).toContain(
+      "54744/2026",
+    );
+    expect(sites(october + "11")).toEqual([]);
+    expect(sites(august + "3")).toEqual([]);
+    expect(sites(august + "6")).toEqual([]);
   });
 
   it("conserva le etichette delle fonti temporanee e collega le delibere corrette", () => {

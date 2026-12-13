@@ -81,6 +81,96 @@ test("the programme and night dossiers preserve their documentary scope", () => 
   }
 });
 
+test("programme sites stay within the paragraph and citywide plans have no invented address", () => {
+  const promise = (id: string) => byKey.get("programma:murone-2025-" + id)!;
+  for (const id of ["17-03", "17-06", "17-12"]) {
+    assert.deepEqual(promise(id).placeIds, ["area:litorale-lametino"]);
+    assert.match(
+      promise(id).placeEvidence!["area:litorale-lametino"].source.label,
+      /pag. 17/,
+    );
+  }
+  for (const id of ["17-07", "17-08", "21-07"])
+    assert.deepEqual(promise(id).placeIds, []);
+  for (const id of ["19-04", "19-05", "19-06"])
+    assert.ok(promise(id).placeIds.includes("edificio:nuovo-palazzetto"));
+  assert.deepEqual(
+    new Set(promise("04-11").placeIds),
+    new Set([
+      "edificio:teatro-grandinetti",
+      "edificio:teatro-costabile",
+      "edificio:teatro-umberto",
+    ]),
+  );
+  assert.ok(promise("21-06").placeIds.includes("loc:07916030011"));
+  assert.equal(promise("03-07").geoScope, "comunale");
+  assert.deepEqual(promise("03-07").placeIds, []);
+  assert.notEqual(promise("03-08").geoScope, "comunale");
+});
+
+test("geographic evidence cites only the reviewed act or exact lot", () => {
+  const act = byKey.get("albo:albo-2026-2849")!;
+  for (const id of ["area:parco-gancia", "anncsu:1245431"]) {
+    const evidence = act.placeEvidence![id];
+    assert.equal(evidence.method, "documento");
+    assert.equal(evidence.source.label, "Albo 2026/2849 · pag. 6");
+    assert.equal(
+      evidence.source.url,
+      "https://albo.tinnvision.cloud/?ente=00301390795",
+    );
+  }
+  assert.ok(
+    !inputs
+      .find((r) => r.id === "albo:albo-2026-2731")
+      ?.geoHints?.some((hint) => /Parco Gancia/.test(hint.text)),
+  );
+
+  assert.match(
+    byKey.get("contratto:A015882CCD")!.placeEvidence!["loc:07916010010"].source
+      .label,
+    /176\/2023 · pag. 5/,
+  );
+  assert.match(
+    byKey.get("contratto:B6E1E25FE4")!.placeEvidence!["edificio:stadio-riga"]
+      .source.label,
+    /340\/2026 · pag. 3/,
+  );
+  const lot = inputs.find((r) => r.id === "contratto:BAB04DABA9")!;
+  assert.ok(lot.geoHints?.some((h) => /Giovanni XXIII/.test(h.text)));
+  assert.ok(!lot.geoHints?.some((h) => /Conforti|Spartivento/.test(h.text)));
+  for (const row of inputs.filter((r) => r.noGeo && r.kind === "contratto"))
+    assert.deepEqual(row.geoHints, []);
+});
+
+test("short ANAC headings are resolved from each notice and the school annex", () => {
+  const stadium = byKey.get("contratto:BD3715C785")!;
+  assert.deepEqual(stadium.placeIds, ["edificio:stadio-dippolito"]);
+  const school = byKey.get("contratto:8854501560")!;
+  assert.deepEqual(school.placeIds, ["edificio:scuola-maggiore-perri"]);
+  const parks = byKey.get("contratto:8262800643")!;
+  assert.deepEqual(
+    new Set(parks.placeIds),
+    new Set([
+      "area:parco-impastato",
+      "area:parco-xxv-aprile",
+      "area:parco-mastroianni",
+    ]),
+  );
+  const meals = byKey.get("contratto:B312BA58C7")!;
+  assert.ok(meals.placeIds.includes("edificio:scuola-bella"));
+  assert.ok(meals.placeIds.includes("edificio:scuola-fronti"));
+  assert.ok(!meals.placeIds.includes("edificio:scuola-nicotera"));
+  for (const row of [stadium, school, parks, meals]) {
+    for (const place of row.placeIds) {
+      const citation = row.placeEvidence![place];
+      assert.equal(citation.method, "documento");
+      assert.ok(
+        citation.source.label.includes(row.id.slice("contratto:".length)),
+      );
+    }
+  }
+});
+
 test("section containment rejects boundaries, holes and overlapping features", () => {
   const section: Parameters<typeof sectionOfPoint>[1][number] = {
     properties: { sezione_censimento_id: "0791600000001" },

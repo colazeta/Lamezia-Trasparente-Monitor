@@ -6,7 +6,12 @@ import {
   sheets,
   type GeoBounds,
 } from "./geo-data.generated";
-import { landmarks, neighbourhoods, otherPlaces } from "./geo-landmarks";
+import {
+  type SiteStreet,
+  landmarks,
+  neighbourhoods,
+  otherPlaces,
+} from "./geo-landmarks";
 export { sectionAreas } from "./geo-sections";
 
 export type GeoMatch = {
@@ -23,9 +28,12 @@ export type GeoMatch = {
   confidence: "alta" | "media" | "bassa";
   source: string;
   sourceUrl?: string;
+  frameSource?: string;
+  frameSourceUrl?: string;
   parentId?: string;
   loc21?: string;
   sectionId?: string;
+  street?: SiteStreet;
   /** A frame is for navigation only. No spatial join from a frame or centroid. */
   precision?: "punto" | "centroide" | "inquadratura";
   bounds?: GeoBounds;
@@ -50,6 +58,11 @@ function normalize(text: string) {
     .replace(/\bc\.\s*so\b/g, "corso")
     .replace(/\bv\.\s*le\b/g, "viale")
     .replace(/\bp\.\s*zza\b/g, "piazza")
+    .replace(/\bp\.\s*le\b/g, "piazzale")
+    .replace(/\bl\.\s*go\b/g, "largo")
+    .replace(/\bf\.\s*lli\b/g, "fratelli")
+    .replace(/\btrav\./g, "traversa ")
+    .replace(/\bs\.?\s*([ps])\.?(?:\s+n[.°]?)?\s*(?=\d)/g, "s$1 ")
     .replace(/\bloc\./g, "localita ")
     .replace(/\bfraz\./g, "frazione ")
     .replace(/\b(?:sant|santa|s)\W*eufemia\b/g, "sant eufemia")
@@ -193,7 +206,7 @@ alias("quartiere:bella", "scuola dell’infanzia di Bella", "alta");
 // Do not generate unrestricted "via <last word>" aliases from arbitrary titles.
 const firstNames = new Set(
   (
-    "antonio arturo benedetto carlo domenico edoardo enrico felice filippo francesco " +
+    "antonio arturo aurelio benedetto carlo domenico edoardo enrico felice filippo francesco " +
     "gaetano giacomo giovanni giulio giuseppe leonardo luigi michele nicola paolo pietro roberto " +
     "salvatore tommaso vincenzo vittorio"
   ).split(" "),
@@ -204,13 +217,34 @@ const extra: Record<string, string[]> = {
     "via A. Perugini",
     "via Arturo Perugini",
     "via Sen. Perugini",
+    "via Sen. Arturo Perugini",
+    "via Sen. A. Perugini",
   ],
+  "VIA SANTISSIMO SALVATORE": ["via SS. Salvatore", "via SS.mo Salvatore"],
+  "VIA SANTISSIMO ROSARIO": ["via SS. Rosario", "via SS.mo Rosario"],
+  "VIA TOMMASO MARIA FUSCO": ["via Tommaso Fusco", "via T. M. Fusco"],
+  "VIA STATTI VIGNOLA": ["via Vignola Statti"],
+  "VIALE GUGLIELMO MARCONI": ["via Guglielmo Marconi"],
+  "VIA EMILIO LA SCALA": ["via E. La Scala"],
+  "VIA GIOVANNI DE SENSI": ["via G. De Sensi"],
+  "VIA PONTE SANT'ANTONIO": ["via Ponte S. Antonio"],
+  "VIA XX SETTEMBRE": ["via 20 settembre", "via venti settembre"],
+  "VIA XXV APRILE": ["via 25 aprile", "via venticinque aprile"],
+  "STRADA STATALE 18": [
+    "SS 18",
+    "Statale 18",
+    "strada statale n. 18",
+    "Strada statale Tirrena Inferiore",
+  ],
+  "PIAZZA SAN DOMENICO": ["piazzetta San Domenico", "piazza S. Domenico"],
   "VIA GIOVANNI VENTITREESIMO": ["via Giovanni XXIII", "via Giovanni 23"],
   "VIALE PRIMO MAGGIO": ["viale I maggio", "viale 1 maggio"],
   "LOCALITA' GINEPRI": ["Ginepri"],
   "LOCALITA' BELLAFEMMINA": ["Bellafemmina"],
   "CONTRADA CASTURI": ["Casturi"],
   "CONTRADA SCORDOVILLO": ["Scordovillo"],
+  "CONTRADA CARIA": ["località Caria"],
+  "CONTRADA CALIA": ["località Calia"],
   "VIA JEAN HENRY DUNANT": ["via Dunant", "via Jean H. Dunant"],
 };
 for (const [code, [label, parent, bounds]] of Object.entries(odonyms)) {
@@ -314,6 +348,84 @@ for (const place of directory.values()) {
     throw new Error("Ambito geografico mancante " + place.parentId);
 }
 
+function longest(words: string[], start: number) {
+  let branch = root;
+  let end = start;
+  let match: Map<string, Confidence> | undefined;
+  for (let j = start; j < words.length; j++) {
+    const next = branch.children.get(words[j]);
+    if (!next) break;
+    branch = next;
+    if (branch.candidates.size) {
+      end = j;
+      match = branch.candidates;
+    }
+  }
+  return { match, end };
+}
+
+// Expand only lists anchored to a recognised street. The omitted road type
+// has lower confidence. Never turn "via Roma, Sambiase" into "via Sambiase".
+const roadTypes = new Map([
+  ["vie", "via"],
+  ["via", "via"],
+  ["piazze", "piazza"],
+  ["piazza", "piazza"],
+  ["viali", "viale"],
+  ["viale", "viale"],
+  ["corsi", "corso"],
+  ["corso", "corso"],
+]);
+
+function roadList(part: string, references: Map<string, GeoMatch>) {
+  if (!/\b(?:vi[ea]|vial[ei]|piazz[ea]|cors[io])\b/i.test(part)) return;
+  const chunks = part.split(/,|\bed?\b|\//i);
+  if (chunks.length < 2) return;
+  let type: string | undefined;
+  for (const chunk of chunks) {
+    const words = normalize(chunk).split(" ");
+    const start = words.findIndex((word) => roadTypes.has(word));
+    const explicit = start >= 0;
+    if (explicit) type = roadTypes.get(words[start]);
+    if (!type) continue;
+    if (!explicit && (longest(words, 0).match || words[0] === "lamezia")) {
+      type = undefined;
+      continue;
+    }
+    const name = [type, ...words.slice(start + 1)];
+    const { match, end } = longest(name, 0);
+    const id = match?.size === 1 ? [...match.keys()][0] : undefined;
+    const road = id?.startsWith("anncsu:") && directory.get(id);
+    if (!road || road.kind !== "strada" || end !== name.length - 1) {
+      type = undefined;
+      continue;
+    }
+    if ((!explicit || words[start] !== type) && !references.has(road.id))
+      references.set(road.id, { ...road, confidence: "media" });
+  }
+}
+
+// In a waterway inventory "Gabella" is a stream, not the homonymous
+// locality. Stop as soon as the list contains an unrecognised item.
+function namedStreams(part: string) {
+  const heading =
+    /\b(?:torrenti|corsi d['’ ]acqua)(?: di lamezia terme)?[\s:]+/i.exec(part);
+  if (!heading) return part;
+  const start = heading.index + heading[0].length;
+  const chunks = part.slice(start).split(/(,|\bed?\b)/i);
+  for (let i = 0; i < chunks.length; i += 2) {
+    const name = normalize(chunks[i]);
+    if (
+      !/^(?:canne|piazza|cantagalli|cottola|fella|gabella|bagni(?: di caronte)?)$/.test(
+        name,
+      )
+    )
+      break;
+    chunks[i] = " torrente " + name + " ";
+  }
+  return part.slice(0, start) + chunks.join("");
+}
+
 /** Public metadata in, gazetteer references out. Never emit text fragments,
  * house numbers, inferred private coordinates or nearest-neighbour matches. */
 export function resolveGeography(text: string): GeoMatch[] {
@@ -329,29 +441,27 @@ export function resolveGeography(text: string): GeoMatch[] {
   const body = text.replace(/\S+/g, (token) =>
     /@|https?:\/\/|www\./i.test(token) ? "·" : token,
   );
-  const words = body.split(/[·;|\n]/).flatMap((part) => {
-    const phrase = normalize(part)
+  const parts = body.split(/[·;|\n]/);
+  const words = parts.flatMap((part) => {
+    const phrase = normalize(namedStreams(part))
       // Only expand explicitly paired place names. "Difesa" and "Pane",
       // for example, are too ambiguous for general conjunction matching.
       .replace(
         /\blocalita serra e annunziata\b/g,
         "localita serra e localita annunziata",
+      )
+      .replace(
+        /\bcasturi calia zangarona\b/g,
+        "casturi localita calia zangarona",
+      )
+      .replace(
+        /\blocalita acquadauzano gabella filicioni cubiti e caria\b/g,
+        "localita acquadauzano gabella filicioni localita cubiti e localita caria",
       );
     return [...phrase.split(" "), ""];
   });
   for (let i = 0; i < words.length; i++) {
-    let branch = root;
-    let end = i;
-    let match: Map<string, Confidence> | undefined;
-    for (let j = i; j < words.length; j++) {
-      const next = branch.children.get(words[j]);
-      if (!next) break;
-      branch = next;
-      if (branch.candidates.size) {
-        end = j;
-        match = branch.candidates;
-      }
-    }
+    const { match, end } = longest(words, i);
     if (!match) continue;
     i = end;
     const best = Math.max(
@@ -367,5 +477,6 @@ export function resolveGeography(text: string): GeoMatch[] {
       references.set(id, { ...directory.get(id)!, confidence });
     }
   }
+  for (const part of parts) roadList(part, references);
   return [...references.values()];
 }

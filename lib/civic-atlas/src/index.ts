@@ -1,10 +1,18 @@
+import { eventSites } from "./geo-events";
 import { classifyCivic, CIVIC_CLASSIFICATION_VERSION } from "./classification";
 import { geoEntity, resolveGeography, type GeoMatch } from "./geography";
 import { sections } from "./geo-data.generated";
 import { sectionAreas } from "./geo-sections";
-import type { CivicIndex, CivicInput, CivicRecord } from "./types";
+import { withGeoFrame } from "./geo-frames";
+import { territorialScope, linkGeography } from "./geo-links";
+import type {
+  PlaceEvidence,
+  CivicIndex,
+  CivicInput,
+  CivicRecord,
+} from "./types";
 
-export const civicAtlasVersion = "1+" + CIVIC_CLASSIFICATION_VERSION;
+export const civicAtlasVersion = "1+geo.2+" + CIVIC_CLASSIFICATION_VERSION;
 
 const unique = <T>(values: T[]) => [...new Set(values)];
 
@@ -78,7 +86,8 @@ export function buildCivicIndex(
   const places: CivicIndex["places"] = {};
   function register(place: GeoMatch | undefined) {
     if (!place || places[place.id]) return;
-    places[place.id] = geoEntity(place.id) ?? place;
+    places[place.id] = withGeoFrame(geoEntity(place.id) ?? place);
+    if (place.street) register(geoEntity(place.street.id));
     if (place.parentId) register(geoEntity(place.parentId));
   }
   const sectionLookup = Object.fromEntries(
@@ -128,19 +137,50 @@ export function buildCivicIndex(
       themeIds: unique(rows.flatMap((row) => row.themeIds ?? [])),
     });
     const placeConfidence: CivicRecord["placeConfidence"] = {};
-    if (!rows.some((row) => row.noGeo)) {
-      const explicit = unique(rows.flatMap((row) => row.geoIds ?? []));
-      const resolved = resolveGeography(text);
-      for (const key of explicit) {
-        const match = geoEntity(key);
-        if (!match) throw new Error("Unknown place in " + id + ": " + key);
-        resolved.push(match);
+    const placeEvidence: Record<string, PlaceEvidence> = {};
+    const blocked = rows.some((row) => row.noGeo);
+    const add = (match: GeoMatch, evidence: PlaceEvidence) => {
+      if (placeConfidence[match.id]) return;
+      register(match);
+      placeConfidence[match.id] = match.confidence;
+      placeEvidence[match.id] = evidence;
+    };
+    const exact = (key: string) => {
+      const match = geoEntity(key);
+      if (!match) throw new Error("Unknown place in " + id + ": " + key);
+      return match;
+    };
+    if (!blocked) {
+      // Preserve direct evidence before adding structured fields. No text
+      // extracted for geography can affect topics, status, or public titles.
+      for (const row of rows) {
+        const source = row.sources.find((s) => publicLink(s.url)) ?? sources[0];
+        for (const match of resolveGeography(
+          [row.title, row.text ?? ""].join(" · "),
+        ))
+          add(match, { method: "testo", source });
+        for (const key of row.geoIds ?? [])
+          add(exact(key), { method: "repertorio", source });
       }
-      for (const match of resolved) {
-        register(match);
-        placeConfidence[match.id] = match.confidence;
+      for (const hint of rows.flatMap((row) => [
+        ...(row.geoHints ?? []),
+        ...eventSites(row),
+      ])) {
+        if (!publicLink(hint.source.url) || !hint.source.label.trim()) continue;
+        const matches = hint.placeId
+          ? [exact(hint.placeId)]
+          : resolveGeography(hint.text);
+        for (const match of matches)
+          add(match, { method: hint.method, source: hint.source });
       }
     }
+    const scope = Object.keys(placeConfidence).length
+      ? { geoScope: "locale" as const }
+      : territorialScope(
+          title,
+          rows.some((row) => !!row.citywide),
+          blocked,
+        );
     return {
       id,
       kind,
@@ -153,14 +193,19 @@ export function buildCivicIndex(
       aliases,
       relations,
       ...classification,
+      ...scope,
+      placeEvidence,
       placeIds: Object.keys(placeConfidence),
       placeConfidence,
     } satisfies CivicRecord;
   });
+  const linked = linkGeography(records);
+  for (const row of linked)
+    for (const id of row.placeIds) register(geoEntity(id));
   return {
     version: civicAtlasVersion,
     sourceHash,
-    records: sortRecords(records),
+    records: sortRecords(linked),
     places,
     sections: sectionLookup,
   };
@@ -172,4 +217,21 @@ export function sortRecords(records: CivicRecord[]) {
       (b.date ?? "").localeCompare(a.date ?? "") ||
       a.id.localeCompare(b.id, "it"),
   );
+}
+
+// Recalculate indirect associations against the currently published edition.
+// Keeping the previously inferred locations would defeat a correction or withdrawal.
+export function reconcileGeography(data: CivicIndex): CivicIndex {
+  const records = linkGeography(data.records);
+  const places = { ...data.places };
+  function include(id: string) {
+    if (places[id]) return;
+    const match = geoEntity(id);
+    if (!match) throw new Error("Unknown place " + id);
+    places[id] = withGeoFrame(match);
+    if (match.street) include(match.street.id);
+    if (match.parentId) include(match.parentId);
+  }
+  for (const record of records) for (const id of record.placeIds) include(id);
+  return { ...data, records, places };
 }

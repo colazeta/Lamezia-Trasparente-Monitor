@@ -18,6 +18,23 @@ export const civicKinds = {
 } as const;
 export type CivicKind = keyof typeof civicKinds;
 export type CivicSource = { label: string; url: string };
+export type GeoHint = {
+  text: string;
+  source: CivicSource;
+  method: "documento" | "repertorio";
+  placeId?: string;
+};
+export type PlaceEvidence = {
+  method: "testo" | "documento" | "repertorio" | "CUP" | "CIG";
+  source: CivicSource;
+  via?: string;
+};
+export type GeographicScope =
+  | "locale"
+  | "comunale"
+  | "generale"
+  | "limitato"
+  | "da_verificare";
 export type CivicInput = {
   /** Stable, namespaced identifier, e.g. proposta:<id>. */
   id: string;
@@ -39,14 +56,20 @@ export type CivicInput = {
   /** Explicitly exclude place inference e.g. for sensitive cases. */
   noGeo?: boolean;
   geoIds?: string[];
+  geoHints?: GeoHint[];
+  /** A documented municipality-wide scope, never just the issuer's address. */
+  citywide?: boolean;
   edition?: "canonical";
 };
 export type CivicRecord = Omit<
   CivicInput,
-  "text" | "themeIds" | "noGeo" | "geoIds"
+  "text" | "themeIds" | "noGeo" | "geoIds" | "geoHints" | "citywide"
 > &
   CivicClassification & {
     placeIds: string[];
+    geoScope?: GeographicScope;
+    placeEvidence?: Record<string, PlaceEvidence>;
+    scopeEvidence?: string;
     placeConfidence: Record<string, GeoMatch["confidence"]>;
   };
 export type CivicIndex = {

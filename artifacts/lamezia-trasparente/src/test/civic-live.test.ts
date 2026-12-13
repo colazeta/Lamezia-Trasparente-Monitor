@@ -131,6 +131,12 @@ describe("Rinnovo dell’indice pubblico", () => {
       expect(ids).toContain("atto:separato");
       expect(current.records.some((r) => r.kind === "progetto")).toBe(true);
       expect(new Set(ids).size).toBe(ids.length);
+      const refreshed = current.records.find(
+        (r) => r.id === "albo:albo-2026-2849",
+      );
+      expect(
+        refreshed?.placeEvidence?.["area:parco-gancia"].source.label,
+      ).toContain("2026/2849");
     } finally {
       vi.unstubAllGlobals();
     }

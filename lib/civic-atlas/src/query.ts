@@ -8,10 +8,54 @@ export const civicPhases = {
   realizzato: "Realizzato",
 } as const;
 
+export const geoModes = {
+  diretto: "Luogo indicato dalle fonti",
+  collegato: "Tramite CUP o CIG",
+  comunale: "Ambito comunale",
+  generale: "Senza sede locale specifica",
+  limitato: "Dati limitati",
+  da_verificare: "Da localizzare",
+  mappa: "Con posizione in mappa",
+  senza_mappa: "Solo nome del luogo",
+} as const;
+
+export function geoMode(row: CivicRecord) {
+  if (row.placeIds.length)
+    return row.placeIds.every((id) => row.placeEvidence?.[id]?.via)
+      ? "collegato"
+      : "diretto";
+  return row.geoScope && row.geoScope !== "locale"
+    ? row.geoScope
+    : "da_verificare";
+}
+
+// Count only the geography of the reference itself. A point or frame for
+// the parent district cannot locate an otherwise unmapped street.
+export function geoFilters(data: CivicIndex, row: CivicRecord) {
+  const mode = geoMode(row);
+  if (!row.placeIds.length) return [mode];
+  const mapped = row.placeIds.some((id) => {
+    const p = data.places[id];
+    return p && (p.bounds || (p.lat != null && p.lon != null));
+  });
+  return [mode, mapped ? "mappa" : "senza_mappa"];
+}
+
 export function placeIdsForRecord(data: CivicIndex, record: CivicRecord) {
   const ids = new Set(record.placeIds);
   for (const id of ids) {
-    const parent = data.places[id]?.parentId;
+    const p = data.places[id];
+    if (
+      p?.kind === "edificio" &&
+      p.precision === "punto" &&
+      p.sectionId &&
+      data.places["sez:" + p.sectionId] &&
+      record.placeIds.includes(id) &&
+      !record.placeEvidence?.[id]?.via
+    )
+      ids.add("sez:" + p.sectionId);
+    if (p?.street && data.places[p.street.id]) ids.add(p.street.id);
+    const parent = p?.parentId;
     if (parent) ids.add(parent);
   }
   return [...ids];
@@ -52,6 +96,7 @@ export function filterAtlas(data: CivicIndex, query: URLSearchParams) {
   const year = query.get("anno");
   const phase = query.get("fase");
   const type = query.get("tipo");
+  const mode = query.get("ambito");
   const month = query.get("mese");
   const words = fold(query.get("q") || "")
     .split(" ")
@@ -59,6 +104,9 @@ export function filterAtlas(data: CivicIndex, query: URLSearchParams) {
   return (ref ? linkedRecords(data.records, ref) : data.records).filter(
     (row) => {
       if (
+        (mode &&
+          Object.hasOwn(geoModes, mode) &&
+          !geoFilters(data, row).includes(mode)) ||
         (type && row.kind !== type) ||
         (phase && row.phase !== phase) ||
         (year && (row.date?.slice(0, 4) || "nd") !== year) ||

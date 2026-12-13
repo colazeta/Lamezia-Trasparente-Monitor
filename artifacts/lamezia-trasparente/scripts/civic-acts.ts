@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { CivicInput } from "../../../lib/civic-atlas/src/types";
+import type { CivicInput, GeoHint } from "../../../lib/civic-atlas/src/types";
 import canonical from "../../../data/public/canonical/civic-snapshot.json";
 import tracked from "../../../data/public/contracts/anac-bdncp/latest.json";
 import authority from "../../../data/public/contracts/anac-authority/latest.json";
@@ -13,6 +13,8 @@ import { buildJourneys } from "../src/lib/buildJourneys";
 import { buildContractIndex } from "../src/lib/contractIndex";
 import { contractProcess } from "../src/lib/contractProcess";
 import { contractPlan } from "../src/lib/contractPlans";
+import { buyerPages } from "../src/lib/contractBuyerActs";
+import { priorActs } from "../src/lib/contractPriorActs";
 import { procurementText } from "../src/lib/procurementText";
 import { isCancelled } from "../src/lib/contractJourney";
 import { bdncpUrlForCig } from "../src/lib/bdncp";
@@ -26,11 +28,67 @@ import {
 } from "../src/data/programmaMandato";
 import { riscontriMandato } from "../src/data/programmaRiscontri";
 import roads from "../src/components/notte/tratti.json";
-import { sensitiveTitle } from "./civic-publications";
+import { reviewedLotPages, sensitiveTitle } from "./civic-publications";
 import { JCITYGOV_ALBO_OFFICIAL_URL } from "../src/lib/jcitygovAlboSnapshot";
 
 const municipality = "Comune di Lamezia Terme";
 const alboId = (number: string) => "albo:albo-" + number.replace("/", "-");
+
+// Read each commitment in its own numbered paragraph. “Umberto”, “palazzetto”
+// and “scalo” alone are ambiguous outside these explicit programme contexts.
+// The coastline is one area. Never distribute its mentions across beaches.
+function programmeSites(p: (typeof proposteMandato)[number]): GeoHint[] {
+  let ids: string[] = [];
+  if (
+    p.id === "murone-2025-04-11" &&
+    p.luogo === "Grandinetti, Politeama e Umberto"
+  )
+    ids = [
+      "edificio:teatro-grandinetti",
+      "edificio:teatro-costabile",
+      "edificio:teatro-umberto",
+    ];
+  if (
+    p.pagina === 17 &&
+    /^(?:Premessa · quartiere|Litorale ·|Ambiente marino · punto 1$|Servizi balneari ·|Ultimo paragrafo · manifestazioni)/.test(
+      p.riferimento,
+    )
+  )
+    ids = ["area:litorale-lametino"];
+  if (
+    p.pagina === 19 &&
+    p.luogo === "Palazzetto dello Sport" &&
+    p.riferimento.startsWith("Palazzetto ·")
+  )
+    ids = ["edificio:nuovo-palazzetto"];
+  if (
+    p.pagina === 21 &&
+    p.luogo &&
+    /aeroporto|area aeroportuale/i.test(p.luogo)
+  )
+    ids = ["loc:07916030011"];
+  return ids.map((placeId) => ({
+    placeId,
+    text: "",
+    method: "documento",
+    source: {
+      label: "Programma · pag. " + p.pagina + " · " + p.riferimento,
+      url: fonteProposta(p),
+    },
+  }));
+}
+
+// A city plan has a municipal scope. A planned facility without an identified
+// site, a regional measure or a generic “comunale” in the text does not.
+const cityPlans = new Set([
+  "Piano di protezione civile",
+  "Piano di accessibilità urbana",
+  "Revisione del piano del traffico",
+  "Piano di trasformazione digitale",
+  "Piano comunale del verde",
+  "Piano contro il randagismo",
+  "Piano urbano della mobilità sostenibile",
+]);
 
 function programme(): CivicInput[] {
   return proposteMandato.map((p) => {
@@ -43,6 +101,12 @@ function programme(): CivicInput[] {
       title: p.titolo,
       text: [p.tema, p.azione, p.luogo].filter(Boolean).join(" · "),
       themeIds: [p.area],
+      geoHints: programmeSites(p),
+      citywide:
+        cityPlans.has(p.titolo) ||
+        /tutti i servizi comunali|in città e in periferia|nelle aree urbane e nei quartieri periferici/i.test(
+          p.azione,
+        ),
       date: programmaMandato.dataPubblicazione,
       body: "Programma elettorale 2025",
       href: "/promessometro?proposta=" + encodeURIComponent(p.id),
@@ -120,6 +184,89 @@ function relatedWorks(): CivicInput[] {
     });
   }
   return rows;
+}
+
+// Exact CIGs from public notices whose ANAC subjects omit the site. Keep
+// these on the lot. The school annex lists service locations, not a finding
+// that every school was served or that a work at any one of them is related.
+const documentedSites: Record<
+  string,
+  { label: string; url: string; ids: string[] }
+> = {
+  BD3715C785: {
+    label: "Comune · bando del 6 ottobre 2026 · MePA 6616180 · CIG BD3715C785",
+    url: "https://comune.lamezia-terme.cz.it/it/news/2052268",
+    ids: ["edificio:stadio-dippolito"],
+  },
+  "8854501560": {
+    label: "Ministero della Cultura · edificio 0791600606 · CIG 8854501560",
+    url: "https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_309019_950_1.html",
+    ids: ["edificio:scuola-maggiore-perri"],
+  },
+  "8262800643": {
+    label:
+      "Gazzetta Ufficiale · 5ª serie speciale n. 42, 8 aprile 2022 · CIG 8262800643",
+    url: "https://www.gazzettaufficiale.it/atto/contratti/caricaDettaglioAtto/originario?atto.codiceRedazionale=TX22BGA7156&atto.dataPubblicazioneGazzetta=2022-04-08",
+    ids: [
+      "area:parco-impastato",
+      "area:parco-xxv-aprile",
+      "area:parco-mastroianni",
+    ],
+  },
+  B312BA58C7: {
+    label:
+      "TuttoGare · refezione 2024–2027 · CIG B312BA58C7 · allegato C, plessi scolastici",
+    url: "https://cmdrc.tuttogare.it/allegati/open.php?codice=67&filename=YWxsZWdhdG8tYy5wbGVzc2ktc2NvbGFzdGljaS5wZGY%3D&general_connection=1&sourceID=7&sourceType=Z2FyZS1wdWJsaWM%3D",
+    // Only named campuses already in the gazetteer. The primary school
+    // Nicotera is distinct from the secondary school of the same name.
+    ids: [
+      "edificio:scuola-maggiore-perri",
+      "edificio:scuola-bella",
+      "edificio:scuola-don-milani-san-teodoro",
+      "edificio:scuola-scina",
+      "edificio:scuola-fronti",
+      "edificio:scuola-nicholas-green",
+      "edificio:scuola-borrello",
+      "edificio:scuola-san-pietro",
+      "quartiere:savutano",
+      "loc:07916010011",
+    ],
+  },
+};
+
+function lotSites(cig: string): GeoHint[] {
+  const sites = reviewedLotPages(cig);
+  const document = documentedSites[cig];
+  if (document) {
+    const { label, url, ids } = document;
+    for (const placeId of ids)
+      sites.push({
+        method: "documento",
+        text: "",
+        placeId,
+        source: { label, url },
+      });
+  }
+  // These citations identify the CIG and the fact on specific pages.
+  for (const step of priorActs(cig)) {
+    if (step.context || !step.label || !step.url || sensitiveTitle(step.label))
+      continue;
+    sites.push({
+      text: step.label,
+      method: "documento",
+      source: { label: step.source, url: step.url },
+    });
+  }
+  for (const page of buyerPages) {
+    const lot = page.lots.find((entry) => entry.cig === cig);
+    if (lot && !sensitiveTitle(lot.title))
+      sites.push({
+        text: lot.title,
+        method: "documento",
+        source: { label: "TuttoGare · CIG " + cig, url: page.url },
+      });
+  }
+  return sites;
 }
 
 // Follow the same public projections, validation and joins as vite.config.ts.
@@ -209,6 +356,7 @@ function procurement(): CivicInput[] {
       title: sensitive ? "Procedura · CIG " + cig : process.title,
       text: sensitive ? undefined : lot,
       noGeo: sensitive,
+      geoHints: sensitive || journey.withheld ? [] : lotSites(cig),
       date: decision?.date ?? ref.publication ?? process.lastDay,
       href,
       body: municipality,

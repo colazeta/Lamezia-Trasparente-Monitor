@@ -1,6 +1,7 @@
 import type {
   CivicInput,
   CivicSource,
+  GeoHint,
 } from "../../../lib/civic-atlas/src/types";
 import {
   ALBO_DELIBERE_URL,
@@ -81,6 +82,64 @@ export function linkSessionDecisions(acts: CivicInput[]): void {
   }
 }
 
+// A venue in a supporting document belongs only to its specific agenda item.
+// Check the subject as well as the item number in case the agenda is reordered.
+function agendaGeography(
+  id: string,
+  title: string,
+  sources: CivicSource[],
+): GeoHint[] | undefined {
+  if (
+    id === "seduta:albo-2026-3221-consiglio-comunale-2026-10-09:odg:12" &&
+    title.includes("base operativa dei Canadair da Lamezia Terme a Crotone")
+  ) {
+    return [
+      {
+        text: "Aeroporto di Lamezia Terme",
+        method: "documento",
+        source: {
+          label:
+            "Senato · risposta 4-02069 del 3 dicembre 2025, p. 1580 · aeroporto di origine",
+          url: "https://www.senato.it/service/PDF/PDFServer/DF/445737.pdf#page=7",
+        },
+      },
+    ];
+  }
+  if (
+    id === "seduta:albo-2026-2673-consiglio-comunale:ricostruzione:9" &&
+    title.includes("degrado urbano") &&
+    sources.some((s) =>
+      s.url.includes(
+        "/convocato-consiglio-comunale-di-lamezia-terme-in-prossimita-del-ferragosto/",
+      ),
+    )
+  ) {
+    // This summary also mentions three unrelated matters. Only the question
+    // on urban decay (no. 29 in the published list) identifies this park.
+    return [
+      {
+        text: "Parco Barisco",
+        method: "documento",
+        source: {
+          label:
+            "City One · Consiglio del 13 agosto 2026, punto 29 · degrado urbano, prot. 54744/2026",
+          url: "https://cityonelamezia.it/2026/08/10/convocato-consiglio-comunale-di-lamezia-terme-in-prossimita-del-ferragosto/",
+        },
+      },
+      {
+        text: "Vico secondo di via Garibaldi",
+        method: "repertorio",
+        source: {
+          label:
+            "Regione Calabria · decreto 18585 del 4 dicembre 2025, p. 8 · indirizzo del Parco Barisco",
+          url: "https://calabriaeuropa.regione.calabria.it/wp-content/uploads/2025/12/AAO-Lamezia-Tereme-decreto-di-approvazione-n.-18585_del_04-12-2025.pdf#page=8",
+        },
+      },
+    ];
+  }
+  return undefined;
+}
+
 function agenda(s: CouncilSessionV0): CivicInput[] {
   const official =
     s.provenance &&
@@ -146,8 +205,10 @@ function agenda(s: CouncilSessionV0): CivicInput[] {
         relations.push(`albo:${s.provenance.noticeId}`);
       }
       if (official) relations.push(...references(title));
+      const id = `${sessionId}:${role}:${index + 1}`;
       return {
-        id: `${sessionId}:${role}:${index + 1}`,
+        id,
+        geoHints: agendaGeography(id, title, sources),
         kind: s.kind === "commission" ? "commissione" : "consiglio",
         title,
         body: [
@@ -197,6 +258,53 @@ function proposalInput(p: PublicProposal, sourceUrl: string): CivicInput {
   // A representative marker can lie on a particular street even though
   // the actual proposal concerns a whole district. Use named scope only.
   const scope = geography?.scope !== "citywide" ? geography?.label : undefined;
+  // Some records tag the local origin of a regional petition or a national
+  // campaign as citywide. This alone does not establish a municipal scope.
+  const citywide =
+    geography?.scope === "citywide" &&
+    !/petizione indirizzata alla regione|adesione locale a campagna nazionale/i.test(
+      geography.label,
+    );
+  const geoHints: GeoHint[] = [];
+  // Only the requested measures belong to the proposal. Notes and timelines
+  // can name a petition stand, a separate project or a later development.
+  // Never project such venues or updates back to the original proposal.
+  if (
+    p.events.every(
+      (event) =>
+        event.sourceUrl && event.evidenceLevel !== "fonte_interna_documentale",
+    )
+  ) {
+    for (const measure of canonical.measures) {
+      if (
+        /\b(?:indisponibilita|raccolta firme|luogo di incontro|sede legale|domicilio|abitazione privata)\b/iu.test(
+          measure.normalize("NFD").replace(/\p{M}/gu, ""),
+        )
+      )
+        continue;
+      geoHints.push({
+        text: measure,
+        method: "documento",
+        source: {
+          label: `Misure richieste · dossier aggiornato il ${p.lastUpdated}`,
+          url: proposalDossierHref(p.id),
+        },
+      });
+    }
+  }
+  // An exact landmark can provide a street even when the proposal names
+  // only the building. Filter tags, representative streets and centroids
+  // are for navigation only. Parentheses may contain an outdated venue name.
+  if (geography?.scope === "point" || geography?.scope === "multi_point") {
+    for (const point of geography.points) {
+      if (point.precision !== "exact_landmark" || !point.sourceUrl) continue;
+      geoHints.push({
+        text: point.label.replace(/\([^)]*\)/g, " "),
+        method: "repertorio",
+        source: { label: point.sourceLabel, url: point.sourceUrl },
+      });
+    }
+  }
   const sources = new Map<string, CivicSource>();
   sources.set(sourceUrl, { url: sourceUrl, label: p.sourceLabel });
   const eventLinks: string[] = [];
@@ -218,6 +326,8 @@ function proposalInput(p: PublicProposal, sourceUrl: string): CivicInput {
     id: `proposta:${p.id}`,
     kind: "proposta",
     title: canonical.title,
+    ...(citywide && { citywide: true }),
+    ...(geoHints.length > 0 && { geoHints }),
     text: [p.theme, p.title, canonical.request, p.territorialArea, scope]
       .filter(Boolean)
       .join(" · "),

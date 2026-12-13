@@ -21,6 +21,7 @@ import {
   buildCivicIndex,
   publicLink,
   sortRecords,
+  reconcileGeography,
 } from "../../../../lib/civic-atlas/src";
 
 const isoDay = (date: string | null | undefined) =>
@@ -224,10 +225,10 @@ export async function refreshAtlas(
       !(replace && row.edition === "canonical") &&
       ![row.id, ...(row.aliases ?? [])].some((k) => keys.has(k)),
   );
-  return {
+  return reconcileGeography({
     ...current,
     live,
-    places: { ...base.places, ...current.places },
+    places: { ...current.places, ...base.places },
     records: sortRecords([...retained, ...current.records]),
-  };
+  });
 }

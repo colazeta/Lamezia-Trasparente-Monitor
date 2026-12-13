@@ -131,7 +131,7 @@ describe("Riferimenti nell’Atlante territoriale", () => {
     window.history.replaceState(
       {},
       "",
-      "/atlante-territoriale?menzioni=1&argomento=scuola&anno=2025&tipo=proposta&mese=2025-01",
+      "/atlante-territoriale?menzioni=1&argomento=scuola&anno=2025&tipo=proposta&mese=2025-01&ambito=diretto",
     );
     render(<Harness />);
     expect(
@@ -154,7 +154,7 @@ describe("Riferimenti nell’Atlante territoriale", () => {
     expect(panel.queryByText("Approvazione progetto")).toBeNull();
     expect(panel.getByRole("link", { name: /Tutte le fonti/ })).toHaveAttribute(
       "href",
-      "/temi?luogo=edificio%3Atest&argomento=scuola&anno=2025&tipo=proposta&mese=2025-01",
+      "/temi?luogo=edificio%3Atest&argomento=scuola&anno=2025&tipo=proposta&mese=2025-01&ambito=diretto",
     );
     fireEvent.click(screen.getByText("Rimuovi filtri"));
     fireEvent.change(screen.getByLabelText("Anno delle menzioni"), {

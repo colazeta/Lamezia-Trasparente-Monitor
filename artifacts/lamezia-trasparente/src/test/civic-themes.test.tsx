@@ -95,6 +95,22 @@ describe("Atlante dei temi", () => {
     expect(screen.queryAllByRole("article")).toHaveLength(0);
     expect(screen.getByText(/Nessun riferimento disponibile/)).toBeVisible();
   });
+  it("keeps the localisation filter across the two atlases and explains unresolved references", () => {
+    window.history.replaceState({}, "", "/temi");
+    render(<Themes />);
+    const scope = screen.getByLabelText("Localizzazione");
+    fireEvent.change(scope, { target: { value: "da_verificare" } });
+    expect(screen.getByRole("article")).toHaveTextContent("Albo senza data");
+    expect(screen.getByRole("article")).toHaveTextContent(
+      "Le informazioni pubbliche disponibili",
+    );
+    expect(screen.queryByRole("link", { name: /Vedi sulla mappa/ })).toBeNull();
+    fireEvent.change(scope, { target: { value: "mappa" } });
+    expect(
+      screen.getByRole("link", { name: /Vedi sulla mappa/ }),
+    ).toHaveAttribute("href", "/atlante-territoriale?ambito=mappa&menzioni=1");
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+  });
   it("links studies on the selected topic without counting them as local events", () => {
     window.history.replaceState({}, "", "/temi?argomento=scuola_educazione");
     render(<Themes />);

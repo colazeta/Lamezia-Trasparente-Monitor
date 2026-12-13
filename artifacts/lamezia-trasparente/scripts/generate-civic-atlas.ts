@@ -1,10 +1,11 @@
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import snapshot from "../../../data/public/canonical/civic-snapshot.json";
 import { assertCivicPublicSnapshot } from "@workspace/publication-standardisation/canonical-public";
 import { buildCivicIndex } from "../../../lib/civic-atlas/src/index";
+import { geoFilters, geoMode } from "../../../lib/civic-atlas/src/query";
 import { civicGraph } from "../../../lib/civic-atlas/src/jsonld";
-import { civicOtherActs } from "./civic-acts";
+import { civicOtherActs, sectionOfPoint } from "./civic-acts";
 import { civicPublications } from "./civic-publications";
 import { civicSessions, linkSessionDecisions } from "./civic-sessions";
 
@@ -20,6 +21,28 @@ const acts = [
 linkSessionDecisions(acts);
 const rows = [...acts, ...civicSessions()];
 const index = buildCivicIndex(rows, edition.body_hash);
+// Exact public landmarks only. A navigation envelope or a centroid is never
+// sufficient for attribution to a census polygon.
+const polygons = JSON.parse(
+  readFileSync(
+    new URL(
+      "../../../data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
+      import.meta.url,
+    ),
+    "utf8",
+  ),
+).features;
+for (const p of Object.values(index.places)) {
+  if (
+    p.kind !== "edificio" ||
+    p.precision !== "punto" ||
+    p.lon == null ||
+    p.lat == null
+  )
+    continue;
+  const [section] = sectionOfPoint([p.lon, p.lat], polygons);
+  if (section) index.places[p.id] = { ...p, sectionId: section.slice(4) };
+}
 const ids = new Set<string>();
 for (const row of index.records) {
   for (const key of [row.id, ...(row.aliases ?? [])]) {
@@ -35,7 +58,12 @@ for (const row of index.records) {
     "Invalid date " + row.id,
   );
   assert(
-    row.placeIds.every((id) => index.places[id] && row.placeConfidence[id]),
+    row.placeIds.every(
+      (id) =>
+        index.places[id] &&
+        row.placeConfidence[id] &&
+        row.placeEvidence?.[id]?.source.url,
+    ),
     "Missing place " + row.id,
   );
 }
@@ -54,6 +82,11 @@ console.log("Atlante civico", {
   inputs: rows.length,
   references: index.records.length,
   georeferenced: index.records.filter((r) => r.placeIds.length).length,
+  fromReferences: index.records.filter((r) => geoMode(r) === "collegato")
+    .length,
+  mapped: index.records.filter((r) => geoFilters(index, r).includes("mappa"))
+    .length,
+  municipal: index.records.filter((r) => r.geoScope === "comunale").length,
   awaitingTheme: index.records.filter(
     (r) => r.themes[0].id === "non_classificato",
   ).length,

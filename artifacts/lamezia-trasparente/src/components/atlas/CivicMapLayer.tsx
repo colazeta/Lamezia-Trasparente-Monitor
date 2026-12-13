@@ -8,6 +8,8 @@ import {
   civicPhases,
   distribution,
   filterAtlas,
+  geoMode,
+  geoModes,
   placeIdsForRecord,
   useCivicAtlas,
   type CivicIndex,
@@ -15,7 +17,7 @@ import {
   type GeoMatch,
 } from "@/lib/civicAtlas";
 
-const otherFilters = ["tipo", "fase", "mese", "rif", "q"] as const;
+const otherFilters = ["tipo", "fase", "mese", "rif", "q", "ambito"] as const;
 type Filters = { argomento: string; anno: string } & Partial<
   Record<(typeof otherFilters)[number], string>
 >;
@@ -129,6 +131,8 @@ export function useCivicLayer(official: boolean, showSection: boolean) {
   const extras = otherFilters.flatMap((k) => {
     const value = activeFilters[k];
     if (!value) return [];
+    if (k === "ambito" && Object.hasOwn(geoModes, value))
+      return [geoModes[value as keyof typeof geoModes]];
     if (k === "tipo" && Object.hasOwn(civicKinds, value))
       return [civicKinds[value as keyof typeof civicKinds]];
     if (k === "fase" && Object.hasOwn(civicPhases, value))
@@ -331,7 +335,9 @@ export function CivicMarkers({ model, choose }: Controls) {
         iconSize: [44, 34],
         html:
           '<span class="grid h-full place-items-center rounded-full border-2 border-[hsl(var(--atlas-panel-foreground))] text-[13px] font-bold shadow-md ' +
-          (place.id === selectedId ? "bg-brand text-brand-foreground" : "bg-[hsl(var(--atlas-panel))] text-[hsl(var(--atlas-panel-foreground))]") +
+          (place.id === selectedId
+            ? "bg-brand text-brand-foreground"
+            : "bg-[hsl(var(--atlas-panel))] text-[hsl(var(--atlas-panel-foreground))]") +
           '">' +
           n +
           "</span>",
@@ -372,6 +378,7 @@ export function CivicMarkers({ model, choose }: Controls) {
 function Summary({ model, place }: { model: Model; place: GeoMatch }) {
   const records = model.index?.groups.get(place.id)?.records ?? [];
   const [shown, setShown] = useState(4);
+  const linked = records.filter((r) => geoMode(r) === "collegato").length;
   const phases = new Map(distribution(records, (r) => [r.phase]));
   const topics = distribution(records, (r) => r.themes.map((t) => t.id));
   const years = distribution(records, (r) => [
@@ -392,6 +399,24 @@ function Summary({ model, place }: { model: Model; place: GeoMatch }) {
         Un documento conta una volta per luogo, incluse le aree collegate. Una
         citazione da sola non attesta un intervento.
       </p>
+      {linked > 0 && (
+        <div className="flex flex-wrap gap-x-3">
+          {records.length > linked && (
+            <Link
+              className={link}
+              href={themesHref({ ...filters, ambito: "diretto" }, place.id)}
+            >
+              {integer(records.length - linked)} da fonti dirette
+            </Link>
+          )}
+          <Link
+            className={link}
+            href={themesHref({ ...filters, ambito: "collegato" }, place.id)}
+          >
+            {integer(linked)} tramite CUP o CIG
+          </Link>
+        </div>
+      )}
       <Link href={themesHref(filters, place.id)} className={link}>
         Tutte le fonti nell’Atlante dei temi{" "}
         <ArrowUpRight size={16} aria-hidden />
@@ -478,6 +503,10 @@ function Summary({ model, place }: { model: Model; place: GeoMatch }) {
                 {record.title}
               </strong>
               <span className="text-muted-foreground">
+                {geoMode(record) === "collegato" &&
+                  "Tramite " +
+                    record.placeEvidence?.[record.placeIds[0]]?.method +
+                    " · "}
                 {record.placeConfidence[place.id]
                   ? "Confidenza geografica " + record.placeConfidence[place.id]
                   : "Area collegata"}
@@ -543,7 +572,11 @@ export function CivicProfile({
             <p className="mb-2 text-muted-foreground">
               {place.kind === "localita" ? "località" : place.kind} ·{" "}
               {centre(place)
-                ? "Posizione indicativa"
+                ? place.precision === "punto"
+                  ? "Punto di riferimento"
+                  : place.precision === "inquadratura"
+                    ? "Inquadratura indicativa"
+                    : "Posizione indicativa"
                 : "Posizione non disponibile"}{" "}
               ·{" "}
               {place.sourceUrl ? (
@@ -552,6 +585,15 @@ export function CivicProfile({
                 </a>
               ) : (
                 place.source
+              )}
+              {place.frameSource && place.frameSourceUrl && (
+                <>
+                  {" "}
+                  ·{" "}
+                  <a className="underline" href={place.frameSourceUrl}>
+                    {place.frameSource}
+                  </a>
+                </>
               )}
             </p>
             <Summary

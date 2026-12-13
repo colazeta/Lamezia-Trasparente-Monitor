@@ -56,10 +56,31 @@ export function civicGraph(data: CivicIndex) {
         "@type": "lt:PlaceIdentity",
         "dct:title": p.label,
         "dct:identifier": p.id,
+        "lt:siteStreet": p.street
+          ? {
+              "schema:about": { "@id": iri("luogo", p.street.id) },
+              "prov:wasDerivedFrom": { "@id": p.street.url },
+              "dct:description": p.street.source,
+            }
+          : undefined,
         "dct:type": p.kind,
         "dct:source": p.sourceUrl ? { "@id": p.sourceUrl } : p.source,
-        "dct:isPartOf": p.parentId
-          ? { "@id": iri("luogo", p.parentId) }
+        "dct:isPartOf": [
+          ...(p.parentId ? [p.parentId] : []),
+          ...(p.kind === "edificio" && p.precision === "punto" && p.sectionId
+            ? ["sez:" + p.sectionId]
+            : []),
+        ].map((id) => ({ "@id": iri("luogo", id) })),
+        "schema:geo":
+          p.kind === "edificio" && p.precision === "punto"
+            ? {
+                "@type": "schema:GeoCoordinates",
+                "schema:latitude": p.lat,
+                "schema:longitude": p.lon,
+              }
+            : undefined,
+        "prov:wasDerivedFrom": p.frameSourceUrl
+          ? { "@id": p.frameSourceUrl }
           : undefined,
       })),
       ...data.records.map((r) => ({
@@ -72,14 +93,35 @@ export function civicGraph(data: CivicIndex) {
         "prov:wasDerivedFrom": r.sources.map((s) => ({ "@id": s.url })),
         "dct:relation": r.relations?.map((id) => ref(canonical.get(id) ?? id)),
         "dct:subject": r.themes.map((t) => ({ "@id": iri("argomento", t.id) })),
-        "schema:mentions": r.placeIds.map((id) => ({
-          "@id": iri("luogo", id),
-        })),
+        "dct:spatial":
+          r.geoScope === "comunale"
+            ? { "@type": "schema:City", "schema:name": "Lamezia Terme" }
+            : undefined,
+        "lt:geographicScope": r.geoScope,
+        "lt:scopeEvidence": r.scopeEvidence,
+        "schema:mentions": r.placeIds
+          .filter(
+            (id) =>
+              !r.placeEvidence?.[id] ||
+              r.placeEvidence[id].method === "testo" ||
+              r.placeEvidence[id].method === "documento",
+          )
+          .map((id) => ({
+            "@id": iri("luogo", id),
+          })),
         "schema:hasPart": [
           ...r.placeIds.map((id) => ({
             "@type": "lt:LocationEvidence",
             "schema:about": { "@id": iri("luogo", id) },
             "schema:value": r.placeConfidence[id],
+            "dct:type": r.placeEvidence?.[id]?.method,
+            "dct:description": r.placeEvidence?.[id]?.source.label,
+            "prov:wasDerivedFrom": r.placeEvidence?.[id]
+              ? { "@id": r.placeEvidence[id].source.url }
+              : undefined,
+            "dct:relation": r.placeEvidence?.[id]?.via
+              ? ref(r.placeEvidence[id].via!)
+              : undefined,
           })),
           ...r.themes.map((t) => ({
             "@type": "lt:ClassificationAssignment",

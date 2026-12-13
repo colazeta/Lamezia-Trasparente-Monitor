@@ -20,6 +20,9 @@ import {
   civicPhases,
   distribution,
   filterAtlas,
+  geoModes,
+  geoFilters,
+  geoMode,
   identity,
   linkedRecords,
   placeIdsForRecord,
@@ -226,8 +229,15 @@ function Entry({
             <button type="button" key={id} onClick={() => change("luogo", id)}>
               <MapPinned size={14} aria-hidden />
               {index.places[id].label}
+              {row.placeEvidence?.[id]?.via &&
+                " · " + row.placeEvidence[id].method}
             </button>
           ))}
+          {!row.placeIds.length && (
+            <span className="text-muted-foreground">
+              {geoModes[geoMode(row)]}
+            </span>
+          )}
         </div>
         <div className="ct-actions">
           <details open={focus || undefined}>
@@ -242,6 +252,7 @@ function Entry({
             ))}
             {row.placeIds.map((id) => {
               const p = index.places[id];
+              const evidence = row.placeEvidence?.[id];
               return (
                 <p key={id}>
                   {p.label} · {p.kind === "localita" ? "località" : p.kind} ·
@@ -251,12 +262,75 @@ function Entry({
                   ) : (
                     p.source
                   )}
+                  {evidence && (
+                    <>
+                      {" "}
+                      ·{" "}
+                      {evidence.via
+                        ? evidence.method + " " + evidence.via.split(":")[1]
+                        : evidence.method === "testo"
+                          ? "Nel testo"
+                          : evidence.method === "documento"
+                            ? "Documento"
+                            : "Repertorio"}{" "}
+                      ·{" "}
+                      {row.sources.some(
+                        (s) =>
+                          s.url === evidence.source.url &&
+                          s.label === evidence.source.label,
+                      ) ? (
+                        evidence.source.label
+                      ) : (
+                        <a href={evidence.source.url}>
+                          {evidence.source.label}
+                        </a>
+                      )}
+                    </>
+                  )}
+                  {p.street && (
+                    <>
+                      {" "}
+                      ·{" "}
+                      <button
+                        type="button"
+                        className="underline"
+                        onClick={() => change("luogo", p.street!.id)}
+                      >
+                        {index.places[p.street.id].label}
+                      </button>{" "}
+                      · <a href={p.street.url}>{p.street.source}</a>
+                    </>
+                  )}
+                  {p.frameSource && p.frameSourceUrl && (
+                    <>
+                      {" "}
+                      ·{" "}
+                      <a href={p.frameSourceUrl}>
+                        Inquadratura indicativa · {p.frameSource}
+                      </a>
+                    </>
+                  )}
+                  {!p.bounds && p.lat == null && " · Solo nome"}
+                  {p.kind === "edificio" &&
+                    p.precision === "punto" &&
+                    p.sectionId &&
+                    !evidence?.via && (
+                      <>
+                        {" "}
+                        ·{" "}
+                        <button
+                          type="button"
+                          className="underline"
+                          onClick={() => change("luogo", "sez:" + p.sectionId)}
+                        >
+                          Sezione ISTAT {Number(p.sectionId.slice(6))}
+                        </button>
+                      </>
+                    )}
                 </p>
               );
             })}
-            {!row.placeIds.length && (
-              <p>Nessun luogo attribuibile dai dati pubblici.</p>
-            )}
+            {row.scopeEvidence && <p>{row.scopeEvidence}</p>}
             <ul>
               {row.sources.map((s) => (
                 <li key={JSON.stringify([s.url, s.label])}>
@@ -323,6 +397,12 @@ function Explorer({
     1,
     Math.min(pages, Math.trunc(Number(query.get("pagina"))) || 1),
   );
+  const coverage = new Map(
+    distribution(except("ambito"), (r) => geoFilters(index, r)),
+  );
+  const mapped = rows.filter((r) =>
+    geoFilters(index, r).includes("mappa"),
+  ).length;
   const phases = new Map(distribution(except("fase"), (r) => [r.phase]));
   const kinds = new Map(distribution(except("tipo"), (r) => [r.kind]));
   const topics = distribution(rows, (r) => r.themes.map((t) => t.id));
@@ -417,6 +497,29 @@ function Explorer({
             ))}
           </select>
         </label>
+        <label>
+          Localizzazione
+          <select
+            value={query.get("ambito") ?? ""}
+            onChange={(e) => change("ambito", e.target.value)}
+          >
+            <option value="">Tutti gli ambiti</option>
+            {["Origine e ambito", "Cartografia"].map((name, i) => (
+              <optgroup key={name} label={name}>
+                {Object.entries(geoModes)
+                  .filter(
+                    ([id]) =>
+                      ["mappa", "senza_mappa"].includes(id) === Boolean(i),
+                  )
+                  .map(([id, label]) => (
+                    <option key={id} value={id}>
+                      {label} ({format(coverage.get(id) ?? 0)})
+                    </option>
+                  ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
       </div>
       {query.size > 0 && (
         <div className="ct-chips">
@@ -439,7 +542,8 @@ function Explorer({
         <div>
           <h2>{heading}</h2>
           <p role="status">
-            {label(rows.length)} · {format(geocoded)} con un luogo associato
+            {label(rows.length)} · {format(geocoded)} con un luogo associato ·{" "}
+            {format(mapped)} in mappa
           </p>
           {place && (
             <p>
@@ -450,7 +554,8 @@ function Explorer({
         </div>
         {geocoded > 0 && (
           <Link href={"/atlante-territoriale?" + map}>
-            <MapPinned size={18} aria-hidden /> Vedi sulla mappa
+            <MapPinned size={18} aria-hidden />{" "}
+            {mapped ? "Vedi sulla mappa" : "Apri l’Atlante territoriale"}
           </Link>
         )}
       </div>
@@ -521,10 +626,13 @@ function Explorer({
           riferimenti.
         </p>
         <p>
-          I luoghi comprendono i siti ricondotti all’area da una fonte. Il nome
-          di un quartiere da solo non identifica una sezione censuaria. I casi
-          incerti restano senza luogo o con tema da verificare. La confidenza
-          misura la corrispondenza con il repertorio.
+          Il filtro Localizzazione distingue le fonti che indicano il luogo dai
+          rimandi a un progetto (CUP) o contratto (CIG). Un rimando descrive il
+          perimetro del progetto, che può includere più siti. Le inquadrature
+          servono a orientarsi sulla mappa. Il nome di un quartiere da solo non
+          identifica una sezione censuaria. I casi incerti restano senza luogo o
+          con tema da verificare. La confidenza misura la corrispondenza con il
+          repertorio.
         </p>
         <p>
           Il grafico usa la data dell’atto, della seduta o della scheda

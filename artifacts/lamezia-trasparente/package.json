@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "atlante": "node ../../lib/civic-atlas/src/geo-registry.mjs && pnpm --filter @workspace/scripts exec env TSX_TSCONFIG_PATH=../artifacts/lamezia-trasparente/tsconfig.json node --import tsx ../artifacts/lamezia-trasparente/scripts/generate-civic-atlas.ts",
+    "atlante": "node ../../lib/civic-atlas/src/geo-registry.mjs && node ../../lib/civic-atlas/src/generate-geo-frames.mjs && pnpm --filter @workspace/scripts exec env TSX_TSCONFIG_PATH=../artifacts/lamezia-trasparente/tsconfig.json node --import tsx ../artifacts/lamezia-trasparente/scripts/generate-civic-atlas.ts",
     "presidi:registra": "pnpm run presidi && pnpm --filter @workspace/scripts exec node --import tsx ../artifacts/lamezia-trasparente/scripts/registra-presidi.ts && pnpm run presidi",
     "presidi": "pnpm --filter @workspace/scripts exec node --import tsx ../artifacts/lamezia-trasparente/scripts/generate-presidi.ts",
     "dev": "pnpm run presidi && pnpm run atlante && vite --config vite.config.ts --host 0.0.0.0",

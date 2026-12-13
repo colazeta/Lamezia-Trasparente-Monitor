@@ -158,3 +158,91 @@ test("does not turn common words, URLs, cross-field fragments or private address
   assert.equal(street.sectionId, undefined);
   assert.ok(!JSON.stringify(street).includes("1357"));
 });
+
+test("links the abbreviated and transposed street names in the public dossiers to ANNCSU", () => {
+  for (const [label, code] of [
+    ["SS18", "1246082"],
+    ["S.S. n. 18 Tirrena Inferiore", "1246082"],
+    ["via SS. Salvatore", "1245895"],
+    ["via Vignola Statti", "1245947"],
+    ["via Guglielmo Marconi", "1245459"],
+    ["via Sen. Arturo Perugini", "1245923"],
+    ["via Tommaso Fusco", "1245975"],
+    ["via Cassiodoro", "1245031"],
+    ["via 20 settembre", "1246068"],
+    ["via 25 aprile", "1246070"],
+    ["piazzetta San Domenico", "1245837"],
+  ]) {
+    const [road] = resolveGeography(label);
+    assert.equal(road?.id, "anncsu:" + code, label);
+    assert.equal(road.confidence, "media");
+    assert.equal(road.kind, "strada");
+  }
+  assert.deepEqual(ids("Casturi, Calia, Zangarona e Gabella"), [
+    "anncsu:1245142",
+    "anncsu:1245091",
+    "loc:07916010014",
+    "loc:07916010006",
+  ]);
+  const areas = ids("località Acquadauzano, Gabella, Filicioni, Cubiti e Caria");
+  assert.ok(areas.includes("anncsu:1245114"));
+  assert.ok(areas.includes("area:cubiti"));
+  assert.deepEqual(ids("Una lunghezza di quattro cubiti"), []);
+  assert.deepEqual(ids("finanziamento a Calia e Caria, via Calia"), []);
+  assert.deepEqual(ids("Art. 18 e ss.mm.ii., SSN 18, SP 1801"), []);
+});
+
+test("resolves coordinated roads only within a single qualified list", () => {
+  const list = resolveGeography("Lavori nelle vie Garibaldi, Mazzini e Trento");
+  assert.deepEqual(
+    list.map((r) => r.id),
+    ["anncsu:1245430", "anncsu:1245433", "anncsu:1245998"],
+  );
+  assert.ok(list.every((r) => r.confidence === "media"));
+  assert.deepEqual(ids("Via Cavour, Trento e Garibaldi"), [
+    "anncsu:1245147",
+    "anncsu:1245998",
+    "anncsu:1245430",
+  ]);
+  assert.deepEqual(ids("Piazze Italia e Roma"), [
+    "anncsu:1245549",
+    "anncsu:1245811",
+  ]);
+  assert.deepEqual(ids("Piazza Mercato Vecchio, Lamezia Terme"), [
+    "anncsu:1245635",
+  ]);
+  assert.deepEqual(ids("Via Trento, Sambiase"), [
+    "anncsu:1245998",
+    "quartiere:sambiase",
+  ]);
+  assert.deepEqual(ids("vie inesistenti e Roma | via Trento · Garibaldi"), [
+    "anncsu:1245998",
+  ]);
+  assert.deepEqual(ids("via Trento e Calia"), ["anncsu:1245998"]);
+  assert.deepEqual(ids("residente nelle vie Trento e Garibaldi"), []);
+});
+
+test("keeps lists of named streams distinct from localities and roads", () => {
+  const streams = ids(
+    "Corsi d’acqua di Lamezia Terme: Bagni di Caronte, Canne, Piazza, Cantagalli, Cottola, Fella e Gabella",
+  );
+  for (const id of [
+    "bagni",
+    "torrente-canne",
+    "torrente-piazza",
+    "torrente-cantagalli",
+    "cottola",
+    "torrente-fella",
+    "torrente-gabella",
+  ])
+    assert.ok(streams.includes("area:" + id), id);
+  assert.ok(!streams.includes("loc:07916010006"));
+  assert.deepEqual(ids("Lavori sulle strade di Gabella"), ["loc:07916010006"]);
+  assert.deepEqual(ids("Torrenti Canne e Gabella"), [
+    "area:torrente-canne",
+    "area:torrente-gabella",
+  ]);
+  assert.deepEqual(ids("Pulizia dei torrenti e piazza Italia"), [
+    "anncsu:1245549",
+  ]);
+});
