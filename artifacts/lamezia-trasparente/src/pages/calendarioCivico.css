@@ -5,7 +5,7 @@
   --line: hsl(var(--border));
   --accent-ink: hsl(var(--primary));
   --clay: hsl(var(--brand));
-  --album: color-mix(in srgb, #e5af61 8%, var(--paper));
+  --album: color-mix(in srgb, hsl(var(--warning)) 6%, var(--paper));
   --book: Georgia, "Times New Roman", serif;
   color: var(--ink);
   padding-block: clamp(1.3rem, 3vw, 2.7rem) 4rem;
@@ -118,8 +118,8 @@
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  background: #101b2c;
-  color: white;
+  background: hsl(var(--sidebar));
+  color: hsl(var(--sidebar-foreground));
 }
 .memory-open {
   position: relative;
@@ -131,7 +131,7 @@
   cursor: zoom-in;
 }
 .memory-open:focus-visible {
-  outline-color: white !important;
+  outline-color: hsl(var(--sidebar-foreground)) !important;
   outline-offset: -5px !important;
 }
 .memory-open img {
@@ -145,8 +145,8 @@
   position: absolute;
   right: 1rem;
   top: 1rem;
-  background: #0e1929ad;
-  border: 1px solid #ffffff70;
+  background: hsl(var(--sidebar) / 0.7);
+  border: 1px solid hsl(var(--sidebar-foreground) / 0.44);
   border-radius: 100%;
   width: 2.65rem;
   aspect-ratio: 1;
@@ -154,20 +154,20 @@
   place-items: center;
 }
 .memory-open:hover .memory-expand {
-  background: #101b2c;
+  background: hsl(var(--sidebar));
 }
 .memory-image figcaption {
   font-size: 0.75rem;
   line-height: 1.42;
   min-height: 3.1rem;
   padding: 0.39rem 1.2rem;
-  color: #deebfd;
-  background: #101b2c;
+  color: hsl(var(--sidebar-foreground) / 0.92);
+  background: hsl(var(--sidebar));
   gap: 0.55rem;
 }
 .memory-image figcaption b {
   font-weight: 650;
-  color: white;
+  color: hsl(var(--sidebar-foreground));
 }
 .memory-image a,
 .memory-photo-description a {
@@ -175,7 +175,7 @@
   text-underline-offset: 0.18em;
 }
 .memory-image :is(a, button):focus-visible {
-  outline-color: white;
+  outline-color: hsl(var(--sidebar-foreground));
 }
 .memory-carousel {
   gap: 0.25rem;
@@ -188,11 +188,11 @@
   width: 2.35rem;
   height: 2.35rem;
   border-radius: 100%;
-  border: 1px solid #ffffff80;
+  border: 1px solid hsl(var(--sidebar-foreground) / 0.5);
 }
 .memory-carousel button:hover,
 .memory-zoom-bar button:hover {
-  background: #ffffff33;
+  background: hsl(var(--sidebar-foreground) / 0.2);
 }
 .memory-carousel span {
   padding-inline: 0.25rem;
@@ -203,8 +203,8 @@
   max-height: 94dvh;
   padding: 1rem;
   overflow: auto;
-  background: #101b2c;
-  color: white;
+  background: hsl(var(--sidebar));
+  color: hsl(var(--sidebar-foreground));
   border: 0;
   border-radius: 1rem;
 }
@@ -214,7 +214,7 @@
   object-fit: contain;
 }
 .memory-zoom .memory-photo-description {
-  color: white;
+  color: hsl(var(--sidebar-foreground));
   line-height: 1.45;
 }
 .memory-zoom-bar {
