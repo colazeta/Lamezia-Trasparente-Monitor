@@ -13,11 +13,18 @@ const context = {
   ministryNoteUrl:
     "https://www.interno.gov.it/it/notizie/insediamento-scordovillo-proseguono-attivita-demolizione-dei-manufatti-abusivi-e-bonifica-dellarea",
   housingNoticeUrl:
-    "https://www.aterpcalabria.it/wp-content/uploads/2026/11/20261124_avviso_pubblico_UIA3.pdf#page=3",
+    "https://www.aterpcalabria.it/wp-content/uploads/2026/12/20261124_avviso_pubblico_UIA3.pdf#page=3",
   housingDeadline: "2026-12-18T23:59:00+01:00",
   editorialArchiveRoute:
     "/convocazioni/editorial-consiglio-aperto-scordovillo-2026-11",
 } as const;
+
+// Linked together in ATERP’s 11 December notice no. 7; article 3 names all three.
+const housingForms = [
+  ["A.1 Domanda di partecipazione", "Allegato-A.1-Manifestazione-di-Interesse-1-1-1.docx"],
+  ["A.2 Dichiarazione", "Allegato-A.2-Dichiarazione-di-insussistenza-3-1.docx"],
+  ["A.3 Offerta economica", "Allegato-A.3-Offerta-economica-4-1.docx"],
+] as const;
 
 const employment = {
   date: "2026-12-10",
@@ -168,15 +175,29 @@ export function ScordovilloProgrammeContext({
         </h4>
         <p className="text-sm leading-relaxed">
           L’avviso UIA3 si rivolge a chi offre un immobile in vendita, non a chi
-          cerca un alloggio da ottenere in assegnazione. Le offerte devono arrivare
-          entro il{" "}
+          cerca un alloggio da ottenere in assegnazione. L’avviso riguarda solo
+          il Comune di Lamezia Terme, anche se i moduli citano l’hinterland.
+          Le offerte devono arrivare entro il{" "}
           <time dateTime={context.housingDeadline} className="font-semibold">
             18 dicembre 2026 alle 23:59
           </time>
           {" "}(ora italiana).
         </p>
+        <ul aria-label="Moduli ufficiali ATERP" className="flex flex-wrap gap-x-4 gap-y-1">
+          {housingForms.map(([label, file]) => (
+            <li key={file}>
+              <a
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline"
+                href={`https://www.aterpcalabria.it/wp-content/uploads/2026/10/${file}`}
+              >
+                {label} (DOCX)
+              </a>
+            </li>
+          ))}
+        </ul>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          L’articolo 2 del PDF indica come inviare l’offerta, anche per chi non ha la PEC.
+          Ai moduli vanno aggiunti la relazione e i documenti tecnici indicati
+          nell’articolo 3. L’articolo 2 spiega l’invio, anche per chi non ha la PEC.
         </p>
         <a className="text-sm font-semibold text-primary underline" href={context.housingNoticeUrl}>
           Leggi l’avviso ufficiale ATERP (PDF)
