@@ -2,7 +2,7 @@
 
 La pagina `/delibere` unisce la proiezione canonica dell’archivio Tinnvision,
 gli estremi rilevati nel [nuovo Albo](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713)
-e i richiami documentati. Il [Comune](https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio)
+integrati dai [provvedimenti degli organi di indirizzo politico](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-p/-/papca/igrid/4807/3649) e dai richiami documentati. Il [Comune](https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio)
 indica il cambio di gestore dal 12 ottobre 2026. La finestra corrente non
 permette di certificare la completezza dello storico. La copertura tra fine
 agosto e novembre 2026 resta discontinua per entrambi gli organi.
@@ -51,9 +51,19 @@ di pubblicazione la pagina omette il link alla scheda. Per gli altri atti
 si mostrano esclusivamente gli estremi. Una proposta della Giunta non
 dimostra l’approvazione del Consiglio.
 
+La verifica del registro di Amministrazione trasparente del 13 dicembre 2026
+ha restituito 28 righe. Sono state selezionate nove delibere in più (Giunta
+248–251 e Consiglio 88–92). Quattordici delibere erano già nell’Albo, quattro
+righe erano altri provvedimenti e una riga di Giunta era priva di numero
+valido e data. Il registro ha un proprio periodo di pubblicazione e il suo
+numero non è il progressivo dell’Albo. Per il riscontro usare l’elenco e
+l’export CSV. Il portale non abilita le schede individuali di questa sezione.
+Il censimento di questa fonte è redazionale, separato dal flusso dell’Albo.
+
 Sei richiami sono documentati dall’[avviso comunale](https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso_signed-funzionarioamm.pdf)
-(Giunta 233 e 241, Consiglio 91 e 92) e dalla
-[determinazione 1805 del 19 novembre 2026](https://comune.lamezia-terme.cz.it/s3/3458/allegati/dorota/natale-2026-2027-in-fieri/copia_attoesecutivo_n_1566_prop_2026_2764_1.pdf)
-(Giunta 275 e Consiglio 87). Hanno fonte e filtro distinti, senza
-attribuire loro una registrazione all’Albo o un PDF della delibera.
-Il record diretto prevale se successivamente acquisito.
+(Giunta 233 e 241), dalla [determinazione 1805 del 19 novembre 2026](https://comune.lamezia-terme.cz.it/s3/3458/allegati/dorota/natale-2026-2027-in-fieri/copia_attoesecutivo_n_1566_prop_2026_2764_1.pdf)
+(Giunta 275 e Consiglio 87) e dalle ratifiche del Consiglio 88 e 89
+(Giunta 244 e 245). Hanno fonte e filtro distinti, senza attribuire loro
+una registrazione all’Albo o un PDF della delibera. Il record diretto
+prevale se successivamente acquisito. Il Consiglio 91 e 92 compare nel
+registro, anche se richiamato nell’avviso.

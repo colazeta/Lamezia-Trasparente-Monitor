@@ -141,6 +141,64 @@ const reviewed: Record<string, Reviewed> = {
   },
 };
 
+// Amministrazione trasparente has separate dates and identifiers. The
+// register allows reading its list and CSV, not individual detail links.
+const register =
+  "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-p/-/papca/igrid/4807/3649";
+const provisions = [
+  [
+    "giunta",
+    "248",
+    "2026-10-15",
+    "2026-10-15",
+    "Adozione del piano delle alienazioni e valorizzazioni immobiliari per il 2027",
+  ],
+  [
+    "giunta",
+    "249",
+    "2026-10-15",
+    "2026-10-15",
+    "Adeguamento delle tariffe dei servizi a domanda individuale",
+  ],
+  ["giunta", "250", "2026-10-15", "2026-10-15", null],
+  ["giunta", "251", "2026-10-19", "2026-10-21", null],
+  [
+    "consiglio",
+    "88",
+    "2026-11-03",
+    "2026-11-27",
+    "Ratifica della variazione urgente al bilancio 2026–2028 adottata con delibera di Giunta n. 244",
+  ],
+  [
+    "consiglio",
+    "89",
+    "2026-11-03",
+    "2026-11-27",
+    "Ratifica della variazione al bilancio 2026–2028 adottata con delibera di Giunta n. 245",
+  ],
+  [
+    "consiglio",
+    "90",
+    "2026-11-03",
+    "2026-11-27",
+    "Approvazione del piano delle alienazioni e valorizzazioni immobiliari per il 2027",
+  ],
+  [
+    "consiglio",
+    "91",
+    "2026-11-03",
+    "2026-11-27",
+    "Approvazione del piano di riequilibrio finanziario pluriennale",
+  ],
+  [
+    "consiglio",
+    "92",
+    "2026-11-03",
+    "2026-11-27",
+    "Variazione del bilancio di previsione 2026–2028",
+  ],
+] as const;
+
 // An explicit citation in a municipal document is not a publication at the Albo.
 const avviso =
   "https://comune.lamezia-terme.cz.it/s3/3458/allegati/avviso_signed-funzionarioamm.pdf";
@@ -173,20 +231,22 @@ const citations = [
     url: determina,
   },
   {
-    organ: "consiglio",
-    number: "91",
-    date: "2026-11-03",
-    title: "Approvazione del piano di riequilibrio finanziario pluriennale",
+    organ: "giunta",
+    number: "244",
+    date: "2026-10-08",
+    title:
+      "Variazione urgente al bilancio 2026–2028, citata dal Consiglio nella delibera n. 88",
     theme: bilancio,
-    url: avviso,
+    url: register,
   },
   {
-    organ: "consiglio",
-    number: "92",
-    date: "2026-11-03",
-    title: "Variazione del bilancio di previsione 2026–2028",
+    organ: "giunta",
+    number: "245",
+    date: "2026-10-08",
+    title:
+      "Variazione al bilancio 2026–2028, citata dal Consiglio nella delibera n. 89",
     theme: bilancio,
-    url: avviso,
+    url: register,
   },
   {
     organ: "giunta",
@@ -257,6 +317,28 @@ export const delibereRecenti: DeliberaListItem[] = [
         : "metadata_only",
     };
   }),
+  ...provisions.map(
+    ([organ, number, date, start, title]): DeliberaListItem => ({
+      ...base(
+        ["trasparenza", organ, date.slice(0, 4), number].join("-"),
+        organ,
+        title ?? "Oggetto non riprodotto",
+        title ? bilancio : null,
+      ),
+      origin: "trasparenza",
+      actNumber: number,
+      actDate: date,
+      publicationNumber: null,
+      publicationStart: start,
+      publicationEnd: "2031-12-31",
+      sourceUrl: register,
+      verificationStatus: "official_source_acquired",
+      lastObservedAt: "2026-12-13",
+      publicVisibility: title
+        ? "publishable_with_minimisation"
+        : "metadata_only",
+    }),
+  ),
   ...citations.map(
     (c): DeliberaListItem => ({
       ...base(

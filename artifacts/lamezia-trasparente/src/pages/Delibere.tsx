@@ -75,10 +75,12 @@ function formatDate(value: string | null | undefined) {
   return key ? displayDate.format(new Date(key)) : "Data non disponibile";
 }
 
-type SourceKind = "tutte" | "albo" | "citazioni";
+type SourceKind = "tutte" | "albo" | "trasparenza" | "citazioni";
 function readSource(search: string): SourceKind {
   const value = new URLSearchParams(search).get("fonte");
-  return value === "albo" || value === "citazioni" ? value : "tutte";
+  return value === "albo" || value === "trasparenza" || value === "citazioni"
+    ? value
+    : "tutte";
 }
 
 type DateKind = "tutte" | "atto" | "pubblicazione";
@@ -152,6 +154,7 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
 
   const actDay = civilDayKey(item.actDate);
   const published = civilDayKey(item.publicationStart);
+  const provision = item.origin === "trasparenza";
   const citation = item.origin === "citation";
   const expired =
     item.publicationEnd &&
@@ -171,6 +174,11 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
           )}
           {item.themeLabel && (
             <span className="text-muted-foreground">{item.themeLabel}</span>
+          )}
+          {provision && (
+            <span className="font-semibold text-primary">
+              Amministrazione trasparente
+            </span>
           )}
           {item.isNew && (
             <span className="font-semibold text-brand">Nuovo</span>
@@ -192,9 +200,9 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
           {!actDay && (
             <span className="font-medium">Data dell’atto non disponibile</span>
           )}
-          {published && published !== actDay && (
+          {published && (published !== actDay || provision) && (
             <span>
-              Inizio pubblicazione{" "}
+              {provision ? "Nel registro dal" : "Inizio pubblicazione"}{" "}
               <time dateTime={published}>{formatDate(published)}</time>
             </span>
           )}
@@ -231,7 +239,13 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
         {expired && <span>Pubblicazione conclusa</span>}
         {item.sourceUrl && !expired && (
           <a href={item.sourceUrl} target="_blank" rel="noreferrer">
-            {citation ? "Documento che la cita (PDF)" : "Fonte ufficiale"}{" "}
+            {provision
+              ? "Registro ufficiale"
+              : citation
+                ? item.sourceUrl.endsWith(".pdf")
+                  ? "Documento che la cita (PDF)"
+                  : "Registro dei provvedimenti"
+                : "Fonte ufficiale"}{" "}
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
         )}
@@ -250,7 +264,7 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
                 <time dateTime={actDay}>{formatDate(actDay)}</time>
               </span>
             )}
-            {published && published === actDay && (
+            {published && !provision && published === actDay && (
               <span>
                 Inizio pubblicazione{" "}
                 <time dateTime={published}>{formatDate(published)}</time>
@@ -271,9 +285,11 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
               <span>
                 {citation
                   ? "Citazione verificata il"
-                  : item.origin === "jcitygov"
-                    ? "Rilevata all’Albo il"
-                    : "Osservato fino al"}{" "}
+                  : provision
+                    ? "Rilevata nel registro il"
+                    : item.origin === "jcitygov"
+                      ? "Rilevata all’Albo il"
+                      : "Osservato fino al"}{" "}
                 {formatDate(item.lastObservedAt)}
               </span>
             )}
@@ -310,12 +326,16 @@ export function Delibere() {
       .map(registerDay)
       .filter((d): d is string => !!d)
       .sort();
+    const provisions = allItems.filter(
+      (item) => item.origin === "trasparenza",
+    ).length;
     const cited = allItems.filter((item) => item.origin === "citation").length;
     return {
       first: dates[0],
       last: dates.at(-1),
       cited,
-      direct: allItems.length - cited,
+      provisions,
+      direct: allItems.length - cited - provisions,
       giunta: allItems.filter((item) => item.organ === "giunta").length,
       consiglio: allItems.filter((item) => item.organ === "consiglio").length,
     };
@@ -325,7 +345,12 @@ export function Delibere() {
       (item) =>
         (!pdfOnly || item.archivedDocumentPath) &&
         (sourceKind === "tutte" ||
-          (sourceKind === "citazioni") === (item.origin === "citation")),
+          sourceKind ===
+            (item.origin === "citation"
+              ? "citazioni"
+              : item.origin === "trasparenza"
+                ? "trasparenza"
+                : "albo")),
     );
     if (dateKind === "tutte") return records;
     return records.filter((item) =>
@@ -477,7 +502,7 @@ export function Delibere() {
     <>
       <PageMeta
         title="Archivio delle delibere"
-        description="Delibere di Giunta e Consiglio di Lamezia Terme dall’Albo e da citazioni in altri atti comunali. Cerca per data, numero, fonte o tema."
+        description="Delibere di Giunta e Consiglio di Lamezia Terme dall’Albo, da Amministrazione trasparente e da citazioni in altri atti comunali. Cerca per data, numero, fonte o tema."
         path="/delibere"
       />
       <CivicDirectory
@@ -493,7 +518,8 @@ export function Delibere() {
           <div className="decision-period">
             <strong>{allItems.length} delibere</strong>
             <span>
-              {totals.direct} dall’Albo · {totals.cited} citate in altri atti
+              {totals.direct} dall’Albo · {totals.provisions} da Amministrazione
+              trasparente · {totals.cited} citate in altri atti
             </span>
             {totals.first && totals.last && (
               <span>
@@ -521,9 +547,11 @@ export function Delibere() {
                 Dal cambio di Albo del 12 ottobre 2026, le schede del nuovo
                 registro riportano gli estremi e, dove verificata, una sintesi
                 redazionale. I collegamenti alle singole pubblicazioni scadono.
-                Una citazione in un altro documento comunale consente di
-                risalire agli estremi della delibera. La data di pubblicazione
-                resta sconosciuta.
+                Per Amministrazione trasparente indichiamo la data di
+                inserimento nel registro dei provvedimenti, distinta dalla
+                pubblicazione all’Albo. Una citazione in un altro documento
+                comunale consente di risalire agli estremi della delibera. La
+                data di pubblicazione resta sconosciuta.
               </p>
               <ul className="list-disc space-y-1 pl-5">
                 {archive.summary.known_limits.map((limit) => (
@@ -660,6 +688,7 @@ export function Delibere() {
             >
               <option value="tutte">Tutte le fonti</option>
               <option value="albo">Solo dall’Albo</option>
+              <option value="trasparenza">Amministrazione trasparente</option>
               <option value="citazioni">Citate in altri atti</option>
             </select>
             <button
@@ -794,7 +823,9 @@ export function Delibere() {
                 <Badge variant="outline">
                   {sourceKind === "albo"
                     ? "Solo dall’Albo"
-                    : "Citate in altri atti"}
+                    : sourceKind === "trasparenza"
+                      ? "Amministrazione trasparente"
+                      : "Citate in altri atti"}
                 </Badge>
               )}
               {pdfOnly && <Badge variant="outline">Con PDF</Badge>}

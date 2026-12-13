@@ -16,6 +16,7 @@ export type DeliberaOrigin =
   | "api"
   | "archive+api"
   | "jcitygov"
+  | "trasparenza"
   | "citation";
 export type DeliberaDocumentStatus = "archived" | "available" | "not_archived";
 
@@ -278,7 +279,7 @@ export function mergeDelibere(
       ? [item.organ, item.actDate.slice(0, 4), item.actNumber].join("/")
       : null;
   const acts = new Set([...merged.values()].map(actKey).filter(Boolean));
-  for (const origin of ["jcitygov", "citation"]) {
+  for (const origin of ["jcitygov", "trasparenza", "citation"]) {
     for (const item of additions) {
       const key = actKey(item);
       if (

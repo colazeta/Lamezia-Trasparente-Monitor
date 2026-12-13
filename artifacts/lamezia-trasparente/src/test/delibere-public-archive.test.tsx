@@ -663,6 +663,27 @@ describe("archivio pubblico delle delibere", () => {
     expect(mergeDelibere([], [], [duplicate, ...initial])).toEqual(initial);
   });
 
+  it("distingue il registro dei provvedimenti dall’Albo e dalle citazioni", () => {
+    window.history.replaceState(
+      {},
+      "",
+      "/delibere?fonte=trasparenza&organo=consiglio&dal=2026-11-03&al=2026-11-03",
+    );
+    render(<Delibere />);
+    const rows = screen.getAllByTestId("delibera-card");
+    expect(rows).toHaveLength(5);
+    expect(
+      screen.getByText(
+        "Approvazione del piano di riequilibrio finanziario pluriennale",
+      ),
+    ).toBeInTheDocument();
+    for (const row of rows) {
+      expect(row).toHaveTextContent("Nel registro dal 27 nov 2026");
+      expect(row).toHaveTextContent("Registro ufficiale");
+      expect(row).not.toHaveTextContent(/Pubbl\.|Citata in un altro atto/);
+    }
+  });
+
   it("filtra le citazioni del Consiglio per fonte e data, senza inventare pubblicazioni", () => {
     window.history.replaceState(
       {},
@@ -674,9 +695,7 @@ describe("archivio pubblico delle delibere", () => {
       screen.getByRole("combobox", { name: "Filtra per fonte" }),
     ).toHaveValue("citazioni");
     expect(
-      screen.getByText(
-        "Approvazione del piano di riequilibrio finanziario pluriennale",
-      ),
+      screen.getByText("Approvazione del bilancio consolidato 2025"),
     ).toBeInTheDocument();
     for (const row of screen.getAllByTestId("delibera-card")) {
       expect(row).toHaveTextContent("Citata in un altro atto");
