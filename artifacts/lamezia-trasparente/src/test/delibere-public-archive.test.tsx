@@ -712,6 +712,21 @@ describe("archivio pubblico delle delibere", () => {
     expect(location.search).toBe("");
   });
 
+  it("distingue il visto regionale dall’originale comunale citato", () => {
+    window.history.replaceState({}, "", "/delibere?fonte=citazioni&q=Aglioca");
+    render(<Delibere />);
+    const card = screen.getByTestId("delibera-card");
+    expect(card).toHaveTextContent("Delibera n. 232");
+    expect(card).toHaveTextContent("Citata in un altro atto");
+    expect(card.querySelector("a[href*='regione.calabria.it']")).toHaveAttribute(
+      "href",
+      "https://www.regione.calabria.it/wp-content/uploads/2026/12/Atto_Numero_21101_del_04-12-2026-1.pdf",
+    );
+    expect(card).not.toHaveTextContent(
+      /Inizio pubblicazione|PDF archiviato/,
+    );
+  });
+
   it("mostra l’atto e la data di pubblicazione separati e disattiva il link scaduto", () => {
     window.history.replaceState({}, "", "/delibere?fonte=albo&q=2026%2F4059");
     vi.useFakeTimers({ toFake: ["Date"] });
