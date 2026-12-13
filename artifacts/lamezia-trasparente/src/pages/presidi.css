@@ -5,25 +5,17 @@
   --blue: hsl(var(--primary));
   --tint: hsl(var(--primary)/0.055);
   --paper: hsl(var(--background));
-  --doc: #00675c;
-  --softdoc: #e0f6ef;
-  --gap: #8a4708;
-  --softgap: #fff2d6;
-  --inside: #4b5a77;
-  --softinside: #e9eef6;
+  --doc: var(--coverage-source);
+  --softdoc: var(--coverage-source-bg);
+  --gap: var(--coverage-gap);
+  --softgap: var(--coverage-gap-bg);
+  --inside: var(--coverage-internal);
+  --softinside: var(--coverage-internal-bg);
   padding-block: clamp(1.7rem, 3.3vw, 2.7rem) 5rem;
   font-size: 1rem;
   line-height: 1.55;
   overflow-wrap: anywhere;
   outline: none;
-}
-.dark .presidi {
-  --doc: #84e8d4;
-  --softdoc: #113b3d;
-  --gap: #ffd186;
-  --softgap: #3a2e24;
-  --inside: #c8d6ed;
-  --softinside: #26354b;
 }
 .presidi svg {
   display: inline-block;
@@ -226,26 +218,26 @@
   font-size: clamp(1.3rem, 2.2vw, 1.6rem);
 }
 .po-cover {
-  --ring-a: #62e1cb;
-  --ring-b: #ffca76;
-  --ring-c: #b3c5f8;
+  --ring-a: var(--coverage-ring-source);
+  --ring-b: var(--coverage-ring-gap);
+  --ring-c: var(--coverage-ring-internal);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.2rem;
-  background: #112956;
+  background: var(--coverage-surface);
   background-image: radial-gradient(
     ellipse at 10% 110%,
-    #174585 0%,
+    var(--coverage-highlight) 0%,
     transparent 68%
   );
-  color: #fff;
+  color: hsl(var(--coverage-text));
   border-radius: 1.2rem;
   padding: clamp(1.35rem, 2.4vw, 2rem);
   min-width: 0;
 }
 .presidi .po-cover h2 {
-  color: #fff;
+  color: hsl(var(--coverage-text));
 }
 .po-jump {
   display: none;
@@ -254,11 +246,11 @@
   scroll-margin-block-start: 5.5rem;
 }
 .dark .po-cover {
-  border: 1px solid #304a77;
+  border: 1px solid hsl(var(--coverage-text) / .16);
 }
 .po-cover p {
   font-size: 0.83rem;
-  color: #c4d5f4;
+  color: hsl(var(--coverage-text) / .81);
   max-width: 56ch;
 }
 .po-cover-body {
@@ -299,7 +291,7 @@
 .po-wheel span {
   font-size: 0.85rem;
   font-weight: 560;
-  color: #dae6ff;
+  color: hsl(var(--coverage-text) / .9);
   text-align: center;
   max-width: 75%;
 }
@@ -323,10 +315,10 @@
   line-height: 1.25;
 }
 .po-key button + button {
-  border-top: 1px solid #ffffff36;
+  border-top: 1px solid hsl(var(--coverage-text) / .21);
 }
 .po-key button:hover {
-  background: #ffffff12;
+  background: hsl(var(--coverage-text) / .07);
 }
 .civic-service-shell .po-key button:focus-visible {
   outline-color: white;
@@ -336,7 +328,7 @@
   height: 1.12rem;
 }
 .po-key button svg:last-child {
-  color: #bdceed;
+  color: hsl(var(--coverage-text) / .79);
 }
 .po-key button span {
   font-size: 0.93rem;
@@ -432,7 +424,7 @@
 .po-pick button[aria-pressed="true"] {
   color: var(--blue);
   background: var(--paper);
-  box-shadow: 0 1px 4px #0f24451c;
+  box-shadow: 0 1px 4px hsl(var(--foreground) / .11);
   border-color: var(--rule);
 }
 .po-switch {
@@ -1509,11 +1501,11 @@
   .presidi {
     width: 100%;
     padding: 0;
-    --blue: #10264d;
-    --ink: #07142f;
-    --dim: #3f4757;
-    --paper: white;
-    color: #07142f;
+    --blue: var(--coverage-surface);
+    --ink: CanvasText;
+    --dim: CanvasText;
+    --paper: Canvas;
+    color: CanvasText;
   }
   .po-sheet {
     display: block;
