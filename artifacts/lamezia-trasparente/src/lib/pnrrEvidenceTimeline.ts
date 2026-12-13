@@ -66,8 +66,11 @@ const piuServiziDocuments =
   "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2388-piu-servizi-al-territorio/";
 const piuServiziAward = piuServiziDocuments + "attopubblicato_2023_3_1314.pdf";
 const piuServiziDraft = piuServiziDocuments + "copia_attoesecutivo_n_577_prop_2025_1131_1.pdf";
+const nikeBuildingCup = "C86F24000150006";
+const nikeCouncilAct =
+  "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/290771?p_p_state=pop_up";
 const creditorNoticeByCup = new Map([
-  ["C86F24000150006", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/2094442" }],
+  [nikeBuildingCup, { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/2094442" }],
   ["C86F24000180006", { date: "2026-11-04", href: "https://www.comune.lamezia-terme.cz.it/it/news/2073407" }],
   ["C81B21003510001", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-riqualificazione-quartiere-anzaro-pnrr-m5c2i2-3-pinqua" }],
   [piuServiziCup, { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-piu-servizi-al-territorio-pnrr-m5c2i2-3-pinqua" }],
@@ -216,6 +219,35 @@ export function buildPnrrEvidenceTimeline(
       description: `L’avviso ai creditori riporta la data di consegna dei lavori per il contratto specifico CIG ${contractHandover.cig}. Questa non è la data di fine lavori, di collaudo o di apertura al pubblico.`,
       href: contractHandover.href,
     });
+  }
+
+  if (project.cup === nikeBuildingCup) {
+    // The signed Giunta act (p. 3) recites these building milestones
+    // separately from the municipal exterior project it approves (pp. 4–5).
+    const addNikeEvent = (
+      kind: "contract_handover" | "contract_signature",
+      date: string,
+      title: string,
+      description: string,
+    ) => add({
+      id: `nike-building-${kind}`,
+      kind,
+      date,
+      sortTimestamp: Date.parse(date),
+      datePrecision: "day",
+      title,
+      sourceLabel: "Comune di Lamezia Terme · delibera di Giunta 303/2026, pag. 3",
+      description,
+      href: nikeCouncilAct,
+    });
+    addNikeEvent(
+      "contract_handover", "2025-06-17", "Consegna dei lavori in via d’urgenza",
+      "La delibera riporta la consegna dei lavori dell’edificio prima della stipula del contratto. Non riguarda le opere esterne né l’apertura del nido.",
+    );
+    addNikeEvent(
+      "contract_signature", "2026-02-06", "Stipula del contratto per l’edificio",
+      "La delibera riporta il contratto repertorio 21934, stipulato il 6 febbraio e registrato il 9 febbraio 2026. Non è il contratto delle opere esterne.",
+    );
   }
 
   if (project.cup === anzaroCup) {

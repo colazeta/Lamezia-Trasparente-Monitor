@@ -288,6 +288,24 @@ describe("PNRR page static feed", () => {
     ] }).events.some((event) => event.href === `${unexpected.url}?other=1`)).toBe(true);
   });
 
+  it("distinguishes the Nike building handover and signature from exterior works", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
+    const events = buildPnrrEvidenceTimeline(source).events.filter((event) => event.id.startsWith("nike-building-"));
+    expect(events.map(({ kind, date }) => [kind, date])).toEqual([
+      ["contract_signature", "2026-02-06"],
+      ["contract_handover", "2025-06-17"],
+    ]);
+    expect(events[0].description).toMatch(/21934.*registrato il 9 febbraio.*Non è il contratto delle opere esterne/);
+    expect(events[1].description).toMatch(/prima della stipula.*né l’apertura/);
+    for (const event of events) {
+      expect(event.href).toMatch(/\/display\/290771\?p_p_state=pop_up$/);
+      expect(event.sourceLabel).toContain("303/2026, pag. 3");
+    }
+    expect(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((project) => project.cup !== source.cup)
+      .some((project) => buildPnrrEvidenceTimeline(project).events.some((event) => event.id.startsWith("nike-building-"))))
+      .toBe(false);
+  });
+
   it.each([
     ["C86F24000150006", "/2094442"],
     ["C81B21003510001", "quartiere-anzaro-pnrr-m5c2i2-3-pinqua"],
@@ -350,7 +368,10 @@ describe("PNRR page static feed", () => {
     expect(milestone("contract_handover")).toBeLessThan(milestone("contract_signature"));
     expect(events.filter((event) => event.kind === "municipal_attachment" && event.href?.includes("1336_prop_2025_2213_1"))).toEqual([]);
     const unrelated = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
-    expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.kind === "contract_signature" || event.kind === "contract_advance_liquidation")).toBe(false);
+    expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) =>
+      (event.kind === "contract_signature" || event.kind === "contract_advance_liquidation") &&
+      (event.id.includes("A01B55677B") || event.href?.includes("1336_prop_2025_2213_1")),
+    )).toBe(false);
   });
 
   it("keeps San Teodoro tourism project approvals and single-building signature distinct", () => {
@@ -433,7 +454,8 @@ describe("PNRR page static feed", () => {
 
   it("does not assign a PINQuA works handover to other projects", () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
-    expect(buildPnrrEvidenceTimeline(source).events.some((event) => event.kind === "contract_handover")).toBe(false);
+    expect(buildPnrrEvidenceTimeline(source).events.filter((event) => event.kind === "contract_handover").map((event) => event.id))
+      .toEqual(["nike-building-contract_handover"]);
   });
 
   it.each([

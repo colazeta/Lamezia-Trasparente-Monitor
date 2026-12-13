@@ -1099,6 +1099,23 @@ try {
   }
   console.log("Mobile Chrome 390px: both nursery dossiers show separate approved exterior projects with reachable official links.");
   console.log("Mobile Chrome 390px: the two nursery dossiers keep their creditor notices separate from the approved exterior projects.");
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C86F24000150006" });
+  await until("Nike building chronology loads", () => has('[data-testid^="pnrr-evidence-timeline-"]'));
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("Nike building handover and contract signature appear as distinct official events", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const signature = timeline?.querySelector('li[data-event-date="2026-02-06"] a[href*="/display/290771?"]');
+    const handover = timeline?.querySelector('li[data-event-date="2025-06-17"] a[href*="/display/290771?"]');
+    return Boolean(innerWidth === 390 && signature && handover &&
+      !signature.closest('details:not([open])') && !handover.closest('details:not([open])') &&
+      signature.closest('li').textContent.includes('21934') &&
+      handover.closest('li').textContent.includes('l’apertura del nido') &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: Nike distinguishes urgent building handover, contract signature and external-works approval.");
 
   await request(`${session}/url`, "POST", { url: app + "/convocazioni/albo-2026-292267-commissione-iv-2026-12-15" });
   await until("The 15 December street-art hearing is a dated official notice", () => run(`
