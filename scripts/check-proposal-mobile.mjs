@@ -1117,9 +1117,12 @@ try {
         return Boolean(document.querySelector('nav a[href="${street}"]')) &&
           card?.innerText.includes("13:00–16:00") &&
           card.innerText.includes("07:30–13:00") &&
-          card.innerText.includes("segnaletica temporanea");
+          card.innerText.includes("segnaletica temporanea") &&
+          card.innerText.includes("Via Trento · solo divieto di sosta") &&
+          card.innerText.includes("07:00–13:00");
       `));
       await checkLayout(`${street} a[href*="/display/292588"]`);
+      await checkLayout(`${street} a[href*="/display/292573"]`);
       if (visible) {
         for (const url of [
           "https://comune.lamezia-terme.cz.it/it/news/2053720",
