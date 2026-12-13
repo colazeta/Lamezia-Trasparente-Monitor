@@ -411,6 +411,21 @@ describe("PNRR page static feed", () => {
     expect(buildPnrrEvidenceTimeline(roads).events.some((event) => event.id.includes("san-teodoro-tourism"))).toBe(false);
   });
 
+  it("distinguishes the municipal Renda reporting decision from the conflicting attachment and the Riga project", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C88C22000350006")!;
+    const riga = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C83I22000170006")!;
+    const eventId = "municipal-reporting-renda-rg1975";
+    expect(buildPnrrEvidenceTimeline(source).events.filter(({ id }) => id === eventId)).toEqual([
+      expect.objectContaining({
+        kind: "municipal_attachment",
+        date: "2026-12-07",
+        href: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/290202?p_p_state=pop_up",
+        description: expect.stringMatching(/CUP diverso.*non attesta l’accettazione.*né l’apertura al pubblico/),
+      }),
+    ]);
+    expect(buildPnrrEvidenceTimeline(riga).events.some(({ id }) => id === eventId)).toBe(false);
+  });
+
   it("dates Mitoio's award and landscape review costs without certifying later stages", () => {
     const cup = "C81B21003560001";
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
