@@ -353,6 +353,30 @@ describe("PNRR page static feed", () => {
     expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.kind === "contract_signature" || event.kind === "contract_advance_liquidation")).toBe(false);
   });
 
+  it("dates Mitoio's award and landscape review costs without certifying later stages", () => {
+    const cup = "C81B21003560001";
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
+    const timeline = buildPnrrEvidenceTimeline(source);
+    expect(timeline.events.filter((event) => event.id.includes("A020F9C675"))).toEqual([
+      expect.objectContaining({
+        kind: "contract_award",
+        date: "2023-12-06",
+        href: expect.stringMatching(/2386-mitoio\/impegno-spesa.*\.pdf#page=7$/),
+        description: expect.stringMatching(/4.130.439,22.*non attesta stipula, consegna o pagamento/),
+      }),
+    ]);
+    const review = timeline.events.filter((event) => (event.href ?? "").includes("liquidazione-spese-istruttorie-autorizzazione-paesaggistica"));
+    expect(review).toEqual([expect.objectContaining({
+      kind: "municipal_attachment",
+      date: "2025-04-08",
+      href: expect.stringMatching(/\.pdf#page=5$/),
+      description: expect.stringMatching(/300 €.*non attesta il rilascio del parere o l’avvenuto pagamento/),
+    })]);
+    expect(timeline.events.some((event) => event.kind === "contract_handover" || event.kind === "contract_completion")).toBe(false);
+    const unrelated = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003510001")!;
+    expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.href?.includes("/2386-mitoio/"))).toBe(false);
+  });
+
   it("distinguishes Più servizi award, draft approval, signature and handover", () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003520001")!;
     const { events } = buildPnrrEvidenceTimeline(source);

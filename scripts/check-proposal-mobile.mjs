@@ -1086,6 +1086,27 @@ try {
   `));
   console.log("Mobile Chrome 390px: Anzaro shows separate dated signature, handover and advance, with official sources and no payment claim.");
 
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003560001" });
+  await until("Mitoio dated award and landscape review costs", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    return Boolean(timeline?.querySelector('a[href*="/2386-mitoio/"][href$="#page=7"]'));
+  `));
+  await run(`
+    const history = document.querySelector('[data-testid^="pnrr-evidence-timeline-"] details');
+    if (history && !history.open) history.querySelector('summary')?.click();
+  `);
+  await until("Mitoio distinguishes award from planning review", () => run(`
+    const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
+    const award = timeline?.querySelector('a[href*="/2386-mitoio/"][href$="#page=7"]');
+    const review = timeline?.querySelector('a[href*="/2386-mitoio/"][href$="#page=5"]');
+    return Boolean(innerWidth === 390 &&
+      award?.closest('li[data-event-date="2023-12-06"]')?.textContent.includes("4.130.439,22 €") &&
+      review?.closest('li[data-event-date="2025-04-08"]')?.textContent.includes("non attesta il rilascio del parere") &&
+      [award, review].every(link => !link.closest("details:not([open])") && link.getBoundingClientRect().height > 0) &&
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  `));
+  console.log("Mobile Chrome 390px: Mitoio shows separately dated award and landscape review costs without inferring approval.");
+
   await request(`${session}/url`, "POST", { url: app + "/pnrr/C81B21003520001" });
   await until("Più servizi exact contract sources on the docket", () => run(`
     const timeline = document.querySelector('[data-testid^="pnrr-evidence-timeline-"]');
