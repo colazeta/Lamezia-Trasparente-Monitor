@@ -52,6 +52,7 @@ export function fattiInventario(
     const conFile = e.schede.filter((s) => s.allegati > 0).length;
     return {
       id: e.mese,
+      evento: atti.map((a) => a.data).sort()[0],
       titolo: "Elenco di " + titolo,
       stato: conFile
         ? ("da_verificare" as const)

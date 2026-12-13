@@ -1,3 +1,4 @@
+import { etichette, gestione, suffisso, type VistaMandato } from "./periodi";
 import { normalizza, type Quadro } from "./quadro";
 import { nature, type Edizione, type Scheda } from "./tipi";
 
@@ -22,6 +23,7 @@ export const gruppi = {
   lacune: "Da documentare",
   interne: "Solo verifiche interne",
   aperte: "Casi da chiarire",
+  eredita: "Passaggi attuali su pratiche precedenti",
   insufficienti: "Casi con dati insufficienti",
   autorita: "Rilievi delle autorità",
   organizzazione: "Criticità organizzative",
@@ -38,6 +40,10 @@ export const nelle = (q: Quadro, g: Gruppo) => {
       return q.esiti.some((e) => e.conformita === "non conforme");
     case "misure":
       return q.misure.length > 0;
+    case "eredita":
+      return q.prove.some((p) =>
+        p.casi.some((c) => c.tempo?.ambito === "attuale" && c.tempo.precedente),
+      );
     case "aperte":
       return q.prove.some((p) =>
         p.casi.some((c) => c.stato === "da_verificare"),
@@ -155,6 +161,8 @@ export function indice(q: Quadro) {
           c.titolo,
           c.id,
           c.fatto,
+          c.tempo?.gestione,
+          c.tempo?.data,
           ...c.atti.map((a) => a.titolo),
         ]),
       ]),
@@ -211,6 +219,21 @@ export function daSeguire(tutte: Quadro[]) {
         )
       )
         return [];
+      const aperto = q.prove.find(
+        (p) => p.id === "seguito-anac" || p.id === "seguito-piao",
+      );
+      if (!atto && aperto)
+        return [
+          {
+            id: s.id,
+            titolo:
+              s.id === "APP-09"
+                ? "Incarichi legali e rotazione"
+                : "Mappatura dei processi a rischio",
+            tipo: "Seguito documentale",
+            riga: aperto.domanda,
+          },
+        ];
       if (atto)
         return [
           {
@@ -286,7 +309,7 @@ export function campo(v: string | number) {
   const val = typeof v === "string" && /^\s*[=+@-]/.test(raw) ? "'" + raw : raw;
   return '"' + val.replaceAll('"', '""') + '"';
 }
-export function esporta(righe: Quadro[]) {
+export function esporta(righe: Quadro[], mandato: VistaMandato = "tutti") {
   const campi = [
     "Codice",
     "Funzione",
@@ -313,6 +336,7 @@ export function esporta(righe: Quadro[]) {
     "Misure descrittive",
     "Rubriche",
     "Verifiche per caso",
+    "Periodo selezionato",
     "Scheda",
   ];
   return (
@@ -341,7 +365,11 @@ export function esporta(righe: Quadro[]) {
         s.risposta,
         s.conto,
         q.documenti.flatMap((v) => v.seguito ?? []).join(" | "),
-        q.documenti.map((v) => [v.data, v.titolo, v.url].join(" ")).join(" | "),
+        q.documenti
+          .map((v) =>
+            [v.data, v.titolo, v.gestione, v.dataFatto, v.url].join(" "),
+          )
+          .join(" | "),
         q.misure
           .map(
             (m) =>
@@ -363,7 +391,10 @@ export function esporta(righe: Quadro[]) {
         q.prove
           .map((p) => p.domanda + " · " + p.casi.length + " verifiche")
           .join(" | "),
-        "https://lamezia-trasparente.pages.dev/presidi/?scheda=" + s.id,
+        etichette[mandato],
+        "https://lamezia-trasparente.pages.dev/presidi/?scheda=" +
+          s.id +
+          suffisso(mandato),
       ]),
     ]
       .map((r) => r.map(campo).join(";"))
@@ -371,15 +402,17 @@ export function esporta(righe: Quadro[]) {
     "\r\n"
   );
 }
-export const promemoria = (s: Scheda) =>
+export const promemoria = (s: Scheda, mandato: VistaMandato = "attuale") =>
   [
-    s.id + " · " + s.titolo,
+    s.id + " · " + s.titolo + " · " + etichette[mandato],
     s.domanda,
     "Competenza · " + s.responsabile,
     "Documenti · " + s.documenti,
     "Limite · " + s.limite,
     "Domanda al Comune · " + s.conto,
-    "https://lamezia-trasparente.pages.dev/presidi/?scheda=" + s.id,
+    "https://lamezia-trasparente.pages.dev/presidi/?scheda=" +
+      s.id +
+      suffisso(mandato),
   ].join("\n\n");
 
 import { stati, type ProvaFattuale, type CasoFattuale } from "./fatto";
@@ -404,6 +437,8 @@ export function righeCasi(
           c.id,
           c.titolo,
           c.fatto,
+          c.tempo?.gestione,
+          c.tempo?.data,
           ...c.atti.map((a) => a.titolo),
         ].join(" "),
       );
@@ -412,7 +447,16 @@ export function righeCasi(
     .sort((a, b) => priorita[a.caso.stato] - priorita[b.caso.stato]);
 }
 export function linkCaso({ prova: p, caso: c }: RigaCaso): `/${string}` {
-  return `/presidi/?${new URLSearchParams({ scheda: p.scheda, prova: p.id, caso: c.id }).toString()}`;
+  return `/presidi/?${new URLSearchParams({ scheda: p.scheda, prova: p.id, caso: c.id }).toString()}${suffisso(c.tempo?.ambito ?? "attuale")}`;
+}
+function riferimentoCsv(a?: import("./tipi").Riferimento) {
+  return a
+    ? [
+        a.data,
+        a.titolo,
+        new URL(a.url, "https://lamezia-trasparente.pages.dev").href,
+      ].join(" ")
+    : "";
 }
 export function esportaCasi(righe: RigaCaso[]) {
   return (
@@ -427,6 +471,13 @@ export function esportaCasi(righe: RigaCaso[]) {
         "Caso",
         "Stato",
         "Fatto",
+        "Periodo del controllo",
+        "Gestione",
+        "Data di riferimento",
+        "Criterio temporale",
+        "Gestione precedente documentata",
+        "Prima traccia esaminata",
+        "Anagrafica CUP",
         "Periodo",
         "Perimetro",
         "Regola",
@@ -445,6 +496,13 @@ export function esportaCasi(righe: RigaCaso[]) {
         c.titolo,
         stati[c.stato],
         c.fatto,
+        etichette[c.tempo?.ambito ?? "incerti"],
+        c.tempo?.gestione ?? "",
+        c.tempo?.data ?? "",
+        c.tempo?.criterio ?? "",
+        c.tempo?.precedente ? gestione(c.tempo.precedente.data).nome : "",
+        riferimentoCsv(c.tempo?.precedente ?? c.tempo?.primaTraccia),
+        riferimentoCsv(c.tempo?.anagrafica),
         p.periodo,
         p.perimetro,
         p.regola,

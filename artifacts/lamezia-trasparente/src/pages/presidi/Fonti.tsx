@@ -28,6 +28,30 @@ export function Metodo({ d }: { d: Edizione }) {
         </i>
         , §§ 9–10. La norma va verificata alla data di ogni fatto.
       </p>
+      <h3>Quale amministrazione</h3>
+      <p>
+        Conta la data del passaggio osservato. Per un appalto separiamo avvio,
+        modifiche, certificazione e liquidazione. Gli antecedenti restano
+        collegati. La collocazione nel tempo non attribuisce responsabilità
+        personali.
+      </p>
+      <p>
+        I giorni di passaggio, le somme cumulative senza data delle operazioni e
+        le attività prive di data certa restano fuori dai due conteggi. Le date
+        di consultazione e registrazione del CUP non provano l’esecuzione. Le
+        rubriche fotografano il portale nel suo insieme.
+      </p>
+      <details>
+        <summary>Mandati e fonti</summary>
+        {d.mandati.periodi.map((p) => (
+          <p key={p.dal}>
+            {data(p.dal)} · {p.nome} ·{" "}
+            <Fonte url={d.mandati.fonti[p.fonte].url}>
+              {d.mandati.fonti[p.fonte].titolo}
+            </Fonte>
+          </p>
+        ))}
+      </details>
       <h3>Che cosa provano gli atti</h3>
       <p>
         <b>Riscontrato</b> · Le fonti documentano il passaggio indicato nella
@@ -243,8 +267,7 @@ export function Fonti({ d, apri }: { d: Edizione; apri: Salva }) {
         </select>
       </div>
       <p className="po-note">
-        Si contano solo le righe. Anche una rubrica vuota può avere allegati o
-        rimandi.
+        Tutti i mandati · una griglia vuota può contenere rinvii o allegati.
       </p>
       <div className="po-table">
         <div className="po-gridline po-label" aria-hidden>
@@ -300,8 +323,7 @@ export function Fonti({ d, apri }: { d: Edizione; apri: Salva }) {
         <div>
           <h2>Atti e documenti</h2>
           <p>
-            Riferimenti dell’edizione corrente · {testi.length} su{" "}
-            {d.documenti.length}
+            Riferimenti del periodo · {testi.length} su {d.documenti.length}
           </p>
         </div>
         <label className="po-find">
@@ -319,6 +341,10 @@ export function Fonti({ d, apri }: { d: Edizione; apri: Salva }) {
           <span>{f.data ? data(f.data) : "Senza data"}</span>
           <div>
             <Fonte url={f.url}>{f.titolo}</Fonte>
+            <small className="pm-then">
+              {f.gestione}
+              {f.dataFatto !== f.data ? " · atto del " + data(f.dataFatto) : ""}
+            </small>
             <details>
               <summary>Riscontro e limiti</summary>
               <p>{f.fatto}</p>

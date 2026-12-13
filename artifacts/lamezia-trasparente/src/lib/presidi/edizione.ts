@@ -15,6 +15,16 @@ import { registro } from "./registro";
 import repertorio from "./repertorio.json";
 import documenti from "./documenti.json";
 import { cronologia } from "./storico";
+import { cronologiaAmbito } from "./storicoMandati";
+import { dataDocumento } from "./attribuzione";
+import {
+  gestione,
+  inizioMandato,
+  periodi,
+  fontiMandati,
+  type Ambito,
+} from "./periodi";
+import { filtraProve } from "./selezioneMandato";
 import archivio from "./storico.json";
 import serieAT from "./serie.json";
 
@@ -225,12 +235,25 @@ export function edizione(oggi: string) {
       })
       .strict(),
   ).parse(documenti);
-  const misure = [
-    ...osservaAppalti(),
-    ...altreMisure(oggi),
-    ...approfondimenti(),
-  ];
-  for (const voce of [...documenti, ...misure]) {
+  const contesto = altreMisure(oggi);
+  const extra = approfondimenti();
+  const misure = [...osservaAppalti(), ...contesto, ...extra];
+  const perAmbito = {
+    attuale: [...osservaAppalti("attuale"), ...approfondimenti("attuale")],
+    precedenti: [
+      ...osservaAppalti("precedenti"),
+      ...approfondimenti("precedenti"),
+    ],
+    incerti: [
+      ...contesto,
+      ...extra.filter((m) => m.fonte === "PNRR · schede del Comune"),
+    ],
+  };
+  for (const voce of [
+    ...documenti,
+    ...misure,
+    ...Object.values(perAmbito).flat(),
+  ]) {
     link.parse(voce.url);
     if (!codici.has(voce.scheda) || data.parse(voce.osservata) > oggi)
       throw Error("Fonte o data non valida " + voce.scheda);
@@ -258,13 +281,42 @@ export function edizione(oggi: string) {
     }
   }
   const prove = verifiche(serie, codici, oggi);
+  const atti = documenti.map((f) => {
+    const dataFatto = dataDocumento(f);
+    const { ambito, nome } = gestione(dataFatto);
+    return { ...f, ambito, gestione: nome, dataFatto };
+  });
+  function sezione(ambito: Ambito) {
+    const selezione = filtraProve(prove, ambito);
+    const misure = perAmbito[ambito];
+    return {
+      misure,
+      cronologia: cronologiaAmbito(ambito, {
+        generata: oggi,
+        schede,
+        misure,
+        prove: selezione,
+        documenti: atti.filter((d) => d.ambito === ambito),
+      }),
+    };
+  }
   return {
+    mandati: {
+      inizio: inizioMandato,
+      periodi,
+      fonti: fontiMandati,
+      ambiti: {
+        attuale: sezione("attuale"),
+        precedenti: sezione("precedenti"),
+        incerti: sezione("incerti"),
+      },
+    },
     prove,
     versione: "0.4",
     ente: "Comune di Lamezia Terme",
     generata: oggi,
     schede,
-    documenti,
+    documenti: atti,
     misure,
     serie,
     cronologia: cronologia(archivio, {

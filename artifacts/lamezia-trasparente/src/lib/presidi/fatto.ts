@@ -15,6 +15,9 @@ export type ProvaFattuale = {
   casi: CasoFattuale[]; // una riga per unità, senza nomi o dati di persone
 };
 export type CasoFattuale = {
+  // Fatto oggetto della domanda. Non è la data di acquisizione della fonte.
+  evento?: string | null;
+  tempo?: import("./periodi").TempoCaso;
   id: string; // chiave stabile, ad es. CIG o CUP o codice sito, documento
   titolo: string; // titolo breve, niente nomi di persone
   stato: "riscontrato" | "da_verificare" | "non_osservabile";

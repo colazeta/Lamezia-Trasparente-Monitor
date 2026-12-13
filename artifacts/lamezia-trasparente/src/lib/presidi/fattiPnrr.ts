@@ -75,7 +75,7 @@ function verificaPagamento(
       url: "/pnrr?vista=pagamenti&q=" + id,
     },
   ];
-  const base = { id, titolo, atti };
+  const base = { id, titolo, atti, evento: null };
   if (!r)
     return {
       ...base,
@@ -138,6 +138,7 @@ function verificaSal(
     {
       id,
       titolo,
+      evento: (ultimo ?? pertinenti[0]).date,
       stato: ultimo ? "riscontrato" : "non_osservabile",
       fatto: ultimo
         ? "Ultimo atto censito su SAL · " +
@@ -267,6 +268,7 @@ export function fattiPnrr(
         {
           id: p.id,
           titolo: p.titolo,
+          evento: atto.data,
           stato: stesso ? "riscontrato" : "da_verificare",
           fatto: stesso
             ? "Stesso CUP nel dispositivo e nell’allegato."
