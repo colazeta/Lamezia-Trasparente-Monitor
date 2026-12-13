@@ -1,0 +1,433 @@
+{
+  "versione": 1,
+  "giorni": [
+    {
+      "data": "2026-12-13",
+      "schede": [
+        {
+          "scheda": "AMF-01",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "AMF-02",
+          "documenti": [
+            "c4bafbe120e6b19e8364106ab85e5d5e"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "AMF-03",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "AMF-04",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "AML-01",
+          "documenti": [
+            "d5c2e91a4fc47fc587efd8e49391de91"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "AML-02",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "AML-03",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "APP-01",
+          "documenti": [],
+          "misure": {
+            "09581f3166ee1fe313d645574e0349d3": 476544.1,
+            "33ab26e8c6c5c0af13c12e8967c9a49a": 1011,
+            "55ce251f666da101880085e680473e5e": 315330.56,
+            "696422ad1f1dce95af125179b74c2d01": 2082,
+            "7b4498b0caa88e3cc2c90991004e2bba": 244194.5,
+            "8ff7eae029caed8e6759aa46f034fd8b": 905
+          }
+        },
+        {
+          "scheda": "APP-02",
+          "documenti": [],
+          "misure": {
+            "389188df280ddb4c80edff898105f693": 19,
+            "b77d693c227a59af607d041ba15411a3": 3,
+            "db5eccbb4d5036eaa64758eb5240c32c": 19
+          }
+        },
+        {
+          "scheda": "APP-03",
+          "documenti": [],
+          "misure": {
+            "8acaac305db0a61408ef78d5ab989583": 1,
+            "e57463c3179db21b3275cb71361ce58a": 3
+          }
+        },
+        {
+          "scheda": "APP-04",
+          "documenti": [
+            "3b74cbf6dd29bf66bc5c559d3380bc7b"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "APP-05",
+          "documenti": [],
+          "misure": {
+            "64fe20a836ecd9e7e3891aecc2e9988a": 6,
+            "98f1c2a056fd8f7540f4deb7649e4d3f": 3,
+            "bf7dc7251272c3bf47c69744a7c11427": 4
+          }
+        },
+        {
+          "scheda": "APP-06",
+          "documenti": [],
+          "misure": {
+            "444acdbc6b06f3ef6d1f4cc48e9299cd": 3
+          }
+        },
+        {
+          "scheda": "APP-07",
+          "documenti": [],
+          "misure": {
+            "14d3a784b21bfc160da2616713eeba2d": 25,
+            "88198e060104ab375b455d1699048041": 4
+          }
+        },
+        {
+          "scheda": "APP-08",
+          "documenti": [],
+          "misure": {
+            "0e0ece3a2944beebefb5464b4a81d885": 76,
+            "dc9df28151c10788f9eef1a54273bd93": 51,
+            "dd2bd54e5a87befd1b018006c088b200": 60
+          }
+        },
+        {
+          "scheda": "APP-09",
+          "documenti": [
+            "3a29b6204dc3044241a2028f2dc857d6",
+            "6a180f1a207b6d8785818bbf75e834d6",
+            "803bfdf8f67a431d6752a218b873f123",
+            "cca86c357f7107a5df0960dcb4dd6645"
+          ],
+          "misure": {
+            "05ff12f8df899d5ed49580d85f2c8821": 2,
+            "ca13647b2d7dfd176919d1daaffef8e2": 2,
+            "e3240a92906b8e8f34bb3bfa6ac7b9f6": 1
+          }
+        },
+        {
+          "scheda": "APP-10",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "APP-11",
+          "documenti": [],
+          "misure": {
+            "a16d3d385cb7e9af86b8937cc9e461a1": 31,
+            "bedccef5ac6b9a9b310edfa85f64e609": 30,
+            "c8b423bc5c11c0dda80a4fc149da2a94": 35
+          }
+        },
+        {
+          "scheda": "APP-12",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "APP-13",
+          "documenti": [],
+          "misure": {
+            "2d71766f1109c40279501458213255ed": 16
+          }
+        },
+        {
+          "scheda": "APP-14",
+          "documenti": [],
+          "misure": {
+            "0301980f403d04e0740e860484e631b2": 2
+          }
+        },
+        {
+          "scheda": "APP-15",
+          "documenti": [],
+          "misure": {
+            "60c4ce9bc5aff2e683db35c5593dc35a": 2
+          }
+        },
+        {
+          "scheda": "APP-16",
+          "documenti": [],
+          "misure": {
+            "af399e892a2195623544b5d3931f4c9c": 4
+          }
+        },
+        {
+          "scheda": "APP-17",
+          "documenti": [],
+          "misure": {
+            "a6459e5101106d116efada924055f5b0": 3,
+            "aeaf147c821a36b59db01f57145ea15c": 15
+          }
+        },
+        {
+          "scheda": "APP-18",
+          "documenti": [],
+          "misure": {
+            "4a2fb7387aea299923c8c5a4a5ebc76b": 1,
+            "4c781a512fe0bbf7283ee858177852c3": 5
+          }
+        },
+        {
+          "scheda": "APP-19",
+          "documenti": [],
+          "misure": {
+            "6d7ada76333c67ebf35b15e8416a0683": 1
+          }
+        },
+        {
+          "scheda": "AUT-01",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "AUT-02",
+          "documenti": [
+            "eb238234fa8b13423d9ad0273d83d801"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "AUT-03",
+          "documenti": [
+            "1d197de7a034a1ed6225d50732a1b84c",
+            "646a54b35046bb8f918e740897cc8f25"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "AUT-04",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "BEN-01",
+          "documenti": [
+            "61c2edb2aa2e68fde2d20e7c8169ab8d"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "BEN-02",
+          "documenti": [
+            "203b9b98e72d93889ae7169a49ee73bf"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "BEN-03",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "CONF-01",
+          "documenti": [
+            "8b7cfdbc3f9ef7060a3d45b32f1bb5d8"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "CONF-02",
+          "documenti": [
+            "53554f25b84e4aac357d6a8f57b24cca"
+          ],
+          "misure": {
+            "30f20883d595f4906fec29c37281fbcc": 2
+          }
+        },
+        {
+          "scheda": "COO-01",
+          "documenti": [
+            "203c1e806f7637bafa97036952454d1a"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "CTL-01",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "CTL-02",
+          "documenti": [
+            "a7952ef331ba672b7100d823f0dce34c"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "CTL-03",
+          "documenti": [
+            "8a8363601e9b036b063db83f7ab93764",
+            "eb5cb5a0cfacd3ce2141c3d90c8cc496"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "DAT-01",
+          "documenti": [],
+          "misure": {
+            "8e5b2bf2832eb8c27e3c2c1ef56b0ddd": 200
+          }
+        },
+        {
+          "scheda": "DAT-02",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "FOI-01",
+          "documenti": [
+            "01bed6c5188d66dacdf8b7857956b482",
+            "c3685c502a1201de3efcaf5ea5228f2c",
+            "d5c2e91a4fc47fc587efd8e49391de91"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "GOV-01",
+          "documenti": [],
+          "misure": {
+            "4f1776156ac03665caae88f52b95d158": 0
+          }
+        },
+        {
+          "scheda": "GOV-02",
+          "documenti": [
+            "01bed6c5188d66dacdf8b7857956b482",
+            "233e66bc5164305235663384d21c5304",
+            "5045dc65fa37eb97ddbfe631556c6409",
+            "d5c2e91a4fc47fc587efd8e49391de91",
+            "e21693095b30097bf83285e5752f45ad"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "ORG-01",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "ORG-02",
+          "documenti": [
+            "1a3bd65629967f572c331e61409561b0",
+            "d5c2e91a4fc47fc587efd8e49391de91"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "ORG-03",
+          "documenti": [
+            "587277e1494aaa784167b64946c3d79a",
+            "ad03a7d3cedef528da8df09fe9a8a7b2",
+            "d5c2e91a4fc47fc587efd8e49391de91"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "PAT-01",
+          "documenti": [
+            "9d39d6940506f3777d141bbf8f28085f"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "PAT-02",
+          "documenti": [
+            "ecf60f9014c0484caf16c3c3cf97d537"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "POL-01",
+          "documenti": [
+            "0be357222be859fd37280a3a2c85c7cb"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "SOC-01",
+          "documenti": [
+            "a7bfd76560f6cda223c00469bd9cc9f3"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "SOC-02",
+          "documenti": [
+            "e53981a56867cd049f4ed01e95692442"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "SPL-01",
+          "documenti": [
+            "e53981a56867cd049f4ed01e95692442"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "SPL-02",
+          "documenti": [
+            "e53981a56867cd049f4ed01e95692442"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "SPL-03",
+          "documenti": [],
+          "misure": {}
+        },
+        {
+          "scheda": "URB-01",
+          "documenti": [
+            "bf1cdef25d7585a4e255852f07d74c0d"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "URB-02",
+          "documenti": [
+            "4f940fd982ddf4e989aa7680b3643cb1",
+            "520e64b540405163d8355f0f0a737bf5"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "URB-03",
+          "documenti": [
+            "4f940fd982ddf4e989aa7680b3643cb1"
+          ],
+          "misure": {}
+        },
+        {
+          "scheda": "WHB-01",
+          "documenti": [
+            "fd17945e8f7e567f147db24b20e68386"
+          ],
+          "misure": {}
+        }
+      ]
+    }
+  ]
+}

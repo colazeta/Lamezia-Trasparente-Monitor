@@ -2,6 +2,8 @@ import axe from "axe-core";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { AccessoCivico } from "./AccessoCivico";
+import { richiestaPresidio } from "@/lib/presidi/richieste";
+import repertorio from "@/lib/presidi/repertorio.json";
 
 describe("Accesso civico", () => {
   beforeEach(() => {
@@ -12,6 +14,103 @@ describe("Accesso civico", () => {
     vi.unstubAllGlobals();
     window.history.replaceState(null, "", "/");
   });
+
+  it("limita le tracce ad atti pubblicabili del repertorio", () => {
+    const modelli = repertorio.filter((r) => richiestaPresidio(r.id));
+    expect(modelli.map((r) => r.id)).toEqual(
+      expect.arrayContaining(["APP-09", "APP-14", "GOV-02", "CONF-01"]),
+    );
+    for (const scheda of modelli)
+      expect(scheda.accesso).toBe("Atti pubblicabili");
+  });
+
+  it.each([
+    "AML-03",
+    "WHB-01",
+    "FOI-01",
+    "APP-10",
+    "constructor",
+    "APP-09&presidio=APP-14",
+    "APP-99",
+  ])("ignora i codici esclusi, arbitrari o ambigui (%s)", (id) => {
+    window.history.replaceState(null, "", "/accesso-civico?presidio=" + id);
+    render(<AccessoCivico />);
+    expect(
+      screen.queryByRole("region", { name: "Traccia dal presidio" }),
+    ).toBeNull();
+    expect(screen.getByLabelText("Documento, atto o progetto")).toHaveValue("");
+  });
+
+  it("inserisce la nota ad ANAC solo con un gesto esplicito, senza registrarla, inviarla o includere testo dall’URL", async () => {
+    const store = vi.spyOn(Storage.prototype, "setItem");
+    const writeText = vi.fn();
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    window.history.replaceState(
+      null,
+      "",
+      "/accesso-civico?presidio=APP-09&details=arbitrario",
+    );
+    render(<AccessoCivico />);
+    const campo = screen.getByLabelText("Documento, atto o progetto");
+    expect(campo).toHaveValue("");
+    expect(
+      screen.getByRole("link", { name: /Presìdi comunali/ }),
+    ).toHaveAttribute("href", "/presidi/?scheda=APP-09");
+    fireEvent.click(screen.getByRole("button", { name: "Usa questa traccia" }));
+    const corpo = screen.getByRole("region", { name: "Testo richiesta" });
+    expect(campo).toHaveFocus();
+    expect(corpo).toHaveTextContent("delibera ANAC n. 335 del 23 luglio 2025");
+    expect(corpo).not.toHaveTextContent(
+      /arbitrario|non rintracciato|non risultano disponibili/,
+    );
+    expect(screen.getByLabelText("Nome richiedente")).toHaveValue("");
+    expect(screen.getByLabelText("Contatto")).toHaveValue("");
+    fireEvent.change(campo, { target: { value: "Riferimento modificato" } });
+    expect(corpo).toHaveTextContent("Riferimento modificato");
+    expect(writeText).not.toHaveBeenCalled();
+    expect(store).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("link", { name: "Registro" }));
+    const registro = await screen.findByRole("region", {
+      name: "Registro di sessione",
+    });
+    expect(within(registro).getByRole("status")).toHaveTextContent(
+      "2 voci su 2",
+    );
+    expect(registro).not.toHaveTextContent("delibera ANAC");
+  });
+
+  it("lega la traccia di avvio a un solo CIG indicato nel modulo", async () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/accesso-civico?presidio=APP-14&cig=ZZZZZZZZZZ",
+    );
+    const { container } = render(<AccessoCivico />);
+    const bottone = screen.getByRole("button", { name: "Usa questa traccia" });
+    const input = screen.getByLabelText("CIG della procedura");
+    expect(input).toHaveValue("");
+    expect(bottone).toBeDisabled();
+    fireEvent.change(input, { target: { value: "12345 7890" } });
+    expect(bottone).toBeDisabled();
+    fireEvent.change(input, { target: { value: "b123456789" } });
+    fireEvent.click(bottone);
+    expect(screen.getByLabelText("Data, periodo o estremi noti")).toHaveValue(
+      "CIG B123456789",
+    );
+    expect(
+      screen.getByRole("region", { name: "Testo richiesta" }),
+    ).toHaveTextContent("eventuale provvedimento che autorizza");
+    expect(window.location.search).not.toContain("B123456789");
+    const { violations } = await axe.run(container, {
+      resultTypes: ["violations"],
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(
+      violations.filter(
+        ({ impact }) => impact === "serious" || impact === "critical",
+      ),
+    ).toEqual([]);
+  }, 15000);
 
   it.each(["generator-title", "registro-title", "templates-title"])(
     "keeps the active view accessible at #%s",

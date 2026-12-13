@@ -50,6 +50,9 @@ export function osservazioni(d: Edizione, s: Scheda) {
     storico,
     autorita,
     organizzazione,
+    novita:
+      d.cronologia.periodi[0]?.variazioni.some((v) => v.scheda === s.id) ??
+      false,
     tracce,
     interno,
     carenza,

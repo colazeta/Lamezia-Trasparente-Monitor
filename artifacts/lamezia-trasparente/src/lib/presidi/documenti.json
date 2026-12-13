@@ -220,5 +220,225 @@
     "limite": "Il nuovo elenco non prova la risposta ad ANAC o la rotazione nelle scelte effettive. Verificare anche la qualificazione dei singoli incarichi.",
     "tipo": "documento",
     "osservata": "2026-12-13"
+  },
+  {
+    "scheda": "CONF-01",
+    "titolo": "Bene trasferito, determina n. 112/2024, pp. 1–2",
+    "url": "https://trasparenza.tinnvision.cloud/traspamm/documenti/view/00301390795/2024/200/DOC_2024_200_AttoPubblicato_2024_3_112.pdf#page=2",
+    "data": "2024-01-31",
+    "fatto": "La determina richiama il decreto ANBSC n. 13377 del 14 marzo 2017, che trasferisce un immobile al patrimonio indisponibile del Comune, e il comodato gratuito regolato dalla convenzione del 5 luglio 2018.",
+    "limite": "Il caso permette di cercare il bene nell’elenco mensile. Non documenta l’aggiornamento dell’elenco, la validità attuale del comodato o l’uso odierno. Copia storica indicizzata, accesso diretto da riconfermare.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "URB-02",
+    "titolo": "Area polifunzionale integrata, delibera consiliare n. 49/2009",
+    "url": "https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/9/3/8/1/1/Atto_deliberativo_n49_del_5_agosto_2009.pdf#page=2",
+    "data": "2009-08-05",
+    "fatto": "Il Consiglio approva il piano attuativo con le modifiche accolte dopo le osservazioni. Gli elaborati comprendono le destinazioni d’uso e la localizzazione delle aree a standard per unità minima di intervento.",
+    "limite": "Per misurare il beneficio pubblico occorre confrontare le tavole prima e dopo le modifiche, le eventuali varianti successive e gli impegni effettivamente assunti.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "URB-02",
+    "titolo": "Area polifunzionale integrata, relazione generale, p. 28",
+    "url": "https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/9/3/8/4/5/relazione_generale.pdf#page=28",
+    "data": "2007-12-19",
+    "fatto": "Lo schema di convenzione assegna ai privati i costi delle opere di urbanizzazione primaria e prevede la cessione gratuita al Comune delle aree per strade, parcheggi e verde pubblico.",
+    "limite": "La data è quella riportata in copertina. Le superfici dello schema sono da compilare. Il confronto richiede gli atti sottoscritti e i titoli di trasferimento per ciascun comparto.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "URB-03",
+    "titolo": "Area polifunzionale integrata, schema di convenzione, pp. 28–30",
+    "url": "https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/9/3/8/4/5/relazione_generale.pdf#page=29",
+    "data": "2007-12-19",
+    "fatto": "Lo schema prevede l’avvio delle opere di urbanizzazione entro un anno dalla stipula e il completamento entro tre anni dall’inizio dei lavori. Prevede inoltre il collaudo per la presa in gestione anticipata delle reti.",
+    "limite": "La data è quella della relazione. Nessun termine decorre dalla sola pubblicazione del modello. Per ogni comparto servono convenzione firmata, data di avvio, proroghe e verbali di collaudo.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "BEN-02",
+    "titolo": "Atti di concessione, scheda n. 18106, determina n. 1964/2026",
+    "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/pab-s/-/pab/display/18106?p_p_state=pop_up",
+    "data": "2026-12-04",
+    "fatto": "La rubrica comunale riporta per il 2026 un mandato di pagamento con il riferimento alla determina n. 1964 del 4 dicembre e l’importo di 342.173,90 euro.",
+    "limite": "Verificare il titolo originario e distinguere l’importo del mandato dal vantaggio concesso. Questa scheda non permette di ricostruire il cumulo annuale o il totale degli atti dovuti.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "AUT-03",
+    "titolo": "Pubblici esercizi, obiettivo 23.S05.04, scheda di performance 2023, p. 38",
+    "url": "https://piao.dfp.gov.it/data/documents/82699/ALLEGATO_2_Schede_obiettivi_di_performance_organizzativa_ed_individuale_dei_dirigenti_23_25_0.pdf#page=38",
+    "data": "",
+    "fatto": "Per il 2023 il Comune attribuisce priorità alta ai controlli sui pubblici esercizi nelle zone della vita notturna. Prevede verifiche ripetute soprattutto nei fine settimana, ordini di servizio e comunicazioni agli uffici o sanzioni.",
+    "limite": "La programmazione riguarda un ambito circoscritto. Per verificare l’esecuzione occorre il consuntivo aggregato dello stesso periodo. Copia storica indicizzata, collegamento originario non disponibile all’ultima verifica.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "ORG-03",
+    "titolo": "PIAO 2024–2026, controlli sugli incarichi dirigenziali, pp. 148–149",
+    "url": "https://piao.dfp.gov.it/data/documents/129469/PIAO_2024_2026.pdf#page=148",
+    "data": "2024-08-09",
+    "fatto": "Il piano prevede un controllo prima del conferimento e l’aggiornamento annuale della dichiarazione. Distingue il rapporto tra dichiarazioni e incarichi da quello tra verifiche e dichiarazioni.",
+    "limite": "I valori indicati sono obiettivi. Per verificarne il raggiungimento occorre il consuntivo, chiarendo il perimetro dei controlli a campione. Copia storica indicizzata, collegamento originario non disponibile all’ultima verifica.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "ORG-02",
+    "titolo": "PIAO 2024–2026, composizione delle commissioni, pp. 150–151",
+    "url": "https://piao.dfp.gov.it/data/documents/129469/PIAO_2024_2026.pdf#page=150",
+    "data": "2024-08-09",
+    "fatto": "Il piano include la formazione delle commissioni tra le attività per cui acquisire la dichiarazione sulle cause ostative. Individua come indicatore il rapporto tra controlli e nomine o conferimenti.",
+    "limite": "La misura comprende anche altri incarichi. Occorre isolare le nomine nelle commissioni di concorso e documentare le verifiche in forma aggregata. Copia storica indicizzata, collegamento originario non disponibile all’ultima verifica.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "ORG-02",
+    "titolo": "Progressione a funzionario amministrativo, avviso approvato con determina n. 1799/2026, pp. 3–5",
+    "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/pas?p_p_id=jcitygovalbosoggetti_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=pop_up&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&_jcitygovalbosoggetti_WAR_jcitygovalbiportlet_downloadSigned=false&_jcitygovalbosoggetti_WAR_jcitygovalbiportlet_id=739553&_jcitygovalbosoggetti_WAR_jcitygovalbiportlet_action=mostraLista&_jcitygovalbosoggetti_WAR_jcitygovalbiportlet_fromAction=eseguiFiltro#page=3",
+    "data": "2026-11-19",
+    "fatto": "Il Comune riserva la selezione al personale interno. L’avviso prevede una commissione e assegna fino a 60 punti per l’esperienza, 20 per i titoli di studio e 20 per le competenze professionali.",
+    "limite": "Si tratta di una progressione tra aree. Per ricostruire la selezione occorre controllare le rettifiche, la nomina della commissione e i criteri applicati nei verbali.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "AUT-03",
+    "titolo": "Polizia amministrativa e Annona, attribuzioni pubblicate",
+    "url": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/ufficio-polizia-amministrativa-e-annona",
+    "data": "2024-05-30",
+    "fatto": "La scheda comunale attribuisce all’ufficio i controlli su esercizi pubblici, commercio, attività su area pubblica, strutture ricettive e artigianato.",
+    "limite": "La data riguarda l’aggiornamento della pagina. L’elenco delle competenze aiuta a individuare l’ufficio a cui chiedere il consuntivo, senza provare l’esecuzione dei controlli.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "ORG-03",
+    "titolo": "Incarichi esterni dell’Ambito territoriale sociale, avviso rettificato, p. 11",
+    "url": "https://comune.lamezia-terme.cz.it/s3/3458/allegati/servizi-sociali/long-list-2026/manifestazione-di-interesse-assistenti-sociali-e-mediatori.pdf#page=11",
+    "data": "2026-11-03",
+    "fatto": "L’avviso prevede controlli prima del conferimento e subordina la firma del disciplinare alla dichiarazione su conflitto di interessi, incompatibilità e inconferibilità.",
+    "limite": "La data riguarda la rettifica pubblicata. Distinguere gli incarichi professionali da quelli dirigenziali. L’inserimento in elenco non attesta un incarico o una verifica conclusa.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "ORG-03",
+    "titolo": "Rettifica dell’avviso per gli incarichi esterni, determina n. 1668/2026",
+    "url": "https://comune.lamezia-terme.cz.it/it/news/2073175",
+    "data": "2026-11-03",
+    "fatto": "Il Comune comunica la rettifica della procedura comparativa per l’elenco destinato agli incarichi professionali esterni nell’Ambito territoriale sociale di Lamezia Terme.",
+    "limite": "Per verificare le condizioni applicate a un affidamento occorre confrontare gli avvisi, il disciplinare e l’atto di conferimento effettivo.",
+    "osservata": "2026-12-13",
+    "tipo": "documento"
+  },
+  {
+    "scheda": "APP-04",
+    "titolo": "Programma dei lavori 2026–2028 ed elenco annuale 2026, avviso e allegati",
+    "url": "https://www.comune.lamezia-terme.cz.it/it/news/programma-triennale-opere-pubbliche-2026-2028",
+    "data": "2026-02-17",
+    "fatto": "Il Settore tecnico ha pubblicato l’avviso di adozione e allegato il programma LP003013907952026001. L’elenco annuale permette di cercare gli interventi per CUI e CUP e di confrontarne gli importi con gli atti di gara.",
+    "limite": "È la data dell’avviso. Per ciascun intervento occorre acquisire l’elenco approvato e le variazioni vigenti alla data di avvio della procedura. La fonte riguarda i lavori pubblici.",
+    "tipo": "documento",
+    "osservata": "2026-12-13"
+  },
+  {
+    "scheda": "APP-09",
+    "titolo": "Avviso per gli incarichi legali, art. 7, pp. 8–9",
+    "url": "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/avvocatura/avviso-pubblico-avvocati.pdf#page=9",
+    "data": "2025-10-02",
+    "fatto": "L’avviso pubblicato il 2 ottobre ordina i criteri di scelta. Prima vengono specializzazione ed esperienza, poi il foro competente, la complementarità con incarichi sullo stesso oggetto e infine la rotazione.",
+    "limite": "Per verificare le scelte occorrono le delibere di conferimento e le relative motivazioni, distinguendo gli incarichi collegati a una stessa controversia.",
+    "tipo": "documento",
+    "osservata": "2026-12-13"
+  },
+  {
+    "scheda": "APP-09",
+    "titolo": "Avvocatura, determina n. 36, registro generale n. 235, pp. 1–4",
+    "url": "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/avvocatura/copia_attoesecutivo_n_235_prop_2026_407_1.pdf#page=2",
+    "data": "2026-02-19",
+    "fatto": "Il Comune approva l’elenco biennale per cinque ambiti. Su 105 domande ne indica 97 nei termini, 6 tardive e 2 seguite da una richiesta di non iscrizione. Per i compensi rinvia a impegni separati dopo la sottoscrizione delle convenzioni.",
+    "limite": "Data del registro generale. Le domande non misurano il numero di incarichi. Gli atti di impegno sono la traccia da cercare per ricostruire gli affidamenti. Rimane da verificare il riscontro ad ANAC.",
+    "tipo": "documento",
+    "osservata": "2026-12-13"
+  },
+  {
+    "scheda": "GOV-02",
+    "titolo": "Segreteria generale, strutture di supporto",
+    "url": "https://comune.lamezia-terme.cz.it/it/unita_organizzative/uoa-segreteria-generale",
+    "data": "2025-05-14",
+    "fatto": "Fra le strutture della Segreteria generale il Comune indica due uffici di supporto, uno per l’anticorruzione e uno per il PIAO.",
+    "limite": "Data di aggiornamento della pagina. L’organigramma non quantifica il personale in servizio, le ore assegnate o i processi effettivamente verificati.",
+    "tipo": "documento",
+    "osservata": "2026-12-13"
+  },
+  {
+    "scheda": "GOV-02",
+    "titolo": "PIAO 2025–2027, indice comunale degli atti amministrativi generali",
+    "url": "https://trasparenza.tinnvision.cloud/traspamm/documenti/00301390795/download/pdf/?_search=&idannopubblicazione=2025&idsezione=243&page=1&rows=50#page=1",
+    "data": "2025-06-06",
+    "fatto": "L’indice riporta la pubblicazione, il 7 marzo, di un’integrazione dell’ufficio di supporto e, il 9 giugno, del PIAO approvato dalla Giunta con delibera n. 197 del 6 giugno 2025.",
+    "limite": "Indice storico consultato in copia indicizzata. Il collegamento può essere indisponibile. Per misurare il cambiamento servono gli allegati sulla mappatura e i dati sulle risorse effettive.",
+    "tipo": "documento",
+    "osservata": "2026-12-13"
+  },
+  {
+    "scheda": "GOV-02",
+    "titolo": "Avvio della verifica di idoneità del PIAO 2026–2028",
+    "url": "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/segreteria-generale/piao/avviso-piao-2026-2028-signed.pdf",
+    "data": "2025-11-10",
+    "fatto": "Il responsabile anticorruzione apre alla partecipazione pubblica la verifica della sezione sul valore pubblico, inclusa la programmazione dei rischi corruttivi e della trasparenza.",
+    "limite": "L’avviso documenta l’avvio della consultazione. Restano da verificare i contributi ricevuti e le modifiche accolte.",
+    "tipo": "documento",
+    "osservata": "2026-12-13"
+  },
+  {
+    "scheda": "GOV-02",
+    "titolo": "Servizi alla persona, determina generale n. 1733, pp. 5–7",
+    "url": "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/servizi-sociali/una-casa-per-tutti/determinadigitaletecnico.pdf#page=5",
+    "data": "2026-11-13",
+    "fatto": "Nel provvedimento di scorrimento di una graduatoria il settore richiama l’approvazione del PIAO 2026–2028 con delibera di Giunta n. 241 del 30 settembre 2026 e attesta il rispetto del piano.",
+    "limite": "Il richiamo permette di individuare il piano da acquisire. L’attestazione sul singolo atto non documenta né l’ampiezza della mappatura né gli esiti del monitoraggio.",
+    "tipo": "documento",
+    "osservata": "2026-12-13"
+  },
+  {
+    "scheda": "FOI-01",
+    "titolo": "Regolamento comunale sull’accesso, delibera consiliare n. 170, art. 27, p. 25",
+    "url": "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/segreteria-generale/regolamento-accesso-atti-2024.pdf#page=25",
+    "data": "2024-12-31",
+    "fatto": "Il regolamento prevede la pubblicazione del registro in Amministrazione trasparente e l’aggiornamento semestrale. Per ciascuna istanza indica oggetto, data, esito e data della decisione.",
+    "limite": "Per ogni semestre cercare il registro oscurato, distinguere i tipi di accesso e verificare eventuali sospensioni. Il regolamento da solo non prova l’aggiornamento effettivo.",
+    "tipo": "documento",
+    "osservata": "2026-12-13"
+  },
+  {
+    "scheda": "FOI-01",
+    "titolo": "Segreteria generale, canali di accesso e riesame",
+    "url": "https://comune.lamezia-terme.cz.it/it/unita_organizzative/uoa-segreteria-generale",
+    "data": "2025-05-14",
+    "fatto": "La pagina comunale distingue accesso civico semplice, generalizzato e documentale. Rinvia a servizi separati anche per le opposizioni e il riesame delle domande di accesso generalizzato.",
+    "limite": "Data di aggiornamento della pagina. La presenza dei collegamenti non documenta il funzionamento dei canali o le date delle risposte.",
+    "tipo": "documento",
+    "osservata": "2026-12-13"
+  },
+  {
+    "scheda": "CTL-03",
+    "titolo": "Relazione di fine mandato, controlli interni, p. 14",
+    "url": "https://trasparenza.tinnvision.cloud/traspamm/documenti/view/00301390795/2025/139/DOC_2025_139_Relazione_Fine_mandato_Lamezia_Terme_signed-signed_1_signed_Marcato.pdf#page=14",
+    "data": "2025-03-24",
+    "fatto": "Nella relazione di fine mandato il Comune riferisce di avere svolto regolarmente i controlli successivi di regolarità amministrativa.",
+    "limite": "Data di firma della relazione. Il passaggio non indica il numero di atti campionabili, estratti o controllati. Per confrontarli occorre il referto per periodo e categoria. Copia storica indicizzata, collegamento potenzialmente indisponibile.",
+    "tipo": "documento",
+    "osservata": "2026-12-13"
   }
 ]
