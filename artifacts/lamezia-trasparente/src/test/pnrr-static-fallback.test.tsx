@@ -353,6 +353,27 @@ describe("PNRR page static feed", () => {
     expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.kind === "contract_signature" || event.kind === "contract_advance_liquidation")).toBe(false);
   });
 
+  it("keeps San Teodoro tourism project approvals and single-building signature distinct", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C84E21000290001")!;
+    const { events } = buildPnrrEvidenceTimeline(source);
+    expect(events.find((event) => event.id === "municipal-conference-san-teodoro-tourism-rg1770")).toMatchObject({
+      kind: "municipal_attachment",
+      date: "2025-10-17",
+      href: expect.stringMatching(/1770_prop_2025_3106_1\.pdf#page=6$/),
+      description: expect.stringContaining("non prova l’avvio dei lavori"),
+    });
+    expect(events.find((event) => event.kind === "contract_signature")).toMatchObject({
+      date: "2025-12-24",
+      href: expect.stringMatching(/avviso-ai-creditori_san-teodoro-signed-1\.pdf#page=1$/),
+      description: expect.stringMatching(/A01D5289C5.*167363.*29 dicembre 2025.*non attesta la consegna/),
+    });
+    expect(events.filter((event) => event.href?.includes("1770_prop_2025_3106_1"))).toHaveLength(1);
+    expect(events.find((event) => event.kind === "municipal_notice")?.date).toBe("2026-12-07");
+    expect(events.some((event) => event.kind === "contract_handover")).toBe(false);
+    const roads = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003460001")!;
+    expect(buildPnrrEvidenceTimeline(roads).events.some((event) => event.id.includes("san-teodoro-tourism"))).toBe(false);
+  });
+
   it("dates Mitoio's award and landscape review costs without certifying later stages", () => {
     const cup = "C81B21003560001";
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === cup)!;
