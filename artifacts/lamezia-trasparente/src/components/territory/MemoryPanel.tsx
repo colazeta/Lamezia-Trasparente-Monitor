@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { cadastralContexts, electoralSource } from "../../../../../../lib/civic-atlas/src/street-areas";
+import { cadastralContexts, electoralSource } from "../../../../../lib/civic-atlas/src/street-areas";
 import { Link } from "wouter";
 import {
   ArrowUpRight,
