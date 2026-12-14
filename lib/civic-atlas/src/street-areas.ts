@@ -1,5 +1,6 @@
 import type { GeoMatch } from "./geography";
 import { locations, odonyms, provenance } from "./geo-data.generated";
+import { extraStreetEvidence, extraStreetSource } from "./street-extra-evidence";
 import { streetAreaSources, streetAreaEvidence, streetAreaReview } from "./street-area-evidence";
 
 export type StreetAreaAssociation = {
@@ -8,23 +9,42 @@ export type StreetAreaAssociation = {
   areaId: string;
   source: { label: string; url: string; date: string };
   method: string;
-  scope: "declared-locality" | "service-context";
+  scope: "declared-locality" | "service-context" | SpatialScope;
+  support?: string;
+  confidence?: string;
+  additionalSources?: string[];
   matchMethod: string;
   reportedLabel: string;
 };
+export type SpatialScope = "census-section-context" | "statistical-locality-context" | "cadastral-section-context";
+export type SpatialResult = {
+  relations: { odonymId: string; areaId: string; scope: SpatialScope; support: string; confidence: string }[];
+  dispositions: { odonymId: string; status: string }[];
+  references: { named: { odonymId: string; targetId: string }[]; electoral: { odonymId: string; sections: number[]; matchMethod: string }[] };
+  audit: Record<string, number>;
+};
+export const cadastralContexts = {
+  "catasto:A": { label: "Sezione catastale A — Nicastro", historicalArea: "quartiere:nicastro", reference: "https://www.regione.calabria.it/dipartimento-agricoltura-aree-interne-e-politiche-di-connessione-territoriale/usi-civici-decreti-dirigenziali-anno-2026/" },
+  "catasto:B": { label: "Sezione catastale B — Sambiase", historicalArea: "quartiere:sambiase", reference: "https://www.regione.calabria.it/ambiente-agricoltura-ed-energia/usi-civici/usi-civici-decreti-dirigenziali/usi-civici-decreti-dirigenziali-anno-2025/" },
+  "catasto:C": { label: "Sezione catastale C — Sant’Eufemia", historicalArea: "loc:07916010011", reference: "https://www.regione.calabria.it/ambiente-agricoltura-ed-energia/usi-civici/usi-civici-decreti-dirigenziali/usi-civici-decreti-dirigenziali-anno-2025/" },
+} as const;
+export const electoralSource = "https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/1/2/3/0/3/0/Stradario_elettorale.pdf";
 export type StreetAreaIndex = {
   edition: string;
   registeredIds: string[];
   associations: StreetAreaAssociation[];
   unresolvedIds: string[];
+  spatial?: SpatialResult;
+  resolution: Record<string, "documented" | "spatial-context" | "reference-only" | "unresolved">;
   unmatchedSourceLabels: typeof streetAreaReview;
   coverage: {
     registered: number; roads: number; linkedOdonyms: number;
     linkedRoads: number; unresolvedRoads: number; neighbourhoods: number;
     statisticalLocalities: number; sourceAssertions: number;
+    documentedRoads: number; spatialRoads: number; referenceOnlyRoads: number; noContextRoads: number; classified: number;
   };
 };
-export function buildStreetAreaIndex(places: Record<string, GeoMatch>): StreetAreaIndex {
+export function buildStreetAreaIndex(places: Record<string, GeoMatch>, spatial?: SpatialResult): StreetAreaIndex {
   const registeredIds = Object.keys(odonyms).map(code => "anncsu:" + code).sort();
   const associations: StreetAreaAssociation[] = [];
   const seen = new Set<string>();
@@ -65,7 +85,35 @@ export function buildStreetAreaIndex(places: Record<string, GeoMatch>): StreetAr
   for (const code of Object.keys(locations)) {
     if (!places["loc:" + code]) throw new Error("Missing ISTAT locality " + code);
   }
+  for (const row of extraStreetEvidence) {
+    if (places[row.odonymId]?.label !== row.odonym) throw Error("Changed odonym " + row.odonymId);
+    append({odonymId:row.odonymId,areaId:row.areaId,source:extraStreetSource,method:"municipal-service-context",scope:"service-context",matchMethod:"exact-typed",reportedLabel:row.reportedLabel},"municipal-2025-08-14");
+  }
+  const documented = new Set(associations.map(a => a.odonymId));
+  const spatialIds = new Set<string>();
+  const referenceIds = new Set<string>();
+  if (spatial) {
+    if (spatial.dispositions.length !== registeredIds.length || new Set(spatial.dispositions.map(x => x.odonymId)).size !== registeredIds.length || spatial.dispositions.some(x => !registeredIds.includes(x.odonymId))) throw Error("Incomplete street spatial review");
+    for (const row of spatial.relations) {
+      if (!registeredIds.includes(row.odonymId)) throw Error("Unknown spatial odonym");
+      const cadastral = row.scope === "cadastral-section-context";
+      const source = cadastral
+        ? {label:"ANNCSU · accessi e fogli catastali INSPIRE",url:provenance.sheets.sourceUrl,date:"2026-06-02"}
+        : {label:"ANNCSU · accessi e basi territoriali ISTAT 2021",url:provenance.istat.sourceUrl,date:"2026-06-02"};
+      append({...row,source,additionalSources:[provenance.anncsu.sourceUrl],method:"access-point-polygon-context",matchMethod:"national-id-and-unambiguous-polygon",reportedLabel:places[row.odonymId].label},"spatial-2026-06-02");
+      spatialIds.add(row.odonymId);
+    }
+    for (const row of spatial.references.named) {
+      if (!registeredIds.includes(row.odonymId)||!registeredIds.includes(row.targetId)) throw Error("Unknown named reference");
+      referenceIds.add(row.odonymId);
+    }
+    for (const row of spatial.references.electoral) {
+      if (!registeredIds.includes(row.odonymId)) throw Error("Unknown electoral reference");
+      referenceIds.add(row.odonymId);
+    }
+  }
   const linked = new Set(associations.map(a => a.odonymId));
+  const resolution: StreetAreaIndex["resolution"] = Object.fromEntries(registeredIds.map(id=>[id, documented.has(id)?"documented":spatialIds.has(id)?"spatial-context":referenceIds.has(id)?"reference-only":"unresolved"]));
   const roads = registeredIds.filter(id => places[id].kind === "strada");
   const linkedRoads = roads.filter(id => linked.has(id)).length;
   return {
@@ -74,11 +122,18 @@ export function buildStreetAreaIndex(places: Record<string, GeoMatch>): StreetAr
     associations: associations.sort((a,b) => a.id.localeCompare(b.id)),
     unresolvedIds: registeredIds.filter(id => !linked.has(id)),
     unmatchedSourceLabels: streetAreaReview,
+    spatial,
+    resolution,
     coverage: {
       registered: registeredIds.length, roads: roads.length,
       linkedOdonyms: linked.size, linkedRoads, unresolvedRoads: roads.length - linkedRoads,
       neighbourhoods: Object.values(places).filter(p => p.kind === "quartiere").length,
       statisticalLocalities: Object.keys(locations).length, sourceAssertions: associations.length,
+      documentedRoads: roads.filter(id=>documented.has(id)).length,
+      spatialRoads: roads.filter(id=>spatialIds.has(id)).length,
+      referenceOnlyRoads: roads.filter(id=>resolution[id]==="reference-only").length,
+      noContextRoads: roads.filter(id=>resolution[id]==="unresolved").length,
+      classified: Object.keys(resolution).length,
     },
   };
 }

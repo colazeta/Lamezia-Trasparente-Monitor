@@ -12,9 +12,9 @@ test("complete registered inventory and traceable non-exclusive street-area asse
   assert.equal(index.registeredIds.length, 1320);
   assert.equal(index.coverage.statisticalLocalities, 69);
   assert.equal(index.coverage.roads, 1078);
-  assert.equal(index.coverage.linkedOdonyms, 214);
-  assert.equal(index.coverage.sourceAssertions, 232);
-  assert.equal(index.coverage.linkedRoads, 204);
+  assert.equal(index.coverage.linkedOdonyms, 219);
+  assert.equal(index.coverage.sourceAssertions, 237);
+  assert.equal(index.coverage.linkedRoads, 208);
   assert.equal(index.associations.filter(a => a.method === "anncsu-locality").length, 20);
   assert.equal(index.unresolvedIds.length + index.coverage.linkedOdonyms, Object.keys(odonyms).length);
   assert.equal(new Set(index.associations.map(a => a.id)).size, index.associations.length);
@@ -32,4 +32,6 @@ test("complete registered inventory and traceable non-exclusive street-area asse
   const graph = civicGraph({...base, places, streetAreas: index});
   assert.equal(graph["@graph"].filter(x => x["@type"] === "lt:StreetAreaAssociation").length, index.associations.length);
   assert.equal(base.records.length, 0);
+  assert.equal(index.coverage.classified, 1320);
+  assert.equal(Object.keys(index.resolution).length,1320);
 });

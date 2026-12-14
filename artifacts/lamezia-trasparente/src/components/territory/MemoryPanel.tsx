@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { cadastralContexts, electoralSource } from "../../../../../../lib/civic-atlas/src/street-areas";
 import { Link } from "wouter";
 import {
   ArrowUpRight,
@@ -397,31 +398,48 @@ type PanelProps = {
 function StreetAreas({ index, place, query }: {
   index: CivicIndex; place: GeoMatch; query: URLSearchParams;
 }) {
+  const [expanded, setExpanded] = useState(false);
   if (!index.streetAreas) return null;
   const isRegistered = place.id.startsWith("anncsu:");
-  const isArea = ["quartiere", "frazione", "localita"].includes(place.kind);
+  const isArea = ["quartiere", "frazione", "localita"].includes(place.kind) || /^(catasto:|sez:)/.test(place.id);
   if (!isRegistered && !isArea) return null;
   const groups = new Map<string, typeof index.streetAreas.associations>();
   for (const a of index.streetAreas.associations) {
     const other = a.odonymId === place.id ? a.areaId : a.areaId === place.id ? a.odonymId : null;
     if (other) groups.set(other, [...(groups.get(other) ?? []), a]);
   }
+  const entries = [...groups].sort(([a],[b]) => (index.places[a]?.label ?? a).localeCompare(index.places[b]?.label ?? b, "it"));
+  const named = index.streetAreas.spatial?.references.named.find(x=>x.odonymId===place.id);
+  const electoral = index.streetAreas.spatial?.references.electoral.find(x=>x.odonymId===place.id);
+  const contexts = Object.entries(cadastralContexts).filter(([,c])=>c.historicalArea===place.id);
+  const labels = {
+    "declared-locality":"Località dichiarata",
+    "service-context":"Contesto di servizio",
+    "cadastral-section-context":"Accessi nella sezione catastale",
+    "statistical-locality-context":"Accessi nella località ISTAT",
+    "census-section-context":"Accessi nella sezione censuaria",
+  };
   return (
     <details className="tm-guide">
-      <summary>Stradario e quartieri · {groups.size} collegamenti</summary>
-      <p>Fonti datate, non perimetri ufficiali. Una via può interessare più zone.</p>
-      {!groups.size && <p>Nessun collegamento documentato in questa edizione; da verificare.</p>}
-      {[...groups].sort(([a],[b]) => (index.places[a]?.label ?? a).localeCompare(index.places[b]?.label ?? b, "it")).map(([id, evidence]) => (
+      <summary>Stradario e territorio · {groups.size} collegamenti</summary>
+      <p>Relazioni documentali o inferite dagli accessi; non perimetri di quartiere né tracciati delle vie.</p>
+      {contexts.map(([id,c])=>index.places[id] && <p key={id}><Link href={profileUrl(query,id)}>{c.label} · esplora le vie della macroarea</Link></p>)}
+      {!groups.size && <p>Attribuzione territoriale non verificata.</p>}
+      {entries.slice(0,expanded?entries.length:20).map(([id, evidence]) => (
         <div key={id}>
           <Link href={profileUrl(query, id)}>{index.places[id]?.label ?? id} <ArrowRight size={14} aria-hidden /></Link>
           <p>{evidence.map(a => (
             <span key={a.id}>
-              <a href={a.source.url}>{a.source.label} · {a.source.date}</a>
-              {" · "}{a.scope === "declared-locality" ? "Località dichiarata" : "Contesto di servizio (estensione non determinata)"}{"; "}
+              <a href={a.source.url}>{labels[a.scope]}</a>
+              {a.confidence === "limited-positions" ? " · riscontro limitato" : ""}
+              {" · "}{a.source.date}{"; "}
             </span>
           ))}</p>
         </div>
       ))}
+      {entries.length>20 && <button type="button" onClick={()=>setExpanded(v=>!v)}>{expanded?"Mostra meno":"Mostra tutte ("+entries.length+")"}</button>}
+      {named && <p>Rinvio nello stradario: <Link href={profileUrl(query,named.targetId)}>{index.places[named.targetId]?.label}</Link> · non prova di appartenenza.</p>}
+      {electoral && <p><a href={electoralSource}>Registro elettorale 2020</a>: sezioni {electoral.sections.join(", ")} · non quartieri.</p>}
     </details>
   );
 }
@@ -498,7 +516,7 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
           </span>
         )}
       </div>
-      <StreetAreas index={index} place={place} query={query} />
+      <StreetAreas key={place.id} index={index} place={place} query={query} />
       {p.level === "fogli" && (
         <p>
           Il foglio può includere punti di osservazione e sedi pubbliche
