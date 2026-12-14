@@ -23,6 +23,16 @@ const ref = (id: string) => ({ "@id": iri("rif", id) });
 // Project the same identities onto the existing federated ontology. A mention
 // is a qualified association, never a schema:location of a completed project.
 export function civicGraph(data: CivicIndex) {
+  const associations = data.streetAreas?.associations ?? [];
+  const relationRef = (id: string) => ({ "@id": iri("relazione-territoriale", id) });
+  const registered = new Set(data.streetAreas?.registeredIds ?? []);
+  const unresolved = new Set(data.streetAreas?.unresolvedIds ?? []);
+  const outgoing = new Map<string, string[]>();
+  const incoming = new Map<string, string[]>();
+  for (const a of associations) {
+    outgoing.set(a.odonymId, [...(outgoing.get(a.odonymId) ?? []), a.id]);
+    incoming.set(a.areaId, [...(incoming.get(a.areaId) ?? []), a.id]);
+  }
   const canonical = new Map(
     data.records.flatMap((r) =>
       [r.id, ...(r.aliases ?? [])].map((k) => [k, r.id] as const),
@@ -53,7 +63,17 @@ export function civicGraph(data: CivicIndex) {
       })),
       ...Object.values(data.places).map((p) => ({
         "@id": iri("luogo", p.id),
-        "@type": "lt:PlaceIdentity",
+        "@type": [
+          "lt:PlaceIdentity",
+          ...(p.id.startsWith("anncsu:") ? ["lt:RegisteredOdonym"] : []),
+          ...(p.kind === "strada" ? ["lt:Street"] : []),
+          ...(p.kind === "quartiere" ? ["lt:Neighbourhood"] : []),
+          ...(p.id.startsWith("loc:") ? ["lt:StatisticalLocality"] : []),
+        ],
+        "lt:areaAssociationStatus": registered.has(p.id)
+          ? (unresolved.has(p.id) ? "unresolved" : "documented") : undefined,
+        "lt:hasStreetAreaAssociation": outgoing.get(p.id)?.map(relationRef),
+        "lt:hasAssociatedOdonymRelation": incoming.get(p.id)?.map(relationRef),
         "dct:title": p.label,
         "lt:censusContext": data.population?.byPlace[p.id]
           ? {
@@ -101,6 +121,19 @@ export function civicGraph(data: CivicIndex) {
         "prov:wasDerivedFrom": p.frameSourceUrl
           ? { "@id": p.frameSourceUrl }
           : undefined,
+      })),
+      ...associations.map(a => ({
+        ...relationRef(a.id),
+        "@type": "lt:StreetAreaAssociation",
+        "lt:associationOdonym": { "@id": iri("luogo", a.odonymId) },
+        "lt:associationArea": { "@id": iri("luogo", a.areaId) },
+        "lt:associationScope": a.scope,
+        "lt:associationMethod": a.method,
+        "lt:matchMethod": a.matchMethod,
+        "lt:sourceStreetLabel": a.reportedLabel,
+        "dct:date": a.source.date,
+        "dct:description": a.source.label,
+        "prov:wasDerivedFrom": { "@id": a.source.url },
       })),
       ...data.records.map((r) => ({
         ...ref(r.id),

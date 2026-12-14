@@ -394,6 +394,38 @@ type PanelProps = {
   query: URLSearchParams;
   open: (key: MemoryGroup) => void;
 };
+function StreetAreas({ index, place, query }: {
+  index: CivicIndex; place: GeoMatch; query: URLSearchParams;
+}) {
+  if (!index.streetAreas) return null;
+  const isRegistered = place.id.startsWith("anncsu:");
+  const isArea = ["quartiere", "frazione", "localita"].includes(place.kind);
+  if (!isRegistered && !isArea) return null;
+  const groups = new Map<string, typeof index.streetAreas.associations>();
+  for (const a of index.streetAreas.associations) {
+    const other = a.odonymId === place.id ? a.areaId : a.areaId === place.id ? a.odonymId : null;
+    if (other) groups.set(other, [...(groups.get(other) ?? []), a]);
+  }
+  return (
+    <details className="tm-guide">
+      <summary>Stradario e quartieri · {groups.size} collegamenti</summary>
+      <p>Fonti datate, non perimetri ufficiali. Una via può interessare più zone.</p>
+      {!groups.size && <p>Nessun collegamento documentato in questa edizione; da verificare.</p>}
+      {[...groups].sort(([a],[b]) => (index.places[a]?.label ?? a).localeCompare(index.places[b]?.label ?? b, "it")).map(([id, evidence]) => (
+        <div key={id}>
+          <Link href={profileUrl(query, id)}>{index.places[id]?.label ?? id} <ArrowRight size={14} aria-hidden /></Link>
+          <p>{evidence.map(a => (
+            <span key={a.id}>
+              <a href={a.source.url}>{a.source.label} · {a.source.date}</a>
+              {" · "}{a.scope === "declared-locality" ? "Località dichiarata" : "Contesto di servizio (estensione non determinata)"}{"; "}
+            </span>
+          ))}</p>
+        </div>
+      ))}
+    </details>
+  );
+}
+
 export function MemoryPanel({ index, place, query, open }: PanelProps) {
   const params = query.toString();
   const p = useMemo(
@@ -466,6 +498,7 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
           </span>
         )}
       </div>
+      <StreetAreas index={index} place={place} query={query} />
       {p.level === "fogli" && (
         <p>
           Il foglio può includere punti di osservazione e sedi pubbliche

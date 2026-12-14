@@ -117,6 +117,30 @@ export const neighbourhoods: NamedPlace[] = [
   },
   { key: "timpone", label: "Timpone", ...project(3295) },
   { key: "anzaro", label: "Anzaro", ...project(3283) },
+  {
+    key: "santa-lucia",
+    label: "Rione Santa Lucia",
+    source: "CNR GNDCI · catalogo AVI, località Rione Santa Lucia",
+    sourceUrl: "https://www.sici.gndci.cnr.it/php2/avi/catalogo_f_riassunto_d.php?comune=Lamezia+Terme&lingua=it",
+  },
+  {
+    key: "caruso",
+    label: "Rione Caruso",
+    source: "Comune di Lamezia Terme · stradario elettorale",
+    sourceUrl: "https://lamezia-terme-api.municipiumapp.it/system/attachments/attachment/attachment/1/8/6/7/8/1/Stradario_elettorale.pdf#page=12",
+  },
+  {
+    key: "pietraliscia",
+    label: "Quartiere Pietraliscia",
+    source: "OpenStreetMap · toponimo tramite Mapcarta (non perimetro)",
+    sourceUrl: "https://mapcarta.com/it/N10006197878",
+  },
+  {
+    key: "orto-di-renda",
+    label: "Quartiere Orto di Renda",
+    source: "OpenStreetMap · toponimo tramite Mapcarta (non perimetro)",
+    sourceUrl: "https://mapcarta.com/N8541228735",
+  },
 ];
 
 // School names must include the school type. In particular, "Fiorentino"

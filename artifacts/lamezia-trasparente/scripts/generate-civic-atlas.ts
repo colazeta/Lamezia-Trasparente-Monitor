@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { buildStreetAreaIndex } from "../../../lib/civic-atlas/src/street-areas";
 import snapshot from "../../../data/public/canonical/civic-snapshot.json";
 import { assertCivicPublicSnapshot } from "@workspace/publication-standardisation/canonical-public";
 import { buildCivicIndex } from "../../../lib/civic-atlas/src/index";
@@ -65,6 +66,8 @@ for (const p of Object.values(index.places)) {
     assert(index.places["foglio:" + sheetId], "Foglio non censito " + sheetId);
   index.places[p.id] = { ...p, sectionId: section?.slice(4), sheetId };
 }
+index.streetAreas = buildStreetAreaIndex(index.places);
+console.log("Copertura stradario e quartieri", index.streetAreas.coverage);
 const ids = new Set<string>();
 for (const row of index.records) {
   for (const key of [row.id, ...(row.aliases ?? [])]) {
