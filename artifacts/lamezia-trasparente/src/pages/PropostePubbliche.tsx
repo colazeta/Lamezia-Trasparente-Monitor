@@ -160,7 +160,7 @@ function ProposalDetail({
   return (
     <div className="civic-wrap proposal-detail">
       <PageMeta
-        title={proposal?.title ?? "Proposta non trovata"}
+        title={proposal ? getCanonicalProposalPresentation(proposal).title : "Proposta non trovata"}
         description="Dossier civico e fonti documentate."
         path={proposal ? proposalDossierHref(proposal.id) : "/proposte-civiche"}
       />
