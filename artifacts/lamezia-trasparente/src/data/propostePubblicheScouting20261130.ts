@@ -1,6 +1,43 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
+  "id": "treno-due-mari-barbuto-2026",
+  "title": "Caro-trasporti di Natale, Barbuto (M5S) deposita interrogazione urgente",
+  "summary": "La consigliera regionale Elisabetta Barbuto propone un collegamento ferroviario dal Nord con diramazioni da Lamezia Terme verso le direttrici tirrenica e ionica, a partire da Pasqua 2027 e nei periodi di maggiore domanda, con sconto dell’80% per studenti e lavoratori under 30.",
+  "promoterId": "elisabetta-barbuto-m5s",
+  "promoter": "Elisabetta Barbuto (M5S)",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "13 dicembre 2026",
+  "year": "2026",
+  "theme": "Collegamenti ferroviari interregionali e accessibilità tariffaria",
+  "threadId": "collegamenti-ferroviari-due-mari-lamezia",
+  "threadLabel": "Collegamenti ferroviari interregionali e nodo lametino",
+  "territorialArea": "Nodo ferroviario di Lamezia Terme, Sant’Eufemia",
+  "institutionalRecipient": "Presidente della Regione Calabria e Assessore regionale ai Trasporti",
+  "channel": "interrogazione",
+  "sourceLabel": "CatanzaroInforma — comunicato stampa di Elisabetta Barbuto, 13 dicembre 2026",
+  "sourceUrl": "https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del 13 dicembre riferisce il deposito di un’interrogazione urgente, ma il testo e il numero dell’atto non sono stati acquisiti dal registro regionale consultato. Il record isola la misura che interessa espressamente il nodo lametino; le altre richieste regionali su voucher, voli, autobus e trasporto locale costituiscono contesto e non sono attribuite al Comune. Distinta per promotore e oggetto dalle proposte di Nucifero sui voli. L’art. 3 del d.lgs. 422/1997 distingue i servizi di interesse nazionale; non è accertato il regime del collegamento prospettato, né il riparto delle competenze sulla convenzione o sulle tariffe. Nessuna risposta, formalizzazione verificata, finanziamento o attuazione documentata.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-13",
+  "lastUpdated": "2026-12-13",
+  "events": [
+    {
+      "id": "treno-due-mari-barbuto-2026-emersione",
+      "date": "2026-12-13",
+      "type": "emersione",
+      "title": "Collegamento ferroviario dei Due Mari con diramazioni da Lamezia",
+      "summary": "La consigliera regionale Elisabetta Barbuto propone un collegamento ferroviario dal Nord con diramazioni da Lamezia Terme verso le direttrici tirrenica e ionica, a partire da Pasqua 2027 e nei periodi di maggiore domanda, con sconto dell’80% per studenti e lavoratori under 30.",
+      "sourceLabel": "CatanzaroInforma — comunicato stampa di Elisabetta Barbuto, 13 dicembre 2026",
+      "sourceUrl": "https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
   "id": "polizia-locale-turni-organico-cristiano-villella-2026",
   "title": "Lamezia, consiglieri Cristiano e Villella presentano interrogazione su carenza personale Polizia Locale e sicurezza urbana",
   "summary": "I consiglieri chiedono alla Giunta di riferire in Consiglio sulla carenza di personale e sollecitano verifiche sulla sostenibilità dei turni notturni e un confronto con il Corpo e gli organi consiliari sul regolamento.",
