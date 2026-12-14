@@ -39,6 +39,29 @@ test("never replace a verified CIG with an older, truncated or unchanged respons
   assert.equal(changed.records[0].invitation, "2026-03-04");
   assert.deepEqual(mergeDetails(changed, []), changed);
 });
+test("retain verified lot count and lot amount on incomplete non-cancelled replies", () => {
+  const prior = mergeDetails(undefined, [
+    { ...row, tender: 120000, lotCount: 3 },
+  ]);
+  const acquiredAt = "2026-12-12T00:00:00.000Z";
+  const old = prior.records[0];
+  for (const omitted of [
+    { ...old, acquiredAt, tender: undefined },
+    { ...old, acquiredAt, lotCount: undefined },
+  ]) {
+    assert.deepEqual(mergeDetails(prior, [omitted]), prior);
+  }
+  const corrected = mergeDetails(prior, [
+    { ...old, acquiredAt, tender: 125000, lotCount: 4 },
+  ]);
+  assert.equal(corrected.records[0].tender, 125000);
+  assert.equal(corrected.records[0].lotCount, 4);
+  const cancelled = mergeDetails(prior, [
+    { cig: old.cig, acquiredAt, cancelled: true },
+  ]);
+  assert.equal(cancelled.records[0].cancelled, true);
+});
+
 test("rotate both queues even when codes remain unavailable", () => {
   const cigs = Array.from(
     { length: 400 },
