@@ -32,15 +32,17 @@ La sezione catastale A (Nicastro), B (Sambiase) e C (Sant’Eufemia) ha identit�
 | Misura | Esito |
 | --- | ---: |
 | Voci ANNCSU con classificazione dell'esito | 1320/1320 |
-| Strade con almeno un'associazione documentale o spaziale | 981/1078 |
-| Strade con associazione documentale | 208 |
+| Strade con almeno un'associazione documentale o spaziale | 986/1078 |
+| Strade con associazione documentale | 213 |
 | Strade con contesto catastale | 970 |
 | Strade con contesto di località statistica | 968 |
-| Strade senza associazione, ma con rinvio nominativo/elettorale | 47 |
-| Strade senza alcuno di questi riscontri | 50 |
+| Strade senza associazione, ma con rinvio nominativo/elettorale | 45 |
+| Strade senza alcuno di questi riscontri | 47 |
 
 Le categorie si sovrappongono salvo gli ultimi due esiti, esclusivi fra le vie non associate. Il 100% di esiti non equivale al 100% di assegnazioni di quartiere. La copertura delle attribuzioni ai rioni non ha un denominatore ufficiale verificato. Il completamento richiede il reticolo stradale con ID ANNCSU e perimetri dei quartieri o un raccordo amministrativo da parte dell'Ufficio del Piano/SIT e della toponomastica. GeoStreet: https://lameziaterme.geoportale.cloud/geostreet/ ; informazioni e contatto pubblico: https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/ufficio-del-piano-e-sistema-informativo-territoriale .
 
 ### Fase successiva — sedi e immobili
 
 Riutilizzare gli ID edificio esistenti, distinguere organizzazione, sede fisica, immobile, destinazione d'uso e proprietà. Riconciliare il patrimonio pubblico con il registro attuale del Comune, le pagine Uffici/Luoghi e IPA, scuole, strutture sanitarie e culturali. Ogni sede avrà fonte, validità, indirizzo pubblico, relazione all'odonimo, georeferenziazione e precisione; nessuna duplicazione per più uffici nello stesso edificio. Il registro storico degli immobili 2013 è solo fonte storica, non inventario corrente. Non pubblicare domicili o immobili privati identificabili senza necessità e titolo.
+
+Cinque ulteriori contesti documentali (Corso Vittorio Emanuele, Piazza d'Armi, Piazza San Domenico, Piazza Botticelli, Piazza Mercato Nuovo) derivano da avvisi comunali 2025, piano di protezione civile 2018 e inventario immobili 2013. Si tratta di riferimenti puntuali e storici, non di delimitazioni. Per acquisire i dati mancanti: [schema di richiesta al SIT](richiesta-raccordo-stradario-quartieri.md).

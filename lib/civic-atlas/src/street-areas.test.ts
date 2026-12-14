@@ -12,9 +12,9 @@ test("complete registered inventory and traceable non-exclusive street-area asse
   assert.equal(index.registeredIds.length, 1320);
   assert.equal(index.coverage.statisticalLocalities, 69);
   assert.equal(index.coverage.roads, 1078);
-  assert.equal(index.coverage.linkedOdonyms, 219);
-  assert.equal(index.coverage.sourceAssertions, 237);
-  assert.equal(index.coverage.linkedRoads, 208);
+  assert.equal(index.coverage.linkedOdonyms, 224);
+  assert.equal(index.coverage.sourceAssertions, 242);
+  assert.equal(index.coverage.linkedRoads, 213);
   assert.equal(index.associations.filter(a => a.method === "anncsu-locality").length, 20);
   assert.equal(index.unresolvedIds.length + index.coverage.linkedOdonyms, Object.keys(odonyms).length);
   assert.equal(new Set(index.associations.map(a => a.id)).size, index.associations.length);

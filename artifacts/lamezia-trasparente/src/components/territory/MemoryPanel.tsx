@@ -415,6 +415,7 @@ function StreetAreas({ index, place, query }: {
   const labels = {
     "declared-locality":"Località dichiarata",
     "service-context":"Contesto di servizio",
+    "document-context":"Contesto documentale",
     "cadastral-section-context":"Accessi nella sezione catastale",
     "statistical-locality-context":"Accessi nella località ISTAT",
     "census-section-context":"Accessi nella sezione censuaria",

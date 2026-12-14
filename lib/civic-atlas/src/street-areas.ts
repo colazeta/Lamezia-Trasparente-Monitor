@@ -1,6 +1,6 @@
 import type { GeoMatch } from "./geography";
 import { locations, odonyms, provenance } from "./geo-data.generated";
-import { extraStreetEvidence, extraStreetSource } from "./street-extra-evidence";
+import { extraStreetEvidence, extraStreetSource, reviewedStreetEvidence } from "./street-extra-evidence";
 import { streetAreaSources, streetAreaEvidence, streetAreaReview } from "./street-area-evidence";
 
 export type StreetAreaAssociation = {
@@ -9,7 +9,7 @@ export type StreetAreaAssociation = {
   areaId: string;
   source: { label: string; url: string; date: string };
   method: string;
-  scope: "declared-locality" | "service-context" | SpatialScope;
+  scope: "declared-locality" | "service-context" | "document-context" | SpatialScope;
   support?: string;
   confidence?: string;
   additionalSources?: string[];
@@ -88,6 +88,11 @@ export function buildStreetAreaIndex(places: Record<string, GeoMatch>, spatial?:
   for (const row of extraStreetEvidence) {
     if (places[row.odonymId]?.label !== row.odonym) throw Error("Changed odonym " + row.odonymId);
     append({odonymId:row.odonymId,areaId:row.areaId,source:extraStreetSource,method:"municipal-service-context",scope:"service-context",matchMethod:"exact-typed",reportedLabel:row.reportedLabel},"municipal-2025-08-14");
+  }
+  for (const row of reviewedStreetEvidence) {
+    const { sourceId, odonym, ...association } = row;
+    if (places[row.odonymId]?.label !== odonym) throw Error("Changed reviewed odonym " + row.odonymId);
+    append({...association,matchMethod:"explicit-name-reviewed"},sourceId);
   }
   const documented = new Set(associations.map(a => a.odonymId));
   const spatialIds = new Set<string>();
