@@ -1804,7 +1804,19 @@ try {
   await until("Desktop rainfall 2026 after refresh", () => run('return document.getElementById("precipitation-series-title")?.textContent.includes("2026")'));
   await checkRainLayout("desktop");
   assert.equal(new URL(await request(session + "/url")).searchParams.get("dataset"), "lamezia-climate-daily");
-  await clickDesktop("#opendata-dataset-navigation button");
+  // The return control is at the top of a long detail. Centre it explicitly
+  // so WebDriver does not align its click point underneath the fixed header.
+  // Verify a real, unobstructed hit target before the native WebDriver click.
+  const climateBack = "#opendata-dataset-navigation button:first-of-type";
+  await run(`document.querySelector(arguments[0]).scrollIntoView({block: "center", behavior: "instant"});`, [climateBack]);
+  await until("Desktop climate return control is unobstructed", () => run(`
+    const el = document.querySelector(arguments[0]);
+    const rect = el?.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || rect.height <= 0) return false;
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return el.textContent.includes("Torna ai dataset") && el.contains(hit);
+  `, [climateBack]));
+  await clickDesktop(climateBack);
   await until("Return to the climate dataset catalog", async () =>
     new URL(await request(session + "/url")).searchParams.get("tema") === "climate-territory" &&
     !new URL(await request(session + "/url")).searchParams.has("dataset") &&
