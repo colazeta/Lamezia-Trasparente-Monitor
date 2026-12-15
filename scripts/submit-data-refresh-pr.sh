@@ -114,6 +114,15 @@ elif [[ "$kind" == "jcitygov" ]]; then
   pending_url="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
     --json headRefName,url --jq '[.[] | select(.headRefName | startswith("data/refresh-jcitygov-"))
       | select(.headRefName | startswith("data/refresh-jcitygov-delibere-") | not)][0].url // empty')"
+elif [[ "$kind" == "jcitygov-delibere" ]]; then
+  # The normal 30-PR page can hide an older proposal in the separate queue.
+  open_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
+    --json headRefName,url)"
+  pending_url="$(jq -er '
+    if type != "array" then error("invalid open PR listing") else
+      ([.[] | select(.headRefName | startswith("data/refresh-jcitygov-delibere-"))][0].url
+        // (if length >= 1000 then error("open PR listing may be incomplete") else "" end))
+    end' <<< "$open_prs")"
 else
   pending_url="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName,url --jq ".[] | select(.headRefName | startswith(\"data/refresh-${kind}-\")) | .url" | head -n 1)"
 fi

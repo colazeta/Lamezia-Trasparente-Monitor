@@ -317,7 +317,23 @@ test("delibere proposes only a fresh append on its own manual JCityGov branch", 
     const log = path.join(root, "calls");
     writeFileSync(
       path.join(bin, "gh"),
-      '#!/bin/sh\nprintf "%s\\n" "$*" >> "$TEST_GH_LOG"\nif [ "$1 $2" = "pr create" ]; then echo "https://github.com/test/project/pull/42"; fi\n',
+      `#!/bin/bash
+printf "%s\n" "$*" >> "$TEST_GH_LOG"
+if [[ "$1 $2" == "pr list" && " $* " == *" --state open "* ]]; then
+  limit=30
+  filter='.'
+  while (( $# )); do
+    case "$1" in
+      --limit) limit="$2"; shift ;;
+      --jq) filter="$2"; shift ;;
+    esac
+    shift
+  done
+  jq -r --argjson limit "$limit" ".[0:\\$limit] | $filter" <<< "$TEST_OPEN"
+elif [[ "$1 $2" == "pr create" ]]; then
+  echo "https://github.com/test/project/pull/42"
+fi
+`,
       { mode: 0o755 },
     );
     const env = {
@@ -326,6 +342,7 @@ test("delibere proposes only a fresh append on its own manual JCityGov branch", 
       TEST_GH_LOG: log,
       GH_TOKEN: "fixture",
       GITHUB_REPOSITORY: "test/project",
+      TEST_OPEN: "[]",
       GITHUB_RUN_ID: "71",
     };
     const invoke = (...paths) =>
@@ -359,6 +376,23 @@ test("delibere proposes only a fresh append on its own manual JCityGov branch", 
     git("add", "extra.txt");
     assert.throws(() => invoke(snapshot));
     git("reset", "HEAD", "--", "extra.txt");
+    const pending = "https://github.com/test/project/pull/31";
+    const unrelated = (count) =>
+      Array.from({ length: count }, (_, n) => ({
+        headRefName: "feature/" + n,
+        url: "https://github.com/test/project/pull/" + (n + 1001),
+      }));
+    env.TEST_OPEN = JSON.stringify([
+      ...unrelated(30),
+      { headRefName: "data/refresh-jcitygov-delibere-old", url: pending },
+    ]);
+    assert.ok(invoke(snapshot).includes(pending));
+    assert.equal(git("branch", "--show-current"), "main");
+    assert.equal(git("ls-remote", "--heads", "origin", "data/*"), "");
+    env.TEST_OPEN = JSON.stringify(unrelated(1000));
+    assert.throws(() => invoke(snapshot), /open PR listing may be incomplete/);
+    assert.doesNotMatch(readFileSync(log, "utf8"), /pr create|workflow run|pr merge/);
+    env.TEST_OPEN = "[]";
     invoke(snapshot);
     assert.equal(
       git("branch", "--show-current"),
