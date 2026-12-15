@@ -22,7 +22,8 @@
     "piana": "Piana e golfo",
     "longo": "Via Luigi Longo",
     "centro": "Centro cittadino",
-    "ospedale": "Ospedale"
+    "ospedale": "Ospedale",
+    "rete-lametino": "Rete del Lametino"
   },
   "places": {
     "tre": {
@@ -378,7 +379,9 @@
     },
     "rete-bibliotecaria-lametina": {
       "label": "Sistema Bibliotecario Lametino",
-      "areas": [],
+      "areas": [
+        "rete-lametino"
+      ],
       "locality": null
     }
   },
