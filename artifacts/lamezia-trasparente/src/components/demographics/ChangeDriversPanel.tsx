@@ -360,7 +360,7 @@ export function ChangeDriversPanel() {
           <CardDescription>
             {granularity === "annual"
               ? `${selectedWindowLabel} · persone`
-              : `${summary.from ?? "—"}–${summary.to ?? "—"} · persone`}
+              : `${visiblePoints[0]?.period ?? "—"}–${visiblePoints.at(-1)?.period ?? "—"} · persone`}
           </CardDescription>
         </CardHeader>
         <CardContent className="p-6">
