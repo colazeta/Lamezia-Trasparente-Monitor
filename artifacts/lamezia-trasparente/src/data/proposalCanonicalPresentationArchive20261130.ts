@@ -13,11 +13,11 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
   ],
   "measures": [
     "Istituire con una norma regionale stabile il collegamento denominato Treno dei Due Mari.",
-    "Programmare da Pasqua 2027 collegamenti dal Nord con diramazioni a Lamezia Terme verso le direttrici tirrenica e ionica nei periodi di punta.",
-    "Prevedere uno sconto dell’80% per gli under 30."
+    "Programmare da Pasqua 2027 (28 marzo) convogli straordinari dal Nord con diramazioni a Lamezia Terme verso le direttrici tirrenica e ionica nei picchi estivi e natalizi.",
+    "Prevedere una tariffa agevolata dell’80% per gli under 30."
   ],
   "expectedOutcome": "Offrire collegamenti ferroviari agevolati nelle fasi di maggiore domanda, valorizzando il nodo di Lamezia.",
-  "editorialNote": "Il comunicato del 13 dicembre riferisce il deposito di un’interrogazione urgente, ma il testo e il numero dell’atto non sono stati acquisiti dal registro regionale consultato. Il record isola la misura che interessa espressamente il nodo lametino; le altre richieste regionali su voucher, voli, autobus e trasporto locale costituiscono contesto e non sono attribuite al Comune. Distinta per promotore e oggetto dalle proposte di Nucifero sui voli. L’art. 3 del d.lgs. 422/1997 distingue i servizi di interesse nazionale; non è accertato il regime del collegamento prospettato, né il riparto delle competenze sulla convenzione o sulle tariffe. Nessuna risposta, formalizzazione verificata, finanziamento o attuazione documentata."
+  "editorialNote": "Il comunicato del 13 dicembre è la fonte di emersione; il registro e il testo ufficiale dell’interrogazione regionale n. 271 del 14 dicembre 2026, acquisiti il 15 dicembre, confermano la presentazione formale e al punto 4 la richiesta di convogli straordinari da Nord con sdoppiamento a Lamezia Terme verso le due dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi. Il record isola la misura specificamente lametina; le altre richieste regionali sono contesto. L’art. 3 del d.lgs. 422/1997 distingue i servizi di interesse nazionale; non è accertato il regime del collegamento prospettato né il riparto delle competenze sulla convenzione o sulle tariffe. Nessuna risposta, approvazione, finanziamento o attuazione documentata."
 },
 "polizia-locale-turni-organico-cristiano-villella-2026": {
   "proposalId": "polizia-locale-turni-organico-cristiano-villella-2026",
