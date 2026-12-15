@@ -253,6 +253,33 @@
       "start": "2026-12-11",
       "end": "2026-12-26",
       "observedOn": "2026-12-13"
+    },
+    {
+      "organ": "giunta",
+      "number": "307",
+      "actDate": "2026-12-12",
+      "registration": "2026/4107",
+      "start": "2026-12-14",
+      "end": "2026-12-29",
+      "observedOn": "2026-12-15"
+    },
+    {
+      "organ": "giunta",
+      "number": "308",
+      "actDate": "2026-12-12",
+      "registration": "2026/4108",
+      "start": "2026-12-14",
+      "end": "2026-12-29",
+      "observedOn": "2026-12-15"
+    },
+    {
+      "organ": "giunta",
+      "number": "309",
+      "actDate": "2026-12-12",
+      "registration": "2026/4109",
+      "start": "2026-12-14",
+      "end": "2026-12-29",
+      "observedOn": "2026-12-15"
     }
   ]
 }
