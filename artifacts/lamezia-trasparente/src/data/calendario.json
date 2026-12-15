@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-13",
+  "reviewedAt": "2026-12-15",
   "themes": {
     "natura": "Natura",
     "citta": "Storia civica",
@@ -56,6 +56,18 @@
       "locality": "07916010008",
       "atlasIds": [
         "quartiere:nicastro"
+      ]
+    },
+    "mulino": {
+      "label": "Antico Mulino delle Fate · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "street": "VIA SERRA",
+      "atlasIds": [
+        "anncsu:1245924",
+        "quartiere:san-teodoro"
       ]
     },
     "centri": {
@@ -889,6 +901,34 @@
     "brindisi": {
       "label": "il Lametino · Il brindisi del pomeriggio",
       "url": "https://www.lametino.it/ultimora/lamezia-musica-e-brindisi-alla-vigilia-di-capodanno-si-rinnova-anche-in-citta-il-rito-dell-aperitivo-aspettando-il-2025.html"
+    },
+    "gospeltribunale2024": {
+      "label": "il Lametino · Il concerto gospel al Tribunale, 20 dicembre 2024",
+      "url": "https://www.lametino.it/ultimora/lamezia-concerto-di-natale-al-tribunale-protagonista-il-coro-gospel-shining-voices.html"
+    },
+    "annibale2025": {
+      "label": "il Lametino · L’intervista impossibile all’Antico Mulino, 27 dicembre 2025",
+      "url": "https://www.lametino.it/ultimora/lamezia-all-antico-mulino-delle-fate-la-voce-di-annibale-tra-ironia-e-storia.html"
+    },
+    "mulinoluogo": {
+      "label": "Calabria Digital · Antico Mulino delle Fate, Valle del torrente Canne",
+      "url": "https://www.calabriadigital.it/places/antico-mulino-delle-fate-di-lamezia-terme"
+    },
+    "pianospiaggia2014": {
+      "label": "il Lametino · L’adozione del Piano Spiaggia, 30 dicembre 2014",
+      "url": "https://www.lametino.it/ultime/lamezia-approvato-piano-spiaggia-dopo-anni-di-rinvii-e-dibattiti.html"
+    },
+    "pianospiaggiariscontro": {
+      "label": "Comune di Lamezia Terme · DUP 2024–2026, approvazione provinciale del Piano Spiaggia",
+      "url": "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/dup-2024-26/dup-2024-2026_per-deliberazione.pdf#page=23"
+    },
+    "carols2026": {
+      "label": "il Lametino · Christmas Carols a Sant’Eufemia, 3 gennaio 2026",
+      "url": "https://www.lametino.it/ultimora/lamezia-concerto-di-natale-christmas-carols-nella-chiesa-san-giovanni-battista-sant-eufemia.html"
+    },
+    "carolsprogramma": {
+      "label": "il Lametino · Il programma di Christmas Carols",
+      "url": "https://www.lametino.it/ultimora/lamezia-il-3-gennaio-christmas-carols-canti-natalizi-del-coro-parrocchiale-san-vincenzo-de-paoli.html"
     }
   },
   "episodes": [
@@ -908,6 +948,26 @@
         "note": "Il gruppo racconta al Lametino una corsa fra amici, durata circa un’ora e venti.",
         "sources": [
           "capodanno"
+        ]
+      }
+    },
+    {
+      "id": "christmas-carols-santeufemia-2026",
+      "day": "01-03",
+      "year": 2026,
+      "theme": "cultura",
+      "place": "eufemia",
+      "title": "Le ultime note del Natale",
+      "story": "Nella chiesa di San Giovanni Battista le voci del coro San Vincenzo de Paoli si alternano alle letture. A Sant’Eufemia le feste si congedano con parole, immagini e canti natalizi.",
+      "photos": [
+        "piazza"
+      ],
+      "evidence": {
+        "kind": "Programma e resoconto",
+        "note": "Il programma fissa il concerto al 3 gennaio. Il resoconto pubblicato il giorno seguente ne conferma lo svolgimento e la partecipazione. La fotografia mostra Piazza Italia, non la serata.",
+        "sources": [
+          "carols2026",
+          "carolsprogramma"
         ]
       }
     },
@@ -1935,6 +1995,25 @@
       }
     },
     {
+      "id": "gospel-tribunale-2024",
+      "day": "12-20",
+      "year": 2024,
+      "theme": "comunita",
+      "place": "nicastro",
+      "title": "Il gospel entra in Tribunale",
+      "story": "Nell’atrio del Tribunale le luci dell’albero accompagnano le voci degli Shining Voices. Per una sera, avvocati, magistrati e personale amministrativo si ritrovano sotto lo stesso canto.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Resoconto",
+        "note": "La cronaca del 23 dicembre data il concerto al 20 e ne descrive il pubblico e la conclusione. La fotografia è una veduta di contesto della città.",
+        "sources": [
+          "gospeltribunale2024"
+        ]
+      }
+    },
+    {
       "id": "coro-fusco",
       "day": "12-21",
       "year": 2024,
@@ -2031,6 +2110,26 @@
       }
     },
     {
+      "id": "annibale-al-mulino-2025",
+      "day": "12-27",
+      "year": 2025,
+      "theme": "cultura",
+      "place": "mulino",
+      "title": "Annibale risponde al Mulino",
+      "story": "All’Antico Mulino delle Fate una giornalista interroga Annibale Barca. La storia diventa dialogo, teatro e perfino ritmo rap, fra ironia e memoria del Mediterraneo.",
+      "photos": [
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Resoconto",
+        "note": "Il resoconto del 28 dicembre colloca l’incontro nel pomeriggio del 27 e ne descrive il formato. La veduta mostra il rione di San Teodoro, non l’evento né il Mulino.",
+        "sources": [
+          "annibale2025",
+          "mulinoluogo"
+        ]
+      }
+    },
+    {
       "id": "fiocchi",
       "day": "12-29",
       "year": 2016,
@@ -2046,6 +2145,26 @@
         "note": "Le immagini della giornata sono nel servizio del Lametino. La cronaca non quantifica l’accumulo.",
         "sources": [
           "fiocchi"
+        ]
+      }
+    },
+    {
+      "id": "piano-spiaggia-2014",
+      "day": "12-30",
+      "year": 2014,
+      "theme": "citta",
+      "place": "lungomare",
+      "title": "La costa entra nel Piano",
+      "story": "Dopo anni di rinvii, il Consiglio comunale adotta il Piano Spiaggia. Nei documenti la costa, dal fiume Amato verso Gizzeria, diventa finalmente uno spazio da organizzare e rendere accessibile.",
+      "photos": [
+        "mare"
+      ],
+      "evidence": {
+        "kind": "Atto e riscontro istituzionale",
+        "note": "La cronaca del 30 dicembre riferisce l’adozione avvenuta quel giorno. Il DUP comunale documenta la successiva approvazione provinciale del 10 gennaio 2017. La fotografia è una veduta di contesto della Marinella.",
+        "sources": [
+          "pianospiaggia2014",
+          "pianospiaggiariscontro"
         ]
       }
     },

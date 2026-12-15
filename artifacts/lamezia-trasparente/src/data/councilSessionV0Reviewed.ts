@@ -560,6 +560,16 @@ const december10And11VICommissionContextResearch: CouncilSessionV0ContextResearc
 const DECEMBER_12_IV_CALENDAR_CHECKED_AT = "2026-12-12T13:13:00+01:00";
 const DECEMBER_12_EVENING_IV_CONTEXT_RESEARCHED_AT =
   "2026-12-12T17:31:46+01:00";
+const DECEMBER_15_V_COMMISSION_CHECKED_AT =
+  "2026-12-15T11:31:46+01:00";
+const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4110 e dell'allegato originale, del Comune, delle testate locali indicate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla seduta della V Commissione del 14 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
 const december14To18IVCommissionContextResearch: CouncilSessionV0ContextResearch =
   {
     status: "checked_no_match",
@@ -2111,6 +2121,18 @@ const commissionIVDecember14To18Notice = directAlboNotice({
     "Convocazione 4° Commissione Consiliare Permanente. Calendario lavori.",
   documentSha256:
     "ded7f35386e59dadac50449105fe1a25ea2dd544639c0db8370913625c3e32ef",
+});
+
+const commissionVDecember14Notice = directAlboNotice({
+  recordId: 292767,
+  attachmentId: 754272,
+  publicationNumber: "2026/4110",
+  publicationStart: "2026-12-14",
+  publicationEnd: "2026-12-17",
+  reviewedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
+  subject: "Convocazione seduta 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "c0571b9c690f6efcba9f3658c9d48ac71a35007d0dc88485a10dc0ceed504a3d",
 });
 
 const commissionVDecember9Notice = directAlboNotice({
@@ -5714,6 +5736,21 @@ const commissionIVDecember14To18Sessions = (
 
 export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
   ...commissionIVDecember14To18Sessions,
+  septemberCommissionSession({
+    id: "albo-2026-292767-commissione-v-2026-12-14",
+    title:
+      "V Commissione consiliare permanente — seduta del 14 dicembre 2026",
+    scheduledAt: "2026-12-14T09:00:00+01:00",
+    agenda: [
+      "Stato dell'arte sulle schede del piano dei servizi. Audizione dell'assessore Rachele Vanessa Gatto.",
+    ],
+    candidate: commissionVDecember14Notice.candidate,
+    provenance: commissionVDecember14Notice.provenance,
+    contextResearch: december14VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata l'11 dicembre programma la seduta della V Commissione il 14 dicembre 2026 alle 09:00. La pubblicazione all'Albo dal 14 al 17 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
   commissionIIDecemberAgendaIntegration,
   septemberCommissionSession({
     id: "albo-2026-289929-commissione-iv-2026-12-11",
