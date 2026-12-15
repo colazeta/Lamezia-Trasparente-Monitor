@@ -270,3 +270,23 @@ test("the public night survey attributes distinct sheets only from unambiguous o
   }
   assert.ok(mapped > 0);
 });
+
+test("Studios remains an external regional project mapped to the area, not a PNRR payment or completed work", () => {
+  const id = "progetto:F81B21005660002";
+  const record = byKey.get(id);
+  assert.ok(record);
+  assert.equal(records.filter((row) => row.id === id).length, 1);
+  assert.equal(record.kind, "progetto");
+  assert.equal(record.phase, "finanziato");
+  assert.equal(record.funding, undefined);
+  assert.match(record.body ?? "", /non un nuovo finanziamento né un pagamento verificato/);
+  assert.match(record.body ?? "", /Collaudo e apertura non sono attestati/);
+  assert.deepEqual(record.placeIds, ["area:industriale-papa"]);
+  assert.match(record.placeEvidence?.["area:industriale-papa"].source.url ?? "", /opencup\.gov\.it.*F81B21005660002/);
+  assert.ok(record.relations?.includes("contratto:935705560E"));
+  assert.ok(record.sources.some(({ label, url }) =>
+    label.includes("CIG 935705560E") && url === "https://www.calabriafilmcommission.it/bandi-avvisi/appalto-integrato-studios/"
+  ));
+  assert.ok(!record.sources.some(({ url }) => url.includes("B43A3A975A")));
+  assert.ok(record.sources.some(({ url }) => url.endsWith("Atto_numero_21670_del_10-12-2026.pdf#page=10")));
+});

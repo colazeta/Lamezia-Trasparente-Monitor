@@ -1587,6 +1587,73 @@ try {
   await checkLayout(octoberClimate + ' a[href*="arpacal.it"]');
   console.log("Mobile Chrome 390px: October regional comparison with distinct grid and ARPACAL sources.");
 
+  const rainRegion = 'section[aria-labelledby="precipitation-series-title"]';
+  const rainMonths = rainRegion + ' ul[aria-label="Totali mensili delle precipitazioni"]';
+  const rainDays = rainRegion + ' ul[aria-label="Precipitazioni giornaliere del mese"]';
+  const rainDaily = rainRegion + ' button:nth-of-type(2)';
+  const rainMonthly = rainRegion + ' button:first-of-type';
+  async function checkRainLayout(expectedViewport) {
+    await until("Monthly precipitation chart", () => has(rainMonths));
+    const metrics = await run(`
+      const root = document.querySelector(arguments[0]);
+      const list = document.querySelector(arguments[1]);
+      const widths = [...list.querySelectorAll('[data-precipitation-track]')]
+        .map(bar => bar.getBoundingClientRect().width);
+      const labels = [...list.querySelectorAll('li span')];
+      return {
+        viewport: innerWidth,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        rows: list.children.length,
+        observed: list.querySelectorAll('[data-precipitation-track="observed"]').length,
+        reference: list.querySelectorAll('[data-precipitation-track="normal"]').length,
+        width: Math.min(...widths),
+        widthDifference: Math.max(...widths) - Math.min(...widths),
+        labelsVisible: labels.every(label => {
+          const r = label.getBoundingClientRect();
+          return r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1 &&
+            label.scrollWidth <= label.clientWidth + 1;
+        }),
+        partial: root.innerText.includes("Totale parziale"),
+        expectedPartial: [...list.children].some(row => {
+          const coverage = row.querySelector("span.block")?.textContent.match(/(\\d+)\\s*\\/\\s*(\\d+) giorni/);
+          return coverage && Number(coverage[1]) < Number(coverage[2]);
+        }),
+        source: root.innerText.includes("non misure di un pluviometro locale")
+      };
+    `, [rainRegion, rainMonths]);
+    assert.ok(expectedViewport === "mobile" ? metrics.viewport === 390 : metrics.viewport >= 1200);
+    assert.ok(metrics.overflow <= 1 && metrics.labelsVisible, "Rainfall labels must fit without horizontal overflow");
+    assert.equal(metrics.rows, 12);
+    assert.equal(metrics.observed, 12);
+    assert.ok(metrics.reference > 0 && metrics.width > 0 && metrics.widthDifference <= 1,
+      "All rainfall bars, including the climate normal, must use the same physical track width");
+    assert.equal(metrics.partial, metrics.expectedPartial, "Partial coverage must match the month counts");
+    assert.ok(metrics.source, "Source limits must remain visible");
+    console.log("Precipitation monthly layout " + expectedViewport + ": " + JSON.stringify(metrics));
+  }
+  await checkRainLayout("mobile");
+  await checkLayout(rainDaily);
+  await checkLayout(rainMonthly);
+  await tap(rainDaily);
+  await until("Daily rainfall on mobile", () => has(rainDays));
+  await checkLayout(rainRegion + " select");
+  assert.equal(await run(`
+    const select = document.querySelector(arguments[0] + " select");
+    select.value = "2";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    return select.value;
+  `, [rainRegion]), "2");
+  await until("February daily rainfall", () => run(`
+    const list = document.querySelector(arguments[0]);
+    return list?.children.length === 28 &&
+      list.querySelector("time")?.dateTime === "2026-02-01" &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `, [rainDays]));
+  await tap(rainMonthly);
+  await checkRainLayout("mobile");
+  console.log("Mobile Chrome 390px: precipitation monthly/daily touch navigation, month selection and equal chart scale.");
+
+
   await request(session + "/url", "POST", {
     url: app + "/interventi-locali/allegheny-county-discounted-fares-pilot-2022",
   });
@@ -1699,6 +1766,63 @@ try {
   await pressKey("\uE007");
   await checkDossier();
   console.log("Desktop Chrome keyboard: native Tab, Shift+Tab and Enter on both civic links, with focus-visible state and evidence preserved.");
+
+  await request(session + "/url", "POST", { url: app + climatePath });
+  await until("Desktop climate year selector", () => has('select[aria-label="Anno del dataset climatico"]'));
+  assert.equal(await run(`
+    const year = document.querySelector('select[aria-label="Anno del dataset climatico"]');
+    year.value = "2026";
+    year.dispatchEvent(new Event('change', { bubbles: true }));
+    return year.value;
+  `), "2026");
+  await until("Desktop rainfall 2026", () => run('return document.getElementById("precipitation-series-title")?.textContent.includes("2026")'));
+  await checkRainLayout("desktop");
+  await clickDesktop(rainDaily);
+  await until("Daily rainfall on desktop", () => has(rainDays));
+  assert.equal(await run(`
+    const select = document.querySelector(arguments[0] + " select");
+    select.value = "2";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    return select.value;
+  `, [rainRegion]), "2");
+  await until("February daily rainfall on desktop", () => run(`
+    const list = document.querySelector(arguments[0]);
+    return list?.children.length === 28 &&
+      list.querySelector("time")?.dateTime === "2026-02-01" &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `, [rainDays]));
+  await clickDesktop(rainMonthly);
+  await checkRainLayout("desktop");
+  await request(session + "/refresh", "POST", {});
+  await until("Climate year selector after refresh", () => has('select[aria-label="Anno del dataset climatico"]'));
+  assert.equal(await run(`
+    const year = document.querySelector('select[aria-label="Anno del dataset climatico"]');
+    year.value = "2026";
+    year.dispatchEvent(new Event('change', { bubbles: true }));
+    return year.value;
+  `), "2026");
+  await until("Desktop rainfall 2026 after refresh", () => run('return document.getElementById("precipitation-series-title")?.textContent.includes("2026")'));
+  await checkRainLayout("desktop");
+  assert.equal(new URL(await request(session + "/url")).searchParams.get("dataset"), "lamezia-climate-daily");
+  // The return control is at the top of a long detail. Centre it explicitly
+  // so WebDriver does not align its click point underneath the fixed header.
+  // Verify a real, unobstructed hit target before the native WebDriver click.
+  const climateBack = "#opendata-dataset-navigation button:first-of-type";
+  await run(`document.querySelector(arguments[0]).scrollIntoView({block: "center", behavior: "instant"});`, [climateBack]);
+  await until("Desktop climate return control is unobstructed", () => run(`
+    const el = document.querySelector(arguments[0]);
+    const rect = el?.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || rect.height <= 0) return false;
+    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return el.textContent.includes("Torna ai dataset") && el.contains(hit);
+  `, [climateBack]));
+  await clickDesktop(climateBack);
+  await until("Return to the climate dataset catalog", async () =>
+    new URL(await request(session + "/url")).searchParams.get("tema") === "climate-territory" &&
+    !new URL(await request(session + "/url")).searchParams.has("dataset") &&
+    await has("#opendata-open-lamezia-climate-daily"));
+  console.log("Desktop Chrome: precipitation layout, daily/monthly controls, shared dataset refresh and return to catalog.");
+
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});
   service.kill();

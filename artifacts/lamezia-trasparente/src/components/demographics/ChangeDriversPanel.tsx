@@ -29,6 +29,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { monthlyD7bSnapshot, d7bSnapshotEdition } from "@/data/monthlyD7bSnapshot";
 
 type Granularity = "annual" | "monthly";
 type SummaryWindow = "last5" | "last10" | "full";
@@ -79,7 +80,7 @@ type Summary = {
   narrative: string | null;
 };
 
-type ChangeDriversResponse = {
+export type ChangeDriversResponse = {
   geography: { code: string; name: string; level: string };
   granularity: Granularity;
   source: { name: string; dataset: string; url: string };
@@ -100,14 +101,31 @@ type ChangeDriversResponse = {
   };
 };
 
+class DriversUnavailable extends Error {}
+
 async function fetchDrivers(granularity: Granularity): Promise<ChangeDriversResponse> {
   const response = await fetch(
     `/api/demographics/change-drivers?granularity=${granularity}`,
-  );
+  ).catch((error: unknown) => {
+    if (error instanceof TypeError) throw new DriversUnavailable("Rete non disponibile");
+    throw error;
+  });
+  if (response.status === 503) throw new DriversUnavailable("Servizio non disponibile");
   if (!response.ok) {
     throw new Error(`Demographic change-drivers API returned ${response.status}`);
   }
-  return response.json() as Promise<ChangeDriversResponse>;
+  const value = (await response.json().catch((error: unknown) => {
+    // Headers may have arrived before the connection interrupted the body.
+    // Syntax errors still indicate an invalid API response, not unavailability.
+    if (error instanceof TypeError) throw new DriversUnavailable("Lettura della risposta interrotta");
+    throw error;
+  })) as ChangeDriversResponse | null;
+  if (!value || value.geography?.code !== "079160" ||
+      value.granularity !== granularity || !Array.isArray(value.current) ||
+      !value.summaries?.full || !value.methodology?.identities || !value.source?.dataset) {
+    throw new Error("Risposta del bilancio demografico non riconosciuta");
+  }
+  return value;
 }
 
 function formatSigned(value: number | null) {
@@ -153,11 +171,23 @@ function reconciliationMeta(status: ChangeDriverPoint["reconciliation"]) {
 export function ChangeDriversPanel() {
   const [granularity, setGranularity] = useState<Granularity>("annual");
   const [summaryWindow, setSummaryWindow] = useState<SummaryWindow>("last5");
-  const { data, isLoading, isError } = useQuery({
+  const {
+    data: liveData, isLoading, isError, error, isPending, fetchStatus, failureCount, failureReason,
+  } = useQuery({
     queryKey: ["demographics", "change-drivers", granularity],
     queryFn: () => fetchDrivers(granularity),
     staleTime: 30 * 60 * 1000,
   });
+
+  // A request may pause before its first attempt or after a transient
+  // failure. Do not mask authorization or malformed-response errors.
+  const pausedWithoutService =
+    isPending && fetchStatus === "paused" &&
+    (failureCount === 0 || failureReason instanceof DriversUnavailable);
+  const useSnapshot =
+    granularity === "monthly" && !isLoading && !liveData?.current.length &&
+    (pausedWithoutService || error instanceof DriversUnavailable || (!!liveData && !isError));
+  const data = useSnapshot ? monthlyD7bSnapshot : liveData;
 
   const visiblePoints = useMemo(() => {
     const points = data?.current ?? [];
@@ -178,39 +208,7 @@ export function ChangeDriversPanel() {
     [visiblePoints],
   );
 
-  if (isLoading) {
-    return (
-      <section className="space-y-4">
-        <Skeleton className="h-8 w-72" />
-        <Skeleton className="h-80 w-full rounded-xl" />
-      </section>
-    );
-  }
-
-  if (isError || !data || data.current.length === 0) {
-    return (
-      <Card className="border-dashed">
-        <CardContent className="p-6 text-sm text-muted-foreground">
-          Il bilancio demografico versionato non è ancora disponibile. Il
-          pannello “Perché cambia Lamezia” comparirà dopo il primo ciclo di
-          acquisizione delle poste ISTAT annuali e mensili.
-        </CardContent>
-      </Card>
-    );
-  }
-
-  const latest = data.current[data.current.length - 1];
-  const latestReconciliation = reconciliationMeta(latest.reconciliation);
-  const ReconciliationIcon = latestReconciliation.Icon;
-  const summary =
-    granularity === "annual" ? data.summaries[summaryWindow] : data.summaries.full;
-  const selectedWindowLabel =
-    granularity === "annual"
-      ? windowLabel(summaryWindow, summary)
-      : "periodo mensile disponibile";
-
-  return (
-    <section id="perche-cambia" className="space-y-6">
+  const header = (
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="eyebrow text-primary">
@@ -248,6 +246,49 @@ export function ChangeDriversPanel() {
           </Button>
         </div>
       </div>
+  );
+
+  if (!data?.current.length) {
+    return (
+      <section id="perche-cambia" className="space-y-6">
+        {header}
+        {isLoading ? (
+          <div role="status" aria-label="Caricamento del bilancio demografico">
+            <Skeleton className="h-80 w-full rounded-xl" />
+          </div>
+        ) : (
+          <Card className="border-dashed">
+            <CardContent role="status" className="p-6 text-sm text-muted-foreground">
+              {isError
+                ? `Il bilancio ${granularity === "annual" ? "annuale" : "mensile"} non è disponibile al momento.`
+                : `Non ci sono ancora dati per il bilancio ${granularity === "annual" ? "annuale" : "mensile"}.`}
+            </CardContent>
+          </Card>
+        )}
+      </section>
+    );
+  }
+
+  const latest = data.current[data.current.length - 1];
+  const latestReconciliation = reconciliationMeta(latest.reconciliation);
+  const ReconciliationIcon = latestReconciliation.Icon;
+  const summary =
+    granularity === "annual" ? data.summaries[summaryWindow] : data.summaries.full;
+  const selectedWindowLabel =
+    granularity === "annual"
+      ? windowLabel(summaryWindow, summary)
+      : "periodo mensile disponibile";
+
+  return (
+    <section id="perche-cambia" className="space-y-6">
+      {header}
+      {useSnapshot && (
+        <p role="status" className="text-sm text-muted-foreground">
+          Ultima edizione ISTAT disponibile sul portale: gennaio–agosto 2026,
+          dati provvisori del {d7bSnapshotEdition}.{" "}
+          <a className="underline" href={monthlyD7bSnapshot.source.url}>Fonte ISTAT · CC BY 4.0</a>
+        </p>
+      )}
 
       {granularity === "annual" ? (
         <div className="flex flex-wrap items-center gap-2" aria-label="Finestra temporale del bilancio demografico">
@@ -331,7 +372,7 @@ export function ChangeDriversPanel() {
           <CardDescription>
             {granularity === "annual"
               ? `${selectedWindowLabel} · persone`
-              : "Ultimi 24 mesi disponibili · persone"}
+              : `${visiblePoints[0]?.period ?? "—"}–${visiblePoints.at(-1)?.period ?? "—"} · persone`}
           </CardDescription>
         </CardHeader>
         <CardContent className="p-6">
@@ -354,9 +395,9 @@ export function ChangeDriversPanel() {
                 />
                 <ReferenceLine y={0} stroke="hsl(var(--foreground) / 0.35)" />
                 <Tooltip
-                  formatter={(value: number, name: string) => [
-                    `${formatSigned(value)} persone`,
-                    name,
+                  formatter={(value, name) => [
+                    typeof value === "number" ? `${formatSigned(value)} persone` : "—",
+                    name ?? "",
                   ]}
                   contentStyle={{
                     backgroundColor: "hsl(var(--popover))",
