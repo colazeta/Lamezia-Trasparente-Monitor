@@ -69,7 +69,7 @@ describe("ChangeDriversPanel", () => {
     expect(screen.queryByText(/Ultima edizione ISTAT disponibile/i)).not.toBeInTheDocument();
   });
 
-  it.each(["network", "forbidden", "malformed"] as const)(
+  it.each(["network", "body", "forbidden", "malformed", "invalid-json"] as const)(
     "handles an offline pause after a %s failure without confusing it with authorization",
     async (failure) => {
       const current = [{ ...monthlyD7bSnapshot.current[0], period: "2025-11" }];
@@ -79,7 +79,13 @@ describe("ChangeDriversPanel", () => {
         if (++calls > 1) return Response.json({ ...monthlyD7bSnapshot, current });
         onlineManager.setOnline(false);
         if (failure === "network") throw new TypeError("Failed to fetch");
+        if (failure === "body") {
+          return new Response(new ReadableStream({
+            start(controller) { controller.error(new TypeError("Connection lost during body")); },
+          }), { status: 200 });
+        }
         if (failure === "forbidden") return new Response(null, { status: 403 });
+        if (failure === "invalid-json") return new Response("{", { status: 200 });
         return Response.json({ unexpected: true });
       }));
       const client = new QueryClient({
@@ -93,7 +99,7 @@ describe("ChangeDriversPanel", () => {
         expect(state?.fetchStatus).toBe("paused");
         expect(state?.fetchFailureCount).toBe(1);
       });
-      if (failure === "network") {
+      if (failure === "network" || failure === "body") {
         expect(screen.getByText(/Ultima edizione ISTAT disponibile/i)).toBeInTheDocument();
       } else {
         expect(screen.queryByText(/Ultima edizione ISTAT disponibile/i)).not.toBeInTheDocument();

@@ -114,7 +114,12 @@ async function fetchDrivers(granularity: Granularity): Promise<ChangeDriversResp
   if (!response.ok) {
     throw new Error(`Demographic change-drivers API returned ${response.status}`);
   }
-  const value = (await response.json()) as ChangeDriversResponse | null;
+  const value = (await response.json().catch((error: unknown) => {
+    // Headers may have arrived before the connection interrupted the body.
+    // Syntax errors still indicate an invalid API response, not unavailability.
+    if (error instanceof TypeError) throw new DriversUnavailable("Lettura della risposta interrotta");
+    throw error;
+  })) as ChangeDriversResponse | null;
   if (!value || value.geography?.code !== "079160" ||
       value.granularity !== granularity || !Array.isArray(value.current) ||
       !value.summaries?.full || !value.methodology?.identities || !value.source?.dataset) {
