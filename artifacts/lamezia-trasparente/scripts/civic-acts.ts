@@ -574,10 +574,52 @@ function nightReports(): CivicInput[] {
   }));
 }
 
+const studiosCup = "F81B21005660002";
+const studiosRegistry = {
+  label: "OpenCUP · Studios di Lamezia Terme",
+  url: "https://www.opencup.gov.it/portale/web/opencup/home/progetto/-/cup/" + studiosCup,
+};
+
+// Progetto di un ente esterno: non è un atto del Comune e non va nella
+// serie dei pagamenti PNRR. L'inquadratura è dell'area, non del cantiere.
+const studiosProject: CivicInput = {
+  id: "progetto:" + studiosCup,
+  kind: "progetto",
+  title: "Studios di Lamezia Terme",
+  date: "2026-12-10",
+  body:
+    "La Regione Calabria ha autorizzato il trasferimento anticipato di 300.000 € alla Calabria Film Commission: è il saldo dell’addendum, non un nuovo finanziamento né un pagamento verificato. Il decreto fissa il collaudo entro il 31 dicembre 2026 e il rendiconto entro il 31 gennaio 2027. Collaudo e apertura non sono attestati.",
+  href: studiosRegistry.url,
+  sources: [
+    {
+      label: "Regione Calabria · decreto 21670/2026, dispositivo",
+      url: "https://www.regione.calabria.it/wp-content/uploads/2026/12/Atto_numero_21670_del_10-12-2026.pdf#page=10",
+    },
+    studiosRegistry,
+    {
+      label: "Calabria Film Commission · gara degli Studios, CIG 935705560E",
+      url: "https://www.calabriafilmcommission.it/bandi-avvisi/appalto-integrato-studios/",
+    },
+  ],
+  themeIds: ["cultura_sport_turismo"],
+  phase: "finanziato",
+  phaseEvidence: "Fondi regionali; trasferimento anticipato autorizzato. Esito del collaudo non attestato.",
+  geoHints: [
+    {
+      text: "Area ex SIR",
+      placeId: "area:industriale-papa",
+      source: studiosRegistry,
+      method: "documento",
+    },
+  ],
+  relations: ["contratto:935705560E"],
+};
+
 export function civicOtherActs(): CivicInput[] {
   return [
     ...programme(),
     ...relatedWorks(),
+    studiosProject,
     ...procurement(),
     ...nightReports(),
   ];
