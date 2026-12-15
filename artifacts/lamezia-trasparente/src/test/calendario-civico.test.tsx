@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   act,
@@ -52,6 +54,14 @@ afterEach(() => {
 });
 
 describe("Calendario civico lametino", () => {
+  it("passes the documented offline calendar validation", () => {
+    const validator = resolve(process.cwd(), "../../scripts/calendario-civico.mjs");
+    const summary = JSON.parse(
+      execFileSync(process.execPath, [validator], { encoding: "utf8" }),
+    );
+    expect(summary.episodes).toBe(calendar.episodes.length);
+    expect(summary.covered + summary.missing).toBe(days.length);
+  });
   it("uses 366 distinct month/day keys, including leap day in ordinary years", () => {
     expect(new Set(days).size).toBe(366);
     expect(days.slice(58, 61)).toEqual(["02-28", "02-29", "03-01"]);
