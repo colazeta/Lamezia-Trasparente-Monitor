@@ -18,8 +18,8 @@ describe("HomeInstitutionalSessions", () => {
     expect(screen.getByText(/Potrebbero esserci altre sedute in programma/)).toBeVisible();
     expect(document.querySelectorAll('a[href="/convocazioni"]')).toHaveLength(1);
     expect(document.querySelectorAll(".civic-archive .civic-date-stamp")).toHaveLength(2);
-    expect(screen.getByRole("heading", { name: "IV Commissione" })).toBeVisible();
-    expect(screen.getByText("11:00")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "VI Commissione" })).toBeVisible();
+    expect(screen.getByText("12:00")).toBeVisible();
   });
 
   it("shows the calendar linked to publication 2026/4054 before its first meetings", () => {

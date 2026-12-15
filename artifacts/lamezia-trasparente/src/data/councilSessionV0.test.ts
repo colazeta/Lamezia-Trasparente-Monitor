@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(94);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(97);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -806,6 +806,71 @@ describe("councilSessionV0", () => {
     );
     expect(session?.contextResearch.searchNote).toMatch(
       /Parallel Search.*2026\/4110.*14 dicembre 2026.*non esclude pubblicazioni successive/is,
+    );
+  });
+
+  it("materializes the V and VI Commission sessions of 16–18 December from the official notices", () => {
+    const commissionV = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-293623-commissione-v-2026-12-16",
+    );
+    const commissionVI17 = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-293624-commissione-vi-2026-12-17",
+    );
+    const commissionVI18 = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-293624-commissione-vi-2026-12-18",
+    );
+
+    expect(commissionV?.scheduledAt.value).toBe("2026-12-16T09:30:00+01:00");
+    expect(commissionV?.agenda.value).toEqual([
+      "Regolamento per la monetizzazione sostitutiva della cessione delle aree destinate a standard urbanistici.",
+    ]);
+    expect(commissionV?.provenance).toMatchObject({
+      publicationNumber: "2026/4134",
+      documentSha256:
+        "0fc5be0fb29f42700681d6541d3d55ff0668b4173d044a415b5c00a83a545986",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/0fc5be0fb29f42700681d6541d3d55ff0668b4173d044a415b5c00a83a545986.pdf",
+    });
+    expect(commissionV?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-15T23:31:46+01:00",
+        articles: [],
+        media: [],
+      }),
+    );
+
+    expect(commissionVI17?.scheduledAt.value).toBe("2026-12-17T12:00:00+01:00");
+    expect(commissionVI18?.scheduledAt.value).toBe("2026-12-18T12:00:00+01:00");
+    expect(commissionVI17?.agenda.value).toEqual([
+      "Coneria Italiana, progetto \"Gelateria condivisa\". Audizione dell'ideatore dell'iniziativa sig. Valentino Pileggi;",
+    ]);
+    expect(commissionVI18?.agenda.value).toEqual([
+      "Regolamento per l'installazione e la gestione di infrastrutture di ricarica per veicoli elettrici ad accesso pubblico.",
+    ]);
+    for (const session of [commissionVI17, commissionVI18]) {
+      expect(session?.sessionStatus.value).toBe("non_verificata");
+      expect(session?.provenance).toMatchObject({
+        publicationNumber: "2026/4135",
+        documentSha256:
+          "a34bfe2e13668be3fe13cd2c347788fcdde981139315eb9ee146381f234d1140",
+        archivedDocumentUrl:
+          "/data/public/albo/documents/2026/a34bfe2e13668be3fe13cd2c347788fcdde981139315eb9ee146381f234d1140.pdf",
+      });
+      expect(session?.contextResearch).toEqual(
+        expect.objectContaining({
+          status: "checked_no_match",
+          checkedAt: "2026-12-15T23:31:46+01:00",
+          articles: [],
+          media: [],
+        }),
+      );
+    }
+    expect(commissionV?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*2026\/4134.*16 dicembre 2026.*non esclude pubblicazioni successive/is,
+    );
+    expect(commissionVI17?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*2026\/4135.*17 e 18 dicembre 2026.*non esclude pubblicazioni successive/is,
     );
   });
 
