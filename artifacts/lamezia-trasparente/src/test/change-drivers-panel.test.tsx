@@ -1,5 +1,5 @@
 import { onlineManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ChangeDriversPanel } from "@/components/demographics/ChangeDriversPanel";
 import { monthlyD7bSnapshot } from "@/data/monthlyD7bSnapshot";
@@ -68,4 +68,40 @@ describe("ChangeDriversPanel", () => {
     }
     expect(screen.queryByText(/Ultima edizione ISTAT disponibile/i)).not.toBeInTheDocument();
   });
+
+  it.each(["network", "forbidden", "malformed"] as const)(
+    "handles an offline pause after a %s failure without confusing it with authorization",
+    async (failure) => {
+      const current = [{ ...monthlyD7bSnapshot.current[0], period: "2025-11" }];
+      let calls = 0;
+      vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+        if (url.includes("granularity=annual")) return new Response(null, { status: 503 });
+        if (++calls > 1) return Response.json({ ...monthlyD7bSnapshot, current });
+        onlineManager.setOnline(false);
+        if (failure === "network") throw new TypeError("Failed to fetch");
+        if (failure === "forbidden") return new Response(null, { status: 403 });
+        return Response.json({ unexpected: true });
+      }));
+      const client = new QueryClient({
+        defaultOptions: { queries: { retry: 1, retryDelay: 0 } },
+      });
+      render(<QueryClientProvider client={client}><ChangeDriversPanel /></QueryClientProvider>);
+
+      fireEvent.click(screen.getByRole("button", { name: "Mensile" }));
+      await waitFor(() => {
+        const state = client.getQueryState(["demographics", "change-drivers", "monthly"]);
+        expect(state?.fetchStatus).toBe("paused");
+        expect(state?.fetchFailureCount).toBe(1);
+      });
+      if (failure === "network") {
+        expect(screen.getByText(/Ultima edizione ISTAT disponibile/i)).toBeInTheDocument();
+      } else {
+        expect(screen.queryByText(/Ultima edizione ISTAT disponibile/i)).not.toBeInTheDocument();
+      }
+
+      act(() => onlineManager.setOnline(true));
+      expect(await screen.findByText("2025-11–2025-11 · persone")).toBeInTheDocument();
+      expect(screen.queryByText(/Ultima edizione ISTAT disponibile/i)).not.toBeInTheDocument();
+    },
+  );
 });
