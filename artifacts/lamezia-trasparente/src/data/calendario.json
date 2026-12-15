@@ -365,6 +365,16 @@
         "anncsu:1245701",
         "quartiere:nicastro"
       ]
+    },
+    "santeodoro": {
+      "label": "San Teodoro · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:san-teodoro"
+      ]
     }
   },
   "photos": {
@@ -929,6 +939,14 @@
     "carolsprogramma": {
       "label": "il Lametino · Il programma di Christmas Carols",
       "url": "https://www.lametino.it/ultimora/lamezia-il-3-gennaio-christmas-carols-canti-natalizi-del-coro-parrocchiale-san-vincenzo-de-paoli.html"
+    },
+    "corajisima2025": {
+      "label": "il Lametino · La Corajisima a San Teodoro, 5 marzo 2025",
+      "url": "https://www.lametino.it/ultimora/lamezia-si-rinnova-in-citta-l-antico-rito-quaresimale-della-corajisima.html"
+    },
+    "corajisimalac": {
+      "label": "LaC News24 · La Corajisima nei vicoli di Nicastro, 4 aprile 2021",
+      "url": "https://www.lacnews24.it/cultura/tradizioni-la-corajisima-rivive-nelle-case-del-centro-storico-di-lamezia-cq8mzfx6"
     }
   },
   "episodes": [
@@ -1085,6 +1103,26 @@
         "sources": [
           "corteo",
           "alogon"
+        ]
+      }
+    },
+    {
+      "id": "corajisima-san-teodoro-2025",
+      "day": "03-05",
+      "year": 2025,
+      "theme": "feste",
+      "place": "santeodoro",
+      "title": "Il filo di San Teodoro",
+      "story": "Tra i balconi di San Teodoro pende una figura di stoffa scura. Sul filo ci sono anche il pesce e le penne da togliere una dopo l’altra. Nel borgo la Quaresima si legge alzando gli occhi.",
+      "photos": [
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Il 5 marzo 2025 è la data del racconto, non una ricorrenza fissa: il rito segue la Quaresima. La veduta di ottobre 2026 mostra il rione, non il rito.",
+        "sources": [
+          "corajisima2025",
+          "corajisimalac"
         ]
       }
     },
