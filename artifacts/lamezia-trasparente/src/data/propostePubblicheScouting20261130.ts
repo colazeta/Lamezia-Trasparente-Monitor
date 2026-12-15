@@ -18,12 +18,14 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "channel": "interrogazione",
   "sourceLabel": "CatanzaroInforma — comunicato stampa di Elisabetta Barbuto, 13 dicembre 2026",
   "sourceUrl": "https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/",
-  "status": "proposta_emersa",
-  "linkedActs": [],
-  "verificationNote": "Il comunicato del 13 dicembre riferisce il deposito di un’interrogazione urgente, ma il testo e il numero dell’atto non sono stati acquisiti dal registro regionale consultato. Il record isola la misura che interessa espressamente il nodo lametino; le altre richieste regionali su voucher, voli, autobus e trasporto locale costituiscono contesto e non sono attribuite al Comune. Distinta per promotore e oggetto dalle proposte di Nucifero sui voli. L’art. 3 del d.lgs. 422/1997 distingue i servizi di interesse nazionale; non è accertato il regime del collegamento prospettato, né il riparto delle competenze sulla convenzione o sulle tariffe. Nessuna risposta, formalizzazione verificata, finanziamento o attuazione documentata.",
-  "evidenceLevel": "fonte_stampa",
+  "status": "presentata_formalmente",
+  "linkedActs": [
+    "Consiglio regionale della Calabria — interrogazione n. 271 del 14 dicembre 2026, punto 4"
+  ],
+  "verificationNote": "Il comunicato del 13 dicembre è la fonte di emersione; il registro e il testo ufficiale dell’interrogazione regionale n. 271 del 14 dicembre 2026, acquisiti il 15 dicembre, confermano la presentazione formale e al punto 4 la richiesta di convogli straordinari da Nord con sdoppiamento a Lamezia Terme verso le due dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi. Il record isola la misura specificamente lametina; le altre richieste regionali sono contesto. L’art. 3 del d.lgs. 422/1997 distingue i servizi di interesse nazionale; non è accertato il regime del collegamento prospettato né il riparto delle competenze sulla convenzione o sulle tariffe. Nessuna risposta, approvazione, finanziamento o attuazione documentata.",
+  "evidenceLevel": "ricostruzione_multi_fonte",
   "firstSeen": "2026-12-13",
-  "lastUpdated": "2026-12-13",
+  "lastUpdated": "2026-12-14",
   "events": [
     {
       "id": "treno-due-mari-barbuto-2026-emersione",
@@ -34,6 +36,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       "sourceLabel": "CatanzaroInforma — comunicato stampa di Elisabetta Barbuto, 13 dicembre 2026",
       "sourceUrl": "https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/",
       "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "treno-due-mari-barbuto-2026-deposito-271",
+      "date": "2026-12-14",
+      "type": "deposito",
+      "title": "Interrogazione regionale n. 271 presentata formalmente",
+      "summary": "Il testo ufficiale dell’interrogazione a risposta scritta di Elisabetta Barbuto conferma al punto 4 la richiesta di una norma stabile per convogli straordinari dal Nord con sdoppiamento a Lamezia verso entrambe le dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi, con tariffa agevolata per gli under 30. Non è documentata una risposta.",
+      "sourceLabel": "Consiglio regionale della Calabria — interrogazione n. 271 del 14 dicembre 2026",
+      "sourceUrl": "https://www.consiglioregionale.calabria.it/portale/BancheDati/SindacatoIspettivo/DettaglioIIM?leg=13&numero=271&tipo=INTERROGAZIONE&titolo=Misure+urgenti+per+contrastare+il+caro-trasporti+aereo%2C+ferroviario+e+su+gomma+in+vista+delle+festivit",
+      "evidenceLevel": "fonte_ufficiale"
     }
   ]
 },
