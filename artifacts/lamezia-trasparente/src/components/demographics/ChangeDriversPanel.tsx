@@ -166,15 +166,21 @@ function reconciliationMeta(status: ChangeDriverPoint["reconciliation"]) {
 export function ChangeDriversPanel() {
   const [granularity, setGranularity] = useState<Granularity>("annual");
   const [summaryWindow, setSummaryWindow] = useState<SummaryWindow>("last5");
-  const { data: liveData, isLoading, isError, error } = useQuery({
+  const {
+    data: liveData, isLoading, isError, error, isPending, fetchStatus, failureCount,
+  } = useQuery({
     queryKey: ["demographics", "change-drivers", granularity],
     queryFn: () => fetchDrivers(granularity),
     staleTime: 30 * 60 * 1000,
   });
 
+  // A first offline request can be paused before fetchDrivers runs. Do not
+  // treat a paused retry after an API error (such as 403) as an offline start.
+  const pausedBeforeFetch =
+    isPending && fetchStatus === "paused" && failureCount === 0;
   const useSnapshot =
     granularity === "monthly" && !isLoading && !liveData?.current.length &&
-    (error instanceof DriversUnavailable || (!!liveData && !isError));
+    (pausedBeforeFetch || error instanceof DriversUnavailable || (!!liveData && !isError));
   const data = useSnapshot ? monthlyD7bSnapshot : liveData;
 
   const visiblePoints = useMemo(() => {

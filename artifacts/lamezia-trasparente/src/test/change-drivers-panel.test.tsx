@@ -1,11 +1,12 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { onlineManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ChangeDriversPanel } from "@/components/demographics/ChangeDriversPanel";
 import { monthlyD7bSnapshot } from "@/data/monthlyD7bSnapshot";
 
 afterEach(() => {
   cleanup();
+  onlineManager.setOnline(true);
   vi.unstubAllGlobals();
 });
 
@@ -38,6 +39,33 @@ describe("ChangeDriversPanel", () => {
 
     expect(await screen.findByText(`${firstVisible}–${last} · persone`)).toBeInTheDocument();
     if (length > 24) expect(screen.queryByText(`${first}–${last} · persone`)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Ultima edizione ISTAT disponibile/i)).not.toBeInTheDocument();
+  });
+
+  it.each([200, 403])("uses the snapshot before an offline fetch and respects the resumed HTTP %i", async (status) => {
+    onlineManager.setOnline(false);
+    const current = [{ ...monthlyD7bSnapshot.current[0], period: "2025-11" }];
+    const payload = { ...monthlyD7bSnapshot, current };
+    const fetch = vi.fn(async (url: string) =>
+      url.includes("granularity=monthly") && status === 200
+        ? Response.json(payload)
+        : new Response(null, { status: 403 }),
+    );
+    vi.stubGlobal("fetch", fetch);
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={client}><ChangeDriversPanel /></QueryClientProvider>);
+
+    expect(screen.queryByText(/Ultima edizione ISTAT disponibile/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Mensile" }));
+    expect(await screen.findByText(/Ultima edizione ISTAT disponibile/i)).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
+
+    act(() => onlineManager.setOnline(true));
+    if (status === 200) {
+      expect(await screen.findByText("2025-11–2025-11 · persone")).toBeInTheDocument();
+    } else {
+      expect(await screen.findByText("Il bilancio mensile non è disponibile al momento.")).toBeInTheDocument();
+    }
     expect(screen.queryByText(/Ultima edizione ISTAT disponibile/i)).not.toBeInTheDocument();
   });
 });
