@@ -25,7 +25,12 @@ describe("HomeInstitutionalSessions", () => {
   it("shows the calendar linked to publication 2026/4054 before its first meetings", () => {
     render(<HomeSessions now={afterLastNotice} />);
     const upcoming = screen.getByRole("region", { name: "Prossime convocazioni documentate" });
-    for (const day of [14, 15, 16]) {
+    expect(
+      upcoming.querySelector(
+        'a[href="/convocazioni/albo-2026-292767-commissione-v-2026-12-14"]',
+      ),
+    ).toBeVisible();
+    for (const day of [14, 15]) {
       expect(upcoming.querySelector(`a[href="/convocazioni/albo-2026-292267-commissione-iv-2026-12-${day}"]`)).toBeVisible();
     }
     expect(document.querySelectorAll('a[href="/convocazioni"]')).toHaveLength(1);
