@@ -2,6 +2,23 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+"treno-due-mari-barbuto-2026": {
+  "proposalId": "treno-due-mari-barbuto-2026",
+  "version": "1.0",
+  "title": "Collegamento ferroviario dei Due Mari con diramazioni da Lamezia",
+  "request": "Istituire un collegamento ferroviario interregionale con diramazioni da Lamezia Terme e tariffe agevolate per gli under 30.",
+  "actionTypes": [
+    "attivazione_servizio",
+    "regolazione"
+  ],
+  "measures": [
+    "Istituire con una norma regionale stabile il collegamento denominato Treno dei Due Mari.",
+    "Programmare da Pasqua 2027 (28 marzo) convogli straordinari dal Nord con diramazioni a Lamezia Terme verso le direttrici tirrenica e ionica nei picchi estivi e natalizi.",
+    "Prevedere una tariffa agevolata dell’80% per gli under 30."
+  ],
+  "expectedOutcome": "Offrire collegamenti ferroviari agevolati nelle fasi di maggiore domanda, valorizzando il nodo di Lamezia.",
+  "editorialNote": "Il comunicato del 13 dicembre è la fonte di emersione; il registro e il testo ufficiale dell’interrogazione regionale n. 271 del 14 dicembre 2026, acquisiti il 15 dicembre, confermano la presentazione formale e al punto 4 la richiesta di convogli straordinari da Nord con sdoppiamento a Lamezia Terme verso le due dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi. Il record isola la misura specificamente lametina; le altre richieste regionali sono contesto. L’art. 3 del d.lgs. 422/1997 distingue i servizi di interesse nazionale; non è accertato il regime del collegamento prospettato né il riparto delle competenze sulla convenzione o sulle tariffe. Nessuna risposta, approvazione, finanziamento o attuazione documentata."
+},
 "polizia-locale-turni-organico-cristiano-villella-2026": {
   "proposalId": "polizia-locale-turni-organico-cristiano-villella-2026",
   "version": "1.0",

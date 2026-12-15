@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(93);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(94);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -775,6 +775,38 @@ describe("councilSessionV0", () => {
         );
       }
     }
+  });
+
+  it("materializes the V Commission session of 14 December from the official notice", () => {
+    const session = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-292767-commissione-v-2026-12-14",
+    );
+
+    expect(session?.scheduledAt.value).toBe("2026-12-14T09:00:00+01:00");
+    expect(session?.sessionStatus.value).toBe("non_verificata");
+    expect(session?.agenda.value).toEqual([
+      "Stato dell'arte sulle schede del piano dei servizi. Audizione dell'assessore Rachele Vanessa Gatto.",
+    ]);
+    expect(session?.sourceLink.sourceUrl).toContain("id=754272");
+    expect(session?.provenance).toMatchObject({
+      publicationNumber: "2026/4110",
+      sourceReviewStatus: "reviewed_against_official_attachment",
+      documentSha256:
+        "c0571b9c690f6efcba9f3658c9d48ac71a35007d0dc88485a10dc0ceed504a3d",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/c0571b9c690f6efcba9f3658c9d48ac71a35007d0dc88485a10dc0ceed504a3d.pdf",
+    });
+    expect(session?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-15T11:31:46+01:00",
+        articles: [],
+        media: [],
+      }),
+    );
+    expect(session?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*2026\/4110.*14 dicembre 2026.*non esclude pubblicazioni successive/is,
+    );
   });
 
   it("materializes the II Commission agenda integration without inferring the session date", () => {

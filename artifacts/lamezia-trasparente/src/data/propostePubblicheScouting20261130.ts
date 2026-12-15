@@ -1,6 +1,55 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
+  "id": "treno-due-mari-barbuto-2026",
+  "title": "Caro-trasporti di Natale, Barbuto (M5S) deposita interrogazione urgente",
+  "summary": "La consigliera regionale Elisabetta Barbuto propone un collegamento ferroviario dal Nord con diramazioni da Lamezia Terme verso le direttrici tirrenica e ionica, a partire da Pasqua 2027 e nei periodi di maggiore domanda, con sconto dell’80% per studenti e lavoratori under 30.",
+  "promoterId": "elisabetta-barbuto-m5s",
+  "promoter": "Elisabetta Barbuto (M5S)",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "13 dicembre 2026",
+  "year": "2026",
+  "theme": "Collegamenti ferroviari interregionali e accessibilità tariffaria",
+  "threadId": "collegamenti-ferroviari-due-mari-lamezia",
+  "threadLabel": "Collegamenti ferroviari interregionali e nodo lametino",
+  "territorialArea": "Nodo ferroviario di Lamezia Terme, Sant’Eufemia",
+  "institutionalRecipient": "Presidente della Regione Calabria e Assessore regionale ai Trasporti",
+  "channel": "interrogazione",
+  "sourceLabel": "CatanzaroInforma — comunicato stampa di Elisabetta Barbuto, 13 dicembre 2026",
+  "sourceUrl": "https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/",
+  "status": "presentata_formalmente",
+  "linkedActs": [
+    "Consiglio regionale della Calabria — interrogazione n. 271 del 14 dicembre 2026, punto 4"
+  ],
+  "verificationNote": "Il comunicato del 13 dicembre è la fonte di emersione; il registro e il testo ufficiale dell’interrogazione regionale n. 271 del 14 dicembre 2026, acquisiti il 15 dicembre, confermano la presentazione formale e al punto 4 la richiesta di convogli straordinari da Nord con sdoppiamento a Lamezia Terme verso le due dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi. Il record isola la misura specificamente lametina; le altre richieste regionali sono contesto. L’art. 3 del d.lgs. 422/1997 distingue i servizi di interesse nazionale; non è accertato il regime del collegamento prospettato né il riparto delle competenze sulla convenzione o sulle tariffe. Nessuna risposta, approvazione, finanziamento o attuazione documentata.",
+  "evidenceLevel": "ricostruzione_multi_fonte",
+  "firstSeen": "2026-12-13",
+  "lastUpdated": "2026-12-14",
+  "events": [
+    {
+      "id": "treno-due-mari-barbuto-2026-emersione",
+      "date": "2026-12-13",
+      "type": "emersione",
+      "title": "Collegamento ferroviario dei Due Mari con diramazioni da Lamezia",
+      "summary": "La consigliera regionale Elisabetta Barbuto propone un collegamento ferroviario dal Nord con diramazioni da Lamezia Terme verso le direttrici tirrenica e ionica, a partire da Pasqua 2027 e nei periodi di maggiore domanda, con sconto dell’80% per studenti e lavoratori under 30.",
+      "sourceLabel": "CatanzaroInforma — comunicato stampa di Elisabetta Barbuto, 13 dicembre 2026",
+      "sourceUrl": "https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "treno-due-mari-barbuto-2026-deposito-271",
+      "date": "2026-12-14",
+      "type": "deposito",
+      "title": "Interrogazione regionale n. 271 presentata formalmente",
+      "summary": "Il testo ufficiale dell’interrogazione a risposta scritta di Elisabetta Barbuto conferma al punto 4 la richiesta di una norma stabile per convogli straordinari dal Nord con sdoppiamento a Lamezia verso entrambe le dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi, con tariffa agevolata per gli under 30. Non è documentata una risposta.",
+      "sourceLabel": "Consiglio regionale della Calabria — interrogazione n. 271 del 14 dicembre 2026",
+      "sourceUrl": "https://www.consiglioregionale.calabria.it/portale/BancheDati/SindacatoIspettivo/DettaglioIIM?leg=13&numero=271&tipo=INTERROGAZIONE&titolo=Misure+urgenti+per+contrastare+il+caro-trasporti+aereo%2C+ferroviario+e+su+gomma+in+vista+delle+festivit",
+      "evidenceLevel": "fonte_ufficiale"
+    }
+  ]
+},
+{
   "id": "polizia-locale-turni-organico-cristiano-villella-2026",
   "title": "Lamezia, consiglieri Cristiano e Villella presentano interrogazione su carenza personale Polizia Locale e sicurezza urbana",
   "summary": "I consiglieri chiedono alla Giunta di riferire in Consiglio sulla carenza di personale e sollecitano verifiche sulla sostenibilità dei turni notturni e un confronto con il Corpo e gli organi consiliari sul regolamento.",
