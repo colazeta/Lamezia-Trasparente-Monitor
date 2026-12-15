@@ -596,6 +596,10 @@ const studiosProject: CivicInput = {
       url: "https://www.regione.calabria.it/wp-content/uploads/2026/12/Atto_numero_21670_del_10-12-2026.pdf#page=10",
     },
     studiosRegistry,
+    {
+      label: "Calabria Film Commission · gara degli Studios, CIG 935705560E",
+      url: "https://www.calabriafilmcommission.it/bandi-avvisi/appalto-integrato-studios/",
+    },
   ],
   themeIds: ["cultura_sport_turismo"],
   phase: "finanziato",
