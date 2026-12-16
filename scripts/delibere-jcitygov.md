@@ -9,7 +9,15 @@ agosto e novembre 2026 resta discontinua per entrambi gli organi.
 
 ## Acquisizione
 
-Eseguire con Node 24 dalla radice del repository.
+Il workflow `Delibere del Comune` controlla ogni giorno alle 17.37 (ora di Roma)
+e accetta anche l’avvio manuale da main. Solo i nuovi estremi generano una
+proposta in `data/refresh-jcitygov-delibere-*`, soggetta alla revisione manuale
+prevista per JCityGov. Durante la revisione una seconda proposta resta sospesa.
+Dopo la chiusura si riacquisisce la finestra corrente. Verificare tempestivamente
+le proposte per evitare che pubblicazioni successive scadano nel frattempo.
+La creazione di una proposta non garantisce la pubblicazione.
+
+Per il controllo locale eseguire con Node 24 dalla radice del repository.
 
 ```sh
 node --test scripts/albo-jcitygov-current.test.mjs scripts/delibere-jcitygov.test.mjs
