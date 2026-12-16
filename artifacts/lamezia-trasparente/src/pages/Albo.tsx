@@ -954,7 +954,16 @@ export function Albo() {
       <div className="civic-wrap civic-directory albo-page">
         <header className="civic-directory-head albo-header">
           <div className="max-w-3xl">
-            <h1 className="civic-title">Albo pretorio</h1>
+            <div className="flex flex-wrap items-center justify-between gap-x-3">
+              <h1 className="civic-title">Albo pretorio</h1>
+              <Link
+                href="/delibere?fonte=albo"
+                aria-label="Delibere dall’Albo"
+                className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              >
+                Delibere <ArrowRight size={16} aria-hidden />
+              </Link>
+            </div>
             <p className="mt-2 text-sm text-muted-foreground">
               Per gli atti in corso e gli allegati fa fede il portale comunale.
             </p>
@@ -1033,14 +1042,6 @@ export function Albo() {
           aria-label="Altri strumenti dell’Albo"
           className="my-4 flex flex-wrap items-center gap-x-5 border-y border-border text-sm font-semibold text-primary"
         >
-          <Link
-            href="/delibere?fonte=albo"
-            className="inline-flex min-h-11 items-center gap-1 hover:underline"
-          >
-            <FileText size={16} aria-hidden />
-            Delibere dall’Albo
-          </Link>
-
           {!configuredApiBaseUrl && (
             <Link
               href="/contratti"
