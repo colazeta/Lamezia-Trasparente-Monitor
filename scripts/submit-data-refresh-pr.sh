@@ -11,6 +11,7 @@ case "$kind" in albo|jcitygov|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsu
 exact_recovery=false
 case "$kind" in opendata|climate|pnrr|anac) exact_recovery=true ;; esac
 prefix="data/refresh-${kind}-"
+details_only=false
 
 for snapshot_path in "$@"; do
   case "$kind:$snapshot_path" in
@@ -69,8 +70,19 @@ if [[ "$kind" == "anac" ]]; then
       .targetAuthority.taxId == "00301390795" and (.records | length > 0) and
       any(.consultedArchives[]; .retrievedAt == $at and .recordsScanned > 0)
     ' >/dev/null; then
-    echo "::error::No successful new ANAC authority scan with municipal records. Retaining the published census." >&2
-    exit 1
+    # A failed archive scan can coincide with valid point API corrections.
+    # Commit only a verified projection on HEAD. Never stage stale census data.
+    if ! git show ":$authority" | jq -e '.status == "stale" and .failureCategory == "source-unavailable"' >/dev/null ||
+       ! blob="$(cd scripts && node --import tsx contracts/anacDetailsOnly.ts | git hash-object -w --stdin)" ||
+       ! git cat-file blob "$blob" | jq -es 'length == 1 and (.[0].cigDetails.records | length > 0)' >/dev/null; then
+      echo "::error::No successful new ANAC authority scan or verified CIG changes. Retaining the published census." >&2
+      exit 1
+    fi
+    git restore --staged -- "$authority"
+    git update-index --cacheinfo "100644,$blob,$tracked"
+    title="ANAC · schede CIG puntuali, censimento comunale invariato"
+    echo "::warning::ANAC monthly scan failed. Only verified CIG changes are eligible."
+    details_only=true
   fi
   # Acquisition timestamps change twice a day even when coverage and every
   # procurement field are identical. Keep them intact in the proposed files.
@@ -196,6 +208,9 @@ Validation: the acquisition workflow completed its preceding checks; CI,
 PR hook guard and static fallback smoke are explicitly dispatched for this head.
 Review the source changes and required checks before merging. No protected-main bypass.
 EOF
+if [[ "${details_only:-false}" == "true" ]]; then
+  printf '\nMonthly ANAC archives unavailable. Only point API details changed. Census and archive dates remain unchanged.\n' >> "$body_file"
+fi
 if ! pr_url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "$title" --body-file "$body_file")"; then
   compare_url="https://github.com/$GITHUB_REPOSITORY/compare/main...$branch"
   echo "::error::PR creation failed; the proposal remains on $branch. Check the repository Actions PR-creation policy."
