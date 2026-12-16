@@ -143,11 +143,14 @@ export function WasteSourceReferences() {
         </div>
       </div>
       <h3 className="border-t border-border pt-3 text-sm font-semibold">Dati sulla raccolta</h3>
+      <p className="mt-2 text-sm text-foreground">
+        <strong className="text-base">60,39% di raccolta differenziata nel 2025</strong>
+        {" "}secondo il Catasto ISPRA, contro il 61,69% nel 2024.
+      </p>
       <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-        ISPRA pubblica la serie comunale. Lamezia Multiservizi riporta
-        separatamente i dati del gestore per il 2025. Non usare il dato
-        del gestore per prolungare la serie ISPRA: i criteri di calcolo
-        non sono documentati come equivalenti.
+        Nel 2025: 18.513,437 t differenziate su 30.654,457 t di rifiuti urbani.
+        Non usare il dato del gestore per prolungare la serie ISPRA: i criteri
+        di calcolo non sono documentati come equivalenti.
       </p>
       <ul className="mt-2">
         <li>

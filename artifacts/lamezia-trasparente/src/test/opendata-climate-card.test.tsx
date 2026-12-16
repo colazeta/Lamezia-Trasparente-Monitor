@@ -728,6 +728,9 @@ describe("OpenData climate territory card", () => {
     const ispraUrl = new URL(ispra.getAttribute("href")!);
     expect(ispraUrl.hostname).toBe("www.catasto-rifiuti.isprambiente.it");
     expect(ispraUrl.searchParams.get("regid")).toBe("18079160");
+    expect(within(section).getByText("60,39% di raccolta differenziata nel 2025")).toBeVisible();
+    expect(within(section).getByText(/contro il 61,69% nel 2024/)).toBeVisible();
+    expect(within(section).getByText(/18[.]513,437 t differenziate su 30[.]654,457 t/)).toBeVisible();
     expect(report).toHaveAttribute(
       "href", "https://www.lameziamultiservizi.it/wp-content/uploads/Relazione-sulla-gestione-2025-.pdf#page=12",
     );
