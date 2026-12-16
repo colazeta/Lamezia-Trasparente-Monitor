@@ -1,3 +1,5 @@
+import { PnrrCivicFile } from "./PnrrCivicFile";
+import type { ContractIndex } from "@/lib/contractIndex";
 import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { memo, useMemo, useState } from "react";
 import "./pnrr.css";
@@ -489,6 +491,7 @@ export function Pnrr() {
   if (isProjectRoute) {
     return (
       <PnrrProjectPermalinkPage
+        register={register}
         project={requestedProject}
         payment={
           requestedProject ? payments.get(requestedProject.key) : undefined
@@ -1047,6 +1050,7 @@ export function Pnrr() {
 }
 
 function PnrrProjectPermalinkPage({
+  register,
   project,
   spending,
   payment,
@@ -1055,6 +1059,7 @@ function PnrrProjectPermalinkPage({
   sourceUnavailable,
 }: {
   project: PnrrViewProject | null;
+  register?: ContractIndex["register"];
   spending?: ProjectSpending;
   payment?: PaymentRecord;
   requestedCup: string;
@@ -1111,6 +1116,7 @@ function PnrrProjectPermalinkPage({
               payment={payment}
               headingLevel="h1"
               isPermalink
+              register={register}
               defaultDossierOpen
             />
           </>
@@ -1872,6 +1878,7 @@ const PnrrCard = memo(function PnrrCard({
   spending,
   payment,
   headingLevel = "h3",
+  register,
   isPermalink = false,
   defaultDossierOpen = false,
 }: {
@@ -1879,6 +1886,7 @@ const PnrrCard = memo(function PnrrCard({
   spending?: ProjectSpending;
   payment?: PaymentRecord;
   headingLevel?: "h1" | "h3";
+  register?: ContractIndex["register"];
   isPermalink?: boolean;
   defaultDossierOpen?: boolean;
 }) {
@@ -2009,6 +2017,14 @@ const PnrrCard = memo(function PnrrCard({
           </div>
         )}
       </div>
+      {isPermalink && spending && register?.observation && (
+        <PnrrCivicFile
+          key={project.key}
+          spending={spending}
+          journeys={register.observation.journeys}
+          registerDate={register.generatedAt}
+        />
+      )}
       {isPermalink && <NurseryExteriorProject cup={project.cup} />}
 
       <details

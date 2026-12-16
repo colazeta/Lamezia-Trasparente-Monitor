@@ -1021,3 +1021,34 @@
     font-size: 0.63rem;
   }
 }
+
+.pnrr-file {
+  margin-block: 1.25rem;
+  padding: clamp(0.9rem, 3vw, 1.5rem);
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.pnrr-file h2 { font-size: 1.15rem; font-weight: 650; }
+.pnrr-file > p, .pnrr-file time { color: hsl(var(--muted-foreground)); }
+.pnrr-file details { margin-top: 0.9rem; border-top: 1px solid hsl(var(--border)); }
+.pnrr-file summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.9rem;
+  cursor: pointer;
+}
+.pnrr-file details[open] summary svg { transform: rotate(180deg); }
+.pnrr-file-phases { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.pnrr-file-phases span {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.4rem;
+  background: hsl(var(--primary) / 0.07);
+  color: hsl(var(--primary));
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.pnrr-file a { display: inline-block; padding-block: 0.55rem; text-decoration: underline; }

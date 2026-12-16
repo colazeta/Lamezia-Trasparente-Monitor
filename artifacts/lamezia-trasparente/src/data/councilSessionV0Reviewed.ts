@@ -563,6 +563,8 @@ const DECEMBER_12_EVENING_IV_CONTEXT_RESEARCHED_AT =
 const DECEMBER_15_V_COMMISSION_CHECKED_AT =
   "2026-12-15T11:31:46+01:00";
 const DECEMBER_15_LATE_COMMISSION_CHECKED_AT = "2026-12-15T23:31:46+01:00";
+const DECEMBER_16_EVENING_COMMISSION_CHECKED_AT =
+  "2026-12-16T17:31:42+01:00";
 const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
   checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
@@ -576,6 +578,14 @@ const december16VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   checkedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
   searchNote:
     "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4134 e dell'allegato originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla seduta della V Commissione del 16 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december17VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_16_EVENING_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4141 e dell'allegato originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla seduta della V Commissione del 17 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
   articles: [],
   media: [],
 };
@@ -2163,6 +2173,18 @@ const commissionVDecember16Notice = directAlboNotice({
   subject: "Convocazione 5° Commissione Consiliare Permanente.",
   documentSha256:
     "0fc5be0fb29f42700681d6541d3d55ff0668b4173d044a415b5c00a83a545986",
+});
+
+const commissionVDecember17Notice = directAlboNotice({
+  recordId: 294084,
+  attachmentId: 757398,
+  publicationNumber: "2026/4141",
+  publicationStart: "2026-12-16",
+  publicationEnd: "2026-12-19",
+  reviewedAt: DECEMBER_16_EVENING_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "9f0e30f09dcb86dd0576f6480a8f3efb5237163474fbe294c77f24e943eb559b",
 });
 
 const commissionVIDecember17And18Notice = directAlboNotice({
@@ -5805,6 +5827,20 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
     sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
     calendarSummary:
       "Il calendario firmato il 15 dicembre programma questa seduta della VI Commissione per il 17 dicembre 2026 alle 12:00. La pubblicazione all'Albo dal 15 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-294084-commissione-v-2026-12-17",
+    title: "V Commissione consiliare permanente — seduta del 17 dicembre 2026",
+    scheduledAt: "2026-12-17T09:30:00+01:00",
+    agenda: [
+      "Riordino e ampliamento dei cimiteri cittadini. Audizione dell'assessore Gennaro Gianturco.",
+    ],
+    candidate: commissionVDecember17Notice.candidate,
+    provenance: commissionVDecember17Notice.provenance,
+    contextResearch: december17VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata il 16 dicembre programma la seduta della V Commissione il 17 dicembre 2026 alle 09:30. La pubblicazione all'Albo dal 16 al 19 dicembre è una finestra di esposizione, non una durata della seduta.",
   }),
   septemberCommissionSession({
     id: "albo-2026-293623-commissione-v-2026-12-16",
