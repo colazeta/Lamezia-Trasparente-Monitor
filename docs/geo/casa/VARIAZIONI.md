@@ -1,6 +1,16 @@
 # Variazioni delle quotazioni per microarea
 
-[Apri la mappa](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=variazioni). Il confronto iniziale riguarda lo stesso semestre di due anni consecutivi. Dal menu si scelgono i due semestri, le vendite o le locazioni, gli euro correnti oppure gli euro del 2025. I pulsanti da sei mesi a dieci anni indicano la durata che precede la data finale selezionata. L’unità rimane l’euro per metro quadrato, al mese per i canoni. La tipologia è fissa per rendere leggibili i confronti.
+[Apri la mappa](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=variazioni). Il confronto iniziale riguarda lo stesso semestre di due anni consecutivi. Premi le date per scegliere i due semestri. I comandi per mercato e valuta permettono di passare alle locazioni o agli euro del 2025. I pulsanti da sei mesi a dieci anni indicano la durata che precede la data finale selezionata. L’unità rimane l’euro per metro quadrato, al mese per i canoni. La tipologia è fissa per rendere leggibili i confronti.
+
+## Mappa dei fogli catastali
+
+La vista principale mostra solo i fogli catastali, allegati inclusi. È una scelta di navigazione. La precisione del valore resta quella delle zone di mercato. Su 237 fogli il confronto di vendita fra i primi semestri 2025 e 2026 è disponibile per 125. Di questi, 117 mostrano un aumento e 8 un calo. I restanti 112 non entrano nella mediana. Mancano abbinamenti per 90 fogli e per altri 22 gli accessi sono meno di tre. Il grigio e la sigla N.d. distinguono un confronto assente da uno zero.
+
+La scala cromatica va dall’arancio al blu con saturazione alle soglie di −8% e +8%. Le etichette mostrano la variazione effettiva, con densità variabile allo zoom. Il filtro scelto si applica alla mappa, alla mediana, alla tabella e al CSV. Il filtro per cambio di zona si sovrappone alle categorie per segno. Le barre della tabella usano una scala simmetrica comune, fissata sul massimo assoluto dell’intero periodo selezionato. La selezione in evidenza presenta fino a quattro esempi con almeno dieci civici, privilegiando due aumenti e due cali quando disponibili. A parità di variazione si preferisce il maggior numero di civici. Il filtro non cambia il valore di un foglio.
+
+Il nome locale indica la zona OMI che copre la maggiore quota della superficie del foglio nella cartografia attuale. La ricerca considera anche le zone secondarie e i codici nazionali. Gli abbinamenti per via servono a orientarsi. Si usano solo le [celle di 50 metri](MICRO.md) con almeno tre accessi della via. Si escludono i centri che non ricadono in un solo poligono del foglio o che distano al massimo 38 metri da un bordo, inclusi fori e altri fogli. La distanza approssimata localmente usa 86.000 e 110.800 metri per grado di longitudine e latitudine. Con la cartografia corrente restano 720 abbinamenti per 656 nomi stradali. Una strada può rinviare a più fogli o mancare dai risultati. Il dato economico usa i conteggi già verificati del foglio, indipendenti da questo ausilio di ricerca.
+
+Le viste già condivise con un’area esplicita restano consultabili per compatibilità. Gli indirizzi generici aprono i fogli catastali. Sono disponibili i [controlli dei perimetri e delle sovrapposizioni](FOGLI.md).
 
 ## Cosa misura la mappa
 

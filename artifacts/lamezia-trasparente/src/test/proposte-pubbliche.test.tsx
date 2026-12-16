@@ -152,7 +152,18 @@ describe("proposte civiche", () => {
     expect(within(housingNotice).getByText(/non a chi cerca un alloggio da ottenere in assegnazione/))
       .toBeInTheDocument();
     expect(within(housingNotice).getByRole("link", { name: "Leggi l’avviso ufficiale ATERP (PDF)" }))
-      .toHaveAttribute("href", "https://www.aterpcalabria.it/wp-content/uploads/2026/11/20261124_avviso_pubblico_UIA3.pdf#page=3");
+      .toHaveAttribute("href", "https://www.aterpcalabria.it/wp-content/uploads/2026/12/20261124_avviso_pubblico_UIA3.pdf#page=3");
+    const housingForms = within(housingNotice).getByRole("list", { name: "Moduli ufficiali ATERP" });
+    expect(within(housingForms).getAllByRole("link").map((link) => [
+      link.textContent,
+      link.getAttribute("href"),
+    ])).toEqual([
+      ["A.1 Domanda di partecipazione (DOCX)", "https://www.aterpcalabria.it/wp-content/uploads/2026/10/Allegato-A.1-Manifestazione-di-Interesse-1-1-1.docx"],
+      ["A.2 Dichiarazione (DOCX)", "https://www.aterpcalabria.it/wp-content/uploads/2026/10/Allegato-A.2-Dichiarazione-di-insussistenza-3-1.docx"],
+      ["A.3 Offerta economica (DOCX)", "https://www.aterpcalabria.it/wp-content/uploads/2026/10/Allegato-A.3-Offerta-economica-4-1.docx"],
+    ]);
+    expect(housingNotice).toHaveTextContent(/solo il Comune di Lamezia Terme, anche se i moduli citano l’hinterland/);
+    expect(housingNotice).toHaveTextContent(/Ai moduli vanno aggiunti la relazione e i documenti tecnici/);
     expect(within(update).getByRole("link", { name: "Ministero dell’Interno: stessi dati (4 dicembre)" }))
       .toHaveAttribute("href", "https://www.interno.gov.it/it/notizie/insediamento-scordovillo-proseguono-attivita-demolizione-dei-manufatti-abusivi-e-bonifica-dellarea");
     expect(update.closest("details")).toBeNull();

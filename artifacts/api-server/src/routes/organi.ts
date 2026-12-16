@@ -6,7 +6,6 @@ import {
   seduteTable,
   officialsTable,
   publicationsTable,
-  sessionReportsTable,
   type Organo,
   type Publication,
   type Seduta,
@@ -141,7 +140,6 @@ async function publicationsForSedute(
 function mapSeduta(
   s: Seduta,
   organo: Organo | undefined,
-  hasReport: boolean,
   pub?: Publication,
 ) {
   const projected = pub ? mapPublicPublication(pub) : null;
@@ -151,29 +149,13 @@ function mapSeduta(
     date: s.date ? s.date.toISOString() : null,
     // Agenda is a free DB field without a persisted artifact attestation.
     agenda: null,
-    hasReport,
+    hasReport: false, // Never infer publication from a private row.
     publicationId: projected ? s.publicationId : null,
     organo: organo ? organoRef(organo) : null,
     macrotema: projected?.macrotema ?? null,
     // No DB Markdown is public until a separate artifact attestation exists.
     odgMacrotemi: [] as string[],
   };
-}
-
-/**
- * Returns the set of seduta ids that have an attached session report, keyed for
- * quick lookup. Used to populate the `hasReport` flag on seduta listings.
- */
-async function sedutaIdsWithReport(sedutaIds: number[]): Promise<Set<number>> {
-  if (!sedutaIds.length) return new Set();
-  const rows = await db
-    .select({ sedutaId: sessionReportsTable.sedutaId })
-    .from(sessionReportsTable);
-  return new Set(
-    rows
-      .map((r) => r.sedutaId)
-      .filter((id): id is number => id !== null && sedutaIds.includes(id)),
-  );
 }
 
 router.get("/organi", async (_req, res) => {
@@ -289,7 +271,6 @@ router.get("/organi/:slug", async (req, res) => {
     .where(eq(seduteTable.organoId, organo.id))
     .orderBy(desc(seduteTable.date), desc(seduteTable.id));
 
-  const reportSet = await sedutaIdsWithReport(sedute.map((s) => s.id));
   const pubMap = await publicationsForSedute(sedute);
   const currentMembers = members.filter(isCurrentMember);
   const historicalMembers = members.filter(
@@ -309,7 +290,6 @@ router.get("/organi/:slug", async (req, res) => {
       mapSeduta(
         s,
         organo,
-        reportSet.has(s.id),
         s.publicationId != null ? pubMap.get(s.publicationId) : undefined,
       ),
     ),
@@ -342,7 +322,6 @@ router.get("/sedute", async (req, res) => {
     .where(conditions.length ? and(...conditions) : undefined)
     .orderBy(desc(seduteTable.date), desc(seduteTable.id));
 
-  const reportSet = await sedutaIdsWithReport(sedute.map((s) => s.id));
   const pubMap = await publicationsForSedute(sedute);
 
   res.json(
@@ -350,7 +329,6 @@ router.get("/sedute", async (req, res) => {
       mapSeduta(
         s,
         s.organoId ? organiById.get(s.organoId) : undefined,
-        reportSet.has(s.id),
         s.publicationId != null ? pubMap.get(s.publicationId) : undefined,
       ),
     ),

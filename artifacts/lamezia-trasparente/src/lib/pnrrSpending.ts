@@ -9,7 +9,18 @@ import { awardTotals } from "./contractProcess";
 
 // Individually identified decisions, never an estimate of cumulative expenditure.
 // Amounts include VAT. Dates refer to publication or entry in the general register.
+export const nikeSurveyLiquidation = {
+  cup: "C86F24000150006",
+  date: "2026-12-11",
+  title: "Asilo nido Nike",
+  scope: "Indagini e rilievi per la progettazione · CIG B4A8CE6CE1",
+  amount: 5490,
+  source: "Albo 2026/4080 · Registro generale 2011/2026",
+  url: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292547?p_p_state=pop_up",
+} as const;
+
 export const pnrrLiquidations = [
+  nikeSurveyLiquidation,
   {
     cup: "C81B21003550001",
     date: "2026-12-10",

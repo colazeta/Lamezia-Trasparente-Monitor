@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useState, type ComponentType } from "react";
 import { Link, useRoute } from "wouter";
 import "./contractRegister.css";
@@ -243,6 +244,12 @@ function StorylineContent({
             {journey?"Segui le fasi":"Segui la storia del contratto"}
           </a>
           {anac && !journey && <a className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline" href={anac} target="_blank" rel="noopener noreferrer">Scheda ANAC <ExternalLink size={15} aria-hidden="true"/></a>}
+          {source && contract.cig && (
+            <CivicRecordLink
+              recordId={`contratto:${contract.cig}`}
+              title={process?.title || contract.title}
+            />
+          )}
           <Link href={`/monitoraggio/nuovo?contractId=${contract.id}`} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline" data-testid="link-monitora-contratto">
             <Telescope className="h-4 w-4" />
             Monitora questo contratto

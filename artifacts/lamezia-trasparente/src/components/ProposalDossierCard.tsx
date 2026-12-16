@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useState } from "react";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { Link } from "wouter";
@@ -470,6 +471,12 @@ export function ProposalDossierCard({
               {statusLabel}
             </Badge>
             <span>{locationLabel}</span>
+            {proposal.sourceUrl && proposal.evidenceLevel !== "fonte_interna_documentale" && (
+              <CivicRecordLink
+                recordId={`proposta:${proposal.id}`}
+                title={canonical.title}
+              />
+            )}
             <span>
               Aggiornato il{" "}
               <time dateTime={proposal.lastUpdated}>

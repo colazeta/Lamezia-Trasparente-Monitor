@@ -6,21 +6,14 @@ import {
   italiadomaniProjectsTable,
   contractsTable,
   feedStatusTable,
-  sessionReportsTable,
-  sessionInterventionsTable,
   seduteTable,
   organiTable,
-  officialsTable,
-  officialVotesTable,
   classifyMacrotema,
   type Publication,
-  type SessionReport,
-  type SessionIntervention,
 } from "@workspace/db";
 import {
   and,
   eq,
-  asc,
   desc,
   ilike,
   gte,
@@ -31,10 +24,7 @@ import {
   sql,
 } from "drizzle-orm";
 import sanitizeHtml from "sanitize-html";
-import {
-  UpsertSedutaReportBody,
-  SetPublicationBriefBody,
-} from "@workspace/api-zod";
+import { SetPublicationBriefBody } from "@workspace/api-zod";
 import { ALBO_SOURCE } from "../lib/ingestion";
 import {
   ITALIADOMANI_LABEL,
@@ -64,16 +54,6 @@ function sanitizeText(value: string): string {
     allowedAttributes: {},
     disallowedTagsMode: "discard",
   }).trim();
-}
-
-function mapIntervention(i: SessionIntervention) {
-  return {
-    id: i.id,
-    speakerName: i.speakerName,
-    speakerRole: i.speakerRole,
-    content: i.content,
-    position: i.position,
-  };
 }
 
 // ---------------------------------------------------------------------------
@@ -223,23 +203,6 @@ export function computeOdgMacrotemi(text: string | null): string[] {
 async function buildSedutaDetail(publication: Publication) {
   const publicPublication = mapPublicPublication(publication);
   if (!publicPublication) return null;
-  const [report] = await db
-    .select()
-    .from(sessionReportsTable)
-    .where(eq(sessionReportsTable.publicationId, publication.id));
-
-  let interventions: SessionIntervention[] = [];
-  if (report) {
-    interventions = await db
-      .select()
-      .from(sessionInterventionsTable)
-      .where(eq(sessionInterventionsTable.reportId, report.id))
-      .orderBy(
-        asc(sessionInterventionsTable.position),
-        asc(sessionInterventionsTable.id),
-      );
-  }
-
   const [seduta] = await db
     .select()
     .from(seduteTable)
@@ -251,37 +214,14 @@ async function buildSedutaDetail(publication: Publication) {
     name: string;
     slug: string;
   } | null = null;
-  let votes: {
-    officialId: number;
-    name: string;
-    slug: string;
-    vote: string;
-  }[] = [];
-
-  if (seduta) {
-    if (seduta.organoId) {
-      const [org] = await db
-        .select()
-        .from(organiTable)
-        .where(eq(organiTable.id, seduta.organoId));
-      if (org) {
-        organo = { id: org.id, type: org.type, name: org.name, slug: org.slug };
-      }
+  if (seduta?.organoId) {
+    const [org] = await db
+      .select()
+      .from(organiTable)
+      .where(eq(organiTable.id, seduta.organoId));
+    if (org) {
+      organo = { id: org.id, type: org.type, name: org.name, slug: org.slug };
     }
-    votes = await db
-      .select({
-        officialId: officialsTable.id,
-        name: officialsTable.name,
-        slug: officialsTable.slug,
-        vote: officialVotesTable.vote,
-      })
-      .from(officialVotesTable)
-      .innerJoin(
-        officialsTable,
-        eq(officialVotesTable.officialId, officialsTable.id),
-      )
-      .where(eq(officialVotesTable.sedutaId, seduta.id))
-      .orderBy(asc(officialsTable.name));
   }
 
   // Agenda e Markdown non hanno ancora un'attestazione public-safe persistita.
@@ -290,11 +230,13 @@ async function buildSedutaDetail(publication: Publication) {
 
   return {
     ...publicPublication,
-    hasReport: Boolean(report),
-    summary: report?.summary ?? null,
-    interventions: interventions.map(mapIntervention),
+    // The Albo attestation covers the notice only. Legacy resoconti and
+    // individual votes have no editorial decision bound to the exact content.
+    hasReport: false,
+    summary: null,
+    interventions: [],
     organo,
-    votes,
+    votes: [],
     odgPoints,
   };
 }
@@ -729,84 +671,6 @@ router.get("/convocazioni/:id", async (req, res) => {
   }
   res.json(detail);
 });
-
-router.post(
-  "/convocazioni/:id/report",
-  requireIngestAuth,
-  async (req, res) => {
-    const id = Number(req.params.id);
-    if (Number.isNaN(id)) {
-      res.status(404).json({ error: "Seduta non trovata" });
-      return;
-    }
-
-    const parsed = UpsertSedutaReportBody.safeParse(req.body);
-    if (!parsed.success) {
-      res.status(400).json({ error: "Dati del resoconto non validi" });
-      return;
-    }
-
-    const publication = await findConvocazione(id);
-    if (!publication) {
-      res.status(404).json({ error: "Seduta non trovata" });
-      return;
-    }
-
-    const summary =
-      typeof parsed.data.summary === "string" && sanitizeText(parsed.data.summary)
-        ? sanitizeText(parsed.data.summary)
-        : null;
-
-    const interventions = parsed.data.interventions.map((intervention) => ({
-      speakerName: sanitizeText(intervention.speakerName),
-      speakerRole:
-        typeof intervention.speakerRole === "string" &&
-        sanitizeText(intervention.speakerRole)
-          ? sanitizeText(intervention.speakerRole)
-          : null,
-      content: sanitizeText(intervention.content),
-    }));
-
-    if (interventions.some((i) => !i.speakerName || !i.content)) {
-      res.status(400).json({
-        error: "Ogni intervento richiede un relatore e un contenuto.",
-      });
-      return;
-    }
-
-    await db.transaction(async (tx) => {
-      const [report]: SessionReport[] = await tx
-        .insert(sessionReportsTable)
-        .values({ publicationId: id, summary })
-        .onConflictDoUpdate({
-          target: sessionReportsTable.publicationId,
-          set: { summary, updatedAt: new Date() },
-        })
-        .returning();
-
-      await tx
-        .delete(sessionInterventionsTable)
-        .where(eq(sessionInterventionsTable.reportId, report.id));
-
-      if (interventions.length) {
-        await tx.insert(sessionInterventionsTable).values(
-          interventions.map((intervention, index) => ({
-            reportId: report.id,
-            ...intervention,
-            position: index,
-          })),
-        );
-      }
-    });
-
-    const detail = await buildSedutaDetail(publication);
-    if (!detail) {
-      res.status(404).json({ error: "Seduta non trovata" });
-      return;
-    }
-    res.json(detail);
-  },
-);
 
 function normalizeCup(value: string): string {
   return value.toUpperCase().replace(/\s+/g, "");

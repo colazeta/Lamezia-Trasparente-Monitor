@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useEffect, useMemo, useRef } from "react";
 import { useCanonicalCivicSnapshot } from "@/hooks/useCanonicalCivicSnapshot";
 import {
@@ -27,6 +28,7 @@ import {
 } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import { canonicalDelibereArchiveData } from "@/data/delibereArchive";
+import { ALBO_DELIBERE_URL, delibereRecenti } from "@/data/delibereRecenti";
 import { ALBO_VERIFICATION_LABELS } from "@/data/alboStatus";
 import {
   ALL_DELIBERE_THEMES,
@@ -72,6 +74,14 @@ const displayMonth = new Intl.DateTimeFormat("it-IT", {
 function formatDate(value: string | null | undefined) {
   const key = civilDayKey(value);
   return key ? displayDate.format(new Date(key)) : "Data non disponibile";
+}
+
+type SourceKind = "tutte" | "albo" | "trasparenza" | "citazioni";
+function readSource(search: string): SourceKind {
+  const value = new URLSearchParams(search).get("fonte");
+  return value === "albo" || value === "trasparenza" || value === "citazioni"
+    ? value
+    : "tutte";
 }
 
 type DateKind = "tutte" | "atto" | "pubblicazione";
@@ -145,6 +155,11 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
 
   const actDay = civilDayKey(item.actDate);
   const published = civilDayKey(item.publicationStart);
+  const provision = item.origin === "trasparenza";
+  const citation = item.origin === "citation";
+  const expired =
+    item.publicationEnd &&
+    item.publicationEnd < (civilDayKey(new Date().toISOString()) ?? "");
 
   return (
     <article
@@ -160,6 +175,11 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
           )}
           {item.themeLabel && (
             <span className="text-muted-foreground">{item.themeLabel}</span>
+          )}
+          {provision && (
+            <span className="font-semibold text-primary">
+              Amministrazione trasparente
+            </span>
           )}
           {item.isNew && (
             <span className="font-semibold text-brand">Nuovo</span>
@@ -181,9 +201,9 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
           {!actDay && (
             <span className="font-medium">Data dell’atto non disponibile</span>
           )}
-          {published && published !== actDay && (
+          {published && (published !== actDay || provision) && (
             <span>
-              Inizio pubblicazione{" "}
+              {provision ? "Nel registro dal" : "Inizio pubblicazione"}{" "}
               <time dateTime={published}>{formatDate(published)}</time>
             </span>
           )}
@@ -193,12 +213,18 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
         </div>
       </div>
       <div className="decision-links">
-        {item.publicVisibility !== "publishable" && (
-          <span className="font-semibold text-foreground">
-            {item.publicVisibility === "metadata_only"
-              ? "Solo metadati"
-              : "Dati minimizzati"}
+        {citation ? (
+          <span className="font-semibold text-primary">
+            Citata in un altro atto
           </span>
+        ) : (
+          item.publicVisibility !== "publishable" && (
+            <span className="font-semibold text-foreground">
+              {item.publicVisibility === "metadata_only"
+                ? "Solo metadati"
+                : "Dati minimizzati"}
+            </span>
+          )
         )}
         {item.internalHref && (
           <Link href={item.internalHref}>
@@ -206,14 +232,25 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         )}
+        <CivicRecordLink
+          recordId={`delibera:${item.publicId}`}
+          title={item.subject}
+        />
         {item.archivedDocumentPath ? (
           <a href={item.archivedDocumentPath} target="_blank" rel="noreferrer">
             <Download className="h-4 w-4" aria-hidden="true" /> PDF archiviato
           </a>
         ) : null}
-        {item.sourceUrl && (
+        {expired && <span>Pubblicazione conclusa</span>}
+        {item.sourceUrl && !expired && (
           <a href={item.sourceUrl} target="_blank" rel="noreferrer">
-            Fonte ufficiale{" "}
+            {provision
+              ? "Registro ufficiale"
+              : citation
+                ? item.sourceUrl.endsWith(".pdf")
+                  ? "Documento che la cita (PDF)"
+                  : "Registro dei provvedimenti"
+                : "Fonte ufficiale"}{" "}
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
         )}
@@ -232,11 +269,14 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
                 <time dateTime={actDay}>{formatDate(actDay)}</time>
               </span>
             )}
-            {published && published === actDay && (
+            {published && !provision && published === actDay && (
               <span>
                 Inizio pubblicazione{" "}
                 <time dateTime={published}>{formatDate(published)}</time>
               </span>
+            )}
+            {item.publicationEnd && (
+              <span>Fine pubblicazione {formatDate(item.publicationEnd)}</span>
             )}
             {!item.archivedDocumentPath && !item.attachments.length && (
               <span>Nessuna copia in archivio</span>
@@ -247,7 +287,16 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
               </span>
             )}
             {item.lastObservedAt && (
-              <span>Osservato fino al {formatDate(item.lastObservedAt)}</span>
+              <span>
+                {citation
+                  ? "Citazione verificata il"
+                  : provision
+                    ? "Rilevata nel registro il"
+                    : item.origin === "jcitygov"
+                      ? "Rilevata all’Albo il"
+                      : "Osservato fino al"}{" "}
+                {formatDate(item.lastObservedAt)}
+              </span>
             )}
           </div>
         </details>
@@ -270,17 +319,44 @@ export function Delibere() {
     () => canonicalDelibereArchiveData(snapshot.alboArchive),
     [snapshot.alboArchive],
   );
-  const DELIBERE_ARCHIVE_SUMMARY = archive.summary;
+  const sourceKind = readSource(search);
   const dateKind = readDateKind(search);
   const pdfOnly = new URLSearchParams(search).get("pdf") === "1";
   const allItems = useMemo(
-    () => mergeDelibere(archive.items, []),
+    () => mergeDelibere(archive.items, [], delibereRecenti),
     [archive.items],
   );
+  const totals = useMemo(() => {
+    const dates = allItems
+      .map(registerDay)
+      .filter((d): d is string => !!d)
+      .sort();
+    const provisions = allItems.filter(
+      (item) => item.origin === "trasparenza",
+    ).length;
+    const cited = allItems.filter((item) => item.origin === "citation").length;
+    return {
+      first: dates[0],
+      last: dates.at(-1),
+      cited,
+      provisions,
+      direct: allItems.length - cited - provisions,
+      giunta: allItems.filter((item) => item.organ === "giunta").length,
+      consiglio: allItems.filter((item) => item.organ === "consiglio").length,
+    };
+  }, [allItems]);
   const delibere = useMemo(() => {
-    const records = pdfOnly
-      ? allItems.filter((item) => Boolean(item.archivedDocumentPath))
-      : allItems;
+    const records = allItems.filter(
+      (item) =>
+        (!pdfOnly || item.archivedDocumentPath) &&
+        (sourceKind === "tutte" ||
+          sourceKind ===
+            (item.origin === "citation"
+              ? "citazioni"
+              : item.origin === "trasparenza"
+                ? "trasparenza"
+                : "albo")),
+    );
     if (dateKind === "tutte") return records;
     return records.filter((item) =>
       dateKind === "atto"
@@ -288,7 +364,7 @@ export function Delibere() {
         : !civilDayKey(item.actDate) &&
           Boolean(civilDayKey(item.publicationStart)),
     );
-  }, [allItems, dateKind, pdfOnly]);
+  }, [allItems, dateKind, pdfOnly, sourceKind]);
   const months = useMemo(
     () =>
       Array.from(
@@ -355,7 +431,10 @@ export function Delibere() {
     (option) => option.id === filters.theme,
   );
   const filterCount =
-    activeFilterCount(filters) + Number(dateKind !== "tutte") + Number(pdfOnly);
+    activeFilterCount(filters) +
+    Number(sourceKind !== "tutte") +
+    Number(dateKind !== "tutte") +
+    Number(pdfOnly);
   const selectedMonth = months.find((month) => {
     const { dateFrom, dateTo } = monthRange(month);
     return filters.dateFrom === dateFrom && filters.dateTo === dateTo;
@@ -363,11 +442,18 @@ export function Delibere() {
 
   function updateReaderState(
     patch: DeliberaReaderStatePatch,
-    options: { replace?: boolean; kind?: DateKind; pdf?: boolean } = {},
+    options: {
+      replace?: boolean;
+      kind?: DateKind;
+      pdf?: boolean;
+      source?: SourceKind;
+    } = {},
   ) {
     const params = new URLSearchParams(
       updateDeliberaReaderSearch(search, patch),
     );
+    const source = options.source ?? sourceKind;
+    if (source !== "tutte") params.set("fonte", source);
     const kind = options.kind ?? dateKind;
     if (kind !== "tutte") params.set("data", kind);
     if (options.pdf ?? pdfOnly) params.set("pdf", "1");
@@ -382,7 +468,7 @@ export function Delibere() {
   function resetFilters() {
     updateReaderState(
       { ...DEFAULT_DELIBERA_FILTERS, page: 1 },
-      { kind: "tutte", pdf: false },
+      { kind: "tutte", pdf: false, source: "tutte" },
     );
     searchInputRef.current?.focus();
   }
@@ -421,7 +507,7 @@ export function Delibere() {
     <>
       <PageMeta
         title="Archivio delle delibere"
-        description="Delibere di Giunta e Consiglio di Lamezia Terme con titoli standardizzati, filtri tematici e collegamenti alla fonte ufficiale."
+        description="Delibere di Giunta e Consiglio di Lamezia Terme dall’Albo, da Amministrazione trasparente e da citazioni in altri atti comunali. Cerca per data, numero, fonte o tema."
         path="/delibere"
       />
       <CivicDirectory
@@ -435,24 +521,19 @@ export function Delibere() {
           className="decision-coverage"
         >
           <div className="decision-period">
-            <strong>
-              {DELIBERE_ARCHIVE_SUMMARY.counts.total} atti osservati
-            </strong>
-            {DELIBERE_ARCHIVE_SUMMARY.coverage.first_act_date &&
-              DELIBERE_ARCHIVE_SUMMARY.coverage.last_act_date && (
-                <span>
-                  {formatDate(DELIBERE_ARCHIVE_SUMMARY.coverage.first_act_date)}{" "}
-                  –{" "}
-                  {formatDate(DELIBERE_ARCHIVE_SUMMARY.coverage.last_act_date)}
-                </span>
-              )}
+            <strong>{allItems.length} delibere</strong>
+            <span>
+              {totals.direct} dall’Albo · {totals.provisions} da Amministrazione
+              trasparente · {totals.cited} citate in altri atti
+            </span>
+            {totals.first && totals.last && (
+              <span>
+                {formatDate(totals.first)} – {formatDate(totals.last)}
+              </span>
+            )}
           </div>
-          <a
-            href={DELIBERE_ARCHIVE_SUMMARY.source_url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Fonte ufficiale <ExternalLink size={15} aria-hidden />
+          <a href={ALBO_DELIBERE_URL} target="_blank" rel="noreferrer">
+            Albo ufficiale <ExternalLink size={15} aria-hidden />
           </a>
           <details>
             <summary>Metodo e limiti</summary>
@@ -463,18 +544,31 @@ export function Delibere() {
                 autorizzati.
               </p>
               <p>
-                {DELIBERE_ARCHIVE_SUMMARY.counts.giunta} delibere di Giunta ·{" "}
-                {DELIBERE_ARCHIVE_SUMMARY.counts.consiglio} di Consiglio ·{" "}
-                {DELIBERE_ARCHIVE_SUMMARY.counts.archived_documents} PDF
+                {totals.giunta} delibere di Giunta · {totals.consiglio} di
+                Consiglio · {archive.summary.counts.archived_documents} PDF
                 archiviati
               </p>
+              <p>
+                Dal cambio di Albo del 12 ottobre 2026, le schede del nuovo
+                registro riportano gli estremi e, dove verificata, una sintesi
+                redazionale. I collegamenti alle singole pubblicazioni scadono.
+                Per Amministrazione trasparente indichiamo la data di
+                inserimento nel registro dei provvedimenti, distinta dalla
+                pubblicazione all’Albo. Una citazione in un altro documento
+                comunale consente di risalire agli estremi della delibera. La
+                data di pubblicazione resta sconosciuta.
+              </p>
               <ul className="list-disc space-y-1 pl-5">
-                {DELIBERE_ARCHIVE_SUMMARY.known_limits.map((limit) => (
+                {archive.summary.known_limits.map((limit) => (
                   <li key={limit}>{limit}</li>
                 ))}
               </ul>
             </div>
           </details>
+          <p className="w-full pb-2 text-sm">
+            Copertura discontinua tra fine agosto e novembre 2026. Possono
+            mancare atti di entrambi gli organi.
+          </p>
         </section>
 
         {isError && (
@@ -586,6 +680,22 @@ export function Delibere() {
           </div>
 
           <div className="decision-tools">
+            <select
+              aria-label="Filtra per fonte"
+              className="max-w-full cursor-pointer rounded-md bg-background px-2 text-sm text-primary"
+              value={sourceKind}
+              onChange={(event) =>
+                updateReaderState(
+                  { page: 1 },
+                  { source: event.target.value as SourceKind },
+                )
+              }
+            >
+              <option value="tutte">Tutte le fonti</option>
+              <option value="albo">Solo dall’Albo</option>
+              <option value="trasparenza">Amministrazione trasparente</option>
+              <option value="citazioni">Citate in altri atti</option>
+            </select>
             <button
               type="button"
               className="decision-pdf"
@@ -714,6 +824,15 @@ export function Delibere() {
                 <RotateCcw className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
                 Azzera filtri
               </Button>
+              {sourceKind !== "tutte" && (
+                <Badge variant="outline">
+                  {sourceKind === "albo"
+                    ? "Solo dall’Albo"
+                    : sourceKind === "trasparenza"
+                      ? "Amministrazione trasparente"
+                      : "Citate in altri atti"}
+                </Badge>
+              )}
               {pdfOnly && <Badge variant="outline">Con PDF</Badge>}
               {dateKind !== "tutte" && (
                 <Badge variant="outline">

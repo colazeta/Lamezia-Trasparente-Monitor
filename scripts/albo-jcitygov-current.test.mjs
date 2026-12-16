@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  OFFICIAL_URL, acquire, parseOfficialGrid, parseCsv, buildPublicSnapshot,
+  OFFICIAL_URL, acquire, acquireDelibere, parseOfficialGrid, parseCsv, buildPublicSnapshot,
   requireSafeSnapshot, shouldReplaceSnapshot, sameRecentObservedSnapshot,
 } from "./albo-jcitygov-current.mjs";
 
@@ -122,4 +122,26 @@ test("acquisition reuses checked same-host session only, with redirects disabled
   assert.ok(calls.every(x => x[1].redirect === "error"));
   assert.equal(calls[1][1].headers.cookie, "JSESSIONID=sample");
   await assert.rejects(() => acquire(async () => new Response(grid(1), { status: 403 })), /session/);
+});
+
+test("delibere uses the checked grid and actual act date, never cited text or other categories", async () => {
+  const values = { 3:"2026", 4:"279", 15:"30/11/2026", 16:"26/11/2026", 19:"DELIBERA DI GIUNTA" };
+  const rows = [
+    row(0,values),
+    row(1,{...values,19:"DELIBERA DI CONSIGLIO"}),
+    row(2,{...values,2:"DELIBERA DI GIUNTA",19:"DETERMINAZIONE"}),
+    row(3,{...values,13:"ALTRO ENTE"}),
+    row(4,{...values,18:"PUBBLICAZIONI GENERALI"}),
+  ];
+  const read = (input, total = input.length) => acquireDelibere(async url => url === OFFICIAL_URL
+    ? new Response(grid(total), { headers: { "content-type":"text/html","set-cookie":"JSESSIONID=sample; Path=/" } })
+    : new Response(csv(...input), {headers: {"content-type":"text/csv"}}), () => now);
+  const first = {
+    organ:"giunta", number:"279", actDate:"2026-11-26", registration:"2026/1",
+    start:"2026-12-03", end:"2026-12-04", observedOn:"2026-12-04",
+  };
+  assert.deepEqual(await read(rows),[first, {...first,organ:"consiglio",registration:"2026/2"}]);
+  await assert.rejects(read(rows, 6), /count/);
+  for (const extra of [{16:""}, {16:"31/11/2026"}, {19:"DELIBERA NON NOTA"}, {4:"A-9"}, {3:"2025"}])
+    await assert.rejects(read([row(0,{...values,...extra})]));
 });

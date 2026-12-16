@@ -138,6 +138,22 @@ describe("reviewed proposal-session relations", () => {
 
 
 describe("proposal dossier metadata", () => {
+  it("links only documented proposals to their atlas references", () => {
+    const seed = PUBLIC_PROPOSALS.find((entry) => !entry.sourceUrl)!;
+    for (const id of [seed.id, MICROFOREST_PROPOSAL_ID]) {
+      const location = memoryLocation({ path: proposalDossierHref(id) });
+      const page = render(
+        <Router hook={location.hook} searchHook={location.searchHook}>
+          <PropostePubbliche />
+        </Router>,
+      );
+      const link = screen.queryByRole("link", { name: /Temi e luoghi/ });
+      if (id === seed.id) expect(link).toBeNull();
+      else expect(link).toHaveAttribute("href", "/temi?rif=proposta%3A" + id);
+      page.unmount();
+    }
+  });
+
   it.each([
     [MICROFOREST_PROPOSAL_ID, proposalDossierHref(MICROFOREST_PROPOSAL_ID)],
     ["unknown-proposal", "/proposte-civiche"],

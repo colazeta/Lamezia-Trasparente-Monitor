@@ -1,6 +1,6 @@
 import type { PnrrViewProject } from "@/data/lameziaPnrr";
 import { getRelatedMunicipalAttachment } from "@/lib/pnrrRelatedMunicipalAttachments";
-import { pnrrLiquidations } from "./pnrrSpending";
+import { nikeSurveyLiquidation, pnrrLiquidations } from "./pnrrSpending";
 
 export type PnrrEvidenceDatePrecision = "day" | "year";
 
@@ -56,6 +56,9 @@ const sanPietroSignedNotice =
 const anzaroCup = "C81B21003510001";
 const anzaroAdvanceAct =
   "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2390-anzaro/copia_attoesecutivo_n_1336_prop_2025_2213_1.pdf";
+const rendaCup = "C88C22000350006";
+const rendaReportingDecision =
+  "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/290202?p_p_state=pop_up";
 const mitoioCup = "C81B21003560001";
 const mitoioDocuments =
   "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/pnrr/pinqua/2386-mitoio/";
@@ -66,8 +69,11 @@ const piuServiziDocuments =
   "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/pnrr/pinqua/2388-piu-servizi-al-territorio/";
 const piuServiziAward = piuServiziDocuments + "attopubblicato_2023_3_1314.pdf";
 const piuServiziDraft = piuServiziDocuments + "copia_attoesecutivo_n_577_prop_2025_1131_1.pdf";
+const nikeBuildingCup = "C86F24000150006";
+const nikeCouncilAct =
+  "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/290771?p_p_state=pop_up";
 const creditorNoticeByCup = new Map([
-  ["C86F24000150006", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/2094442" }],
+  [nikeBuildingCup, { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/2094442" }],
   ["C86F24000180006", { date: "2026-11-04", href: "https://www.comune.lamezia-terme.cz.it/it/news/2073407" }],
   ["C81B21003510001", { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-riqualificazione-quartiere-anzaro-pnrr-m5c2i2-3-pinqua" }],
   [piuServiziCup, { date: "2026-12-04", href: "https://comune.lamezia-terme.cz.it/it/news/avviso-ai-creditori-intervento-di-piu-servizi-al-territorio-pnrr-m5c2i2-3-pinqua" }],
@@ -218,6 +224,49 @@ export function buildPnrrEvidenceTimeline(
     });
   }
 
+  if (project.cup === nikeBuildingCup) {
+    const act = nikeSurveyLiquidation;
+    const gross = act.amount.toLocaleString("it-IT", { minimumFractionDigits: 2 });
+    add({
+      id: "albo-nike-survey-2026-4080",
+      kind: "albo_publication",
+      date: act.date,
+      sortTimestamp: Date.parse(act.date),
+      datePrecision: "day",
+      title: "Disposta la liquidazione per indagini e rilievi di progettazione",
+      sourceLabel: act.source,
+      description: `${gross} € IVA inclusa per rilievo topografico, sondaggi geologici e prove di laboratorio (CIG B4A8CE6CE1). È una spesa per servizi, non un SAL dei lavori. L’atto non attesta l’avvenuto pagamento.`,
+      href: act.url,
+    });
+
+    // The signed Giunta act (p. 3) recites these building milestones
+    // separately from the municipal exterior project it approves (pp. 4–5).
+    const addNikeEvent = (
+      kind: "contract_handover" | "contract_signature",
+      date: string,
+      title: string,
+      description: string,
+    ) => add({
+      id: `nike-building-${kind}`,
+      kind,
+      date,
+      sortTimestamp: Date.parse(date),
+      datePrecision: "day",
+      title,
+      sourceLabel: "Comune di Lamezia Terme · delibera di Giunta 303/2026, pag. 3",
+      description,
+      href: nikeCouncilAct,
+    });
+    addNikeEvent(
+      "contract_handover", "2025-06-17", "Consegna dei lavori in via d’urgenza",
+      "La delibera riporta la consegna dei lavori dell’edificio prima della stipula del contratto. Non riguarda le opere esterne né l’apertura del nido.",
+    );
+    addNikeEvent(
+      "contract_signature", "2026-02-06", "Stipula del contratto per l’edificio",
+      "La delibera riporta il contratto repertorio 21934, stipulato il 6 febbraio e registrato il 9 febbraio 2026. Non è il contratto delle opere esterne.",
+    );
+  }
+
   if (project.cup === anzaroCup) {
     // R.G. 1336 records two distinct dates for the same specific CIG.
     const sourceLabel = "Comune di Lamezia Terme · determina R.G. 1336/2025";
@@ -271,6 +320,21 @@ export function buildPnrrEvidenceTimeline(
       sourceLabel: "Comune di Lamezia Terme · avviso ai creditori firmato",
       description: "L’avviso riporta la stipula del contratto CIG A01D5289C5, repertorio 167363, per l’immobile di foglio 9, particella 85. La registrazione è del 29 dicembre 2025; l’atto non attesta la consegna né la stipula per tutto il lotto.",
       href: sanTeodoroTourismNotice + "#page=1",
+    });
+  }
+
+  if (project.cup === rendaCup) {
+    const reportingDate = "2026-12-07";
+    add({
+      id: "municipal-reporting-renda-rg1975",
+      kind: "municipal_attachment",
+      date: reportingDate,
+      sortTimestamp: Date.parse(reportingDate),
+      datePrecision: "day",
+      title: "Il Comune approva la rendicontazione finale",
+      sourceLabel: "Comune di Lamezia Terme · determina R.G. 1975/2026",
+      description: "Il dispositivo approva la rendicontazione per il CUP del Renda. La relazione allegata riporta in intestazione un CUP diverso, associato allo stadio Rocco Riga: il riscontro contabile resta da chiarire. La determina non attesta l’accettazione da parte dell’ente competente né l’apertura al pubblico.",
+      href: rendaReportingDecision,
     });
   }
 
@@ -502,6 +566,7 @@ export function buildPnrrEvidenceTimeline(
   }
 
   for (const document of project.documents) {
+    if (project.cup === nikeBuildingCup && document.publicId === "albo-2026-4080") continue;
     const publicationDate = parseExactDate(document.pubStart);
     if (!publicationDate) {
       undatedEvidenceCount += 1;

@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useRef, useState } from "react";
 import { Link, useSearchParams } from "wouter";
 import { updateAlboReaderSearch } from "@/lib/alboReaderState";
@@ -375,6 +376,7 @@ export function ProgrammaElettorale({
                     Pagina {p.pagina} · {p.riferimento}
                     <ArrowUpRight size={16} aria-hidden />
                   </a>
+                  <CivicRecordLink recordId={`programma:${p.id}`} title={p.titolo} />
                   {!selected && (
                     <Link
                       aria-label={"Link alla proposta " + p.titolo}

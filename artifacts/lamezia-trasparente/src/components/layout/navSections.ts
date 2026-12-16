@@ -6,6 +6,7 @@ import {
   BookOpenCheck,
   Building2,
   CalendarClock,
+  CalendarDays,
   CircleDotDashed,
   ClipboardList,
   Code2,
@@ -304,6 +305,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
       "Mappe, criticità documentali e percorsi di monitoraggio collegati ai luoghi della città.",
     items: [
       {
+        href: "/temi",
+        label: "Atlante dei temi",
+        description: "Memoria amministrativa e confronto tra territori, per tema e periodo.",
+        icon: FileSearch,
+        state: "available",
+        visibility: "primary",
+        keywords: "temi argomenti categorie menzioni quartieri frazioni strade interventi documenti equità territoriale attenzione amministrativa",
+      },
+      {
         href: "/atlante-territoriale",
         label: "Atlante territoriale",
         description:
@@ -325,6 +335,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "elezioni comunali voto voti 2025 affluenza sindaco liste ballottaggio sezioni elettorali mappa",
       },
       {
+        href: "/calendario-civico",
+        label: "Calendario civico lametino",
+        description: "Accadde oggi, fotografie e storie dei luoghi di Lamezia.",
+        icon: CalendarDays,
+        state: "available",
+        visibility: "primary",
+        keywords: "accadde oggi memoria storia ricorrenze fotografie neve nicastro sambiase sant’eufemia",
+      },
+      {
         href: "/atlante-notturno",
         label: "Lamezia di notte",
         description: "Luce notturna, traffico stimato e 30 dossier per i sopralluoghi.",
@@ -343,6 +362,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         hasUsefulPage: true,
         keywords: "criticita pubbliche segnalazioni verifiche fonti territorio",
+      },
+      {
+        href: "/presidi",
+        label: "Presìdi comunali",
+        description: "Obblighi, scelte e controlli da verificare negli atti del Comune.",
+        icon: ShieldCheck,
+        state: "available",
+        visibility: "primary",
+        keywords: "controlli obblighi facoltà prevenzione monitoraggio",
       },
       {
         href: "/monitoraggio",
@@ -583,17 +611,6 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "search_only",
         hasUsefulPage: true,
         keywords: "domande civiche orientamento",
-      },
-      {
-        href: "/temi",
-        label: "Temi",
-        description:
-          "Indice tematico trasversale usato come supporto alla navigazione e alla ricerca.",
-        icon: FileSearch,
-        state: "in_progress",
-        visibility: "search_only",
-        hasUsefulPage: true,
-        keywords: "temi argomenti categorie",
       },
       {
         href: "/archivio-proposte",

@@ -1,0 +1,494 @@
+{
+  "fonti": [
+    {
+      "id": "4726",
+      "titolo": "Controlli sulle attività economiche",
+      "schede": [
+        "AUT-03"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4726"
+    },
+    {
+      "id": "4590",
+      "titolo": "Tipologie di procedimento",
+      "schede": [
+        "AUT-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4590"
+    },
+    {
+      "id": "4513",
+      "titolo": "Atti di governo del territorio",
+      "schede": [
+        "URB-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4513"
+    },
+    {
+      "id": "4512",
+      "titolo": "Proposte di trasformazione urbanistica",
+      "schede": [
+        "URB-01",
+        "URB-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4512"
+    },
+    {
+      "id": "4893",
+      "titolo": "Patrimonio immobiliare",
+      "schede": [
+        "PAT-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4893"
+    },
+    {
+      "id": "4892",
+      "titolo": "Canoni di locazione o affitto",
+      "schede": [
+        "PAT-01",
+        "PAT-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4892"
+    },
+    {
+      "id": "4729",
+      "titolo": "Criteri e modalità",
+      "schede": [
+        "BEN-01",
+        "BEN-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4729"
+    },
+    {
+      "id": "4732",
+      "titolo": "Atti di concessione",
+      "schede": [
+        "BEN-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/pab-s/-/pab/igrid/4732"
+    },
+    {
+      "id": "4676",
+      "titolo": "Società partecipate",
+      "schede": [
+        "SOC-01",
+        "SOC-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/pas/-/pas/igrid/4676"
+    },
+    {
+      "id": "4705",
+      "titolo": "Affidamenti di servizi pubblici locali",
+      "schede": [
+        "SPL-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4705"
+    },
+    {
+      "id": "4603",
+      "titolo": "Controllo sulla qualità dei servizi",
+      "schede": [
+        "SPL-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4603"
+    },
+    {
+      "id": "4803",
+      "titolo": "Atti di programmazione delle opere pubbliche",
+      "schede": [
+        "APP-04"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4803"
+    },
+    {
+      "id": "4505",
+      "titolo": "Varianti in corso d’opera",
+      "schede": [
+        "APP-03"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4505"
+    },
+    {
+      "id": "4798",
+      "titolo": "Tempi costi e indicatori di realizzazione delle opere pubbliche",
+      "schede": [
+        "APP-17",
+        "APP-18"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4798"
+    },
+    {
+      "id": "4715",
+      "titolo": "Bandi di concorso",
+      "schede": [
+        "ORG-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/pas/-/pas/igrid/4715"
+    },
+    {
+      "id": "4713",
+      "titolo": "Titolari di incarichi di collaborazione o consulenza",
+      "schede": [
+        "ORG-03"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/pas/-/pas/igrid/4713"
+    },
+    {
+      "id": "4663",
+      "titolo": "Documenti di programmazione strategico - gestionale",
+      "schede": [
+        "GOV-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4663"
+    },
+    {
+      "id": "4522",
+      "titolo": "Relazione sulla performance",
+      "schede": [
+        "GOV-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4522"
+    },
+    {
+      "id": "4670",
+      "titolo": "Piano triennale per la prevenzione della corruzione e della trasparenza",
+      "schede": [
+        "GOV-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4670"
+    },
+    {
+      "id": "4661",
+      "titolo": "Relazione del responsabile della prevenzione della corruzione e della trasparenza",
+      "schede": [
+        "GOV-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4661"
+    },
+    {
+      "id": "4604",
+      "titolo": "Controllo successivo di regolarità amministrativa",
+      "schede": [
+        "CTL-03",
+        "CTL-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4604"
+    },
+    {
+      "id": "4642",
+      "titolo": "Registro degli accessi",
+      "schede": [
+        "FOI-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4642"
+    },
+    {
+      "id": "4612",
+      "titolo": "Catalogo dei dati, metadati e delle banche dati",
+      "schede": [
+        "DAT-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4612"
+    },
+    {
+      "id": "4660",
+      "titolo": "Provvedimenti adottati dall'A.N.AC. ed atti di adeguamento a tali provvedimenti",
+      "schede": [
+        "APP-09"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4660"
+    },
+    {
+      "id": "4908",
+      "titolo": "Disposizioni generali - Piano triennale per la prevenzione della corruzione e della trasparenza",
+      "schede": [
+        "GOV-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4908"
+    },
+    {
+      "id": "4524",
+      "titolo": "Piano della Performance",
+      "schede": [
+        "GOV-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4524"
+    },
+    {
+      "id": "4668",
+      "titolo": "Responsabile della prevenzione della corruzione e della trasparenza",
+      "schede": [
+        "GOV-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4668"
+    },
+    {
+      "id": "4605",
+      "titolo": "Controllo di gestione",
+      "schede": [
+        "CTL-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4605"
+    },
+    {
+      "id": "4602",
+      "titolo": "Controllo strategico",
+      "schede": [
+        "GOV-01",
+        "CTL-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4602"
+    },
+    {
+      "id": "4557",
+      "titolo": "Relazione dell'OIV sul funzionamento complessivo del Sistema di valutazione, trasparenza e integrità dei controlli interni",
+      "schede": [
+        "CTL-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/pas/-/pas/igrid/4557"
+    },
+    {
+      "id": "4556",
+      "titolo": "Carta dei servizi e standard di qualità",
+      "schede": [
+        "SPL-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4556"
+    },
+    {
+      "id": "4558",
+      "titolo": "Costi contabilizzati",
+      "schede": [
+        "SPL-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4558"
+    },
+    {
+      "id": "4659",
+      "titolo": "Codice disciplinare e codice di condotta",
+      "schede": [
+        "ORG-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4659"
+    },
+    {
+      "id": "4710",
+      "titolo": "Documenti di gara",
+      "schede": [
+        "APP-13"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4710"
+    },
+    {
+      "id": "4644",
+      "titolo": "Accesso civico semplice concernente dati, documenti e informazioni soggetti a pubblicazione obbligatoria",
+      "schede": [
+        "FOI-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4644"
+    },
+    {
+      "id": "4643",
+      "titolo": "Accesso civico generalizzato concernente dati e documenti ulteriori",
+      "schede": [
+        "FOI-01"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4643"
+    },
+    {
+      "id": "4804",
+      "titolo": "Privacy",
+      "schede": [
+        "DAT-02"
+      ],
+      "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4804"
+    }
+  ],
+  "letture": [
+    {
+      "id": "4505",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4512",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4513",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4522",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4524",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4556",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4557",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4558",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4590",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4602",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4603",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4604",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4605",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4612",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4642",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4643",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4644",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4659",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4660",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4661",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4663",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4668",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4670",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4676",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4705",
+      "data": "2026-12-13",
+      "totale": 2
+    },
+    {
+      "id": "4710",
+      "data": "2026-12-13",
+      "totale": 1
+    },
+    {
+      "id": "4713",
+      "data": "2026-12-13",
+      "totale": 1
+    },
+    {
+      "id": "4715",
+      "data": "2026-12-13",
+      "totale": 8
+    },
+    {
+      "id": "4726",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4729",
+      "data": "2026-12-13",
+      "totale": 7
+    },
+    {
+      "id": "4732",
+      "data": "2026-12-13",
+      "totale": 25
+    },
+    {
+      "id": "4798",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4803",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4804",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4892",
+      "data": "2026-12-13",
+      "totale": 0
+    },
+    {
+      "id": "4893",
+      "data": "2026-12-13",
+      "totale": 2
+    },
+    {
+      "id": "4908",
+      "data": "2026-12-13",
+      "totale": 0
+    }
+  ]
+}

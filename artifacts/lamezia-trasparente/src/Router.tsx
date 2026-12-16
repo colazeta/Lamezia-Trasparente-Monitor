@@ -20,6 +20,7 @@ const Albo = lazyNamed(() => import("./pages/Albo"), "Albo");
 const AlboDetail = lazyNamed(() => import("./pages/AlboDetail"), "AlboDetail");
 const Delibere = lazyNamed(() => import("./pages/Delibere"), "Delibere");
 const Convocazioni = lazyNamed(() => import("./pages/Convocazioni"), "Convocazioni");
+const ArchivioSedute = lazyNamed(() => import("./pages/ArchivioSedute"), "ArchivioSedute");
 const SedutaDetail = lazyNamed(() => import("./pages/SedutaDetail"), "SedutaDetail");
 const Organi = lazyNamed(() => import("./pages/Organi"), "Organi");
 const OrganoDetail = lazyNamed(() => import("./pages/OrganoDetail"), "OrganoDetail");
@@ -36,6 +37,7 @@ const AttiFondamentali = lazyNamed(() => import("./pages/AttiFondamentali"), "At
 const BeniConfiscati = lazyNamed(() => import("./pages/BeniConfiscati"), "BeniConfiscati");
 const BeneConfiscatoDetail = lazyNamed(() => import("./pages/BeneConfiscatoDetail"), "BeneConfiscatoDetail");
 const AccessoCivico = lazyNamed(() => import("./pages/AccessoCivico"), "AccessoCivico");
+const Presidi = lazyNamed(() => import("./pages/Presidi"), "Presidi");
 const Monitoraggio = lazyNamed(() => import("./pages/Monitoraggio"), "Monitoraggio");
 const MonitoraggioDetail = lazyNamed(() => import("./pages/MonitoraggioDetail"), "MonitoraggioDetail");
 const MonitoraggioNuovo = lazyNamed(() => import("./pages/MonitoraggioNuovo"), "MonitoraggioNuovo");
@@ -56,6 +58,7 @@ const Performance = lazyNamed(() => import("./pages/Performance"), "Performance"
 const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "PerformanceDetail");
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
+const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
 const AtlanteElettorale = lazyNamed(() => import("./pages/AtlanteElettorale"), "AtlanteElettorale");
 const AtlanteTerritoriale = lazyNamed(() => import("./pages/AtlanteTerritoriale"), "AtlanteTerritoriale");
@@ -172,8 +175,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/temi"
                 component={Themes}
-                title="Temi monitorati"
-                description="Raccolta di temi civici che aggregano documenti, atti e contratti per facilitare la consultazione pubblica."
+                title="Atlante dei temi"
+                description="Luoghi e temi negli atti di Lamezia Terme. Esplora le fonti e confronta le fasi documentate per periodo, luogo e argomento."
               />
               <Route path="/temi/:id" component={ThemeDetail} />
               <PublicRouteWithMeta
@@ -205,6 +208,12 @@ export function Router() {
                 component={BeneConfiscatoDetail}
               />
               <Route path="/accesso-civico" component={AccessoCivico} />
+              <PublicRouteWithMeta
+                path="/presidi"
+                component={Presidi}
+                title="Presìdi comunali"
+                description="I controlli del Comune di Lamezia Terme, gli atti disponibili e le domande ancora aperte su appalti, territorio, servizi e organizzazione."
+              />
               <PublicRouteWithMeta
                 path="/monitoraggio"
                 component={Monitoraggio}
@@ -280,6 +289,7 @@ export function Router() {
                 title="Sedute e ordini del giorno"
                 description="Calendario e schede di Consiglio e commissioni, organizzate per orientare la consultazione e distinguere fonte, stato e limiti della versione pubblica."
               />
+              <Route path="/archivio-sedute" component={ArchivioSedute} />
               <Route path="/convocazioni/:id" component={SedutaDetail} />
               <PublicRouteWithMeta
                 path="/organi"
@@ -379,6 +389,12 @@ export function Router() {
                 component={AtlanteElettorale}
                 title="Atlante elettorale · Comunali 2025"
                 description="I risultati ufficiosi delle comunali di Lamezia Terme nelle 78 sezioni. Confronta affluenza, candidati e liste su una mappa sperimentale dai confini stimati."
+              />
+              <PublicRouteWithMeta
+                path="/calendario-civico"
+                component={CalendarioCivico}
+                title="Calendario civico lametino · Accadde oggi"
+                description="Sfoglia 366 giorni di memoria di Nicastro, Sambiase, Sant’Eufemia e della piana di Lamezia Terme. Fotografie, storie e fonti dalla città e dai suoi quartieri."
               />
               <PublicRouteWithMeta
                 path="/atlante-notturno"

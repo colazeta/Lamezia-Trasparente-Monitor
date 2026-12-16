@@ -13,6 +13,7 @@ import { CommandPalette } from "@/components/search/CommandPalette";
 import { Home } from "@/pages/Home";
 
 const destinations = [
+  ["Atlante dei temi", "/temi"],
   ["Atlante territoriale", "/atlante-territoriale"],
   ["Atlante immobiliare", "/atlante-territoriale?tema=casa"],
   ["Atlante elettorale", "/atlante-elettorale"],
@@ -26,7 +27,7 @@ afterEach(() => {
 });
 
 describe("Atlases on the home page and in the public navigation", () => {
-  it("keeps all four links visible without an API and labels the estimated boundaries", () => {
+  it("keeps all atlas links visible without an API and labels the estimated boundaries", () => {
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<Home />);
     const nav = screen.getByRole("navigation", {

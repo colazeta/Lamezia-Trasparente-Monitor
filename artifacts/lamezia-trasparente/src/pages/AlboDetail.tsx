@@ -1,3 +1,4 @@
+import { CivicPublicationLink } from "@/components/CivicPublicationLink";
 import { useState, type ReactNode } from "react";
 import { useRoute, Link } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
@@ -226,6 +227,12 @@ export function AlboDetail() {
 
               <div className="flex flex-wrap items-center gap-3">
                 <MacrotemaBadge macrotema={publication.macrotema} size="lg" />
+                {publication.publicId && (
+                  <CivicPublicationLink
+                    publicId={publication.publicId}
+                    title={publication.oggetto}
+                  />
+                )}
                 {publication.numRegGen && (
                   <span className="font-mono text-xs text-muted-foreground">
                     Reg. gen. {publication.numRegGen}

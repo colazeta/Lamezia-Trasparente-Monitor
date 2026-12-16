@@ -87,6 +87,19 @@
 
 /* LIGHT MODE */
 :root {
+  /* Copertura documentale. Il grafico usa un fondo scuro in entrambi i temi. */
+  --coverage-surface: #112956;
+  --coverage-highlight: #174585;
+  --coverage-text: 0 0% 100%;
+  --coverage-ring-source: #62e1cb;
+  --coverage-ring-gap: #ffca76;
+  --coverage-ring-internal: #b3c5f8;
+  --coverage-source: #00675c;
+  --coverage-source-bg: #e0f6ef;
+  --coverage-gap: #8a4708;
+  --coverage-gap-bg: #fff2d6;
+  --coverage-internal: #4b5a77;
+  --coverage-internal-bg: #e9eef6;
   --button-outline: rgba(2, 12, 27, .12);
   --badge-outline: rgba(2, 12, 27, .06);
 
@@ -177,6 +190,12 @@
 
 /* DARK MODE */
 .dark {
+  --coverage-source: #84e8d4;
+  --coverage-source-bg: #113b3d;
+  --coverage-gap: #ffd186;
+  --coverage-gap-bg: #3a2e24;
+  --coverage-internal: #c8d6ed;
+  --coverage-internal-bg: #26354b;
   --button-outline: rgba(255, 255, 255, .12);
   --badge-outline: rgba(255, 255, 255, .07);
 

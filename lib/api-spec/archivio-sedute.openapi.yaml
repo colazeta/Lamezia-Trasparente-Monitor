@@ -1,0 +1,175 @@
+openapi: 3.1.0
+info:
+  title: Archivio consiliare di Lamezia Trasparente
+  version: 1.0.0
+  description: >-
+    Contratto pubblico del solo Worker. Nessuna acquisizione online e nessuna
+    lettura da Express, dal database delle convocazioni o da copie statiche.
+    La firma dell'edizione è verificata dal Worker prima della risposta.
+servers:
+  - url: /api
+tags:
+  - name: archivio-sedute
+    description: Estratti testuali validati dal responsabile editoriale.
+paths:
+  /archivio-sedute:
+    get:
+      operationId: readCouncilArchiveEdition
+      tags: [archivio-sedute]
+      summary: Legge l'edizione pubblica corrente
+      description: >-
+        Qualsiasi parametro di ricerca comporta una risposta 503. Filtri e ricerca restano nella memoria
+        della pagina. Il client scarta l'intera edizione alla scadenza,
+        alla perdita di connettività, in caso di risposta invalida o indisponibile.
+        Un elenco vuoto indica che non ci sono estratti pubblicati in questa edizione.
+      responses:
+        "200":
+          description: Edizione con soli estratti validati e in corso di validità.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+            X-Robots-Tag:
+              $ref: "#/components/headers/NoIndex"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Edition"
+        "503":
+          description: Edizione non disponibile. Nessun recupero da copie precedenti.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+            X-Robots-Tag:
+              $ref: "#/components/headers/NoIndex"
+    head:
+      operationId: checkCouncilArchiveEdition
+      tags: [archivio-sedute]
+      summary: Verifica la disponibilità senza restituire gli estratti
+      responses:
+        "200":
+          description: Edizione verificata disponibile.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+            X-Robots-Tag:
+              $ref: "#/components/headers/NoIndex"
+        "503":
+          description: Edizione non disponibile.
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/NoStore"
+            X-Robots-Tag:
+              $ref: "#/components/headers/NoIndex"
+components:
+  headers:
+    NoStore:
+      required: true
+      schema:
+        type: string
+        pattern: '(^|,\s*)no-store(,|$)'
+    NoIndex:
+      required: true
+      schema:
+        type: string
+        pattern: '(^|,\s*)noindex(,|$)'
+  schemas:
+    Edition:
+      type: object
+      additionalProperties: false
+      required: [version, expires, items]
+      properties:
+        version: {type: integer, const: 1}
+        expires:
+          type: string
+          format: date-time
+          pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00$'
+          description: Scadenza assoluta UTC. Intervallo residuo superiore a zero e non superiore a 24 ore.
+        items:
+          type: array
+          description: Identificativi unici. Ogni relazione deve risolversi nella stessa edizione.
+          items:
+            $ref: "#/components/schemas/Extract"
+    ExtractId:
+      type: string
+      pattern: '^[a-f0-9]{32}$'
+    Extract:
+      description: >-
+        Testo ricostruito senza file binari né collegamenti esterni nel corpo.
+        Stringhe non vuote al netto degli spazi. L'intervallo in secondi, se
+        presente, identifica il passaggio nella registrazione alla fonte.
+      type: object
+      additionalProperties: false
+      required: [id, session, date, organ, kind, origin, source, topic, person, context, text, page, start, end, related]
+      properties:
+        id:
+          $ref: "#/components/schemas/ExtractId"
+        session:
+          type: string
+          pattern: '^albo-[a-z0-9-]+$'
+          maxLength: 140
+          description: Identificativo v0 della scheda istituzionale revisionata. Organo e data devono coincidere.
+        date: {type: string, format: date}
+        organ: {type: string, enum: [council, commission]}
+        kind:
+          type: string
+          enum: [notice, agenda, minutes, transcript, audio, video, speech, present, absent, vote, motion, question, interpellation, resolution, attachment, pledge]
+          description: Audio e video identificano estratti testuali della fonte. Votazioni solo aggregate.
+        origin:
+          type: string
+          enum: [official, technical, automatic, editorial]
+          description: Natura della fonte dell'estratto. L'approvazione editoriale non conferisce ufficialità.
+        source: {type: string, minLength: 1, maxLength: 140}
+        topic: {type: string, minLength: 1, maxLength: 120}
+        person:
+          type: [string, "null"]
+          minLength: 1
+          maxLength: 80
+          description: Amministratore identificato per attività di mandato, quando necessario e validato.
+        context: {type: string, minLength: 1, maxLength: 500}
+        text: {type: string, minLength: 1, maxLength: 32000}
+        page: {type: [integer, "null"], minimum: 1}
+        start: {type: [integer, "null"], minimum: 0, maximum: 86399}
+        end:
+          type: [integer, "null"]
+          minimum: 1
+          maximum: 86400
+          description: Secondi dalla partenza. Deve superare start se il segmento è presente.
+        related:
+          type: array
+          maxItems: 50
+          uniqueItems: true
+          description: Collegamenti espliciti ad altri estratti validati, escluso l'estratto stesso.
+          items:
+            $ref: "#/components/schemas/ExtractId"
+      allOf:
+        - if:
+            properties:
+              kind: {enum: [present, absent, vote, minutes]}
+          then:
+            properties:
+              origin: {const: official}
+        - if:
+            properties:
+              kind: {enum: [present, absent]}
+          then:
+            properties:
+              person: {type: string}
+        - if:
+            properties:
+              kind: {enum: [speech, present, absent, pledge, motion, question, interpellation]}
+          else:
+            properties:
+              person: {type: "null"}
+        - if:
+            properties:
+              kind: {enum: [audio, video]}
+          then:
+            properties:
+              start: {type: integer}
+      oneOf:
+        - properties:
+            start: {type: "null"}
+            end: {type: "null"}
+        - properties:
+            start: {type: integer}
+            end: {type: integer}

@@ -66,6 +66,18 @@ const ASSESSMENT_META: Record<
 
 const HUB_MODULES = [
   {
+    id: "presidi",
+    title: "Quali controlli spettano al Comune",
+    label: "Presìdi comunali",
+    links: [
+      { href: "/presidi", label: "Esplora i controlli" },
+      { href: "/presidi?vista=casi&stato=da_verificare", label: "Casi da chiarire" },
+    ],
+    status: "Dati e documenti",
+    description: "Confronta date, atti e seguiti per ogni caso.",
+    icon: ShieldCheck,
+  },
+  {
     id: "criticita-pubbliche",
     title: "Cosa è stato segnalato",
     label: "Criticità pubbliche",

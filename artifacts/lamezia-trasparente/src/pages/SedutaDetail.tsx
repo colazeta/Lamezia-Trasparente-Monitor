@@ -1,3 +1,5 @@
+import { CivicPublicationLink } from "@/components/CivicPublicationLink";
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useState } from "react";
 import { useRoute, Link } from "wouter";
 import {
@@ -10,10 +12,8 @@ import {
   ArrowLeft,
   Calendar,
   FileText,
-  MessageSquare,
-  User,
+  BookOpen,
   Building2,
-  Vote,
   Layers,
   GitMerge,
   ChevronRight,
@@ -44,15 +44,18 @@ import { SessionProposalLinks } from "@/components/ProposalSessionLinks";
 import { councilSessionV0DemoFixture } from "@/data/councilSessionV0";
 import { findCouncilSessionV0ReviewedRecord } from "@/data/councilSessionV0Reviewed";
 
-const VOTE_VARIANTS: Record<
-  string,
-  "success" | "destructive" | "warning" | "outline"
-> = {
-  favorevole: "success",
-  contrario: "destructive",
-  astenuto: "warning",
-  assente: "outline",
-};
+function ArchiveLink({ session }: { session?: string }) {
+  return (
+    <Link
+      href="/archivio-sedute"
+      state={session ? { archiveSession: session } : undefined}
+      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+    >
+      <BookOpen size={18} aria-hidden="true" />
+      Consulta l’archivio consiliare
+    </Link>
+  );
+}
 
 function formatDate(value: string | null | undefined) {
   if (!value) return "—";
@@ -144,6 +147,13 @@ export function SedutaDetail() {
       ? councilSessionV0DemoFixture
       : undefined);
   const isStaticRoute = staticSession !== undefined;
+  const hasPublicReference =
+    reviewedSession &&
+    !reviewedSession.isDemoFixture &&
+    (reviewedSession.provenance?.sourceUrl ||
+      reviewedSession.contextResearch.editorialAgenda?.some(
+        (point) => point.sourceUrls.length,
+      ));
   const id = routeId && !isStaticRoute ? Number(routeId) : NaN;
 
   const {
@@ -174,10 +184,6 @@ export function SedutaDetail() {
   const sedutaOdgPoints = Array.isArray(seduta?.odgPoints)
     ? seduta.odgPoints
     : [];
-  const sedutaVotes = Array.isArray(seduta?.votes) ? seduta.votes : [];
-  const sedutaInterventions = Array.isArray(seduta?.interventions)
-    ? seduta.interventions
-    : [];
   const storiaDelibere = storiaSiblings.filter(
     (s) => s.category === "delibera",
   );
@@ -196,6 +202,12 @@ export function SedutaDetail() {
     <div className="session-detail-page civic-wrap">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <SessionReturnLink key={routeId} />
+        {hasPublicReference && (
+          <CivicRecordLink
+            recordId={`seduta:${reviewedSession.id}`}
+            title={reviewedSession.title.value ?? "la seduta"}
+          />
+        )}
         {reviewedSession?.provenance && (
           <SessionShareLink key={reviewedSession.id} sessionId={reviewedSession.id} />
         )}
@@ -221,6 +233,7 @@ export function SedutaDetail() {
             type="article"
           />
           <CouncilSessionV0Detail session={staticSession} />
+          {reviewedSession?.provenance && <ArchiveLink session={reviewedSession.id} />}
           <SessionProposalLinks sessionId={staticSession.id} />
         </>
       ) : isLoading ? (
@@ -289,6 +302,12 @@ export function SedutaDetail() {
               )}
               <div className="pt-1">
                 <AlboLink />
+                {seduta.publicId && (
+                  <CivicPublicationLink
+                    publicId={seduta.publicId}
+                    title={seduta.oggetto}
+                  />
+                )}
               </div>
             </div>
           </header>
@@ -361,96 +380,7 @@ export function SedutaDetail() {
             </>
           )}
 
-          <div className="mb-6 flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-              <MessageSquare className="h-4 w-4" />
-            </span>
-            <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
-              Resoconto stenografico
-            </h2>
-          </div>
-
-          {seduta.summary && (
-            <details className="mb-4 border-y border-border text-sm">
-              <summary className="min-h-11 cursor-pointer py-3 font-semibold">Sintesi della seduta</summary>
-              <p className="whitespace-pre-line pb-4 leading-relaxed">{seduta.summary}</p>
-            </details>
-          )}
-
-          {sedutaInterventions.length > 0 ? (
-            <ol className="relative space-y-6 border-l-2 border-border pl-6">
-              {sedutaInterventions.map((intervento) => (
-                <li key={intervento.id} className="relative">
-                  <span className="absolute -left-[2.05rem] flex h-8 w-8 items-center justify-center rounded-full border-4 border-background bg-brand/10 text-brand">
-                    <User className="h-4 w-4" />
-                  </span>
-                  <details className="border-b border-border">
-                    <summary className="min-h-11 cursor-pointer py-2 marker:text-primary">
-                      <span className="font-display font-bold text-foreground">
-                        {intervento.speakerName}
-                      </span>
-                      {intervento.speakerRole && (
-                        <span className="ml-2 text-xs text-muted-foreground">
-                          {intervento.speakerRole}
-                        </span>
-                      )}
-                    </summary>
-                    <p className="pb-4 text-sm leading-relaxed text-foreground/90 whitespace-pre-line">
-                      {intervento.content}
-                    </p>
-                  </details>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <Empty className="border bg-muted/20">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <FileText />
-                </EmptyMedia>
-                <EmptyTitle className="font-display">
-                  Resoconto non disponibile
-                </EmptyTitle>
-                <EmptyDescription>
-                  Il resoconto stenografico non è ancora stato pubblicato per
-                  questa seduta.
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          )}
-
-          {sedutaVotes.length > 0 && (
-            <>
-              <div className="mt-10 mb-6 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <Vote className="h-4 w-4" />
-                </span>
-                <h2 className="text-xl md:text-2xl font-display font-bold tracking-tight">
-                  Esito delle votazioni
-                </h2>
-              </div>
-              <ul className="space-y-2">
-                {sedutaVotes.map((v) => (
-                  <li key={v.officialId}>
-                    <Link
-                      href={`/amministratori/${v.officialId}`}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border/60 p-3 transition-colors hover:border-brand/40"
-                    >
-                      <span className="text-sm font-medium text-foreground">
-                        {v.name}
-                      </span>
-                      <Badge
-                        variant={VOTE_VARIANTS[v.vote] ?? "outline"}
-                        className="capitalize shrink-0"
-                      >
-                        {v.vote}
-                      </Badge>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
+          <ArchiveLink />
 
           {/* Storia collegata — contratti, PNRR e atti fratelli */}
           {hasStoria && (

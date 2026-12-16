@@ -34,6 +34,8 @@
 /beni-confiscati/*    /index.html    200
 /accesso-civico    /accesso-civico/    301
 /accesso-civico/*    /index.html    200
+/presidi    /presidi/    301
+/presidi/*    /index.html    200
 /monitoraggio    /monitoraggio/    301
 /monitoraggio/*    /index.html    200
 /promessometro    /promessometro/    301
@@ -75,6 +77,8 @@
 /atlante-territoriale    /atlante-territoriale/    301
 /atlante-territoriale/*    /index.html    200
 /atlante-elettorale    /atlante-elettorale/    301
+/calendario-civico    /calendario-civico/    301
+/calendario-civico/*    /index.html    200
 /atlante-notturno    /atlante-notturno/    301
 /atlante-elettorale/*    /index.html    200
 /atlante-notturno/*    /index.html    200
@@ -96,3 +100,5 @@
 /iscrizioni/*    /index.html    200
 /guida    /guida/    301
 /guida/*    /index.html    200
+/archivio-sedute    /index.html    200
+/archivio-sedute/*    /index.html    200

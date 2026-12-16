@@ -6,9 +6,10 @@ import { Card } from "@/components/ui/card";
 
 type CivicMonitorReturnProps = {
   context: string;
+  percorso?: "riuso" | "contratto";
 };
 
-export function CivicMonitorReturn({ context }: CivicMonitorReturnProps) {
+export function CivicMonitorReturn({ context, percorso }: CivicMonitorReturnProps) {
   return (
     <Card className="mt-5 flex flex-col gap-3 border-brand/20 bg-brand/5 p-3 sm:p-4 md:flex-row md:items-center md:justify-between">
       <div className="flex items-start gap-3">
@@ -18,6 +19,17 @@ export function CivicMonitorReturn({ context }: CivicMonitorReturnProps) {
         <div>
           <p className="text-sm font-semibold">Parte del Monitor civico</p>
           <p className="mt-1 text-sm text-muted-foreground">{context}</p>
+          {percorso && (
+            <Link
+              className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
+              href={"/presidi?vista=schede&percorso=" + percorso}
+            >
+              {percorso === "riuso"
+                ? "Segui le verifiche sul riuso"
+                : "Segui i controlli sull’appalto"}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
       <Button

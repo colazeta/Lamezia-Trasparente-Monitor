@@ -171,7 +171,7 @@ export function BeniConfiscati() {
           schede separano ciò che è documentato, ciò che resta da verificare e
           ciò che può essere pubblicato come posizione cartografica.
         </p>
-        <CivicMonitorReturn context="Le schede sui beni confiscati alimentano la memoria civica del Monitor e possono collegarsi ad atti, requisiti di legalità e fonti pubbliche." />
+        <CivicMonitorReturn percorso="riuso" context="Le schede sui beni confiscati alimentano la memoria civica del Monitor e possono collegarsi ad atti, requisiti di legalità e fonti pubbliche." />
       </div>
 
       <DocumentedConfiscatedAssetsRegistry />

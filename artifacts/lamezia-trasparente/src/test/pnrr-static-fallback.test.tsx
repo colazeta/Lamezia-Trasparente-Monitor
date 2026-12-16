@@ -54,22 +54,22 @@ describe("PNRR page static feed", () => {
     expect(window.location.search).toContain("tema=sport");
   });
 
-  it("locates 47 verified acts for twelve projects and filters by year", () => {
+  it("locates 48 verified acts for twelve projects and filters by year", () => {
     window.history.replaceState({}, "", "/pnrr?vista=liquidazioni");
     renderCivic(<Router><Pnrr /></Router>);
     expect(screen.getByRole("status")).toHaveTextContent("12 progetti visualizzati");
     const list = screen.getByRole("region", { name: "Atti di liquidazione" });
-    expect(within(list).getAllByRole("listitem")).toHaveLength(47);
+    expect(within(list).getAllByRole("listitem")).toHaveLength(48);
     fireEvent.click(within(list).getByRole("button", { name: "2026" }));
     expect(window.location.search).toContain("anno=2026");
     const cups = new Set(Array.from(list.querySelectorAll("li a[href^='/pnrr/']")).map(a => a.getAttribute("href")));
     expect(screen.getByRole("status")).toHaveTextContent(cups.size+" progetti visualizzati");
-    expect(list.querySelectorAll("li").length).toBe(20);
+    expect(list.querySelectorAll("li").length).toBe(21);
     expect(Array.from(list.querySelectorAll("time")).every(t=>t.dateTime.startsWith("2026"))).toBe(true);
     expect(within(list).getByText(/64.816,16/)).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
     expect(window.location.search).toBe("?vista=liquidazioni");
-    expect(within(list).getAllByRole("listitem")).toHaveLength(47);
+    expect(within(list).getAllByRole("listitem")).toHaveLength(48);
   });
 
   it("keeps municipal project sheets visible when the runtime API fails", () => {
@@ -288,6 +288,40 @@ describe("PNRR page static feed", () => {
     ] }).events.some((event) => event.href === `${unexpected.url}?other=1`)).toBe(true);
   });
 
+  it("shows the Nike engineering expense without labelling it works or payment", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
+    const event = buildPnrrEvidenceTimeline(source).events.find((item) => item.id === "albo-nike-survey-2026-4080");
+    expect(event).toMatchObject({
+      kind: "albo_publication",
+      date: "2026-12-11",
+      href: expect.stringContaining("/display/292547?"),
+      description: expect.stringMatching(/5[.]?490,00 .*CIG B4A8CE6CE1.*non un SAL.*non attesta l’avvenuto pagamento/),
+    });
+    const location = memoryLocation({ path: `/pnrr/${source.cup}` });
+    renderCivic(<Router hook={location.hook}><Pnrr /></Router>);
+    const ledger = screen.getByRole("region", { name: "Contratti e spese del progetto" });
+    expect(within(ledger).getByRole("link", { name: /Albo 2026\/4080/ })).toHaveAttribute("href", event?.href);
+    expect(ledger).toHaveTextContent(/Indagini e rilievi per la progettazione.*5[.]?490,00/);
+  });
+
+  it("distinguishes the Nike building handover and signature from exterior works", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
+    const events = buildPnrrEvidenceTimeline(source).events.filter((event) => event.id.startsWith("nike-building-"));
+    expect(events.map(({ kind, date }) => [kind, date])).toEqual([
+      ["contract_signature", "2026-02-06"],
+      ["contract_handover", "2025-06-17"],
+    ]);
+    expect(events[0].description).toMatch(/21934.*registrato il 9 febbraio.*Non è il contratto delle opere esterne/);
+    expect(events[1].description).toMatch(/prima della stipula.*né l’apertura/);
+    for (const event of events) {
+      expect(event.href).toMatch(/\/display\/290771\?p_p_state=pop_up$/);
+      expect(event.sourceLabel).toContain("303/2026, pag. 3");
+    }
+    expect(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((project) => project.cup !== source.cup)
+      .some((project) => buildPnrrEvidenceTimeline(project).events.some((event) => event.id.startsWith("nike-building-"))))
+      .toBe(false);
+  });
+
   it.each([
     ["C86F24000150006", "/2094442"],
     ["C81B21003510001", "quartiere-anzaro-pnrr-m5c2i2-3-pinqua"],
@@ -350,7 +384,10 @@ describe("PNRR page static feed", () => {
     expect(milestone("contract_handover")).toBeLessThan(milestone("contract_signature"));
     expect(events.filter((event) => event.kind === "municipal_attachment" && event.href?.includes("1336_prop_2025_2213_1"))).toEqual([]);
     const unrelated = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
-    expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) => event.kind === "contract_signature" || event.kind === "contract_advance_liquidation")).toBe(false);
+    expect(buildPnrrEvidenceTimeline(unrelated).events.some((event) =>
+      (event.kind === "contract_signature" || event.kind === "contract_advance_liquidation") &&
+      (event.id.includes("A01B55677B") || event.href?.includes("1336_prop_2025_2213_1")),
+    )).toBe(false);
   });
 
   it("keeps San Teodoro tourism project approvals and single-building signature distinct", () => {
@@ -372,6 +409,21 @@ describe("PNRR page static feed", () => {
     expect(events.some((event) => event.kind === "contract_handover")).toBe(false);
     const roads = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C81B21003460001")!;
     expect(buildPnrrEvidenceTimeline(roads).events.some((event) => event.id.includes("san-teodoro-tourism"))).toBe(false);
+  });
+
+  it("distinguishes the municipal Renda reporting decision from the conflicting attachment and the Riga project", () => {
+    const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C88C22000350006")!;
+    const riga = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C83I22000170006")!;
+    const eventId = "municipal-reporting-renda-rg1975";
+    expect(buildPnrrEvidenceTimeline(source).events.filter(({ id }) => id === eventId)).toEqual([
+      expect.objectContaining({
+        kind: "municipal_attachment",
+        date: "2026-12-07",
+        href: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/290202?p_p_state=pop_up",
+        description: expect.stringMatching(/CUP diverso.*non attesta l’accettazione.*né l’apertura al pubblico/),
+      }),
+    ]);
+    expect(buildPnrrEvidenceTimeline(riga).events.some(({ id }) => id === eventId)).toBe(false);
   });
 
   it("dates Mitoio's award and landscape review costs without certifying later stages", () => {
@@ -433,7 +485,8 @@ describe("PNRR page static feed", () => {
 
   it("does not assign a PINQuA works handover to other projects", () => {
     const source = LAMEZIA_PNRR_STATIC_VIEW.projects.find((project) => project.cup === "C86F24000150006")!;
-    expect(buildPnrrEvidenceTimeline(source).events.some((event) => event.kind === "contract_handover")).toBe(false);
+    expect(buildPnrrEvidenceTimeline(source).events.filter((event) => event.kind === "contract_handover").map((event) => event.id))
+      .toEqual(["nike-building-contract_handover"]);
   });
 
   it.each([
@@ -460,6 +513,13 @@ describe("PNRR page static feed", () => {
     expect(context).toHaveTextContent("Progetto esecutivo approvato");
     expect(context).toHaveTextContent(budget);
     expect(context).toHaveTextContent(exteriorCup);
+    const building = LAMEZIA_PNRR_STATIC_VIEW.projects.find((p) => p.cup === cup)!;
+    expect(within(context).getByRole("link", { name: /Temi e luoghi/ })).toHaveAttribute(
+      "href", "/temi?rif=progetto%3A" + exteriorCup,
+    );
+    expect(screen.getByTestId(`pnrr-dossier-${building.id}`).querySelector('a[href^="/temi?"]')).toHaveAttribute(
+      "href", "/temi?rif=progetto%3Apnrr%3A" + building.sourceId,
+    );
     expect(context).not.toHaveTextContent("C86F25000170004");
     expect(context).toHaveTextContent("distinto dall’edificio finanziato dal PNRR");
     expect(context).toHaveTextContent(/non indica quando il nido aprirà né quando inizieranno le iscrizioni/);
