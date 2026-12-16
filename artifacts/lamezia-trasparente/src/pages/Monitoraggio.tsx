@@ -21,8 +21,6 @@ import {
   ClipboardList,
   ShieldCheck,
   FileQuestion,
-  Scale,
-  Database,
 } from "lucide-react";
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
@@ -67,94 +65,72 @@ const ASSESSMENT_META: Record<
 const HUB_MODULES = [
   {
     id: "presidi",
-    title: "Quali controlli spettano al Comune",
-    label: "Presìdi comunali",
+    title: "Quali controlli spettano al Comune?",
     links: [
-      { href: "/presidi", label: "Esplora i controlli" },
-      { href: "/presidi?vista=casi&stato=da_verificare", label: "Casi da chiarire" },
+      { href: "/presidi", label: "Presìdi comunali" },
+      {
+        href: "/presidi?vista=casi&stato=da_verificare",
+        label: "Casi da chiarire",
+      },
     ],
-    status: "Dati e documenti",
-    description: "Confronta date, atti e seguiti per ogni caso.",
     icon: ShieldCheck,
   },
   {
     id: "criticita-pubbliche",
-    title: "Cosa è stato segnalato",
-    label: "Criticità pubbliche",
-    links: [{ href: "/criticita-pubbliche", label: "Apri registro" }],
-    status: "Manuale + redazionale",
-    description:
-      "Segnali civici e bisogni di verifica raccolti come punti di attenzione, non come conclusioni autonome.",
+    title: "Quali problemi sono stati segnalati?",
+    links: [{ href: "/criticita-pubbliche", label: "Criticità pubbliche" }],
     icon: MessageSquareWarning,
   },
   {
     id: "programma-sotto-verifica",
-    title: "Cosa era stato promesso",
-    label: "Programma sotto verifica",
-    links: [{ href: "/promessometro", label: "Apri il programma" }],
-    status: "Programma elettorale 2025",
-    description:
-      "Leggi le proposte di Mario Murone e delle liste collegate e scopri quali atti cercare per verificarne l’attuazione.",
+    title: "A che punto sono le promesse del 2025?",
+    links: [
+      {
+        href: "/promessometro",
+        label: "Programma di Mario Murone e liste collegate",
+      },
+    ],
     icon: ListChecks,
   },
   {
     id: "atti-prodotti",
-    title: "Quali atti sono stati prodotti",
-    label: "Delibere e Albo",
+    title: "Cosa ha deciso il Comune?",
     links: [
       { href: "/delibere", label: "Delibere" },
       { href: "/albo/", label: "Albo Pretorio" },
     ],
-    status: "automatico da fonti pubbliche",
-    description:
-      "Delibere, pubblicazioni e documenti amministrativi da usare come fonte primaria per ogni verifica civica.",
     icon: Gavel,
   },
   {
     id: "risorse-affidamenti",
-    title: "Quali risorse e affidamenti sono collegati",
-    label: "Contratti, incarichi e PNRR",
+    title: "Come vengono spesi i fondi pubblici?",
     links: [
       { href: "/contratti", label: "Contratti" },
-      { href: "/incarichimetro", label: "Incarichimetro" },
+      { href: "/incarichimetro", label: "Incarichi e consulenze" },
       { href: "/pnrr", label: "PNRR" },
     ],
-    status: "misto automatico + indicatori",
-    description:
-      "Affidamenti, incarichi e progetti PNRR letti come contesto documentale e segnali da verificare sulle fonti.",
     icon: ClipboardList,
   },
   {
     id: "memoria-civica",
-    title: "Quale memoria civica e istituzionale va conservata",
-    label: "Legalità e beni confiscati",
+    title: "Legalità e beni confiscati",
     links: [
       { href: "/legalita", label: "Legalità" },
       { href: "/beni-confiscati", label: "Beni confiscati" },
     ],
-    status: "Redazionale + fonti",
-    description:
-      "Percorsi su legalità, requisiti di trasparenza, riuso civico e memoria istituzionale con cautele esplicite.",
     icon: ShieldCheck,
   },
   {
     id: "cosa-manca",
-    title: "Cosa manca e può essere richiesto",
-    label: "Accesso civico",
-    links: [{ href: "/accesso-civico", label: "Apri modulo" }],
-    status: "strumento assistito",
-    description:
-      "Generatore e registro operativo per trasformare data gap e documenti non rintracciati in richieste verificabili.",
+    title: "Manca un documento?",
+    links: [
+      {
+        href: "/accesso-civico",
+        label: "Prepara una richiesta di accesso civico",
+      },
+    ],
     icon: FileQuestion,
   },
-];
-
-const RELATION_HINTS = [
-  "criticità pubblica ↔ promessa programmatica",
-  "promessa ↔ delibera, pubblicazione, contratto o progetto PNRR",
-  "criticità ↔ richiesta di accesso civico",
-  "evento di memoria civica ↔ bene confiscato, delibera o requisito di legalità",
-  "incarico o affidamento ↔ promessa, criticità o fonte metodologica",
 ];
 
 function formatDate(value: string | null | undefined) {
@@ -165,7 +141,7 @@ function formatDate(value: string | null | undefined) {
 }
 
 export function Monitoraggio() {
-  const { data, isLoading } = useListMonitoringReports(undefined, {
+  const { data, isLoading, isError } = useListMonitoringReports(undefined, {
     query: { queryKey: getListMonitoringReportsQueryKey() },
   });
 
@@ -173,156 +149,88 @@ export function Monitoraggio() {
 
   return (
     <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
-      <div
-        data-tour="monitoring-intro"
-        className="mb-8 flex flex-wrap items-start justify-between gap-4"
-      >
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-brand">
-            <Telescope className="h-5 w-5" />
-            <span className="font-mono text-xs uppercase tracking-wider">
-              Monitor civico hub
-            </span>
-          </div>
-          <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
-            Monitor civico
-          </h1>
-          <p className="max-w-3xl text-muted-foreground">
-            La rotta <code>/monitoraggio</code> resta il punto di ingresso
-            generale: collega fonti pubbliche, segnalazioni, programma sotto
-            verifica, atti, risorse e memoria civica senza formulare accuse
-            autonome o sostituire le fonti ufficiali.
-          </p>
-        </div>
-        <Button
-          data-tour="monitoring-new"
-          asChild
-          variant="brand"
-          className="gap-2"
-        >
-          <Link href="/monitoraggio/nuovo">
-            <Plus className="h-4 w-4" />
-            Crea un report
+      <header data-tour="monitoring-intro" className="mb-6">
+        <h1 className="civic-title">Monitor civico</h1>
+        <p className="mt-2 max-w-3xl text-muted-foreground">
+          Scegli una domanda e confronta gli atti del Comune. Le segnalazioni
+          vanno verificate sulle fonti ufficiali e non dimostrano responsabilità
+          individuali.
+        </p>
+        <div className="mt-2 flex flex-wrap gap-x-6 text-sm font-semibold text-primary">
+          <a
+            href="#monitor-civico-report"
+            className="inline-flex min-h-11 items-center gap-2 hover:underline"
+          >
+            Report civici <ArrowRight size={16} aria-hidden />
+          </a>
+          <Link
+            href="/metodologia"
+            className="inline-flex min-h-11 items-center hover:underline"
+          >
+            Fonti e cautele
           </Link>
-        </Button>
-      </div>
+        </div>
+      </header>
 
-      <section aria-labelledby="monitor-civico-moduli" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2
-              id="monitor-civico-moduli"
-              className="font-display text-2xl font-bold tracking-tight"
+      <nav aria-labelledby="monitor-civico-moduli">
+        <h2 id="monitor-civico-moduli" className="sr-only">
+          Scegli una domanda
+        </h2>
+        <ul className="divide-y divide-border border-y border-border">
+          {HUB_MODULES.map(({ id, title, icon: Icon, links }) => (
+            <li
+              key={id}
+              id={id}
+              className="grid scroll-mt-24 gap-x-6 py-3 md:grid-cols-2 md:items-center"
             >
-              Moduli collegati
-            </h2>
-            <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-              Ogni scheda indica lo stato del modulo e il tipo di collegamento
-              previsto. Le relazioni sono documentali: evidenziano indicatori,
-              data gap e bisogni di verifica, non responsabilità individuali.
-            </p>
-          </div>
-          <Button asChild variant="outline" size="sm">
-            <Link href="/metodologia">Fonti e cautele</Link>
-          </Button>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {HUB_MODULES.map((module) => {
-            const Icon = module.icon;
-            return (
-              <Card
-                key={module.id}
-                id={module.id}
-                className="flex h-full flex-col gap-4 p-5"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="rounded-2xl bg-brand/10 p-3 text-brand">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <Badge variant="outline" className="text-[11px]">
-                    {module.status}
-                  </Badge>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {module.title}
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-bold">
-                    {module.label}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {module.description}
-                  </p>
-                </div>
-                <div className="mt-auto flex flex-wrap gap-2 pt-1">
-                  {module.links.map((link, index) => (
-                    <Button
-                      key={link.href}
-                      asChild
-                      size="sm"
-                      variant={index === 0 ? "outline" : "ghost"}
-                    >
-                      <Link href={link.href}>{link.label}</Link>
-                    </Button>
-                  ))}
-                </div>
-              </Card>
-            );
-          })}
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="monitor-civico-relazioni"
-        className="mt-8 grid gap-4 rounded-2xl border border-border bg-muted/30 p-5 md:grid-cols-[1.2fr_0.8fr]"
-      >
-        <div>
-          <div className="flex items-center gap-2 text-brand">
-            <Database className="h-4 w-4" aria-hidden="true" />
-            <h2
-              id="monitor-civico-relazioni"
-              className="font-display text-xl font-bold"
-            >
-              Relazioni previste per le prossime versioni
-            </h2>
-          </div>
-          <p className="mt-2 text-sm text-muted-foreground">
-            La versione pubblica usa collegamenti manuali e percorsi di navigazione. Le
-            relazioni dati restano predisposte come tracce di lavoro per
-            collegare criticità, promesse, atti, incarichi, PNRR, accesso civico
-            e memoria istituzionale.
-          </p>
-        </div>
-        <ul className="space-y-2 text-sm text-muted-foreground">
-          {RELATION_HINTS.map((hint) => (
-            <li key={hint} className="flex gap-2">
-              <Scale className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-              <span>{hint}</span>
+              <h3 className="flex items-start gap-3 text-lg font-bold leading-snug">
+                <Icon
+                  className="mt-1 h-5 w-5 shrink-0 text-primary"
+                  aria-hidden
+                />
+                {title}
+              </h3>
+              <div className="flex flex-wrap gap-x-5 pl-8 md:pl-0">
+                {links.map(({ href, label }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                  >
+                    {label}{" "}
+                    <ArrowRight className="shrink-0" size={15} aria-hidden />
+                  </Link>
+                ))}
+              </div>
             </li>
           ))}
         </ul>
-      </section>
+      </nav>
 
       <section
         aria-labelledby="monitor-civico-report"
         className="mt-10"
         data-tour="monitoring-phases"
       >
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2
-              id="monitor-civico-report"
-              className="font-display text-2xl font-bold tracking-tight"
-            >
-              Report civici già disponibili
-            </h2>
-            <p className="mt-2 max-w-3xl text-muted-foreground">
-              I report in stile Monithon restano in questa pagina come
-              sottosezione operativa: analisi desk, valutazione di efficacia e
-              impatto sui risultati, sempre con verifica sulle fonti.
-            </p>
-          </div>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h2
+            id="monitor-civico-report"
+            tabIndex={-1}
+            className="scroll-mt-24 font-display text-2xl font-bold tracking-tight"
+          >
+            Report civici
+          </h2>
+          <Button
+            data-tour="monitoring-new"
+            asChild
+            variant="brand"
+            className="min-h-11 gap-2"
+          >
+            <Link href="/monitoraggio/nuovo">
+              <Plus className="h-4 w-4" aria-hidden />
+              Crea un report
+            </Link>
+          </Button>
         </div>
 
         {isLoading ? (
@@ -331,6 +239,10 @@ export function Monitoraggio() {
               <Skeleton key={i} className="h-44 w-full rounded-2xl" />
             ))}
           </div>
+        ) : isError && reports.length === 0 ? (
+          <p role="status">
+            Report temporaneamente non disponibili. Riprova più tardi.
+          </p>
         ) : reports.length === 0 ? (
           <Empty>
             <EmptyHeader>

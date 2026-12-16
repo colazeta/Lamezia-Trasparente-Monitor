@@ -580,11 +580,12 @@ function AlboArchive({
   }
 
   return (
-    <section className="mt-8" aria-labelledby="archivio-corrente-heading">
+    <section className="mt-5" aria-labelledby="archivio-corrente-heading">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           <span className="text-sm font-semibold text-primary">
-            Archivio civico · {formatCivicDate(retrievedAt)}
+            Atti raccolti il {formatCivicDate(retrievedAt)} · non l’elenco
+            corrente
           </span>
           <h2
             id="archivio-corrente-heading"
@@ -592,14 +593,14 @@ function AlboArchive({
             tabIndex={-1}
             className="mt-2 scroll-mt-24 text-2xl font-bold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-primary md:text-3xl"
           >
-            Cerca negli atti disponibili
+            Cerca in archivio
           </h2>
           <p
             className="mt-2 text-sm leading-6 text-muted-foreground"
             aria-live="polite"
             aria-atomic="true"
           >
-            {filteredCount} di {totalAvailable} record pubblici mostrati.
+            {filteredCount} di {totalAvailable} atti in archivio.
           </p>
         </div>
         <a
@@ -608,7 +609,7 @@ function AlboArchive({
           rel="noreferrer"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
         >
-          Fonte dell’archivio del monitor
+          Fonte dell’archivio
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
@@ -953,9 +954,9 @@ export function Albo() {
       <div className="civic-wrap civic-directory albo-page">
         <header className="civic-directory-head albo-header">
           <div className="max-w-3xl">
-            <h1 className="civic-title">Cosa è successo nell&apos;Albo</h1>
+            <h1 className="civic-title">Albo pretorio</h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              L’archivio mostra gli atti raccolti, non l’elenco corrente.
+              Per gli atti in corso e gli allegati fa fede il portale comunale.
             </p>
           </div>
           <div className="albo-actions">
@@ -971,31 +972,9 @@ export function Albo() {
                 aria-label="Cerca nell’archivio civico"
               >
                 <Search size={16} aria-hidden />
-                Cerca atti
+                Cerca in archivio
               </a>
             </Button>
-            <Button asChild variant="outline" className="min-h-11">
-              <Link href="/delibere?fonte=albo">
-                <FileText size={16} aria-hidden />
-                Delibere dall’Albo
-              </Link>
-            </Button>
-            {!configuredApiBaseUrl && (
-              <Link
-                href="/contratti"
-                className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
-              >
-                Esplora i contratti pubblici
-                <ArrowRight size={16} aria-hidden />
-              </Link>
-            )}
-            <FeedSubscribeButton
-              feedPath="/feeds/albo.xml"
-              title="Albo Pretorio Civico - Lamezia Trasparente"
-              variant="ghost"
-              label="RSS"
-              className="min-h-11 text-primary"
-            />
           </div>
         </header>
 
@@ -1049,6 +1028,36 @@ export function Albo() {
           }
           onSelect={openItem}
         />
+
+        <nav
+          aria-label="Altri strumenti dell’Albo"
+          className="my-4 flex flex-wrap items-center gap-x-5 border-y border-border text-sm font-semibold text-primary"
+        >
+          <Link
+            href="/delibere?fonte=albo"
+            className="inline-flex min-h-11 items-center gap-1 hover:underline"
+          >
+            <FileText size={16} aria-hidden />
+            Delibere dall’Albo
+          </Link>
+
+          {!configuredApiBaseUrl && (
+            <Link
+              href="/contratti"
+              className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            >
+              Esplora i contratti pubblici
+              <ArrowRight size={16} aria-hidden />
+            </Link>
+          )}
+          <FeedSubscribeButton
+            feedPath="/feeds/albo.xml"
+            title="Albo Pretorio Civico - Lamezia Trasparente"
+            variant="ghost"
+            label="RSS"
+            className="min-h-11 text-primary"
+          />
+        </nav>
 
         <CivicServiceNotices now={noticeDate} />
 
