@@ -11,7 +11,7 @@ case "$kind" in albo|jcitygov|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsu
 exact_recovery=false
 case "$kind" in opendata|climate|pnrr|anac) exact_recovery=true ;; esac
 prefix="data/refresh-${kind}-"
-details_only=false
+delivery_note=""
 
 for snapshot_path in "$@"; do
   case "$kind:$snapshot_path" in
@@ -82,7 +82,7 @@ if [[ "$kind" == "anac" ]]; then
     git update-index --cacheinfo "100644,$blob,$tracked"
     title="ANAC · schede CIG puntuali, censimento comunale invariato"
     echo "::warning::ANAC monthly scan failed. Only verified CIG changes are eligible."
-    details_only=true
+    delivery_note=$'\n## Human Decision Ledger\nMonthly ANAC archives unavailable. Review only point API changes. Census and archive dates remain unchanged.'
   fi
   # Acquisition timestamps change twice a day even when coverage and every
   # procurement field are identical. Keep them intact in the proposed files.
@@ -198,7 +198,7 @@ issue_number=1649
 if [[ "$kind" == "civic" ]]; then issue_number=1655; fi
 if [[ "$kind" == "climate" || "$kind" == "opendata" ]]; then issue_number=1803; fi
 cat > "$body_file" <<EOF
-Related to #$issue_number.
+Related to #$issue_number.$delivery_note
 
 Proposes the generated $kind snapshot; it is not yet published. Source metadata,
 coverage limitations, degraded acquisition states and privacy gates are preserved.
@@ -208,9 +208,6 @@ Validation: the acquisition workflow completed its preceding checks; CI,
 PR hook guard and static fallback smoke are explicitly dispatched for this head.
 Review the source changes and required checks before merging. No protected-main bypass.
 EOF
-if [[ "${details_only:-false}" == "true" ]]; then
-  printf '\nMonthly ANAC archives unavailable. Only point API details changed. Census and archive dates remain unchanged.\n' >> "$body_file"
-fi
 if ! pr_url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "$title" --body-file "$body_file")"; then
   compare_url="https://github.com/$GITHUB_REPOSITORY/compare/main...$branch"
   echo "::error::PR creation failed; the proposal remains on $branch. Check the repository Actions PR-creation policy."
