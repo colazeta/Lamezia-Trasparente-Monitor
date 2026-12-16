@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(97);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(98);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -806,6 +806,38 @@ describe("councilSessionV0", () => {
     );
     expect(session?.contextResearch.searchNote).toMatch(
       /Parallel Search.*2026\/4110.*14 dicembre 2026.*non esclude pubblicazioni successive/is,
+    );
+  });
+
+  it("materializes the V Commission session of 17 December from publication 2026/4141", () => {
+    const session = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-294084-commissione-v-2026-12-17",
+    );
+
+    expect(session?.scheduledAt.value).toBe("2026-12-17T09:30:00+01:00");
+    expect(session?.agenda.value).toEqual([
+      "Riordino e ampliamento dei cimiteri cittadini. Audizione dell'assessore Gennaro Gianturco.",
+    ]);
+    expect(session?.sessionStatus.value).toBe("non_verificata");
+    expect(session?.provenance).toMatchObject({
+      publicationNumber: "2026/4141",
+      documentSha256:
+        "9f0e30f09dcb86dd0576f6480a8f3efb5237163474fbe294c77f24e943eb559b",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/9f0e30f09dcb86dd0576f6480a8f3efb5237163474fbe294c77f24e943eb559b.pdf",
+    });
+    expect(session?.provenance?.sourceUrl).toContain("/display/294084");
+    expect(session?.provenance?.documentUrl).toContain("id=757398");
+    expect(session?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-16T17:31:42+01:00",
+        articles: [],
+        media: [],
+      }),
+    );
+    expect(session?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*2026\/4141.*17 dicembre 2026.*non esclude pubblicazioni successive/is,
     );
   });
 
