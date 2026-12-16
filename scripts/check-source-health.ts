@@ -47,6 +47,7 @@ interface CliOptions {
   repo?: string;
   warningRunsThreshold: number;
   skipUnconfiguredEndpoint?: boolean;
+  scheduledReport?: boolean;
 }
 
 export interface GitHubIssue {
@@ -81,8 +82,9 @@ const VOLATILE_ISSUE_LINE_PREFIXES = [
 
 function usage(): string {
   return [
-    "Usage: pnpm --dir scripts exec tsx check-source-health.ts [--audit-file <path> | --url <url>] [--dry-run]",
+    "Usage: pnpm --dir scripts exec tsx check-source-health.ts [--audit-file <path> | --url <url>] [--dry-run] [--scheduled-report]",
     "",
+    "  --scheduled-report         Read the seven public workflow histories in dry-run mode.",
     "Environment:",
     "  SOURCE_HEALTH_AUDIT_PATH   Path to a JSON audit file, used when --audit-file is omitted.",
     "  SOURCE_HEALTH_URL          URL for GET /healthz/sources, used when --url is omitted.",
@@ -119,6 +121,9 @@ export function parseArgs(argv: string[]): CliOptions {
     } else if (arg === "--url") {
       options.url = normalizeOptionalString(requiredValue(argv, (i += 1), arg));
       options.auditFile = undefined;
+    } else if (arg === "--scheduled-report") {
+      options.scheduledReport = true;
+      options.dryRun = true;
     } else if (arg === "--dry-run") {
       options.dryRun = true;
     } else if (arg === "--repo") {
@@ -474,6 +479,20 @@ async function createOrUpdateIssue(
 
 async function main(): Promise<void> {
   const options = parseArgs(process.argv.slice(2));
+  const scheduled =
+    process.env.GITHUB_EVENT_NAME === "schedule" &&
+    process.env.GITHUB_WORKFLOW_REF ===
+      "colazeta/Lamezia-Trasparente-Monitor/.github/workflows/source-health.yml@refs/heads/main";
+  if (scheduled || options.scheduledReport) {
+    const { publishHealth } = await import("./scheduledSourceHealth");
+    try {
+      await publishHealth(!scheduled || options.dryRun, githubRequest);
+    } catch (error) {
+      console.error("Scheduled source monitor:", formatErrorMessage(error));
+      process.exitCode = 1;
+    }
+    if (!options.auditFile && !options.url) return;
+  }
   if (!options.auditFile && !options.url) {
     console.warn("Source health not checked: no endpoint or audit file configured.");
     return;
