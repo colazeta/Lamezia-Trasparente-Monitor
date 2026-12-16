@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useGetOpendataFeedStatus, useListOpendataDatasets } from "@workspace/api-client-react";
+import { ispraWasteSnapshot } from "../data/ispraWasteSnapshot";
 import { Opendata } from "../pages/Opendata";
 import { LAMEZIA_CLIMATE_DATA, LAMEZIA_CLIMATE_LATEST_YEAR } from "../data/lameziaClimate";
 import { LAMEZIA_AIR_TRAFFIC_LATEST_YEAR } from "../data/lameziaAirTraffic";
@@ -728,9 +729,21 @@ describe("OpenData climate territory card", () => {
     const ispraUrl = new URL(ispra.getAttribute("href")!);
     expect(ispraUrl.hostname).toBe("www.catasto-rifiuti.isprambiente.it");
     expect(ispraUrl.searchParams.get("regid")).toBe("18079160");
-    expect(within(section).getByText("60,39% di raccolta differenziata nel 2025")).toBeVisible();
-    expect(within(section).getByText(/contro il 61,69% nel 2024/)).toBeVisible();
-    expect(within(section).getByText(/18[.]513,437 t differenziate su 30[.]654,457 t/)).toBeVisible();
+    const { current, previous, retrievedOn, sourceUpdatedOn, csvUrl, csvSha256 } = ispraWasteSnapshot;
+    const percent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const tonnes = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    expect(current.year).toBe(previous.year + 1);
+    for (const row of [current, previous]) {
+      expect(row.separatedTonnes / row.urbanTonnes * 100).toBeCloseTo(row.percent, 2);
+    }
+    expect(new URL(csvUrl).searchParams.get("regid")).toBe(ispraWasteSnapshot.catastoCode);
+    expect(csvSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(retrievedOn >= sourceUpdatedOn).toBe(true);
+    expect(ispra).toHaveAttribute("href", ispraWasteSnapshot.sourceUrl);
+    expect(within(section).getByText(`${percent.format(current.percent)}% di raccolta differenziata nel ${current.year}`)).toBeVisible();
+    expect(within(section).getByText((value) => value.includes(`contro il ${percent.format(previous.percent)}% nel ${previous.year}`))).toBeVisible();
+    expect(within(section).getByText((value) => value.includes(`${tonnes.format(current.separatedTonnes)} t differenziate su ${tonnes.format(current.urbanTonnes)} t`))).toBeVisible();
+    expect(section.querySelector("time")).toHaveAttribute("datetime", retrievedOn);
     expect(report).toHaveAttribute(
       "href", "https://www.lameziamultiservizi.it/wp-content/uploads/Relazione-sulla-gestione-2025-.pdf#page=12",
     );
