@@ -1,3 +1,4 @@
+import { feeds, inspect, report, replaceReport, publishHealth } from "./scheduledSourceHealth";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -456,4 +457,165 @@ test("configured inputs distinguish no observations from checked sources", async
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+const moment = Date.parse("2026-12-16T18:00:00Z");
+const at = (hours: number) => new Date(moment - hours * 3600000).toISOString();
+const success = {
+  id: 21,
+  event: "schedule",
+  head_branch: "main",
+  status: "completed",
+  conclusion: "success",
+  created_at: at(8),
+  updated_at: at(7),
+};
+const failed = {
+  ...success,
+  id: 22,
+  created_at: at(4),
+  updated_at: at(3),
+  conclusion: "failure",
+};
+
+test("scheduled monitor ignores PR successes and keeps the last failure during a retry", async () => {
+  const read = async (path: string) =>
+    path.endsWith("/jobs")
+      ? {
+          jobs: [
+            {
+              steps: [
+                {
+                  name: "Propose changed public series",
+                  conclusion: "failure",
+                },
+              ],
+            },
+          ],
+        }
+      : {
+          workflow_runs: [
+            success,
+            failed,
+            { ...success, id: 23, event: "pull_request", created_at: at(2) },
+            {
+              ...success,
+              id: 24,
+              created_at: at(1),
+              status: "in_progress",
+              conclusion: null,
+            },
+          ],
+        };
+  const row = await inspect(feeds[2], moment, read);
+  assert.equal(row.latest?.id, 24);
+  assert.equal(row.success?.id, 21);
+  assert.equal(row.alert, true);
+  assert.match(row.state, /proposta.*runs\/22/);
+});
+
+test("first scheduled cycle has a grace period, disabled and overdue flows alert", async () => {
+  const check = (age: number, state = "active") =>
+    inspect(feeds[1], moment, async (path) =>
+      path.endsWith(".yml")
+        ? { state, created_at: at(age) }
+        : { workflow_runs: [] },
+    );
+  assert.equal((await check(2)).alert, false);
+  assert.equal((await check(49)).alert, true);
+  assert.equal((await check(1, "disabled_manually")).alert, true);
+  const old = await inspect(feeds[2], moment, async (path) =>
+    path.endsWith(".yml")
+      ? { state: "active", created_at: at(100) }
+      : { workflow_runs: [{ ...success, created_at: at(40) }] },
+  );
+  assert.equal(old.alert, true);
+});
+
+test("a skipped reading is not a successful Albo observation", async () => {
+  const row = await inspect(feeds[0], moment, async (path) =>
+    path.endsWith("/jobs")
+      ? {
+          jobs: [
+            {
+              steps: [
+                {
+                  name: "Fetch current aggregate counts from the official Albo",
+                  conclusion: "skipped",
+                },
+              ],
+            },
+          ],
+        }
+      : { workflow_runs: [success] },
+  );
+  assert.equal(row.alert, true);
+  assert.match(row.state, /non confermata/);
+});
+
+test("metadata failures are isolated, private error text never reaches the register", async () => {
+  const result = await report(moment, async (path) => {
+    if (path.includes("anac-bdncp")) throw new Error("sensitive content");
+    if (path.endsWith("/jobs"))
+      return {
+        jobs: [
+          {
+            steps: [
+              {
+                name: "Fetch current aggregate counts from the official Albo",
+                conclusion: "success",
+              },
+            ],
+          },
+        ],
+      };
+    return { workflow_runs: [success] };
+  });
+  assert.equal(result.alerts.length, 1);
+  assert.doesNotMatch(result.markdown, /sensitive content/);
+  assert.match(result.markdown, /1 su 7/);
+  assert.equal(result.unavailable, false);
+});
+
+test("the tracker preserves manual text and refuses missing or repeated markers", async () => {
+  const body =
+    "Manual\n<!-- scheduled-health:start -->\nold\n<!-- scheduled-health:end -->\nFooter";
+  const expected = body.replace("old", "new");
+  assert.equal(replaceReport(body, "new"), expected);
+  assert.throws(() => replaceReport(body + body, "new"));
+  assert.throws(() => replaceReport("manual", "new"));
+  const writes: string[] = [];
+  const request = async (_path: string, init?: RequestInit) => {
+    if (init) writes.push(JSON.parse(String(init.body)).body);
+    return { body };
+  };
+  const build = async () => ({
+    markdown: "new",
+    alerts: [],
+    unavailable: false,
+  });
+  await publishHealth(true, request, build);
+  await publishHealth(false, request, async () => ({
+    ...(await build()),
+    markdown: "old",
+  }));
+  assert.deepEqual(writes, []);
+  await publishHealth(false, request, build);
+  assert.deepEqual(writes, [expected]);
+  await assert.rejects(
+    publishHealth(false, request, async () => ({
+      ...(await build()),
+      unavailable: true,
+    })),
+  );
+  assert.equal(writes.length, 1);
+});
+
+test("manual reports never sync issues and an all-source outage is visible", async () => {
+  assert.equal(parseArgs(["--scheduled-report"]).dryRun, true);
+  const result = await report(moment, async () => {
+    throw new Error("offline");
+  });
+  assert.equal(result.unavailable, true);
+  assert.equal(result.alerts.length, 7);
 });
