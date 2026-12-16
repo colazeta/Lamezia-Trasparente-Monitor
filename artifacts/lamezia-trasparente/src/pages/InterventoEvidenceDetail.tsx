@@ -9,6 +9,7 @@ import {
   EVIDENCE_STRENGTH_LABELS,
   useEvidenceIntervention,
 } from "@/lib/evidenceDirectory";
+import { topicsForEvidence } from "@/lib/civicEvidence";
 import "./evidence.css";
 
 const sections = {
@@ -117,6 +118,7 @@ export function InterventoEvidenceDetail() {
     );
   }
 
+  const relatedTopics = topicsForEvidence(item.primaryArea);
   return (
     <div className="civic-wrap evidence-page evidence-detail">
       <PageMeta
@@ -205,6 +207,23 @@ export function InterventoEvidenceDetail() {
                 <List values={item.capacityDataNeeds} />
               </Fact>
             </dl>
+            {relatedTopics.length > 0 && (
+              <nav aria-label="Temi collegati a Lamezia Terme">
+                <h3>Lo stesso tema a Lamezia Terme</h3>
+                <p>
+                  Consulta gli atti e le proposte locali. Il collegamento
+                  tematico non indica che il Comune abbia adottato o realizzato
+                  l’intervento studiato.
+                </p>
+                <ul>
+                  {relatedTopics.map(({ href, label }) => (
+                    <li key={href}>
+                      <Link href={href}>{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </Section>
           <Section id="strumenti">
             <dl>

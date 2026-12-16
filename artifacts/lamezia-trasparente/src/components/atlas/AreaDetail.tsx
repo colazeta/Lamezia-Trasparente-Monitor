@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ChartColumn,
   ChevronDown,
@@ -22,6 +22,7 @@ import { AtlasComparison } from "./AtlasComparison";
 import { locality } from "./AtlasSearch";
 
 type AreaProps = {
+  civic?: ReactNode;
   activeIndicator: AtlanteIndicatorDefinition;
   availableIndicators: AtlanteIndicatorDefinition[];
   official: boolean;
@@ -47,6 +48,7 @@ const chevronStyle =
   "ml-auto size-4 shrink-0 text-muted-foreground group-open:rotate-180";
 
 export function AreaDetail({
+  civic,
   official,
   pinned,
   onToggle,
@@ -154,6 +156,7 @@ export function AreaDetail({
           </p>
         </div>
 
+        {civic}
         <AtlasComparison
           active={activeIndicator}
           indicators={availableIndicators}

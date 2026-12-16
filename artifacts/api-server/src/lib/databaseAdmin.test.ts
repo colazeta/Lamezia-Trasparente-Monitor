@@ -174,6 +174,18 @@ describe("single-owner database boundary", () => {
     }
     expect(db.connect).not.toHaveBeenCalled();
   });
+  it("keeps legacy council rows outside the online inspection console", async () => {
+    owner();
+    const db = database();
+    for (const name of ["session_reports", "session_interventions", "official_votes"]) {
+      for (const suffix of ["", "/record?key=%7B%7D"]) {
+        const res = await request(db.app).get(`/api/admin/database/tables/${name}${suffix}`);
+        expect(res.status).toBe(403);
+        expect(res.headers["cache-control"]).toContain("no-store");
+      }
+    }
+    expect(db.connect).not.toHaveBeenCalled();
+  });
   it("does not inherit editorial authority", async () => {
     owner();
     session.userId = "user_editor2";

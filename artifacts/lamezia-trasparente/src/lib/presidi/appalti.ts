@@ -10,10 +10,53 @@ import {
   validateAnacAuthorityDiscoverySnapshot,
 } from "../anacAuthorityDiscovery";
 import { buildBdncpSearchUrl } from "../bdncp";
+import { fasiPerCig } from "./fattiContratti";
+import { gestione, inizioMandato } from "./periodi";
 import type { Misura } from "./tipi";
 
 const anac = "ANAC · elaborazione su dati CC BY-SA 4.0";
 const diretto = "AFFIDAMENTO DIRETTO";
+export type AmbitoMisure = "attuale" | "precedenti";
+
+// Il giorno di passaggio non fornisce l'ordine fra atto e insediamento.
+export function nelPeriodo(data: string | null, ambito?: AmbitoMisure) {
+  return !ambito || gestione(data).ambito === ambito;
+}
+
+// Si conserva la finestra degli stessi tre esercizi dell'archivio generale.
+// Il filtro precede tutti i rapporti, incluso il calcolo delle ricorrenze.
+export function coortiAnnuali<T>(
+  righe: T[],
+  data: (r: T) => string,
+  ambito?: AmbitoMisure,
+) {
+  const anni = [...new Set(righe.map((r) => data(r).slice(0, 4)))]
+    .sort()
+    .reverse()
+    .slice(0, 3);
+  const soglia = inizioMandato.slice(5).split("-").reverse().join("/");
+  return anni.flatMap((anno) => {
+    const coorte = righe.filter(
+      (r) => data(r).startsWith(anno) && nelPeriodo(data(r), ambito),
+    );
+    if (!coorte.length) return [];
+    const periodo =
+      ambito && inizioMandato.startsWith(anno)
+        ? anno +
+          (ambito === "attuale" ? " · dopo il " : " · prima del ") +
+          soglia
+        : anno;
+    return [{ periodo, coorte }];
+  });
+}
+
+export function intervallo(date: string[]) {
+  const ordinate = [...date].sort();
+  return ordinate[0] === ordinate.at(-1)
+    ? ordinate[0]
+    : ordinate[0] + " – " + ordinate.at(-1);
+}
+
 type Lotto = {
   operatore: string;
   cpv: string;
@@ -57,7 +100,12 @@ export function concentrazione(lotti: readonly Lotto[]) {
   };
 }
 
-function serie(anno: string, lotti: Lotto[], base: number): Misura[] {
+function serie(
+  periodo: string,
+  lotti: Lotto[],
+  base: number,
+  ambito?: AmbitoMisure,
+): Misura[] {
   const s = concentrazione(lotti);
   // A top-five share has no discriminatory value with five suppliers or fewer.
   if (!s || s.operatori <= 5) return [];
@@ -65,9 +113,13 @@ function serie(anno: string, lotti: Lotto[], base: number): Misura[] {
     fonte: anac + " · Incarichimetro",
     url: "/incarichimetro?vista=fornitori",
     osservata: fornitori.checkedAt,
-    periodo: anno,
+    periodo,
   };
-  const limite = `Campione di ${lotti.length} CIG su ${base} aggiudicazioni comunali rintracciate, ${s.operatori} operatori. Affidamenti diretti, CPV principale 50–99, oltre 0 e sotto 100.000 € aggiudicati. Solo società o enti identificabili, un operatore e un lotto osservato per gara. Fascia descrittiva, copertura variabile.`;
+  const limite =
+    `Campione di ${lotti.length} CIG su ${base} aggiudicazioni comunali rintracciate, ${s.operatori} operatori. Affidamenti diretti, CPV principale 50–99, oltre 0 e sotto 100.000 € aggiudicati. Solo società o enti identificabili, un operatore e un lotto osservato per gara. Fascia descrittiva, copertura variabile.` +
+    (ambito
+      ? " Si contano solo le aggiudicazioni del periodo indicato, anche per i confronti nello stesso anno o trimestre."
+      : "");
   return [
     {
       ...comune,
@@ -118,7 +170,7 @@ function serie(anno: string, lotti: Lotto[], base: number): Misura[] {
 
 const giorno = (value: string) => value.slice(0, 10);
 
-export function osservaAppalti(): Misura[] {
+export function osservaAppalti(ambito?: AmbitoMisure): Misura[] {
   requireSafeContractSnapshot(albo);
   const ente = validateAnacAuthorityDiscoverySnapshot(gare);
   if (
@@ -153,10 +205,6 @@ export function osservaAppalti(): Misura[] {
   const esecuzione = new Set(
     eventi.filter((r) => r.kind !== "design").map((r) => r.cig),
   );
-  const anni = [...new Set(aggiudicazioni.map((r) => r.awardDate!.slice(0, 4)))]
-    .sort()
-    .reverse()
-    .slice(0, 3);
   const selezione =
     "Solo CIG del Comune con aggiudicazione datata ed esito concorde nei due archivi ANAC. Copertura parziale, variabile per anno.";
   const operatori = new Map<string, Lotto>();
@@ -197,8 +245,11 @@ export function osservaAppalti(): Misura[] {
     });
   }
   for (const cig of duplicati) operatori.delete(cig);
-  for (const anno of anni) {
-    const coorte = aggiudicazioni.filter((r) => r.awardDate!.startsWith(anno));
+  for (const { periodo, coorte } of coortiAnnuali(
+    aggiudicazioni,
+    (r) => r.awardDate!,
+    ambito,
+  )) {
     const conProcedura = coorte.filter(
       (r) => registro.get(r.cig)?.procedureType,
     );
@@ -207,7 +258,7 @@ export function osservaAppalti(): Misura[] {
         ...base,
         scheda: "APP-08",
         osservata: giorno(esiti.generatedAt),
-        periodo: anno,
+        periodo,
         titolo: "Affidamenti diretti tra i CIG con procedura nota",
         valore: conProcedura.filter(
           (r) => registro.get(r.cig)?.procedureType === diretto,
@@ -221,32 +272,40 @@ export function osservaAppalti(): Misura[] {
     misure.push({
       ...base,
       scheda: "APP-02",
-      periodo: anno,
+      periodo,
       titolo: "CIG aggiudicati con almeno una data di stipula o esecuzione",
       valore: coorte.filter((r) => esecuzione.has(r.cig)).length,
       totale: coorte.length,
       unita: "CIG",
       limite:
         selezione +
-        " Anno di aggiudicazione, fasi osservate fino alla data di raccolta. I rapporti più recenti hanno meno tempo di osservazione. Non misura gli adempimenti dovuti.",
+        (ambito
+          ? " Conta la data di aggiudicazione. Si cercano le fasi fino alla raccolta anche se ricadono in un altro mandato."
+          : " Anno di aggiudicazione, fasi osservate fino alla data di raccolta.") +
+        " I rapporti più recenti hanno meno tempo di osservazione. Non misura gli adempimenti dovuti.",
     });
     misure.push(
       ...serie(
-        anno,
-        [...operatori.values()].filter((r) => r.data.startsWith(anno)),
+        periodo,
+        coorte.flatMap((r) => operatori.get(r.cig) ?? []),
         coorte.length,
+        ambito,
       ),
     );
   }
 
   const dateEventi = eventi.map((r) => r.date).sort();
   const periodo = `Fasi ANAC · ${dateEventi[0]} – ${dateEventi.at(-1)}`;
-  const progetti = eventi.filter((r) => r.kind === "design");
+  const progetti = eventi.filter(
+    (r) => r.kind === "design" && nelPeriodo(r.date, ambito),
+  );
   if (progetti.length)
     misure.push({
       ...base,
       scheda: "APP-07",
-      periodo,
+      periodo: ambito
+        ? "Approvazioni · " + intervallo(progetti.map((r) => r.date))
+        : periodo,
       titolo: "CIG con data di approvazione del progetto esecutivo",
       valore: new Set(progetti.map((r) => r.cig)).size,
       totale: null,
@@ -261,43 +320,57 @@ export function osservaAppalti(): Misura[] {
       })),
     });
 
-  const stipule = new Map(
-    eventi.filter((r) => r.kind === "signature").map((r) => [r.cig, r.date]),
+  const perFase = fasiPerCig(
+    eventi,
+    fasi.withheldCigs,
+    giorno(fasi.generatedAt),
   );
-  const avvii = eventi.filter(
-    (r) =>
-      r.kind === "start" &&
-      stipule.has(r.cig) &&
-      !fasi.withheldCigs.includes(r.cig),
-  );
-  const anticipi = avvii.filter((r) => r.date < stipule.get(r.cig)!);
+  const avvii = [...perFase].flatMap(([cig, fasi]) => {
+    const [avvio] = fasi.get("start") ?? [];
+    const [stipula] = fasi.get("signature") ?? [];
+    return avvio && stipula && nelPeriodo(avvio, ambito)
+      ? [{ cig, date: avvio, stipula }]
+      : [];
+  });
+  const anticipi = avvii.filter((r) => r.date < r.stipula);
   if (avvii.length)
     misure.push({
       ...base,
       scheda: "APP-14",
-      periodo,
+      periodo: ambito
+        ? "Avvii · " + intervallo(avvii.map((r) => r.date))
+        : periodo,
       titolo: "Avvio registrato prima della stipula",
       valore: anticipi.length,
       totale: avvii.length,
       unita: "CIG",
       limite:
         selezione +
+        (ambito
+          ? " Conta il giorno dell’avvio, anche se la stipula ricade in un altro mandato."
+          : "") +
         " Solo CIG con entrambe le date e senza dati sospesi. Un CIG può riferirsi a più rapporti. Verificare titolo e presupposti dell’avvio anticipato.",
       riferimenti: anticipi.slice(0, 5).map((r) => ({
-        titolo: `CIG ${r.cig} · stipula ${stipule.get(r.cig)}`,
+        titolo: `CIG ${r.cig} · stipula ${r.stipula}`,
         url: buildBdncpSearchUrl(r.cig),
         data: r.date,
       })),
     });
 
-  const date = albo.records.map((r) => r.publicationDate).sort();
+  const attiAlbo = albo.records.filter((r) => nelPeriodo(r.actDate, ambito));
+  if (!attiAlbo.length) return misure;
+  const date = attiAlbo
+    .map((r) => (ambito ? r.actDate : r.publicationDate))
+    .sort();
   const pubblicazioni = {
     osservata: giorno(albo.observedAt),
-    periodo: `${date[0]} – ${date.at(-1)}`,
+    periodo: ambito
+      ? "Atti · " + intervallo(date)
+      : `${date[0]} – ${date.at(-1)}`,
     url: albo.officialUrl,
     fonte: "Albo pretorio · indice contratti",
   };
-  const cigs = [...new Set(albo.records.map((r) => r.cig))];
+  const cigs = [...new Set(attiAlbo.map((r) => r.cig))];
   if (ente.lastSuccessAt && registro.size)
     misure.push({
       ...pubblicazioni,
@@ -308,7 +381,9 @@ export function osservaAppalti(): Misura[] {
       valore: cigs.filter((cig) => registro.has(cig)).length,
       totale: cigs.length,
       unita: "CIG",
-      limite: `Confronto per codice esatto con l’estratto ANAC del ${giorno(ente.lastSuccessAt)}. Fonti parziali e tempi diversi. Verificare la scheda BDNCP e il rinvio da Amministrazione trasparente.`,
+      limite:
+        (ambito ? "CIG distinti degli atti adottati nel periodo. " : "") +
+        `Confronto per codice esatto con l’estratto ANAC del ${giorno(ente.lastSuccessAt)}. Fonti parziali e tempi diversi. Verificare la scheda BDNCP e il rinvio da Amministrazione trasparente.`,
     });
   for (const [scheda, titolo, tipo] of [
     ["APP-03", "Atti che richiamano una variante", "change"],
@@ -320,13 +395,13 @@ export function osservaAppalti(): Misura[] {
       "regularExecution",
     ],
   ] as const) {
-    const atti = albo.records.filter((r) => r.kind === tipo);
+    const atti = attiAlbo.filter((r) => r.kind === tipo);
     const insieme =
       scheda === "APP-17"
-        ? albo.records.filter(
+        ? attiAlbo.filter(
             (r) => r.kind === "liquidation" || r.kind === "progress",
           )
-        : albo.records;
+        : attiAlbo;
     if (!insieme.length) continue;
     misure.push({
       ...pubblicazioni,
@@ -339,7 +414,9 @@ export function osservaAppalti(): Misura[] {
         (scheda === "APP-17"
           ? "Tra le liquidazioni censite. Il pagamento va verificato separatamente. "
           : "Tra le determine contrattuali censite. ") +
-        "Classificazione dall’oggetto, per data di pubblicazione. L’Albo può non mostrare più gli atti scaduti.",
+        "Classificazione dall’oggetto, per data di " +
+        (ambito ? "adozione" : "pubblicazione") +
+        ". L’Albo può non mostrare più gli atti scaduti.",
       riferimenti: atti.slice(0, 5).map((r) => ({
         titolo: `Albo ${r.publicationNumber} · CIG ${r.cig}`,
         data: r.actDate,

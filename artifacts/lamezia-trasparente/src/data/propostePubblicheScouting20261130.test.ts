@@ -725,3 +725,58 @@ describe("Scouting 12 dicembre — servizi, sport e Polizia Locale", () => {
     });
   }
 });
+
+
+describe("Scouting 14 dicembre — Treno dei Due Mari", () => {
+  it("verifica acquisizione, canone, tassonomia, competenza, stato e geografia sullo stesso ID", () => {
+    const id = "treno-due-mari-barbuto-2026";
+    const matches = PUBLIC_PROPOSALS.filter(p => p.id === id);
+    expect(matches).toHaveLength(1);
+    const p = matches[0]!;
+    expect(p.sourceUrl).toBe("https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/");
+    expect(p.promoterId).toBe("elisabetta-barbuto-m5s");
+    expect(p.institutionalRecipient).toBe("Presidente della Regione Calabria e Assessore regionale ai Trasporti");
+    expect(p.firstSeen).toBe("2026-12-13");
+    expect(p.lastUpdated).toBe("2026-12-14");
+    expect(p.status).toBe("presentata_formalmente");
+    expect(p.events.map(e => e.type)).toEqual(["emersione", "deposito"]);
+    expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl);
+    expect(p.events[1]?.date).toBe("2026-12-14");
+    expect(p.events[1]?.evidenceLevel).toBe("fonte_ufficiale");
+    expect(p.events[1]?.sourceUrl).toBe("https://www.consiglioregionale.calabria.it/portale/BancheDati/SindacatoIspettivo/DettaglioIIM?leg=13&numero=271&tipo=INTERROGAZIONE&titolo=Misure+urgenti+per+contrastare+il+caro-trasporti+aereo%2C+ferroviario+e+su+gomma+in+vista+delle+festivit");
+    expect(p.linkedActs).toEqual(["Consiglio regionale della Calabria — interrogazione n. 271 del 14 dicembre 2026, punto 4"]);
+    expect(getCanonicalProposalPresentationIds()).toContain(id);
+    const presentation = getCanonicalProposalPresentation(p);
+    expect(presentation.proposalId).toBe(id);
+    expect(presentation.request).toBeTruthy();
+    expect(presentation.measures).toHaveLength(3);
+    const catalogue = getAllPaPublicServiceSubjects();
+    expect(catalogue).toHaveLength(15);
+    expect(new Set(catalogue.map(x => x.code)).size).toBe(15);
+    catalogue.forEach(x => expect(x.label && x.uri && x.schemeUri && x.authority).toBeTruthy());
+    expect(new Set(PUBLIC_PROPOSALS.map(p => p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+    const primary = getProposalPrimaryPaSubject(p);
+    expect(primary.code).toBe("4");
+    expect(primary.source).toBe("schema.gov.it / AgID");
+    expect(getProposalSecondaryPaSubjects(p)).toEqual([]);
+    const assessment = getProposalInstitutionalCompetence(p);
+    expect(assessment.sourceAddressee).toBe(p.institutionalRecipient);
+    expect(assessment.publicAddressee).toBeTruthy();
+    expect(assessment.assessmentStatus).toBe("not_assessed");
+    expect(assessment.primaryAuthority).toBeUndefined();
+    expect(getProposalInstitutionalCompetence({id:"unrelated-14-dec",institutionalRecipient:p.institutionalRecipient}).assessmentStatus).toBe("not_assessed");
+    const state = getProposalInstitutionalState(p);
+    expect(state.publicState).toBe("presentata");
+    expect(state.progressStage).toBe("formalizzata");
+    expect(state.hasInstitutionalFollowUp).toBe(false);
+    expect(state.hasFormalization).toBe(true);
+    expect(state.implementation).toBe("none");
+    expect(getProposalInstitutionalState({...p,status:"proposta_emersa",events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+    expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+    const geography = getProposalGeography(id)!;
+    expect(geography.scope).toBe("area");
+    expect(geography.areas).toEqual(["sant_eufemia"]);
+    expect(geography.points).toHaveLength(0);
+    expect(isProposalGeoreferenced(id)).toBe(false);
+  });
+});

@@ -4,6 +4,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Publication } from "@workspace/api-client-react";
@@ -591,6 +592,16 @@ describe("archivio pubblico delle delibere", () => {
     expect(paginateDelibere(items, 99, 20).currentPage).toBe(3);
   });
 
+  it("rimanda all’avviso comunale sui due portali senza nascondere l’Albo ufficiale", () => {
+    render(<Delibere />);
+
+    const coverage = screen.getByRole("region", { name: "Copertura dell'archivio" });
+    expect(within(coverage).getByRole("link", { name: "Albo ufficiale" })).toBeVisible();
+    expect(within(coverage).getByRole("link", { name: "Dove cercare sui portali del Comune" }))
+      .toHaveAttribute("href", "https://www.comune.lamezia-terme.cz.it/it/page/amministrazione-trasparente");
+    expect(within(coverage).getByText(/Comune rimanda alla piattaforma precedente/)).toBeVisible();
+  });
+
   it("mostra subito il fallback statico e sposta il focus dopo la paginazione", async () => {
     render(<Delibere />);
 
@@ -721,11 +732,18 @@ describe("archivio pubblico delle delibere", () => {
       const card = screen.getByTestId("delibera-card");
       expect(card).toHaveTextContent("Delibera n. 306");
       expect(card).toHaveTextContent("Inizio pubblicazione 11 dic 2026");
-      expect(card.querySelector("a")?.href).toMatch(/display\/292298$/);
+      const atlas = "/temi?rif=delibera%3Aalbo-2026-4059";
+      expect(card.querySelector('a[href^="https:"]')).toHaveAttribute(
+        "href",
+        expect.stringMatching(/display\/292298$/),
+      );
+      expect(card.querySelector('a[href^="/temi?"]')).toHaveAttribute("href", atlas);
       vi.setSystemTime(new Date("2026-12-26T23:00:00Z"));
       page.rerender(<Delibere />);
       expect(card).toHaveTextContent("Pubblicazione conclusa");
-      expect(card.querySelector("a")).toBeNull();
+      // The public reference remains available. The expired official link does not.
+      expect(card.querySelectorAll("a")).toHaveLength(1);
+      expect(card.querySelector("a")).toHaveAttribute("href", atlas);
     } finally {
       vi.useRealTimers();
     }

@@ -11,6 +11,7 @@ case "$kind" in albo|jcitygov|jcitygov-delibere|pnrr|anac|civic|climate|opendata
 exact_recovery=false
 case "$kind" in opendata|climate|pnrr|anac|jcitygov-delibere) exact_recovery=true ;; esac
 prefix="data/refresh-${kind}-"
+delivery_note=""
 
 for snapshot_path in "$@"; do
   case "$kind:$snapshot_path" in
@@ -86,8 +87,19 @@ if [[ "$kind" == "anac" ]]; then
       .targetAuthority.taxId == "00301390795" and (.records | length > 0) and
       any(.consultedArchives[]; .retrievedAt == $at and .recordsScanned > 0)
     ' >/dev/null; then
-    echo "::error::No successful new ANAC authority scan with municipal records. Retaining the published census." >&2
-    exit 1
+    # A failed archive scan can coincide with valid point API corrections.
+    # Commit only a verified projection on HEAD. Never stage stale census data.
+    if ! git show ":$authority" | jq -e '.status == "stale" and .failureCategory == "source-unavailable"' >/dev/null ||
+       ! blob="$(cd scripts && node --import tsx contracts/anacDetailsOnly.ts | git hash-object -w --stdin)" ||
+       ! git cat-file blob "$blob" | jq -es 'length == 1 and (.[0].cigDetails.records | length > 0)' >/dev/null; then
+      echo "::error::No successful new ANAC authority scan or verified CIG changes. Retaining the published census." >&2
+      exit 1
+    fi
+    git restore --staged -- "$authority"
+    git update-index --cacheinfo "100644,$blob,$tracked"
+    title="ANAC · schede CIG puntuali, censimento comunale invariato"
+    echo "::warning::ANAC monthly scan failed. Only verified CIG changes are eligible."
+    delivery_note=$'\n## Human Decision Ledger\nMonthly ANAC archives unavailable. Review only point API changes. Census and archive dates remain unchanged.'
   fi
   # Acquisition timestamps change twice a day even when coverage and every
   # procurement field are identical. Keep them intact in the proposed files.
@@ -219,7 +231,7 @@ if [[ "$kind" == "jcitygov-delibere" ]]; then issue_number=768; fi
 if [[ "$kind" == "civic" ]]; then issue_number=1655; fi
 if [[ "$kind" == "climate" || "$kind" == "opendata" ]]; then issue_number=1803; fi
 cat > "$body_file" <<EOF
-Related to #$issue_number.
+Related to #$issue_number.$delivery_note
 
 Proposes the generated $kind snapshot; it is not yet published. Source metadata,
 coverage limitations, degraded acquisition states and privacy gates are preserved.

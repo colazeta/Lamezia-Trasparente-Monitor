@@ -1,4 +1,6 @@
 // Build only. Never send source payloads or internal evaluations to the browser.
+import { verifiche } from "./verifiche";
+import { livelliDocumento } from "./fatto";
 import { z } from "zod";
 import canonica from "../../../../../data/public/canonical/civic-snapshot.json";
 import albo from "../../../../../data/public/albo/jcitygov-current.json";
@@ -6,11 +8,24 @@ import { parseJCityGovAlboSnapshot } from "../jcitygovAlboSnapshot";
 import { documentedConfiscatedAssetsRegistry as beni } from "../../data/documentedConfiscatedAssets";
 import { performanceSourceDocuments } from "../../data/performanceObjectiveRegistry";
 import { osservaAppalti } from "./appalti";
+import { approfondimenti } from "./approfondimenti";
 import { funzioni, nature, type Misura, type Serie } from "./tipi";
 import { valuta } from "./valutazioni";
 import { registro } from "./registro";
 import repertorio from "./repertorio.json";
 import documenti from "./documenti.json";
+import { cronologia } from "./storico";
+import { cronologiaAmbito } from "./storicoMandati";
+import { dataDocumento } from "./attribuzione";
+import {
+  gestione,
+  inizioMandato,
+  periodi,
+  fontiMandati,
+  type Ambito,
+} from "./periodi";
+import { filtraProve } from "./selezioneMandato";
+import archivio from "./storico.json";
 import serieAT from "./serie.json";
 
 const data = z.string().date();
@@ -140,13 +155,11 @@ function altreMisure(oggi: string) {
       unita: "progetti",
       limite:
         "Classificazione degli allegati per titolo. Il denominatore include progetti in corso. Per verificare la prestazione occorre esaminare gli atti.",
-      riferimenti: conAllegati
-        .slice(0, 5)
-        .map((p) => ({
-          titolo: "Progetto " + p.cup,
-          data: p.published_at?.slice(0, 10) || "",
-          url: p.source_url,
-        })),
+      riferimenti: conAllegati.slice(0, 5).map((p) => ({
+        titolo: "Progetto " + p.cup,
+        data: p.published_at?.slice(0, 10) || "",
+        url: p.source_url,
+      })),
     });
   }
   misure.push({
@@ -179,13 +192,11 @@ function altreMisure(oggi: string) {
       unita: "fonti",
       limite:
         "Il conteggio riguarda il lavoro di lettura dell’osservatorio. Comprende anche schemi e consultazioni. Non misura gli obiettivi adottati dal Comune.",
-      riferimenti: piani
-        .slice(0, 5)
-        .map((p) => ({
-          titolo: p.title,
-          data: p.publishedAt ?? "",
-          url: p.officialUrl,
-        })),
+      riferimenti: piani.slice(0, 5).map((p) => ({
+        titolo: p.title,
+        data: p.publishedAt ?? "",
+        url: p.officialUrl,
+      })),
     });
   return misure;
 }
@@ -219,11 +230,30 @@ export function edizione(oggi: string) {
         limite: z.string().min(1),
         tipo: z.enum(["documento", "rilievo", "organizzazione"]),
         seguito: z.string().optional(),
+        livello: z.string().refine((s) => Object.hasOwn(livelliDocumento, s)),
+        passaggio: z.string().min(1).optional(),
       })
       .strict(),
   ).parse(documenti);
-  const misure = [...osservaAppalti(), ...altreMisure(oggi)];
-  for (const voce of [...documenti, ...misure]) {
+  const contesto = altreMisure(oggi);
+  const extra = approfondimenti();
+  const misure = [...osservaAppalti(), ...contesto, ...extra];
+  const perAmbito = {
+    attuale: [...osservaAppalti("attuale"), ...approfondimenti("attuale")],
+    precedenti: [
+      ...osservaAppalti("precedenti"),
+      ...approfondimenti("precedenti"),
+    ],
+    incerti: [
+      ...contesto,
+      ...extra.filter((m) => m.fonte === "PNRR · schede del Comune"),
+    ],
+  };
+  for (const voce of [
+    ...documenti,
+    ...misure,
+    ...Object.values(perAmbito).flat(),
+  ]) {
     link.parse(voce.url);
     if (!codici.has(voce.scheda) || data.parse(voce.osservata) > oggi)
       throw Error("Fonte o data non valida " + voce.scheda);
@@ -250,14 +280,52 @@ export function edizione(oggi: string) {
         throw Error("Documento incompleto");
     }
   }
+  const prove = verifiche(serie, codici, oggi);
+  const atti = documenti.map((f) => {
+    const dataFatto = dataDocumento(f);
+    const { ambito, nome } = gestione(dataFatto);
+    return { ...f, ambito, gestione: nome, dataFatto };
+  });
+  function sezione(ambito: Ambito) {
+    const selezione = filtraProve(prove, ambito);
+    const misure = perAmbito[ambito];
+    return {
+      misure,
+      cronologia: cronologiaAmbito(ambito, {
+        generata: oggi,
+        schede,
+        misure,
+        prove: selezione,
+        documenti: atti.filter((d) => d.ambito === ambito),
+      }),
+    };
+  }
   return {
+    mandati: {
+      inizio: inizioMandato,
+      periodi,
+      fonti: fontiMandati,
+      ambiti: {
+        attuale: sezione("attuale"),
+        precedenti: sezione("precedenti"),
+        incerti: sezione("incerti"),
+      },
+    },
+    prove,
     versione: "0.4",
     ente: "Comune di Lamezia Terme",
     generata: oggi,
     schede,
-    documenti,
+    documenti: atti,
     misure,
     serie,
+    cronologia: cronologia(archivio, {
+      prove,
+      generata: oggi,
+      schede,
+      documenti,
+      misure,
+    }),
     ...valuta(schede, registro, oggi),
   };
 }

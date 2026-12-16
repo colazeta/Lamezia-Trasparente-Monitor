@@ -82,3 +82,20 @@ data/.albo-publication-transaction/
 
 # Aggregate generated at build and dev startup from the checked public sources.
 /artifacts/lamezia-trasparente/public/data/presidi.json
+/artifacts/lamezia-trasparente/public/data/atlante-civico.json
+/artifacts/lamezia-trasparente/public/data/atlante-civico.jsonld
+
+# Archivio sedute. Work only on a separate, encrypted local volume.
+__pycache__/
+*.ltvault
+*.ltblob
+*.ltkey
+*.ltrelease
+*.ltin
+*.sqlite*
+*.sqlite3*
+.lt-sedute/
+archivio-riservato/
+**/archivio_sedute/inbox/
+**/archivio_sedute/outbox/
+**/archivio_sedute/vault/

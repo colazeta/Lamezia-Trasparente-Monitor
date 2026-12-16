@@ -233,6 +233,12 @@ describe("via SS. Salvatore traffic notice", () => {
     expect(card).toHaveTextContent(/16 dicembre · 07:30–13:00/);
     expect(card).toHaveTextContent(/segnaletica temporanea/);
     expect(within(card).getByRole("link", { name: /ordinanza comunale n. 329/i })).toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292588?p_p_state=pop_up");
+    expect(shortcut).toHaveTextContent("via Trento");
+    const trento = within(card).getByRole("heading", { name: /via Trento · solo divieto di sosta/i }).parentElement!;
+    expect(trento).toHaveTextContent("07:00–13:00");
+    expect(trento).toHaveTextContent(/eccetto veicoli di polizia e di emergenza/i);
+    expect(trento).not.toHaveTextContent(/civici|trasloco/i);
+    expect(within(trento).getByRole("link", { name: /ordinanza comunale n. 327/i })).toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292573?p_p_state=pop_up");
     rerender(view(new Date("2026-12-16T23:00:00Z")));
     expect(screen.queryByRole("region", { name: /via ss. salvatore/i })).not.toBeInTheDocument();
     expect(within(agenda).queryByRole("link", { name: /via ss. salvatore/i })).not.toBeInTheDocument();
@@ -289,5 +295,19 @@ describe("agenda of service notices", () => {
     expect(screen.getByRole("link", { name: /primo acquisto/i })).toBeVisible();
     rerender(<CivicServiceAgenda now={new Date("2027-01-31T23:00:00Z")} />);
     expect(screen.queryByRole("navigation")).toBeNull();
+  });
+});
+
+describe("Una Casa per Tutti civic notice", () => {
+  it("shows reported payments and pending months without suggesting a new application", () => {
+    const now = new Date("2026-12-15T12:00:00Z");
+    render(<><CivicServiceAgenda now={now} /><CivicServiceNotices now={now} /></>);
+    const card = within(screen.getByRole("region", { name: /una casa per tutti/i }));
+    expect(card.getByText(/166 nuclei beneficiari/)).toHaveTextContent(/5 mensilità.*primi 68.*ai proprietari/);
+    expect(card.getByText(/trasferimenti regionali/)).toHaveTextContent(/non apre nuove domande/);
+    expect(card.getByRole("link")).toHaveAttribute("href", expect.stringContaining("2097235"));
+    const entry = screen.getByRole("link", { name: /una casa per tutti/i });
+    expect(entry).toHaveAttribute("href", "#una-casa-per-tutti");
+    expect(entry.querySelector("time")).toBeNull();
   });
 });

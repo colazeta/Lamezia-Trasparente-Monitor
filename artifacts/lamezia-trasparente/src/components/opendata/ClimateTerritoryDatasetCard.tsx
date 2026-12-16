@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { PrecipitationSeries } from "./PrecipitationSeries";
 import {
   LAMEZIA_CLIMATE_DATA,
   LAMEZIA_CLIMATE_DATA_URL,
@@ -222,6 +223,8 @@ export function ClimateTerritoryDatasetCard() {
           temperatura media su griglia, normale climatica e intervallo p10-p90
           del periodo 1991–2020.
         </p>
+
+        <PrecipitationSeries key={selectedYear} records={LAMEZIA_CLIMATE_DATA.daily} year={selectedYear} />
 
         {selectedYear === OCTOBER_CASE_YEAR ? <OctoberRainfallContext /> : null}
 

@@ -6,6 +6,7 @@ allegati o esportazioni. Unità: risultati in elenco (schede esposte per PAS).
 Testi introduttivi e rinvii esterni sono fuori perimetro. Una griglia vuota non
 indica che manchino atti, soggetti, controlli o pubblicazioni dovute.
 """
+import argparse
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -32,7 +33,7 @@ def fonte(numero, titolo, *schede, percorso="papca-g/-/papca"):
                 url=f"{ORIGIN}/web/trasparenza/{percorso}/igrid/{numero}")
 
 
-FONTI = [
+FONTI_INIZIALI = [
     fonte(4726, "Controlli sulle attività economiche", "AUT-03"),
     fonte(4590, "Tipologie di procedimento", "AUT-02"),
     fonte(4513, "Atti di governo del territorio", "URB-01"),
@@ -57,6 +58,27 @@ FONTI = [
     fonte(4642, "Registro degli accessi", "FOI-01"),
     fonte(4612, "Catalogo dei dati, metadati e delle banche dati", "DAT-01"),
 ]
+
+# Ogni ampliamento è un elenco esplicito, in coda. Non alterare gli abbinamenti
+# già osservati. Le due griglie del piano anticorruzione hanno indirizzi distinti.
+AGGIUNTE = [
+    fonte(4660, "Provvedimenti adottati dall'A.N.AC. ed atti di adeguamento a tali provvedimenti", "APP-09"),
+    fonte(4908, "Disposizioni generali - Piano triennale per la prevenzione della corruzione e della trasparenza", "GOV-02"),
+    fonte(4524, "Piano della Performance", "GOV-01"),
+    fonte(4668, "Responsabile della prevenzione della corruzione e della trasparenza", "GOV-02"),
+    fonte(4605, "Controllo di gestione", "CTL-01"),
+    fonte(4602, "Controllo strategico", "GOV-01", "CTL-01"),
+    fonte(4557, "Relazione dell'OIV sul funzionamento complessivo del Sistema di valutazione, trasparenza e integrità dei controlli interni",
+          "CTL-01", percorso="pas/-/pas"),
+    fonte(4556, "Carta dei servizi e standard di qualità", "SPL-02"),
+    fonte(4558, "Costi contabilizzati", "SPL-02"),
+    fonte(4659, "Codice disciplinare e codice di condotta", "ORG-01"),
+    fonte(4710, "Documenti di gara", "APP-13"),
+    fonte(4644, "Accesso civico semplice concernente dati, documenti e informazioni soggetti a pubblicazione obbligatoria", "FOI-01"),
+    fonte(4643, "Accesso civico generalizzato concernente dati e documenti ulteriori", "FOI-01"),
+    fonte(4804, "Privacy", "DAT-02"),
+]
+FONTI = FONTI_INIZIALI + AGGIUNTE
 
 
 def normalizza(s):
@@ -159,7 +181,7 @@ def scarica(url):
         return Pagina(dati.decode("utf-8"))
 
 
-def raccogli(fonti=FONTI, leggi=scarica):
+def raccogli(fonti=FONTI, leggi=scarica, *, controllo=None):
     def pagina(url):
         for tentativo in range(2):
             try:
@@ -184,16 +206,17 @@ def raccogli(fonti=FONTI, leggi=scarica):
     with ThreadPoolExecutor(max_workers=2) as pool:
         valori = dict(zip((f["id"] for f in fonti), pool.map(misura, fonti)))
     # Un azzeramento generalizzato può provenire da un guasto del portale.
-    if not any(valori.values()):
+    # Durante l'ampliamento, se necessario, si controlla una griglia nota del
+    # medesimo portale. Il suo valore non entra nelle nuove letture.
+    if not any(valori.values()) and not (controllo and misura(controllo)):
         return dict.fromkeys(valori)
     return valori
 
 
-def aggiorna(serie, giorno, valori):
-    """Una lettura per data e rubrica. Un errore non cancella una lettura valida."""
+def storico(serie, giorno):
     fonti = serie["fonti"]
     ids = {f["id"] for f in fonti}
-    if ids != set(valori) or len(ids) != len(fonti):
+    if len(ids) != len(fonti):
         raise ValueError("Rubriche incoerenti")
     righe = {}
     for r in serie["letture"]:
@@ -204,6 +227,14 @@ def aggiorna(serie, giorno, valori):
                 or r["data"] > giorno or (n is not None and (type(n) is not int or n < 0))):
             raise ValueError("Storico incoerente")
         righe[chiave] = n
+    return righe
+
+
+def aggiorna(serie, giorno, valori):
+    """Una lettura per data e rubrica. Un errore non cancella una lettura valida."""
+    righe = storico(serie, giorno)
+    if {f["id"] for f in serie["fonti"]} != set(valori):
+        raise ValueError("Rubriche incoerenti")
     precedenti = {i: righe[d, i] for d, i in sorted(righe) if d < giorno and righe[d, i] is not None}
     delta = {}
     for i, n in valori.items():
@@ -214,13 +245,44 @@ def aggiorna(serie, giorno, valori):
     return delta
 
 
-def main():
-    serie = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {"fonti": FONTI, "letture": []}
-    if set(serie) != {"fonti", "letture"} or serie["fonti"] != FONTI:
+def rileva(serie, giorno, *, estendi=False, leggi=scarica):
+    """Ammette solo la migrazione esplicita dal perimetro precedente, senza retrodatazioni."""
+    if set(serie) != {"fonti", "letture"} or serie["fonti"] not in (FONTI, FONTI_INIZIALI):
         raise ValueError("Verificare il perimetro prima di confrontare le serie")
+    storico(serie, giorno)
+    if not estendi:
+        if serie["fonti"] != FONTI:
+            raise ValueError("Per acquisire solo le rubriche aggiunte usare --estendi")
+        valori = raccogli(FONTI, leggi)
+        return valori, aggiorna(serie, giorno, valori)
+    if serie["fonti"] == FONTI:
+        return {}, {}
+    if len({f["id"] for f in FONTI}) != len(FONTI):
+        raise ValueError("Identificativo di rubrica già utilizzato")
+    controllo = next(f for f in FONTI_INIZIALI if f["id"] == "4729")
+    valori = raccogli(AGGIUNTE, leggi, controllo=controllo)
+    if any(n is None for n in valori.values()):
+        raise ValueError("Ampliamento sospeso, griglie non verificabili: " +
+                         ", ".join(i for i, n in valori.items() if n is None))
+    nuove = {"fonti": AGGIUNTE, "letture": []}
+    delta = aggiorna(nuove, giorno, valori)
+    serie["fonti"] = FONTI
+    serie["letture"] = sorted(serie["letture"] + nuove["letture"], key=lambda x: (x["data"], x["id"]))
+    return valori, delta
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--estendi", action="store_true", help="Acquisisci soltanto le rubriche aggiunte in questa versione")
+    opzioni = parser.parse_args()
+    if opzioni.estendi and not FILE.exists():
+        parser.error("--estendi richiede una serie esistente")
+    serie = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {"fonti": FONTI, "letture": []}
     giorno = datetime.now(ZoneInfo("Europe/Rome")).date().isoformat()
-    valori = raccogli()
-    delta = aggiorna(serie, giorno, valori)
+    valori, delta = rileva(serie, giorno, estendi=opzioni.estendi)
+    if not valori:
+        print("Perimetro già aggiornato")
+        return
     for i, valore in valori.items():
         print(f"{giorno} AT {i} | risultati {valore} | variazione {delta[i]}")
     temporaneo = FILE.with_suffix(".tmp")

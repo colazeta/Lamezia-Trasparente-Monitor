@@ -921,6 +921,8 @@ importers:
         specifier: 'catalog:'
         version: 3.25.76
 
+  lib/civic-atlas: {}
+
   lib/db:
     dependencies:
       '@workspace/publication-standardisation':

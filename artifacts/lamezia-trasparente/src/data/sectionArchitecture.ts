@@ -158,8 +158,10 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/note-legali": "Note legali",
   "/chi-siamo": "Chi siamo",
   "/accesso-civico": "Accesso civico",
+  "/temi": "Atlante dei temi",
   "/atlante-territoriale": "Atlante territoriale",
   "/atlante-elettorale": "Atlante elettorale",
+  "/calendario-civico": "Calendario civico lametino",
   "/atlante-notturno": "Lamezia di notte",
   "/criticita-pubbliche": "Criticita pubbliche",
   "/atti-fondamentali": "Atti fondamentali",
@@ -714,7 +716,7 @@ function titleFor(path: PublicPath) {
 }
 
 function groupFor(path: PublicPath) {
-  if (path === "/" || ["/domande", "/temi", "/statistiche"].includes(path)) {
+  if (path === "/" || ["/domande", "/statistiche"].includes(path)) {
     return GROUPS.orient;
   }
   if (/^\/(convocazioni|delibere|albo|atti-fondamentali|pareri)/.test(path)) {
@@ -725,7 +727,8 @@ function groupFor(path: PublicPath) {
   if (/^\/(pnrr|performance|macchina-comunale)/.test(path)) {
     return GROUPS.works;
   }
-  if (path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-notturno") return GROUPS.places;
+  if (path === "/calendario-civico") return GROUPS.places;
+  if (path === "/temi" || path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-notturno") return GROUPS.places;
   if (/^\/(beni-confiscati|legalita)/.test(path)) return GROUPS.memory;
   if (
     /^\/(accesso-civico|monitoraggio|presidi|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
@@ -772,6 +775,7 @@ function readinessFor(path: PublicPath): SectionLaunchReadiness {
 }
 
 function filtersFor(group: string, path: PublicPath) {
+  if (path === "/calendario-civico") return ["Giorno", "Tema", "Luogo", "Periodo"];
   if (path === "/atlante-notturno") return ["Strada", "Località", "Anno", "Indicatore"];
   if (path === "/atlante-elettorale") return ["Turno", "Sezione", "Via", "Indicatore"];
   if (path === "/") return ["Sezione", "Fonte", "Stato"];
@@ -794,8 +798,10 @@ function relatedFor(path: PublicPath) {
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],
     "/presidi": ["/monitoraggio", "/legalita", "/accesso-civico"],
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
+    "/calendario-civico": ["/atlante-territoriale", "/legalita/trame-festival", "/fonti-dati"],
     "/atlante-notturno": ["/atlante-territoriale", "/fonti-dati", "/metodologia"],
-    "/atlante-territoriale": ["/atlante-elettorale", "/atlante-notturno", "/fonti-dati", "/metodologia"],
+    "/temi": ["/atlante-territoriale", "/delibere", "/convocazioni", "/proposte-civiche"],
+    "/atlante-territoriale": ["/temi", "/atlante-elettorale", "/atlante-notturno", "/fonti-dati", "/metodologia"],
     "/atlante-elettorale": ["/atlante-territoriale", "/organi", "/metodologia"],
     "/fonti-dati": ["/stato-monitoraggio", "/metodologia", "/opendata"],
   };

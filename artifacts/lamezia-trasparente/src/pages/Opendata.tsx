@@ -55,6 +55,7 @@ const LEGACY_AIR_TRAFFIC_HASH = "#trasporto-aereo-lamezia";
 const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const DATASET_LIST_HEADING_ID = "opendata-datasets-title";
 const WASTE_CALENDARS_ID = "opendata-waste-calendars";
+const MAGGIORE_PERRI_ID = "opendata-maggiore-perri";
 const THEME_LIBRARY_HEADING_ID = "opendata-theme-library-title";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
@@ -235,7 +236,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`].includes(url.hash)) {
+  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
     url.hash = "";
   }
   if (themeId) url.searchParams.set("tema", themeId);
@@ -247,6 +248,54 @@ function writeOpenDataArchiveSelection(
     window.history.state,
     "",
     `${url.pathname}${url.search}${url.hash}`,
+  );
+}
+
+function MaggiorePerriEvidenceNotice() {
+  useEffect(() => {
+    const hash = `#${MAGGIORE_PERRI_ID}`;
+    if (window.location.hash !== hash) return;
+    // The lazy Open Data route can mount after native fragment navigation.
+    const frame = window.requestAnimationFrame(() => {
+      if (window.location.hash === hash) {
+        document.getElementById(MAGGIORE_PERRI_ID)?.scrollIntoView?.({ block: "start" });
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  const decisions = [
+    { title: "Intervento principale", amount: "2.277,13 €", cup: "C89H17000060002", act: 2033, url: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292582?p_p_state=pop_up" },
+    { title: "Lavori supplementari", amount: "4.402,07 €", cup: "C85E25000000004", act: 2032, url: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292580?p_p_state=pop_up" },
+  ] as const;
+
+  return (
+    <section id={MAGGIORE_PERRI_ID} aria-labelledby="maggiore-perri-title" className="mb-8 scroll-mt-24 rounded-xl border border-card-border bg-card p-4 sm:p-5">
+      <p className="text-xs font-semibold uppercase tracking-wide text-primary">Edilizia scolastica · Albo del Comune</p>
+      <h2 id="maggiore-perri-title" className="mt-1 font-display text-lg font-bold text-foreground">Maggiore Perri: due acconti per incentivi tecnici</h2>
+      <p className="mt-2 max-w-prose text-sm text-muted-foreground">
+        Le determine dell’11 dicembre riguardano il personale tecnico. Non sono nuovi stati
+        d’avanzamento dei lavori e non attestano una data di riapertura.
+      </p>
+      <details className="mt-2">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium text-primary">Importi e atti del Comune</summary>
+        <dl className="mt-2 grid gap-3 text-sm sm:grid-cols-2">
+          {decisions.map(({ title, amount, cup, act, url }) => (
+            <div key={cup}>
+              <dt className="font-semibold text-foreground">{title}</dt>
+              <dd className="text-muted-foreground">
+                <strong className="text-foreground">{amount}</strong> da liquidare · CUP {cup}
+              </dd>
+              <dd>
+                <a className="inline-flex min-h-11 items-center gap-2 rounded-md font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary" href={url}>
+                  Determina n. {act} <ExternalLink aria-hidden="true" size={16} />
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    </section>
   );
 }
 
@@ -577,7 +626,10 @@ export function Opendata() {
           )}
 
           {selectedTheme?.id === "population-society" && (
-            <Suspense fallback={null}><NurserySourceReferences /></Suspense>
+            <>
+              <MaggiorePerriEvidenceNotice />
+              <Suspense fallback={null}><NurserySourceReferences /></Suspense>
+            </>
           )}
 
           <div className="od-related">

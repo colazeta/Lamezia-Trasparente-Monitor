@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useEffect, useMemo, useRef } from "react";
 import { useCanonicalCivicSnapshot } from "@/hooks/useCanonicalCivicSnapshot";
 import {
@@ -231,6 +232,10 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         )}
+        <CivicRecordLink
+          recordId={`delibera:${item.publicId}`}
+          title={item.subject}
+        />
         {item.archivedDocumentPath ? (
           <a href={item.archivedDocumentPath} target="_blank" rel="noreferrer">
             <Download className="h-4 w-4" aria-hidden="true" /> PDF archiviato
@@ -563,6 +568,11 @@ export function Delibere() {
           <p className="w-full pb-2 text-sm">
             Copertura discontinua tra fine agosto e novembre 2026. Possono
             mancare atti di entrambi gli organi.
+            {" "}Per gli atti non disponibili sul nuovo portale,
+            il Comune rimanda alla piattaforma precedente.{" "}
+            <a href="https://www.comune.lamezia-terme.cz.it/it/page/amministrazione-trasparente">
+              Dove cercare sui portali del Comune
+            </a>
           </p>
         </section>
 

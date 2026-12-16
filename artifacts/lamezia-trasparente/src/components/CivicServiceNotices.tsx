@@ -16,6 +16,7 @@ const IMU_RATES = "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/t
 const SALVATORE_CHECKED_DATE = "2026-12-13";
 const SALVATORE_END_DATE = "2026-12-16";
 const SALVATORE_NOTICE = "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292588?p_p_state=pop_up";
+const TRENTO_NOTICE = "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292573?p_p_state=pop_up";
 const ROTTAMAZIONE_CHECKED_DATE = "2026-12-09";
 const ROTTAMAZIONE_DEADLINE_DATE = "2026-12-15";
 const ROTTAMAZIONE_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2053720";
@@ -32,7 +33,12 @@ const AEP_DEADLINE_DATE = "2026-12-25";
 const AEP_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/contributi-per-gli-eventi-occorsi-negli-anni-2023-e-2024-a-favore-delle-attivita-economiche-e-produttive";
 const AEP_FORMS = "https://www.regione.calabria.it/wp-content/uploads/2026/11/modulistica-AEP.zip";
 const AEP_REGION = "https://www.regione.calabria.it/o-c-d-p-c-n-1219-del-18-settembre-2026-disposizioni-operative-a-definire-le-modalita-di-applicazione-delle-procedure-contenute-nellordinanza-del-capo-del-dipartimento-della-protez/";
+const HOUSING_UPDATE_DATE = "2026-12-15";
+// Editorial visibility only: the Comune does not announce a deadline here.
+const HOUSING_FEATURE_END = "2027-01-31";
+const HOUSING_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/avviso-pubblico-una-casa-per-tutti-2097235?type=3";
 const SERVICE_FRAGMENT_IDS = {
+  housing: "una-casa-per-tutti",
   card: "civic-service-notice",
   voucher: "voucher-trasporto-scolastico",
   tax: "rottamazione-quinquies",
@@ -147,13 +153,14 @@ function ImuBalanceNotice() {
   );
 }
 
-function SalvatoreTrafficNotice() {
+function StreetTrafficNotice() {
   return (
     <section id={SERVICE_FRAGMENT_IDS.salvatore} aria-labelledby="viabilita-via-ss-salvatore-title" className="albo-notice">
       <p className="eyebrow text-primary">Viabilità temporanea · ordinanza comunale</p>
       <h2 id="viabilita-via-ss-salvatore-title" className="mt-2 text-lg font-bold text-foreground">
-        Via SS. Salvatore: divieti di transito e sosta
+        Via SS. Salvatore e via Trento: divieti del 15 e 16 dicembre
       </h2>
+      <h3 className="mt-3 text-sm font-bold text-foreground">Via SS. Salvatore · divieto di transito e sosta</h3>
       <ul aria-label="Orari dei divieti" className="mt-2 space-y-1 text-sm leading-6 text-muted-foreground">
         <li><strong className="text-foreground"><time dateTime="2026-12-15">Martedì 15 dicembre</time></strong> · 13:00–16:00</li>
         <li><strong className="text-foreground"><time dateTime={SALVATORE_END_DATE}>Mercoledì 16 dicembre</time></strong> · 07:30–13:00</li>
@@ -165,6 +172,16 @@ function SalvatoreTrafficNotice() {
       <a className={sourceClass} href={SALVATORE_NOTICE}>
         Ordinanza comunale n. 329/2026 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
       </a>
+      <div className="mt-2 border-t border-border pt-3">
+        <h3 className="text-sm font-bold text-foreground">Via Trento · solo divieto di sosta</h3>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+          <strong className="text-foreground"><time dateTime={SALVATORE_END_DATE}>Mercoledì 16 dicembre</time> · 07:00–13:00.</strong>{" "}
+          Rimozione forzata nel tratto segnalato, eccetto veicoli di polizia e di emergenza.
+        </p>
+        <a className={sourceClass} href={TRENTO_NOTICE}>
+          Ordinanza comunale n. 327/2026 <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </a>
+      </div>
     </section>
   );
 }
@@ -302,6 +319,29 @@ function BusinessDamageContributionNotice() {
 
 // Both the short agenda and the full notices must use the same local validity
 // window. The end of an office-hours notice is not an application deadline.
+function HousingRentUpdate() {
+  return (
+    <section id={SERVICE_FRAGMENT_IDS.housing} aria-labelledby="housing-rent-title" className="albo-notice">
+      <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={HOUSING_UPDATE_DATE}>15 dicembre 2026</time></p>
+      <h2 id="housing-rent-title" className="mt-2 text-lg font-bold text-foreground">
+        Una Casa per Tutti: prime mensilità del contributo affitto
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Il Comune comunica 5 mensilità (gennaio–maggio 2027) per tutti i 166 nuclei beneficiari.
+        Per i primi 68 in graduatoria è stata liquidata anche la mensilità di giugno.
+        Gli accrediti vanno ai proprietari, non agli inquilini.
+      </p>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        Le mensilità restanti, fino alle 12 previste, dipendono dai prossimi trasferimenti regionali.
+        L’avviso non apre nuove domande.
+      </p>
+      <a className={sourceClass} href={HOUSING_NOTICE}>
+        Leggi l’aggiornamento del Comune <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </section>
+  );
+}
+
 const services = [
   {
     key: "tax",
@@ -323,9 +363,9 @@ const services = [
     key: "salvatore",
     start: SALVATORE_CHECKED_DATE,
     end: SALVATORE_END_DATE,
-    title: "Via SS. Salvatore",
+    title: "Via SS. Salvatore e via Trento",
     action: "Divieti il 15 e 16 dicembre",
-    Content: SalvatoreTrafficNotice,
+    Content: StreetTrafficNotice,
   },
   {
     key: "card",
@@ -367,6 +407,14 @@ const services = [
     action: "23, 24, 30 e 31 dicembre 2026",
     Content: HolidayOfficeHoursNotice,
   },
+  {
+    key: "housing",
+    start: HOUSING_UPDATE_DATE,
+    end: HOUSING_FEATURE_END,
+    title: "Una Casa per Tutti",
+    action: "Contributo affitto: prime mensilità liquidate",
+    Content: HousingRentUpdate,
+  },
 ] as const;
 
 function visibleServices(now: Date) {
@@ -386,7 +434,7 @@ export function CivicServiceAgenda({
         {items.map(({ key, title, action, end }) => (
           <li key={key}>
             <a href={`#${SERVICE_FRAGMENT_IDS[key]}`}>
-              {key === "offices" || key === "salvatore" ? (
+              {key === "offices" || key === "salvatore" || key === "housing" ? (
                 <span className="albo-agenda-hours">
                   <CalendarClock aria-hidden="true" size={27} />
                 </span>
