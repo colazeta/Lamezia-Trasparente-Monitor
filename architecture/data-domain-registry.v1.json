@@ -2255,7 +2255,8 @@
         "navigationGroup": "Sedute",
         "routes": [
           "/convocazioni",
-          "/convocazioni/:id"
+          "/convocazioni/:id",
+          "/archivio-sedute"
         ],
         "tables": [
           "sedute",
@@ -2265,9 +2266,12 @@
         ],
         "evidence": [
           "artifacts/lamezia-trasparente/src/pages/Convocazioni.tsx",
-          "artifacts/lamezia-trasparente/src/data/councilSessionV0.ts"
+          "artifacts/lamezia-trasparente/src/data/councilSessionV0.ts",
+          "artifacts/lamezia-trasparente/src/pages/ArchivioSedute.tsx",
+          "lib/api-spec/archivio-sedute.openapi.yaml",
+          "scripts/archivio_sedute/schema.sql"
         ],
-        "note": "Convocazione, verbale, intervento e voto sono oggetti collegati; la fixture demo non è una seduta reale.",
+        "note": "La convocazione è distinta dallo svolgimento. Le tabelle storiche di resoconti, interventi e voti restano escluse dalla lettura pubblica. L’archivio riceve solo estratti firmati e a scadenza. Originali e decisioni restano locali. La dimostrazione è sintetica.",
         "staticPaths": []
       },
       {
@@ -2375,6 +2379,78 @@
           "artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx"
         ],
         "note": "Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica.",
+        "staticPaths": []
+      },
+      {
+        "id": "/atlante-elettorale",
+        "label": "Atlante elettorale",
+        "domain": "territory",
+        "concepts": [
+          "place",
+          "observation",
+          "geometry"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/atlante-elettorale"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/public/data/elezioni/2025/v01",
+          "artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx"
+        ],
+        "note": "Scrutinio ufficioso per sezione. I 77 ambiti stimati sono distinti dai confini ufficiali e dalle sedi. La sezione ospedaliera 78 ha solo dati di voto.",
+        "staticPaths": []
+      },
+      {
+        "id": "/calendario-civico",
+        "label": "Calendario civico lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/calendario-civico"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/calendario.json",
+          "artifacts/lamezia-trasparente/src/pages/CalendarioCivico.tsx",
+          "docs/calendario-civico.md"
+        ],
+        "note": "Memorie datate e tradizioni documentate, con rinvii a fonti, fotografie, temi e località. Copertura storica parziale.",
+        "staticPaths": []
+      },
+      {
+        "id": "/atlante-notturno",
+        "label": "Lamezia di notte",
+        "domain": "territory",
+        "concepts": [
+          "place",
+          "observation",
+          "geometry"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/atlante-notturno"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/public/notte",
+          "artifacts/lamezia-trasparente/src/pages/AtlanteNotturno.tsx"
+        ],
+        "note": "Confronto sperimentale fra radianza VIIRS e traffico stimato. I 30 tratti sono priorità di sopralluogo. Servono conteggi serali e misure sulla carreggiata.",
         "staticPaths": []
       },
       {
@@ -2500,6 +2576,31 @@
           "artifacts/lamezia-trasparente/src/data/evidenceInterventionsArchive.ts"
         ],
         "note": "Interventi, studi, risultati e limiti sono nei file TypeScript; modello e importazione DB ancora assenti.",
+        "staticPaths": []
+      },
+      {
+        "id": "/presidi",
+        "label": "Presìdi comunali",
+        "domain": "monitoring",
+        "concepts": [
+          "monitoring_case",
+          "indicator",
+          "observation",
+          "evidence",
+          "evaluation"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Verifiche civiche",
+        "routes": [
+          "/presidi"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/lib/presidi/edizione.ts",
+          "scripts/presidi/rileva.py"
+        ],
+        "note": "La raccolta distingue gli indicatori, le fonti pubbliche e le verifiche di singoli requisiti con riesame redazionale.",
         "staticPaths": []
       },
       {

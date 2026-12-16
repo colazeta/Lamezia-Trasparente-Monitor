@@ -1,5 +1,8 @@
 import {
   BedDouble,
+  Building2,
+  ChartNoAxesCombined,
+  ChevronDown,
   CalendarDays,
   CheckCircle2,
   CloudSun,
@@ -7,12 +10,10 @@ import {
   ExternalLink,
   FileJson,
   Plane,
-  RefreshCw,
   Users,
 } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Badge } from "@/components/ui/badge";
 import {
   LAMEZIA_OPEN_DATA_SERIES,
   LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY,
@@ -35,8 +36,18 @@ const THEME_ICONS: Record<string, ReactNode> = {
   "climate-territory": <CloudSun className="h-4 w-4" />,
   "mobility-connections": <Plane className="h-4 w-4" />,
   "tourism-stays": <BedDouble className="h-4 w-4" />,
+  "investments-pnrr": <ChartNoAxesCombined className="h-4 w-4" />,
+  "assets-confiscated-property": <Building2 className="h-4 w-4" />,
   "population-society": <Users className="h-4 w-4" />,
 };
+
+export function OpenDataTopicMark({ themeId }: { themeId: string }) {
+  return (
+    <span className="od-topic-mark" data-theme-id={themeId} aria-hidden="true">
+      {THEME_ICONS[themeId] ?? <Database />}
+    </span>
+  );
+}
 
 export const statusDatasetButtonId = (id: string) => `opendata-status-open-${id}`;
 
@@ -58,36 +69,15 @@ export function OpenDataThemeLibrary({
   const publishedThemes = [...OPEN_DATA_THEME_LIBRARY]
     .filter((theme) => theme.datasets.length > 0)
     .sort((a, b) => b.datasets.length - a.datasets.length);
-  const catalogStats = buildOpenDataCatalogStatistics();
-
+  const total = publishedThemes.reduce((sum, theme) => sum + theme.datasets.length, 0);
   return (
-    <section aria-labelledby="opendata-theme-library-title" className="mb-6">
-      <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2
-            id="opendata-theme-library-title"
-            tabIndex={-1}
-            className="font-display text-2xl font-bold text-foreground"
-          >
-            Esplora i dati
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Scegli un tema per trovare i dati che ti interessano.
-          </p>
-        </div>
-        <Badge variant="outline" className="shadow-none">
-          {catalogStats.totalDatasets} dataset · {catalogStats.totalFamilies}{" "}
-          famiglie
-        </Badge>
-      </div>
-
-      <div
-        className="grid gap-2 min-[375px]:grid-cols-2 lg:grid-cols-4"
-        role="group"
-        aria-label="Filtri per tema Open Data"
-      >
+    <section aria-labelledby="opendata-theme-library-title" className="od-themes">
+      <h2 id="opendata-theme-library-title" tabIndex={-1}>
+        Esplora i dati
+      </h2>
+      <div className="od-topics" role="group" aria-label="Filtri per tema Open Data">
         <ThemeFilterButton
-          count={catalogStats.totalDatasets}
+          count={total}
           icon={<Database className="h-4 w-4" />}
           isSelected={selectedThemeId === null}
           label="Tutti"
@@ -108,22 +98,21 @@ export function OpenDataThemeLibrary({
       </div>
 
       <details
-        className="group mt-3 rounded-lg border border-border/70 bg-muted/25 px-3 text-sm"
+        className="od-freshness"
         id="opendata-series-status"
         open={statusOpen}
         onToggle={(event) => onStatusToggle?.(event.currentTarget.open)}
       >
-        <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 marker:hidden">
-          <span className="font-semibold text-primary group-hover:underline">
-            Aggiornamento e fonti
-          </span>
-          <span className="text-xs text-muted-foreground">
-            {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.total} dataset con stato
-            documentato · {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.automated} con
-            controllo automatico previsto
-          </span>
+        <summary>
+          <span>Aggiornamento e fonti</span>
+          <ChevronDown size={16} aria-hidden="true" />
         </summary>
-        <div className="grid gap-2 border-t border-border/70 pt-3 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="py-2 text-sm text-muted-foreground">
+          {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.total} dataset con stato
+          documentato · {LAMEZIA_OPEN_DATA_SERIES_STATUS_SUMMARY.automated} con
+          controllo automatico previsto
+        </p>
+        <div className="divide-y divide-border">
           {LAMEZIA_OPEN_DATA_SERIES.map((series) => {
             const modifiedAt = series.source_modified_at;
             const parsedDate = modifiedAt ? new Date(modifiedAt) : null;
@@ -133,7 +122,7 @@ export function OpenDataThemeLibrary({
             const hasCopyDate = copyDate && Number.isFinite(copyDate.getTime());
             return (
               <div
-                className="min-w-0 rounded-md border border-border/70 bg-background px-3 py-2"
+                className="min-w-0 py-3"
                 key={series.id}
               >
                 <p className="text-sm font-semibold text-foreground">
@@ -215,13 +204,9 @@ export function OpenDataCatalogOverview() {
   const catalogStats = buildOpenDataCatalogStatistics();
 
   return (
-    <section aria-labelledby="opendata-catalog-statistics-title" className="mt-8 rounded-xl border border-card-border bg-card p-4 shadow-sm md:p-5">
+    <section aria-labelledby="opendata-catalog-statistics-title" className="od-figures">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <span className="eyebrow text-primary">
-            <Database className="h-3.5 w-3.5" />
-            Catalogo in numeri
-          </span>
           <h2 className="mt-2 font-display text-2xl font-bold text-foreground" id="opendata-catalog-statistics-title">
             Una vista unica sui dataset pubblicati
           </h2>
@@ -230,63 +215,63 @@ export function OpenDataCatalogOverview() {
             grafici o confronti.
           </p>
         </div>
-        <Badge variant="outline" className="w-fit shadow-none">
+        <span className="text-sm text-muted-foreground">
           {catalogStats.documentedStatusDatasets}/{catalogStats.totalDatasets}{" "}
           con stato documentato
-        </Badge>
-      </div>
-
-      <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-        <CatalogStat
-          icon={<Database className="h-4 w-4" />}
-          label="Dataset"
-          value={catalogStats.totalDatasets}
-        />
-        <CatalogStat
-          icon={<FileJson className="h-4 w-4" />}
-          label="Famiglie"
-          value={catalogStats.totalFamilies}
-        />
-        <CatalogStat
-          icon={<Users className="h-4 w-4" />}
-          label="Temi"
-          value={catalogStats.publishedThemes}
-        />
-        <CatalogStat
-          icon={<ExternalLink className="h-4 w-4" />}
-          label="Fonti"
-          value={catalogStats.totalSources}
-        />
-        <CatalogStat
-          icon={<CalendarDays className="h-4 w-4" />}
-          label="Copertura"
-          value={catalogStats.temporalCoverage.label}
-        />
-        <CatalogStat
-          icon={<CheckCircle2 className="h-4 w-4" />}
-          label="Metadati"
-          value={`${catalogStats.metadataCompletenessPct}%`}
-        />
-      </dl>
-
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-        <span>
-          {catalogStats.automatedDatasets} dataset con controlli automatici previsti
-        </span>
-        <span>
-          {catalogStats.recentlyUpdated.length} con copia documentata negli ultimi{" "}
-          {catalogStats.recentWindowDays} giorni
-        </span>
-        <span>
-          {catalogStats.missingMetadataFields} campi metadata ancora da
-          completare
         </span>
       </div>
 
-      <details className="mt-4 border-t border-border pt-3">
-        <summary className="cursor-pointer list-none text-sm font-semibold text-primary marker:hidden hover:underline">
+      <details className="mt-2">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary hover:underline">
           Vedi distribuzione per tema, fonte e formato
         </summary>
+        <dl className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          <CatalogStat
+            icon={<Database className="h-4 w-4" />}
+            label="Dataset"
+            value={catalogStats.totalDatasets}
+          />
+          <CatalogStat
+            icon={<FileJson className="h-4 w-4" />}
+            label="Famiglie"
+            value={catalogStats.totalFamilies}
+          />
+          <CatalogStat
+            icon={<Users className="h-4 w-4" />}
+            label="Temi"
+            value={catalogStats.publishedThemes}
+          />
+          <CatalogStat
+            icon={<ExternalLink className="h-4 w-4" />}
+            label="Fonti"
+            value={catalogStats.totalSources}
+          />
+          <CatalogStat
+            icon={<CalendarDays className="h-4 w-4" />}
+            label="Copertura"
+            value={catalogStats.temporalCoverage.label}
+          />
+          <CatalogStat
+            icon={<CheckCircle2 className="h-4 w-4" />}
+            label="Metadati"
+            value={`${catalogStats.metadataCompletenessPct}%`}
+          />
+        </dl>
+
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+          <span>
+            {catalogStats.automatedDatasets} dataset con controlli automatici previsti
+          </span>
+          <span>
+            {catalogStats.recentlyUpdated.length} con copia documentata negli ultimi{" "}
+            {catalogStats.recentWindowDays} giorni
+          </span>
+          <span>
+            {catalogStats.missingMetadataFields} campi dei metadati ancora da
+            completare
+          </span>
+        </div>
+
         <div className="mt-3 grid gap-5 md:grid-cols-3">
           <DistributionBlock
             items={catalogStats.byTheme}
@@ -305,9 +290,9 @@ export function OpenDataCatalogOverview() {
           />
         </div>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">
-          La completezza misura i metadati strutturali del registry. Un campo
-          non documentato resta esplicitamente mancante: non viene riempito con
-          valori presunti.
+          La completezza indica quanti campi del catalogo sono compilati.
+          Uno stesso dataset può offrire più formati. L’API è un servizio di
+          consultazione, mentre CSV, JSON e GeoJSON sono file scaricabili.
         </p>
       </details>
     </section>
@@ -324,7 +309,7 @@ function CatalogStat({
   value: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-background px-3 py-3">
+    <div className="py-2">
       <dt className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         {icon}
         {label}
@@ -356,7 +341,7 @@ function DistributionBlock({
           return (
             <li key={item.id}>
               <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="truncate text-foreground">{item.label}</span>
+                <span className="text-foreground">{item.label}</span>
                 <span className="tabular-nums text-muted-foreground">
                   {item.count}
                 </span>
@@ -401,33 +386,13 @@ function ThemeFilterButton({
     <button
       aria-label={`${accessibleLabel ?? label}: ${count} dataset`}
       aria-pressed={isSelected}
-      className={`inline-flex min-h-12 items-center justify-between gap-1.5 rounded-lg border px-2.5 py-2 sm:gap-2 sm:px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-        isSelected
-          ? "border-primary bg-primary text-primary-foreground"
-          : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-primary/5"
-      }`}
+      className="od-topic"
       onClick={onSelect}
       type="button"
     >
-      <span className="flex min-w-0 items-center gap-2">
-        <span
-          className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${
-            isSelected
-              ? "bg-primary-foreground/15"
-              : "bg-primary/10 text-primary"
-          }`}
-        >
-          {icon}
-        </span>
-        <span className="break-words text-left">{label}</span>
-      </span>
-      <span
-        className={`shrink-0 text-xs tabular-nums ${
-          isSelected ? "text-primary-foreground/80" : "text-muted-foreground"
-        }`}
-      >
-        {count}
-      </span>
+      <span className="od-symbol" aria-hidden="true">{icon}</span>
+      <span>{label === "Mobilita" ? "Mobilità" : label}</span>
+      <span className="od-amount">{count}</span>
     </button>
   );
 }

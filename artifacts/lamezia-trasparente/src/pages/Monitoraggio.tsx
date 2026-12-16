@@ -66,6 +66,18 @@ const ASSESSMENT_META: Record<
 
 const HUB_MODULES = [
   {
+    id: "presidi",
+    title: "Quali controlli spettano al Comune",
+    label: "Presìdi comunali",
+    links: [
+      { href: "/presidi", label: "Esplora i controlli" },
+      { href: "/presidi?vista=casi&stato=da_verificare", label: "Casi da chiarire" },
+    ],
+    status: "Dati e documenti",
+    description: "Confronta date, atti e seguiti per ogni caso.",
+    icon: ShieldCheck,
+  },
+  {
     id: "criticita-pubbliche",
     title: "Cosa è stato segnalato",
     label: "Criticità pubbliche",
@@ -79,10 +91,10 @@ const HUB_MODULES = [
     id: "programma-sotto-verifica",
     title: "Cosa era stato promesso",
     label: "Programma sotto verifica",
-    links: [{ href: "/promessometro", label: "Apri modulo" }],
-    status: "modulo in predisposizione",
+    links: [{ href: "/promessometro", label: "Apri il programma" }],
+    status: "Programma elettorale 2025",
     description:
-      "Spazio previsto per collegare impegni programmatici, stato documentale e atti disponibili senza duplicare la roadmap.",
+      "Leggi le proposte di Mario Murone e delle liste collegate e scopri quali atti cercare per verificarne l’attuazione.",
     icon: ListChecks,
   },
   {

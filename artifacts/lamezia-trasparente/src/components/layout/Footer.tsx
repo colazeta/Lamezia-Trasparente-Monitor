@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { AlertTriangle, CalendarClock } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { LogoMark } from "@/components/brand/Logo";
 import { MONITORING_FOOTER_NOTICE } from "@/lib/monitoring";
 
@@ -19,7 +19,8 @@ const FOOTER_GROUPS = [
     links: [
       ["Fonti dati", "/fonti-dati"],
       ["Stato delle fonti", "/stato-monitoraggio"],
-      ["Note legali", "/note-legali"],
+      ["Metodologia", "/metodologia"],
+      ["Chi siamo", "/chi-siamo"],
     ],
   },
   {
@@ -28,82 +29,84 @@ const FOOTER_GROUPS = [
       ["Accesso civico", "/accesso-civico"],
       ["Proposte civiche", "/proposte-civiche"],
       ["Segnalazioni", "/segnalazioni"],
-      ["Contatti", "/contatti"],
+      ["Area redazione", "/redazione"],
     ],
   },
 ] as const;
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-sidebar text-sidebar-foreground">
-      <div className="container mx-auto px-4 py-12 md:px-6">
-        <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-5">
-          <div className="space-y-4 xl:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <LogoMark className="h-9 w-9" />
-              <span className="font-display text-lg font-bold tracking-tight">
-                rendiamo<span className="text-brand">Lamezia</span>Trasparente
-              </span>
+    <footer className="border-t border-border bg-background text-sm text-muted-foreground">
+      <div className="civic-wrap py-4">
+        <div className="relative">
+          <div className="flex flex-col gap-2 md:flex-row md:justify-between md:gap-6 md:pr-24">
+            <div>
+              <Link
+                href="/"
+                className="civic-identity text-foreground max-md:mr-20 [&_svg]:size-7"
+                aria-label="Lamezia Trasparente, pagina iniziale"
+              >
+                <LogoMark />
+                <span>
+                  Lamezia<span>Trasparente</span>
+                </span>
+              </Link>
+              <p>Progetto civico indipendente dal Comune di Lamezia Terme.</p>
             </div>
-            <p className="flex max-w-sm gap-2 text-sm leading-6 text-sidebar-foreground/70">
-              <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-brand"
-                aria-hidden="true"
-              />
-              <span>
-                Progetto civico indipendente gestito da cittadini. Non è un sito
-                istituzionale e non ha alcun legame con il Comune di Lamezia
-                Terme.
-              </span>
-            </p>
-          </div>
-
-          {FOOTER_GROUPS.map((group) => (
-            <div key={group.label} className="space-y-4">
-              <h2 className="eyebrow text-brand">{group.label}</h2>
-              <ul className="space-y-2.5 text-sm text-sidebar-foreground/70">
-                {group.links.map(([label, href]) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="transition-colors hover:text-primary"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 flex flex-col gap-2 border-t border-sidebar-border pt-6 text-xs text-sidebar-foreground/70 sm:flex-row sm:items-center">
-          <CalendarClock
-            className="h-4 w-4 shrink-0 text-brand"
-            aria-hidden="true"
-          />
-          <p>
-            {MONITORING_FOOTER_NOTICE}{" "}
-            <Link
-              href="/metodologia"
-              className="font-medium text-sidebar-foreground underline underline-offset-2 transition-colors hover:text-primary"
+            <nav
+              aria-label="Informazioni sul sito"
+              className="flex flex-wrap justify-between gap-x-4 font-medium text-foreground sm:justify-start sm:gap-x-6 md:mt-2.5 md:shrink-0 md:self-start [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline-offset-4 [&_a:hover]:underline"
             >
-              Metodologia
-            </Link>
-          </p>
-        </div>
-
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-sidebar-border pt-6 text-xs text-sidebar-foreground/60 md:flex-row md:items-center">
-          <p>
-            © {new Date().getFullYear()} Iniziativa Civica Lamezia Terme. Dati
-            da fonti pubbliche, con i limiti indicati nelle singole sezioni.
-          </p>
-          <Link
-            href="/redazione"
-            className="transition-colors hover:text-primary"
-          >
-            Area redazione
-          </Link>
+              <Link href="/guida">Mappa del sito</Link>
+              <Link href="/note-legali">Note legali</Link>
+              <Link href="/contatti">Contatti</Link>
+            </nav>
+          </div>
+          <details className="group">
+            <summary className="absolute right-0 top-0 inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline-offset-4 hover:underline md:top-2.5 [&::-webkit-details-marker]:hidden">
+              <span>
+                Altro
+                <span className="sr-only"> sul progetto e sulle fonti</span>
+              </span>
+              <ChevronDown
+                size={16}
+                aria-hidden="true"
+                className="group-open:rotate-180"
+              />
+            </summary>
+            <div className="mt-4 grid gap-5 border-t border-border pt-5 sm:grid-cols-3 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+              <div className="space-y-3 leading-relaxed sm:col-span-3 lg:col-span-1">
+                <p>{MONITORING_FOOTER_NOTICE}</p>
+                <p>
+                  Dati da fonti pubbliche, con i limiti indicati nelle singole
+                  sezioni. Il sito è gestito da cittadini e non rappresenta il
+                  Comune.
+                </p>
+                <p>
+                  © {new Date().getFullYear()} Iniziativa Civica Lamezia Terme
+                </p>
+              </div>
+              {FOOTER_GROUPS.map((group) => (
+                <div key={group.label}>
+                  <h2 className="mb-1 font-semibold text-foreground">
+                    {group.label}
+                  </h2>
+                  <ul className="flex flex-wrap gap-x-5 sm:block">
+                    {group.links.map(([label, href]) => (
+                      <li key={href}>
+                        <Link
+                          href={href}
+                          className="inline-flex min-h-11 items-center underline-offset-4 hover:underline lg:min-h-9"
+                        >
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
         </div>
       </div>
     </footer>

@@ -2,6 +2,80 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+"treno-due-mari-barbuto-2026": {
+  "proposalId": "treno-due-mari-barbuto-2026",
+  "version": "1.0",
+  "title": "Collegamento ferroviario dei Due Mari con diramazioni da Lamezia",
+  "request": "Istituire un collegamento ferroviario interregionale con diramazioni da Lamezia Terme e tariffe agevolate per gli under 30.",
+  "actionTypes": [
+    "attivazione_servizio",
+    "regolazione"
+  ],
+  "measures": [
+    "Istituire con una norma regionale stabile il collegamento denominato Treno dei Due Mari.",
+    "Programmare da Pasqua 2027 (28 marzo) convogli straordinari dal Nord con diramazioni a Lamezia Terme verso le direttrici tirrenica e ionica nei picchi estivi e natalizi.",
+    "Prevedere una tariffa agevolata dell’80% per gli under 30."
+  ],
+  "expectedOutcome": "Offrire collegamenti ferroviari agevolati nelle fasi di maggiore domanda, valorizzando il nodo di Lamezia.",
+  "editorialNote": "Il comunicato del 13 dicembre è la fonte di emersione; il registro e il testo ufficiale dell’interrogazione regionale n. 271 del 14 dicembre 2026, acquisiti il 15 dicembre, confermano la presentazione formale e al punto 4 la richiesta di convogli straordinari da Nord con sdoppiamento a Lamezia Terme verso le due dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi. Il record isola la misura specificamente lametina; le altre richieste regionali sono contesto. L’art. 3 del d.lgs. 422/1997 distingue i servizi di interesse nazionale; non è accertato il regime del collegamento prospettato né il riparto delle competenze sulla convenzione o sulle tariffe. Nessuna risposta, approvazione, finanziamento o attuazione documentata."
+},
+"polizia-locale-turni-organico-cristiano-villella-2026": {
+  "proposalId": "polizia-locale-turni-organico-cristiano-villella-2026",
+  "version": "1.0",
+  "title": "Organico e disciplina dei turni della Polizia Locale",
+  "request": "Verificare la sostenibilità dei servizi notturni e discutere in Consiglio le misure per affrontare la carenza di personale della Polizia Locale.",
+  "actionTypes": [
+    "organizzazione",
+    "regolazione",
+    "coordinamento",
+    "trasparenza"
+  ],
+  "measures": [
+    "Verificare se l’organico disponibile consente di garantire i servizi tenendo conto delle assenze e delle altre attività.",
+    "Chiarire in Consiglio le misure previste dalla Giunta per affrontare le carenze di personale.",
+    "Sottoporre l’eventuale modifica del regolamento sui turni notturni alla Commissione e al Consiglio comunale.",
+    "Confrontarsi con il personale della Polizia Locale."
+  ],
+  "expectedOutcome": "Disporre di un quadro verificabile dell’organico e del percorso di organizzazione dei servizi.",
+  "editorialNote": "Il comunicato riferisce un’interrogazione presentata, ma il testo protocollato non è acquisito. I dati di organico e la lettura del regolamento sono dichiarazioni dei promotori, non verifiche indipendenti. Nessuna risposta, formalizzazione, modifica regolamentare o attuazione documentata. La misura riguarda l’organizzazione e la disciplina dei turni, distinta dalle richieste Serratore–Vescio e sindacali. Non si presume competenza sulle singole misure."
+},
+"palasparti-cronoprogramma-vitale-2026": {
+  "proposalId": "palasparti-cronoprogramma-vitale-2026",
+  "version": "1.0",
+  "title": "Chiarimenti sui lavori e sulla riapertura del Palasparti",
+  "request": "Ottenere un quadro aggiornato delle risorse, dello stato dei lavori e dei tempi di riapertura del Palasparti.",
+  "actionTypes": [
+    "trasparenza",
+    "organizzazione"
+  ],
+  "measures": [
+    "Comunicare le risorse stanziate e quelle effettivamente spese.",
+    "Chiarire lo stato di ultimazione dei lavori e le cause dei ritardi.",
+    "Indicare gli eventuali interventi ulteriori e gli adempimenti tecnici e amministrativi necessari.",
+    "Comunicare tempi distinti per la ripresa degli allenamenti e delle competizioni aperte al pubblico."
+  ],
+  "expectedOutcome": "Rendere conoscibile il percorso residuo verso la riapertura dell’impianto.",
+  "editorialNote": "Il comunicato dell’11 dicembre riferisce il deposito dell’interrogazione il 10 dicembre; non acquisiti protocollo o testo originale. Importo e scadenze pregresse sono riferiti dalla fonte e non verificati su atti contabili o cronoprogrammi. Distinta per promotore e oggetto dalle proposte MTL e società sportiva già nel filone. Nessuna risposta o riapertura documentata. Competenza non valutata per la misura specifica."
+},
+"trasporto-scolastico-accessibile-progetto-civico-italia-2026": {
+  "proposalId": "trasporto-scolastico-accessibile-progetto-civico-italia-2026",
+  "version": "1.0",
+  "title": "Servizio di trasporto scolastico accessibile agli alunni con disabilità",
+  "request": "Programmare un servizio pubblico di trasporto scolastico accessibile, affiancando ai voucher un’alternativa per le famiglie che non possono organizzare autonomamente gli spostamenti.",
+  "actionTypes": [
+    "attivazione_servizio",
+    "organizzazione",
+    "trasparenza"
+  ],
+  "measures": [
+    "Organizzare un servizio pubblico accessibile per gli alunni con disabilità.",
+    "Prevedere soluzioni personalizzate quando richieste dalle esigenze degli alunni.",
+    "Consentire alle famiglie di scegliere se provvedere autonomamente al trasporto.",
+    "Chiarire come saranno impiegate le risorse per potenziare il servizio."
+  ],
+  "expectedOutcome": "Offrire un’alternativa di trasporto scolastico alle famiglie che ne hanno bisogno.",
+  "editorialNote": "Il comunicato firmato è del giorno 11 dicembre. L’avviso comunale del 7 dicembre documenta il programma voucher per il trasporto scolastico degli alunni con disabilità e identifica il Settore Servizi alla Persona come curatore. L’avviso è anteriore alla proposta, non costituisce risposta o recepimento. La cifra indicata dal promotore non è acquisita come dato ufficiale. Nessuna formalizzazione, risposta o attuazione della nuova richiesta documentata. Competenza parziale sul programma di trasporto, non sulle modalità di un eventuale servizio diretto."
+},
   "isola-ecologica-rotoli-organizzazione-masi-2026": {
   "proposalId": "isola-ecologica-rotoli-organizzazione-masi-2026",
   "version": "1.0",
@@ -341,7 +415,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
       "Estendere l’esenzione agli accompagnatori."
     ],
     "expectedOutcome": "Introdurre nel regolamento le esenzioni richieste.",
-    "editorialNote": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 3 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. L’annuncio del consigliere non prova deposito, discussione, approvazione o attuazione della richiesta, distinta da quelle di Federalberghi e ACU."
+    "editorialNote": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 12 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. In via ordinaria, regolamento e tariffe hanno effetto dal primo giorno del secondo mese dopo la rispettiva pubblicazione sul sito del MEF (art. 13, comma 15-quater, D.L. 201/2011): per partire il 1° gennaio gli atti necessari avrebbero dovuto essere pubblicati entro novembre. L’annuncio del consigliere non prova deposito, discussione, approvazione o attuazione della richiesta, distinta da quelle di Federalberghi e ACU."
   },
   "trasporto-pubblico-serale-progetto-civico-italia-2026": {
     "proposalId": "trasporto-pubblico-serale-progetto-civico-italia-2026",

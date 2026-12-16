@@ -6,6 +6,7 @@ import {
   BookOpenCheck,
   Building2,
   CalendarClock,
+  CalendarDays,
   CircleDotDashed,
   ClipboardList,
   Code2,
@@ -16,6 +17,7 @@ import {
   Gavel,
   Landmark,
   MapPinned,
+  MoonStar,
   Megaphone,
   Network,
   Rss,
@@ -154,6 +156,18 @@ const RAW_NAV_GROUPS: NavSection[] = [
       "Persone, organi, capacità amministrativa e risultati dell'organizzazione comunale.",
     items: [
       {
+        href: "/promessometro",
+        label: "Promessometro",
+        description:
+          "Le proposte del programma elettorale e gli atti disponibili per verificarne l’attuazione.",
+        icon: BookOpenCheck,
+        state: "in_progress",
+        visibility: "primary",
+        hasUsefulPage: true,
+        keywords:
+          "promessometro programma del sindaco proposte elettorali coalizione mandato promesse impegni programmatici atti",
+      },
+      {
         href: "/organi",
         label: "Organi istituzionali",
         description:
@@ -195,7 +209,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "performance indicatori kpi risultati amministrativi",
+        keywords: "performance confronto indicatori kpi risultati amministrativi",
       },
       {
         href: "/interventi-locali",
@@ -207,17 +221,6 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         keywords:
           "interventi evidence based politiche comunali valutazione impatto buone pratiche risultati",
-      },
-      {
-        href: "/promessometro",
-        label: "Promessometro",
-        description:
-          "Collega impegni programmatici, atti e stati documentali senza scoring politico.",
-        icon: BookOpenCheck,
-        state: "in_progress",
-        visibility: "primary",
-        hasUsefulPage: true,
-        keywords: "promessometro programma promesse impegni atti",
       },
       {
         href: "/elezioni-voti",
@@ -241,33 +244,36 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/contratti",
         label: "Contratti pubblici",
         description:
-          "Gare, affidamenti, CIG, importi e fornitori con fonti e limiti di copertura espliciti.",
+          "Segui le fasi dei contratti e cerca per CIG, categoria di spesa o fornitore.",
         icon: FileText,
         state: "available",
         visibility: "primary",
-        keywords: "contratti appalti gare affidamenti fornitori cig spesa",
+        keywords:
+          "contratti appalti gare affidamenti bandi e avvisi fornitori cig cpv categorie di spesa fasi pagamenti",
       },
       {
         href: "/pnrr",
         label: "PNRR",
         description:
-          "Progetti, CUP, finanziamenti, luoghi e informazioni disponibili sullo stato degli interventi.",
+          "Confronta i finanziamenti e la spesa dei progetti, anche per codice CUP.",
         icon: Landmark,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "pnrr cup progetti finanziamenti cantieri",
+        keywords:
+          "pnrr cup progetti finanziamenti cantieri spesa pagamenti missioni fondi europei",
       },
       {
         href: "/incarichimetro",
         label: "Incarichi e consulenze",
         description:
-          "Incarichi, consulenze e ricorrenze come elementi documentali da approfondire.",
+          "Scopri quali fornitori e consulenti ricevono più incarichi dal Comune e per quali importi.",
         icon: ClipboardList,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "incarichi consulenze incarichimetro ricorrenza rotazione operatori",
+        keywords:
+          "incarichi consulenze incarichimetro ricorrenza rotazione operatori fornitori ricorrenti consulenti compensi",
       },
       {
         href: "/bandi",
@@ -299,6 +305,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
       "Mappe, criticità documentali e percorsi di monitoraggio collegati ai luoghi della città.",
     items: [
       {
+        href: "/temi",
+        label: "Atlante dei temi",
+        description: "Memoria amministrativa e confronto tra territori, per tema e periodo.",
+        icon: FileSearch,
+        state: "available",
+        visibility: "primary",
+        keywords: "temi argomenti categorie menzioni quartieri frazioni strade interventi documenti equità territoriale attenzione amministrativa",
+      },
+      {
         href: "/atlante-territoriale",
         label: "Atlante territoriale",
         description:
@@ -310,6 +325,34 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "atlante territoriale mappa istat sezioni censuarie territorio",
       },
       {
+        href: "/atlante-elettorale",
+        label: "Atlante elettorale",
+        description:
+          "Comunali 2025 per sezione, dal primo turno al ballottaggio. Confini stimati.",
+        icon: BarChart3,
+        state: "available",
+        visibility: "primary",
+        keywords: "elezioni comunali voto voti 2025 affluenza sindaco liste ballottaggio sezioni elettorali mappa",
+      },
+      {
+        href: "/calendario-civico",
+        label: "Calendario civico lametino",
+        description: "Accadde oggi, fotografie e storie dei luoghi di Lamezia.",
+        icon: CalendarDays,
+        state: "available",
+        visibility: "primary",
+        keywords: "accadde oggi memoria storia ricorrenze fotografie neve nicastro sambiase sant’eufemia",
+      },
+      {
+        href: "/atlante-notturno",
+        label: "Lamezia di notte",
+        description: "Luce notturna, traffico stimato e 30 dossier per i sopralluoghi.",
+        icon: MoonStar,
+        state: "available",
+        visibility: "primary",
+        keywords: "atlante notturno mappa illuminazione pubblica lampioni buio luce traffico strade viabilità satellite dossier",
+      },
+      {
         href: "/criticita-pubbliche",
         label: "Criticità pubbliche",
         description:
@@ -319,6 +362,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         hasUsefulPage: true,
         keywords: "criticita pubbliche segnalazioni verifiche fonti territorio",
+      },
+      {
+        href: "/presidi",
+        label: "Presìdi comunali",
+        description: "Obblighi, scelte e controlli da verificare negli atti del Comune.",
+        icon: ShieldCheck,
+        state: "available",
+        visibility: "primary",
+        keywords: "controlli obblighi facoltà prevenzione monitoraggio",
       },
       {
         href: "/monitoraggio",
@@ -358,7 +410,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "legalita memoria antimafia trasparenza storia",
+        keywords: "legalita memoria antimafia trasparenza storia timeline",
       },
       {
         href: "/beni-confiscati",
@@ -404,12 +456,13 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/opendata",
         label: "Open data",
         description:
-          "Catalogo dei dataset e delle risorse aperte disponibili per consultazione e riuso.",
+          "Cerca per tema, consulta i dati e scarica le tabelle disponibili.",
         icon: Database,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "open data dati aperti dataset csv",
+        keywords:
+          "open data opendata dati aperti dataset csv download scaricare tabelle",
       },
       {
         href: "/fonti-dati",
@@ -425,10 +478,10 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/stato-monitoraggio",
         label: "Stato delle fonti",
         description:
-          "Copertura e freschezza delle fonti censite, lette come controllo operativo.",
+          "Verifica la copertura e la data di aggiornamento di ciascuna fonte.",
         icon: Gauge,
         state: "in_progress",
-        visibility: "primary",
+        visibility: "search_only",
         hasUsefulPage: true,
         keywords: "stato fonti monitoraggio copertura freschezza",
       },
@@ -560,17 +613,6 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "domande civiche orientamento",
       },
       {
-        href: "/temi",
-        label: "Temi",
-        description:
-          "Indice tematico trasversale usato come supporto alla navigazione e alla ricerca.",
-        icon: FileSearch,
-        state: "in_progress",
-        visibility: "search_only",
-        hasUsefulPage: true,
-        keywords: "temi argomenti categorie",
-      },
-      {
         href: "/archivio-proposte",
         label: "Archivio proposte",
         description:
@@ -601,12 +643,12 @@ const RAW_NAV_GROUPS: NavSection[] = [
     items: [
       {
         href: "/guida",
-        label: "Guida",
+        label: "Mappa del sito",
         description: "Guida pratica per orientarsi tra sezioni, fonti e strumenti.",
         icon: BookOpen,
         state: "available",
         visibility: "search_only",
-        keywords: "guida aiuto centro guida",
+        keywords: "mappa sito guida aiuto centro guida indice sezioni navigazione",
       },
       {
         href: "/roadmap",
@@ -688,6 +730,23 @@ export const COMMAND_PALETTE_GROUPS: NavSection[] = ALL_NAV_GROUPS.map(
     ),
   }),
 ).filter((group) => group.items.length > 0);
+
+// Keep historical names searchable while using the same public wording
+// in the mobile and desktop menus, search results and directory.
+const sectionLabels: Record<string, string> = {
+  "/promessometro": "Programma del sindaco",
+  "/amministratori": "Profili degli amministratori",
+  "/interventi-locali": "Interventi locali valutati",
+  "/macchina-comunale": "Personale e assunzioni",
+  "/performance": "Risultati del Comune",
+  "/stato-monitoraggio": "Stato delle fonti",
+  "/legalita/trame-festival": "Trame Festival",
+  "/roadmap": "Sviluppi del progetto",
+};
+
+export function publicSectionLabel(href: string, label: string) {
+  return sectionLabels[href] ?? label;
+}
 
 export function isSectionActive(href: string, location: string): boolean {
   const normalizedHref = normalizeSectionPath(href);

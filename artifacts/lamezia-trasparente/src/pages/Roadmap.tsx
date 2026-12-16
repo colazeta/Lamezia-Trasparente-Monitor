@@ -192,8 +192,9 @@ export function Roadmap() {
                   </dl>
 
                   <div className="mt-5 flex flex-wrap gap-2 pt-1">
-                    {module.hrefs.map((link) => (
-                      <Link
+                    {module.hrefs.map((link) => {
+                      const RouteLink = link.href.startsWith("https://") ? "a" : Link;
+                      return <RouteLink
                         key={`${module.name}-${link.href}`}
                         href={link.href}
                         className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
@@ -203,8 +204,8 @@ export function Roadmap() {
                           aria-hidden="true"
                         />
                         {link.label}
-                      </Link>
-                    ))}
+                      </RouteLink>;
+                    })}
                   </div>
                 </article>
               );

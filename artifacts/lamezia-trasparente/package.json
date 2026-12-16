@@ -4,8 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --config vite.config.ts --host 0.0.0.0",
-    "build": "pnpm --filter @workspace/scripts exec node --import tsx ./check-civic-public-snapshot.mjs && vite build --config vite.config.ts --configLoader runner && node scripts/generate-public-seo-assets.mjs",
+    "atlante": "node ../../lib/civic-atlas/src/geo-registry.mjs && node ../../lib/civic-atlas/src/generate-geo-frames.mjs && pnpm --filter @workspace/scripts exec env TSX_TSCONFIG_PATH=../artifacts/lamezia-trasparente/tsconfig.json node --import tsx ../artifacts/lamezia-trasparente/scripts/generate-civic-atlas.ts",
+    "presidi:registra": "pnpm run presidi && pnpm --filter @workspace/scripts exec node --import tsx ../artifacts/lamezia-trasparente/scripts/registra-presidi.ts && pnpm run presidi",
+    "presidi": "pnpm --filter @workspace/scripts exec node --import tsx ../artifacts/lamezia-trasparente/scripts/generate-presidi.ts",
+    "dev": "pnpm run presidi && pnpm run atlante && vite --config vite.config.ts --host 0.0.0.0",
+    "build": "pnpm --filter @workspace/scripts exec node --import tsx ./check-civic-public-snapshot.mjs && pnpm run presidi && pnpm run atlante && vite build --config vite.config.ts --configLoader runner && node scripts/generate-public-seo-assets.mjs && pnpm --filter @workspace/scripts run audit:albo-pdfs --build && python3 ../../scripts/archivio_sedute/guard.py --build dist/public",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --configLoader runner",

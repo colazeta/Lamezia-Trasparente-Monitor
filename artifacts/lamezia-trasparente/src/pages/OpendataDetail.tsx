@@ -18,12 +18,11 @@ import {
   Building2,
   Table2,
   ChevronDown,
-  Share2,
   Braces,
   FileJson,
 } from "lucide-react";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
+import { formatPublicTimeField as formatDate } from "@/lib/time";
+import "./opendata.css";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,24 +37,29 @@ import {
 import { ResourceTable } from "@/components/opendata/ResourceTable";
 import { apiUrl } from "@/lib/apiBaseUrl";
 
-function formatDate(value: string | null | undefined) {
-  if (!value) return "—";
-  const d = new Date(value);
-  return Number.isNaN(d.getTime())
-    ? "—"
-    : format(d, "dd MMM yyyy", { locale: it });
-}
-
 export function OpendataDetail() {
   const [, params] = useRoute("/opendata/:id");
   const id = params?.id ? Number(params.id) : NaN;
-  const { data: dataset, isLoading, isError } = useGetOpendataDataset(id);
+  const {
+    data: dataset,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useGetOpendataDataset(id);
+  const missing =
+    !Number.isSafeInteger(id) ||
+    id < 1 ||
+    (error &&
+      typeof error === "object" &&
+      "status" in error &&
+      error.status === 404);
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
+    <div className="civic-wrap od-page">
       <Link
         href="/opendata"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+        className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
         <ChevronLeft className="h-4 w-4" />
         Torna al catalogo
@@ -76,12 +80,30 @@ export function OpendataDetail() {
               <Database className="h-6 w-6" />
             </EmptyMedia>
             <EmptyTitle className="font-display">
-              Dataset non trovato
+              {missing
+                ? "Dataset non trovato"
+                : "Scheda comunale non disponibile"}
             </EmptyTitle>
             <EmptyDescription>
-              Il dataset richiesto non è disponibile. Torna al catalogo per
-              consultare gli altri dataset pubblicati.
+              {missing
+                ? "Verifica l’indirizzo o cerca il titolo nel catalogo."
+                : "Non è stato possibile recuperare la scheda. Puoi riprovare o cercarla sul portale comunale."}
             </EmptyDescription>
+            <div className="flex flex-wrap justify-center gap-3">
+              {!missing && (
+                <Button className="min-h-11" onClick={() => void refetch()}>
+                  Riprova
+                </Button>
+              )}
+              <a
+                className="od-inline-link"
+                href="https://opendata.comune.lamezia-terme.cz.it"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Portale comunale <ExternalLink size={16} aria-hidden="true" />
+              </a>
+            </div>
           </EmptyHeader>
         </Empty>
       ) : (
@@ -102,26 +124,24 @@ export function OpendataDetail() {
                 </Badge>
               ) : null}
             </div>
-            <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight">
-              {dataset.title}
-            </h1>
+            <h1 className="civic-title">{dataset.title}</h1>
             {dataset.description ? (
-              <p className="mt-3 whitespace-pre-line text-muted-foreground text-lg max-w-3xl">
+              <p className="mt-3 whitespace-pre-line text-muted-foreground leading-relaxed max-w-3xl">
                 {dataset.description}
               </p>
             ) : null}
           </div>
 
           {/* Metadata + portal link */}
-          <div className="mb-8 grid gap-4 rounded-xl border border-card-border bg-muted/30 p-5 sm:grid-cols-2">
-            <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 sm:col-span-2">
+          <div className="mb-6 grid gap-4 border-y border-border py-5 sm:grid-cols-2">
+            <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-4 sm:col-span-2">
               <MetaRow
                 label="Risorse"
                 value={String(dataset.resourceCount)}
                 icon={FileSpreadsheet}
               />
               <MetaRow
-                label="Aggiornamento"
+                label="Modifica dei metadati"
                 value={formatDate(dataset.metadataModified)}
                 icon={RefreshCw}
               />
@@ -165,7 +185,7 @@ export function OpendataDetail() {
                   href={dataset.portalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                  className="od-inline-link"
                 >
                   <ExternalLink className="h-4 w-4" />
                   Scheda ufficiale sul portale Opendata
@@ -174,14 +194,6 @@ export function OpendataDetail() {
             ) : null}
           </div>
 
-          {/* Interoperabilità: metadati DCAT-AP_IT e API CKAN */}
-          <InteropLinks
-            dcatUrl={apiUrl(`/api/opendata/datasets/${dataset.id}/dcat.jsonld`)}
-            apiUrl={apiUrl(
-              `/api/3/action/package_show?id=${encodeURIComponent(dataset.sourceId)}`,
-            )}
-          />
-
           {/* Resources */}
           <div className="mb-4 flex items-center gap-2">
             <Table2 className="h-5 w-5 text-brand" />
@@ -189,11 +201,23 @@ export function OpendataDetail() {
               Risorse
             </h2>
           </div>
-          <div className="space-y-4">
+          <div className="divide-y divide-border">
+            {!dataset.resources.length && (
+              <p className="py-4 text-sm text-muted-foreground">
+                La scheda comunale non elenca file scaricabili.
+              </p>
+            )}
             {dataset.resources.map((r) => (
               <ResourceItem key={r.id} resource={r} />
             ))}
           </div>
+          {/* Interoperabilità: metadati DCAT-AP_IT e API CKAN */}
+          <InteropLinks
+            dcatUrl={apiUrl(`/api/opendata/datasets/${dataset.id}/dcat.jsonld`)}
+            apiUrl={apiUrl(
+              `/api/3/action/package_show?id=${encodeURIComponent(dataset.sourceId)}`,
+            )}
+          />
         </>
       )}
     </div>
@@ -204,8 +228,8 @@ function ResourceItem({ resource }: { resource: OpendataResource }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="rounded-xl border border-card-border bg-card shadow-sm">
-      <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <div className="flex flex-col gap-3 py-5 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="font-display font-bold text-foreground">
@@ -237,11 +261,12 @@ function ResourceItem({ resource }: { resource: OpendataResource }) {
             </p>
           ) : null}
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           {resource.tabular ? (
             <Button
               variant="outline"
               size="sm"
+              className="min-h-11"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
             >
@@ -254,22 +279,22 @@ function ResourceItem({ resource }: { resource: OpendataResource }) {
               />
             </Button>
           ) : null}
-          <a
-            href={resource.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            download
-          >
-            <Button size="sm">
+          <Button size="sm" className="min-h-11" asChild>
+            <a
+              href={resource.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+            >
               <Download className="mr-1.5 h-4 w-4" />
-              Scarica
-            </Button>
-          </a>
+              Scarica<span className="sr-only"> {resource.name}</span>
+            </a>
+          </Button>
         </div>
       </div>
 
       {resource.tabular && open ? (
-        <div className="border-t border-border/60 p-5">
+        <div className="border-t border-border/60 py-5">
           <ResourceTable resourceId={resource.id} />
         </div>
       ) : null}
@@ -285,34 +310,30 @@ function InteropLinks({
   apiUrl: string;
 }) {
   return (
-    <div className="mb-8 rounded-xl border border-card-border bg-muted/30 p-5">
-      <div className="mb-1 flex items-center gap-2">
-        <Share2 className="h-4 w-4 text-brand" />
-        <h2 className="text-sm font-display font-bold tracking-tight">
-          Interoperabilità e riuso
-        </h2>
-      </div>
+    <details className="mt-4 border-t border-border py-3">
+      <summary className="min-h-11 cursor-pointer py-3 font-semibold text-primary">
+        Metadati e API per il riuso
+      </summary>
       <p className="mb-3 text-sm text-muted-foreground">
-        Metadati standard e API aperta per il riuso del dataset da parte di
-        terzi (giornalisti, sviluppatori, altre PA).
+        Consulta i metadati in formato standard o interroga il catalogo via API.
       </p>
       <div className="flex flex-wrap gap-2">
-        <a href={dcatUrl} target="_blank" rel="noopener noreferrer">
-          <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" asChild className="min-h-11">
+          <a href={dcatUrl} target="_blank" rel="noopener noreferrer">
             <FileJson className="mr-1.5 h-4 w-4" />
             Metadati DCAT-AP_IT
             <ExternalLink className="ml-1.5 h-3.5 w-3.5 opacity-60" />
-          </Button>
-        </a>
-        <a href={apiUrl} target="_blank" rel="noopener noreferrer">
-          <Button variant="outline" size="sm">
+          </a>
+        </Button>
+        <Button variant="outline" size="sm" asChild className="min-h-11">
+          <a href={apiUrl} target="_blank" rel="noopener noreferrer">
             <Braces className="mr-1.5 h-4 w-4" />
             API CKAN (package_show)
             <ExternalLink className="ml-1.5 h-3.5 w-3.5 opacity-60" />
-          </Button>
-        </a>
+          </a>
+        </Button>
       </div>
-    </div>
+    </details>
   );
 }
 

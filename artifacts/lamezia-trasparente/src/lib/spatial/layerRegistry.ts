@@ -10,7 +10,7 @@ export type SpatialLayerStatus =
   | "in_development"
   | "planned";
 
-export type SpatialAtlasStatus = "active" | "planned";
+export type SpatialAtlasStatus = "active" | "thematic" | "planned";
 
 export type SpatialLayerGroup =
   | "reference"
@@ -25,6 +25,7 @@ export type SpatialLayerGroup =
 export type SpatialGeometryType = SpatialGeometry["type"];
 
 export type SpatialLayerId =
+  | "electoral-estimates-2025-v01"
   | "municipal-boundary"
   | "census-sections"
   | "confiscated-assets"
@@ -89,7 +90,7 @@ export const SPATIAL_LAYER_REGISTRY: SpatialLayerDefinition[] = [
     id: "census-sections",
     title: "Sezioni censuarie",
     description:
-      "Geometrie ufficiali ISTAT 2021 con indicatori del Censimento permanente 2023 selezionabili nell'Atlante.",
+      "Geometrie ufficiali ISTAT 2021 con indicatori del Censimento permanente 2021 e 2023 selezionabili nell'Atlante.",
     group: "population",
     status: "existing",
     atlasStatus: "active",
@@ -97,15 +98,15 @@ export const SPATIAL_LAYER_REGISTRY: SpatialLayerDefinition[] = [
     allowedGeometryRoles: ["census_area"],
     entityTypes: ["census_section"],
     sourceLabel:
-      "ISTAT — Basi territoriali 2021 e dati per sezioni di censimento 2023",
+      "ISTAT — Basi territoriali 2021 e dati per sezioni di censimento 2021 e 2023",
     dataPath:
       "/data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
     defaultVisible: true,
     publicationRule:
       "Usare le geometrie ISTAT processate e gli indicatori validati dichiarati nei metadati del dataset, mantenendo distinto un valore mancante dallo zero.",
     caveats: [
-      "Le geometrie sono riferite al 2021, mentre gli indicatori associati sono riferiti al 2023.",
-      "Non tutte le geometrie ufficiali dispongono di un valore per gli indicatori 2023: la copertura deve restare visibile e i valori mancanti non vanno imputati.",
+      "Le geometrie sono riferite al 2021, con indicatori del 2021 e del 2023. Solo le sezioni con valori in entrambi gli anni sono confrontabili.",
+      "Non tutte le geometrie ufficiali dispongono di un valore per gli indicatori 2021 e 2023: la copertura deve restare visibile e i valori mancanti non vanno imputati.",
       "Non confondere sezioni censuarie con sezioni catastali, zone OMI, CAP o altre partizioni territoriali.",
     ],
   },
@@ -134,6 +135,28 @@ export const SPATIAL_LAYER_REGISTRY: SpatialLayerDefinition[] = [
       "Lo snapshot statico è soltanto un fallback di continuità ANBSC: espone copertura e motivi di esclusione senza sostituire il database o trasformare un errore in assenza di beni.",
       "La fotografia ANBSC corrente espone coordinate comunali, non posizioni dei singoli beni: questi record restano esclusi dal layer puntuale.",
       "Mantenere la mappa Leaflet esistente finché il layer canonico non è validato nell'Atlante.",
+    ],
+  },
+  {
+    id: "electoral-estimates-2025-v01",
+    title: "Sezioni elettorali stimate · Comunali 2025",
+    description: "Ricostruzione LT079160-2025-v01 dai civici, con indicazione del supporto per sezione.",
+    group: "reference",
+    status: "pilot",
+    // A thematic view keeps the permanent caveat and the 150 m mask together.
+    // These are never selectable as ordinary census overlays.
+    atlasStatus: "thematic",
+    geometryTypes: ["Polygon", "MultiPolygon"],
+    allowedGeometryRoles: ["approximate_area"],
+    entityTypes: ["electoral_section"],
+    sourceLabel: "Comune di Lamezia Terme, ANNCSU e ISTAT · elaborazione Lamezia Trasparente",
+    dataPath: "/data/elezioni/2025/v01/sezioni_2025.geojson",
+    defaultVisible: false,
+    minimumVerification: "needs_review",
+    publicationRule: "Solo nella vista elettorale con avviso permanente sui confini stimati. Esclusa la sezione 78.",
+    caveats: [
+      "Stradario di ottobre 2020, civici di dicembre 2026 e perimetro ISTAT del 2025.",
+      "Nessuna certificazione comunale. Non usare per individuare il seggio o per altre consultazioni.",
     ],
   },
   {

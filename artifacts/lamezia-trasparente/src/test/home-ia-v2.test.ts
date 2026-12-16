@@ -10,7 +10,7 @@ describe("Home IA v2", () => {
   it("offers only three entry points on the home", () => {
     expect(HOME_PRIMARY_GATEWAYS.map((gateway) => gateway.title)).toEqual([
       "Sedute e decisioni",
-      "Spesa pubblica",
+      "Contratti pubblici",
       "Amministratori",
     ]);
     expect(HOME_PRIMARY_GATEWAYS.map((gateway) => gateway.href)).toEqual([

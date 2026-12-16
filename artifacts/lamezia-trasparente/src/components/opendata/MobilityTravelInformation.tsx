@@ -110,7 +110,54 @@ function PaolaRailWorksNotice({ today }: { today: string }) {
           </li>
         ))}
       </ul>
+      <p className="mt-1 border-t border-card-border pt-2 text-sm text-muted-foreground">
+        <strong className="text-foreground">Parti dall’aeroporto di Lamezia?</strong>{" "}
+        Alcune corse Ferrovie della Calabria raggiungono Cosenza senza cambio a Paola.
+        Controlla il giorno e la fermata di arrivo.
+      </p>
+      <a
+        className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        href="https://web.ferroviedellacalabria.it/file/orari/sacal-cosenza.pdf"
+      >
+        Orari aeroporto–Cosenza (FdC, PDF)
+        <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
     </section>
+  );
+}
+
+// Albo 2026/4074, R.G. 2012, CUP C88H26000050004 / CIG BCB6301EA9.
+const acquafreddaWorks = {
+  published: "2026-12-11",
+  publicationEnds: "2026-12-26",
+  source: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292392?p_p_state=pop_up",
+} as const;
+
+function AcquafreddaRoadWorks({ today }: { today: string }) {
+  // Keep the link only while the original is in its official publication window.
+  if (today < acquafreddaWorks.published || today > acquafreddaWorks.publicationEnds) return null;
+  return (
+    <details id="opendata-acquafredda-road-works" className="mt-3 rounded-lg border border-card-border px-3">
+      <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        Acquafredda: concluso l’intervento in via Borboni di Napoli
+      </summary>
+      <p className="max-w-prose text-sm text-muted-foreground">
+        L’<time dateTime={acquafreddaWorks.published}>11 dicembre 2026</time> il Comune ha approvato
+        lo stato finale dei lavori urgenti di messa in sicurezza dopo il maltempo del 7 febbraio,
+        con i certificati di ultimazione e regolare esecuzione. Ha disposto la liquidazione
+        di 97.977,29 euro IVA inclusa.
+      </p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Non è un avviso sulla circolazione attuale.
+      </p>
+      <a
+        className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        href={acquafreddaWorks.source}
+      >
+        Leggi la determina comunale n. 2012/2026
+        <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </a>
+    </details>
   );
 }
 
@@ -175,22 +222,52 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
           </li>
         ))}
       </ul>
+      <ul aria-label="Biglietti della navetta 90" className="mt-2 grid max-w-prose gap-2 text-sm text-muted-foreground">
+        <li>
+          <strong className="text-foreground">Solo navetta:</strong> biglietto urbano di Lamezia
+          Multiservizi. In aeroporto lo trovi all’edicola/tabacchi. Se lo compri
+          su MooneyGo, attivalo prima di salire.{" "}
+          <a
+            className="inline-flex min-h-11 items-center rounded-md font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="https://www.lameziamultiservizi.it/trasporti/biglietti-ed-abbonamenti/"
+          >
+            Guida del gestore
+          </a>
+        </li>
+        <li>
+          <strong className="text-foreground">Treno + navetta:</strong> cerca “Lamezia Terme
+          Aeroporto” come partenza o destinazione. Trenitalia non vende il biglietto
+          della sola navetta.{" "}
+          <a
+            className="inline-flex min-h-11 items-center rounded-md font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="https://www.trenitalia.com/it/regionale/collegamenti-regionale/lamezia-airlink.html"
+          >
+            Lamezia Airlink su Trenitalia
+          </a>
+        </li>
+      </ul>
       <div className="mt-3 border-t border-card-border pt-3">
         <h3 className="text-sm font-bold text-foreground">
           Treni e bus sostitutivi
         </h3>
+        <ul aria-label="Orari ferroviari e avvisi ufficiali" className="mt-1 flex flex-col gap-x-4 sm:flex-row sm:flex-wrap">
+          {[
+            ["https://www.trenitalia.com/it.html", "Cerca un treno per data"],
+            ["https://iechub.rfi.it/ArriviPartenze/ArrivalsDepartures/Monitor?Arrivals=False&PlaceId=75&Search=", "Partenze in tempo reale da Lamezia Centrale"],
+            ["https://www.trenitalia.com/it/informazioni/lavori-programmati.html?region-lp=calabria", "Avvisi Trenitalia per la Calabria"],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href={href}
+              >
+                {label}
+                <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
+            </li>
+          ))}
+        </ul>
         <PaolaRailWorksNotice today={today} />
-        <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-          Per le variazioni programmate dei treni e gli eventuali bus
-          sostitutivi, consulta gli avvisi ufficiali prima di partire.
-        </p>
-        <a
-          className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          href="https://www.trenitalia.com/it/informazioni/lavori-programmati.html?region-lp=calabria"
-        >
-          Avvisi Trenitalia per la Calabria
-          <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
-        </a>
         <HolidayIntercityNotice today={today} />
       </div>
       <section aria-labelledby="opendata-germaneto" className="mt-3 border-t border-card-border pt-3">
@@ -268,6 +345,7 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
         </ul>
       </div>
       <TemporaryRoadNotices />
+      <AcquafreddaRoadWorks today={today} />
     </section>
   );
 }

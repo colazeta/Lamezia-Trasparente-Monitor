@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { CivicServiceNotices } from "@/components/CivicServiceNotices";
+import { CivicServiceAgenda, CivicServiceNotices } from "@/components/CivicServiceNotices";
 
 afterEach(cleanup);
 
@@ -40,7 +40,12 @@ describe("school transport voucher civic notice", () => {
     const card = within(screen.getByRole("region", { name }));
     expect(card.getByText("venerdì 29 gennaio 2027")).toHaveAttribute("datetime", "2027-01-29");
     expect(card.getByText(/senza aver richiesto né utilizzato il servizio comunale/i)).toBeInTheDocument();
-    expect(card.getByText(/massimi di 800, 550 o 300 euro.*possono diminuire/smi)).toBeInTheDocument();
+    const bands = within(card.getByRole("list", { name: /fasce isee e importi massimi/i })).getAllByRole("listitem");
+    expect(bands).toHaveLength(3);
+    expect(bands[0]).toHaveTextContent("Fino a 800 € · ISEE fino a 15.000 €");
+    expect(bands[1]).toHaveTextContent("Fino a 550 € · ISEE da 15.000,01 € a 30.000 €");
+    expect(bands[2]).toHaveTextContent("Fino a 300 € · ISEE oltre 30.000 € o assente");
+    expect(card.getByText(/gli importi possono diminuire/i)).toBeInTheDocument();
     expect(card.getByRole("link", { name: /requisiti e allegati/i })).toHaveAttribute(
       "href", "https://comune.lamezia-terme.cz.it/it/news/2094924",
     );
@@ -71,6 +76,11 @@ describe("territorial Rottamazione quinquies civic notice", () => {
     const card = within(screen.getByRole("region", { name }));
     expect(card.getByText("martedì 15 dicembre 2026")).toHaveAttribute("datetime", "2026-12-15");
     expect(card.getByText(/carichi ammissibili per entrate comunali/)).toBeInTheDocument();
+    const publicForm = card.getByText(/conferma subito il link della prima e-mail/);
+    expect(publicForm).toHaveTextContent(/senza accedere all’area riservata/);
+    expect(publicForm).toHaveTextContent(/dopo 72 ore la richiesta viene annullata/);
+    expect(publicForm).toHaveTextContent(/presa in carico non è la ricevuta/);
+    expect(publicForm).toHaveTextContent(/ricevuta R-DA-2026-ET/);
     expect(card.getByRole("link", { name: /avviso del comune/i })).toHaveAttribute(
       "href", "https://comune.lamezia-terme.cz.it/it/news/2053720",
     );
@@ -102,6 +112,11 @@ describe("Natale Insieme civic notice", () => {
     expect(card.getByText("31 gennaio 2027")).toHaveAttribute("datetime", "2027-01-31");
     expect(card.getByText(/proposte via pec entro il/i)).toBeInTheDocument();
     expect(card.getByText(/non il calendario degli eventi/i)).toBeInTheDocument();
+    expect(card.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "https://comune.lamezia-terme.cz.it/it/eventi",
+      "https://comune.lamezia-terme.cz.it/it/news/2089337",
+    ]);
+    expect(card.getByRole("link", { name: /eventi pubblicati dal Comune/i })).toBeVisible();
     expect(card.getByRole("link", { name: /requisiti e modulo/i })).toHaveAttribute(
       "href", "https://comune.lamezia-terme.cz.it/it/news/2089337",
     );
@@ -164,8 +179,13 @@ describe("contribution for October 2024 business damage", () => {
     expect(card.getByRole("link", { name: /avviso del Comune/i })).toHaveAttribute(
       "href", "https://comune.lamezia-terme.cz.it/it/news/contributi-per-gli-eventi-occorsi-negli-anni-2023-e-2024-a-favore-delle-attivita-economiche-e-produttive",
     );
-    expect(card.getByRole("link", { name: /moduli e istruzioni della Regione/i })).toHaveAttribute(
+    expect(card.getByRole("link", { name: /^istruzioni della Regione$/i })).toHaveAttribute(
       "href", "https://www.regione.calabria.it/o-c-d-p-c-n-1219-del-18-settembre-2026-disposizioni-operative-a-definire-le-modalita-di-applicazione-delle-procedure-contenute-nellordinanza-del-capo-del-dipartimento-della-protez/",
+    );
+    expect(section).toHaveTextContent(/domanda C\.1, dichiarazione sostitutiva e perizia asseverata/i);
+    expect(section).toHaveTextContent(/Se alla data della domanda i lavori sono stati eseguiti e la spesa sostenuta, allega anche il modulo di rendicontazione/i);
+    expect(card.getByRole("link", { name: /scarica i moduli della Regione \(ZIP\)/i })).toHaveAttribute(
+      "href", "https://www.regione.calabria.it/wp-content/uploads/2026/11/modulistica-AEP.zip",
     );
     expect(card.queryByText(/via PEC|Euro|febbraio 2026/i)).not.toBeInTheDocument();
   });
@@ -178,5 +198,116 @@ describe("contribution for October 2024 business damage", () => {
     rerender(<CivicServiceNotices now={new Date("2026-12-25T23:00:00Z")} />);
     expect(screen.queryByRole("region", { name })).not.toBeInTheDocument();
     expect(screen.getByRole("region", { name: /uffici comunali: orari/i })).toBeInTheDocument();
+  });
+});
+
+describe("saldo IMU 2026", () => {
+  it("links the municipal 2026 rates and expires independently in Rome", () => {
+    const title = /saldo imu 2026: 16 dicembre/i;
+    const { rerender } = render(<CivicServiceNotices now={new Date("2026-12-12T22:59:59Z")} />);
+    expect(screen.queryByRole("region", { name: title })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-16T22:59:59Z")} />);
+    const section = screen.getByRole("region", { name: title });
+    expect(section).toHaveAttribute("id", "saldo-imu-2026");
+    expect(section).toHaveTextContent(/Per chi deve versare il saldo/);
+    expect(section).toHaveTextContent("13766");
+    expect(section.querySelector("time")).toHaveAttribute("datetime", "2026-12-16");
+    expect(within(section).getByRole("link", { name: /prospetto imu 2026 del comune/i }))
+      .toHaveAttribute("href", "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/tributi/id-prospetto-imu.pdf");
+    expect(screen.queryByRole("region", { name: /rottamazione quinquies/i })).not.toBeInTheDocument();
+    rerender(<CivicServiceNotices now={new Date("2026-12-16T23:00:00Z")} />);
+    expect(screen.queryByRole("region", { name: title })).not.toBeInTheDocument();
+  });
+});
+
+describe("via SS. Salvatore traffic notice", () => {
+  it("links from the agenda, shows distinct hours and expires locally", () => {
+    const view = (now: Date) => <><CivicServiceAgenda now={now} /><CivicServiceNotices now={now} /></>;
+    const { rerender } = render(view(new Date("2026-12-15T12:00:00Z")));
+    const agenda = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
+    const shortcut = within(agenda).getByRole("link", { name: /via ss. salvatore/i });
+    expect(shortcut).toHaveAttribute("href", "#viabilita-via-ss-salvatore");
+    expect(shortcut.querySelector("time")).toBeNull();
+    const card = screen.getByRole("region", { name: /via ss. salvatore/i });
+    expect(card).toHaveTextContent(/15 dicembre · 13:00–16:00/);
+    expect(card).toHaveTextContent(/16 dicembre · 07:30–13:00/);
+    expect(card).toHaveTextContent(/segnaletica temporanea/);
+    expect(within(card).getByRole("link", { name: /ordinanza comunale n. 329/i })).toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292588?p_p_state=pop_up");
+    expect(shortcut).toHaveTextContent("via Trento");
+    const trento = within(card).getByRole("heading", { name: /via Trento · solo divieto di sosta/i }).parentElement!;
+    expect(trento).toHaveTextContent("07:00–13:00");
+    expect(trento).toHaveTextContent(/eccetto veicoli di polizia e di emergenza/i);
+    expect(trento).not.toHaveTextContent(/civici|trasloco/i);
+    expect(within(trento).getByRole("link", { name: /ordinanza comunale n. 327/i })).toHaveAttribute("href", "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292573?p_p_state=pop_up");
+    rerender(view(new Date("2026-12-16T23:00:00Z")));
+    expect(screen.queryByRole("region", { name: /via ss. salvatore/i })).not.toBeInTheDocument();
+    expect(within(agenda).queryByRole("link", { name: /via ss. salvatore/i })).not.toBeInTheDocument();
+  });
+});
+
+describe("agenda of service notices", () => {
+  it("keeps the first deadline visible in compact mode and makes the rest expandable", () => {
+    render(<CivicServiceAgenda compact now={new Date("2026-12-12T10:00:00Z")} />);
+    const agenda = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
+    const details = agenda.querySelector("details")!;
+    expect(details.open).toBe(false);
+    expect(agenda.querySelector("time")).toBeVisible();
+    expect(agenda.querySelector("time")).toHaveAttribute("datetime", "2026-12-15");
+    expect(details.querySelectorAll("a")).toHaveLength(5);
+    details.querySelector("summary")!.click();
+    expect(details.open).toBe(true);
+    expect(within(agenda).getAllByRole("link")).toHaveLength(6);
+  });
+
+  it("links dated actions to their full notices, separating office hours from deadlines", () => {
+    const now = new Date("2026-12-12T10:00:00Z");
+    render(
+      <>
+        <CivicServiceAgenda now={now} />
+        <CivicServiceNotices now={now} />
+      </>,
+    );
+    const agenda = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
+    const links = within(agenda).getAllByRole("link");
+    expect(links).toHaveLength(6);
+    expect([...agenda.querySelectorAll("time")].map((time) => time.dateTime)).toEqual([
+      "2026-12-15", "2026-12-16", "2026-12-25", "2027-01-29", "2027-01-31",
+    ]);
+    for (const link of links) {
+      const target = document.getElementById(link.getAttribute("href")!.slice(1));
+      expect(target).toBeInTheDocument();
+      const date = link.querySelector("time")?.dateTime;
+      if (date) {
+        expect(target!.closest("section")!.querySelector("time")?.dateTime).toBe(date);
+      }
+    }
+    const offices = within(agenda).getByRole("link", { name: /orari degli uffici/i });
+    expect(offices.querySelector("time")).toBeNull();
+    expect(offices).toHaveTextContent("23, 24, 30 e 31 dicembre 2026");
+  });
+
+  it("removes expired links on the Rome date boundary and hides the empty agenda", () => {
+    const { rerender } = render(<CivicServiceAgenda now={new Date("2026-12-15T22:59:59Z")} />);
+    const tax = () => screen.queryByRole("link", { name: /rottamazione/i });
+    expect(tax()).toBeInTheDocument();
+    rerender(<CivicServiceAgenda now={new Date("2026-12-15T23:00:00Z")} />);
+    expect(tax()).toBeNull();
+    expect(screen.getByRole("link", { name: /primo acquisto/i })).toBeVisible();
+    rerender(<CivicServiceAgenda now={new Date("2027-01-31T23:00:00Z")} />);
+    expect(screen.queryByRole("navigation")).toBeNull();
+  });
+});
+
+describe("Una Casa per Tutti civic notice", () => {
+  it("shows reported payments and pending months without suggesting a new application", () => {
+    const now = new Date("2026-12-15T12:00:00Z");
+    render(<><CivicServiceAgenda now={now} /><CivicServiceNotices now={now} /></>);
+    const card = within(screen.getByRole("region", { name: /una casa per tutti/i }));
+    expect(card.getByText(/166 nuclei beneficiari/)).toHaveTextContent(/5 mensilità.*primi 68.*ai proprietari/);
+    expect(card.getByText(/trasferimenti regionali/)).toHaveTextContent(/non apre nuove domande/);
+    expect(card.getByRole("link")).toHaveAttribute("href", expect.stringContaining("2097235"));
+    const entry = screen.getByRole("link", { name: /una casa per tutti/i });
+    expect(entry).toHaveAttribute("href", "#una-casa-per-tutti");
+    expect(entry.querySelector("time")).toBeNull();
   });
 });

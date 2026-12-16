@@ -18,14 +18,62 @@ export function alboDocumentServingFiles(repoRoot: string): string[] {
     ),
   );
 
-  const currentDocuments = arrayValue(manifest.documents)
-    .map(currentManifestDocumentPath)
-    .filter((value): value is string => value !== null);
-  const reviewedDocuments = arrayValue(reviewed.documents)
-    .map(reviewedDocumentPath)
-    .filter((value): value is string => value !== null);
+  // A stale archive row or earlier human approval must not override a
+  // current exclusion. An absent publication alone is not a revocation.
+  if (!Array.isArray(manifest.decisions)) return [];
+  const archived = new Map<string, Record<string, unknown>>();
+  const restricted = new Set<string>();
+  for (const value of manifest.decisions) {
+    const row = objectValue(value);
+    if (
+      !row ||
+      typeof row.publication_number !== "string" ||
+      !row.publication_number
+    )
+      return [];
+    if (
+      row.public_visibility !== "publishable" ||
+      row.privacy_risk !== "low" ||
+      row.preservation_status === "excluded" ||
+      row.preservation_status === "human_review_required"
+    ) {
+      restricted.add(row.publication_number);
+    } else if (typeof row.id === "string" && currentManifestDocumentPath(row)) {
+      archived.set(row.id, row);
+    }
+  }
 
-  return [...new Set([...currentDocuments, ...reviewedDocuments])].sort();
+  const allowed = new Set<string>();
+  for (const value of arrayValue(manifest.documents)) {
+    const row = objectValue(value);
+    if (
+      !row ||
+      typeof row.id !== "string" ||
+      typeof row.publication_number !== "string"
+    )
+      continue;
+    const decision = archived.get(row.id);
+    const file = currentManifestDocumentPath(row);
+    if (
+      file &&
+      decision?.storage_path === file &&
+      decision.publication_number === row.publication_number &&
+      !restricted.has(row.publication_number)
+    )
+      allowed.add(file);
+  }
+  for (const value of arrayValue(reviewed.documents)) {
+    const row = objectValue(value);
+    const file = reviewedDocumentPath(row);
+    if (
+      file &&
+      typeof row?.source_publication_number === "string" &&
+      row.source_publication_number &&
+      !restricted.has(row.source_publication_number)
+    )
+      allowed.add(file);
+  }
+  return [...allowed].sort();
 }
 
 export function pruneUnallowlistedAlboDocumentFiles(
@@ -88,6 +136,8 @@ function currentManifestDocumentPath(value: unknown): string | null {
   const document = objectValue(value);
   if (
     !document ||
+    document.public_visibility !== "publishable" ||
+    document.privacy_risk !== "low" ||
     document.preservation_status !== "archived" ||
     document.reason !== "eligible_low_risk_publishable_pdf" ||
     document.content_type !== "application/pdf"

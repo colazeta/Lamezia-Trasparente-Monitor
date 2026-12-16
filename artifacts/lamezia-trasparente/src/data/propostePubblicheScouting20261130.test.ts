@@ -234,9 +234,9 @@ describe("Scouting 2 dicembre — gate end-to-end congiunto", () => {
    const unrelated=getProposalInstitutionalCompetence({id:"unrelated-scouting-test",institutionalRecipient:p.institutionalRecipient}); expect(unrelated.assessmentStatus).toBe("not_assessed"); expect(unrelated.primaryAuthority).toBeUndefined(); expect(unrelated.involvedAuthorities).toEqual([]);
    expect(p.firstSeen).toBe("2026-12-01");
    const hasTaxContext = p.id === "imposta-soggiorno-esenzione-disabilita-nicotera-2026";
-   expect(p.lastUpdated).toBe(hasTaxContext ? "2026-12-04" : p.firstSeen);
-   expect(p.events.map(e=>e.type)).toEqual(hasTaxContext ? ["emersione", "aggiornamento"] : ["emersione"]);
-   expect(p.events.map(e=>e.date)).toEqual(hasTaxContext ? ["2026-12-01", "2026-12-04"] : ["2026-12-01"]);
+   expect(p.lastUpdated).toBe(hasTaxContext ? "2026-12-12" : p.firstSeen);
+   expect(p.events.map(e=>e.type)).toEqual(hasTaxContext ? ["emersione", "aggiornamento", "aggiornamento"] : ["emersione"]);
+   expect(p.events.map(e=>e.date)).toEqual(hasTaxContext ? ["2026-12-01", "2026-12-04", "2026-12-12"] : ["2026-12-01"]);
    expect(p.linkedActs).toHaveLength(0);
    if (hasTaxContext) {
      expect(p.evidenceLevel).toBe("fonte_stampa");
@@ -246,6 +246,13 @@ describe("Scouting 2 dicembre — gate end-to-end congiunto", () => {
      expect(p.events[1]?.summary).toContain("dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1");
      expect(p.events[1]?.summary).toContain("non consente di indicare quale limite si applicherebbe");
      expect(canonical.editorialNote).toContain("schede MEF 2026 e 2027");
+     expect(canonical.editorialNote).toContain("Al 12 dicembre");
+     expect(p.events[1]?.summary).toContain("Al 3 dicembre");
+     expect(p.events[2]?.evidenceLevel).toBe("fonte_ufficiale");
+     expect(new URL(p.events[2]!.sourceUrl!).searchParams.get("cc")).toBe("M208");
+     expect(new URL(p.events[2]!.sourceUrl!).searchParams.get("annosel")).toBe("2027");
+     expect(p.events[2]?.summary).toContain("dopo la rispettiva pubblicazione sul sito del MEF");
+     expect(p.events[2]?.summary).toContain("avrebbero dovuto essere pubblicati entro novembre");
    }
    const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none");
    expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
@@ -490,10 +497,12 @@ describe("Scouting 8 dicembre — Costabile, UNICEF, mercato: gate congiunto",()
     "publicState": "segnalata",
     "formal": false,
     "events": [
-      "emersione"
+      "emersione",
+      "aggiornamento"
     ],
     "dates": [
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-11"
     ],
     "scope": "area",
     "areas": [
@@ -589,3 +598,185 @@ describe("Scouting 10 dicembre — Numistrano, seguito riferito",()=>{it("mantie
 describe("Scouting 11 dicembre — isola ecologica Rotoli",()=>{it("verifica acquisizione, canone, semantica, destinatario, competenza, stato e geografia sullo stesso ID",()=>{
 const id="isola-ecologica-rotoli-organizzazione-masi-2026";const matches=PUBLIC_PROPOSALS.filter(p=>p.id===id);expect(matches).toHaveLength(1);const p=matches[0]!;expect(p.sourceUrl).toBe("https://www.lameziaterme.it/rotoli-masi-chiarezza-su-code-attese-isola-ecologica/");expect(p.promoterId).toBe("gennarino-masi");expect(p.institutionalRecipient).toBe("Sindaco e assessore comunale competente per ambiente e rifiuti");expect(p.firstSeen).toBe("2026-12-10");expect(p.lastUpdated).toBe("2026-12-10");expect(p.events.map(e=>e.type)).toEqual(["emersione"]);expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl);expect(p.status).toBe("proposta_emersa");expect(getCanonicalProposalPresentationIds()).toContain(id);const c=getCanonicalProposalPresentation(p);expect(c.proposalId).toBe(id);expect(c.request).toBeTruthy();expect(c.measures).toHaveLength(6);const catalogue=getAllPaPublicServiceSubjects();expect(catalogue).toHaveLength(15);expect(new Set(catalogue.map(x=>x.code)).size).toBe(15);catalogue.forEach(x=>expect(x.label&&x.uri&&x.schemeUri&&x.authority).toBeTruthy());const primary=getProposalPrimaryPaSubject(p);expect(primary.code).toBe("11");expect(primary.source).toBe("schema.gov.it / AgID");expect(getProposalSecondaryPaSubjects(p)).toEqual([]);const a=getProposalInstitutionalCompetence(p);expect(a.sourceAddressee).toBe(p.institutionalRecipient);expect(a.publicAddressee).toBeTruthy();expect(a.assessmentStatus).toBe("partially_verified");expect(a.primaryAuthority?.sourceUrl).toBe("https://www.comune.lamezia-terme.cz.it/it/news/115178/isola-ecologica");expect(getProposalInstitutionalCompetence({id:"unrelated-11-dec",institutionalRecipient:p.institutionalRecipient}).assessmentStatus).toBe("not_assessed");const state=getProposalInstitutionalState(p);expect(state.hasFormalization).toBe(false);expect(state.publicState).toBe("segnalata");expect(state.implementation).toBe("none");expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");const g=getProposalGeography(id)!;expect(g.scope).toBe("area");expect(g.areas).toEqual(["nicastro"]);expect(g.points).toHaveLength(0);expect(isProposalGeoreferenced(id)).toBe(false);expect(new Set(PUBLIC_PROPOSALS.map(x=>x.id)).size).toBe(PUBLIC_PROPOSALS.length);
 });});
+
+
+describe("Teatro Costabile: contesto ministeriale senza seguito inferito", () => {
+  it("espone solo l’antecedente ufficiale e lascia distinta la richiesta di dicembre", () => {
+    const p = PUBLIC_PROPOSALS.find((proposal) => proposal.id === "teatro-costabile-cronoprogramma-vescio-2026")!;
+    expect(p.evidenceLevel).toBe("fonte_stampa");
+    expect(p.linkedActs).toHaveLength(0);
+    const context = p.events.at(-1)!;
+    expect(context).toMatchObject({
+      type: "aggiornamento",
+      evidenceLevel: "fonte_ufficiale",
+      sourceUrl: "https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html",
+    });
+    expect(context.summary).toMatch(/24 settembre.*10308-P del 28 settembre 2026.*non una risposta all’interrogazione/);
+    expect(context.summary).toContain("né la data di riapertura");
+    expect(getProposalInstitutionalState(p)).toMatchObject({
+      publicState: "segnalata", hasFormalization: false, hasInstitutionalFollowUp: false, implementation: "none",
+    });
+  });
+});
+
+
+describe("Scouting 12 dicembre — servizi, sport e Polizia Locale", () => {
+  const cases12 = [
+  {
+    "id": "polizia-locale-turni-organico-cristiano-villella-2026",
+    "primary": "8",
+    "secondary": [],
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "assessment": "not_assessed",
+    "recipient": "Giunta e Consiglio comunale di Lamezia Terme",
+    "promoterId": "massimo-cristiano-carmine-villella-futuro-nazionale",
+    "url": "https://www.lametino.it/ultime/lamezia-consiglieri-cristiano-e-villella-presentano-interrogazione-su-carenza-personale-polizia-locale-e-sicurezza-urbana.html",
+    "measures": 4,
+    "authorityUrl": null
+  },
+  {
+    "id": "palasparti-cronoprogramma-vitale-2026",
+    "primary": "10",
+    "secondary": [
+      "5"
+    ],
+    "scope": "area",
+    "areas": [
+      "sambiase"
+    ],
+    "assessment": "not_assessed",
+    "recipient": "Amministrazione comunale di Lamezia Terme",
+    "promoterId": "annita-vitale",
+    "url": "https://www.lameziaterme.it/palasparti-ancora-chiuso-vitale-servono-tempi-certi/",
+    "measures": 4,
+    "authorityUrl": null
+  },
+  {
+    "id": "trasporto-scolastico-accessibile-progetto-civico-italia-2026",
+    "primary": "4",
+    "secondary": [
+      "1",
+      "2"
+    ],
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "assessment": "partially_verified",
+    "recipient": "Amministrazione comunale di Lamezia Terme",
+    "promoterId": "progetto-civico-italia-lamezia",
+    "url": "https://www.corrieredilamezia.it/politica/2026_12_11/lamezia-lucchino-progetto-civico-italia-disabilita-e-trasporto-scolastico-i-voucher-non-bastano-a-fare-inclusione_69107/",
+    "measures": 4,
+    "authorityUrl": "https://comune.lamezia-terme.cz.it/it/news/115171/avviso-pubblico-per-l-assegnazione-di-voucher-per-trasporto-degli-alunni-con-disabilita"
+  }
+];
+  it("preserva il catalogo ufficiale integrale e l'unicità degli ID", () => {
+    const catalogue = getAllPaPublicServiceSubjects();
+    expect(catalogue).toHaveLength(15);
+    expect(new Set(catalogue.map(x => x.code)).size).toBe(15);
+    catalogue.forEach(x => expect(x.label && x.uri && x.schemeUri && x.authority).toBeTruthy());
+    expect(new Set(PUBLIC_PROPOSALS.map(p => p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+  });
+  for (const c of cases12) {
+    it("valida tutti i livelli per " + c.id, () => {
+      const matches = PUBLIC_PROPOSALS.filter(p => p.id === c.id);
+      expect(matches).toHaveLength(1);
+      const p = matches[0]!;
+      expect(p.sourceUrl).toBe(c.url);
+      expect(p.promoterId).toBe(c.promoterId);
+      expect(p.institutionalRecipient).toBe(c.recipient);
+      expect(p.firstSeen).toBe("2026-12-11");
+      expect(p.lastUpdated).toBe("2026-12-11");
+      expect(p.status).toBe("proposta_emersa");
+      expect(p.events.map(e => e.type)).toEqual(["emersione"]);
+      expect(p.events[0]?.sourceUrl).toBe(c.url);
+      expect(getCanonicalProposalPresentationIds()).toContain(c.id);
+      const presentation = getCanonicalProposalPresentation(p);
+      expect(presentation.proposalId).toBe(c.id);
+      expect(presentation.request).toBeTruthy();
+      expect(presentation.measures).toHaveLength(c.measures);
+      const primary = getProposalPrimaryPaSubject(p);
+      expect(primary.code).toBe(c.primary);
+      expect(primary.source).toBe("schema.gov.it / AgID");
+      const secondary = getProposalSecondaryPaSubjects(p).map(s => s.code);
+      expect(secondary).toEqual(c.secondary);
+      expect(secondary).not.toContain(primary.code);
+      const assessment = getProposalInstitutionalCompetence(p);
+      expect(assessment.sourceAddressee).toBe(c.recipient);
+      expect(assessment.publicAddressee).toBeTruthy();
+      expect(assessment.assessmentStatus).toBe(c.assessment);
+      if (c.authorityUrl) expect(assessment.primaryAuthority?.sourceUrl).toBe(c.authorityUrl);
+      else expect(assessment.primaryAuthority).toBeUndefined();
+      expect(getProposalInstitutionalCompetence({id:"unrelated-12-dec",institutionalRecipient:p.institutionalRecipient}).assessmentStatus).toBe("not_assessed");
+      const state = getProposalInstitutionalState(p);
+      expect(state.publicState).toBe("segnalata");
+      expect(state.hasFormalization).toBe(false);
+      expect(state.implementation).toBe("none");
+      expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+      expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+      const geography = getProposalGeography(c.id)!;
+      expect(geography.scope).toBe(c.scope);
+      expect(geography.areas).toEqual(c.areas);
+      expect(geography.points).toHaveLength(0);
+      expect(isProposalGeoreferenced(c.id)).toBe(false);
+    });
+  }
+});
+
+
+describe("Scouting 14 dicembre — Treno dei Due Mari", () => {
+  it("verifica acquisizione, canone, tassonomia, competenza, stato e geografia sullo stesso ID", () => {
+    const id = "treno-due-mari-barbuto-2026";
+    const matches = PUBLIC_PROPOSALS.filter(p => p.id === id);
+    expect(matches).toHaveLength(1);
+    const p = matches[0]!;
+    expect(p.sourceUrl).toBe("https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/");
+    expect(p.promoterId).toBe("elisabetta-barbuto-m5s");
+    expect(p.institutionalRecipient).toBe("Presidente della Regione Calabria e Assessore regionale ai Trasporti");
+    expect(p.firstSeen).toBe("2026-12-13");
+    expect(p.lastUpdated).toBe("2026-12-14");
+    expect(p.status).toBe("presentata_formalmente");
+    expect(p.events.map(e => e.type)).toEqual(["emersione", "deposito"]);
+    expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl);
+    expect(p.events[1]?.date).toBe("2026-12-14");
+    expect(p.events[1]?.evidenceLevel).toBe("fonte_ufficiale");
+    expect(p.events[1]?.sourceUrl).toBe("https://www.consiglioregionale.calabria.it/portale/BancheDati/SindacatoIspettivo/DettaglioIIM?leg=13&numero=271&tipo=INTERROGAZIONE&titolo=Misure+urgenti+per+contrastare+il+caro-trasporti+aereo%2C+ferroviario+e+su+gomma+in+vista+delle+festivit");
+    expect(p.linkedActs).toEqual(["Consiglio regionale della Calabria — interrogazione n. 271 del 14 dicembre 2026, punto 4"]);
+    expect(getCanonicalProposalPresentationIds()).toContain(id);
+    const presentation = getCanonicalProposalPresentation(p);
+    expect(presentation.proposalId).toBe(id);
+    expect(presentation.request).toBeTruthy();
+    expect(presentation.measures).toHaveLength(3);
+    const catalogue = getAllPaPublicServiceSubjects();
+    expect(catalogue).toHaveLength(15);
+    expect(new Set(catalogue.map(x => x.code)).size).toBe(15);
+    catalogue.forEach(x => expect(x.label && x.uri && x.schemeUri && x.authority).toBeTruthy());
+    expect(new Set(PUBLIC_PROPOSALS.map(p => p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+    const primary = getProposalPrimaryPaSubject(p);
+    expect(primary.code).toBe("4");
+    expect(primary.source).toBe("schema.gov.it / AgID");
+    expect(getProposalSecondaryPaSubjects(p)).toEqual([]);
+    const assessment = getProposalInstitutionalCompetence(p);
+    expect(assessment.sourceAddressee).toBe(p.institutionalRecipient);
+    expect(assessment.publicAddressee).toBeTruthy();
+    expect(assessment.assessmentStatus).toBe("not_assessed");
+    expect(assessment.primaryAuthority).toBeUndefined();
+    expect(getProposalInstitutionalCompetence({id:"unrelated-14-dec",institutionalRecipient:p.institutionalRecipient}).assessmentStatus).toBe("not_assessed");
+    const state = getProposalInstitutionalState(p);
+    expect(state.publicState).toBe("presentata");
+    expect(state.progressStage).toBe("formalizzata");
+    expect(state.hasInstitutionalFollowUp).toBe(false);
+    expect(state.hasFormalization).toBe(true);
+    expect(state.implementation).toBe("none");
+    expect(getProposalInstitutionalState({...p,status:"proposta_emersa",events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+    expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+    const geography = getProposalGeography(id)!;
+    expect(geography.scope).toBe("area");
+    expect(geography.areas).toEqual(["sant_eufemia"]);
+    expect(geography.points).toHaveLength(0);
+    expect(isProposalGeoreferenced(id)).toBe(false);
+  });
+});

@@ -1,0 +1,106 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import axe from "axe-core";
+import { DATA_SOURCES } from "@/data/dataSources";
+import { SOURCE_HEALTH, SOURCE_STATUS_LABELS } from "@/data/sourceHealth";
+import { FontiDati } from "@/pages/FontiDati";
+import { StatoMonitoraggio } from "@/pages/StatoMonitoraggio";
+
+describe("Registri delle fonti", () => {
+  it("keeps all source links and compares one criterion across the current selection", async () => {
+    window.history.replaceState(null, "", "/fonti-dati?src=home");
+    render(<FontiDati />);
+    const rows = () => screen.getAllByRole("article");
+    expect(rows()).toHaveLength(DATA_SOURCES.length);
+    for (const [index, source] of DATA_SOURCES.entries()) {
+      expect(
+        within(rows()[index]).getByRole("link", { name: /nuova scheda/ }),
+      ).toHaveAttribute("href", source.href);
+    }
+    const query = screen.getByRole("searchbox");
+    fireEvent.change(query, { target: { value: "BDNCP  anac" } });
+    expect(rows()).toHaveLength(1);
+    expect(rows()[0]).toHaveTextContent("Portale ANAC");
+    const type = screen.getByRole("combobox", { name: "Tipo di dato" });
+    fireEvent.change(type, { target: { value: "Ufficiale" } });
+    expect(window.location.search).toContain("tipo=Ufficiale");
+    const compare = screen.getByRole("combobox", {
+      name: /Confronta le fonti/,
+    });
+    fireEvent.change(compare, { target: { value: "identifierCoverage" } });
+    expect(
+      await screen.findByText(
+        /il CIG è l'identificativo di consultazione/i,
+        {},
+        { timeout: 5000 },
+      ),
+    ).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Chiudi confronto" }));
+    expect(compare).toHaveFocus();
+    expect(
+      screen.queryByText(/il CIG è l'identificativo di consultazione/i),
+    ).toBeNull();
+    fireEvent.change(type, { target: { value: "Estratto" } });
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Nessuna fonte trovata",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(query).toHaveFocus();
+    expect(window.location.search).toBe("?src=home");
+    expect(rows()).toHaveLength(DATA_SOURCES.length);
+  });
+  it("restores shared filters and ignores accents and word order", () => {
+    window.history.replaceState(
+      null,
+      "",
+      "/fonti-dati?tipo=Da+verificare&q=legalita+performance",
+    );
+    render(<FontiDati />);
+    expect(screen.getByRole("article")).toHaveTextContent("legalità e pareri");
+    expect(screen.getByRole("searchbox")).toHaveValue("legalita performance");
+  });
+  it("renders a single technical row per source and keeps the climate caveat visible", () => {
+    window.history.replaceState(null, "", "/stato-monitoraggio");
+    render(<StatoMonitoraggio />);
+    const rows = () => screen.getAllByRole("article");
+    expect(rows()).toHaveLength(SOURCE_HEALTH.sources.length);
+    const filter = screen.getByRole("combobox", { name: "Stato della fonte" });
+    const sample = SOURCE_HEALTH.sources[0];
+    fireEvent.change(filter, { target: { value: sample.status } });
+    expect(rows()).toHaveLength(
+      SOURCE_HEALTH.sources.filter((source) => source.status === sample.status)
+        .length,
+    );
+    expect(rows()[0]).toHaveTextContent(SOURCE_STATUS_LABELS[sample.status]);
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "ERA5" },
+    });
+    const climate = screen.getByRole("article");
+    expect(climate).toHaveTextContent("anomalie climatiche giornaliere");
+    expect(within(climate).getByText(/Open-Meteo Forecast/)).toBeVisible();
+    fireEvent.click(
+      within(climate).getByText(/anomalie climatiche giornaliere/),
+    );
+    expect(
+      within(climate).getByRole("link", { name: "Apri nella piattaforma" }),
+    ).toHaveAttribute("href", expect.stringContaining("dataset="));
+  });
+  for (const [path, Page] of [
+    ["/fonti-dati", FontiDati],
+    ["/stato-monitoraggio", StatoMonitoraggio],
+  ] as const) {
+    it(`keeps ${path} accessible`, async () => {
+      window.history.replaceState(null, "", path);
+      const { container } = render(<Page />);
+      const { violations } = await axe.run(container, {
+        rules: { "color-contrast": { enabled: false } },
+      });
+      expect(
+        violations
+          .filter((v) => v.impact === "serious" || v.impact === "critical")
+          .map((v) => ({ id: v.id, help: v.help, html: v.nodes[0].html })),
+      ).toEqual([]);
+    }, 15000);
+  }
+});

@@ -39,7 +39,7 @@ describe("Scouting 31 ottobre B — gate end-to-end del medesimo insieme di prop
       expect(p.verificationNote).toContain("not_assessed");
       if (row.id === rows[0].id) {
         expect(p.linkedActs).toHaveLength(1);
-        expect(p.linkedActs[0]).toContain("3/11/2026");
+        expect(p.linkedActs[0]).toContain("n. 91 del 3 novembre 2026");
       } else {
         expect(p.linkedActs).toEqual([]);
       }
@@ -90,7 +90,7 @@ describe("Scouting 31 ottobre B — gate end-to-end del medesimo insieme di prop
     const m = PUBLIC_PROPOSALS.find((p) => p.id === rows[0].id)!;
     expect(m.events.map((e) => e.date)).toEqual(["2026-07-20", "2026-10-30", "2026-11-03"]);
     expect(m.events.at(-1)?.type).toBe("aggiornamento");
-    expect(m.events.at(-1)?.sourceUrl).toContain("ansa.it");
+    expect(m.events.at(-1)?.sourceUrl).toContain("comune.lamezia-terme.cz.it");
     const sport = PUBLIC_PROPOSALS.find((p) => p.id === rows[1].id)!;
     const mtl = PUBLIC_PROPOSALS.find((p) => p.id === "palasparti-riapertura-manutenzione-mtl-2026")!;
     expect(sport.promoterId).not.toBe(mtl.promoterId);

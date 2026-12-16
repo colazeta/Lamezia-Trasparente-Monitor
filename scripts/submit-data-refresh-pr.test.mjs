@@ -181,3 +181,82 @@ test("JCityGov proposes only a fresh safe aggregate and never recovers legacy br
       .split("\n").length, 1);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test("ANAC requires fresh evidence, isolates drafts and bounds blocked deliveries", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "lamezia-anac-refresh-"));
+  try {
+    const cwd = path.join(root, "work"), bin = path.join(root, "bin");
+    mkdirSync(cwd); mkdirSync(bin);
+    const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: "pipe" }).trim();
+    git("init", "--bare", path.join(root, "remote.git")); git("init", "-b", "main");
+    git("config", "user.name", "Test"); git("config", "user.email", "test@example.invalid");
+    const authority = "data/public/contracts/anac-authority/latest.json";
+    const tracked = "data/public/contracts/anac-bdncp/latest.json";
+    for (const file of [authority, tracked]) mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
+    const snapshot = (at, title, overrides = {}) => {
+      const metadata = { status: "current", lastSuccessAt: at, generatedAt: at, lastAttemptAt: at,
+        consultedArchives: [{ retrievedAt: at, recordsScanned: 10 }] };
+      writeFileSync(path.join(cwd, tracked), JSON.stringify({ ...metadata, records: [] }));
+      writeFileSync(path.join(cwd, authority), JSON.stringify({ ...metadata,
+        targetAuthority: { taxId: "00301390795" }, completedPeriods: ["2026-03"],
+        records: [{ cig: "B123456789", title, acquiredAt: at }], ...overrides }));
+    };
+    const first = "2026-03-01T04:00:00.000Z", second = "2026-03-02T04:00:00.000Z";
+    snapshot(first, "old"); git("add", "."); git("commit", "-m", "baseline");
+    git("remote", "add", "origin", path.join(root, "remote.git")); git("push", "origin", "main");
+    const base = git("rev-parse", "HEAD");
+    const legacy = { headRefName: "data/refresh-anac-41836167692-1", isDraft: true, url: "https://github.com/test/project/pull/1805" };
+    git("push", "origin", `HEAD:refs/heads/${legacy.headRefName}`);
+    const log = path.join(root, "calls");
+    writeFileSync(path.join(bin, "gh"), `#!/bin/bash
+printf '%s\\n' "$*" >> "$TEST_GH_LOG"
+case "$*" in
+  *"--state open"*) jq -r "\${!#}" <<< "$TEST_OPEN" ;;
+  *"--state all"*) echo 0 ;;
+  "pr create"*) if [[ "$TEST_BLOCK" == 1 ]]; then exit 1; fi; echo "https://github.com/test/project/pull/123" ;;
+esac
+`, { mode: 0o755 });
+    const invoke = (run, extra = {}) => execFileSync("bash", [script, "anac", "Refresh", tracked, authority], {
+      cwd, encoding: "utf8", stdio: "pipe", env: { ...process.env, PATH: `${bin}:${process.env.PATH}`,
+        TEST_GH_LOG: log, GH_TOKEN: "fixture", GITHUB_REPOSITORY: "test/project", GITHUB_RUN_ID: String(run),
+        GITHUB_RUN_ATTEMPT: "1", TEST_OPEN: JSON.stringify([legacy]), ...extra },
+    });
+    const refs = () => git("ls-remote", "--heads", "origin", "refs/heads/data/refresh-anac-census-*");
+    snapshot(second, "old");
+    assert.match(invoke(100), /Only observation timestamps/);
+    for (const invalid of [{ status: "degraded", lastSuccessAt: null },
+      { lastSuccessAt: first }, { records: [] }, { consultedArchives: [] }, { targetAuthority: { taxId: "wrong" } }]) {
+      snapshot(second, "new", invalid);
+      assert.throws(() => invoke(101), (error) => /No successful new ANAC/.test(String(error.stderr)));
+    }
+    snapshot(second, "new");
+    writeFileSync(path.join(cwd, "other.txt"), "unrelated");
+    git("add", "other.txt");
+    assert.throws(() => invoke(102), (error) => /Unexpected staged path/.test(String(error.stderr)));
+    git("reset", "--", "other.txt");
+    for (const blocking of [{ ...legacy, isDraft: false }, { ...legacy, headRefName: "data/refresh-anac-census-42-1" }]) {
+      assert.match(invoke(103, { TEST_OPEN: JSON.stringify([legacy, blocking]) }), /No new PR/);
+    }
+    assert.equal(refs(), "");
+    assert.throws(() => invoke(104, { TEST_BLOCK: "1" }), (error) => /PR creation failed/.test(String(error.stdout)));
+    const blocked = refs();
+    assert.match(blocked, /data\/refresh-anac-census-104-1$/);
+    git("switch", "main"); snapshot(second, "different");
+    assert.throws(() => invoke(105), (error) => /Different ANAC delivery/.test(String(error.stderr)));
+    assert.equal(refs(), blocked);
+    snapshot(second, "new");
+    assert.match(invoke(106), /Recovering preserved anac proposal/);
+    assert.equal(refs(), blocked);
+    assert.equal(git("rev-parse", "main"), base);
+    assert.doesNotMatch(readFileSync(log, "utf8"), /--head data\/refresh-anac-41836167692-1/);
+    // A newer manual recovery that also covers extra CIGs unblocks future updates.
+    snapshot("2026-03-03T04:00:00.000Z", "new", { records: [{ cig: "B123456789" }, { cig: "B123456780" }] });
+    git("add", "--", tracked, authority); git("commit", "-m", "recovered via review");
+    snapshot("2026-03-04T04:00:00.000Z", "later", { completedPeriods: ["2026-03", "2026-04"],
+      records: [{ cig: "B123456789" }, { cig: "B123456780" }] });
+    assert.match(invoke(107), /pull\/123/);
+    assert.equal(git("branch", "--show-current"), "data/refresh-anac-census-107-1");
+    assert.match(readFileSync(log, "utf8"), /workflow run ci.yml.*--ref data\/refresh-anac-census-107-1/);
+    assert.equal(git("rev-parse", "main^"), base);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

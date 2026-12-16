@@ -1,3 +1,4 @@
+import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { 
@@ -234,6 +235,7 @@ export function ThemeDetail() {
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold tracking-tight leading-[1.1] text-foreground">
                 {theme.title}
               </h1>
+              <CivicRecordLink recordId={`tema:${theme.id}`} title={theme.title} />
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground font-mono">
                 <div className="flex items-center gap-1.5">

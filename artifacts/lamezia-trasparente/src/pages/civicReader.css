@@ -1,0 +1,204 @@
+.civic-reader {
+  padding-block: clamp(1.75rem, 3.85vw, 3.65rem) 4rem;
+  overflow-wrap: anywhere;
+}
+.civic-reader > header {
+  margin-bottom: clamp(1.25rem, 3.3vw, 2.75rem);
+}
+.civic-reader .reader-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 24%) minmax(0, 46rem);
+  gap: clamp(2.5rem, 7vw, 6.25rem);
+  align-items: start;
+  border-top: 1px solid hsl(var(--border));
+  padding-top: 2rem;
+}
+.civic-reader .reader-index {
+  position: sticky;
+  top: calc(var(--civic-header) + 1.75rem);
+  max-height: calc(100dvh - var(--civic-header) - 3rem);
+  overflow-y: auto;
+  font-size: .9375rem;
+  background: hsl(var(--background));
+}
+.civic-reader .reader-index button { display: none; }
+.civic-reader .reader-index a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .85rem;
+  padding: .5rem .75rem;
+  border-left: 2px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  outline-offset: -3px;
+  line-height: 1.35;
+}
+.civic-reader .reader-index a span {
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.civic-reader .reader-index a[aria-current] {
+  color: hsl(var(--primary));
+  font-weight: 650;
+  border-left-color: currentColor;
+}
+.civic-reader .reader-index a:hover,
+.civic-reader .reader-index button:hover { color: hsl(var(--primary)); }
+.civic-reader .reader-text {
+  min-width: 0;
+  font-size: clamp(1rem, 1.23vw, 1.075rem);
+  line-height: 1.68;
+}
+.civic-reader .reader-text section {
+  padding-bottom: 2rem;
+}
+.civic-reader .reader-text section + section {
+  border-top: 1px solid hsl(var(--border));
+  padding-top: 2rem;
+}
+.civic-reader .reader-text h2 {
+  font-size: clamp(1.375rem, 2vw, 1.8rem);
+  letter-spacing: -.04em;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  font-weight: 650;
+}
+.civic-reader .reader-text h3 {
+  margin: 1.25rem 0 .25rem;
+  font-size: 1.08em;
+  font-weight: 620;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+.civic-reader .reader-text p + p { margin-top: .85em; }
+.civic-reader .reader-text :is(p, ul, dd) { color: hsl(var(--muted-foreground)); }
+.civic-reader .reader-text :is(strong, dt) { color: hsl(var(--foreground)); font-weight: 620; }
+.civic-reader .reader-text ul {
+  padding-left: 1.15rem;
+  list-style: disc;
+  margin-top: .75rem;
+}
+.civic-reader .reader-text li + li { margin-top: .6rem; }
+.civic-reader .reader-text li::marker,
+.civic-reader .reader-text a { color: hsl(var(--primary)); }
+.civic-reader .reader-text :is(p,li) a {
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.civic-reader .reader-text a:hover { text-decoration-thickness: .14em; }
+.civic-reader .reader-text details {
+  margin-top: 1rem;
+  font-size: .9375rem;
+}
+.civic-reader .reader-text details summary {
+  min-height: 2.75rem;
+  padding-block: .6rem;
+  color: hsl(var(--primary));
+  font-weight: 600;
+}
+.civic-reader .reader-text details[open] summary { margin-bottom: .5rem; }
+.civic-reader .reader-return {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .95rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+.civic-reader .reader-step {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.civic-reader .reader-step > span {
+  color: hsl(var(--primary));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+.civic-reader .reader-step h3 { margin-top: 0; }
+.civic-reader .reader-terms > div {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1rem;
+  padding-block: .75rem;
+}
+.civic-reader .reader-terms > div + div {
+  border-top: 1px solid hsl(var(--border));
+}
+.civic-reader .reader-text .reader-note {
+  padding-left: 1rem;
+  border-left: .18rem solid hsl(var(--brand));
+  margin-top: 1rem;
+  color: hsl(var(--foreground));
+}
+.civic-reader .reader-version {
+  margin-top: 1rem;
+  font-size: .9375rem;
+  color: hsl(var(--primary));
+  font-weight: 600;
+}
+.civic-reader a.reader-path {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr) 1.2rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  gap: 0 .9rem;
+  line-height: 1.5;
+}
+.civic-reader a.reader-path + .reader-path { border-top: 1px solid hsl(var(--border)); }
+.civic-reader .reader-path svg { align-self: center; }
+.civic-reader .reader-path h3 { margin: 0; }
+.civic-reader .reader-path:hover h3,
+.civic-reader .reader-return:hover { text-decoration: underline; text-underline-offset: .2em; }
+.civic-reader .reader-path p { margin-top: .3rem; font-size: .95rem; }
+.civic-reader .reader-path small { display: block; margin-top: .4rem; font-size: .875rem; font-weight: 600; }
+@media (max-width: 52rem) {
+  .civic-reader .reader-layout {
+    display: block;
+    padding-top: 0;
+  }
+  .civic-reader .reader-index {
+    top: var(--civic-header);
+    z-index: 20;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: 1.4rem;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .civic-reader .reader-index button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: .65rem;
+    min-height: 3rem;
+    color: hsl(var(--primary));
+    font-weight: 600;
+    outline-offset: -3px;
+  }
+  .civic-reader .reader-index button svg:last-child { margin-left: auto; }
+  .civic-reader .reader-index button[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+  .civic-reader .reader-index > div {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    max-height: calc(100dvh - var(--civic-header) - 4rem);
+    overflow-y: auto;
+    background: hsl(var(--background));
+    border-bottom: 1px solid hsl(var(--border));
+    box-shadow: 0 1rem 1rem -.9rem hsl(var(--foreground) / .16);
+  }
+  .civic-reader .reader-index button[aria-expanded="false"] + div { display: none; }
+  .civic-reader .reader-index a { border-left: 0; padding-left: 0; }
+  .civic-reader .reader-text :is(h2[id],a,summary) {
+    scroll-margin-top: calc(var(--civic-header) + 4rem);
+  }
+  .civic-reader .reader-terms > div { grid-template-columns: 1fr; gap: .25rem; }
+}
+@media print {
+  .civic-reader .reader-layout { display: block; }
+  .civic-reader .reader-index, .civic-reader .reader-return { display: none; }
+}

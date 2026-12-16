@@ -8,11 +8,14 @@ import {
   stat,
   writeFile,
 } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+
+import { buildSpatialPublicationManifest } from "./spatial-public-snapshots-core";
 
 type DatasetRow = Record<string, string>;
 
@@ -50,6 +53,18 @@ const geometryGeoJsonDefault = path.join(
   repoRoot,
   "data/raw/territorio/istat/basi_territoriali_2021_calabria/R18_21_WGS84_lamezia.geojson",
 );
+const variables2021Default = path.join(
+  repoRoot,
+  "data/raw/territorio/istat/censimento_2021_sezioni_calabria/R18_indicatori_2021_sezioni.xlsx",
+);
+const variables2021ZipUrl =
+  "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2021.zip";
+const fields2021 = [
+  ["POP21", "P1", "Popolazione residente"],
+  ["FAM21", "PF1", "Famiglie"],
+  ["ABI21", "A8", "Abitazioni totali"],
+  ["EDI21", "E3", "Edifici ad uso residenziale"],
+] as const;
 const variablesXlsxDefault = path.join(
   repoRoot,
   "data/raw/territorio/istat/censimento_2023_sezioni_calabria/R18_Calabria_2023_sezioni.xlsx",
@@ -97,8 +112,6 @@ const municipalityNameAliases = new Set([
 ]);
 const populationTotalSourceColumn = "P1";
 const populationTotalProperty = "popolazione_totale";
-const webGeometryPrecision = 5;
-const webGeometrySimplifyTolerance = 0.0003;
 const earthRadiusMeters = 6_371_008.8;
 
 type EnabledIndicatorSpec = {
@@ -392,6 +405,7 @@ function parseArgs(argv: string[]) {
   const options = {
     geometryGeoJsonPath: geometryGeoJsonDefault,
     variablesXlsxPath: variablesXlsxDefault,
+    variables2021Path: variables2021Default,
     processedDir: processedDirDefault,
     includeFictitious: false,
   };
@@ -402,6 +416,10 @@ function parseArgs(argv: string[]) {
     if (arg === "--geometry-geojson") {
       if (!next) throw new Error("--geometry-geojson requires a path");
       options.geometryGeoJsonPath = path.resolve(next);
+      index += 1;
+    } else if (arg === "--variables-2021-xlsx") {
+      if (!next) throw new Error("--variables-2021-xlsx requires a path");
+      options.variables2021Path = path.resolve(next);
       index += 1;
     } else if (arg === "--variables-xlsx") {
       if (!next) throw new Error("--variables-xlsx requires a path");
@@ -420,6 +438,7 @@ function parseArgs(argv: string[]) {
           "",
           "Options:",
           "  --geometry-geojson <path>  Official ISTAT Lamezia GeoJSON converted from R18_21.zip",
+          "  --variables-2021-xlsx <path> Official ISTAT Calabria 2021 census-section workbook",
           "  --variables-xlsx <path>    Official ISTAT Calabria 2023 census-section workbook",
           "  --processed-dir <path>     Output directory",
           "  --include-fictitious       Keep ISTAT fictitious sections 888888x and 999999x",
@@ -445,6 +464,7 @@ async function runCommand(command: string, args: string[]): Promise<void> {
       stdio: ["ignore", "pipe", "pipe"],
       windowsHide: true,
     });
+    child.stdout.resume();
     let stderr = "";
     child.stderr.on("data", (chunk: Buffer) => {
       stderr += chunk.toString("utf8");
@@ -932,95 +952,98 @@ function safePropertyName(header: string): string {
   return normalizeHeader(header) || "indicatore";
 }
 
-function roundWebPosition(position: GeoJsonPosition): GeoJsonPosition {
-  return [
-    Number(position[0].toFixed(webGeometryPrecision)),
-    Number(position[1].toFixed(webGeometryPrecision)),
-  ];
-}
-
-function squaredSegmentDistance(
-  point: GeoJsonPosition,
-  start: GeoJsonPosition,
-  end: GeoJsonPosition,
-): number {
-  let x = start[0];
-  let y = start[1];
-  let dx = end[0] - x;
-  let dy = end[1] - y;
-  if (dx !== 0 || dy !== 0) {
-    const t = ((point[0] - x) * dx + (point[1] - y) * dy) / (dx * dx + dy * dy);
-    if (t > 1) [x, y] = end;
-    else if (t > 0) {
-      x += dx * t;
-      y += dy * t;
-    }
+async function generaliseCoverage(features: GeoJsonFeature[]) {
+  const ordinary = features.filter(
+    (feature) =>
+      !classifyFictitiousSection(
+        feature.properties?.sezione_censimento_id,
+        LAMEZIA_ISTAT_CODE,
+      ),
+  );
+  const directory = await mkdtemp(path.join(tmpdir(), "istat-sections-"));
+  try {
+    const input = path.join(directory, "input.geojson");
+    const output = path.join(directory, "web.geojson");
+    await writeFile(
+      input,
+      JSON.stringify({ type: "FeatureCollection", features: ordinary }),
+    );
+    await runCommand("python3", [
+      path.join(path.dirname(scriptPath), "istat_geometry_qa.py"),
+      input,
+      "--generalise",
+      output,
+    ]);
+    const result = JSON.parse(await readFile(output, "utf8"));
+    if (
+      !result.webGeometry?.coverageValid ||
+      result.features?.length !== ordinary.length
+    )
+      throw new Error("Unverified ISTAT coverage");
+    ordinary.forEach((feature, index) => {
+      const updated = result.features[index];
+      if (
+        updated?.properties?.sezione_censimento_id !==
+        feature.properties?.sezione_censimento_id
+      )
+        throw new Error("Census section ID changed during generalisation");
+      feature.geometry = updated.geometry;
+    });
+    return result.webGeometry;
+  } finally {
+    await rm(directory, { recursive: true, force: true });
   }
-  dx = point[0] - x;
-  dy = point[1] - y;
-  return dx * dx + dy * dy;
 }
 
-function simplifyWebRing(points: GeoJsonPosition[]): GeoJsonPosition[] {
-  if (points.length <= 4) return points.map(roundWebPosition);
-  const closed =
-    points[0][0] === points[points.length - 1][0] &&
-    points[0][1] === points[points.length - 1][1];
-  const source = closed ? points.slice(0, -1) : points;
-  const keep = new Uint8Array(source.length);
-  keep[0] = 1;
-  keep[source.length - 1] = 1;
-  const stack: Array<[number, number]> = [[0, source.length - 1]];
-  const tolerance = webGeometrySimplifyTolerance * webGeometrySimplifyTolerance;
-  while (stack.length > 0) {
-    const [first, last] = stack.pop() as [number, number];
-    let maxDistance = tolerance;
-    let index = 0;
-    for (let current = first + 1; current < last; current += 1) {
-      const distance = squaredSegmentDistance(
-        source[current],
-        source[first],
-        source[last],
-      );
-      if (distance > maxDistance) {
-        index = current;
-        maxDistance = distance;
+async function municipalWorkbook(file: string, required: readonly string[]) {
+  const { headers, records } = rowsToRecords(await readXlsxRows(file));
+  const columns = detectColumns(headers);
+  if (
+    !columns.section ||
+    !columns.municipality ||
+    required.some((name) => !headers.includes(name))
+  )
+    throw new Error("Unexpected ISTAT workbook layout");
+  const map = new Map<string, DatasetRow>();
+  let fictitious = 0;
+  let count = 0;
+  for (const row of records) {
+    if (!rowLooksLikeLamezia(row, columns)) continue;
+    const { joinKey, municipalityCode, sectionSuffix } = buildJoinParts(
+      row,
+      columns,
+    );
+    if (!joinKey || municipalityCode !== LAMEZIA_ISTAT_CODE || map.has(joinKey))
+      throw new Error("Missing, non-local or duplicate ISTAT workbook key");
+    count++;
+    if (classifyFictitiousSection(sectionSuffix, municipalityCode)) {
+      fictitious++;
+    } else {
+      for (const field of required) {
+        const value = parseNumericIndicatorValue(row[field]);
+        if (value === null || !Number.isSafeInteger(value) || value < 0)
+          throw new Error(`Invalid or missing ${field} on section ${joinKey}`);
       }
     }
-    if (index > 0) {
-      keep[index] = 1;
-      stack.push([first, index], [index, last]);
-    }
+    map.set(joinKey, row);
   }
-  const simplified = source
-    .filter((_, index) => keep[index] === 1)
-    .map(roundWebPosition);
-  if (closed) simplified.push(simplified[0]);
-  return simplified.length >= 4 ? simplified : points.map(roundWebPosition);
+  return { map, count, fictitious };
 }
 
-function simplifyGeometryForWeb(geometry: unknown): unknown {
-  const candidate = geometry as { type?: string; coordinates?: unknown };
-  if (candidate?.type === "Polygon" && Array.isArray(candidate.coordinates)) {
-    return {
-      type: "Polygon",
-      coordinates: (candidate.coordinates as GeoJsonPosition[][]).map(
-        simplifyWebRing,
-      ),
-    };
-  }
-  if (
-    candidate?.type === "MultiPolygon" &&
-    Array.isArray(candidate.coordinates)
-  ) {
-    return {
-      type: "MultiPolygon",
-      coordinates: (candidate.coordinates as GeoJsonPosition[][][]).map(
-        (polygon) => polygon.map(simplifyWebRing),
-      ),
-    };
-  }
-  return geometry;
+// An absent workbook row is not a recorded zero, even if the DBF contains zeros.
+export function read2021Values(properties: DatasetRow, row?: DatasetRow) {
+  return Object.fromEntries(
+    fields2021.map(([dbf, column]) => {
+      const fromWorkbook = row ? parseNumericIndicatorValue(row[column]) : null;
+      const fromGeometry = parseNumericIndicatorValue(properties[dbf]);
+      if (
+        (row && fromWorkbook === null) ||
+        fromGeometry !== (fromWorkbook ?? 0)
+      )
+        throw new Error(`Inconsistent 2021 fields ${dbf} / ${column}`);
+      return [dbf.toLowerCase(), fromWorkbook];
+    }),
+  );
 }
 
 function degreesToRadians(value: number): number {
@@ -1101,44 +1124,47 @@ export async function materialize(argv = process.argv.slice(2)): Promise<void> {
   const options = parseArgs(argv);
   await verifyFile(options.geometryGeoJsonPath);
   await verifyFile(options.variablesXlsxPath);
+  await verifyFile(options.variables2021Path);
 
-  const variableRows = rowsToRecords(
-    await readXlsxRows(options.variablesXlsxPath),
-  );
-  const variableColumns = detectColumns(variableRows.headers);
-  if (!variableColumns.section)
-    throw new Error("Could not identify ISTAT 2023 census-section key");
-  const lameziaVariableRows = variableRows.records.filter((row) =>
-    rowLooksLikeLamezia(row, variableColumns),
-  );
-  const sourceColumnByField = new Map(
-    requiredIndicatorSourceFields.flatMap((sourceField) => {
-      const column = variableRows.headers.find(
-        (header) => safePropertyName(header) === sourceField.toLowerCase(),
-      );
-      return column ? [[sourceField, column] as const] : [];
-    }),
-  );
-  const missingRequiredSourceFields = requiredIndicatorSourceFields.filter(
-    (sourceField) => !sourceColumnByField.has(sourceField),
-  );
-  const indicatorColumns = requiredIndicatorSourceFields
-    .map((sourceField) => sourceColumnByField.get(sourceField))
-    .filter((column): column is string => Boolean(column));
-  const variableMap = new Map<string, DatasetRow>();
-  let variableFictitiousRows = 0;
-  for (const row of lameziaVariableRows) {
-    const parts = buildJoinParts(row, variableColumns);
-    const fictitiousType = classifyFictitiousSection(
-      variableColumns.section
-        ? row[variableColumns.section]
-        : parts.sectionSuffix,
-      parts.municipalityCode,
+  if (options.includeFictitious && options.processedDir === processedDirDefault)
+    throw new Error(
+      "Fictitious sections may only be inspected in a separate directory",
     );
-    if (fictitiousType) variableFictitiousRows += 1;
-    if (parts.joinKey && (!fictitiousType || options.includeFictitious))
-      variableMap.set(parts.joinKey, row);
-  }
+  const workbook2021 = await municipalWorkbook(
+    options.variables2021Path,
+    fields2021.map(([, field]) => field),
+  );
+  const workbook2023 = await municipalWorkbook(
+    options.variablesXlsxPath,
+    requiredIndicatorSourceFields,
+  );
+  const variableFictitiousRows = workbook2023.fictitious;
+  const sourceColumnByField = new Map(
+    requiredIndicatorSourceFields.map((field) => [field, field]),
+  );
+  const indicatorColumns = [...requiredIndicatorSourceFields];
+
+  let matched2021 = 0;
+  let matchedBoth = 0;
+  const checksums = {
+    geometryGeoJson: createHash("sha256")
+      .update(await readFile(options.geometryGeoJsonPath))
+      .digest("hex"),
+    workbook2021: createHash("sha256")
+      .update(await readFile(options.variables2021Path))
+      .digest("hex"),
+    workbook2023: createHash("sha256")
+      .update(await readFile(options.variablesXlsxPath))
+      .digest("hex"),
+  };
+
+  if (
+    checksums.workbook2021 !==
+      "5d001b25656ce9a284b76567171cf2cb37abe2936c4e4963751f8c3563574233" ||
+    checksums.workbook2023 !==
+      "40de6162994478f85773e71829dd7ec49badbef472e285ce4de855793eb1fa28"
+  )
+    throw new Error("Unreviewed ISTAT workbook edition");
 
   const parsedGeoJson: unknown = JSON.parse(
     await readFile(options.geometryGeoJsonPath, "utf8"),
@@ -1176,9 +1202,21 @@ export async function materialize(argv = process.argv.slice(2)): Promise<void> {
       skippedFictitious += 1;
       continue;
     }
-    const variables = parts.joinKey
-      ? variableMap.get(parts.joinKey)
-      : undefined;
+    if (!parts.joinKey || parts.municipalityCode !== LAMEZIA_ISTAT_CODE)
+      throw new Error("Missing or non-local geometry key");
+    const loc21_id = (sourceProperties.LOC21_ID ?? "").padStart(11, "0");
+    const tipo_loc = Number(sourceProperties.TIPO_LOC);
+    if (
+      !/^079160[1-4][0-9]{4}$/.test(loc21_id) ||
+      Number(loc21_id[6]) !== tipo_loc
+    )
+      throw new Error("Missing or inconsistent ISTAT locality identifier");
+    if (sourceProperties.SEZ21_ID?.padStart(13, "0") !== parts.displaySectionId)
+      throw new Error("Mismatched geometry section codes");
+    const variables = workbook2023.map.get(parts.joinKey);
+    const previous = workbook2021.map.get(parts.joinKey);
+    if (previous && !fictitiousType) matched2021++;
+    if (previous && variables && !fictitiousType) matchedBoth++;
     if (variables) matchedVariables += 1;
     else missingVariables += 1;
     const indicators = buildPublicIndicators(
@@ -1188,19 +1226,40 @@ export async function materialize(argv = process.argv.slice(2)): Promise<void> {
     );
     outputFeatures.push({
       type: "Feature",
-      geometry: simplifyGeometryForWeb(feature.geometry),
+      geometry: feature.geometry,
       properties: {
         sezione_censimento_id: parts.displaySectionId ?? sectionValue ?? null,
         istat_municipal_code: LAMEZIA_ISTAT_CODE,
         municipality: LAMEZIA_COMUNE,
+        istat_location_2021: { loc21_id, tipo_loc },
+        matched_istat_2021_variables: Boolean(previous),
+        indicators_istat_2021: read2021Values(sourceProperties, previous),
         matched_istat_2023_variables: Boolean(variables),
         indicators_istat_2023: indicators,
       },
     });
   }
-  if (outputFeatures.length === 0)
-    throw new Error("No Lamezia Terme census-section features were produced");
-
+  // Snapshot-specific controls. A different release must be reviewed before replacing it.
+  if (
+    workbook2021.count !== 250 ||
+    workbook2021.fictitious !== 1 ||
+    workbook2023.count !== 247 ||
+    workbook2023.fictitious !== 1 ||
+    matched2021 !== 249 ||
+    matchedBoth !== 242 ||
+    matchedVariables !== (options.includeFictitious ? 247 : 246)
+  )
+    throw new Error("Unexpected 2021/2023 municipal census coverage");
+  if (
+    checksums.workbook2021 !==
+      "5d001b25656ce9a284b76567171cf2cb37abe2936c4e4963751f8c3563574233" ||
+    checksums.workbook2023 !==
+      "40de6162994478f85773e71829dd7ec49badbef472e285ce4de855793eb1fa28"
+  )
+    throw new Error(
+      "ISTAT workbook changed. Review the release before publication.",
+    );
+  const webGeometry = await generaliseCoverage(outputFeatures);
   await mkdir(options.processedDir, { recursive: true });
   const processedGeoJsonPath = path.join(
     options.processedDir,
@@ -1230,64 +1289,69 @@ export async function materialize(argv = process.argv.slice(2)): Promise<void> {
     publicLabel: "Dato ufficiale ISTAT per sezione censuaria",
     sourceInstitution: "ISTAT",
     sourceDataset:
-      "Basi territoriali 2021 e dati per sezioni di censimento 2023",
-    sourceYear: "geometrie 2021, indicatori 2023",
+      "Basi territoriali 2021 e dati per sezioni di censimento 2021 e 2023",
+    sourceYear: "geometrie 2021, indicatori 2021 e 2023",
     territorialLevel: "sezione di censimento",
     municipality: LAMEZIA_COMUNE,
     istatMunicipalCode: LAMEZIA_ISTAT_CODE,
     processingDate,
-    verificationStatus:
-      missingRequiredSourceFields.length === 0
-        ? `Processato da fonti ufficiali ISTAT; ${enabledIndicatorSpecs.length} indicatori pubblici validati contro il tracciato 2023 per ${matchedVariables} sezioni su ${outputFeatures.length}.`
-        : `Processato da fonti ufficiali ISTAT; campi mancanti nel workbook: ${missingRequiredSourceFields.join(", ")}.`,
+    verificationStatus: `ISTAT, quattro conteggi 2021 su ${matched2021} sezioni e ${enabledIndicatorSpecs.length} indicatori pubblici del 2023 su ${matchedVariables} sezioni abbinate. ${matchedBoth} sezioni ordinarie comuni.`,
     knownLimits: [
       "Le sezioni fittizie ISTAT 888888x e 999999x sono escluse dall'output pubblico predefinito.",
-      `Il file ISTAT 2023 aggancia variabili a ${matchedVariables} sezioni su ${outputFeatures.length}; le sezioni rimanenti restano geometrie ufficiali senza valore indicatore.`,
-      `Le geometrie pubbliche sono generalizzate per la mappa web con precisione ${webGeometryPrecision} decimali e tolleranza ${webGeometrySimplifyTolerance} gradi; i raw ISTAT restano la fonte di dettaglio.`,
-      "La quota 0-14 anni non e' una quota minori <18: il tracciato ISTAT non isola 15-17 anni.",
-      "Le percentuali restano null quando il denominatore e' nullo, zero o mancante.",
-      "Gli indicatori di densita' usano una superficie calcolata dalla geometria ISTAT per uso cartografico web; non sono misure catastali o amministrative di superficie.",
+      `Il file ISTAT 2023 copre ${matchedVariables} sezioni su ${outputFeatures.length}. Le restanti sezioni non hanno valori statistici per il 2023.`,
+      "I campi geografici 2021 restano null in assenza della riga statistica, anche se il DBF riporta quattro zeri.",
+      "Confrontare solo sezioni abbinate nei due anni. Anche la geocodifica è cambiata fra il 2021 e il 2023.",
+      `Cartografia web da mosaico ISTAT, tolleranza ${webGeometry.toleranceMetres} m. Per analisi spaziali usare la fonte originale.`,
+      "La quota 0-14 anni non identifica i minori <18 perché ISTAT non isola la fascia 15-17.",
+      "Le percentuali restano null quando il denominatore è zero o mancante.",
+      "Per la densità si usa la superficie cartografica calcolata prima della semplificazione, senza valore catastale.",
       "I rapporti per 100 residenti o per 100 famiglie sono indicatori divulgativi derivati dai campi ISTAT pubblicati e non introducono fonti esterne.",
       "Le sezioni urbane catastali Zornade non sono sezioni censuarie e non sono usate come base di questa mappa.",
     ],
   };
-  await writeFile(
-    `${processedGeoJsonPath}.tmp`,
-    JSON.stringify({
-      type: "FeatureCollection",
-      metadata: publicMetadata,
-      features: outputFeatures,
-    }),
-    "utf8",
-  );
-  await rename(`${processedGeoJsonPath}.tmp`, processedGeoJsonPath);
-
+  const geoJson = JSON.stringify({
+    type: "FeatureCollection",
+    metadata: publicMetadata,
+    features: outputFeatures,
+  });
   const metadata = {
     id: "istat-sezioni-censimento-lamezia",
     ...publicMetadata,
     source: "ISTAT",
     sourceDatasetDetails: {
       geometries: "Basi territoriali 2021 - Calabria, sezioni di censimento",
+      variables2021:
+        "Censimento permanente 2021, P1/PF1/A8/E3 verificati con POP21/FAM21/ABI21/EDI21",
       variables:
         "Dati per sezioni di censimento - Censimento permanente della popolazione e delle abitazioni 2023",
     },
-    sourceYearDetails: { geometries: 2021, variables: 2023 },
+    sourceYearDetails: {
+      geometries: 2021,
+      variables2021: 2021,
+      variables: 2023,
+    },
     sourcePages: {
       geometries:
         "https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/",
       variables: "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/",
       legalNotes: "https://www.istat.it/note-legali/",
     },
-    downloadUrls: { geometryZipUrl, variablesZipUrl },
+    downloadUrls: { geometryZipUrl, variables2021ZipUrl, variablesZipUrl },
+    sha256: {
+      ...checksums,
+      geoJson: createHash("sha256").update(geoJson).digest("hex"),
+    },
     licence: "CC BY 4.0 unless otherwise indicated by ISTAT",
     publicMapRole: "primary census-section base for Atlante territoriale",
     warning:
       "Non usare per indicatori censuari ISTAT dati catastali, OMI, CAP, fiscali o comunali non nativi delle sezioni censuarie.",
     inputs: {
       geometryGeoJsonPath: repoRelativePath(options.geometryGeoJsonPath),
+      variables2021Path: repoRelativePath(options.variables2021Path),
       variablesXlsxPath: repoRelativePath(options.variablesXlsxPath),
       geometrySourceUrl: geometryZipUrl,
       variablesSourceUrl: variablesZipUrl,
+      variables2021SourceUrl: variables2021ZipUrl,
     },
     counts: {
       outputFeatures: outputFeatures.length,
@@ -1295,15 +1359,15 @@ export async function materialize(argv = process.argv.slice(2)): Promise<void> {
       missingVariables,
       skippedNonLamezia,
       skippedFictitious,
-      variableRowsForLamezia: lameziaVariableRows.length,
+      variableRowsForLamezia: workbook2023.count,
+      matched2021,
+      matchedBoth,
+      fictitious2021: workbook2021.fictitious,
       variableFictitiousRows,
     },
-    webGeometry: {
-      precisionDecimals: webGeometryPrecision,
-      simplifyToleranceDegrees: webGeometrySimplifyTolerance,
-    },
+    webGeometry,
     indicatorColumns,
-    missingRequiredSourceFields,
+    missingRequiredSourceFields: [],
     enabledIndicators,
     qa: {
       reportPath: "docs/data-sources/istat-sezioni-censimento-lamezia-qa.md",
@@ -1329,21 +1393,14 @@ export async function materialize(argv = process.argv.slice(2)): Promise<void> {
     },
     outputPath: repoRelativePath(processedGeoJsonPath),
   };
-  await writeFile(
-    `${processedMetadataPath}.tmp`,
-    `${JSON.stringify(metadata, null, 2)}\n`,
-    "utf8",
-  );
-  await rename(`${processedMetadataPath}.tmp`, processedMetadataPath);
-
   const dictionary = {
     $schema:
       "https://lamezia-trasparente.local/schemas/istat_indicator_dictionary.schema.json",
     id: "istat-atlante-indicator-dictionary-lamezia",
     sourceInstitution: "ISTAT",
     sourceDataset:
-      "Dati per sezioni di censimento - Censimento permanente della popolazione e delle abitazioni 2023",
-    sourceYear: "2023",
+      "Dati per sezioni di censimento - Censimento permanente della popolazione e delle abitazioni 2021 e 2023",
+    sourceYear: "2021 e 2023",
     territorialLevel: "sezione di censimento",
     municipality: LAMEZIA_COMUNE,
     istatMunicipalCode: LAMEZIA_ISTAT_CODE,
@@ -1352,7 +1409,21 @@ export async function materialize(argv = process.argv.slice(2)): Promise<void> {
     qaReportPath: "docs/data-sources/istat-sezioni-censimento-lamezia-qa.md",
     lastUpdated: processingDate.slice(0, 10),
     verificationStatus:
-      "Indicatori pubblici abilitati solo se derivati da campi presenti nel tracciato ufficiale ISTAT 2023.",
+      "Conteggi 2021 verificati nel file statistico e nel DBF. Indicatori 2023 verificati nel tracciato ufficiale.",
+    location2021: {
+      loc21_id:
+        "LOC21_ID su 11 cifre. Le località ISTAT non sono quartieri amministrativi.",
+      tipo_loc: "TIPO_LOC. Il codice 4 indica case sparse.",
+    },
+    counts2021: fields2021.map(([dbfField, workbookField, label]) => ({
+      dbfField,
+      workbookField,
+      label,
+      publicField: dbfField.toLowerCase(),
+      sourceYear: "2021",
+      availableCount: matched2021,
+      missingnessCount: 317 - matched2021,
+    })),
     indicators: enabledIndicatorSpecs.map((indicator) => ({
       id: indicator.id,
       istatSourceField: indicator.sourceFields.join(" + "),
@@ -1369,11 +1440,8 @@ export async function materialize(argv = process.argv.slice(2)): Promise<void> {
       numerator: indicator.numerator,
       denominator: indicator.denominator,
       formula: indicator.formula,
-      enabled: missingRequiredSourceFields.length === 0,
-      status:
-        missingRequiredSourceFields.length === 0
-          ? "enabled"
-          : "missing-source-fields",
+      enabled: true,
+      status: "enabled",
       sourceYear: "2023",
       territorialLevel: "sezione di censimento",
       missingnessCount:
@@ -1397,12 +1465,88 @@ export async function materialize(argv = process.argv.slice(2)): Promise<void> {
       },
     ],
   };
-  await writeFile(
-    `${processedDictionaryPath}.tmp`,
-    `${JSON.stringify(dictionary, null, 2)}\n`,
-    "utf8",
-  );
-  await rename(`${processedDictionaryPath}.tmp`, processedDictionaryPath);
+  // Build and validate every file before replacing the previously reviewed snapshot.
+  const stage = await mkdtemp(path.join(options.processedDir, ".census-"));
+  try {
+    const outputs = new Map([
+      [processedDictionaryPath, JSON.stringify(dictionary, null, 2) + "\n"],
+      [processedMetadataPath, JSON.stringify(metadata, null, 2) + "\n"],
+      [processedGeoJsonPath, geoJson],
+    ]);
+    if (options.processedDir === processedDirDefault) {
+      // Keep other feeds unchanged. A census update must not re-fetch ANBSC.
+      const current = (file: string) =>
+        readFile(path.join(options.processedDir, file), "utf8");
+      const municipalBoundaryJson = await current(
+        "lamezia_confine_comunale.geojson",
+      );
+      const confiscatedAssetsJson = await current(
+        "beni_confiscati_lamezia.geojson",
+      );
+      const manifest = buildSpatialPublicationManifest({
+        generatedAt: processingDate,
+        municipalBoundaryJson,
+        confiscatedAssetsJson,
+        municipalFeatureCount: JSON.parse(municipalBoundaryJson).features
+          .length,
+        confiscatedAssetsSnapshot: JSON.parse(confiscatedAssetsJson),
+        censusFeatureCount: outputFeatures.length,
+        censusSectionsJson: geoJson,
+      });
+      const previous = JSON.parse(await current("spatial_layer_manifest.json"));
+      for (const layer of manifest.layers) {
+        if (
+          layer.layer_id !== "census-sections" &&
+          !previous.layers.some(
+            (item: { layer_id: string; sha256: string }) =>
+              item.layer_id === layer.layer_id && item.sha256 === layer.sha256,
+          )
+        ) {
+          throw new Error(
+            "Review changed non-census layers before publishing the census",
+          );
+        }
+      }
+      outputs.set(
+        path.join(options.processedDir, "spatial_layer_manifest.json"),
+        JSON.stringify(manifest, null, 2) + "\n",
+      );
+    }
+    for (const [file, contents] of outputs) {
+      const target = path.join(stage, path.basename(file));
+      await writeFile(target, contents, "utf8");
+      if ((await readFile(target, "utf8")) !== contents)
+        throw new Error("Failed to verify staged ISTAT output");
+    }
+    const published: string[] = [];
+    const originals = new Map<string, Buffer>();
+    for (const file of outputs.keys()) {
+      try {
+        originals.set(file, await readFile(file));
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      }
+    }
+    try {
+      for (const file of outputs.keys()) {
+        await rename(path.join(stage, path.basename(file)), file);
+        published.push(file);
+      }
+    } catch (error) {
+      for (const file of published.reverse()) {
+        const original = originals.get(file);
+        if (!original) await rm(file);
+        else {
+          const previous = path.join(stage, path.basename(file));
+          await writeFile(previous, original);
+          await rename(previous, file);
+        }
+      }
+      throw error;
+    }
+  } finally {
+    await rm(stage, { recursive: true, force: true });
+  }
   await verifyFile(processedGeoJsonPath);
   await verifyFile(processedMetadataPath);
   await verifyFile(processedDictionaryPath);

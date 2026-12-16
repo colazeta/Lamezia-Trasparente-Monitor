@@ -68,6 +68,15 @@ describe("SOURCE_HEALTH", () => {
     });
   });
 
+  it("distinguishes recent Forecast coverage from ERA5 in the climate caution", () => {
+    const source = SOURCE_HEALTH.sources.find(
+      (item) => item.openDataDatasetId === "lamezia-climate-daily",
+    );
+    expect(source?.cautionNote).toMatch(/Forecast/);
+    expect(source?.cautionNote).toMatch(/ERA5/);
+    expect(source?.cautionNote).toMatch(/non sostituiscono.*misurazioni certificate.*allerte/i);
+  });
+
   it("explains missing, stale and warning states without substantive claims", () => {
     expect(
       assessSourceHealth({ value: null, expectedDays: 1, traceability: 100 }),

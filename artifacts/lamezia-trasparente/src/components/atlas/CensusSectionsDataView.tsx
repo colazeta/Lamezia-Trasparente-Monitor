@@ -77,6 +77,7 @@ export function CensusSectionsDataView({
           </h3>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
             Riepilogo delle sezioni per {activeIndicator.label.toLocaleLowerCase("it")}.
+            {availableIndicators.some(d=>d.period) && "Gli indicatori senza anno in etichetta si riferiscono al 2023. "}
             I valori mancanti non vengono trattati come zero.
           </p>
 
@@ -99,6 +100,7 @@ export function CensusSectionsDataView({
               Distribuzione delle sezioni con dato
             </summary>
             <div className="border-t border-border px-3 py-2">
+              <p className="mb-2 text-xs leading-5 text-muted-foreground">Questa tabella usa intervalli di uguale ampiezza. La legenda della mappa raggruppa le sezioni per quantili o, per le variazioni, per segno ed entità.</p>
               {summary.bins.length > 0 && summary.availableCount > 0 ? (
                 <dl className="space-y-1.5 text-xs">
                   {summary.bins.map((bin) => (

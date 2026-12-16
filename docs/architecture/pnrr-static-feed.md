@@ -162,3 +162,46 @@ nel database.
 - Le API REST OpenCUP richiedono registrazione e credenziali. Il flusso corrente
   acquisisce le schede pubbliche e non introduce segreti nel frontend o nel
   repository; i dati OpenCUP sono attribuiti al portale con licenza CC-BY.
+
+## Verifica puntuale delle schede pubblicate
+
+Per confrontare una nuova lettura delle pagine del Comune e di OpenCUP con
+l’edizione canonica pubblicata, eseguire dalla radice del repository
+
+```sh
+node scripts/build-lamezia-pnrr-static-data.mjs --verify-public
+```
+
+Il comando usa gli stessi parser e controlli del flusso ordinario. La verifica
+è seriale per impostazione predefinita. Il controllo si interrompe se manca
+una scheda, se un’acquisizione OpenCUP richiede dati di riserva o se i campi
+estratti differiscono dall’edizione pubblicata. Sono applicate le stesse
+normalizzazioni del flusso ordinario, compreso l’ordinamento dei comuni
+associati a un CUP. Non vengono ricontrollati il contenuto dei PDF, le fonti
+dell’Albo, i dati ReGiS o i pagamenti.
+
+Solo dopo un confronto completo e positivo si rigenera
+`artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrVerification.json`.
+Il rapporto riporta l’istante di conclusione UTC, l’edizione verificata, le
+impronte dei due insiemi di schede e il numero di progetti, corredi OpenCUP
+e collegamenti agli allegati. Non sostituisce le date di acquisizione o di
+materializzazione. La pagina lo mostra solo per l’edizione corrispondente,
+con le stesse impronte e coperture. Un errore successivo lascia il riscontro
+storico alla sua data. Se cambia la fonte, prima aggiornare e riconciliare il
+feed secondo il [flusso canonico](canonical-public-albo-pnrr.md).
+
+Il rapporto è aggiornato su richiesta. Il job periodico continua a verificare
+le fonti senza aprire una proposta per ogni sola variazione di orario.
+
+### Primo riscontro del 12 dicembre 2026
+
+Il [controllo programmato](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/runs/48938305425)
+si è concluso alle 06:50 italiane senza variazioni. Un secondo controllo
+completo, eseguito con il medesimo script in una copia isolata, è terminato
+alle 17:29:47 italiane con 30 schede comunali e 30 schede OpenCUP invariate,
+nessun dato di riserva e nessun CUP in attesa. Il primo rapporto è stato
+generato con `buildPnrrVerification` usando l’ora di chiusura del registro di
+questo secondo controllo, dopo aver verificato l’identità byte per byte del
+feed controllato con il feed conservato e il confronto con l’edizione pubblica.
+Ulteriori richieste al Comune hanno restituito HTTP 429 e non sono conteggiate
+come verifiche positive.

@@ -146,11 +146,13 @@ describe("OpenData generic canonical distributions", () => {
       "/data/curated/territorio/beni_confiscati_lamezia_pilot.json",
     );
     expect(
-      screen.getByRole("link", { name: "Scarica GeoJSON" }),
+      screen.getByRole("link", { name: "Scarica GeoJSON · solo metadati" }),
     ).toHaveAttribute(
       "href",
       "/data/processed/territorio/beni_confiscati_lamezia.geojson",
     );
+    expect(screen.getByText("GeoJSON senza posizioni")).toBeVisible();
+    expect(screen.queryByText(/Il GeoJSON contiene geometrie/)).toBeNull();
     expect(
       screen.getByText(/deliberatamente incompleto/i),
     ).toBeInTheDocument();
@@ -204,7 +206,7 @@ describe("OpenData generic canonical distributions", () => {
         name: "Copertura degli indicatori ISTAT 2023",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Con indicatori")).toBeInTheDocument();
-    expect(screen.getByText("Solo geometria")).toBeInTheDocument();
+    expect(screen.getByText("Con indicatori 2023")).toBeInTheDocument();
+    expect(screen.getByText("Senza indicatori 2023")).toBeInTheDocument();
   });
 });

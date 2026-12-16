@@ -20,8 +20,7 @@ import {
   ShieldAlert,
   TrendingUp,
 } from "lucide-react";
-import { format } from "date-fns";
-import { it } from "date-fns/locale";
+import { formatDate, formatEuro } from "./contractValues";
 
 import { AlboLink } from "@/components/AlboLink";
 import { Badge } from "@/components/ui/badge";
@@ -32,23 +31,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-
-function formatEuro(value: number, compact = false): string {
-  return new Intl.NumberFormat("it-IT", {
-    style: "currency",
-    currency: "EUR",
-    maximumFractionDigits: compact ? 1 : 0,
-    notation: compact ? "compact" : "standard",
-  }).format(value);
-}
-
-function formatDate(value: string | null | undefined) {
-  if (!value) return "—";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "—"
-    : format(date, "dd MMMM yyyy", { locale: it });
-}
 
 const PHASE_META: Record<
   LifecyclePhase,
@@ -78,21 +60,18 @@ export function ContractTimeline({
     <section
       id="timeline-contratto"
       aria-labelledby="contract-timeline-title"
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-primary/25 bg-card shadow-sm"
+      className="scroll-mt-24 border-t border-border pt-6"
       data-tour="contract-timeline"
     >
-      <div className="border-b border-primary/15 bg-primary/5 p-5 sm:p-6 md:p-8">
-        <span className="eyebrow text-primary"><History className="h-3.5 w-3.5" />Cronologia</span>
-        <h2 id="contract-timeline-title" className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl">
+      <div className="border-b border-border pb-6">
+        <h2 id="contract-timeline-title" className="text-2xl font-semibold tracking-tight md:text-3xl">
           La storia del contratto, atto per atto
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">
-          Gli atti collegati sono ordinati nel tempo per mostrare come il
-          contratto evolve. Se una fase non compare, significa soltanto che non
-          è documentata nel materiale collegato disponibile.
+          La cronologia mostra solo le fasi documentate negli atti disponibili.
         </p>
         {summary.total > 0 ? (
-          <dl className="mt-5 grid gap-2.5 sm:grid-cols-3">
+          <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
             <TimelineMetric label="Atti collegati" value={String(summary.total)} />
             <TimelineMetric label="Primo atto" value={formatDate(summary.firstDate)} />
             <TimelineMetric label="Ultimo atto" value={formatDate(summary.lastDate)} />
@@ -100,7 +79,7 @@ export function ContractTimeline({
         ) : null}
       </div>
 
-      <div className="p-5 sm:p-6 md:p-8">
+      <div className="py-5">
         {orderedTimeline.length === 0 ? (
           <Empty className="rounded-2xl border border-dashed border-border bg-muted/20">
             <EmptyHeader>
@@ -127,7 +106,7 @@ export function ContractTimeline({
 
 function TimelineMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-primary/15 bg-background/85 px-4 py-3">
+    <div className="min-w-0">
       <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</dt>
       <dd className="mt-1 font-display font-bold text-foreground">{value}</dd>
     </div>
@@ -162,7 +141,7 @@ function TimelineItem({
         </div>
       </div>
 
-      <article className="min-w-0 rounded-2xl border border-card-border bg-background p-4 shadow-sm sm:p-5">
+      <article className="min-w-0 py-2">
         <div className="mb-3 flex items-start justify-between gap-3 sm:hidden">
           <time dateTime={event.date ?? undefined} className="font-display text-sm font-bold">{formatDate(event.date)}</time>
           <span className="text-[10px] uppercase tracking-wide text-muted-foreground">{index + 1} di {total}</span>
@@ -181,10 +160,15 @@ function TimelineItem({
         </div>
         <div className="mt-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">{event.tipologia}</div>
         <h3 className="mt-1 font-display text-base font-semibold leading-snug text-foreground">{event.oggetto}</h3>
-        {event.estimatedAmount != null ? (
+        {event.estimatedAmount != null && (!event.progressivo?.startsWith("ANAC:") || event.estimatedAmount > 0) ? (
           <div className="mt-2 text-sm font-medium text-foreground">
-            Importo citato: {formatEuro(event.estimatedAmount)}{" "}
-            <span className="text-xs font-normal text-muted-foreground">(stima automatica)</span>
+            {event.progressivo?.startsWith("ANAC:") ? (
+              <>Valore del lotto ANAC {formatEuro(event.estimatedAmount)}</>
+            ) : (
+              <>Importo citato: {formatEuro(event.estimatedAmount)}{" "}
+                <span className="text-xs font-normal text-muted-foreground">(stima automatica)</span>
+              </>
+            )}
           </div>
         ) : null}
         {retrievable ? (
@@ -228,13 +212,13 @@ export function ProgressSection({
         <IndicatorCard
           icon={Banknote}
           label="Importo liquidato"
-          value={indicators.liquidatedAmount != null ? formatEuro(indicators.liquidatedAmount, true) : "—"}
+          value={indicators.liquidatedAmount != null ? formatEuro(indicators.liquidatedAmount) : "—"}
           sub={indicators.liquidatedAmountIsEstimate ? "stima automatica" : undefined}
         />
         <IndicatorCard
           icon={TrendingUp}
           label="Aumento di costo rilevato"
-          value={indicators.extraAmount != null ? formatEuro(indicators.extraAmount, true) : "—"}
+          value={indicators.extraAmount != null ? formatEuro(indicators.extraAmount) : "—"}
           sub={indicators.costOverrunPct != null ? `${indicators.costOverrunPct >= 0 ? "+" : ""}${indicators.costOverrunPct.toFixed(1)}%${indicators.extraAmountIsEstimate ? " · stima" : ""}` : undefined}
           highlight={indicators.extraAmount != null && indicators.extraAmount > 0}
         />
@@ -266,9 +250,9 @@ function FundProgress({
   const displayPct = Math.round((liquidated / awarded) * 100);
   const barPct = Math.max(0, Math.min(100, displayPct));
   return (
-    <div className="mt-4 rounded-2xl border border-card-border bg-card p-5 shadow-sm">
+    <div className="mt-4 border-t border-border pt-5">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-sm font-semibold text-foreground">Pagamenti rispetto all’importo del contratto</span>
+        <span className="text-sm font-semibold text-foreground">Liquidazioni rispetto all’importo del contratto</span>
         <span className="font-display text-sm font-bold tabular-nums text-foreground">{displayPct}%</span>
       </div>
       <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-muted">
@@ -296,7 +280,7 @@ function IndicatorCard({
   highlight?: boolean;
 }) {
   return (
-    <div className={`rounded-2xl border bg-card p-5 shadow-sm ${highlight ? "border-amber-400/50" : "border-card-border"}`}>
+    <div className="py-3">
       <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${highlight ? "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300" : "bg-muted text-muted-foreground"}`}>
         <Icon className="h-4 w-4" />
       </div>

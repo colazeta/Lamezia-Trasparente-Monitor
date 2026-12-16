@@ -35,7 +35,10 @@ export function selectAnacCigArchiveCandidates(
 ): AnacArchiveCandidate[] {
   const periods = buildPeriods(referenceDate, lookbackMonths);
   const target = new Set(periods);
-  const candidates = new Map<string, { candidate: AnacArchiveCandidate; score: number }>();
+  const candidates = new Map<
+    string,
+    { candidate: AnacArchiveCandidate; score: number }
+  >();
 
   for (const resource of extractResources(payload)) {
     const url = stringValue(resource.url);
@@ -44,10 +47,13 @@ export function selectAnacCigArchiveCandidates(
     const name = stringValue(resource.name) ?? "";
     const description = stringValue(resource.description) ?? "";
     const format = stringValue(resource.format) ?? "";
-    const period = inferResourcePeriod(`${name} ${description} ${url}`);
+    // The path can also contain a package year, and descriptions often contain
+    // an update date. Use the archive name first, without path or query string.
+    const filename = new URL(url).pathname.split("/").pop() ?? "";
+    const period = inferResourcePeriod(filename, name, description);
     if (!period || !target.has(period)) continue;
 
-    const score = scoreCsvArchive(name, format, url);
+    const score = scoreCsvArchive(name, format, filename);
     if (score === 0) continue;
     const previous = candidates.get(period);
     if (!previous || score > previous.score) {
@@ -60,7 +66,9 @@ export function selectAnacCigArchiveCandidates(
 
   return periods
     .map((period) => candidates.get(period)?.candidate ?? null)
-    .filter((candidate): candidate is AnacArchiveCandidate => candidate !== null);
+    .filter(
+      (candidate): candidate is AnacArchiveCandidate => candidate !== null,
+    );
 }
 
 function extractResources(value: unknown): Record<string, unknown>[] {
@@ -72,33 +80,58 @@ function extractResources(value: unknown): Record<string, unknown>[] {
   return resources.filter(isRecord);
 }
 
-function inferResourcePeriod(value: string): string | null {
-  const numeric = /(?:^|\D)(20\d{2})[-_/]?((?:0?[1-9])|(?:1[0-2]))(?:[-_/]?(?:0?[1-9]|[12]\d|3[01]))?(?:\D|$)/u.exec(
-    value,
-  );
-  if (numeric) {
-    return `${numeric[1]}-${numeric[2].padStart(2, "0")}`;
-  }
+function inferResourcePeriod(...fields: string[]): string | null {
+  for (const value of fields) {
+    const periods = new Set<string>();
+    // Compact YYYYMM[DD] has fixed-width fields. In YYYY-M[-D] the
+    // day needs its own separator, so November cannot mean 1 January.
+    const numeric =
+      /(?:^|\D)(20\d{2})(?:(\d{2})(\d{2})?|([-_/])(\d{1,2})(?:\4(\d{1,2}))?)(?!\d)/gu;
+    for (const match of value.matchAll(numeric)) {
+      // Do not recover the final month of a range or a mixed-format date.
+      if (/^[-_/]\d/u.test(value.slice(match.index + match[0].length)))
+        return null;
+      const year = Number(match[1]);
+      const month = Number(match[2] ?? match[5]);
+      const day = Number(match[3] ?? match[6] ?? "1");
+      const date = new Date(Date.UTC(year, month - 1, day));
+      if (date.getUTCMonth() !== month - 1) return null;
+      periods.add(date.toISOString().slice(0, 7));
+    }
 
-  const normalized = value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/gu, "")
-    .toLowerCase();
-  for (const [month, monthNumber] of Object.entries(MONTHS)) {
-    const monthFirst = new RegExp(`${month}[^0-9]{0,20}(20\\d{2})`, "u").exec(
-      normalized,
+    const normalized = value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/gu, "")
+      .toLowerCase();
+    const names = new Set(
+      normalized
+        .split(/[^a-z]+/u)
+        .filter((token) => Object.hasOwn(MONTHS, token)),
     );
-    if (monthFirst) return `${monthFirst[1]}-${monthNumber}`;
-    const yearFirst = new RegExp(`(20\\d{2})[^a-z]{0,20}${month}`, "u").exec(
-      normalized,
-    );
-    if (yearFirst) return `${yearFirst[1]}-${monthNumber}`;
+    if (names.size > 1) return null;
+    for (const month of names) {
+      const number = MONTHS[month];
+      const pattern = new RegExp(
+        `(?:^|[^a-z0-9])(?:${month}[^a-z0-9]*(20\\d{2})|(20\\d{2})[^a-z0-9]*${month})(?![a-z0-9])`,
+        "gu",
+      );
+      for (const match of normalized.matchAll(pattern)) {
+        periods.add(`${match[1] ?? match[2]}-${number}`);
+      }
+    }
+    if (periods.size > 1) return null;
+    if (periods.size === 1) return [...periods][0];
   }
   return null;
 }
 
-function scoreCsvArchive(name: string, format: string, url: string): number {
-  const combined = `${name} ${format} ${url}`.toLowerCase();
+function scoreCsvArchive(
+  name: string,
+  format: string,
+  filename: string,
+): number {
+  const combined = `${name} ${format} ${filename}`.toLowerCase();
+  if (/(?:^|[^a-z0-9])(?:json|xml)(?![a-z0-9])/u.test(combined)) return 0;
   let score = 0;
   if (combined.includes("csv")) score += 3;
   if (format.toLowerCase().includes("zip")) score += 2;

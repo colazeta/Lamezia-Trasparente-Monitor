@@ -4,6 +4,8 @@
 // giornalisti, ricercatori e assistenti AI. Servita come JSON da
 // GET /api/public/v1/openapi.json.
 
+import { searchStates } from "./publicSearchCoverage";
+
 const pageParam = {
   name: "page",
   in: "query",
@@ -34,14 +36,19 @@ const publicActIdentifierParam = {
   },
 } as const;
 
-function paginated(itemRef: string) {
+function paginated(itemRef: string, search = false) {
   return {
     type: "object",
     properties: {
       data: { type: "array", items: { $ref: itemRef } },
       pagination: { $ref: "#/components/schemas/Pagination" },
+      ...(search && {
+        coverage: { $ref: "#/components/schemas/SearchCoverage" },
+      }),
     },
-    required: ["data", "pagination"],
+    required: search
+      ? ["data", "pagination", "coverage"]
+      : ["data", "pagination"],
   };
 }
 
@@ -69,7 +76,7 @@ export function buildPublicOpenApi(baseUrl: string): Record<string, unknown> {
     servers: [{ url: baseUrl, description: "Base dell'API pubblica" }],
     tags: [
       { name: "documents", description: "Atti dell'Albo Pretorio" },
-      { name: "contracts", description: "Contratti pubblici (ANAC)" },
+      { name: "contracts", description: "Contratti indicizzati dal servizio pubblico" },
       { name: "themes", description: "Temi di monitoraggio civico" },
       { name: "performance", description: "Indicatori di performance" },
       { name: "pnrr", description: "Progetti PNRR (censimento Attuazione)" },
@@ -159,7 +166,7 @@ export function buildPublicOpenApi(baseUrl: string): Record<string, unknown> {
           ],
           responses: {
             "200": jsonResponse(
-              paginated("#/components/schemas/Document"),
+              paginated("#/components/schemas/Document", true),
               "Pagina di atti",
             ),
           },
@@ -267,7 +274,7 @@ export function buildPublicOpenApi(baseUrl: string): Record<string, unknown> {
           ],
           responses: {
             "200": jsonResponse(
-              paginated("#/components/schemas/Contract"),
+              paginated("#/components/schemas/Contract", true),
               "Pagina di contratti",
             ),
           },
@@ -397,6 +404,29 @@ export function buildPublicOpenApi(baseUrl: string): Record<string, unknown> {
     },
     components: {
       schemas: {
+        SearchCoverage: {
+          type: "object",
+          description:
+            "Perimetro dell’indice interrogato. Un totale pari a zero non dimostra l’assenza di atti o contratti del Comune.",
+          properties: {
+            collection: { type: "string", enum: ["documents", "contracts"] },
+            state: {
+              type: "string",
+              enum: [...searchStates],
+              description:
+                "results per pagine valide, empty_collection per zero record pubblici senza filtri, no_matches per zero risultati con filtri, page_out_of_range per pagine oltre un totale positivo.",
+            },
+            filtered: { type: "boolean" },
+            scope: { type: "string" },
+            guidance: { type: "string" },
+            reference: {
+              type: "string",
+              format: "uri-reference",
+              description: "Risorsa distinta. Risolvere i percorsi assoluti rispetto all’origine del servizio.",
+            },
+          },
+          required: ["collection", "state", "filtered", "scope", "guidance", "reference"],
+        },
         Pagination: {
           type: "object",
           properties: {

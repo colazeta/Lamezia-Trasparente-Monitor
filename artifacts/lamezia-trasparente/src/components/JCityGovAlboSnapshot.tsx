@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 
 import {
-  JCITYGOV_ALBO_OFFICIAL_URL,
+  MUNICIPAL_ALBO_PAGE,
   JCITYGOV_ALBO_SNAPSHOT_PATH,
   jcitygovAlboSnapshotFreshness,
   parseJCityGovAlboSnapshot,
@@ -87,16 +87,15 @@ export function JCityGovAlboSnapshot() {
           Albo corrente: rilevazione del monitor
         </h2>
         <a
-          className="inline-flex items-center gap-1 font-semibold text-primary underline underline-offset-2"
-          href={JCITYGOV_ALBO_OFFICIAL_URL}
+          className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline underline-offset-2"
+          href={MUNICIPAL_ALBO_PAGE}
         >
-          Consulta gli atti sul portale ufficiale
+          Pagina informativa del Comune
           <ExternalLink size={16} aria-hidden="true" />
         </a>
       </div>
       <p className="mt-2 text-sm text-muted-foreground">
-        Solo conteggi per categoria rilevati dal portale comunale. L’elenco e
-        gli allegati fanno fede sul sito del Comune.
+        Per l’elenco e gli allegati fa fede il portale comunale.
       </p>
       <div role="status" className="mt-3 text-sm">
         {state.kind === "loading" ? (
@@ -105,12 +104,12 @@ export function JCityGovAlboSnapshot() {
           <p>Rilevazione del monitor non disponibile.</p>
         ) : (
           <p>
-            Ultima rilevazione verificata:{" "}
+            Rilevazione del{" "}
             <time dateTime={snapshot.observedAt}>
               {DATE_FORMAT.format(new Date(snapshot.observedAt))}
             </time>
             {freshness === "stale"
-              ? ". I conteggi non sono aggiornati; consulta il portale ufficiale."
+              ? ". I conteggi non sono aggiornati. Consulta l’Albo ufficiale."
               : `. ${NUMBER_FORMAT.format(snapshot.total)} pubblicazioni rilevate.`}
           </p>
         )}
@@ -122,6 +121,15 @@ export function JCityGovAlboSnapshot() {
               <dt className="text-sm text-muted-foreground">{category}</dt>
               <dd className="text-lg font-semibold">
                 {NUMBER_FORMAT.format(count)}
+                <span
+                  aria-hidden
+                  className="albo-category-value"
+                  style={{
+                    width:
+                      (snapshot.total ? (100 * count) / snapshot.total : 0) +
+                      "%",
+                  }}
+                />
               </dd>
             </div>
           ))}

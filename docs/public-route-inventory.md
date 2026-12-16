@@ -56,6 +56,7 @@ Le route incluse sono mantenute in `PUBLIC_INDEXABLE_ROUTES` e verificate dal te
 - `/segnalazioni`
 - `/statistiche`
 - `/atlante-territoriale`
+- `/atlante-elettorale`
 - `/fonti-dati`
 - `/stato-monitoraggio`
 - `/metodologia`

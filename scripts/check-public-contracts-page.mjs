@@ -425,6 +425,33 @@ function assertMultiSourceStaticDataset(dataset) {
     ...reconciliation.anacOnlyCigs,
   ]);
   const union = new Set([...local, ...authority]);
+  // The discovery also requests the open year. Historical coverage counts
+  // only years closed at the time of this snapshot, even after a rollover.
+  const discovery = dataset.authorityDiscovery;
+  const referenceYear = new Date(discovery.generatedAt).getUTCFullYear();
+  const validYears = (years) =>
+    Array.isArray(years) &&
+    new Set(years).size === years.length &&
+    years.every(
+      (year) => Number.isInteger(year) && year >= 2000 && year <= referenceYear,
+    );
+  if (
+    typeof discovery.generatedAt !== "string" ||
+    !Number.isInteger(referenceYear) ||
+    !validYears(discovery.requestedYears) ||
+    !validYears(discovery.completedYears) ||
+    discovery.completedYears.some(
+      (year) => !discovery.requestedYears.includes(year),
+    ) ||
+    discovery.requestedYears.filter((year) => year < referenceYear).length !==
+      reconciliation.requestedYears ||
+    discovery.completedYears.filter((year) => year < referenceYear).length !==
+      reconciliation.completedYears
+  ) {
+    throw new Error(
+      "ANAC authority discovery and reconciliation disagree on closed years.",
+    );
+  }
   if (
     dataset.contracts.length !== coverage.multiSourceContracts ||
     dataset.contracts.length !== reconciliation.unionCigs ||
@@ -445,8 +472,6 @@ function assertMultiSourceStaticDataset(dataset) {
     coverage.unionInvariantSatisfied !== true ||
     reconciliation.sourceResolutionInvariantSatisfied !== true ||
     dataset.authorityDiscovery.records?.length !== reconciliation.anacAuthorityCigs ||
-    dataset.authorityDiscovery.requestedYears?.length !== reconciliation.requestedYears ||
-    dataset.authorityDiscovery.completedYears?.length !== reconciliation.completedYears ||
     coverage.anacAuthorityWithTenderAmount !==
       dataset.authorityDiscovery.records.filter(
         (record) => record.tenderAmount !== null,

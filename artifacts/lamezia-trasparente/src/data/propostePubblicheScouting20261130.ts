@@ -1,6 +1,168 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
+  "id": "treno-due-mari-barbuto-2026",
+  "title": "Caro-trasporti di Natale, Barbuto (M5S) deposita interrogazione urgente",
+  "summary": "La consigliera regionale Elisabetta Barbuto propone un collegamento ferroviario dal Nord con diramazioni da Lamezia Terme verso le direttrici tirrenica e ionica, a partire da Pasqua 2027 e nei periodi di maggiore domanda, con sconto dell’80% per studenti e lavoratori under 30.",
+  "promoterId": "elisabetta-barbuto-m5s",
+  "promoter": "Elisabetta Barbuto (M5S)",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "13 dicembre 2026",
+  "year": "2026",
+  "theme": "Collegamenti ferroviari interregionali e accessibilità tariffaria",
+  "threadId": "collegamenti-ferroviari-due-mari-lamezia",
+  "threadLabel": "Collegamenti ferroviari interregionali e nodo lametino",
+  "territorialArea": "Nodo ferroviario di Lamezia Terme, Sant’Eufemia",
+  "institutionalRecipient": "Presidente della Regione Calabria e Assessore regionale ai Trasporti",
+  "channel": "interrogazione",
+  "sourceLabel": "CatanzaroInforma — comunicato stampa di Elisabetta Barbuto, 13 dicembre 2026",
+  "sourceUrl": "https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/",
+  "status": "presentata_formalmente",
+  "linkedActs": [
+    "Consiglio regionale della Calabria — interrogazione n. 271 del 14 dicembre 2026, punto 4"
+  ],
+  "verificationNote": "Il comunicato del 13 dicembre è la fonte di emersione; il registro e il testo ufficiale dell’interrogazione regionale n. 271 del 14 dicembre 2026, acquisiti il 15 dicembre, confermano la presentazione formale e al punto 4 la richiesta di convogli straordinari da Nord con sdoppiamento a Lamezia Terme verso le due dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi. Il record isola la misura specificamente lametina; le altre richieste regionali sono contesto. L’art. 3 del d.lgs. 422/1997 distingue i servizi di interesse nazionale; non è accertato il regime del collegamento prospettato né il riparto delle competenze sulla convenzione o sulle tariffe. Nessuna risposta, approvazione, finanziamento o attuazione documentata.",
+  "evidenceLevel": "ricostruzione_multi_fonte",
+  "firstSeen": "2026-12-13",
+  "lastUpdated": "2026-12-14",
+  "events": [
+    {
+      "id": "treno-due-mari-barbuto-2026-emersione",
+      "date": "2026-12-13",
+      "type": "emersione",
+      "title": "Collegamento ferroviario dei Due Mari con diramazioni da Lamezia",
+      "summary": "La consigliera regionale Elisabetta Barbuto propone un collegamento ferroviario dal Nord con diramazioni da Lamezia Terme verso le direttrici tirrenica e ionica, a partire da Pasqua 2027 e nei periodi di maggiore domanda, con sconto dell’80% per studenti e lavoratori under 30.",
+      "sourceLabel": "CatanzaroInforma — comunicato stampa di Elisabetta Barbuto, 13 dicembre 2026",
+      "sourceUrl": "https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "treno-due-mari-barbuto-2026-deposito-271",
+      "date": "2026-12-14",
+      "type": "deposito",
+      "title": "Interrogazione regionale n. 271 presentata formalmente",
+      "summary": "Il testo ufficiale dell’interrogazione a risposta scritta di Elisabetta Barbuto conferma al punto 4 la richiesta di una norma stabile per convogli straordinari dal Nord con sdoppiamento a Lamezia verso entrambe le dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi, con tariffa agevolata per gli under 30. Non è documentata una risposta.",
+      "sourceLabel": "Consiglio regionale della Calabria — interrogazione n. 271 del 14 dicembre 2026",
+      "sourceUrl": "https://www.consiglioregionale.calabria.it/portale/BancheDati/SindacatoIspettivo/DettaglioIIM?leg=13&numero=271&tipo=INTERROGAZIONE&titolo=Misure+urgenti+per+contrastare+il+caro-trasporti+aereo%2C+ferroviario+e+su+gomma+in+vista+delle+festivit",
+      "evidenceLevel": "fonte_ufficiale"
+    }
+  ]
+},
+{
+  "id": "polizia-locale-turni-organico-cristiano-villella-2026",
+  "title": "Lamezia, consiglieri Cristiano e Villella presentano interrogazione su carenza personale Polizia Locale e sicurezza urbana",
+  "summary": "I consiglieri chiedono alla Giunta di riferire in Consiglio sulla carenza di personale e sollecitano verifiche sulla sostenibilità dei turni notturni e un confronto con il Corpo e gli organi consiliari sul regolamento.",
+  "promoterId": "massimo-cristiano-carmine-villella-futuro-nazionale",
+  "promoter": "Massimo Cristiano e Carmine Villella (Futuro Nazionale)",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "11 dicembre 2026",
+  "year": "2026",
+  "theme": "Polizia locale e sicurezza urbana",
+  "threadId": "polizia-locale-organico-mobilita-reclutamento",
+  "threadLabel": "Polizia Locale: conclusione della mobilità e copertura dei posti",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Giunta e Consiglio comunale di Lamezia Terme",
+  "channel": "interrogazione",
+  "sourceLabel": "Il Lametino — dichiarazione dei consiglieri Cristiano e Villella",
+  "sourceUrl": "https://www.lametino.it/ultime/lamezia-consiglieri-cristiano-e-villella-presentano-interrogazione-su-carenza-personale-polizia-locale-e-sicurezza-urbana.html",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato riferisce un’interrogazione presentata, ma il testo protocollato non è acquisito. I dati di organico e la lettura del regolamento sono dichiarazioni dei promotori, non verifiche indipendenti. Nessuna risposta, formalizzazione, modifica regolamentare o attuazione documentata. La misura riguarda l’organizzazione e la disciplina dei turni, distinta dalle richieste Serratore–Vescio e sindacali. Non si presume competenza sulle singole misure.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-11",
+  "lastUpdated": "2026-12-11",
+  "events": [
+    {
+      "id": "polizia-locale-turni-organico-cristiano-villella-2026-emersione",
+      "date": "2026-12-11",
+      "type": "emersione",
+      "title": "Organico e disciplina dei turni della Polizia Locale",
+      "summary": "I consiglieri chiedono alla Giunta di riferire in Consiglio sulla carenza di personale e sollecitano verifiche sulla sostenibilità dei turni notturni e un confronto con il Corpo e gli organi consiliari sul regolamento.",
+      "sourceLabel": "Il Lametino — dichiarazione dei consiglieri Cristiano e Villella",
+      "sourceUrl": "https://www.lametino.it/ultime/lamezia-consiglieri-cristiano-e-villella-presentano-interrogazione-su-carenza-personale-polizia-locale-e-sicurezza-urbana.html",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "palasparti-cronoprogramma-vitale-2026",
+  "title": "Palasparti ancora chiuso, Vitale: «Servono tempi certi»",
+  "summary": "Annita Vitale chiede di chiarire finanziamenti, spesa, avanzamento dei lavori, ritardi, adempimenti residui e tempi di riapertura del Palasparti per allenamenti e competizioni.",
+  "promoterId": "annita-vitale",
+  "promoter": "Annita Vitale (Azione)",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "11 dicembre 2026",
+  "year": "2026",
+  "theme": "Sport e impianti pubblici",
+  "threadId": "palasparti-riapertura-manutenzione",
+  "threadLabel": "Palasparti: riapertura, manutenzione e programmazione",
+  "territorialArea": "Palazzetto dello Sport Alfio Sparti, Sambiase",
+  "institutionalRecipient": "Amministrazione comunale di Lamezia Terme",
+  "channel": "interrogazione",
+  "sourceLabel": "LameziaTerme.it — comunicato sull’interrogazione di Annita Vitale",
+  "sourceUrl": "https://www.lameziaterme.it/palasparti-ancora-chiuso-vitale-servono-tempi-certi/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato dell’11 dicembre riferisce il deposito dell’interrogazione il 10 dicembre; non acquisiti protocollo o testo originale. Importo e scadenze pregresse sono riferiti dalla fonte e non verificati su atti contabili o cronoprogrammi. Distinta per promotore e oggetto dalle proposte MTL e società sportiva già nel filone. Nessuna risposta o riapertura documentata. Competenza non valutata per la misura specifica.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-11",
+  "lastUpdated": "2026-12-11",
+  "events": [
+    {
+      "id": "palasparti-cronoprogramma-vitale-2026-emersione",
+      "date": "2026-12-11",
+      "type": "emersione",
+      "title": "Chiarimenti sui lavori e sulla riapertura del Palasparti",
+      "summary": "Annita Vitale chiede di chiarire finanziamenti, spesa, avanzamento dei lavori, ritardi, adempimenti residui e tempi di riapertura del Palasparti per allenamenti e competizioni.",
+      "sourceLabel": "LameziaTerme.it — comunicato sull’interrogazione di Annita Vitale",
+      "sourceUrl": "https://www.lameziaterme.it/palasparti-ancora-chiuso-vitale-servono-tempi-certi/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "trasporto-scolastico-accessibile-progetto-civico-italia-2026",
+  "title": "Lamezia, Lucchino (Progetto Civico Italia): «Disabilità e trasporto scolastico: i voucher non bastano a fare inclusione»",
+  "summary": "Il Comitato chiede di programmare un servizio di trasporto scolastico accessibile, con soluzioni personalizzate e un’opzione pubblica per le famiglie che non possono accompagnare autonomamente gli alunni.",
+  "promoterId": "progetto-civico-italia-lamezia",
+  "promoter": "Progetto Civico Italia Lamezia Terme",
+  "promoterType": "cittadino_comitato",
+  "coPromoters": [
+    "Annamaria Lucchino"
+  ],
+  "periodLabel": "11 dicembre 2026",
+  "year": "2026",
+  "theme": "Accessibilità del trasporto scolastico per alunni con disabilità",
+  "threadId": "trasporto-scolastico-disabilita-accessibilita",
+  "threadLabel": "Trasporto scolastico per alunni con disabilità",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Amministrazione comunale di Lamezia Terme",
+  "channel": "comunicato",
+  "sourceLabel": "Corriere di Lamezia — nota di Annamaria Lucchino per Progetto Civico Italia",
+  "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_12_11/lamezia-lucchino-progetto-civico-italia-disabilita-e-trasporto-scolastico-i-voucher-non-bastano-a-fare-inclusione_69107/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato firmato è del giorno 11 dicembre. L’avviso comunale del 7 dicembre documenta il programma voucher per il trasporto scolastico degli alunni con disabilità e identifica il Settore Servizi alla Persona come curatore. L’avviso è anteriore alla proposta, non costituisce risposta o recepimento. La cifra indicata dal promotore non è acquisita come dato ufficiale. Nessuna formalizzazione, risposta o attuazione della nuova richiesta documentata. Competenza parziale sul programma di trasporto, non sulle modalità di un eventuale servizio diretto.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-11",
+  "lastUpdated": "2026-12-11",
+  "events": [
+    {
+      "id": "trasporto-scolastico-accessibile-progetto-civico-italia-2026-emersione",
+      "date": "2026-12-11",
+      "type": "emersione",
+      "title": "Servizio di trasporto scolastico accessibile agli alunni con disabilità",
+      "summary": "Il Comitato chiede di programmare un servizio di trasporto scolastico accessibile, con soluzioni personalizzate e un’opzione pubblica per le famiglie che non possono accompagnare autonomamente gli alunni.",
+      "sourceLabel": "Corriere di Lamezia — nota di Annamaria Lucchino per Progetto Civico Italia",
+      "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_12_11/lamezia-lucchino-progetto-civico-italia-disabilita-e-trasporto-scolastico-i-voucher-non-bastano-a-fare-inclusione_69107/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
   "id": "isola-ecologica-rotoli-organizzazione-masi-2026",
   "title": "Rotoli, Masi: «chiarezza su code e attese all’isola ecologica»",
   "summary": "Gennarino Masi chiede verifiche sull’organizzazione del centro di raccolta di Rotoli, sui flussi e sul personale, sugli standard del servizio e misure per ridurre le attese e tutelare gli utenti già in fila alla chiusura.",
@@ -97,7 +259,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "linkedActs": [],
   "evidenceLevel": "fonte_stampa",
   "firstSeen": "2026-12-07",
-  "lastUpdated": "2026-12-07",
+  "lastUpdated": "2026-12-11",
   "events": [
     {
       "id": "teatro-costabile-cronoprogramma-vescio-2026-emersione",
@@ -108,6 +270,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       "sourceLabel": "LameziaTerme.it — comunicato di Lidia Vescio",
       "sourceUrl": "https://www.lameziaterme.it/teatro-costabile-vescio-interroga-comune-quando-riaprira/",
       "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "teatro-costabile-cronoprogramma-vescio-2026-contesto-mic-10308",
+      "date": "2026-12-11",
+      "type": "aggiornamento",
+      "title": "Teatro Costabile: un atto della Soprintendenza sul cantiere",
+      "summary": "La scheda ufficiale del Ministero della Cultura registra indicazioni operative dopo il sopralluogo del 24 settembre, atto prot. 10308-P del 28 settembre 2026 per il recupero del Teatro Politeama (CUP C86C22000070009). È un antecedente alla richiesta di dicembre, non una risposta all’interrogazione. La scheda non conferma il termine dei lavori né la data di riapertura.",
+      "sourceLabel": "Ministero della Cultura · Soprintendenza per Catanzaro e Crotone",
+      "sourceUrl": "https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html",
+      "evidenceLevel": "fonte_ufficiale"
     }
   ]
 },
@@ -581,13 +753,13 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "channel": "comunicato",
     "sourceLabel": "Corriere di Lamezia — dichiarazione di Giancarlo Nicotera",
     "sourceUrl": "https://www.corrieredilamezia.it/politica/2026_12_01/lamezia-nicotera-udc-nessuna-esenzione-sulla-tassa-di-soggiorno-per-le-persone-con-disabilita_68817/",
-    "verificationNote": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 3 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. L’annuncio del consigliere non prova deposito, discussione, approvazione o attuazione della richiesta, distinta da quelle di Federalberghi e ACU.",
+    "verificationNote": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 12 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. In via ordinaria, regolamento e tariffe hanno effetto dal primo giorno del secondo mese dopo la rispettiva pubblicazione sul sito del MEF (art. 13, comma 15-quater, D.L. 201/2011): per partire il 1° gennaio gli atti necessari avrebbero dovuto essere pubblicati entro novembre. L’annuncio del consigliere non prova deposito, discussione, approvazione o attuazione della richiesta, distinta da quelle di Federalberghi e ACU.",
     "year": "2026",
     "status": "proposta_emersa",
     "linkedActs": [],
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-12-01",
-    "lastUpdated": "2026-12-04",
+    "lastUpdated": "2026-12-12",
     "events": [
       {
         "id": "imposta-soggiorno-esenzione-disabilita-nicotera-2026-emersione",
@@ -607,6 +779,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "summary": "La delibera di Giunta n. 285 del 26 novembre 2026 trasmette al Consiglio una proposta di regolamento. Nell’art. 5 dello schema non è prevista un’esenzione generale per disabilità e accompagnatori; sono previste specifiche esenzioni sanitarie. Lo schema riporta due limiti diversi: dieci pernottamenti consecutivi all’art. 2, comma 2, e due all’art. 4, comma 1. Il testo consultato non consente di indicare quale limite si applicherebbe. Il 1° gennaio 2027 è indicato nella proposta, non è una data di avvio confermata. Al 3 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno.",
         "sourceLabel": "Albo pretorio del Comune di Lamezia Terme — Delibera di Giunta n. 285 e schema di regolamento",
         "sourceUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/288049?p_p_state=pop_up",
+        "evidenceLevel": "fonte_ufficiale"
+      },
+      {
+        "id": "imposta-soggiorno-esenzione-disabilita-nicotera-2026-mef-2026-12-12",
+        "date": "2026-12-12",
+        "type": "aggiornamento",
+        "title": "Imposta di soggiorno: decorrenza non confermata",
+        "summary": "Al 12 dicembre, nelle schede MEF 2026 e 2027 non risultavano regolamento o tariffe per l’imposta di soggiorno. In via ordinaria, regolamento e tariffe hanno effetto dal primo giorno del secondo mese dopo la rispettiva pubblicazione sul sito del MEF (art. 13, comma 15-quater, D.L. 201/2011): per partire il 1° gennaio gli atti necessari avrebbero dovuto essere pubblicati entro novembre.",
+        "sourceLabel": "Dipartimento delle Finanze — scheda Lamezia Terme (M208), anno 2027",
+        "sourceUrl": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_at/risultato.htm?DOWNLOAD=Procedi&cc=M208&lista=1&pagina=sceltaregione.htm&r=2&tipo_trib=tutti&annosel=2027",
         "evidenceLevel": "fonte_ufficiale"
       }
     ]

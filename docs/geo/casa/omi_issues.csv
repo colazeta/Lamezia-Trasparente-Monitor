@@ -1,0 +1,5 @@
+period,cadastre,zone,type,condition,measure,min,max,basis
+20121,D122,B4,Abitazioni civili,OTTIMO,rent,,,L
+20121,D122,B4,Abitazioni civili,SCADENTE,rent,,,L
+20122,H224,B1,Abitazioni civili,NORMALE,rent,6.7,6.5,N
+20131,D086,D3,Abitazioni di tipo economico,NORMALE,rent,3.9,3.7,L

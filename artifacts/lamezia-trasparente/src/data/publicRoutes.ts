@@ -171,7 +171,7 @@ export type PublicIndexableRoute = {
 export const PUBLIC_INDEXABLE_ROUTES = [
   { path: "/", rationale: "Home page pubblica." },
   { path: "/domande", rationale: "Indice pubblico delle domande civiche." },
-  { path: "/temi", rationale: "Indice statico dei temi monitorati." },
+  { path: "/temi", rationale: "Atlante dei temi e dei luoghi citati nelle fonti pubbliche." },
   { path: "/contratti", rationale: "Indice pubblico dei contratti." },
   {
     path: "/incarichimetro",
@@ -188,12 +188,16 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   },
   { path: "/accesso-civico", rationale: "Guida pubblica sull'accesso civico." },
   {
+    path: "/presidi",
+    rationale: "Controlli comunali, obblighi, scelte e relative evidenze.",
+  },
+  {
     path: "/monitoraggio",
     rationale: "Indice pubblico del monitoraggio civico.",
   },
   {
     path: "/promessometro",
-    rationale: "Modulo pubblico sulle promesse programmatiche monitorate.",
+    rationale: "Proposte del programma elettorale del sindaco e riscontri da cercare.",
   },
   {
     path: "/proposte-civiche",
@@ -258,6 +262,18 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     path: "/atlante-territoriale",
     rationale:
       "Mappa pubblica per sezioni censuarie ISTAT con metadati e limiti visibili.",
+  },
+  {
+    path: "/atlante-elettorale",
+    rationale: "Comunali 2025, scrutinio ufficioso per sezione e mappa sperimentale con confini stimati.",
+  },
+  {
+    path: "/calendario-civico",
+    rationale: "Calendario perpetuo con episodi storici documentati, fotografie e fonti. Copertura parziale.",
+  },
+  {
+    path: "/atlante-notturno",
+    rationale: "Luce satellitare e stime di traffico su 30 tratti. Le priorità orientano i sopralluoghi e richiedono misure a terra.",
   },
   { path: "/fonti-dati", rationale: "Pagina pubblica sulle fonti dati." },
   {

@@ -91,12 +91,119 @@ describe("ANAC CKAN CIG discovery", () => {
     );
   });
 
+  it("keeps all twelve months distinct in both archive filenames and CKAN titles", () => {
+    const periods = Array.from(
+      { length: 12 },
+      (_, index) => `2026-${String(12 - index).padStart(2, "0")}`,
+    );
+    for (const compact of [false, true]) {
+      const resources = periods.map((period) => ({
+        name: compact ? "CIG CSV" : `CIG CSV ${period}`,
+        url: compact
+          ? `https://dati.anticorruzione.it/${period.replace("-", "")}01-cig_csv.zip`
+          : `https://dati.anticorruzione.it/${period.slice(-2)}-cig_csv.zip`,
+      }));
+      const candidates = selectAnacCigArchiveCandidates(
+        { success: true, result: { resources } },
+        new Date("2026-12-12T00:00:00Z"),
+        12,
+      );
+      assert.deepEqual(
+        candidates.map(({ period }) => period),
+        periods,
+      );
+    }
+  });
+
+  it("prefers the archive date to CKAN update dates, package paths and query parameters", () => {
+    const resources = [
+      {
+        name: "CIG CSV aggiornato 2026-12-03",
+        url: "https://dati.anticorruzione.it/cig-2026/filesystem/20261101-cig_csv.zip",
+      },
+      {
+        name: "CIG CSV 2026 ottobre",
+        description: "Aggiornamento 2026/12/3",
+        url: "https://dati.anticorruzione.it/cig-2026/cig_csv.zip?v=20261201",
+      },
+      {
+        name: "CIG CSV 2026_9_1",
+        url: "https://dati.anticorruzione.it/archive.zip",
+      },
+    ];
+    const candidates = selectAnacCigArchiveCandidates(
+      { success: true, result: { resources } },
+      new Date("2026-12-12T00:00:00Z"),
+      12,
+    );
+    assert.deepEqual(
+      candidates.map(({ period }) => period),
+      ["2026-11", "2026-10", "2026-09"],
+    );
+  });
+
+  it("rejects ambiguous periods and impossible dates, including non-leap February", () => {
+    const resources = [
+      "2026-00",
+      "2026-13",
+      "2026-1-0",
+      "2026-11-31",
+      "20260229",
+      "20260001",
+      "20261301",
+      "2026-11 e 2026-12",
+      "2026-11/2026-12",
+      "2026-11-2026-12",
+      "2026-11/1",
+      "novembre-dicembre 2026",
+      "novembre 2026 e dicembre 2026",
+      "20240229",
+    ].map((date) => ({
+      name: `CIG CSV ${date}`,
+      url: "https://dati.anticorruzione.it/cig_csv.zip",
+    }));
+    const candidates = selectAnacCigArchiveCandidates(
+      { success: true, result: { resources } },
+      new Date("2026-12-12T00:00:00Z"),
+      36,
+    );
+    assert.deepEqual(
+      candidates.map(({ period }) => period),
+      ["2024-02"],
+    );
+  });
+
   it("fails closed on malformed CKAN payloads", () => {
     assert.deepEqual(
       selectAnacCigArchiveCandidates(
         { success: false },
         new Date("2026-08-20T00:00:00Z"),
         1,
+      ),
+      [],
+    );
+  });
+
+  it("skips JSON and XML archives even when no CSV alternative exists", () => {
+    const resources = [
+      {
+        format: "ZIP",
+        url: "https://dati.anticorruzione.it/20261201-cig_json.zip",
+      },
+      {
+        name: "CIG XML novembre 2026",
+        url: "https://dati.anticorruzione.it/cig.zip",
+      },
+      {
+        format: "application/xml",
+        url: "https://dati.anticorruzione.it/20261001-cig.zip",
+      },
+    ];
+    assert.deepEqual(
+      selectAnacCigArchiveCandidates(
+        { success: true, result: { resources } },
+        new Date("2026-12-12T00:00:00Z"),
+        3,
       ),
       [],
     );

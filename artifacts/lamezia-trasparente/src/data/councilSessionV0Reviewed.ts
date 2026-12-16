@@ -51,8 +51,6 @@ const COMMISSION_III_MID_SEPTEMBER_ARCHIVED_DOCUMENT_URL =
   "/data/public/albo/documents/2026/3de7a9e3185b36116474d8ecb3bed1c425b7395af5e85c9bb83bb16ca082e8d0.pdf";
 const COUNCIL_SESSION_EVIDENCE_URL =
   "https://albo.tinnvision.cloud/allegati/2026_2755_6_ALLEG?ente=00301390795";
-const COUNCIL_SESSION_EVIDENCE_ARCHIVE_URL =
-  "/data/public/albo/documents/2026/e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5.pdf";
 const COUNCIL_PROJECTS_OF_LIFE_URL =
   "https://www.comune.lamezia-terme.cz.it/it/news/115163/lamezia-amministrazione-comunale-su-disabilita-sottoscritti-142-progetti-di-vita-ora-rafforziamo-rete-territoriale";
 const COUNCIL_CITY_ONE_RECORDING_URL =
@@ -70,6 +68,12 @@ const COMMISSION_IV_DECEMBER_SPORT_LAMEZIATERME_URL =
   "https://www.lameziaterme.it/natale-piazze-di-lamezia-diventano-palestre-cielo-aperto/";
 const COMMISSION_IV_DECEMBER_SPORT_LAMETINO_URL =
   "https://www.lametino.it/eventi/natale-a-lamezia-tre-domeniche-di-sport-nelle-piazze-per-bambini-e-famiglie.html";
+const COMMISSION_IV_DECEMBER_SPORT_CORRIERE_LAMEZIA_URL =
+  "https://www.corrieredilamezia.it/attualita/2026_12_10/a-natale-le-piazze-di-lamezia-diventano-palestre-a-cielo-aperto-lorena-e-mastroianni-tre-domeniche-di-sport-per-bambini-e-famiglie_69048/";
+const COMMISSION_IV_DECEMBER_SPORT_IL_DISPACCIO_URL =
+  "https://ildispaccio.it/calabria/catanzaro/2026/12/10/a-natale-le-piazze-di-lamezia-diventano-palestre-a-cielo-aperto-lorena-e-mastroianni-tre-domeniche-di-sport-per-bambini-e-famiglie";
+const COMMISSION_IV_DECEMBER_10_FUNDING_LAMEZIAINFORMA_URL =
+  "https://www.lameziainforma.it/istituzione/2026/12/11/stanzati-5-000-euro-in-contributi-a-valere-sul-bilancio-comunale-per-le-tre-giornate-natalizie-di-sport/70790/";
 const SERRA_ANNUNZIATA_LAMETINO_URL =
   "https://www.lametino.it/ultime/lamezia-consigliera-serratore-presenta-mozione-su-rifiuti-e-sicurezza-in-localita-serra-e-annunziata.html";
 const COMMISSION_I_MOTION_LAMETINO_URL =
@@ -411,6 +415,10 @@ const DECEMBER_3_EVENING_COMMISSION_RESEARCHED_AT = "2026-12-03T18:15:26+01:00";
 const DECEMBER_4_COMMISSION_RESEARCHED_AT = "2026-12-04T18:17:00+01:00";
 const DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT =
   "2026-12-10T17:31:41+01:00";
+const DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT =
+  "2026-12-12T05:36:04+01:00";
+const DECEMBER_12_LATE_IV_COMMISSION_CONTEXT_RESEARCHED_AT =
+  "2026-12-12T11:31:42+01:00";
 const COMMISSION_V_NOVEMBER_27_RESEARCHED_AT =
   LATE_NOVEMBER_COMMISSION_RESEARCHED_AT;
 
@@ -445,9 +453,9 @@ const december2And3CommissionContextResearch: CouncilSessionV0ContextResearch =
 const december9To11IVCommissionContextResearch: CouncilSessionV0ContextResearch =
   {
     status: "reviewed_matches",
-    checkedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+    checkedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
     searchNote:
-      "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta delle pagine originali di LameziaInforma, LameziaTerme.it e il Lametino e dal controllo di Comune e Albo. Le tre pagine del 10 dicembre descrivono la stessa iniziativa di tre domeniche sportive nel cartellone natalizio e citano l'assessore allo Sport Salvatore Pirelli, elementi coincidenti con il secondo punto dell'ordine del giorno ufficiale della IV Commissione. Nessuna pagina menziona la Commissione o una data di seduta: i collegamenti sono quindi classificati soltanto `agenda_item` e non provano programmazione, svolgimento, trattazione, votazioni o esiti. Le tre testate riprendono la stessa comunicazione dei consiglieri Antonio Lorena e Davide Mastroianni e non costituiscono conferme indipendenti. La convocazione programma sedute il 9, 10 e 11 dicembre con un'agenda comune senza associare i singoli punti a una data; i collegamenti sono pertanto mostrati nelle tre schede della IV Commissione, senza inferire in quale seduta il tema sia stato trattato. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione. La finestra resta aperta fino alla chiusura dei sette giorni.",
+      "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta delle pagine originali di LameziaInforma, LameziaTerme.it, il Lametino, Corriere di Lamezia e IlDispaccio e dal controllo di Comune e Albo. Le cinque pagine del 10 dicembre descrivono la stessa iniziativa di tre domeniche sportive nel cartellone natalizio e citano l'assessore allo Sport Salvatore Pirelli, elementi coincidenti con il secondo punto dell'ordine del giorno ufficiale della IV Commissione. Nessuna pagina menziona la Commissione o una data di seduta: i collegamenti sono quindi classificati soltanto `agenda_item` e non provano programmazione, svolgimento, trattazione, votazioni o esiti. Le cinque testate riprendono la stessa comunicazione dei consiglieri Antonio Lorena e Davide Mastroianni e non costituiscono conferme indipendenti. La convocazione programma sedute il 9, 10 e 11 dicembre con un'agenda comune senza associare i singoli punti a una data; i collegamenti sono pertanto mostrati nelle tre schede della IV Commissione, senza inferire in quale seduta il tema sia stato trattato. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione. La finestra resta aperta fino alla chiusura dei sette giorni.",
     articles: [
       {
         title:
@@ -458,7 +466,7 @@ const december9To11IVCommissionContextResearch: CouncilSessionV0ContextResearch 
         relationship: "agenda_item",
         relevanceNote:
           "Descrive tre iniziative sportive del cartellone natalizio e cita l'assessore allo Sport Salvatore Pirelli, coincidenti con il secondo punto dell'ordine del giorno ufficiale. Non menziona la Commissione o una seduta e non certifica trattazione o esiti.",
-        reviewedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+        reviewedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
       },
       {
         title:
@@ -469,7 +477,7 @@ const december9To11IVCommissionContextResearch: CouncilSessionV0ContextResearch 
         relationship: "agenda_item",
         relevanceNote:
           "Riprende la stessa iniziativa sulle tre domeniche sportive del cartellone natalizio e cita l'assessore Salvatore Pirelli. La pagina non identifica la IV Commissione o una specifica seduta e resta una fonte editoriale tematica.",
-        reviewedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+        reviewedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
       },
       {
         title:
@@ -480,11 +488,54 @@ const december9To11IVCommissionContextResearch: CouncilSessionV0ContextResearch 
         relationship: "agenda_item",
         relevanceNote:
           "Ripubblica la comunicazione sulle iniziative sportive natalizie con il riferimento all'assessore Salvatore Pirelli. Non collega l'iniziativa ai lavori della Commissione e non prova programmazione, svolgimento o risultati della seduta.",
-        reviewedAt: DECEMBER_10_COMMISSION_CONTEXT_RESEARCHED_AT,
+        reviewedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
+      },
+      {
+        title:
+          "A Natale le piazze di Lamezia diventano palestre a cielo aperto. Lorena e Mastroianni: “Tre domeniche di sport per bambini e famiglie”",
+        url: COMMISSION_IV_DECEMBER_SPORT_CORRIERE_LAMEZIA_URL,
+        publisher: "Corriere di Lamezia",
+        publishedAt: "2026-12-10",
+        relationship: "agenda_item",
+        relevanceNote:
+          "Ripubblica la stessa comunicazione sulle tre iniziative sportive del cartellone natalizio e cita l'assessore Salvatore Pirelli. Non menziona la IV Commissione o una specifica seduta e non certifica trattazione o esiti.",
+        reviewedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
+      },
+      {
+        title:
+          "A Natale le piazze di Lamezia diventano palestre a cielo aperto. Lorena e Mastroianni: “Tre domeniche di sport per bambini e famiglie”",
+        url: COMMISSION_IV_DECEMBER_SPORT_IL_DISPACCIO_URL,
+        publisher: "IlDispaccio",
+        publishedAt: "2026-12-10T08:54:00+01:00",
+        relationship: "agenda_item",
+        relevanceNote:
+          "Ripubblica la comunicazione firmata dai consiglieri Antonio Lorena e Davide Mastroianni sulle tre iniziative sportive natalizie con il riferimento all'assessore Salvatore Pirelli. Non collega il contenuto alla IV Commissione o a una seduta e non prova programmazione, svolgimento o risultati.",
+        reviewedAt: DECEMBER_12_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
       },
     ],
     media: [],
   };
+
+const december10IVCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  ...december9To11IVCommissionContextResearch,
+  checkedAt: DECEMBER_12_LATE_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta dell'articolo originale di LameziaInforma e dal nuovo controllo di Comune e Albo. L'articolo dell'11 dicembre alle 14:26 identifica la IV Commissione e riferisce che i tre eventi sportivi erano stati discussi il giorno precedente: la corrispondenza di organo, riferimento temporale e tema con la convocazione ufficiale consente di collegarlo soltanto alla scheda del 10 dicembre come `same_session`. Resta una fonte editoriale e non certifica costituzione o svolgimento ufficiale della seduta, partecipanti, decisioni, votazioni o risultati. Le date 14, 16 e 17 dicembre, indicate dalla stessa pagina per successivi lavori della IV Commissione, sono state usate soltanto per la ricerca: al controllo dell'Albo delle 11:31 non risultava una convocazione istituzionale associabile e non sono state create nuove schede. Le altre cinque pagine restano collegate alle tre sedute del 9, 10 e 11 dicembre soltanto come `agenda_item`; non sono emersi contenuti audiovisivi associabili con sufficiente precisione.",
+  articles: [
+    ...december9To11IVCommissionContextResearch.articles,
+    {
+      title:
+        "Stanzati 5.000 euro in contributi a valere sul bilancio comunale per le tre giornate natalizie di sport",
+      url: COMMISSION_IV_DECEMBER_10_FUNDING_LAMEZIAINFORMA_URL,
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-11T14:26:27+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        "L'articolo identifica la IV Commissione e, pubblicato l'11 dicembre, riferisce che i tre eventi sportivi erano stati discussi il giorno precedente. La corrispondenza con l'organo, il tema ufficiale e il calendario consente il collegamento alla sola scheda del 10 dicembre; la fonte editoriale non certifica svolgimento ufficiale, partecipanti, decisioni, votazioni o risultati.",
+      reviewedAt: DECEMBER_12_LATE_IV_COMMISSION_CONTEXT_RESEARCHED_AT,
+    },
+  ],
+};
 
 const december9VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
@@ -503,6 +554,79 @@ const december10And11VICommissionContextResearch: CouncilSessionV0ContextResearc
     searchNote:
       "Verificati la pubblicazione 2026/4002 del Comune e il relativo allegato originale. Due ricerche mirate con le date delle sedute e il tema delle infrastrutture di ricarica non hanno restituito corrispondenze editoriali sufficientemente precise. Il controllo è preliminare: non prova assenza di copertura o svolgimento delle sedute.",
     articles: [],
+    media: [],
+  };
+
+const DECEMBER_12_IV_CALENDAR_CHECKED_AT = "2026-12-12T13:13:00+01:00";
+const DECEMBER_12_EVENING_IV_CONTEXT_RESEARCHED_AT =
+  "2026-12-12T17:31:46+01:00";
+const DECEMBER_15_V_COMMISSION_CHECKED_AT =
+  "2026-12-15T11:31:46+01:00";
+const DECEMBER_15_LATE_COMMISSION_CHECKED_AT = "2026-12-15T23:31:46+01:00";
+const DECEMBER_16_EVENING_COMMISSION_CHECKED_AT =
+  "2026-12-16T17:31:42+01:00";
+const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4110 e dell'allegato originale, del Comune, delle testate locali indicate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla seduta della V Commissione del 14 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december16VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4134 e dell'allegato originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla seduta della V Commissione del 16 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december17VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_16_EVENING_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4141 e dell'allegato originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla seduta della V Commissione del 17 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december17And18VICommissionContextResearch: CouncilSessionV0ContextResearch =
+  {
+    status: "checked_no_match",
+    checkedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+    searchNote:
+      "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4135 e del calendario originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alle sedute della VI Commissione del 17 e 18 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro le rispettive finestre attive.",
+    articles: [],
+    media: [],
+  };
+const december14To18IVCommissionContextResearch: CouncilSessionV0ContextResearch =
+  {
+    status: "checked_no_match",
+    checkedAt: DECEMBER_12_EVENING_IV_CONTEXT_RESEARCHED_AT,
+    searchNote:
+      "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4054, del calendario allegato, del Comune, delle testate locali indicate e delle pagine YouTube e Facebook indicizzate. Per le sedute del 15 e 18 dicembre sul regolamento delle arti di strada non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione. Il controllo è preliminare: la convocazione istituzionale prova la programmazione ma non lo svolgimento, mentre l’esito negativo della ricerca non esclude future pubblicazioni.",
+    articles: [],
+    media: [],
+  };
+
+const december14_16_17IVCommissionContextResearch: CouncilSessionV0ContextResearch =
+  {
+    status: "reviewed_matches",
+    checkedAt: DECEMBER_12_EVENING_IV_CONTEXT_RESEARCHED_AT,
+    searchNote:
+      "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta dell'articolo originale di LameziaInforma, della scheda Albo 2026/4054 e del calendario allegato. L'articolo dell'11 dicembre identifica esplicitamente la IV Commissione e i lavori del 14, 16 e 17 dicembre sulla mappatura degli eventi storicizzati e sulla predisposizione del calendario annuale cittadino; organo, date e tema coincidono con il calendario istituzionale, quindi il collegamento è classificato `same_session` per queste tre sole schede. La pagina resta una fonte editoriale e non certifica programmazione ufficiale, costituzione o svolgimento delle sedute, partecipanti, completezza, decisioni, votazioni o risultati. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione.",
+    articles: [
+      {
+        title:
+          "Stanzati 5.000 euro in contributi a valere sul bilancio comunale per le tre giornate natalizie di sport",
+        url: COMMISSION_IV_DECEMBER_10_FUNDING_LAMEZIAINFORMA_URL,
+        publisher: "LameziaInforma",
+        publishedAt: "2026-12-11T14:26:27+01:00",
+        relationship: "same_session",
+        relevanceNote:
+          "La pagina identifica espressamente la IV Commissione e i lavori del 14, 16 e 17 dicembre sulla mappatura degli eventi storicizzati e sul calendario annuale cittadino, elementi coincidenti con il calendario ufficiale. La fonte editoriale non certifica programmazione ufficiale, svolgimento, partecipanti, decisioni, votazioni o risultati.",
+        reviewedAt: DECEMBER_12_EVENING_IV_CONTEXT_RESEARCHED_AT,
+      },
+    ],
     media: [],
   };
 
@@ -2013,6 +2137,69 @@ const commissionIVDecember9To11Notice = directAlboNotice({
     "0ecdef15481e6417284c33a135ca9f4a3b421502ac25651b11d548779613726e",
 });
 
+const commissionIVDecember14To18Notice = directAlboNotice({
+  officialLinkOnly: true,
+  recordId: 292267,
+  attachmentId: 753152,
+  publicationNumber: "2026/4054",
+  publicationStart: "2026-12-11",
+  publicationEnd: "2026-12-14",
+  reviewedAt: DECEMBER_12_IV_CALENDAR_CHECKED_AT,
+  subject:
+    "Convocazione 4° Commissione Consiliare Permanente. Calendario lavori.",
+  documentSha256:
+    "ded7f35386e59dadac50449105fe1a25ea2dd544639c0db8370913625c3e32ef",
+});
+
+const commissionVDecember14Notice = directAlboNotice({
+  recordId: 292767,
+  attachmentId: 754272,
+  publicationNumber: "2026/4110",
+  publicationStart: "2026-12-14",
+  publicationEnd: "2026-12-17",
+  reviewedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
+  subject: "Convocazione seduta 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "c0571b9c690f6efcba9f3658c9d48ac71a35007d0dc88485a10dc0ceed504a3d",
+});
+
+const commissionVDecember16Notice = directAlboNotice({
+  recordId: 293623,
+  attachmentId: 756267,
+  publicationNumber: "2026/4134",
+  publicationStart: "2026-12-15",
+  publicationEnd: "2026-12-18",
+  reviewedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "0fc5be0fb29f42700681d6541d3d55ff0668b4173d044a415b5c00a83a545986",
+});
+
+const commissionVDecember17Notice = directAlboNotice({
+  recordId: 294084,
+  attachmentId: 757398,
+  publicationNumber: "2026/4141",
+  publicationStart: "2026-12-16",
+  publicationEnd: "2026-12-19",
+  reviewedAt: DECEMBER_16_EVENING_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "9f0e30f09dcb86dd0576f6480a8f3efb5237163474fbe294c77f24e943eb559b",
+});
+
+const commissionVIDecember17And18Notice = directAlboNotice({
+  recordId: 293624,
+  attachmentId: 756268,
+  publicationNumber: "2026/4135",
+  publicationStart: "2026-12-15",
+  publicationEnd: "2026-12-18",
+  reviewedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+  subject:
+    "Convocazione 6° Commissione Consiliare Permanente. Calendario lavori.",
+  documentSha256:
+    "a34bfe2e13668be3fe13cd2c347788fcdde981139315eb9ee146381f234d1140",
+});
+
 const commissionVDecember9Notice = directAlboNotice({
   recordId: 289930,
   attachmentId: 748054,
@@ -2737,13 +2924,15 @@ const councilProvenance: CouncilSessionV0Provenance = {
       publicationNumber: "2026/2755",
       sourceLabel: "Albo Pretorio Comune di Lamezia Terme",
       sourceUrl: COUNCIL_SESSION_EVIDENCE_URL,
-      archivedDocumentUrl: COUNCIL_SESSION_EVIDENCE_ARCHIVE_URL,
+      // Preserve the digest of the evidence originally checked. The file at
+      // the same official URL changed on 31 August (5f71014e).
+      archivedDocumentUrl: null,
       documentSha256:
         "e008e83a4d7ae0a4672146b73ebc62e64d565a26eeb043cafaf9e45d92ecf2c5",
       retrievedAt: COUNCIL_CONTEXT_RESEARCHED_AT,
       reviewedAt: COUNCIL_CONTEXT_RESEARCHED_AT,
       verificationNote:
-        "La determinazione conferma la seduta del 13 agosto 2026 e l'approvazione di uno specifico debito fuori bilancio; non documenta orario, ordine del giorno completo, presenze o tutte le votazioni.",
+        "La determinazione conferma la seduta del 13 agosto 2026 e l’approvazione di uno specifico debito fuori bilancio. Non documenta orario, ordine del giorno completo, presenze o tutte le votazioni. La copia verificata all’epoca non è più disponibile nell’archivio del portale.",
     },
     {
       publicationNumber: "2026/2829",
@@ -5577,7 +5766,112 @@ const commissionIIDecemberAgendaIntegration: CouncilSessionV0 = {
   },
 };
 
+const commissionIVDecemberEventsAgenda = [
+  "Mappatura degli eventi storicizzati e predisposizione del calendario annuale cittadino. Audizione prevista dell’assessore Tranquillo Paradiso.",
+] as const;
+const commissionIVDecemberStreetArtHearingAgenda = [
+  "Regolamento per la disciplina delle arti di strada. Audizione prevista di Gianluca Vetromilo (Mammut Teatro).",
+] as const;
+
+const commissionIVDecember14To18Sessions = (
+  [
+    [18, "11:00", ["Regolamento per la disciplina delle arti di strada."]],
+    [17, "11:00", commissionIVDecemberEventsAgenda],
+    [16, "11:00", commissionIVDecemberEventsAgenda],
+    [15, "15:30", commissionIVDecemberStreetArtHearingAgenda],
+    [14, "11:00", commissionIVDecemberEventsAgenda],
+  ] as const
+).map(([day, time, agenda]) =>
+  septemberCommissionSession({
+    id: `albo-2026-292267-commissione-iv-2026-12-${day}`,
+    title: `IV Commissione consiliare permanente — seduta del ${day} dicembre 2026`,
+    scheduledAt: `2026-12-${day}T${time}:00+01:00`,
+    agenda,
+    candidate: commissionIVDecember14To18Notice.candidate,
+    provenance: commissionIVDecember14To18Notice.provenance,
+    contextResearch:
+      day === 14 || day === 16 || day === 17
+        ? december14_16_17IVCommissionContextResearch
+        : december14To18IVCommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della IV Commissione",
+    calendarSummary:
+      "La convocazione firmata l’11 dicembre distingue i temi per data tra il 14 e il 18 dicembre. La pubblicazione all’Albo dall’11 al 14 dicembre è una finestra di esposizione, non una durata delle sedute.",
+  }),
+);
+
 export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
+  septemberCommissionSession({
+    id: "albo-2026-293624-commissione-vi-2026-12-18",
+    title: "VI Commissione consiliare permanente — seduta del 18 dicembre 2026",
+    scheduledAt: "2026-12-18T12:00:00+01:00",
+    agenda: [
+      "Regolamento per l'installazione e la gestione di infrastrutture di ricarica per veicoli elettrici ad accesso pubblico.",
+    ],
+    candidate: commissionVIDecember17And18Notice.candidate,
+    provenance: commissionVIDecember17And18Notice.provenance,
+    contextResearch: december17And18VICommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
+    calendarSummary:
+      "Il calendario firmato il 15 dicembre programma questa seduta della VI Commissione per il 18 dicembre 2026 alle 12:00. La pubblicazione all'Albo dal 15 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-293624-commissione-vi-2026-12-17",
+    title: "VI Commissione consiliare permanente — seduta del 17 dicembre 2026",
+    scheduledAt: "2026-12-17T12:00:00+01:00",
+    agenda: [
+      "Coneria Italiana, progetto \"Gelateria condivisa\". Audizione dell'ideatore dell'iniziativa sig. Valentino Pileggi;",
+    ],
+    candidate: commissionVIDecember17And18Notice.candidate,
+    provenance: commissionVIDecember17And18Notice.provenance,
+    contextResearch: december17And18VICommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
+    calendarSummary:
+      "Il calendario firmato il 15 dicembre programma questa seduta della VI Commissione per il 17 dicembre 2026 alle 12:00. La pubblicazione all'Albo dal 15 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-294084-commissione-v-2026-12-17",
+    title: "V Commissione consiliare permanente — seduta del 17 dicembre 2026",
+    scheduledAt: "2026-12-17T09:30:00+01:00",
+    agenda: [
+      "Riordino e ampliamento dei cimiteri cittadini. Audizione dell'assessore Gennaro Gianturco.",
+    ],
+    candidate: commissionVDecember17Notice.candidate,
+    provenance: commissionVDecember17Notice.provenance,
+    contextResearch: december17VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata il 16 dicembre programma la seduta della V Commissione il 17 dicembre 2026 alle 09:30. La pubblicazione all'Albo dal 16 al 19 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-293623-commissione-v-2026-12-16",
+    title: "V Commissione consiliare permanente — seduta del 16 dicembre 2026",
+    scheduledAt: "2026-12-16T09:30:00+01:00",
+    agenda: [
+      "Regolamento per la monetizzazione sostitutiva della cessione delle aree destinate a standard urbanistici.",
+    ],
+    candidate: commissionVDecember16Notice.candidate,
+    provenance: commissionVDecember16Notice.provenance,
+    contextResearch: december16VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata il 15 dicembre programma la seduta della V Commissione il 16 dicembre 2026 alle 09:30. La pubblicazione all'Albo dal 15 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  ...commissionIVDecember14To18Sessions,
+  septemberCommissionSession({
+    id: "albo-2026-292767-commissione-v-2026-12-14",
+    title:
+      "V Commissione consiliare permanente — seduta del 14 dicembre 2026",
+    scheduledAt: "2026-12-14T09:00:00+01:00",
+    agenda: [
+      "Stato dell'arte sulle schede del piano dei servizi. Audizione dell'assessore Rachele Vanessa Gatto.",
+    ],
+    candidate: commissionVDecember14Notice.candidate,
+    provenance: commissionVDecember14Notice.provenance,
+    contextResearch: december14VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata l'11 dicembre programma la seduta della V Commissione il 14 dicembre 2026 alle 09:00. La pubblicazione all'Albo dal 14 al 17 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
   commissionIIDecemberAgendaIntegration,
   septemberCommissionSession({
     id: "albo-2026-289929-commissione-iv-2026-12-11",
@@ -5612,7 +5906,7 @@ export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
     agenda: commissionIVDecember9To11Agenda,
     candidate: commissionIVDecember9To11Notice.candidate,
     provenance: commissionIVDecember9To11Notice.provenance,
-    contextResearch: december9To11IVCommissionContextResearch,
+    contextResearch: december10IVCommissionContextResearch,
     sourceLinkLabel: "Apri il calendario ufficiale della IV Commissione",
     calendarSummary:
       "La stessa convocazione programma tre sedute della IV Commissione, il 9, 10 e 11 dicembre 2026 alle 11:00; i tre punti non sono associati dal documento a una singola data e sono quindi riportati senza inferenze su tutte le schede.",

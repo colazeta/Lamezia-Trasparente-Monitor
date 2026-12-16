@@ -1,3 +1,4 @@
+import { withPublicBasePath } from "@/lib/publicBasePath";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import {
@@ -561,6 +562,19 @@ export function Sviluppatori() {
           <UrlBox url={absoluteApiUrl(MCP_ENDPOINT)} />
         </div>
       </div>
+
+      <section className="mb-8 rounded-xl border border-card-border p-5">
+        <h2 className="font-display text-xl font-bold">Atlante dei temi</h2>
+        <p className="my-2 text-sm text-muted-foreground">
+          Edizione statica con identificativi, fonti, fasi e collegamenti tra luoghi e documenti.
+          Le integrazioni in linea delle segnalazioni e dei temi redazionali restano separate.
+        </p>
+        <div className="flex flex-wrap gap-5 text-sm font-semibold text-primary">
+          <Link href="/temi">Esplora</Link>
+          <a href={withPublicBasePath("/data/atlante-civico.json")} download>Indice JSON</a>
+          <a href={withPublicBasePath("/data/atlante-civico.jsonld")} download>Grafo JSON-LD</a>
+        </div>
+      </section>
 
       {/* API / dataset transparency */}
       <section className="mb-12 rounded-2xl border border-card-border bg-muted/20 p-5 md:p-6">

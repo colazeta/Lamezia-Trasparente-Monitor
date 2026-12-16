@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AtlanteTerritoriale } from "../pages/AtlanteTerritoriale";
@@ -43,6 +43,7 @@ vi.mock("react-leaflet", () => {
         {stripHtml(attribution ?? "")}
       </div>
     ),
+    CircleMarker: ({radius}:{radius:number}) => <span data-testid="atlas-circle">{radius}</span>,
     GeoJSON: ({
       data,
       onEachFeature,
@@ -314,6 +315,8 @@ describe("Atlante territoriale", () => {
     ).toBeInTheDocument();
     expect(screen.getByTestId("atlante-leaflet-map")).toBeInTheDocument();
     expect(screen.getByTestId("atlante-istat-overlay")).toBeInTheDocument();
+    expect(screen.queryByText("Dizionario completo · JSON")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Copia link alla mappa")).toBeInTheDocument();
     expect(screen.queryByText(/in preparazione/i)).not.toBeInTheDocument();
     expect(
       screen.queryByRole("complementary", { name: /Dettaglio area Atlante/i }),
@@ -410,6 +413,115 @@ describe("Atlante territoriale", () => {
     expect(formatAtlanteValue(0, "persone")).toBe("0 persone");
   }, 30000);
 
+  it("compares observed changes, keeps a missing baseline empty and hides symbols for signed values", async () => {
+    const data = {
+      ...officialCollection,
+      features: officialCollection.features.map((feature, i) => ({
+        ...feature,
+        properties: {
+          ...feature.properties,
+          matched_istat_2021_variables: i !== 1,
+          indicators_istat_2021: { pop21: i === 0 ? 8 : 0 },
+          istat_location_2021: { loc21_id: "07916010005", tipo_loc: 1 },
+        },
+      })),
+    };
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => ({
+      ok: true, json: async () => url === ATLANTE_EXPECTED_GEOJSON_PATH ? data : officialMetadata,
+    })));
+    render(<AtlanteTerritoriale />);
+    fireEvent.click(await screen.findByLabelText("Cerchi proporzionali"));
+    expect(screen.getAllByTestId("atlas-circle")).toHaveLength(1);
+    const search = screen.getByLabelText("Cerca via, località, sezione o indicatore");
+    fireEvent.change(search, { target: {value:"Fronti"} });
+    fireEvent.click(screen.getByRole("button",{name:"Fronti Località"}));
+    expect(screen.getByText("Profilo della località")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Indicatore della mappa censuaria"), {
+      target: { value: "variazione-residenti" },
+    });
+    expect(screen.queryByTestId("atlas-circle")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText("0791600000198", {selector:"button"}));
+    fireEvent.click(screen.getByText("Fissa per il confronto"));
+    fireEvent.click(screen.getByText("0791600000199", {selector:"button"}));
+    const comparison = screen.getByRole("region", {name: "Confronto tra sezioni"});
+    expect(comparison).toHaveTextContent("Con dato 1 su 2");
+    expect(comparison).toHaveTextContent("-8 persone");
+    expect(comparison).toHaveTextContent("dato non disponibile");
+    fireEvent.click(screen.getByLabelText("Livello Sezioni censuarie"));
+    expect(screen.queryByText(/Non misura i trasferimenti/)).not.toBeInTheDocument();
+  });
+
+  it("keeps the native indicator picker available when tools are collapsed and reopens the same selection", async () => {
+    stubOfficialFetch();
+    render(<AtlanteTerritoriale />);
+    fireEvent.click(await screen.findByLabelText("Nascondi pannello"));
+    expect(screen.queryByLabelText("Esplora la città")).toBeNull();
+    const picker = screen.getByLabelText("Indicatore della mappa censuaria");
+    fireEvent.change(picker, { target: { value: "quota-stranieri" } });
+    expect(picker).toHaveValue("quota-stranieri");
+    fireEvent.click(screen.getByLabelText("Cerca e scegli livelli"));
+    expect(screen.getByLabelText("Indicatore della mappa censuaria")).toHaveValue("quota-stranieri");
+    fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
+    expect(screen.getByLabelText("Nomi delle località")).toBeChecked();
+    fireEvent.click(screen.getByLabelText("Nomi delle località"));
+    fireEvent.click(screen.getByRole("button", { name: "Dati" }));
+    expect(screen.getByRole("button", { name: "Censimenti storici" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
+    expect(screen.getByLabelText("Nomi delle località")).not.toBeChecked();
+    fireEvent.click(screen.getByRole("button", { name: "Esplora" }));
+    expect(screen.getByLabelText("Indicatore della mappa censuaria")).toHaveValue("quota-stranieri");
+  });
+
+  it("reopens a shared comparison on mobile and retains the indicator and labels when the detail closes", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    stubOfficialFetch();
+    const previousUrl = window.location.href;
+    const previousState = window.history.state;
+    try {
+      window.history.replaceState(
+        null,
+        "",
+        "/atlante-territoriale/?indicatore=famiglie&sezione=0791600000199&confronto=0791600000198&nomi=0",
+      );
+      const { unmount } = render(<AtlanteTerritoriale />);
+      const comparison = await screen.findByRole("region", {
+        name: "Confronto tra sezioni",
+      });
+      expect(comparison).toHaveTextContent("Nicastro centro");
+      expect(comparison).toHaveTextContent("0 famiglie");
+      expect(comparison).toHaveTextContent("Area censuaria 0199 · attiva");
+      expect(comparison).toHaveTextContent("Con dato 2 su 2");
+      expect(comparison).toHaveTextContent("4 famiglie");
+      fireEvent.click(screen.getByLabelText("Chiudi dettaglio area"));
+      expect(
+        screen.getByLabelText("Indicatore della mappa censuaria"),
+      ).toHaveValue("famiglie");
+      fireEvent.click(screen.getByRole("button", { name: "Livelli" }));
+      expect(screen.getByLabelText("Nomi delle località")).not.toBeChecked();
+      unmount();
+    } finally {
+      window.history.replaceState(previousState, "", previousUrl);
+    }
+  });
+
+  it("starts with a mobile dock and moves focus between the panel and map", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    stubOfficialFetch();
+    render(<AtlanteTerritoriale />);
+    const open = await screen.findByLabelText("Cerca e scegli livelli");
+    vi.spyOn(document.getElementById("atlante-mappa")!, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 64, 390, 780));
+    expect(screen.queryByLabelText("Esplora la città")).toBeNull();
+    fireEvent.click(open);
+    const field = screen.getByLabelText("Cerca via, località, sezione o indicatore");
+    await waitFor(() => expect(field).toHaveFocus());
+    fireEvent.change(field, { target: {value:"0199"} });
+    fireEvent.keyDown(field, {key:"Enter"});
+    expect(screen.getByRole("heading", { name: "Area censuaria 0199" })).toHaveFocus();
+    expect(screen.queryByLabelText("Esplora la città")).toBeNull();
+    fireEvent.keyDown(window, {key:"Escape"});
+    await waitFor(() => expect(screen.getByRole("button", {name:/Area censuaria 0199 .*apri dati/})).toHaveFocus());
+  });
+
   it("renders an explicit demo fallback without exposing empty roadmap controls", async () => {
     vi.stubGlobal(
       "fetch",
@@ -427,6 +539,8 @@ describe("Atlante territoriale", () => {
     ).toBeInTheDocument();
     expect(await screen.findAllByText(/Dato dimostrativo/i)).not.toHaveLength(0);
     expect(screen.getByTestId("atlante-leaflet-map")).toBeInTheDocument();
+    expect(screen.queryByText("Dizionario completo · JSON")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Copia link alla mappa")).not.toBeInTheDocument();
     expect(screen.queryByText(/in preparazione/i)).not.toBeInTheDocument();
     expect(screen.getByText("Fonte e limiti dei dati censuari")).toBeInTheDocument();
   });

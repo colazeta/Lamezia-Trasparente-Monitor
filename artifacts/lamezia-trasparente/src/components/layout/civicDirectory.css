@@ -1,0 +1,28 @@
+.civic-directory {
+  padding-block: clamp(1.75rem, 3.85vw, 3.65rem) 4rem;
+  overflow-wrap: anywhere;
+}
+
+.civic-directory-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.25rem 1.5rem;
+  padding-bottom: .35rem;
+  margin-bottom: 1.5rem;
+
+}
+
+.civic-directory :is(input, [role="combobox"]) {
+  min-width: 0;
+  min-height: 2.875rem;
+  border-color: hsl(var(--muted-foreground) / 0.3);
+  box-shadow: none;
+  font-size: 1rem;
+}
+
+.civic-directory :is(input, [role="combobox"]):focus {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}

@@ -3,30 +3,34 @@
   "datasetStatus": "official",
   "publicLabel": "Dato ufficiale ISTAT per sezione censuaria",
   "sourceInstitution": "ISTAT",
-  "sourceDataset": "Basi territoriali 2021 e dati per sezioni di censimento 2023",
-  "sourceYear": "geometrie 2021, indicatori 2023",
+  "sourceDataset": "Basi territoriali 2021 e dati per sezioni di censimento 2021 e 2023",
+  "sourceYear": "geometrie 2021, indicatori 2021 e 2023",
   "territorialLevel": "sezione di censimento",
   "municipality": "Lamezia Terme",
   "istatMunicipalCode": "079160",
-  "processingDate": "2026-07-04T06:20:33.687Z",
-  "verificationStatus": "Processato da fonti ufficiali ISTAT; 15 indicatori pubblici validati contro il tracciato 2023 per 246 sezioni su 317.",
+  "processingDate": "2026-12-12T08:40:48.670Z",
+  "verificationStatus": "ISTAT, quattro conteggi 2021 su 249 sezioni e 15 indicatori pubblici del 2023 su 246 sezioni abbinate. 242 sezioni ordinarie comuni.",
   "knownLimits": [
     "Le sezioni fittizie ISTAT 888888x e 999999x sono escluse dall'output pubblico predefinito.",
-    "Il file ISTAT 2023 aggancia variabili a 246 sezioni su 317; le sezioni rimanenti restano geometrie ufficiali senza valore indicatore.",
-    "Le geometrie pubbliche sono generalizzate per la mappa web con precisione 5 decimali e tolleranza 0.0003 gradi; i raw ISTAT restano la fonte di dettaglio.",
-    "La quota 0-14 anni non e' una quota minori <18: il tracciato ISTAT non isola 15-17 anni.",
-    "Le percentuali restano null quando il denominatore e' nullo, zero o mancante.",
-    "Gli indicatori di densita' usano una superficie calcolata dalla geometria ISTAT per uso cartografico web; non sono misure catastali o amministrative di superficie.",
+    "Il file ISTAT 2023 copre 246 sezioni su 317. Le restanti sezioni non hanno valori statistici per il 2023.",
+    "I campi geografici 2021 restano null in assenza della riga statistica, anche se il DBF riporta quattro zeri.",
+    "Confrontare solo sezioni abbinate nei due anni. Anche la geocodifica è cambiata fra il 2021 e il 2023.",
+    "Cartografia web da mosaico ISTAT, tolleranza 2 m. Per analisi spaziali usare la fonte originale.",
+    "La quota 0-14 anni non identifica i minori <18 perché ISTAT non isola la fascia 15-17.",
+    "Le percentuali restano null quando il denominatore è zero o mancante.",
+    "Per la densità si usa la superficie cartografica calcolata prima della semplificazione, senza valore catastale.",
     "I rapporti per 100 residenti o per 100 famiglie sono indicatori divulgativi derivati dai campi ISTAT pubblicati e non introducono fonti esterne.",
     "Le sezioni urbane catastali Zornade non sono sezioni censuarie e non sono usate come base di questa mappa."
   ],
   "source": "ISTAT",
   "sourceDatasetDetails": {
     "geometries": "Basi territoriali 2021 - Calabria, sezioni di censimento",
+    "variables2021": "Censimento permanente 2021, P1/PF1/A8/E3 verificati con POP21/FAM21/ABI21/EDI21",
     "variables": "Dati per sezioni di censimento - Censimento permanente della popolazione e delle abitazioni 2023"
   },
   "sourceYearDetails": {
     "geometries": 2021,
+    "variables2021": 2021,
     "variables": 2023
   },
   "sourcePages": {
@@ -36,29 +40,50 @@
   },
   "downloadUrls": {
     "geometryZipUrl": "https://www.istat.it/storage/cartografia/basi_territoriali/2021/R18_21.zip",
+    "variables2021ZipUrl": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2021.zip",
     "variablesZipUrl": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip"
+  },
+  "sha256": {
+    "geometryGeoJson": "67d436b30e6e05921dd59edf55a8396fae66f7e7cc2877b3773a1969d0fa524a",
+    "workbook2021": "5d001b25656ce9a284b76567171cf2cb37abe2936c4e4963751f8c3563574233",
+    "workbook2023": "40de6162994478f85773e71829dd7ec49badbef472e285ce4de855793eb1fa28",
+    "geoJson": "07d63c4fdbb31df58c26b649fc82d4d7d4f5f4bf706554c788c5301be6de7042"
   },
   "licence": "CC BY 4.0 unless otherwise indicated by ISTAT",
   "publicMapRole": "primary census-section base for Atlante territoriale",
   "warning": "Non usare per indicatori censuari ISTAT dati catastali, OMI, CAP, fiscali o comunali non nativi delle sezioni censuarie.",
   "inputs": {
     "geometryGeoJsonPath": "data/raw/territorio/istat/basi_territoriali_2021_calabria/R18_21_WGS84_lamezia.geojson",
+    "variables2021Path": "data/raw/territorio/istat/censimento_2021_sezioni_calabria/R18_indicatori_2021_sezioni.xlsx",
     "variablesXlsxPath": "data/raw/territorio/istat/censimento_2023_sezioni_calabria/R18_Calabria_2023_sezioni.xlsx",
     "geometrySourceUrl": "https://www.istat.it/storage/cartografia/basi_territoriali/2021/R18_21.zip",
-    "variablesSourceUrl": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip"
+    "variablesSourceUrl": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip",
+    "variables2021SourceUrl": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2021.zip"
   },
   "counts": {
     "outputFeatures": 317,
     "matchedVariables": 246,
     "missingVariables": 71,
-    "skippedNonLamezia": 29557,
+    "skippedNonLamezia": 0,
     "skippedFictitious": 1,
     "variableRowsForLamezia": 247,
+    "matched2021": 249,
+    "matchedBoth": 242,
+    "fictitious2021": 1,
     "variableFictitiousRows": 1
   },
   "webGeometry": {
-    "precisionDecimals": 5,
-    "simplifyToleranceDegrees": 0.0003
+    "sourceRingRepairsWithSameBoundary": {
+      "0791600000012": "Ring Self-intersection[16.3138190193485 38.9744564965198]"
+    },
+    "projection": "EPSG:32633",
+    "shapely": "2.2.0",
+    "geos": "3.14.1",
+    "coverageValid": true,
+    "method": "coverage_simplify",
+    "toleranceMetres": 2,
+    "precisionDecimals": 7,
+    "maxRelativeSymmetricDifference": 0.002377744305356745
   },
   "indicatorColumns": [
     "P1",

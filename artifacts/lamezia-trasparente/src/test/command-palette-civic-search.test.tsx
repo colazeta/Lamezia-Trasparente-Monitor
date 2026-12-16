@@ -1,14 +1,114 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
-import { CommandPalette } from "@/components/search/CommandPalette";
+import {
+  CommandPalette,
+  openCivicSearch,
+  useCommandPalette,
+} from "@/components/search/CommandPalette";
+
+function SearchHarness() {
+  const { open, setOpen, initialQuery } = useCommandPalette();
+  return (
+    <>
+      <button onClick={() => openCivicSearch("Scordovillo")}>
+        Scordovillo
+      </button>
+      <button onClick={() => setOpen(true)}>Cerca</button>
+      <CommandPalette
+        open={open}
+        onOpenChange={setOpen}
+        initialQuery={initialQuery}
+      />
+    </>
+  );
+}
 
 describe("CommandPalette civic search", () => {
-  it("loads real civic records on demand after two query characters", async () => {
+  beforeAll(() => {
     Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
       configurable: true,
       value: vi.fn(),
     });
+  });
+
+  it("searches a suggestion, restores focus on Escape and reopens empty", async () => {
+    render(<SearchHarness />);
+    const example = screen.getByRole("button", { name: "Scordovillo" });
+    example.focus();
+    fireEvent.click(example);
+    const input = screen.getByRole("combobox", { name: "Cerca nel sito" });
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue("Scordovillo");
+    const record = await screen.findByRole(
+      "option",
+      {
+        name: /Consiglio comunale aperto su Scordovillo/,
+      },
+      { timeout: 5000 },
+    );
+    expect(record).toHaveAttribute("aria-selected", "true");
+    expect(
+      screen.getByText(/La ricerca non copre tutti i documenti ufficiali/),
+    ).toBeVisible();
+    fireEvent.keyDown(input, { key: "Escape" });
+    await waitFor(() => expect(example).toHaveFocus());
+    fireEvent.click(screen.getByRole("button", { name: "Cerca" }));
+    expect(screen.getByRole("combobox")).toHaveValue("");
+    expect(screen.getAllByRole("option")).toHaveLength(3);
+    fireEvent.click(screen.getByRole("button", { name: "Chiudi ricerca" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("focuses the destination instead of a persistent search launcher after navigation", async () => {
+    const previousUrl = window.location.href;
+    const key = "lt-command-palette-recents";
+    const previousRecents = window.localStorage.getItem(key);
+    try {
+      render(
+        <>
+          <SearchHarness />
+          <main id="contenuto-principale" tabIndex={-1} />
+        </>,
+      );
+      const launcher = screen.getByRole("button", { name: "Cerca" });
+      launcher.focus();
+      fireEvent.click(launcher);
+      fireEvent.click(
+        screen.getByRole("option", { name: "Contratti pubblici" }),
+      );
+      expect(window.location.pathname).toBe("/contratti");
+      await waitFor(() => expect(screen.getByRole("main")).toHaveFocus());
+    } finally {
+      window.history.replaceState({}, "", previousUrl);
+      if (previousRecents === null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key, previousRecents);
+    }
+  });
+
+  it("keeps keyboard shortcuts available outside editable controls", () => {
+    render(
+      <>
+        <SearchHarness />
+        <textarea />
+      </>,
+    );
+    fireEvent.keyDown(screen.getByRole("textbox"), { key: "/" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.keyDown(document, { key: "/" });
+    expect(screen.getByRole("combobox")).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Escape" });
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    expect(screen.getByRole("combobox")).toHaveFocus();
+  });
+
+  it("loads real civic records on demand after two query characters", async () => {
     render(<CommandPalette onOpenChange={vi.fn()} open />);
 
     const input = screen.getByPlaceholderText(
@@ -44,9 +144,13 @@ describe("CommandPalette civic search", () => {
     });
     const resultsGroup = session.closest<HTMLElement>("[cmdk-group]")!;
     expect(within(resultsGroup).getAllByRole("option")[0]).toBe(session);
-    expect(within(session).getByText(/Contesto da fonti editoriali/)).toBeInTheDocument();
+    expect(
+      within(session).getByText(/Contesto da fonti editoriali/),
+    ).toBeInTheDocument();
     expect(within(session).getByText("Seduta")).toBeInTheDocument();
-    expect(within(session).getByText("Stato della seduta non verificato")).toBeInTheDocument();
+    expect(
+      within(session).getByText("Stato della seduta non verificato"),
+    ).toBeInTheDocument();
     fireEvent.change(input, { target: { value: "zzzzinesistente" } });
     expect(
       screen.queryByText(/Consiglio comunale aperto su Scordovillo/),
@@ -64,7 +168,9 @@ describe("CommandPalette civic search", () => {
       screen.getByText("Cerca un atto nell’Albo civico"),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("option", { name: "Consulta l’archivio delle proposte civiche" }),
+      screen.getByRole("option", {
+        name: "Consulta l’archivio delle proposte civiche",
+      }),
     ).toBeInTheDocument();
   });
   it("opens a matching civic proposal directly from search", async () => {
@@ -84,8 +190,9 @@ describe("CommandPalette civic search", () => {
       fireEvent.click(result);
       expect(onOpenChange).toHaveBeenCalledWith(false);
       expect(window.location.pathname).toBe("/proposte-civiche");
-      expect(new URLSearchParams(window.location.search).get("proposta"))
-        .toBe("microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026");
+      expect(new URLSearchParams(window.location.search).get("proposta")).toBe(
+        "microforesta-urbana-lamezia-respira-vescio-scaramuzzino-2026",
+      );
     } finally {
       window.history.replaceState({}, "", previousUrl);
       if (previousRecents === null) window.localStorage.removeItem(storageKey);

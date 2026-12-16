@@ -39,6 +39,18 @@ describe("Lamezia tourist stays pilot", () => {
     expect(screen.getByText("Statistica Istat, non una risposta del Comune alla richiesta.")).toBeVisible();
   });
 
+  it("displays the peak night count and lets readers select any other month", () => {
+    render(<TouristStaysDatasetCard />);
+    expect(screen.getAllByRole("radio")).toHaveLength(data.months.length);
+    expect(screen.getByRole("radio", { name: /agosto, 7089 arrivi, 13\.683 notti/ })).toBeChecked();
+    const january = screen.getByRole("radio", { name: /gennaio, 2398 arrivi, 4004 notti/ });
+    fireEvent.click(january);
+    expect(january).toBeChecked();
+    const readout = screen.getByRole("status");
+    expect(readout).toHaveTextContent("2398 arrivi");
+    expect(readout).toHaveTextContent("4004 notti");
+  });
+
   it("shows clear definitions, a coverage warning and a traceable CSV", () => {
     render(<TouristStaysDatasetCard />);
     expect(screen.getByText("48.069")).toBeVisible();

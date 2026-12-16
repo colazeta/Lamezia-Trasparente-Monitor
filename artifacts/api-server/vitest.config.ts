@@ -14,6 +14,7 @@ const databaseConfig = hasTestDatabaseConfig()
 // database-free unit tests instead of failing while loading the config.
 const databaseFreeTests = [
   "src/lib/databaseBundle.test.ts",
+  "src/routes/legacySedute.unit.test.ts",
   "src/lib/databaseAdmin.test.ts",
   "src/lib/operationalHealth.test.ts",
   "src/lib/sourceSnapshotStartup.test.ts",
@@ -22,6 +23,7 @@ const databaseFreeTests = [
   "src/lib/confiscatedAssetsSpatial.test.ts",
   "src/lib/ingestionSchedulerConfig.test.ts",
   "src/lib/publicActProjection.unit.test.ts",
+  "src/lib/publicSearchCoverage.test.ts",
   "src/lib/publicCrimeEventsCore.test.ts",
   "src/lib/semanticContract.test.ts",
   // Parser/contract only: imports the DB schema but never opens a connection.

@@ -1,3 +1,4 @@
+import { buildAnacCigArchiveCandidates, type AnacArchiveCandidate } from "./anacBdncpSyncCore";
 import type { AnacBdncpRecord } from "../../artifacts/lamezia-trasparente/src/lib/anacBdncpSync";
 import {
   ANAC_AUTHORITY_DISCOVERY_LIMITATIONS,
@@ -157,7 +158,7 @@ export function mergeAuthorityDiscoveryAttempt(input: {
     records: Array.from(records.values()).sort((a, b) => a.cig.localeCompare(b.cig)),
     limitations: Array.from(
       new Set([
-        ...input.previous.limitations,
+        ...input.previous.limitations.filter(note => !/^\d+\/\d+ risorse tentate/u.test(note)),
         ...ANAC_AUTHORITY_DISCOVERY_LIMITATIONS,
         ...(input.failedResources > 0
           ? [
@@ -167,6 +168,18 @@ export function mergeAuthorityDiscoveryAttempt(input: {
       ]),
     ),
   };
+}
+
+// Only a real catalogue can establish which historical periods were published.
+// Direct monthly ZIPs can supply evidence, but can never certify a closed year.
+export function currentAuthorityArchives(
+  referenceDate: Date,
+  catalogue: AnacArchiveCandidate[],
+  refreshMonths = 2,
+): AnacArchiveCandidate[] {
+  const available = new Map(catalogue.map(item => [item.period, item]));
+  return buildAnacCigArchiveCandidates(referenceDate, Math.max(refreshMonths, referenceDate.getUTCMonth() + 1))
+    .map(item => available.get(item.period) ?? item);
 }
 
 export function periodsToProcess(input: {

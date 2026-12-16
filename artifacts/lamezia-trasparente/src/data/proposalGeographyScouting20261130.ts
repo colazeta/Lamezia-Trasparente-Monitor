@@ -1,5 +1,41 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+"treno-due-mari-barbuto-2026": {
+  "label": "Nodo ferroviario di Lamezia Terme, Sant’Eufemia",
+  "scope": "area",
+  "areas": [
+    "sant_eufemia"
+  ],
+  "points": [],
+  "note": "Riferimento locale al nodo ferroviario, non all’intera misura regionale. Il comunicato indica Lamezia come punto di diramazione; il documento RFI del tavolo tecnico 2021 identifica Lamezia Centrale nella circoscrizione di Sant’Eufemia. Nessuna stazione specificata dalla proposta e nessuna coordinata inserita. Fonti: https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/ ; https://www.rfi.it/content/dam/rfi/chi-siamo/tavolo-di-ascolto/2021/11%20Regione%20Calabria.pdf"
+},
+"polizia-locale-turni-organico-cristiano-villella-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Misura cittadina, senza coordinate. Fonte: https://www.lametino.it/ultime/lamezia-consiglieri-cristiano-e-villella-presentano-interrogazione-su-carenza-personale-polizia-locale-e-sicurezza-urbana.html"
+},
+"palasparti-cronoprogramma-vitale-2026": {
+  "label": "Palazzetto dello Sport Alfio Sparti, Sambiase",
+  "scope": "area",
+  "areas": [
+    "sambiase"
+  ],
+  "points": [],
+  "note": "Localizzazione descrittiva del Palazzetto Alfio Sparti dalla fonte e dal mapping territoriale Sambiase già presente per la proposta MTL. Nessuna nuova coordinata verificata. Fonte: https://www.lameziaterme.it/palasparti-ancora-chiuso-vitale-servono-tempi-certi/"
+},
+"trasporto-scolastico-accessibile-progetto-civico-italia-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Misura cittadina, senza coordinate. Fonte: https://www.corrieredilamezia.it/politica/2026_12_11/lamezia-lucchino-progetto-civico-italia-disabilita-e-trasporto-scolastico-i-voucher-non-bastano-a-fare-inclusione_69107/"
+},
   "isola-ecologica-rotoli-organizzazione-masi-2026": {
   "label": "Centro comunale di raccolta rifiuti, contrada Rotoli",
   "scope": "area",

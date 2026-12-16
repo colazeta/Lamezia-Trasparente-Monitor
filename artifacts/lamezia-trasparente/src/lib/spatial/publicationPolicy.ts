@@ -28,6 +28,11 @@ export const SPATIAL_LAYER_PUBLICATION_POLICY = {
     reason:
       "Only records admitted by the backend fail-closed geolocation publication policy are exposed.",
   },
+  "electoral-estimates-2025-v01": {
+    eligibility: "conditional",
+    reason:
+      "Only the experimental LT079160-2025-v01 aggregate edition in the dedicated thematic view, with explicit estimated boundaries and evidence limits. See issue 2156.",
+  },
   "public-works": {
     eligibility: "planned",
     reason: "No canonical intervention geometry feed is active yet.",

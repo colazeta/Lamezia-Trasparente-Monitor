@@ -96,11 +96,11 @@ export function summarizeReviewedCommissions(
     parts.push(`${commissionRecords.length - describedCount} di altro organo`);
   }
 
-  const sessionLabel = commissionRecords.length === 1 ? "seduta" : "sedute";
-  const transcriptionLabel =
-    commissionRecords.length === 1 ? "trascritta" : "trascritte";
+  const sessionLabel = commissionRecords.length === 1 ? "scheda" : "schede";
+  const evidenceLabel =
+    commissionRecords.length === 1 ? "basata" : "basate";
 
-  return `${commissionRecords.length} ${sessionLabel} di Commissione ${transcriptionLabel} dagli allegati ufficiali: ${joinItalian(parts)}`;
+  return `${commissionRecords.length} ${sessionLabel} di Commissione ${evidenceLabel} sugli allegati ufficiali: ${joinItalian(parts)}`;
 }
 
 // Inventory of the reviewed static archive, not a census of municipal activity.

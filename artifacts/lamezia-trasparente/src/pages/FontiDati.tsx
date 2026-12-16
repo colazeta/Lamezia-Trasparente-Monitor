@@ -1,33 +1,15 @@
-import {
-  AlertTriangle,
-  Database,
-  ExternalLink,
-  Info,
-  ShieldCheck,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, ChevronDown, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
 import { PageMeta } from "@/components/seo/PageMeta";
-import { V0SectionLanding } from "@/components/launch/V0SectionLanding";
-import { DATA_QUALITY_MATRIX, QUALITY_LEGEND } from "@/data/dataQuality";
-
 import { DATA_SOURCES } from "@/data/dataSources";
+import { RegisterTools, useRegister } from "./SourceRegister";
 
 const LINK_SCOPE_LABELS = {
   specifico: "Collegamento specifico",
   consultazione: "Portale di consultazione",
   fallback: "Fallback/documentazione",
   generico: "Collegamento generico",
-} as const;
-
-const LINK_SCOPE_CLASSES = {
-  specifico:
-    "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  consultazione:
-    "border-sky-500/20 bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  fallback:
-    "border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  generico:
-    "border-slate-500/20 bg-slate-500/10 text-slate-700 dark:text-slate-300",
 } as const;
 
 const DATA_TYPE_DESCRIPTIONS = [
@@ -37,7 +19,7 @@ const DATA_TYPE_DESCRIPTIONS = [
   },
   {
     label: "Dati estratti",
-    text: "campi ricavati da feed, file o testi ufficiali con regole documentate; possono richiedere verifica sul documento originale.",
+    text: "campi ricavati da feed, file o testi ufficiali con regole documentate. Possono richiedere verifica sul documento originale.",
   },
   {
     label: "Dati arricchiti",
@@ -49,305 +31,264 @@ const DATA_TYPE_DESCRIPTIONS = [
   },
 ];
 
+const types = Array.from(new Set(DATA_SOURCES.map((s) => s.dataType)));
+const criteria = {
+  lastKnownUpdate: "Ultimo aggiornamento noto",
+  sourceLinkAvailability: "Link sorgente",
+  identifierCoverage: "Identificativi chiave",
+  attachmentAvailability: "Allegati o risorse",
+  coverageLimits: "Limiti di copertura",
+};
+type Criterion = keyof typeof criteria;
+type Quality = typeof import("@/data/dataQuality");
+
 export function FontiDati() {
+  const register = useRegister("tipo", types);
+  const results = DATA_SOURCES.filter(
+    (source) =>
+      (!register.filter || register.filter === source.dataType) &&
+      register.matches(
+        source.name,
+        source.description,
+        source.dataType,
+        source.linkLabel,
+        source.href,
+      ),
+  );
+  const [criterion, setCriterion] = useState<Criterion | "">("");
+  const [quality, setQuality] = useState<Quality | null>(null);
+  const [failed, setFailed] = useState(false);
+  const compare = Boolean(criterion);
+
+  // The quality matrix uses the PNRR snapshot. Browsing the directory requires neither.
+  useEffect(() => {
+    if (!compare || quality) return;
+    let active = true;
+    setFailed(false);
+    import("@/data/dataQuality").then(
+      (data) => {
+        if (active) setQuality(data);
+      },
+      () => {
+        if (active) setFailed(true);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [compare, quality]);
+
   return (
     <>
       <PageMeta
         title="Fonti dati pubbliche e stato dei dataset"
-        description="Elenco delle fonti ufficiali, estratte, arricchite o da verificare usate dal portale civico, con osservatorio prudente sulla qualità informativa dei dataset monitorati."
+        description="Elenco delle fonti ufficiali, estratte, arricchite o da verificare usate dal portale civico, con indicazioni sulla qualità informativa dei dati."
         path="/fonti-dati"
       />
-      <div className="container mx-auto max-w-5xl px-4 py-8 md:py-12">
-        <V0SectionLanding
-          eyebrow="Trasparenza delle fonti"
-          icon={Database}
-          title="Fonti e limiti dei dati"
-          subtitle="Registro narrativo delle fonti pubbliche, delle frequenze attese, dei perimetri e dei limiti informativi usati dal portale civico."
-          stateLabel="Pubblicabile"
-          stateDescription="Sezione manuale/documentale: aiuta a capire cosa può e non può dimostrare ogni base informativa."
-          findItems={[
-            "Principali fonti censite e loro stato informativo.",
-            "Legenda su dati ufficiali, estratti, arricchiti e indicatori interpretativi.",
-            "Matrice prudente su completezza, aggiornamento e tracciabilità.",
-          ]}
-          missingItems={[
-            "Mappatura più granulare per ogni fonte e sincronizzatore.",
-            "Automazione completa degli aggiornamenti e dello storico tecnico.",
-            "Verifiche umane periodiche sui collegamenti di fonte.",
-          ]}
-          sourceLimit="Le fonti possono essere incomplete, non aggiornate o non ancora collegate. Questa pagina documenta il perimetro disponibile, non certifica completezza sostanziale."
-          cta={{ label: "Leggi fonti e limiti", href: "#contenuto-principale" }}
-          secondaryLink={{ label: "Sezione collegata", href: "/metodologia" }}
-        />
-
-        <section
-          id="contenuto-principale"
-          aria-labelledby="tipi-dato"
-          className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-sm"
-        >
-          <h2 id="tipi-dato" className="text-2xl font-display font-bold">
-            Tipi di dato e stato informativo
-          </h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {DATA_TYPE_DESCRIPTIONS.map((item) => (
-              <article
-                key={item.label}
-                className="rounded-xl border border-border bg-muted/30 p-4"
-              >
-                <h3 className="font-display text-base font-bold">
-                  {item.label}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {item.text}
-                </p>
-              </article>
-            ))}
+      <div className="civic-wrap src-register">
+        <header className="src-heading">
+          <div>
+            <h1 className="civic-title" id="v0-section-title">
+              Fonti e limiti dei dati
+            </h1>
+            <p className="civic-intro-text">
+              Trova la fonte originale e verifica cosa copre, come si aggiorna e
+              quali dati possono mancare.
+            </p>
           </div>
-        </section>
+          <Link href="/stato-monitoraggio">
+            Stato del monitoraggio <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </header>
 
-        <section
-          aria-labelledby="osservatorio-qualita"
-          className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-sm"
-        >
-          <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-            <div className="max-w-3xl">
-              <span className="eyebrow text-primary">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Osservatorio qualità informativa
-              </span>
-              <h2
-                id="osservatorio-qualita"
-                className="mt-2 text-2xl font-display font-bold"
-              >
-                Matrice minima di completezza, aggiornamento e tracciabilità
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                La matrice riguarda solo la qualità delle basi informative già
-                censite dal portale: aggiornamento documentato, disponibilità di
-                link sorgente, copertura degli identificativi chiave, presenza
-                di allegati o risorse e limiti noti. I valori non disponibili
-                come aggregati sono indicati come note documentate/manuali,
-                senza inventare percentuali o soglie.
-              </p>
-            </div>
-            <Link
-              href="/metodologia"
-              className="inline-flex w-fit items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary hover:bg-primary/15"
-            >
-              Metodo di lettura
-            </Link>
-          </div>
-
-          <div className="mt-5 grid gap-3 md:grid-cols-3">
-            {QUALITY_LEGEND.map((item) => (
-              <article
-                key={item.label}
-                className="rounded-xl border border-border bg-muted/30 p-4"
-              >
-                <h3 className="font-display text-sm font-bold">{item.label}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  {item.text}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-6 overflow-x-auto rounded-xl border border-border">
-            <table className="min-w-[980px] divide-y divide-border text-sm">
-              <caption className="sr-only">
-                Matrice degli indicatori di qualità informativa per le
-                principali fonti monitorate
-              </caption>
-              <thead className="bg-muted/50 text-left text-xs uppercase tracking-wide text-muted-foreground">
-                <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    Fonte
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    Ultimo aggiornamento noto
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    Link sorgente
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    Identificativi chiave
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    Allegati o risorse
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    Limiti di copertura
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border bg-background">
-                {DATA_QUALITY_MATRIX.map((indicator) => (
-                  <tr key={indicator.sourceName} className="align-top">
-                    <th
-                      scope="row"
-                      className="px-4 py-4 text-left font-semibold text-foreground"
-                    >
-                      {indicator.sourceName}
-                    </th>
-                    <td className="px-4 py-4 leading-relaxed text-muted-foreground">
-                      {indicator.lastKnownUpdate}
-                    </td>
-                    <td className="px-4 py-4 leading-relaxed text-muted-foreground">
-                      <span className="mb-1 inline-flex rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-                        {indicator.sourceTraceability}
-                      </span>
-                      <br />
-                      {indicator.sourceLinkAvailability}
-                    </td>
-                    <td className="px-4 py-4 leading-relaxed text-muted-foreground">
-                      {indicator.identifierCoverage}
-                    </td>
-                    <td className="px-4 py-4 leading-relaxed text-muted-foreground">
-                      {indicator.attachmentAvailability}
-                    </td>
-                    <td className="px-4 py-4 leading-relaxed text-muted-foreground">
-                      {indicator.coverageLimits}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100">
-            <div className="flex gap-3">
-              <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <p className="text-sm leading-relaxed">
-                Completezza, assenza di allegati, ritardi di aggiornamento o
-                mancanza di identificativi sono segnali di qualità informativa e
-                bisogni di verifica documentale. Non indicano automaticamente
-                irregolarità, responsabilità individuali o valutazioni
-                sull'operato dell'ente.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="elenco-fonti" className="space-y-4">
-          <h2 id="elenco-fonti" className="text-2xl font-display font-bold">
+        <section aria-labelledby="elenco-fonti">
+          <h2 id="elenco-fonti" className="sr-only">
             Elenco delle fonti monitorate
           </h2>
-          <div className="grid gap-4">
-            {DATA_SOURCES.map((source) => (
-              <article
-                key={source.name}
-                className="rounded-2xl border border-border bg-card p-5 shadow-sm"
+          <RegisterTools
+            register={register}
+            placeholder="Cerca ente o argomento"
+            filterLabel="Tipo di dato"
+            count={results.length}
+            total={DATA_SOURCES.length}
+            comparison={
+              <select
+                id="osservatorio-qualita"
+                aria-label="Confronta le fonti per criterio"
+                value={criterion}
+                onChange={(event) =>
+                  setCriterion(event.target.value as Criterion | "")
+                }
               >
-                <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                  <div>
-                    <h3 className="text-xl font-display font-bold">
-                      {source.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {source.description}
-                    </p>
-                  </div>
-                  <span className="inline-flex w-fit rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                    {source.dataType}
-                  </span>
-                </div>
-
-                <dl className="mt-5 grid gap-4 md:grid-cols-2">
-                  <div>
-                    <dt className="text-sm font-semibold text-foreground">
-                      Collegamento documentato
-                    </dt>
-                    <dd className="mt-1 space-y-2 text-sm">
-                      <span
-                        className={`inline-flex w-fit rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
-                          LINK_SCOPE_CLASSES[source.linkScope]
-                        }`}
-                      >
-                        {LINK_SCOPE_LABELS[source.linkScope]}
-                      </span>
-                      <a
-                        href={source.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex w-fit items-center gap-1 text-primary underline underline-offset-4 hover:text-primary/80"
-                        aria-label={`${source.linkLabel} (apre in una nuova scheda)`}
-                      >
-                        {source.linkLabel}
-                        <ExternalLink
-                          className="h-3.5 w-3.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                      <p className="leading-relaxed text-muted-foreground">
-                        {source.linkNote}
-                      </p>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-semibold text-foreground">
-                      Tipo di dato
-                    </dt>
-                    <dd className="mt-1 text-sm text-muted-foreground">
-                      {source.dataType}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-semibold text-foreground">
-                      Frequenza di aggiornamento
-                    </dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {source.updateFrequency}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-semibold text-foreground">
-                      Limiti principali
-                    </dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {source.limitations}
-                    </dd>
-                  </div>
-                </dl>
-              </article>
+                <option value="">Confronta le fonti</option>
+                {Object.entries(criteria).map(([key, label]) => (
+                  <option key={key} value={key}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            }
+          >
+            <option value="">Tutti i tipi di dato</option>
+            {types.map((type) => (
+              <option value={type} key={type}>
+                {type}
+              </option>
             ))}
-          </div>
+          </RegisterTools>
+          {criterion && (
+            <div className="src-comparison">
+              <div className="src-count">
+                <h3>{criteria[criterion]}</h3>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCriterion("");
+                    document
+                      .getElementById("osservatorio-qualita")
+                      ?.focus({ preventScroll: true });
+                  }}
+                >
+                  Chiudi confronto
+                </button>
+              </div>
+              {quality ? (
+                <details>
+                  <summary>
+                    Come leggere il confronto{" "}
+                    <ChevronDown size={17} aria-hidden="true" />
+                  </summary>
+                  <dl className="src-definition">
+                    {quality.QUALITY_LEGEND.map((item) => (
+                      <div key={item.label}>
+                        <dt>{item.label}</dt>
+                        <dd>{item.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p>
+                    La matrice riguarda solo le basi già censite dal portale.
+                    Non vengono stimate percentuali per i dati mancanti. Le
+                    lacune richiedono una verifica sui documenti e non indicano
+                    automaticamente irregolarità.
+                  </p>
+                  <Link href="/metodologia">
+                    Metodo di lettura{" "}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </details>
+              ) : (
+                <p role="status">
+                  {failed
+                    ? "Confronto non disponibile. Le schede delle fonti restano consultabili."
+                    : "Caricamento dei dati di confronto…"}
+                </p>
+              )}
+            </div>
+          )}
+          {results.map((source) => {
+            const row =
+              criterion &&
+              quality?.DATA_QUALITY_MATRIX.find(
+                (entry) => entry.sourceName === source.name,
+              );
+            const historical = source.href.startsWith(
+              "https://albo.tinnvision.cloud/?ente=",
+            );
+            return (
+              <article className="src-line" key={source.name}>
+                <details>
+                  <summary>
+                    <h3>{source.name}</h3>
+                    <span className="src-kind">{source.dataType}</span>
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </summary>
+                  <div className="src-body">
+                    <p>{source.description}</p>
+                    <dl className="src-definition">
+                      <div>
+                        <dt>{LINK_SCOPE_LABELS[source.linkScope]}</dt>
+                        <dd>{source.linkNote}</dd>
+                      </div>
+                      <div>
+                        <dt>Frequenza di aggiornamento</dt>
+                        <dd>{source.updateFrequency}</dd>
+                      </div>
+                      <div>
+                        <dt>Limiti principali</dt>
+                        <dd>{source.limitations}</dd>
+                      </div>
+                    </dl>
+                    {historical && (
+                      <Link href="/stato-monitoraggio#albo-comune-rilevazione">
+                        Consulta la rilevazione corrente dell’Albo{" "}
+                        <ArrowRight size={17} aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
+                </details>
+                <a
+                  className="src-link"
+                  href={source.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Apri ${historical ? "Tinnvision · storico" : "fonte"} · ${source.linkLabel} (nuova scheda)`}
+                >
+                  {historical ? "Apri Tinnvision · storico" : "Apri fonte"}
+                  <ExternalLink size={16} aria-hidden="true" />
+                </a>
+                {criterion && quality && (
+                  <p className="src-metric">
+                    {row ? (
+                      <>
+                        {criterion === "sourceLinkAvailability" && (
+                          <strong>{row.sourceTraceability} · </strong>
+                        )}
+                        {row[criterion]}
+                      </>
+                    ) : (
+                      "Nessun dato documentato per questa fonte."
+                    )}
+                  </p>
+                )}
+              </article>
+            );
+          })}
         </section>
 
-        <aside className="mt-10 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100">
-          <div className="flex gap-3">
-            <AlertTriangle
-              className="mt-0.5 h-5 w-5 shrink-0"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 className="font-display text-lg font-bold">
-                Uso prudente dei dati
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed">
-                Gli indicatori pubblici sono segnali amministrativi e
-                documentali: possono evidenziare concentrazione, ricorrenza,
-                rotazione debole, documentazione mancante o altri elementi che
-                richiedono ulteriore verifica. Non sono prova di illegalità,
-                corruzione, favoritismo, collusione o infiltrazione criminale.
-              </p>
-              <p className="mt-3 text-sm">
-                Per il metodo di lettura consulta anche la pagina{" "}
-                <Link
-                  href="/metodologia"
-                  className="font-semibold underline underline-offset-4"
-                >
-                  Metodologia
-                </Link>{" "}
-                e le{" "}
-                <Link
-                  href="/note-legali"
-                  className="font-semibold underline underline-offset-4"
-                >
-                  Note legali e cautele interpretative
-                </Link>
-                .
-              </p>
-            </div>
+        <section className="src-section" aria-labelledby="tipi-dato">
+          <h2 id="tipi-dato">Tipi di dato e stato informativo</h2>
+          <dl className="src-definition">
+            {DATA_TYPE_DESCRIPTIONS.map((item) => (
+              <div key={item.label}>
+                <dt>{item.label}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>
+            Il registro è curato manualmente. Le fonti possono essere
+            incomplete, non aggiornate o non ancora collegate. La mappatura dei
+            singoli flussi, la registrazione automatica delle modifiche e le
+            verifiche periodiche dei collegamenti sono parziali.
+          </p>
+        </section>
+        <aside className="src-section">
+          <h2>Uso prudente dei dati</h2>
+          <p>
+            Gli indicatori pubblici possono evidenziare concentrazione,
+            ricorrenza, rotazione debole o documentazione mancante. Richiedono
+            ulteriori verifiche. Non sono prova di illegalità, corruzione,
+            favoritismo, collusione o infiltrazione criminale.
+          </p>
+          <div className="src-links">
+            <Link href="/metodologia">
+              Metodologia <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link href="/note-legali">
+              Note legali e cautele interpretative{" "}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </aside>
       </div>

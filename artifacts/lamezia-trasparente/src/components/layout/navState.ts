@@ -46,6 +46,7 @@ function bestInventoryEntry(location: string): {
 
 function resolveCanonicalLocation(location: string): string {
   let resolved = normalizePath(location);
+  if (resolved === "/archivio-sedute") return "/convocazioni";
   const visited = new Set<string>();
 
   for (let depth = 0; depth < 5; depth += 1) {

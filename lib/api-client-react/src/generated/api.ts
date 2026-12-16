@@ -125,7 +125,6 @@ import type {
   ReportInput,
   Seduta,
   SedutaDetail,
-  SedutaReportInput,
   SetPublicationBriefInput,
   ShareChannelStat,
   ShareInput,
@@ -3788,7 +3787,7 @@ export const getGetSedutaUrl = (id: number,) => {
 }
 
 /**
- * @summary Get a single seduta with its stenographic report
+ * @summary Get meeting metadata without unverified reports, speeches or votes
  */
 export const getSeduta = async (id: number, options?: RequestInit): Promise<SedutaDetail> => {
 
@@ -3835,7 +3834,7 @@ export type GetSedutaQueryError = ErrorType<Error>
 
 
 /**
- * @summary Get a single seduta with its stenographic report
+ * @summary Get meeting metadata without unverified reports, speeches or votes
  */
 
 export function useGetSeduta<TData = Awaited<ReturnType<typeof getSeduta>>, TError = ErrorType<Error>>(
@@ -3855,78 +3854,6 @@ export function useGetSeduta<TData = Awaited<ReturnType<typeof getSeduta>>, TErr
 
 
 
-
-export const getUpsertSedutaReportUrl = (id: number,) => {
-
-
-
-
-  return `/api/convocazioni/${id}/report`
-}
-
-/**
- * @summary Create or replace the stenographic report of a seduta
- */
-export const upsertSedutaReport = async (id: number,
-    sedutaReportInput: SedutaReportInput, options?: RequestInit): Promise<SedutaDetail> => {
-
-  return customFetch<SedutaDetail>(getUpsertSedutaReportUrl(id),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...options?.headers },
-    body: JSON.stringify(
-      sedutaReportInput,)
-  }
-);}
-
-
-
-
-export const getUpsertSedutaReportMutationOptions = <TError = ErrorType<Error>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertSedutaReport>>, TError,{id: number;data: BodyType<SedutaReportInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
-): UseMutationOptions<Awaited<ReturnType<typeof upsertSedutaReport>>, TError,{id: number;data: BodyType<SedutaReportInput>}, TContext> => {
-
-const mutationKey = ['upsertSedutaReport'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof upsertSedutaReport>>, {id: number;data: BodyType<SedutaReportInput>}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  upsertSedutaReport(id,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type UpsertSedutaReportMutationResult = NonNullable<Awaited<ReturnType<typeof upsertSedutaReport>>>
-    export type UpsertSedutaReportMutationBody = BodyType<SedutaReportInput>
-    export type UpsertSedutaReportMutationError = ErrorType<Error>
-
-    /**
- * @summary Create or replace the stenographic report of a seduta
- */
-export const useUpsertSedutaReport = <TError = ErrorType<Error>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertSedutaReport>>, TError,{id: number;data: BodyType<SedutaReportInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
- ): UseMutationResult<
-        Awaited<ReturnType<typeof upsertSedutaReport>>,
-        TError,
-        {id: number;data: BodyType<SedutaReportInput>},
-        TContext
-      > => {
-      return useMutation(getUpsertSedutaReportMutationOptions(options));
-    }
 
 export const getListOrganiUrl = () => {
 
@@ -4556,7 +4483,7 @@ export const getGetDeliberaVotesUrl = (id: number,) => {
 }
 
 /**
- * @summary Voting breakdown for a single delibera
+ * @summary Get the act and availability of validated votes
  */
 export const getDeliberaVotes = async (id: number, options?: RequestInit): Promise<DeliberaVotes> => {
 
@@ -4603,7 +4530,7 @@ export type GetDeliberaVotesQueryError = ErrorType<Error>
 
 
 /**
- * @summary Voting breakdown for a single delibera
+ * @summary Get the act and availability of validated votes
  */
 
 export function useGetDeliberaVotes<TData = Awaited<ReturnType<typeof getDeliberaVotes>>, TError = ErrorType<Error>>(

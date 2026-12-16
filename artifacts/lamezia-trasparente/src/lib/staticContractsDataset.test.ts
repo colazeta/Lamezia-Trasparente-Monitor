@@ -198,7 +198,7 @@ describe("static contracts compatibility facade", () => {
     ).toMatchObject({
       title: "Procedura solo ANAC",
       amount: 0,
-      status: "Individuato in ANAC/BDNCP; lifecycle locale da ricostruire",
+      status: "Procedura ANAC senza atti locali collegati",
     });
     const anacOnly = dataset.contracts.find(
       (contract) => contract.cig === "C000000001",

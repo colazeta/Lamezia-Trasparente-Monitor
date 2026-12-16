@@ -70,10 +70,10 @@ export function MunicipalBoundaryAtlasLayer({
       data={state.collection as unknown as GeoJSON.GeoJsonObject}
       interactive={false}
       style={{
-        color: "hsl(24 74% 42%)",
+        color: "hsl(213 43% 27%)",
         fill: false,
         opacity: 0.9,
-        weight: 2.4,
+        weight: 1.65,
       }}
     />
   );
