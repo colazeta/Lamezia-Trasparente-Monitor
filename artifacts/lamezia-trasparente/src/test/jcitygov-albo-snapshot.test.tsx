@@ -54,7 +54,7 @@ describe("Rilevazione Albo corrente JCityGov", () => {
     const mock = installFetch(CURRENT);
     renderPage(Albo);
     const section = screen.getByRole("region", {
-      name: "Albo corrente: rilevazione del monitor",
+      name: "Albo corrente",
     });
     const panel = within(section);
     await panel.findByText(/15 pubblicazioni rilevate/);
@@ -81,7 +81,7 @@ describe("Rilevazione Albo corrente JCityGov", () => {
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      screen.getByRole("link", { name: "Fonte dell’archivio del monitor" }),
+      screen.getByRole("link", { name: "Fonte dell’archivio" }),
     ).toHaveAttribute("href", expect.stringContaining("tinnvision.cloud"));
     expect(screen.getAllByRole("button", { name: /Apri scheda/i }).length).toBeGreaterThan(0);
   });
