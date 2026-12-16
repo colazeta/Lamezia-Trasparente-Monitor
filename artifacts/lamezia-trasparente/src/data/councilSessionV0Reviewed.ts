@@ -562,6 +562,7 @@ const DECEMBER_12_EVENING_IV_CONTEXT_RESEARCHED_AT =
   "2026-12-12T17:31:46+01:00";
 const DECEMBER_15_V_COMMISSION_CHECKED_AT =
   "2026-12-15T11:31:46+01:00";
+const DECEMBER_15_LATE_COMMISSION_CHECKED_AT = "2026-12-15T23:31:46+01:00";
 const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
   checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
@@ -570,6 +571,23 @@ const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   articles: [],
   media: [],
 };
+const december16VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4134 e dell'allegato originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla seduta della V Commissione del 16 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december17And18VICommissionContextResearch: CouncilSessionV0ContextResearch =
+  {
+    status: "checked_no_match",
+    checkedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+    searchNote:
+      "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4135 e del calendario originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alle sedute della VI Commissione del 17 e 18 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro le rispettive finestre attive.",
+    articles: [],
+    media: [],
+  };
 const december14To18IVCommissionContextResearch: CouncilSessionV0ContextResearch =
   {
     status: "checked_no_match",
@@ -2133,6 +2151,31 @@ const commissionVDecember14Notice = directAlboNotice({
   subject: "Convocazione seduta 5° Commissione Consiliare Permanente.",
   documentSha256:
     "c0571b9c690f6efcba9f3658c9d48ac71a35007d0dc88485a10dc0ceed504a3d",
+});
+
+const commissionVDecember16Notice = directAlboNotice({
+  recordId: 293623,
+  attachmentId: 756267,
+  publicationNumber: "2026/4134",
+  publicationStart: "2026-12-15",
+  publicationEnd: "2026-12-18",
+  reviewedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "0fc5be0fb29f42700681d6541d3d55ff0668b4173d044a415b5c00a83a545986",
+});
+
+const commissionVIDecember17And18Notice = directAlboNotice({
+  recordId: 293624,
+  attachmentId: 756268,
+  publicationNumber: "2026/4135",
+  publicationStart: "2026-12-15",
+  publicationEnd: "2026-12-18",
+  reviewedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+  subject:
+    "Convocazione 6° Commissione Consiliare Permanente. Calendario lavori.",
+  documentSha256:
+    "a34bfe2e13668be3fe13cd2c347788fcdde981139315eb9ee146381f234d1140",
 });
 
 const commissionVDecember9Notice = directAlboNotice({
@@ -5735,6 +5778,48 @@ const commissionIVDecember14To18Sessions = (
 );
 
 export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
+  septemberCommissionSession({
+    id: "albo-2026-293624-commissione-vi-2026-12-18",
+    title: "VI Commissione consiliare permanente — seduta del 18 dicembre 2026",
+    scheduledAt: "2026-12-18T12:00:00+01:00",
+    agenda: [
+      "Regolamento per l'installazione e la gestione di infrastrutture di ricarica per veicoli elettrici ad accesso pubblico.",
+    ],
+    candidate: commissionVIDecember17And18Notice.candidate,
+    provenance: commissionVIDecember17And18Notice.provenance,
+    contextResearch: december17And18VICommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
+    calendarSummary:
+      "Il calendario firmato il 15 dicembre programma questa seduta della VI Commissione per il 18 dicembre 2026 alle 12:00. La pubblicazione all'Albo dal 15 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-293624-commissione-vi-2026-12-17",
+    title: "VI Commissione consiliare permanente — seduta del 17 dicembre 2026",
+    scheduledAt: "2026-12-17T12:00:00+01:00",
+    agenda: [
+      "Coneria Italiana, progetto \"Gelateria condivisa\". Audizione dell'ideatore dell'iniziativa sig. Valentino Pileggi;",
+    ],
+    candidate: commissionVIDecember17And18Notice.candidate,
+    provenance: commissionVIDecember17And18Notice.provenance,
+    contextResearch: december17And18VICommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
+    calendarSummary:
+      "Il calendario firmato il 15 dicembre programma questa seduta della VI Commissione per il 17 dicembre 2026 alle 12:00. La pubblicazione all'Albo dal 15 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-293623-commissione-v-2026-12-16",
+    title: "V Commissione consiliare permanente — seduta del 16 dicembre 2026",
+    scheduledAt: "2026-12-16T09:30:00+01:00",
+    agenda: [
+      "Regolamento per la monetizzazione sostitutiva della cessione delle aree destinate a standard urbanistici.",
+    ],
+    candidate: commissionVDecember16Notice.candidate,
+    provenance: commissionVDecember16Notice.provenance,
+    contextResearch: december16VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata il 15 dicembre programma la seduta della V Commissione il 16 dicembre 2026 alle 09:30. La pubblicazione all'Albo dal 15 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
   ...commissionIVDecember14To18Sessions,
   septemberCommissionSession({
     id: "albo-2026-292767-commissione-v-2026-12-14",
