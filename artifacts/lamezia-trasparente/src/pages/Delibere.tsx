@@ -568,6 +568,11 @@ export function Delibere() {
           <p className="w-full pb-2 text-sm">
             Copertura discontinua tra fine agosto e novembre 2026. Possono
             mancare atti di entrambi gli organi.
+            {" "}Per gli atti non disponibili sul nuovo portale,
+            il Comune rimanda alla piattaforma precedente.{" "}
+            <a href="https://www.comune.lamezia-terme.cz.it/it/page/amministrazione-trasparente">
+              Dove cercare sui portali del Comune
+            </a>
           </p>
         </section>
 
