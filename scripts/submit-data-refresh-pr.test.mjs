@@ -344,6 +344,7 @@ fi
       GITHUB_REPOSITORY: "test/project",
       TEST_OPEN: "[]",
       GITHUB_RUN_ID: "71",
+      GITHUB_RUN_ATTEMPT: "1",
     };
     const invoke = (...paths) =>
       execFileSync("bash", [script, "jcitygov-delibere", "Refresh", ...paths], {

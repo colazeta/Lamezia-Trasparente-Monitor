@@ -1,5 +1,41 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+"una-casa-per-tutti-rifinanziamento-sunia-cgil-2026": {
+  "label": "Territorio lametino (misura dell’Ambito Territoriale Sociale)",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Ambito lametino non georeferenziato, senza coordinate. Fonte: https://www.lameziaterme.it/lamezia-una-trentina-di-famiglie-idonee-ancora-senza-contributo-per-affitto/"
+},
+"spesa-festivita-tari-progetto-civico-italia-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Ambito lametino non georeferenziato, senza coordinate. Fonte: https://www.lameziaterme.it/lamezia-cristiano-progetto-civico-italia-bene-concerti-in-piazza-in-piano-di-rientro-non-serviva-strafare/"
+},
+"via-scalfaro-ripristino-cristiano-villella-2026": {
+  "label": "Via Scalfaro, centro storico di Sambiase",
+  "scope": "area",
+  "areas": [
+    "sambiase"
+  ],
+  "points": [],
+  "note": "Localizzazione descrittiva in via Scalfaro, Sambiase; nessuna coordinata verificata. Fonte: https://www.lameziaterme.it/via-scalfaro-una-vergogna-nel-cuore-di-sambiase-strada-dissestata-da-quattro-mesi/"
+},
+"cinghiali-tavolo-interistituzionale-vitale-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Ambito lametino non georeferenziato, senza coordinate. Fonte: https://www.lameziaterme.it/lamezia-annita-vitale-ancora-cinghiali-ancora-emergenza/"
+},
 "treno-due-mari-barbuto-2026": {
   "label": "Nodo ferroviario di Lamezia Terme, Sant’Eufemia",
   "scope": "area",

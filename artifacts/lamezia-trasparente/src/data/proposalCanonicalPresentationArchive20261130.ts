@@ -2,6 +2,76 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+"una-casa-per-tutti-rifinanziamento-sunia-cgil-2026": {
+  "proposalId": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026",
+  "version": "1.0",
+  "title": "Rifinanziamento del sostegno alla locazione Una Casa per Tutti",
+  "request": "Rifinanziare il contributo alla locazione per coprire tutte le domande idonee e accelerare i pagamenti.",
+  "actionTypes": [
+    "rafforzamento_servizio",
+    "coordinamento",
+    "riuso"
+  ],
+  "measures": [
+    "Destinare economie o risorse aggiuntive alla copertura delle domande idonee rimaste escluse.",
+    "Accelerare i trasferimenti regionali.",
+    "Liquidare tempestivamente i contributi tramite Comune capofila e Ambito.",
+    "Convocare un tavolo permanente sulle politiche abitative della Calabria centrale.",
+    "Affiancare ai contributi un piano di recupero degli alloggi pubblici inutilizzati o incompleti."
+  ],
+  "editorialNote": "Il comunicato del 16 dicembre riferisce circa trenta nuclei idonei non finanziati; il numero non è confermato dall’avviso comunale del 15 dicembre, che documenta invece 166 beneficiari, cinque mensilità liquidate a tutti e una sesta ai primi 68. L’avviso è anteriore alla proposta, non una risposta. La misura riguarda l’Ambito, non soltanto residenti nel Comune; non si attribuiscono al Comune le competenze sul rifinanziamento regionale o sugli alloggi pubblici. Nessun deposito, risposta, recepimento o attuazione della nuova richiesta documentati."
+},
+"spesa-festivita-tari-progetto-civico-italia-2026": {
+  "proposalId": "spesa-festivita-tari-progetto-civico-italia-2026",
+  "version": "1.0",
+  "title": "Rimodulazione della spesa per le festività e agevolazioni TARI",
+  "request": "Contenere il finanziamento comunale dei concerti e destinare eventuali risparmi ai servizi essenziali e alle famiglie fragili.",
+  "actionTypes": [
+    "organizzazione",
+    "regolazione"
+  ],
+  "measures": [
+    "Modulare la programmazione dei concerti valorizzando i contributi esterni.",
+    "Limitare la spesa comunale, indicativamente a centomila euro, senza ricorrere al fondo di riserva.",
+    "Destinare eventuali risparmi ai servizi essenziali e alle fasce fragili.",
+    "Valutare il ripristino dell’agevolazione TARI per tutte le famiglie di persone con disabilità."
+  ],
+  "editorialNote": "Alternativa espressa in forma retrospettiva nel comunicato firmato del 16 dicembre; non risulta una richiesta formale di variazione di bilancio. Gli importi della spesa vigente e la lettura del TUEL sono affermazioni del promotore; la delibera di Giunta citata non è stata acquisita. L’avviso comunale del 3 agosto sulle riduzioni TARI documenta un precedente procedimento, non il diritto all’agevolazione richiesta o la fattibilità della riallocazione. Nessuna risposta, recepimento o attuazione verificati."
+},
+"via-scalfaro-ripristino-cristiano-villella-2026": {
+  "proposalId": "via-scalfaro-ripristino-cristiano-villella-2026",
+  "version": "1.0",
+  "title": "Ripristino della pavimentazione di via Scalfaro",
+  "request": "Ripristinare la pavimentazione di via Scalfaro e chiarire i tempi dell’intervento.",
+  "actionTypes": [
+    "manutenzione",
+    "trasparenza",
+    "messa_in_sicurezza"
+  ],
+  "measures": [
+    "Chiarire il seguito dato alle segnalazioni sul dissesto.",
+    "Comunicare quando è previsto l’intervento.",
+    "Ripristinare tempestivamente la pavimentazione stradale."
+  ],
+  "editorialNote": "Il comunicato firmato del 16 dicembre riferisce che è stata preparata un’interrogazione urgente, non che sia stata depositata. Le segnalazioni dei residenti e la durata del dissesto non sono verificate autonomamente; nessun dato personale dei residenti acquisito. Non è acquisita una fonte amministrativa sulla titolarità del tratto specifico. Nessun deposito, risposta o ripristino verificato."
+},
+"cinghiali-tavolo-interistituzionale-vitale-2026": {
+  "proposalId": "cinghiali-tavolo-interistituzionale-vitale-2026",
+  "version": "1.0",
+  "title": "Confronto istituzionale e associativo sulla presenza di cinghiali",
+  "request": "Promuovere un confronto tra soggetti istituzionali e associazioni per individuare misure sulla presenza di cinghiali in città.",
+  "actionTypes": [
+    "coordinamento",
+    "trasparenza",
+    "prevenzione_rischio"
+  ],
+  "measures": [
+    "Promuovere un incontro con istituzioni, tecnici e associazioni interessate.",
+    "Sollecitare l’interlocuzione con la Regione Calabria e gli uffici competenti.",
+    "Riferire sulle iniziative assunte e sulle misure previste a tutela dei cittadini."
+  ],
+  "editorialNote": "Il comunicato del 16 dicembre riferisce un precedente approfondimento in III Commissione e una richiesta di incontro, senza data o verbale acquisiti. Prima evidenza pubblica qui acquisita, non data certa della richiesta originaria. Distinta per promotore e oggetto dal dossier Oscar Branca, stesso filone. Non si presume discussione istituzionale della specifica richiesta, riparto delle competenze, risposta, recepimento o attuazione."
+},
 "treno-due-mari-barbuto-2026": {
   "proposalId": "treno-due-mari-barbuto-2026",
   "version": "1.0",
