@@ -43,7 +43,7 @@ export const EVIDENCE_INTERVENTIONS_2026_12_17_DAKAR: readonly EvidenceIntervent
       "esperienza dichiarata di allagamenti",
       "salute autodichiarata"
     ],
-    "results": "Articolo finale 2024, Tabella 4: quartiere giudicato pulito o molto pulito +12,3 pp (SE 2,3 pp; q=0,001; controllo 35,9%); allagamento nella stagione più recente −2,1 pp (SE 1,0 pp; p<0,05 nominale, q=0,054; controllo 9,5%); nella stagione precedente −1,6 pp (SE 1,5 pp; q=0,220; non significativo). La Tabella 4 distingue le stagioni; il testo narrativo contiene un riferimento discordante a quella precedente. Abstract finale: circa +27 pp di organizzazioni che includono attività di pulizia; +5 pp di famiglie raggiunte da formazione; −2 pp di malattia autodichiarata, evidenza suggestiva. Non prova di riduzione di danni idraulici oggettivamente misurati.",
+    "results": "Articolo finale 2024, Tabella 4: quartiere giudicato pulito o molto pulito +12,3 pp (SE 2,3 pp; q=0,001; controllo 35,9%); allagamento nella stagione più recente −2,1 pp (SE 1,0 pp; p<0,05 nominale, q=0,054; controllo 9,5%); nella stagione precedente −1,6 pp (SE 1,5 pp; q=0,220; non significativo). La Tabella 4 distingue le stagioni; il testo narrativo contiene un riferimento discordante a quella precedente. Tabella 5: +26,9 pp di organizzazioni che indicano la pulizia tra le tre attività principali (q=0,014); +5,3 pp di famiglie raggiunte da formazione (q=0,048). Tabella 8: −2,0 pp di malattia autodichiarata negli ultimi 30 giorni (q=0,010); non identificato un meccanismo causale mediato dagli allagamenti. La nota alla Tabella 4 definisce la media di controllo come baseline, mentre l'introduzione descrive i rapporti percentuali come riferiti all'endline; privilegiare le differenze assolute. Non prova di riduzione di danni idraulici oggettivamente misurati.",
     "effectSize": "+12,3 pp nella pulizia percepita (circa +34% rispetto alla media del controllo; IC95% normale approssimato 7,8–16,8 pp). Allagamenti dichiarati nella stagione più recente −2,1 pp (circa −22% relativo), non significativo al 5% dopo correzione FDR.",
     "evidenceStrength": "moderata",
     "costsRequirements": "Materiali e premi in natura, facilitatori, verifiche e organizzazione locale. Costo incrementale complessivo e rapporto costi-benefici non verificati; non attribuire all'OQP il budget dell'intero PROGEP.",
@@ -52,7 +52,8 @@ export const EVIDENCE_INTERVENTIONS_2026_12_17_DAKAR: readonly EvidenceIntervent
       "Attrition 115/2.400 famiglie (4,8%); analisi aggiustate su 2.271.",
       "Contaminazione tra quartieri possibile; infrastrutture realizzate in fasi diverse.",
       "Effetto sugli allagamenti sensibile alla specificazione e alla correzione per confronti multipli; precedente stagione non significativa. Il testo dell'articolo e la Tabella 4 discordano sulla stagione: usare la tabella.",
-      "Non isolati effetti delle componenti, non verificata persistenza; nessuna replica dei microdati."
+      "Non isolati effetti delle componenti, non verificata persistenza; nessuna replica dei microdati.",
+      "La specificazione alternativa di Lin non conferma la robustezza dell'effetto sugli allagamenti nella stagione più recente (nota 10, p. 834). Gli autori riportano conferma di riproducibilità computazionale da DIME Analytics; non replicata in questa verifica."
     ],
     "unintendedEffects": "Nessun chiaro spiazzamento delle altre attività delle organizzazioni rilevato dagli autori, ma potenza limitata. Possibili rischi di diseguaglianza tra quartieri con diverse capacità associative, sostituzione di servizi ordinari e sicurezza dei volontari da prevenire nell'adattamento.",
     "primarySource": {
@@ -65,6 +66,11 @@ export const EVIDENCE_INTERVENTIONS_2026_12_17_DAKAR: readonly EvidenceIntervent
         "url": "https://doi.org/10.1093/wber/lhae011",
         "doi": "10.1093/wber/lhae011",
         "citation": "Newman, C., Mitchell, T., Holmlund, M. e Fernandez, C. (2024). Group Incentives for the Public Good: A Field Experiment on Improving the Urban Environment. The World Bank Economic Review 38(4), 824–845."
+      },
+      {
+        "label": "Articolo finale integrale, repository Banca Mondiale",
+        "url": "https://documents1.worldbank.org/curated/en/099623410292410615/pdf/IDU-1ef99893-1a74-4de6-b0d5-f55456fe3c57.pdf",
+        "citation": "Newman et al. (2024), pp. 834–835 e 840, Tabelle 4, 5 e 8."
       },
       {
         "label": "Tabella 4 originale dell'articolo finale",
@@ -102,6 +108,10 @@ export const EVIDENCE_INTERVENTIONS_2026_12_17_DAKAR: readonly EvidenceIntervent
       {
         "date": "2026-12-17",
         "note": "Parallel Search discovery; rapporto attuativo e working paper originali verificati anche visivamente; Tabella 4 finale verificata direttamente presso l'editore, incluso q-value e incongruenza narrativa sulla stagione. Dedup mirata codice, PR e moduli, non esaustiva."
+      },
+      {
+        "date": "2026-12-17",
+        "note": "Ulteriore verifica della versione editoriale integrale depositata dalla Banca Mondiale, comprese immagini delle Tabelle 4, 5 e 8; aggiunti q-value, chiarimenti sulla baseline e specificazione di robustezza."
       }
     ]
   }
