@@ -31,3 +31,15 @@ describe("festive Intercity notice in Open Data Mobility", () => {
     expect(screen.getByRole("link", { name: "Avvisi Trenitalia per la Calabria" })).toBeVisible();
   });
 });
+
+describe("regional mobility project statuses", () => {
+  it("keeps funded pedestrian works distinct from the pending interchange proposal", () => {
+    render(<MobilityTravelInformation now={new Date("2026-12-17T11:00:00Z")} />);
+    const details = screen.getByText("Percorsi pedonali e nodi di scambio: a che punto sono").closest("details")!;
+    expect(details).not.toHaveAttribute("open");
+    expect(details).toHaveTextContent(/4 milioni.*400\.000.*C85I26000050006.*non attesta l.incasso o l.avvio dei lavori/);
+    expect(details).toHaveTextContent(/proposta in valutazione.*5,4 milioni.*non un finanziamento già assegnato/);
+    expect(within(details).getByText("Decreto regionale n. 14928")).toHaveAttribute("href", expect.stringContaining("#page=9"));
+    expect(within(details).getByText("Scheda del progetto su Calabria Europa")).toHaveAttribute("href", expect.stringContaining("calabriaeuropa.regione.calabria.it"));
+  });
+});
