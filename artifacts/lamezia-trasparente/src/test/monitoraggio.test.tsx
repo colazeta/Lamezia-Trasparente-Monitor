@@ -14,6 +14,7 @@ import type { MonitoringReport } from "@workspace/api-client-react";
  */
 const mockState: {
   publicReports: MonitoringReport[];
+  publicError: boolean;
   detailReport: MonitoringReport | null;
   detailError: boolean;
   adminReports: MonitoringReport[];
@@ -23,6 +24,7 @@ const mockState: {
   contractStorylineError: boolean;
 } = {
   publicReports: [],
+  publicError: false,
   detailReport: null,
   detailError: false,
   adminReports: [],
@@ -55,7 +57,7 @@ vi.mock("@workspace/api-client-react", () => ({
   // Public list endpoint (server-filtered to pubblicato).
   useListMonitoringReports: () => {
     listPublicSpy();
-    return { data: mockState.publicReports, isLoading: false };
+    return { data: mockState.publicReports, isLoading: false, isError: mockState.publicError };
   },
   getListMonitoringReportsQueryKey: () => ["mock", "listMonitoringReports"],
   // Public detail endpoint (404s for non-pubblicato → isError).
@@ -185,6 +187,7 @@ beforeEach(() => {
 afterEach(() => {
   sessionStorage.clear();
   mockState.publicReports = [];
+  mockState.publicError = false;
   mockState.detailReport = null;
   mockState.detailError = false;
   mockState.adminReports = [];
@@ -194,6 +197,24 @@ afterEach(() => {
 });
 
 describe("Monitoraggio (public list)", () => {
+  it("keeps all seven paths and the twelve destinations reachable without expanding panels", () => {
+    renderWithProviders(<Monitoraggio />);
+    const paths = within(screen.getByRole("navigation", { name: "Scegli una domanda" }));
+    expect(paths.getAllByRole("listitem")).toHaveLength(7);
+    expect(paths.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/presidi", "/presidi?vista=casi&stato=da_verificare", "/criticita-pubbliche",
+      "/promessometro", "/delibere", "/albo/", "/contratti", "/incarichimetro",
+      "/pnrr", "/legalita", "/beni-confiscati", "/accesso-civico",
+    ]);
+  });
+
+  it("distinguishes an unavailable service from an empty list", () => {
+    mockState.publicError = true;
+    renderWithProviders(<Monitoraggio />);
+    expect(screen.getByRole("status")).toHaveTextContent("Report temporaneamente non disponibili");
+    expect(screen.queryByText("Ancora nessun report pubblicato")).not.toBeInTheDocument();
+  });
+
   it("shows the empty state when there are no published reports", () => {
     renderWithProviders(<Monitoraggio />);
     expect(
