@@ -4,6 +4,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Publication } from "@workspace/api-client-react";
@@ -589,6 +590,16 @@ describe("archivio pubblico delle delibere", () => {
       ).size,
     ).toBe(45);
     expect(paginateDelibere(items, 99, 20).currentPage).toBe(3);
+  });
+
+  it("rimanda all’avviso comunale sui due portali senza nascondere l’Albo ufficiale", () => {
+    render(<Delibere />);
+
+    const coverage = screen.getByRole("region", { name: "Copertura dell'archivio" });
+    expect(within(coverage).getByRole("link", { name: "Albo ufficiale" })).toBeVisible();
+    expect(within(coverage).getByRole("link", { name: "Dove cercare sui portali del Comune" }))
+      .toHaveAttribute("href", "https://www.comune.lamezia-terme.cz.it/it/page/amministrazione-trasparente");
+    expect(within(coverage).getByText(/Comune rimanda alla piattaforma precedente/)).toBeVisible();
   });
 
   it("mostra subito il fallback statico e sposta il focus dopo la paginazione", async () => {

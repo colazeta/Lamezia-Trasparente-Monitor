@@ -260,7 +260,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
               <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                 Parametri
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {endpoint.parameters.map((param) => {
                   const type = Array.isArray(param.schema?.type)
                     ? param.schema?.type.join(" | ")
@@ -384,7 +384,7 @@ function TransparencyDatasetCard({
         </div>
         <CoverageBadge value={dataset.coverageStatus} />
       </div>
-      <dl className="grid gap-3 text-sm sm:grid-cols-2">
+      <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
         <div>
           <dt className="font-semibold text-foreground">Fonte</dt>
           <dd className="mt-1 text-muted-foreground">{dataset.sourceNote}</dd>
@@ -509,7 +509,7 @@ export function Sviluppatori() {
   }, [endpoints, spec]);
 
   return (
-    <div className="container mx-auto max-w-5xl px-4 py-8 md:py-12">
+    <div className="container mx-auto min-w-0 max-w-5xl px-4 py-8 [overflow-wrap:anywhere] md:py-12">
       {/* Header */}
       <div data-tour="api-intro" className="mb-6">
         <span className="eyebrow text-primary">
@@ -529,7 +529,7 @@ export function Sviluppatori() {
       </div>
 
       {/* Quick links */}
-      <div className="mb-8 grid gap-3 sm:grid-cols-3">
+      <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="flex flex-col gap-2 rounded-xl border border-card-border bg-muted/30 p-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <FileJson className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -603,7 +603,7 @@ export function Sviluppatori() {
           </p>
         </div>
 
-        <div className="mb-5 grid gap-3 md:grid-cols-3">
+        <div className="mb-5 grid grid-cols-1 gap-3 md:grid-cols-3">
           <div className="rounded-xl border border-border bg-background/70 p-4">
             <h3 className="text-sm font-semibold text-foreground">
               Dato ufficiale
@@ -659,7 +659,7 @@ export function Sviluppatori() {
           </Link>
         </div>
 
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-4">
           {TRANSPARENCY_DATASETS.map((dataset) => (
             <TransparencyDatasetCard
               key={dataset.datasetName}
@@ -668,7 +668,7 @@ export function Sviluppatori() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="rounded-xl border border-border bg-background/70 p-4">
             <h3 className="font-display text-base font-bold tracking-tight">
               Esempio REST minimale
@@ -764,7 +764,7 @@ export function Sviluppatori() {
         <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
           Metadati DCAT-AP_IT (JSON-LD)
         </h3>
-        <div className="mb-6 grid gap-3 sm:grid-cols-2">
+        <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {DCAT_ENDPOINTS.map((ep) => (
             <CkanCard key={ep.example} ep={ep} />
           ))}
@@ -773,7 +773,7 @@ export function Sviluppatori() {
         <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
           API CKAN (Action API)
         </h3>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {CKAN_ENDPOINTS.map((ep) => (
             <CkanCard key={ep.example} ep={ep} />
           ))}

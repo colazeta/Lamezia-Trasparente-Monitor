@@ -1,7 +1,10 @@
 import { ExternalLink } from "lucide-react";
 
-const WASTE_ISPRA_SOURCE =
-  "https://www.catasto-rifiuti.isprambiente.it/index.php?aa=2024&nomecom=Lamezia+Terme&nomeprov=Catanzaro&nomereg=Calabria&pg=detComune&providb=079&regid=18079160&regidb=18";
+import { ispraWasteSnapshot as waste } from "@/data/ispraWasteSnapshot";
+
+const percent = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tonnes = new Intl.NumberFormat("it-IT", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const sourceDate = new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" });
 const WASTE_OPERATOR_REPORT =
   "https://www.lameziamultiservizi.it/wp-content/uploads/Relazione-sulla-gestione-2025-.pdf#page=12";
 
@@ -143,17 +146,24 @@ export function WasteSourceReferences() {
         </div>
       </div>
       <h3 className="border-t border-border pt-3 text-sm font-semibold">Dati sulla raccolta</h3>
+      <p className="mt-2 text-sm text-foreground">
+        <strong className="text-base">{percent.format(waste.current.percent)}% di raccolta differenziata nel {waste.current.year}</strong>
+        {" "}secondo il Catasto ISPRA, contro il {percent.format(waste.previous.percent)}% nel {waste.previous.year}.
+      </p>
       <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-        ISPRA pubblica la serie comunale. Lamezia Multiservizi riporta
-        separatamente i dati del gestore per il 2025. Non usare il dato
-        del gestore per prolungare la serie ISPRA: i criteri di calcolo
-        non sono documentati come equivalenti.
+        Nel {waste.current.year}: {tonnes.format(waste.current.separatedTonnes)} t differenziate su{" "}
+        {tonnes.format(waste.current.urbanTonnes)} t di rifiuti urbani.
+        Non usare il dato del gestore per prolungare la serie ISPRA: i criteri
+        di calcolo non sono documentati come equivalenti.
+      </p>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Verificato il <time dateTime={waste.retrievedOn}>{sourceDate.format(new Date(waste.retrievedOn))}</time>.
       </p>
       <ul className="mt-2">
         <li>
           <a
             className={LINK_CLASS}
-            href={WASTE_ISPRA_SOURCE}
+            href={waste.sourceUrl}
           >
             Serie comunale nel Catasto ISPRA
             <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
