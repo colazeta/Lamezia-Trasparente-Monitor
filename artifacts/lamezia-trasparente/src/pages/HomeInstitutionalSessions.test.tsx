@@ -12,14 +12,21 @@ import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed
 describe("HomeInstitutionalSessions", () => {
   const afterLastNotice = Date.parse("2026-12-12T08:00:00+01:00");
 
-  it("uses a single archive action and protects the meaning of an empty calendar", () => {
+  it("uses a single archive action and separates future convocations from the archive", () => {
     const afterCalendar = Date.parse("2026-12-19T08:00:00+01:00");
     render(<HomeSessions now={afterCalendar} />);
-    expect(screen.getByText(/Potrebbero esserci altre sedute in programma/)).toBeVisible();
+    const upcoming = screen.getByRole("region", {
+      name: "Prossime convocazioni documentate",
+    });
+    expect(
+      upcoming.querySelector(
+        'a[href="/convocazioni/albo-2026-294864-commissione-i-2026-12-21"]',
+      ),
+    ).toBeVisible();
+    expect(within(upcoming).getByText("09:30")).toBeVisible();
     expect(document.querySelectorAll('a[href="/convocazioni"]')).toHaveLength(1);
     expect(document.querySelectorAll(".civic-archive .civic-date-stamp")).toHaveLength(2);
-    expect(screen.getByRole("heading", { name: "VI Commissione" })).toBeVisible();
-    expect(screen.getByText("12:00")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "V Commissione" })).toBeVisible();
   });
 
   it("shows the calendar linked to publication 2026/4054 before its first meetings", () => {
