@@ -87,6 +87,23 @@ async function failureStage(run: Run, read: Read) {
   return "fase da verificare";
 }
 
+async function hasAlboReading(run: Run, read: Read): Promise<boolean> {
+  try {
+    const { jobs } = (await read(`runs/${run.id}/jobs`)) as {
+      jobs: { steps: { name: string; conclusion: string }[] }[];
+    };
+    return jobs.some((job) =>
+      job.steps.some(
+        (step) =>
+          step.name === "Fetch current aggregate counts from the official Albo" &&
+          step.conclusion === "success",
+      ),
+    );
+  } catch {
+    return false;
+  }
+}
+
 export async function inspect(
   [id, label, limit]: Feed,
   now: number,
@@ -126,7 +143,17 @@ export async function inspect(
         return { label, state: "In attesa del primo ciclo", alert: false };
     }
     const completed = runs.filter((r) => r.status === "completed");
-    const success = completed.find((r) => r.conclusion === "success");
+    const successful = completed.filter((r) => r.conclusion === "success");
+    let success: Run | undefined = successful[0];
+    if (id === "albo-ingestion") {
+      success = undefined;
+      for (const candidate of successful) {
+        if (await hasAlboReading(candidate, read)) {
+          success = candidate;
+          break;
+        }
+      }
+    }
     const row = { label, latest, success };
     if (!latest || now - Date.parse(latest.created_at) > limit * hour)
       return {
@@ -157,19 +184,8 @@ export async function inspect(
     }
     if (latest.status !== "completed")
       return { ...row, state: "In corso", alert: false };
-    if (id === "albo-ingestion") {
-      const { jobs } = (await read(`runs/${latest.id}/jobs`)) as {
-        jobs: { steps: { name: string; conclusion: string }[] }[];
-      };
-      const step = jobs
-        .flatMap((j) => j.steps)
-        .find(
-          (s) =>
-            s.name === "Fetch current aggregate counts from the official Albo",
-        );
-      if (step?.conclusion !== "success")
-        return { ...row, state: "Lettura Albo non confermata", alert: true };
-    }
+    if (id === "albo-ingestion" && success?.id !== latest.id)
+      return { ...row, state: "Lettura Albo non confermata", alert: true };
     return { ...row, state: "Ciclo riuscito", alert: false };
   } catch {
     return {
