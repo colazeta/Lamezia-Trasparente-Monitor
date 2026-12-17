@@ -551,6 +551,30 @@ test("a skipped reading is not a successful Albo observation", async () => {
   );
   assert.equal(row.alert, true);
   assert.match(row.state, /non confermata/);
+  assert.equal(row.success, undefined);
+});
+
+test("Albo keeps the last confirmed reading behind a skipped run", async () => {
+  const prior = { ...success, id: success.id + 1, created_at: at(8) };
+  const row = await inspect(feeds[0], moment, async (path) =>
+    path.endsWith("/jobs")
+      ? {
+          jobs: [
+            {
+              steps: [
+                {
+                  name: "Fetch current aggregate counts from the official Albo",
+                  conclusion: path.includes(`/${prior.id}/`) ? "success" : "skipped",
+                },
+              ],
+            },
+          ],
+        }
+      : { workflow_runs: [success, prior] },
+  );
+  assert.equal(row.latest?.id, success.id);
+  assert.equal(row.success?.id, prior.id);
+  assert.equal(row.alert, true);
 });
 
 test("metadata failures are isolated, private error text never reaches the register", async () => {
