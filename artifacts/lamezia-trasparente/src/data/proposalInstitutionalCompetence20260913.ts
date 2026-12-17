@@ -80,6 +80,28 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+"una-casa-per-tutti-rifinanziamento-sunia-cgil-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — capofila dell’Ambito Territoriale Sociale",
+    "level": "municipal",
+    "sourceLabel": "Comune — avviso Una Casa per Tutti, 15 dicembre 2026",
+    "sourceUrl": "https://comune.lamezia-terme.cz.it/it/news/avviso-pubblico-una-casa-per-tutti-2097235"
+  },
+  "note": "L’avviso documenta le liquidazioni a cura dell’Ambito e la dipendenza dai successivi trasferimenti regionali. Verificato il ruolo operativo del Comune capofila e dell’Ambito per il pagamento, non il potere di rifinanziare la misura né le competenze sul recupero degli alloggi. Nessuna inferenza dal destinatario; l’avviso precede la richiesta."
+},
+"spesa-festivita-tari-progetto-civico-italia-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme",
+    "level": "municipal",
+    "sourceLabel": "Comune — riapertura termini riduzioni TARI, 3 agosto 2026",
+    "sourceUrl": "https://comune.lamezia-terme.cz.it/it/news/115171/riaperti-i-termini-di-presentazione-di-agevolazione-delle-riduzioni-tari"
+  },
+  "note": "L’avviso richiama la deliberazione consiliare n. 64 del 30 luglio e l’art. 23 del regolamento TARI: documenta un procedimento comunale sulle riduzioni. Non accerta la fattibilità della specifica estensione né la disponibilità o riallocabilità delle risorse delle festività. Non è una risposta alla proposta."
+},
 "trasporto-scolastico-accessibile-progetto-civico-italia-2026": {
   "status": "partially_verified",
   "primaryAuthority": {
