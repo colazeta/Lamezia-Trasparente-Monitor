@@ -95,6 +95,9 @@ const AirTrafficDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/AirTrafficDatasetCard"))
     .AirTrafficDatasetCard,
 }));
+const BoneMarrowDonationDatasetCard = lazy(async () => ({
+  default: (await import("@/components/opendata/BoneMarrowDonationDatasetCard")).BoneMarrowDonationDatasetCard,
+}));
 const ClimateTerritoryDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/ClimateTerritoryDatasetCard"))
     .ClimateTerritoryDatasetCard,
@@ -893,6 +896,8 @@ function DatasetDetailView({
           <ForeignResidentsDatasetCard />
         ) : item.dataset.detailKind === "families-children" ? (
           <FamiliesChildrenDatasetCard />
+        ) : item.dataset.detailKind === "bone-marrow-donation" ? (
+          <BoneMarrowDonationDatasetCard />
         ) : item.dataset.detailKind === "household-composition-2023" ? (
           <HouseholdCompositionDatasetCard title={item.dataset.label} />
         ) : (

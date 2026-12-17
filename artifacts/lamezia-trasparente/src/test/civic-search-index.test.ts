@@ -19,7 +19,7 @@ describe("civic search index", () => {
 
     expect(kinds.persona).toBeGreaterThan(30);
     expect(kinds.organo).toBeGreaterThanOrEqual(10);
-    expect(kinds.dataset).toBe(10);
+    expect(kinds.dataset).toBe(11);
     expect(new Set(CIVIC_SEARCH_INDEX.map((item) => item.id)).size).toBe(
       CIVIC_SEARCH_INDEX.length,
     );
