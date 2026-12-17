@@ -133,13 +133,51 @@
     "active_resident_donors": null,
     "new_resident_donors": null,
     "resident_first_donations": null,
-    "reason": "Dati comunali per residenza non reperiti nelle fonti consultate; null non equivale a zero.",
+    "reason": "Dati comunali per residenza non reperiti nelle fonti consultate; null non equivale a zero. Le campagne documentate o annunciate non misurano il reclutamento.",
     "recruitment_site": {
       "name": "Servizio Trasfusionale, Ospedale Giovanni Paolo II",
       "address": "Via Perugini 1, Lamezia Terme",
       "source_url": "https://ibmdr.galliera.it/la-rete/poli-di-reclutamento",
       "verified_on": "2026-12-17"
-    }
+    },
+    "campaigns": [
+      {
+        "start": "2021-09-20",
+        "end": "2021-09-24",
+        "venue": "Ospedale Giovanni Paolo II",
+        "kind": "Open day per iscrizioni IBMDR",
+        "status": "annunciato",
+        "source_url": "https://admo.it/match-it-now-2021/",
+        "new_donors": null
+      },
+      {
+        "start": "2022-11-26",
+        "end": "2022-11-26",
+        "venue": "Liceo Galilei",
+        "kind": "Incontro di sensibilizzazione con studenti",
+        "status": "documentato",
+        "source_url": "https://www.lametino.it/ultimora/lamezia-incontro-con-i-volontari-dell-associazione-donatori-midollo-osseo-al-liceo-galilei.html",
+        "new_donors": null
+      },
+      {
+        "start": "2022-12-02",
+        "end": "2022-12-02",
+        "venue": "ITE Valentino De Fazio",
+        "kind": "Incontro di sensibilizzazione con studenti",
+        "status": "documentato",
+        "source_url": "https://www.lametino.it/ultimora/lamezia-l-importanza-della-donazione-per-la-collettivita-studenti-istituto-valentino-de-fazio-incontrano-associazione-admo.html",
+        "new_donors": null
+      },
+      {
+        "start": "2025-05-06",
+        "end": "2025-05-06",
+        "venue": "ITE Valentino De Fazio",
+        "kind": "AnDiaMO a scuola con ADMO",
+        "status": "annunciato",
+        "source_url": "https://admo.it/soci/",
+        "new_donors": null
+      }
+    ]
   },
   "update_policy": "Verifica editoriale annuale del nuovo rapporto IBMDR e degli elenchi istituzionali. Nessuna raccolta di dati individuali."
 }

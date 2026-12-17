@@ -51,6 +51,18 @@ export function BoneMarrowDonationDatasetCard() {
         <p className="mt-2 text-sm text-muted-foreground">Polo di reclutamento: {snapshot.local.recruitment_site.name}, {snapshot.local.recruitment_site.address}.</p>
         <a className="inline-flex min-h-11 items-center text-sm text-primary underline" href={snapshot.local.recruitment_site.source_url}>Elenco ufficiale dei poli IBMDR</a>
       </section>
+      <details className="rounded-lg border border-border px-4">
+        <summary className="min-h-11 cursor-pointer content-center font-semibold">Iniziative locali rintracciate ({snapshot.local.campaigns.length})</summary>
+        <p className="text-sm text-muted-foreground">Inventario parziale di eventi annunciati o documentati; nessun conteggio di nuovi iscritti pubblicato nelle fonti citate.</p>
+        <ul className="divide-y divide-border">
+          {snapshot.local.campaigns.map((event) => (
+            <li key={event.start} className="py-3 text-sm">
+              <a className="text-primary underline" href={event.source_url}>{event.start}{event.end !== event.start ? ` – ${event.end}` : ""} · {event.venue}</a>
+              <p>{event.kind} · {event.status}</p>
+            </li>
+          ))}
+        </ul>
+      </details>
       <p className="text-sm text-muted-foreground">I tassi descrivono il reclutamento e le donazioni, non la solidarietà individuale. I denominatori sono diversi; il confronto non dimostra le cause delle differenze. Abruzzo e Molise sono accorpati dalla fonte.</p>
       <a className="inline-flex min-h-11 items-center text-sm text-primary underline" href={snapshot.source.url}>Fonte: IBMDR, Annual Report 2025, pp. 3 e 8</a>
     </section>

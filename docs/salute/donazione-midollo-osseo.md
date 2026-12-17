@@ -17,3 +17,14 @@ Alla nuova edizione annuale, verificare manualmente annualità, definizioni, den
 ## Dati da richiedere (non ancora richiesti)
 
 Al Registro regionale IBMDR presso GOM Reggio Calabria: conteggi annuali per comune di residenza, almeno 2019–2025; nuovi iscritti, attivi al 31 dicembre, usciti, prime donazioni, e per polo di reclutamento conteggi separati. Chiedere classi d'età ampie e aggregazioni sicure per le celle piccole; evitare incroci che rendano identificabili persone. Chiedere condizioni di riuso e definizione della residenza. Solo dopo ottenere denominatori ISTAT equivalenti (18–35 flussi; 18–55 stock), calcolare tassi comunali. Eventuali campagne: inventario distinto di iniziative pubbliche con data e fonte.
+
+## Ricerca pubblica locale (17 dicembre 2026)
+
+- [ASP Catanzaro, associazioni area sanitaria](https://www.asp.cz.it/associazioni-area-sanitaria/) documenta la presenza associativa, non la popolazione iscritta.
+- [ADMO, Match it now 2021](https://admo.it/match-it-now-2021/) annuncia un open day a Lamezia (20–24 settembre).
+- Due incontri scolastici risultano svolti il 26 novembre e 2 dicembre 2022; [Liceo Galilei](https://www.lametino.it/ultimora/lamezia-incontro-con-i-volontari-dell-associazione-donatori-midollo-osseo-al-liceo-galilei.html), [ITE De Fazio](https://www.lametino.it/ultimora/lamezia-l-importanza-della-donazione-per-la-collettivita-studenti-istituto-valentino-de-fazio-incontrano-associazione-admo.html).
+- [ADMO, calendario pubblicato](https://admo.it/soci/) annuncia un incontro a De Fazio il 6 maggio 2025; non attesta l'esito.
+- Il progetto [SCUola di Dono in Calabria, seconda edizione](https://www.avis.it/wp-content/uploads/2024/12/Allegato-A-SCUola-di-Dono-in-Calabria-Seconda-edizione.pdf) descrive animazione e supporto al reclutamento, non pubblica conteggi comunali di iscritti IBMDR. Non confondere AVIS con IBMDR.
+- Comunicazioni su singole donazioni non costituiscono un censimento e non sono ripubblicate con nominativi.
+
+I quattro eventi costituiscono un inventario parziale, non un conteggio esaustivo. Nessuna richiesta formale inviata. Non dedurre numeri locali dai tassi regionali.

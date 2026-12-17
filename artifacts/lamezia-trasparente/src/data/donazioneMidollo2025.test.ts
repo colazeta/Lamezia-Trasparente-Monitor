@@ -16,5 +16,7 @@ describe("IBMDR 2025 snapshot", () => {
     expect(snapshot.local.new_resident_donors).toBeNull();
     expect(snapshot.local.resident_first_donations).toBeNull();
     expect(snapshot.local.istat_code).toBe("079160");
+    expect(snapshot.local.campaigns).toHaveLength(4);
+    expect(snapshot.local.campaigns.every((event) => event.new_donors === null)).toBe(true);
   });
 });
