@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(97);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(100);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -809,6 +809,38 @@ describe("councilSessionV0", () => {
     );
   });
 
+  it("materializes the V Commission session of 17 December from publication 2026/4141", () => {
+    const session = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-294084-commissione-v-2026-12-17",
+    );
+
+    expect(session?.scheduledAt.value).toBe("2026-12-17T09:30:00+01:00");
+    expect(session?.agenda.value).toEqual([
+      "Riordino e ampliamento dei cimiteri cittadini. Audizione dell'assessore Gennaro Gianturco.",
+    ]);
+    expect(session?.sessionStatus.value).toBe("non_verificata");
+    expect(session?.provenance).toMatchObject({
+      publicationNumber: "2026/4141",
+      documentSha256:
+        "9f0e30f09dcb86dd0576f6480a8f3efb5237163474fbe294c77f24e943eb559b",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/9f0e30f09dcb86dd0576f6480a8f3efb5237163474fbe294c77f24e943eb559b.pdf",
+    });
+    expect(session?.provenance?.sourceUrl).toContain("/display/294084");
+    expect(session?.provenance?.documentUrl).toContain("id=757398");
+    expect(session?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-17T17:31:41+01:00",
+        articles: [],
+        media: [],
+      }),
+    );
+    expect(session?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*2026\/4141.*17 dicembre 2026.*non esclude pubblicazioni successive/is,
+    );
+  });
+
   it("materializes the V and VI Commission sessions of 16–18 December from the official notices", () => {
     const commissionV = findCouncilSessionV0ReviewedRecord(
       "albo-2026-293623-commissione-v-2026-12-16",
@@ -857,21 +889,94 @@ describe("councilSessionV0", () => {
         archivedDocumentUrl:
           "/data/public/albo/documents/2026/a34bfe2e13668be3fe13cd2c347788fcdde981139315eb9ee146381f234d1140.pdf",
       });
-      expect(session?.contextResearch).toEqual(
-        expect.objectContaining({
-          status: "checked_no_match",
-          checkedAt: "2026-12-15T23:31:46+01:00",
-          articles: [],
-          media: [],
-        }),
-      );
+      expect(session?.contextResearch.media).toEqual([]);
     }
+    expect(commissionVI17?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "reviewed_matches",
+        checkedAt: "2026-12-17T17:31:41+01:00",
+        articles: [
+          expect.objectContaining({
+            publisher: "il Lametino",
+            publishedAt: "2026-12-17",
+            relationship: "same_session",
+          }),
+          expect.objectContaining({
+            publisher: "LameziaTerme.it",
+            publishedAt: "2026-12-17T15:24:00+01:00",
+            relationship: "same_session",
+          }),
+        ],
+      }),
+    );
+    expect(commissionVI18?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-17T17:31:41+01:00",
+        articles: [],
+      }),
+    );
     expect(commissionV?.contextResearch.searchNote).toMatch(
       /Parallel Search.*2026\/4134.*16 dicembre 2026.*non esclude pubblicazioni successive/is,
     );
     expect(commissionVI17?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*2026\/4135.*17 e 18 dicembre 2026.*non esclude pubblicazioni successive/is,
+      /Parallel Search.*pagine originali.*VI Commissione.*Gelateria Condivisa.*same_session.*non costituiscono conferme indipendenti/is,
     );
+    expect(commissionVI18?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*2026\/4135.*18 dicembre 2026.*non esclude pubblicazioni successive/is,
+    );
+  });
+
+  it("materializes the new I and V Commission sessions from publications 2026/4187 and 2026/4186", () => {
+    const commissionI = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-294864-commissione-i-2026-12-21",
+    );
+    const commissionV = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-294863-commissione-v-2026-12-18",
+    );
+
+    expect(commissionI?.scheduledAt.value).toBe("2026-12-21T09:30:00+01:00");
+    expect(commissionI?.agenda.value).toEqual([
+      "Prot. n. 97924 del 15 dicembre 2026 della consigliera Maria Lucia Raso: carenza di organico della Polizia Locale.",
+    ]);
+    expect(commissionI?.provenance).toMatchObject({
+      publicationNumber: "2026/4187",
+      documentSha256:
+        "ac9dbb5764536c81832ad1332003681e0bb92432a00ac889fc79d9792ab9afea",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/ac9dbb5764536c81832ad1332003681e0bb92432a00ac889fc79d9792ab9afea.pdf",
+    });
+    expect(commissionI?.provenance?.sourceUrl).toContain("/display/294864");
+    expect(commissionI?.provenance?.documentUrl).toContain("id=759204");
+
+    expect(commissionV?.scheduledAt.value).toBe("2026-12-18T09:30:00+01:00");
+    expect(commissionV?.agenda.value?.join(" ")).toMatch(
+      /lotto n\. 81.*Piano P\.I\.P\..*contrada Rotoli.*CARGOM & SERVICES.*convenzione urbanistica attuativa/is,
+    );
+    expect(commissionV?.provenance).toMatchObject({
+      publicationNumber: "2026/4186",
+      documentSha256:
+        "deae9fb202328f7bc77037f4c5f8190ed97c39a20e111be29a6c03f97dae9e52",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/deae9fb202328f7bc77037f4c5f8190ed97c39a20e111be29a6c03f97dae9e52.pdf",
+    });
+    expect(commissionV?.provenance?.sourceUrl).toContain("/display/294863");
+    expect(commissionV?.provenance?.documentUrl).toContain("id=759203");
+
+    for (const session of [commissionI, commissionV]) {
+      expect(session?.sessionStatus.value).toBe("non_verificata");
+      expect(session?.contextResearch).toEqual(
+        expect.objectContaining({
+          status: "checked_no_match",
+          checkedAt: "2026-12-17T17:31:41+01:00",
+          articles: [],
+          media: [],
+        }),
+      );
+      expect(session?.contextResearch.searchNote).toMatch(
+        /Parallel Search.*pubblicazione Albo 2026\/418[67].*non esclude pubblicazioni successive/is,
+      );
+    }
   });
 
   it("materializes the II Commission agenda integration without inferring the session date", () => {

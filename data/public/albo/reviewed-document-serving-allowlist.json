@@ -1,6 +1,6 @@
 {
   "schema_version": "albo-reviewed-document-serving.v1",
-  "reviewed_at": "2026-12-15T23:31:46+01:00",
+  "reviewed_at": "2026-12-17T17:31:41+01:00",
   "source": "Albo Pretorio online del Comune di Lamezia Terme (piattaforme Tinnvision e Trasparenza Valutazione Merito)",
   "source_url": "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio",
   "known_limits": [
@@ -358,6 +358,30 @@
       "review_status": "approved_public_civic_document",
       "evidence_ref": "docs/data-sources/council-and-commission-sessions.md",
       "reason": "Calendario istituzionale revisionato e usato come fonte delle sedute della VI Commissione del 17 e 18 dicembre 2026."
+    },
+    {
+      "storage_path": "data/public/albo/documents/2026/9f0e30f09dcb86dd0576f6480a8f3efb5237163474fbe294c77f24e943eb559b.pdf",
+      "sha256": "9f0e30f09dcb86dd0576f6480a8f3efb5237163474fbe294c77f24e943eb559b",
+      "source_publication_number": "2026/4141",
+      "review_status": "approved_public_civic_document",
+      "evidence_ref": "docs/data-sources/council-and-commission-sessions.md",
+      "reason": "Convocazione istituzionale revisionata e usata come fonte della seduta della V Commissione del 17 dicembre 2026; copia immutabile acquisita dall'allegato originale dell'Albo."
+    },
+    {
+      "storage_path": "data/public/albo/documents/2026/deae9fb202328f7bc77037f4c5f8190ed97c39a20e111be29a6c03f97dae9e52.pdf",
+      "sha256": "deae9fb202328f7bc77037f4c5f8190ed97c39a20e111be29a6c03f97dae9e52",
+      "source_publication_number": "2026/4186",
+      "review_status": "approved_public_civic_document",
+      "evidence_ref": "docs/data-sources/council-and-commission-sessions.md",
+      "reason": "Convocazione istituzionale revisionata e usata come fonte della seduta della V Commissione del 18 dicembre 2026; copia immutabile acquisita dall'allegato originale dell'Albo."
+    },
+    {
+      "storage_path": "data/public/albo/documents/2026/ac9dbb5764536c81832ad1332003681e0bb92432a00ac889fc79d9792ab9afea.pdf",
+      "sha256": "ac9dbb5764536c81832ad1332003681e0bb92432a00ac889fc79d9792ab9afea",
+      "source_publication_number": "2026/4187",
+      "review_status": "approved_public_civic_document",
+      "evidence_ref": "docs/data-sources/council-and-commission-sessions.md",
+      "reason": "Convocazione istituzionale revisionata e usata come fonte della seduta della I Commissione del 21 dicembre 2026; copia immutabile acquisita dall'allegato originale dell'Albo."
     }
   ]
 }

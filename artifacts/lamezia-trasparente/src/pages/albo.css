@@ -15,7 +15,7 @@
 
 .albo-actions {
   display: grid;
-  gap: 0.1rem 0.5rem;
+  gap: 0.5rem;
   grid-template-columns: auto auto;
   align-items: center;
 }
@@ -87,14 +87,6 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-}
-
-.albo-overview > section > div:first-child {
-  flex-direction: column;
-  gap: 0;
-}
-.albo-overview > section > div:first-child a {
-  font-size: 0.875rem;
 }
 
 .albo-overview [role="status"] {
@@ -339,6 +331,7 @@
     font-size: 0.8rem;
   }
   .albo-overview {
+    gap: 0.3rem;
     padding-bottom: 0.25rem;
   }
 }
@@ -349,7 +342,7 @@
 
   .albo-actions {
     justify-content: stretch;
-    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
   .albo-actions a {
     font-size: 0.83rem;

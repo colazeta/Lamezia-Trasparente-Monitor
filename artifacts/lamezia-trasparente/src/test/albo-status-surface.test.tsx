@@ -30,7 +30,7 @@ describe("Albo Pretorio source status surface", () => {
     ).toHaveAttribute("href", ALBO_OPERATIONAL_STATUS.source_url);
 
     const currentHeading = screen.getByRole("heading", {
-      name: "Albo corrente: rilevazione del monitor",
+      name: "Albo corrente",
     });
     expect(currentHeading.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const currentPanel = within(currentHeading.closest("section")!);

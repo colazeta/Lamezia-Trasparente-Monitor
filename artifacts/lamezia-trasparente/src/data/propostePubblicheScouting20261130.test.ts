@@ -780,3 +780,116 @@ describe("Scouting 14 dicembre — Treno dei Due Mari", () => {
     expect(isProposalGeoreferenced(id)).toBe(false);
   });
 });
+
+
+describe("Scouting 17 dicembre — casa, bilancio, strade e fauna", () => {
+  const cases = [
+  {
+    "id": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026",
+    "primary": "2",
+    "secondary": [
+      "5",
+      "9"
+    ],
+    "recipient": "Regione Calabria, Comune di Lamezia Terme e Ambito Territoriale Sociale di Lamezia Terme",
+    "promoterId": "sunia-cgil-area-vasta-calabria",
+    "source": "https://www.lameziaterme.it/lamezia-una-trentina-di-famiglie-idonee-ancora-senza-contributo-per-affitto/",
+    "count": 5,
+    "area": "intera_citta",
+    "scope": "citywide",
+    "assessment": "partially_verified"
+  },
+  {
+    "id": "spesa-festivita-tari-progetto-civico-italia-2026",
+    "primary": "9",
+    "secondary": [
+      "2",
+      "10"
+    ],
+    "recipient": "Amministrazione comunale",
+    "promoterId": "progetto-civico-italia-lamezia",
+    "source": "https://www.lameziaterme.it/lamezia-cristiano-progetto-civico-italia-bene-concerti-in-piazza-in-piano-di-rientro-non-serviva-strafare/",
+    "count": 4,
+    "area": "intera_citta",
+    "scope": "citywide",
+    "assessment": "partially_verified"
+  },
+  {
+    "id": "via-scalfaro-ripristino-cristiano-villella-2026",
+    "primary": "4",
+    "secondary": [
+      "8"
+    ],
+    "recipient": "Sindaco e Amministrazione comunale",
+    "promoterId": "massimo-cristiano-carmine-villella-futuro-nazionale",
+    "source": "https://www.lameziaterme.it/via-scalfaro-una-vergogna-nel-cuore-di-sambiase-strada-dissestata-da-quattro-mesi/",
+    "count": 3,
+    "area": "sambiase",
+    "scope": "area",
+    "assessment": "not_assessed"
+  },
+  {
+    "id": "cinghiali-tavolo-interistituzionale-vitale-2026",
+    "primary": "11",
+    "secondary": [
+      "8"
+    ],
+    "recipient": "Amministrazione comunale",
+    "promoterId": "annita-vitale",
+    "source": "https://www.lameziaterme.it/lamezia-annita-vitale-ancora-cinghiali-ancora-emergenza/",
+    "count": 3,
+    "area": "intera_citta",
+    "scope": "citywide",
+    "assessment": "not_assessed"
+  }
+];
+  it("preserva il catalogo ufficiale integrale e l'unicità degli ID", () => {
+    const catalogue = getAllPaPublicServiceSubjects();
+    expect(catalogue).toHaveLength(15);
+    expect(new Set(catalogue.map(x=>x.code)).size).toBe(15);
+    catalogue.forEach(x=>expect(x.label && x.uri && x.schemeUri && x.authority).toBeTruthy());
+    expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+  });
+  for (const c of cases) {
+    it("verifica il percorso completo di "+c.id, () => {
+      const matches = PUBLIC_PROPOSALS.filter(p=>p.id===c.id);
+      expect(matches).toHaveLength(1);
+      const p=matches[0]!;
+      expect(p.promoterId).toBe(c.promoterId);
+      expect(p.sourceUrl).toBe(c.source);
+      expect(p.institutionalRecipient).toBe(c.recipient);
+      expect(p.firstSeen).toBe("2026-12-16");
+      expect(p.lastUpdated).toBe("2026-12-16");
+      expect(p.status).toBe("proposta_emersa");
+      expect(p.events.map(e=>e.type)).toEqual(["emersione"]);
+      expect(p.events[0]?.sourceUrl).toBe(c.source);
+      expect(p.linkedActs).toHaveLength(0);
+      expect(getCanonicalProposalPresentationIds()).toContain(c.id);
+      const canonical=getCanonicalProposalPresentation(p);
+      expect(canonical.proposalId).toBe(c.id);
+      expect(canonical.request).toBeTruthy();
+      expect(canonical.measures).toHaveLength(c.count);
+      expect(getProposalPrimaryPaSubject(p).code).toBe(c.primary);
+      expect(getProposalPrimaryPaSubject(p).source).toBe("schema.gov.it / AgID");
+      expect(getProposalSecondaryPaSubjects(p).map(s=>s.code)).toEqual(c.secondary);
+      const competence=getProposalInstitutionalCompetence(p);
+      expect(competence.sourceAddressee).toBe(c.recipient);
+      expect(competence.publicAddressee).toBeTruthy();
+      expect(competence.assessmentStatus).toBe(c.assessment);
+      if(c.assessment==="not_assessed") expect(competence.primaryAuthority).toBeUndefined();
+      else expect(competence.primaryAuthority?.sourceUrl).toBeTruthy();
+      expect(getProposalInstitutionalCompetence({id:"unrelated-17-dec",institutionalRecipient:c.recipient}).assessmentStatus).toBe("not_assessed");
+      const state=getProposalInstitutionalState(p);
+      expect(state.publicState).toBe("segnalata");
+      expect(state.hasFormalization).toBe(false);
+      expect(state.implementation).toBe("none");
+      expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+      expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+      const geo=getProposalGeography(c.id)!;
+      expect(geo.scope).toBe(c.scope);
+      expect(geo.areas).toEqual([c.area]);
+      expect(geo.points).toHaveLength(0);
+      expect(isProposalGeoreferenced(c.id)).toBe(false);
+    });
+  }
+});

@@ -6,7 +6,7 @@ import { summarizeReviewedCommissions } from "@/lib/reviewedCommissionSummary";
 describe("summarizeReviewedCommissions", () => {
   it("derives the public tranche counts from the reviewed records", () => {
     expect(summarizeReviewedCommissions(councilSessionV0ReviewedRecords)).toBe(
-      "88 schede di Commissione basate sugli allegati ufficiali: 2 della I, 7 della II, 12 della III, 33 della IV, 21 della V, 12 della VI e 1 congiunta III–IV",
+      "91 schede di Commissione basate sugli allegati ufficiali: 3 della I, 7 della II, 12 della III, 33 della IV, 23 della V, 12 della VI e 1 congiunta III–IV",
     );
   });
 

@@ -378,6 +378,13 @@ describe("PNRR page static feed", () => {
       href: expect.stringMatching(/1336_prop_2025_2213_1\.pdf#page=6$/),
       description: expect.stringMatching(/941.483,69.*IVA.*non attesta l.avvenuto pagamento/i),
     });
+    expect(events.find((event) => event.id === "municipal-liquidation-sal4-anzaro-A01B55677B")).toMatchObject({
+      kind: "municipal_attachment",
+      date: "2026-12-17",
+      sourceLabel: expect.stringContaining("2111/2026"),
+      description: expect.stringMatching(/618\.903,88.*separatamente.*62\.873,21.*non attesta l.avvenuto pagamento/),
+      href: expect.stringContaining("/display/294701"),
+    });
     const milestone = (kind: string) => events.findIndex((event) => event.kind === kind);
     expect(milestone("municipal_notice")).toBeLessThan(milestone("contract_advance_liquidation"));
     expect(milestone("contract_advance_liquidation")).toBeLessThan(milestone("contract_handover"));
