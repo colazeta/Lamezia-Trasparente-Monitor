@@ -246,7 +246,9 @@ describe("CouncilSessionV0Card", () => {
         /La convocazione non prova lo svolgimento della seduta/i,
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText("Non verificato")).toBeInTheDocument();
+    expect(screen.getByText("Svolgimento da verificare")).toBeInTheDocument();
+    expect(screen.getByText("Verifica delle fonti")).toBeInTheDocument();
+    expect(screen.queryByText("Non verificato")).not.toBeInTheDocument();
     expect(
       screen.queryByText("Stato della seduta non verificato"),
     ).not.toBeInTheDocument();
