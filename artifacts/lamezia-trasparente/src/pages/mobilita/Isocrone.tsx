@@ -240,17 +240,13 @@ export function Explorer({ data }: { data: Data }) {
         stops[k].node !== source,
     )
     .sort((a, b) => best.time[stops[a].node!] - best.time[stops[b].node!]);
+  // Il filtro cambia solo la rete su cui si può salire o scendere.
+  // Origine e destinazione già scelte restano punti di confronto fissi.
   function restrict(value: boolean) {
-    patch({
-      strict: value,
-      ...(value && origin && stops[origin].quality !== "fermata"
-        ? { origin: "fs" }
-        : {}),
-      ...(value && goal.quality !== "fermata" ? { target: "terminal" } : {}),
-      extra: false,
-      model: "",
-    });
+    patch({ strict: value, extra: false, model: "" });
   }
+  const footOnly = (key: string) =>
+    strict && !!key && stops[key].quality === "riferimento";
   function chooseLine(l: string) {
     if (!l) {
       patch({ line: "", extra: false, model: "" });
@@ -298,7 +294,14 @@ export function Explorer({ data }: { data: Data }) {
           <p>Atlante della mobilità · Studio sperimentale</p>
           <h1 id="iso-title">Lamezia senza auto</h1>
         </div>
-        <button type="button" onClick={() => set(initial)}>
+        <button
+          type="button"
+          onClick={() => {
+            set(initial);
+            setSection(-1);
+          }}
+          aria-label="Ripristina"
+        >
           <RotateCcw size={15} /> Ripristina
         </button>
       </div>
@@ -315,6 +318,9 @@ export function Explorer({ data }: { data: Data }) {
             }
           >
             {!origin && <option value="">Punto sulla rete</option>}
+            {footOnly(origin) && (
+              <option value={origin}>{stops[origin].name} ≈</option>
+            )}
             {options(keys, stops)}
           </select>
         </label>
@@ -374,6 +380,7 @@ export function Explorer({ data }: { data: Data }) {
                   type="button"
                   key={limit}
                   style={{ "--ink": colors[k] } as React.CSSProperties}
+                  aria-label={limit + " minuti"}
                   aria-pressed={band === k}
                   onClick={() => patch({ band: k })}
                 >
@@ -394,6 +401,12 @@ export function Explorer({ data }: { data: Data }) {
                   : "Solo tragitti a piedi"}
             </span>
           </div>
+          {(footOnly(origin) || footOnly(s.target)) && (
+            <p className="iso-warn">
+              I luoghi indicativi già scelti restano fissi. Con il filtro attivo
+              puoi salire e scendere solo nelle fermate OSM.
+            </p>
+          )}
           {line && (
             <p className="iso-warn">
               {using.length
@@ -417,6 +430,12 @@ export function Explorer({ data }: { data: Data }) {
               <button onClick={() => patch({ extra: false })}>
                 Torna agli orari pubblicati
               </button>
+            </p>
+          )}
+          {origin && stops[origin].quality === "riferimento" && !strict && (
+            <p className="iso-warn">
+              ≈ Per la partenza usiamo una posizione indicativa di{" "}
+              {stops[origin].name}.
             </p>
           )}
           <div className="iso-stage">
@@ -485,7 +504,7 @@ export function Explorer({ data }: { data: Data }) {
                             " residenti nel 2023. " +
                             (fraction === undefined
                               ? "Stima non disponibile su questa rete."
-                              : "Circa il " +
+                              : "Stima ≈ " +
                                 number((100 * fraction) / local[1]) +
                                 "% entro " +
                                 limits[band] +
@@ -497,7 +516,9 @@ export function Explorer({ data }: { data: Data }) {
             </div>
             <aside className="iso-side">
               <div className="iso-summary" aria-live="polite">
-                <span>Residenti nelle zone a {limits[band]} min o meno</span>
+                <span>
+                  Residenti nelle zone raggiungibili in {limits[band]} min
+                </span>
                 <strong>≈ {number(Math.round(total / 10) * 10)}</strong>
                 <p>
                   {mode
@@ -514,6 +535,12 @@ export function Explorer({ data }: { data: Data }) {
                       type="button"
                       key={limit}
                       onClick={() => patch({ band: i })}
+                      aria-label={
+                        limit +
+                        " minuti, circa " +
+                        number(Math.round(people.totals[i] / 10) * 10) +
+                        " residenti"
+                      }
                       aria-pressed={band === i}
                     >
                       <span>{limit}′</span>
@@ -546,6 +573,9 @@ export function Explorer({ data }: { data: Data }) {
                     value={s.target}
                     onChange={(e) => patch({ target: e.target.value })}
                   >
+                    {footOnly(s.target) && (
+                      <option value={s.target}>{goal.name} ≈</option>
+                    )}
                     {options(keys, stops)}
                   </select>
                 </label>
