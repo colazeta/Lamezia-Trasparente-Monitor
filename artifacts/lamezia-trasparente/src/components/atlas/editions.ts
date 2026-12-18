@@ -1,4 +1,11 @@
-import { BookOpen, House, Map as MapIcon, MoonStar, Vote } from "lucide-react";
+import {
+  BusFront,
+  BookOpen,
+  House,
+  Map as MapIcon,
+  MoonStar,
+  Vote,
+} from "lucide-react";
 
 // Share destinations with the home and navigation without loading the map viewer.
 export const atlases = {
@@ -33,6 +40,14 @@ export const atlases = {
     description: "Comunali 2025 · Confini stimati",
     href: "/atlante-elettorale",
     Icon: Vote,
+  },
+  mobility: {
+    title: "Atlante della mobilità",
+    short: "Mobilità",
+    subtitle: "Lamezia Terme",
+    description: "Quanto lontano puoi arrivare a piedi e in autobus?",
+    href: "/atlante-mobilita",
+    Icon: BusFront,
   },
   night: {
     title: "Lamezia di notte",
