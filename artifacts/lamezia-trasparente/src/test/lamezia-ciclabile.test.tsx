@@ -115,6 +115,28 @@ describe("Lamezia ciclabile", () => {
     ).toBeVisible();
     expect(window.location.search).toContain("vista=accesso");
   });
+  it("makes every slope readable without interacting with the canvas, including disconnected axes", async () => {
+    window.history.replaceState(
+      {},
+      "",
+      "/lamezia-ciclabile?vista=pendenze&via=Via+Savutano",
+    );
+    vi.stubGlobal(
+      "fetch",
+      async (url: string) => new Response(source(url.split("/").pop()!)),
+    );
+    render(<LameziaCiclabile />);
+    const summary = await screen.findByText("Pendenza di ogni tratto (63)");
+    fireEvent.click(summary);
+    const tables = screen.getAllByRole("table", {
+      name: /Via Savutano · asse/,
+    });
+    expect(tables).toHaveLength(2);
+    expect(tables[0].querySelectorAll("tbody tr")).toHaveLength(10);
+    expect(tables[1].querySelectorAll("tbody tr")).toHaveLength(53);
+    expect(tables[0].querySelector("tbody tr")).toHaveTextContent("3,8%");
+    expect(tables[1].querySelector("tbody tr")).toHaveTextContent("0,7%");
+  });
   it("offers a retry instead of empty indicators after a data failure", async () => {
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<LameziaCiclabile />);

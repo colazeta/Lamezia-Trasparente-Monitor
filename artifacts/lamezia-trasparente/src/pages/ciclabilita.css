@@ -444,3 +444,27 @@
     top: 100%;
   }
 }
+
+.bike-gradients table {
+  width: 100%;
+  margin-bottom: 16px;
+  font-size: 0.79rem;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.bike-gradients caption {
+  padding: 8px 0;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-align: left;
+}
+.bike-gradients :is(th, td) {
+  padding: 7px 3px;
+  border-bottom: 1px solid var(--hair);
+  overflow-wrap: anywhere;
+}
+.bike-gradients :is(th, td):last-child {
+  text-align: right;
+  font-weight: 650;
+}

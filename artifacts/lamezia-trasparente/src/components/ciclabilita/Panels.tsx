@@ -85,6 +85,14 @@ export function Profile({ points, route }: { points: XY[]; route: Feature }) {
         min={0}
         max={points.length - 1}
         aria-label="Posizione sul percorso"
+        aria-valuetext={
+          km((p.lunghezza_m * index) / (points.length - 1)) +
+          ", quota " +
+          integer(height) +
+          " m, pendenza " +
+          decimal(grade) +
+          "%"
+        }
         value={index}
         onChange={(e) => move(+e.target.value)}
       />
@@ -427,6 +435,9 @@ export function IncidentPanel({
     </>
   );
 }
+function coordinates([lat, lon]: XY) {
+  return decimal(lat, 5) + "° N · " + decimal(lon, 5) + "° E";
+}
 export function GradePanel({
   data,
   street,
@@ -448,12 +459,46 @@ export function GradePanel({
         <>
           <div className="bike-big">{decimal(Math.max(...parts))}%</div>
           <p>Valore più alto tra i {parts.length} segmenti visualizzati.</p>
+          <details className="bike-gradients">
+            <summary>Pendenza di ogni tratto ({parts.length})</summary>
+            <small>
+              Gli estremi sono espressi in latitudine e longitudine. Una via può
+              comprendere più assi separati.
+            </small>
+            {roads.map(([name, segments], i) => (
+              <table key={i}>
+                <caption>
+                  {name} · asse {i + 1}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tratto</th>
+                    <th scope="col">Inizio e fine</th>
+                    <th scope="col">Pendenza</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {segments.map(([grade, line], j) => (
+                    <tr key={j}>
+                      <th scope="row">{j + 1}</th>
+                      <td>
+                        {coordinates(line[0])}
+                        <br />
+                        {coordinates(line[line.length - 1])}
+                      </td>
+                      <td>{decimal(grade)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ))}
+          </details>
         </>
       ) : (
         <p>
           Esplora {integer(data.grades.length)} assi con tratti di almeno 100
-          metri. Seleziona una strada per ingrandirla e tocca un tratto per
-          leggerne la pendenza.
+          metri. Seleziona una strada per leggere le pendenze di ogni tratto in
+          tabella o sulla mappa.
         </p>
       )}
       <small>
