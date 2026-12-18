@@ -348,9 +348,19 @@ export function MobilityTravelInformation({ now = new Date() }: { now?: Date } =
       <AcquafreddaRoadWorks today={today} />
       <details className="mt-3 rounded-lg border border-card-border px-3" id="opendata-mobility-project-status">
         <summary className="min-h-11 cursor-pointer content-center rounded-md text-sm font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          Percorsi pedonali e nodi di scambio: a che punto sono
+          Progetti di mobilità: a che punto sono
         </summary>
         <dl className="space-y-3 pb-2 text-sm text-muted-foreground">
+          <div>
+            <dt className="font-semibold text-foreground">Aeroporto di Lamezia: contratto di programma firmato</dt>
+            <dd>
+              ENAC e SACAL hanno firmato il <time dateTime="2026-12-17">17 dicembre 2026</time> il contratto di programma
+              2025–2028. ENAC indica circa 159 milioni di euro di investimenti programmati per Lamezia,
+              di cui circa 100 milioni da CIS Volare Calabria e soggetti terzi. La firma non documenta
+              l’avvio dei lavori o una data di apertura; il decreto interministeriale di approvazione non è stato verificato.
+            </dd>
+            <dd><a className="inline-flex min-h-11 items-center text-primary underline" href="https://comunicati.enac.gov.it/it/announcement/show/enac-e-sacal-firmano-i-contratti-di-programma-2025-2028-per-gli-aeroporti-di-lamezia-terme-e-reggio-calabria-investimenti-per-adeguamenti-infrastrutturali-e-generale-miglioramento-operativo">Comunicato ENAC n. 65/2026</a></dd>
+          </div>
           <div>
             <dt className="font-semibold text-foreground">Percorsi pedonali attrezzati: progetto finanziato</dt>
             <dd>
