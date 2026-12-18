@@ -1,4 +1,4 @@
-import { BookOpen, House, Map as MapIcon, MoonStar, Vote } from "lucide-react";
+import { BookOpen, CarFront, House, Map as MapIcon, MoonStar, Vote } from "lucide-react";
 
 // Share destinations with the home and navigation without loading the map viewer.
 export const atlases = {
@@ -25,6 +25,14 @@ export const atlases = {
     description: "Quotazioni OMI e affitti",
     href: "/atlante-territoriale?tema=casa",
     Icon: House,
+  },
+  roads: {
+    title: "Sicurezza stradale",
+    short: "Incidenti",
+    subtitle: "Lamezia Terme",
+    description: "Incidenti e tratti stradali · Copertura parziale",
+    href: "/atlante-territoriale?tema=incidenti",
+    Icon: CarFront,
   },
   elections: {
     title: "Atlante elettorale",
