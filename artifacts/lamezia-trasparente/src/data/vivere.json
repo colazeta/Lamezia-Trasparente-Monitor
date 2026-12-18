@@ -182,9 +182,30 @@
     "villetta": {
       "name": "Villetta di via Razionale",
       "area": "Lamezia Terme"
+    },
+    "palazzo-greco-stella": {
+      "name": "Palazzo Greco Stella",
+      "area": "Nicastro",
+      "address": "Piazza Salvo d’Acquisto 16"
     }
   },
   "events": [
+    {
+      "id": "mostra-viaggio-cuore-sirelli",
+      "title": "Viaggio al cuore di Sirelli. Itinerario tra i suoi colori",
+      "category": "Arte",
+      "place": "palazzo-greco-stella",
+      "start": "2026-11-27",
+      "cost": "unknown",
+      "sources": [
+        "https://calabriastraordinaria.it/en/events/calabria-design-experience",
+        "https://www.lameziaterme.it/lamezia-il-27-novembre-massimo-sirelli-inaugura-la-sua-mostra/",
+        "https://www.palazzogrecostella.com/il-palazzo/"
+      ],
+      "checked": "2026-12-18",
+      "note": "Mostra di dipinti e sculture. Verifica gli orari festivi, il costo e l’eventuale prenotazione con la sede prima di andare.",
+      "end": "2027-01-10"
+    },
     {
       "id": "3a895400c63d4083",
       "title": "Amerikatsi",
