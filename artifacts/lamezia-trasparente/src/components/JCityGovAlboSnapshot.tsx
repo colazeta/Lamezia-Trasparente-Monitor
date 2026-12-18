@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 
 import {
+  JCITYGOV_ALBO_OFFICIAL_URL,
   MUNICIPAL_ALBO_PAGE,
   JCITYGOV_ALBO_SNAPSHOT_PATH,
   jcitygovAlboSnapshotFreshness,
@@ -106,18 +107,26 @@ export function JCityGovAlboSnapshot() {
                 {DATE_FORMAT.format(new Date(snapshot.observedAt))}
               </time>
               {freshness === "stale" &&
-                ". I conteggi non sono aggiornati. Consulta l’Albo ufficiale."}
+                ". I conteggi non sono aggiornati."}
             </p>
           </>
         )}
       </div>
-      <a
-        className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary hover:underline"
-        href={MUNICIPAL_ALBO_PAGE}
-      >
-        Pagina informativa del Comune
-        <ExternalLink size={16} aria-hidden />
-      </a>
+      <div className="flex flex-col items-start gap-x-4 sm:flex-row sm:flex-wrap">
+        <a
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary underline underline-offset-2"
+          href={JCITYGOV_ALBO_OFFICIAL_URL}
+        >
+          Consulta gli atti in pubblicazione
+          <ExternalLink size={16} aria-hidden />
+        </a>
+        <a
+          className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-2"
+          href={MUNICIPAL_ALBO_PAGE}
+        >
+          Informazioni e archivi del Comune
+        </a>
+      </div>
       {showBreakdown ? (
         <dl className="mt-3 grid gap-2 sm:grid-cols-3">
           {snapshot.categoryCounts.map(({ category, count }) => (
