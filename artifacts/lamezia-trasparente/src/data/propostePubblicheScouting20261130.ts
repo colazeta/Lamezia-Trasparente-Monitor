@@ -1,6 +1,43 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
+  "id": "sanita-organici-specialistica-fdi-lamezia-2026",
+  "title": "Sanità lametina, FdI: «Più personale e servizi per l’ospedale e il territorio»",
+  "summary": "Il gruppo consiliare di Fratelli d’Italia chiede un incontro con l’ASP per definire priorità e tempi del rafforzamento della sanità lametina, destinare personale infermieristico e sociosanitario al presidio e ai servizi territoriali, potenziare gli organici medici di Urologia e tutelare la continuità di Anatomia patologica, aumentando le ore di specialistica ambulatoriale.",
+  "promoterId": "fdi-gruppo-consiliare-lamezia",
+  "promoter": "Fratelli d'Italia — gruppo consiliare di Lamezia Terme",
+  "promoterType": "forza_politica",
+  "coPromoters": [],
+  "periodLabel": "17 dicembre 2026",
+  "year": "2026",
+  "theme": "Organici ospedalieri e specialistica ambulatoriale lametina",
+  "threadId": "ospedale-organici-continuita-chirurgica",
+  "threadLabel": "Ospedale Giovanni Paolo II: organici, posti letto e continuità chirurgica",
+  "territorialArea": "Ospedale Giovanni Paolo II e servizi sanitari territoriali di Lamezia Terme",
+  "institutionalRecipient": "Vertici dell’ASP di Catanzaro",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato del gruppo consiliare FdI, 17 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/sanita-lametina-fdi-piu-personale-servizi-per-ospedale-territorio/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del gruppo del 17 dicembre è la fonte delle richieste; le assunzioni, le consistenze degli organici, il numero di sale operative e il nuovo atto aziendale citati non sono verificati come risultati di questa proposta. La scheda ASP dell’U.O. Assistenza specialistica documenta la gestione dei rapporti con specialisti e personale infermieristico; la convocazione ASP per l’incarico di direttore di Urologia del 25 novembre documenta una procedura anteriore alla proposta. Nessuna prova del potere di disporre le specifiche assegnazioni, delle risorse disponibili, di deposito, risposta, recepimento o attuazione.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-17",
+  "lastUpdated": "2026-12-17",
+  "events": [
+    {
+      "id": "sanita-organici-specialistica-fdi-lamezia-2026-emersione",
+      "date": "2026-12-17",
+      "type": "emersione",
+      "title": "Rafforzamento degli organici e della specialistica sanitaria lametina",
+      "summary": "Il gruppo consiliare di Fratelli d’Italia chiede un incontro con l’ASP per definire priorità e tempi del rafforzamento della sanità lametina, destinare personale infermieristico e sociosanitario al presidio e ai servizi territoriali, potenziare gli organici medici di Urologia e tutelare la continuità di Anatomia patologica, aumentando le ore di specialistica ambulatoriale.",
+      "sourceLabel": "LameziaTerme.it — comunicato del gruppo consiliare FdI, 17 dicembre 2026",
+      "sourceUrl": "https://www.lameziaterme.it/sanita-lametina-fdi-piu-personale-servizi-per-ospedale-territorio/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
   "id": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026",
   "title": "Lamezia, una trentina di famiglie idonee ancora senza contributo per l’affitto",
   "summary": "SUNIA-CGIL e CGIL chiedono di rifinanziare Una Casa per Tutti, completare la copertura delle domande idonee, accelerare i trasferimenti e le liquidazioni, e avviare un tavolo permanente e un piano di recupero degli alloggi pubblici.",
@@ -1134,13 +1171,13 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
     "channel": "altro",
     "sourceLabel": "Il Lametino — appello dei residenti",
     "sourceUrl": "https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html",
-    "verificationNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata.",
+    "verificationNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata. Il 17 dicembre i consiglieri Cristiano e Villella, interpellati dai residenti, riferiscono di avere inviato una nota al dirigente comunale e all’assessore per conoscenza. Il comunicato scrive via Cesarolo; conservata la denominazione Cerasolo delle fonti precedenti e di Sorical. Il sostegno dei consiglieri è un aggiornamento collegato alla stessa richiesta di ripristino, non risposta istituzionale; le ulteriori richieste di chiarimento e l’eventuale ordinanza restano attribuite ai consiglieri, non ai residenti. Nota, sopralluoghi e ripartizione delle responsabilità non verificati; nessun deposito o ripristino accertato.",
     "year": "2026",
     "status": "proposta_emersa",
     "linkedActs": [],
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-12-03",
-    "lastUpdated": "2026-12-03",
+    "lastUpdated": "2026-12-17",
     "events": [
       {
         "id": "via-cerasolo-ripristino-idrico-residenti-2026-emersione",
@@ -1150,6 +1187,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "summary": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
         "sourceLabel": "Il Lametino — appello dei residenti",
         "sourceUrl": "https://www.lametino.it/ultimora/lamezia-perdita-dacqua-in-via-cerasolo-disagi-insostenibili.html",
+        "evidenceLevel": "fonte_stampa"
+      },
+      {
+        "id": "via-cerasolo-ripristino-idrico-residenti-2026-sostegno-cristiano-villella-20261217",
+        "date": "2026-12-17",
+        "type": "aggiornamento",
+        "title": "Intervento dei consiglieri sulla richiesta dei residenti",
+        "summary": "Cristiano e Villella (Futuro Nazionale) riferiscono di essere stati interpellati dai residenti e di avere inviato una nota al dirigente comunale, per conoscenza all’assessore, chiedendo l’intervento urgente per fermare la perdita e ripristinare il servizio. Chiedono di chiarire proprietà dell’area, responsabilità e costi dell’acqua dispersa; in caso di mancato intervento prospettano una richiesta al Sindaco di valutare un’ordinanza urgente, ricorrendone i presupposti.",
+        "sourceLabel": "LameziaTerme.it — comunicato firmato da Massimo Cristiano e Carmine Villella, 17 dicembre 2026",
+        "sourceUrl": "https://www.lameziaterme.it/lamezia-cristiano-villella-perdita-dacqua-da-tre-mesi-in-via-cesarolo/",
         "evidenceLevel": "fonte_stampa"
       }
     ]

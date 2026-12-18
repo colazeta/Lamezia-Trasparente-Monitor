@@ -335,7 +335,7 @@ describe("Scouting 4 dicembre — via Cerasolo", () => {
   const subjects=getAllPaPublicServiceSubjects(); expect(subjects).toHaveLength(15); expect(new Set(subjects.map(s=>s.code)).size).toBe(15); subjects.forEach(s=>expect(s.label && s.uri && s.schemeUri && s.authority).toBeTruthy());
   const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe("11"); expect(primary.source).toBe("schema.gov.it / AgID"); expect(getProposalSecondaryPaSubjects(p)).toEqual([]);
   const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("not_assessed"); expect(competence.primaryAuthority).toBeUndefined(); expect(competence.involvedAuthorities).toEqual([]);
-  expect(p.firstSeen).toBe("2026-12-03"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events.map(e=>e.date)).toEqual(["2026-12-03"]); expect(p.linkedActs).toHaveLength(0);
+  expect(p.firstSeen).toBe("2026-12-03"); expect(p.lastUpdated).toBe("2026-12-17"); expect(p.events.map(e=>e.type)).toEqual(["emersione","aggiornamento"]); expect(p.events.map(e=>e.date)).toEqual(["2026-12-03","2026-12-17"]); expect(p.events[1]?.sourceUrl).toBe("https://www.lameziaterme.it/lamezia-cristiano-villella-perdita-dacqua-da-tre-mesi-in-via-cesarolo/"); expect(p.events[1]?.summary).toContain("Cristiano e Villella"); expect(p.promoterId).toBe("residenti-via-cerasolo"); expect(p.linkedActs).toHaveLength(0);
   const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none");
   expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false); expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
   const geo=getProposalGeography(id)!; expect(geo.scope).toBe("area"); expect(geo.areas).toEqual(["sambiase"]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(id)).toBe(false);
@@ -892,4 +892,22 @@ describe("Scouting 17 dicembre — casa, bilancio, strade e fauna", () => {
       expect(isProposalGeoreferenced(c.id)).toBe(false);
     });
   }
+});
+
+
+describe("Scouting 18 dicembre — sanità e continuità del dossier Cerasolo", () => {
+  it("verifica il nuovo ID e mantiene distinte competenza, destinatario, stato e geografia", () => {
+    const id="sanita-organici-specialistica-fdi-lamezia-2026"; const matches=PUBLIC_PROPOSALS.filter(p=>p.id===id); expect(matches).toHaveLength(1); const p=matches[0]!;
+    expect(p.promoterId).toBe("fdi-gruppo-consiliare-lamezia"); expect(p.threadId).toBe("ospedale-organici-continuita-chirurgica"); expect(p.sourceUrl).toBe("https://www.lameziaterme.it/sanita-lametina-fdi-piu-personale-servizi-per-ospedale-territorio/"); expect(p.institutionalRecipient).toBe("Vertici dell’ASP di Catanzaro");
+    const catalogue=getAllPaPublicServiceSubjects(); expect(catalogue).toHaveLength(15); expect(new Set(catalogue.map(x=>x.code)).size).toBe(15); catalogue.forEach(x=>expect(x.label && x.uri && x.schemeUri && x.authority).toBeTruthy()); expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+    expect(getCanonicalProposalPresentationIds()).toContain(id); const c=getCanonicalProposalPresentation(p); expect(c.proposalId).toBe(id); expect(c.request).toBeTruthy(); expect(c.measures).toHaveLength(4);
+    expect(getProposalPrimaryPaSubject(p).code).toBe("2"); expect(getProposalPrimaryPaSubject(p).source).toBe("schema.gov.it / AgID"); expect(getProposalSecondaryPaSubjects(p).map(s=>s.code)).toEqual(["3"]);
+    const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("partially_verified"); expect(competence.primaryAuthority?.sourceUrl).toBe("https://www.asp.cz.it/distretti-sanitari/distretto-socio-sanitario-di-lamezia-terme/assistenza-specialistica/"); expect(getProposalInstitutionalCompetence({id:"unrelated-18-dec",institutionalRecipient:p.institutionalRecipient}).assessmentStatus).toBe("not_assessed");
+    expect(p.firstSeen).toBe("2026-12-17"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.status).toBe("proposta_emersa"); expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl); expect(p.linkedActs).toHaveLength(0);
+    const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none"); expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false); expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+    const g=getProposalGeography(id)!; expect(g.scope).toBe("citywide"); expect(g.areas).toEqual(["intera_citta"]); expect(g.points).toHaveLength(0); expect(isProposalGeoreferenced(id)).toBe(false);
+  });
+  it("non duplica la richiesta originaria dei residenti e non attribuisce al nuovo evento valore istituzionale", () => {
+    const p=PUBLIC_PROPOSALS.find(p=>p.id==="via-cerasolo-ripristino-idrico-residenti-2026")!; expect(PUBLIC_PROPOSALS.filter(p=>p.threadId==="via-cerasolo-servizio-idrico")).toHaveLength(1); expect(p.events[1]?.type).toBe("aggiornamento"); expect(p.events[1]?.sourceUrl).toBe("https://www.lameziaterme.it/lamezia-cristiano-villella-perdita-dacqua-da-tre-mesi-in-via-cesarolo/"); expect(getCanonicalProposalPresentation(p).editorialNote).toContain("Cristiano e Villella"); expect(getProposalInstitutionalState(p).publicState).toBe("segnalata"); expect(getProposalInstitutionalState(p).implementation).toBe("none"); expect(getProposalInstitutionalCompetence(p).assessmentStatus).toBe("not_assessed");
+  });
 });

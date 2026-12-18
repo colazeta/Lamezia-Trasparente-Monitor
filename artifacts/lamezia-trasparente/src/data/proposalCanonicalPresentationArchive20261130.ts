@@ -2,6 +2,24 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+"sanita-organici-specialistica-fdi-lamezia-2026": {
+  "proposalId": "sanita-organici-specialistica-fdi-lamezia-2026",
+  "version": "1.0",
+  "title": "Rafforzamento degli organici e della specialistica sanitaria lametina",
+  "request": "Rafforzare le risorse professionali dell’ospedale e dei servizi territoriali lametini e definire con l’ASP priorità e tempi di intervento.",
+  "actionTypes": [
+    "rafforzamento_servizio",
+    "coordinamento",
+    "organizzazione"
+  ],
+  "measures": [
+    "Convocare un incontro con i vertici ASP per definire priorità e tempi di intervento.",
+    "Tenere conto del fabbisogno lametino nella distribuzione del nuovo personale infermieristico e sociosanitario.",
+    "Rafforzare l’organico medico di Urologia e assicurare la continuità di Anatomia patologica.",
+    "Incrementare le ore di specialistica ambulatoriale in Cardiologia, Diabetologia, Endocrinologia, Ortopedia e Oculistica."
+  ],
+  "editorialNote": "Il comunicato del gruppo del 17 dicembre è la fonte delle richieste; le assunzioni, le consistenze degli organici, il numero di sale operative e il nuovo atto aziendale citati non sono verificati come risultati di questa proposta. La scheda ASP dell’U.O. Assistenza specialistica documenta la gestione dei rapporti con specialisti e personale infermieristico; la convocazione ASP per l’incarico di direttore di Urologia del 25 novembre documenta una procedura anteriore alla proposta. Nessuna prova del potere di disporre le specifiche assegnazioni, delle risorse disponibili, di deposito, risposta, recepimento o attuazione."
+},
 "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026": {
   "proposalId": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026",
   "version": "1.0",
@@ -565,7 +583,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
   },
   "via-cerasolo-ripristino-idrico-residenti-2026": {
     "proposalId": "via-cerasolo-ripristino-idrico-residenti-2026",
-    "version": "1.0",
+    "version": "1.1",
     "title": "Riparazione della perdita idrica in via Cerasolo",
     "request": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
     "actionTypes": [
@@ -577,7 +595,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
       "Ripristinare la fornitura d’acqua alle abitazioni interessate."
     ],
     "expectedOutcome": "Disporre nuovamente di una fornitura idrica regolare nelle abitazioni interessate.",
-    "editorialNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata. Fonte istituzionale: https://www.soricalspa.com/avvisi/lamezia-terme-irregolarita-nella-fornitura-idrica-canneto-sambiase-e-caronte/"
+    "editorialNote": "I residenti riferiscono assenza di acqua e precedenti segnalazioni non acquisite. Non è accertato se la perdita riguardi la rete pubblica o gli impianti degli edifici. L’avviso Sorical del 15 luglio documenta interventi sulla rete che serve via Cerasolo, non il guasto di dicembre né il riparto delle responsabilità. Nessuna risposta, formalizzazione o riparazione verificata. Il 17 dicembre i consiglieri Cristiano e Villella, interpellati dai residenti, riferiscono di avere inviato una nota al dirigente comunale e all’assessore per conoscenza. Il comunicato scrive via Cesarolo; conservata la denominazione Cerasolo delle fonti precedenti e di Sorical. Il sostegno dei consiglieri è un aggiornamento collegato alla stessa richiesta di ripristino, non risposta istituzionale; le ulteriori richieste di chiarimento e l’eventuale ordinanza restano attribuite ai consiglieri, non ai residenti. Nota, sopralluoghi e ripartizione delle responsabilità non verificati; nessun deposito o ripristino accertato. Fonte istituzionale: https://www.soricalspa.com/avvisi/lamezia-terme-irregolarita-nella-fornitura-idrica-canneto-sambiase-e-caronte/"
   },
   "imposta-soggiorno-revisione-regolamento-masi-2026": {
     "proposalId": "imposta-soggiorno-revisione-regolamento-masi-2026",
