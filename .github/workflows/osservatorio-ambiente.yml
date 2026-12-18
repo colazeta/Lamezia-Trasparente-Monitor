@@ -1,0 +1,60 @@
+name: Osservatorio ambientale
+on:
+  workflow_dispatch:
+  schedule:
+    # Each new MTG-FCI scan is a chance to catch a short thermal episode.
+    # Best effort only. Missed cycles are recovered for up to six hours.
+    - cron: "7,17,27,37,47,57 * * * *"
+
+permissions:
+  contents: write
+concurrency:
+  group: osservatorio-ambiente
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    if: github.ref == 'refs/heads/main' && github.repository == 'colazeta/Lamezia-Trasparente-Monitor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      REF: refs/heads/data/osservatorio-ambiente
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/ambiente/
+            /data/processed/territorio/lamezia_confine_comunale.geojson
+      - name: Read the last published measurements
+        run: |
+          set -euo pipefail
+          prior=$(git ls-remote --heads origin "$REF" | cut -f1)
+          if [[ -n "$prior" ]]; then
+            git fetch --no-tags --depth=1 origin "$REF"
+            git show "$prior:monitor.json" > "$RUNNER_TEMP/monitor.json"
+          fi
+          echo "PRIOR=$prior" >> "$GITHUB_ENV"
+      - name: Check sensors and collect data
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/monitor.json"
+          python3 -m pip install --only-binary=:all: Pillow==12.2.0
+          if [[ $(python3 scripts/ambiente/monitor.py "$file" --air-due) == yes ]]; then
+            python3 -m pip install --only-binary=:all: pyarrow==23.0.1
+          fi
+          python3 -m unittest discover -s scripts/ambiente -p 'test_*.py'
+          python3 scripts/ambiente/monitor.py "$file"
+      - name: Publish only monitor.json on the separate data branch
+        run: |
+          set -euo pipefail
+          blob=$(git hash-object -w "$RUNNER_TEMP/monitor.json")
+          parents=()
+          if [[ -n "$PRIOR" ]]; then
+            if [[ $(git rev-parse "$PRIOR:monitor.json") == "$blob" ]]; then exit 0; fi
+            parents=(-p "$PRIOR")
+          fi
+          tree=$(printf '100644 blob %s\tmonitor.json\n' "$blob" | git mktree)
+          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" "${parents[@]}" -m 'Osservatorio ambientale · acquisizione')
+          git push origin "$commit:$REF"
