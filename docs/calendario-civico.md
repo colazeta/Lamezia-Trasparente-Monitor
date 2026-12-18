@@ -1,42 +1,65 @@
 # Calendario civico lametino
 
-La pagina `/calendario-civico` e la rubrica in home leggono lo stesso repertorio in
-`artifacts/lamezia-trasparente/src/data/calendario.json`. È una raccolta editoriale in crescita.
-Il calendario amministrativo, le scadenze e le statistiche sugli atti restano separati.
+La rubrica «Accadde oggi» e la pagina `/calendario-civico` raccolgono le date
+che hanno segnato Lamezia, i tre comuni storici e le frazioni. Le 366 date
+servono alla navigazione. Non ci sono quote di pubblicazione.
 
-## Giorni e letture
+## Criterio di selezione
 
-Le 366 chiavi MM-DD seguono l'ordine del calendario bisestile. La data locale è
-calcolata in Europe/Rome all'apertura, al cambio di giorno, al ritorno sulla pagina
-e al ripristino della cronologia. Il 29 febbraio resta consultabile tutti gli anni.
-In un anno ordinario non viene spostato al 28 febbraio o al 1° marzo.
+Prima di inserire un episodio chiedersi quale cambiamento abbia prodotto o
+quale traccia eccezionale abbia lasciato nella memoria collettiva. La risposta
+deve spiegare perché il fatto merita di entrare in una breve storia di Lamezia.
+Serve un riscontro che documenti anche il legame con il territorio. La data
+certa e la presenza di una fonte, da sole, non dimostrano l’importanza storica.
 
-Ogni scheda ha ID permanente, giorno, anno, tema, luogo, titolo, racconto, fotografie,
-tipo di riscontro, nota e riferimenti. Una consuetudine attestata per un giorno
-può avere anno nullo e appare come «Tradizione». Escludere gli episodi di cui è noto
-solo il mese. Le storie dello stesso giorno restano indipendenti. L'ordine interno
-stabilisce quale si legge per prima. Non cambiare gli ID quando si ritocca un titolo.
+- Privilegiare le trasformazioni della città, le svolte della vita civile e
+  culturale e gli eventi eccezionali che hanno segnato le comunità locali.
+- Escludere cronaca ordinaria, singole serate, gare, feste ricorrenti, cerimonie,
+  curiosità e passaggi amministrativi intermedi. Per un’iniziativa culturale
+  duratura si può raccontare l’origine se una fonte successiva ne attesta
+  l’eredità. Ad esempio si ricorda la nascita di Trame una volta sola.
+- L’età di una foto e la disponibilità di una data libera non sono criteri.
+  Nel dubbio lasciare la data vuota. Nessun passaggio automatico dall’agenda
+  degli appuntamenti, dalle ricerche o dal calendario amministrativo.
 
-- `?giorno=03-08&storia=neve-a-sambiase` apre una storia condivisibile.
-- `?giorno=02-29` apre tutte le storie del giorno.
+## Giorni, schede e collegamenti
+
+Il repertorio è in `artifacts/lamezia-trasparente/src/data/calendario.json`.
+Ogni storia selezionata richiede ID permanente, giorno, mese, anno, tema, luogo,
+titolo, racconto, fotografie, riscontro e fonti. Aggiungere solo dopo la verifica
+`historicalSignificance`, una breve motivazione originale fondata su quelle fonti.
+Appare sotto «Perché lo ricordiamo». Il validatore controlla la struttura,
+mentre la scelta rimane editoriale. Non cambiare gli ID quando si ritocca un titolo.
+
+Le vecchie schede senza motivazione restano consultabili dai rispettivi permalink
+come «Archivio locale». Si conservano anche i materiali di corredo e i crediti.
+Restano fuori da home, calendario, suggerimenti, ricerca civica, collegamenti
+dall’Atlante, grafo e scaricamento storico. Non aggiungere nuove cronache
+all’archivio. Una tradizione senza anno resta esclusa dalle ricorrenze storiche.
+
+- `?giorno=01-04&storia=tre-comuni` apre la legge di unificazione.
+- `?giorno=02-29` resta consultabile tutti gli anni. Il 29 febbraio non viene
+  spostato al 28 febbraio o al 1° marzo. Più eventi selezionati nella stessa
+  data restano distinti e il loro ordine determina la prima lettura.
 - `?epoca=prima` seleziona gli anni precedenti al 1968. Sono disponibili anche
-  `epoca=dopo`, `epoca=tradizione`, `tema`, `luogo`, `localita` e `q`.
-- Senza eventi nella data corrente, la rubrica «Dall’album» presenta una storia a
-  rotazione con la sua vera data. Nel calendario, un giorno vuoto resta esplicitamente
-  segnalato. Un filtro senza risultati non restituisce storie estranee alla ricerca.
+  `epoca=dopo`, `tema`, `luogo`, `localita`, `sito` e `q`.
+- La data locale segue Europe/Rome all’apertura, a mezzanotte, al ritorno
+  sulla pagina e al ripristino della cronologia. Senza ricorrenze la home
+  offre il solo accesso alla storia della città. Nella pagina il lettore può
+  passare alla prossima data con una storia o sfogliare la selezione.
 
 ## Luoghi e relazioni
 
 `src/lib/calendarGraph.ts` usa il validatore di `civicGraph.ts` e le sue relazioni inverse.
 La memoria rinvia al luogo narrato, alla località ISTAT se pertinente, a un tema del
 calendario e ai documenti. Le schede nello stesso luogo si richiamano a vicenda. La
-ricerca civica indicizza ogni storia con il collegamento stabile. La vista dell'Atlante
+ricerca civica indicizza ogni storia selezionata con il collegamento stabile. La vista dell'Atlante
 rinvia alle memorie della località. Il campo `atlasIds` elenca gli identificativi verificati del repertorio geografico
 condiviso, a partire dal più specifico. Il parametro `sito` riapre le sole storie
-riferite al luogo. Per esempio, `?sito=edificio%3Astadio-dippolito` seleziona
-lo stadio. Dal profilo in Memoria amministrativa si torna al calendario. Le storie
+riferite al luogo. Per esempio, `?sito=edificio%3Abiblioteca-comunale` seleziona
+la biblioteca. Dal profilo in Memoria amministrativa si torna al calendario. Le storie
 sono collegamenti di contesto e non contribuiscono agli indicatori di attenzione
-o di equità. Lo scaricamento JSON comprende repertorio e grafo.
+o di equità. Lo scaricamento JSON comprende la selezione storica, i relativi riferimenti e il grafo.
 
 I codici LOC21 e le vie ANNCSU sono riferimenti odierni. Nicastro e Sambiase condividono
 una località statistica, ma restano distinguibili nell'album. Usare il livello comunale
@@ -50,12 +73,14 @@ Dalla radice del repository, con Node nella versione del progetto, eseguire
 ```sh
 node scripts/calendario-civico.mjs
 node scripts/calendario-civico.mjs --discover
-node scripts/calendario-civico.mjs --discover --query "nevicata" --from 2026-12-13
+node scripts/calendario-civico.mjs --discover --query "unificazione dei tre comuni" --from 2026-12-13
 ```
 
 La prima modalità è locale. Controlla coerenza delle date, ordinamento, duplicati di ID,
-presenza di fonti e attribuzioni, riferimenti e immagini WebP. Restituisce la copertura,
-le lacune nei 28 giorni del calendario perpetuo e le aree meno rappresentate.
+presenza di fonti e attribuzioni, riferimenti e immagini WebP anche per le vecchie schede.
+Conta separatamente le ricorrenze selezionate e le schede d’archivio. Riporta le
+ricorrenze nei 28 giorni del calendario perpetuo e le aree meno rappresentate.
+I contatori di fonti, fotografie e giorni si riferiscono alla selezione storica.
 `--from` simula un'altra data di partenza. La verifica strutturale non prova il contenuto
 o la raggiungibilità di un documento.
 
@@ -64,14 +89,14 @@ Due sole richieste agli indici di ricerca pubblici di [LameziaInforma](https://w
 e [Corriere di Lamezia](https://www.corrieredilamezia.it/) propongono al massimo cinque
 URL per testata, esclusi i riferimenti già nel repertorio. Una fonte indisponibile
 compare in `unavailable`. Se mancano entrambe, il processo termina con codice 2 dopo
-avere restituito le lacune. I candidati rimangono nel rapporto locale. Nessuna richiesta
+avere restituito il riepilogo. I candidati rimangono nel rapporto locale. Nessuna richiesta
 agli archivi parte dal browser del lettore.
 
 Il ciclo di ricerca programmato è esterno al sito. Ogni esecuzione deve partire
 dall'ultimo stato di main e delle PR aperte, interrogare gli indici e integrare le ricerche
-per giorno, toponimo storico e tema. Dare precedenza alle prossime giornate scoperte,
-alle frazioni, ai tre comuni storici e agli anni precedenti al 1968. Cercare anche
-al di fuori delle due testate. Per ogni candidato procedere come segue.
+per evento, toponimo storico e tema. Includere le frazioni, i tre comuni storici
+e gli anni precedenti al 1968. Cercare anche al di fuori delle due testate.
+Un ciclo può concludersi senza nuove ricorrenze. Per ogni candidato procedere come segue.
 
 1. Aprire il documento o la fotografia, confrontare data del fatto, data di pubblicazione
    e luogo. Un annuncio richiede conferma successiva. Chiarire eventuali riferimenti
@@ -102,6 +127,17 @@ al di fuori delle due testate. Per ogni candidato procedere come segue.
    Rieseguire i controlli, aprire la scheda su telefono e desktop e proporre la modifica
    tramite una PR collegata a #2246. Specificare riscontri, copertura e limiti. Se non
    ci sono conferme, conservare la lacuna.
+
+## Riscontri della selezione del 18 dicembre 2026
+
+Il [catalogo INGV](https://storing.ingv.it/cfti/cfti4/quakes/00958.html)
+integra il rapporto del Comune sulla distruzione dell’abitato di Sant’Eufemia.
+Il [bilancio di Trame](https://www.tramefestival.it/w/trame.15-un-edizione-da-record)
+documenta la continuità del festival. Il [ricordo del sindaco nel 2013](https://www.lametino.it/ultime/lamezia-il-saluto-del-sindaco-a-papa-benedetto-xvi.html)
+è una testimonianza attribuita sulla visita del 2011. I resoconti esprimono il
+punto di vista di chi li ha prodotti. Usiamo collegamenti pubblici e sintesi
+originali, senza riprodurre le fotografie delle testate. Ricontrollare i
+riferimenti a rotazione e quando si modifica la relativa scheda.
 
 ## Verifiche prima della pubblicazione
 
