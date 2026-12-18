@@ -23,6 +23,12 @@ type Reviewed = {
 // Editorial summaries, checked individually against the municipal register.
 // Never fall back to the raw subject, a person’s name or a document URL.
 const reviewed: Record<string, Reviewed> = {
+  "2026/4201": {
+    number: "310",
+    detail: "295297",
+    title:
+      "Fabbrica – Spazi Civici per la Gioventù: approvata la partecipazione del Comune",
+  },
   "2026/4107": {
     number: "307",
     detail: "292756",
