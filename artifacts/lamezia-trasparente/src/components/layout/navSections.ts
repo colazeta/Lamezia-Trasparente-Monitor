@@ -337,6 +337,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "elezioni comunali voto voti 2025 affluenza sindaco liste ballottaggio sezioni elettorali mappa",
       },
       {
+        href: "/vivere-lamezia",
+        label: "Vivere Lamezia",
+        description: "Cosa fare in città, oggi e nei prossimi giorni.",
+        icon: CalendarClock,
+        state: "available",
+        visibility: "primary",
+        keywords: "eventi calendario agenda concerti escursioni musica spettacoli cinema teatro mostre weekend bambini libri sport tempo libero",
+      },
+      {
         href: "/calendario-civico",
         label: "Calendario civico lametino",
         description: "Accadde oggi e le date che hanno segnato la storia di Lamezia.",

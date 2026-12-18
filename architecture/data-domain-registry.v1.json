@@ -2405,6 +2405,32 @@
         "staticPaths": []
       },
       {
+        "id": "/vivere-lamezia",
+        "label": "Vivere Lamezia",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/vivere-lamezia"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/vivere.json",
+          "artifacts/lamezia-trasparente/src/pages/VivereLamezia.tsx",
+          "docs/vivere-lamezia.md"
+        ],
+        "note": "Agenda degli eventi locali per giorno, luogo e categoria. Rinvii alle fonti e data di controllo per appuntamento. Copertura parziale.",
+        "staticPaths": []
+      },
+      {
         "id": "/calendario-civico",
         "label": "Calendario civico lametino",
         "domain": "territory",

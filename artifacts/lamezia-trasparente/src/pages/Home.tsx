@@ -214,6 +214,14 @@ export function Home() {
             <HomeCivicJourneys />
           </div>
         </div>
+        <Link className="home-vivere" href="/vivere-lamezia">
+          <CalendarDays size={23} aria-hidden />
+          <span>
+            <strong>Vivere Lamezia</strong>
+            <span>Scopri cosa fare oggi e nel fine settimana</span>
+          </span>
+          <ArrowRight size={20} aria-hidden />
+        </Link>
         <Suspense fallback={null}>
           <AccaddeOggi />
         </Suspense>
