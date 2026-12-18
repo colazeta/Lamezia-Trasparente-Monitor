@@ -14,6 +14,7 @@ import {
   geometry,
   gradeColor,
   ink,
+  mapInk,
   incidentColors,
   segmentName,
   sumCounts,
@@ -101,7 +102,7 @@ function Layers({
       plot(
         L.circleMarker(point, {
           renderer,
-          color: "#fff",
+          color: mapInk.outline,
           weight: 2,
           radius,
           fillOpacity: 1,
@@ -120,7 +121,7 @@ function Layers({
         interactive: false,
         weight: 1.35,
         opacity: 0.48,
-        color: "#9da9af",
+        color: mapInk.street,
       }).addTo(layers);
     }
     const route =
@@ -133,7 +134,7 @@ function Layers({
         const shape = L.polygon(s.polygons, {
           renderer,
           weight: active ? 3 : 0.75,
-          color: active ? "#0c2543" : "#fff",
+          color: active ? mapInk.focus : mapInk.outline,
           fillColor: availability(seconds, minutes),
           fillOpacity: active ? 0.98 : 0.77,
         });
@@ -150,10 +151,10 @@ function Layers({
             seconds <= minutes * 60)
         )
           framing.extend(shape.getBounds());
-        if (active) dot(s.point, "#11344d", 5, "Origine della stima");
+        if (active) dot(s.point, mapInk.origin, 5, "Origine della stima");
       }
       for (const s of access.stops.filter((s) => s.kind === service)) {
-        dot(s.point, "#102d50", 6, s.name);
+        dot(s.point, mapInk.service, 6, s.name);
         if (!section) framing.extend(s.point);
       }
     }
@@ -184,7 +185,7 @@ function Layers({
           L.polyline(s.lines, {
             renderer,
             weight: 13,
-            color: "#fff",
+            color: mapInk.outline,
             interactive: false,
           }).addTo(layers);
         const line = L.polyline(s.lines, {
@@ -222,7 +223,7 @@ function Layers({
           L.polyline(pts, {
             renderer,
             interactive: false,
-            color: "#fff",
+            color: mapInk.outline,
             weight: weight + 3,
             opacity: 0.92,
           }).addTo(layers);

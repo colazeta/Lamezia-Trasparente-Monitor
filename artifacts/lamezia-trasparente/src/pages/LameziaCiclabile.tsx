@@ -22,6 +22,7 @@ import {
   ink,
   timeColors,
   gradeColors,
+  mapInk,
   incidentColors,
   segmentName,
 } from "@/components/ciclabilita/model";
@@ -99,7 +100,7 @@ function Legend({
           )}
           {legend(
             ["Oltre " + minutes, "Senza stima", "Servizio"],
-            [timeColors[3], timeColors[4], "#102d50"],
+            [timeColors[3], timeColors[4], mapInk.service],
           )}
         </>
       )}

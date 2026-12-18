@@ -149,15 +149,32 @@ export const segmentName = (s: Segment) =>
   s.road + " · km " + s.km + "–" + (s.km + 1);
 export const timeLabel = (t: number | null) =>
   t === null ? "Tempo non stimato" : Math.ceil(t / 60) + " min";
-export const gradeColors = ["#087967", "#be7607", "#c93d49", "#73216f"];
-export const timeColors = [
-  "#075c57",
-  "#159987",
-  "#72cdb5",
-  "#a4a8ba",
-  "#d9dce4",
+// Shared, fixed cartographic scales. Leaflet Canvas requires resolved colours.
+export const mapInk = {
+  outline: "hsl(0 0% 100%)",
+  street: "hsl(200.00 10.11% 65.10%)",
+  focus: "hsl(212.73 69.62% 15.49%)",
+  origin: "hsl(205.00 63.83% 18.43%)",
+  service: "hsl(212.81 66.67% 18.82%)",
+} as const;
+export const gradeColors = [
+  "hsl(170.44 87.60% 25.29%)",
+  "hsl(36.39 92.89% 38.63%)",
+  "hsl(354.86 56.45% 51.37%)",
+  "hsl(302.93 55.41% 29.02%)",
 ];
-export const incidentColors = ["#607187", "#d18310", "#b62346"];
+export const timeColors = [
+  "hsl(176.47 85.86% 19.41%)",
+  "hsl(171.82 75.86% 34.12%)",
+  "hsl(164.18 47.64% 62.55%)",
+  "hsl(229.09 13.75% 68.63%)",
+  "hsl(223.64 16.92% 87.25%)",
+];
+export const incidentColors = [
+  "hsl(213.85 16.88% 45.29%)",
+  "hsl(35.75 85.78% 44.12%)",
+  "hsl(345.71 67.74% 42.55%)",
+];
 export function gradeColor(g: number) {
   return gradeColors[g <= 3 ? 0 : g <= 5 ? 1 : g <= 8 ? 2 : 3];
 }
@@ -167,9 +184,9 @@ export function availability(t: number | null, minutes: number) {
   ];
 }
 export const ink: Record<Category, string> = {
-  pista_mappata_osm: "#00795d",
-  esempio_su_piste_osm: "#00795d",
-  ipotesi_di_studio: "#215bc1",
-  progetto_ricostruito_indicativo: "#8943b5",
-  area_da_verificare: "#d27608",
+  pista_mappata_osm: "hsl(166.12 100.00% 23.73%)",
+  esempio_su_piste_osm: "hsl(166.12 100.00% 23.73%)",
+  ipotesi_di_studio: "hsl(218.25 70.80% 44.31%)",
+  progetto_ricostruito_indicativo: "hsl(276.84 45.97% 48.63%)",
+  area_da_verificare: "hsl(32.67 92.66% 42.75%)",
 };

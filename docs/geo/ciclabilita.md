@@ -1,6 +1,6 @@
 # Lamezia ciclabile
 
-Edizione del 18 dicembre 2026 per l’[Atlante della mobilità](https://lameziatrasparente.it/lamezia-ciclabile/). La consultazione è statica. I parametri nella URL permettono di condividere la vista aperta. Per esempio, `?traccia=piste` isola le piste OSM, `?vista=accesso&servizio=station&minuti=15` mostra la stima verso le stazioni e `?vista=incidenti&traccia=B` mostra il confronto verso Cafarone. Lo stradario esterno OpenStreetMap si attiva su richiesta. Il fondo iniziale usa la cartografia locale dell’Atlante.
+Edizione del 18 dicembre 2026 per l’[Atlante della mobilità](https://lamezia-trasparente.pages.dev/lamezia-ciclabile/). La consultazione è statica. I parametri nella URL permettono di condividere la vista aperta. Per esempio, `?traccia=piste` isola le piste OSM, `?vista=accesso&servizio=station&minuti=15` mostra la stima verso le stazioni e `?vista=incidenti&traccia=B` mostra il confronto verso Cafarone. Lo stradario esterno OpenStreetMap si attiva su richiesta. Il fondo iniziale usa la cartografia locale dell’Atlante.
 
 ## Come leggere la mappa
 
