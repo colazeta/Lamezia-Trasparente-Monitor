@@ -389,7 +389,7 @@ export function Router() {
                 path="/atlante-mobilita"
                 component={AtlanteMobilita}
                 title="Lamezia in autobus · Atlante della mobilità"
-                description="Anteprima non ufficiale delle linee 4, 5 e 90 e delle principali fermate, rappresentate schematicamente."
+                description="Mappa schematica delle 18 linee urbane di Lamezia Terme. Cerca fermate ed esplora i percorsi e i nodi comuni."
               />
               <PublicRouteWithMeta
                 path="/atlante-elettorale"
