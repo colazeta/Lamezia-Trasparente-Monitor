@@ -4,13 +4,22 @@
   --dim: hsl(var(--muted-foreground));
   --link: hsl(var(--primary));
   --pale: color-mix(in srgb, var(--ink) 4%, hsl(var(--background)));
-  --mint: #087369;
+  --mint: var(--coverage-source);
+  --show: color-mix(in srgb, hsl(var(--chart-4)) 70%, var(--ink));
+  --poster-ink: var(--coverage-surface);
+  --poster-sky: hsl(150 33% 95%);
+  --poster-accent: hsl(174 87% 24%);
+  --poster-sun: hsl(37 100% 64%);
+  --poster-hills: hsl(172 53% 72%);
+  --poster-ridge: hsl(176 66% 34%);
+  --poster-windows: hsl(44 100% 93%);
+  --poster-arches: hsl(12 89% 59%);
   color: var(--ink);
   padding-block: 1.75rem 4rem;
   font-size: 0.95rem;
 }
 .dark .vl {
-  --mint: #68dece;
+  --show: color-mix(in srgb, hsl(var(--chart-4)) 40%, var(--ink));
 }
 .vl :where(button, summary, a, select, input):focus-visible {
   outline: 3px solid var(--link);
@@ -24,16 +33,16 @@
   isolation: isolate;
   overflow: hidden;
   padding: clamp(1.5rem, 3vw, 2.4rem);
-  background: #eff7f3;
+  background: var(--poster-sky);
   border-radius: 1.4rem;
-  color: #122851;
+  color: var(--poster-ink);
 }
 .vl-head p {
   font-size: 0.77rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   font-weight: 720;
-  color: #11675d;
+  color: var(--poster-accent);
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -42,7 +51,7 @@
   content: "";
   width: 0.55rem;
   height: 0.55rem;
-  background: #ef5b34;
+  background: var(--poster-arches);
   border-radius: 50%;
 }
 .vl-head h1 {
@@ -55,7 +64,7 @@
     italic 400 1.07em/1 Georgia,
     serif;
   letter-spacing: -0.052em;
-  color: #087369;
+  color: var(--poster-accent);
 }
 .vl-head svg {
   position: absolute;
@@ -146,7 +155,7 @@
 }
 .vl-view button[aria-pressed="true"] {
   background: hsl(var(--background));
-  box-shadow: 0 1px 5px #1228491c;
+  box-shadow: 0 1px 5px hsl(var(--foreground) / 0.11);
   color: var(--mint);
 }
 .vl-filters {
@@ -289,34 +298,23 @@
   color: var(--dim);
 }
 .vl-category {
-  color: #284aa2;
+  color: var(--link);
   font-weight: 690;
 }
 .vl-category[data-kind="Musica"],
 .vl-category[data-kind="Teatro"] {
-  color: #8e4393;
+  color: var(--show);
 }
 .vl-category[data-kind="Libri"],
 .vl-category[data-kind="Tradizioni"],
 .vl-tags b,
 .vl-res {
-  color: #9e4517;
+  color: var(--coverage-gap);
 }
 .vl-category[data-kind="Natura"],
 .vl-category[data-kind="Laboratori"],
 .vl-free {
   color: var(--mint);
-}
-.dark .vl-category {
-  color: #adc9ff;
-}
-.dark .vl-category:is([data-kind="Musica"], [data-kind="Teatro"]) {
-  color: #e7adff;
-}
-.dark .vl-category:is([data-kind="Libri"], [data-kind="Tradizioni"]),
-.dark .vl-tags b,
-.dark .vl-res {
-  color: #ffb38d;
 }
 .vl-info > strong {
   display: block;
@@ -473,14 +471,14 @@
   margin-top: 1rem;
 }
 .vl-pin {
-  background: #087369;
-  border: 2px solid white;
-  color: white;
+  background: var(--poster-accent);
+  border: 2px solid hsl(var(--coverage-text));
+  color: hsl(var(--coverage-text));
   text-align: center;
   line-height: 30px;
   font-weight: 750;
   border-radius: 50%;
-  box-shadow: 0 2px 6px #14305352;
+  box-shadow: 0 2px 6px hsl(var(--foreground) / 0.32);
 }
 .vl-venues {
   display: flex;
@@ -493,7 +491,7 @@
   padding: 0.35rem 0.7rem;
 }
 .vl-map .leaflet-popup-content button {
-  color: #143053;
+  color: var(--poster-ink);
 }
 @media (max-width: 980px) {
   .vl-grid {

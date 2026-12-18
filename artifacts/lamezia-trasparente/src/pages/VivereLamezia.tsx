@@ -113,13 +113,16 @@ function Masthead() {
         viewBox="0 0 450 174"
         preserveAspectRatio="xMaxYMax meet"
       >
-        <circle cx="302" cy="85" r="67" fill="#ffb745" />
+        <circle cx="302" cy="85" r="67" fill="var(--poster-sun)" />
         <path
           d="M0 174Q88 142 154 84Q194 54 246 79L350 125L450 60V174Z"
-          fill="#90ddd3"
+          fill="var(--poster-hills)"
         />
-        <path d="M40 174Q128 113 210 132T352 96T450 92V174Z" fill="#1e9189" />
-        <g fill="#163468">
+        <path
+          d="M40 174Q128 113 210 132T352 96T450 92V174Z"
+          fill="var(--poster-ridge)"
+        />
+        <g fill="var(--poster-ink)">
           <path d="M176 174V99H191V86H203V99H218V86H230V99H247V174Z" />
           <path d="M0 174Q120 129 234 151Q349 101 450 113V174Z" />
           <path d="M92 174V115L118 98L144 115V174Z" />
@@ -127,14 +130,19 @@ function Masthead() {
         </g>
         <path
           d="M190 125V117A4 4 0 0 1 198 117V125ZM139 104V95A5 5 0 0 1 149 95V104Z"
-          fill="#fff5da"
+          fill="var(--poster-windows)"
         />
         <path
-          fill="#f35f3a"
+          fill="var(--poster-arches)"
           fillRule="evenodd"
           d="M256 174V119H450V174ZM270 174V150a15 15 0 0 1 30 0V174ZM316 174V150a15 15 0 0 1 30 0V174ZM362 174V150a15 15 0 0 1 30 0V174ZM408 174V150a15 15 0 0 1 30 0V174Z"
         />
-        <g stroke="#163468" fill="none" strokeWidth="3" strokeLinecap="round">
+        <g
+          stroke="var(--poster-ink)"
+          fill="none"
+          strokeWidth="3"
+          strokeLinecap="round"
+        >
           <path d="M186 43q12-4 18 7q3-13 18-14M362 39q10-2 17 7q2-12 16-14" />
         </g>
       </svg>
@@ -260,7 +268,8 @@ function Entry({
           <strong>{e.title}</strong>
           <span className="vl-location">
             <MapPin size={14} aria-hidden />
-            {place.name} · {place.area}
+            {place.name}
+            {!place.name.includes(place.area) && " · " + place.area}
           </span>
           {e.reservation && <span className="vl-res">{e.reservation}</span>}
         </span>
