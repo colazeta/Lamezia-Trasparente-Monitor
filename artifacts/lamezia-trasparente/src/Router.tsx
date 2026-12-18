@@ -62,6 +62,7 @@ const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "Ca
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
 const AtlanteElettorale = lazyNamed(() => import("./pages/AtlanteElettorale"), "AtlanteElettorale");
 const AtlanteTerritoriale = lazyNamed(() => import("./pages/AtlanteTerritoriale"), "AtlanteTerritoriale");
+const AtlanteMobilita = lazyNamed(() => import("./pages/AtlanteMobilita"), "AtlanteMobilita");
 const StatoMonitoraggio = lazyNamed(() => import("./pages/StatoMonitoraggio"), "StatoMonitoraggio");
 const Metodologia = lazyNamed(() => import("./pages/Metodologia"), "Metodologia");
 const Roadmap = lazyNamed(() => import("./pages/Roadmap"), "Roadmap");
@@ -383,6 +384,12 @@ export function Router() {
                 component={AtlanteTerritoriale}
                 title="Atlante territoriale"
                 description="Mappa pubblica di Lamezia Terme per sezioni censuarie ISTAT, con indicatori, fonte, anno, livello territoriale e limiti di lettura."
+              />
+              <PublicRouteWithMeta
+                path="/atlante-mobilita"
+                component={AtlanteMobilita}
+                title="Lamezia in autobus · Atlante della mobilità"
+                description="Anteprima non ufficiale delle linee 4, 5 e 90 e delle principali fermate, rappresentate schematicamente."
               />
               <PublicRouteWithMeta
                 path="/atlante-elettorale"
