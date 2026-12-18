@@ -17,6 +17,7 @@ const destinations = [
   ["Atlante dei temi", "/temi"],
   ["Atlante territoriale", "/atlante-territoriale"],
   ["Atlante immobiliare", "/atlante-territoriale?tema=casa"],
+  ["Sicurezza stradale", "/atlante-territoriale?tema=incidenti"],
   ["Atlante elettorale", "/atlante-elettorale"],
   ["Atlante della mobilità", "/atlante-mobilita"],
   ["Lamezia ciclabile", "/lamezia-ciclabile"],
@@ -129,6 +130,11 @@ describe("Atlases on the home page and in the public navigation", () => {
 
 describe("Section shortcuts alongside civic records", () => {
   it.each([
+    [
+      "incidenti stradali",
+      "Sicurezza stradale",
+      "/atlante-territoriale?tema=incidenti",
+    ],
     ["appalti", "Contratti pubblici", "/contratti"],
     [
       "affitti",
