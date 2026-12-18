@@ -7,6 +7,7 @@ import {
   dateLabel,
   calendar,
   dailyReading,
+  storyPath,
   imagePath,
   photoCredit,
   photoType,
@@ -36,9 +37,16 @@ export function useRomanDay() {
 }
 
 export default function AccaddeOggi() {
-  const { events, reading } = dailyReading(useRomanDay());
+  const reading = dailyReading(useRomanDay());
+  if (!reading) {
+    return (
+      <Link className="calendar-index" href={calendarPath}>
+        Sfoglia la storia di Lamezia <ArrowUpRight size={17} aria-hidden />
+      </Link>
+    );
+  }
   return (
-    <Link className="calendar-today" href={calendarPath}>
+    <Link className="calendar-today" href={storyPath(reading)}>
       <img
         alt=""
         title={photoCredit(reading)}
@@ -47,7 +55,7 @@ export default function AccaddeOggi() {
       />
       <span>
         <span className="calendar-today-date">
-          {events.length ? "Accadde oggi" : "Dall’album"} · {dateLabel(reading)}
+          Accadde oggi · {dateLabel(reading)}
         </span>
         <strong>{reading.title}</strong>
         <small>

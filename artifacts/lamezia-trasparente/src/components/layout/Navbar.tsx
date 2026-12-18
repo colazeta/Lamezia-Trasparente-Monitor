@@ -78,11 +78,16 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
     findPrimaryNavItemByPath(location) ??
     findParticipationNavItemByPath(location)
   )?.href;
+  const theme =
+    activePath === atlases.territory.href
+      ? new URLSearchParams(search).get("tema")
+      : null;
   const activeHref =
-    activePath === atlases.territory.href &&
-    new URLSearchParams(search).get("tema") === "casa"
+    theme === "casa"
       ? atlases.housing.href
-      : activePath;
+      : theme === "incidenti"
+        ? atlases.roads.href
+        : activePath;
   const direct = destinations.some((item) => item.href === activeHref);
   const expandedGroup = atlasLinks.some((atlas) => atlas.href === activeHref)
     ? null

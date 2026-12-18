@@ -1,4 +1,4 @@
-import { BookOpen, House, Map as MapIcon, MoonStar, Vote } from "lucide-react";
+import { Bike, BookOpen, BusFront, CarFront, House, Map as MapIcon, MoonStar, Vote } from "lucide-react";
 
 // Share destinations with the home and navigation without loading the map viewer.
 export const atlases = {
@@ -26,6 +26,14 @@ export const atlases = {
     href: "/atlante-territoriale?tema=casa",
     Icon: House,
   },
+  roads: {
+    title: "Sicurezza stradale",
+    short: "Incidenti",
+    subtitle: "Lamezia Terme",
+    description: "Incidenti e tratti stradali · Copertura parziale",
+    href: "/atlante-territoriale?tema=incidenti",
+    Icon: CarFront,
+  },
   elections: {
     title: "Atlante elettorale",
     short: "Elezioni",
@@ -41,5 +49,21 @@ export const atlases = {
     description: "30 tratti da verificare",
     href: "/atlante-notturno",
     Icon: MoonStar,
+  },
+  mobility: {
+    title: "Atlante della mobilità",
+    short: "Mobilità",
+    subtitle: "Lamezia Terme",
+    description: "A piedi e in autobus · Isocrone e 18 linee",
+    href: "/atlante-mobilita",
+    Icon: BusFront,
+  },
+  bike: {
+    title: "Lamezia ciclabile",
+    short: "In bici",
+    subtitle: "Atlante della mobilità",
+    description: "Piste, pendenze e servizi in 15 minuti",
+    href: "/lamezia-ciclabile",
+    Icon: Bike,
   },
 };
