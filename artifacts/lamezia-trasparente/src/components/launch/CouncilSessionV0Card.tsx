@@ -518,7 +518,7 @@ export function CouncilSessionV0Detail({
           ? "Sospesa"
           : session.sessionStatus.value === "rinviata"
             ? "Rinviata"
-            : "Non verificato";
+            : "Svolgimento da verificare";
   const hasContextMedia = session.contextResearch.media.length > 0;
   const hasContextArticles = session.contextResearch.articles.length > 0;
   const hasEditorialAgenda =
@@ -662,7 +662,7 @@ export function CouncilSessionV0Detail({
               <dd>{detailStatusLabel}</dd>
             </div>
             <div>
-              <dt>Verifica</dt>
+              <dt>Verifica delle fonti</dt>
               <dd>{isDemo ? "Scheda demo" : sourceReviewLabel(session.provenance?.sourceReviewStatus)}</dd>
             </div>
           </dl>
