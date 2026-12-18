@@ -13,7 +13,14 @@ import {
   type population,
 } from "./routing";
 
-export const colors = ["#006755", "#228bb7", "#4c54b9", "#923c9c", "#c44e23"];
+// Colori cartografici condivisi con la legenda, indipendenti dal tema della pagina.
+export const colors = [
+  "rgb(0, 103, 85)",
+  "rgb(34, 139, 183)",
+  "rgb(76, 84, 185)",
+  "rgb(146, 60, 156)",
+  "rgb(196, 78, 35)",
+];
 type Props = {
   data: Data;
   q: Query;
@@ -101,11 +108,11 @@ function paint(map: L.Map, canvas: HTMLCanvasElement, p: Props) {
     if (path) ctx.stroke(path);
     else ctx.stroke();
   }
-  ctx.fillStyle = "#eeeae1";
+  ctx.fillStyle = "rgb(238, 234, 225)";
   ctx.fillRect(0, 0, w, h);
   ctx.beginPath();
   n.border.forEach(trace);
-  ctx.fillStyle = "#faf9f1";
+  ctx.fillStyle = "rgb(250, 249, 241)";
   ctx.fill();
   for (const [type, path] of n.context) {
     ctx.beginPath();
@@ -114,21 +121,22 @@ function paint(map: L.Map, canvas: HTMLCanvasElement, p: Props) {
       ctx.lineTo(Math.min(-2, X(path[0]), X(path.at(-2)!)), Y(path.at(-1)!));
       ctx.lineTo(Math.min(-2, X(path[0]), X(path.at(-2)!)), Y(path[1]));
       ctx.closePath();
-      ctx.fillStyle = "#b9e0e9";
+      ctx.fillStyle = "rgb(185, 224, 233)";
       ctx.fill();
       ctx.beginPath();
       trace(path);
-      stroke("#90c8d7", 1);
+      stroke("rgb(144, 200, 215)", 1);
     } else if (type === "green") {
-      ctx.fillStyle = "#dce8d6";
+      ctx.fillStyle = "rgb(220, 232, 214)";
       ctx.fill();
-    } else if (type === "river") stroke("#99cdd8", zoom > 14 ? 2 : 1.1);
+    } else if (type === "river")
+      stroke("rgb(153, 205, 216)", zoom > 14 ? 2 : 1.1);
     else if (type === "rail") {
       ctx.setLineDash([4, 3]);
-      stroke("#aca49c", 1);
+      stroke("rgb(172, 164, 156)", 1);
       ctx.setLineDash([]);
-    } else if (type === "runway") stroke("#bbc3bf", 6);
-    else stroke("#e3d3bd", zoom > 14 ? 4 : 2.4);
+    } else if (type === "runway") stroke("rgb(187, 195, 191)", 6);
+    else stroke("rgb(227, 211, 189)", zoom > 14 ? 4 : 2.4);
   }
   if (p.census)
     sections.forEach(([, pop, path], i) => {
@@ -137,24 +145,24 @@ function paint(map: L.Map, canvas: HTMLCanvasElement, p: Props) {
       const value = counts.results[i]?.[band];
       ctx.fillStyle =
         pop === null
-          ? "#66768640"
+          ? "rgba(102, 118, 134, 0.251)"
           : !pop
-            ? "#ffffff66"
+            ? "rgba(255, 255, 255, 0.4)"
             : value === undefined
-              ? "#c2792838"
+              ? "rgba(194, 121, 40, 0.22)"
               : "rgba(55,74,153," + (0.03 + (0.32 * value) / pop) + ")";
       ctx.fill();
-      stroke("#63718b91", 0.7);
+      stroke("rgba(99, 113, 139, 0.569)", 0.7);
     });
   if (p.census && p.section >= 0) {
     ctx.beginPath();
     trace(sections[p.section][2]);
-    stroke("#0a2341", 2.5);
+    stroke("rgb(10, 35, 65)", 2.5);
   }
   ctx.beginPath();
   n.border.forEach(trace);
   ctx.setLineDash([6, 4]);
-  stroke("#918d7e", 1);
+  stroke("rgb(145, 141, 126)", 1);
   ctx.setLineDash([]);
   // Gruppi piccoli limitano il costo della rasterizzazione su dispositivi mobili.
   const paths: Path2D[][] = limits.map(() => []);
@@ -201,15 +209,18 @@ function paint(map: L.Map, canvas: HTMLCanvasElement, p: Props) {
   ctx.lineJoin = "round";
   ctx.lineCap = "butt";
   for (const road of roads)
-    stroke(zoom > 14 ? "#b8c2c3" : "#c3c9c7", zoom > 14 ? 1.7 : 0.85, road);
+    stroke(
+      zoom > 14 ? "rgb(184, 194, 195)" : "rgb(195, 201, 199)",
+      zoom > 14 ? 1.7 : 0.85,
+      road,
+    );
   ctx.lineCap = "round";
+  ctx.save();
+  ctx.globalAlpha = 32 / 255;
   for (let k = band; k >= 0; k--)
     for (const path of paths[k])
-      stroke(
-        colors[k] + "20",
-        Math.max(6, Math.min(18, 7 * 2 ** (zoom - 13))),
-        path,
-      );
+      stroke(colors[k], Math.max(6, Math.min(18, 7 * 2 ** (zoom - 13))), path);
+  ctx.restore();
   for (let k = band; k >= 0; k--)
     for (const path of paths[k]) stroke(colors[k], zoom > 14 ? 3.5 : 2, path);
   const boxes: number[][] = [];
@@ -245,14 +256,14 @@ function paint(map: L.Map, canvas: HTMLCanvasElement, p: Props) {
     if (important) {
       ctx.beginPath();
       ctx.roundRect(u - half, v - 11, half * 2, 22, 5);
-      ctx.fillStyle = "#102a40";
+      ctx.fillStyle = "rgb(16, 42, 64)";
       ctx.fill();
       ctx.fillStyle = "white";
     } else {
-      ctx.strokeStyle = "#fffef6";
+      ctx.strokeStyle = "rgb(255, 254, 246)";
       ctx.lineWidth = 3.5;
       ctx.strokeText(text, u, v);
-      ctx.fillStyle = large ? "#283f4e" : "#445864";
+      ctx.fillStyle = large ? "rgb(40, 63, 78)" : "rgb(68, 88, 100)";
     }
     ctx.fillText(text, u, v);
   }
@@ -269,8 +280,8 @@ function paint(map: L.Map, canvas: HTMLCanvasElement, p: Props) {
     const i = s.node!;
     if (!visible(i, i)) continue;
     const k = limits.findIndex((limit) => t[i] - q.start <= limit);
-    const color = k < 0 || k > band ? "#728290" : colors[k];
-    if (key === p.target) dot(i, 8, "white", "#122841", 2.5);
+    const color = k < 0 || k > band ? "rgb(114, 130, 144)" : colors[k];
+    if (key === p.target) dot(i, 8, "white", "rgb(18, 40, 65)", 2.5);
     dot(
       i,
       zoom >= 14 ? 4.6 : 3.5,
@@ -281,8 +292,8 @@ function paint(map: L.Map, canvas: HTMLCanvasElement, p: Props) {
   }
   const a = q.origin;
   if (visible(a, a)) {
-    dot(a, 10, "#ffb937", "white", 3);
-    dot(a, 4, "#102a40", "#102a40", 1);
+    dot(a, 10, "rgb(255, 185, 55)", "white", 3);
+    dot(a, 4, "rgb(16, 42, 64)", "rgb(16, 42, 64)", 1);
     const name =
       Object.values(n.stops).find((s) => s.node === a)?.name || "Partenza";
     label(name, x[a], y[a] - 25, true);

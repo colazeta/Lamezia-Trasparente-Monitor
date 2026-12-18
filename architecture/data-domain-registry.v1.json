@@ -2479,6 +2479,29 @@
         "staticPaths": []
       },
       {
+        "id": "/lamezia-ciclabile",
+        "label": "Lamezia ciclabile",
+        "domain": "territory",
+        "concepts": [
+          "place",
+          "observation",
+          "geometry"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/lamezia-ciclabile"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/public/ciclabilita",
+          "artifacts/lamezia-trasparente/src/pages/LameziaCiclabile.tsx"
+        ],
+        "note": "Piste OSM, proposte e pendenze. Accessibilità stimata su rete verso i servizi e confronto con i chilometri stradali ACI.",
+        "staticPaths": []
+      },
+      {
         "id": "/beni-confiscati",
         "label": "Beni confiscati",
         "domain": "territory",

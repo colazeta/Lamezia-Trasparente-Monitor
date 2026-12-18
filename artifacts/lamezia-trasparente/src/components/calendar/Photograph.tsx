@@ -9,7 +9,7 @@ import {
   DialogClose,
 } from "@/components/ui/dialog";
 import {
-  calendar,
+  memoryResources,
   imagePath,
   photoType,
   type Memory,
@@ -24,7 +24,7 @@ const rights: Record<string, string> = {
 export function Photograph({ event }: { event: Memory }) {
   const [index, setIndex] = useState(0);
   const photoKey = event.photos[index],
-    photo = calendar.photos[photoKey];
+    photo = memoryResources.photos[photoKey];
   const type = photoType(event, photo);
   const license = rights[photo.license];
   const controls = event.photos.length > 1 && (

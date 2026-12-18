@@ -1,3 +1,17 @@
+.calendar-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  margin: 0.75rem 0;
+  color: hsl(var(--primary));
+  font-size: 0.95rem;
+  font-weight: 620;
+}
+.calendar-index:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .calendar-today {
   display: flex;
   align-items: center;

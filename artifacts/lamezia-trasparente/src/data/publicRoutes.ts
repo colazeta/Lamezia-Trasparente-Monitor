@@ -272,6 +272,14 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Calendario perpetuo con episodi storici documentati, fotografie e fonti. Copertura parziale.",
   },
   {
+    path: "/atlante-mobilita",
+    rationale: "Schema delle linee urbane e isocrone sperimentali. Gli orari sono programmati e le posizioni delle fermate sono parziali.",
+  },
+  {
+    path: "/lamezia-ciclabile",
+    rationale: "Piste mappate e ipotesi distinte. Tempi stimati per sezione censuaria e copertura parziale degli incidenti ACI.",
+  },
+  {
     path: "/atlante-notturno",
     rationale: "Luce satellitare e stime di traffico su 30 tratti. Le priorità orientano i sopralluoghi e richiedono misure a terra.",
   },

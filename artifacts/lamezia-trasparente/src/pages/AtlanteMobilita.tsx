@@ -40,8 +40,8 @@ const tracks = order.map((id) => ({
   id,
   paths: lines[id].slice(2).map(curve),
 }));
-const ink = "#102b43";
-const paper = "#fcfcf8";
+const ink = "hsl(208.2 61.4% 16.3%)";
+const paper = "hsl(60.0 40.0% 98.0%)";
 const normalise = (s: string) =>
   s
     .toLowerCase()
@@ -254,16 +254,22 @@ export function AtlanteMobilita() {
             aria-hidden="true"
           >
             <path
-              fill="#d9eef4"
+              fill="hsl(193.3 55.1% 90.4%)"
               d="M0 552 L65 617 V816 L182 933 H385 L451 999 H492 L583 1090 H0Z"
             />
             <path
               fill="none"
-              stroke="#afd8e5"
+              stroke="hsl(194.4 50.9% 79.2%)"
               strokeWidth="2"
               d="M0 567 L54 621 V820 L178 944 H380 L446 1010 H487 L567 1090"
             />
-            <text x="50" y="966" fill="#397691" fontSize="16" letterSpacing="3">
+            <text
+              x="50"
+              y="966"
+              fill="hsl(198.4 43.6% 39.6%)"
+              fontSize="16"
+              letterSpacing="3"
+            >
               GOLFO DI SANT’EUFEMIA
             </text>
             {(
@@ -280,7 +286,7 @@ export function AtlanteMobilita() {
                 fontSize="20"
                 letterSpacing="5"
                 fontWeight="bold"
-                fill="#708399"
+                fill="hsl(212.2 16.7% 52.0%)"
               >
                 {name}
               </text>
@@ -302,7 +308,9 @@ export function AtlanteMobilita() {
                       <path d={d} stroke={paper} strokeWidth="11" />
                       <path
                         d={d}
-                        stroke={active(id) ? lines[id][0] : "#d8e0e5"}
+                        stroke={
+                          active(id) ? lines[id][0] : "hsl(203.1 20.0% 87.3%)"
+                        }
                         strokeWidth={line === id ? 10 : 8}
                         strokeDasharray={id === "10" ? "13 10" : undefined}
                       />
@@ -312,7 +320,7 @@ export function AtlanteMobilita() {
               ))}
             <path
               d="M926 328 L900 302 H796 M1020 318 L992 290 M714 578 V648 L734 668 M638 566 V610 L581 667 M430 575 L410 585 M542 566 V592 L531 603 M1132 120 V90 L1142 80 M221 795 L238 778 H249 M839 643 L854 658 M887 584 L902 599 H912"
-              stroke="#7990a0"
+              stroke="hsl(204.6 17.0% 55.1%)"
               strokeWidth="1.7"
               fill="none"
             />
@@ -349,7 +357,7 @@ export function AtlanteMobilita() {
                         y={y - (h || 18) / 2 - 7}
                         width={(w || 18) + 14}
                         height={(h || 18) + 14}
-                        fill="#ffdb6c"
+                        fill="hsl(45.3 100.0% 71.2%)"
                         rx={15}
                       />
                     )}
@@ -386,7 +394,7 @@ export function AtlanteMobilita() {
                     {icon === "hospital" && (
                       <path
                         d={`M${x - 6} ${y}h12m-6 -6v12`}
-                        stroke="#bd3030"
+                        stroke="hsl(0.0 59.5% 46.5%)"
                         strokeWidth="4"
                       />
                     )}

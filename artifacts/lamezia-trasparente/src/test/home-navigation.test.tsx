@@ -11,12 +11,15 @@ import { Navbar } from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { CommandPalette } from "@/components/search/CommandPalette";
 import { Home } from "@/pages/Home";
+import { AtlanteMobilita } from "@/pages/mobilita/Views";
 
 const destinations = [
   ["Atlante dei temi", "/temi"],
   ["Atlante territoriale", "/atlante-territoriale"],
   ["Atlante immobiliare", "/atlante-territoriale?tema=casa"],
   ["Atlante elettorale", "/atlante-elettorale"],
+  ["Atlante della mobilità", "/atlante-mobilita"],
+  ["Lamezia ciclabile", "/lamezia-ciclabile"],
   ["Lamezia di notte", "/atlante-notturno"],
 ];
 
@@ -27,6 +30,37 @@ afterEach(() => {
 });
 
 describe("Atlases on the home page and in the public navigation", () => {
+  it("links the bus diagram, travel times and cycling atlas without changing their routes", async () => {
+    window.history.replaceState({}, "", "/atlante-mobilita?vista=schema");
+    render(<AtlanteMobilita />);
+    expect(
+      await screen.findByRole("heading", { name: "Lamezia in autobus" }),
+    ).toBeVisible();
+    const tabs = within(
+      screen.getByRole("navigation", { name: "Viste della mobilità" }),
+    );
+    expect(
+      tabs.getByRole("link", { name: "Schema delle 18 linee" }),
+    ).toHaveAttribute("aria-current", "page");
+    expect(
+      tabs.getByRole("link", { name: "Mappa delle isocrone" }),
+    ).toHaveAttribute("href", "/atlante-mobilita?vista=isocrone");
+    expect(
+      tabs.getByRole("link", { name: "Lamezia ciclabile" }),
+    ).toHaveAttribute("href", "/lamezia-ciclabile");
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Cambia atlante · Atlante della mobilità",
+      }),
+    );
+    const switcher = within(
+      screen.getByRole("navigation", { name: "Atlanti di Lamezia Terme" }),
+    );
+    expect(
+      switcher.getByRole("link", { name: /Lamezia ciclabile/ }),
+    ).toHaveAttribute("href", "/lamezia-ciclabile");
+  });
+
   it("keeps all atlas links visible without an API and labels the estimated boundaries", () => {
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<Home />);

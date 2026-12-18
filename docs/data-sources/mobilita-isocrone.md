@@ -2,6 +2,8 @@
 
 Studio sperimentale del 18 dicembre 2026 per [#2321](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2321). La pagina `/atlante-mobilita?vista=isocrone` stima dove si può arrivare partendo all’ora impostata. Lo schema delle 18 linee resta in `?vista=schema`. Le coordinate si usano solo nella vista geografica. Calcolo locale nel browser, senza registrare la partenza o interrogare un servizio cartografico esterno.
 
+Il collegamento a [Lamezia ciclabile](../geo/ciclabilita.md) conserva il percorso `/lamezia-ciclabile`. Le due stime rispondono a domande diverse. Per bici e servizi si contano i residenti che possono raggiungere un servizio partendo dalla propria sezione. Per autobus e cammino si stimano i residenti nelle zone raggiungibili da una partenza scelta. Le percentuali non sono direttamente confrontabili.
+
 ## Fonti e copertura
 
 - [Lamezia Multiservizi](https://www.lameziamultiservizi.it/trasporti/orari-e-linee/), 18 schede di linea consultate il 18 dicembre. 348 colonne di servizio o viaggi direzionali, compresi quelli stagionali, 3.306 passaggi con orario. Non sommare questi viaggi per ricavare le corse giornaliere. Per il feriale invernale si contano 217 corse su 17 linee, per quello estivo 212 su 15, per i festivi ordinari rispettivamente 81 su 4 e 90 su 5. Ogni corsa ha almeno due località distinte utilizzabili nella configurazione estesa. I dati orari sono una trascrizione sperimentale dei fatti contenuti nelle schede, senza grafica, loghi o PDF. La disponibilità pubblica delle tabelle non documenta una licenza aperta. Verificare le condizioni di riuso e la validità con il gestore prima della messa in produzione.

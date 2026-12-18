@@ -386,8 +386,9 @@
   padding-block: 1rem;
   gap: 1rem;
 }
-.home-atlases a:first-child { grid-column: 1 / -1; }
-.home-atlases a:nth-child(n+2) { border-top: 1px solid hsl(var(--atlas-panel-foreground) / .24); }
+.home-atlases a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.home-atlases a:first-child:nth-last-child(odd) + a,
+.home-atlases a:nth-child(n+3) { border-top: 1px solid hsl(var(--atlas-panel-foreground) / .24); }
 .home-atlases svg { flex: none; color: hsl(var(--atlas-panel-accent)); }
 .home-atlases a > svg:last-child { margin-left: auto; }
 .home-atlases strong, .home-atlases small { display: block; line-height: 1.45; }
