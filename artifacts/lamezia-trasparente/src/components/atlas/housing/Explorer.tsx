@@ -1034,6 +1034,14 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
                   geometriche.
                 </p>
                 <p>
+                  Riscontro campionario della trascrizione OMI:{" "}
+                  <a className="hm-link" href="https://zornade.com">
+                    Dati elaborati da Zornade
+                  </a>
+                  . Le serie e le geometrie dell’Atlante sono acquisite e
+                  rielaborate separatamente; il riscontro non alimenta i calcoli.
+                </p>
+                <p>
                   Per confrontare zone costanti si ponderano minimo e massimo
                   per superficie intersecata con i confini di {short(last)},
                   escludendo sovrapposizioni e coperture inferiori al{" "}
@@ -1089,7 +1097,9 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
                   confini semplificati. Il GeoPackage include i perimetri
                   integrali con gli indicatori di qualità e tutte le dieci città
                   nella tabella delle quotazioni. Le righe assenti non sono
-                  zeri.
+                  zeri. Questi tre archivi non contengono risposte di Zornade:
+                  l’attribuzione del riscontro campionario è distinta dalle
+                  fonti dei dati scaricabili.
                 </p>
                 <h3>Volumi e approfondimenti</h3>
                 {V.sources.map((v, i) => (
