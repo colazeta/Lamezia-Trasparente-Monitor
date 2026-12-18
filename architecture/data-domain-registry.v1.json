@@ -2376,7 +2376,9 @@
         "tables": [],
         "evidence": [
           "data/processed/territorio",
-          "artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx"
+          "artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx",
+          "artifacts/lamezia-trasparente/src/components/atlas/environment",
+          "docs/geo/osservatorio-ambientale.md"
         ],
         "note": "Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica.",
         "staticPaths": []

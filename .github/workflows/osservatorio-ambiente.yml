@@ -36,6 +36,9 @@ jobs:
             git show "$prior:monitor.json" > "$RUNNER_TEMP/monitor.json"
           fi
           echo "PRIOR=$prior" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
       - name: Check sensors and collect data
         run: |
           set -euo pipefail

@@ -5,6 +5,7 @@ import { GeoLibreAtlasPilot } from "@/components/atlas/GeoLibreAtlasPilot";
 import { isGeoLibrePilotEnabled } from "@/lib/spatial/geoLibrePilot";
 import { AtlanteTerritoriale as LeafletAtlanteTerritoriale } from "./AtlanteTerritorialeExplorer";
 
+const Environment = lazy(() => import("@/components/atlas/environment/Explorer"));
 const Roads = lazy(() => import("@/components/atlas/roads/Explorer"));
 const Housing = lazy(() => import("@/components/atlas/housing/Explorer"));
 
@@ -14,6 +15,13 @@ const pilot = isGeoLibrePilotEnabled(
 
 export function AtlanteTerritoriale() {
   const params = new URLSearchParams(useSearch());
+  if (params.get("tema") === "ambiente") {
+    return (
+      <Suspense fallback={<p role="status" className="p-6">Caricamento delle osservazioni ambientali…</p>}>
+        <Environment />
+      </Suspense>
+    );
+  }
   if (params.get("tema") === "incidenti") {
     return (
       <Suspense

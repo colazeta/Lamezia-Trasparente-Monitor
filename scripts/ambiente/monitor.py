@@ -23,7 +23,7 @@ def air(name, code, now):
     import pyarrow.parquet as pq
     import pyarrow as pa
     url = EEA + code + "_2014-10-14_00_00_00.parquet"
-    table = pq.read_table(pa.BufferReader(download(url)), columns=[
+    table = pq.ParquetFile(pa.BufferReader(download(url))).read(use_threads=False, columns=[
         "Start", "Value", "Samplingpoint", "Validity", "AggType", "Pollutant", "Unit"])
     daily = name.startswith("PM")
     unit = "mg.m-3" if name == "CO" else "ug.m-3"

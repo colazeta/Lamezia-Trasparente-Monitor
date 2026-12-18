@@ -87,7 +87,9 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
       ? atlases.housing.href
       : theme === "incidenti"
         ? atlases.roads.href
-        : activePath;
+        : theme === "ambiente"
+          ? atlases.environment.href
+          : activePath;
   const direct = destinations.some((item) => item.href === activeHref);
   const expandedGroup = atlasLinks.some((atlas) => atlas.href === activeHref)
     ? null

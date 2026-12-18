@@ -17,6 +17,7 @@ const destinations = [
   ["Atlante dei temi", "/temi"],
   ["Atlante territoriale", "/atlante-territoriale"],
   ["Atlante immobiliare", "/atlante-territoriale?tema=casa"],
+  ["Osservatorio ambientale", "/atlante-territoriale?tema=ambiente"],
   ["Sicurezza stradale", "/atlante-territoriale?tema=incidenti"],
   ["Atlante elettorale", "/atlante-elettorale"],
   ["Atlante della mobilità", "/atlante-mobilita"],
@@ -135,6 +136,7 @@ describe("Section shortcuts alongside civic records", () => {
       "Sicurezza stradale",
       "/atlante-territoriale?tema=incidenti",
     ],
+    ["incendi ex sir", "Osservatorio ambientale", "/atlante-territoriale?tema=ambiente"],
     ["appalti", "Contratti pubblici", "/contratti"],
     [
       "affitti",
