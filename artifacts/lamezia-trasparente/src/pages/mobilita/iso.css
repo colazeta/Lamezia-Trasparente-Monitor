@@ -491,6 +491,39 @@
   border-bottom: 1px solid var(--iso-line);
   vertical-align: top;
 }
+.iso-table button {
+  min-width: 46px;
+  min-height: 34px;
+  border: 1px solid var(--iso-line);
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.iso-table button[aria-expanded="true"],
+.iso-table button:hover {
+  background: hsl(192 24% 93%);
+  border-color: currentColor;
+}
+.iso-table li a {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.iso-table li strong {
+  display: block;
+}
+.iso-table ul {
+  padding: 0 0 0 16px;
+  margin: 0;
+  line-height: 1.55;
+  max-width: 74ch;
+  overflow-wrap: anywhere;
+}
+.iso-table li + li {
+  margin-top: 8px;
+}
 .lt-iso .iso-footer {
   margin: 14px 0;
   color: var(--iso-mute);
@@ -602,6 +635,16 @@
   }
 }
 @container (max-width:385px) {
+  .iso-table th,
+  .iso-table td {
+    padding: 6px 3px;
+  }
+  .iso-table th {
+    font-size: 12px;
+  }
+  .iso-table td[colspan] {
+    padding: 10px 8px;
+  }
   .iso-settings {
     grid-template-columns: 1fr 113px;
   }

@@ -31,7 +31,7 @@ def line(geom, tolerance):
     return [v for coord in geom.simplify(tolerance).coords for v in point(*coord)]
 
 
-def census(shp):
+def census(shp, areas=None):
     source = ROOT / "data/processed/territorio/istat_sezioni_censimento_lamezia.geojson"
     p1 = {}
     for feature in json.loads(source.read_text())["features"]:
@@ -41,9 +41,12 @@ def census(shp):
     for row in shapefile.Reader(str(shp)).iterShapeRecords():
         if row.record.PRO_COM == 79160 and row.record.SEZ21 != 8888888:
             poly = geo.geometry.shape(row.shape.__geo_interface__)
-            shapes[str(row.record.SEZ21_ID).zfill(13)] = geo.make_valid(
+            section = str(row.record.SEZ21_ID).zfill(13)
+            shapes[section] = geo.make_valid(
                 geo.transform(poly, from_istat, interleaved=False)
             )
+            if areas is not None:
+                areas[str(row.record.LOC21_ID).zfill(11)].append(shapes[section])
     assert shapes.keys() == p1.keys() and len(shapes) == 317
     assert (
         sum(x is None for x in p1.values()) == 71
@@ -126,7 +129,7 @@ def allowed(t):
     return explicit or t.get("sidewalk") != "separate"
 
 
-def graph(path, boundary):
+def graph(path, boundary, wanted):
     region = boundary.buffer(600)
     geo.prepare(region)
     blocked = set()
@@ -156,12 +159,8 @@ def graph(path, boundary):
                 "guard_rail",
             }:
                 blocked.add(a.id)
-            if (
-                t.get("name")
-                or t.get("highway") == "bus_stop"
-                or t.get("public_transport")
-            ):
-                marked[key] = metric(a.location.lon, a.location.lat)
+            if key in wanted:
+                marked[key] = (geo.Point(metric(a.location.lon, a.location.lat)), t, {})
             continue
         if not set(t).intersection(
             {
@@ -180,10 +179,11 @@ def graph(path, boundary):
         if len(pts) < 2 or len(pts) != len(a.nodes):
             continue
         way = geo.LineString([p[1:] for p in pts])
+        # I riferimenti di Platania possono essere fuori dal ritaglio pedonale.
+        if key in wanted:
+            marked[key] = (way, t, {ref: (x, y) for ref, x, y in pts})
         if not region.intersects(way):
             continue
-        if t.get("name") or t.get("public_transport") or t.get("aeroway"):
-            marked[key] = tuple(way.interpolate(0.5, normalized=True).coords[0])
         h = t.get("highway")
         kind = None
         if t.get("natural") == "coastline":
@@ -290,18 +290,63 @@ def save(name, data):
     (OUT / name).write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))
 
 
-def stops(xy, edges, marks):
-    # Punto della sede, non una palina rilevata. Vedi scheda INAIL nella nota.
-    marks["INAIL"] = metric(16.235129, 38.875816)
-    source = json.loads((HERE / "fermate.json").read_text())
+def locate(ref, quality, check, marks, areas):
+    if ref == "INAIL":
+        return metric(16.235129, 38.875816)
+    shape, tags, nodes = marks[ref]
+
+    def junction(other):
+        # Un ponte sopra un'altra strada non è un incrocio.
+        shared = nodes.keys() & marks[other][2].keys()
+        if len(shared) != 1:
+            raise ValueError(f"Incrocio non univoco fra {ref} e {other}")
+        return geo.Point(nodes[next(iter(shared))])
+
+    if (quality == "fermata" or "near" in check) and tags.get("highway") != "bus_stop":
+        raise ValueError(f"Fermata OSM da ricontrollare: {ref}")
+    if "near" in check:
+        distance = shape.distance(marks[check["near"]][0])
+        if distance > 20 or tags.get("name") or tags.get("bus") != "yes":
+            raise ValueError(f"Ricontrollare la palina senza nome {ref}")
+        check["offset"] = round(distance)
+    if "cross" in check:
+        p = junction(check["cross"])
+    elif "between" in check:
+        a, b = [shape.project(junction(v)) for v in check["between"]]
+        p = shape.interpolate((a + b) / 2)
+    elif check.get("project") or "target" in check:
+        target = (
+            geo.union_all(areas[check["area"]]).centroid
+            if "area" in check
+            else geo.Point(metric(*check["target"]))
+        )
+        p = shape.interpolate(shape.project(target))
+        if target.is_empty or not p.distance(target) <= 150:
+            raise ValueError(f"Riferimento lontano dal centro della località: {ref}")
+        check["offset"] = round(p.distance(target))
+    else:
+        p = (
+            shape
+            if shape.geom_type == "Point"
+            else shape.interpolate(0.5, normalized=True)
+        )
+        if "area" in check and not geo.union_all(areas[check["area"]]).covers(p):
+            raise ValueError(f"Riferimento esterno alla località ISTAT: {ref}")
+    return tuple(p.coords[0])
+
+
+def stops(xy, edges, marks, source, checks, areas):
     tree = cKDTree(xy)
     result = {}
     for key, (name, ref, quality) in source.items():
         node = gap = None
+        check = checks.get(key, {})
+        if (ref is None) != (quality == "assente"):
+            raise ValueError(f"Qualità incoerente per {key}")
         if ref:
-            coords = marks[ref]
+            coords = locate(ref, quality, check, marks, areas)
             gap, i = tree.query(coords)
-            gap = round(gap)
+            gap = math.ceil(gap * 10) / 10
             node = len(xy)
             xy.append(coords)
             if gap <= 100:
@@ -320,16 +365,27 @@ def stops(xy, edges, marks):
             "quality": quality,
             "node": node,
             "gap": gap,
+            **({"check": check} if check else {}),
         }
     return result
 
 
 def main(folder):
-    sections = census(folder / "SHP/R18_21_WGS84.shp")
+    areas = collections.defaultdict(list)
+    sections = census(folder / "SHP/R18_21_WGS84.shp", areas)
+    source = json.loads((HERE / "fermate.json").read_text())
+    checks = json.loads((HERE / "riscontri.json").read_text())
+    if checks.keys() != {k for k, v in source.items() if v[2] != "fermata"}:
+        raise ValueError("Ogni luogo sospeso o indicativo deve avere un riscontro")
+    wanted = {v[1] for v in source.values()}
+    for check in checks.values():
+        wanted.update(
+            [check.get("near"), check.get("cross"), *check.get("between", [])]
+        )
     boundary = geo.union_all([p for _, _, p in sections])
-    xy, edges, context, marks = graph(folder / "local.osm.pbf", boundary)
+    xy, edges, context, marks = graph(folder / "local.osm.pbf", boundary, wanted)
     walking = len(xy)
-    locations = stops(xy, edges, marks)
+    locations = stops(xy, edges, marks, source, checks, areas)
     print("Grafo", walking, len(edges))
     OUT.mkdir(exist_ok=True, parents=True)
     save(

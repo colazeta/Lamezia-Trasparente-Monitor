@@ -31,7 +31,7 @@
   ],
   "borelli": [
     "Piazza Borelli",
-    "w89420074",
+    "n12227850985",
     "riferimento"
   ],
   "colombo": [
@@ -84,6 +84,11 @@
     "w262395346",
     "riferimento"
   ],
+  "murat3": [
+    "Via Murat · incrocio viale Raffaele",
+    "w262435004",
+    "riferimento"
+  ],
   "foderaro": [
     "Via Foderaro",
     "w262435002",
@@ -96,13 +101,13 @@
   ],
   "bruzia": [
     "Bivio Cantina Bruzia",
-    "w310660909",
+    "w104982180",
     "riferimento"
   ],
   "madonnina": [
     "Bizantini · Madonnina",
-    null,
-    "assente"
+    "w262263463",
+    "riferimento"
   ],
   "miceli": [
     "Via Salvatore Miceli",
@@ -126,18 +131,18 @@
   ],
   "raffaele": [
     "Viale S. Raffaele",
-    null,
-    "assente"
+    "w264756973",
+    "riferimento"
   ],
   "rotatoria": [
     "Rotatoria ex cavalcavia",
-    null,
-    "assente"
+    "w305984749",
+    "riferimento"
   ],
   "scina": [
     "Bivio Scinà",
-    null,
-    "assente"
+    "w377489765",
+    "riferimento"
   ],
   "vinci": [
     "Via da Vinci · Liceo",
@@ -201,8 +206,8 @@
   ],
   "nucleo": [
     "Nucleo industriale",
-    null,
-    "assente"
+    "w265642277",
+    "riferimento"
   ],
   "pietro": [
     "San Pietro Lametino",
@@ -236,8 +241,8 @@
   ],
   "bivioz": [
     "Bivio Zangarona",
-    null,
-    "assente"
+    "w104876228",
+    "riferimento"
   ],
   "zangarona": [
     "Zangarona",
@@ -291,7 +296,7 @@
   ],
   "gabella": [
     "Gabella",
-    "n1219099047",
+    "w160340607",
     "riferimento"
   ],
   "acqua": [
@@ -301,22 +306,22 @@
   ],
   "caria": [
     "Caria",
-    null,
-    "assente"
+    "w160340607",
+    "riferimento"
   ],
   "barbuto": [
     "Barbuto",
-    null,
-    "assente"
+    "w262421016",
+    "riferimento"
   ],
   "reillo": [
     "Reillo",
-    "w262421018",
+    "n12248403908",
     "riferimento"
   ],
   "dicembre": [
     "Piazza 5 Dicembre",
-    "w1004158896",
+    "n12227855802",
     "riferimento"
   ],
   "fredda": [
@@ -341,8 +346,8 @@
   ],
   "bivioa": [
     "Bivio Caronte / Acquafredda",
-    null,
-    "assente"
+    "w1246460561",
+    "riferimento"
   ],
   "adda": [
     "Via Adda",
@@ -381,38 +386,38 @@
   ],
   "maria": [
     "Bivio Santa Maria",
-    null,
-    "assente"
+    "w105874080",
+    "riferimento"
   ],
   "bucolia": [
     "Bucolia",
-    null,
-    "assente"
+    "w105874080",
+    "riferimento"
   ],
   "mercuri": [
     "Mercuri",
-    null,
-    "assente"
+    "w105861297",
+    "riferimento"
   ],
   "serra": [
     "Serra",
-    null,
-    "assente"
+    "w998166348",
+    "riferimento"
   ],
   "annunziata": [
     "Annunziata",
-    null,
-    "assente"
+    "w105861297",
+    "riferimento"
   ],
   "zito": [
     "Difesa Zito",
-    null,
-    "assente"
+    "w105861297",
+    "riferimento"
   ],
   "casturi": [
     "Contrada Casturi",
-    null,
-    "assente"
+    "w998166348",
+    "riferimento"
   ],
   "spina": [
     "Via Madonna della Spina",

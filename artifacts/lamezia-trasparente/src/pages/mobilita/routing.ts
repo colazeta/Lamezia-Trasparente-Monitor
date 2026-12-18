@@ -4,6 +4,14 @@ export type Stop = {
   quality: "fermata" | "riferimento" | "assente";
   node: number | null;
   gap: number | null;
+  check?: {
+    method: string;
+    note: string;
+    near?: string;
+    offset?: number;
+    cross?: string;
+    between?: string[];
+  };
 };
 export type Network = {
   walking: number;
