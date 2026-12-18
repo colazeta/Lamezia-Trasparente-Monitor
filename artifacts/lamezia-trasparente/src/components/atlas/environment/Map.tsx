@@ -87,40 +87,46 @@ function Local() {
         preserveAspectRatio: "none",
       }}
     >
-      <rect x={-5000} y={-5000} width={10000} height={10000} fill="#f3f2e7" />
-      <path d={context.sea} fill="#bcdae3" />
-      <path d={context.green} fill="#dae6d5" />
-      <path d={context.urban} fill="#dedfd9" />
+      <rect
+        x={-5000}
+        y={-5000}
+        width={10000}
+        height={10000}
+        fill="var(--oa-paper)"
+      />
+      <path d={context.sea} fill="var(--oa-sea)" />
+      <path d={context.green} fill="var(--oa-green)" />
+      <path d={context.urban} fill="var(--oa-urban)" />
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         <path
           d={context.water}
-          stroke="#9fc9d3"
+          stroke="var(--oa-stream)"
           strokeWidth={1.3}
           vectorEffect="non-scaling-stroke"
         />
         <path
           d={context.rail}
-          stroke="#acb6be"
+          stroke="var(--oa-rail)"
           strokeWidth={1.1}
           strokeDasharray="5 3"
           vectorEffect="non-scaling-stroke"
         />
-        <path d={context.runway} stroke="#bac8cb" strokeWidth={14} />
+        <path d={context.runway} stroke="var(--oa-runway)" strokeWidth={14} />
         <path
           d={context.streets}
-          stroke="#fff"
+          stroke="var(--oa-road)"
           strokeWidth={0.9}
           vectorEffect="non-scaling-stroke"
         />
         <path
           d={context.main}
-          stroke="#c4c6b8"
+          stroke="var(--oa-road-edge)"
           strokeWidth={4}
           vectorEffect="non-scaling-stroke"
         />
         <path
           d={context.main}
-          stroke="#fff"
+          stroke="var(--oa-road)"
           strokeWidth={2.5}
           vectorEffect="non-scaling-stroke"
         />
@@ -177,7 +183,7 @@ function Layers({
         positions={town}
         interactive={false}
         pathOptions={{
-          color: "#45666c",
+          color: "var(--oa-border)",
           weight: 1.6,
           dashArray: "5 3",
           fill: false,
@@ -206,9 +212,13 @@ function Layers({
             bounds={bounds(c.id)}
             pathOptions={{
               weight: cell === c ? 3 : 1,
-              color: "#62351a",
+              color: "var(--oa-grid-border)",
               fillColor:
-                c.days >= 6 ? "#872d17" : c.days >= 4 ? "#c9571c" : "#f6b152",
+                c.days >= 6
+                  ? "var(--oa-high)"
+                  : c.days >= 4
+                    ? "var(--oa-middle)"
+                    : "var(--oa-low)",
               fillOpacity: 0.77,
             }}
             eventHandlers={{ click: () => selectCell(c.id) }}
@@ -230,12 +240,12 @@ function Layers({
                 pathOptions={{
                   fillOpacity: 0.84,
                   weight: 1.1,
-                  color: "white",
+                  color: "var(--oa-road)",
                   fillColor: e.record
-                    ? "#005961"
+                    ? "var(--oa-observed)"
                     : e.points.length > 1
-                      ? "#ab3a17"
-                      : "#da8025",
+                      ? "var(--oa-high)"
+                      : "var(--oa-low)",
                 }}
                 eventHandlers={{ click: () => select(e.id) }}
               >
@@ -250,8 +260,8 @@ function Layers({
           center={centre(o)}
           radius={o.radius}
           pathOptions={{
-            color: sat ? "#ffedab" : "#953215",
-            fillColor: "#ffad42",
+            color: sat ? "var(--oa-ring)" : "var(--oa-high)",
+            fillColor: "var(--oa-low)",
             fillOpacity: 0.12,
             dashArray: "7 5",
             weight: 2.5,
@@ -273,11 +283,11 @@ function Layers({
             radius={p.s === "FCI" ? 8 : 6}
             pathOptions={{
               fillColor: !trusted(p)
-                ? "#667985"
+                ? "var(--oa-unverified)"
                 : p.s === "FCI"
-                  ? "#ec681b"
-                  : "#027d85",
-              color: "#fff",
+                  ? "var(--oa-middle)"
+                  : "var(--oa-observed)",
+              color: "var(--oa-road)",
               weight: 2,
               fillOpacity: 1,
             }}
@@ -291,8 +301,8 @@ function Layers({
         <CircleMarker
           center={centre(o)}
           radius={7}
-          color="#fff"
-          fillColor="#252b40"
+          color="var(--oa-road)"
+          fillColor="var(--oa-point)"
           fillOpacity={1}
         >
           <Tooltip>Innesco documentato</Tooltip>

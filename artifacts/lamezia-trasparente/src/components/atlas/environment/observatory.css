@@ -1,7 +1,28 @@
 .oa {
-  --teal: #006761;
-  --foam: #e2f3ee;
-  --ochre: #a23c18;
+  /* Match the street atlas. The geographic layers keep a light base in both themes. */
+  --oa-paper: hsl(84 20% 95%);
+  --oa-sea: hsl(197 58% 86%);
+  --oa-green: hsl(107 30% 88%);
+  --oa-urban: hsl(204 9% 89%);
+  --oa-stream: hsl(201 54% 80%);
+  --oa-rail: hsl(222 14% 72%);
+  --oa-runway: hsl(201 12% 77%);
+  --oa-road-edge: hsl(60 7% 76%);
+  --oa-road: hsl(var(--atlas-panel-foreground));
+  --oa-border: hsl(189 22% 35%);
+  --oa-label: hsl(192 38% 19%);
+  --oa-active: hsl(177 86% 20%);
+  --oa-grid-border: hsl(23 58% 24%);
+  --oa-high: hsl(12 70% 36%);
+  --oa-middle: hsl(19 79% 45%);
+  --oa-low: hsl(34 83% 59%);
+  --oa-observed: hsl(181 97% 23%);
+  --oa-ring: hsl(47 100% 84%);
+  --oa-unverified: hsl(203 13% 46%);
+  --oa-point: hsl(var(--atlas-panel));
+  --teal: hsl(176 100% 20%);
+  --foam: hsl(162 41% 92%);
+  --ochre: hsl(16 74% 36%);
   max-width: 1370px;
   margin: auto;
   padding: 18px clamp(14px, 3vw, 42px) 48px;
@@ -10,9 +31,9 @@
   font-variant-numeric: tabular-nums;
 }
 .dark .oa {
-  --teal: #91e4d3;
-  --foam: #143737;
-  --ochre: #ffb68f;
+  --teal: hsl(168 61% 73%);
+  --foam: hsl(180 47% 15%);
+  --ochre: hsl(21 100% 78%);
 }
 .oa :is(h1, h2, h3, b, strong) {
   font-weight: 650;
@@ -220,7 +241,7 @@
   padding: 20px;
 }
 .oa .leaflet-container {
-  background: #f3f2e7;
+  background: var(--oa-paper);
   width: 100%;
   height: 100%;
   font-family: inherit;
@@ -229,14 +250,14 @@
   background: transparent;
   box-shadow: none;
   border: 0;
-  color: #213b42;
+  color: var(--oa-label);
   font-size: 0.77rem;
   line-height: 1;
   font-weight: 700;
   text-shadow:
-    0 1px 2px white,
-    1px 0 2px white,
-    -1px -1px 2px white;
+    0 1px 2px var(--oa-road),
+    1px 0 2px var(--oa-road),
+    -1px -1px 2px var(--oa-road);
 }
 .oa-maptools {
   position: absolute;
@@ -246,12 +267,12 @@
   z-index: 460;
   padding: 3px;
   border-radius: 8px;
-  background: white;
-  box-shadow: 0 1px 4px #0e2e3933;
+  background: var(--oa-road);
+  box-shadow: 0 1px 4px hsl(195 60% 14% / 20%);
 }
 .oa-maptools button {
-  background: white;
-  color: #19363c;
+  background: var(--oa-road);
+  color: var(--oa-label);
   padding: 6px 10px;
   border-radius: 5px;
   font-weight: bold;
@@ -259,16 +280,16 @@
   min-height: 33px;
 }
 .oa-maptools button[aria-pressed="true"] {
-  color: white;
-  background: #075d59;
+  color: var(--oa-road);
+  background: var(--oa-active);
 }
 .oa-map-error {
   position: absolute;
   bottom: 36px;
   left: 8px;
   z-index: 460;
-  background: white;
-  color: #18323a;
+  background: var(--oa-road);
+  color: var(--oa-label);
   padding: 6px 10px;
   font-size: 0.75rem;
 }
@@ -282,7 +303,7 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #c95219;
+  background: var(--oa-middle);
 }
 .oa-legend .oa-ring {
   border: 1.5px dashed var(--ochre);
@@ -291,13 +312,13 @@
   height: 15px;
 }
 .oa-legend .oa-blue {
-  background: #007672;
+  background: var(--oa-observed);
 }
 .oa-legend .oa-yellow {
-  background: #e39730;
+  background: var(--oa-low);
 }
 .oa-legend .oa-red {
-  background: #9e3616;
+  background: var(--oa-high);
 }
 .oa-panel {
   padding: 14px 17px;
