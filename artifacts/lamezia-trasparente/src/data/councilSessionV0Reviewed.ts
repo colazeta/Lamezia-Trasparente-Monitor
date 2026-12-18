@@ -78,6 +78,8 @@ const COMMISSION_VI_DECEMBER_17_LAMETINO_URL =
   "https://www.lametino.it/ultimora/lamezia-tra-le-citta-scelte-per-celebrare-i-25-anni-del-passaggio-dalla-lira-alleuro.html";
 const COMMISSION_VI_DECEMBER_17_LAMEZIATERME_URL =
   "https://www.lameziaterme.it/lamezia-protagonista-delle-celebrazioni-per-25-anni-euro/";
+const COMMISSION_VI_DECEMBER_17_LAMEZIAINFORMA_URL =
+  "https://www.lameziainforma.it/politica/2026/12/17/lamezia-terme-tra-le-citta-scelte-per-celebrare-i-25-anni-del-passaggio-dalla-lira-alleuro/70916/";
 const COMMISSION_VI_DECEMBER_17_CALABRIA_NEWS_24_URL =
   "https://www.calabrianews24.com/news/58960285190/lamezia-terme-celebra-i-25-anni-delleuro-nel-2027";
 const SERRA_ANNUNZIATA_LAMETINO_URL =
@@ -571,6 +573,7 @@ const DECEMBER_15_LATE_COMMISSION_CHECKED_AT = "2026-12-15T23:31:46+01:00";
 const DECEMBER_16_EVENING_COMMISSION_CHECKED_AT = "2026-12-16T17:31:42+01:00";
 const DECEMBER_17_EVENING_COMMISSION_CHECKED_AT = "2026-12-17T17:31:41+01:00";
 const DECEMBER_18_EVENING_COMMISSION_CHECKED_AT = "2026-12-18T17:31:42+01:00";
+const DECEMBER_18_LATE_COMMISSION_CHECKED_AT = "2026-12-18T23:31:00+01:00";
 const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
   checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
@@ -597,9 +600,9 @@ const december17VCommissionContextResearch: CouncilSessionV0ContextResearch = {
 };
 const december17VICommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: DECEMBER_18_EVENING_COMMISSION_CHECKED_AT,
+  checkedAt: DECEMBER_18_LATE_COMMISSION_CHECKED_AT,
   searchNote:
-    'Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta delle pagine originali del Lametino, di LameziaTerme.it e di Calabria News 24 e dal confronto con la pubblicazione Albo 2026/4135 e il calendario ufficiale. I tre articoli identificano la VI Commissione, la mattina del 17 dicembre, Valentino Pileggi e il progetto "Gelateria Condivisa" di Coneria Italiana: organo, data relativa, audizione e tema coincidono con la seduta ufficialmente programmata alle 12:00, quindi i collegamenti sono classificati `same_session`. Le tre pagine riprendono la stessa comunicazione della Commissione e non costituiscono conferme indipendenti. Restano fonti editoriali: non certificano programmazione ufficiale, costituzione, completezza, presenze, votazioni, decisioni o risultati e non modificano i campi istituzionali. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione.',
+    'Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta delle pagine originali del Lametino, di LameziaTerme.it, di LameziaInforma e di Calabria News 24 e dal confronto con la pubblicazione Albo 2026/4135 e il calendario ufficiale. I quattro articoli identificano la VI Commissione, la mattina del 17 dicembre, Valentino Pileggi e il progetto "Gelateria Condivisa" di Coneria Italiana: organo, data relativa, audizione e tema coincidono con la seduta ufficialmente programmata alle 12:00, quindi i collegamenti sono classificati `same_session`. Le quattro pagine riprendono la stessa comunicazione della Commissione e non costituiscono conferme indipendenti. Restano fonti editoriali: non certificano programmazione ufficiale, costituzione, completezza, presenze, votazioni, decisioni o risultati e non modificano i campi istituzionali. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione.',
   articles: [
     {
       title:
@@ -621,6 +624,17 @@ const december17VICommissionContextResearch: CouncilSessionV0ContextResearch = {
       relevanceNote:
         'La pagina identifica la VI Commissione, la mattina del 17 dicembre, Valentino Pileggi e il progetto "Gelateria Condivisa" di Coneria Italiana, elementi coincidenti con organo, data e audizione del calendario ufficiale. Riprende la stessa comunicazione della Commissione pubblicata dal Lametino, quindi non è una conferma indipendente e non certifica stato o esiti della seduta.',
       reviewedAt: DECEMBER_17_EVENING_COMMISSION_CHECKED_AT,
+    },
+    {
+      title:
+        "Lamezia Terme tra le città scelte per celebrare i 25 anni del passaggio dalla lira all’euro",
+      url: COMMISSION_VI_DECEMBER_17_LAMEZIAINFORMA_URL,
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-17T15:32:00+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        'La pagina identifica la VI Commissione, la mattina del 17 dicembre, Valentino Pileggi e il progetto "Gelateria Condivisa" di Coneria Italiana, elementi coincidenti con organo, data e audizione del calendario ufficiale. Riprende la stessa comunicazione della Commissione pubblicata dalle altre testate, quindi non è una conferma indipendente e non certifica stato o esiti della seduta.',
+      reviewedAt: DECEMBER_18_LATE_COMMISSION_CHECKED_AT,
     },
     {
       title: "Lamezia Terme tra le città scelte per i 25 anni dall’euro",

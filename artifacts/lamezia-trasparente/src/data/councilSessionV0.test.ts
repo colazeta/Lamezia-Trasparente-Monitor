@@ -896,7 +896,7 @@ describe("councilSessionV0", () => {
     expect(commissionVI17?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-18T17:31:42+01:00",
+        checkedAt: "2026-12-18T23:31:00+01:00",
         articles: [
           expect.objectContaining({
             publisher: "il Lametino",
@@ -906,6 +906,11 @@ describe("councilSessionV0", () => {
           expect.objectContaining({
             publisher: "LameziaTerme.it",
             publishedAt: "2026-12-17T15:24:00+01:00",
+            relationship: "same_session",
+          }),
+          expect.objectContaining({
+            publisher: "LameziaInforma",
+            publishedAt: "2026-12-17T15:32:00+01:00",
             relationship: "same_session",
           }),
           expect.objectContaining({
@@ -927,7 +932,7 @@ describe("councilSessionV0", () => {
       /Parallel Search.*2026\/4134.*16 dicembre 2026.*non esclude pubblicazioni successive/is,
     );
     expect(commissionVI17?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*Calabria News 24.*VI Commissione.*Gelateria Condivisa.*same_session.*non costituiscono conferme indipendenti/is,
+      /Parallel Search.*LameziaInforma.*Calabria News 24.*VI Commissione.*Gelateria Condivisa.*same_session.*non costituiscono conferme indipendenti/is,
     );
     expect(commissionVI18?.contextResearch.searchNote).toMatch(
       /Parallel Search.*2026\/4135.*18 dicembre 2026.*non esclude pubblicazioni successive/is,
