@@ -44,9 +44,12 @@ describe("Collegamenti della memoria territoriale", () => {
       section: null,
     });
     const capizzaglie = details("quartiere:capizzaglie");
-    expect(capizzaglie.map((l) => l.label)).toEqual(["Calendario civico"]);
-    expect(url(capizzaglie[0].href).searchParams.get("sito")).toBe(
-      "quartiere:capizzaglie",
+    expect(capizzaglie.map((l) => l.label)).not.toContain("Calendario civico");
+    const library = details("edificio:biblioteca-comunale").find(
+      (l) => l.label === "Calendario civico",
+    );
+    expect(url(library!.href).searchParams.get("sito")).toBe(
+      "edificio:biblioteca-comunale",
     );
     const p = {
       ...geoEntity("edificio:ex-cinema-grandinetti")!,

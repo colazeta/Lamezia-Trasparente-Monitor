@@ -337,11 +337,11 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/calendario-civico",
         label: "Calendario civico lametino",
-        description: "Accadde oggi, fotografie e storie dei luoghi di Lamezia.",
+        description: "Accadde oggi e le date che hanno segnato la storia di Lamezia.",
         icon: CalendarDays,
         state: "available",
         visibility: "primary",
-        keywords: "accadde oggi memoria storia ricorrenze fotografie neve nicastro sambiase sant’eufemia",
+        keywords: "accadde oggi memoria storia ricorrenze fotografie nicastro sambiase sant’eufemia",
       },
       {
         href: "/atlante-notturno",

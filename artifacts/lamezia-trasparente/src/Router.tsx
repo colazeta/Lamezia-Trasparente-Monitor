@@ -394,7 +394,7 @@ export function Router() {
                 path="/calendario-civico"
                 component={CalendarioCivico}
                 title="Calendario civico lametino · Accadde oggi"
-                description="Sfoglia 366 giorni di memoria di Nicastro, Sambiase, Sant’Eufemia e della piana di Lamezia Terme. Fotografie, storie e fonti dalla città e dai suoi quartieri."
+                description="Le date che hanno segnato Lamezia Terme, Nicastro, Sambiase e Sant’Eufemia. Scopri i luoghi, le fotografie e le fonti di ogni ricorrenza storica."
               />
               <PublicRouteWithMeta
                 path="/atlante-notturno"
