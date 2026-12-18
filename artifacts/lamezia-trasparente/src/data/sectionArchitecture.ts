@@ -162,6 +162,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/atlante-territoriale": "Atlante territoriale",
   "/atlante-elettorale": "Atlante elettorale",
   "/calendario-civico": "Calendario civico lametino",
+  "/atlante-mobilita": "Atlante della mobilità",
   "/lamezia-ciclabile": "Lamezia ciclabile",
   "/atlante-notturno": "Lamezia di notte",
   "/criticita-pubbliche": "Criticita pubbliche",
@@ -729,7 +730,7 @@ function groupFor(path: PublicPath) {
     return GROUPS.works;
   }
   if (path === "/calendario-civico") return GROUPS.places;
-  if (path === "/temi" || path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/lamezia-ciclabile" || path === "/atlante-notturno") return GROUPS.places;
+  if (path === "/temi" || path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-mobilita" || path === "/lamezia-ciclabile" || path === "/atlante-notturno") return GROUPS.places;
   if (/^\/(beni-confiscati|legalita)/.test(path)) return GROUPS.memory;
   if (
     /^\/(accesso-civico|monitoraggio|presidi|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
@@ -777,6 +778,7 @@ function readinessFor(path: PublicPath): SectionLaunchReadiness {
 
 function filtersFor(group: string, path: PublicPath) {
   if (path === "/calendario-civico") return ["Giorno", "Tema", "Luogo", "Periodo"];
+  if (path === "/atlante-mobilita") return ["Partenza", "Orario", "Linea", "Tempo di viaggio"];
   if (path === "/lamezia-ciclabile") return ["Percorso", "Pendenza", "Servizio", "Anno"];
   if (path === "/atlante-notturno") return ["Strada", "Località", "Anno", "Indicatore"];
   if (path === "/atlante-elettorale") return ["Turno", "Sezione", "Via", "Indicatore"];
@@ -801,10 +803,11 @@ function relatedFor(path: PublicPath) {
     "/presidi": ["/monitoraggio", "/legalita", "/accesso-civico"],
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
     "/calendario-civico": ["/atlante-territoriale", "/legalita/trame-festival", "/fonti-dati"],
-    "/lamezia-ciclabile": ["/atlante-territoriale", "/atlante-notturno", "/metodologia"],
+    "/atlante-mobilita": ["/lamezia-ciclabile", "/atlante-territoriale", "/fonti-dati"],
+    "/lamezia-ciclabile": ["/atlante-mobilita", "/atlante-territoriale", "/atlante-notturno", "/metodologia"],
     "/atlante-notturno": ["/atlante-territoriale", "/fonti-dati", "/metodologia"],
     "/temi": ["/atlante-territoriale", "/delibere", "/convocazioni", "/proposte-civiche"],
-    "/atlante-territoriale": ["/temi", "/atlante-elettorale", "/lamezia-ciclabile", "/atlante-notturno", "/fonti-dati", "/metodologia"],
+    "/atlante-territoriale": ["/temi", "/atlante-elettorale", "/atlante-mobilita", "/lamezia-ciclabile", "/atlante-notturno", "/fonti-dati", "/metodologia"],
     "/atlante-elettorale": ["/atlante-territoriale", "/organi", "/metodologia"],
     "/fonti-dati": ["/stato-monitoraggio", "/metodologia", "/opendata"],
   };

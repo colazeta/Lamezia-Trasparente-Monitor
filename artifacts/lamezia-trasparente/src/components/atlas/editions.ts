@@ -1,4 +1,4 @@
-import { Bike, BookOpen, CarFront, House, Map as MapIcon, MoonStar, Vote } from "lucide-react";
+import { Bike, BookOpen, BusFront, CarFront, House, Map as MapIcon, MoonStar, Vote } from "lucide-react";
 
 // Share destinations with the home and navigation without loading the map viewer.
 export const atlases = {
@@ -49,6 +49,14 @@ export const atlases = {
     description: "30 tratti da verificare",
     href: "/atlante-notturno",
     Icon: MoonStar,
+  },
+  mobility: {
+    title: "Atlante della mobilità",
+    short: "Mobilità",
+    subtitle: "Lamezia Terme",
+    description: "A piedi e in autobus · Isocrone e 18 linee",
+    href: "/atlante-mobilita",
+    Icon: BusFront,
   },
   bike: {
     title: "Lamezia ciclabile",

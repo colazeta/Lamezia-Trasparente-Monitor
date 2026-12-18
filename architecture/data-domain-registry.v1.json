@@ -2454,6 +2454,31 @@
         "staticPaths": []
       },
       {
+        "id": "/atlante-mobilita",
+        "label": "Atlante della mobilità",
+        "domain": "territory",
+        "concepts": [
+          "place",
+          "observation",
+          "geometry"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/atlante-mobilita"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/public/data/mobilita",
+          "artifacts/lamezia-trasparente/src/pages/AtlanteMobilita.tsx",
+          "artifacts/lamezia-trasparente/src/pages/mobilita/Views.tsx",
+          "docs/data-sources/mobilita-isocrone.md"
+        ],
+        "note": "Schema delle 18 linee e isocrone sperimentali a piedi e in autobus. Le posizioni delle fermate sono parziali. La stima riguarda i residenti nelle zone raggiungibili.",
+        "staticPaths": []
+      },
+      {
         "id": "/lamezia-ciclabile",
         "label": "Lamezia ciclabile",
         "domain": "territory",

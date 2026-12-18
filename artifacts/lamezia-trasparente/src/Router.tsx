@@ -63,6 +63,7 @@ const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "La
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
 const AtlanteElettorale = lazyNamed(() => import("./pages/AtlanteElettorale"), "AtlanteElettorale");
 const AtlanteTerritoriale = lazyNamed(() => import("./pages/AtlanteTerritoriale"), "AtlanteTerritoriale");
+const AtlanteMobilita = lazyNamed(() => import("./pages/mobilita/Views"), "AtlanteMobilita");
 const StatoMonitoraggio = lazyNamed(() => import("./pages/StatoMonitoraggio"), "StatoMonitoraggio");
 const Metodologia = lazyNamed(() => import("./pages/Metodologia"), "Metodologia");
 const Roadmap = lazyNamed(() => import("./pages/Roadmap"), "Roadmap");
@@ -384,6 +385,12 @@ export function Router() {
                 component={AtlanteTerritoriale}
                 title="Atlante territoriale"
                 description="Mappa pubblica di Lamezia Terme per sezioni censuarie ISTAT, con indicatori, fonte, anno, livello territoriale e limiti di lettura."
+              />
+              <PublicRouteWithMeta
+                path="/atlante-mobilita"
+                component={AtlanteMobilita}
+                title="Lamezia senza auto · Atlante della mobilità"
+                description="Esplora lo schema delle 18 linee urbane e la mappa sperimentale dei tempi a piedi e in autobus con le stime della popolazione ISTAT."
               />
               <PublicRouteWithMeta
                 path="/atlante-elettorale"
