@@ -63,6 +63,21 @@ it("adds verified Costabile Futuro context to the existing Giunta 307 without du
   });
 });
 
+it("makes Giunta 310 searchable without republishing the underlying act", () => {
+  const matching = delibereRecenti.filter((item) => item.publicationNumber === "2026/4201");
+  expect(matching).toHaveLength(1);
+  expect(matching[0]).toMatchObject({
+    origin: "jcitygov",
+    actNumber: "310",
+    actDate: "2026-12-18",
+    publicationEnd: "2027-01-02",
+    subject: "Fabbrica – Spazi Civici per la Gioventù: approvata la partecipazione del Comune",
+    sourceUrl: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/295297",
+    publicVisibility: "publishable_with_minimisation",
+    attachments: [],
+  });
+});
+
 function publicIdFromProgressivo(progressivo: string): string {
   return `albo-${progressivo.replace("/", "-")}`;
 }
