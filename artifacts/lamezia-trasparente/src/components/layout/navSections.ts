@@ -2,6 +2,7 @@ import {
   Archive,
   BarChart3,
   Beaker,
+  Bike,
   BookOpen,
   BookOpenCheck,
   Building2,
@@ -342,6 +343,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "accadde oggi memoria storia ricorrenze fotografie nicastro sambiase sant’eufemia",
+      },
+      {
+        href: "/lamezia-ciclabile",
+        label: "Lamezia ciclabile",
+        description: "Piste, pendenze, servizi in 15 minuti in bici e incidenti.",
+        icon: Bike,
+        state: "available",
+        visibility: "primary",
+        keywords: "atlante mobilità bicicletta ciclabili bici incidenti sicurezza stradale isocrone stazioni",
       },
       {
         href: "/atlante-notturno",

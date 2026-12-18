@@ -1,0 +1,446 @@
+.bike-atlas {
+  --edge: 12px;
+  --sea: hsl(197 62% 89%);
+  --accent: hsl(172 77% 24%);
+  --light: hsl(168 53% 94%);
+  max-width: 1540px;
+  margin: auto;
+  padding: 14px clamp(14px, 3vw, 48px) 40px;
+  color: var(--ink);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+.dark .bike-atlas {
+  --accent: hsl(167 71% 71%);
+  --light: hsl(180 48% 16%);
+  --sea: hsl(208 42% 14%);
+}
+.bike-header,
+.bike-tabs,
+.bike-between,
+.bike-map-tools,
+.bike-row,
+.bike-link,
+.bike-controls,
+.bike-legend,
+.bike-legend span,
+.bike-sources,
+.bike-sources a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bike-header,
+.bike-between,
+.bike-row {
+  justify-content: space-between;
+}
+.bike-header {
+  margin-bottom: 14px;
+  gap: 16px;
+}
+.bike-header .atlas-switch {
+  position: relative;
+  z-index: 4;
+}
+.bike-header .atlas-choices {
+  inset: calc(100% + 6px) auto auto 0;
+  width: min(345px, 90vw);
+  max-height: 70dvh;
+  overflow-y: auto;
+}
+.bike-header .atlas-emblem {
+  background: hsl(172 77% 24%);
+  color: white;
+}
+.bike-header .atlas-name {
+  font-size: clamp(20px, 2vw, 28px);
+}
+.bike-header .atlas-subtitle {
+  font-size: 13px;
+}
+.bike-tabs {
+  border: 1px solid var(--hair);
+  padding: 4px;
+  gap: 4px;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px hsl(214 30% 25% / 0.05);
+}
+.bike-tabs button,
+.bike-clear,
+.bike-map-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.bike-atlas .bike-tabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.bike-grid {
+  display: grid;
+  grid-template-columns: minmax(312px, 360px) minmax(0, 1fr);
+  grid-template-areas: "controls controls" "detail map" "detail warning";
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0 18px;
+  align-items: start;
+}
+.bike-controls {
+  grid-area: controls;
+  align-items: end;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.bike-controls label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--dim);
+  flex: 0 1 235px;
+}
+.bike-controls label:first-child {
+  flex-basis: 360px;
+}
+.bike-controls select,
+.bike-clear {
+  border: 1px solid var(--hair);
+  border-radius: 11px;
+  color: var(--ink);
+  background: var(--sheet);
+  font-size: 0.94rem;
+  min-width: 0;
+  height: 44px;
+  width: 100%;
+  padding: 0 11px;
+  text-overflow: ellipsis;
+}
+.bike-clear {
+  width: 44px;
+  flex-shrink: 0;
+}
+.bike-visual {
+  grid-area: map;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  border: 1px solid var(--hair);
+  overflow: hidden;
+  background: var(--sheet);
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.bike-map.atlas-canvas {
+  position: relative;
+  height: 100%;
+  min-height: clamp(450px, 58dvh, 740px);
+}
+.bike-map .leaflet-container:has(.atlas-land) {
+  background: var(--sea);
+}
+.bike-map-tools,
+.bike-credit {
+  position: absolute;
+  z-index: 2;
+  left: var(--edge);
+  background: var(--sheet);
+  border-radius: 10px;
+  box-shadow: var(--lift);
+}
+.bike-map-tools {
+  top: 12px;
+  gap: 0;
+}
+.bike-map-tools button {
+  padding: 0 11px;
+  font-size: 0.8rem;
+}
+.bike-credit {
+  bottom: 10px;
+  padding: 3px 6px;
+  font-size: 10px;
+}
+.bike-legend {
+  flex-wrap: wrap;
+  gap: 6px 19px;
+  padding: 12px 16px;
+  font-weight: 540;
+  font-size: 13px;
+}
+.bike-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px hsl(212 54% 17% / 0.12);
+}
+.bike-warning {
+  grid-area: warning;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  padding: 12px 3px 0;
+  color: var(--dim);
+}
+.bike-panel {
+  grid-area: detail;
+  min-width: 0;
+  background: var(--sheet);
+  border: 1px solid var(--hair);
+  border-radius: 19px;
+  padding: 20px;
+  max-height: clamp(560px, calc(58dvh + 110px), 850px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.bike-panel h2 {
+  font: 670 1.38rem/1.18 var(--app-font-display);
+  letter-spacing: -0.03em;
+  margin: 4px 0 10px;
+}
+.bike-atlas h3 {
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  font-size: 1.02rem;
+  margin: 18px 0 6px;
+}
+.bike-panel p,
+.bike-notes p {
+  margin: 8px 0;
+}
+.bike-panel small {
+  display: block;
+  color: var(--dim);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.bike-tag {
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--accent);
+}
+.bike-big {
+  font: 700 clamp(38px, 3.8vw, 58px)/1.07 var(--app-font-display);
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.bike-row {
+  width: 100%;
+  min-height: 43px;
+  padding: 8px 4px;
+  border-top: 1px solid var(--hair);
+  font-size: 0.88rem;
+  text-align: left;
+  letter-spacing: -0.015em;
+}
+.bike-row b {
+  font-weight: 630;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.bike-bar {
+  flex: 1;
+  background: hsl(var(--muted));
+  height: 6px;
+  border-radius: 6px;
+  max-width: 90px;
+  margin-left: auto;
+}
+.bike-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.bike-row[aria-pressed="true"],
+.bike-row:hover,
+.bike-tabs button:hover,
+.bike-map-tools button:hover,
+.bike-clear:hover {
+  background: var(--light);
+  color: var(--accent);
+}
+.bike-focus,
+.bike-stats {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--light);
+  margin: 14px 0;
+  font-size: 13px;
+}
+.bike-stats {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+.bike-stats b {
+  display: block;
+  font-size: 1.03rem;
+  color: var(--accent);
+}
+.bike-profile {
+  font-size: 0.85rem;
+  margin: 14px 0;
+}
+.bike-profile svg,
+.bike-profile input {
+  display: block;
+  width: 100%;
+  height: 82px;
+}
+.bike-profile input {
+  height: 20px;
+  accent-color: var(--accent);
+}
+.bike-notes {
+  margin: 19px 0;
+  border-top: 1px solid var(--hair);
+}
+.bike-notes > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+  gap: 22px;
+  font-size: 0.9rem;
+}
+.bike-atlas summary {
+  font-weight: 620;
+  min-height: 44px;
+  padding: 12px 0;
+}
+.bike-atlas details li {
+  font-size: 0.88rem;
+  padding: 0.3rem 0;
+}
+.bike-link,
+.bike-notes a,
+.bike-sources a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.bike-sources {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.bike-sources a {
+  font-size: 0.8rem;
+  gap: 2px;
+  max-width: 100%;
+}
+.bike-link {
+  margin: 13px 0;
+  min-height: 40px;
+}
+@media (max-width: 940px) {
+  .bike-tabs button {
+    padding: 0 9px;
+  }
+  .bike-header {
+    gap: 6px;
+  }
+  .bike-grid {
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 0 12px;
+  }
+  .bike-panel {
+    padding: 15px;
+  }
+}
+@media (max-width: 830px) {
+  .bike-atlas {
+    padding-top: 7px;
+  }
+  .bike-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .bike-header .atlas-name {
+    font-size: 22px;
+  }
+  .bike-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .bike-tabs button {
+    flex-direction: column;
+    gap: 2px;
+    font-size: clamp(0.71rem, 3vw, 0.84rem);
+    line-height: 1.3;
+    min-height: 48px;
+    padding: 3px 0;
+  }
+  .bike-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bike-controls {
+    gap: 7px;
+    margin-bottom: 11px;
+    flex-wrap: wrap;
+  }
+  .bike-controls label,
+  .bike-controls label:first-child {
+    flex: 1 1 0;
+    gap: 3px;
+    font-size: 0.76rem;
+  }
+  .bike-controls label:first-child:nth-last-child(4) {
+    flex: 1 1 100%;
+  }
+  .bike-controls select {
+    font-size: 16px;
+    padding: 0 4px;
+  }
+  .bike-visual {
+    border-radius: 15px;
+  }
+  .bike-map.atlas-canvas {
+    height: clamp(255px, 43svh, 450px);
+    min-height: 0;
+  }
+  .bike-legend {
+    font-size: 0.77rem;
+    gap: 5px 13px;
+    padding: 9px 10px;
+  }
+  .bike-legend span {
+    gap: 4px;
+  }
+  .bike-legend i {
+    width: 10px;
+    height: 10px;
+  }
+  .bike-warning {
+    order: 2;
+    font-size: 0.81rem;
+    padding: 9px 0 11px;
+  }
+  .bike-panel {
+    order: 3;
+    max-height: none;
+    overflow: visible;
+  }
+  .bike-credit {
+    left: 4px;
+    bottom: 4px;
+    font-size: 9px;
+  }
+  .bike-header .atlas-choices {
+    top: 100%;
+  }
+}

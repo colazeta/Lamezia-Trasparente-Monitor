@@ -17,6 +17,7 @@ const destinations = [
   ["Atlante territoriale", "/atlante-territoriale"],
   ["Atlante immobiliare", "/atlante-territoriale?tema=casa"],
   ["Atlante elettorale", "/atlante-elettorale"],
+  ["Lamezia ciclabile", "/lamezia-ciclabile"],
   ["Lamezia di notte", "/atlante-notturno"],
 ];
 

@@ -59,6 +59,7 @@ const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
+const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "LameziaCiclabile");
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
 const AtlanteElettorale = lazyNamed(() => import("./pages/AtlanteElettorale"), "AtlanteElettorale");
 const AtlanteTerritoriale = lazyNamed(() => import("./pages/AtlanteTerritoriale"), "AtlanteTerritoriale");
@@ -395,6 +396,12 @@ export function Router() {
                 component={CalendarioCivico}
                 title="Calendario civico lametino · Accadde oggi"
                 description="Le date che hanno segnato Lamezia Terme, Nicastro, Sambiase e Sant’Eufemia. Scopri i luoghi, le fotografie e le fonti di ogni ricorrenza storica."
+              />
+              <PublicRouteWithMeta
+                path="/lamezia-ciclabile"
+                component={LameziaCiclabile}
+                title="Lamezia ciclabile · Atlante della mobilità"
+                description="Piste mappate, progetti e pendenze a Lamezia Terme. Esplora i servizi raggiungibili in 15 minuti in bici e i tratti stradali con dati sugli incidenti."
               />
               <PublicRouteWithMeta
                 path="/atlante-notturno"
