@@ -1,4 +1,21 @@
 .rs {
+  /* The local basemap has the same light paper as the optional OSM layer.
+     Keep the scale and the legend consistent in both site themes. */
+  --rs-paper: hsl(84 20% 95%);
+  --rs-sea: hsl(197 58% 86%);
+  --rs-green: hsl(107 30% 88%);
+  --rs-urban: hsl(204 9% 89%);
+  --rs-stream: hsl(201 54% 80%);
+  --rs-rail: hsl(222 14% 72%);
+  --rs-runway: hsl(201 12% 77%);
+  --rs-road-edge: hsl(60 7% 76%);
+  --rs-map-label: hsl(205 22% 34%);
+  --rs-road: hsl(var(--atlas-panel-foreground));
+  --rs-selected: hsl(var(--atlas-panel));
+  --rs-zero: hsl(212 10% 53%);
+  --rs-low: hsl(176 90% 27%);
+  --rs-medium: hsl(209 81% 37%);
+  --rs-high: hsl(264 50% 41%);
   max-width: 1330px;
   margin: 0 auto;
   padding: 18px clamp(14px, 3.2vw, 42px) 48px;
@@ -193,8 +210,8 @@
 .rs-map .leaflet-container {
   width: 100%;
   height: 100%;
-  background: #ecf0f3;
-  color: #152737;
+  background: var(--rs-paper);
+  color: var(--rs-selected);
 }
 .rs-map .leaflet-tile {
   filter: saturate(0.58);
@@ -210,8 +227,8 @@
   top: 10px;
   right: 10px;
   border-radius: 7px;
-  background: white;
-  box-shadow: 0 1px 5px #16375544;
+  background: var(--rs-road);
+  box-shadow: var(--lift);
 }
 .rs-basemap {
   position: absolute;
@@ -221,8 +238,8 @@
   left: 54px;
   text-align: center;
   font-size: 12px;
-  color: #593305;
-  background: #fff6e6;
+  color: hsl(var(--warning-foreground));
+  background: color-mix(in srgb, hsl(var(--warning)) 18%, var(--rs-road));
   border-radius: 5px;
 }
 .rs-legend {
@@ -298,7 +315,7 @@
   color: var(--blue);
 }
 .rs-ranking strong {
-  color: #b52141;
+  color: color-mix(in srgb, hsl(var(--destructive)) 60%, var(--ink));
 }
 .rs #rs-results,
 .rs #inventario,
@@ -362,16 +379,16 @@
   font-weight: 600;
 }
 .rs-M {
-  background: #ffe5ea;
-  color: #931737;
+  background: color-mix(in srgb, hsl(var(--destructive)) 12%, var(--sheet));
+  color: color-mix(in srgb, hsl(var(--destructive)) 43%, var(--ink));
 }
 .rs-F {
-  background: #ffefd6;
-  color: #7a400c;
+  background: color-mix(in srgb, hsl(var(--warning)) 12%, var(--sheet));
+  color: color-mix(in srgb, hsl(var(--warning)) 43%, var(--ink));
 }
 .rs-D {
-  background: #ddf6f0;
-  color: #09574e;
+  background: color-mix(in srgb, hsl(var(--success)) 12%, var(--sheet));
+  color: color-mix(in srgb, hsl(var(--success)) 43%, var(--ink));
 }
 .rs meter {
   margin-left: 10px;
@@ -390,9 +407,6 @@
 .rs #rs-sources :is(p, li) {
   margin-block: 14px;
   max-width: 96ch;
-}
-.dark .rs-ranking strong {
-  color: #fda5b3;
 }
 @media (max-width: 820px) {
   .rs-filters {
@@ -525,12 +539,12 @@
   right: 56px;
   top: 10px;
   height: 38px;
-  background: white;
+  background: var(--rs-road);
   border-radius: 7px;
   padding: 0 10px;
   font-size: 0.8rem;
   font-weight: 600;
-  box-shadow: 0 1px 5px #16375544;
+  box-shadow: var(--lift);
 }
 .rs-basemap {
   top: 57px;

@@ -14,7 +14,12 @@ import { latLngBounds, type LatLngTuple } from "leaflet";
 import { MapPinOff, Maximize } from "lucide-react";
 import { type Area, locations } from "./model";
 
-const tones = ["#7c8794", "#078178", "#1262ac", "#5e349e"];
+const tones = [
+  "var(--rs-zero)",
+  "var(--rs-low)",
+  "var(--rs-medium)",
+  "var(--rs-high)",
+];
 function tone(n: number) {
   return tones[n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : 3];
 }
@@ -62,41 +67,45 @@ function Background() {
             y={-5000}
             width={10000}
             height={10000}
-            fill="#f3f5f0"
+            fill="var(--rs-paper)"
           />
-          <path d={context.sea} fill="#c6e4f0" />
-          <path d={context.green} fill="#dae9d6" />
-          <path d={context.urban} fill="#e1e4e6" />
+          <path d={context.sea} fill="var(--rs-sea)" />
+          <path d={context.green} fill="var(--rs-green)" />
+          <path d={context.urban} fill="var(--rs-urban)" />
           <g fill="none" strokeLinecap="round" strokeLinejoin="round">
             <path
               d={context.water}
-              stroke="#b1d5e8"
+              stroke="var(--rs-stream)"
               strokeWidth={1.3}
               vectorEffect="non-scaling-stroke"
             />
             <path
               d={context.rail}
-              stroke="#adb3c1"
+              stroke="var(--rs-rail)"
               strokeWidth={1.2}
               strokeDasharray="5 3"
               vectorEffect="non-scaling-stroke"
             />
-            <path d={context.runway} stroke="#bec7cc" strokeWidth={14} />
+            <path
+              d={context.runway}
+              stroke="var(--rs-runway)"
+              strokeWidth={14}
+            />
             <path
               d={context.streets}
-              stroke="#fff"
+              stroke="var(--rs-road)"
               strokeWidth={zoom >= 14 ? 2 : 0.9}
               vectorEffect="non-scaling-stroke"
             />
             <path
               d={context.main}
-              stroke="#c6c6bd"
+              stroke="var(--rs-road-edge)"
               strokeWidth={zoom >= 14 ? 5 : 3}
               vectorEffect="non-scaling-stroke"
             />
             <path
               d={context.main}
-              stroke="#fff"
+              stroke="var(--rs-road)"
               strokeWidth={zoom >= 14 ? 3.5 : 1.75}
               vectorEffect="non-scaling-stroke"
             />
@@ -122,12 +131,12 @@ function Background() {
                   y={anchor.y - 6}
                   textAnchor="middle"
                   paintOrder="stroke"
-                  stroke="white"
+                  stroke="var(--rs-road)"
                   strokeWidth="3"
                   strokeLinejoin="round"
                   fontSize={zoom < 12 ? 10 : 12}
                   fontWeight="600"
-                  fill="#435969"
+                  fill="var(--rs-map-label)"
                 >
                   {name}
                 </text>
@@ -291,7 +300,7 @@ export function RoadMap({ items, active, select, local }: Props) {
               center={geo.point as LatLngTuple}
               radius={chosen ? 11 : 8}
               pathOptions={{
-                color: chosen ? "#102a49" : "white",
+                color: chosen ? "var(--rs-selected)" : "var(--rs-road)",
                 fillColor: color,
                 weight: 3,
                 opacity,
