@@ -5,6 +5,7 @@ import { describe, it, expect } from "vitest";
 import { order } from "../busMap";
 import {
   build,
+  useStop,
   route,
   service,
   duplicate,
@@ -58,13 +59,66 @@ describe("Dati dell'Atlante", () => {
         (type) =>
           Object.values(net.stops).filter((s) => s.quality === type).length,
       ),
-    ).toEqual([32, 43, 18]);
+    ).toEqual([32, 60, 2]);
     expect(
       Object.values(net.stops)
         .filter((s) => s.node !== null && !graph.adjacent[s.node].length)
         .map((s) => s.name)
         .sort(),
-    ).toEqual(["Bivio Cantina Bruzia", "Gabella"]);
+    ).toEqual(["Caria", "Gabella", "Mercuri"]);
+  });
+  it("distingue luoghi stimati, paline senza nome e due riferimenti irrisolti", () => {
+    const { stops } = net;
+    const entries = Object.entries(stops);
+    expect(
+      entries
+        .filter(([, v]) => v.node === null)
+        .map(([k]) => k)
+        .sort(),
+    ).toEqual(["azienda", "ss18"]);
+    for (const [k, v] of entries) {
+      expect(v.node === null).toBe(v.quality === "assente");
+      if (v.quality !== "fermata") expect(v.check?.note).toBeTruthy();
+      if (v.check?.near) {
+        expect(v.check.offset).toBeLessThanOrEqual(20);
+        expect(useStop(v, true)).toBe(false);
+        expect(useStop(v, false)).toBe(true);
+      }
+      if (v.node !== null)
+        expect(graph.adjacent[node(k)].length).toBe(
+          (v.gap ?? Infinity) <= 100 ? 1 : 0,
+        );
+    }
+    expect(
+      entries
+        .filter(([, v]) => v.check?.near)
+        .map(([k]) => k)
+        .sort(),
+    ).toEqual(["borelli", "dicembre", "reillo"]);
+    expect(
+      trips.flatMap((t) => t[2]).filter(([k]) => stops[k].node === null),
+    ).toHaveLength(30);
+    expect(
+      winter
+        .filter((t) => t[0] === "17-BIS")
+        .flatMap((t) => t[2])
+        .every(([k]) => useStop(stops[k], false)),
+    ).toBe(true);
+  });
+  it("separa i due punti di via Murat, evitando un cambio diretto inesistente", () => {
+    const keys = (line: string) =>
+      new Set(
+        trips
+          .filter((t) => t[0] === line)
+          .flatMap((t) => t[2].map((c) => c[0])),
+      );
+    expect(keys("3").has("murat")).toBe(false);
+    expect(keys("3").has("murat3")).toBe(true);
+    expect(keys("211").has("murat3")).toBe(false);
+    expect(keys("211").has("murat")).toBe(true);
+    expect(
+      net.points[node("murat") * 2 + 1] - net.points[node("murat3") * 2 + 1],
+    ).toBeGreaterThan(2000);
   });
   it("separa stagioni, festivi e servizio oltre la mezzanotte", () => {
     expect(
@@ -94,7 +148,7 @@ describe("Dati dell'Atlante", () => {
   });
   it("rispetta direzione e distanza massima dei raccordi", () => {
     expect(net.walking).toBe(29726);
-    expect(net.edges.length / 4).toBe(31109);
+    expect(net.edges.length / 4).toBe(31125);
     expect(
       graph.adjacent
         .flat()
@@ -132,7 +186,7 @@ describe("Tempi e stime", () => {
     });
     const a = population(sections, foot.time, example),
       b = population(sections, best.time, example);
-    expect(b.totals.map(Math.round)).toEqual([2907, 6212, 28664, 50696, 60378]);
+    expect(b.totals.map(Math.round)).toEqual([2907, 6212, 28664, 50696, 60410]);
     expect(
       b.totals.every(
         (v, i) =>

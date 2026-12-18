@@ -122,7 +122,7 @@ def timetable(rows):
         block(
             "3",
             day,
-            "terminal polo nicastro progresso scarpino guiscardo murat raffaele rotatoria scina progresso vinci terminal",
+            "terminal polo nicastro progresso scarpino guiscardo murat3 raffaele rotatoria scina progresso vinci terminal",
             0,
             cols,
         )
