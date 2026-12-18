@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   Plus,
@@ -83,6 +83,39 @@ const sheet = (l: string) =>
   ".pdf";
 const allKeys = (trips: Trip[]) =>
   Array.from(new Set(trips.flatMap((t) => t[2].map((c) => c[0]))));
+function Reference({ stop }: { stop: Stop }) {
+  const { ref, check } = stop;
+  const ids = [ref, check?.cross, check?.near, ...(check?.between ?? [])];
+  return (
+    <li>
+      <strong>{stop.name}</strong>
+      {check && (
+        <>
+          {check.note}
+          {check.near && (
+            <> Palina senza nome a {check.offset} m dal tratto OSM.</>
+          )}
+        </>
+      )}
+      {stop.gap !== null && stop.gap > 100 && " Senza raccordo pedonale."}
+      {ids.map(
+        (id) =>
+          id &&
+          /^[nw]\d+$/.test(id) && (
+            <Fragment key={id}>
+              {" "}
+              <a
+                href={`https://www.openstreetmap.org/${id[0] === "n" ? "node" : "way"}/${id.slice(1)}`}
+              >
+                OSM {id} ↗
+              </a>
+            </Fragment>
+          ),
+      )}
+    </li>
+  );
+}
+
 function options(keys: string[], stops: Record<string, Stop>) {
   return keys.map((k) => (
     <option key={k} value={k}>
@@ -136,6 +169,7 @@ export function Explorer({ data }: { data: Data }) {
   const { graph, sections, trips } = data;
   const n = graph.network,
     { stops } = n;
+  const [expanded, expand] = useState("");
   const [s, set] = useState(() =>
     new URLSearchParams(window.location.search).get("esempio") === "1725"
       ? afternoon
@@ -435,7 +469,8 @@ export function Explorer({ data }: { data: Data }) {
           {origin && stops[origin].quality === "riferimento" && !strict && (
             <p className="iso-warn">
               ≈ Per la partenza usiamo una posizione indicativa di{" "}
-              {stops[origin].name}.
+              {stops[origin].name}. {stops[origin].check?.note}
+              {(stops[origin].gap ?? 0) > 100 && " Senza raccordo pedonale."}
             </p>
           )}
           <div className="iso-stage">
@@ -580,7 +615,10 @@ export function Explorer({ data }: { data: Data }) {
                   </select>
                 </label>
                 {goal.quality === "riferimento" && (
-                  <small>≈ Posizione indicativa, da verificare.</small>
+                  <small>
+                    ≈ Posizione indicativa. {goal.check?.note}
+                    {(goal.gap ?? 0) > 100 && " Senza raccordo pedonale."}
+                  </small>
                 )}
                 {source === dest ? (
                   <p>Sei già al punto scelto.</p>
@@ -693,7 +731,7 @@ export function Explorer({ data }: { data: Data }) {
                 checked={strict}
                 onChange={(e) => restrict(e.target.checked)}
               />{" "}
-              Solo fermate mappate in OSM
+              Solo fermate OSM identificate
             </label>
             <button
               type="button"
@@ -802,10 +840,10 @@ export function Explorer({ data }: { data: Data }) {
           <details className="iso-drawer">
             <summary>Copertura delle 18 linee e orari originali</summary>
             <p>
-              Le località della tabella sono raggruppate per nome, anche nei due
-              sensi di marcia. «≈» indica un luogo o un tratto di via. Le
-              località senza coordinate restano negli orari e non consentono di
-              salire o scendere.
+              Seleziona un numero per vedere i luoghi e le fonti. «≈» indica una
+              posizione stimata, anche quando c’è una palina senza nome. Le
+              località senza coordinate restano negli orari. Qui il modello non
+              consente di salire o scendere.
             </p>
             <div className="iso-table">
               <table>
@@ -821,32 +859,68 @@ export function Explorer({ data }: { data: Data }) {
                   {lines.map((l) => {
                     const local = allKeys(trips.filter((t) => t[0] === l));
                     return (
-                      <tr key={l}>
-                        <td>
-                          <a href={sheet(l)}>
-                            {short(l)} · {names[l]} ↗
-                          </a>
-                        </td>
-                        {["fermata", "riferimento", "assente"].map((type) => {
-                          const group = local.filter(
-                            (k) => stops[k].quality === type,
-                          );
-                          return (
-                            <td key={type}>
-                              {group.length ? (
-                                <details>
-                                  <summary>{group.length}</summary>
-                                  {group.map((k) => (
-                                    <p key={k}>{stops[k].name}</p>
-                                  ))}
-                                </details>
-                              ) : (
-                                "0"
-                              )}
-                            </td>
-                          );
-                        })}
-                      </tr>
+                      <Fragment key={l}>
+                        <tr>
+                          <th scope="row">
+                            <a href={sheet(l)}>
+                              {short(l)} · {names[l]} ↗
+                            </a>
+                          </th>
+                          {(["fermata", "riferimento", "assente"] as const).map(
+                            (type) => {
+                              const count = local.filter(
+                                (k) => stops[k].quality === type,
+                              ).length;
+                              const id = l + "-" + type;
+                              const label = {
+                                fermata: "fermate OSM",
+                                riferimento: "posizioni indicative",
+                                assente: "senza posizione",
+                              }[type];
+                              return (
+                                <td key={type}>
+                                  {count ? (
+                                    <button
+                                      type="button"
+                                      aria-expanded={id === expanded}
+                                      aria-label={`Linea ${short(l)}, ${count} ${label}`}
+                                      onClick={() =>
+                                        expand(id === expanded ? "" : id)
+                                      }
+                                    >
+                                      {count}{" "}
+                                      <span aria-hidden="true">
+                                        {id === expanded ? "−" : "+"}
+                                      </span>
+                                    </button>
+                                  ) : (
+                                    "0"
+                                  )}
+                                </td>
+                              );
+                            },
+                          )}
+                        </tr>
+                        {expanded.startsWith(l + "-") &&
+                          local.some(
+                            (k) => expanded === l + "-" + stops[k].quality,
+                          ) && (
+                            <tr>
+                              <td colSpan={4}>
+                                <ul>
+                                  {local
+                                    .filter(
+                                      (k) =>
+                                        expanded === l + "-" + stops[k].quality,
+                                    )
+                                    .map((k) => (
+                                      <Reference key={k} stop={stops[k]} />
+                                    ))}
+                                </ul>
+                              </td>
+                            </tr>
+                          )}
+                      </Fragment>
                     );
                   })}
                 </tbody>
@@ -874,10 +948,14 @@ export function Explorer({ data }: { data: Data }) {
                   .length
               }{" "}
               posizioni indicative. Collegamento al nodo pedonale più vicino
-              entro 100 m. Bivio Cantina Bruzia e Gabella non hanno un raccordo
-              pedonale. Le posizioni non identificano la banchina precisa.
-              Pendenze, attraversamenti sicuri, barriere, ritardi e variazioni
-              giornaliere possono cambiare i tempi.
+              entro 100 m. Senza raccordo pedonale, solo in bus, restano{" "}
+              {Object.values(stops)
+                .filter((stop) => (stop.gap ?? 0) > 100)
+                .map((stop) => stop.name)
+                .join(", ")}
+              . Le posizioni non identificano la banchina precisa. Pendenze,
+              attraversamenti sicuri, barriere, ritardi e variazioni giornaliere
+              possono cambiare i tempi.
             </p>
             <p>
               Le 317 sezioni geografiche ISTAT 2021 comprendono {people.missing}{" "}
@@ -891,10 +969,11 @@ export function Explorer({ data }: { data: Data }) {
               nel verso opposto.
             </p>
             <p>
-              Orari consultati il 18 dicembre 2026. Usiamo le schede di linea
-              anche in caso di differenze con il prospetto festivo. Per cautela
-              le corse via Sirio sono escluse nei festivi. Festività speciali e
-              cambi stagionali richiedono verifica con{" "}
+              Orari di Lamezia Multiservizi S.p.A., consultati il 18 dicembre
+              2026 e rielaborati da Lamezia Trasparente. Usiamo le schede di
+              linea anche in caso di differenze con il prospetto festivo. Per
+              cautela le corse via Sirio sono escluse nei festivi. Festività
+              speciali e cambi stagionali richiedono verifica con{" "}
               <a href={url + "trasporti/orari-e-linee/"}>
                 Lamezia Multiservizi
               </a>
@@ -921,6 +1000,18 @@ export function Explorer({ data }: { data: Data }) {
                 Polo INAIL
               </a>
               .
+            </p>
+            <p>
+              Per le località abbiamo confrontato anche lo stradario{" "}
+              <a href="https://www.dati.gov.it/node/view-dataset/dataset?id=c069fc68-1d79-4eb4-a01f-c78da6bd053f">
+                ANNCSU
+              </a>{" "}
+              e le basi territoriali ISTAT. Per i dati orari applichiamo il
+              criterio di apertura dell’art. 52 CAD con attribuzione della
+              fonte. Le schede non riportano una licenza specifica.{" "}
+              <a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/data-sources/mobilita-isocrone.md#riuso-degli-orari">
+                Metodo e condizioni di riuso ↗
+              </a>
             </p>
             <p>
               Dati elaborati scaricabili ·{" "}
