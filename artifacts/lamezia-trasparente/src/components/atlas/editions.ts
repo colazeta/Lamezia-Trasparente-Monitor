@@ -1,4 +1,4 @@
-import { BookOpen, House, Map as MapIcon, MoonStar, Vote } from "lucide-react";
+import { Bike, BookOpen, House, Map as MapIcon, MoonStar, Vote } from "lucide-react";
 
 // Share destinations with the home and navigation without loading the map viewer.
 export const atlases = {
@@ -41,5 +41,13 @@ export const atlases = {
     description: "30 tratti da verificare",
     href: "/atlante-notturno",
     Icon: MoonStar,
+  },
+  bike: {
+    title: "Lamezia ciclabile",
+    short: "In bici",
+    subtitle: "Atlante della mobilità",
+    description: "Piste, pendenze e servizi in 15 minuti",
+    href: "/lamezia-ciclabile",
+    Icon: Bike,
   },
 };
