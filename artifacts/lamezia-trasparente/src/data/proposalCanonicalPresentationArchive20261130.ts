@@ -583,7 +583,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
   },
   "via-cerasolo-ripristino-idrico-residenti-2026": {
     "proposalId": "via-cerasolo-ripristino-idrico-residenti-2026",
-    "version": "1.1",
+    "version": "1.0",
     "title": "Riparazione della perdita idrica in via Cerasolo",
     "request": "Intervenire con urgenza per eliminare la perdita segnalata e ristabilire la fornitura idrica alle abitazioni interessate.",
     "actionTypes": [
