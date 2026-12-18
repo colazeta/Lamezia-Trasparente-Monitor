@@ -1,471 +1,448 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   BusFront,
   TrainFront,
   Plane,
-  Hospital,
-  ExternalLink,
+  Plus,
+  Minus,
+  Maximize2,
   Printer,
+  Search,
+  X,
 } from "lucide-react";
+import { stops, directory, type Line } from "./busStops";
+import { order, lines, places, tags } from "./busMap";
 import "./mobilita.css";
 
-const source = "https://www.lameziamultiservizi.it/trasporti/orari-e-linee/";
-const names = {
-  terminal: "Terminal Colombo",
-  moro: "Via Aldo Moro",
-  stadio: "Viale Marconi · Stadio",
-  osp: "Ospedale",
-  comune: "Municipio",
-  piscina: "Piscina comunale",
-  piazza: "Piazza Fiorentino",
-  cimitero: "Cimitero Sambiase",
-  vetere: "Vetere",
-  marinella: "Marinella",
-  lido: "Lido Cafarone",
-  bruno: "Via San Bruno",
-  europa: "Via Europa",
-  mare: "Via del Mare · Bastioni-Coraci",
-  fs: "Stazione centrale",
-  azienda: "Azienda Daniele · SS18",
-  nucleo: "Nucleo industriale",
-  pietro: "San Pietro Lametino",
-  air: "Aeroporto",
-};
-type Stop = keyof typeof names;
-const ids = ["4", "5", "90"] as const;
-type Line = (typeof ids)[number];
-const routes: Record<Line, { colour: string; via: string; stops: Stop[] }> = {
-  "4": {
-    colour: "#005bb8",
-    via: "Marinella · Stazione centrale",
-    stops: [
-      "terminal",
-      "moro",
-      "osp",
-      "comune",
-      "piscina",
-      "piazza",
-      "cimitero",
-      "vetere",
-      "marinella",
-      "bruno",
-      "europa",
-      "fs",
-    ],
-  },
-  "5": {
-    colour: "#ce3924",
-    via: "Cafarone · San Pietro",
-    stops: [
-      "terminal",
-      "moro",
-      "stadio",
-      "osp",
-      "piazza",
-      "cimitero",
-      "lido",
-      "bruno",
-      "mare",
-      "fs",
-      "azienda",
-      "nucleo",
-      "pietro",
-    ],
-  },
-  "90": { colour: "#00755b", via: "Navetta aeroporto", stops: ["fs", "air"] },
-};
-const icons: Partial<Record<Stop, typeof Plane>> = {
-  terminal: BusFront,
-  osp: Hospital,
-  fs: TrainFront,
-  air: Plane,
-};
-type Point = [number, number];
-type Label = [
-  number,
-  number,
-  number,
-  number,
-  "start" | "middle" | "end",
-  string?,
-];
-type Layout = {
-  width: number;
-  height: number;
-  coast: string;
-  zones: [number, number, string][];
-  paths: Record<Line, Point[]>;
-  labels: Record<Stop, Label>;
-  badges: [Line, number, number][];
-};
-// Coordinates are typographic units. Shared corridors have parallel centre lines.
-// Each stop defines the centre of its marker and a separate label anchor.
-const wide: Layout = {
-  width: 1200,
-  height: 700,
-  coast: "M0 128 L48 176 V414 L200 566 V615 L285 700 H0Z",
-  zones: [
-    [958, 76, "NICASTRO"],
-    [148, 77, "SAMBIASE"],
-    [542, 350, "SANT’EUFEMIA"],
-  ],
-  paths: {
-    "4": [
-      [1060, 164],
-      [665, 164],
-      [577, 76],
-      [501, 76],
-      [413, 164],
-      [248, 164],
-      [114, 298],
-      [114, 408],
-      [220, 514],
-      [390, 514],
-      [468, 592],
-      [565, 592],
-      [643, 514],
-      [700, 514],
-    ],
-    "5": [
-      [1060, 180],
-      [908, 180],
-      [818, 270],
-      [796, 270],
-      [706, 180],
-      [248, 180],
-      [218, 210],
-      [218, 430],
-      [286, 498],
-      [390, 498],
-      [468, 420],
-      [565, 420],
-      [643, 498],
-      [1028, 498],
-      [1100, 570],
-    ],
-    "90": [
-      [700, 514],
-      [700, 570],
-      [780, 650],
-      [834, 650],
-    ],
-  },
-  labels: {
-    terminal: [1060, 172, 1060, 133, "middle"],
-    moro: [925, 172, 928, 221, "start"],
-    stadio: [807, 270, 807, 307, "middle", "Stadio|Viale Marconi"],
-    osp: [700, 172, 700, 134, "middle"],
-    comune: [575, 78, 595, 45, "start"],
-    piscina: [503, 78, 488, 45, "end"],
-    piazza: [390, 172, 390, 213, "middle"],
-    cimitero: [248, 172, 214, 119, "middle", "Cimitero|Sambiase"],
-    vetere: [116, 300, 96, 304, "end"],
-    marinella: [116, 406, 97, 414, "end"],
-    lido: [218, 345, 238, 351, "start"],
-    bruno: [360, 506, 345, 463, "middle"],
-    europa: [515, 592, 515, 629, "middle"],
-    mare: [515, 420, 515, 458, "middle", "Via del Mare|Bastioni-Coraci"],
-    fs: [700, 506, 700, 454, "middle", "Stazione|centrale"],
-    azienda: [850, 498, 850, 537, "middle", "Azienda Daniele|SS18"],
-    nucleo: [998, 498, 998, 471, "middle"],
-    pietro: [1100, 570, 1100, 610, "middle", "San Pietro|Lametino"],
-    air: [834, 650, 865, 657, "start"],
-  },
-  badges: [
-    ["4", 1110, 158],
-    ["5", 1110, 194],
-    ["4", 114, 352],
-    ["5", 218, 285],
-    ["4", 608, 549],
-    ["5", 1142, 570],
-    ["90", 740, 610],
-  ],
-};
-const tall: Layout = {
-  width: 420,
-  height: 904,
-  coast: "M0 381 L25 406 V522 L53 550 V695 L0 748Z",
-  zones: [
-    [288, 110, "NICASTRO"],
-    [292, 365, "SAMBIASE"],
-    [299, 537, "SANT’EUFEMIA"],
-  ],
-  paths: {
-    "4": [
-      [164, 48],
-      [164, 204],
-      [114, 254],
-      [114, 312],
-      [164, 362],
-      [164, 415],
-      [105, 474],
-      [105, 516],
-      [164, 575],
-      [164, 586],
-      [112, 638],
-      [164, 690],
-      [164, 709],
-    ],
-    "5": [
-      [178, 48],
-      [178, 112],
-      [225, 159],
-      [178, 206],
-      [178, 415],
-      [234, 471],
-      [234, 519],
-      [178, 575],
-      [178, 586],
-      [230, 638],
-      [178, 690],
-      [178, 708],
-      [225, 755],
-      [225, 862],
-    ],
-    "90": [
-      [164, 709],
-      [164, 740],
-      [86, 818],
-      [86, 862],
-    ],
-  },
-  labels: {
-    terminal: [171, 48, 207, 54, "start"],
-    moro: [171, 107, 146, 113, "end"],
-    stadio: [220, 159, 246, 158, "start", "Stadio|Viale Marconi"],
-    osp: [171, 206, 206, 212, "start"],
-    comune: [116, 256, 94, 260, "end"],
-    piscina: [116, 310, 94, 309, "end", "Piscina|comunale"],
-    piazza: [171, 362, 146, 368, "end"],
-    cimitero: [171, 415, 199, 421, "start"],
-    vetere: [107, 476, 88, 480, "end"],
-    marinella: [107, 514, 88, 522, "end"],
-    lido: [234, 495, 255, 501, "start"],
-    bruno: [171, 578, 199, 584, "start"],
-    europa: [117, 638, 94, 644, "end"],
-    mare: [225, 638, 250, 635, "start", "Via del Mare|Bastioni-Coraci"],
-    fs: [171, 708, 205, 714, "start"],
-    azienda: [225, 766, 244, 764, "start", "Azienda Daniele|SS18"],
-    nucleo: [225, 814, 244, 820, "start"],
-    pietro: [225, 862, 244, 860, "start", "San Pietro|Lametino"],
-    air: [86, 862, 86, 896, "middle"],
-  },
-  badges: [
-    ["4", 88, 48],
-    ["5", 126, 48],
-    ["4", 114, 282],
-    ["5", 178, 282],
-    ["4", 128, 711],
-    ["90", 113, 791],
-    ["5", 193, 862],
-  ],
-};
-// Round only the corners. Straight sections retain their original bearing.
-function track(points: Point[]) {
-  const towards = ([x, y]: Point, [u, v]: Point) => {
-    const ratio = Math.min(0.44, 14 / Math.hypot(u - x, v - y));
-    return [x + (u - x) * ratio, y + (v - y) * ratio].join(" ");
+function curve(path: string) {
+  const pts = path
+    .split(" ")
+    .map((p) => p.split(",").map(Number) as [number, number]);
+  const step = ([x, y]: [number, number], [a, b]: [number, number]) => {
+    const dx = a - x,
+      dy = b - y,
+      t = Math.min(0.42, 13 / Math.hypot(dx, dy));
+    return [x + dx * t, y + dy * t].join(" ");
   };
-  return points
+  return pts
     .map((p, i) => {
-      const prev = points[i - 1],
-        next = points[i + 1];
-      if (!prev) return "M" + p.join(" ");
-      if (!next) return "L" + p.join(" ");
-      return (
-        "L" + towards(p, prev) + " Q" + p.join(" ") + " " + towards(p, next)
-      );
+      const prev = pts[i - 1],
+        next = pts[i + 1];
+      return !prev
+        ? "M" + p.join(" ")
+        : !next
+          ? "L" + p.join(" ")
+          : "L" + step(p, prev) + " Q" + p.join(" ") + " " + step(p, next);
     })
     .join(" ");
 }
-function Diagram({
-  layout,
-  selected,
-}: {
-  layout: Layout;
-  selected: Line | null;
-}) {
-  const mobile = layout === tall;
-  const dim = (id: Line) => selected && selected !== id;
-  return (
-    <svg
-      className={mobile ? "bus-tall" : "bus-wide"}
-      viewBox={`0 0 ${layout.width} ${layout.height}`}
-      aria-hidden="true"
-      fill="#122841"
-    >
-      <path d={layout.coast} fill="#dceff5" />
-      {!mobile && (
-        <text
-          x="41"
-          y="661"
-          fontSize="13"
-          fill="#44778e"
-          letterSpacing="1.5"
-          transform="rotate(-45 41 661)"
-        >
-          GOLFO DI SANT’EUFEMIA
-        </text>
-      )}
-      {layout.zones.map(([x, y, name]) => (
-        <text
-          key={name}
-          x={x}
-          y={y}
-          textAnchor="middle"
-          fill="#64778b"
-          letterSpacing={mobile ? 2 : 4}
-          fontWeight="bold"
-          fontSize={mobile ? 11 : 15}
-        >
-          {name}
-        </text>
-      ))}
-      {ids.map((id) => (
-        <path
-          key={id}
-          d={track(layout.paths[id])}
-          fill="none"
-          strokeWidth={mobile ? 8 : 10}
-          stroke={dim(id) ? "#dce2e7" : routes[id].colour}
-        />
-      ))}
-      {(Object.keys(layout.labels) as Stop[]).map((stop) => {
-        const [x, y, tx, ty, anchor, words] = layout.labels[stop];
-        const serving = ids.filter((id) => routes[id].stops.includes(stop));
-        const active = !selected || serving.includes(selected);
-        const shared = serving.length > 1;
-        const Icon = icons[stop];
-        const label = (words ?? names[stop]).split("|");
-        const w = Icon ? 32 : mobile ? 30 : 15;
-        const h = Icon ? 32 : mobile ? 15 : 32;
-        return (
-          <g key={stop} opacity={active ? 1 : 0.33} data-stop={stop}>
-            {shared || Icon ? (
-              <rect
-                x={x - w / 2}
-                y={y - h / 2}
-                width={w}
-                height={h}
-                rx={Icon ? 9 : 8}
-                fill="white"
-                stroke="#122841"
-                strokeWidth="3"
-              />
-            ) : (
-              <circle
-                cx={x}
-                cy={y}
-                r={mobile ? 5 : 6}
-                stroke={routes[serving[0]!].colour}
-                strokeWidth="3.5"
-                fill="#fff"
-              />
-            )}
-            {Icon && (
-              <Icon
-                x={x - 10}
-                y={y - 10}
-                size={20}
-                stroke="#122841"
-                fill="none"
-                strokeWidth={2.25}
-              />
-            )}
-            <text
-              x={tx}
-              y={ty}
-              textAnchor={anchor}
-              fontSize={mobile ? (Icon ? 18 : 15.5) : Icon ? 21 : 17}
-              fontWeight={Icon ? 800 : shared || stop === "pietro" ? 700 : 500}
-            >
-              {label.map((word, i) => (
-                <tspan key={word} x={tx} dy={i ? (mobile ? 17 : 20) : 0}>
-                  {word}
-                </tspan>
-              ))}
-            </text>
-          </g>
-        );
-      })}
-      {layout.badges.map(([id, x, y], i) =>
-        dim(id) ? null : (
-          <g key={i} transform={`translate(${x} ${y})`}>
-            <rect
-              x="-16"
-              y="-14"
-              width="32"
-              height="28"
-              rx="6"
-              fill={routes[id].colour}
-              stroke="white"
-              strokeWidth="2"
-            />
-            <text
-              fill="white"
-              textAnchor="middle"
-              y="6"
-              fontSize="17"
-              fontWeight="800"
-            >
-              {id}
-            </text>
-          </g>
-        ),
-      )}
-    </svg>
+const tracks = order.map((id) => ({
+  id,
+  paths: lines[id].slice(2).map(curve),
+}));
+const ink = "#102b43";
+const paper = "#fcfcf8";
+const normalise = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+// Only exact normalised names are linked in the stop list. Keep direction
+// qualifiers and different stations separate, even when names look similar.
+const servingByName = new Map<string, Set<Line>>();
+for (const id of order) {
+  for (const s of stops[id]) {
+    const key = normalise(s);
+    const entry = servingByName.get(key) ?? new Set<Line>();
+    entry.add(id);
+    servingByName.set(key, entry);
+  }
+}
+function alsoAt(stop: string, id: Line) {
+  return Array.from(servingByName.get(normalise(stop)) ?? []).filter(
+    (other) => other !== id,
   );
 }
+function Code({ id }: { id: Line }) {
+  return <b style={{ background: lines[id][0] }}>{id}</b>;
+}
 export function AtlanteMobilita() {
-  const [selected, setSelected] = useState<Line | null>(null);
-  const showing = selected ? [selected] : ids;
+  const [line, setLine] = useState<Line | null>(null);
+  const [place, setPlace] = useState<number | null>(null);
+  const [query, setQuery] = useState("");
+  const [zoom, setZoom] = useState(1);
+  const view = useRef<HTMLDivElement>(null);
+  const node = place === null ? null : places[place];
+  const q = normalise(query);
+  const containsQuery = (text: string) =>
+    text
+      .split(/[^a-zA-Z0-9À-ÿ]+/)
+      .some((_, i, words) => normalise(words.slice(i).join("")).startsWith(q));
+  const matches = order.filter(
+    (id) =>
+      !q ||
+      (/^\d+(bis)?$/.test(q)
+        ? normalise(id) === q
+        : [id, lines[id][1], ...stops[id]].some((s) => containsQuery(s))),
+  );
+  const active = (id: Line) =>
+    line ? id === line : node ? node[8].includes(id) : matches.includes(id);
+  const ids = order.filter(active);
+  function reset() {
+    setPlace(null);
+    setLine(null);
+    setQuery("");
+  }
+  function pick(id: Line) {
+    reset();
+    setLine(id === line ? null : id);
+    if (zoom > 1) resize(1);
+  }
+  function focus(i: number) {
+    const item = places[i],
+      box = view.current;
+    reset();
+    if (place === i || !item || !box) return;
+    setPlace(i);
+    if (box.clientWidth < 890 || zoom > 1) {
+      setZoom(Math.max(zoom, Math.min(5, Math.ceil(1460 / box.clientWidth))));
+      requestAnimationFrame(() => {
+        box.scrollLeft =
+          (box.scrollWidth * item[1]) / 1650 - box.clientWidth / 2;
+        box.scrollTop =
+          (box.scrollHeight * item[2]) / 1090 - box.clientHeight / 2;
+      });
+    }
+  }
+  function resize(z: number) {
+    const box = view.current;
+    if (!box) return;
+    const x = (box.scrollLeft + box.clientWidth / 2) / box.scrollWidth,
+      y = (box.scrollTop + box.clientHeight / 2) / box.scrollHeight;
+    setZoom(z);
+    requestAnimationFrame(() => {
+      box.scrollLeft = x * box.scrollWidth - box.clientWidth / 2;
+      box.scrollTop = y * box.scrollHeight - box.clientHeight / 2;
+    });
+  }
   return (
     <section className="lt-bus" aria-labelledby="bus-title">
       <div className="bus-sheet">
         <header>
           <div>
-            <p>Lamezia Terme · Autobus urbani</p>
-            <h1 id="bus-title">Dal centro alla costa</h1>
+            <p>Lamezia Trasparente　 /　 Atlante della mobilità</p>
+            <h1 id="bus-title">Lamezia in autobus</h1>
           </div>
-          <button
-            type="button"
-            className="bus-print"
-            onClick={() => window.print()}
-          >
-            <Printer size={16} /> Stampa
-          </button>
+          <div className="bus-brand">
+            <BusFront size={32} />
+            <div>
+              Rete urbana<small>18 linee · schema di sintesi</small>
+            </div>
+          </div>
         </header>
-        <div
-          className="bus-filters"
-          role="group"
-          aria-label="Evidenzia una linea"
-        >
-          <button
-            type="button"
-            aria-pressed={!selected}
-            onClick={() => setSelected(null)}
+        <div className="bus-tools">
+          <label>
+            <Search size={18} />
+            <input
+              aria-label="Cerca linea o fermata"
+              placeholder="Cerca linea o fermata"
+              value={query}
+              onChange={(e) => {
+                reset();
+                setQuery(e.target.value);
+              }}
+            />
+          </label>
+          <select
+            aria-label="Linea da evidenziare"
+            value={line ?? ""}
+            onChange={(e) =>
+              e.target.value ? pick(e.target.value as Line) : reset()
+            }
           >
-            Tutte
-          </button>
-          {ids.map((id) => (
+            <option value="">Tutte le linee</option>
+            {order.map((id) => (
+              <option key={id} value={id}>
+                {id} · {lines[id][1]}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="Nodi della mappa"
+            value={place ?? ""}
+            onChange={(e) =>
+              e.target.value ? focus(+e.target.value) : reset()
+            }
+          >
+            <option value="">Tutti i nodi</option>
+            {places
+              .map((p, i) => ({ name: p[0].replace("|", " "), i }))
+              .sort((a, b) => a.name.localeCompare(b.name, "it"))
+              .map(({ name, i }) => (
+                <option key={i} value={i}>
+                  {name}
+                </option>
+              ))}
+          </select>
+          <div>
             <button
-              type="button"
-              key={id}
-              aria-label={`Linea ${id} · ${routes[id].via}`}
-              aria-pressed={selected === id}
-              onClick={() => setSelected(selected === id ? null : id)}
+              aria-label="Riduci"
+              disabled={zoom <= 1}
+              onClick={() => resize(Math.max(1, zoom - 0.5))}
             >
-              <b style={{ background: routes[id].colour }}>{id}</b>
-              <span>{routes[id].via}</span>
+              <Minus />
             </button>
-          ))}
+            <button
+              aria-label="Ingrandisci"
+              disabled={zoom >= 5}
+              onClick={() => resize(Math.min(5, zoom + (zoom < 2 ? 1 : 0.5)))}
+            >
+              <Plus />
+            </button>
+            <button
+              aria-label="Adatta allo schermo"
+              onClick={() => {
+                reset();
+                resize(1);
+              }}
+            >
+              <Maximize2 />
+            </button>
+            <button aria-label="Stampa" onClick={() => window.print()}>
+              <Printer />
+            </button>
+          </div>
+        </div>
+        <div aria-live="polite">
+          {(node || line || query) && (
+            <div className="bus-focus">
+              <button onClick={reset} aria-label="Mostra tutta la rete">
+                <X size={18} />
+              </button>
+              <strong>
+                {node
+                  ? node[0].replace("|", " ")
+                  : line
+                    ? "Linea " + line + " · " + lines[line][1]
+                    : ids.length
+                      ? ids.length + " linee trovate"
+                      : "Nessuna linea trovata"}
+              </strong>
+              {!line &&
+                ids.map((id) => (
+                  <button key={id} onClick={() => pick(id)}>
+                    <Code id={id} />
+                  </button>
+                ))}
+            </div>
+          )}
         </div>
         <div
-          role="img"
-          aria-label={`Schema di Lamezia Terme, linee ${showing.join(", ")}. Percorsi descritti in ordine sotto la mappa.`}
+          ref={view}
+          className="bus-view"
+          role="region"
+          aria-label="Schema della rete. Usa i selettori per esplorare linee e nodi."
+          tabIndex={0}
         >
-          <Diagram layout={wide} selected={selected} />
-          <Diagram layout={tall} selected={selected} />
+          <svg
+            className="bus-drawing"
+            data-zoom={zoom > 1}
+            viewBox="0 0 1650 1090"
+            style={{ width: zoom * 100 + "%" }}
+            fill={ink}
+            aria-hidden="true"
+          >
+            <path
+              fill="#d9eef4"
+              d="M0 552 L65 617 V816 L182 933 H385 L451 999 H492 L583 1090 H0Z"
+            />
+            <path
+              fill="none"
+              stroke="#afd8e5"
+              strokeWidth="2"
+              d="M0 567 L54 621 V820 L178 944 H380 L446 1010 H487 L567 1090"
+            />
+            <text x="50" y="966" fill="#397691" fontSize="16" letterSpacing="3">
+              GOLFO DI SANT’EUFEMIA
+            </text>
+            {(
+              [
+                [530, 312, "SAMBIASE"],
+                [1280, 195, "NICASTRO"],
+                [260, 655, "SANT’EUFEMIA"],
+              ] as const
+            ).map(([x, y, name]) => (
+              <text
+                key={name}
+                x={x}
+                y={y}
+                fontSize="20"
+                letterSpacing="5"
+                fontWeight="bold"
+                fill="#708399"
+              >
+                {name}
+              </text>
+            ))}
+            {[...tracks]
+              .sort((a, b) => Number(active(a.id)) - Number(active(b.id)))
+              .map(({ id, paths }) => (
+                <g key={id} className="bus-action" onClick={() => pick(id)}>
+                  <title>
+                    {id} · {lines[id][1]}
+                  </title>
+                  {paths.map((d, i) => (
+                    <g
+                      key={i}
+                      fill="none"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                    >
+                      <path d={d} stroke={paper} strokeWidth="11" />
+                      <path
+                        d={d}
+                        stroke={active(id) ? lines[id][0] : "#d8e0e5"}
+                        strokeWidth={line === id ? 10 : 8}
+                        strokeDasharray={id === "10" ? "13 10" : undefined}
+                      />
+                    </g>
+                  ))}
+                </g>
+              ))}
+            <path
+              d="M926 328 L900 302 H796 M1020 318 L992 290 M714 578 V648 L734 668 M638 566 V610 L581 667 M430 575 L410 585 M542 566 V592 L531 603 M1132 120 V90 L1142 80 M221 795 L238 778 H249 M839 643 L854 658 M887 584 L902 599 H912"
+              stroke="#7990a0"
+              strokeWidth="1.7"
+              fill="none"
+            />
+            {places.map(
+              ([name, x, y, w, h, tx, ty, anchor, serving, icon], i) => {
+                const live = serving.some(active),
+                  picked = i === place;
+                const Icon =
+                  icon === "air"
+                    ? Plane
+                    : icon === "bus"
+                      ? BusFront
+                      : icon === "train"
+                        ? TrainFront
+                        : null;
+                const bold =
+                  !!icon ||
+                  serving.length >= 3 ||
+                  name === "San Pietro Lametino";
+                return (
+                  <g
+                    className="bus-action"
+                    data-place={name}
+                    key={name}
+                    opacity={live ? 1 : 0.27}
+                    onClick={() => focus(i)}
+                  >
+                    <title>
+                      {name.replace("|", " ")} · {serving.join(", ")}
+                    </title>
+                    {picked && (
+                      <rect
+                        x={x - (w || 18) / 2 - 7}
+                        y={y - (h || 18) / 2 - 7}
+                        width={(w || 18) + 14}
+                        height={(h || 18) + 14}
+                        fill="#ffdb6c"
+                        rx={15}
+                      />
+                    )}
+                    {w ? (
+                      <rect
+                        x={x - w / 2}
+                        y={y - h / 2}
+                        width={w}
+                        height={h}
+                        rx={Math.min(w, h) / 2}
+                        fill="white"
+                        stroke={ink}
+                        strokeWidth={3.5}
+                      />
+                    ) : (
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r={6}
+                        stroke={lines[serving[0]!][0]}
+                        fill="white"
+                        strokeWidth={3.5}
+                      />
+                    )}
+                    {Icon && (
+                      <Icon
+                        x={x - 10}
+                        y={y - 10}
+                        size={20}
+                        stroke={ink}
+                        fill="none"
+                      />
+                    )}
+                    {icon === "hospital" && (
+                      <path
+                        d={`M${x - 6} ${y}h12m-6 -6v12`}
+                        stroke="#bd3030"
+                        strokeWidth="4"
+                      />
+                    )}
+                    <text
+                      x={tx}
+                      y={ty}
+                      textAnchor={anchor}
+                      stroke={paper}
+                      strokeWidth={3}
+                      paintOrder="stroke"
+                      strokeLinejoin="round"
+                      fontSize={icon ? 23 : bold ? 21 : 18}
+                      fontWeight={bold ? 750 : 500}
+                    >
+                      {name.split("|").map((s, j) => (
+                        <tspan key={j} x={tx} dy={j ? 22 : 0}>
+                          {s}
+                        </tspan>
+                      ))}
+                    </text>
+                  </g>
+                );
+              },
+            )}
+            {tags.map(([id, x, y], i) => {
+              const w = id.length > 3 ? 62 : id.length === 3 ? 45 : 34;
+              return active(id) ? (
+                <g
+                  key={i}
+                  transform={`translate(${x} ${y})`}
+                  onClick={() => pick(id)}
+                  className="bus-action"
+                >
+                  <rect
+                    x={-w / 2}
+                    y="-14"
+                    width={w}
+                    height="28"
+                    fill={lines[id][0]}
+                    rx="6"
+                    stroke="white"
+                    strokeWidth="2"
+                  />
+                  <text
+                    y="6"
+                    textAnchor="middle"
+                    fill="white"
+                    fontWeight="bold"
+                    fontSize="17"
+                  >
+                    {id}
+                  </text>
+                </g>
+              ) : null;
+            })}
+          </svg>
         </div>
         <div className="bus-key">
           <span>
@@ -474,49 +451,88 @@ export function AtlanteMobilita() {
           </span>
           <span>
             <i />
-            Più linee
+            Nodo comune
           </span>
-          <span>Schema parziale · fuori scala</span>
+          <span>
+            <i />
+            Linea estiva
+          </span>
+          <span>Incrocio senza simbolo · nessun cambio indicato</span>
+          <span>Fuori scala</span>
+        </div>
+        <div className="bus-grid">
+          {order.map((id) => (
+            <button
+              key={id}
+              aria-pressed={line === id}
+              className={active(id) ? "" : "bus-muted"}
+              onClick={() => pick(id)}
+            >
+              <Code id={id} />
+              {lines[id][1]}
+            </button>
+          ))}
         </div>
       </div>
       <p className="bus-source">
-        Anteprima indipendente delle linee 4, 5 e 90. Le fermate con lo stesso
-        nome sono raggruppate. Verifica direzione, coincidenze e orari su{" "}
-        <a href={source}>
-          Lamezia Multiservizi <ExternalLink size={14} />
-        </a>
-        .
+        Schema indipendente dei collegamenti principali. Alcuni ritorni e
+        passaggi intermedi sono omessi. I nodi raggruppano nomi comuni e non
+        garantiscono coincidenze o la stessa palina.{" "}
+        <a href={directory}>Orari e varianti festive · Lamezia Multiservizi</a>{" "}
+        · 18 dicembre 2026
       </p>
-      <h2 aria-live="polite">
-        {selected
-          ? "Linea " + selected + " · " + routes[selected].via
-          : "Fermate per linea"}
-      </h2>
-      <div className="bus-list">
-        {showing.map((id) => {
-          const { colour, stops } = routes[id];
-          return (
-            <details key={id + (selected ?? "")} open={!!selected}>
-              <summary>
-                <b style={{ background: colour }}>{id}</b>
-                {names[stops[0]!]} – {names[stops[stops.length - 1]!]}
-              </summary>
-              <ol style={{ borderColor: colour }}>
-                {stops.map((stop) => (
-                  <li key={stop} style={{ borderColor: colour }}>
-                    {names[stop]}
-                  </li>
-                ))}
-              </ol>
-            </details>
-          );
-        })}
+      <div className="bus-detail">
+        <h2>
+          {node
+            ? "Linee del nodo"
+            : line
+              ? "Fermate della linea " + line
+              : "Percorsi per linea"}
+        </h2>
+        <p>
+          I numeri accanto alle fermate indicano le altre linee con lo stesso
+          nome di fermata. Seleziona un numero per aprire il percorso.
+        </p>
+        {ids.map((id) => (
+          <details key={id + (line ?? "")} open={!!line}>
+            <summary>
+              <Code id={id} />
+              {lines[id][1]}
+            </summary>
+            {id === "17" && (
+              <p>
+                La scheda riunisce più circuiti dal Terminal Colombo. Verifica
+                la singola corsa.
+              </p>
+            )}
+            {id === "14" && (
+              <p>Per San Minà in estate consulta anche la linea 13.</p>
+            )}
+            <ol style={{ borderColor: lines[id][0] }}>
+              {stops[id].map((s, i) => (
+                <li key={i} style={{ borderColor: lines[id][0] }}>
+                  <span>{q && containsQuery(s) ? <mark>{s}</mark> : s}</span>
+                  {alsoAt(s, id).map((other) => (
+                    <button
+                      key={other}
+                      aria-label={`Vedi linea ${other} a ${s}`}
+                      onClick={() => {
+                        pick(other);
+                        view.current
+                          ?.closest("section")
+                          ?.querySelector("h2")
+                          ?.scrollIntoView({ block: "start" });
+                      }}
+                    >
+                      <Code id={other} />
+                    </button>
+                  ))}
+                </li>
+              ))}
+            </ol>
+          </details>
+        ))}
       </div>
-      <p className="bus-source">
-        Percorsi di sintesi del gestore consultati il 18 dicembre 2026. Le
-        singole corse possono avere varianti. Colori e posizioni sono scelte
-        grafiche di Lamezia Trasparente.
-      </p>
     </section>
   );
 }
