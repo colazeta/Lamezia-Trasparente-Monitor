@@ -6,6 +6,7 @@ import {
   BookOpen,
   BookOpenCheck,
   Building2,
+  BusFront,
   CalendarClock,
   CalendarDays,
   CircleDotDashed,
@@ -343,6 +344,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "accadde oggi memoria storia ricorrenze fotografie nicastro sambiase sant’eufemia",
+      },
+      {
+        href: "/atlante-mobilita",
+        label: "Atlante della mobilità",
+        description: "Le 18 linee urbane e i tempi di viaggio a piedi e in autobus.",
+        icon: BusFront,
+        state: "available",
+        visibility: "primary",
+        keywords: "bus isocrone orari arrivi partenze fermate stazione trasporto urbano multiservizi pedoni popolazione",
       },
       {
         href: "/lamezia-ciclabile",

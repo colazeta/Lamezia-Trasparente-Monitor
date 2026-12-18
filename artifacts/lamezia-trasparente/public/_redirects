@@ -79,6 +79,8 @@
 /atlante-elettorale    /atlante-elettorale/    301
 /calendario-civico    /calendario-civico/    301
 /calendario-civico/*    /index.html    200
+/atlante-mobilita    /atlante-mobilita/    301
+/atlante-mobilita/*    /index.html    200
 /lamezia-ciclabile    /lamezia-ciclabile/    301
 /lamezia-ciclabile/*    /index.html    200
 /atlante-notturno    /atlante-notturno/    301
