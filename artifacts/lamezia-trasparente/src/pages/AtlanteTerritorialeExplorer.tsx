@@ -21,6 +21,7 @@ import {
   ChevronRight,
   FlaskConical,
   History,
+  CarFront,
   House,
   MapPinned,
   Table2,
@@ -1144,6 +1145,9 @@ function MapExplorer({
                 </Link>
                 <Link href="/atlante-territoriale?tema=casa">
                   <House /> Abitazioni e affitti <ArrowUpRight />
+                </Link>
+                <Link href="/atlante-territoriale?tema=incidenti">
+                  <CarFront /> Sicurezza stradale <ArrowUpRight />
                 </Link>
                 <Link href="/atlante-elettorale">
                   <Vote /> Elezioni · confini stimati <ArrowUpRight />
