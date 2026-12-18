@@ -1,0 +1,92 @@
+from unittest import TestCase
+from bs4 import BeautifulSoup
+from agenda import ama, event, host, key, municipal, scan, tip, validate
+
+
+def html(s):
+    return BeautifulSoup(s, "lxml")
+
+
+URL = "https://example.org/a"
+PLACES = {"tip": {"name": "Sala", "area": "Nicastro", "municipal": "123"}}
+SHOW = """<main><h1>Titolo</h1>
+<li><span class="tip-k">Quando</span><span>6 Febbraio 2027 · ore 21:00 7 Febbraio 2027 · ore 18:00 e 21:00</span></li>
+<li><span class="tip-k">Dove</span><span>TIP Teatro · Lamezia Terme</span></li></main>"""
+
+
+class AgendaTests(TestCase):
+    def test_repliche(self):
+        rows = tip(URL, html(SHOW), "cinema")
+        self.assertEqual([e["start"] for e in rows],
+                         ["2027-02-06T21:00", "2027-02-07T18:00", "2027-02-07T21:00"])
+        self.assertEqual(len(set(e["id"] for e in rows)), 3)
+        self.assertEqual(rows[1]["cost"], "unknown")
+        with self.assertRaises(ValueError):
+            tip(URL, html(SHOW.replace("Titolo", "Rinviato")), "cinema")
+        with self.assertRaises(ValueError):
+            tip(URL, html(SHOW.replace("Lamezia Terme", "Catanzaro")), "cinema")
+
+    def test_municipal(self):
+        def section(anchor, body):
+            return f'<div><div><div><a id="{anchor}">Comune</a><h2>{anchor}</h2></div></div>{body}</div>'
+        s = ('<main><h1 class="to-read">Spettacolo</h1>Data inizio : 4 marzo 2027 Data fine: 4 marzo 2027 '
+             'Tipo di evento: Spettacolo teatrale Argomenti: teatro' +
+             section("date-e-orari", "21:00 - Inizio 22:00 - Fine") +
+             section("luogo", '<a href="/it/vivere/123">Sala</a>') +
+             section("costo", "gratuito") + "</main>")
+        result = municipal(URL, html(s), PLACES)[0]
+        self.assertEqual(result["start"], "2027-03-04T21:00")
+        self.assertEqual(result["cost"], "free")
+        for changed in ("fine: 7 marzo", "fine: 4 aprile"):
+            with self.assertRaises(ValueError):
+                municipal(URL, html(s.replace("fine: 4 marzo", changed)), PLACES)
+        with self.assertRaises(ValueError):
+            municipal(URL, html(s.replace("/123", "/222")), PLACES)
+
+    def test_ama_start(self):
+        s = """<script type="application/ld+json">{"@type":"TheaterEvent","name":"Prova",
+        "startDate":"2027-01-05T21:00:00events_start_date_timezone",
+        "location":{"name":"Teatro Grandinetti Comunale","address":"Lamezia Terme"}}</script>
+        <article>Dettagli evento 5 Gennaio | 21:00 &gt; 22:30</article>"""
+        self.assertEqual(ama(URL, html(s), "teatro", "2027-01-05T21:00")[0]["end"], "2027-01-05T22:30")
+        with self.assertRaises(ValueError):
+            ama(URL, html(s), "teatro", "2027-01-06T21:00")
+
+    def test_discovery_only(self):
+        xml = '<rss><item><title>Concerto rinviato</title><link>https://example.org/a</link></item></rss>'
+        data = {"places": PLACES, "events": []}
+        src = {"parser": "rss", "name": "esempio", "url": URL}
+        report = scan(data, lambda _: BeautifulSoup(xml, "xml"), "2026-12-01", [src])
+        self.assertTrue(report["leads"][0]["alert"])
+        self.assertEqual(report["additions"], [])
+        self.assertEqual(data["events"], [])
+
+    def test_refresh(self):
+        src = {"parser": "cinema", "name": "esempio", "url": "https://example.org/list"}
+        index = html('<div class="tip-cin-film"><a href="/a">Titolo</a></div>')
+        def fetch(url):
+            return index if url == src["url"] else html(SHOW)
+        data = {"places": PLACES, "events": []}
+        data["events"] = scan(data, fetch, "2026-12-01", [src])["additions"]
+        self.assertEqual(len(data["events"]), 3)
+        same = scan(data, fetch, "2026-12-02", [src])
+        self.assertFalse(same["additions"] or same["review"])
+        data["events"][0]["start"] = "2027-02-06T20:00"
+        changed = scan(data, fetch, "2026-12-03", [src])
+        self.assertEqual(changed["review"][0]["change"]["start"], "2027-02-06T21:00")
+        self.assertEqual(data["events"][0]["start"], "2027-02-06T20:00")
+        failed = scan(data, lambda _: 1 / 0, "2026-12-03", [src])
+        self.assertTrue(failed["sources"]["esempio"]["error"])
+        self.assertEqual(len(data["events"]), 3)
+
+    def test_validation(self):
+        e = event(URL, "Titolo", "Cinema", "tip", "2027-02-07T18:00", checked="2026-12-18")
+        self.assertEqual(e["id"], key(URL))
+        for bad in [dict(e, end="2027-02-07T17:00"), dict(e, start="2027-02-30T12:00"),
+                    dict(e, sources=[]), dict(e, place="missing"), dict(e, booking="javascript:test()")]:
+            with self.assertRaises(ValueError):
+                validate({"places": PLACES, "events": [bad]})
+        with self.assertRaises(ValueError):
+            validate({"places": PLACES, "events": [e, dict(e, id="bis")]})
+        with self.assertRaises(ValueError):
+            host("http://example.org")

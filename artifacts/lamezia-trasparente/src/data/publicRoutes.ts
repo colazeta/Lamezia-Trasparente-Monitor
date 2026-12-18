@@ -268,6 +268,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Comunali 2025, scrutinio ufficioso per sezione e mappa sperimentale con confini stimati.",
   },
   {
+    path: "/vivere-lamezia",
+    rationale: "Appuntamenti culturali e tempo libero, con luoghi, orari e fonti pubbliche. Copertura parziale.",
+  },
+  {
     path: "/calendario-civico",
     rationale: "Calendario perpetuo con episodi storici documentati, fotografie e fonti. Copertura parziale.",
   },

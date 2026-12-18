@@ -510,3 +510,18 @@
   color: hsl(var(--primary-foreground));
 }
 .civic-bulletin .session-upcoming .civic-date-stamp strong { margin-top: .2rem; }
+
+.home-vivere {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  margin-top: 1.4rem;
+  color: hsl(var(--primary));
+  background: color-mix(in srgb, currentColor 6%, hsl(var(--background)));
+  border-radius: 0.9rem;
+}
+.home-vivere > span { flex: 1; }
+.home-vivere strong { font-size: 1.1rem; margin-right: 1rem; }
+.home-vivere span span { color: hsl(var(--foreground)); font-size: 0.9rem; display: inline-block; }
+.home-vivere:hover strong { text-decoration: underline; }

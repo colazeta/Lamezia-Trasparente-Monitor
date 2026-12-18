@@ -58,6 +58,7 @@ const Performance = lazyNamed(() => import("./pages/Performance"), "Performance"
 const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "PerformanceDetail");
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
+const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
 const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "LameziaCiclabile");
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
@@ -397,6 +398,12 @@ export function Router() {
                 component={AtlanteElettorale}
                 title="Atlante elettorale · Comunali 2025"
                 description="I risultati ufficiosi delle comunali di Lamezia Terme nelle 78 sezioni. Confronta affluenza, candidati e liste su una mappa sperimentale dai confini stimati."
+              />
+              <PublicRouteWithMeta
+                path="/vivere-lamezia"
+                component={VivereLamezia}
+                title="Vivere Lamezia · Cosa fare in città"
+                description="Scopri gli eventi a Lamezia Terme. Teatro, film, concerti, libri, mostre ed escursioni con orari, mappa, costi e fonti."
               />
               <PublicRouteWithMeta
                 path="/calendario-civico"
