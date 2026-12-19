@@ -84,6 +84,11 @@ it("registra il nuovo appello senza attribuirlo a SACAL o promuoverlo a prestito
   const p = PUBLIC_PROPOSALS.find(p => p.id === "sfere-terina-valorizzazione-costruttori-nautici-2026")!;
   const e = p.events.at(-1)!;
   expect(e.date).toBe("2026-12-04");
+  expect(p.historicalContext?.note).toContain("novembre 1998");
+  expect(p.historicalContext?.note).toContain("non documenta un nuovo prestito approvato");
+  expect(p.historicalContext?.sources.map(({url}) => new URL(url).hostname)).toEqual([
+    "www.persee.fr", "www.famedisud.it",
+  ]);
   expect(e.evidenceLevel).toBe("fonte_stampa");
   expect(e.summary).toContain("chiede al sindaco");
   expect(e.summary).toContain("Non riguarda la scultura moderna");
