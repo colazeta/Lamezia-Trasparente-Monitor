@@ -4,7 +4,7 @@ import {
 } from "./layerRegistry";
 import { parseAtlasNavigation, buildAtlasHref } from "./atlasNavigation";
 
-export const mobilityKeys = ["piste", "incidenti"] as const;
+export const mobilityKeys = ["piste", "incidenti", "fermate", "notte"] as const;
 export type MobilityKey = (typeof mobilityKeys)[number];
 
 export type AtlasCamera = [number, number, number];

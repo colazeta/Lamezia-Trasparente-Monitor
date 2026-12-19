@@ -7,7 +7,7 @@ import {
   limits,
   number,
   useStop,
-  type Network,
+  geo,
   type Query,
   type Times,
   type population,
@@ -35,10 +35,6 @@ type Props = {
   pick: (node: number) => void;
   select: (key: string) => void;
 };
-export const geo = (network: Network, i: number): [number, number] => [
-  38 + network.points[2 * i + 1] / 1e5,
-  16 + network.points[2 * i] / 1e5,
-];
 const places: [string, number, number][] = [
   ["NICASTRO", 38.979, 16.319],
   ["SAMBIASE", 38.972, 16.284],

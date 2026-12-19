@@ -1,8 +1,11 @@
 import { memo, useEffect, useState } from "react";
-import { Pane, Polyline } from "react-leaflet";
+import { CircleMarker, Pane, Polyline, Popup } from "react-leaflet";
+import type { AtlasPoint, PointKey } from "@/lib/spatial/atlasPoints";
+import { withPublicBasePath } from "@/lib/publicBasePath";
 import { mobilityKeys, type MobilityKey } from "@/lib/spatial/atlasView";
 import {
   loadMobilityLines,
+  loadMobilityPoints,
   mobilitySources,
   type Lines,
 } from "./mobilityLines";
@@ -17,10 +20,28 @@ const styles = {
   },
 };
 
-function useLines(key: MobilityKey, initial: boolean) {
+const pointColors = { fermate: "hsl(215 90% 30%)", notte: "hsl(46 100% 58%)" };
+const labels = {
+  piste: "Piste OSM · continuità da verificare",
+  incidenti: "Tratti ACI 2023–25 · copertura parziale",
+  fermate: "Fermate OSM · copertura parziale",
+  notte: "Centro dei tratti da verificare · non indica guasti",
+};
+const sources = {
+  piste: "https://www.openstreetmap.org/copyright",
+  incidenti: "https://lis.aci.it/",
+  fermate: "https://www.openstreetmap.org/copyright",
+  notte: withPublicBasePath("/atlante-notturno"),
+};
+
+function useLayer<K extends MobilityKey, T>(
+  key: K,
+  initial: boolean,
+  load: (key: K, signal: AbortSignal) => Promise<T>,
+) {
   const [enabled, setEnabled] = useState(initial);
   const [request, setRequest] = useState(initial ? 1 : 0);
-  const [lines, setLines] = useState<Lines | null>(null);
+  const [data, setData] = useState<T | null>(null);
   const [failed, setFailed] = useState(false);
 
   // The cache lives with the map, not the collapsible tools panel.
@@ -29,16 +50,16 @@ function useLines(key: MobilityKey, initial: boolean) {
     if (!request) return;
     const controller = new AbortController();
     const { signal } = controller;
-    loadMobilityLines(key, signal).then(
+    load(key, signal).then(
       (result) => {
-        if (!signal.aborted) setLines(result);
+        if (!signal.aborted) setData(result);
       },
       () => {
         if (!signal.aborted) setFailed(true);
       },
     );
     return () => controller.abort();
-  }, [key, request]);
+  }, [key, request, load]);
 
   function toggle(value: boolean) {
     setEnabled(value);
@@ -47,13 +68,27 @@ function useLines(key: MobilityKey, initial: boolean) {
       setRequest((n) => n + 1);
     }
   }
-  return { enabled, toggle, failed, lines: enabled ? lines : null };
+  return { enabled, toggle, failed, data: enabled ? data : null };
 }
 
 export function useMobilityLayers(initial: MobilityKey[]) {
-  const piste = useLines("piste", initial.includes("piste"));
-  const incidenti = useLines("incidenti", initial.includes("incidenti"));
-  const layers = { piste, incidenti };
+  const piste = useLayer("piste", initial.includes("piste"), loadMobilityLines);
+  const incidenti = useLayer(
+    "incidenti",
+    initial.includes("incidenti"),
+    loadMobilityLines,
+  );
+  const fermate = useLayer(
+    "fermate",
+    initial.includes("fermate"),
+    loadMobilityPoints,
+  );
+  const notte = useLayer(
+    "notte",
+    initial.includes("notte"),
+    loadMobilityPoints,
+  );
+  const layers = { piste, incidenti, fermate, notte };
   return {
     ...layers,
     active: mobilityKeys.filter((key) => layers[key].enabled),
@@ -63,6 +98,17 @@ export function useMobilityLayers(initial: MobilityKey[]) {
 type Model = ReturnType<typeof useMobilityLayers>;
 
 function Sample({ id }: { id: MobilityKey }) {
+  if (id === "fermate" || id === "notte")
+    return (
+      <span
+        aria-hidden="true"
+        className="mr-2 inline-block size-3 rounded-full border align-middle"
+        style={{
+          background: pointColors[id],
+          borderColor: id === "notte" ? "hsl(219 60% 19%)" : "white",
+        }}
+      />
+    );
   return (
     <span
       aria-hidden="true"
@@ -112,14 +158,26 @@ export function MobilityControls({ model }: { model: Model }) {
             </p>
             <a
               className="underline"
-              href={
-                key === "piste"
-                  ? "https://www.openstreetmap.org/copyright"
-                  : "https://lis.aci.it/"
-              }
+              href={sources[key]}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               {source.sourceLabel}
             </a>
+            {(key === "fermate" || key === "notte") && model[key].data && (
+              <details>
+                <summary className="cursor-pointer py-2">
+                  Apri elenco ({model[key].data.length})
+                </summary>
+                <ul>
+                  {model[key].data.map((point) => (
+                    <li key={point.id}>
+                      <PointLink kind={key} point={point} />
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
             {layer.failed && (
               <button
                 aria-label={"Riprova · " + source.title}
@@ -145,12 +203,10 @@ export function MobilityKeyNote({ model }: { model: Model }) {
         return (
           <p key={key}>
             <Sample id={key} />
-            {key === "piste"
-              ? "Piste OSM · continuità da verificare"
-              : "Tratti ACI 2023–25 · copertura parziale"}
+            {labels[key]}
             {layer.failed
               ? " · non disponibile"
-              : !layer.lines
+              : !layer.data
                 ? " · caricamento…"
                 : ""}
           </p>
@@ -188,6 +244,71 @@ export const MobilityLines = memo(function MobilityLines({
           attribution='<a href="https://lis.aci.it/">ACI–ISTAT 2023–2025</a>'
         />
       )}
+    </Pane>
+  );
+});
+
+function PointLink({ kind, point }: { kind: PointKey; point: AtlasPoint }) {
+  const bus = kind === "fermate";
+  const href = bus
+    ? withPublicBasePath(
+        `/atlante-mobilita?fermata=${encodeURIComponent(point.id)}`,
+      )
+    : withPublicBasePath(`/atlante-notturno#dossier-${point.id}`);
+  return (
+    <a
+      className="inline-block py-2 underline"
+      target="_blank"
+      rel="noopener noreferrer"
+      href={href}
+    >
+      {bus
+        ? "Parti da " + point.name
+        : "Dossier " + point.id + " · " + point.name}{" "}
+      ↗
+    </a>
+  );
+}
+
+export const MobilityPoints = memo(function MobilityPoints({
+  kind,
+  points,
+}: {
+  kind: PointKey;
+  points: AtlasPoint[] | null;
+}) {
+  if (!points) return null;
+  const bus = kind === "fermate";
+  return (
+    <Pane name={"lt-" + kind} style={{ zIndex: 440 }}>
+      {points.map((point) => (
+        <CircleMarker
+          key={point.id}
+          center={point.center}
+          radius={bus ? 6 : 7}
+          bubblingMouseEvents={false}
+          className={"lt-" + kind + "-point"}
+          pathOptions={{
+            fillOpacity: 1,
+            fillColor: pointColors[kind],
+            color: bus ? "white" : "hsl(219 60% 19%)",
+            weight: 2,
+          }}
+          attribution={
+            bus
+              ? '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>'
+              : '<a href="' +
+                sources.notte +
+                '">EOG · VIIRS, Markelj et al. · CC BY 4.0, © OSM</a>'
+          }
+        >
+          <Popup>
+            <strong>{bus ? "Fermata OSM" : "Tratto da verificare"}</strong>
+            <br />
+            <PointLink kind={kind} point={point} />
+          </Popup>
+        </CircleMarker>
+      ))}
     </Pane>
   );
 });
