@@ -1,3 +1,9 @@
+import { gunzipSync } from "node:zlib";
+import {
+  busPoints,
+  checkedPoints,
+  nightPoints,
+} from "@/lib/spatial/atlasPoints";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { act, renderHook, waitFor } from "@testing-library/react";
@@ -72,9 +78,9 @@ describe("Mobilità sulla mappa territoriale", () => {
     act(() => result.current.piste.toggle(true));
     act(() => result.current.piste.toggle(false));
     await act(async () => finish(Response.json(bikes)));
-    expect(result.current.piste.lines).toBeNull();
+    expect(result.current.piste.data).toBeNull();
     act(() => result.current.piste.toggle(true));
-    await waitFor(() => expect(result.current.piste.lines).toHaveLength(20));
+    await waitFor(() => expect(result.current.piste.data).toHaveLength(20));
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
@@ -89,13 +95,99 @@ describe("Mobilità sulla mappa territoriale", () => {
       useMobilityLayers(["piste", "incidenti"]),
     );
     await waitFor(() => expect(result.current.incidenti.failed).toBe(true));
-    const lines = result.current.piste.lines;
+    const lines = result.current.piste.data;
     expect(lines).toHaveLength(20);
     act(() => result.current.incidenti.toggle(true));
     await waitFor(() =>
-      expect(result.current.incidenti.lines?.length).toBeGreaterThan(0),
+      expect(result.current.incidenti.data?.length).toBeGreaterThan(0),
     );
-    expect(result.current.piste.lines).toBe(lines);
+    expect(result.current.piste.data).toBe(lines);
     expect(fetch).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe("Fermate e verifiche notturne", () => {
+  const network = JSON.parse(
+    gunzipSync(readFileSync("public/data/mobilita/rete.json.gz")).toString(),
+  );
+  const priorities = JSON.parse(
+    readFileSync("src/components/notte/tratti.json", "utf8"),
+  );
+  const stops = busPoints(network);
+  const night = nightPoints(priorities);
+
+  it("uses only identified OSM stops, without timetable or routing data", () => {
+    expect(stops).toHaveLength(32);
+    expect(stops.map((p) => p.id).sort()).toEqual(
+      Object.keys(network.stops)
+        .filter(
+          (key) =>
+            network.stops[key].quality === "fermata" &&
+            network.stops[key].node !== null,
+        )
+        .sort(),
+    );
+    expect(stops[0]).toEqual({
+      id: expect.any(String),
+      name: expect.any(String),
+      center: [expect.any(Number), expect.any(Number)],
+    });
+    expect(stops.find((p) => p.id === "nicotera")).toBeUndefined();
+    expect(() =>
+      busPoints({
+        ...network,
+        stops: { fs: { ...network.stops.fs, node: -1 } },
+      }),
+    ).toThrow();
+  });
+
+  it("requires the 30 ordered dossiers, valid coordinates and unique keys", () => {
+    expect(night).toHaveLength(30);
+    expect(night[0]).toEqual({
+      id: "1",
+      name: priorities[0].titolo,
+      center: [priorities[0].centro_lat, priorities[0].centro_lon],
+    });
+    expect(() => nightPoints(priorities.slice(1))).toThrow();
+    expect(() => checkedPoints("notte", night.slice(0, 29))).toThrow();
+    expect(() => checkedPoints("fermate", [stops[0], stops[0]])).toThrow();
+    expect(() =>
+      checkedPoints("fermate", [{ ...stops[0], center: [16.28, 38.95] }]),
+    ).toThrow();
+    expect(() =>
+      checkedPoints("fermate", [{ ...stops[0], id: "?fermata=fs" }]),
+    ).toThrow();
+  });
+
+  it("opens compact layers on demand and keeps their selection in the link", async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json(stops))
+      .mockResolvedValueOnce(Response.json(night));
+    vi.stubGlobal("fetch", fetch);
+    const { result } = renderHook(() => useMobilityLayers([]));
+    expect(fetch).not.toHaveBeenCalled();
+    act(() => {
+      result.current.fermate.toggle(true);
+      result.current.notte.toggle(true);
+    });
+    await waitFor(() => expect(result.current.notte.data).toHaveLength(30));
+    expect(result.current.fermate.data).toHaveLength(32);
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+      "/data/mobilita/fermate-atlante.json",
+      "/notte/priorita-atlante.json",
+    ]);
+    const url = atlasViewHref(
+      { ...readAtlasView(""), mobility: result.current.active },
+      null,
+    );
+    expect(
+      readAtlasView(new URL(url, "https://example.test").search).mobility,
+    ).toEqual(["fermate", "notte"]);
+    act(() => result.current.notte.toggle(false));
+    expect(result.current.notte.data).toBeNull();
+    act(() => result.current.notte.toggle(true));
+    expect(result.current.notte.data).toHaveLength(30);
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 });

@@ -1027,7 +1027,7 @@
   }
   .atlas-frame .atlas-dock {
     display: flex;
-    bottom: 20px;
+    bottom: calc(20px + var(--credit-space, 0px));
     inset-inline: var(--edge);
     border-bottom: 0;
     border-top: 1px solid var(--hair);
@@ -1045,7 +1045,7 @@
     color: var(--blue);
   }
   .atlas-frame .atlas-legend {
-    bottom: 69px;
+    bottom: calc(69px + var(--credit-space, 0px));
     inset-inline: var(--edge);
     width: auto;
     padding: 10px 14px;
@@ -1075,16 +1075,16 @@
   }
   .atlas-frame .atlas-reopen {
     top: auto;
-    bottom: 162px;
+    bottom: calc(162px + var(--credit-space, 0px));
     left: var(--edge);
     right: auto;
   }
   .atlas-frame .atlas-tools {
     top: auto;
-    bottom: 215px;
+    bottom: calc(215px + var(--credit-space, 0px));
   }
   .atlas-frame .atlas-basemap {
-    bottom: 162px;
+    bottom: calc(162px + var(--credit-space, 0px));
     width: 44px;
     height: 44px;
     justify-content: center;
@@ -1106,7 +1106,7 @@
   }
   .atlas-canvas .leaflet-top.leaflet-left {
     top: auto;
-    bottom: 269px;
+    bottom: calc(269px + var(--credit-space, 0px));
   }
   .atlas-canvas .leaflet-bottom.leaflet-left {
     bottom: 2px;
@@ -1117,7 +1117,7 @@
     margin: 0;
   }
   .atlas-frame .atlas-detail {
-    inset: auto var(--edge) 20px;
+    inset: auto var(--edge) calc(20px + var(--credit-space, 0px));
     width: auto;
     max-height: min(58%, 480px);
   }
