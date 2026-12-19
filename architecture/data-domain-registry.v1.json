@@ -2431,6 +2431,32 @@
         "staticPaths": []
       },
       {
+        "id": "/vocabolario",
+        "label": "Vocabolario lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/vocabolario"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/vocabolario.ts",
+          "artifacts/lamezia-trasparente/src/pages/Vocabolario.tsx",
+          "docs/vocabolario-lametino.md"
+        ],
+        "note": "Parole e testi con attestazioni per area e rinvii alle fonti. Copertura parziale. Le varianti documentate non delimitano aree linguistiche.",
+        "staticPaths": []
+      },
+      {
         "id": "/calendario-civico",
         "label": "Calendario civico lametino",
         "domain": "territory",
