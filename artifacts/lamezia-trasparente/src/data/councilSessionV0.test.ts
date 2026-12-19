@@ -981,7 +981,7 @@ describe("councilSessionV0", () => {
     expect(commissionI?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-19T11:31:41+01:00",
+        checkedAt: "2026-12-19T17:31:41+01:00",
         articles: [
           expect.objectContaining({
             publisher: "Prefettura di Catanzaro",
@@ -993,12 +993,17 @@ describe("councilSessionV0", () => {
             publishedAt: "2026-12-18",
             relationship: "agenda_item",
           }),
+          expect.objectContaining({
+            publisher: "LameziaTerme.it",
+            publishedAt: "2026-12-19T12:27:00+01:00",
+            relationship: "agenda_item",
+          }),
         ],
         media: [],
       }),
     );
     expect(commissionI?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*pubblicazione Albo 2026\/4187.*Prefettura di Catanzaro.*City One.*agenda_item.*non costituiscono due conferme indipendenti/is,
+      /Parallel Search.*pubblicazione Albo 2026\/4187.*Prefettura di Catanzaro.*City One.*LameziaTerme\.it.*agenda_item.*non costituiscono tre conferme indipendenti/is,
     );
     expect(commissionV?.contextResearch).toEqual(
       expect.objectContaining({
