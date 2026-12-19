@@ -129,14 +129,31 @@ describe("institutional static data fallback", () => {
         "href",
         "https://www.comune.lamezia-terme.cz.it/it/persone/colosimo-adelaide",
       );
-      expect(
-        screen.getByRole("link", {
-          name: /Comune di Lamezia Terme - Consiglio/,
-        }),
-      ).toHaveAttribute(
-        "href",
-        expect.stringContaining("/it/unita_organizzative/"),
+      // A membership must expose both its internal organo route and its
+      // documented external source, not a single misleading combined link.
+      const membership = getStaticOfficial(person.id)?.organi.find(
+        (entry) =>
+          entry.slug === "consiglio-comunale" &&
+          entry.sourceLabel?.includes("Comune di Lamezia Terme - Consiglio"),
       );
+      expect(membership?.sourceUrl).toContain("/it/unita_organizzative/");
+      const sourceLink = screen.getByRole("link", {
+        name: /Comune di Lamezia Terme - Consiglio/,
+      });
+      const organoLink = screen.getByRole("link", {
+        name: "Consiglio Comunale",
+        exact: true,
+      });
+      expect(sourceLink).toHaveAttribute("href", membership!.sourceUrl);
+      expect(sourceLink).toHaveAttribute("target", "_blank");
+      expect(sourceLink.getAttribute("rel")?.split(/\s+/)).toEqual(
+        expect.arrayContaining(["noopener", "noreferrer"]),
+      );
+      expect(organoLink).toHaveAttribute("href", "/organi/consiglio-comunale");
+      expect(organoLink).not.toContainElement(sourceLink);
+      expect(sourceLink).not.toContainElement(organoLink);
+      expect(sourceLink.closest("li")).not.toBeNull();
+      expect(sourceLink.closest("li")).toBe(organoLink.closest("li"));
       expect(
         screen.getByText(
           /non contiene dati su attività presso l’ente, compensi, dichiarazioni e voti sulle delibere/,
