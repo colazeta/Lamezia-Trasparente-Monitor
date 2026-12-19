@@ -522,8 +522,15 @@ function StreetAreas({
       {entries
         .slice(0, expanded ? entries.length : 20)
         .map(([id, evidence]) => (
-          <div key={id}>
-            <Link href={profileUrl(query, id)}>
+          <div key={id} style={{ marginTop: "0.85rem" }}>
+            <Link
+              href={profileUrl(query, id)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.3rem",
+              }}
+            >
               {index.places[id].label}
               {ambiguousLabels?.[index.places[id].label]?.includes(id) &&
                 " · ANNCSU " + id.slice(7)}{" "}
@@ -531,12 +538,19 @@ function StreetAreas({
             </Link>
             {evidence.map((a) => (
               <p key={a.id}>
-                {labels[a.scope]} · <a href={a.source.url}>{a.source.label}</a>
+                {labels[a.scope]} ·{" "}
+                <a href={a.source.url}>
+                  {a.scope === "cadastral-section-context"
+                    ? "Fogli INSPIRE"
+                    : a.support
+                      ? "ISTAT 2021"
+                      : a.source.label}
+                </a>
                 {a.additionalSources?.map((url) => (
-                  <a href={url} key={url}>
+                  <span key={url}>
                     {" "}
-                    · Accessi ANNCSU
-                  </a>
+                    e <a href={url}>ANNCSU</a>
+                  </span>
                 ))}
                 {" · "}
                 {a.source.date.length === 4
@@ -551,7 +565,9 @@ function StreetAreas({
         ))}
       {entries.length > 20 && (
         <button type="button" onClick={() => setExpanded((v) => !v)}>
-          {expanded ? "Mostra meno" : "Mostra tutte (" + entries.length + ")"}
+          {expanded
+            ? "Mostra meno"
+            : "Mostra tutti i collegamenti (" + entries.length + ")"}
         </button>
       )}
       {named && (
