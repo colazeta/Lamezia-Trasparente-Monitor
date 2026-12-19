@@ -7,7 +7,7 @@ import {
 } from "./geography";
 import { buildPlaceGraph, checkLinks, isContainment } from "./place-graph";
 import { addCadastralContexts } from "./street-areas";
-import { articlePlaces } from "./article-places";
+import { articlePlaces, bodyCandidates } from "./article-places";
 import { buildCivicIndex } from "./index";
 import { civicGraph } from "./jsonld";
 import { placeIdsForRecord } from "./query";
@@ -75,7 +75,13 @@ test("distinguishes historic, statistical, street, school and cadastral scopes",
   for (const [type, count] of [
     ["census", 218],
     ["sheet", 237],
-    ["historic", 6],
+    ["historic", 8],
+    ["directory", 13],
+    ["districtContext", 4],
+    ["districtService", 4],
+    ["disputedDistrict", 4],
+    ["parkAccess", 1],
+    ["streetGroup", 10],
     ["address", 42],
     ["housedIn", 3],
     ["formerName", 2],
@@ -161,6 +167,9 @@ test("reviewed headlines are deduplicated and never inherited from a meeting or 
   assert.deepEqual(refs.coverage, {
     reviewed: 3,
     linked: 1,
+    withHeadline: 1,
+    withBody: 0,
+    staleReviews: 0,
     ambiguous: 1,
     conflictingTitles: 0,
     mentions: 2,
@@ -219,4 +228,124 @@ test("requires a qualifier for ambiguous rioni and recognises their common varia
   ]);
   assert.deepEqual(ids("Rione di Terravecchia"), ["anncsu:1245962"]);
   assert.deepEqual(ids("Parrocchia di Santa Lucia e famiglia Caruso"), []);
+});
+
+test("numbered lanes preserve both spellings without assigning the group's service zone", () => {
+  for (const id of [
+    "anncsu:1245526",
+    "anncsu:1245530",
+    "anncsu:1245557",
+    "anncsu:1245925",
+  ]) {
+    assert.match(places[id].label, / di via /);
+    for (const text of [places[id].label, places[id].sourceLabel!])
+      assert.deepEqual(
+        resolveGeography(text).map((p) => p.id),
+        [id],
+      );
+  }
+  for (const e of placeLinks.filter((e) =>
+    [
+      "streetGroup",
+      "districtContext",
+      "districtService",
+      "disputedDistrict",
+      "parkAccess",
+    ].includes(e.type),
+  )) {
+    assert.equal(isContainment(e.type), false);
+    if (e.type !== "streetGroup")
+      assert.ok(
+        placeLinks.some((l) => l.from === e.from && l.type === "directory"),
+      );
+  }
+});
+
+test("body suggestions are paragraph-local and contain no text", () => {
+  const results = bodyCandidates([
+    "Residente in via Trento",
+    "Contatti via Trento",
+    "Corso",
+    "Numistrano",
+    "Piazza Stocco e via Trento",
+    "Lavori in corso Numistrano e corso Numistrano",
+  ]);
+  assert.deepEqual(
+    results.map(({ id, paragraph }) => [id, paragraph]),
+    [["anncsu:1245701", 6]],
+  );
+  assert.ok(!JSON.stringify(results).includes("Lavori"));
+});
+
+test("reviews follow the exact live article and separate both directions of the evidence", () => {
+  const a = {
+    title: "Rione Timpone",
+    url: "https://example.org/storia",
+    publisher: "Giornale",
+    reviewedAt: "2026-12-10",
+    publishedAt: null,
+  };
+  const session = { id: "test", contextResearch: { articles: [a] } };
+  const review = {
+    title: a.title,
+    url: a.url,
+    reviewedAt: "2026-12-19",
+    placeIds: ["quartiere:timpone", "area:torrente-canne"],
+  };
+  const refs = articlePlaces([session, { ...session, id: "other" }], places, [
+    review,
+  ]);
+  assert.equal(refs.coverage.withBody, 1);
+  assert.equal(refs.coverage.mentions, 2);
+  assert.deepEqual(refs.articles[0].sessions, ["test", "other"]);
+  assert.deepEqual(
+    refs.articles[0].mentions.map((m) => [m.headline, m.bodyReviewedAt]),
+    [
+      [true, review.reviewedAt],
+      [false, review.reviewedAt],
+    ],
+  );
+  const nodes = JSON.parse(
+    JSON.stringify(
+      civicGraph({
+        ...buildCivicIndex([], "fixture"),
+        ...graph,
+        articleIndex: refs,
+      }),
+    ),
+  )["@graph"] as Record<string, unknown>[];
+  const byId = new Map(nodes.map((n) => [n["@id"], n]));
+  const river = byId.get("/temi?luogo=area%3Atorrente-canne")!;
+  assert.deepEqual(river["lt:mentionedInHeadline"], []);
+  assert.deepEqual(river["lt:mentionedInBody"], [{ "@id": a.url }]);
+  assert.equal((byId.get(a.url)!["lt:bodyEvidence"] as unknown[]).length, 2);
+  assert.equal(
+    (byId.get(a.url)!["lt:headlineEvidence"] as unknown[]).length,
+    1,
+  );
+  const updated = {
+    id: "update",
+    contextResearch: { articles: [{ ...a, title: "Titolo nuovo" }] },
+  };
+  for (const list of [
+    [],
+    [updated],
+    [updated, session],
+    [{ ...session, isDemoFixture: true }],
+  ]) {
+    const changed = articlePlaces(list, places, [review]);
+    assert.equal(changed.coverage.staleReviews, 1);
+    assert.equal(changed.articles.length, 0);
+  }
+  assert.throws(
+    () => articlePlaces([session], places, [review, review]),
+    /Invalid body/,
+  );
+  assert.throws(
+    () =>
+      articlePlaces([session], places, [
+        { ...review, placeIds: ["via:ignota"] },
+      ]),
+    /Unknown body/,
+  );
 });
