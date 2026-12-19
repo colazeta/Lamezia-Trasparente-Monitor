@@ -21,6 +21,10 @@ export type Network = {
   context: [string, number[]][];
   border: number[][];
 };
+export const geo = (network: Network, i: number): [number, number] => [
+  38 + network.points[2 * i + 1] / 1e5,
+  16 + network.points[2 * i] / 1e5,
+];
 export type Section = [
   id: string,
   residents: number | null,

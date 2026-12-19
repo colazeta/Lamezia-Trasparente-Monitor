@@ -28,6 +28,8 @@ export type SpatialGeometryType = SpatialGeometry["type"];
 export type SpatialLayerId =
   | "electoral-estimates-2025-v01"
   | "municipal-boundary"
+  | "bus-stops"
+  | "night-priorities"
   | "cycleways"
   | "injury-road-segments"
   | "census-sections"
@@ -139,6 +141,38 @@ export const SPATIAL_LAYER_REGISTRY: SpatialLayerDefinition[] = [
       "La fotografia ANBSC corrente espone coordinate comunali, non posizioni dei singoli beni: questi record restano esclusi dal layer puntuale.",
       "Mantenere la mappa Leaflet esistente finché il layer canonico non è validato nell'Atlante.",
     ],
+  },
+  {
+    id: "bus-stops",
+    title: "Fermate bus mappate",
+    description: "Solo fermate identificate in OpenStreetMap nella rete delle isocrone.",
+    group: "mobility",
+    status: "existing",
+    atlasStatus: "thematic",
+    geometryTypes: ["Point"],
+    allowedGeometryRoles: ["facility_location"],
+    entityTypes: ["bus_stop"],
+    sourceLabel: "© OpenStreetMap contributors · ODbL",
+    dataPath: "/data/mobilita/fermate-atlante.json",
+    defaultVisible: false,
+    publicationRule: "Solo fermate OSM con nodo. Escludere riferimenti indicativi e posizioni assenti.",
+    caveats: ["Copertura parziale. Servizio da verificare con il gestore."],
+  },
+  {
+    id: "night-priorities",
+    title: "Luce e traffico",
+    description: "Centro dei 30 tratti da verificare in base alla luce satellitare 2023–25 e al traffico giornaliero stimato.",
+    group: "mobility",
+    status: "existing",
+    atlasStatus: "thematic",
+    geometryTypes: ["Point"],
+    allowedGeometryRoles: ["other"],
+    entityTypes: ["night_road_priority"],
+    sourceLabel: "EOG · VIIRS, Markelj et al. · CC BY 4.0, © OpenStreetMap contributors · ODbL",
+    dataPath: "/notte/priorita-atlante.json",
+    defaultVisible: false,
+    publicationRule: "Solo centri dei tratti pubblicati nella graduatoria con rinvio ai dossier.",
+    caveats: ["Il satellite rileva anche luci private. I punti non identificano guasti."],
   },
   {
     id: "cycleways",

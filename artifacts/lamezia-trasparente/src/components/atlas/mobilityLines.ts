@@ -1,4 +1,5 @@
 import { geometry, type Data } from "@/components/ciclabilita/model";
+import { checkedPoints, type PointKey } from "@/lib/spatial/atlasPoints";
 import type { MobilityKey } from "@/lib/spatial/atlasView";
 import { getSpatialLayer } from "@/lib/spatial/layerRegistry";
 import { isAtlasLayerPublicationEligible } from "@/lib/spatial/publicationPolicy";
@@ -8,13 +9,18 @@ type Point = [number, number];
 export type Lines = Point[][];
 
 export const mobilitySources = {
+  fermate: getSpatialLayer("bus-stops")!,
+  notte: getSpatialLayer("night-priorities")!,
   piste: getSpatialLayer("cycleways")!,
   incidenti: getSpatialLayer("injury-road-segments")!,
 };
 
 // The two existing public products have different coordinate orders.
 // Reject a broken snapshot instead of drawing a partial or displaced line.
-export function mobilityLines(key: MobilityKey, data: unknown): Lines {
+export function mobilityLines(
+  key: Exclude<MobilityKey, PointKey>,
+  data: unknown,
+): Lines {
   const lines: Lines = [];
   if (key === "piste") {
     for (const feature of (data as Data["network"]).features) {
@@ -62,7 +68,7 @@ export function mobilityLines(key: MobilityKey, data: unknown): Lines {
   return lines;
 }
 
-export async function loadMobilityLines(key: MobilityKey, signal: AbortSignal) {
+async function fetchLayer(key: MobilityKey, signal: AbortSignal) {
   const { id, dataPath } = mobilitySources[key];
   if (!isAtlasLayerPublicationEligible(id) || !dataPath?.startsWith("/"))
     throw Error("Livello non disponibile");
@@ -70,5 +76,16 @@ export async function loadMobilityLines(key: MobilityKey, signal: AbortSignal) {
     signal,
   });
   if (!response.ok) throw Error("Dati non disponibili");
-  return mobilityLines(key, await response.json());
+  return response.json();
+}
+
+export async function loadMobilityLines(
+  key: Exclude<MobilityKey, PointKey>,
+  signal: AbortSignal,
+) {
+  return mobilityLines(key, await fetchLayer(key, signal));
+}
+
+export async function loadMobilityPoints(key: PointKey, signal: AbortSignal) {
+  return checkedPoints(key, await fetchLayer(key, signal));
 }

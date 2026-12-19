@@ -53,6 +53,7 @@ import {
   MobilityControls,
   MobilityKeyNote,
   MobilityLines,
+  MobilityPoints,
   useMobilityLayers,
 } from "@/components/atlas/MobilityLayers";
 import { AreaDetail } from "@/components/atlas/AreaDetail";
@@ -1366,9 +1367,11 @@ function MapExplorer({
               />
             ))}
           <MobilityLines
-            piste={mobility.piste.lines}
-            incidenti={mobility.incidenti.lines}
+            piste={mobility.piste.data}
+            incidenti={mobility.incidenti.data}
           />
+          <MobilityPoints kind="fermate" points={mobility.fermate.data} />
+          <MobilityPoints kind="notte" points={mobility.notte.data} />
           {showMunicipalBoundary ? (
             <MunicipalBoundaryAtlasLayer state={municipalBoundaryState} />
           ) : null}
@@ -1781,9 +1784,22 @@ function MapViewResetter({
         ? null
         : new ResizeObserver(() => map.invalidateSize({ animate: false }));
     if (resize) resize.observe(map.getContainer());
+    // On phones, source credits wrap as more overlays become visible.
+    const container = map.getContainer?.();
+    const frame = container?.closest<HTMLElement>(".atlas-frame");
+    const credits = container?.querySelector<HTMLElement>(".leaflet-control-attribution");
+    const creditResize =
+      resize && frame && credits
+        ? new ResizeObserver(() => {
+            frame.style.setProperty("--credit-space", Math.max(0, credits.offsetHeight - 16) + "px");
+          })
+        : null;
+    if (credits) creditResize?.observe(credits);
     return () => {
       map.off?.("moveend", save);
       resize?.disconnect();
+      creditResize?.disconnect();
+      frame?.style.removeProperty("--credit-space");
     };
   }, [map, camera]);
   useEffect(() => {
