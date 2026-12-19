@@ -10,11 +10,12 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { asset, load, type Data } from "./load";
-import { IsoMap, colors, geo } from "./Map";
+import { IsoMap, colors } from "./Map";
 import {
   asMinutes,
   clock,
   duplicate,
+  geo,
   limits,
   number,
   population,
@@ -170,11 +171,14 @@ export function Explorer({ data }: { data: Data }) {
   const n = graph.network,
     { stops } = n;
   const [expanded, expand] = useState("");
-  const [s, set] = useState(() =>
-    new URLSearchParams(window.location.search).get("esempio") === "1725"
-      ? afternoon
-      : initial,
-  );
+  const [s, set] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const origin = params.get("fermata");
+    if (origin && Object.hasOwn(stops, origin) && useStop(stops[origin], true)) {
+      return { ...initial, origin, target: origin === "terminal" ? "fs" : "terminal" };
+    }
+    return params.get("esempio") === "1725" ? afternoon : initial;
+  });
   const [section, setSection] = useState(-1);
   const patch = (delta: Partial<typeof initial>) =>
     set((prev) => ({ ...prev, ...delta }));

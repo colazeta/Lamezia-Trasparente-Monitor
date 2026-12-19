@@ -32,6 +32,7 @@ export function CensusSectionsDataView({
   onIndicatorSelect: (indicatorId: string) => void;
   onSectionSelect: (sectionId: string) => void;
 }) {
+  const [tableOpen, setTableOpen] = useState(false);
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLocaleLowerCase("it");
   const summary = useMemo(
@@ -60,7 +61,13 @@ export function CensusSectionsDataView({
   }, [features, normalizedQuery]);
 
   return (
-    <details className="rounded-xl border border-border bg-card" id="atlante-dati-censuari">
+    <details
+      className="rounded-xl border border-border bg-card"
+      id="atlante-dati-censuari"
+      onToggle={(event) => {
+        if (event.target === event.currentTarget) setTableOpen(event.currentTarget.open);
+      }}
+    >
       <summary className="cursor-pointer px-4 py-3 font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
         Consulta i dati senza mappa
       </summary>
@@ -193,7 +200,8 @@ export function CensusSectionsDataView({
               </tr>
             </thead>
             <tbody>
-              {rows.map((feature) => {
+              {/* Preserve the filter, but avoid rendering hundreds of hidden rows on every map change. */}
+              {tableOpen && rows.map((feature) => {
                 const sectionId = getSectionId(feature);
                 const value = readIndicatorValue(feature, activeIndicator);
                 return (

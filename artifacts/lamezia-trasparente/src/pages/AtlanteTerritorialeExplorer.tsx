@@ -1,6 +1,14 @@
 import { Link } from "wouter";
 import { calendarPath, storiesInLocality } from "@/lib/civicCalendar";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentRef,
+} from "react";
 import { symbolPosition, symbolRadius } from "@/lib/spatial/atlasSymbols";
 import {
   CircleMarker,
@@ -41,6 +49,13 @@ import {
   uniqueCivicStreet,
   useCivicLayer,
 } from "@/components/atlas/CivicMapLayer";
+import {
+  MobilityControls,
+  MobilityKeyNote,
+  MobilityLines,
+  MobilityPoints,
+  useMobilityLayers,
+} from "@/components/atlas/MobilityLayers";
 import { AreaDetail } from "@/components/atlas/AreaDetail";
 import {
   AtlasHeading,
@@ -142,6 +157,9 @@ type GeographicBounds = {
 };
 
 type SectionLayer = {
+  feature?: AtlanteFeature;
+  getTooltip?: () => unknown;
+  setTooltipContent?: (content: string) => unknown;
   bindTooltip?: (
     content: string,
     options?: { direction?: "auto"; sticky?: boolean },
@@ -193,7 +211,7 @@ export function AtlanteTerritoriale({
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(
     initial.section,
   );
-  const [hoveredSectionId, setHoveredSectionId] = useState<string | null>(null);
+
   const [selectedBasemapId, setSelectedBasemapId] = useState<BasemapId>(
     BASEMAP_PROVIDERS.find((x) => x.id === initial.basemap)?.id ??
       NO_BASEMAP_ID,
@@ -270,11 +288,6 @@ export function AtlanteTerritoriale({
         (feature) => getSectionId(feature) === selectedSectionId,
       ) ?? null)
     : null;
-  const hoveredFeature = hoveredSectionId
-    ? (features.find((feature) => getSectionId(feature) === hoveredSectionId) ??
-      null)
-    : null;
-
   const [focusRequest, setFocusRequest] = useState<AtlanteFeature | null>(null);
   const selectSection = (sectionId: string) => {
     setSelectedSectionId(sectionId);
@@ -326,8 +339,6 @@ export function AtlanteTerritoriale({
               dataStatus={layer.dataStatus}
               features={features}
               focusConfiscatedAssetId={focusConfiscatedAssetId}
-              hoveredFeature={hoveredFeature}
-              hoveredSectionId={hoveredSectionId}
               isDetailOpen={isDetailOpen}
               metadata={metadata}
               onCloseDetail={() => setDetailOpen(false)}
@@ -338,7 +349,6 @@ export function AtlanteTerritoriale({
               selectedBasemapId={selectedBasemapId}
               selectedFeature={selectedFeature}
               selectedSectionId={selectedSectionId}
-              setHoveredSectionId={setHoveredSectionId}
               setSelectedBasemapId={setSelectedBasemapId}
               summary={summary}
               visibleLayerIds={visibleLayerIds}
@@ -513,6 +523,37 @@ export function AtlanteTerritoriale({
   );
 }
 
+// Keep pointer movement local to the hint. The map, tables and filters
+// should not render again when crossing a section boundary.
+type HintTarget = (feature: AtlanteFeature | null) => void;
+
+function SectionHint({
+  target,
+  selected,
+  indicator,
+}: {
+  target: React.RefObject<HintTarget | null>;
+  selected: AtlanteFeature | null;
+  indicator: AtlanteIndicatorDefinition;
+}) {
+  const [hovered, setHovered] = useState<AtlanteFeature | null>(null);
+  useImperativeHandle(target, () => setHovered, []);
+  return (
+    <p className="atlas-fine">
+      {hovered
+        ? getSectionPublicLabel(hovered) +
+          " · " +
+          formatProfileValue(
+            readIndicatorValue(hovered, indicator),
+            indicator.unitLabel,
+          )
+        : selected
+          ? getSectionPublicLabel(selected) + " selezionata"
+          : "Tocca un’area oppure usa la tabella sotto la mappa."}
+    </p>
+  );
+}
+
 function MapExplorer({
   pilot,
   initial,
@@ -524,8 +565,6 @@ function MapExplorer({
   dataStatus,
   features,
   focusConfiscatedAssetId,
-  hoveredFeature,
-  hoveredSectionId,
   isDetailOpen,
   metadata,
   onCloseDetail,
@@ -536,7 +575,6 @@ function MapExplorer({
   selectedBasemapId,
   selectedFeature,
   selectedSectionId,
-  setHoveredSectionId,
   setSelectedBasemapId,
   summary,
   visibleLayerIds,
@@ -551,8 +589,6 @@ function MapExplorer({
   dataStatus: AtlanteLoadedLayer["dataStatus"];
   features: AtlanteFeature[];
   focusConfiscatedAssetId: string | null;
-  hoveredFeature: AtlanteFeature | null;
-  hoveredSectionId: string | null;
   isDetailOpen: boolean;
   metadata: AtlanteLayerMetadata;
   onCloseDetail: () => void;
@@ -563,11 +599,13 @@ function MapExplorer({
   selectedBasemapId: BasemapId;
   selectedFeature: AtlanteFeature | null;
   selectedSectionId: string | null;
-  setHoveredSectionId: (sectionId: string | null) => void;
   setSelectedBasemapId: (basemapId: BasemapId) => void;
   summary: ReturnType<typeof buildAtlanteDistribution>;
   visibleLayerIds: string[];
 }) {
+  const mobility = useMobilityLayers(
+    dataStatus === "official" ? initial.mobility : [],
+  );
   const [resetSignal, setResetSignal] = useState(0);
   const visibleLayerIdSet = useMemo(
     () => new Set(visibleLayerIds),
@@ -685,6 +723,43 @@ function MapExplorer({
         : [],
     [features, place],
   );
+  const localityProfile = useMemo(
+    () =>
+      placeSections.length ? (
+        <details className="mt-1">
+          <summary className="cursor-pointer font-semibold text-primary">
+            Profilo della località
+          </summary>
+          <p>
+            Somma dei conteggi disponibili e mediana delle sezioni per gli altri
+            indicatori. Una copertura parziale limita il confronto.
+          </p>
+          <dl>
+            {availableIndicators.map((def) => {
+              const stats = buildAtlanteDistribution(
+                placeSections.map((f) => readIndicatorValue(f, def)),
+              );
+              return (
+                <div key={def.id} className="border-t py-1">
+                  <dt>
+                    {def.label}
+                    {def.period ? "" : " · 2023"}
+                  </dt>
+                  <dd className="font-semibold">
+                    {formatAtlanteValue(
+                      def.valueKind === "conteggio" ? stats.sum : stats.median,
+                      def.unitLabel,
+                    )}{" "}
+                    · {stats.availableCount}/{stats.totalCount}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </details>
+      ) : null,
+    [placeSections, availableIndicators],
+  );
   const focusOn = (areas: AtlanteFeature[]) => {
     const box = computeBounds({ type: "FeatureCollection", features: areas });
     if (box) setFocusBounds(toLeafletBounds(box));
@@ -718,6 +793,41 @@ function MapExplorer({
     () => ({ type: "FeatureCollection", features }),
     [features],
   );
+
+  const census = useRef<ComponentRef<typeof GeoJSON>>(null);
+  const hint = useRef<HintTarget | null>(null);
+  const style = useMemo(
+    () =>
+      activeIndicator
+        ? (geoFeature?: GeoJSON.Feature) =>
+            getFeatureStyle({
+              activeIndicator,
+              feature: geoFeature as unknown as AtlanteFeature,
+              selectedSectionId,
+              pins,
+              opacity,
+              scale,
+              symbols,
+              place,
+            })
+        : undefined,
+    [activeIndicator, selectedSectionId, pins, opacity, scale, symbols, place],
+  );
+
+  // React Leaflet updates styles but only runs onEachFeature at creation.
+  // Refresh both forms of the label without recreating any geometry or listener.
+  useLayoutEffect(() => {
+    if (!activeIndicator) return;
+    census.current?.eachLayer((child) => {
+      const layer = child as unknown as SectionLayer;
+      if (!layer.feature) return;
+      const label = sectionLabel(layer.feature, activeIndicator);
+      const element = layer.getElement?.();
+      if (element?.getAttribute("aria-label") === label) return;
+      element?.setAttribute("aria-label", label);
+      if (layer.getTooltip?.()) layer.setTooltipContent?.(escapeXml(label));
+    });
+  }, [activeIndicator]);
 
   if (!leafletBounds || !activeIndicator || !bounds) {
     return (
@@ -774,6 +884,7 @@ function MapExplorer({
       atlasViewHref(
         {
           layers: visibleLayerIds,
+          mobility: mobility.active,
           indicator: activeIndicator?.id ?? null,
           detailOpen: isDetailOpen,
           symbols: useSymbols,
@@ -934,7 +1045,8 @@ function MapExplorer({
                         className="flex min-h-10 items-center text-primary underline"
                         href={calendarPath + "?localita=" + place}
                       >
-                        Memorie della località ({storiesInLocality(place).length})
+                        Memorie della località (
+                        {storiesInLocality(place).length})
                       </Link>
                     )}
                     <button
@@ -944,42 +1056,7 @@ function MapExplorer({
                     >
                       Consulta le menzioni della località
                     </button>
-                    <details className="mt-1">
-                      <summary className="cursor-pointer font-semibold text-primary">
-                        Profilo della località
-                      </summary>
-                      <p>
-                        Somma dei conteggi disponibili e mediana delle sezioni
-                        per gli altri indicatori. Una copertura parziale limita
-                        il confronto.
-                      </p>
-                      <dl>
-                        {availableIndicators.map((def) => {
-                          const stats = buildAtlanteDistribution(
-                            placeSections.map((f) =>
-                              readIndicatorValue(f, def),
-                            ),
-                          );
-                          return (
-                            <div key={def.id} className="border-t py-1">
-                              <dt>
-                                {def.label}
-                                {def.period ? "" : " · 2023"}
-                              </dt>
-                              <dd className="font-semibold">
-                                {formatAtlanteValue(
-                                  def.valueKind === "conteggio"
-                                    ? stats.sum
-                                    : stats.median,
-                                  def.unitLabel,
-                                )}{" "}
-                                · {stats.availableCount}/{stats.totalCount}
-                              </dd>
-                            </div>
-                          );
-                        })}
-                      </dl>
-                    </details>
+                    {localityProfile}
                   </div>
                 )}
 
@@ -998,21 +1075,17 @@ function MapExplorer({
                       : 0
                   }
                 />
-                <p className="atlas-fine">
-                  {hoveredFeature
-                    ? getSectionPublicLabel(hoveredFeature) +
-                      " · " +
-                      formatProfileValue(
-                        readIndicatorValue(hoveredFeature, activeIndicator),
-                        activeIndicator.unitLabel,
-                      )
-                    : selectedFeature
-                      ? getSectionPublicLabel(selectedFeature) + " selezionata"
-                      : "Tocca un’area oppure usa la tabella sotto la mappa."}
-                </p>
+                <SectionHint
+                  target={hint}
+                  selected={selectedFeature}
+                  indicator={activeIndicator}
+                />
               </>
             )}
             <div hidden={tab !== "Livelli"}>
+              {dataStatus === "official" && (
+                <MobilityControls model={mobility} />
+              )}
               {showCensusSections && (
                 <div className="atlas-visual">
                   <h3 className="atlas-kicker">Aspetto</h3>
@@ -1261,7 +1334,7 @@ function MapExplorer({
           ) : null}
           {showCensusSections ? (
             <GeoJSON
-              key={activeIndicator.id}
+              ref={census}
               data={mapData as unknown as GeoJSON.GeoJsonObject}
               onEachFeature={(geoFeature, mapLayer) => {
                 bindSectionLayer({
@@ -1269,22 +1342,10 @@ function MapExplorer({
                   feature: geoFeature as unknown as AtlanteFeature,
                   layer: mapLayer,
                   onSectionSelect: selectOnMap,
-                  setHoveredSectionId,
+                  hint,
                 });
               }}
-              style={(geoFeature) =>
-                getFeatureStyle({
-                  activeIndicator,
-                  feature: geoFeature as unknown as AtlanteFeature,
-                  hoveredSectionId,
-                  selectedSectionId,
-                  pins,
-                  opacity,
-                  scale,
-                  symbols,
-                  place,
-                })
-              }
+              style={style}
             />
           ) : null}
           {showCensusSections &&
@@ -1305,6 +1366,12 @@ function MapExplorer({
                 }}
               />
             ))}
+          <MobilityLines
+            piste={mobility.piste.data}
+            incidenti={mobility.incidenti.data}
+          />
+          <MobilityPoints kind="fermate" points={mobility.fermate.data} />
+          <MobilityPoints kind="notte" points={mobility.notte.data} />
           {showMunicipalBoundary ? (
             <MunicipalBoundaryAtlasLayer state={municipalBoundaryState} />
           ) : null}
@@ -1325,9 +1392,13 @@ function MapExplorer({
           </strong>
         )}
         {dataStatus === "official" &&
-          (civic.enabled ||
+          (mobility.active.length > 0 ||
+            civic.enabled ||
             (showCensusSections && (focusLabel || place || isChange))) && (
             <div className="atlas-note">
+              {mobility.active.length > 0 && (
+                <MobilityKeyNote model={mobility} />
+              )}
               {civic.enabled && (
                 <p role="status">
                   {civic.status || (
@@ -1713,9 +1784,22 @@ function MapViewResetter({
         ? null
         : new ResizeObserver(() => map.invalidateSize({ animate: false }));
     if (resize) resize.observe(map.getContainer());
+    // On phones, source credits wrap as more overlays become visible.
+    const container = map.getContainer?.();
+    const frame = container?.closest<HTMLElement>(".atlas-frame");
+    const credits = container?.querySelector<HTMLElement>(".leaflet-control-attribution");
+    const creditResize =
+      resize && frame && credits
+        ? new ResizeObserver(() => {
+            frame.style.setProperty("--credit-space", Math.max(0, credits.offsetHeight - 16) + "px");
+          })
+        : null;
+    if (credits) creditResize?.observe(credits);
     return () => {
       map.off?.("moveend", save);
       resize?.disconnect();
+      creditResize?.disconnect();
+      frame?.style.removeProperty("--credit-space");
     };
   }, [map, camera]);
   useEffect(() => {
@@ -1821,7 +1905,6 @@ function toLeafletBounds(bounds: GeographicBounds): LatLngBoundsExpression {
 function getFeatureStyle({
   activeIndicator,
   feature,
-  hoveredSectionId,
   selectedSectionId,
   pins,
   opacity,
@@ -1831,7 +1914,6 @@ function getFeatureStyle({
 }: {
   activeIndicator: AtlanteIndicatorDefinition;
   feature: AtlanteFeature;
-  hoveredSectionId: string | null;
   selectedSectionId: string | null;
   pins: string[];
   opacity: number;
@@ -1842,7 +1924,6 @@ function getFeatureStyle({
   const id = getSectionId(feature);
   const value = readIndicatorValue(feature, activeIndicator);
   const selected = id === selectedSectionId;
-  const hover = id === hoveredSectionId;
   const pinned = pins.includes(id);
   const dim =
     place &&
@@ -1850,14 +1931,13 @@ function getFeatureStyle({
     !selected &&
     !pinned;
   return {
-    color:
-      selected || hover
-        ? MAP_SELECTED_STROKE
-        : pinned
-          ? atlasColors.pin
-          : value === null
-            ? atlasColors.missingEdge
-            : MAP_SECTION_STROKE,
+    color: selected
+      ? MAP_SELECTED_STROKE
+      : pinned
+        ? atlasColors.pin
+        : value === null
+          ? atlasColors.missingEdge
+          : MAP_SECTION_STROKE,
     dashArray: pinned ? "6 3" : value === null ? "3 3" : undefined,
     fillColor:
       symbols && value !== null
@@ -1866,8 +1946,19 @@ function getFeatureStyle({
     fillOpacity: (opacity / 100) * (dim ? 0.18 : 1),
     lineJoin: "round" as const,
     opacity: 1,
-    weight: selected ? 4 : hover || pinned ? 3 : 0.9,
+    weight: selected ? 4 : pinned ? 3 : 0.9,
+    className: "lt-census-area",
   };
+}
+
+function sectionLabel(
+  feature: AtlanteFeature,
+  indicator: AtlanteIndicatorDefinition,
+) {
+  return `${getSectionPublicLabel(feature)} (${getSectionId(feature)}): ${formatAtlanteValue(
+    readIndicatorValue(feature, indicator),
+    indicator.unitLabel,
+  )}`;
 }
 
 function bindSectionLayer({
@@ -1875,19 +1966,16 @@ function bindSectionLayer({
   feature,
   layer,
   onSectionSelect,
-  setHoveredSectionId,
+  hint,
 }: {
   activeIndicator: AtlanteIndicatorDefinition;
   feature: AtlanteFeature;
   layer: SectionLayer;
   onSectionSelect: (sectionId: string) => void;
-  setHoveredSectionId: (sectionId: string | null) => void;
+  hint: React.RefObject<HintTarget | null>;
 }) {
   const sectionId = getSectionId(feature);
-  const label = `${getSectionPublicLabel(feature)} (${sectionId}): ${formatAtlanteValue(
-    readIndicatorValue(feature, activeIndicator),
-    activeIndicator.unitLabel,
-  )}`;
+  const label = sectionLabel(feature, activeIndicator);
 
   const touch = window.matchMedia?.(
     "(hover: none) and (pointer: coarse)",
@@ -1896,9 +1984,9 @@ function bindSectionLayer({
     layer.bindTooltip?.(escapeXml(label), { direction: "auto", sticky: true });
   layer.on({
     click: () => onSectionSelect(sectionId),
-    mouseout: () => setHoveredSectionId(null),
+    mouseout: () => hint.current?.(null),
     mouseover: () => {
-      if (!touch) setHoveredSectionId(sectionId);
+      if (!touch) hint.current?.(feature);
     },
   });
   layer.on("add", () => {
@@ -1907,8 +1995,8 @@ function bindSectionLayer({
     element.setAttribute("aria-label", label);
     element.setAttribute("role", "button");
     element.setAttribute("tabindex", "0");
-    element.addEventListener("blur", () => setHoveredSectionId(null));
-    element.addEventListener("focus", () => setHoveredSectionId(sectionId));
+    element.addEventListener("blur", () => hint.current?.(null));
+    element.addEventListener("focus", () => hint.current?.(feature));
     element.addEventListener("keydown", (event) => {
       if (
         event instanceof KeyboardEvent &&

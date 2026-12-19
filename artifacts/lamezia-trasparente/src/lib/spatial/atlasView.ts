@@ -4,9 +4,13 @@ import {
 } from "./layerRegistry";
 import { parseAtlasNavigation, buildAtlasHref } from "./atlasNavigation";
 
+export const mobilityKeys = ["piste", "incidenti", "fermate", "notte"] as const;
+export type MobilityKey = (typeof mobilityKeys)[number];
+
 export type AtlasCamera = [number, number, number];
 export type AtlasView = {
   layers: string[];
+  mobility: MobilityKey[];
   indicator: string | null;
   section: string | null;
   detailOpen: boolean;
@@ -30,6 +34,7 @@ export function readAtlasView(search: string): AtlasView {
           .map((layer) => layer.id)
           .filter((id) => layerIds.includes(id))
       : getInitialAtlasVisibleLayerIds(layerIds);
+  const mobility = new Set(params.get("mobilita")?.split(","));
   const opacity = Number(params.get("opacita"));
   const coords = params.get("vistaMappa")?.split(",").map(Number);
   const camera =
@@ -44,6 +49,7 @@ export function readAtlasView(search: string): AtlasView {
       : null;
   return {
     layers,
+    mobility: mobilityKeys.filter((key) => mobility.has(key)),
     symbols: params.get("simboli") === "1",
     names: params.get("nomi") !== "0",
     detailOpen:
@@ -75,6 +81,7 @@ export function atlasViewHref(view: AtlasView, focusAssetId: string | null) {
     vista: "1",
     opacita: String(view.opacity),
   });
+  if (view.mobility.length) params.set("mobilita", view.mobility.join(","));
   if (view.symbols) params.set("simboli", "1");
   if (!view.names) params.set("nomi", "0");
   if (view.indicator) params.set("indicatore", view.indicator);

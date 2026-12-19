@@ -451,13 +451,31 @@ describe("Atlante territoriale", () => {
     expect(screen.queryByText(/Non misura i trasferimenti/)).not.toBeInTheDocument();
   });
 
+  it("creates table rows on demand and preserves the filter when reopening", async () => {
+    stubOfficialFetch();
+    render(<AtlanteTerritoriale />);
+    const summary = await screen.findByText("Consulta i dati senza mappa");
+    expect(screen.queryByText("Mostra sulla mappa")).toBeNull();
+    fireEvent.click(summary);
+    await screen.findAllByText("Mostra sulla mappa");
+    const search = screen.getByLabelText("Cerca una sezione");
+    fireEvent.change(search, { target: { value: "079160" } });
+    fireEvent.click(summary);
+    await waitFor(() => expect(screen.queryAllByText("Mostra sulla mappa")).toHaveLength(0));
+    fireEvent.click(summary);
+    await screen.findAllByText("Mostra sulla mappa");
+    expect(search).toHaveValue("079160");
+  });
+
   it("keeps the native indicator picker available when tools are collapsed and reopens the same selection", async () => {
     stubOfficialFetch();
     render(<AtlanteTerritoriale />);
     fireEvent.click(await screen.findByLabelText("Nascondi pannello"));
     expect(screen.queryByLabelText("Esplora la città")).toBeNull();
     const picker = screen.getByLabelText("Indicatore della mappa censuaria");
+    const geometry = screen.getByTestId("atlante-istat-overlay");
     fireEvent.change(picker, { target: { value: "quota-stranieri" } });
+    expect(screen.getByTestId("atlante-istat-overlay")).toBe(geometry);
     expect(picker).toHaveValue("quota-stranieri");
     fireEvent.click(screen.getByLabelText("Cerca e scegli livelli"));
     expect(screen.getByLabelText("Indicatore della mappa censuaria")).toHaveValue("quota-stranieri");
