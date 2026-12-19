@@ -683,6 +683,21 @@ export function ProposalDossierCard({
                     {proposal.verificationNote}
                   </p>
                 </div>
+                {proposal.historicalContext ? (
+                  <div className="space-y-1">
+                    <p className="font-semibold text-foreground">Contesto storico</p>
+                    <p className="leading-relaxed">{proposal.historicalContext.note}</p>
+                    <ul className="space-y-1">
+                      {proposal.historicalContext.sources.map(({ label, url }) => (
+                        <li key={url}>
+                          <a className="underline underline-offset-2" href={url}>
+                            {label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
                 <SemanticAudit proposal={proposal} />
               </div>
             </details>
