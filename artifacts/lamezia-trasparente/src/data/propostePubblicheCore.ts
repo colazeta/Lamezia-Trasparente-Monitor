@@ -92,6 +92,7 @@ export type PublicProposal = {
   status: ProposalStatus;
   linkedActs: readonly string[];
   verificationNote: string;
+  historicalContext?: { note: string; sources: readonly { label: string; url: string }[] };
   evidenceLevel: ProposalEvidenceLevel;
   firstSeen: string;
   lastUpdated: string;
