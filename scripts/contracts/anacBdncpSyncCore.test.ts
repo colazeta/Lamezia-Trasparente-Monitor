@@ -171,6 +171,79 @@ describe("ANAC/BDNCP sync core", () => {
     assert.equal(next.records[0]?.title, "Versione agosto");
   });
 
+  it("preserves verified archive history and newer cached records during a partial scan", () => {
+    const previous = createPendingAnacBdncpSnapshot("2026-12-12T12:00:00.000Z");
+    const attemptedAt = "2026-12-19T12:00:00.000Z";
+    const archiveUrl = (month: string) => `https://dati.anticorruzione.it/${month}.zip`;
+    const archive = (month: string, matchedRecords: number) => ({
+      period: month,
+      url: archiveUrl(month),
+      retrievedAt: previous.generatedAt,
+      recordsScanned: 10,
+      matchedRecords,
+    });
+    const cached = {
+      ...record("B123456789", previous.generatedAt),
+      title: "Versione novembre",
+      sourcePeriod: "2026-11",
+      sourceArchiveUrl: archiveUrl("2026-11"),
+    };
+    const secondCached = {
+      ...record("B987654321", previous.generatedAt),
+      sourcePeriod: "2026-10",
+      sourceArchiveUrl: archiveUrl("2026-10"),
+    };
+    previous.status = "current";
+    previous.lastSuccessAt = previous.generatedAt;
+    previous.lastAttemptAt = previous.generatedAt;
+    previous.records = [cached, secondCached];
+    previous.consultedArchives = [
+      archive("2026-11", 1),
+      archive("2026-10", 2),
+      archive("2026-09", 0),
+    ];
+    const older = {
+      ...cached,
+      title: "Versione ottobre",
+      acquiredAt: attemptedAt,
+      sourcePeriod: "2026-10",
+      sourceArchiveUrl: archiveUrl("2026-10"),
+    };
+    const newer = {
+      ...secondCached,
+      title: "Versione dicembre",
+      acquiredAt: attemptedAt,
+      sourcePeriod: "2026-12",
+      sourceArchiveUrl: archiveUrl("2026-12"),
+    };
+
+    const next = mergeAnacSyncAttempt({
+      previous,
+      trackedCigs: [cached.cig, secondCached.cig],
+      attemptedAt,
+      lookbackMonths: 12,
+      attemptedArchives: 3,
+      unavailableArchives: 1,
+      successfulArchives: [
+        { ...archive("2026-12", 1), retrievedAt: attemptedAt, records: [newer] },
+        { ...archive("2026-10", 1), retrievedAt: attemptedAt, records: [older] },
+      ],
+      failureCategory: null,
+    });
+
+    assert.deepEqual(next.records, [cached, newer]);
+    assert.deepEqual(next.consultedArchives.map((item) => item.period), [
+      "2026-12", "2026-11", "2026-10", "2026-09",
+    ]);
+    assert.deepEqual(next.consultedArchives[1], previous.consultedArchives[0]);
+    assert.deepEqual(next.consultedArchives[3], previous.consultedArchives[2]);
+    assert.equal(next.consultedArchives[2]?.retrievedAt, attemptedAt);
+    assert.equal(next.consultedArchives[2]?.matchedRecords, 1);
+    assert.equal(next.attemptedArchives, 3);
+    assert.equal(next.unavailableArchives, 1);
+    assert.equal(next.lastSuccessAt, attemptedAt);
+  });
+
   it("distinguishes a first failed attempt from an empty official result", () => {
     const previous = createPendingAnacBdncpSnapshot();
     const failed = mergeAnacSyncAttempt({
