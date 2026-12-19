@@ -198,8 +198,30 @@ export function mergeAnacSyncAttempt(input: {
 
   for (const archive of [...input.successfulArchives].reverse()) {
     for (const record of archive.records) {
-      if (trackedSet.has(record.cig)) records.set(record.cig, record);
+      if (!trackedSet.has(record.cig)) continue;
+      const cached = records.get(record.cig);
+      // A partial scan can reach an older archive while a newer one is unavailable.
+      if (!cached || record.sourcePeriod >= cached.sourcePeriod) {
+        records.set(record.cig, record);
+      }
     }
+  }
+
+  // Keep the last verified observation of each actual archive. Attempt counters
+  // and lastSuccessAt still describe the current run, not this retained history.
+  const archiveKey = (archive: { period: string; url: string }) =>
+    JSON.stringify([archive.period, archive.url]);
+  const consultedArchives = new Map(
+    input.previous.consultedArchives.map((archive) => [archiveKey(archive), archive] as const),
+  );
+  for (const archive of input.successfulArchives) {
+    consultedArchives.set(archiveKey(archive), {
+      period: archive.period,
+      url: archive.url,
+      retrievedAt: archive.retrievedAt,
+      recordsScanned: archive.recordsScanned,
+      matchedRecords: archive.records.length,
+    });
   }
 
   const hasFreshArchive = input.successfulArchives.length > 0;
@@ -230,13 +252,9 @@ export function mergeAnacSyncAttempt(input: {
     unavailableArchives: input.unavailableArchives,
     trackedCigs,
     consultedArchives: hasFreshArchive
-      ? input.successfulArchives.map((archive) => ({
-          period: archive.period,
-          url: archive.url,
-          retrievedAt: archive.retrievedAt,
-          recordsScanned: archive.recordsScanned,
-          matchedRecords: archive.records.length,
-        }))
+      ? Array.from(consultedArchives.values()).sort(
+          (a, b) => b.period.localeCompare(a.period) || a.url.localeCompare(b.url),
+        )
       : input.previous.consultedArchives,
     records: Array.from(records.values()).sort((a, b) =>
       a.cig.localeCompare(b.cig),
