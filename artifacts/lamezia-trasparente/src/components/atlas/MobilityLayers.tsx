@@ -8,9 +8,9 @@ import {
 } from "./mobilityLines";
 
 const styles = {
-  piste: { color: "#661da8", weight: 4, className: "lt-bike-line" },
+  piste: { color: "hsl(var(--chart-4))", weight: 4, className: "lt-bike-line" },
   incidenti: {
-    color: "#b53806",
+    color: "hsl(var(--brand))",
     weight: 4,
     dashArray: "7 6",
     className: "lt-crash-line",
