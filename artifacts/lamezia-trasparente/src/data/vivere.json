@@ -171,6 +171,11 @@
       "area": "Nicastro",
       "address": "Piazza Mazzini"
     },
+    "pan-quotidiano": {
+      "name": "Pan&Quotidiano",
+      "area": "Nicastro",
+      "address": "Piazza Mazzini"
+    },
     "goretti": {
       "name": "Chiesa di Santa Maria Goretti",
       "area": "Lamezia Terme"
@@ -494,6 +499,20 @@
       ],
       "checked": "2026-12-18",
       "end": "2026-12-19T19:00"
+    },
+    {
+      "id": "ri-party",
+      "title": "RI-PARTY · scambio, riuso e condivisione",
+      "category": "Incontri",
+      "place": "pan-quotidiano",
+      "start": "2026-12-19T18:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/ri-party-lamezia-il-natale-diventa-occasione-di-scambio-riuso-condivisione/",
+        "https://www.lametino.it/ultimora/lamezia-il-19-dicembre-in-piazza-mazzini-evento-ri-party-occasione-di-scambio-riuso-e-condivisione.html"
+      ],
+      "checked": "2026-12-19",
+      "note": "Scambio di vestiti, libri, accessori e altri oggetti in buono stato, con attività creative e DJ set."
     },
     {
       "id": "antico-oro19",
@@ -1107,6 +1126,20 @@
       ],
       "checked": "2026-12-18",
       "series": "Insieme per Savutano"
+    },
+    {
+      "id": "calabria-gin-day",
+      "title": "Calabria Gin Day",
+      "category": "Incontri",
+      "place": "complesso",
+      "start": "2026-12-27T18:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/calabria-gin-day-lamezia-celebra-eccellenza-della-distilleria-artigianale-calabrese/",
+        "https://www.lametino.it/ultimora/lamezia-il-27-dicembre-la-prima-edizione-del-calabria-gin-day.html"
+      ],
+      "checked": "2026-12-19",
+      "note": "Incontro con produttori e degustazioni; musica e intrattenimento dalle 22:00."
     },
     {
       "id": "sav-dj",
