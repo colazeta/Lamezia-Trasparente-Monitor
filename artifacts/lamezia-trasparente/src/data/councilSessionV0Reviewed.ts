@@ -86,6 +86,8 @@ const COMMISSION_I_DECEMBER_21_PREFETTURA_SECURITY_URL =
   "https://prefettura.interno.gov.it/it/prefetture/catanzaro/notizie/sicurezza-urbana";
 const COMMISSION_I_DECEMBER_21_CITY_ONE_SECURITY_URL =
   "https://cityonelamezia.it/2026/12/18/oltre-125-mila-euro-per-il-potenziamento-dei-corpi-di-polizia-locale-dei-comuni-di-lamezia-e-catanzaro/";
+const COMMISSION_I_DECEMBER_21_LAMEZIATERME_SECURITY_URL =
+  "https://www.lameziaterme.it/lamezia-sicurezza-urbana-in-arrivo-due-nuove-unita-di-polizia-locale/";
 const SERRA_ANNUNZIATA_LAMETINO_URL =
   "https://www.lametino.it/ultime/lamezia-consigliera-serratore-presenta-mozione-su-rifiuti-e-sicurezza-in-localita-serra-e-annunziata.html";
 const COMMISSION_I_MOTION_LAMETINO_URL =
@@ -580,6 +582,7 @@ const DECEMBER_18_EVENING_COMMISSION_CHECKED_AT = "2026-12-18T17:31:42+01:00";
 const DECEMBER_18_LATE_COMMISSION_CHECKED_AT = "2026-12-18T23:31:00+01:00";
 const DECEMBER_19_LATE_MORNING_COMMISSION_CHECKED_AT =
   "2026-12-19T11:31:41+01:00";
+const DECEMBER_19_EVENING_COMMISSION_CHECKED_AT = "2026-12-19T17:31:41+01:00";
 const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
   checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
@@ -673,9 +676,9 @@ const december18VCommissionContextResearch: CouncilSessionV0ContextResearch = {
 };
 const december21ICommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: DECEMBER_19_LATE_MORNING_COMMISSION_CHECKED_AT,
+  checkedAt: DECEMBER_19_EVENING_COMMISSION_CHECKED_AT,
   searchNote:
-    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4187 e del PDF originale, della pagina istituzionale della Prefettura di Catanzaro e dell'articolo originale di City One, oltre ai controlli su Comune, LameziaInforma, LameziaTermeNews, il Lametino, altre testate locali e pagine YouTube e Facebook indicizzate. La Prefettura documenta il 18 dicembre un finanziamento di 55.411,91 euro e due assunzioni a tempo determinato per rafforzare la Polizia Locale di Lamezia; City One riprende la stessa comunicazione. Le due pagine riguardano il punto ufficiale sulla carenza di organico e sono classificate `agenda_item`, ma non identificano la I Commissione né la seduta del 21 dicembre e non costituiscono due conferme indipendenti. Non certificano programmazione, costituzione, completezza, presenze, trattazione, decisioni o risultati e non modificano i campi istituzionali. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione.",
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4187 e del PDF originale, della pagina istituzionale della Prefettura di Catanzaro e degli articoli originali di City One e LameziaTerme.it, oltre ai controlli su Comune, LameziaInforma, LameziaTermeNews, il Lametino, altre testate locali e pagine YouTube e Facebook indicizzate. La Prefettura documenta il 18 dicembre un finanziamento di 55.411,91 euro e due assunzioni a tempo determinato per rafforzare la Polizia Locale di Lamezia; City One e LameziaTerme.it riprendono la stessa comunicazione. Le tre pagine riguardano il punto ufficiale sulla carenza di organico e sono classificate `agenda_item`, ma non identificano la I Commissione né la seduta del 21 dicembre e non costituiscono tre conferme indipendenti. Non certificano programmazione, costituzione, completezza, presenze, trattazione, decisioni o risultati e non modificano i campi istituzionali. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione.",
   articles: [
     {
       title:
@@ -698,6 +701,17 @@ const december21ICommissionContextResearch: CouncilSessionV0ContextResearch = {
       relevanceNote:
         "L'articolo riguarda il rafforzamento dell'organico della Polizia Locale di Lamezia con due assunzioni a tempo determinato ed è quindi pertinente al punto ufficiale della seduta. Riprende la comunicazione della Prefettura, non identifica la I Commissione o il 21 dicembre e non costituisce una conferma indipendente dello svolgimento o degli esiti.",
       reviewedAt: DECEMBER_19_LATE_MORNING_COMMISSION_CHECKED_AT,
+    },
+    {
+      title:
+        "Lamezia, sicurezza urbana: in arrivo due nuove unità di Polizia locale",
+      url: COMMISSION_I_DECEMBER_21_LAMEZIATERME_SECURITY_URL,
+      publisher: "LameziaTerme.it",
+      publishedAt: "2026-12-19T12:27:00+01:00",
+      relationship: "agenda_item",
+      relevanceNote:
+        "L'articolo riguarda il rafforzamento dell'organico della Polizia Locale di Lamezia con due assunzioni a tempo determinato ed è quindi pertinente al punto ufficiale della seduta. Riprende la comunicazione della Prefettura, non identifica la I Commissione o il 21 dicembre e non costituisce una conferma indipendente della programmazione, dello svolgimento o degli esiti.",
+      reviewedAt: DECEMBER_19_EVENING_COMMISSION_CHECKED_AT,
     },
   ],
   media: [],
