@@ -1,4 +1,4 @@
-import records from "@/data/calendario.json";
+import records from "../data/calendario.json";
 import { withPublicBasePath } from "./publicBasePath";
 
 export type Memory = (typeof records.episodes)[number] & {

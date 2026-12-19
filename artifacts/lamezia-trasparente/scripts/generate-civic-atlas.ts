@@ -1,3 +1,4 @@
+import { civicArchives } from "./civic-archives";
 import { articlePlaces } from "../../../lib/civic-atlas/src/article-places";
 import { buildPlaceGraph } from "../../../lib/civic-atlas/src/place-graph";
 import { councilSessionV0ReviewedRecords } from "../src/data/councilSessionV0Reviewed";
@@ -162,6 +163,35 @@ emit(
         })),
       },
     ]),
+  ),
+);
+index.archiveIndex = civicArchives(index);
+console.log("Archivi", index.archiveIndex.coverage);
+// Secondary pages load a compact reverse lookup, never the full atlas.
+emit(
+  "rimandi.json",
+  Object.fromEntries(
+    index.archiveIndex.references
+      .filter((r) =>
+        [
+          "eventi",
+          "storie",
+          "linee",
+          "percorsi",
+          "incidenti",
+          "media",
+        ].includes(r.archive),
+      )
+      .map((r) => [
+        r.archive + ":" + r.id,
+        {
+          title: r.title,
+          places: r.links.map(({ id }) => ({
+            id,
+            label: index.places[id].label,
+          })),
+        },
+      ]),
   ),
 );
 emit("json", index);

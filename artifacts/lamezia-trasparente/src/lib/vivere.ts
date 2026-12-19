@@ -1,4 +1,4 @@
-import agenda from "@/data/vivere.json";
+import agenda from "../data/vivere.json";
 
 export interface EventPlace {
   name: string;

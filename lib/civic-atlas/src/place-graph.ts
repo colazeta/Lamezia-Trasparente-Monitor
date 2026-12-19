@@ -3,6 +3,8 @@ import type { GeoMatch } from "./geography";
 import { publicPlace } from "./place-names";
 import { cadastralContexts } from "./street-areas";
 
+export const pollingSource =
+  "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/elettorale/2025-comunali/prospetto-sezioni-elettorali-lamezia-terme_con_variazioni-e-seggi-disabili.pdf";
 const city = "comune:079160";
 const plan =
   "https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/9/3/8/1/3/1_rapporto_ambientale_ai_fini_della_VAS.pdf#page=";
@@ -14,6 +16,62 @@ const perri =
   "https://icperripitagoradonmilani.edu.it/wp-content/uploads/2025/03/1-DVR_IC_PERRI-PITAGORA_2024-25-AGGIORNAMENTO-4-GENNAIO.pdf#page=5";
 const schoolRegister = "Regione Calabria · Anagrafe edilizia scolastica, voce ";
 const sites: [string, string, string, string, string][] = [
+  [
+    "scuola-nicotera",
+    "1245010",
+    "VIA ANTONIO GRAMSCI",
+    "Comune · accesso elettorale alla scuola Giovanni Nicotera, sezioni 42 e 43 nel 2025",
+    pollingSource + "#page=1",
+  ],
+  [
+    "scuola-canneto",
+    "1245958",
+    "VIA TALETE",
+    "Comune · accesso elettorale della sezione 31, ex contrada Canneto, 2025",
+    pollingSource + "#page=1",
+  ],
+  [
+    "san-domenico",
+    "1245838",
+    "VIA SAN DOMENICO",
+    "Ministero della cultura · Complesso monumentale di San Domenico, dicembre 2019",
+    "https://cultura.gov.it/articolo/1-dicembre-2019-tornano-le-domeniche-gratuite",
+  ],
+  [
+    "ospedale-giovanni-paolo-ii",
+    "1245923",
+    "VIA SENATORE ARTURO PERUGINI",
+    "Azienda sanitaria provinciale di Catanzaro · presidio ospedaliero di Lamezia Terme",
+    "https://www.asp.cz.it/presidi-ospedalieri/presidio-ospedaliero-lamezia-terme/",
+  ],
+  [
+    "santa-maria-goretti",
+    "1245044",
+    "VIA BEATO ANGELICO",
+    "Diocesi di Lamezia Terme · Santa Maria Goretti",
+    "https://www.diocesidilameziaterme.it/san-giovanni-calabria/s-maria-goretti-in-lamezia-terme",
+  ],
+  [
+    "rambaldi-de-fazio",
+    "1245828",
+    "VIA SALVATORE MICELI",
+    "Polo Rambaldi-De Fazio · una delle sedi",
+    "https://ptprambaldidefazio.edu.it/luogo/",
+  ],
+  [
+    "biblioteca-comunale",
+    "1245974",
+    "PIAZZA TOMMASO CAMPANELLA",
+    "Comune · Biblioteca Oreste Borrello",
+    "https://comune.lamezia-terme.cz.it/it/vivere/702718",
+  ],
+  [
+    "casa-cultura",
+    "1245256",
+    "VIA DELLA QUERCIA ANTICA",
+    "Comune · Casa della cultura",
+    "https://comune.lamezia-terme.cz.it/it/vivere/760958",
+  ],
   [
     "scuola-maggiore-perri",
     "1245418",
@@ -90,6 +148,7 @@ export type PlaceLink = {
     | "historic"
     | "statistical"
     | "area"
+    | "housedIn"
     | "address"
     | "pointSection"
     | "pointSheet"
@@ -287,6 +346,45 @@ export function buildPlaceGraph(raw: Record<string, GeoMatch>) {
       source: "Istituto Gatti Manzoni Augruso · due plessi già Barbuto",
       url: dunant,
     });
+
+  for (const [from, to] of [
+    ["biblioteca-comunale", "palazzo-nicotera"],
+    ["museo-archeologico", "san-domenico"],
+    ["chiostro-san-domenico", "san-domenico"],
+  ]) {
+    const site =
+      places["edificio:" + (from === "chiostro-san-domenico" ? from : to)];
+    placeLinks.push({
+      from: "edificio:" + from,
+      to: "edificio:" + to,
+      type: "housedIn",
+      source: site.source,
+      url: site.sourceUrl!,
+    });
+  }
+  placeLinks.push({
+    from: "edificio:media-fiorentino",
+    to: "quartiere:sambiase",
+    type: "area",
+    source:
+      "Istituto Borrello Fiorentino · Piano triennale 2022–2025, pagina 4",
+    url: "https://nuvola.madisoft.it/file/api/public-file-preview/CZIC868008/f27870cf-aff9-4c68-93d0-2f1d38f6491f#page=4",
+  });
+  placeLinks.push({
+    from: "edificio:redentore",
+    to: "anncsu:1245125",
+    type: "area",
+    source: "Diocesi di Lamezia Terme · contrada Carrà Cosentino",
+    url: places["edificio:redentore"].sourceUrl!,
+  });
+  placeLinks.push({
+    from: "edificio:abbazia-santa-maria",
+    to: "loc:07916010012",
+    type: "area",
+    source:
+      "LameziaTerme.it · Abbazia di Sant’Eufemia Vetere, contesto storico",
+    url: "https://www.lameziaterme.it/abbazia-benedettina-sant-eufemia-vetere/",
+  });
   checkLinks(places, placeLinks);
   return { places, placeLinks };
 }

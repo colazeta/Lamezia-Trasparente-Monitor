@@ -202,7 +202,7 @@ export function selectReports(year: string, result: string, query: string) {
     (r) =>
       (!year || r.month.startsWith(year)) &&
       (!result || r.outcome === result) &&
-      matches(r.place + " " + r.kind, query),
+      (r.id === query || matches(r.place + " " + r.kind, query)),
   );
 }
 

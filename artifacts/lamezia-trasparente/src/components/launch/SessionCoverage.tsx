@@ -1,3 +1,4 @@
+import { ArchivePlaces } from "@/components/ArchivePlaces";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -182,6 +183,7 @@ function MediaDigest({
               {item.title}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
+            <ArchivePlaces archive="media" id={item.url} title={item.title} />
             <p className="press-status">
               {mediaType[item.mediaType]} · {availability[item.availability]}
               {item.availability === "live"

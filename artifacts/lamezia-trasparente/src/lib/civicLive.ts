@@ -1,3 +1,4 @@
+import { readArchives, attachArchives } from "./civicLiveArchives";
 import {
   listReports,
   listThemes,
@@ -203,7 +204,7 @@ export async function refreshAtlas(
   request: AbortSignal,
 ): Promise<CivicIndex> {
   const signal = AbortSignal.any([request, AbortSignal.timeout(12000)]);
-  const [reports, themes, snapshot, monitoring, fundamentals] =
+  const [reports, themes, snapshot, monitoring, fundamentals, extra] =
     await Promise.all([
       listReports({ signal, cache: "no-store" }).catch(() => null),
       listThemes(undefined, { signal, cache: "no-store" }).catch(() => null),
@@ -212,6 +213,7 @@ export async function refreshAtlas(
         () => null,
       ),
       listFundamentalActs({ signal, cache: "no-store" }).catch(() => null),
+      readArchives(signal),
     ]);
   const live = {
     reports: Array.isArray(reports),
@@ -240,7 +242,9 @@ export async function refreshAtlas(
       ...acts.map((row) => ({ ...row, edition: "canonical" as const })),
     );
   }
-  if (!additions.length && !replace) return { ...base, live };
+  const withArchives = (data: CivicIndex) =>
+    attachArchives(data, extra, !!replace);
+  if (!additions.length && !replace) return withArchives({ ...base, live });
   // Canonical data are replaced as a complete verified edition. Withheld
   // items and un-published reports must disappear on the next refresh.
   const current = buildCivicIndex(
@@ -255,14 +259,17 @@ export async function refreshAtlas(
       !(replace && row.edition === "canonical") &&
       ![row.id, ...(row.aliases ?? [])].some((k) => keys.has(k)),
   );
-  return reconcileGeography({
-    ...current,
-    population: base.population,
-    streetAreas: base.streetAreas,
-    placeLinks: base.placeLinks,
-    articleIndex: base.articleIndex,
-    live,
-    places: { ...current.places, ...base.places },
-    records: sortRecords([...retained, ...current.records]),
-  });
+  return withArchives(
+    reconcileGeography({
+      ...current,
+      population: base.population,
+      streetAreas: base.streetAreas,
+      placeLinks: base.placeLinks,
+      articleIndex: base.articleIndex,
+      archiveIndex: base.archiveIndex,
+      live,
+      places: { ...current.places, ...base.places },
+      records: sortRecords([...retained, ...current.records]),
+    }),
+  );
 }
