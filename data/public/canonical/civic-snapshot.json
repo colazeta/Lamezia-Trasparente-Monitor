@@ -19,9 +19,9 @@
     },
     {
       "source_key": "lamezia.pnrr.municipal",
-      "release_id": "01a28363-7a90-7715-af3b-3f88111c276c",
-      "byte_hash": "0b738d96b4c0145ce9d4e43e553a58ef8ae9dedaa9b12c860b5f5d8f9a5b1433",
-      "repository_commit": "d855328097faa76902204213256453d50cb2c2d1",
+      "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54",
+      "byte_hash": "0208557f1c6fa9cb73f261a3a6c40e7f80b100e7b052be765fb9ff5ddfa3f054",
+      "repository_commit": "a40f103603e84dd2daf661d9a36d996bfd597e34",
       "repository_path": "artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json"
     }
   ],
@@ -33,7 +33,7 @@
     "withheld_albo_records": 28,
     "withheld_pnrr_evidence": 1
   },
-  "body_hash": "8376c8bb96b0405ea1578a579f3c62a4af271540e643d468e41bd7b3a5acb8d4",
+  "body_hash": "68de4a3d9fc8c3fc350cf5c1084a01baf74232df8bca9822e2c2e381f4a5100e",
   "albo": {
     "generated_at": "2026-09-03T18:34:57.880Z",
     "source": "Albo Pretorio Comune di Lamezia Terme",
@@ -18391,7 +18391,7 @@
       "source": "Città di Lamezia Terme — Attuazione Misure PNRR",
       "source_url": "https://www.comune.lamezia-terme.cz.it/it/attuazione-misure-pnrr",
       "source_type": "official_municipal_project_pages",
-      "materialized_at": "2026-12-17T05:46:28.596Z",
+      "materialized_at": "2026-12-18T21:55:21.206Z",
       "source_index_hash": "be25970bf1061b2275430bde868d6f04e9ae57277de67cd68fc2803ac8ecccb0",
       "opencup_source": "OpenCUP — Sistema CUP",
       "opencup_source_url": "https://www.opencup.gov.it/portale/web/opencup/home",
@@ -18450,8 +18450,8 @@
       "projects_with_amount": 30,
       "projects_with_opencup": 30,
       "projects_without_opencup": 0,
-      "projects_with_opencup_fresh": 30,
-      "projects_with_opencup_stale": 0,
+      "projects_with_opencup_fresh": 0,
+      "projects_with_opencup_stale": 30,
       "projects_pending_opencup": 0,
       "projects_with_opencup_total_cost": 28,
       "projects_with_opencup_public_funding": 28,
@@ -18989,16 +18989,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-600c-7dcd-b7ca-b6a52d285ede",
-          "source_record_id": "01a28363-7a3a-7b83-b515-e2f4d7014e44",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c7ac-73f1-9118-cc7d5a5ba304",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -19135,16 +19135,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T06:13:49.692Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-600e-7dd6-b70f-a3c36efc820c",
-          "source_record_id": "01a28363-7a3c-708d-ac05-2f4159e5e543",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c7ac-7014-85ca-ecde414792e4",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -19245,16 +19245,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-600f-7b46-9c65-5a0a8908d5cf",
-          "source_record_id": "01a28363-7a3c-77f1-9a2f-f5b5ab95b5c6",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c7ac-705b-aecf-612f7d39a915",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -19403,16 +19403,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6010-7fee-8949-7a08551ada64",
-          "source_record_id": "01a28363-7a3d-706d-80a0-e53398e525ae",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c7ac-7a6f-a693-405350728091",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -19909,18 +19909,18 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T06:13:49.692Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [
           "albo-2026-2762"
         ],
         "canonical": {
           "project_id": "01a07fff-6011-7443-beea-358d86bd6d35",
-          "source_record_id": "01a28363-7a3d-704a-9b67-49efacc04a80",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c7ac-72d8-989d-615c09e67f79",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -20033,16 +20033,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6012-74bf-8f0d-18c2a0512083",
-          "source_record_id": "01a28363-7a3e-798c-aead-0c8d6b53c7e3",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c803-7726-8104-5a379b88fdf1",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -20299,16 +20299,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T06:13:49.692Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6013-79aa-94e4-dfc2431cd9c6",
-          "source_record_id": "01a28363-7a3e-7197-a38d-ce3abc32bf72",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c803-70f3-bc99-ea87285a164c",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -20601,10 +20601,10 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T06:13:49.692Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [
           "albo-2026-2735",
@@ -20612,8 +20612,8 @@
         ],
         "canonical": {
           "project_id": "01a07fff-6014-7407-9117-ce8e3055c1fc",
-          "source_record_id": "01a28363-7a3e-75dc-ade6-87873a3523bb",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c803-7945-b46e-9651cf3a101e",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -20858,16 +20858,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T06:13:49.692Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6015-786e-af1f-6968d63bb36e",
-          "source_record_id": "01a28363-7a3e-70f5-92a2-4232e087eada",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c804-7542-905c-d0f59663f987",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -21100,18 +21100,18 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T06:13:49.692Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [
           "albo-2026-2725"
         ],
         "canonical": {
           "project_id": "01a07fff-6016-7e3d-a73a-156894f167b4",
-          "source_record_id": "01a28363-7a3e-7aa0-b4fd-2c00c9a68430",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c804-7399-a74e-62989b75f33a",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -21452,16 +21452,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T06:13:49.692Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-606d-74c0-874d-138599da300a",
-          "source_record_id": "01a28363-7a40-7495-af95-9d51bc3f0d23",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c804-7ddb-a542-31cb986d354f",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -21766,10 +21766,10 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [
           "albo-2026-2765",
@@ -21777,8 +21777,8 @@
         ],
         "canonical": {
           "project_id": "01a07fff-606d-79a4-a7c7-eb5b171f5149",
-          "source_record_id": "01a28363-7a41-7d68-b9ad-092265dba7b6",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c804-74b1-a8b5-86907cbc097c",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -21927,16 +21927,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-12-17T05:46:28.596Z",
-          "status_observed_at": "2026-12-17T05:46:28.596Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-606f-72a9-89b4-ece607b51009",
-          "source_record_id": "01a28363-7a41-7a7c-9554-640323f3316a",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c805-7a00-98fe-aee35289c850",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -22049,16 +22049,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-606f-718b-8125-6fe28db92db7",
-          "source_record_id": "01a28363-7a87-7a7d-88c1-a5210395d1d1",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c805-71b4-bd08-fd46ba81d4e3",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -22207,16 +22207,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6070-702b-8b6e-b57702eca12a",
-          "source_record_id": "01a28363-7a88-79be-ae2d-978f5c74a5cb",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c805-7f57-843c-4eb58ecde181",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -22389,16 +22389,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6070-7d6e-a3ac-853bb1f381b2",
-          "source_record_id": "01a28363-7a88-772b-a02d-ad18905020dc",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c805-7543-9324-58a34617e5f7",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -22535,16 +22535,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6071-72c3-a54a-6aab22d1c405",
-          "source_record_id": "01a28363-7a89-72cc-ad5c-7e95dc07d39d",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c805-79a5-a454-1b7b00928d31",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -22681,16 +22681,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6072-7cfc-bf55-8c1e5ebfc53b",
-          "source_record_id": "01a28363-7a89-7f3c-a2d4-c6a87685d801",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c805-7a9b-a215-702896570c70",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -22839,16 +22839,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6072-765a-9c91-29286ac9cf0e",
-          "source_record_id": "01a28363-7a89-7fc5-b614-541d2a258916",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c805-7c3c-9a2a-8d4fc4f98554",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -22961,16 +22961,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6073-724a-870e-262e5aea18ba",
-          "source_record_id": "01a28363-7a89-7139-b8af-85caef4fd774",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c805-72b7-adcf-4d4a853055c5",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -23299,16 +23299,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6073-72d2-b1ce-b3389cfaf8b5",
-          "source_record_id": "01a28363-7a89-735b-83f1-6cfdc69878e4",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c805-7119-94b2-cd77a815b454",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -23469,10 +23469,10 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [
           "albo-2026-2849",
@@ -23480,8 +23480,8 @@
         ],
         "canonical": {
           "project_id": "01a07fff-6074-7ac2-852d-3e4cb584fd9c",
-          "source_record_id": "01a28363-7a8a-707f-b5bf-62320a9f42b9",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c806-7909-89ca-093b7e942fff",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -23582,16 +23582,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6075-7457-bc13-428232d6e314",
-          "source_record_id": "01a28363-7a8a-719d-9bd1-7ac82ba46d3a",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c806-77f2-8872-7e6740386a35",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -23692,16 +23692,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6075-77d4-beed-0db8d95da690",
-          "source_record_id": "01a28363-7a8a-7c71-9636-b9442e421189",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c806-78bf-afda-202de63f4577",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -23850,10 +23850,10 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T06:13:49.692Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [
           "albo-2026-2732",
@@ -23861,8 +23861,8 @@
         ],
         "canonical": {
           "project_id": "01a07fff-6076-784c-8f86-8e3b9f16339e",
-          "source_record_id": "01a28363-7a8a-7668-af26-097cc709b8ee",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c806-744a-b0e0-88b5fb8b9115",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -23987,16 +23987,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-6076-705b-9436-3e86335acf8c",
-          "source_record_id": "01a28363-7a8a-7068-a235-f403eedb21ca",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c806-7b1a-b36f-1b16721edcbb",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -24133,18 +24133,18 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [
           "albo-2026-2729"
         ],
         "canonical": {
           "project_id": "01a07fff-60d1-7772-8d24-304312e0d8e3",
-          "source_record_id": "01a28363-7a8a-7343-9c3c-0e674c1209eb",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c806-7270-aa6f-8a460d1ae59a",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -24257,16 +24257,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-60d1-713a-affd-a2773d0bbfa2",
-          "source_record_id": "01a28363-7a8a-797c-b76c-7f80e1967256",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c807-7040-89eb-1f789a90da68",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -24499,16 +24499,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T05:31:15.965Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-60d2-7978-a202-b2ef94023b80",
-          "source_record_id": "01a28363-7a8b-7a0f-b6b5-3304be7350fc",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c807-7ba1-8c43-9e7ca059b098",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       },
       {
@@ -24861,16 +24861,16 @@
           }
         },
         "opencup_acquisition": {
-          "status": "fresh",
+          "status": "stale",
           "acquired_at": "2026-09-01T06:13:49.692Z",
-          "status_observed_at": "2026-09-01T06:20:34.137Z",
-          "fallback_used": false
+          "status_observed_at": "2026-12-18T21:55:21.206Z",
+          "fallback_used": true
         },
         "albo_evidence_ids": [],
         "canonical": {
           "project_id": "01a07fff-60d2-7c2f-8827-a920b6758b5c",
-          "source_record_id": "01a28363-7a8c-7036-9ec5-d1b5271a4eec",
-          "release_id": "01a28363-7a90-7715-af3b-3f88111c276c"
+          "source_record_id": "01a28b67-c807-7c69-8f50-b957e728aa30",
+          "release_id": "01a28b67-c807-7e88-a3ee-8c9f29141c54"
         }
       }
     ],
@@ -24881,8 +24881,8 @@
       "projects_with_amount": 30,
       "projects_with_opencup": 30,
       "projects_without_opencup": 0,
-      "projects_with_opencup_fresh": 30,
-      "projects_with_opencup_stale": 0,
+      "projects_with_opencup_fresh": 0,
+      "projects_with_opencup_stale": 30,
       "projects_pending_opencup": 0,
       "projects_with_opencup_total_cost": 28,
       "projects_with_opencup_public_funding": 28,
