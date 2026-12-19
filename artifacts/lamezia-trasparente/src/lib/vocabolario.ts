@@ -30,6 +30,14 @@ export function normalise(value: string) {
 }
 
 export const wordById = new Map(entries.map((e) => [e.id, e]));
+function coversSeveralPlaces(entry: Entry) {
+  const other = entry.compare && wordById.get(entry.compare);
+  const forms = other ? [...entry.forms, ...other.forms] : entry.forms;
+  return (
+    new Set(forms.map((f) => f.area).filter((area) => area !== "lametino"))
+      .size > 1
+  );
+}
 export const textsFor = (id: string) =>
   readings.filter((t) => t.area !== null && t.words.includes(id));
 export const parallelsFor = (id: string) =>
@@ -43,6 +51,7 @@ export const formsIn = (t: Reading, entry: Entry) =>
     (f) =>
       f.source === t.source &&
       f.area === t.area &&
+      f.kind !== "Glossa" &&
       (!f.readingId || f.readingId === t.id),
   );
 export const displayForms = (entry: Entry) =>
@@ -132,10 +141,7 @@ export function dictionaryView(params: URLSearchParams) {
       isText(item)
         ? (!area || item.area === area) && (!genre || item.genre === genre)
         : comparisons
-          ? item.compare ||
-            new Set(
-              item.forms.map((f) => f.area).filter((a) => a !== "lametino"),
-            ).size > 1
+          ? coversSeveralPlaces(item)
           : !area || item.forms.some((f) => f.area === area),
     )
     .map((item) => {
