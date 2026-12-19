@@ -141,6 +141,9 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const texts = textsFor(entry.id);
   const parallels = parallelsFor(entry.id);
   const related = entry.compare ? wordById.get(entry.compare) : undefined;
+  const senses = entries.filter(
+    (e) => e.lemma === entry.lemma && e.id !== entry.id,
+  );
   const refs = entry.forms.map((f) => f.source);
   const bibliography = [
     ...new Set([...refs, ...(entry.origins ?? []).map((o) => o.source)]),
@@ -153,6 +156,28 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
         <p className="voc-italian">{entry.italian}</p>
       </div>
       <p className="voc-prose">{entry.definition}</p>
+      {senses.map((sense) => (
+        <button
+          className="voc-cross"
+          key={sense.id}
+          onClick={() => open(sense)}
+        >
+          <span>
+            <small>Altro significato di {entry.lemma}</small>
+            <b>{sense.italian}</b>
+          </span>
+          <ArrowRight size={18} aria-hidden="true" />
+        </button>
+      ))}
+      {!specific && related && (
+        <button className="voc-cross" onClick={() => open(related)}>
+          <span>
+            <small>Altra parola per «{entry.italian}»</small>
+            <b>{related.lemma}</b>
+          </span>
+          <ArrowRight size={18} aria-hidden="true" />
+        </button>
+      )}
       {entry.placeNamed && <AtlasLink place={entry.placeNamed} />}
       <section>
         <h3>Forme e grafie</h3>
