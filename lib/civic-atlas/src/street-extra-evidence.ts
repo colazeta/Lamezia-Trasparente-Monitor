@@ -128,6 +128,64 @@ type EvidenceGroup = {
 };
 export const streetContextGroups: EvidenceGroup[] = [
   {
+    sourceId: "nido-sant-eufemia",
+    areaId: "loc:07916010011",
+    method: "municipal-service-context",
+    source: {
+      label: "Comune · iscrizioni ai nidi 2026–2027",
+      url: "https://www.comune.lamezia-terme.cz.it/it/news/115171/avviso-pubblico-per-l-iscirizione-agli-asili-nido-comunale-a-s-2026-2027",
+      date: "2026-05-29",
+    },
+    entries: [[1245423, "VIA GIOVANNI VENTITREESIMO", "Via Giovanni XXIII"]],
+  },
+  {
+    sourceId: "nido-sambiase",
+    areaId: "quartiere:sambiase",
+    method: "municipal-service-context",
+    source: {
+      label: "Comune · iscrizioni ai nidi 2026–2027",
+      url: "https://www.comune.lamezia-terme.cz.it/it/news/115171/avviso-pubblico-per-l-iscirizione-agli-asili-nido-comunale-a-s-2026-2027",
+      date: "2026-05-29",
+    },
+    entries: [[1245942, "VIA SPARTIVENTO", "Via Spartivento"]],
+  },
+  {
+    sourceId: "contratto-quartiere-nicastro",
+    areaId: "quartiere:nicastro",
+    method: "reported-document-context",
+    source: {
+      label: "Il Lametino · Contratto di quartiere II",
+      url: "https://www.lametino.it/ultimora/lamezia-avviati-lavori-progetto-contratto-di-quartiere-ii.html",
+      date: "2015-05-07",
+    },
+    entries: [[1245430, "VIA GIUSEPPE GARIBALDI", "Via Garibaldi"]],
+  },
+  {
+    sourceId: "piazza-fiorentino",
+    areaId: "quartiere:sambiase",
+    method: "reported-document-context",
+    source: {
+      label:
+        "Istituto Borrello Fiorentino · Piano triennale 2022–2025, pagina 4",
+      url: "https://nuvola.madisoft.it/file/api/public-file-preview/CZIC868008/f27870cf-aff9-4c68-93d0-2f1d38f6491f#page=4",
+      date: "2021-12-20",
+    },
+    entries: [[1245327, "PIAZZA FRANCESCO FIORENTINO", "Piazza Fiorentino"]],
+  },
+  {
+    sourceId: "biblioteca-oreste-borrello",
+    areaId: "quartiere:nicastro",
+    method: "municipal-service-context",
+    source: {
+      label: "Comune · Biblioteca Oreste Borrello, consultazione",
+      url: "https://comune.lamezia-terme.cz.it/it/vivere/702718",
+      date: "2026-12-19",
+    },
+    entries: [
+      [1245974, "PIAZZA TOMMASO CAMPANELLA", "Piazza Tommaso Campanella"],
+    ],
+  },
+  {
     sourceId: "ordinanza-35-2026",
     areaId: "quartiere:nicastro",
     method: "municipal-service-context",

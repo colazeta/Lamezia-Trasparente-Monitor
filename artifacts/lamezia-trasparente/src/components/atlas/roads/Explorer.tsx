@@ -1,3 +1,4 @@
+import { ArchivePlaces } from "@/components/ArchivePlaces";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUpRight, Download, Search, X } from "lucide-react";
 import { AtlasSwitcher } from "../AtlasShell";
@@ -97,7 +98,10 @@ function Filter({
 function Mapped({ local }: { local: boolean }) {
   const [year, setYear] = useState("");
   const [result, setResult] = useState("");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(() => {
+    const id = new URLSearchParams(window.location.search).get("episodio");
+    return local && id && reports.some((r) => r.id === id) ? id : "";
+  });
   const [active, setActive] = useState("");
   const change = (set: (s: string) => void) => (value: string) => {
     set(value);
@@ -383,6 +387,7 @@ function Mapped({ local }: { local: boolean }) {
                       <td className="rs-nowrap">
                         {date(r.month)}
                         <small>{r.id}</small>
+                        <ArchivePlaces archive="incidenti" id={r.id} />
                       </td>
                       <td>
                         <button

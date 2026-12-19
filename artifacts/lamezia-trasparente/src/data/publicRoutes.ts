@@ -272,6 +272,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Appuntamenti culturali e tempo libero, con luoghi, orari e fonti pubbliche. Copertura parziale.",
   },
   {
+    path: "/vocabolario",
+    rationale: "Vocabolario lametino con fonti, grafie, proposte etimologiche e testi. Raccolta parziale.",
+  },
+  {
     path: "/calendario-civico",
     rationale: "Calendario perpetuo con episodi storici documentati, fotografie e fonti. Copertura parziale.",
   },

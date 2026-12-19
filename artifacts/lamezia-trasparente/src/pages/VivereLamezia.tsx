@@ -1,3 +1,4 @@
+import { ArchivePlaces } from "@/components/ArchivePlaces";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import {
@@ -321,6 +322,13 @@ function Entry({
           )}
         </div>
         <div className="vl-sources">
+          {solo && (
+            <ArchivePlaces
+              archive="eventi"
+              id={e.id}
+              title={e.start.slice(0, 10) + " · " + e.title}
+            />
+          )}
           {e.sources.map((url) => (
             <a key={url} href={url} target="_blank" rel="noopener noreferrer">
               {url.endsWith(".pdf") ? "Programma PDF" : sourceName(url)}{" "}
