@@ -1,0 +1,181 @@
+import {
+  entries,
+  localities,
+  readings,
+  sources,
+  type Area,
+  type Entry,
+  type Locality,
+  type Reading,
+  type Reference,
+} from "@/data/vocabolario";
+
+export const dictionaryPath = "/vocabolario";
+export const places = Object.keys(localities) as Locality[];
+export const areas = [...places, "lametino"] as const;
+export const genres = [...new Set(readings.map((t) => t.genre))];
+export const nameOf = (area: Area) =>
+  area === "lametino" ? "Lametino" : localities[area].name;
+export const sourceUrl = (ref: Reference) =>
+  sources[ref.source].url + (ref.page ? "#page=" + ref.page : "");
+
+export function normalise(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLocaleLowerCase("it")
+    .replace(/['’‘ʼ]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+export const wordById = new Map(entries.map((e) => [e.id, e]));
+export const textsFor = (id: string) =>
+  readings.filter((t) => t.area !== null && t.words.includes(id));
+export const parallelsFor = (id: string) =>
+  readings.filter((t) => t.area === null && Object.hasOwn(t.parallels, id));
+export const readingLabel = (t: Reading) =>
+  t.area === null ? t.genre : t.genre + " · " + nameOf(t.area);
+export const readingKeys = (t: Reading) =>
+  t.area === null ? Object.keys(t.parallels) : t.words;
+export const formsIn = (t: Reading, entry: Entry) =>
+  entry.forms.filter(
+    (f) =>
+      f.source === t.source &&
+      f.area === t.area &&
+      (!f.readingId || f.readingId === t.id),
+  );
+export const displayForms = (entry: Entry) =>
+  [
+    ...new Set([
+      entry.lemma,
+      ...entry.forms
+        .filter((f) => f.detail === "Variante locale")
+        .map((f) => f.spelling),
+    ]),
+  ].join(" · ");
+
+export type Item = Entry | Reading;
+const isText = (item: Item): item is Reading => "genre" in item;
+export const itemKey = (item: Item) => (isText(item) ? "testo" : "voce");
+export function indexLabel(item: Item, italian = false, area?: Area) {
+  if (isText(item)) return [item.title, readingLabel(item)];
+  const forms = area
+    ? item.forms.find((f) => f.area === area)!.spelling
+    : displayForms(item);
+  return italian ? [item.italian, forms] : [forms, item.italian];
+}
+
+function searchFields(item: Item) {
+  return (
+    isText(item)
+      ? [
+          item.title,
+          item.byline,
+          item.genre,
+          item.excerpt ?? "",
+          item.meaning,
+          ...readingKeys(item).flatMap((id) => {
+            const word = wordById.get(id)!;
+            return item.area === null
+              ? [item.parallels[id], word.italian]
+              : [
+                  word.lemma,
+                  word.italian,
+                  ...formsIn(item, word).map((f) => f.spelling),
+                ];
+          }),
+        ]
+      : [
+          item.lemma,
+          item.italian,
+          ...item.forms.map((f) => f.spelling),
+          ...(item.origins?.flatMap((o) => [o.language, o.term]) ?? []),
+        ]
+  ).map(normalise);
+}
+
+const fields = new Map<Item, string[]>(
+  [...entries, ...readings].map((item) => [item, searchFields(item)]),
+);
+function rank(item: Item, q: string, area?: Area) {
+  if (!q) return 0;
+  // Once an area is selected, mentions in glosses and forms from other
+  // places are not evidence of use there.
+  const scoped = area && !isText(item);
+  const values = scoped
+    ? [
+        item.italian,
+        ...item.forms.filter((f) => f.area === area).map((f) => f.spelling),
+      ].map(normalise)
+    : fields.get(item)!;
+  if (values.includes(q)) return 0;
+  if (values.some((v) => v.startsWith(q))) return 1;
+  if (values.some((v) => v.includes(q))) return 2;
+  const notes = scoped || isText(item) ? "" : item.definition;
+  return normalise(notes).includes(q) ? 3 : -1;
+}
+
+export function dictionaryView(params: URLSearchParams) {
+  const texts = params.has("testo") || params.get("vista") === "testi";
+  const italian = !texts && params.get("ordine") === "italiano";
+  const area = areas.find((a) => a === params.get("area"));
+  const comparisons = !texts && params.get("area") === "confronti";
+  const genre = texts
+    ? genres.find((g) => g === params.get("genere"))
+    : undefined;
+  const query = params.get("q") || "";
+  const q = normalise(query);
+  const items: Item[] = texts ? readings : entries;
+  const rows = items
+    .filter((item) =>
+      isText(item)
+        ? (!area || item.area === area) && (!genre || item.genre === genre)
+        : comparisons
+          ? item.compare ||
+            new Set(
+              item.forms.map((f) => f.area).filter((a) => a !== "lametino"),
+            ).size > 1
+          : !area || item.forms.some((f) => f.area === area),
+    )
+    .map((item) => {
+      const [label, sub] = indexLabel(item, italian, area);
+      const sortKey = normalise(label);
+      return {
+        item,
+        label,
+        sub,
+        sortKey,
+        initial: sortKey[0].toUpperCase(),
+        score: rank(item, q, area),
+      };
+    })
+    .filter((r) => r.score >= 0)
+    .sort(
+      (a, b) => a.score - b.score || a.sortKey.localeCompare(b.sortKey, "it"),
+    );
+  const letters = [...new Set(rows.map((r) => r.initial))].sort();
+  const letter = letters.find((l) => l === params.get("iniziale"));
+  const results = rows.filter((r) => !letter || letter === r.initial);
+  const id = params.get(texts ? "testo" : "voce");
+  const requested = results.find((r) => r.item.id === id);
+  // Open with a documented comparison on a first visit.
+  const first =
+    !texts && !q && !letter && !area && !italian
+      ? results.find((r) => r.item.id === "atu")
+      : undefined;
+  const selected = (requested || first || results[0])?.item;
+  return {
+    texts,
+    italian,
+    comparisons,
+    area,
+    genre,
+    query,
+    letters,
+    letter,
+    results,
+    selected,
+    unavailable: !!id && !requested,
+  };
+}
