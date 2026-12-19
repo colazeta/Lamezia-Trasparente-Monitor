@@ -1,4 +1,5 @@
 import { gunzipSync } from "node:zlib";
+import { zoneContext } from "./scripts/zone-context";
 import { busPoints, nightPoints } from "./src/lib/spatial/atlasPoints";
 import { getSpatialLayer } from "./src/lib/spatial/layerRegistry";
 import { openDataPreviews } from "./open-data-previews";
@@ -99,6 +100,13 @@ function readValidatedCurrentAlboSnapshot(): string | null {
 // Project only the fields needed by the territorial map from the same
 // snapshots as the specialist views. Do not ship the routing graph on toggle.
 const atlasPointAssets = [
+  {
+    url: "/data/contesto-zone.json",
+    read: () => zoneContext(
+      JSON.parse(readFileSync(path.resolve(import.meta.dirname, "public/ciclabilita/accesso.json"), "utf8")).sections,
+      JSON.parse(readFileSync(path.resolve(import.meta.dirname, "public/ciclabilita/confronto.json"), "utf8")).segments,
+    ),
+  },
   {
     url: getSpatialLayer("bus-stops")!.dataPath!,
     read: () => busPoints(JSON.parse(gunzipSync(readFileSync(
