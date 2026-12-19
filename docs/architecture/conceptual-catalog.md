@@ -368,7 +368,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 
 - **Catalogo e serie open data**: [artifacts/lamezia-trasparente/src/data/openDataDatasetRegistry.ts](../../artifacts/lamezia-trasparente/src/data/openDataDatasetRegistry.ts), [artifacts/lamezia-trasparente/src/data/generated](../../artifacts/lamezia-trasparente/src/data/generated)
 
-- **Atlante territoriale**: [data/processed/territorio](../../data/processed/territorio), [artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx](../../artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx)
+- **Atlante territoriale**: [data/processed/territorio](../../data/processed/territorio), [artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx](../../artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx), [artifacts/lamezia-trasparente/src/components/atlas/environment](../../artifacts/lamezia-trasparente/src/components/atlas/environment), [docs/geo/osservatorio-ambientale.md](../../docs/geo/osservatorio-ambientale.md)
 
 - **Atlante elettorale**: [artifacts/lamezia-trasparente/public/data/elezioni/2025/v01](../../artifacts/lamezia-trasparente/public/data/elezioni/2025/v01), [artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx](../../artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx)
 
