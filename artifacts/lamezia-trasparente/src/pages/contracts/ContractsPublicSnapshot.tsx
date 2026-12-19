@@ -83,7 +83,7 @@ export function ContractsPublicSnapshot() {
           setLimit(PAGE_SIZE);
         }} />
       </div>
-      <p role="status">{results.length ? `${results.length} risultati` : "Nessun risultato in questa copia."}</p>
+      <p role="status">{results.length === 0 ? "Nessun risultato in questa copia." : results.length === 1 ? "1 risultato" : `${results.length} risultati`}</p>
       <ul className="divide-y">
         {results.slice(0, limit).map(({ cig, title }) => (
           <li key={cig} className="py-2">

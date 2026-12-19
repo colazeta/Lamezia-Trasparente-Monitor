@@ -562,9 +562,9 @@ export function Contracts() {
           </details>
         ) : (
           <>
-            <p>
-              Ultimo aggiornamento: {formatDateTime(feedStatus?.lastUpdatedAt)}
-            </p>
+            {feedStatus?.lastUpdatedAt && (
+              <p>Ultimo aggiornamento: {formatDateTime(feedStatus.lastUpdatedAt)}</p>
+            )}
             <p>
               I dati mancanti non sono trattati come zero e non indicano
               irregolarità.
