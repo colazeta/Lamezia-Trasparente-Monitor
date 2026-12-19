@@ -92,6 +92,7 @@ export type CivicIndex = {
   population?: PopulationContext;
   streetAreas?: StreetAreaIndex;
   placeLinks?: import("./place-graph").PlaceLink[];
+  archiveIndex?: import("./archive-places").ArchiveIndex;
   articleIndex?: ReturnType<typeof import("./article-places").articlePlaces>;
   live?: {
     reports: boolean;

@@ -11,6 +11,12 @@ import { buildCivicIndex } from "../../../../lib/civic-atlas/src";
 import { liveInputs, refreshAtlas } from "@/lib/civicLive";
 
 const apis = vi.hoisted(() => ({
+  listQuestions: vi.fn(async (): Promise<unknown[]> => []),
+  listConfiscatedAssets: vi.fn(async (): Promise<unknown[]> => []),
+  listPerformanceIndicators: vi.fn(async (): Promise<unknown[]> => []),
+  listOpendataDatasets: vi.fn(async (): Promise<unknown[]> => []),
+  listOversightOpinions: vi.fn(async (): Promise<unknown[]> => []),
+  listBandi: vi.fn(async (): Promise<unknown[]> => []),
   listReports: vi.fn(async () => []),
   listThemes: vi.fn(async () => []),
   listMonitoringReports: vi.fn(async (): Promise<MonitoringReport[]> => []),
@@ -213,4 +219,40 @@ describe("Rinnovo dell’indice pubblico", () => {
       vi.unstubAllGlobals();
     }
   });
+});
+
+it("usa soltanto campi pubblici e revoca i rimandi dopo un ritiro o un errore", async () => {
+  const base = buildCivicIndex([], "unit");
+  const id = "quartiere:nicastro";
+  base.places[id] = {
+    id,
+    label: "Nicastro",
+    kind: "quartiere",
+    source: "Comune",
+    confidence: "alta",
+  };
+  apis.listOversightOpinions.mockResolvedValueOnce([
+    {
+      id: 1,
+      status: "pubblicato",
+      title: "Lavori a Nicastro",
+      subject: "privato",
+    },
+    { id: 2, status: "bozza", title: "Lavori a Nicastro" },
+    { id: 3, status: "pubblicato", title: "Abitazione a Nicastro" },
+    { id: 4, status: "pubblicato", title: "Relazione", subject: "Nicastro" },
+  ]);
+  apis.listConfiscatedAssets.mockResolvedValueOnce([
+    { id: 7, slug: "uno", geoQuartiere: null, indirizzo: "Nicastro" },
+    { id: 8, slug: "due", geoQuartiere: "nicastro", indirizzo: "privato" },
+    { id: 9, slug: "tre", geoQuartiere: "Via Nicastro" },
+  ]);
+  const current = await refreshAtlas(base, new AbortController().signal);
+  expect(current.archiveIndex!.references.map((r) => r.id)).toEqual(["1", "8"]);
+  expect(JSON.stringify(current.archiveIndex)).not.toContain("privato");
+  apis.listConfiscatedAssets.mockRejectedValueOnce(Error("offline"));
+  const withdrawn = await refreshAtlas(current, new AbortController().signal);
+  expect(withdrawn.archiveIndex!.references).toEqual([]);
+  expect(withdrawn.archiveIndex!.coverage.beni).toBeUndefined();
+  expect(withdrawn.records).toEqual(base.records);
 });

@@ -3,6 +3,10 @@ import type { GeoMatch } from "./geography";
 // Explicit editorial expansions only. A house number, historical road number
 // or abbreviation from an unrelated authority must never supply a new ID.
 const expanded: Record<string, [string, string]> = {
+  "edificio:biblioteca-comunale": [
+    "Biblioteca comunale Oreste Borrello",
+    "https://comune.lamezia-terme.cz.it/it/vivere/702718",
+  ],
   "edificio:scuola-borrello": [
     "Scuola Enrico Borrello",
     "https://vecchiosito.icborrellofiorentino.edu.it/istituto/index.html",
@@ -55,6 +59,7 @@ function odonym(label: string) {
       return name.replace(/(^|’)[a-z]/g, (s) => s.toUpperCase());
     })
     .join(" ")
+    .replace(/^Strada Statale /, "Strada statale ")
     .replace(
       /(Giuseppe|Luigi|Antonino) di (Vittorio|Sarro|Fiore)\b/g,
       "$1 Di $2",

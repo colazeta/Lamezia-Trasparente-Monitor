@@ -1,3 +1,4 @@
+import { ArchivePlaces } from "@/components/ArchivePlaces";
 import { useState, useRef } from "react";
 import {
   BusFront,
@@ -68,7 +69,12 @@ function Code({ id }: { id: Line }) {
   return <b style={{ background: lines[id][0] }}>{id}</b>;
 }
 export function AtlanteMobilita() {
-  const [line, setLine] = useState<Line | null>(null);
+  const [line, setLine] = useState<Line | null>(
+    () =>
+      order.find(
+        (id) => id === new URLSearchParams(window.location.search).get("linea"),
+      ) ?? null,
+  );
   const [place, setPlace] = useState<number | null>(null);
   const [query, setQuery] = useState("");
   const [zoom, setZoom] = useState(1);
@@ -507,6 +513,7 @@ export function AtlanteMobilita() {
               <Code id={id} />
               {lines[id][1]}
             </summary>
+            {line === id && <ArchivePlaces archive="linee" id={id} />}
             {id === "17" && (
               <p>
                 La scheda riunisce più circuiti dal Terminal Colombo. Verifica

@@ -1,3 +1,4 @@
+import { methods as methodLabels } from "../../../../../lib/civic-atlas/src/archive-places";
 import { useState } from "react";
 import { Link } from "wouter";
 import type { CivicIndex, GeoMatch } from "@/lib/civicAtlas";
@@ -23,6 +24,7 @@ const labels: Record<Edge["type"], [string, string]> = {
     "Nuclei associati per la consultazione",
   ],
   area: ["Area di riferimento", "Luoghi associati a quest’area"],
+  housedIn: ["Edificio che ospita la sede", "Sedi ospitate"],
   address: [
     "Strada o piazza di riferimento",
     "Luoghi con sede o accesso sulla strada",
@@ -169,6 +171,9 @@ export function PlaceConnections({
             ))}
         </details>
       )}
+      {index.archiveIndex && (
+        <ArchiveLinks data={index.archiveIndex} id={place.id} />
+      )}
       {articles.length > 0 && (
         <details className="tm-funding tm-relations">
           <summary>
@@ -208,6 +213,87 @@ export function PlaceConnections({
               </small>
             </div>
           ))}
+        </details>
+      )}
+    </>
+  );
+}
+
+function ArchiveLinks({
+  data,
+  id,
+}: {
+  data: NonNullable<CivicIndex["archiveIndex"]>;
+  id: string;
+}) {
+  const rows = data.references.filter((r) =>
+    r.links.some((link) => link.id === id),
+  );
+  return (
+    <>
+      {id === "comune:079160" && (
+        <details className="tm-funding tm-relations">
+          <summary>Copertura degli altri archivi</summary>
+          <p>
+            Schede collegate su schede esaminate in tutta la città. Una scheda
+            può richiamare più luoghi. Un campo ambiguo resta escluso anche
+            quando è nota la zona.
+          </p>
+          <ul>
+            {Object.entries(data.coverage).map(([key, c]) => (
+              <li key={key}>
+                {c.label} · {c.linked} su {c.examined}
+                {c.ambiguous > 0 ? " · con ambiguità " + c.ambiguous : ""}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {rows.length > 0 && (
+        <details className="tm-funding tm-relations">
+          <summary>
+            Altri archivi · {countLabel(rows.length, "scheda", "schede")}
+          </summary>
+          <p>
+            I rimandi descrivono il rapporto con il luogo. Restano separati dai
+            conteggi degli atti e dagli importi.
+          </p>
+          {Object.entries(data.coverage).map(([key, c]) => {
+            const items = rows.filter((r) => r.archive === key);
+            if (!items.length) return null;
+            return (
+              <details key={key}>
+                <summary>
+                  {c.label} · {items.length}
+                </summary>
+                <ul>
+                  {items.map((r) => (
+                    <li key={r.id}>
+                      {r.href.startsWith("/") ? (
+                        <Link href={r.href}>{r.title}</Link>
+                      ) : (
+                        <a href={r.href}>{r.title} ↗</a>
+                      )}
+                      <small>
+                        {methodLabels[r.links.find((l) => l.id === id)!.method]}
+                        {r.source && (
+                          <>
+                            {" "}
+                            ·{" "}
+                            {r.source.startsWith("/") ? (
+                              <Link href={r.source}>Fonte</Link>
+                            ) : (
+                              <a href={r.source}>Fonte ↗</a>
+                            )}
+                          </>
+                        )}
+                      </small>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            );
+          })}
         </details>
       )}
     </>

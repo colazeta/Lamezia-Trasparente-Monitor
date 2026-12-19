@@ -35,6 +35,17 @@ export function civicGraph(data: CivicIndex) {
     byChild.set(edge.from, [...(byChild.get(edge.from) ?? []), edge]);
     byParent.set(edge.to, [...(byParent.get(edge.to) ?? []), edge]);
   }
+  const archives = data.archiveIndex?.references ?? [];
+  const byPlace = new Map<string, { "@id": string }[]>();
+  const archiveRef = (r: (typeof archives)[number]) => ({
+    "@id": iri("archivio", r.archive + ":" + r.id),
+  });
+  for (const r of archives)
+    for (const link of r.links) {
+      const refs = byPlace.get(link.id) ?? [];
+      refs.push(archiveRef(r));
+      byPlace.set(link.id, refs);
+    }
   const articles = data.articleIndex?.articles ?? [];
   const associations = data.streetAreas?.associations ?? [];
   const relationRef = (id: string) => ({
@@ -99,6 +110,18 @@ export function civicGraph(data: CivicIndex) {
         "dct:type": edge.type,
         "dct:description": edge.source,
         "prov:wasDerivedFrom": { "@id": edge.url },
+      })),
+      ...archives.map((r) => ({
+        ...archiveRef(r),
+        "@type": "lt:ArchiveReference",
+        "dct:title": r.title,
+        "dct:type": r.archive,
+        "dct:relation": { "@id": r.href },
+        "prov:wasDerivedFrom": { "@id": r.source ?? r.href },
+        "lt:archiveEvidence": r.links.map((link) => ({
+          "schema:about": placeRef(link.id),
+          "dct:type": link.method,
+        })),
       })),
       ...articles.map((a) => ({
         "@id": a.url,
@@ -169,6 +192,7 @@ export function civicGraph(data: CivicIndex) {
         "lt:nameSource": p.nameSource ? { "@id": p.nameSource } : undefined,
         "lt:outgoingPlaceRelation": byChild.get(p.id)?.map(edgeRef),
         "lt:incomingPlaceRelation": byParent.get(p.id)?.map(edgeRef),
+        "lt:archiveReference": byPlace.get(p.id),
         "lt:mentionedInHeadline": articles
           .filter((a) => a.mentions.some((m) => m.id === p.id))
           .map((a) => ({ "@id": a.url })),

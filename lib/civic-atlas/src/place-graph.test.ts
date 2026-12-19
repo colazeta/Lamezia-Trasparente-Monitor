@@ -29,6 +29,7 @@ test("unifies public spelling without losing source labels, IDs or homonyms", ()
   assert.equal(new Set(register.map((p) => p.label)).size, 1317);
   for (const label of [
     "Via della Vittoria",
+    "Strada statale 18",
     "Viale della Libertà",
     "Via XX Settembre",
     "Via Gabriele D’Annunzio",
@@ -75,7 +76,8 @@ test("distinguishes historic, statistical, street, school and cadastral scopes",
     ["census", 218],
     ["sheet", 237],
     ["historic", 6],
-    ["address", 34],
+    ["address", 42],
+    ["housedIn", 3],
     ["formerName", 2],
   ] as const)
     assert.equal(placeLinks.filter((e) => e.type === type).length, count);
@@ -88,8 +90,8 @@ test("distinguishes historic, statistical, street, school and cadastral scopes",
       );
     if (p.parentId) assert.notEqual(places[p.parentId].kind, "strada");
   }
-  assert.equal(links("edificio:media-fiorentino").length, 0);
-  assert.equal(links("edificio:scuola-nicotera").length, 0);
+  assert.equal(links("edificio:media-fiorentino")[0].to, "quartiere:sambiase");
+  assert.equal(links("edificio:scuola-nicotera")[0].to, "anncsu:1245010");
   const edge = placeLinks.find((e) => e.type === "historic")!;
   assert.throws(() => checkLinks(places, [edge, edge]), /Invalid/);
   assert.throws(
