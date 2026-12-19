@@ -42,6 +42,9 @@ describe("Navbar public front door", () => {
           .getAllByRole("group")
           .map((node) => node.getAttribute("aria-label")),
       ).toEqual([
+        "Territorio e ambiente",
+        "Mobilità e sicurezza",
+        "Atti ed elezioni",
         "Decisioni",
         "Spesa e progetti",
         "Comune e risultati",
