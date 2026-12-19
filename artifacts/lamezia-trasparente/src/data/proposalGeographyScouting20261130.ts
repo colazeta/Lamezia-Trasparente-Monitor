@@ -1,5 +1,14 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+"sanita-organici-specialistica-fdi-lamezia-2026": {
+  "label": "Ospedale Giovanni Paolo II e servizi sanitari territoriali di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "La richiesta interessa il presidio e i servizi territoriali, non un singolo punto; nessun perimetro o coordinate. Fonte: https://www.lameziaterme.it/sanita-lametina-fdi-piu-personale-servizi-per-ospedale-territorio/"
+},
 "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026": {
   "label": "Territorio lametino (misura dell’Ambito Territoriale Sociale)",
   "scope": "citywide",
