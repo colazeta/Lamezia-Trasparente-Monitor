@@ -535,6 +535,13 @@ Poiché l'ordine del giorno ufficiale non è stato acquisito, la scheda espone i
 - LameziaInforma riprende la stessa comunicazione già pubblicata da il Lametino e LameziaTerme.it e successivamente da Calabria News 24. Le quattro pagine sono conservate come collegamenti editoriali distinti per attribuzione e tracciabilità, ma non costituiscono quattro conferme indipendenti.
 - Nessuna fonte editoriale valorizza o modifica data, ora, ordine del giorno, stato, `liveStreaming` o `recording` ufficiali e nessuna certifica costituzione, completezza, presenze, votazioni, decisioni o risultati. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione; la finestra di ricerca resta aperta fino a sette giorni dopo la data ufficiale.
 
+### Human Decision Ledger — I Commissione del 21 dicembre
+
+- Parallel Search ha individuato la copertura del 18 dicembre sul potenziamento della Polizia Locale. Sono state verificate direttamente la [pagina istituzionale della Prefettura di Catanzaro](https://prefettura.interno.gov.it/it/prefetture/catanzaro/notizie/sicurezza-urbana), aggiornata alle 13:13, e la [pagina originale di City One](https://cityonelamezia.it/2026/12/18/oltre-125-mila-euro-per-il-potenziamento-dei-corpi-di-polizia-locale-dei-comuni-di-lamezia-e-catanzaro/).
+- La Prefettura documenta per Lamezia 55.411,91 euro e due assunzioni a tempo determinato, di cui una a tempo parziale, per dodici mesi. Questi elementi riguardano il tema della carenza di organico indicato nell'ordine del giorno ufficiale della I Commissione; i due collegamenti sono quindi classificati `agenda_item`.
+- Nessuna delle due pagine identifica la I Commissione o la seduta del 21 dicembre. City One riprende la comunicazione della Prefettura e non costituisce una conferma indipendente. I collegamenti non provano iscrizione, costituzione, svolgimento, completezza, presenze, trattazione, decisioni, votazioni o risultati.
+- I campi ufficiali restano fondati esclusivamente sulla pubblicazione Albo 2026/4187 e sul relativo allegato. La nuova fonte istituzionale di contesto non valorizza o modifica data, ora, agenda, stato, `liveStreaming` o `recording`; non sono emersi contenuti audiovisivi associabili con sufficiente precisione e la finestra di ricerca resta aperta.
+
 ## Limiti residui
 
 - L'export corrente dell'Albo non è un archivio storico completo.
