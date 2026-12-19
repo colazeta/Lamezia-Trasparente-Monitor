@@ -14,6 +14,7 @@ export type SpatialAtlasStatus = "active" | "thematic" | "planned";
 
 export type SpatialLayerGroup =
   | "reference"
+  | "mobility"
   | "population"
   | "legality"
   | "public-investment"
@@ -27,6 +28,8 @@ export type SpatialGeometryType = SpatialGeometry["type"];
 export type SpatialLayerId =
   | "electoral-estimates-2025-v01"
   | "municipal-boundary"
+  | "cycleways"
+  | "injury-road-segments"
   | "census-sections"
   | "confiscated-assets"
   | "public-works"
@@ -136,6 +139,38 @@ export const SPATIAL_LAYER_REGISTRY: SpatialLayerDefinition[] = [
       "La fotografia ANBSC corrente espone coordinate comunali, non posizioni dei singoli beni: questi record restano esclusi dal layer puntuale.",
       "Mantenere la mappa Leaflet esistente finché il layer canonico non è validato nell'Atlante.",
     ],
+  },
+  {
+    id: "cycleways",
+    title: "Piste ciclabili mappate",
+    description: "Tratti censiti in OpenStreetMap, inclusi raccordi e lati paralleli.",
+    group: "mobility",
+    status: "existing",
+    atlasStatus: "thematic",
+    geometryTypes: ["LineString"],
+    allowedGeometryRoles: ["route"],
+    entityTypes: ["cycleway"],
+    sourceLabel: "© OpenStreetMap contributors · ODbL",
+    dataPath: "/ciclabilita/rete.geojson",
+    defaultVisible: false,
+    publicationRule: "Solo geometrie OSM incluse nel conteggio delle piste. Escludere esempi, ipotesi e progetti.",
+    caveats: ["Apertura e continuità da verificare."],
+  },
+  {
+    id: "injury-road-segments",
+    title: "Tratti con incidenti",
+    description: "Chilometri con incidenti con lesioni nel 2023–2025 su A2, SS 18 e SS 280.",
+    group: "mobility",
+    status: "existing",
+    atlasStatus: "thematic",
+    geometryTypes: ["MultiLineString"],
+    allowedGeometryRoles: ["route"],
+    entityTypes: ["road_segment"],
+    sourceLabel: "ACI–ISTAT · LIS 2023–2025",
+    dataPath: "/ciclabilita/confronto.json",
+    defaultVisible: false,
+    publicationRule: "Solo tratti aggregati con almeno un incidente con lesioni. Nessuna posizione di singoli eventi.",
+    caveats: ["Copertura parziale, tutti i veicoli. I conteggi non misurano il rischio per transito."],
   },
   {
     id: "electoral-estimates-2025-v01",

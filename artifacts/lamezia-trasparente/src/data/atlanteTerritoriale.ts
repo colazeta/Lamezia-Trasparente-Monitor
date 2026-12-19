@@ -996,14 +996,15 @@ export function getAvailableIndicators(collection: AtlanteFeatureCollection) {
   );
 }
 
+const percentageFormat = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
+const valueFormat = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 2 });
+
 export function formatAtlanteValue(value: number | null, unitLabel: string) {
   if (value === null) {
     return "dato non disponibile";
   }
 
-  const formatted = new Intl.NumberFormat("it-IT", {
-    maximumFractionDigits: unitLabel === "%" ? 1 : 2,
-  }).format(value);
+  const formatted = (unitLabel === "%" ? percentageFormat : valueFormat).format(value);
 
   return unitLabel === "%" ? `${formatted}%` : `${formatted} ${unitLabel}`;
 }
