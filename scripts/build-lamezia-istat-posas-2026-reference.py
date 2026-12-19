@@ -10,15 +10,22 @@ from datetime import date
 from pathlib import Path
 
 ENTRY = "POSAS_2026_it_079_Catanzaro.csv"
-REGION_SHA = "9a18862b261f6355ad952b25722022f00a499c4c092614b515dc9a4739920048"
-HEADER = ["Codice comune", "Comune", "Età", "Totale maschi", "Totale femmine", "Totale"]
+REGION_SHA = "373250f81399b8b5c590f6abadd218a9a5e186c3d37998f905950e8fcb0f37ff"
+HEADER = [
+    "Codice comune", "Comune", "Età", "Celibi", "Coniugati", "Divorziati", "Vedovi",
+    "Uniti civilmente", "Maschi già in unione civile (per scioglimento unione)",
+    "Maschi già in unione civile (per decesso del partner)", "Totale maschi",
+    "Nubili", "Coniugate", "Divorziate", "Vedove", "Unite civilmente",
+    "Femmine già in unione civile (per scioglimento unione)",
+    "Femmine già in unione civile (per decesso del partner)", "Totale femmine", "Totale",
+]
 SOURCE = "https://demo.istat.it/data/posas/POSAS_2026_it_079_Catanzaro.zip"
 GENERATED = Path(__file__).resolve().parents[1] / "artifacts/lamezia-trasparente/src/data/generated"
 
 
 def aggregate(raw, crosscheck):
     rows = csv.reader(io.StringIO(raw.decode("utf-8-sig")), delimiter=";")
-    if next(rows, []) != ["Popolazione residente per età e sesso al 1° gennaio 2026 (stima)"]:
+    if next(rows, []) != ["Popolazione residente per età, sesso e stato civile al 1° gennaio 2026"]:
         raise ValueError("unexpected POSAS reference year or method")
     if next(rows, []) != HEADER:
         raise ValueError("unexpected POSAS columns")
@@ -26,9 +33,11 @@ def aggregate(raw, crosscheck):
     for row in rows:
         if not row or row[0] != "079160":
             continue
-        if len(row) != 6 or row[1] != "Lamezia Terme" or not all(v.isascii() and v.isdigit() for v in row[2:]):
+        if len(row) != len(HEADER) or row[1] != "Lamezia Terme" or not all(v.isascii() and v.isdigit() for v in row[2:]):
             raise ValueError("invalid row for Lamezia Terme")
-        age, male, female, total = map(int, row[2:])
+        age, male, female, total = map(int, (row[2], row[10], row[18], row[19]))
+        if sum(map(int, row[3:10])) != male or sum(map(int, row[11:18])) != female:
+            raise ValueError("unreconciled civil-status totals")
         if age in ages or age not in [*range(101), 999] or male + female != total:
             raise ValueError("duplicate or unreconciled age row")
         ages[age] = (male, female, total)
@@ -62,11 +71,11 @@ def main():
             raise ValueError("unexpected POSAS archive contents")
         raw = source.read(entries[0])
     reference = json.loads((GENERATED / "lameziaIstatResidentsReference.json").read_text())
-    matches = [r for r in reference["observations"] if r["year"] == 2026 and r["observationStatus"] == "e"]
+    matches = [r for r in reference["observations"] if r["year"] == 2026 and r["observationStatus"] is None]
     if len(matches) != 1:
-        raise ValueError("missing independent ISTAT estimate")
+        raise ValueError("missing matching independently verified ISTAT observation")
     counts, bands = aggregate(raw, matches[0]["residents"])
-    answer = dict(schemaVersion=1, year=2026, municipalityCode="079160", observationStatus="estimated",
+    answer = dict(schemaVersion=1, year=2026, municipalityCode="079160", observationStatus="unspecified",
                   dataSource="ISTAT, Demo – POSAS", sourceUrl=SOURCE,
                   metadataUrl="https://demo.istat.it/app/?a=2026&i=POS&l=it",
                   licence="CC BY 4.0", licenceUrl="https://creativecommons.org/licenses/by/4.0/",

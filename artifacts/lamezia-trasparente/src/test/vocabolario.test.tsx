@@ -132,6 +132,84 @@ describe("Vocabolario lametino", () => {
       "pioggia",
     );
   });
+  it("keeps each spelling of sindaco with its own Nicastro poem and page", () => {
+    const mayor = wordById.get("sindicu")!;
+    for (const [spelling, id, page] of [
+      ["Sindicu", "tasse", 69],
+      ["Sindacu", "cerio", 70],
+    ] as const) {
+      expect(view("area=nicastro&q=" + spelling).selected).toBe(mayor);
+      const poem = readings.find((text) => text.id === id)!;
+      const attestation = formsIn(poem, mayor);
+      expect(attestation.map((f) => f.spelling)).toEqual([spelling]);
+      expect(sourceUrl(attestation[0])).toMatch(
+        new RegExp("#page=" + page + "$"),
+      );
+    }
+    expect(view("area=nicastro&q=consiglio+comunale").selected?.id).toBe(
+      "cunsigghiu-cumunali",
+    );
+  });
+  it("separates related meanings and filters the evidence for each spelling by area", () => {
+    expect(view("q=strina").results.map((r) => r.item.id)).toEqual(
+      expect.arrayContaining(["strina-canto", "strina-dono"]),
+    );
+    expect(
+      view("area=nicastro&q=strina").results.map((r) => r.item.id),
+    ).toContain("strina-canto");
+    expect(
+      view("area=nicastro&q=strina").results.map((r) => r.item.id),
+    ).not.toContain("strina-dono");
+    expect(view("q=fhari+caviali&area=sambiase").selected?.id).toBe(
+      "fhari-caviali",
+    );
+    expect(view("q=chiesa&area=nicastro").results[0].label).toBe("gghiasa");
+    expect(view("q=chiesa&area=sambiase").results[0].label).toBe("jiasa");
+    expect(view("area=confronti").results.map((r) => r.item.id)).toContain(
+      "mammama",
+    );
+    expect(
+      view("q=grispelli&vista=testi").results.map((r) => r.item.id),
+    ).toEqual(expect.arrayContaining(["natale-borelli", "vigilia"]));
+  });
+  it("shows a verb as written in the fable and its infinitive in the entry", () => {
+    const word = wordById.get("quazari")!;
+    const story = readings.find((t) => t.id === "favola-lupo")!;
+    expect(formsIn(story, word).map((f) => f.spelling)).toEqual(["quazandu"]);
+    expect(word.forms.find((f) => f.kind === "Glossa")?.spelling).toBe(
+      "quazàri",
+    );
+    expect(view("vista=testi&genere=Favola&q=quazandu").selected).toBe(story);
+    expect(view("q=quazari").selected).toBe(word);
+    expect(wordById.get("casu")?.compare).toBe("fhurmaggiu");
+  });
+  it("links synonyms without inferring multiple towns from two words in one fable", () => {
+    const comparisons = view("area=confronti").results.map((r) => r.item.id);
+    expect(comparisons).not.toContain("casu");
+    expect(comparisons).not.toContain("fhurmaggiu");
+    show("voce=casu");
+    const article = within(screen.getByRole("article"));
+    fireEvent.click(
+      article.getByRole("button", { name: /Altra parola per .*fhurmaggiu/ }),
+    );
+    expect(window.location.search).toBe("?voce=fhurmaggiu");
+  });
+  it("navigates both ways between the gift and the song called strina", () => {
+    show("voce=strina-dono");
+    const article = within(screen.getByRole("article"));
+    fireEvent.click(
+      article.getByRole("button", {
+        name: /Altro significato di strina.*canto/,
+      }),
+    );
+    expect(window.location.search).toBe("?voce=strina-canto");
+    fireEvent.click(
+      article.getByRole("button", {
+        name: /Altro significato di strina.*dono/,
+      }),
+    );
+    expect(window.location.search).toBe("?voce=strina-dono");
+  });
   it("keeps a place mentioned in a text distinct from where a form was attested", () => {
     expect(view("area=confronti").results.map((r) => r.item.id)).toEqual(
       expect.arrayContaining(["atu", "ninnu", "picirillo", "funilla"]),
@@ -303,7 +381,13 @@ describe("Vocabolario lametino", () => {
       ).toHaveTextContent(reading.title);
     }
   });
-  it.each(["voce=atu", "testo=borelli", "testo=rosa-costabile"])(
+  it.each([
+    "voce=sindicu",
+    "testo=natale-borelli",
+    "voce=atu",
+    "testo=borelli",
+    "testo=rosa-costabile",
+  ])(
     "passes axe checks for %s",
     async (q) => {
       const { container } = show(q);

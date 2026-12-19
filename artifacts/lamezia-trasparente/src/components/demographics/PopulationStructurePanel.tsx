@@ -189,15 +189,15 @@ export function PopulationStructurePanel() {
         <CardHeader>
           <CardTitle>Residenti per età e sesso al 1° gennaio {year}</CardTitle>
           <CardDescription>
-            Stima ISTAT per Lamezia Terme. L’archivio delle revisioni non fornisce
-            questa serie; l’estratto non include altri anni.
+            Estratto ISTAT per Lamezia Terme. La fonte non indica lo stato del dato.
+            L’archivio delle revisioni non fornisce questa serie; l’estratto non include altri anni.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm">Totale: <strong>{formatPeople(counts.total)} residenti</strong></p>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm tabular-nums">
-              <caption className="sr-only">Residenti per fascia d’età e sesso, stima ISTAT {year}</caption>
+              <caption className="sr-only">Residenti per fascia d’età e sesso, estratto ISTAT {year}</caption>
               <thead>
                 <tr className="border-b">
                   <th scope="col" className="py-2 pr-2">Età</th>
