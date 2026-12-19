@@ -20,6 +20,19 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261128 = [
     "status": "proposta_emersa",
     "linkedActs": [],
     "verificationNote": "La nota del 27 settembre è attribuita all’ufficio comunicazione dell’associazione; il 20 novembre viene annunciata la scultura e il 27 novembre il confronto del 28 a Falerna. L'autorizzazione museale e la commissione dell’opera sono riferite dal promotore, senza atto originale. Il comunicato del 30 novembre documenta il confronto svoltosi a Falerna e la presentazione della scultura, commissionata ad Antonio Pujia Veneziano. L’esposizione temporanea a Falerna precede la consegna programmata a SACAL. Ornella Fado ha proposto un’ulteriore riproduzione al JFK; è un contributo di un soggetto distinto, non una nuova misura assunta dall’associazione. I rappresentanti istituzionali intervenuti hanno espresso apprezzamento per il metodo dei MID, non un provvedimento di accettazione, riconoscimento o collocazione. Nessuna consegna, accettazione di SACAL, installazione nello scalo lametino o inserimento ufficiale nei MID verificati. Competenza non valutata. Il 4 dicembre Claudio Guarascio ha chiesto al sindaco di valutare con il British Museum una mostra temporanea a Lamezia dei reperti del Tesoro di Sant’Eufemia. È un appello distinto dalla proposta della scultura per SACAL. Non risultano verificati contatti istituzionali, una richiesta formale di prestito, un assenso o date.",
+    "historicalContext": {
+      "note": "Un precedente: nel novembre 1998 il Museo Archeologico Lametino ospitò la mostra «Il tesoro di Santa Eufemia. Gioielli lametini al British Museum», con un rientro temporaneo di reperti. L’appello del 2026 non documenta un nuovo prestito approvato.",
+      "sources": [
+        {
+          "label": "Revue des études grecques · Scheda del catalogo, n. 352",
+          "url": "https://www.persee.fr/doc/reg_0035-2039_2002_num_115_1_4485?pageId=T1_294"
+        },
+        {
+          "label": "Fame di Sud · Il rientro temporaneo del 1998",
+          "url": "https://www.famedisud.it/dalla-calabria-al-british-museum-lo-splendore-del-tesoro-di-santeufemia/"
+        }
+      ]
+    },
     "evidenceLevel": "fonte_stampa",
     "firstSeen": "2026-09-27",
     "lastUpdated": "2026-12-04",
