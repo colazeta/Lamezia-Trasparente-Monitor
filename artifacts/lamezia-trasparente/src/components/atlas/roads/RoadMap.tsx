@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { journeyCamera } from "@/lib/spatial/atlasJourney";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CircleMarker,
   MapContainer,
@@ -178,9 +179,13 @@ function Background() {
 
 function ZoomTo({ bounds }: { bounds: LatLngTuple[] }) {
   const map = useMap();
+  const firstBounds = useRef(bounds);
+  const [center] = useState(journeyCamera);
   useEffect(() => {
+    const incoming = center && firstBounds.current === bounds;
     function fit() {
       map.invalidateSize();
+      if (incoming) return;
       if (bounds.length)
         map.fitBounds(latLngBounds(bounds), {
           padding: [26, 26],
@@ -189,10 +194,11 @@ function ZoomTo({ bounds }: { bounds: LatLngTuple[] }) {
         });
     }
     fit();
+    if (incoming) map.setView([center[0], center[1]], center[2], { animate: false });
     const observer = new ResizeObserver(fit);
     observer.observe(map.getContainer());
     return () => observer.disconnect();
-  }, [bounds, map]);
+  }, [bounds, map, center]);
   return (
     <button
       type="button"

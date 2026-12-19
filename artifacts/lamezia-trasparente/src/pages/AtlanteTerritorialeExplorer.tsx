@@ -1,3 +1,4 @@
+import { returnCache, type AtlasJourney } from "@/lib/spatial/atlasJourney";
 import { Link } from "wouter";
 import { calendarPath, storiesInLocality } from "@/lib/civicCalendar";
 import {
@@ -183,6 +184,14 @@ function jumpToAtlasPart(id: string) {
   part.scrollIntoView?.({ block: "start" });
 }
 
+const censusCache = returnCache<AtlanteLoadedLayer>();
+function returningLayer(): LoadState {
+  const layer = censusCache.read();
+  return layer
+    ? { status: "ready", layer, message: null }
+    : { status: "loading", layer: null, message: null };
+}
+
 export function AtlanteTerritoriale({
   pilot = false,
 }: { pilot?: boolean } = {}) {
@@ -200,11 +209,7 @@ export function AtlanteTerritoriale({
   const [visibleLayerIds, setVisibleLayerIds] = useState<string[]>(
     () => initial.layers,
   );
-  const [loadState, setLoadState] = useState<LoadState>({
-    status: "loading",
-    layer: null,
-    message: null,
-  });
+  const [loadState, setLoadState] = useState<LoadState>(returningLayer);
   const [selectedIndicatorId, setSelectedIndicatorId] = useState<string | null>(
     initial.indicator,
   );
@@ -224,11 +229,13 @@ export function AtlanteTerritoriale({
       : null;
 
   useEffect(() => {
+    if (loadState.status !== "loading") return;
     let cancelled = false;
-
+    censusCache.clear();
     loadAtlanteLayer()
       .then((layer) => {
         if (!cancelled) {
+          if (layer.dataStatus === "official") censusCache.save(layer);
           setLoadState({ status: "ready", layer, message: null });
         }
       })
@@ -246,7 +253,7 @@ export function AtlanteTerritoriale({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [loadState.status]);
 
   const layer = loadState.status === "ready" ? loadState.layer : null;
   const collection = layer?.collection ?? null;
@@ -341,6 +348,7 @@ export function AtlanteTerritoriale({
               focusConfiscatedAssetId={focusConfiscatedAssetId}
               isDetailOpen={isDetailOpen}
               metadata={metadata}
+              onClearSection={() => setSelectedSectionId(null)}
               onCloseDetail={() => setDetailOpen(false)}
               onIndicatorSelect={setSelectedIndicatorId}
               onLayerVisibilityChange={setLayerVisibility}
@@ -567,6 +575,7 @@ function MapExplorer({
   focusConfiscatedAssetId,
   isDetailOpen,
   metadata,
+  onClearSection,
   onCloseDetail,
   onIndicatorSelect,
   onLayerVisibilityChange,
@@ -591,6 +600,7 @@ function MapExplorer({
   focusConfiscatedAssetId: string | null;
   isDetailOpen: boolean;
   metadata: AtlanteLayerMetadata;
+  onClearSection: () => void;
   onCloseDetail: () => void;
   onIndicatorSelect: (indicatorId: string) => void;
   onLayerVisibilityChange: (layerId: string, visible: boolean) => void;
@@ -627,6 +637,12 @@ function MapExplorer({
   }
   const shell = useAtlasShell({
     edition: "territory",
+    departure: dataStatus === "official" ? (): AtlasJourney => ({
+      search: new URL(shareUrl()).search,
+      panel: shell.panel,
+      focus: visibleCenter.current?.() ?? camera.current,
+      carry: true,
+    }) : undefined,
     detail: hasDetail,
     onCloseDetail: closeDetails,
     initialTab: initial.layers.includes("census-sections")
@@ -655,13 +671,17 @@ function MapExplorer({
     features.filter((f) => getSectionId(f) === id),
   );
   const camera = useRef<AtlasCamera | null>(initial.camera);
+  const visibleCenter = useRef<(() => AtlasCamera | null) | null>(null);
   const [focusBounds, setFocusBounds] = useState<LatLngBoundsExpression | null>(
     null,
   );
   const [focusLabel, setFocusLabel] = useState("");
+  const restoredPlace = useRef(initial.camera ? civic.selectedId : "");
   useEffect(() => {
-    if (civic.selected) setFocusBounds(civicBounds(civic.selected));
-  }, [civic.selected]);
+    if (civic.selectedId !== restoredPlace.current) restoredPlace.current = "";
+    if (civic.selected && !restoredPlace.current)
+      setFocusBounds(civicBounds(civic.selected));
+  }, [civic.selectedId, civic.selected]);
   const [place, setPlace] = useState<string | null>(
     initial.place &&
       features.some(
@@ -839,6 +859,7 @@ function MapExplorer({
   }
 
   const chooseCivic = (id: string) => {
+    if (id) onClearSection();
     setFocusLabel("");
     setPlace(null);
     onCloseDetail();
@@ -867,6 +888,7 @@ function MapExplorer({
     setFocusBounds(null);
     setFocusLabel("");
     setPlace(null);
+    onClearSection();
     setResetSignal((v) => v + 1);
     closeDetails();
   };
@@ -974,6 +996,7 @@ function MapExplorer({
                 const areas = features.filter(
                   (f) => f.properties?.istat_location_2021?.loc21_id === code,
                 );
+                onClearSection();
                 setPlace(code);
                 setTab("Esplora");
                 if (panelBody.current) panelBody.current.scrollTop = 0;
@@ -991,6 +1014,7 @@ function MapExplorer({
                   chooseCivic(road.id);
                   return;
                 }
+                onClearSection();
                 setPlace(null);
                 setFocusLabel(
                   street.name + " · inquadratura indicativa ANNCSU",
@@ -1315,6 +1339,7 @@ function MapExplorer({
             resetSignal={resetSignal}
             initial={initial.camera}
             camera={camera}
+            visibleCenter={visibleCenter}
             focusBounds={focusBounds}
             panel={panel}
             detail={hasDetail}
@@ -1756,6 +1781,7 @@ function MapViewResetter({
   resetSignal,
   initial,
   camera,
+  visibleCenter,
   focusBounds,
   panel,
   detail,
@@ -1764,11 +1790,27 @@ function MapViewResetter({
   resetSignal: number;
   initial: AtlasCamera | null;
   camera: React.MutableRefObject<AtlasCamera | null>;
+  visibleCenter: React.MutableRefObject<(() => AtlasCamera | null) | null>;
   focusBounds: LatLngBoundsExpression | null;
   panel: boolean;
   detail: boolean;
 }) {
   const map = useMap();
+  // Specialist maps do not share the floating panels. Capture the geographic
+  // centre of the unobstructed area only when the switcher opens.
+  useEffect(() => {
+    visibleCenter.current = () => {
+      if (!map.containerPointToLatLng || !map.getSize) return camera.current;
+      const size = map.getSize();
+      const { paddingTopLeft: a, paddingBottomRight: b } = atlasPadding(size, panel, detail, true);
+      const point = map.containerPointToLatLng([
+        (size.x + a[0] - b[0]) / 2,
+        (size.y + a[1] - b[1]) / 2,
+      ]);
+      return [point.lat, point.lng, map.getZoom()];
+    };
+    return () => { visibleCenter.current = null; };
+  }, [map, panel, detail, camera, visibleCenter]);
   const previous = useRef({ panel, detail, resetSignal, focusBounds });
   const first = useRef(true);
   useEffect(() => {
