@@ -4,6 +4,12 @@
 
 La ricerca parte da una domanda familiare. Come si diceva a casa tua e in quale occasione? Una scheda raccoglie le forme documentate di una parola in una particolare accezione. Si può partire anche dall’italiano, da una grafia senza accenti oppure dai testi in cui la parola compare.
 
+## Consultazione
+
+La home introduce il confronto tra *atu* e *autu*. Nella pagina del Vocabolario si può scegliere una voce o un testo a caso fra i risultati filtrati. I nomi dei centri aprono le rispettive schede nell’Atlante. Il pulsante «Fonti» porta ai criteri di lettura e alla bibliografia senza perdere la ricerca.
+
+Le letture illustrate sono scelte dalla redazione tramite gli identificativi `rosa-costabile`, `vendemmia` e `trottole`. Titoli, autori, luoghi e conteggi vengono dal registro. Il panorama ispirato a Nicastro e le tre vignette sono illustrazioni decorative generate per questa pagina. Non hanno valore di ricostruzione storica o di fonte linguistica.
+
 ## Prima raccolta del 19 dicembre 2026
 
 Il registro comprende 71 voci, tra cui tre nomi di luogo, e 122 occorrenze registrate, incluse due grafie toponimiche da verificare. Le 20 schede di lettura comprendono 19 testi con attestazioni e un confronto con una poesia in italiano. I 25 riferimenti bibliografici includono due voci della stessa enciclopedia collaborativa. Si tratta di una selezione redazionale. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma.

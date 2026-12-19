@@ -236,6 +236,73 @@ describe("Vocabolario lametino", () => {
     fireEvent.click(screen.getByRole("button", { name: /Il toponimo/ }));
     expect(screen.getByRole("article")).toHaveTextContent("Da verificare");
   });
+  it("opens the matching page from the search keyboard without clearing filters", () => {
+    show("area=sambiase&q=autu");
+    fireEvent.keyDown(screen.getByRole("searchbox"), { key: "Enter" });
+    expect(window.location.search).toBe("?area=sambiase&q=autu&voce=atu");
+  });
+  it("opens a different random result within the selected area or genre", () => {
+    show("area=confronti&voce=atu");
+    const result = () => view(window.location.search);
+    fireEvent.click(screen.getByRole("button", { name: "Una voce a caso" }));
+    expect(result().comparisons).toBe(true);
+    expect(result().selected?.id).not.toBe("atu");
+    expect(result().unavailable).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: /^Testi/ }));
+    fireEvent.change(screen.getByLabelText("Genere del testo"), {
+      target: { value: "Filastrocca" },
+    });
+    const first = result().selected;
+    fireEvent.click(screen.getByRole("button", { name: "Un testo a caso" }));
+    expect(result().selected).not.toBe(first);
+    expect(result().genre).toBe("Filastrocca");
+    expect(result().unavailable).toBe(false);
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "coccinella" },
+    });
+    expect(
+      screen.getByRole("button", { name: "Un testo a caso" }),
+    ).toBeDisabled();
+  });
+  it("links each local form to its place and opens the bibliography without changing the selection", () => {
+    show("voce=atu");
+    const card = within(screen.getByRole("article"));
+    for (const name of ["Nicastro", "Sambiase"]) {
+      expect(
+        card.getByRole("link", { name: name + " nell’Atlante" }),
+      ).toHaveAttribute(
+        "href",
+        "/atlante-territoriale?luogo=quartiere%3A" + name.toLowerCase(),
+      );
+    }
+    expect(card.getByText("Da documentare")).toBeVisible();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Fonti " + Object.keys(sources).length,
+      }),
+    );
+    const guide = screen.getByText(/Come leggere il vocabolario/);
+    expect(guide).toHaveFocus();
+    expect(guide.closest("details")).toHaveAttribute("open");
+    fireEvent.click(screen.getByRole("button", { name: "Torna alla ricerca" }));
+    expect(guide.closest("details")).not.toHaveAttribute("open");
+    expect(screen.getByRole("searchbox")).toHaveFocus();
+    expect(window.location.search).toBe("?voce=atu");
+  });
+  it("opens all illustrated readings from their catalogue entries even when the previous search is empty", () => {
+    show("area=eufemia");
+    const shelf = within(
+      screen.getByRole("region", { name: "Dalle parole ai testi" }),
+    );
+    for (const id of ["rosa-costabile", "vendemmia", "trottole"]) {
+      const reading = readings.find((t) => t.id === id)!;
+      fireEvent.click(shelf.getByText(reading.title));
+      expect(window.location.search).toBe("?testo=" + id);
+      expect(
+        within(screen.getByRole("article")).getByRole("heading", { level: 2 }),
+      ).toHaveTextContent(reading.title);
+    }
+  });
   it.each(["voce=atu", "testo=borelli", "testo=rosa-costabile"])(
     "passes axe checks for %s",
     async (q) => {
