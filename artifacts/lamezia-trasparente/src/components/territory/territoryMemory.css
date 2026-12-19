@@ -417,3 +417,32 @@
 .tm-activity a svg {
   display: inline;
 }
+
+.tm-relations {
+  overflow-wrap: anywhere;
+}
+.tm-relations small {
+  display: block;
+  font-size: 0.83rem;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.5;
+}
+.tm-relations ul {
+  margin: 0.35rem 0;
+  padding: 0;
+  list-style: none;
+}
+.tm-relations li + li {
+  margin-top: 0.6rem;
+}
+.tm-relations button {
+  color: var(--ct-action);
+  padding-block: 0.4rem;
+  font-weight: 600;
+}
+.tm-profile .tm-relations small a {
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

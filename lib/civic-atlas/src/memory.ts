@@ -9,6 +9,7 @@ export const minimumResidents = 100;
 export const comparableBase = (weight: number) => weight + 1e-8 >= minimumUnits;
 
 export const territoryLevels = {
+  comune: "Comune",
   quartieri: "Quartieri",
   localita: "Località e frazioni ISTAT",
   sezioni: "Sezioni censuarie",
@@ -20,6 +21,7 @@ export const territoryLevels = {
 export type TerritoryLevel = keyof typeof territoryLevels;
 
 export function territoryLevel(place: GeoMatch): TerritoryLevel {
+  if(place.kind==="comune")return "comune";
   if (place.id.startsWith("sez:")) return "sezioni";
   if (place.id.startsWith("foglio:")) return "fogli";
   if (place.id.startsWith("loc:")) return "localita";

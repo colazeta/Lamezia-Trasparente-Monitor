@@ -1,3 +1,4 @@
+import { withPublicBasePath } from "@/lib/publicBasePath";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -230,6 +231,25 @@ function PressDigest({
 }: {
   articles: readonly CouncilSessionV0ContextArticle[];
 }) {
+  type HeadlineLinks = Record<
+    string,
+    { title: string; places: { id: string; label: string }[] }
+  >;
+  const [links, setLinks] = useState<HeadlineLinks>({});
+  useEffect(() => {
+    const request = new AbortController();
+    fetch(withPublicBasePath("/data/atlante-civico.articoli.json"), {
+      signal: request.signal,
+    })
+      .then(async (r) => (r.ok ? await r.json() : {}))
+      .then((data) => {
+        if (!request.signal.aborted && data) setLinks(data);
+      })
+      .catch(() => {
+        /* The source list is usable without the optional atlas. */
+      });
+    return () => request.abort();
+  }, []);
   const [publisher, setPublisher] = useState("");
   const [expanded, setExpanded] = useState(false);
   const publishers = [...new Set(articles.map((item) => item.publisher))].sort(
@@ -295,6 +315,23 @@ function PressDigest({
               >
                 {item.title} <ArrowUpRight size={15} aria-hidden="true" />
               </a>
+              {links[item.url]?.title === item.title &&
+                Array.isArray(links[item.url]?.places) && (
+                  <small className="block mt-1">
+                    Luoghi citati nel titolo ·{" "}
+                    {links[item.url].places.map(({ id, label }) => (
+                      <a
+                        key={id}
+                        className="mr-2 underline"
+                        href={withPublicBasePath(
+                          `/temi?luogo=${encodeURIComponent(id)}`,
+                        )}
+                      >
+                        {label}
+                      </a>
+                    ))}
+                  </small>
+                )}
             </div>
             <ContextNote item={item} />
           </li>

@@ -12,7 +12,7 @@ import type {
   CivicRecord,
 } from "./types";
 
-export const civicAtlasVersion = "1+geo.4+" + CIVIC_CLASSIFICATION_VERSION;
+export const civicAtlasVersion = "1+geo.5+" + CIVIC_CLASSIFICATION_VERSION;
 
 const unique = <T>(values: T[]) => [...new Set(values)];
 

@@ -1,5 +1,15 @@
+import { articlePlaces } from "../../../lib/civic-atlas/src/article-places";
+import { buildPlaceGraph } from "../../../lib/civic-atlas/src/place-graph";
+import { councilSessionV0ReviewedRecords } from "../src/data/councilSessionV0Reviewed";
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import {
+  buildStreetAreaIndex,
+  addCadastralContexts,
+  type SpatialResult,
+} from "../../../lib/civic-atlas/src/street-areas";
+import { collectStreetSpatialEvidence } from "../../../lib/civic-atlas/src/street-spatial.mjs";
+import { createHash } from "node:crypto";
 import snapshot from "../../../data/public/canonical/civic-snapshot.json";
 import { assertCivicPublicSnapshot } from "@workspace/publication-standardisation/canonical-public";
 import { buildCivicIndex } from "../../../lib/civic-atlas/src/index";
@@ -26,7 +36,7 @@ const rows = [...acts, ...civicSessions()];
 const index = buildCivicIndex(rows, edition.body_hash);
 // Exact public landmarks only. A navigation envelope or a centroid is never
 // sufficient for attribution to a census polygon.
-const polygons = JSON.parse(
+const censusGeometry = JSON.parse(
   readFileSync(
     new URL(
       "../../../data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
@@ -34,7 +44,8 @@ const polygons = JSON.parse(
     ),
     "utf8",
   ),
-).features;
+);
+const polygons = censusGeometry.features;
 index.population = populationContext(polygons);
 const streetCounts = new Map<string, number>();
 for (const place of registeredPlaces()) {
@@ -65,6 +76,39 @@ for (const p of Object.values(index.places)) {
     assert(index.places["foglio:" + sheetId], "Foglio non censito " + sheetId);
   index.places[p.id] = { ...p, sectionId: section?.slice(4), sheetId };
 }
+// Complete municipal register audit; the private working coordinates never
+// enter either public projection. Reject unreviewed changes to pinned inputs.
+function verifiedInput(path: string, expected?: string) {
+  const text = readFileSync(
+    new URL("../../../" + path, import.meta.url),
+    "utf8",
+  );
+  if (expected && createHash("sha256").update(text).digest("hex") !== expected)
+    throw Error("Unreviewed source edition: " + path);
+  return text;
+}
+const streetSpatial = collectStreetSpatialEvidence(
+  verifiedInput(
+    "data/raw/geo/anncsu_lamezia_stradario_20260602.csv",
+    "90761af2032c1d1139517bb8f7f6f07da793a5d009c9d8ec2b0745509889d6e5",
+  ),
+  verifiedInput(
+    "data/raw/geo/anncsu_lamezia_indirizzario_20260602.csv",
+    "fb2941b1442c494402cb9e23653ee16ef0772d409353bfb3a57af4984522947e",
+  ),
+  verifiedInput(
+    "data/interim/qa/anncsu_coordinate_suspect_points_2025.csv",
+    "185b2e98cbe8b0135130bba92bb4c2d2cfdc1002ff2f71522194af364017a008",
+  ),
+  censusGeometry,
+  JSON.parse(
+    verifiedInput("artifacts/lamezia-trasparente/src/data/casa/fogli.json"),
+  ),
+  verifiedInput("data/interim/geo/anncsu_electoral_street_crosswalk_2025.csv"),
+) as SpatialResult;
+addCadastralContexts(index.places);
+index.streetAreas = buildStreetAreaIndex(index.places, streetSpatial);
+console.log("Copertura stradario e quartieri", index.streetAreas.coverage);
 const ids = new Set<string>();
 for (const row of index.records) {
   for (const key of [row.id, ...(row.aliases ?? [])]) {
@@ -98,6 +142,28 @@ const emit = (ext: string, value: unknown) =>
     new URL("../public/data/atlante-civico." + ext, import.meta.url),
     JSON.stringify(value) + "\n",
   );
+Object.assign(index, buildPlaceGraph(index.places));
+index.articleIndex = articlePlaces(
+  councilSessionV0ReviewedRecords,
+  index.places,
+);
+console.log("Menzioni nei titoli", index.articleIndex.coverage);
+// Session pages only need the handful of matching URLs, not the full atlas.
+emit(
+  "articoli.json",
+  Object.fromEntries(
+    index.articleIndex.articles.map((a) => [
+      a.url,
+      {
+        title: a.title,
+        places: a.mentions.map(({ id }) => ({
+          id,
+          label: index.places[id].label,
+        })),
+      },
+    ]),
+  ),
+);
 emit("json", index);
 emit("jsonld", civicGraph(index));
 console.log("Atlante civico", {

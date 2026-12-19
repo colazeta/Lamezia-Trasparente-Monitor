@@ -1,4 +1,9 @@
-import { useMemo } from "react";
+import { PlaceConnections } from "./PlaceConnections";
+import { useMemo, useState } from "react";
+import {
+  cadastralContexts,
+  electoralSource,
+} from "../../../../../lib/civic-atlas/src/street-areas";
 import { Link } from "wouter";
 import {
   ArrowUpRight,
@@ -41,6 +46,7 @@ import {
 } from "./display";
 
 export function ReadingGuide({ index }: { index: CivicIndex }) {
+  const coverage = index.streetAreas?.coverage;
   return (
     <details className="tm-guide">
       <summary>Come leggere gli indicatori</summary>
@@ -72,6 +78,18 @@ export function ReadingGuide({ index }: { index: CivicIndex }) {
         livello pesa un terzo in ciascuna. Le quote si ricalcolano con i filtri.
         La ricerca del nome di un’area cambia solo le righe visibili.
       </p>
+      {coverage && (
+        <p>
+          <b>Copertura dello stradario.</b> Su {num(coverage.roads)} strade e
+          piazze dell’edizione ANNCSU, {num(coverage.documentedRoads)} hanno un
+          riferimento territoriale in un documento,{" "}
+          {num(coverage.spatialOnlyRoads)} solo un riscontro geografico dagli
+          accessi e per {num(coverage.unresolvedRoads)} manca un collegamento
+          verificabile. Le altre {num(coverage.otherRoadProfiles)} schede
+          stradali dell’Atlante provengono da fonti diverse e sono escluse da
+          questo calcolo. I collegamenti non incidono sugli indicatori.
+        </p>
+      )}
       <p>
         <b>Residenti.</b> A parità di livello consideriamo le sole aree con
         popolazione positiva osservata nel 2023. Le località nominate escludono
@@ -394,6 +412,191 @@ type PanelProps = {
   query: URLSearchParams;
   open: (key: MemoryGroup) => void;
 };
+function StreetAreas({
+  index,
+  place,
+  query,
+}: {
+  index: CivicIndex;
+  place: GeoMatch;
+  query: URLSearchParams;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  if (!index.streetAreas) return null;
+  const isRegistered = place.id.startsWith("anncsu:");
+  const isArea =
+    ["quartiere", "frazione", "localita"].includes(place.kind) ||
+    /^(catasto:|sez:)/.test(place.id);
+  if (!isRegistered && place.kind === "strada")
+    return (
+      <p className="tm-guide">
+        Questa scheda proviene da un’altra fonte. Non è associata a un codice
+        dello stradario ANNCSU del 2 giugno 2026.
+        {place.sourceUrl && <a href={place.sourceUrl}> Vedi la fonte</a>}
+      </p>
+    );
+  if (!isRegistered && !isArea) return null;
+  const groups = new Map<string, typeof index.streetAreas.associations>();
+  for (const a of index.streetAreas.associations) {
+    const other =
+      a.odonymId === place.id
+        ? a.areaId
+        : a.areaId === place.id
+          ? a.odonymId
+          : null;
+    if (other) groups.set(other, [...(groups.get(other) ?? []), a]);
+  }
+  const entries = [...groups].sort(
+    ([a, left], [b, right]) =>
+      Number(left.every((row) => row.support)) -
+        Number(right.every((row) => row.support)) ||
+      index.places[a].label.localeCompare(index.places[b].label, "it") ||
+      a.localeCompare(b),
+  );
+  const { ambiguousLabels, spatial } = index.streetAreas;
+  const homonyms = isRegistered
+    ? ambiguousLabels?.[place.sourceLabel ?? place.label]
+    : undefined;
+  const disposition = spatial?.dispositions.find(
+    (d) => d.odonymId === place.id,
+  )?.status;
+  const reasons: Record<string, string> = {
+    "no-registered-access": "Lo stradario non riporta accessi per questa voce.",
+    "no-eligible-position":
+      "Le posizioni disponibili non superano i controlli di qualità.",
+    "no-unambiguous-polygon":
+      "Le posizioni non individuano un’area con sufficiente certezza.",
+    "disconnected-positions":
+      "Gli accessi formano gruppi distanti senza un’area comune verificabile.",
+  };
+  const named = index.streetAreas.spatial?.references.named.find(
+    (x) => x.odonymId === place.id,
+  );
+  const electoral = index.streetAreas.spatial?.references.electoral.find(
+    (x) => x.odonymId === place.id,
+  );
+  const contexts = index.placeLinks
+    ? []
+    : Object.entries(cadastralContexts).filter(
+        ([, c]) => c.historicalArea === place.id,
+      );
+  const labels = {
+    "declared-locality": "Località dichiarata",
+    "service-context": "Contesto di servizio",
+    "document-context": "Contesto documentale",
+    "cadastral-section-context": "Accessi nella sezione catastale",
+    "statistical-locality-context": "Accessi nella località ISTAT",
+    "census-section-context": "Accessi nella sezione censuaria",
+  };
+  return (
+    <details className="tm-guide">
+      <summary>
+        Stradario e territorio ·{" "}
+        {countLabel(groups.size, "collegamento", "collegamenti")}
+      </summary>
+      <p>
+        Ogni fonte descrive un contesto. I collegamenti non delimitano quartieri
+        o tratti di strada e non aggiungono atti ai conteggi.
+      </p>
+      {homonyms && (
+        <p>
+          Più voci hanno questo nome. Stai consultando il codice ANNCSU{" "}
+          {place.id.slice(7)}.
+          {homonyms
+            .filter((id) => id !== place.id)
+            .map((id) => (
+              <Link key={id} href={profileUrl(query, id)}>
+                {" "}
+                Vedi anche il codice {id.slice(7)}
+              </Link>
+            ))}
+        </p>
+      )}
+      {contexts.map(
+        ([id, c]) =>
+          index.places[id] && (
+            <p key={id}>
+              <Link href={profileUrl(query, id)}>
+                {c.label} · esplora lo stradario catastale
+              </Link>
+            </p>
+          ),
+      )}
+      {!groups.size && (
+        <p>Nessuna associazione nello stradario per questa scheda.</p>
+      )}
+      {disposition && reasons[disposition] && <p>{reasons[disposition]}</p>}
+      {entries
+        .slice(0, expanded ? entries.length : 20)
+        .map(([id, evidence]) => (
+          <div key={id} style={{ marginTop: "0.85rem" }}>
+            <Link
+              href={profileUrl(query, id)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.3rem",
+              }}
+            >
+              {index.places[id].label}
+              {ambiguousLabels?.[
+                index.places[id].sourceLabel ?? index.places[id].label
+              ]?.includes(id) && " · ANNCSU " + id.slice(7)}{" "}
+              <ArrowRight size={14} aria-hidden />
+            </Link>
+            {evidence.map((a) => (
+              <p key={a.id}>
+                {labels[a.scope]} ·{" "}
+                <a href={a.source.url}>
+                  {a.scope === "cadastral-section-context"
+                    ? "Fogli INSPIRE"
+                    : a.support
+                      ? "ISTAT 2021"
+                      : a.source.label}
+                </a>
+                {a.additionalSources?.map((url) => (
+                  <span key={url}>
+                    {" "}
+                    e <a href={url}>ANNCSU</a>
+                  </span>
+                ))}
+                {" · "}
+                {a.source.date.length === 4
+                  ? a.source.date
+                  : dateLabel(a.source.date)}
+                {a.confidence === "limited-positions"
+                  ? " · riscontro limitato"
+                  : ""}
+              </p>
+            ))}
+          </div>
+        ))}
+      {entries.length > 20 && (
+        <button type="button" onClick={() => setExpanded((v) => !v)}>
+          {expanded
+            ? "Mostra meno"
+            : "Mostra tutti i collegamenti (" + entries.length + ")"}
+        </button>
+      )}
+      {named && (
+        <p>
+          Rinvio nello stradario:{" "}
+          <Link href={profileUrl(query, named.targetId)}>
+            {index.places[named.targetId]?.label}
+          </Link>{" "}
+          · non prova di appartenenza.
+        </p>
+      )}
+      {electoral && (
+        <p>
+          <a href={electoralSource}>Registro elettorale 2020</a>: sezioni{" "}
+          {electoral.sections.join(", ")} · non quartieri.
+        </p>
+      )}
+    </details>
+  );
+}
+
 export function MemoryPanel({ index, place, query, open }: PanelProps) {
   const params = query.toString();
   const p = useMemo(
@@ -411,7 +614,10 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
   const dated = p.records.filter((r) => r.date);
   const oldest = dated.at(-1)?.date;
   const latest = dated[0]?.date;
-  const upper = place.parentId ? index.places[place.parentId] : undefined;
+  const upper =
+    !index.placeLinks && place.parentId
+      ? index.places[place.parentId]
+      : undefined;
   const metrics = [
     [
       "attenzione",
@@ -452,6 +658,22 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
       p.delivered,
     ],
   ] as const;
+  if (place.kind === "comune")
+    return (
+      <section className="tm-profile" aria-label="Territorio comunale">
+        <h2>Territorio comunale</h2>
+        <p>
+          Il repertorio collega le diverse suddivisioni di Lamezia Terme. Gli
+          atti di portata comunale si consultano a parte, senza attribuirli a
+          ogni quartiere.
+        </p>
+        <Link href="/temi?ambito=comunale">
+          Consulta i riferimenti di ambito comunale{" "}
+          <ArrowRight size={14} aria-hidden />
+        </Link>
+        <PlaceConnections index={index} place={place} query={query} />
+      </section>
+    );
   return (
     <section className="tm-profile" aria-label="Memoria amministrativa">
       <div className="tm-heading">
@@ -466,6 +688,13 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
           </span>
         )}
       </div>
+      <PlaceConnections
+        key={"relations-" + place.id}
+        index={index}
+        place={place}
+        query={query}
+      />
+      <StreetAreas key={place.id} index={index} place={place} query={query} />
       {p.level === "fogli" && (
         <p>
           Il foglio può includere punti di osservazione e sedi pubbliche
@@ -563,7 +792,8 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
         <div className="tm-related">
           <Population profile={p} index={index} />
           <Activity profile={p} query={query} />
-          {place.sheetId &&
+          {!index.placeLinks &&
+            place.sheetId &&
             place.precision === "punto" &&
             place.kind === "edificio" && (
               <Link href={profileUrl(query, "foglio:" + place.sheetId)}>
