@@ -283,7 +283,21 @@ describe("agenda of service notices", () => {
     }
     const offices = within(agenda).getByRole("link", { name: /orari degli uffici/i });
     expect(offices.querySelector("time")).toBeNull();
-    expect(offices).toHaveTextContent("23, 24, 30 e 31 dicembre 2026");
+    expect(offices).toHaveTextContent("23 dicembre · 07:30–13:30 e 14:00–17:00");
+  });
+
+  it("shows the next municipal schedule first when it comes before other deadlines", () => {
+    const { rerender } = render(<CivicServiceAgenda compact now={new Date("2026-12-22T12:00:00Z")} />);
+    const nav = screen.getByRole("navigation", { name: "Scadenze e avvisi di servizio" });
+    const first = () => within(nav).getAllByRole("link")[0];
+    expect(first()).toHaveAttribute("href", "#orari-uffici-natale-2026");
+    expect(first()).toHaveTextContent("23 dicembre · 07:30–13:30 e 14:00–17:00");
+    rerender(<CivicServiceAgenda compact now={new Date("2026-12-23T23:00:00Z")} />);
+    expect(first()).toHaveTextContent("24 dicembre · 07:30–13:30, pomeriggio chiuso");
+    rerender(<CivicServiceAgenda compact now={new Date("2026-12-24T23:00:00Z")} />);
+    expect(first()).toHaveAttribute("href", "#contributi-attivita-ottobre-2024");
+    rerender(<CivicServiceAgenda compact now={new Date("2026-12-31T23:00:00Z")} />);
+    expect(within(nav).queryByRole("link", { name: /orari degli uffici/i })).not.toBeInTheDocument();
   });
 
   it("removes expired links on the Rome date boundary and hides the empty agenda", () => {

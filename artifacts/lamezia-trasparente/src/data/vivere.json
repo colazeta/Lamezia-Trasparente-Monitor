@@ -187,6 +187,11 @@
       "name": "Palazzo Greco Stella",
       "area": "Nicastro",
       "address": "Piazza Salvo d’Acquisto 16"
+    },
+    "santo-bevitore": {
+      "name": "Il Santo Bevitore",
+      "area": "Nicastro",
+      "address": "Salita Fratelli Maruca 28"
     }
   },
   "events": [
@@ -838,7 +843,8 @@
         "https://comune.lamezia-terme.cz.it/it/eventi/concerto-di-natale-728378"
       ],
       "end": "2026-12-22T22:00",
-      "checked": "2026-12-18"
+      "booking": "https://www.ticketone.it/event/concerto-di-natale-2026-teatro-grandinetti-22166847/",
+      "checked": "2026-12-19"
     },
     {
       "id": "5c01ff7810a3863a",
@@ -1116,6 +1122,20 @@
       "series": "Insieme per Savutano"
     },
     {
+      "id": "supernova-finale-lamezia",
+      "title": "Supernova · finale di Lamezia Terme",
+      "category": "Musica",
+      "place": "santo-bevitore",
+      "start": "2026-12-27T19:00",
+      "cost": "free",
+      "sources": [
+        "https://colorfest.it/supernova/",
+        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/18/lamezia-terme-natale-insieme-2026-2027-altre-5-proposte-entrano-in-calendario/70950/"
+      ],
+      "checked": "2026-12-19",
+      "series": "Color Fest"
+    },
+    {
       "id": "f61df5e50b41477b",
       "title": "La notte del Gospel",
       "category": "Musica",
@@ -1191,13 +1211,15 @@
       "category": "Libri",
       "place": "stocco",
       "start": "2026-12-28T19:00",
-      "cost": "unknown",
+      "cost": "free",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/il-pescespada-quando-la-pesca-diventa-un-rito-millenario"
+        "https://comune.lamezia-terme.cz.it/it/eventi/il-pescespada-quando-la-pesca-diventa-un-rito-millenario",
+        "https://comune.lamezia-terme.cz.it/s3/3458/allegati/eventi/2026-12-28-pescespada.jpg",
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
       ],
-      "checked": "2026-12-18",
-      "reservation": "Prenotazione obbligatoria",
-      "note": "Presentazione e degustazione.",
+      "checked": "2026-12-19",
+      "reservation": "Degustazione su prenotazione",
+      "note": "La presentazione è gratuita secondo il programma. La locandina specifica che la degustazione di panino e bibita è riservata agli ospiti e richiede prenotazione.",
       "end": "2026-12-28T20:00"
     },
     {
