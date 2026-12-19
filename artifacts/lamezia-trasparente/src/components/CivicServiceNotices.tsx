@@ -27,6 +27,14 @@ const HOLIDAY_NOTICE = "https://comune.lamezia-terme.cz.it/it/news/2089337";
 const MUNICIPAL_EVENTS = "https://comune.lamezia-terme.cz.it/it/eventi";
 const OFFICE_NOTICE_DATE = "2026-12-10";
 const OFFICE_NOTICE_END = "2026-12-31";
+const OFFICE_MORNING = "07:30–13:30";
+const OFFICE_AFTERNOON = "14:00–17:00";
+const OFFICE_HOLIDAY_DAYS = [
+  { date: "2026-12-23", day: 23, afternoon: true },
+  { date: "2026-12-24", day: 24, afternoon: false },
+  { date: "2026-12-30", day: 30, afternoon: true },
+  { date: OFFICE_NOTICE_END, day: 31, afternoon: false },
+] as const;
 const OFFICE_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/modifica-temporanea-per-festivita-natalizie-orari-uffici-comunali?type=1";
 const AEP_CHECKED_DATE = "2026-12-11";
 const AEP_DEADLINE_DATE = "2026-12-25";
@@ -262,11 +270,11 @@ function HolidayOfficeHoursNotice() {
       <ul className="mt-2 max-w-3xl space-y-2 text-sm leading-6 text-muted-foreground">
         <li>
           <strong className="text-foreground"><time dateTime="2026-12-24">24</time> e{" "}
-          <time dateTime="2026-12-31">31 dicembre</time>:</strong> 07:30–13:30, chiusi il pomeriggio.
+          <time dateTime="2026-12-31">31 dicembre</time>:</strong> {OFFICE_MORNING}, chiusi il pomeriggio.
         </li>
         <li>
           <strong className="text-foreground"><time dateTime="2026-12-23">23</time> e{" "}
-          <time dateTime="2026-12-30">30 dicembre</time>:</strong> 07:30–13:30 e 14:00–17:00.
+          <time dateTime="2026-12-30">30 dicembre</time>:</strong> {OFFICE_MORNING} e {OFFICE_AFTERNOON}.
         </li>
       </ul>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
@@ -426,7 +434,20 @@ export function CivicServiceAgenda({
   now = new Date(),
   compact = false,
 }: { now?: Date; compact?: boolean } = {}) {
-  const visible = visibleServices(now);
+  const today = localDay.format(now);
+  const nextOfficeDay = OFFICE_HOLIDAY_DAYS.find(({ date }) => date >= today);
+  const visible = visibleServices(now)
+    .map(service => {
+      if (service.key === "offices" && nextOfficeDay) {
+        const hours = nextOfficeDay.afternoon
+          ? `${OFFICE_MORNING} e ${OFFICE_AFTERNOON}`
+          : `${OFFICE_MORNING}, pomeriggio chiuso`;
+        return { ...service, agendaDate: nextOfficeDay.date, action: `${nextOfficeDay.day} dicembre · ${hours}` };
+      }
+      // A housing update has no public deadline; the end date is editorial only.
+      return { ...service, agendaDate: service.key === "housing" ? null : service.end };
+    })
+    .sort((a, b) => (a.agendaDate ?? "9999").localeCompare(b.agendaDate ?? "9999"));
   if (!visible.length) return null;
   function entries(items: typeof visible) {
     return (
