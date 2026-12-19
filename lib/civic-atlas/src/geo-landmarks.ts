@@ -115,8 +115,40 @@ export const neighbourhoods: NamedPlace[] = [
     sourceUrl:
       "https://www.lametino.it/ultime/lamezia-strade-dissestate-nel-rione-cafaldo-cristiano-e-villella-chiedono-rifacimento-del-manto-stradale.html",
   },
+  ...["Creparizza", "Patelli"].map((name) => ({
+    key: name.toLowerCase(),
+    label: (name === "Patelli" ? "Quartiere " : "Rione ") + name,
+    source:
+      "Comune di Lamezia Terme · Piano strutturale comunale, rapporto ambientale, pagina 92",
+    sourceUrl:
+      "https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/9/3/8/1/3/1_rapporto_ambientale_ai_fini_della_VAS.pdf#page=92",
+  })),
   { key: "timpone", label: "Timpone", ...project(3295) },
   { key: "anzaro", label: "Anzaro", ...project(3283) },
+  {
+    key: "santa-lucia",
+    label: "Rione Santa Lucia",
+    source: "CNR GNDCI · catalogo AVI, località Rione Santa Lucia",
+    sourceUrl: "https://www.sici.gndci.cnr.it/php2/avi/catalogo_f_riassunto_d.php?comune=Lamezia+Terme&lingua=it",
+  },
+  {
+    key: "caruso",
+    label: "Rione Caruso",
+    source: "Comune di Lamezia Terme · stradario elettorale",
+    sourceUrl: "https://lamezia-terme-api.municipiumapp.it/system/attachments/attachment/attachment/1/8/6/7/8/1/Stradario_elettorale.pdf#page=12",
+  },
+  {
+    key: "pietraliscia",
+    label: "Quartiere Pietraliscia",
+    source: "OpenStreetMap · toponimo tramite Mapcarta (non perimetro)",
+    sourceUrl: "https://mapcarta.com/it/N10006197878",
+  },
+  {
+    key: "orto-di-renda",
+    label: "Quartiere Orto di Renda",
+    source: "OpenStreetMap · toponimo tramite Mapcarta (non perimetro)",
+    sourceUrl: "https://mapcarta.com/N8541228735",
+  },
 ];
 
 // School names must include the school type. In particular, "Fiorentino"

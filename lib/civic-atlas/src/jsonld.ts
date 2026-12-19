@@ -1,5 +1,7 @@
+import { isContainment, type PlaceLink } from "./place-graph";
 import type { CivicIndex, CivicKind } from "./types";
 import { civicPhases } from "./query";
+import { cadastralContexts, electoralSource } from "./street-areas";
 
 const types: Record<CivicKind, string> = {
   delibera: "AdministrativeDecision",
@@ -23,6 +25,44 @@ const ref = (id: string) => ({ "@id": iri("rif", id) });
 // Project the same identities onto the existing federated ontology. A mention
 // is a qualified association, never a schema:location of a completed project.
 export function civicGraph(data: CivicIndex) {
+  const placeRef = (id: string) => ({ "@id": iri("luogo", id) });
+  const edgeRef = (edge: PlaceLink) => ({
+    "@id": iri("legame", [edge.type, edge.from, edge.to].join("|")),
+  });
+  const byChild = new Map<string, PlaceLink[]>(),
+    byParent = new Map<string, PlaceLink[]>();
+  for (const edge of data.placeLinks ?? []) {
+    byChild.set(edge.from, [...(byChild.get(edge.from) ?? []), edge]);
+    byParent.set(edge.to, [...(byParent.get(edge.to) ?? []), edge]);
+  }
+  const articles = data.articleIndex?.articles ?? [];
+  const associations = data.streetAreas?.associations ?? [];
+  const relationRef = (id: string) => ({
+    "@id": iri("relazione-territoriale", id),
+  });
+  const registered = new Set(data.streetAreas?.registeredIds ?? []);
+  const resolution = data.streetAreas?.resolution ?? {};
+  const spatialStatus = new Map(
+    data.streetAreas?.spatial?.dispositions.map((r) => [r.odonymId, r.status]),
+  );
+  const named = new Map(
+    (data.streetAreas?.spatial?.references.named ?? []).map((r) => [
+      r.odonymId,
+      r.targetId,
+    ]),
+  );
+  const electoral = new Map(
+    (data.streetAreas?.spatial?.references.electoral ?? []).map((r) => [
+      r.odonymId,
+      r,
+    ]),
+  );
+  const outgoing = new Map<string, string[]>();
+  const incoming = new Map<string, string[]>();
+  for (const a of associations) {
+    outgoing.set(a.odonymId, [...(outgoing.get(a.odonymId) ?? []), a.id]);
+    incoming.set(a.areaId, [...(incoming.get(a.areaId) ?? []), a.id]);
+  }
   const canonical = new Map(
     data.records.flatMap((r) =>
       [r.id, ...(r.aliases ?? [])].map((k) => [k, r.id] as const),
@@ -51,10 +91,87 @@ export function civicGraph(data: CivicIndex) {
         "@type": "skos:Concept",
         "skos:prefLabel": label,
       })),
+      ...(data.placeLinks ?? []).map((edge) => ({
+        ...edgeRef(edge),
+        "@type": "lt:PlaceRelation",
+        "lt:relationFrom": placeRef(edge.from),
+        "lt:relationTo": placeRef(edge.to),
+        "dct:type": edge.type,
+        "dct:description": edge.source,
+        "prov:wasDerivedFrom": { "@id": edge.url },
+      })),
+      ...articles.map((a) => ({
+        "@id": a.url,
+        "@type": "schema:Article",
+        "schema:headline": a.title,
+        "schema:publisher": a.publisher,
+        "schema:datePublished": a.publishedAt ?? undefined,
+        "schema:mentions": a.mentions.map((m) => placeRef(m.id)),
+        "dct:relation": a.sessions.map((id) => ({
+          "@id": "/convocazioni/" + encodeURIComponent(id),
+        })),
+        "lt:headlineEvidence": a.mentions.map((m) => ({
+          "schema:about": placeRef(m.id),
+          "schema:value": m.confidence,
+          "prov:wasDerivedFrom": { "@id": a.url },
+        })),
+      })),
       ...Object.values(data.places).map((p) => ({
         "@id": iri("luogo", p.id),
-        "@type": "lt:PlaceIdentity",
+        "@type": [
+          "lt:PlaceIdentity",
+          ...(p.kind === "comune" ? ["lt:Municipality"] : []),
+          ...(p.id.startsWith("foglio:") ? ["lt:CadastralSheet"] : []),
+          ...(p.id.startsWith("anncsu:") ? ["lt:RegisteredOdonym"] : []),
+          ...(p.kind === "strada" ? ["lt:Street"] : []),
+          ...(p.kind === "quartiere" ? ["lt:Neighbourhood"] : []),
+          ...(p.id.startsWith("loc:") ? ["lt:StatisticalLocality"] : []),
+          ...(p.id.startsWith("sez:") ? ["lt:CensusSection"] : []),
+          ...(p.id.startsWith("catasto:") ? ["lt:CadastralSection"] : []),
+        ],
+        "lt:spatialReviewStatus": spatialStatus.get(p.id),
+        "lt:areaAssociationStatus": registered.has(p.id)
+          ? (resolution[p.id] ?? "unresolved")
+          : undefined,
+        "lt:odonymNameReference": named.has(p.id)
+          ? { "@id": iri("luogo", named.get(p.id)!) }
+          : undefined,
+        "lt:electoralRegisterReference": electoral.has(p.id)
+          ? {
+              "dct:date": "2020-10",
+              "schema:value": electoral.get(p.id)!.sections,
+              "lt:matchMethod": electoral.get(p.id)!.matchMethod,
+              "prov:wasDerivedFrom": { "@id": electoralSource },
+            }
+          : undefined,
+        "lt:historicalAreaContext": Object.hasOwn(cadastralContexts, p.id)
+          ? {
+              "schema:about": {
+                "@id": iri(
+                  "luogo",
+                  cadastralContexts[p.id as keyof typeof cadastralContexts]
+                    .historicalArea,
+                ),
+              },
+              "prov:wasDerivedFrom": {
+                "@id":
+                  cadastralContexts[p.id as keyof typeof cadastralContexts]
+                    .reference,
+              },
+            }
+          : undefined,
+        "lt:hasStreetAreaAssociation": outgoing.get(p.id)?.map(relationRef),
+        "lt:hasAssociatedOdonymRelation": incoming.get(p.id)?.map(relationRef),
         "dct:title": p.label,
+        "skos:prefLabel": p.label,
+        "skos:altLabel": p.sourceLabel,
+        "lt:sourcePlaceLabel": p.sourceLabel ?? p.label,
+        "lt:nameSource": p.nameSource ? { "@id": p.nameSource } : undefined,
+        "lt:outgoingPlaceRelation": byChild.get(p.id)?.map(edgeRef),
+        "lt:incomingPlaceRelation": byParent.get(p.id)?.map(edgeRef),
+        "lt:mentionedInHeadline": articles
+          .filter((a) => a.mentions.some((m) => m.id === p.id))
+          .map((a) => ({ "@id": a.url })),
         "lt:censusContext": data.population?.byPlace[p.id]
           ? {
               "lt:residents2023": data.population.byPlace[p.id].population,
@@ -84,12 +201,14 @@ export function civicGraph(data: CivicIndex) {
           : undefined,
         "dct:type": p.kind,
         "dct:source": p.sourceUrl ? { "@id": p.sourceUrl } : p.source,
-        "dct:isPartOf": [
-          ...(p.parentId ? [p.parentId] : []),
-          ...(p.kind === "edificio" && p.precision === "punto" && p.sectionId
-            ? ["sez:" + p.sectionId]
-            : []),
-        ].map((id) => ({ "@id": iri("luogo", id) })),
+        "dct:isPartOf": byChild
+          .get(p.id)
+          ?.filter((e) => isContainment(e.type))
+          .map((e) => placeRef(e.to)),
+        "dct:hasPart": byParent
+          .get(p.id)
+          ?.filter((e) => isContainment(e.type))
+          .map((e) => placeRef(e.from)),
         "schema:geo":
           p.kind === "edificio" && p.precision === "punto"
             ? {
@@ -101,6 +220,25 @@ export function civicGraph(data: CivicIndex) {
         "prov:wasDerivedFrom": p.frameSourceUrl
           ? { "@id": p.frameSourceUrl }
           : undefined,
+      })),
+      ...associations.map((a) => ({
+        ...relationRef(a.id),
+        "@type": "lt:StreetAreaAssociation",
+        "lt:associationOdonym": { "@id": iri("luogo", a.odonymId) },
+        "lt:associationArea": { "@id": iri("luogo", a.areaId) },
+        "lt:associationExtent": a.extent,
+        "lt:associationScope": a.scope,
+        "lt:associationMethod": a.method,
+        "lt:matchMethod": a.matchMethod,
+        "lt:sourceStreetLabel": a.reportedLabel,
+        "dct:date": a.source.date,
+        "dct:description": a.source.label,
+        "lt:supportBand": a.support,
+        "lt:associationConfidence": a.confidence,
+        "prov:wasDerivedFrom": [
+          a.source.url,
+          ...(a.additionalSources ?? []),
+        ].map((url) => ({ "@id": url })),
       })),
       ...data.records.map((r) => ({
         ...ref(r.id),
