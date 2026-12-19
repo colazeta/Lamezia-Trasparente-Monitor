@@ -40,6 +40,7 @@ import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatDateTime } from "./contractValues";
 import { Link, useLocation, useSearch } from "wouter";
 import { useContractFilters } from "./useContractFilters";
+import { ContractsPublicSnapshot } from "./ContractsPublicSnapshot";
 
 import { Button } from "@/components/ui/button";
 import "./contractRegister.css";
@@ -578,6 +579,7 @@ export function Contracts() {
             sourceHref={BDNCP_APPALTI_URL}
             sourceLabel="Verifica su BDNCP ANAC"
           />
+          {!configuredApiBaseUrl && <ContractsPublicSnapshot />}
           {hasActiveFilters && (
             <Button variant="outline" type="button" onClick={resetFilters}>
               Azzera filtri
