@@ -866,6 +866,7 @@
       "place": "via-trento",
       "start": "2026-12-22T17:30",
       "cost": "unknown",
+      "family": true,
       "sources": [
         "https://www.lameziaterme.it/natale-via-trento-si-illumina-grazie-commercianti-cittadini/",
         "https://www.lametino.it/ultimora/lamezia-via-trento-si-illumina-con-il-contributo-di-esercizi-commerciali-e-cittadini.html"
