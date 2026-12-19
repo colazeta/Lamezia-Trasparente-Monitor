@@ -57,6 +57,7 @@ import {
   MobilityPoints,
   useMobilityLayers,
 } from "@/components/atlas/MobilityLayers";
+import { ZoneProfile, type Zone } from "@/components/atlas/ZoneProfile";
 import { AreaDetail } from "@/components/atlas/AreaDetail";
 import {
   AtlasHeading,
@@ -624,9 +625,24 @@ function MapExplorer({
   const showMunicipalBoundary = visibleLayerIdSet.has("municipal-boundary");
   const showCensusSections = visibleLayerIdSet.has("census-sections");
   const showConfiscatedAssets = visibleLayerIdSet.has("confiscated-assets");
+  const [zone, setZone] = useState<Zone | null>(() => {
+    if (
+      dataStatus !== "official" ||
+      !showCensusSections ||
+      typeof window === "undefined" ||
+      new URLSearchParams(window.location.search).get("profilo") !== "zona"
+    ) return null;
+    const whole = !initial.section && !!initial.place;
+    const feature = features.find((f) =>
+      whole
+        ? f.properties?.istat_location_2021?.loc21_id === initial.place && locality(f)
+        : getSectionId(f) === initial.section,
+    );
+    return feature ? { feature, whole } : null;
+  });
   const civic = useCivicLayer(
     dataStatus === "official",
-    Boolean(isDetailOpen && selectedFeature && showCensusSections),
+    Boolean(zone || (isDetailOpen && selectedFeature && showCensusSections)),
   );
   const hasDetail =
     !!civic.selectedId ||
@@ -923,6 +939,29 @@ function MapExplorer({
       civic.query()
     );
   }
+  function zoneButton(feature: AtlanteFeature | undefined, whole = false) {
+    if (!feature || dataStatus !== "official" || (whole && !locality(feature)))
+      return null;
+    return (
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        className="my-2 flex min-h-11 w-full items-center justify-between gap-2 rounded-xl bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90"
+        onClick={() => setZone({ feature, whole })}
+      >
+        Profilo della zona
+        <ChartColumn aria-hidden size={17} />
+      </button>
+    );
+  }
+  const civicLocality = civic.selectedId.startsWith("loc:");
+  const civicFeature = civicLocality
+    ? features.find(
+        (f) => f.properties?.istat_location_2021?.loc21_id === civic.selectedId.slice(4),
+      )
+    : civic.selectedId.startsWith("sez:")
+      ? features.find((f) => getSectionId(f) === civic.selectedId.slice(4))
+      : undefined;
   const currentLabel =
     activeIndicator.label +
     (dataStatus === "official" && !activeIndicator.period ? " · 2023" : "");
@@ -1064,6 +1103,7 @@ function MapExplorer({
                       Località statistica ISTAT 2021. I confini amministrativi
                       dei quartieri restano da verificare.
                     </p>
+                    {zoneButton(placeSections[0], true)}
                     {place && storiesInLocality(place).length > 0 && (
                       <Link
                         className="flex min-h-10 items-center text-primary underline"
@@ -1466,6 +1506,8 @@ function MapExplorer({
                   )}
                 </p>
               )}
+              {showCensusSections && place && (!panel || tab !== "Esplora") &&
+                zoneButton(placeSections[0], true)}
               {showCensusSections && isChange && (
                 <p>
                   La differenza risente anche dei cambiamenti nella
@@ -1494,17 +1536,30 @@ function MapExplorer({
             />
           </div>
         )}
+        {zone && (
+          <ZoneProfile
+            zone={zone}
+            features={features}
+            civic={civic}
+            close={() => setZone(null)}
+          />
+        )}
         {civic.selectedId ? (
-          <CivicProfile model={civic} close={closeProfile} />
+          <CivicProfile model={civic} close={closeProfile}>
+            {zoneButton(civicFeature, civicLocality)}
+          </CivicProfile>
         ) : showCensusSections && selectedFeature && isDetailOpen ? (
           <AreaDetail
             civic={
               dataStatus === "official" && (
-                <CivicSection
-                  section={getSectionId(selectedFeature)}
-                  model={civic}
-                  choose={chooseCivic}
-                />
+                <>
+                  {zoneButton(selectedFeature)}
+                  <CivicSection
+                    section={getSectionId(selectedFeature)}
+                    model={civic}
+                    choose={chooseCivic}
+                  />
+                </>
               )
             }
             activeIndicator={activeIndicator}
