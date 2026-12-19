@@ -1,3 +1,4 @@
+import { PlaceConnections } from "./PlaceConnections";
 import { useMemo, useState } from "react";
 import {
   cadastralContexts,
@@ -453,7 +454,9 @@ function StreetAreas({
       a.localeCompare(b),
   );
   const { ambiguousLabels, spatial } = index.streetAreas;
-  const homonyms = isRegistered ? ambiguousLabels?.[place.label] : undefined;
+  const homonyms = isRegistered
+    ? ambiguousLabels?.[place.sourceLabel ?? place.label]
+    : undefined;
   const disposition = spatial?.dispositions.find(
     (d) => d.odonymId === place.id,
   )?.status;
@@ -472,9 +475,11 @@ function StreetAreas({
   const electoral = index.streetAreas.spatial?.references.electoral.find(
     (x) => x.odonymId === place.id,
   );
-  const contexts = Object.entries(cadastralContexts).filter(
-    ([, c]) => c.historicalArea === place.id,
-  );
+  const contexts = index.placeLinks
+    ? []
+    : Object.entries(cadastralContexts).filter(
+        ([, c]) => c.historicalArea === place.id,
+      );
   const labels = {
     "declared-locality": "Località dichiarata",
     "service-context": "Contesto di servizio",
@@ -517,7 +522,9 @@ function StreetAreas({
             </p>
           ),
       )}
-      {!groups.size && <p>Nessun collegamento territoriale verificato.</p>}
+      {!groups.size && (
+        <p>Nessuna associazione nello stradario per questa scheda.</p>
+      )}
       {disposition && reasons[disposition] && <p>{reasons[disposition]}</p>}
       {entries
         .slice(0, expanded ? entries.length : 20)
@@ -532,8 +539,9 @@ function StreetAreas({
               }}
             >
               {index.places[id].label}
-              {ambiguousLabels?.[index.places[id].label]?.includes(id) &&
-                " · ANNCSU " + id.slice(7)}{" "}
+              {ambiguousLabels?.[
+                index.places[id].sourceLabel ?? index.places[id].label
+              ]?.includes(id) && " · ANNCSU " + id.slice(7)}{" "}
               <ArrowRight size={14} aria-hidden />
             </Link>
             {evidence.map((a) => (
@@ -606,7 +614,10 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
   const dated = p.records.filter((r) => r.date);
   const oldest = dated.at(-1)?.date;
   const latest = dated[0]?.date;
-  const upper = place.parentId ? index.places[place.parentId] : undefined;
+  const upper =
+    !index.placeLinks && place.parentId
+      ? index.places[place.parentId]
+      : undefined;
   const metrics = [
     [
       "attenzione",
@@ -647,6 +658,22 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
       p.delivered,
     ],
   ] as const;
+  if (place.kind === "comune")
+    return (
+      <section className="tm-profile" aria-label="Territorio comunale">
+        <h2>Territorio comunale</h2>
+        <p>
+          Il repertorio collega le diverse suddivisioni di Lamezia Terme. Gli
+          atti di portata comunale si consultano a parte, senza attribuirli a
+          ogni quartiere.
+        </p>
+        <Link href="/temi?ambito=comunale">
+          Consulta i riferimenti di ambito comunale{" "}
+          <ArrowRight size={14} aria-hidden />
+        </Link>
+        <PlaceConnections index={index} place={place} query={query} />
+      </section>
+    );
   return (
     <section className="tm-profile" aria-label="Memoria amministrativa">
       <div className="tm-heading">
@@ -661,6 +688,12 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
           </span>
         )}
       </div>
+      <PlaceConnections
+        key={"relations-" + place.id}
+        index={index}
+        place={place}
+        query={query}
+      />
       <StreetAreas key={place.id} index={index} place={place} query={query} />
       {p.level === "fogli" && (
         <p>
@@ -759,7 +792,8 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
         <div className="tm-related">
           <Population profile={p} index={index} />
           <Activity profile={p} query={query} />
-          {place.sheetId &&
+          {!index.placeLinks &&
+            place.sheetId &&
             place.precision === "punto" &&
             place.kind === "edificio" && (
               <Link href={profileUrl(query, "foglio:" + place.sheetId)}>

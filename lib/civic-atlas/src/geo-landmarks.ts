@@ -115,6 +115,14 @@ export const neighbourhoods: NamedPlace[] = [
     sourceUrl:
       "https://www.lametino.it/ultime/lamezia-strade-dissestate-nel-rione-cafaldo-cristiano-e-villella-chiedono-rifacimento-del-manto-stradale.html",
   },
+  ...["Creparizza", "Patelli"].map((name) => ({
+    key: name.toLowerCase(),
+    label: (name === "Patelli" ? "Quartiere " : "Rione ") + name,
+    source:
+      "Comune di Lamezia Terme · Piano strutturale comunale, rapporto ambientale, pagina 92",
+    sourceUrl:
+      "https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/9/3/8/1/3/1_rapporto_ambientale_ai_fini_della_VAS.pdf#page=92",
+  })),
   { key: "timpone", label: "Timpone", ...project(3295) },
   { key: "anzaro", label: "Anzaro", ...project(3283) },
   {

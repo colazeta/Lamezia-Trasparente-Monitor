@@ -49,3 +49,42 @@ Eseguire `pnpm --filter @workspace/lamezia-trasparente run atlante` e `pnpm --fi
 L’indice `streetAreas` in `/data/atlante-civico.json` mantiene risoluzione per ID, motivi di esclusione, omonimie e copertura. Il grafo `/data/atlante-civico.jsonld` collega ciascuna attestazione ai due estremi, con metodo, fonte, data ed estensione indeterminata. Il vocabolario è in `/semantic/territory.ttl`. I collegamenti sono consultabili in entrambe le direzioni nelle schede. Nessuna menzione si propaga lungo queste relazioni. Gli indicatori di attenzione conservano il loro perimetro.
 
 Per i casi residui servono tratti stradali ufficiali identificati e delimitazioni o raccordi documentati del Comune. Vedere lo [schema di richiesta al SIT](richiesta-raccordo-stradario-quartieri.md).
+
+## Identità geografiche e citazioni negli articoli · edizione del 19 dicembre 2026
+
+Il collegamento stabile è l’identificativo del luogo, per esempio `quartiere:timpone`, `anncsu:1245701` o `comune:079160`. Per aprire la scheda si usa `/temi?luogo=` seguito dall’identificativo codificato. A parità di nome si tengono separati i codici di Piazza Stocco, Via Calia e Contrada Annunziata. Il riconoscimento automatico si astiene quando più luoghi hanno la stessa priorità.
+
+L’indice pubblico conserva 2.069 identificativi preesistenti e aggiunge il territorio comunale, Creparizza e Patelli. Le 1.320 voci dello stradario restano nel registro con la grafia di origine. Nella proiezione pubblica `label` è il nome di lettura. `sourceLabel` conserva la forma di partenza quando differisce, compresa la variante statistica Santa Eufemia Lamezia. La grafia pubblica usa apostrofi tipografici, accenti, particelle minuscole e numeri romani. Le eccezioni ai nomi propri si rivedono in `place-names.ts`. Le 11 sigle stradali si sciolgono conservando numeri e diramazioni. Le altre sei espansioni hanno una fonte dedicata in `nameSource`. La forma normalizzata è editoriale. Le ricerche accettano entrambe le forme. Il collegamento ai dati immobiliari continua a usare la chiave originale.
+
+### Come leggere il grafo
+
+Ogni elemento di `placeLinks` ha origine, destinazione, tipo e fonte. Il grafo JSON-LD pubblica le due direzioni tramite `lt:outgoingPlaceRelation` e `lt:incomingPlaceRelation`. I collegamenti possono essere percorsi anche se un luogo non compare nel titolo di alcun atto. Le relazioni non si sommano ai record.
+
+| Collegamento | Casi | Significato |
+| --- | ---: | --- |
+| municipality | 173 | 69 località statistiche, 99 sezioni di case sparse, 3 sezioni catastali e 2 nuclei storici collegati al Comune |
+| census | 218 | Sezione di censimento appartenente a una località nominata |
+| sheet | 237 | Foglio e sezione catastale ricavati dal codice di repertorio, conservando i suffissi |
+| historic | 6 | Rione nel nucleo storico secondo il rapporto ambientale comunale |
+| directory | 15 | Quartiere o rione del repertorio comunale senza nucleo storico attribuito |
+| area | 34 | Area indicata dalla fonte del luogo |
+| address | 34 | Via, piazza, sede o accesso, anche storico |
+| pointSection, pointSheet | 3 + 3 | Posizione di un punto rappresentativo, senza inferenza sull’intero fabbricato |
+| statistical, cadastralName | 2 + 3 | Raccordo di consultazione o corrispondenza del nome |
+| formerName | 2 | Denominazione storica condivisa da due plessi |
+
+Solo le prime quattro righe generano anche `dct:isPartOf` e `dct:hasPart`. Le 20 località dichiarate nello stradario sono già in `streetAreas`. Il percorso analitico esistente usa `contextId` per quelle voci e per Nicastro e Sambiase. I 21 rimandi a strade precedentemente espressi come contenimento diventano riferimenti alla via. Una nuova via collegata a un edificio non estende automaticamente le serie storiche. Il Comune consente di raggiungere i record classificati di ambito comunale. Non è attribuito a ogni atto pubblicato dall’ente.
+
+### Fonti e aggiornamento
+
+Il [rapporto ambientale del Piano strutturale comunale](https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/9/3/8/1/3/1_rapporto_ambientale_ai_fini_della_VAS.pdf#page=88) documenta a pagina 88 San Teodoro, Santa Lucia e Timpone a Nicastro e a pagina 92 Cafaldo, Creparizza e Patelli a Sambiase. La descrizione storica non fornisce poligoni. Non si deducono adiacenze, attraversamenti o confini dalle finestre di mappa.
+
+Le fonti per le nove nuove sedi sono collegate in `place-graph.ts`. Comprendono l’anagrafe dell’edilizia scolastica della Regione Calabria, il documento di istituto Perri Pitagora 2024–2025, le pagine delle sedi Gatti Manzoni Augruso e la scheda della chiesa di San Benedetto di Calabria Turistica. Per via Dunant, [l’istituto distingue due plessi già Barbuto](https://www.ic-gatti-manzoni-augruso.edu.it/luogo/via-jean-henry-dunant/). La sede storica non prova la collocazione attuale di ogni classe. Restano da verificare la scuola Canneto, la scuola Nicotera, la scuola media Fiorentino e il polo Rambaldi-De Fazio. Evitare di scegliere una strada per omonimia, di confondere la sede della segreteria con i plessi o di trattare una località come una via.
+
+A ogni esecuzione di `pnpm --filter @workspace/lamezia-trasparente run atlante` si rigenerano i profili e i collegamenti dai repertori versionati. Il generatore controlla anche i codici delle vie, i riferimenti mancanti, i duplicati e i cicli di appartenenza. In caso di variazioni controllare la fonte puntuale, la data o l’edizione ove disponibile, il codice e il tipo di legame prima di modificare le regole e i test. Le pagine esterne non sono scaricate durante la consultazione. Si usano denominazioni e relazioni fattuali pubbliche con attribuzione e rinvio al documento, senza ripubblicare planimetrie, elenchi di persone o numeri civici.
+
+### Rassegna e riuso
+
+`articlePlaces` riutilizza il riconoscimento dei luoghi soltanto sul titolo pubblico degli articoli già esaminati per le sedute. Esclude esempi dimostrativi, indirizzi web non pubblici, contesti privati e titoli discordanti per lo stesso indirizzo web. La deduplicazione avviene per indirizzo web esatto e conserva i rimandi a tutte le sedute. Il titolo e il collegamento provengono dall’archivio editoriale esistente. Nessun testo integrale viene acquisito. Il grado di certezza riguarda il riconoscimento del toponimo. Un titolo può citare la sede della riunione.
+
+L’edizione comprende 160 articoli distinti, 34 con 36 menzioni. Il piccolo indice `/data/atlante-civico.articoli.json` permette alle rassegne di collegarsi ai luoghi senza caricare l’intero grafo. L’interfaccia controlla anche il titolo prima di mostrare il collegamento. In caso di aggiornamento o ritiro rigenerare e distribuire insieme le tre proiezioni. Nell’indice principale `articleIndex` è separato dagli atti. Il grafo espone `schema:mentions`, `lt:mentionedInHeadline` e la relativa evidenza. La citazione non si trasmette ai luoghi sovraordinati, agli altri articoli o ai punti all’ordine del giorno.

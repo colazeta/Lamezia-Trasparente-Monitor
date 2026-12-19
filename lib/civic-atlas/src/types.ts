@@ -91,6 +91,8 @@ export type CivicIndex = {
   sourceHash: string;
   population?: PopulationContext;
   streetAreas?: StreetAreaIndex;
+  placeLinks?: import("./place-graph").PlaceLink[];
+  articleIndex?: ReturnType<typeof import("./article-places").articlePlaces>;
   live?: {
     reports: boolean;
     themes: boolean;

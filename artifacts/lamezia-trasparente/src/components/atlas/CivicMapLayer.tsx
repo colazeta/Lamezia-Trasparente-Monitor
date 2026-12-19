@@ -63,7 +63,9 @@ export function civicBounds(place: GeoMatch): [Point, Point] | null {
 export function uniqueCivicStreet(data: CivicIndex | undefined, name: string) {
   if (!data) return;
   const matches = Object.values(data.places).filter(
-    (place) => place.id.startsWith("anncsu:") && place.label === name,
+    (place) =>
+      place.id.startsWith("anncsu:") &&
+      (place.sourceLabel === name || place.label === name),
   );
   return matches.length === 1 ? matches[0] : undefined;
 }

@@ -1,3 +1,6 @@
+import { articlePlaces } from "../../../lib/civic-atlas/src/article-places";
+import { buildPlaceGraph } from "../../../lib/civic-atlas/src/place-graph";
+import { councilSessionV0ReviewedRecords } from "../src/data/councilSessionV0Reviewed";
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import {
@@ -139,6 +142,28 @@ const emit = (ext: string, value: unknown) =>
     new URL("../public/data/atlante-civico." + ext, import.meta.url),
     JSON.stringify(value) + "\n",
   );
+Object.assign(index, buildPlaceGraph(index.places));
+index.articleIndex = articlePlaces(
+  councilSessionV0ReviewedRecords,
+  index.places,
+);
+console.log("Menzioni nei titoli", index.articleIndex.coverage);
+// Session pages only need the handful of matching URLs, not the full atlas.
+emit(
+  "articoli.json",
+  Object.fromEntries(
+    index.articleIndex.articles.map((a) => [
+      a.url,
+      {
+        title: a.title,
+        places: a.mentions.map(({ id }) => ({
+          id,
+          label: index.places[id].label,
+        })),
+      },
+    ]),
+  ),
+);
 emit("json", index);
 emit("jsonld", civicGraph(index));
 console.log("Atlante civico", {

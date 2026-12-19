@@ -484,11 +484,33 @@
   left: 12px;
   right: 12px;
   top: 69px;
+  max-height: 65dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 6px;
   padding: 6px;
   background: var(--sheet);
   border: 1px solid var(--hair);
   border-radius: 16px;
   box-shadow: 0 14px 36px hsl(219 34% 20% / 0.18);
+}
+@media (max-height: 520px) {
+  .atlas-explorer .atlas-switch .atlas-choices {
+    max-height: max(5rem, calc(100dvh - var(--civic-header, 4rem) - 8rem));
+  }
+}
+.atlas-panel .atlas-choices {
+  max-height: calc(100% - 120px);
+}
+.atlas-choices .atlas-group-title {
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 650;
+  padding: 8px 9px 3px;
+}
+.atlas-choices .atlas-group + .atlas-group {
+  border-top: 1px solid var(--hair);
+  margin-top: 5px;
 }
 .atlas-frame .atlas-launch:has(.atlas-choices) {
   z-index: 10;
@@ -502,7 +524,7 @@
   align-items: center;
   gap: 11px;
   width: 100%;
-  padding: 11px 9px;
+  padding: 8px 9px;
   border-radius: 11px;
   font-size: 14px;
   line-height: 1.5;

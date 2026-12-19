@@ -5,7 +5,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://lamezia-trasparente.pages.dev/semantic/territory.ttl> a owl:Ontology ;
-  owl:versionInfo "1.2.0" ;
+  owl:versionInfo "1.3.0" ;
   dct:title "Stradario e quartieri di Lamezia Terme"@it .
 
 lt:RegisteredOdonym a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ;
@@ -38,3 +38,16 @@ lt:associationExtent a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociati
   rdfs:comment "undetermined indica che il tratto di strada interessato non è delimitato."@it .
 lt:spatialReviewStatus a owl:DatatypeProperty ; rdfs:domain lt:RegisteredOdonym ;
   rdfs:comment "Esito del controllo sugli accessi, indipendente dalle attestazioni documentali."@it .
+
+lt:Municipality a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ; rdfs:label "Territorio comunale"@it .
+lt:CadastralSheet a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ; rdfs:label "Foglio catastale"@it .
+lt:PlaceRelation a owl:Class ; rdfs:subClassOf prov:Entity ;
+  rdfs:comment "Relazione qualificata fra due luoghi con tipo, verso e provenienza. Solo le appartenenze territoriali esplicite hanno anche le due proprietà Dublin Core."@it .
+lt:relationFrom a owl:ObjectProperty ; rdfs:domain lt:PlaceRelation ; rdfs:range lt:PlaceIdentity .
+lt:relationTo a owl:ObjectProperty ; rdfs:domain lt:PlaceRelation ; rdfs:range lt:PlaceIdentity .
+lt:outgoingPlaceRelation a owl:ObjectProperty ; owl:inverseOf lt:relationFrom .
+lt:incomingPlaceRelation a owl:ObjectProperty ; owl:inverseOf lt:relationTo .
+lt:sourcePlaceLabel a owl:DatatypeProperty ; rdfs:label "Denominazione nella fonte"@it .
+lt:nameSource a owl:ObjectProperty ; rdfs:label "Fonte della forma estesa"@it .
+lt:headlineEvidence a owl:ObjectProperty ; rdfs:comment "Identificazione testuale nel solo titolo della fonte pubblica."@it .
+lt:mentionedInHeadline a owl:ObjectProperty ; rdfs:domain lt:PlaceIdentity ; rdfs:label "Menzionato nel titolo"@it .

@@ -1,3 +1,4 @@
+import { isContainment, type PlaceLink } from "./place-graph";
 import type { CivicIndex, CivicKind } from "./types";
 import { civicPhases } from "./query";
 import { cadastralContexts, electoralSource } from "./street-areas";
@@ -24,6 +25,17 @@ const ref = (id: string) => ({ "@id": iri("rif", id) });
 // Project the same identities onto the existing federated ontology. A mention
 // is a qualified association, never a schema:location of a completed project.
 export function civicGraph(data: CivicIndex) {
+  const placeRef = (id: string) => ({ "@id": iri("luogo", id) });
+  const edgeRef = (edge: PlaceLink) => ({
+    "@id": iri("legame", [edge.type, edge.from, edge.to].join("|")),
+  });
+  const byChild = new Map<string, PlaceLink[]>(),
+    byParent = new Map<string, PlaceLink[]>();
+  for (const edge of data.placeLinks ?? []) {
+    byChild.set(edge.from, [...(byChild.get(edge.from) ?? []), edge]);
+    byParent.set(edge.to, [...(byParent.get(edge.to) ?? []), edge]);
+  }
+  const articles = data.articleIndex?.articles ?? [];
   const associations = data.streetAreas?.associations ?? [];
   const relationRef = (id: string) => ({
     "@id": iri("relazione-territoriale", id),
@@ -79,10 +91,37 @@ export function civicGraph(data: CivicIndex) {
         "@type": "skos:Concept",
         "skos:prefLabel": label,
       })),
+      ...(data.placeLinks ?? []).map((edge) => ({
+        ...edgeRef(edge),
+        "@type": "lt:PlaceRelation",
+        "lt:relationFrom": placeRef(edge.from),
+        "lt:relationTo": placeRef(edge.to),
+        "dct:type": edge.type,
+        "dct:description": edge.source,
+        "prov:wasDerivedFrom": { "@id": edge.url },
+      })),
+      ...articles.map((a) => ({
+        "@id": a.url,
+        "@type": "schema:Article",
+        "schema:headline": a.title,
+        "schema:publisher": a.publisher,
+        "schema:datePublished": a.publishedAt ?? undefined,
+        "schema:mentions": a.mentions.map((m) => placeRef(m.id)),
+        "dct:relation": a.sessions.map((id) => ({
+          "@id": "/convocazioni/" + encodeURIComponent(id),
+        })),
+        "lt:headlineEvidence": a.mentions.map((m) => ({
+          "schema:about": placeRef(m.id),
+          "schema:value": m.confidence,
+          "prov:wasDerivedFrom": { "@id": a.url },
+        })),
+      })),
       ...Object.values(data.places).map((p) => ({
         "@id": iri("luogo", p.id),
         "@type": [
           "lt:PlaceIdentity",
+          ...(p.kind === "comune" ? ["lt:Municipality"] : []),
+          ...(p.id.startsWith("foglio:") ? ["lt:CadastralSheet"] : []),
           ...(p.id.startsWith("anncsu:") ? ["lt:RegisteredOdonym"] : []),
           ...(p.kind === "strada" ? ["lt:Street"] : []),
           ...(p.kind === "quartiere" ? ["lt:Neighbourhood"] : []),
@@ -124,6 +163,15 @@ export function civicGraph(data: CivicIndex) {
         "lt:hasStreetAreaAssociation": outgoing.get(p.id)?.map(relationRef),
         "lt:hasAssociatedOdonymRelation": incoming.get(p.id)?.map(relationRef),
         "dct:title": p.label,
+        "skos:prefLabel": p.label,
+        "skos:altLabel": p.sourceLabel,
+        "lt:sourcePlaceLabel": p.sourceLabel ?? p.label,
+        "lt:nameSource": p.nameSource ? { "@id": p.nameSource } : undefined,
+        "lt:outgoingPlaceRelation": byChild.get(p.id)?.map(edgeRef),
+        "lt:incomingPlaceRelation": byParent.get(p.id)?.map(edgeRef),
+        "lt:mentionedInHeadline": articles
+          .filter((a) => a.mentions.some((m) => m.id === p.id))
+          .map((a) => ({ "@id": a.url })),
         "lt:censusContext": data.population?.byPlace[p.id]
           ? {
               "lt:residents2023": data.population.byPlace[p.id].population,
@@ -153,12 +201,14 @@ export function civicGraph(data: CivicIndex) {
           : undefined,
         "dct:type": p.kind,
         "dct:source": p.sourceUrl ? { "@id": p.sourceUrl } : p.source,
-        "dct:isPartOf": [
-          ...(p.parentId ? [p.parentId] : []),
-          ...(p.kind === "edificio" && p.precision === "punto" && p.sectionId
-            ? ["sez:" + p.sectionId]
-            : []),
-        ].map((id) => ({ "@id": iri("luogo", id) })),
+        "dct:isPartOf": byChild
+          .get(p.id)
+          ?.filter((e) => isContainment(e.type))
+          .map((e) => placeRef(e.to)),
+        "dct:hasPart": byParent
+          .get(p.id)
+          ?.filter((e) => isContainment(e.type))
+          .map((e) => placeRef(e.from)),
         "schema:geo":
           p.kind === "edificio" && p.precision === "punto"
             ? {

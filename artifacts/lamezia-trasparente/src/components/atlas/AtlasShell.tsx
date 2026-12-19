@@ -20,6 +20,7 @@ import {
 import "leaflet/dist/leaflet.css";
 import "../../pages/atlasExplorer.css";
 
+import { AtlasGroups } from "./AtlasGroups";
 import { atlases } from "./editions";
 
 type Edition = keyof typeof atlases;
@@ -247,36 +248,38 @@ export function AtlasSwitcher({
       </button>
       {open && (
         <nav aria-label="Atlanti di Lamezia Terme" className="atlas-choices">
-          {Object.entries(atlases).map(([key, item]) => {
-            const active = key === edition;
-            const label = (
-              <>
-                <item.Icon size={19} aria-hidden />
-                <span>
-                  <b>{item.title}</b>
-                  <small>{item.description}</small>
-                </span>
-                {active && <Check size={17} aria-hidden />}
-              </>
-            );
-            return active ? (
-              <button
-                type="button"
-                key={key}
-                aria-current="page"
-                onClick={() => {
-                  setOpen(false);
-                  anchor.current?.focus();
-                }}
-              >
-                {label}
-              </button>
-            ) : (
-              <Link key={key} href={item.href}>
-                {label}
-              </Link>
-            );
-          })}
+          <AtlasGroups>
+            {(item) => {
+              const active = item === atlases[edition];
+              const label = (
+                <>
+                  <item.Icon size={19} aria-hidden />
+                  <span>
+                    <b>{item.title}</b>
+                    <small>{item.description}</small>
+                  </span>
+                  {active && <Check size={17} aria-hidden />}
+                </>
+              );
+              return active ? (
+                <button
+                  type="button"
+                  key={item.href}
+                  aria-current="page"
+                  onClick={() => {
+                    setOpen(false);
+                    anchor.current?.focus();
+                  }}
+                >
+                  {label}
+                </button>
+              ) : (
+                <Link key={item.href} href={item.href}>
+                  {label}
+                </Link>
+              );
+            }}
+          </AtlasGroups>
         </nav>
       )}
     </div>

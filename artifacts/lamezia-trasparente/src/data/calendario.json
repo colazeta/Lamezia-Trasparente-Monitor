@@ -979,6 +979,14 @@
     "visita-ricordo": {
       "label": "il Lametino · Il ricordo della visita nelle parole del sindaco, 2013",
       "url": "https://www.lametino.it/ultime/lamezia-il-saluto-del-sindaco-a-papa-benedetto-xvi.html"
+    },
+    "eufemia-pianta-consorzio": {
+      "label": "Consorzio di bonifica · Pianta del villaggio ottagonale (p. 16)",
+      "url": "https://www.consiglioregionale.calabria.it/DEL10/200/000%20RELAZIONE_Piano%20di%20Classifica_TirrenoCatanzarese.pdf#page=16"
+    },
+    "eufemia-inventario-prefettura": {
+      "label": "Archivio di Stato di Catanzaro · Inventario del Gabinetto di Prefettura (p. 657)",
+      "url": "https://archiviodistatocatanzaro.cultura.gov.it/fileadmin/user_upload/Inventario_Gabinetto_Prefettura_1874_-_1960.pdf#page=657"
     }
   },
   "episodes": [
@@ -1266,7 +1274,7 @@
       "theme": "citta",
       "place": "eufemia",
       "title": "La legge che istituisce Sant’Eufemia Lamezia",
-      "story": "I treni si fermano qui da decenni quando la legge dell’8 aprile 1935 istituisce il comune di Sant’Eufemia Lamezia. La carta allegata alla legge ne disegna i confini con parti dei territori di Gizzeria, Nicastro, Maida, San Pietro a Maida e Curinga.",
+      "story": "La legge dell’8 aprile 1935 istituisce il comune di Sant’Eufemia Lamezia. Il villaggio, vicino alla ferrovia, fu progettato attorno a una piazza ottagonale: da lì partivano otto strade, una diretta alla stazione.",
       "photos": [
         "station",
         "piazza"
@@ -1274,11 +1282,13 @@
       "historicalSignificance": "Attorno alla stazione nasce uno dei tre comuni che nel 1968 formeranno Lamezia Terme.",
       "evidence": {
         "kind": "Atto",
-        "note": "La legge n. 639 dell’8 aprile elenca i cinque comuni e rimanda alla planimetria allegata. La Gazzetta la pubblicò il 22 maggio.",
+        "note": "La legge n. 639 elenca i cinque comuni interessati e rinvia alla planimetria allegata; la Gazzetta la pubblicò il 22 maggio. Il Consorzio descrive il progetto del villaggio. L’Archivio di Stato censisce cinque carte nel fondo Prefettura, Gabinetto, busta 281, fascicolo 9: non è verificato che tra queste ci sia l’allegato alla legge.",
         "sources": [
           "eufemia",
           "stazione",
-          "legge"
+          "legge",
+          "eufemia-pianta-consorzio",
+          "eufemia-inventario-prefettura"
         ]
       }
     },

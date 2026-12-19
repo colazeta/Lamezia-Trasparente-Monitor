@@ -48,10 +48,11 @@ export function territoryDestinations(
     : place.kind === "edificio" && place.precision === "punto"
       ? place.sectionId
       : undefined;
+  const context = place.parentId ?? place.contextId;
   const locality = id.startsWith("loc:")
     ? id.slice(4)
-    : place.parentId?.startsWith("loc:")
-      ? place.parentId.slice(4)
+    : context?.startsWith("loc:")
+      ? context.slice(4)
       : undefined;
   if (section && Object.hasOwn(sections, section)) {
     const context = "sezione ISTAT " + Number(section.slice(6));
@@ -74,7 +75,7 @@ export function territoryDestinations(
     links.push(housing("fogli", id.slice(7), "foglio " + id.slice(7)));
   } else if (id.startsWith("anncsu:") && place.housingStreet) {
     // The generator checks both street-name uniqueness and panel membership.
-    links.push(housing("vie", place.label, "civici associati"));
+    links.push(housing("vie", place.sourceLabel ?? place.label, "civici associati"));
   }
 
   // Distinguish an observed road segment from a nearby landmark that merely

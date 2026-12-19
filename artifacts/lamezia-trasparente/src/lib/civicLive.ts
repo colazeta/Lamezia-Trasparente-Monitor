@@ -259,6 +259,8 @@ export async function refreshAtlas(
     ...current,
     population: base.population,
     streetAreas: base.streetAreas,
+    placeLinks: base.placeLinks,
+    articleIndex: base.articleIndex,
     live,
     places: { ...current.places, ...base.places },
     records: sortRecords([...retained, ...current.records]),
