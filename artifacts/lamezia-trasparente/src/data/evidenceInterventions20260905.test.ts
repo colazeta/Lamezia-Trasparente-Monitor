@@ -24,9 +24,30 @@ describe("evidence interventions 2026-09-05", () => {
       expect(item.evaluationStudies.length).toBeGreaterThan(0);
       expect(item.evaluationStudies.every((study) => study.url.startsWith("https://"))).toBe(true);
       expect(item.limitations.length).toBeGreaterThan(0);
-      expect(item.lastVerifiedAt).toBe("2026-09-05");
+      expect(item.lastVerifiedAt).toBe(
+        item.id === "brno-rapid-rehousing-families-rct" ? "2026-12-19" : "2026-09-05",
+      );
       expect(item.revisionHistory.length).toBeGreaterThan(0);
     }
+  });
+
+  it("keeps Brno as one revised record and distinguishes short- and long-term evidence", () => {
+    const matches = EVIDENCE_INTERVENTIONS_2026_09_05.filter(
+      (item) => item.id === "brno-rapid-rehousing-families-rct",
+    );
+    expect(matches).toHaveLength(1);
+    const item = matches[0]!;
+    expect(item.evidenceStrength).toBe("forte");
+    expect(item.effectSize).toContain("33/45 (73%) vs 42%");
+    expect(item.effectSize).toContain("25/45 (56%)");
+    expect(item.results).toContain("non dimostra persistenza");
+    expect(item.evaluationMethod).toContain("non ITT completo");
+    expect(item.evaluationStudies.some((study) =>
+      study.url.includes("Dosledovani_dopadu_Housing_First.pdf"),
+    )).toBe(true);
+    expect(item.revisionHistory.map((revision) => revision.date)).toEqual([
+      "2026-09-05", "2026-12-19",
+    ]);
   });
 
   it("keeps material null or adverse findings visible", () => {
