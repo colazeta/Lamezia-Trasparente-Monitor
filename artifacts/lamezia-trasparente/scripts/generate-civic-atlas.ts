@@ -8,6 +8,10 @@ import { populationContext } from "./civic-population";
 import { registeredPlaces } from "../../../lib/civic-atlas/src/geography";
 import { withGeoFrame } from "../../../lib/civic-atlas/src/geo-frames";
 import { civicGraph } from "../../../lib/civic-atlas/src/jsonld";
+import { federateKnowledge, publicRoutePatterns } from "../../../lib/civic-atlas/src/universal.mjs";
+import calendar from "../src/data/calendario.json";
+import controls from "../src/lib/presidi/repertorio.json";
+import registry from "../../../architecture/data-domain-registry.v1.json";
 import { civicOtherActs, sectionOfPoint, sheetOfPoint } from "./civic-acts";
 import { civicPublications } from "./civic-publications";
 import { civicSessions, linkSessionDecisions } from "./civic-sessions";
@@ -99,7 +103,20 @@ const emit = (ext: string, value: unknown) =>
     JSON.stringify(value) + "\n",
   );
 emit("json", index);
-emit("jsonld", civicGraph(index));
+const knowledge = federateKnowledge(
+  civicGraph(index),
+  index,
+  calendar,
+  controls,
+  registry.conceptualCatalog,
+  publicRoutePatterns(readFileSync(new URL("../src/Router.tsx", import.meta.url), "utf8")),
+);
+emit("jsonld", knowledge.graph);
+writeFileSync(
+  new URL("../public/data/knowledge-coverage.json", import.meta.url),
+  JSON.stringify(knowledge.coverage, null, 2) + "\n",
+);
+console.log("Copertura semantica", knowledge.coverage.counts, knowledge.coverage.routeAudit);
 console.log("Atlante civico", {
   inputs: rows.length,
   references: index.records.length,
