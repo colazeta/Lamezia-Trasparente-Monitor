@@ -187,6 +187,11 @@
       "name": "Palazzo Greco Stella",
       "area": "Nicastro",
       "address": "Piazza Salvo d’Acquisto 16"
+    },
+    "santo-bevitore": {
+      "name": "Il Santo Bevitore",
+      "area": "Nicastro",
+      "address": "Salita Fratelli Maruca 28"
     }
   },
   "events": [
@@ -1115,6 +1120,20 @@
       ],
       "checked": "2026-12-18",
       "series": "Insieme per Savutano"
+    },
+    {
+      "id": "supernova-finale-lamezia",
+      "title": "Supernova · finale di Lamezia Terme",
+      "category": "Musica",
+      "place": "santo-bevitore",
+      "start": "2026-12-27T19:00",
+      "cost": "free",
+      "sources": [
+        "https://colorfest.it/supernova/",
+        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/18/lamezia-terme-natale-insieme-2026-2027-altre-5-proposte-entrano-in-calendario/70950/"
+      ],
+      "checked": "2026-12-19",
+      "series": "Color Fest"
     },
     {
       "id": "f61df5e50b41477b",
