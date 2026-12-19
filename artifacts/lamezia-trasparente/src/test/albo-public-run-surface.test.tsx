@@ -29,7 +29,7 @@ describe("Albo public run surface", () => {
     renderPage(Albo);
 
     expect(
-      screen.getByRole("heading", { name: /Cosa è successo nell'Albo/i }),
+      screen.getByRole("heading", { name: /^Albo pretorio$/i }),
     ).toBeInTheDocument();
 
     const pulseHeading = screen.getByRole("heading", {
@@ -56,16 +56,16 @@ describe("Albo public run surface", () => {
       screen.getByRole("heading", { name: /In evidenza nell’archivio del monitor/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /Cerca negli atti disponibili/i }),
+      screen.getByRole("heading", { name: /Cerca in archivio/i }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        `${ALBO_PUBLIC_RUN_ITEMS.length} di ${ALBO_PUBLIC_RUN_ITEMS.length} record pubblici mostrati.`,
+        `${ALBO_PUBLIC_RUN_ITEMS.length} di ${ALBO_PUBLIC_RUN_ITEMS.length} atti in archivio.`,
       ),
     ).toBeInTheDocument();
     expect(screen.getByText("Fonte e metodo")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Fonte dell’archivio del monitor" }),
+      screen.getByRole("link", { name: "Fonte dell’archivio" }),
     ).toHaveAttribute("href", ALBO_PUBLIC_RUN_SUMMARY.source_url);
 
     expect(screen.queryByText("Sintesi documento")).toBeNull();
@@ -94,7 +94,7 @@ describe("Albo public run surface", () => {
       name: "Apri l’Albo ufficiale",
     });
     const archiveLink = screen.getByRole("link", {
-      name: "Fonte dell’archivio del monitor",
+      name: "Fonte dell’archivio",
     });
     expect(officialLink).toHaveAttribute(
       "href",
@@ -126,7 +126,7 @@ describe("Albo public run surface", () => {
       name: "Vai alla rilevazione dell’Albo corrente",
     });
     const target = screen.getByRole("heading", {
-      name: "Albo corrente: rilevazione del monitor",
+      name: "Albo corrente",
     });
     expect(link).toHaveAttribute("href", `#${target.id}`);
     expect(target).toHaveAttribute("tabindex", "-1");
@@ -178,7 +178,7 @@ describe("Albo public run surface", () => {
 
     expect(
       await screen.findByText(
-        `${expectedMatches} di ${ALBO_PUBLIC_RUN_ITEMS.length} record pubblici mostrati.`,
+        `${expectedMatches} di ${ALBO_PUBLIC_RUN_ITEMS.length} atti in archivio.`,
       ),
     ).toBeInTheDocument();
     expect(
@@ -195,7 +195,7 @@ describe("Albo public run surface", () => {
     expect(new URLSearchParams(window.location.search).get("q")).toBeNull();
     expect(
       await screen.findByText(
-        `${ALBO_PUBLIC_RUN_ITEMS.length} di ${ALBO_PUBLIC_RUN_ITEMS.length} record pubblici mostrati.`,
+        `${ALBO_PUBLIC_RUN_ITEMS.length} di ${ALBO_PUBLIC_RUN_ITEMS.length} atti in archivio.`,
       ),
     ).toBeInTheDocument();
   });
@@ -231,11 +231,11 @@ describe("Albo public run surface", () => {
     ).length;
     expect(
       await screen.findByText(
-        `${expectedMatches} di ${ALBO_PUBLIC_RUN_ITEMS.length} record pubblici mostrati.`,
+        `${expectedMatches} di ${ALBO_PUBLIC_RUN_ITEMS.length} atti in archivio.`,
       ),
     ).toBeInTheDocument();
     const archive = within(
-      screen.getByRole("region", { name: "Cerca negli atti disponibili" }),
+      screen.getByRole("region", { name: "Cerca in archivio" }),
     );
     expect(
       archive.getByText(punctuatedItem.presentation.display_title, {
@@ -260,7 +260,7 @@ describe("Albo public run surface", () => {
     });
 
     const archive = within(
-      screen.getByRole("region", { name: "Cerca negli atti disponibili" }),
+      screen.getByRole("region", { name: "Cerca in archivio" }),
     );
     expect(
       archive.getByText(standardisedItem.presentation.display_title, {
@@ -303,7 +303,7 @@ describe("Albo public run surface", () => {
       screen.getAllByRole("button", { name: /Apri scheda/i }),
     ).toHaveLength(25);
     expect(
-      screen.getByRole("heading", { name: /Cerca negli atti disponibili/i }),
+      screen.getByRole("heading", { name: /Cerca in archivio/i }),
     ).toHaveFocus();
   });
 
@@ -373,7 +373,7 @@ describe("Albo public run surface", () => {
   it("does not expose all-uppercase raw office names in result cards", () => {
     renderPage(Albo);
     const archiveSection = screen
-      .getByRole("heading", { name: /Cerca negli atti disponibili/i })
+      .getByRole("heading", { name: /Cerca in archivio/i })
       .closest("section");
     expect(archiveSection).not.toBeNull();
     const archive = within(archiveSection as HTMLElement);

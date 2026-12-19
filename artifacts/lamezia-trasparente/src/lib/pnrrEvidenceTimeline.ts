@@ -294,6 +294,18 @@ export function buildPnrrEvidenceTimeline(
       description: "La determina, iscritta al Registro generale il 30 luglio, dispone la liquidazione di 941.483,69 € IVA inclusa per il CIG A01B55677B. Non è un SAL né il saldo dei lavori e non attesta l’avvenuto pagamento.",
       href: anzaroAdvanceAct + "#page=6",
     });
+    const sal4Date = "2026-12-17";
+    add({
+      id: "municipal-liquidation-sal4-anzaro-A01B55677B",
+      kind: "municipal_attachment",
+      date: sal4Date,
+      sortTimestamp: Date.parse(sal4Date),
+      datePrecision: "day",
+      title: "Disposta la liquidazione del SAL n. 4",
+      sourceLabel: "Comune di Lamezia Terme · determina R.G. 2111/2026",
+      description: "Per il CIG A01B55677B la determina dispone la liquidazione di 618.903,88 € IVA inclusa per il SAL n. 4 dei lavori, sulla base del certificato del 30 novembre 2026. Dispone inoltre, separatamente, la liquidazione di 62.873,21 € IVA inclusa per il supporto alla progettazione. L’atto non attesta l’avvenuto pagamento, il collaudo o il saldo finale dei lavori.",
+      href: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/294701?p_p_state=pop_up",
+    });
   }
 
   if (project.cup === sanTeodoroCup) {

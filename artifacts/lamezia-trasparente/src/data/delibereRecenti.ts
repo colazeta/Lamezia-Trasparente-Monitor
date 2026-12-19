@@ -23,6 +23,19 @@ type Reviewed = {
 // Editorial summaries, checked individually against the municipal register.
 // Never fall back to the raw subject, a person’s name or a document URL.
 const reviewed: Record<string, Reviewed> = {
+  "2026/4201": {
+    number: "310",
+    detail: "295297",
+    title:
+      "Fabbrica – Spazi Civici per la Gioventù: approvata la partecipazione del Comune",
+  },
+  "2026/4107": {
+    number: "307",
+    detail: "292756",
+    title:
+      "Costabile Futuro: €50.000 regionali e approvato lo schema d’accordo con il Sistema Bibliotecario",
+    theme: cultura,
+  },
   "2026/4059": {
     number: "306",
     detail: "292298",

@@ -386,8 +386,9 @@
   padding-block: 1rem;
   gap: 1rem;
 }
-.home-atlases a:first-child { grid-column: 1 / -1; }
-.home-atlases a:nth-child(n+2) { border-top: 1px solid hsl(var(--atlas-panel-foreground) / .24); }
+.home-atlases a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.home-atlases a:first-child:nth-last-child(odd) + a,
+.home-atlases a:nth-child(n+3) { border-top: 1px solid hsl(var(--atlas-panel-foreground) / .24); }
 .home-atlases svg { flex: none; color: hsl(var(--atlas-panel-accent)); }
 .home-atlases a > svg:last-child { margin-left: auto; }
 .home-atlases strong, .home-atlases small { display: block; line-height: 1.45; }
@@ -509,3 +510,18 @@
   color: hsl(var(--primary-foreground));
 }
 .civic-bulletin .session-upcoming .civic-date-stamp strong { margin-top: .2rem; }
+
+.home-vivere {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  margin-top: 1.4rem;
+  color: hsl(var(--primary));
+  background: color-mix(in srgb, currentColor 6%, hsl(var(--background)));
+  border-radius: 0.9rem;
+}
+.home-vivere > span { flex: 1; }
+.home-vivere strong { font-size: 1.1rem; margin-right: 1rem; }
+.home-vivere span span { color: hsl(var(--foreground)); font-size: 0.9rem; display: inline-block; }
+.home-vivere:hover strong { text-decoration: underline; }

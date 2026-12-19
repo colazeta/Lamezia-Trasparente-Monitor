@@ -154,6 +154,11 @@ const eu = (code: OfficialFallbackDataThemeCode): ProposalPaSubjectRef => ({
 });
 
 const THEME_TO_PA_PROFILE: Record<string, ProposalPaSemanticProfile> = {
+"Sostegno alla locazione e politiche abitative": { primary: ps("2"), secondary: [ps("5"), ps("9")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
+"Spesa comunale per le festività e agevolazioni tributarie": { primary: ps("9"), secondary: [ps("2"), ps("10")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
+"Manutenzione e sicurezza stradale di via Scalfaro": { primary: ps("4"), secondary: [ps("8")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
+"Coordinamento sulla fauna selvatica nelle aree urbane": { primary: ps("11"), secondary: [ps("8")], mappingNote: "Materia primaria relativa alla richiesta centrale; secondarie distinte per le misure complementari. Nessuna inferenza di competenza." },
+"Collegamenti ferroviari interregionali e accessibilità tariffaria": { primary: ps("4"), secondary: [], mappingNote: "Il servizio ferroviario è la misura principale; le agevolazioni sono parte della richiesta di accessibilità tariffaria, senza attribuzione automatica di competenza." },
   "Accessibilità del trasporto scolastico per alunni con disabilità": { primary: ps("4"), secondary: [ps("1"), ps("2")], mappingNote: "Il servizio di trasporto è l’oggetto della proposta; educazione e inclusione sociale sono dimensioni secondarie. Nessuna inferenza di competenza." },
   "Organizzazione del centro comunale di raccolta rifiuti a Rotoli": { primary: ps("11"), secondary: [], mappingNote: "Il servizio di raccolta rifiuti è la materia sostanziale (Ambiente); organizzazione e trasparenza sono facet operative, non materie tematiche. Nessuna inferenza di competenza." },
   "Diritti dell'infanzia e ascolto istituzionale": { primary: ps("2"), mappingNote: "Il tema sostanziale è il benessere e la tutela dei minori; l'audizione è una modalità operativa e non prova competenza o adesione a un programma." },

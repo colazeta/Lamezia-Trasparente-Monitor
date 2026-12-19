@@ -297,3 +297,17 @@ describe("agenda of service notices", () => {
     expect(screen.queryByRole("navigation")).toBeNull();
   });
 });
+
+describe("Una Casa per Tutti civic notice", () => {
+  it("shows reported payments and pending months without suggesting a new application", () => {
+    const now = new Date("2026-12-15T12:00:00Z");
+    render(<><CivicServiceAgenda now={now} /><CivicServiceNotices now={now} /></>);
+    const card = within(screen.getByRole("region", { name: /una casa per tutti/i }));
+    expect(card.getByText(/166 nuclei beneficiari/)).toHaveTextContent(/5 mensilità.*primi 68.*ai proprietari/);
+    expect(card.getByText(/trasferimenti regionali/)).toHaveTextContent(/non apre nuove domande/);
+    expect(card.getByRole("link")).toHaveAttribute("href", expect.stringContaining("2097235"));
+    const entry = screen.getByRole("link", { name: /una casa per tutti/i });
+    expect(entry).toHaveAttribute("href", "#una-casa-per-tutti");
+    expect(entry.querySelector("time")).toBeNull();
+  });
+});

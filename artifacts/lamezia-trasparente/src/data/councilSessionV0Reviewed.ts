@@ -74,6 +74,14 @@ const COMMISSION_IV_DECEMBER_SPORT_IL_DISPACCIO_URL =
   "https://ildispaccio.it/calabria/catanzaro/2026/12/10/a-natale-le-piazze-di-lamezia-diventano-palestre-a-cielo-aperto-lorena-e-mastroianni-tre-domeniche-di-sport-per-bambini-e-famiglie";
 const COMMISSION_IV_DECEMBER_10_FUNDING_LAMEZIAINFORMA_URL =
   "https://www.lameziainforma.it/istituzione/2026/12/11/stanzati-5-000-euro-in-contributi-a-valere-sul-bilancio-comunale-per-le-tre-giornate-natalizie-di-sport/70790/";
+const COMMISSION_VI_DECEMBER_17_LAMETINO_URL =
+  "https://www.lametino.it/ultimora/lamezia-tra-le-citta-scelte-per-celebrare-i-25-anni-del-passaggio-dalla-lira-alleuro.html";
+const COMMISSION_VI_DECEMBER_17_LAMEZIATERME_URL =
+  "https://www.lameziaterme.it/lamezia-protagonista-delle-celebrazioni-per-25-anni-euro/";
+const COMMISSION_VI_DECEMBER_17_LAMEZIAINFORMA_URL =
+  "https://www.lameziainforma.it/politica/2026/12/17/lamezia-terme-tra-le-citta-scelte-per-celebrare-i-25-anni-del-passaggio-dalla-lira-alleuro/70916/";
+const COMMISSION_VI_DECEMBER_17_CALABRIA_NEWS_24_URL =
+  "https://www.calabrianews24.com/news/58960285190/lamezia-terme-celebra-i-25-anni-delleuro-nel-2027";
 const SERRA_ANNUNZIATA_LAMETINO_URL =
   "https://www.lametino.it/ultime/lamezia-consigliera-serratore-presenta-mozione-su-rifiuti-e-sicurezza-in-localita-serra-e-annunziata.html";
 const COMMISSION_I_MOTION_LAMETINO_URL =
@@ -560,12 +568,125 @@ const december10And11VICommissionContextResearch: CouncilSessionV0ContextResearc
 const DECEMBER_12_IV_CALENDAR_CHECKED_AT = "2026-12-12T13:13:00+01:00";
 const DECEMBER_12_EVENING_IV_CONTEXT_RESEARCHED_AT =
   "2026-12-12T17:31:46+01:00";
+const DECEMBER_15_V_COMMISSION_CHECKED_AT = "2026-12-15T11:31:46+01:00";
+const DECEMBER_15_LATE_COMMISSION_CHECKED_AT = "2026-12-15T23:31:46+01:00";
+const DECEMBER_16_EVENING_COMMISSION_CHECKED_AT = "2026-12-16T17:31:42+01:00";
+const DECEMBER_17_EVENING_COMMISSION_CHECKED_AT = "2026-12-17T17:31:41+01:00";
+const DECEMBER_18_EVENING_COMMISSION_CHECKED_AT = "2026-12-18T17:31:42+01:00";
+const DECEMBER_18_LATE_COMMISSION_CHECKED_AT = "2026-12-18T23:31:00+01:00";
+const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4110 e dell'allegato originale, del Comune, delle testate locali indicate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla seduta della V Commissione del 14 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december16VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4134 e dell'allegato originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla seduta della V Commissione del 16 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december17VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_17_EVENING_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4141 e dell'allegato originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Al controllo successivo alla seduta non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla V Commissione del 17 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december17VICommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "reviewed_matches",
+  checkedAt: DECEMBER_18_LATE_COMMISSION_CHECKED_AT,
+  searchNote:
+    'Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta delle pagine originali del Lametino, di LameziaTerme.it, di LameziaInforma e di Calabria News 24 e dal confronto con la pubblicazione Albo 2026/4135 e il calendario ufficiale. I quattro articoli identificano la VI Commissione, la mattina del 17 dicembre, Valentino Pileggi e il progetto "Gelateria Condivisa" di Coneria Italiana: organo, data relativa, audizione e tema coincidono con la seduta ufficialmente programmata alle 12:00, quindi i collegamenti sono classificati `same_session`. Le quattro pagine riprendono la stessa comunicazione della Commissione e non costituiscono conferme indipendenti. Restano fonti editoriali: non certificano programmazione ufficiale, costituzione, completezza, presenze, votazioni, decisioni o risultati e non modificano i campi istituzionali. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione.',
+  articles: [
+    {
+      title:
+        "Lamezia tra le città scelte per celebrare i 25 anni del passaggio dalla lira all’euro",
+      url: COMMISSION_VI_DECEMBER_17_LAMETINO_URL,
+      publisher: "il Lametino",
+      publishedAt: "2026-12-17",
+      relationship: "same_session",
+      relevanceNote:
+        'La pagina identifica la VI Commissione, la mattina del 17 dicembre, Valentino Pileggi e il progetto "Gelateria Condivisa" di Coneria Italiana, elementi coincidenti con organo, data e audizione del calendario ufficiale. È una fonte editoriale e non certifica stato, completezza o esiti della seduta.',
+      reviewedAt: DECEMBER_17_EVENING_COMMISSION_CHECKED_AT,
+    },
+    {
+      title: "Lamezia protagonista delle celebrazioni per i 25 anni dell’euro",
+      url: COMMISSION_VI_DECEMBER_17_LAMEZIATERME_URL,
+      publisher: "LameziaTerme.it",
+      publishedAt: "2026-12-17T15:24:00+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        'La pagina identifica la VI Commissione, la mattina del 17 dicembre, Valentino Pileggi e il progetto "Gelateria Condivisa" di Coneria Italiana, elementi coincidenti con organo, data e audizione del calendario ufficiale. Riprende la stessa comunicazione della Commissione pubblicata dal Lametino, quindi non è una conferma indipendente e non certifica stato o esiti della seduta.',
+      reviewedAt: DECEMBER_17_EVENING_COMMISSION_CHECKED_AT,
+    },
+    {
+      title:
+        "Lamezia Terme tra le città scelte per celebrare i 25 anni del passaggio dalla lira all’euro",
+      url: COMMISSION_VI_DECEMBER_17_LAMEZIAINFORMA_URL,
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-17T15:32:00+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        'La pagina identifica la VI Commissione, la mattina del 17 dicembre, Valentino Pileggi e il progetto "Gelateria Condivisa" di Coneria Italiana, elementi coincidenti con organo, data e audizione del calendario ufficiale. Riprende la stessa comunicazione della Commissione pubblicata dalle altre testate, quindi non è una conferma indipendente e non certifica stato o esiti della seduta.',
+      reviewedAt: DECEMBER_18_LATE_COMMISSION_CHECKED_AT,
+    },
+    {
+      title: "Lamezia Terme tra le città scelte per i 25 anni dall’euro",
+      url: COMMISSION_VI_DECEMBER_17_CALABRIA_NEWS_24_URL,
+      publisher: "Calabria News 24",
+      publishedAt: "2026-12-18T08:01:00+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        'La pagina identifica la VI Commissione permanente, l’audizione di Valentino Pileggi e il progetto "Gelateria Condivisa" di Coneria Italiana, elementi coincidenti con organo e tema del calendario ufficiale del 17 dicembre. Riprende la stessa comunicazione già pubblicata dalle altre testate, quindi non è una conferma indipendente e non certifica stato o esiti della seduta.',
+      reviewedAt: DECEMBER_18_EVENING_COMMISSION_CHECKED_AT,
+    },
+  ],
+  media: [],
+};
+const december18VICommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_18_EVENING_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4135 e del calendario originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Al primo controllo successivo all'orario programmato non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla VI Commissione del 18 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december18VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_18_EVENING_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4186 e del PDF originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Al primo controllo successivo all'orario programmato non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla V Commissione del 18 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december21ICommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_18_EVENING_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4187 e del PDF originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Gli articoli sulla carenza di organico della Polizia Locale precedono la convocazione e non identificano questa seduta, quindi non vengono collegati. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla I Commissione del 21 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
+const december21IICommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_18_EVENING_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4203 e del PDF originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla II Commissione del 21 dicembre 2026. I contenuti generali sul bilancio o sulle partecipate che non identificano questa seduta non vengono collegati. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
 const december14To18IVCommissionContextResearch: CouncilSessionV0ContextResearch =
   {
     status: "checked_no_match",
-    checkedAt: DECEMBER_12_EVENING_IV_CONTEXT_RESEARCHED_AT,
+    checkedAt: DECEMBER_18_EVENING_COMMISSION_CHECKED_AT,
     searchNote:
-      "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4054, del calendario allegato, del Comune, delle testate locali indicate e delle pagine YouTube e Facebook indicizzate. Per le sedute del 15 e 18 dicembre sul regolamento delle arti di strada non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione. Il controllo è preliminare: la convocazione istituzionale prova la programmazione ma non lo svolgimento, mentre l’esito negativo della ricerca non esclude future pubblicazioni.",
+      "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4054, del calendario allegato, del Comune, delle testate locali indicate e delle pagine YouTube e Facebook indicizzate. Per le sedute del 15 e 18 dicembre sul regolamento delle arti di strada non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione; il controllo del 18 dicembre è stato ripetuto dopo l'orario programmato. La convocazione istituzionale prova la programmazione ma non lo svolgimento, mentre l’esito negativo della ricerca non esclude pubblicazioni successive entro la finestra attiva.",
     articles: [],
     media: [],
   };
@@ -2111,6 +2232,91 @@ const commissionIVDecember14To18Notice = directAlboNotice({
     "Convocazione 4° Commissione Consiliare Permanente. Calendario lavori.",
   documentSha256:
     "ded7f35386e59dadac50449105fe1a25ea2dd544639c0db8370913625c3e32ef",
+});
+
+const commissionVDecember14Notice = directAlboNotice({
+  recordId: 292767,
+  attachmentId: 754272,
+  publicationNumber: "2026/4110",
+  publicationStart: "2026-12-14",
+  publicationEnd: "2026-12-17",
+  reviewedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
+  subject: "Convocazione seduta 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "c0571b9c690f6efcba9f3658c9d48ac71a35007d0dc88485a10dc0ceed504a3d",
+});
+
+const commissionVDecember16Notice = directAlboNotice({
+  recordId: 293623,
+  attachmentId: 756267,
+  publicationNumber: "2026/4134",
+  publicationStart: "2026-12-15",
+  publicationEnd: "2026-12-18",
+  reviewedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "0fc5be0fb29f42700681d6541d3d55ff0668b4173d044a415b5c00a83a545986",
+});
+
+const commissionVDecember17Notice = directAlboNotice({
+  recordId: 294084,
+  attachmentId: 757398,
+  publicationNumber: "2026/4141",
+  publicationStart: "2026-12-16",
+  publicationEnd: "2026-12-19",
+  reviewedAt: DECEMBER_16_EVENING_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "9f0e30f09dcb86dd0576f6480a8f3efb5237163474fbe294c77f24e943eb559b",
+});
+
+const commissionVDecember18Notice = directAlboNotice({
+  recordId: 294863,
+  attachmentId: 759203,
+  publicationNumber: "2026/4186",
+  publicationStart: "2026-12-17",
+  publicationEnd: "2026-12-18",
+  reviewedAt: DECEMBER_17_EVENING_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "deae9fb202328f7bc77037f4c5f8190ed97c39a20e111be29a6c03f97dae9e52",
+});
+
+const commissionIDecember21Notice = directAlboNotice({
+  recordId: 294864,
+  attachmentId: 759204,
+  publicationNumber: "2026/4187",
+  publicationStart: "2026-12-17",
+  publicationEnd: "2026-12-20",
+  reviewedAt: DECEMBER_17_EVENING_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 1° Commissione Consiliare Permanente.",
+  documentSha256:
+    "ac9dbb5764536c81832ad1332003681e0bb92432a00ac889fc79d9792ab9afea",
+});
+
+const commissionIIDecember21Notice = directAlboNotice({
+  recordId: 295333,
+  attachmentId: 760213,
+  publicationNumber: "2026/4203",
+  publicationStart: "2026-12-18",
+  publicationEnd: "2026-12-21",
+  reviewedAt: DECEMBER_18_EVENING_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 2° Commissione Consiliare Permanente.",
+  documentSha256:
+    "ca9be95d1d1b33bfc06742e2a35614a279dbdcce1f9a455e08c78a6641025b5b",
+});
+
+const commissionVIDecember17And18Notice = directAlboNotice({
+  recordId: 293624,
+  attachmentId: 756268,
+  publicationNumber: "2026/4135",
+  publicationStart: "2026-12-15",
+  publicationEnd: "2026-12-18",
+  reviewedAt: DECEMBER_15_LATE_COMMISSION_CHECKED_AT,
+  subject:
+    "Convocazione 6° Commissione Consiliare Permanente. Calendario lavori.",
+  documentSha256:
+    "a34bfe2e13668be3fe13cd2c347788fcdde981139315eb9ee146381f234d1140",
 });
 
 const commissionVDecember9Notice = directAlboNotice({
@@ -5713,7 +5919,123 @@ const commissionIVDecember14To18Sessions = (
 );
 
 export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
+  septemberCommissionSession({
+    id: "albo-2026-295333-commissione-ii-2026-12-21",
+    title: "II Commissione consiliare permanente — seduta del 21 dicembre 2026",
+    scheduledAt: "2026-12-21T10:30:00+01:00",
+    agenda: [
+      "Esame della proposta di deliberazione di Consiglio comunale n. 2795 del 1° dicembre 2026: ratifica della deliberazione di Giunta comunale n. 292 del 26 novembre 2026, variazione d'urgenza al Bilancio di previsione 2026–2028 ai sensi dell'art. 175 del D.Lgs. n. 267/2000 e ss.mm.ii.",
+      "Esame della proposta di deliberazione di Consiglio comunale n. 2802 dell'11 dicembre 2026: ratifica della deliberazione di Giunta comunale n. 304 del 9 dicembre 2026 e della deliberazione di Giunta comunale n. 305 del 10 dicembre 2026.",
+      "Esame della proposta di deliberazione di Consiglio comunale n. 2808 del 14 dicembre 2026: ratifica della deliberazione di Giunta comunale n. 308 del 12 dicembre 2026, variazione urgente al Bilancio di previsione 2026–2028, annualità 2026.",
+      "Esame della proposta di deliberazione di Consiglio comunale n. 2803 del 14 dicembre 2026: razionalizzazione periodica delle partecipazioni ai sensi dell'art. 20 del D.Lgs. n. 175/2016, modificato e integrato dal D.Lgs. n. 100/2017, esercizio 2025.",
+      "Esame delle proposte di deliberazione di Consiglio comunale relative al riconoscimento di debiti fuori bilancio derivanti da sentenze esecutive.",
+    ],
+    candidate: commissionIIDecember21Notice.candidate,
+    provenance: commissionIIDecember21Notice.provenance,
+    contextResearch: december21IICommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della II Commissione",
+    calendarSummary:
+      "La convocazione firmata il 18 dicembre programma la seduta della II Commissione il 21 dicembre 2026 alle 10:30. La pubblicazione all'Albo dal 18 al 21 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-294864-commissione-i-2026-12-21",
+    title: "I Commissione consiliare permanente — seduta del 21 dicembre 2026",
+    scheduledAt: "2026-12-21T09:30:00+01:00",
+    agenda: [
+      "Prot. n. 97924 del 15 dicembre 2026 della consigliera Maria Lucia Raso: carenza di organico della Polizia Locale.",
+    ],
+    candidate: commissionIDecember21Notice.candidate,
+    provenance: commissionIDecember21Notice.provenance,
+    contextResearch: december21ICommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della I Commissione",
+    calendarSummary:
+      "La convocazione firmata il 16 dicembre programma la seduta della I Commissione il 21 dicembre 2026 alle 09:30. La pubblicazione all'Albo dal 17 al 20 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-294863-commissione-v-2026-12-18",
+    title: "V Commissione consiliare permanente — seduta del 18 dicembre 2026",
+    scheduledAt: "2026-12-18T09:30:00+01:00",
+    agenda: [
+      "Esame della proposta: approvazione del riassetto planimetrico del lotto n. 81 del Piano P.I.P. in contrada Rotoli mediante permuta compensativa e ricomposizione fondiaria senza conguaglio con la società CARGOM & SERVICES s.r.l.; declassificazione al patrimonio disponibile di un'area adibita a uso pubblico e approvazione dello schema di convenzione urbanistica attuativa.",
+    ],
+    candidate: commissionVDecember18Notice.candidate,
+    provenance: commissionVDecember18Notice.provenance,
+    contextResearch: december18VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata il 17 dicembre programma la seduta della V Commissione il 18 dicembre 2026 alle 09:30. La pubblicazione all'Albo dal 17 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-293624-commissione-vi-2026-12-18",
+    title: "VI Commissione consiliare permanente — seduta del 18 dicembre 2026",
+    scheduledAt: "2026-12-18T12:00:00+01:00",
+    agenda: [
+      "Regolamento per l'installazione e la gestione di infrastrutture di ricarica per veicoli elettrici ad accesso pubblico.",
+    ],
+    candidate: commissionVIDecember17And18Notice.candidate,
+    provenance: commissionVIDecember17And18Notice.provenance,
+    contextResearch: december18VICommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
+    calendarSummary:
+      "Il calendario firmato il 15 dicembre programma questa seduta della VI Commissione per il 18 dicembre 2026 alle 12:00. La pubblicazione all'Albo dal 15 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-293624-commissione-vi-2026-12-17",
+    title: "VI Commissione consiliare permanente — seduta del 17 dicembre 2026",
+    scheduledAt: "2026-12-17T12:00:00+01:00",
+    agenda: [
+      "Coneria Italiana, progetto \"Gelateria condivisa\". Audizione dell'ideatore dell'iniziativa sig. Valentino Pileggi;",
+    ],
+    candidate: commissionVIDecember17And18Notice.candidate,
+    provenance: commissionVIDecember17And18Notice.provenance,
+    contextResearch: december17VICommissionContextResearch,
+    sourceLinkLabel: "Apri il calendario ufficiale della VI Commissione",
+    calendarSummary:
+      "Il calendario firmato il 15 dicembre programma questa seduta della VI Commissione per il 17 dicembre 2026 alle 12:00. La pubblicazione all'Albo dal 15 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-294084-commissione-v-2026-12-17",
+    title: "V Commissione consiliare permanente — seduta del 17 dicembre 2026",
+    scheduledAt: "2026-12-17T09:30:00+01:00",
+    agenda: [
+      "Riordino e ampliamento dei cimiteri cittadini. Audizione dell'assessore Gennaro Gianturco.",
+    ],
+    candidate: commissionVDecember17Notice.candidate,
+    provenance: commissionVDecember17Notice.provenance,
+    contextResearch: december17VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata il 16 dicembre programma la seduta della V Commissione il 17 dicembre 2026 alle 09:30. La pubblicazione all'Albo dal 16 al 19 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-293623-commissione-v-2026-12-16",
+    title: "V Commissione consiliare permanente — seduta del 16 dicembre 2026",
+    scheduledAt: "2026-12-16T09:30:00+01:00",
+    agenda: [
+      "Regolamento per la monetizzazione sostitutiva della cessione delle aree destinate a standard urbanistici.",
+    ],
+    candidate: commissionVDecember16Notice.candidate,
+    provenance: commissionVDecember16Notice.provenance,
+    contextResearch: december16VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata il 15 dicembre programma la seduta della V Commissione il 16 dicembre 2026 alle 09:30. La pubblicazione all'Albo dal 15 al 18 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
   ...commissionIVDecember14To18Sessions,
+  septemberCommissionSession({
+    id: "albo-2026-292767-commissione-v-2026-12-14",
+    title: "V Commissione consiliare permanente — seduta del 14 dicembre 2026",
+    scheduledAt: "2026-12-14T09:00:00+01:00",
+    agenda: [
+      "Stato dell'arte sulle schede del piano dei servizi. Audizione dell'assessore Rachele Vanessa Gatto.",
+    ],
+    candidate: commissionVDecember14Notice.candidate,
+    provenance: commissionVDecember14Notice.provenance,
+    contextResearch: december14VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata l'11 dicembre programma la seduta della V Commissione il 14 dicembre 2026 alle 09:00. La pubblicazione all'Albo dal 14 al 17 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
   commissionIIDecemberAgendaIntegration,
   septemberCommissionSession({
     id: "albo-2026-289929-commissione-iv-2026-12-11",

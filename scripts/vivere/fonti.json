@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Comune di Lamezia Terme",
+    "url": "https://comune.lamezia-terme.cz.it/it/eventi",
+    "parser": "comune"
+  },
+  {
+    "name": "AMA Calabria · teatro",
+    "url": "https://www.amaeventi.org/stlt2627/",
+    "parser": "teatro"
+  },
+  {
+    "name": "AMA Calabria · musica",
+    "url": "https://www.amaeventi.org/eventi/categoria/musica/sm2627lt/",
+    "parser": "musica"
+  },
+  {
+    "name": "TIP Teatro · cinema",
+    "url": "https://www.scenarivisibili.it/category/cinema/",
+    "parser": "cinema"
+  },
+  {
+    "name": "TIP Teatro · RiCrii",
+    "url": "https://www.scenarivisibili.it/category/ricrii/",
+    "parser": "ricrii"
+  },
+  {
+    "name": "Sistema Bibliotecario Lametino",
+    "url": "https://sblametino.it/feed/",
+    "parser": "rss"
+  },
+  {
+    "name": "Scenari Visibili · altre iniziative",
+    "url": "https://www.scenarivisibili.it/feed/",
+    "parser": "rss"
+  },
+  {
+    "name": "LameziaTerme.it",
+    "url": "https://www.lameziaterme.it/feed/",
+    "parser": "rss"
+  },
+  {
+    "name": "Corriere di Lamezia",
+    "url": "https://www.corrieredilamezia.it/feed/",
+    "parser": "rss"
+  },
+  {
+    "name": "LameziaInforma",
+    "url": "https://www.lameziainforma.it/feed/",
+    "parser": "rss"
+  },
+  {
+    "name": "City One",
+    "url": "https://cityonelamezia.it/feed/",
+    "parser": "rss"
+  },
+  {
+    "name": "Il Lametino · eventi",
+    "url": "https://www.lametino.it/eventi/",
+    "parser": "links",
+    "selector": "main a[href*=\"/eventi/\"]"
+  },
+  {
+    "name": "Viavia Calabria",
+    "url": "https://www.viaviacalabria.it/",
+    "parser": "links",
+    "selector": "a[href*=\"/eventi/lamezia-terme-\"]"
+  },
+  {
+    "name": "Ubik Lamezia Terme",
+    "url": "https://www.ubiklibri.it/librerie/ubik-lamezia-terme",
+    "parser": "links",
+    "selector": "a[href*=\"/eventi/\"], a[href*=\"/evento/\"]"
+  },
+  {
+    "name": "Trame Festival",
+    "url": "https://www.tramefestival.it/",
+    "parser": "links",
+    "selector": "a[href*=\"/w/\"]"
+  },
+  {
+    "name": "Cinema Teatro Franco Costabile",
+    "url": "https://www.cinemateatrocostabile.it/",
+    "parser": "links",
+    "selector": "a[href*=\"/cinema/\"], a[href*=\"/teatro/\"], a[href*=\"eventi\"]"
+  },
+  {
+    "name": "Ministero della Cultura · Museo archeologico lametino",
+    "url": "https://cultura.gov.it/luogo/museo-archeologico-lametino",
+    "parser": "links",
+    "selector": "a[href*=\"/evento/\"]"
+  },
+  {
+    "name": "LameziaInforma · arte e cultura",
+    "url": "https://www.lameziainforma.it/arte-e-cultura/",
+    "parser": "links",
+    "selector": "a[href*=\"/arte-e-cultura/20\"]"
+  },
+  {
+    "name": "LameziaInforma · musica e spettacolo",
+    "url": "https://www.lameziainforma.it/musica-e-spettacolo/",
+    "parser": "links",
+    "selector": "a[href*=\"/musica-e-spettacolo/20\"]"
+  },
+  {
+    "name": "Corriere di Lamezia · cultura",
+    "url": "https://www.corrieredilamezia.it/category/cultura/feed/",
+    "parser": "rss"
+  },
+  {
+    "name": "Il Lametino · sport",
+    "url": "https://www.lametino.it/sport/",
+    "parser": "links",
+    "selector": "main a[href*=\"/sport/\"]"
+  },
+  {
+    "name": "Il Lametino · cultura",
+    "url": "https://www.lametino.it/cultura/",
+    "parser": "links",
+    "selector": "main a[href*=\"/cultura/\"]"
+  }
+]

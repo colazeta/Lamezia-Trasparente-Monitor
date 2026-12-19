@@ -1,0 +1,637 @@
+.vl {
+  --line: hsl(var(--border));
+  --ink: hsl(var(--foreground));
+  --dim: hsl(var(--muted-foreground));
+  --link: hsl(var(--primary));
+  --pale: color-mix(in srgb, var(--ink) 4%, hsl(var(--background)));
+  --mint: var(--coverage-source);
+  --show: color-mix(in srgb, hsl(var(--chart-4)) 70%, var(--ink));
+  --poster-ink: var(--coverage-surface);
+  --poster-sky: hsl(150 33% 95%);
+  --poster-accent: hsl(174 87% 24%);
+  --poster-sun: hsl(37 100% 64%);
+  --poster-hills: hsl(172 53% 72%);
+  --poster-ridge: hsl(176 66% 34%);
+  --poster-windows: hsl(44 100% 93%);
+  --poster-arches: hsl(12 89% 59%);
+  color: var(--ink);
+  padding-block: 1.75rem 4rem;
+  font-size: 0.95rem;
+}
+.dark .vl {
+  --show: color-mix(in srgb, hsl(var(--chart-4)) 40%, var(--ink));
+}
+.vl :where(button, summary, a, select, input):focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+.vl :where(button, select, input) {
+  font: inherit;
+}
+.vl-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  background: var(--poster-sky);
+  border-radius: 1.4rem;
+  color: var(--poster-ink);
+}
+.vl-head p {
+  font-size: 0.77rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 720;
+  color: var(--poster-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.vl-head p:before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--poster-arches);
+  border-radius: 50%;
+}
+.vl-head h1 {
+  font: 740 clamp(2.6rem, 5.3vw, 4.7rem)/1.07 var(--app-font-sans);
+  letter-spacing: -0.065em;
+  margin: 0.4rem 0 0.55rem;
+}
+.vl-head em {
+  font:
+    italic 400 1.07em/1 Georgia,
+    serif;
+  letter-spacing: -0.052em;
+  color: var(--poster-accent);
+}
+.vl-head svg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 44%;
+  max-height: 99%;
+  z-index: -1;
+}
+.vl-head > div > div {
+  font-size: clamp(0.94rem, 1.35vw, 1.15rem);
+}
+.vl-tools,
+.vl-period,
+.vl-view,
+.vl-filters,
+.vl-filters label,
+.vl-count,
+.vl button,
+.vl-time,
+.vl-tags,
+.vl-category,
+.vl-location,
+.vl-sources,
+.vl-body a,
+.vl-links,
+.vl-notes a,
+.vl-month-head,
+.vl-notes h2,
+.vl-month p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.vl-tools,
+.vl-count,
+.vl-month-head {
+  justify-content: space-between;
+}
+.vl-tools {
+  margin: 1.5rem 0 1rem;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.vl-period,
+.vl-view,
+.vl-tags,
+.vl-sources,
+.vl-links,
+.vl-filters {
+  flex-wrap: wrap;
+}
+.vl-tools button,
+.vl-more,
+.vl-empty button,
+.vl-back,
+.vl-venues button {
+  font-weight: 620;
+  font-size: 0.88rem;
+  border: 1px solid var(--line);
+  border-radius: 1.6rem;
+  min-height: 2.7rem;
+  padding: 0.45rem 1rem;
+  justify-content: center;
+}
+.vl button:hover,
+.vl-entry summary:hover {
+  background: var(--pale);
+}
+.vl-period button[aria-pressed="true"],
+.vl-empty button {
+  color: hsl(var(--background));
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.vl-view {
+  padding: 0.24rem;
+  border-radius: 0.9rem;
+  gap: 0;
+  background: var(--pale);
+}
+.vl-view button {
+  border: 0;
+  min-height: 2.2rem;
+  border-radius: 0.7rem;
+  padding-inline: 0.83rem;
+  color: var(--dim);
+}
+.vl-view button[aria-pressed="true"] {
+  background: hsl(var(--background));
+  box-shadow: 0 1px 5px hsl(var(--foreground) / 0.11);
+  color: var(--mint);
+}
+.vl-filters {
+  gap: 0.7rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.vl-filters input[type="search"] {
+  background: none;
+  min-width: 0;
+  flex: 1;
+}
+.vl-search,
+.vl-filters select,
+.vl-date {
+  height: 2.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  min-width: 0;
+  padding: 0 0.8rem;
+  background: hsl(var(--background));
+  color: var(--ink);
+}
+.vl-filters .vl-pick,
+.vl .vl-extra {
+  display: none;
+}
+.vl-search {
+  flex: 1;
+  min-width: 11rem;
+}
+.vl-search svg {
+  color: var(--dim);
+}
+.vl-filters label {
+  cursor: pointer;
+  min-height: 2.65rem;
+  gap: 0.5rem;
+}
+.vl-filters input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--mint);
+  margin-left: 0.5rem;
+}
+.vl-back,
+.vl-more {
+  margin-top: 1.25rem;
+  color: var(--link);
+}
+.vl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(18rem, 27vw, 21rem);
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-top: 1.5rem;
+}
+.vl-count,
+.vl-notes,
+.vl-sources,
+.vl-map p,
+.vl-month p,
+.vl-warning {
+  color: var(--dim);
+  font-size: 0.86rem;
+}
+.vl-count {
+  min-height: 1.85rem;
+}
+.vl-count button,
+.vl-links :is(a, button),
+.vl-sources a,
+.vl-notes a {
+  color: var(--link);
+  font-weight: 600;
+  min-height: 2rem;
+}
+.vl-count button:hover,
+.vl :where(a, summary, button):hover:is(.vl-body *, .vl-notes *) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.vl-agenda {
+  outline: none;
+}
+.vl-group {
+  margin: 1.5rem 0 2.2rem;
+}
+.vl-group h2,
+.vl-empty h2 {
+  font-size: clamp(1.15rem, 2vw, 1.48rem);
+  font-weight: 695;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.vl-group h2 {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.72rem;
+}
+.vl-group h2::first-letter,
+.vl-month-head strong::first-letter {
+  text-transform: uppercase;
+}
+.vl-entry {
+  border-bottom: 1px solid var(--line);
+}
+.vl-entry summary {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr) 1.5rem;
+  gap: 0.78rem;
+  align-items: start;
+  padding: 1.25rem 0.25rem;
+  list-style: none;
+}
+.vl-entry summary::-webkit-details-marker {
+  display: none;
+}
+.vl-time {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.vl-time time {
+  font-weight: 695;
+  font-size: 1.38rem;
+  letter-spacing: -0.04em;
+  line-height: 1.14;
+}
+.vl-time small,
+.vl-location,
+.vl-res {
+  color: var(--dim);
+  font-size: 0.84rem;
+}
+.vl-tags {
+  gap: 0.3rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--dim);
+}
+.vl-category {
+  color: var(--link);
+  font-weight: 690;
+}
+.vl-category[data-kind="Musica"],
+.vl-category[data-kind="Teatro"] {
+  color: var(--show);
+}
+.vl-category[data-kind="Libri"],
+.vl-category[data-kind="Tradizioni"],
+.vl-tags b,
+.vl-res {
+  color: var(--coverage-gap);
+}
+.vl-category[data-kind="Natura"],
+.vl-category[data-kind="Laboratori"],
+.vl-free {
+  color: var(--mint);
+}
+.vl-info > strong {
+  display: block;
+  font-size: clamp(1.07rem, 1.55vw, 1.33rem);
+  font-weight: 660;
+  letter-spacing: -0.032em;
+  line-height: 1.25;
+  margin: 0.28rem 0 0.36rem;
+  overflow-wrap: anywhere;
+}
+.vl-location {
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+.vl-location svg {
+  flex-shrink: 0;
+  margin-top: 0.17rem;
+}
+.vl-res {
+  display: block;
+  font-size: 0.79rem;
+  margin-top: 0.25rem;
+  font-weight: 590;
+}
+.vl-arrow {
+  align-self: center;
+  color: var(--dim);
+}
+.vl-entry[open] .vl-arrow {
+  transform: rotate(180deg);
+}
+.vl-body {
+  font-size: 0.93rem;
+  margin: 0 0 1.15rem 7.25rem;
+  overflow-wrap: anywhere;
+}
+.vl-body p {
+  margin-block: 0.35rem;
+}
+.vl-range {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--mint);
+}
+.vl-links {
+  gap: 0.15rem 1.25rem;
+  margin: 0.5rem 0;
+  font-size: 0.86rem;
+}
+.vl-links :is(a, button) {
+  min-height: 2.5rem;
+}
+.vl-sources {
+  border-top: 1px dashed var(--line);
+  gap: 0.1rem 0.85rem;
+  padding-top: 0.45rem;
+  font-size: 0.8rem;
+}
+.vl-sources a {
+  color: var(--dim);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.vl-sources span {
+  font-size: 0.78rem;
+}
+.vl-more {
+  margin-inline: auto;
+}
+.vl-month,
+.vl-notes,
+.vl-empty {
+  border-radius: 1rem;
+  padding: 1.12rem;
+  border: 1px solid var(--line);
+}
+.vl-month-head button {
+  padding: 0.55rem;
+}
+.vl-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0.7rem 0;
+}
+.vl-days span {
+  text-align: center;
+  color: var(--dim);
+  font-size: 0.78rem;
+  padding-bottom: 0.45rem;
+}
+.vl-days button {
+  position: relative;
+  font-size: 0.87rem;
+  font-weight: 555;
+  aspect-ratio: 1;
+  justify-content: center;
+  border-radius: 50%;
+}
+.vl-days button[aria-current="date"] {
+  box-shadow: inset 0 0 0 1px var(--mint);
+  color: var(--mint);
+}
+.vl-days button[data-events="true"]::after,
+.vl-month i {
+  content: "";
+  display: inline-block;
+  width: 0.32rem;
+  height: 0.32rem;
+  background: var(--mint);
+  border-radius: 50%;
+}
+.vl-days button[data-events="true"]::after {
+  position: absolute;
+  bottom: 0.22rem;
+}
+.vl-days button[aria-pressed="true"] {
+  background: var(--mint);
+  color: hsl(var(--background));
+}
+.vl-days button[aria-pressed="true"]::after {
+  background: currentColor;
+}
+.vl-month p {
+  font-size: 0.77rem;
+  justify-content: center;
+}
+.vl-notes {
+  margin-top: 1.2rem;
+  background: var(--pale);
+  border: 0;
+  line-height: 1.57;
+}
+.vl-notes h2 {
+  font-weight: 650;
+  color: var(--ink);
+  font-size: 0.97rem;
+}
+.vl-notes p,
+.vl-empty p,
+.vl-map p,
+.vl-warning {
+  margin: 0.65rem 0;
+}
+.vl-notes summary,
+.vl-map summary {
+  padding: 0.45rem 0;
+  color: var(--link);
+  font-weight: 600;
+}
+.vl-empty {
+  margin-top: 1rem;
+}
+.vl-map {
+  margin-top: 1rem;
+}
+.vl-pin {
+  background: var(--poster-accent);
+  border: 2px solid hsl(var(--coverage-text));
+  color: hsl(var(--coverage-text));
+  text-align: center;
+  line-height: 30px;
+  font-weight: 750;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px hsl(var(--foreground) / 0.32);
+}
+.vl-venues {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.vl-venues button {
+  text-align: left;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.7rem;
+}
+.vl-map .leaflet-popup-content button {
+  color: var(--poster-ink);
+}
+@media (max-width: 980px) {
+  .vl-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .vl-month {
+    display: none;
+  }
+  .vl-filters .vl-pick {
+    display: flex;
+  }
+  .vl-filters select {
+    max-width: 11rem;
+  }
+  .vl-period button,
+  .vl-view button {
+    padding-inline: 0.75rem;
+  }
+}
+@media (max-width: 710px) {
+  .vl {
+    padding-block: 1rem 2rem;
+  }
+  .vl-head {
+    padding: 1.2rem;
+    min-height: 11.5rem;
+  }
+  .vl-head svg {
+    width: 53%;
+    max-height: 44%;
+  }
+  .vl-head h1 {
+    font-size: clamp(1.85rem, 9.5vw, 2.55rem);
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .vl-head > div > div {
+    max-width: 52%;
+    font-size: 0.85rem;
+  }
+  .vl-head p {
+    font-size: 0.66rem;
+  }
+  .vl-tools {
+    margin: 1rem 0 0.65rem;
+  }
+  .vl-period {
+    display: grid;
+    grid-template-columns: 1.28fr 1.16fr 1fr;
+    width: 100%;
+    gap: 0.32rem;
+  }
+  .vl-period button {
+    border-radius: 0.65rem;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.15rem;
+    line-height: 1.25rem;
+  }
+  .vl .vl-extra {
+    display: flex;
+    flex: 1;
+    padding-inline: 0.35rem;
+  }
+  .vl .vl-extra[aria-expanded="true"] {
+    background: var(--pale);
+  }
+  .vl-view {
+    flex: 1.55;
+  }
+  .vl-filters[data-open="false"] > :not(.vl-search) {
+    display: none;
+  }
+  .vl-filters .vl-pick {
+    grid-column: 1/-1;
+  }
+  .vl-filters .vl-pick input {
+    min-width: 0;
+    flex: 1;
+  }
+  .vl-tools {
+    gap: 0.6rem;
+  }
+  .vl-view button {
+    flex: 1;
+  }
+  .vl-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding-bottom: 0.65rem;
+  }
+  .vl-filters select,
+  .vl-date,
+  .vl-search {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0 0.45rem;
+    font-size: 16px;
+  }
+  .vl-search,
+  .vl-date {
+    grid-column: 1/-1;
+  }
+  .vl-grid {
+    margin-top: 0.8rem;
+  }
+  .vl-group {
+    margin: 1rem 0 1.45rem;
+  }
+  .vl-entry summary {
+    grid-template-columns: 3.85rem minmax(0, 1fr) 1.1rem;
+    gap: 0.5rem;
+    padding: 1rem 0;
+  }
+  .vl-body {
+    margin-left: 0;
+    font-size: 0.9rem;
+  }
+  .vl-time time {
+    font-size: 1.08rem;
+  }
+  .vl-time small {
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+  .vl-tags {
+    font-size: 0.72rem;
+    gap: 0.22rem 0.55rem;
+  }
+  .vl-location,
+  .vl-res {
+    font-size: 0.78rem;
+  }
+  .vl-links {
+    gap: 0.15rem 0.8rem;
+  }
+  .vl-count {
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+  }
+}

@@ -1,6 +1,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { buildStreetAreaIndex, cadastralContexts, type SpatialResult } from "../../../lib/civic-atlas/src/street-areas";
+import {
+  buildStreetAreaIndex,
+  addCadastralContexts,
+  type SpatialResult,
+} from "../../../lib/civic-atlas/src/street-areas";
 import { collectStreetSpatialEvidence } from "../../../lib/civic-atlas/src/street-spatial.mjs";
 import { createHash } from "node:crypto";
 import snapshot from "../../../data/public/canonical/civic-snapshot.json";
@@ -72,23 +76,34 @@ for (const p of Object.values(index.places)) {
 // Complete municipal register audit; the private working coordinates never
 // enter either public projection. Reject unreviewed changes to pinned inputs.
 function verifiedInput(path: string, expected?: string) {
-  const text = readFileSync(new URL("../../../" + path, import.meta.url), "utf8");
+  const text = readFileSync(
+    new URL("../../../" + path, import.meta.url),
+    "utf8",
+  );
   if (expected && createHash("sha256").update(text).digest("hex") !== expected)
     throw Error("Unreviewed source edition: " + path);
   return text;
 }
 const streetSpatial = collectStreetSpatialEvidence(
-  verifiedInput("data/raw/geo/anncsu_lamezia_stradario_20260602.csv","90761af2032c1d1139517bb8f7f6f07da793a5d009c9d8ec2b0745509889d6e5"),
-  verifiedInput("data/raw/geo/anncsu_lamezia_indirizzario_20260602.csv","fb2941b1442c494402cb9e23653ee16ef0772d409353bfb3a57af4984522947e"),
-  verifiedInput("data/interim/qa/anncsu_coordinate_suspect_points_2025.csv","185b2e98cbe8b0135130bba92bb4c2d2cfdc1002ff2f71522194af364017a008"),
+  verifiedInput(
+    "data/raw/geo/anncsu_lamezia_stradario_20260602.csv",
+    "90761af2032c1d1139517bb8f7f6f07da793a5d009c9d8ec2b0745509889d6e5",
+  ),
+  verifiedInput(
+    "data/raw/geo/anncsu_lamezia_indirizzario_20260602.csv",
+    "fb2941b1442c494402cb9e23653ee16ef0772d409353bfb3a57af4984522947e",
+  ),
+  verifiedInput(
+    "data/interim/qa/anncsu_coordinate_suspect_points_2025.csv",
+    "185b2e98cbe8b0135130bba92bb4c2d2cfdc1002ff2f71522194af364017a008",
+  ),
   censusGeometry,
-  JSON.parse(verifiedInput("artifacts/lamezia-trasparente/src/data/casa/fogli.json")),
+  JSON.parse(
+    verifiedInput("artifacts/lamezia-trasparente/src/data/casa/fogli.json"),
+  ),
   verifiedInput("data/interim/geo/anncsu_electoral_street_crosswalk_2025.csv"),
 ) as SpatialResult;
-for (const [id, context] of Object.entries(cadastralContexts)) {
-  if (index.places[id] || !index.places[context.historicalArea]) throw Error("Invalid cadastral context " + id);
-  index.places[id] = {id,label:context.label,kind:"microarea",confidence:"alta",source:"Agenzia delle Entrate · INSPIRE; Regione Calabria, denominazione della sezione",sourceUrl:context.reference};
-}
+addCadastralContexts(index.places);
 index.streetAreas = buildStreetAreaIndex(index.places, streetSpatial);
 console.log("Copertura stradario e quartieri", index.streetAreas.coverage);
 const ids = new Set<string>();

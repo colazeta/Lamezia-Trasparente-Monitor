@@ -4,6 +4,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Publication } from "@workspace/api-client-react";
@@ -47,6 +48,35 @@ import {
   updateDeliberaReaderSearch,
 } from "@/lib/delibereView";
 import { Delibere } from "@/pages/Delibere";
+
+it("adds verified Costabile Futuro context to the existing Giunta 307 without duplicating its act", () => {
+  const matching = delibereRecenti.filter((item) => item.publicationNumber === "2026/4107");
+  expect(matching).toHaveLength(1);
+  expect(matching[0]).toMatchObject({
+    origin: "jcitygov",
+    actNumber: "307",
+    actDate: "2026-12-12",
+    publicationEnd: "2026-12-29",
+    sourceUrl: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/292756",
+    publicVisibility: "publishable_with_minimisation",
+    attachments: [],
+  });
+});
+
+it("makes Giunta 310 searchable without republishing the underlying act", () => {
+  const matching = delibereRecenti.filter((item) => item.publicationNumber === "2026/4201");
+  expect(matching).toHaveLength(1);
+  expect(matching[0]).toMatchObject({
+    origin: "jcitygov",
+    actNumber: "310",
+    actDate: "2026-12-18",
+    publicationEnd: "2027-01-02",
+    subject: "Fabbrica – Spazi Civici per la Gioventù: approvata la partecipazione del Comune",
+    sourceUrl: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/295297",
+    publicVisibility: "publishable_with_minimisation",
+    attachments: [],
+  });
+});
 
 function publicIdFromProgressivo(progressivo: string): string {
   return `albo-${progressivo.replace("/", "-")}`;
@@ -589,6 +619,16 @@ describe("archivio pubblico delle delibere", () => {
       ).size,
     ).toBe(45);
     expect(paginateDelibere(items, 99, 20).currentPage).toBe(3);
+  });
+
+  it("rimanda all’avviso comunale sui due portali senza nascondere l’Albo ufficiale", () => {
+    render(<Delibere />);
+
+    const coverage = screen.getByRole("region", { name: "Copertura dell'archivio" });
+    expect(within(coverage).getByRole("link", { name: "Albo ufficiale" })).toBeVisible();
+    expect(within(coverage).getByRole("link", { name: "Dove cercare sui portali del Comune" }))
+      .toHaveAttribute("href", "https://www.comune.lamezia-terme.cz.it/it/page/amministrazione-trasparente");
+    expect(within(coverage).getByText(/Comune rimanda alla piattaforma precedente/)).toBeVisible();
   });
 
   it("mostra subito il fallback statico e sposta il focus dopo la paginazione", async () => {

@@ -19,8 +19,8 @@ function read(data: unknown) {
   return (cup: string) => items.find((i) => i.id === "progetto:" + cup)!;
 }
 const current = read(snapshot);
-function places(cup: string) {
-  return current(cup).geoHints?.flatMap((h) =>
+function places(cup: string, from = current) {
+  return from(cup).geoHints?.flatMap((h) =>
     h.placeId
       ? [geoEntity(h.placeId)?.id]
       : resolveGeography(h.text).map((g) => g.id),
@@ -28,34 +28,44 @@ function places(cup: string) {
 }
 
 test("OpenCUP uses reviewed public works locations only, keeping administrative addresses out", () => {
-  assert.deepEqual(places("C81B21003520001"), ["quartiere:sambiase"]);
-  assert.deepEqual(places("C88I21000370001"), [
+  // Exercise the fresh-data policy independently of the current production edition.
+  const fixture = structuredClone(snapshot);
+  for (const project of fixture.pnrr.projects) {
+    if (project.opencup && project.opencup_acquisition) {
+      project.opencup_acquisition.status = "fresh";
+      project.opencup_acquisition.fallback_used = false;
+    }
+  }
+  const reviewed = read(fixture);
+  const reviewedPlaces = (cup: string) => places(cup, reviewed);
+  assert.deepEqual(reviewedPlaces("C81B21003520001"), ["quartiere:sambiase"]);
+  assert.deepEqual(reviewedPlaces("C88I21000370001"), [
     "anncsu:1245923",
     "edificio:concattedrale-san-benedetto",
   ]);
-  assert.deepEqual(places("C86F24000150006"), ["anncsu:1245261"]);
-  assert.deepEqual(places("C86F24000180006"), ["anncsu:1245261"]);
-  assert.deepEqual(places("C83I22000170006"), ["anncsu:1246007"]);
-  assert.deepEqual(places("C85E22000130006"), ["area:piano-api"]);
-  assert.deepEqual(places("C81F22000650006"), []);
-  assert.deepEqual(places("C83J23000100006"), [
+  assert.deepEqual(reviewedPlaces("C86F24000150006"), ["anncsu:1245261"]);
+  assert.deepEqual(reviewedPlaces("C86F24000180006"), ["anncsu:1245261"]);
+  assert.deepEqual(reviewedPlaces("C83I22000170006"), ["anncsu:1246007"]);
+  assert.deepEqual(reviewedPlaces("C85E22000130006"), ["area:piano-api"]);
+  assert.deepEqual(reviewedPlaces("C81F22000650006"), []);
+  assert.deepEqual(reviewedPlaces("C83J23000100006"), [
     "anncsu:1245416",
     "anncsu:1245020",
     "anncsu:1245064",
     "edificio:ospedale-giovanni-paolo-ii",
   ]);
   assert.ok(
-    current("C83J23000100006").geoHints?.every((h) =>
+    reviewed("C83J23000100006").geoHints?.every((h) =>
       h.source.url.startsWith("https://www.regione.calabria.it/"),
     ),
   );
-  assert.equal(current("C81F22000650006").citywide, true);
-  assert.equal(current("C51F24004830006").citywide, true);
-  assert.deepEqual(places("C34H22000300006"), []);
-  assert.equal(current("C81C22001090006").citywide, true);
-  assert.equal(current("C81E23000070006").citywide, true);
+  assert.equal(reviewed("C81F22000650006").citywide, true);
+  assert.equal(reviewed("C51F24004830006").citywide, true);
+  assert.deepEqual(reviewedPlaces("C34H22000300006"), []);
+  assert.equal(reviewed("C81C22001090006").citywide, true);
+  assert.equal(reviewed("C81E23000070006").citywide, true);
   assert.doesNotMatch(
-    JSON.stringify(current("C83I22000170006").geoHints),
+    JSON.stringify(reviewed("C83I22000170006").geoHints),
     /SNC|88046/,
   );
 });

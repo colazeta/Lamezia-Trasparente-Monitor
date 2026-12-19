@@ -25,11 +25,26 @@ const ref = (id: string) => ({ "@id": iri("rif", id) });
 // is a qualified association, never a schema:location of a completed project.
 export function civicGraph(data: CivicIndex) {
   const associations = data.streetAreas?.associations ?? [];
-  const relationRef = (id: string) => ({ "@id": iri("relazione-territoriale", id) });
+  const relationRef = (id: string) => ({
+    "@id": iri("relazione-territoriale", id),
+  });
   const registered = new Set(data.streetAreas?.registeredIds ?? []);
   const resolution = data.streetAreas?.resolution ?? {};
-  const named = new Map((data.streetAreas?.spatial?.references.named ?? []).map(r=>[r.odonymId,r.targetId]));
-  const electoral = new Map((data.streetAreas?.spatial?.references.electoral ?? []).map(r=>[r.odonymId,r]));
+  const spatialStatus = new Map(
+    data.streetAreas?.spatial?.dispositions.map((r) => [r.odonymId, r.status]),
+  );
+  const named = new Map(
+    (data.streetAreas?.spatial?.references.named ?? []).map((r) => [
+      r.odonymId,
+      r.targetId,
+    ]),
+  );
+  const electoral = new Map(
+    (data.streetAreas?.spatial?.references.electoral ?? []).map((r) => [
+      r.odonymId,
+      r,
+    ]),
+  );
   const outgoing = new Map<string, string[]>();
   const incoming = new Map<string, string[]>();
   for (const a of associations) {
@@ -72,21 +87,40 @@ export function civicGraph(data: CivicIndex) {
           ...(p.kind === "strada" ? ["lt:Street"] : []),
           ...(p.kind === "quartiere" ? ["lt:Neighbourhood"] : []),
           ...(p.id.startsWith("loc:") ? ["lt:StatisticalLocality"] : []),
+          ...(p.id.startsWith("sez:") ? ["lt:CensusSection"] : []),
           ...(p.id.startsWith("catasto:") ? ["lt:CadastralSection"] : []),
         ],
+        "lt:spatialReviewStatus": spatialStatus.get(p.id),
         "lt:areaAssociationStatus": registered.has(p.id)
-          ? (resolution[p.id] ?? "unresolved") : undefined,
-        "lt:odonymNameReference": named.has(p.id) ? {"@id":iri("luogo",named.get(p.id)!)} : undefined,
-        "lt:electoralRegisterReference": electoral.has(p.id) ? {
-          "dct:date":"2020-10",
-          "schema:value":electoral.get(p.id)!.sections,
-          "lt:matchMethod":electoral.get(p.id)!.matchMethod,
-          "prov:wasDerivedFrom":{"@id":electoralSource},
-        } : undefined,
-        "lt:historicalAreaContext": Object.hasOwn(cadastralContexts,p.id) ? {
-          "schema:about":{"@id":iri("luogo",cadastralContexts[p.id as keyof typeof cadastralContexts].historicalArea)},
-          "prov:wasDerivedFrom":{"@id":cadastralContexts[p.id as keyof typeof cadastralContexts].reference},
-        } : undefined,
+          ? (resolution[p.id] ?? "unresolved")
+          : undefined,
+        "lt:odonymNameReference": named.has(p.id)
+          ? { "@id": iri("luogo", named.get(p.id)!) }
+          : undefined,
+        "lt:electoralRegisterReference": electoral.has(p.id)
+          ? {
+              "dct:date": "2020-10",
+              "schema:value": electoral.get(p.id)!.sections,
+              "lt:matchMethod": electoral.get(p.id)!.matchMethod,
+              "prov:wasDerivedFrom": { "@id": electoralSource },
+            }
+          : undefined,
+        "lt:historicalAreaContext": Object.hasOwn(cadastralContexts, p.id)
+          ? {
+              "schema:about": {
+                "@id": iri(
+                  "luogo",
+                  cadastralContexts[p.id as keyof typeof cadastralContexts]
+                    .historicalArea,
+                ),
+              },
+              "prov:wasDerivedFrom": {
+                "@id":
+                  cadastralContexts[p.id as keyof typeof cadastralContexts]
+                    .reference,
+              },
+            }
+          : undefined,
         "lt:hasStreetAreaAssociation": outgoing.get(p.id)?.map(relationRef),
         "lt:hasAssociatedOdonymRelation": incoming.get(p.id)?.map(relationRef),
         "dct:title": p.label,
@@ -137,11 +171,12 @@ export function civicGraph(data: CivicIndex) {
           ? { "@id": p.frameSourceUrl }
           : undefined,
       })),
-      ...associations.map(a => ({
+      ...associations.map((a) => ({
         ...relationRef(a.id),
         "@type": "lt:StreetAreaAssociation",
         "lt:associationOdonym": { "@id": iri("luogo", a.odonymId) },
         "lt:associationArea": { "@id": iri("luogo", a.areaId) },
+        "lt:associationExtent": a.extent,
         "lt:associationScope": a.scope,
         "lt:associationMethod": a.method,
         "lt:matchMethod": a.matchMethod,
@@ -150,7 +185,10 @@ export function civicGraph(data: CivicIndex) {
         "dct:description": a.source.label,
         "lt:supportBand": a.support,
         "lt:associationConfidence": a.confidence,
-        "prov:wasDerivedFrom": [a.source.url, ...(a.additionalSources ?? [])].map(url=>({"@id":url})),
+        "prov:wasDerivedFrom": [
+          a.source.url,
+          ...(a.additionalSources ?? []),
+        ].map((url) => ({ "@id": url })),
       })),
       ...data.records.map((r) => ({
         ...ref(r.id),

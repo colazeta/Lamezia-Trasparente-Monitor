@@ -58,10 +58,13 @@ const Performance = lazyNamed(() => import("./pages/Performance"), "Performance"
 const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "PerformanceDetail");
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
+const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
+const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "LameziaCiclabile");
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
 const AtlanteElettorale = lazyNamed(() => import("./pages/AtlanteElettorale"), "AtlanteElettorale");
 const AtlanteTerritoriale = lazyNamed(() => import("./pages/AtlanteTerritoriale"), "AtlanteTerritoriale");
+const AtlanteMobilita = lazyNamed(() => import("./pages/mobilita/Views"), "AtlanteMobilita");
 const StatoMonitoraggio = lazyNamed(() => import("./pages/StatoMonitoraggio"), "StatoMonitoraggio");
 const Metodologia = lazyNamed(() => import("./pages/Metodologia"), "Metodologia");
 const Roadmap = lazyNamed(() => import("./pages/Roadmap"), "Roadmap");
@@ -385,16 +388,34 @@ export function Router() {
                 description="Mappa pubblica di Lamezia Terme per sezioni censuarie ISTAT, con indicatori, fonte, anno, livello territoriale e limiti di lettura."
               />
               <PublicRouteWithMeta
+                path="/atlante-mobilita"
+                component={AtlanteMobilita}
+                title="Lamezia senza auto · Atlante della mobilità"
+                description="Esplora lo schema delle 18 linee urbane e la mappa sperimentale dei tempi a piedi e in autobus con le stime della popolazione ISTAT."
+              />
+              <PublicRouteWithMeta
                 path="/atlante-elettorale"
                 component={AtlanteElettorale}
                 title="Atlante elettorale · Comunali 2025"
                 description="I risultati ufficiosi delle comunali di Lamezia Terme nelle 78 sezioni. Confronta affluenza, candidati e liste su una mappa sperimentale dai confini stimati."
               />
               <PublicRouteWithMeta
+                path="/vivere-lamezia"
+                component={VivereLamezia}
+                title="Vivere Lamezia · Cosa fare in città"
+                description="Scopri gli eventi a Lamezia Terme. Teatro, film, concerti, libri, mostre ed escursioni con orari, mappa, costi e fonti."
+              />
+              <PublicRouteWithMeta
                 path="/calendario-civico"
                 component={CalendarioCivico}
                 title="Calendario civico lametino · Accadde oggi"
-                description="Sfoglia 366 giorni di memoria di Nicastro, Sambiase, Sant’Eufemia e della piana di Lamezia Terme. Fotografie, storie e fonti dalla città e dai suoi quartieri."
+                description="Le date che hanno segnato Lamezia Terme, Nicastro, Sambiase e Sant’Eufemia. Scopri i luoghi, le fotografie e le fonti di ogni ricorrenza storica."
+              />
+              <PublicRouteWithMeta
+                path="/lamezia-ciclabile"
+                component={LameziaCiclabile}
+                title="Lamezia ciclabile · Atlante della mobilità"
+                description="Piste mappate, progetti e pendenze a Lamezia Terme. Esplora i servizi raggiungibili in 15 minuti in bici e i tratti stradali con dati sugli incidenti."
               />
               <PublicRouteWithMeta
                 path="/atlante-notturno"

@@ -2,7 +2,7 @@ import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
-import { MUNICIPAL_ALBO_PAGE } from "@/lib/jcitygovAlboSnapshot";
+import { JCITYGOV_ALBO_OFFICIAL_URL, MUNICIPAL_ALBO_PAGE } from "@/lib/jcitygovAlboSnapshot";
 import { StatoMonitoraggio } from "@/pages/StatoMonitoraggio";
 import { renderPage } from "./pages-harness";
 
@@ -30,11 +30,13 @@ describe("Albo Pretorio source status surface", () => {
     ).toHaveAttribute("href", ALBO_OPERATIONAL_STATUS.source_url);
 
     const currentHeading = screen.getByRole("heading", {
-      name: "Albo corrente: rilevazione del monitor",
+      name: "Albo corrente",
     });
     expect(currentHeading.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const currentPanel = within(currentHeading.closest("section")!);
-    expect(currentPanel.getByRole("link", { name: "Pagina informativa del Comune" }))
+    expect(currentPanel.getByRole("link", { name: "Consulta gli atti in pubblicazione" }))
+      .toHaveAttribute("href", JCITYGOV_ALBO_OFFICIAL_URL);
+    expect(currentPanel.getByRole("link", { name: "Informazioni e archivi del Comune" }))
       .toHaveAttribute("href", MUNICIPAL_ALBO_PAGE);
     expect(currentPanel.queryByText("Acquisiti")).not.toBeInTheDocument();
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 
 import {
+  JCITYGOV_ALBO_OFFICIAL_URL,
   MUNICIPAL_ALBO_PAGE,
   JCITYGOV_ALBO_SNAPSHOT_PATH,
   jcitygovAlboSnapshotFreshness,
@@ -78,41 +79,53 @@ export function JCityGovAlboSnapshot() {
       aria-labelledby={JCITYGOV_ALBO_HEADING_ID}
       className="mt-8 rounded-2xl border border-primary/20 bg-primary/5 p-5 md:p-6"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <h2
-          id={JCITYGOV_ALBO_HEADING_ID}
-          tabIndex={-1}
-          className="scroll-mt-24 font-display text-xl font-bold tracking-tight md:text-2xl"
-        >
-          Albo corrente: rilevazione del monitor
-        </h2>
-        <a
-          className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline underline-offset-2"
-          href={MUNICIPAL_ALBO_PAGE}
-        >
-          Pagina informativa del Comune
-          <ExternalLink size={16} aria-hidden="true" />
-        </a>
-      </div>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Per l’elenco e gli allegati fa fede il portale comunale.
-      </p>
-      <div role="status" className="mt-3 text-sm">
+      <h2
+        id={JCITYGOV_ALBO_HEADING_ID}
+        tabIndex={-1}
+        className="scroll-mt-24 font-bold"
+      >
+        Albo corrente
+      </h2>
+      <div role="status" className="text-sm">
         {state.kind === "loading" ? (
-          <p>Caricamento della rilevazione del monitor…</p>
+          <p>Verifica in corso…</p>
         ) : !snapshot || freshness === "future" ? (
           <p>Rilevazione del monitor non disponibile.</p>
         ) : (
-          <p>
-            Rilevazione del{" "}
-            <time dateTime={snapshot.observedAt}>
-              {DATE_FORMAT.format(new Date(snapshot.observedAt))}
-            </time>
-            {freshness === "stale"
-              ? ". I conteggi non sono aggiornati. Consulta l’Albo ufficiale."
-              : `. ${NUMBER_FORMAT.format(snapshot.total)} pubblicazioni rilevate.`}
-          </p>
+          <>
+            {freshness === "fresh" && (
+              <strong className="block text-lg text-foreground">
+                {NUMBER_FORMAT.format(snapshot.total)}{" "}
+                {snapshot.total === 1
+                  ? "pubblicazione rilevata"
+                  : "pubblicazioni rilevate"}
+              </strong>
+            )}
+            <p>
+              Rilevazione del{" "}
+              <time dateTime={snapshot.observedAt}>
+                {DATE_FORMAT.format(new Date(snapshot.observedAt))}
+              </time>
+              {freshness === "stale" &&
+                ". I conteggi non sono aggiornati."}
+            </p>
+          </>
         )}
+      </div>
+      <div className="flex flex-col items-start gap-x-4 sm:flex-row sm:flex-wrap">
+        <a
+          className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary underline underline-offset-2"
+          href={JCITYGOV_ALBO_OFFICIAL_URL}
+        >
+          Consulta gli atti in pubblicazione
+          <ExternalLink size={16} aria-hidden />
+        </a>
+        <a
+          className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-2"
+          href={MUNICIPAL_ALBO_PAGE}
+        >
+          Informazioni e archivi del Comune
+        </a>
       </div>
       {showBreakdown ? (
         <dl className="mt-3 grid gap-2 sm:grid-cols-3">

@@ -5,7 +5,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://lamezia-trasparente.pages.dev/semantic/territory.ttl> a owl:Ontology ;
-  owl:versionInfo "1.1.0" ;
+  owl:versionInfo "1.2.0" ;
   dct:title "Stradario e quartieri di Lamezia Terme"@it .
 
 lt:RegisteredOdonym a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ;
@@ -22,7 +22,7 @@ lt:hasStreetAreaAssociation a owl:ObjectProperty ; owl:inverseOf lt:associationO
 lt:hasAssociatedOdonymRelation a owl:ObjectProperty ; owl:inverseOf lt:associationArea .
 lt:associationScope a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
 lt:associationMethod a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
-lt:matchMethod a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
+lt:matchMethod a owl:DatatypeProperty ; rdfs:comment "Metodo di riconciliazione di una fonte o di un rinvio elettorale."@it .
 lt:sourceStreetLabel a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
 lt:areaAssociationStatus a owl:DatatypeProperty ; rdfs:domain lt:RegisteredOdonym .
 
@@ -32,3 +32,9 @@ lt:odonymNameReference a owl:ObjectProperty ; rdfs:domain lt:RegisteredOdonym ; 
 lt:electoralRegisterReference a owl:ObjectProperty ; rdfs:domain lt:RegisteredOdonym .
 lt:supportBand a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
 lt:associationConfidence a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
+
+lt:CensusSection a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ; rdfs:label "Sezione di censimento ISTAT"@it .
+lt:associationExtent a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation ;
+  rdfs:comment "undetermined indica che il tratto di strada interessato non è delimitato."@it .
+lt:spatialReviewStatus a owl:DatatypeProperty ; rdfs:domain lt:RegisteredOdonym ;
+  rdfs:comment "Esito del controllo sugli accessi, indipendente dalle attestazioni documentali."@it .

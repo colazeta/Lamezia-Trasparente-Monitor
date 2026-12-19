@@ -1,48 +1,51 @@
-# Stradario e quartieri nell'ontologia territoriale
+# Stradario e territorio di Lamezia Terme
 
-Issue #2257; estensione indipendente del grafo civico e compatibile con #2254.
+Riferimenti [#2257](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2257) e [#2254](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2254).
 
-## Inventario e copertura
+## Copertura verificata
 
-- ANNCSU, 2 giugno 2026: 1320 voci, di cui 1078 spazi di circolazione; le altre comprendono contrade, località, vocaboli e rioni. Tutti gli ID nazionali sono conservati. Sono presenti anche gli otto rioni nominati nello stradario.
-- ISTAT, basi territoriali 2021: 69 località statistiche, non equivalenti a quartieri.
-- I quartieri nominali del gazetteer sono integrati da Rione Santa Lucia, Rione Caruso, Pietraliscia e Orto di Renda; nessuna geometria inventata. L'inventario dei quartieri non è certificato esaustivo.
-- 20 voci hanno la località valorizzata da ANNCSU.
-- 212 attestazioni aggiuntive da elenchi di servizio del 2016, 2022 e 2025; 232 attestazioni totali, 214 voci distinte con almeno una relazione.
-- 204 di 1078 strade hanno almeno una relazione documentata; 874 restano da verificare. 93 denominazioni delle fonti non riconciliate con certezza sono conservate nella coda di revisione (anche quando ricorrono in fonti differenti).
+L’edizione ANNCSU del 2 giugno 2026 contiene 1.320 voci. Le 1.078 strade e piazze sono il denominatore della tabella. Le altre 242 voci comprendono contrade, località, vocaboli e otto rioni. Il repertorio conserva 69 località statistiche nominate da ISTAT nelle basi territoriali 2021 e 317 sezioni di censimento. Le 99 sezioni di case sparse restano senza nome di località.
 
-## Fonti e metodo
-
-ANNCSU è la fonte delle identità; le località ISTAT conservano i propri ID. Le fonti supplementari, i riferimenti testuali e i candidati scartati sono in `lib/civic-atlas/src/street-area-evidence.ts`. Le liste sono state trascritte e confrontate con l'edizione ANNCSU: normalizzazione della grafia e delle abbreviazioni del tipo di strada, corrispondenza esatta, inversione dei token completi oppure iniziale univoca solo per odonimi con tipo esplicito; negli elenchi senza tipo si richiede un nome completo univoco. Omonimie non risolte (es. Piazza Stocco), grafie non riconciliate e tipi incompatibili non producono un collegamento. Le associazioni sono datate: le zone di raccolta, pulizia e disinfestazione non certificano la geometria dei quartieri né l'appartenenza esclusiva dell'intera via. Non inferire da centroidi, riquadri cartografici, sezioni elettorali o seggi.
-
-## Contratto
-
-Il build verifica la copertura del registro e degli ID ISTAT, produce `streetAreas` nel JSON dell'atlante e classi/attestazioni nel JSON-LD, con riferimenti bidirezionali. Le classi e proprietà specifiche sono dichiarate in `/semantic/territory.ttl`. Il refresh conserva il layer. La scheda territoriale mostra gli ambiti o gli odonimi con le relative fonti. I collegamenti documentati sono N:M, non modificano parentId, non si propagano agli indicatori di attenzione, non vengono trattati come geometrie. Il codice non duplica gli ID esistenti.
-
-## Completamento
-
-La coda unresolvedIds è ricalcolata automaticamente ad ogni build. Per le voci residue acquisire cartografia comunale, toponomastica aggiornata e geometrie dei tratti verificate, riconciliare gli ID e documentare fonte/data/estensione. Le sezioni elettorali possono aiutare la ricerca ma non sono un sostituto dei quartieri. Per nuovi rioni raccogliere fonti nominali e, se disponibili, perimetri con provenienza; evitare confusione fra località statistiche e quartieri storici. Ogni aggiornamento deve conservare gli ID e distinguere copertura del repertorio da completezza delle relazioni.
-
-## Secondo incremento: riconciliazione spaziale riproducibile
-
-Lo stradario rimane quello del 2 giugno 2026. Il nuovo algoritmo opera sugli ID nazionali dell'indirizzario coevo (22757 righe), non sulle denominazioni ambigue. Esclude i 345 accessi segnalati dal QA, coordinate fuori dalla finestra di plausibilità, posizioni condivise da più di due odonimi e posizioni isolate oltre 250 m quando la via dispone di almeno tre posizioni distinte. Le intersezioni usano i poligoni effettivi (non bounding box o centroidi), con esclusione dei bordi entro 5 m e rifiuto di sovrapposizioni fra sezioni diverse. Le geometrie di consultazione sono semplificate: si tratta di associazioni indicative basate sugli accessi, non di un rilievo stradale. Il supporto è pubblicato soltanto in fasce; nessun civico, coordinata individuale o identificativo di accesso viene esportato. Più fogli della stessa sezione non sono contati due volte. Un unico punto non prova il quartiere o il percorso della strada.
-
-La sezione catastale A (Nicastro), B (Sambiase) e C (Sant’Eufemia) ha identità distinta dai quartieri storici e da LOC21. Il collegamento nominale ai profili storici è navigazionale; non modifica gli indicatori. Fonti: Agenzia delle Entrate / AgID (fogli INSPIRE), ISTAT BT2021 e Regione Calabria (DDG 14539/2026, 613/2025 e 1955/2025). Il registro elettorale comunale di ottobre 2020 e le traverse/vicoli esplicitamente intitolati a una via esistente costituiscono rinvii di ricerca, non localizzazioni: le sezioni elettorali non sono quartieri. Si aggiunge inoltre l'elenco comunale di deblatizzazione del 14 agosto 2025 (soli nomi esatti).
-
-| Misura | Esito |
+| Riscontro per strada | Strade |
 | --- | ---: |
-| Voci ANNCSU con classificazione dell'esito | 1320/1320 |
-| Strade con almeno un'associazione documentale o spaziale | 986/1078 |
-| Strade con associazione documentale | 213 |
-| Strade con contesto catastale | 970 |
-| Strade con contesto di località statistica | 968 |
-| Strade senza associazione, ma con rinvio nominativo/elettorale | 45 |
-| Strade senza alcuno di questi riscontri | 47 |
+| Solo documentale | 50 |
+| Documentale e spaziale | 228 |
+| Solo spaziale | 647 |
+| Solo rinvio nominale o elettorale | 90 |
+| Nessuno dei precedenti | 63 |
+| **Totale** | **1.078** |
 
-Le categorie si sovrappongono salvo gli ultimi due esiti, esclusivi fra le vie non associate. Il 100% di esiti non equivale al 100% di assegnazioni di quartiere. La copertura delle attribuzioni ai rioni non ha un denominatore ufficiale verificato. Il completamento richiede il reticolo stradale con ID ANNCSU e perimetri dei quartieri o un raccordo amministrativo da parte dell'Ufficio del Piano/SIT e della toponomastica. GeoStreet: https://lameziaterme.geoportale.cloud/geostreet/ ; informazioni e contatto pubblico: https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/ufficio-del-piano-e-sistema-informativo-territoriale .
+Per 925 strade (85,8%) esiste almeno un’associazione. Delle 278 con fonti documentali, 274 hanno un riferimento a quartiere o località e quattro solo a una sezione catastale nei documenti. Le 875 con riscontri spaziali comprendono 766 strade con contesto catastale e 831 con località statistica, con sovrapposizioni. La copertura dei confini dei quartieri rimane indeterminata.
 
-### Fase successiva — sedi e immobili
+Le 153 strade senza associazione comprendono 85 voci senza accessi nel registro, 65 con gruppi distanti senza riscontro comune, due senza poligono univoco e una senza posizioni idonee. I rinvii aiutano la ricerca e non contano come associazioni. La coda di 93 denominazioni non riconciliate riguarda le liste di servizio originarie e può includere più fonti per lo stesso nome. Non va sommata alle 153 strade.
 
-Riutilizzare gli ID edificio esistenti, distinguere organizzazione, sede fisica, immobile, destinazione d'uso e proprietà. Riconciliare il patrimonio pubblico con il registro attuale del Comune, le pagine Uffici/Luoghi e IPA, scuole, strutture sanitarie e culturali. Ogni sede avrà fonte, validità, indirizzo pubblico, relazione all'odonimo, georeferenziazione e precisione; nessuna duplicazione per più uffici nello stesso edificio. Il registro storico degli immobili 2013 è solo fonte storica, non inventario corrente. Non pubblicare domicili o immobili privati identificabili senza necessità e titolo.
+Sull’intero registro risultano 3.169 attestazioni per 3.139 coppie distinte. Le 332 attestazioni documentali riguardano 290 voci. Di queste attestazioni, 20 provengono dal campo LOCALITA’ di ANNCSU, 276 da elenchi di servizio e 36 da altri documenti. Le restanti 2.837 attestazioni derivano dagli accessi.
 
-Cinque ulteriori contesti documentali (Corso Vittorio Emanuele, Piazza d'Armi, Piazza San Domenico, Piazza Botticelli, Piazza Mercato Nuovo) derivano da avvisi comunali 2025, piano di protezione civile 2018 e inventario immobili 2013. Si tratta di riferimenti puntuali e storici, non di delimitazioni. Per acquisire i dati mancanti: [schema di richiesta al SIT](richiesta-raccordo-stradario-quartieri.md).
+## Criteri di identificazione
+
+L’identità di una voce dipende dal codice nazionale. Via Calia, Piazza Stocco e Contrada Annunziata hanno ciascuna due codici. Le schede consentono il confronto delle voci omonime. Un nome ambiguo non seleziona un codice in base all’ordine, alla presenza di accessi o al seggio. Per esempio, Piazza Stocco nell’ordinanza 35/2026 resta esclusa dalle associazioni.
+
+I rioni Santa Lucia e Caruso e i quartieri Pietraliscia e Orto di Renda sono toponimi documentati in `geo-landmarks.ts`. I riferimenti CNR, comunali e cartografici valgono per la denominazione. Nessun perimetro deriva dal nome. Le tre sezioni catastali A, B e C mantengono identificatori propri, separati dai quartieri storici e dalle località ISTAT. I richiami storici ai nomi di Nicastro, Sambiase e Sant’Eufemia servono alla navigazione.
+
+## Fonti e aggiornamento
+
+- `street-area-evidence.ts` conserva le liste di servizio 2016, 2022 e luglio 2025, i metodi di riconciliazione e i casi in revisione. I tipi stradali, le abbreviazioni e l’ordine dei nomi sono verificati sul registro. In assenza di tipo serve una denominazione completa univoca.
+- `street-extra-evidence.ts` riporta per ogni gruppo fonte, data, URL e riferimenti verificati. Le integrazioni comprendono gli avvisi di Lamezia Multiservizi del 19 aprile e 20 giugno 2011, l’inventario comunale del 18 settembre 2013, la scheda 6 del piano di protezione civile del 2018, il piano tecnico-economico 2019 (zone 7–10), la cronaca del 18 ottobre 2019 su Piazza Benedetto Croce, gli avvisi comunali 2025 e l’ordinanza 35 del 7 luglio 2026. Si registrano riferimenti fattuali selezionati a luoghi pubblici, con attribuzione e collegamento all’originale. I documenti e le mappe di terzi non sono ripubblicati e conservano le proprie condizioni di riuso.
+- Le date sono quelle delle fonti. Una sede storica o un elenco di servizio documenta un contesto puntuale. Ad esempio, via Sabotino compare sotto Sant’Eufemia nella scheda dell’ex CIAPI e a San Pietro Lametino nell’avviso sulla fermata del 2025. L’avviso identifica esplicitamente le vie alla partenza. Nessuna relazione è dedotta dal seggio. Le indicazioni di foglio dell’inventario sono associate alla sezione catastale.
+- A ogni nuova edizione controllare i documenti originali e i diritti di riuso, aggiungere solo i riferimenti verificati, conservare data e provenienza e riesaminare omonimie e denominazioni cambiate. Aggiornare le impronte dei file solo dopo verifica. Il flusso di generazione ricalcola gli esiti e blocca riferimenti mancanti o duplicati.
+
+## Riscontri spaziali
+
+La procedura associa gli accessi allo stradario tramite identificativo nazionale. Verifica 22.757 righe, esclude i 345 accessi segnalati dal controllo qualità, le coordinate fuori dalla finestra di plausibilità e le posizioni condivise da più di due odonimi. Conta posizioni distinte, senza pubblicare coordinate, numeri civici o identificativi degli accessi.
+
+Per evitare che coppie lontane di punti si convalidino a vicenda, si usano le soglie di 250 m e del 75% già adottate per le inquadrature dell’Atlante, applicate qui alle posizioni. Le soglie sono scelte metodologiche. Il calcolo non usa i riquadri cartografici. Si formano gruppi connessi per distanze fino a 250 m. Se un gruppo contiene almeno il 75% delle posizioni, si considera solo quello. Altrimenti, con almeno tre posizioni si scartano gli isolati e si mantengono solo le aree riscontrate in ogni gruppo rimasto. Con due posizioni distanti si richiede un riscontro comune. Un singolo punto resta un riscontro limitato. Per via Abruzzi rimangono le fonti su Bella e vengono esclusi i contesti spaziali discordanti.
+
+Si controllano i poligoni ISTAT e i 237 fogli INSPIRE, inclusi i fori. Si escludono prima le appartenenze multiple a sezioni diverse, poi i punti a meno di 5 m dai bordi. Più fogli della stessa sezione non moltiplicano i riscontri. Le geometrie semplificate, le coordinate incerte e i tratti realmente discontinui possono causare omissioni. Le fasce 1, 2 e 3+ descrivono il supporto della singola associazione.
+
+## Verifica e pubblicazione
+
+Eseguire `pnpm --filter @workspace/lamezia-trasparente run atlante` e `pnpm --filter @workspace/civic-atlas test`. Verificare anche `pnpm run typecheck` e `pnpm run build`. Non modificare gli output generati.
+
+L’indice `streetAreas` in `/data/atlante-civico.json` mantiene risoluzione per ID, motivi di esclusione, omonimie e copertura. Il grafo `/data/atlante-civico.jsonld` collega ciascuna attestazione ai due estremi, con metodo, fonte, data ed estensione indeterminata. Il vocabolario è in `/semantic/territory.ttl`. I collegamenti sono consultabili in entrambe le direzioni nelle schede. Nessuna menzione si propaga lungo queste relazioni. Gli indicatori di attenzione conservano il loro perimetro.
+
+Per i casi residui servono tratti stradali ufficiali identificati e delimitazioni o raccordi documentati del Comune. Vedere lo [schema di richiesta al SIT](richiesta-raccordo-stradario-quartieri.md).

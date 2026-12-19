@@ -1,3 +1,5 @@
+import { PnrrCivicFile } from "./PnrrCivicFile";
+import type { ContractIndex } from "@/lib/contractIndex";
 import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { memo, useMemo, useState } from "react";
 import "./pnrr.css";
@@ -212,6 +214,7 @@ export function Pnrr() {
   const view = useMemo(() => buildStaticPnrrViewData(dataset), [dataset]);
   const projects = view.projects;
   const verification = pnrrVerificationFor(dataset);
+  const openCupStaleCount = dataset.coverage.projects_with_opencup_stale ?? 0;
   const payments = useMemo(() => matchPayments(projects), [projects]);
   const register = useContractIndex("register");
   const spending = useMemo(
@@ -489,6 +492,7 @@ export function Pnrr() {
   if (isProjectRoute) {
     return (
       <PnrrProjectPermalinkPage
+        register={register}
         project={requestedProject}
         payment={
           requestedProject ? payments.get(requestedProject.key) : undefined
@@ -517,7 +521,15 @@ export function Pnrr() {
               PNRR e progetti finanziati
             </h1>
             <p className="funds-verified">
-              {verification ? (
+              {openCupStaleCount > 0 ? (
+                <>
+                  OpenCUP: {openCupStaleCount}{" "}
+                  {openCupStaleCount === 1
+                    ? "scheda da un’acquisizione precedente"
+                    : "schede da acquisizioni precedenti"}
+                  . Il controllo non ha restituito dati più recenti.
+                </>
+              ) : verification ? (
                 <>
                   Comune e OpenCUP · Verifica del{" "}
                   {formatDate(verification.checkedAt)}
@@ -666,8 +678,8 @@ export function Pnrr() {
                           {dataset.metadata.opencup_source}
                         </a>
                         <p>
-                          {dataset.coverage.projects_with_opencup} CUP
-                          verificati. Finanziamento pubblico indicato in{" "}
+                          {dataset.coverage.projects_with_opencup} CUP con una scheda
+                          OpenCUP disponibile. Finanziamento pubblico indicato in{" "}
                           {
                             dataset.coverage
                               .projects_with_opencup_public_funding
@@ -1047,6 +1059,7 @@ export function Pnrr() {
 }
 
 function PnrrProjectPermalinkPage({
+  register,
   project,
   spending,
   payment,
@@ -1055,6 +1068,7 @@ function PnrrProjectPermalinkPage({
   sourceUnavailable,
 }: {
   project: PnrrViewProject | null;
+  register?: ContractIndex["register"];
   spending?: ProjectSpending;
   payment?: PaymentRecord;
   requestedCup: string;
@@ -1111,6 +1125,7 @@ function PnrrProjectPermalinkPage({
               payment={payment}
               headingLevel="h1"
               isPermalink
+              register={register}
               defaultDossierOpen
             />
           </>
@@ -1872,6 +1887,7 @@ const PnrrCard = memo(function PnrrCard({
   spending,
   payment,
   headingLevel = "h3",
+  register,
   isPermalink = false,
   defaultDossierOpen = false,
 }: {
@@ -1879,6 +1895,7 @@ const PnrrCard = memo(function PnrrCard({
   spending?: ProjectSpending;
   payment?: PaymentRecord;
   headingLevel?: "h1" | "h3";
+  register?: ContractIndex["register"];
   isPermalink?: boolean;
   defaultDossierOpen?: boolean;
 }) {
@@ -2009,6 +2026,14 @@ const PnrrCard = memo(function PnrrCard({
           </div>
         )}
       </div>
+      {isPermalink && spending && register?.observation && (
+        <PnrrCivicFile
+          key={project.key}
+          spending={spending}
+          journeys={register.observation.journeys}
+          registerDate={register.generatedAt}
+        />
+      )}
       {isPermalink && <NurseryExteriorProject cup={project.cup} />}
 
       <details

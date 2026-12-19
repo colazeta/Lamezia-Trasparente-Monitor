@@ -12,7 +12,7 @@ import streets from "@/data/atlas-streets.json";
 import localities from "@/data/atlas-places.json";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import {
-  calendar,
+  memoryResources,
   dateLabel,
   placeProfile,
   storyPath,
@@ -105,11 +105,11 @@ export function Story({
 }: {
   event: Memory;
   eyebrow: string;
-  select: (e: Memory) => void;
+  select?: (e: Memory) => void;
 }) {
-  const place = calendar.places[event.place],
+  const place = memoryResources.places[event.place],
     other = otherSections[event.id];
-  const nearby = samePlace(event);
+  const nearby = select ? samePlace(event) : [];
   const profile = placeProfile(place);
   const area = place.locality
     ? localities.places[place.locality as keyof typeof localities.places]
@@ -120,7 +120,7 @@ export function Story({
       <div className="memory-text">
         <div className="memory-byline">
           <span className="memory-kicker">{eyebrow}</span>
-          <span>{calendar.themes[event.theme]}</span>
+          <span>{memoryResources.themes[event.theme]}</span>
         </div>
         <p className="memory-date">{dateLabel(event)}</p>
         <h2 id="story-title">{event.title}</h2>
@@ -142,12 +142,17 @@ export function Story({
               <ChevronDown size={16} aria-hidden />
             </summary>
             <div>
+              {event.historicalSignificance && (
+                <p>
+                  <b>Perché lo ricordiamo</b> · {event.historicalSignificance}
+                </p>
+              )}
               <p>
                 <b>{event.evidence.kind}</b> · {event.evidence.note}
               </p>
               <ul>
                 {event.evidence.sources.map((id) => {
-                  const source = calendar.sources[id];
+                  const source = memoryResources.sources[id];
                   return (
                     <li key={id}>
                       <a
@@ -182,7 +187,7 @@ export function Story({
           </details>
           <Share event={event} />
         </div>
-        {nearby.length > 0 && (
+        {select && nearby.length > 0 && (
           <div className="memory-place">
             <span>Qui anche</span>
             {nearby.map((e) => (

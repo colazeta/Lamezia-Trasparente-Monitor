@@ -256,3 +256,77 @@ describe("buildCivicGraph", () => {
     expect(result.graph.nodes[0]?.title).toBe("Persona demo");
   });
 });
+
+describe("documented person and act navigation", () => {
+  it.each(["partial", "superseded", "corrected"] as const)(
+    "preserves %s evidence and provenance when reversing an explicit relation",
+    (verificationStatus) => {
+      const original: CivicGraph["edges"][number] = {
+        id: "original-edge",
+        type: "participates_in",
+        sourceId: "Persona Demo",
+        targetId: "Seduta Demo",
+        verificationStatus,
+        sourceDocumentId: "synthetic-source-1",
+        metadata: { limitation: "Synthetic evidence; no new attribution." },
+      };
+      const inverse = makeInverseEdge(original);
+      expect(inverse).toEqual({
+        ...original,
+        id: undefined,
+        type: "has_participant",
+        sourceId: original.targetId,
+        targetId: original.sourceId,
+      });
+      const result = buildCivicGraph({
+        nodes: baseNodes,
+        edges: [original, inverse],
+      });
+      expect(result.ok).toBe(true);
+      expect(getIncomingRelations(result.graph, "Persona Demo")).toEqual([
+        expect.objectContaining({
+          type: "has_participant",
+          verificationStatus,
+          sourceDocumentId: original.sourceDocumentId,
+          metadata: original.metadata,
+        }),
+      ]);
+    },
+  );
+
+  it("does not infer a person-to-act link from identical titles or a shared session", () => {
+    const nodes = baseNodes.map((node) =>
+      ({ ...node, title: "Tema sintetico comune" }));
+    const result = buildCivicGraph({
+      nodes,
+      edges: [
+        {
+          type: "participates_in",
+          sourceId: "Persona Demo",
+          targetId: "Seduta Demo",
+          verificationStatus: "partial",
+        },
+        {
+          type: "topic_relates_to_session",
+          sourceId: "Tema Demo",
+          targetId: "Seduta Demo",
+          verificationStatus: "partial",
+        },
+        {
+          type: "topic_relates_to_act",
+          sourceId: "Tema Demo",
+          targetId: "Atto Demo",
+          verificationStatus: "partial",
+        },
+      ],
+    });
+    expect(result.ok).toBe(true);
+    expect(result.graph.edges).toHaveLength(3);
+    expect(getBidirectionalRelations(result.graph, "Persona Demo")).toEqual([
+      expect.objectContaining({ type: "participates_in", targetId: "seduta-demo" }),
+    ]);
+    expect(getBidirectionalRelations(result.graph, "Atto Demo")).toEqual([
+      expect.objectContaining({ type: "topic_relates_to_act", sourceId: "tema-demo" }),
+    ]);
+  });
+});

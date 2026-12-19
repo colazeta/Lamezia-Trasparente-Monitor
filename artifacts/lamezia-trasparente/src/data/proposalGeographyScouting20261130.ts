@@ -1,5 +1,50 @@
 import type { ProposalGeography } from "./proposalGeographyCore";
 export const SCOUTED_PROPOSAL_GEOGRAPHY_20261130: Record<string, ProposalGeography> = {
+"una-casa-per-tutti-rifinanziamento-sunia-cgil-2026": {
+  "label": "Territorio lametino (misura dell’Ambito Territoriale Sociale)",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Ambito lametino non georeferenziato, senza coordinate. Fonte: https://www.lameziaterme.it/lamezia-una-trentina-di-famiglie-idonee-ancora-senza-contributo-per-affitto/"
+},
+"spesa-festivita-tari-progetto-civico-italia-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Ambito lametino non georeferenziato, senza coordinate. Fonte: https://www.lameziaterme.it/lamezia-cristiano-progetto-civico-italia-bene-concerti-in-piazza-in-piano-di-rientro-non-serviva-strafare/"
+},
+"via-scalfaro-ripristino-cristiano-villella-2026": {
+  "label": "Via Scalfaro, centro storico di Sambiase",
+  "scope": "area",
+  "areas": [
+    "sambiase"
+  ],
+  "points": [],
+  "note": "Localizzazione descrittiva in via Scalfaro, Sambiase; nessuna coordinata verificata. Fonte: https://www.lameziaterme.it/via-scalfaro-una-vergogna-nel-cuore-di-sambiase-strada-dissestata-da-quattro-mesi/"
+},
+"cinghiali-tavolo-interistituzionale-vitale-2026": {
+  "label": "Intero territorio comunale di Lamezia Terme",
+  "scope": "citywide",
+  "areas": [
+    "intera_citta"
+  ],
+  "points": [],
+  "note": "Ambito lametino non georeferenziato, senza coordinate. Fonte: https://www.lameziaterme.it/lamezia-annita-vitale-ancora-cinghiali-ancora-emergenza/"
+},
+"treno-due-mari-barbuto-2026": {
+  "label": "Nodo ferroviario di Lamezia Terme, Sant’Eufemia",
+  "scope": "area",
+  "areas": [
+    "sant_eufemia"
+  ],
+  "points": [],
+  "note": "Riferimento locale al nodo ferroviario, non all’intera misura regionale. Il comunicato indica Lamezia come punto di diramazione; il documento RFI del tavolo tecnico 2021 identifica Lamezia Centrale nella circoscrizione di Sant’Eufemia. Nessuna stazione specificata dalla proposta e nessuna coordinata inserita. Fonti: https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/ ; https://www.rfi.it/content/dam/rfi/chi-siamo/tavolo-di-ascolto/2021/11%20Regione%20Calabria.pdf"
+},
 "polizia-locale-turni-organico-cristiano-villella-2026": {
   "label": "Intero territorio comunale di Lamezia Terme",
   "scope": "citywide",

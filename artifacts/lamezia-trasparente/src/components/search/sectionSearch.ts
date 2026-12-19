@@ -62,6 +62,13 @@ export const searchSections = COMMAND_PALETTE_GROUPS.flatMap((group) =>
       { ...entry, keywords: [item.label, item.keywords].join(" ") },
       {
         ...entry,
+        label: atlases.roads.title,
+        href: atlases.roads.href,
+        icon: atlases.roads.Icon,
+        keywords: "mappa incidenti stradali sinistri strade incroci pedoni feriti mortali cronaca aci",
+      },
+      {
+        ...entry,
         label: housing.title,
         href: housing.href,
         icon: housing.Icon,

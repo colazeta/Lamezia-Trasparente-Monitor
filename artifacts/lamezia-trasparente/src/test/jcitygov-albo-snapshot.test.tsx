@@ -54,7 +54,7 @@ describe("Rilevazione Albo corrente JCityGov", () => {
     const mock = installFetch(CURRENT);
     renderPage(Albo);
     const section = screen.getByRole("region", {
-      name: "Albo corrente: rilevazione del monitor",
+      name: "Albo corrente",
     });
     const panel = within(section);
     await panel.findByText(/15 pubblicazioni rilevate/);
@@ -64,11 +64,11 @@ describe("Rilevazione Albo corrente JCityGov", () => {
     );
     expect(panel.getByText("Atti amministrativi")).toBeVisible();
     expect(panel.getByText("Pubblicazioni generali")).toBeVisible();
-    expect(panel.getByRole("link")).toHaveAttribute(
-      "href",
-      MUNICIPAL_ALBO_PAGE,
-    );
-    expect(panel.getAllByRole("link")).toHaveLength(1);
+    const primary = panel.getByRole("link", { name: "Consulta gli atti in pubblicazione" });
+    expect(primary).toHaveAttribute("href", JCITYGOV_ALBO_OFFICIAL_URL);
+    expect(panel.getAllByRole("link")[0]).toBe(primary);
+    expect(panel.getByRole("link", { name: "Informazioni e archivi del Comune" }))
+      .toHaveAttribute("href", MUNICIPAL_ALBO_PAGE);
     expect(
       screen.getByRole("link", { name: "Esplora i contratti pubblici" }),
     ).toHaveAttribute("href", "/contratti");
@@ -81,7 +81,7 @@ describe("Rilevazione Albo corrente JCityGov", () => {
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      screen.getByRole("link", { name: "Fonte dell’archivio del monitor" }),
+      screen.getByRole("link", { name: "Fonte dell’archivio" }),
     ).toHaveAttribute("href", expect.stringContaining("tinnvision.cloud"));
     expect(screen.getAllByRole("button", { name: /Apri scheda/i }).length).toBeGreaterThan(0);
   });
@@ -96,7 +96,10 @@ describe("Rilevazione Albo corrente JCityGov", () => {
     );
     expect(screen.queryByText("Atti amministrativi")).not.toBeInTheDocument();
     expect(screen.queryByText(/15 pubblicazioni rilevate/)).not.toBeInTheDocument();
-    expect(screen.getByRole("link")).toHaveAttribute("href", MUNICIPAL_ALBO_PAGE);
+    expect(screen.getByRole("link", { name: "Consulta gli atti in pubblicazione" }))
+      .toHaveAttribute("href", JCITYGOV_ALBO_OFFICIAL_URL);
+    expect(screen.getByRole("link", { name: "Informazioni e archivi del Comune" }))
+      .toHaveAttribute("href", MUNICIPAL_ALBO_PAGE);
   });
 
   it.each([
@@ -110,7 +113,10 @@ describe("Rilevazione Albo corrente JCityGov", () => {
     expect(await screen.findByText("Rilevazione del monitor non disponibile.")).toBeVisible();
     expect(screen.queryByText("Atti amministrativi")).not.toBeInTheDocument();
     expect(screen.queryByText("never show")).not.toBeInTheDocument();
-    expect(screen.getByRole("link")).toHaveAttribute("href", MUNICIPAL_ALBO_PAGE);
+    expect(screen.getByRole("link", { name: "Consulta gli atti in pubblicazione" }))
+      .toHaveAttribute("href", JCITYGOV_ALBO_OFFICIAL_URL);
+    expect(screen.getByRole("link", { name: "Informazioni e archivi del Comune" }))
+      .toHaveAttribute("href", MUNICIPAL_ALBO_PAGE);
   });
 
   it("rejects unexpected URLs, categories, mismatched totals, duplicate counts and impossible dates", () => {

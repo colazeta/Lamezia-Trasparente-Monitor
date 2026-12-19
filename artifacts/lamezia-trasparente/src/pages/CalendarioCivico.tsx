@@ -13,6 +13,7 @@ import places from "@/data/atlas-places.json";
 import { useRomanDay } from "@/components/calendar/AccaddeOggi";
 import { Story } from "@/components/calendar/Story";
 import {
+  archivedStory,
   calendar,
   calendarPath,
   dateLabel,
@@ -49,18 +50,42 @@ export function CalendarioCivico() {
   const [, go] = useLocation();
   const today = useRomanDay();
   const params = new URLSearchParams(useSearch());
-  const { day, events, pool, reading, filtered } = readingFor(params, today);
+  const { day, events, pool, reading, filtered, next } = readingFor(
+    params,
+    today,
+  );
   const anchor = useRef<HTMLDivElement>(null);
   const [limit, setLimit] = useState(9);
+  const archived = archivedStory(params.get("storia"));
+  if (archived) {
+    return (
+      <div className="calendar-page">
+        <div className="civic-wrap">
+          <div className="memory-top">
+            <h1>
+              Archivio <em>locale</em>
+            </h1>
+            <Link href={calendarPath}>Calendario storico →</Link>
+          </div>
+          <Story
+            key={archived.id}
+            event={archived}
+            eyebrow="Scheda d’archivio"
+          />
+        </div>
+      </div>
+    );
+  }
   const locality = params.get("localita");
   const month = monthIndex(day);
-  const hasMatch = events.length > 0;
-  const index = pool.indexOf(reading);
+  const index = reading ? pool.indexOf(reading) : -1;
   const storyDays = new Set(pool.map((s) => s.day));
-  const rest = [...pool.slice(index + 1), ...pool.slice(0, index)].filter(
-    (e) => e.day !== day,
-  );
-  const album = filtered ? pool : rest;
+  const album =
+    filtered || !reading
+      ? pool
+      : [...pool.slice(index + 1), ...pool.slice(0, index)].filter(
+          (e) => e.day !== day,
+        );
 
   function open(next: URLSearchParams, focus = true, replace = false) {
     go(calendarPath + (next.size ? "?" + next.toString() : ""), { replace });
@@ -103,17 +128,10 @@ export function CalendarioCivico() {
     const target = pool[(index + step + pool.length) % pool.length];
     if (target) choose(target.day, target);
   }
-  const notice =
-    !hasMatch &&
-    reading &&
-    (filtered
-      ? "Nessun risultato per il " + dayLabel(day) + "."
-      : "Il " + dayLabel(day) + " non ha ancora una storia documentata.");
-  const sectionLabel = !hasMatch
-    ? "Dall’album"
-    : today === day
-      ? "Accadde oggi"
-      : "In questo giorno";
+  const notice = filtered
+    ? "Nessun risultato per il " + dayLabel(day) + "."
+    : "Nessuna ricorrenza storica selezionata per il " + dayLabel(day) + ".";
+  const sectionLabel = today === day ? "Accadde oggi" : "In questo giorno";
   return (
     <div className="calendar-page">
       <div className="civic-wrap">
@@ -152,19 +170,10 @@ export function CalendarioCivico() {
                 dateLabel(reading) +
                 " · " +
                 reading.title
-              : "Nessun racconto trovato"}
+              : next
+                ? notice
+                : "Nessun racconto trovato"}
           </p>
-          {notice && (
-            <p className="memory-notice">
-              {notice}{" "}
-              <button
-                type="button"
-                onClick={() => choose(reading.day, reading)}
-              >
-                Vai al {dayLabel(reading.day)} →
-              </button>
-            </p>
-          )}
           {reading ? (
             <Story
               key={reading.id}
@@ -172,6 +181,13 @@ export function CalendarioCivico() {
               eyebrow={sectionLabel}
               select={(e) => choose(e.day, e, false)}
             />
+          ) : next ? (
+            <p className="memory-notice">
+              {notice}{" "}
+              <button type="button" onClick={() => choose(next.day, next)}>
+                Vai al {dayLabel(next.day)} →
+              </button>
+            </p>
           ) : (
             <div className="memory-empty">
               <h2>Nessuna storia con questi filtri</h2>
@@ -273,10 +289,10 @@ export function CalendarioCivico() {
               ))}
           </div>
           <p className="memory-key">
-            <span>Giorni con storie</span>{" "}
+            <span>Ricorrenze storiche</span>{" "}
             <span>
               {filtered ? "Con i filtri attivi" : countText(pool.length)} ·{" "}
-              {storyDays.size} giorni su 366
+              {storyDays.size === 1 ? "1 giorno" : storyDays.size + " giorni"}
             </span>
           </p>
         </section>
@@ -287,7 +303,7 @@ export function CalendarioCivico() {
         >
           <div className="memory-toolbar">
             <h2 id="memory-album-heading">
-              L’album <em>di Lamezia</em>
+              La storia <em>di Lamezia</em>
             </h2>
             <div className="memory-filters">
               <label>
@@ -332,7 +348,6 @@ export function CalendarioCivico() {
                 <option value="">Ogni epoca</option>
                 <option value="prima">Prima del 1968</option>
                 <option value="dopo">Dal 1968</option>
-                <option value="tradizione">Tradizioni</option>
               </select>
             </div>
           </div>
@@ -391,14 +406,16 @@ export function CalendarioCivico() {
           <summary>Come nasce il calendario</summary>
           <div>
             <p>
-              Un calendario di 366 giorni, compreso il 29 febbraio. Per ora
-              conosciamo {countText(calendar.episodes.length)} su {coverage}{" "}
-              date. Una data vuota indica una lacuna della raccolta.
+              Scegliamo i fatti che hanno cambiato Lamezia, i suoi centri
+              storici e le frazioni o che hanno lasciato un segno duraturo nella
+              memoria collettiva. Per ogni storia documentiamo la data, il luogo
+              e il motivo della scelta.
             </p>
             <p>
-              «Accadde oggi» segue il giorno di Lamezia. Quando manca una
-              ricorrenza proponiamo una lettura dall’album con la sua data. Le
-              tradizioni senza un anno preciso hanno una voce distinta.
+              «Accadde oggi» appare solo nel giorno della ricorrenza, secondo
+              l’ora di Lamezia. La selezione è parziale e comprende{" "}
+              {countText(calendar.episodes.length)} in {coverage} date. Anche il
+              29 febbraio si può consultare ogni anno.
             </p>
             <p>
               I racconti sono sintesi redazionali. Nelle fonti trovi documenti,
@@ -414,10 +431,10 @@ export function CalendarioCivico() {
               {calendar.reviewedAt.split("-").reverse().join("/")}.
             </p>
             <p>
-              Conosci una storia?{" "}
+              Conosci un fatto che ha segnato la città?{" "}
               <Link href="/contatti">Segnala una fonte pubblica</Link> indicando
-              la data e il luogo. Evita dati privati e fotografie prive di
-              autorizzazione.
+              la data, il luogo e cosa è cambiato. Evita dati privati e
+              fotografie prive di autorizzazione.
             </p>
             <button type="button" onClick={download}>
               <Download aria-hidden size={16} /> Scarica storie, fonti e

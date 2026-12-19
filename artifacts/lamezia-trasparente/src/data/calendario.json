@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-13",
+  "reviewedAt": "2026-12-18",
   "themes": {
     "natura": "Natura",
     "citta": "Storia civica",
@@ -22,7 +22,8 @@
     "piana": "Piana e golfo",
     "longo": "Via Luigi Longo",
     "centro": "Centro cittadino",
-    "ospedale": "Ospedale"
+    "ospedale": "Ospedale",
+    "rete-lametino": "Rete del Lametino"
   },
   "places": {
     "tre": {
@@ -56,6 +57,18 @@
       "locality": "07916010008",
       "atlasIds": [
         "quartiere:nicastro"
+      ]
+    },
+    "mulino": {
+      "label": "Antico Mulino delle Fate · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "street": "VIA SERRA",
+      "atlasIds": [
+        "anncsu:1245924",
+        "quartiere:san-teodoro"
       ]
     },
     "centri": {
@@ -353,6 +366,23 @@
         "anncsu:1245701",
         "quartiere:nicastro"
       ]
+    },
+    "santeodoro": {
+      "label": "San Teodoro · Nicastro",
+      "areas": [
+        "nicastro"
+      ],
+      "locality": "07916010008",
+      "atlasIds": [
+        "quartiere:san-teodoro"
+      ]
+    },
+    "rete-bibliotecaria-lametina": {
+      "label": "Sistema Bibliotecario Lametino",
+      "areas": [
+        "rete-lametino"
+      ],
+      "locality": null
     }
   },
   "photos": {
@@ -889,6 +919,66 @@
     "brindisi": {
       "label": "il Lametino · Il brindisi del pomeriggio",
       "url": "https://www.lametino.it/ultimora/lamezia-musica-e-brindisi-alla-vigilia-di-capodanno-si-rinnova-anche-in-citta-il-rito-dell-aperitivo-aspettando-il-2025.html"
+    },
+    "gospeltribunale2024": {
+      "label": "il Lametino · Il concerto gospel al Tribunale, 20 dicembre 2024",
+      "url": "https://www.lametino.it/ultimora/lamezia-concerto-di-natale-al-tribunale-protagonista-il-coro-gospel-shining-voices.html"
+    },
+    "annibale2025": {
+      "label": "il Lametino · L’intervista impossibile all’Antico Mulino, 27 dicembre 2025",
+      "url": "https://www.lametino.it/ultimora/lamezia-all-antico-mulino-delle-fate-la-voce-di-annibale-tra-ironia-e-storia.html"
+    },
+    "mulinoluogo": {
+      "label": "Calabria Digital · Antico Mulino delle Fate, Valle del torrente Canne",
+      "url": "https://www.calabriadigital.it/places/antico-mulino-delle-fate-di-lamezia-terme"
+    },
+    "pianospiaggia2014": {
+      "label": "il Lametino · L’adozione del Piano Spiaggia, 30 dicembre 2014",
+      "url": "https://www.lametino.it/ultime/lamezia-approvato-piano-spiaggia-dopo-anni-di-rinvii-e-dibattiti.html"
+    },
+    "pianospiaggiariscontro": {
+      "label": "Comune di Lamezia Terme · DUP 2024–2026, approvazione provinciale del Piano Spiaggia",
+      "url": "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/dup-2024-26/dup-2024-2026_per-deliberazione.pdf#page=23"
+    },
+    "carols2026": {
+      "label": "il Lametino · Christmas Carols a Sant’Eufemia, 3 gennaio 2026",
+      "url": "https://www.lametino.it/ultimora/lamezia-concerto-di-natale-christmas-carols-nella-chiesa-san-giovanni-battista-sant-eufemia.html"
+    },
+    "carolsprogramma": {
+      "label": "il Lametino · Il programma di Christmas Carols",
+      "url": "https://www.lametino.it/ultimora/lamezia-il-3-gennaio-christmas-carols-canti-natalizi-del-coro-parrocchiale-san-vincenzo-de-paoli.html"
+    },
+    "corajisima2025": {
+      "label": "il Lametino · La Corajisima a San Teodoro, 5 marzo 2025",
+      "url": "https://www.lametino.it/ultimora/lamezia-si-rinnova-in-citta-l-antico-rito-quaresimale-della-corajisima.html"
+    },
+    "corajisimalac": {
+      "label": "LaC News24 · La Corajisima nei vicoli di Nicastro, 4 aprile 2021",
+      "url": "https://www.lacnews24.it/cultura/tradizioni-la-corajisima-rivive-nelle-case-del-centro-storico-di-lamezia-cq8mzfx6"
+    },
+    "olivetticerimonia": {
+      "label": "Ministero della Cultura · Il conferimento del Premio Olivetti",
+      "url": "https://pianoolivetti.cultura.gov.it/news/al-salone-italiano-delle-riviste-assegnato-dal-ministro-alessandro-giuli-il-premio-olivetti-per-accessibilita-culturale"
+    },
+    "olivettidecreto": {
+      "label": "Ministero della Cultura · D.M. 522 dell’11 dicembre 2026",
+      "url": "https://cultura.gov.it/comunicato/29621"
+    },
+    "olivettilam": {
+      "label": "il Lametino · Il riconoscimento alla rete bibliotecaria",
+      "url": "https://www.lametino.it/ultimora/il-sistema-bibliotecario-lametino-vince-il-premio-olivetti-per-laccessibilita-culturale-2026.html"
+    },
+    "sisma-1638": {
+      "label": "INGV · Il terremoto del 27 marzo 1638 e la piana di Sant’Eufemia",
+      "url": "https://storing.ingv.it/cfti/cfti4/quakes/00958.html"
+    },
+    "trame-15": {
+      "label": "Trame · Bilancio della quindicesima edizione, 23 giugno 2026",
+      "url": "https://www.tramefestival.it/w/trame.15-un-edizione-da-record"
+    },
+    "visita-ricordo": {
+      "label": "il Lametino · Il ricordo della visita nelle parole del sindaco, 2013",
+      "url": "https://www.lametino.it/ultime/lamezia-il-saluto-del-sindaco-a-papa-benedetto-xvi.html"
     }
   },
   "episodes": [
@@ -912,16 +1002,37 @@
       }
     },
     {
+      "id": "christmas-carols-santeufemia-2026",
+      "day": "01-03",
+      "year": 2026,
+      "theme": "cultura",
+      "place": "eufemia",
+      "title": "Le ultime note del Natale",
+      "story": "Nella chiesa di San Giovanni Battista le voci del coro San Vincenzo de Paoli si alternano alle letture. A Sant’Eufemia le feste si congedano con parole, immagini e canti natalizi.",
+      "photos": [
+        "piazza"
+      ],
+      "evidence": {
+        "kind": "Programma e resoconto",
+        "note": "Il programma fissa il concerto al 3 gennaio. Il resoconto pubblicato il giorno seguente ne conferma lo svolgimento e la partecipazione. La fotografia mostra Piazza Italia, non la serata.",
+        "sources": [
+          "carols2026",
+          "carolsprogramma"
+        ]
+      }
+    },
+    {
       "id": "tre-comuni",
       "day": "01-04",
       "year": 1968,
       "theme": "citta",
       "place": "tre",
-      "title": "Tre comuni, un nome nuovo",
-      "story": "Nell’articolo 1 di una legge di poche righe, Nicastro, Sambiase e Santa Eufemia Lamezia si leggono ancora come tre comuni distinti. Subito dopo viene il nome che oggi scriviamo sulle buste, sui biglietti del treno, sui certificati.",
+      "title": "La legge che unisce Nicastro, Sambiase e Sant’Eufemia",
+      "story": "La legge porta la data del 4 gennaio 1968. In poche righe l’articolo 1 riunisce Nicastro, Sambiase e Santa Eufemia Lamezia in un solo comune, Lamezia Terme. L’unione diventa effettiva il 3 febbraio.",
       "photos": [
         "pana"
       ],
+      "historicalSignificance": "La legge n. 6 riunisce i tre comuni in un unico ente e gli dà il nome di Lamezia Terme.",
       "evidence": {
         "kind": "Atto",
         "note": "La legge n. 6 porta la data del 4 gennaio. Pubblicata il 19 gennaio, entrò in vigore il 3 febbraio.",
@@ -1029,6 +1140,26 @@
       }
     },
     {
+      "id": "corajisima-san-teodoro-2025",
+      "day": "03-05",
+      "year": 2025,
+      "theme": "feste",
+      "place": "santeodoro",
+      "title": "Il filo di San Teodoro",
+      "story": "Tra i balconi di San Teodoro pende una figura di stoffa scura. Sul filo ci sono anche il pesce e le penne da togliere una dopo l’altra. Nel borgo la Quaresima si legge alzando gli occhi.",
+      "photos": [
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Cronaca",
+        "note": "Il 5 marzo 2025 è la data del racconto, non una ricorrenza fissa: il rito segue la Quaresima. La veduta di ottobre 2026 mostra il rione, non il rito.",
+        "sources": [
+          "corajisima2025",
+          "corajisimalac"
+        ]
+      }
+    },
+    {
       "id": "neve-a-sambiase",
       "day": "03-08",
       "year": 2005,
@@ -1074,16 +1205,18 @@
       "year": 1638,
       "theme": "natura",
       "place": "vetere",
-      "title": "Le mura rimaste a Sant’Eufemia",
-      "story": "I ruderi dell’abbazia benedettina aiutano a immaginare la dimensione dell’antico abitato. Il terremoto del 27 marzo distrusse il centro di Sant’Eufemia. Nella storia del borgo c’è anche il lavoro di chi dovette ricominciare a costruire.",
+      "title": "Il terremoto distrugge l’antico abitato di Sant’Eufemia",
+      "story": "Il 27 marzo la terra trema nella piana. Crollano l’abbazia benedettina e la chiesa priorale di San Giovanni Battista. Dell’abbazia si vedono ancora oggi le rovine.",
       "photos": [
         "ab1"
       ],
+      "historicalSignificance": "La ricostruzione dopo il sisma ha dato al borgo di Sant’Eufemia Vetere il suo impianto urbano seicentesco.",
       "evidence": {
         "kind": "Documento",
         "note": "Il rapporto ambientale del Comune ricostruisce il crollo dell’abbazia e della chiesa priorale e descrive il nuovo impianto urbano.",
         "sources": [
-          "abbazia"
+          "abbazia",
+          "sisma-1638"
         ]
       }
     },
@@ -1132,18 +1265,20 @@
       "year": 1935,
       "theme": "citta",
       "place": "eufemia",
-      "title": "Un comune intorno alla stazione",
-      "story": "I treni si fermavano qui già da decenni quando Sant’Eufemia Lamezia divenne comune. Per disegnarne il territorio occorse mettere insieme porzioni di Gizzeria, Nicastro, Maida, San Pietro a Maida e Curinga.",
+      "title": "La legge che istituisce Sant’Eufemia Lamezia",
+      "story": "I treni si fermano qui da decenni quando la legge dell’8 aprile 1935 istituisce il comune di Sant’Eufemia Lamezia. La carta allegata alla legge ne disegna i confini con parti dei territori di Gizzeria, Nicastro, Maida, San Pietro a Maida e Curinga.",
       "photos": [
         "station",
         "piazza"
       ],
+      "historicalSignificance": "Attorno alla stazione nasce uno dei tre comuni che nel 1968 formeranno Lamezia Terme.",
       "evidence": {
         "kind": "Atto",
         "note": "La legge n. 639 dell’8 aprile elenca i cinque comuni e rimanda alla planimetria allegata. La Gazzetta la pubblicò il 22 maggio.",
         "sources": [
           "eufemia",
-          "stazione"
+          "stazione",
+          "legge"
         ]
       }
     },
@@ -1368,11 +1503,12 @@
       "year": 1976,
       "theme": "aperture",
       "place": "aeroporto",
-      "title": "Il primo aereo, poco prima dell’una",
-      "story": "C’è chi aspetta dalle nove. Quando il piccolo aereo arrivato da Milano si ferma, la gente corre incontro a chi scende. Sulla piana di Sant’Eufemia lo scalo è ancora un cantiere, ma sulla pista è già atterrato un aereo.",
+      "title": "Il primo atterraggio sulla pista di Lamezia",
+      "story": "C’è chi aspetta dalle nove del mattino. Poco prima delle tredici un piccolo aereo proveniente da Milano tocca la pista di Sant’Eufemia. L’aeroporto è ancora in costruzione. Per i primi voli di linea bisognerà aspettare.",
       "photos": [
         "aero"
       ],
+      "historicalSignificance": "È il primo atterraggio documentato nello scalo che collegherà la piana a Roma, Milano e Palermo.",
       "evidence": {
         "kind": "Cronaca d’epoca",
         "note": "La corrispondenza del 14 giugno, pubblicata il 15, descrive il primo atterraggio. I voli di linea verranno più tardi.",
@@ -1388,18 +1524,20 @@
       "year": 2011,
       "theme": "cultura",
       "place": "palazzonicotera",
-      "title": "La prima mattina di Trame",
-      "story": "La sala di Palazzo Nicotera è piena. Si apre la prima edizione di Trame, cinque giorni in cui il centro di Lamezia diventa un luogo di incontro fra autori e lettori di libri sulle mafie.",
+      "title": "Nasce Trame, il festival dei libri sulle mafie",
+      "story": "La mattina del 22 giugno la sala di Palazzo Nicotera è piena. Si apre la prima edizione di Trame. Per cinque giorni il centro di Lamezia ospita incontri fra autori e lettori dedicati ai libri sulle mafie.",
       "photos": [
         "dome",
         "libro"
       ],
+      "historicalSignificance": "Trame è diventato un appuntamento stabile della vita culturale lametina. Nel 2026 la città ha ospitato la quindicesima edizione.",
       "evidence": {
         "kind": "Voce",
         "note": "Nella cronaca del festival Tano Grasso ricorda quanto poco tempo ci fosse stato per mettere in piedi l’iniziativa.",
         "sources": [
           "trame",
-          "trame2"
+          "trame2",
+          "trame-15"
         ]
       }
     },
@@ -1447,11 +1585,12 @@
       "year": 1972,
       "theme": "citta",
       "place": "tre",
-      "title": "Da oggi si può scrivere «Città»",
-      "story": "Prima del nome Lamezia Terme, sugli atti e sul sigillo comunale, si può ora leggere una parola in più. Il decreto del Presidente della Repubblica riconosce al comune il titolo di città, quattro anni dopo l’unione.",
+      "title": "Lamezia Terme ottiene il titolo di città",
+      "story": "Con il decreto del 21 luglio il Presidente della Repubblica conferisce a Lamezia Terme il titolo di città. Sono passati quattro anni dall’unione di Nicastro, Sambiase e Sant’Eufemia.",
       "photos": [
         "veduta"
       ],
+      "historicalSignificance": "Da quel decreto deriva il titolo di Città che il Comune riporta ancora oggi nel proprio Statuto.",
       "evidence": {
         "kind": "Atto",
         "note": "Lo statuto distingue la data del decreto, 21 luglio, dalla registrazione alla Corte dei conti il giorno seguente.",
@@ -1564,11 +1703,12 @@
       "year": 1905,
       "theme": "natura",
       "place": "centri",
-      "title": "Una notte nelle cronache di due paesi",
-      "story": "La terra trema nel cuore della notte. Per ritrovare quel giorno nella storia di Lamezia bisogna cercare i nomi di allora, Nicastro e Sambiase. Fra le immagini dei soccorsi resta anche il deposito di viveri allestito a Nicastro.",
+      "title": "Il terremoto dell’8 settembre a Nicastro e Sambiase",
+      "story": "La terra trema di notte. A Nicastro i sopralluoghi rivelano i danni alle case. Nelle fotografie del mese successivo si vedono il deposito dei viveri sul viale della Stazione a Nicastro e i delegati del comitato di soccorso milanese in piazza Fiorentino a Sambiase.",
       "photos": [
         "pana"
       ],
+      "historicalSignificance": "Il sisma danneggiò il patrimonio edilizio di Nicastro e mobilitò i soccorsi nei due centri, allora comuni distinti.",
       "evidence": {
         "kind": "Documenti",
         "note": "Il catalogo INGV raccoglie gli effetti per località. La rassegna storica conserva una fotografia dei soccorsi dell’ottobre successivo.",
@@ -1623,16 +1763,18 @@
       "year": 2011,
       "theme": "feste",
       "place": "sir",
-      "title": "Una messa nella zona industriale",
-      "story": "Per una domenica la spianata dell’ex SIR diventa il luogo in cui si riunisce la diocesi. Benedetto XVI celebra la messa a Lamezia, prima di proseguire il viaggio verso Serra San Bruno.",
+      "title": "La visita di Benedetto XVI a Lamezia Terme",
+      "story": "Nella spianata dell’ex SIR, alla periferia industriale di Lamezia, Benedetto XVI celebra la messa. All’inizio dell’omelia ricorda di essere per la prima volta in Calabria. Il viaggio prosegue verso Serra San Bruno.",
       "photos": [
         "pana"
       ],
+      "historicalSignificance": "La visita nella piana segna la prima volta di Benedetto XVI in Calabria. Il sindaco la ricorderà nel 2013 come un momento storico per la città.",
       "evidence": {
         "kind": "Voce",
         "note": "All’inizio dell’omelia il pontefice saluta i presenti e ricorda che è la sua prima volta in Calabria.",
         "sources": [
-          "visita"
+          "visita",
+          "visita-ricordo"
         ]
       }
     },
@@ -1795,6 +1937,27 @@
       }
     },
     {
+      "id": "olivetti-sbl-2026",
+      "day": "12-13",
+      "year": 2026,
+      "theme": "cultura",
+      "place": "rete-bibliotecaria-lametina",
+      "title": "Il premio per i libri che viaggiano",
+      "story": "Il 13 dicembre a Pistoia, tra i progetti premiati c’è quello della rete bibliotecaria lametina. «Campanella diffusa» immagina libri e memoria in viaggio, anche con una biblioteca mobile e punti di lettura nei paesi. A essere premiata è l’idea di raggiungere chi vive lontano da una biblioteca.",
+      "photos": [
+        "libro"
+      ],
+      "evidence": {
+        "kind": "Conferimento documentato",
+        "note": "Premiazione a Pistoia il 13 dicembre; il decreto è dell’11. Il premio non dimostra l’avvio dei servizi. L’incisione è un’immagine di contesto della Casa del libro antico, non della cerimonia.",
+        "sources": [
+          "olivetticerimonia",
+          "olivettidecreto",
+          "olivettilam"
+        ]
+      }
+    },
+    {
       "id": "scarpino",
       "day": "12-14",
       "year": 2014,
@@ -1935,6 +2098,25 @@
       }
     },
     {
+      "id": "gospel-tribunale-2024",
+      "day": "12-20",
+      "year": 2024,
+      "theme": "comunita",
+      "place": "nicastro",
+      "title": "Il gospel entra in Tribunale",
+      "story": "Nell’atrio del Tribunale le luci dell’albero accompagnano le voci degli Shining Voices. Per una sera, avvocati, magistrati e personale amministrativo si ritrovano sotto lo stesso canto.",
+      "photos": [
+        "pana"
+      ],
+      "evidence": {
+        "kind": "Resoconto",
+        "note": "La cronaca del 23 dicembre data il concerto al 20 e ne descrive il pubblico e la conclusione. La fotografia è una veduta di contesto della città.",
+        "sources": [
+          "gospeltribunale2024"
+        ]
+      }
+    },
+    {
       "id": "coro-fusco",
       "day": "12-21",
       "year": 2024,
@@ -2031,6 +2213,26 @@
       }
     },
     {
+      "id": "annibale-al-mulino-2025",
+      "day": "12-27",
+      "year": 2025,
+      "theme": "cultura",
+      "place": "mulino",
+      "title": "Annibale risponde al Mulino",
+      "story": "All’Antico Mulino delle Fate una giornalista interroga Annibale Barca. La storia diventa dialogo, teatro e perfino ritmo rap, fra ironia e memoria del Mediterraneo.",
+      "photos": [
+        "veduta"
+      ],
+      "evidence": {
+        "kind": "Resoconto",
+        "note": "Il resoconto del 28 dicembre colloca l’incontro nel pomeriggio del 27 e ne descrive il formato. La veduta mostra il rione di San Teodoro, non l’evento né il Mulino.",
+        "sources": [
+          "annibale2025",
+          "mulinoluogo"
+        ]
+      }
+    },
+    {
       "id": "fiocchi",
       "day": "12-29",
       "year": 2016,
@@ -2046,6 +2248,26 @@
         "note": "Le immagini della giornata sono nel servizio del Lametino. La cronaca non quantifica l’accumulo.",
         "sources": [
           "fiocchi"
+        ]
+      }
+    },
+    {
+      "id": "piano-spiaggia-2014",
+      "day": "12-30",
+      "year": 2014,
+      "theme": "citta",
+      "place": "lungomare",
+      "title": "La costa entra nel Piano",
+      "story": "Dopo anni di rinvii, il Consiglio comunale adotta il Piano Spiaggia. Nei documenti la costa, dal fiume Amato verso Gizzeria, diventa finalmente uno spazio da organizzare e rendere accessibile.",
+      "photos": [
+        "mare"
+      ],
+      "evidence": {
+        "kind": "Atto e riscontro istituzionale",
+        "note": "La cronaca del 30 dicembre riferisce l’adozione avvenuta quel giorno. Il DUP comunale documenta la successiva approvazione provinciale del 10 gennaio 2017. La fotografia è una veduta di contesto della Marinella.",
+        "sources": [
+          "pianospiaggia2014",
+          "pianospiaggiariscontro"
         ]
       }
     },

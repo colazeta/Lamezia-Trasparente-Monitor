@@ -1,5 +1,8 @@
 import { useMemo, useState } from "react";
-import { cadastralContexts, electoralSource } from "../../../../../lib/civic-atlas/src/street-areas";
+import {
+  cadastralContexts,
+  electoralSource,
+} from "../../../../../lib/civic-atlas/src/street-areas";
 import { Link } from "wouter";
 import {
   ArrowUpRight,
@@ -42,6 +45,7 @@ import {
 } from "./display";
 
 export function ReadingGuide({ index }: { index: CivicIndex }) {
+  const coverage = index.streetAreas?.coverage;
   return (
     <details className="tm-guide">
       <summary>Come leggere gli indicatori</summary>
@@ -73,6 +77,17 @@ export function ReadingGuide({ index }: { index: CivicIndex }) {
         livello pesa un terzo in ciascuna. Le quote si ricalcolano con i filtri.
         La ricerca del nome di un’area cambia solo le righe visibili.
       </p>
+      {coverage && (
+        <p>
+          <b>Copertura dello stradario.</b> Su {num(coverage.roads)} strade e
+          piazze, {num(coverage.documentedRoads)} hanno un riferimento
+          territoriale in un documento, {num(coverage.spatialOnlyRoads)} solo un
+          riscontro geografico dagli accessi e per{" "}
+          {num(coverage.unresolvedRoads)} manca un collegamento verificabile.
+          Questi dati riguardano lo stradario completo e non incidono sugli
+          indicatori.
+        </p>
+      )}
       <p>
         <b>Residenti.</b> A parità di livello consideriamo le sole aree con
         popolazione positiva osservata nel 2023. Le località nominate escludono
@@ -395,52 +410,156 @@ type PanelProps = {
   query: URLSearchParams;
   open: (key: MemoryGroup) => void;
 };
-function StreetAreas({ index, place, query }: {
-  index: CivicIndex; place: GeoMatch; query: URLSearchParams;
+function StreetAreas({
+  index,
+  place,
+  query,
+}: {
+  index: CivicIndex;
+  place: GeoMatch;
+  query: URLSearchParams;
 }) {
   const [expanded, setExpanded] = useState(false);
   if (!index.streetAreas) return null;
   const isRegistered = place.id.startsWith("anncsu:");
-  const isArea = ["quartiere", "frazione", "localita"].includes(place.kind) || /^(catasto:|sez:)/.test(place.id);
+  const isArea =
+    ["quartiere", "frazione", "localita"].includes(place.kind) ||
+    /^(catasto:|sez:)/.test(place.id);
   if (!isRegistered && !isArea) return null;
   const groups = new Map<string, typeof index.streetAreas.associations>();
   for (const a of index.streetAreas.associations) {
-    const other = a.odonymId === place.id ? a.areaId : a.areaId === place.id ? a.odonymId : null;
+    const other =
+      a.odonymId === place.id
+        ? a.areaId
+        : a.areaId === place.id
+          ? a.odonymId
+          : null;
     if (other) groups.set(other, [...(groups.get(other) ?? []), a]);
   }
-  const entries = [...groups].sort(([a],[b]) => (index.places[a]?.label ?? a).localeCompare(index.places[b]?.label ?? b, "it"));
-  const named = index.streetAreas.spatial?.references.named.find(x=>x.odonymId===place.id);
-  const electoral = index.streetAreas.spatial?.references.electoral.find(x=>x.odonymId===place.id);
-  const contexts = Object.entries(cadastralContexts).filter(([,c])=>c.historicalArea===place.id);
+  const entries = [...groups].sort(
+    ([a, left], [b, right]) =>
+      Number(left.every((row) => row.support)) -
+        Number(right.every((row) => row.support)) ||
+      index.places[a].label.localeCompare(index.places[b].label, "it") ||
+      a.localeCompare(b),
+  );
+  const { ambiguousLabels, spatial } = index.streetAreas;
+  const homonyms = isRegistered ? ambiguousLabels?.[place.label] : undefined;
+  const disposition = spatial?.dispositions.find(
+    (d) => d.odonymId === place.id,
+  )?.status;
+  const reasons: Record<string, string> = {
+    "no-registered-access": "Lo stradario non riporta accessi per questa voce.",
+    "no-eligible-position":
+      "Le posizioni disponibili non superano i controlli di qualità.",
+    "no-unambiguous-polygon":
+      "Le posizioni non individuano un’area con sufficiente certezza.",
+    "disconnected-positions":
+      "Gli accessi formano gruppi distanti senza un’area comune verificabile.",
+  };
+  const named = index.streetAreas.spatial?.references.named.find(
+    (x) => x.odonymId === place.id,
+  );
+  const electoral = index.streetAreas.spatial?.references.electoral.find(
+    (x) => x.odonymId === place.id,
+  );
+  const contexts = Object.entries(cadastralContexts).filter(
+    ([, c]) => c.historicalArea === place.id,
+  );
   const labels = {
-    "declared-locality":"Località dichiarata",
-    "service-context":"Contesto di servizio",
-    "document-context":"Contesto documentale",
-    "cadastral-section-context":"Accessi nella sezione catastale",
-    "statistical-locality-context":"Accessi nella località ISTAT",
-    "census-section-context":"Accessi nella sezione censuaria",
+    "declared-locality": "Località dichiarata",
+    "service-context": "Contesto di servizio",
+    "document-context": "Contesto documentale",
+    "cadastral-section-context": "Accessi nella sezione catastale",
+    "statistical-locality-context": "Accessi nella località ISTAT",
+    "census-section-context": "Accessi nella sezione censuaria",
   };
   return (
     <details className="tm-guide">
-      <summary>Stradario e territorio · {groups.size} collegamenti</summary>
-      <p>Relazioni documentali o inferite dagli accessi; non perimetri di quartiere né tracciati delle vie.</p>
-      {contexts.map(([id,c])=>index.places[id] && <p key={id}><Link href={profileUrl(query,id)}>{c.label} · esplora le vie della macroarea</Link></p>)}
-      {!groups.size && <p>Attribuzione territoriale non verificata.</p>}
-      {entries.slice(0,expanded?entries.length:20).map(([id, evidence]) => (
-        <div key={id}>
-          <Link href={profileUrl(query, id)}>{index.places[id]?.label ?? id} <ArrowRight size={14} aria-hidden /></Link>
-          <p>{evidence.map(a => (
-            <span key={a.id}>
-              <a href={a.source.url}>{labels[a.scope]}</a>
-              {a.confidence === "limited-positions" ? " · riscontro limitato" : ""}
-              {" · "}{a.source.date}{"; "}
-            </span>
-          ))}</p>
-        </div>
-      ))}
-      {entries.length>20 && <button type="button" onClick={()=>setExpanded(v=>!v)}>{expanded?"Mostra meno":"Mostra tutte ("+entries.length+")"}</button>}
-      {named && <p>Rinvio nello stradario: <Link href={profileUrl(query,named.targetId)}>{index.places[named.targetId]?.label}</Link> · non prova di appartenenza.</p>}
-      {electoral && <p><a href={electoralSource}>Registro elettorale 2020</a>: sezioni {electoral.sections.join(", ")} · non quartieri.</p>}
+      <summary>
+        Stradario e territorio ·{" "}
+        {countLabel(groups.size, "collegamento", "collegamenti")}
+      </summary>
+      <p>
+        Ogni fonte descrive un contesto. I collegamenti non delimitano quartieri
+        o tratti di strada e non aggiungono atti ai conteggi.
+      </p>
+      {homonyms && (
+        <p>
+          Più voci hanno questo nome. Stai consultando il codice ANNCSU{" "}
+          {place.id.slice(7)}.
+          {homonyms
+            .filter((id) => id !== place.id)
+            .map((id) => (
+              <Link key={id} href={profileUrl(query, id)}>
+                {" "}
+                Vedi anche il codice {id.slice(7)}
+              </Link>
+            ))}
+        </p>
+      )}
+      {contexts.map(
+        ([id, c]) =>
+          index.places[id] && (
+            <p key={id}>
+              <Link href={profileUrl(query, id)}>
+                {c.label} · esplora lo stradario catastale
+              </Link>
+            </p>
+          ),
+      )}
+      {!groups.size && <p>Nessun collegamento territoriale verificato.</p>}
+      {disposition && reasons[disposition] && <p>{reasons[disposition]}</p>}
+      {entries
+        .slice(0, expanded ? entries.length : 20)
+        .map(([id, evidence]) => (
+          <div key={id}>
+            <Link href={profileUrl(query, id)}>
+              {index.places[id].label}
+              {ambiguousLabels?.[index.places[id].label]?.includes(id) &&
+                " · ANNCSU " + id.slice(7)}{" "}
+              <ArrowRight size={14} aria-hidden />
+            </Link>
+            {evidence.map((a) => (
+              <p key={a.id}>
+                {labels[a.scope]} · <a href={a.source.url}>{a.source.label}</a>
+                {a.additionalSources?.map((url) => (
+                  <a href={url} key={url}>
+                    {" "}
+                    · Accessi ANNCSU
+                  </a>
+                ))}
+                {" · "}
+                {a.source.date.length === 4
+                  ? a.source.date
+                  : dateLabel(a.source.date)}
+                {a.confidence === "limited-positions"
+                  ? " · riscontro limitato"
+                  : ""}
+              </p>
+            ))}
+          </div>
+        ))}
+      {entries.length > 20 && (
+        <button type="button" onClick={() => setExpanded((v) => !v)}>
+          {expanded ? "Mostra meno" : "Mostra tutte (" + entries.length + ")"}
+        </button>
+      )}
+      {named && (
+        <p>
+          Rinvio nello stradario:{" "}
+          <Link href={profileUrl(query, named.targetId)}>
+            {index.places[named.targetId]?.label}
+          </Link>{" "}
+          · non prova di appartenenza.
+        </p>
+      )}
+      {electoral && (
+        <p>
+          <a href={electoralSource}>Registro elettorale 2020</a>: sezioni{" "}
+          {electoral.sections.join(", ")} · non quartieri.
+        </p>
+      )}
     </details>
   );
 }

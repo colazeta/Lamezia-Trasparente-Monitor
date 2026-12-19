@@ -260,7 +260,7 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
       </div>
       {(item.verificationStatus || item.lastObservedAt) && (
         <details className="decision-source">
-          <summary>Tracciabilità del record</summary>
+          <summary>Origine dei dati</summary>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <span>ID · {item.publicId}</span>
             {actDay && (
@@ -522,10 +522,6 @@ export function Delibere() {
         >
           <div className="decision-period">
             <strong>{allItems.length} delibere</strong>
-            <span>
-              {totals.direct} dall’Albo · {totals.provisions} da Amministrazione
-              trasparente · {totals.cited} citate in altri atti
-            </span>
             {totals.first && totals.last && (
               <span>
                 {formatDate(totals.first)} – {formatDate(totals.last)}
@@ -538,6 +534,12 @@ export function Delibere() {
           <details>
             <summary>Metodo e limiti</summary>
             <div className="decision-limit-copy">
+              <p>
+                {totals.direct} dall’Albo · {totals.provisions} da
+                Amministrazione trasparente · {totals.cited} citate in altri
+                atti
+              </p>
+
               <p>
                 Le date seguono il giorno dell’atto o, quando manca, l’inizio
                 della pubblicazione. L’archivio mostra i soli documenti
@@ -566,18 +568,22 @@ export function Delibere() {
             </div>
           </details>
           <p className="w-full pb-2 text-sm">
-            Copertura discontinua tra fine agosto e novembre 2026. Possono
-            mancare atti di entrambi gli organi.
+            Tra fine agosto e novembre 2026 possono mancare delibere di entrambi
+            gli organi. Per gli atti mancanti il Comune rimanda alla piattaforma
+            precedente.{" "}
+            <a href="https://www.comune.lamezia-terme.cz.it/it/page/amministrazione-trasparente">
+              Dove cercare sui portali del Comune
+            </a>
           </p>
         </section>
 
         {isError && (
           <div
             role="status"
-            className="mb-5 rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-foreground"
+            className="my-3 border-l-2 border-warning pl-3 text-sm text-foreground"
           >
-            Aggiornamento online non disponibile. L&apos;archivio statico resta
-            consultabile con gli stessi filtri.
+            Aggiornamento online non disponibile. Puoi cercare negli atti
+            salvati.
           </div>
         )}
 

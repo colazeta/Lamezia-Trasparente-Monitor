@@ -1,7 +1,9 @@
 import records from "@/data/calendario.json";
 import { withPublicBasePath } from "./publicBasePath";
 
-export type Memory = (typeof records.episodes)[number];
+export type Memory = (typeof records.episodes)[number] & {
+  historicalSignificance?: string;
+};
 export type Photo = (typeof records.photos)[keyof typeof records.photos];
 export type MemoryPlace = {
   label: string;
@@ -10,15 +12,57 @@ export type MemoryPlace = {
   street?: string;
   atlasIds?: string[];
 };
-export const calendar: {
-  reviewedAt: string;
+// Keep old permalinks readable without mixing their records into the calendar.
+export const memoryResources: {
   places: Record<string, MemoryPlace>;
   photos: Record<string, Photo>;
   sources: Record<string, { label: string; url: string }>;
   themes: Record<string, string>;
   areas: Record<string, string>;
-  episodes: Memory[];
 } = records;
+function isHistorical(e: Memory) {
+  return (
+    Number.isInteger(e.year) &&
+    typeof e.historicalSignificance === "string" &&
+    e.historicalSignificance.trim().length > 0
+  );
+}
+export function archivedStory(id: string | null) {
+  return records.episodes.find((e) => e.id === id && !isHistorical(e));
+}
+function referenced<T>(
+  source: Record<string, T>,
+  ids: string[],
+): Record<string, T> {
+  return Object.fromEntries([...new Set(ids)].map((id) => [id, source[id]]));
+}
+// One opt-in selection feeds home, search, the atlas, related stories and JSON.
+const episodes: Memory[] = records.episodes.filter(isHistorical);
+const places = referenced(
+  memoryResources.places,
+  episodes.map((e) => e.place),
+);
+export const calendar = {
+  reviewedAt: records.reviewedAt,
+  episodes,
+  places,
+  areas: referenced(
+    memoryResources.areas,
+    Object.values(places).flatMap((p) => p.areas),
+  ),
+  themes: referenced(
+    memoryResources.themes,
+    episodes.map((e) => e.theme),
+  ),
+  photos: referenced(
+    memoryResources.photos,
+    episodes.flatMap((e) => e.photos),
+  ),
+  sources: referenced(
+    memoryResources.sources,
+    episodes.flatMap((e) => e.evidence.sources),
+  ),
+};
 export const calendarPath = "/calendario-civico";
 export const months = [
   "gennaio",
@@ -53,7 +97,7 @@ export function photoType(e: Memory, photo: Photo) {
     : "Foto di contesto";
 }
 export function photoCredit(e: Memory) {
-  const photo = calendar.photos[e.photos[0]];
+  const photo = memoryResources.photos[e.photos[0]];
   return [photo.caption, photo.author, photo.license, "Wikimedia Commons"].join(
     " · ",
   );
@@ -89,15 +133,8 @@ export function storiesInLocality(locality: string) {
 export function onDay(day: string, pool = calendar.episodes) {
   return pool.filter((e) => e.day === day);
 }
-export function dailyReading(day: string) {
-  const events = onDay(day);
-  // A different archival selection on unfilled days, always carrying its own date.
-  return {
-    events,
-    reading:
-      events[0] ??
-      calendar.episodes[days.indexOf(day) % calendar.episodes.length],
-  };
+export function dailyReading(day: string): Memory | undefined {
+  return calendar.episodes.find((e) => e.day === day);
 }
 export const fold = (q: string) =>
   q
@@ -132,12 +169,13 @@ export function filterMemories(params: URLSearchParams) {
       return false;
     if (era === "prima" && !(e.year && e.year < 1968)) return false;
     if (era === "dopo" && !(e.year && e.year >= 1968)) return false;
-    if (era === "tradizione" && e.year !== null) return false;
+    if (era === "tradizione") return false;
     if (!query) return true;
     const haystack = fold(
       [
         e.title,
         e.story,
+        e.historicalSignificance,
         dateLabel(e),
         place.label,
         ...place.areas.map((key) => calendar.areas[key]),
@@ -162,9 +200,7 @@ export function readingFor(params: URLSearchParams, today: string) {
         ? pool[0].day
         : today);
   const events = onDay(day, pool);
-  const selected = preferred ?? events[0];
+  const reading = preferred ?? events.at(0);
   const next = pool.find((e) => e.day > day) ?? pool[0];
-  const reading =
-    selected ?? (!filtered && day === today ? dailyReading(day).reading : next);
-  return { pool, filtered, day, events, reading };
+  return { pool, filtered, day, events, reading, next };
 }

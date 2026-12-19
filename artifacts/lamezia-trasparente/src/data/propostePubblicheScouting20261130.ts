@@ -1,6 +1,209 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
+  "id": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026",
+  "title": "Lamezia, una trentina di famiglie idonee ancora senza contributo per l’affitto",
+  "summary": "SUNIA-CGIL e CGIL chiedono di rifinanziare Una Casa per Tutti, completare la copertura delle domande idonee, accelerare i trasferimenti e le liquidazioni, e avviare un tavolo permanente e un piano di recupero degli alloggi pubblici.",
+  "promoterId": "sunia-cgil-area-vasta-calabria",
+  "promoter": "SUNIA-CGIL e CGIL Area Vasta Catanzaro–Crotone–Vibo Valentia",
+  "promoterType": "categoria",
+  "coPromoters": [
+    "Antonio Cimino",
+    "Francesco Alì",
+    "Francesco Gatto"
+  ],
+  "periodLabel": "16 dicembre 2026",
+  "year": "2026",
+  "theme": "Sostegno alla locazione e politiche abitative",
+  "threadId": "sostegno-locazione-una-casa-per-tutti",
+  "threadLabel": "Sostegno alla locazione e politiche abitative",
+  "territorialArea": "Territorio lametino (misura dell’Ambito Territoriale Sociale)",
+  "institutionalRecipient": "Regione Calabria, Comune di Lamezia Terme e Ambito Territoriale Sociale di Lamezia Terme",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato dei promotori, 16 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/lamezia-una-trentina-di-famiglie-idonee-ancora-senza-contributo-per-affitto/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del 16 dicembre riferisce circa trenta nuclei idonei non finanziati; il numero non è confermato dall’avviso comunale del 15 dicembre, che documenta invece 166 beneficiari, cinque mensilità liquidate a tutti e una sesta ai primi 68. L’avviso è anteriore alla proposta, non una risposta. La misura riguarda l’Ambito, non soltanto residenti nel Comune; non si attribuiscono al Comune le competenze sul rifinanziamento regionale o sugli alloggi pubblici. Nessun deposito, risposta, recepimento o attuazione della nuova richiesta documentati.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-16",
+  "lastUpdated": "2026-12-16",
+  "events": [
+    {
+      "id": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026-emersione",
+      "date": "2026-12-16",
+      "type": "emersione",
+      "title": "Rifinanziamento del sostegno alla locazione Una Casa per Tutti",
+      "summary": "SUNIA-CGIL e CGIL chiedono di rifinanziare Una Casa per Tutti, completare la copertura delle domande idonee, accelerare i trasferimenti e le liquidazioni, e avviare un tavolo permanente e un piano di recupero degli alloggi pubblici.",
+      "sourceLabel": "LameziaTerme.it — comunicato dei promotori, 16 dicembre 2026",
+      "sourceUrl": "https://www.lameziaterme.it/lamezia-una-trentina-di-famiglie-idonee-ancora-senza-contributo-per-affitto/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "spesa-festivita-tari-progetto-civico-italia-2026",
+  "title": "Lamezia, Cristiano (Progetto Civico Italia): bene concerti in piazza, in piano di rientro non serviva strafare",
+  "summary": "Il Comitato formula un’alternativa alla programmazione finanziaria delle festività: ridurre l’impegno di fondi comunali, non utilizzare il fondo di riserva e destinare eventuali risparmi ai servizi essenziali, indicando come esempio le agevolazioni TARI per le famiglie di persone con disabilità.",
+  "promoterId": "progetto-civico-italia-lamezia",
+  "promoter": "Progetto Civico Italia Lamezia Terme",
+  "promoterType": "cittadino_comitato",
+  "coPromoters": [
+    "Vincenzo Cristiano"
+  ],
+  "periodLabel": "16 dicembre 2026",
+  "year": "2026",
+  "theme": "Spesa comunale per le festività e agevolazioni tributarie",
+  "threadId": "spesa-festivita-riallocazione-risorse",
+  "threadLabel": "Spesa per le festività e riallocazione delle risorse",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Amministrazione comunale",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato dei promotori, 16 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/lamezia-cristiano-progetto-civico-italia-bene-concerti-in-piazza-in-piano-di-rientro-non-serviva-strafare/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Alternativa espressa in forma retrospettiva nel comunicato firmato del 16 dicembre; non risulta una richiesta formale di variazione di bilancio. Gli importi della spesa vigente e la lettura del TUEL sono affermazioni del promotore; la delibera di Giunta citata non è stata acquisita. L’avviso comunale del 3 agosto sulle riduzioni TARI documenta un precedente procedimento, non il diritto all’agevolazione richiesta o la fattibilità della riallocazione. Nessuna risposta, recepimento o attuazione verificati.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-16",
+  "lastUpdated": "2026-12-16",
+  "events": [
+    {
+      "id": "spesa-festivita-tari-progetto-civico-italia-2026-emersione",
+      "date": "2026-12-16",
+      "type": "emersione",
+      "title": "Rimodulazione della spesa per le festività e agevolazioni TARI",
+      "summary": "Il Comitato formula un’alternativa alla programmazione finanziaria delle festività: ridurre l’impegno di fondi comunali, non utilizzare il fondo di riserva e destinare eventuali risparmi ai servizi essenziali, indicando come esempio le agevolazioni TARI per le famiglie di persone con disabilità.",
+      "sourceLabel": "LameziaTerme.it — comunicato dei promotori, 16 dicembre 2026",
+      "sourceUrl": "https://www.lameziaterme.it/lamezia-cristiano-progetto-civico-italia-bene-concerti-in-piazza-in-piano-di-rientro-non-serviva-strafare/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "via-scalfaro-ripristino-cristiano-villella-2026",
+  "title": "Via Scalfaro, una vergogna nel cuore di Sambiase: strada dissestata da quattro mesi",
+  "summary": "I consiglieri riferiscono un sopralluogo in via Scalfaro con i residenti e chiedono al Sindaco chiarimenti sulle segnalazioni, tempi certi e un intervento urgente sulla pavimentazione.",
+  "promoterId": "massimo-cristiano-carmine-villella-futuro-nazionale",
+  "promoter": "Massimo Cristiano e Carmine Villella (Futuro Nazionale)",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "16 dicembre 2026",
+  "year": "2026",
+  "theme": "Manutenzione e sicurezza stradale di via Scalfaro",
+  "threadId": "via-scalfaro-manutenzione-sambiase",
+  "threadLabel": "Manutenzione stradale di via Scalfaro",
+  "territorialArea": "Via Scalfaro, centro storico di Sambiase",
+  "institutionalRecipient": "Sindaco e Amministrazione comunale",
+  "channel": "interrogazione",
+  "sourceLabel": "LameziaTerme.it — comunicato dei promotori, 16 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/via-scalfaro-una-vergogna-nel-cuore-di-sambiase-strada-dissestata-da-quattro-mesi/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato firmato del 16 dicembre riferisce che è stata preparata un’interrogazione urgente, non che sia stata depositata. Le segnalazioni dei residenti e la durata del dissesto non sono verificate autonomamente; nessun dato personale dei residenti acquisito. Non è acquisita una fonte amministrativa sulla titolarità del tratto specifico. Nessun deposito, risposta o ripristino verificato.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-16",
+  "lastUpdated": "2026-12-16",
+  "events": [
+    {
+      "id": "via-scalfaro-ripristino-cristiano-villella-2026-emersione",
+      "date": "2026-12-16",
+      "type": "emersione",
+      "title": "Ripristino della pavimentazione di via Scalfaro",
+      "summary": "I consiglieri riferiscono un sopralluogo in via Scalfaro con i residenti e chiedono al Sindaco chiarimenti sulle segnalazioni, tempi certi e un intervento urgente sulla pavimentazione.",
+      "sourceLabel": "LameziaTerme.it — comunicato dei promotori, 16 dicembre 2026",
+      "sourceUrl": "https://www.lameziaterme.it/via-scalfaro-una-vergogna-nel-cuore-di-sambiase-strada-dissestata-da-quattro-mesi/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "cinghiali-tavolo-interistituzionale-vitale-2026",
+  "title": "Lamezia. Annita Vitale: ancora cinghiali, ancora emergenza",
+  "summary": "La consigliera rinnova la richiesta di confronto con soggetti istituzionali e associazioni sulla presenza di cinghiali, di interlocuzione regionale e di chiarimenti sulle misure adottate o previste.",
+  "promoterId": "annita-vitale",
+  "promoter": "Annita Vitale (Azione)",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "16 dicembre 2026",
+  "year": "2026",
+  "theme": "Coordinamento sulla fauna selvatica nelle aree urbane",
+  "threadId": "cinghiali-aree-urbane",
+  "threadLabel": "Cinghiali nelle aree urbane e sicurezza",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Amministrazione comunale",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato dei promotori, 16 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/lamezia-annita-vitale-ancora-cinghiali-ancora-emergenza/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato del 16 dicembre riferisce un precedente approfondimento in III Commissione e una richiesta di incontro, senza data o verbale acquisiti. Prima evidenza pubblica qui acquisita, non data certa della richiesta originaria. Distinta per promotore e oggetto dal dossier Oscar Branca, stesso filone. Non si presume discussione istituzionale della specifica richiesta, riparto delle competenze, risposta, recepimento o attuazione.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-16",
+  "lastUpdated": "2026-12-16",
+  "events": [
+    {
+      "id": "cinghiali-tavolo-interistituzionale-vitale-2026-emersione",
+      "date": "2026-12-16",
+      "type": "emersione",
+      "title": "Confronto istituzionale e associativo sulla presenza di cinghiali",
+      "summary": "La consigliera rinnova la richiesta di confronto con soggetti istituzionali e associazioni sulla presenza di cinghiali, di interlocuzione regionale e di chiarimenti sulle misure adottate o previste.",
+      "sourceLabel": "LameziaTerme.it — comunicato dei promotori, 16 dicembre 2026",
+      "sourceUrl": "https://www.lameziaterme.it/lamezia-annita-vitale-ancora-cinghiali-ancora-emergenza/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "treno-due-mari-barbuto-2026",
+  "title": "Caro-trasporti di Natale, Barbuto (M5S) deposita interrogazione urgente",
+  "summary": "La consigliera regionale Elisabetta Barbuto propone un collegamento ferroviario dal Nord con diramazioni da Lamezia Terme verso le direttrici tirrenica e ionica, a partire da Pasqua 2027 e nei periodi di maggiore domanda, con sconto dell’80% per studenti e lavoratori under 30.",
+  "promoterId": "elisabetta-barbuto-m5s",
+  "promoter": "Elisabetta Barbuto (M5S)",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "13 dicembre 2026",
+  "year": "2026",
+  "theme": "Collegamenti ferroviari interregionali e accessibilità tariffaria",
+  "threadId": "collegamenti-ferroviari-due-mari-lamezia",
+  "threadLabel": "Collegamenti ferroviari interregionali e nodo lametino",
+  "territorialArea": "Nodo ferroviario di Lamezia Terme, Sant’Eufemia",
+  "institutionalRecipient": "Presidente della Regione Calabria e Assessore regionale ai Trasporti",
+  "channel": "interrogazione",
+  "sourceLabel": "CatanzaroInforma — comunicato stampa di Elisabetta Barbuto, 13 dicembre 2026",
+  "sourceUrl": "https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/",
+  "status": "presentata_formalmente",
+  "linkedActs": [
+    "Consiglio regionale della Calabria — interrogazione n. 271 del 14 dicembre 2026, punto 4"
+  ],
+  "verificationNote": "Il comunicato del 13 dicembre è la fonte di emersione; il registro e il testo ufficiale dell’interrogazione regionale n. 271 del 14 dicembre 2026, acquisiti il 15 dicembre, confermano la presentazione formale e al punto 4 la richiesta di convogli straordinari da Nord con sdoppiamento a Lamezia Terme verso le due dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi. Il record isola la misura specificamente lametina; le altre richieste regionali sono contesto. L’art. 3 del d.lgs. 422/1997 distingue i servizi di interesse nazionale; non è accertato il regime del collegamento prospettato né il riparto delle competenze sulla convenzione o sulle tariffe. Nessuna risposta, approvazione, finanziamento o attuazione documentata.",
+  "evidenceLevel": "ricostruzione_multi_fonte",
+  "firstSeen": "2026-12-13",
+  "lastUpdated": "2026-12-14",
+  "events": [
+    {
+      "id": "treno-due-mari-barbuto-2026-emersione",
+      "date": "2026-12-13",
+      "type": "emersione",
+      "title": "Collegamento ferroviario dei Due Mari con diramazioni da Lamezia",
+      "summary": "La consigliera regionale Elisabetta Barbuto propone un collegamento ferroviario dal Nord con diramazioni da Lamezia Terme verso le direttrici tirrenica e ionica, a partire da Pasqua 2027 e nei periodi di maggiore domanda, con sconto dell’80% per studenti e lavoratori under 30.",
+      "sourceLabel": "CatanzaroInforma — comunicato stampa di Elisabetta Barbuto, 13 dicembre 2026",
+      "sourceUrl": "https://www.catanzaroinforma.it/politica/2026/12/13/caro-trasporti-di-natale-barbuto-m5s-deposita-interrogazione-urgente/436750/",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "treno-due-mari-barbuto-2026-deposito-271",
+      "date": "2026-12-14",
+      "type": "deposito",
+      "title": "Interrogazione regionale n. 271 presentata formalmente",
+      "summary": "Il testo ufficiale dell’interrogazione a risposta scritta di Elisabetta Barbuto conferma al punto 4 la richiesta di una norma stabile per convogli straordinari dal Nord con sdoppiamento a Lamezia verso entrambe le dorsali, da Pasqua 2027 e nei successivi picchi estivi e natalizi, con tariffa agevolata per gli under 30. Non è documentata una risposta.",
+      "sourceLabel": "Consiglio regionale della Calabria — interrogazione n. 271 del 14 dicembre 2026",
+      "sourceUrl": "https://www.consiglioregionale.calabria.it/portale/BancheDati/SindacatoIspettivo/DettaglioIIM?leg=13&numero=271&tipo=INTERROGAZIONE&titolo=Misure+urgenti+per+contrastare+il+caro-trasporti+aereo%2C+ferroviario+e+su+gomma+in+vista+delle+festivit",
+      "evidenceLevel": "fonte_ufficiale"
+    }
+  ]
+},
+{
   "id": "polizia-locale-turni-organico-cristiano-villella-2026",
   "title": "Lamezia, consiglieri Cristiano e Villella presentano interrogazione su carenza personale Polizia Locale e sicurezza urbana",
   "summary": "I consiglieri chiedono alla Giunta di riferire in Consiglio sulla carenza di personale e sollecitano verifiche sulla sostenibilità dei turni notturni e un confronto con il Corpo e gli organi consiliari sul regolamento.",

@@ -528,6 +528,13 @@ Poiché l'ordine del giorno ufficiale non è stato acquisito, la scheda espone i
 - La pubblicazione Albo 2026/3995 programma tre sedute della IV Commissione il 9, 10 e 11 dicembre alle 11:00 e presenta i tre punti come agenda comune, senza assegnarli a una giornata. I collegamenti sono pertanto mostrati nelle tre schede, senza inferire in quale seduta il tema sia stato trattato.
 - La V Commissione del 9 dicembre conserva un `contextResearch` separato e `checked_no_match`: il tema sportivo non appartiene al suo ordine del giorno. Il controllo diretto dell’Albo non ha restituito una pubblicazione 2026/4003 e non sono emerse nuove sedute o fonti audiovisive precise.
 
+### Human Decision Ledger — VI Commissione del 17 dicembre
+
+- Parallel Search è stato usato per discovery ed espansione; il controllo è stato affiancato da ricerche mirate sulle testate locali e dalla verifica diretta dell’[articolo originale di LameziaInforma](https://www.lameziainforma.it/politica/2026/12/17/lamezia-terme-tra-le-citta-scelte-per-celebrare-i-25-anni-del-passaggio-dalla-lira-alleuro/70916/), pubblicato il 17 dicembre 2026 alle 15:32.
+- La pagina identifica la VI Commissione, la mattina del 17 dicembre, l’audizione di Valentino Pileggi e il progetto “Gelateria Condivisa” di Coneria Italiana. Organo, giornata, persona ascoltata e tema coincidono con la pubblicazione Albo 2026/4135 e con il calendario ufficiale, che programma la seduta alle 12:00: il collegamento è quindi `same_session`.
+- LameziaInforma riprende la stessa comunicazione già pubblicata da il Lametino e LameziaTerme.it e successivamente da Calabria News 24. Le quattro pagine sono conservate come collegamenti editoriali distinti per attribuzione e tracciabilità, ma non costituiscono quattro conferme indipendenti.
+- Nessuna fonte editoriale valorizza o modifica data, ora, ordine del giorno, stato, `liveStreaming` o `recording` ufficiali e nessuna certifica costituzione, completezza, presenze, votazioni, decisioni o risultati. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione; la finestra di ricerca resta aperta fino a sette giorni dopo la data ufficiale.
+
 ## Limiti residui
 
 - L'export corrente dell'Albo non è un archivio storico completo.
