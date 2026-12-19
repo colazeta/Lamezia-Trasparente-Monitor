@@ -977,18 +977,40 @@ describe("councilSessionV0", () => {
 
     for (const session of [commissionI, commissionV]) {
       expect(session?.sessionStatus.value).toBe("non_verificata");
-      expect(session?.contextResearch).toEqual(
-        expect.objectContaining({
-          status: "checked_no_match",
-          checkedAt: "2026-12-18T17:31:42+01:00",
-          articles: [],
-          media: [],
-        }),
-      );
-      expect(session?.contextResearch.searchNote).toMatch(
-        /Parallel Search.*pubblicazione Albo 2026\/418[67].*non esclude pubblicazioni successive/is,
-      );
     }
+    expect(commissionI?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "reviewed_matches",
+        checkedAt: "2026-12-19T11:31:41+01:00",
+        articles: [
+          expect.objectContaining({
+            publisher: "Prefettura di Catanzaro",
+            publishedAt: "2026-12-18T13:13:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "City One",
+            publishedAt: "2026-12-18",
+            relationship: "agenda_item",
+          }),
+        ],
+        media: [],
+      }),
+    );
+    expect(commissionI?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*pubblicazione Albo 2026\/4187.*Prefettura di Catanzaro.*City One.*agenda_item.*non costituiscono due conferme indipendenti/is,
+    );
+    expect(commissionV?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-18T17:31:42+01:00",
+        articles: [],
+        media: [],
+      }),
+    );
+    expect(commissionV?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*pubblicazione Albo 2026\/4186.*non esclude pubblicazioni successive/is,
+    );
   });
 
   it("materializes the II Commission session from publication 2026/4203", () => {

@@ -82,6 +82,10 @@ const COMMISSION_VI_DECEMBER_17_LAMEZIAINFORMA_URL =
   "https://www.lameziainforma.it/politica/2026/12/17/lamezia-terme-tra-le-citta-scelte-per-celebrare-i-25-anni-del-passaggio-dalla-lira-alleuro/70916/";
 const COMMISSION_VI_DECEMBER_17_CALABRIA_NEWS_24_URL =
   "https://www.calabrianews24.com/news/58960285190/lamezia-terme-celebra-i-25-anni-delleuro-nel-2027";
+const COMMISSION_I_DECEMBER_21_PREFETTURA_SECURITY_URL =
+  "https://prefettura.interno.gov.it/it/prefetture/catanzaro/notizie/sicurezza-urbana";
+const COMMISSION_I_DECEMBER_21_CITY_ONE_SECURITY_URL =
+  "https://cityonelamezia.it/2026/12/18/oltre-125-mila-euro-per-il-potenziamento-dei-corpi-di-polizia-locale-dei-comuni-di-lamezia-e-catanzaro/";
 const SERRA_ANNUNZIATA_LAMETINO_URL =
   "https://www.lametino.it/ultime/lamezia-consigliera-serratore-presenta-mozione-su-rifiuti-e-sicurezza-in-localita-serra-e-annunziata.html";
 const COMMISSION_I_MOTION_LAMETINO_URL =
@@ -574,6 +578,8 @@ const DECEMBER_16_EVENING_COMMISSION_CHECKED_AT = "2026-12-16T17:31:42+01:00";
 const DECEMBER_17_EVENING_COMMISSION_CHECKED_AT = "2026-12-17T17:31:41+01:00";
 const DECEMBER_18_EVENING_COMMISSION_CHECKED_AT = "2026-12-18T17:31:42+01:00";
 const DECEMBER_18_LATE_COMMISSION_CHECKED_AT = "2026-12-18T23:31:00+01:00";
+const DECEMBER_19_LATE_MORNING_COMMISSION_CHECKED_AT =
+  "2026-12-19T11:31:41+01:00";
 const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
   checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
@@ -666,11 +672,34 @@ const december18VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   media: [],
 };
 const december21ICommissionContextResearch: CouncilSessionV0ContextResearch = {
-  status: "checked_no_match",
-  checkedAt: DECEMBER_18_EVENING_COMMISSION_CHECKED_AT,
+  status: "reviewed_matches",
+  checkedAt: DECEMBER_19_LATE_MORNING_COMMISSION_CHECKED_AT,
   searchNote:
-    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4187 e del PDF originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Gli articoli sulla carenza di organico della Polizia Locale precedono la convocazione e non identificano questa seduta, quindi non vengono collegati. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla I Commissione del 21 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
-  articles: [],
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4187 e del PDF originale, della pagina istituzionale della Prefettura di Catanzaro e dell'articolo originale di City One, oltre ai controlli su Comune, LameziaInforma, LameziaTermeNews, il Lametino, altre testate locali e pagine YouTube e Facebook indicizzate. La Prefettura documenta il 18 dicembre un finanziamento di 55.411,91 euro e due assunzioni a tempo determinato per rafforzare la Polizia Locale di Lamezia; City One riprende la stessa comunicazione. Le due pagine riguardano il punto ufficiale sulla carenza di organico e sono classificate `agenda_item`, ma non identificano la I Commissione né la seduta del 21 dicembre e non costituiscono due conferme indipendenti. Non certificano programmazione, costituzione, completezza, presenze, trattazione, decisioni o risultati e non modificano i campi istituzionali. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione.",
+  articles: [
+    {
+      title:
+        "Sicurezza urbana: oltre 125.000 euro per il potenziamento dei Corpi di Polizia locale di Catanzaro e Lamezia",
+      url: COMMISSION_I_DECEMBER_21_PREFETTURA_SECURITY_URL,
+      publisher: "Prefettura di Catanzaro",
+      publishedAt: "2026-12-18T13:13:00+01:00",
+      relationship: "agenda_item",
+      relevanceNote:
+        "La fonte istituzionale documenta 55.411,91 euro per Lamezia e due assunzioni a tempo determinato, elementi pertinenti al punto ufficiale sulla carenza di organico della Polizia Locale. Non menziona la I Commissione o la seduta del 21 dicembre e non prova iscrizione, trattazione, svolgimento o risultati: il collegamento resta soltanto `agenda_item`.",
+      reviewedAt: DECEMBER_19_LATE_MORNING_COMMISSION_CHECKED_AT,
+    },
+    {
+      title:
+        "Oltre 125 mila euro per il potenziamento dei Corpi di Polizia locale dei Comuni di Lamezia e Catanzaro",
+      url: COMMISSION_I_DECEMBER_21_CITY_ONE_SECURITY_URL,
+      publisher: "City One",
+      publishedAt: "2026-12-18",
+      relationship: "agenda_item",
+      relevanceNote:
+        "L'articolo riguarda il rafforzamento dell'organico della Polizia Locale di Lamezia con due assunzioni a tempo determinato ed è quindi pertinente al punto ufficiale della seduta. Riprende la comunicazione della Prefettura, non identifica la I Commissione o il 21 dicembre e non costituisce una conferma indipendente dello svolgimento o degli esiti.",
+      reviewedAt: DECEMBER_19_LATE_MORNING_COMMISSION_CHECKED_AT,
+    },
+  ],
   media: [],
 };
 const december21IICommissionContextResearch: CouncilSessionV0ContextResearch = {
