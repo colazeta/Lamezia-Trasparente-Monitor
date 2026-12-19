@@ -1,3 +1,4 @@
+import { journeyCamera } from "@/lib/spatial/atlasJourney";
 import { useEffect, useRef, useState } from "react";
 import { MapContainer, useMap } from "react-leaflet";
 import {
@@ -253,6 +254,7 @@ function Paint({ p, control }: { p: Props; control: Control }) {
   const current = useRef(p);
   current.current = p;
   const draw = useRef<(() => void)[]>([]);
+  const incoming = useRef(journeyCamera());
   useEffect(() => {
     const clear = () => control.mark(null);
     map.on("movestart", clear);
@@ -275,7 +277,13 @@ function Paint({ p, control }: { p: Props; control: Control }) {
       refit();
     };
     map.invalidateSize({ animate: false });
-    refit();
+    const center = incoming.current;
+    incoming.current = null;
+    if (center && !active) {
+      map.setView([center[0], center[1]], center[2], { animate: false });
+      control.mark(null);
+      refit = () => {};
+    } else refit();
     let w = map.getSize().x;
     const observer = new ResizeObserver(() => {
       map.invalidateSize({ animate: false });

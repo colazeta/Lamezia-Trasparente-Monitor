@@ -17,7 +17,19 @@ La [base di confronto](https://github.com/colazeta/Lamezia-Trasparente-Monitor/t
 
 ## Navigazione della mappa
 
-Il titolo apre il selettore degli atlanti, disponibile anche a pannello chiuso. L’[Atlante elettorale](atlante-elettorale-2025.md) usa gli stessi comandi di navigazione e lo stesso fondo di orientamento. Il passaggio tra le mappe apre la vista iniziale della destinazione. Ogni atlante ha una numerazione propria e i confini delle sezioni sono diversi.
+Il titolo apre il selettore degli atlanti anche a pannello chiuso. L’opzione **Mantieni la zona dove possibile** parte attiva per la mappa ISTAT ufficiale. Disattivandola si apre la vista ordinaria della destinazione. Dal selettore delle altre mappe si può riprendere la mappa territoriale con gli stessi livelli, indicatore, confronto, posizione e zoom. Vale anche per il pulsante Indietro del browser. La vista di partenza rimane il riferimento durante i passaggi successivi nella stessa scheda.
+
+| Destinazione | Cosa si conserva |
+| --- | --- |
+| Atlante immobiliare | La sezione ISTAT nel confronto delle variazioni stimate. In assenza di una sezione si riprende la zona visibile, senza attribuirle un foglio catastale o una zona OMI. |
+| Lamezia ciclabile | La sezione ISTAT nella vista di accesso ai servizi, con origine simulata. Senza sezione si inquadra la stessa zona sulla rete. |
+| Sicurezza stradale | Il centro della parte visibile della mappa e lo zoom consentito. Elenchi e totali continuano a seguire i filtri stradali. |
+| Atlante dei temi | Il luogo civico scelto oppure la sezione o località ISTAT. Filtri testuali e indirizzi digitati non vengono trasferiti alla ricerca. Il comando **Riprendi la mappa** riapre la vista originaria. |
+| Elezioni, mobilità e notte | Il selettore apre la vista ordinaria. Le sezioni elettorali stimate hanno una numerazione e confini propri. Per aprire una partenza o un dossier specifico si usano i punti dei rispettivi livelli. |
+
+La selezione numerica è condivisa solo attraverso l’identificativo ISTAT completo. Il test di coerenza confronta i 317 identificativi delle geometrie, del pannello immobiliare e delle simulazioni ciclabili. Cambiare località o via cancella la precedente sezione attiva, lasciando intatte le sezioni fissate per il confronto.
+
+La cronologia conserva la vista di rientro senza creare voci durante il trascinamento. Aprire una nuova scheda o copiare il solo URL specialistico non trasferisce la cronologia della scheda di origine. Per condividere l’intera mappa usare **Copia link alla mappa**. Per cinque minuti si può riusare in memoria una copia validata per ciascun livello statico già caricato, al rientro. Anche la vista ciclabile riusa i dati delle piste e dei tratti ACI se i livelli sono già stati caricati. Le visite dirette, i dati dimostrativi, le risposte fallite e i dati dinamici dei beni confiscati sono esclusi.
 
 - **Esplora** apre la ricerca per sezione, località, via o indicatore e raggruppa le misure per tema. Per i risultati si possono usare le frecce e Invio. Esc cancella la ricerca aperta prima di chiudere la scheda. Sul telefono si cambia indicatore anche toccandone il nome sopra la scala dei colori. Toccare la scala apre la legenda.
 - **Livelli** raccoglie opacità, simboli, toponimi, confine comunale, sezioni, beni e accesso al pilota GeoLibre quando abilitato. Il [fondo locale ISTAT](atlante-contesto.md) permette di leggere la costa e i comuni vicini senza servizi esterni.

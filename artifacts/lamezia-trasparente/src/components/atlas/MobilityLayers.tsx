@@ -1,3 +1,4 @@
+import { returnCache } from "@/lib/spatial/atlasJourney";
 import { memo, useEffect, useState } from "react";
 import { CircleMarker, Pane, Polyline, Popup } from "react-leaflet";
 import type { AtlasPoint, PointKey } from "@/lib/spatial/atlasPoints";
@@ -34,36 +35,47 @@ const sources = {
   notte: withPublicBasePath("/atlante-notturno"),
 };
 
+const bikeCache = returnCache<Lines>();
+const roadCache = returnCache<Lines>();
+const stopCache = returnCache<AtlasPoint[]>();
+const nightCache = returnCache<AtlasPoint[]>();
+
 function useLayer<K extends MobilityKey, T>(
   key: K,
   initial: boolean,
   load: (key: K, signal: AbortSignal) => Promise<T>,
+  cache: ReturnType<typeof returnCache<T>>,
 ) {
   const [enabled, setEnabled] = useState(initial);
-  const [request, setRequest] = useState(initial ? 1 : 0);
-  const [data, setData] = useState<T | null>(null);
+  const [data, setData] = useState<T | null>(() =>
+    initial ? cache.read() : null,
+  );
+  const [request, setRequest] = useState(initial && !data ? 1 : 0);
   const [failed, setFailed] = useState(false);
 
   // The cache lives with the map, not the collapsible tools panel.
   // Turning a layer off mid-request hides it but a quick return reuses the work.
   useEffect(() => {
     if (!request) return;
+    cache.clear();
     const controller = new AbortController();
     const { signal } = controller;
     load(key, signal).then(
       (result) => {
-        if (!signal.aborted) setData(result);
+        if (signal.aborted) return;
+        cache.save(result);
+        setData(result);
       },
       () => {
         if (!signal.aborted) setFailed(true);
       },
     );
     return () => controller.abort();
-  }, [key, request, load]);
+  }, [key, request, load, cache]);
 
   function toggle(value: boolean) {
     setEnabled(value);
-    if (value && (!request || failed)) {
+    if (value && !data && (!request || failed)) {
       setFailed(false);
       setRequest((n) => n + 1);
     }
@@ -72,21 +84,29 @@ function useLayer<K extends MobilityKey, T>(
 }
 
 export function useMobilityLayers(initial: MobilityKey[]) {
-  const piste = useLayer("piste", initial.includes("piste"), loadMobilityLines);
+  const piste = useLayer(
+    "piste",
+    initial.includes("piste"),
+    loadMobilityLines,
+    bikeCache,
+  );
   const incidenti = useLayer(
     "incidenti",
     initial.includes("incidenti"),
     loadMobilityLines,
+    roadCache,
   );
   const fermate = useLayer(
     "fermate",
     initial.includes("fermate"),
     loadMobilityPoints,
+    stopCache,
   );
   const notte = useLayer(
     "notte",
     initial.includes("notte"),
     loadMobilityPoints,
+    nightCache,
   );
   const layers = { piste, incidenti, fermate, notte };
   return {
