@@ -30,10 +30,14 @@ import {
   dictionaryPath,
   dictionaryView,
   displayForms,
+  formsIn,
   genres,
   itemKey,
   nameOf,
+  parallelsFor,
   places,
+  readingKeys,
+  readingLabel,
   sourceUrl,
   textsFor,
   wordById,
@@ -82,6 +86,7 @@ function AtlasLink({ place }: { place: Locality }) {
 
 function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const texts = textsFor(entry.id);
+  const parallels = parallelsFor(entry.id);
   const related = entry.compare ? wordById.get(entry.compare) : undefined;
   const refs = entry.forms.map((f) => f.source);
   const bibliography = [
@@ -171,8 +176,22 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
           {texts.map((t) => (
             <button className="voc-cross" key={t.id} onClick={() => open(t)}>
               <span>
+                <small>{readingLabel(t)}</small>
+                <b>{t.title}</b>
+              </span>
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          ))}
+        </section>
+      )}
+      {parallels.length > 0 && (
+        <section>
+          <h3>Confronti con l’italiano</h3>
+          {parallels.map((t) => (
+            <button className="voc-cross" key={t.id} onClick={() => open(t)}>
+              <span>
                 <small>
-                  {t.genre} · {nameOf(t.area)}
+                  {t.byline} · {readingLabel(t)}
                 </small>
                 <b>{t.title}</b>
               </span>
@@ -206,26 +225,39 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
 function TextCard({ reading, open }: { reading: Reading; open: Open }) {
   return (
     <>
-      <p className="voc-label">
-        {reading.genre} · {nameOf(reading.area)}
-      </p>
+      <p className="voc-label">{readingLabel(reading)}</p>
       <h2 className="voc-text-title">{reading.title}</h2>
       <p className="voc-byline">{reading.byline}</p>
       {reading.excerpt && <blockquote>«{reading.excerpt}»</blockquote>}
       <p className="voc-prose">{reading.meaning}</p>
       <section>
-        <h3>Parole del testo</h3>
+        {reading.area === null ? (
+          <>
+            <h3>Dall’italiano al dialetto</h3>
+            <p className="voc-note">
+              In grassetto trovi le parole usate dal poeta. Le forme dialettali
+              a fianco provengono dalle fonti delle singole voci.
+            </p>
+          </>
+        ) : (
+          <h3>Parole del testo</h3>
+        )}
         <div className="voc-linked-words">
-          {reading.words.map((id) => {
+          {readingKeys(reading).map((id) => {
             const entry = wordById.get(id)!;
-            const spelling = entry.forms.find(
-              (f) => f.source === reading.source,
-            )?.spelling;
+            const spelling =
+              reading.area === null
+                ? reading.parallels[id]
+                : [
+                    ...new Set(formsIn(reading, entry).map((f) => f.spelling)),
+                  ].join(" · ");
             return (
               <button key={id} onClick={() => open(entry)}>
                 <span>
-                  <b>{spelling ?? entry.lemma}</b>{" "}
-                  <small>{entry.italian}</small>
+                  <b>{spelling}</b>{" "}
+                  <small>
+                    {reading.area === null ? entry.lemma : entry.italian}
+                  </small>
                 </span>
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
@@ -684,7 +716,9 @@ export function Vocabolario() {
           Una testimonianza riporta la percezione di chi ha risposto a un
           questionario. Un testo conserva un uso scritto. Per l’origine
           distinguiamo analisi linguistiche, ipotesi e confronti con l’italiano.
-          Le sintesi dei testi sono redazionali.
+          Le sintesi dei testi sono redazionali. I confronti con le poesie in
+          italiano rimandano alle voci del vocabolario e restano fuori dai
+          conteggi delle attestazioni dialettali e dai filtri per area.
         </p>
         <ul className="voc-biblio">
           {Object.values(sources).map((s) => (

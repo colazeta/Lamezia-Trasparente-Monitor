@@ -18,7 +18,10 @@ import {
 import {
   dictionaryPath,
   dictionaryView,
+  formsIn,
   normalise,
+  parallelsFor,
+  readingKeys,
   sourceUrl,
   textsFor,
   wordById,
@@ -66,6 +69,13 @@ describe("Vocabolario lametino", () => {
       ).toBe(true);
       for (const f of e.forms) {
         check(f);
+        if (f.readingId) {
+          expect(
+            textsFor(e.id).some(
+              (t) => t.id === f.readingId && formsIn(t, e).includes(f),
+            ),
+          ).toBe(true);
+        }
         if (f.kind === "Da verificare") expect(f.area).toBe("lametino");
       }
       for (const o of e.origins ?? []) {
@@ -76,15 +86,28 @@ describe("Vocabolario lametino", () => {
     }
     for (const t of readings) {
       check(t);
-      expect(t.words.length).toBeGreaterThan(0);
-      expect(new Set(t.words).size).toBe(t.words.length);
-      for (const id of t.words) {
-        expect(
-          wordById
-            .get(id)
-            ?.forms.some((f) => f.source === t.source && f.area === t.area),
-        ).toBe(true);
-        expect(textsFor(id)).toContain(t);
+      const ids = readingKeys(t);
+      expect(ids.length).toBeGreaterThan(0);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const id of ids) {
+        const word = wordById.get(id)!;
+        expect(word).toBeDefined();
+        if (t.area === null) {
+          expect(t.parallels[id].trim()).not.toBe("");
+          expect(parallelsFor(id)).toContain(t);
+          expect(textsFor(id)).not.toContain(t);
+          expect(word.forms.some((f) => f.source === t.source)).toBe(false);
+        } else {
+          const forms = formsIn(t, word);
+          expect(forms.length).toBeGreaterThan(0);
+          if (
+            textsFor(id).filter(
+              (other) => other.source === t.source && other.area === t.area,
+            ).length > 1
+          )
+            expect(forms.every((f) => f.readingId === t.id)).toBe(true);
+          expect(textsFor(id)).toContain(t);
+        }
       }
     }
     expect(used).toEqual(new Set(Object.keys(sources)));
@@ -150,13 +173,70 @@ describe("Vocabolario lametino", () => {
       "buffetta",
     );
   });
+  it("distinguishes a song collected locally from an authored song and a saying", () => {
+    expect(
+      view("vista=testi&genere=Canto+popolare&area=sambiase&q=piccirillu")
+        .selected?.id,
+    ).toBe("canto-francesco");
+    expect(
+      view("vista=testi&genere=Canto+popolare&q=davoli").results,
+    ).toHaveLength(0);
+    expect(
+      view("vista=testi&genere=Canto+d’autore&q=davoli").selected?.id,
+    ).toBe("saluti-davoli");
+    expect(view("vista=testi&genere=Detto&q=mi+siarvu").selected?.id).toBe(
+      "detto-costa",
+    );
+    expect(
+      view("area=nicastro&q=ricuardi").results.map((r) => r.item.id),
+    ).toEqual(["ricuardi", "ti-ndi-ricuardi"]);
+    show("testo=canto-francesco");
+    const article = within(screen.getByRole("article"));
+    fireEvent.click(article.getByRole("button", { name: /piccirillu/ }));
+    expect(window.location.search).toBe("?voce=picirillo");
+    expect(article.getByText("piccirillu")).toBeVisible();
+    expect(article.getByText("picirillo", { selector: "b" })).toBeVisible();
+  });
+  it("keeps the number of the noun tied to the correct work of the same author", () => {
+    const word = wordById.get("fhatigaturi")!;
+    expect(
+      textsFor(word.id).map((t) => [
+        t.id,
+        formsIn(t, word).map((f) => f.detail),
+      ]),
+    ).toEqual([
+      ["patrono-davoli", ["Singolare"]],
+      ["saluti-davoli", ["Plurale"]],
+    ]);
+  });
+  it("keeps Italian poems separate from attestations and place filters in both directions", () => {
+    expect(view("vista=testi&q=costabile").selected?.id).toBe("rosa-costabile");
+    for (const area of ["sambiase", "lametino", "nicastro", "eufemia"])
+      expect(view("vista=testi&q=costabile&area=" + area).results).toHaveLength(
+        0,
+      );
+    show("testo=rosa-costabile");
+    const article = within(screen.getByRole("article"));
+    expect(article.getByText("Poesia in italiano")).toBeVisible();
+    fireEvent.click(article.getByRole("button", { name: /spiaggia.*praja/i }));
+    expect(window.location.search).toBe("?voce=praja");
+    expect(article.getByText("Confronti con l’italiano")).toBeVisible();
+    expect(
+      article.getByRole("button", { name: /Cumu jiamu alla praja navota/ }),
+    ).toBeVisible();
+    expect(
+      article.queryByRole("link", { name: /Costabile/ }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(article.getByRole("button", { name: /Costabile/ }));
+    expect(window.location.search).toBe("?testo=rosa-costabile");
+  });
   it("offers a route out of missing coverage rather than assigning a toponym to a dialect", () => {
     show("area=eufemia");
     expect(screen.getByRole("status")).toHaveTextContent("uso specifico");
     fireEvent.click(screen.getByRole("button", { name: /Il toponimo/ }));
     expect(screen.getByRole("article")).toHaveTextContent("Da verificare");
   });
-  it.each(["voce=atu", "testo=borelli"])(
+  it.each(["voce=atu", "testo=borelli", "testo=rosa-costabile"])(
     "passes axe checks for %s",
     async (q) => {
       const { container } = show(q);

@@ -31,7 +31,20 @@ export function normalise(value: string) {
 
 export const wordById = new Map(entries.map((e) => [e.id, e]));
 export const textsFor = (id: string) =>
-  readings.filter((t) => t.words.includes(id));
+  readings.filter((t) => t.area !== null && t.words.includes(id));
+export const parallelsFor = (id: string) =>
+  readings.filter((t) => t.area === null && Object.hasOwn(t.parallels, id));
+export const readingLabel = (t: Reading) =>
+  t.area === null ? t.genre : t.genre + " · " + nameOf(t.area);
+export const readingKeys = (t: Reading) =>
+  t.area === null ? Object.keys(t.parallels) : t.words;
+export const formsIn = (t: Reading, entry: Entry) =>
+  entry.forms.filter(
+    (f) =>
+      f.source === t.source &&
+      f.area === t.area &&
+      (!f.readingId || f.readingId === t.id),
+  );
 export const displayForms = (entry: Entry) =>
   [
     ...new Set([
@@ -46,7 +59,7 @@ export type Item = Entry | Reading;
 const isText = (item: Item): item is Reading => "genre" in item;
 export const itemKey = (item: Item) => (isText(item) ? "testo" : "voce");
 export function indexLabel(item: Item, italian = false, area?: Area) {
-  if (isText(item)) return [item.title, item.genre + " · " + nameOf(item.area)];
+  if (isText(item)) return [item.title, readingLabel(item)];
   const forms = area
     ? item.forms.find((f) => f.area === area)!.spelling
     : displayForms(item);
@@ -62,15 +75,15 @@ function searchFields(item: Item) {
           item.genre,
           item.excerpt ?? "",
           item.meaning,
-          ...item.words.flatMap((id) => {
+          ...readingKeys(item).flatMap((id) => {
             const word = wordById.get(id)!;
-            return [
-              word.lemma,
-              word.italian,
-              ...word.forms
-                .filter((f) => f.source === item.source)
-                .map((f) => f.spelling),
-            ];
+            return item.area === null
+              ? [item.parallels[id], word.italian]
+              : [
+                  word.lemma,
+                  word.italian,
+                  ...formsIn(item, word).map((f) => f.spelling),
+                ];
           }),
         ]
       : [

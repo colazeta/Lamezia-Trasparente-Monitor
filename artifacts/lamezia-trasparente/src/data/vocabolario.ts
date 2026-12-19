@@ -118,6 +118,46 @@ export const sources = {
     publication: "Cronaca del Venerdì santo a Sambiase",
     url: "https://www.lametino.it/cultura/lamezia-rinnovata-la-tradizionale-processione-dei-misteri.html",
   },
+  canti: {
+    author: "Sambiase.com",
+    title: "Alcuni dei canti popolari religiosi",
+    publication:
+      "Tradizioni, usi, costumi · testi della tradizione orale sambiasina",
+    url: "https://www.sambiase.com/index.php?Itemid=15&catid=53&id=57%3Aalcuni-dei-canti-popolari-religiosi&option=com_content&view=article",
+  },
+  davoli: {
+    author: "Franco Davoli",
+    title: "Si cci piansu",
+    publication:
+      "Rime dialettali · Sambiase.com, con prefazione di Urbano Giorgio Caporale",
+    url: "https://www.sambiase.com/index.php?Itemid=24&catid=57&id=103%3Adavoli-francesco&option=com_content&view=article",
+  },
+  galli: {
+    author: "Dario Galli",
+    title: "Dario Galli – Dialetto nicastrese",
+    publication:
+      "Trascrizione su Dialetto Conflentese, 29 marzo 2010 · da confrontare con l’edizione a stampa",
+    url: "https://dialettoconflentese.blogspot.com/2010/03/",
+  },
+  bella: {
+    author: "Antonietta Muraca",
+    title: "M’arricuardu a fhesta da Bella",
+    publication: "LameziaTerme.it",
+    url: newspaper + "lamezia-marricuardu-a-fhesta-da-bella/",
+  },
+  costa: {
+    author: "Francesco Polopoli",
+    title: "Qualche nome proverbiale: dalla Bella di Nicastro fino a Sambiase",
+    publication: "LameziaTerme.it, Dialettando",
+    url: newspaper + "qualche-nome-proverbiale-bella-nicastro-fino-sambiase/",
+  },
+  costabile: {
+    author: "Franco Costabile",
+    title: "La rosa nel bicchiere",
+    publication:
+      "Associazione Premio Franco Costabile · Piccola antologia delle poesie",
+    url: "https://www.omaggioafrancocostabile.it/calabritudine-e-poesia-in-franco-costabile-antonio-iacopetta-piccola-antologia-delle-poesie/rosa-bicchiere/",
+  },
   toponimo: {
     author: "Wikipedia in italiano",
     title: "Sant’Eufemia Lamezia",
@@ -136,6 +176,8 @@ type Source = keyof typeof sources;
 export type Reference = { source: Source; locator: string; page?: number };
 export type Form = Reference & {
   spelling: string;
+  // Disambiguate works reproduced in the same source.
+  readingId?: string;
   area: Area;
   kind: "Testimonianza" | "Testo" | "Repertorio" | "Da verificare";
   detail?:
@@ -152,6 +194,8 @@ export type Form = Reference & {
     | "Plurale nel racconto"
     | "Altra forma al plurale"
     | "Imperfetto"
+    | "Singolare"
+    | "Plurale sostantivato"
     | "Nell’invocazione a san Nicola";
 };
 type Origin = Reference & {
@@ -174,13 +218,31 @@ export type Entry = {
 export type Reading = Reference & {
   id: string;
   title: string;
-  genre: "Poesia" | "Filastrocca" | "Proverbio" | "Racconto" | "Memoria";
-  area: Area;
   byline: string;
-  excerpt?: string;
   meaning: string;
-  words: string[];
-};
+} & (
+    | {
+        genre:
+          | "Poesia"
+          | "Filastrocca"
+          | "Proverbio"
+          | "Detto"
+          | "Canto popolare"
+          | "Canto d’autore"
+          | "Racconto"
+          | "Memoria";
+        area: Area;
+        excerpt?: string;
+        words: string[];
+      }
+    | {
+        genre: "Poesia in italiano";
+        area: null;
+        excerpt?: never;
+        // Exact Italian token by dictionary sense. No dialect attestations.
+        parallels: Record<string, string>;
+      }
+  );
 
 // A locality describes the scope claimed by a source, never the author's address.
 function attested(
@@ -287,7 +349,16 @@ export const entries: Entry[] = [
     italian: "piccolo",
     definition:
       "È la parola che una persona intervistata associa a Nicastro per dire «piccolo». Nello stesso confronto cita un’altra parola per Sambiase.",
-    forms: [reported("NINNU", "nicastro", 185, "Maiuscole della fonte")],
+    forms: [
+      reported("NINNU", "nicastro", 185, "Maiuscole della fonte"),
+      attested(
+        "nninni",
+        "lametino",
+        "bella",
+        "Tavolata di grandi e piccoli",
+        "Plurale sostantivato",
+      ),
+    ],
     compare: "picirillo",
   },
   {
@@ -296,8 +367,17 @@ export const entries: Entry[] = [
     category: "aggettivo",
     italian: "piccolo",
     definition:
-      "Forma attribuita a Sambiase in una risposta al questionario. Il confronto con ninnu riguarda la scelta della parola.",
-    forms: [reported("picirillo", "sambiase", 185)],
+      "Nel questionario compare picirillo. Un canto sambiasino usa piccirillu per Francesco da bambino. Le due grafie, da sole, non dicono come pronunciassero la parola i singoli parlanti.",
+    forms: [
+      reported("picirillo", "sambiase", 185),
+      attested(
+        "piccirillu",
+        "sambiase",
+        "canti",
+        "Canto biografico, infanzia del santo",
+        "Altra grafia",
+      ),
+    ],
     compare: "ninnu",
   },
   {
@@ -486,6 +566,28 @@ export const entries: Entry[] = [
     forms: [
       attested("jùarnu", "sambiase", "riti", "Borelli, prima strofa"),
       attested(
+        "iuarnu",
+        "sambiase",
+        "canti",
+        "Canto biografico, incontro con i due giovani",
+        "Altra grafia",
+      ),
+      attested("jùarnu", "lametino", "davoli", "U patruni, ultima strofa"),
+      attested(
+        "juarnu",
+        "lametino",
+        "bella",
+        "Inizio della processione",
+        "Grafia senza accento",
+      ),
+      attested(
+        "jiuarnu",
+        "lametino",
+        "bella",
+        "Dopo il ballo in piazza",
+        "Altra grafia",
+      ),
+      attested(
         "jùarni",
         "sambiase",
         "riti",
@@ -514,9 +616,24 @@ export const entries: Entry[] = [
     category: "nome plurale",
     italian: "fiori",
     definition:
-      "Sono artificiali nella poesia ambientata al cimitero. Nella filastrocca della pioggia li raccoglie la Madonna. La doppia j compare nel secondo testo.",
+      "Borelli parla di fiori artificiali, Muraca di quelli sugli altarini. Nella filastrocca della pioggia li raccoglie la Madonna. Il rosario sambiasino li colloca nell’orto del santo.",
     forms: [
       attested("jùri", "sambiase", "riti", "Borelli, elenco dei fiori"),
+      attested(
+        "jiuri",
+        "sambiase",
+        "canti",
+        "Rosario, seconda decade",
+        "Altra grafia",
+      ),
+      attested("jùri", "lametino", "davoli", "U patruni, terza strofa"),
+      attested(
+        "jiuri",
+        "lametino",
+        "bella",
+        "Preparazione degli altarini",
+        "Altra grafia",
+      ),
       attested(
         "jjùri",
         "lametino",
@@ -1045,6 +1162,360 @@ export const entries: Entry[] = [
     ],
   },
   {
+    id: "jiasa",
+    lemma: "jiasa",
+    category: "nome femminile",
+    italian: "chiesa",
+    definition:
+      "Il rosario sambiasino si apre in chiesa. Nella poesia di Muraca, la piazza davanti all’edificio è un luogo d’incontro prima della messa.",
+    forms: [
+      attested(
+        "jiasa",
+        "sambiase",
+        "canti",
+        "Rosario, invocazione sui grani grossi",
+      ),
+      attested(
+        "gghjìasa",
+        "lametino",
+        "davoli",
+        "U patruni, prima strofa",
+        "Altra grafia",
+      ),
+      attested(
+        "gghjiasa",
+        "lametino",
+        "bella",
+        "Piazza e uscita dalla messa",
+        "Grafia senza accento",
+      ),
+    ],
+  },
+  {
+    id: "giardiniari",
+    lemma: "giardinìari",
+    category: "nome maschile",
+    italian: "giardiniere",
+    definition:
+      "Nel rosario il santo è raffigurato come un giardiniere che scende nell’orto a seminare.",
+    forms: [
+      attested(
+        "giardinìari",
+        "sambiase",
+        "canti",
+        "Rosario, inizio della seconda decade",
+      ),
+    ],
+  },
+  {
+    id: "uartu",
+    lemma: "uartu",
+    category: "nome maschile",
+    italian: "orto",
+    definition:
+      "Lo spazio coltivato dove il santo semina rose e altri fiori. Nel canto la parola segue la preposizione articolata.",
+    forms: [
+      attested(
+        "uartu",
+        "sambiase",
+        "canti",
+        "Rosario, seconda decade, nella forma all’uartu",
+      ),
+    ],
+  },
+  {
+    id: "cummiantu",
+    lemma: "cummìantu",
+    category: "nome maschile",
+    italian: "convento",
+    definition:
+      "Nel canto su san Francesco è la casa dei frati a Milazzo, meta del viaggio prima dell’incontro con il marinaio.",
+    forms: [
+      attested(
+        "cummìantu",
+        "sambiase",
+        "canti",
+        "Canto biografico, partenza per Milazzo",
+      ),
+    ],
+  },
+  {
+    id: "dinari",
+    lemma: "dinàri",
+    category: "nome plurale",
+    italian: "soldi",
+    definition:
+      "Il marinaio chiede un pagamento per il passaggio in barca. La parola ritorna senza accento scritto quando il santo suggerisce di comprare candele.",
+    forms: [
+      attested(
+        "dinàri",
+        "sambiase",
+        "canti",
+        "Canto biografico, risposta del marinaio",
+      ),
+      attested(
+        "dinari",
+        "sambiase",
+        "canti",
+        "Canto biografico, acquisto delle candele",
+        "Grafia senza accento",
+      ),
+    ],
+  },
+  {
+    id: "candili",
+    lemma: "candili",
+    category: "nome plurale",
+    italian: "candele",
+    definition:
+      "Nella poesia di Borelli illuminano le tombe. Nel racconto cantato dei miracoli di san Francesco un giovane è invitato a comprarle.",
+    forms: [
+      attested(
+        "candili",
+        "sambiase",
+        "riti",
+        "Borelli, elenco dei lumi e dei fiori",
+      ),
+      attested(
+        "candili",
+        "sambiase",
+        "canti",
+        "Canto biografico, consiglio al giovane",
+      ),
+    ],
+  },
+  {
+    id: "fhesta",
+    lemma: "fhesta",
+    category: "nome femminile",
+    italian: "festa",
+    definition:
+      "Nella memoria di Muraca la festa della Bella comprende la messa, la processione e il ballo in piazza. La stessa parola indica anche la gioia di ritrovarsi.",
+    forms: [
+      attested(
+        "fhesta",
+        "lametino",
+        "bella",
+        "Titolo, apertura e ritorno della statua",
+      ),
+    ],
+  },
+  {
+    id: "chjiazza",
+    lemma: "chjiazza",
+    category: "nome femminile",
+    italian: "piazza",
+    definition:
+      "Lo spazio davanti alla chiesa dove si incontrano i parenti. Alla fine della festa si riempie di gente per la tarantella.",
+    forms: [
+      attested("chjiazza", "lametino", "bella", "Fontanella e ballo finale"),
+    ],
+  },
+  {
+    id: "prucissioni",
+    lemma: "prucissioni",
+    category: "nome femminile",
+    italian: "processione",
+    definition:
+      "Il corteo che accompagna la statua della Madonna per le vie del paese sul far della sera.",
+    forms: [
+      attested(
+        "prucissioni",
+        "lametino",
+        "bella",
+        "Passaggio dal pranzo al corteo",
+      ),
+    ],
+  },
+  {
+    id: "organettu",
+    lemma: "organettu",
+    category: "nome maschile",
+    italian: "organetto",
+    definition:
+      "Lo strumento che accompagna la tarantella in piazza alla fine della festa della Bella.",
+    forms: [attested("organettu", "lametino", "bella", "Tarantella in piazza")],
+  },
+  {
+    id: "guagliuni",
+    lemma: "guagliùni",
+    category: "nome plurale",
+    italian: "ragazzi",
+    definition:
+      "Nel canto di Davoli sono i ragazzi partiti per emigrare, che la loro terra vorrebbe riabbracciare ormai anziani.",
+    forms: [
+      attested(
+        "guagliùni",
+        "lametino",
+        "davoli",
+        "Saluti, strofa sui capelli bianchi",
+      ),
+      attested(
+        "guagghjiuni",
+        "lametino",
+        "bella",
+        "Fazzolettoni e abiti del ballo",
+        "Altra grafia",
+      ),
+    ],
+  },
+  {
+    id: "lluntani",
+    lemma: "lluntàni",
+    category: "aggettivo plurale",
+    italian: "lontani",
+    definition:
+      "Nel ritornello il saluto della Calabria raggiunge anche chi vive lontano dalla terra in cui è nato.",
+    forms: [
+      attested("lluntàni", "lametino", "davoli", "Saluti, primo ritornello"),
+    ],
+  },
+  {
+    id: "fhatigaturi",
+    lemma: "fhatigatùri",
+    category: "nome maschile",
+    italian: "lavoratore",
+    definition:
+      "Davoli attribuisce al patrono il lavoro incessante della preghiera. Nel canto dedicato a chi è emigrato usa la stessa forma al plurale per i lavoratori partiti da giovani.",
+    forms: [
+      {
+        ...attested(
+          "fhatigatùri",
+          "lametino",
+          "davoli",
+          "U patruni, ultima strofa",
+          "Singolare",
+        ),
+        readingId: "patrono-davoli",
+      },
+      {
+        ...attested(
+          "fhatigatùri",
+          "lametino",
+          "davoli",
+          "Saluti, strofa sui lavoratori emigrati",
+          "Plurale",
+        ),
+        readingId: "saluti-davoli",
+      },
+    ],
+  },
+  {
+    id: "cori",
+    lemma: "cori",
+    category: "nome maschile",
+    italian: "cuore",
+    definition:
+      "Per Galli è la sede del dolore per una partenza. Davoli dà un cuore alla Calabria, che vi custodisce il ricordo di chi è andato via.",
+    forms: [
+      attested("cori", "nicastro", "galli", "Prima strofa, secondo verso"),
+      attested(
+        "cori",
+        "lametino",
+        "davoli",
+        "Saluti, prima strofa e ritornello",
+      ),
+    ],
+  },
+  {
+    id: "uacchji",
+    lemma: "ùacchji",
+    category: "nome plurale",
+    italian: "occhi",
+    definition:
+      "Nella seconda strofa tornano alla memoria gli occhi chiari della persona amata e le mani che si stringevano.",
+    forms: [
+      attested("ùacchji", "nicastro", "galli", "Seconda strofa, secondo verso"),
+    ],
+  },
+  {
+    id: "tiagnu",
+    lemma: "tìagnu",
+    category: "verbo · prima persona singolare",
+    italian: "ho",
+    definition:
+      "Nella poesia attribuita a Galli esprime un dolore che chi parla porta dentro di sé.",
+    forms: [
+      attested("tìagnu", "nicastro", "galli", "Prima strofa, secondo verso"),
+    ],
+  },
+  {
+    id: "ricuardi",
+    lemma: "ricùardi",
+    category: "nome plurale",
+    italian: "ricordi",
+    definition:
+      "Sono i momenti trascorsi insieme, ora dolorosi. La voce si riferisce al sostantivo alla fine della strofa. La stessa grafia compare prima come verbo.",
+    forms: [
+      attested("ricùardi", "nicastro", "galli", "Seconda strofa, ultimo verso"),
+    ],
+  },
+  {
+    id: "ti-ndi-ricuardi",
+    lemma: "Ti 'ndi ricùardi",
+    category: "locuzione verbale",
+    italian: "te ne ricordi",
+    definition:
+      "La domanda introduce una scena del passato condivisa con la persona a cui si rivolge il poeta. Qui ricùardi è un verbo.",
+    forms: [
+      attested(
+        "Ti 'ndi ricùardi",
+        "nicastro",
+        "galli",
+        "Seconda strofa, primo verso",
+      ),
+    ],
+  },
+  {
+    id: "mi-siarvu",
+    lemma: "mi sìarvu",
+    category: "locuzione verbale",
+    italian: "mi servo",
+    definition:
+      "Chi parla si riserva la prima scelta. Nel detto attribuito a Giovanni Costa gli amici vengono invitati solo se avanza qualcosa.",
+    forms: [
+      attested(
+        "mi sìarvu",
+        "sambiase",
+        "costa",
+        "Detto di Giovanni Costa, primo verso",
+      ),
+    ],
+  },
+  {
+    id: "ppua",
+    lemma: "ppùa",
+    category: "avverbio",
+    italian: "poi",
+    definition:
+      "Indica ciò che avviene in un secondo momento. Segna il turno degli amici nel detto e l’arrivo al chiosco nel ricordo della festa.",
+    forms: [
+      attested(
+        "ppùa",
+        "sambiase",
+        "costa",
+        "Detto di Giovanni Costa, secondo verso",
+      ),
+      attested("pua", "lametino", "bella", "Arrivo al chiosco", "Altra grafia"),
+    ],
+  },
+  {
+    id: "mbitu",
+    lemma: "‘mbìtu",
+    category: "verbo · prima persona singolare",
+    italian: "invito",
+    definition:
+      "Nel secondo verso chi parla promette di invitare gli amici a una condizione. Polopoli rende il verbo in italiano con il futuro «inviterò».",
+    forms: [
+      attested(
+        "‘mbìtu",
+        "sambiase",
+        "costa",
+        "Detto di Giovanni Costa, secondo verso",
+      ),
+    ],
+  },
+  {
     id: "nicastru",
     lemma: "Nicastru",
     category: "nome di luogo",
@@ -1140,7 +1611,7 @@ export const readings: Reading[] = [
       "Tra lumini e fiori, un uomo incontra una donna al cimitero. Il ricordo della madre lascia affiorare l’amarezza per le differenze sociali che si vedono anche sulle tombe.",
     source: "riti",
     locator: "Poesia riportata da Ruberto, nota 9",
-    words: ["ciangia", "juarnu", "juri", "fragune"],
+    words: ["ciangia", "juarnu", "juri", "fragune", "candili"],
   },
   {
     id: "pioggia",
@@ -1280,5 +1751,122 @@ export const readings: Reading[] = [
     source: "cola",
     locator: "Storia raccontata al braciere",
     words: ["viscuvu", "ciucciu", "juarnu", "liattu"],
+  },
+  {
+    id: "rosario-francesco",
+    genre: "Canto popolare",
+    title: "Rosario a san Francesco",
+    byline: "Tradizione orale sambiasina · trascrizione di Sambiase.com",
+    area: "sambiase",
+    meaning:
+      "Le invocazioni seguono i grani del rosario. Nella seconda decade il santo coltiva un orto. I fiori, che in altri testi ornano gli altari, qui crescono sotto le sue mani.",
+    source: "canti",
+    locator: "Rosario, apertura e seconda decade",
+    words: ["jiasa", "giardiniari", "uartu", "juri"],
+  },
+  {
+    id: "canto-francesco",
+    genre: "Canto popolare",
+    title: "Canto biografico su san Francesco di Paola",
+    byline: "Tradizione orale sambiasina · trascrizione di Sambiase.com",
+    area: "sambiase",
+    meaning:
+      "Dopo l’infanzia di Francesco il canto racconta il viaggio verso Milazzo. Un marinaio chiede denaro per il passaggio. Il santo stende il mantello sull’acqua e lo usa per attraversare lo Stretto.",
+    source: "canti",
+    locator: "Canto biografico, dall’infanzia all’incontro con i due giovani",
+    words: ["picirillo", "cummiantu", "dinari", "juarnu", "candili"],
+  },
+  {
+    id: "patrono-davoli",
+    genre: "Poesia",
+    title: "U patruni ‘i Sambiasi",
+    byline: "Franco Davoli · Si cci piansu",
+    area: "lametino",
+    meaning:
+      "A giugno, fra i fiori, il patrono attraversa Sambiase. Il poeta lo immagina al lavoro giorno e notte per le famiglie che gli chiedono pace.",
+    source: "davoli",
+    locator: "U patruni ‘i Sambiasi, dalla prima all’ultima strofa",
+    words: ["jiasa", "juri", "fhatigaturi", "juarnu"],
+  },
+  {
+    id: "saluti-davoli",
+    genre: "Canto d’autore",
+    title: "Saluti da’ Calabria",
+    byline: "Franco Davoli · Si cci piansu",
+    area: "lametino",
+    meaning:
+      "Chi canta porta il saluto della Calabria ai suoi emigrati. La terra li ha visti partire ragazzi e li invita a tornare con i capelli bianchi. La raccolta presenta il testo come canto folk.",
+    source: "davoli",
+    locator: "Saluti da’ Calabria, ritornello e strofa sugli emigrati",
+    words: ["cori", "lluntani", "guagliuni", "fhatigaturi"],
+  },
+  {
+    id: "festa-bella",
+    genre: "Poesia",
+    title: "M’arricuardu a fhesta da Bella",
+    byline: "Antonietta Muraca",
+    area: "lametino",
+    meaning:
+      "L’otto settembre una bambina percorre con la nonna le strade della Bella. Dopo i dolci, la messa e il pranzo in famiglia, il racconto segue la processione fino alla tarantella in piazza.",
+    source: "bella",
+    locator: "Dalla visita ai parenti al ballo in piazza",
+    words: [
+      "fhesta",
+      "ppua",
+      "chjiazza",
+      "jiasa",
+      "ninnu",
+      "prucissioni",
+      "juarnu",
+      "juri",
+      "guagliuni",
+      "organettu",
+    ],
+  },
+  {
+    id: "partenza-galli",
+    genre: "Poesia",
+    title: "Il ricordo di una partenza",
+    byline: "Dario Galli · attribuzione della trascrizione online",
+    area: "nicastro",
+    meaning:
+      "Il ricordo degli occhi e delle mani della persona amata riporta il poeta al momento della separazione. Nella seconda strofa ricùardi passa da verbo a sostantivo.",
+    source: "galli",
+    locator:
+      "29 marzo 2010, ore 8.59, prime due strofe. Titolo redazionale, in attesa di riscontro a stampa",
+    words: ["tiagnu", "cori", "ti-ndi-ricuardi", "uacchji", "ricuardi"],
+  },
+  {
+    id: "detto-costa",
+    genre: "Detto",
+    title: "Prima mi sìarvu",
+    byline: "Attribuito a Giovanni Costa · raccolto da Francesco Polopoli",
+    area: "sambiase",
+    meaning:
+      "Chi si serve per primo promette di invitare gli amici se resterà qualcosa. Il detto ironizza su una generosità che comincia solo dopo aver soddisfatto i propri desideri.",
+    source: "costa",
+    locator: "Distico finale, titolo ricavato dall’incipit",
+    words: ["mi-siarvu", "ppua", "mbitu"],
+  },
+  {
+    id: "rosa-costabile",
+    genre: "Poesia in italiano",
+    title: "La rosa nel bicchiere",
+    byline: "Franco Costabile",
+    area: null,
+    meaning:
+      "Costabile ritrae la Calabria attraverso oggetti e scene di ogni giorno. Le carrette e la spiaggia richiamano le gite al mare raccontate da Francesco Domenico Mete. Dalla voce praja si può leggere il suo ricordo.",
+    source: "costabile",
+    locator:
+      "Dall’organetto iniziale alle immagini dell’estate e di san Francesco",
+    parallels: {
+      organettu: "organetto",
+      liattu: "letto",
+      vinu: "Vino",
+      fhesta: "festa",
+      sciarretta: "Carrette",
+      praja: "spiaggia",
+      suli: "sole",
+    },
   },
 ];
