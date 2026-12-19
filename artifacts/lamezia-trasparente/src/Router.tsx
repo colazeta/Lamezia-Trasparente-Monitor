@@ -59,6 +59,7 @@ const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
+const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
 const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "LameziaCiclabile");
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
@@ -404,6 +405,12 @@ export function Router() {
                 component={VivereLamezia}
                 title="Vivere Lamezia · Cosa fare in città"
                 description="Scopri gli eventi a Lamezia Terme. Teatro, film, concerti, libri, mostre ed escursioni con orari, mappa, costi e fonti."
+              />
+              <PublicRouteWithMeta
+                path="/vocabolario"
+                component={Vocabolario}
+                title="Vocabolario lametino · Parole e testi"
+                description="Cerca in italiano e in dialetto, confronta le forme documentate a Lamezia e ritrovale in poesie, filastrocche e proverbi con le loro fonti."
               />
               <PublicRouteWithMeta
                 path="/calendario-civico"
