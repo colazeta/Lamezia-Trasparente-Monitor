@@ -1211,13 +1211,15 @@
       "category": "Libri",
       "place": "stocco",
       "start": "2026-12-28T19:00",
-      "cost": "unknown",
+      "cost": "free",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/il-pescespada-quando-la-pesca-diventa-un-rito-millenario"
+        "https://comune.lamezia-terme.cz.it/it/eventi/il-pescespada-quando-la-pesca-diventa-un-rito-millenario",
+        "https://comune.lamezia-terme.cz.it/s3/3458/allegati/eventi/2026-12-28-pescespada.jpg",
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
       ],
-      "checked": "2026-12-18",
-      "reservation": "Prenotazione obbligatoria",
-      "note": "Presentazione e degustazione.",
+      "checked": "2026-12-19",
+      "reservation": "Degustazione su prenotazione",
+      "note": "La presentazione è gratuita secondo il programma. La locandina specifica che la degustazione di panino e bibita è riservata agli ospiti e richiede prenotazione.",
       "end": "2026-12-28T20:00"
     },
     {
