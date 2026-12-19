@@ -80,12 +80,13 @@ export function ReadingGuide({ index }: { index: CivicIndex }) {
       {coverage && (
         <p>
           <b>Copertura dello stradario.</b> Su {num(coverage.roads)} strade e
-          piazze, {num(coverage.documentedRoads)} hanno un riferimento
-          territoriale in un documento, {num(coverage.spatialOnlyRoads)} solo un
-          riscontro geografico dagli accessi e per{" "}
-          {num(coverage.unresolvedRoads)} manca un collegamento verificabile.
-          Questi dati riguardano lo stradario completo e non incidono sugli
-          indicatori.
+          piazze dell’edizione ANNCSU, {num(coverage.documentedRoads)} hanno un
+          riferimento territoriale in un documento,{" "}
+          {num(coverage.spatialOnlyRoads)} solo un riscontro geografico dagli
+          accessi e per {num(coverage.unresolvedRoads)} manca un collegamento
+          verificabile. Le altre {num(coverage.otherRoadProfiles)} schede
+          stradali dell’Atlante provengono da fonti diverse e sono escluse da
+          questo calcolo. I collegamenti non incidono sugli indicatori.
         </p>
       )}
       <p>
@@ -425,6 +426,14 @@ function StreetAreas({
   const isArea =
     ["quartiere", "frazione", "localita"].includes(place.kind) ||
     /^(catasto:|sez:)/.test(place.id);
+  if (!isRegistered && place.kind === "strada")
+    return (
+      <p className="tm-guide">
+        Questa scheda proviene da un’altra fonte. Non è associata a un codice
+        dello stradario ANNCSU del 2 giugno 2026.
+        {place.sourceUrl && <a href={place.sourceUrl}> Vedi la fonte</a>}
+      </p>
+    );
   if (!isRegistered && !isArea) return null;
   const groups = new Map<string, typeof index.streetAreas.associations>();
   for (const a of index.streetAreas.associations) {

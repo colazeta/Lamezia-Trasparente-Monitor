@@ -23,6 +23,8 @@ test("complete registered inventory and traceable non-exclusive street-area asse
   assert.equal(index.registeredIds.length, 1320);
   assert.equal(index.coverage.statisticalLocalities, 69);
   assert.equal(index.coverage.roads, 1078);
+  assert.equal(index.coverage.otherRoadProfiles, 17);
+  assert.ok(!Object.hasOwn(index.resolution, "area:sp-73"));
   assert.equal(index.coverage.linkedOdonyms, 290);
   assert.equal(index.coverage.sourceAssertions, 332);
   assert.equal(index.coverage.linkedRoads, 278);

@@ -4,7 +4,7 @@ Riferimenti [#2257](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issu
 
 ## Copertura verificata
 
-L’edizione ANNCSU del 2 giugno 2026 contiene 1.320 voci. Le 1.078 strade e piazze sono il denominatore della tabella. Le altre 242 voci comprendono contrade, località, vocaboli e otto rioni. Il repertorio conserva 69 località statistiche nominate da ISTAT nelle basi territoriali 2021 e 317 sezioni di censimento. Le 99 sezioni di case sparse restano senza nome di località.
+L’edizione ANNCSU del 2 giugno 2026 contiene 1.320 voci. Le 1.078 strade e piazze sono il denominatore della tabella. Il grafo contiene anche 17 schede stradali di altre fonti (15 dai dossier notturni, Piazza 5 Dicembre e Via Pietro Mennea). Le 1.095 identità di tipo `lt:Street` comprendono quindi 1.078 voci di tipo `lt:RegisteredOdonym`. Le altre 242 voci ANNCSU comprendono contrade, località, vocaboli e otto rioni. Il repertorio conserva 69 località statistiche nominate da ISTAT nelle basi territoriali 2021 e 317 sezioni di censimento. Le 99 sezioni di case sparse restano senza nome di località.
 
 | Riscontro per strada | Strade |
 | --- | ---: |

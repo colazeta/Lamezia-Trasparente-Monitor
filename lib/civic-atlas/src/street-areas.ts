@@ -101,6 +101,7 @@ export type StreetAreaIndex = {
   coverage: {
     registered: number;
     roads: number;
+    otherRoadProfiles: number;
     linkedOdonyms: number;
     linkedRoads: number;
     unresolvedRoads: number;
@@ -386,6 +387,9 @@ export function buildStreetAreaIndex(
     coverage: {
       registered: registeredIds.length,
       roads: roads.length,
+      otherRoadProfiles: Object.values(places).filter(
+        (p) => p.kind === "strada" && !register.has(p.id),
+      ).length,
       linkedOdonyms: linked.size,
       linkedRoads,
       unresolvedRoads: roads.length - linkedRoads,
