@@ -28,6 +28,14 @@ export const SPATIAL_LAYER_PUBLICATION_POLICY = {
     reason:
       "Only records admitted by the backend fail-closed geolocation publication policy are exposed.",
   },
+  cycleways: {
+    eligibility: "conditional",
+    reason: "Only mapped OSM cycleways included in the public cycling inventory, with attribution and continuity caveat.",
+  },
+  "injury-road-segments": {
+    eligibility: "conditional",
+    reason: "Only published aggregate ACI–ISTAT injury segments, with partial coverage and no event coordinates.",
+  },
   "electoral-estimates-2025-v01": {
     eligibility: "conditional",
     reason:
