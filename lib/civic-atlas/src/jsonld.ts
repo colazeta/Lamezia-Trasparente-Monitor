@@ -133,11 +133,20 @@ export function civicGraph(data: CivicIndex) {
         "dct:relation": a.sessions.map((id) => ({
           "@id": "/convocazioni/" + encodeURIComponent(id),
         })),
-        "lt:headlineEvidence": a.mentions.map((m) => ({
-          "schema:about": placeRef(m.id),
-          "schema:value": m.confidence,
-          "prov:wasDerivedFrom": { "@id": a.url },
-        })),
+        "lt:bodyEvidence": a.mentions
+          .filter((m) => m.bodyReviewedAt)
+          .map((m) => ({
+            "schema:about": placeRef(m.id),
+            "schema:dateModified": m.bodyReviewedAt,
+            "prov:wasDerivedFrom": { "@id": a.url },
+          })),
+        "lt:headlineEvidence": a.mentions
+          .filter((m) => m.headline)
+          .map((m) => ({
+            "schema:about": placeRef(m.id),
+            "schema:value": m.confidence,
+            "prov:wasDerivedFrom": { "@id": a.url },
+          })),
       })),
       ...Object.values(data.places).map((p) => ({
         "@id": iri("luogo", p.id),
@@ -193,8 +202,13 @@ export function civicGraph(data: CivicIndex) {
         "lt:outgoingPlaceRelation": byChild.get(p.id)?.map(edgeRef),
         "lt:incomingPlaceRelation": byParent.get(p.id)?.map(edgeRef),
         "lt:archiveReference": byPlace.get(p.id),
+        "lt:mentionedInBody": articles
+          .filter((a) =>
+            a.mentions.some((m) => m.id === p.id && m.bodyReviewedAt),
+          )
+          .map((a) => ({ "@id": a.url })),
         "lt:mentionedInHeadline": articles
-          .filter((a) => a.mentions.some((m) => m.id === p.id))
+          .filter((a) => a.mentions.some((m) => m.id === p.id && m.headline))
           .map((a) => ({ "@id": a.url })),
         "lt:censusContext": data.population?.byPlace[p.id]
           ? {

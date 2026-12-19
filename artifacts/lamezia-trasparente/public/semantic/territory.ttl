@@ -49,7 +49,7 @@ lt:outgoingPlaceRelation a owl:ObjectProperty ; owl:inverseOf lt:relationFrom .
 lt:incomingPlaceRelation a owl:ObjectProperty ; owl:inverseOf lt:relationTo .
 lt:sourcePlaceLabel a owl:DatatypeProperty ; rdfs:label "Denominazione nella fonte"@it .
 lt:nameSource a owl:ObjectProperty ; rdfs:label "Fonte della forma estesa"@it .
-lt:headlineEvidence a owl:ObjectProperty ; rdfs:comment "Identificazione testuale nel solo titolo della fonte pubblica."@it .
+lt:headlineEvidence a owl:ObjectProperty ; rdfs:comment "Identificazione testuale nel titolo della fonte pubblica."@it .
 lt:mentionedInHeadline a owl:ObjectProperty ; rdfs:domain lt:PlaceIdentity ; rdfs:label "Menzionato nel titolo"@it .
 
 lt:ArchiveReference a owl:Class ; rdfs:subClassOf prov:Entity ;
@@ -58,3 +58,6 @@ lt:archiveReference a owl:ObjectProperty ; rdfs:domain lt:PlaceIdentity ;
   rdfs:range lt:ArchiveReference ; rdfs:label "Compare nell’archivio"@it .
 lt:archiveEvidence a owl:ObjectProperty ; rdfs:domain lt:ArchiveReference ;
   rdfs:comment "Il tipo qualifica il richiamo al luogo. Non implica contenimento, localizzazione puntuale o attuazione di un intervento."@it .
+
+lt:bodyEvidence a owl:ObjectProperty ; rdfs:comment "Menzione nel testo verificata dalla redazione, con luogo e data di revisione."@it .
+lt:mentionedInBody a owl:ObjectProperty ; rdfs:domain lt:PlaceIdentity ; rdfs:label "Menzionato nel testo dell’articolo"@it .

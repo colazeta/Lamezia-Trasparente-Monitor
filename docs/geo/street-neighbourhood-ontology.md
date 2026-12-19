@@ -8,18 +8,24 @@ L’edizione ANNCSU del 2 giugno 2026 contiene 1.320 voci. Le 1.078 strade e pia
 
 | Riscontro per strada | Strade |
 | --- | ---: |
-| Solo documentale | 52 |
+| Solo documentale | 92 |
 | Documentale e spaziale | 231 |
 | Solo spaziale | 644 |
-| Solo rinvio nominale o elettorale | 90 |
-| Nessuno dei precedenti | 61 |
+| Solo rinvio nominale o elettorale | 63 |
+| Nessuno dei precedenti | 48 |
 | **Totale** | **1.078** |
 
-Per 927 strade (86,0%) esiste almeno un’associazione. Delle 283 con fonti documentali, 279 hanno un riferimento a quartiere o località e quattro solo a una sezione catastale nei documenti. Le 875 con riscontri spaziali comprendono 766 strade con contesto catastale e 831 con località statistica, con sovrapposizioni. La copertura dei confini dei quartieri rimane indeterminata.
+Per 967 strade (89,7%) esiste almeno un’associazione. Delle 323 con fonti documentali, 319 hanno un riferimento a quartiere o località e quattro solo a una sezione catastale nei documenti. Le 875 con riscontri spaziali comprendono 766 strade con contesto catastale e 831 con località statistica, con sovrapposizioni. La copertura dei confini dei quartieri rimane indeterminata.
 
-Le 151 strade senza associazione comprendono 85 voci senza accessi nel registro, 63 con gruppi distanti senza riscontro comune, due senza poligono univoco e una senza posizioni idonee. I rinvii aiutano la ricerca e non contano come associazioni. La coda di 93 denominazioni non riconciliate riguarda le liste di servizio originarie e può includere più fonti per lo stesso nome. Non va sommata alle 151 strade.
+Le 111 strade senza associazione comprendono 75 voci senza accessi nel registro, 34 con gruppi distanti senza riscontro comune e due senza poligono univoco. I rinvii aiutano la ricerca e non contano come associazioni. La coda di 93 denominazioni non riconciliate riguarda le liste di servizio originarie e può includere più fonti per lo stesso nome. Non va sommata alle 111 strade.
 
-Sull’intero registro risultano 3.174 attestazioni per 3.144 coppie distinte. Le 337 attestazioni documentali riguardano 295 voci. Di queste attestazioni, 20 provengono dal campo LOCALITA’ di ANNCSU, 279 da elenchi di servizio e 38 da altri documenti. Le restanti 2.837 attestazioni derivano dagli accessi.
+Sull’intero registro risultano 3.220 attestazioni per 3.187 coppie distinte. Le 383 attestazioni documentali riguardano 335 voci. Di queste attestazioni, 20 provengono dal campo LOCALITA’ di ANNCSU, 303 da elenchi o avvisi di servizio e 60 da altri documenti. Le restanti 2.837 attestazioni derivano dagli accessi.
+
+### Revisione [#2358](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2358)
+
+Le nuove 46 attestazioni riguardano 40 strade prima prive di associazioni. Lo [stradario del verde](https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf) collega le vie alle zone di servizio. Il documento non reca una data certa. Per Via Antonio De Medici indica tratti specifici. Le fonti sugli itinerari a Sambiase attestano il percorso locale e possono includere strade che raggiungono Caronte. Un’associazione è compatibile con altre e non assegna tutta la strada a un quartiere.
+
+Dieci vicoli e traverse restano fra le 111 strade da collegare. La fonte raggruppa i vicoli senza numero progressivo e non consente di identificare il singolo tratto. Per quattro vicoli si uniforma la forma di lettura, per esempio «Vico Terzo di via Fimiani». Il registro e la ricerca conservano anche la grafia originaria.
 
 ## Criteri di identificazione
 
@@ -31,7 +37,7 @@ I rioni Santa Lucia e Caruso e i quartieri Pietraliscia e Orto di Renda sono top
 
 - `street-area-evidence.ts` conserva le liste di servizio 2016, 2022 e luglio 2025, i metodi di riconciliazione e i casi in revisione. I tipi stradali, le abbreviazioni e l’ordine dei nomi sono verificati sul registro. In assenza di tipo serve una denominazione completa univoca.
 - `street-extra-evidence.ts` riporta per ogni gruppo fonte, data, URL e riferimenti verificati. Le integrazioni comprendono gli avvisi di Lamezia Multiservizi del 19 aprile e 20 giugno 2011, l’inventario comunale del 18 settembre 2013, la scheda 6 del piano di protezione civile del 2018, il piano tecnico-economico 2019 (zone 7–10), la cronaca del 18 ottobre 2019 su Piazza Benedetto Croce, gli avvisi comunali 2025 e l’ordinanza 35 del 7 luglio 2026. Si registrano riferimenti fattuali selezionati a luoghi pubblici, con attribuzione e collegamento all’originale. I documenti e le mappe di terzi non sono ripubblicati e conservano le proprie condizioni di riuso.
-- Le date sono quelle delle fonti. Una sede storica o un elenco di servizio documenta un contesto puntuale. Ad esempio, via Sabotino compare sotto Sant’Eufemia nella scheda dell’ex CIAPI e a San Pietro Lametino nell’avviso sulla fermata del 2025. L’avviso identifica esplicitamente le vie alla partenza. Nessuna relazione è dedotta dal seggio. Le indicazioni di foglio dell’inventario sono associate alla sezione catastale.
+- Le date sono quelle delle fonti, salvo le date di consultazione esplicitamente indicate. Una sede storica o un elenco di servizio documenta un contesto puntuale. Ad esempio, via Sabotino compare sotto Sant’Eufemia nella scheda dell’ex CIAPI e a San Pietro Lametino nell’avviso sulla fermata del 2025. L’avviso identifica esplicitamente le vie alla partenza. Nessuna relazione è dedotta dal seggio. Le indicazioni di foglio dell’inventario sono associate alla sezione catastale.
 - A ogni nuova edizione controllare i documenti originali e i diritti di riuso, aggiungere solo i riferimenti verificati, conservare data e provenienza e riesaminare omonimie e denominazioni cambiate. Aggiornare le impronte dei file solo dopo verifica. Il flusso di generazione ricalcola gli esiti e blocca riferimenti mancanti o duplicati.
 
 ## Riscontri spaziali
@@ -65,8 +71,13 @@ Ogni elemento di `placeLinks` ha origine, destinazione, tipo e fonte. Il grafo J
 | municipality | 173 | 69 località statistiche, 99 sezioni di case sparse, 3 sezioni catastali e 2 nuclei storici collegati al Comune |
 | census | 218 | Sezione di censimento appartenente a una località nominata |
 | sheet | 237 | Foglio e sezione catastale ricavati dal codice di repertorio, conservando i suffissi |
-| historic | 6 | Rione nel nucleo storico secondo il rapporto ambientale comunale |
-| directory | 15 | Quartiere o rione del repertorio comunale senza nucleo storico attribuito |
+| historic | 8 | Sei rioni dal rapporto ambientale comunale e due da fonti storiche e culturali locali |
+| directory | 13 | Quartiere o rione del repertorio comunale senza nucleo storico attribuito |
+| districtContext | 4 | Bella, Anzaro, Savutano e Rione Ospedale hanno un riferimento territoriale espresso dalla fonte |
+| districtService | 4 | Caruso, Casino, Cafossi e Grandinetti compaiono in zone di servizio |
+| parkAccess | 1 | Il progetto del parco fluviale cita un collegamento con Capizzaglie |
+| disputedDistrict | 4 | Case Nuove compare come Case Nove. Per Mandoni, Terravecchia e Razionale gli accessi rimandano ad Acquafredda e le zone del verde sono diverse |
+| streetGroup | 10 | Gruppo citato senza identificazione del singolo vicolo o della traversa |
 | area | 38 | Area indicata dalla fonte del luogo |
 | housedIn | 3 | Biblioteca nel palazzo, museo e chiostro nel complesso di San Domenico |
 | address | 42 | Via, piazza, sede o accesso, anche storico |
@@ -78,7 +89,7 @@ Solo le prime quattro righe generano anche `dct:isPartOf` e `dct:hasPart`. Le 20
 
 ### Fonti e aggiornamento
 
-Il [rapporto ambientale del Piano strutturale comunale](https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/9/3/8/1/3/1_rapporto_ambientale_ai_fini_della_VAS.pdf#page=88) documenta a pagina 88 San Teodoro, Santa Lucia e Timpone a Nicastro e a pagina 92 Cafaldo, Creparizza e Patelli a Sambiase. La descrizione storica non fornisce poligoni. Non si deducono adiacenze, attraversamenti o confini dalle finestre di mappa.
+Il [rapporto ambientale del Piano strutturale comunale](https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/9/3/8/1/3/1_rapporto_ambientale_ai_fini_della_VAS.pdf#page=88) documenta a pagina 88 San Teodoro, Santa Lucia e Timpone a Nicastro e a pagina 92 Cafaldo, Creparizza e Patelli a Sambiase. Per Sambiase si aggiungono [Pietraliscia](https://www.sambiase.com/index.php?Itemid=15&catid=53&id=66%3Atra-alcune-delle-famiglie-notabili-case-palazziate-e-casali-di-sambiase&option=com_content&view=article) e [Orto di Renda](https://www.lameziaterme.it/escursione-centro-storico-di-sambiase-luogo-riappropriarsi/). Le altre 13 voci mantengono il rinvio al Comune perché non è accertata l’appartenenza a un nucleo storico. La descrizione storica non fornisce poligoni. Non si deducono adiacenze, attraversamenti o confini dalle finestre di mappa.
 
 Le fonti per le sedi sono collegate in `place-graph.ts`. Comprendono l’anagrafe dell’edilizia scolastica della Regione Calabria, il documento di istituto Perri Pitagora 2024–2025, le pagine delle sedi Gatti Manzoni Augruso e la scheda della chiesa di San Benedetto di Calabria Turistica. Per via Dunant, [l’istituto distingue due plessi già Barbuto](https://www.ic-gatti-manzoni-augruso.edu.it/luogo/via-jean-henry-dunant/). La sede storica non prova la collocazione attuale di ogni classe. Il [prospetto comunale del 2025](https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/elettorale/2025-comunali/prospetto-sezioni-elettorali-lamezia-terme_con_variazioni-e-seggi-disabili.pdf) documenta gli accessi elettorali di via Talete per la sezione 31 e di via Antonio Gramsci per la scuola Nicotera. Per la scuola media Fiorentino è attestato il contesto di Sambiase. Il cognome Matarazzo da solo non distingue due strade. Via Salvatore Miceli è una delle sedi del polo Rambaldi-De Fazio. Evitare di scegliere una strada per omonimia, di confondere la sede della segreteria con i plessi o di trattare una località come una via.
 
@@ -86,9 +97,17 @@ A ogni esecuzione di `pnpm --filter @workspace/lamezia-trasparente run atlante` 
 
 ### Rassegna e riuso
 
-`articlePlaces` riutilizza il riconoscimento dei luoghi soltanto sul titolo pubblico degli articoli già esaminati per le sedute. Esclude esempi dimostrativi, indirizzi web non pubblici, contesti privati e titoli discordanti per lo stesso indirizzo web. La deduplicazione avviene per indirizzo web esatto e conserva i rimandi a tutte le sedute. Il titolo e il collegamento provengono dall’archivio editoriale esistente. Nessun testo integrale viene acquisito. Il grado di certezza riguarda il riconoscimento del toponimo. Un titolo può citare la sede della riunione.
+Il catalogo delle sedute contiene 162 articoli distinti. I titoli collegano 34 articoli a 36 luoghi conteggiati per articolo. La verifica del testo aggiunge 35 articoli e 149 coppie articolo–luogo. In totale 69 articoli rimandano a 185 coppie distinte. Le 61 fonti con menzioni verificate nel testo comprendono anche articoli già collegati dal titolo. Non è stato possibile leggere integralmente tutte le pagine. L’assenza di rimandi non dimostra l’assenza di toponimi.
 
-L’edizione comprende 162 articoli distinti, 34 con 36 menzioni. Il piccolo indice `/data/atlante-civico.articoli.json` permette alle rassegne di collegarsi ai luoghi senza caricare l’intero grafo. L’interfaccia controlla anche il titolo prima di mostrare il collegamento. In caso di aggiornamento o ritiro rigenerare e distribuire insieme le quattro proiezioni. Nell’indice principale `articleIndex` è separato dagli atti. Il grafo espone `schema:mentions`, `lt:mentionedInHeadline` e la relativa evidenza. La citazione non si trasmette ai luoghi sovraordinati, agli altri articoli o ai punti all’ordine del giorno.
+Per aggiornare la rassegna si parte dagli articoli pubblici già esaminati. Il generatore esclude le schede dimostrative, gli indirizzi web non pubblici e i titoli discordanti per la stessa pagina. Riconosce automaticamente i toponimi nei titoli. Per il testo si possono inviare i paragrafi editoriali, uno per riga, al comando seguente dalla radice, escludendo contatti, intestazioni, indirizzi privati, didascalie ed elenchi di altri articoli.
+
+```sh
+pnpm --filter @workspace/scripts exec node --import tsx ../artifacts/lamezia-trasparente/scripts/civic-body-candidates.ts
+```
+
+Il comando legge lo standard input, scarta i paragrafi ambigui e restituisce solo numero del paragrafo, identificativo e grado di certezza. Controllare sull’originale ogni menzione, incluse le varianti non riconosciute. Evitare omonimie, indirizzi personali e usi figurati del nome di una sede. Per esempio il cognome Grandinetti da solo non identifica né il teatro né l’ex cinema. Inserire in `civic-body-reviews.ts` solo il riferimento esatto alla pagina e al titolo già pubblico, gli identificativi confermati e la data di controllo. Per una nuova data aggiungere un lotto separato mantenendo la data delle verifiche precedenti. Nessun testo integrale o estratto è distribuito.
+
+Rigenerare le proiezioni dopo modifiche o ritiri. Una pagina rimossa o un titolo modificato invalidano la verifica precedente (`staleReviews`). Modifiche al solo testo richiedono un nuovo controllo editoriale. La generazione non effettua richieste esterne. `articleIndex` riunisce le sedute per indirizzo web e conta ciascun luogo una volta per articolo. `/data/atlante-civico.articoli.json` serve alle pagine delle sedute. Nel grafo `schema:mentions` riunisce i luoghi, mentre `lt:headlineEvidence` e `lt:bodyEvidence` distinguono le fonti della menzione, con rimandi inversi `lt:mentionedInHeadline` e `lt:mentionedInBody`. Una citazione può descrivere la sede di una riunione. Non si trasmette ad altri luoghi, atti o punti dell’ordine del giorno e non modifica i conteggi amministrativi.
 
 ## Altri archivi · revisione [#2355](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2355)
 
