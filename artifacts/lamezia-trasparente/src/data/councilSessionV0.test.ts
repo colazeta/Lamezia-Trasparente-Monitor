@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(100);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(101);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -744,7 +744,9 @@ describe("councilSessionV0", () => {
         archivedDocumentUrl: null,
       });
       expect(session?.contextResearch.checkedAt).toBe(
-        "2026-12-12T17:31:46+01:00",
+        calendarCoverageDays.has(day)
+          ? "2026-12-12T17:31:46+01:00"
+          : "2026-12-18T17:31:42+01:00",
       );
       expect(session?.contextResearch.media).toEqual([]);
       if (calendarCoverageDays.has(day)) {
@@ -771,7 +773,7 @@ describe("councilSessionV0", () => {
           }),
         );
         expect(session?.contextResearch.searchNote).toMatch(
-          /Parallel Search.*15 e 18 dicembre.*non sono emersi articoli.*non esclude future pubblicazioni/is,
+          /Parallel Search.*15 e 18 dicembre.*non sono emersi articoli.*non esclude pubblicazioni successive/is,
         );
       }
     }
@@ -894,7 +896,7 @@ describe("councilSessionV0", () => {
     expect(commissionVI17?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-17T17:31:41+01:00",
+        checkedAt: "2026-12-18T23:31:00+01:00",
         articles: [
           expect.objectContaining({
             publisher: "il Lametino",
@@ -906,13 +908,23 @@ describe("councilSessionV0", () => {
             publishedAt: "2026-12-17T15:24:00+01:00",
             relationship: "same_session",
           }),
+          expect.objectContaining({
+            publisher: "LameziaInforma",
+            publishedAt: "2026-12-17T15:32:00+01:00",
+            relationship: "same_session",
+          }),
+          expect.objectContaining({
+            publisher: "Calabria News 24",
+            publishedAt: "2026-12-18T08:01:00+01:00",
+            relationship: "same_session",
+          }),
         ],
       }),
     );
     expect(commissionVI18?.contextResearch).toEqual(
       expect.objectContaining({
         status: "checked_no_match",
-        checkedAt: "2026-12-17T17:31:41+01:00",
+        checkedAt: "2026-12-18T17:31:42+01:00",
         articles: [],
       }),
     );
@@ -920,7 +932,7 @@ describe("councilSessionV0", () => {
       /Parallel Search.*2026\/4134.*16 dicembre 2026.*non esclude pubblicazioni successive/is,
     );
     expect(commissionVI17?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*pagine originali.*VI Commissione.*Gelateria Condivisa.*same_session.*non costituiscono conferme indipendenti/is,
+      /Parallel Search.*LameziaInforma.*Calabria News 24.*VI Commissione.*Gelateria Condivisa.*same_session.*non costituiscono conferme indipendenti/is,
     );
     expect(commissionVI18?.contextResearch.searchNote).toMatch(
       /Parallel Search.*2026\/4135.*18 dicembre 2026.*non esclude pubblicazioni successive/is,
@@ -968,7 +980,7 @@ describe("councilSessionV0", () => {
       expect(session?.contextResearch).toEqual(
         expect.objectContaining({
           status: "checked_no_match",
-          checkedAt: "2026-12-17T17:31:41+01:00",
+          checkedAt: "2026-12-18T17:31:42+01:00",
           articles: [],
           media: [],
         }),
@@ -977,6 +989,39 @@ describe("councilSessionV0", () => {
         /Parallel Search.*pubblicazione Albo 2026\/418[67].*non esclude pubblicazioni successive/is,
       );
     }
+  });
+
+  it("materializes the II Commission session from publication 2026/4203", () => {
+    const commissionII = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-295333-commissione-ii-2026-12-21",
+    );
+
+    expect(commissionII?.scheduledAt.value).toBe("2026-12-21T10:30:00+01:00");
+    expect(commissionII?.agenda.value).toHaveLength(5);
+    expect(commissionII?.agenda.value?.join(" ")).toMatch(
+      /2795.*2802.*2808.*2803.*partecipazioni.*debiti fuori bilancio/is,
+    );
+    expect(commissionII?.provenance).toMatchObject({
+      publicationNumber: "2026/4203",
+      documentSha256:
+        "ca9be95d1d1b33bfc06742e2a35614a279dbdcce1f9a455e08c78a6641025b5b",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/ca9be95d1d1b33bfc06742e2a35614a279dbdcce1f9a455e08c78a6641025b5b.pdf",
+    });
+    expect(commissionII?.provenance?.sourceUrl).toContain("/display/295333");
+    expect(commissionII?.provenance?.documentUrl).toContain("id=760213");
+    expect(commissionII?.sessionStatus.value).toBe("non_verificata");
+    expect(commissionII?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-18T17:31:42+01:00",
+        articles: [],
+        media: [],
+      }),
+    );
+    expect(commissionII?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*pubblicazione Albo 2026\/4203.*contenuti generali.*non esclude pubblicazioni successive/is,
+    );
   });
 
   it("materializes the II Commission agenda integration without inferring the session date", () => {

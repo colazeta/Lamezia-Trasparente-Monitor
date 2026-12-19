@@ -11,14 +11,49 @@ import { Navbar } from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { CommandPalette } from "@/components/search/CommandPalette";
 import { Home } from "@/pages/Home";
+import { AtlanteMobilita } from "@/pages/mobilita/Views";
 
 const destinations = [
   ["Atlante dei temi", "/temi"],
   ["Atlante territoriale", "/atlante-territoriale"],
   ["Atlante immobiliare", "/atlante-territoriale?tema=casa"],
+  ["Sicurezza stradale", "/atlante-territoriale?tema=incidenti"],
   ["Atlante elettorale", "/atlante-elettorale"],
+  ["Atlante della mobilità", "/atlante-mobilita"],
+  ["Lamezia ciclabile", "/lamezia-ciclabile"],
   ["Lamezia di notte", "/atlante-notturno"],
 ];
+
+function expectAtlasGroups(container: HTMLElement) {
+  const groups = [
+    [
+      "Territorio e ambiente",
+      [
+        "/atlante-territoriale",
+        "/atlante-territoriale?tema=casa",
+        "/atlante-notturno",
+      ],
+    ],
+    [
+      "Mobilità e sicurezza",
+      [
+        "/atlante-mobilita",
+        "/lamezia-ciclabile",
+        "/atlante-territoriale?tema=incidenti",
+      ],
+    ],
+    ["Atti ed elezioni", ["/temi", "/atlante-elettorale"]],
+  ] as const;
+  const links = groups.flatMap(([name, paths]) => {
+    const group = within(container).getByRole("group", { name });
+    const urls = Array.from(group.querySelectorAll("a"), (link) =>
+      link.getAttribute("href"),
+    );
+    for (const path of paths) expect(urls).toContain(path);
+    return urls;
+  });
+  expect(links.sort()).toEqual(destinations.map(([, href]) => href).sort());
+}
 
 afterEach(() => {
   window.history.replaceState({}, "", "/");
@@ -27,12 +62,62 @@ afterEach(() => {
 });
 
 describe("Atlases on the home page and in the public navigation", () => {
+  it("links the bus diagram, travel times and cycling atlas without changing their routes", async () => {
+    window.history.replaceState({}, "", "/atlante-mobilita?vista=schema");
+    render(<AtlanteMobilita />);
+    expect(
+      await screen.findByRole("heading", { name: "Lamezia in autobus" }),
+    ).toBeVisible();
+    const tabs = within(
+      screen.getByRole("navigation", { name: "Viste della mobilità" }),
+    );
+    expect(
+      tabs.getByRole("link", { name: "Schema delle 18 linee" }),
+    ).toHaveAttribute("aria-current", "page");
+    expect(
+      tabs.getByRole("link", { name: "Mappa delle isocrone" }),
+    ).toHaveAttribute("href", "/atlante-mobilita?vista=isocrone");
+    expect(
+      tabs.getByRole("link", { name: "Lamezia ciclabile" }),
+    ).toHaveAttribute("href", "/lamezia-ciclabile");
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Cambia atlante · Atlante della mobilità",
+      }),
+    );
+    const switcher = within(
+      screen.getByRole("navigation", { name: "Atlanti di Lamezia Terme" }),
+    );
+    const mobility = within(
+      switcher.getByRole("group", { name: "Mobilità e sicurezza" }),
+    );
+    expect(
+      mobility.getByRole("link", { name: /Lamezia ciclabile/ }),
+    ).toHaveAttribute("href", "/lamezia-ciclabile");
+    expect(
+      mobility.getByRole("link", { name: /Sicurezza stradale/ }),
+    ).toHaveAttribute("href", "/atlante-territoriale?tema=incidenti");
+    expect(mobility.getByRole("button", { current: "page" })).toHaveTextContent(
+      "Atlante della mobilità",
+    );
+    const last = switcher.getByRole("link", { name: /Atlante elettorale/ });
+    last.focus();
+    fireEvent.keyDown(last, { key: "Escape" });
+    expect(
+      screen.getByRole("button", {
+        name: "Cambia atlante · Atlante della mobilità",
+        expanded: false,
+      }),
+    ).toHaveFocus();
+  });
+
   it("keeps all atlas links visible without an API and labels the estimated boundaries", () => {
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<Home />);
     const nav = screen.getByRole("navigation", {
       name: "Gli atlanti di Lamezia",
     });
+    expectAtlasGroups(nav);
     const target = screen.getByRole("link", { name: "Atlanti" });
     expect(target.getAttribute("href")).toBe(
       "#" + nav.getAttribute("aria-labelledby"),
@@ -79,6 +164,7 @@ describe("Atlases on the home page and in the public navigation", () => {
       const region = phone
         ? screen.getByRole("navigation", { name: "Navigazione mobile" })
         : await screen.findByRole("menu");
+      expectAtlasGroups(region);
       for (const [name, href] of destinations) {
         const item = within(region).getByRole(phone ? "link" : "menuitem", {
           name,
@@ -95,6 +181,11 @@ describe("Atlases on the home page and in the public navigation", () => {
 
 describe("Section shortcuts alongside civic records", () => {
   it.each([
+    [
+      "incidenti stradali",
+      "Sicurezza stradale",
+      "/atlante-territoriale?tema=incidenti",
+    ],
     ["appalti", "Contratti pubblici", "/contratti"],
     [
       "affitti",

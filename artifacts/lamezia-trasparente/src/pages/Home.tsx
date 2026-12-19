@@ -24,7 +24,7 @@ import { formatDate, formatEuro } from "./contracts/contractValues";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { withPublicBasePath } from "@/lib/publicBasePath";
-import { atlases } from "@/components/atlas/editions";
+import { AtlasGroups } from "@/components/atlas/AtlasGroups";
 import panorama from "@/assets/lamezia.svg";
 import "./home.css";
 
@@ -214,6 +214,14 @@ export function Home() {
             <HomeCivicJourneys />
           </div>
         </div>
+        <Link className="home-vivere" href="/vivere-lamezia">
+          <CalendarDays size={23} aria-hidden />
+          <span>
+            <strong>Vivere Lamezia</strong>
+            <span>Scopri cosa fare oggi e nel fine settimana</span>
+          </span>
+          <ArrowRight size={20} aria-hidden />
+        </Link>
         <Suspense fallback={null}>
           <AccaddeOggi />
         </Suspense>
@@ -222,8 +230,8 @@ export function Home() {
             Gli atlanti di Lamezia
           </h2>
           <div>
-            {Object.values(atlases).map(
-              ({ href, title, description, Icon }) => (
+            <AtlasGroups>
+              {({ href, title, description, Icon }) => (
                 <Link href={href} key={href}>
                   <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
                   <span>
@@ -232,8 +240,8 @@ export function Home() {
                   </span>
                   <ArrowRight size={18} aria-hidden="true" />
                 </Link>
-              ),
-            )}
+              )}
+            </AtlasGroups>
           </div>
         </nav>
         <div className="civic-rail">

@@ -8,6 +8,7 @@ import {
 } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { ArrowRight, ChevronDown, Map, Menu, Search, X } from "lucide-react";
+import { AtlasGroups } from "@/components/atlas/AtlasGroups";
 import { atlases } from "@/components/atlas/editions";
 import { LogoMark } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
@@ -78,11 +79,16 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
     findPrimaryNavItemByPath(location) ??
     findParticipationNavItemByPath(location)
   )?.href;
+  const theme =
+    activePath === atlases.territory.href
+      ? new URLSearchParams(search).get("tema")
+      : null;
   const activeHref =
-    activePath === atlases.territory.href &&
-    new URLSearchParams(search).get("tema") === "casa"
+    theme === "casa"
       ? atlases.housing.href
-      : activePath;
+      : theme === "incidenti"
+        ? atlases.roads.href
+        : activePath;
   const direct = destinations.some((item) => item.href === activeHref);
   const expandedGroup = atlasLinks.some((atlas) => atlas.href === activeHref)
     ? null
@@ -208,16 +214,20 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                   </DropdownMenuItem>
                 </div>
                 <div className="civic-atlas-links">
-                  {atlasLinks.map(({ href, title, Icon }) => (
-                    <DropdownMenuItem key={href} asChild>
-                      <Link
-                        href={href}
-                        aria-current={activeHref === href ? "page" : undefined}
-                      >
-                        <Icon size={20} aria-hidden="true" /> {title}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
+                  <AtlasGroups>
+                    {({ href, title, Icon }) => (
+                      <DropdownMenuItem key={href} asChild>
+                        <Link
+                          href={href}
+                          aria-current={
+                            activeHref === href ? "page" : undefined
+                          }
+                        >
+                          <Icon size={20} aria-hidden="true" /> {title}
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                  </AtlasGroups>
                 </div>
                 {groups.map((group) => {
                   return (
@@ -308,16 +318,18 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                 <ThemeToggle className="sm:hidden" />
               </div>
               <div className="civic-atlas-links">
-                {atlasLinks.map(({ href, title, Icon }) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    onClick={() => setMobile(false)}
-                    aria-current={activeHref === href ? "page" : undefined}
-                  >
-                    <Icon size={18} aria-hidden="true" /> {title}
-                  </Link>
-                ))}
+                <AtlasGroups>
+                  {({ href, title, Icon }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={() => setMobile(false)}
+                      aria-current={activeHref === href ? "page" : undefined}
+                    >
+                      <Icon size={18} aria-hidden="true" /> {title}
+                    </Link>
+                  )}
+                </AtlasGroups>
               </div>
               {groups.map(({ label, items }, index) => {
                 const shown = expanded === label;

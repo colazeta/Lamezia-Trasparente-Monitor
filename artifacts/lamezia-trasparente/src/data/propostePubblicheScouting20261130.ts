@@ -61,10 +61,10 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "sourceUrl": "https://www.lameziaterme.it/lamezia-una-trentina-di-famiglie-idonee-ancora-senza-contributo-per-affitto/",
   "status": "proposta_emersa",
   "linkedActs": [],
-  "verificationNote": "Il comunicato del 16 dicembre riferisce circa trenta nuclei idonei non finanziati; il numero non è confermato dall’avviso comunale del 15 dicembre, che documenta invece 166 beneficiari, cinque mensilità liquidate a tutti e una sesta ai primi 68. L’avviso è anteriore alla proposta, non una risposta. La misura riguarda l’Ambito, non soltanto residenti nel Comune; non si attribuiscono al Comune le competenze sul rifinanziamento regionale o sugli alloggi pubblici. Nessun deposito, risposta, recepimento o attuazione della nuova richiesta documentati.",
+  "verificationNote": "Il comunicato del 16 dicembre riferisce circa trenta nuclei idonei non finanziati; il numero non è confermato dall’avviso comunale del 15 dicembre, che documenta invece 166 beneficiari, cinque mensilità liquidate a tutti e una sesta ai primi 68. L’avviso è anteriore alla proposta, non una risposta. La misura riguarda l’Ambito, non soltanto residenti nel Comune; non si attribuiscono al Comune le competenze sul rifinanziamento regionale o sugli alloggi pubblici. Il 17 dicembre l’assessore comunale Mimmo Gianturco, rispondendo a SUNIA e CGIL, riferisce che la Regione ha garantito la copertura di tutte le domande idonee e che i fondi già assegnati all’Ambito potrebbero essere sufficienti; annuncia la prosecuzione dello scorrimento e delle liquidazioni. Non sono acquisiti un nuovo atto di finanziamento, prove dei pagamenti ai nuclei ancora esclusi, un deposito formale o evidenze di recepimento e attuazione delle ulteriori misure sindacali.",
   "evidenceLevel": "fonte_stampa",
   "firstSeen": "2026-12-16",
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-17",
   "events": [
     {
       "id": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026-emersione",
@@ -74,6 +74,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       "summary": "SUNIA-CGIL e CGIL chiedono di rifinanziare Una Casa per Tutti, completare la copertura delle domande idonee, accelerare i trasferimenti e le liquidazioni, e avviare un tavolo permanente e un piano di recupero degli alloggi pubblici.",
       "sourceLabel": "LameziaTerme.it — comunicato dei promotori, 16 dicembre 2026",
       "sourceUrl": "https://www.lameziaterme.it/lamezia-una-trentina-di-famiglie-idonee-ancora-senza-contributo-per-affitto/",
+      "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026-risposta-2026-12-17",
+      "date": "2026-12-17",
+      "type": "risposta_istituzionale",
+      "title": "Risposta dell’assessore comunale sulla copertura della graduatoria",
+      "summary": "L’assessore Mimmo Gianturco riferisce la garanzia regionale di copertura dell’intera graduatoria e la possibile sufficienza delle risorse già assegnate all’Ambito. Annuncia la prosecuzione dello scorrimento e delle liquidazioni; nuovi stanziamenti e pagamenti ai nuclei ancora esclusi non sono documentati.",
+      "sourceLabel": "Il Lametino — dichiarazione dell’assessore comunale, 17 dicembre 2026",
+      "sourceUrl": "https://www.lametino.it/ultime/lamezia-assessore-gianturco-su-avviso-una-casa-per-tutti-nessuna-famiglia-idonea-restera-esclusa.html",
       "evidenceLevel": "fonte_stampa"
     }
   ]
@@ -1190,7 +1200,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
         "evidenceLevel": "fonte_stampa"
       },
       {
-        "id": "via-cerasolo-ripristino-idrico-residenti-2026-sostegno-cristiano-villella-20261217",
+        "id": "via-cerasolo-ripristino-idrico-residenti-2026-sostegno-cristiano-villella-2026-12-17",
         "date": "2026-12-17",
         "type": "aggiornamento",
         "title": "Intervento dei consiglieri sulla richiesta dei residenti",

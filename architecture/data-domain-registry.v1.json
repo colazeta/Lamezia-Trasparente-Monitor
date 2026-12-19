@@ -2405,6 +2405,32 @@
         "staticPaths": []
       },
       {
+        "id": "/vivere-lamezia",
+        "label": "Vivere Lamezia",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/vivere-lamezia"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/vivere.json",
+          "artifacts/lamezia-trasparente/src/pages/VivereLamezia.tsx",
+          "docs/vivere-lamezia.md"
+        ],
+        "note": "Agenda degli eventi locali per giorno, luogo e categoria. Rinvii alle fonti e data di controllo per appuntamento. Copertura parziale.",
+        "staticPaths": []
+      },
+      {
         "id": "/calendario-civico",
         "label": "Calendario civico lametino",
         "domain": "territory",
@@ -2451,6 +2477,54 @@
           "artifacts/lamezia-trasparente/src/pages/AtlanteNotturno.tsx"
         ],
         "note": "Confronto sperimentale fra radianza VIIRS e traffico stimato. I 30 tratti sono priorità di sopralluogo. Servono conteggi serali e misure sulla carreggiata.",
+        "staticPaths": []
+      },
+      {
+        "id": "/atlante-mobilita",
+        "label": "Atlante della mobilità",
+        "domain": "territory",
+        "concepts": [
+          "place",
+          "observation",
+          "geometry"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/atlante-mobilita"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/public/data/mobilita",
+          "artifacts/lamezia-trasparente/src/pages/AtlanteMobilita.tsx",
+          "artifacts/lamezia-trasparente/src/pages/mobilita/Views.tsx",
+          "docs/data-sources/mobilita-isocrone.md"
+        ],
+        "note": "Schema delle 18 linee e isocrone sperimentali a piedi e in autobus. Le posizioni delle fermate sono parziali. La stima riguarda i residenti nelle zone raggiungibili.",
+        "staticPaths": []
+      },
+      {
+        "id": "/lamezia-ciclabile",
+        "label": "Lamezia ciclabile",
+        "domain": "territory",
+        "concepts": [
+          "place",
+          "observation",
+          "geometry"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/lamezia-ciclabile"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/public/ciclabilita",
+          "artifacts/lamezia-trasparente/src/pages/LameziaCiclabile.tsx"
+        ],
+        "note": "Piste OSM, proposte e pendenze. Accessibilità stimata su rete verso i servizi e confronto con i chilometri stradali ACI.",
         "staticPaths": []
       },
       {

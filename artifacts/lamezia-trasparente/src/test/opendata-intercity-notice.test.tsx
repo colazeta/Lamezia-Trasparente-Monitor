@@ -35,8 +35,13 @@ describe("festive Intercity notice in Open Data Mobility", () => {
 describe("regional mobility project statuses", () => {
   it("keeps funded pedestrian works distinct from the pending interchange proposal", () => {
     render(<MobilityTravelInformation now={new Date("2026-12-17T11:00:00Z")} />);
-    const details = screen.getByText("Percorsi pedonali e nodi di scambio: a che punto sono").closest("details")!;
+    const details = screen.getByText("Progetti di mobilità: a che punto sono").closest("details")!;
     expect(details).not.toHaveAttribute("open");
+    expect(details).toHaveTextContent(/contratto di programma firmato.*17 dicembre 2026.*159 milioni.*100 milioni/);
+    expect(details).toHaveTextContent(/decreto interministeriale di approvazione non è stato verificato/);
+    expect(details).not.toHaveTextContent(/239 milioni/);
+    expect(within(details).getByText("17 dicembre 2026")).toHaveAttribute("datetime", "2026-12-17");
+    expect(within(details).getByText("Comunicato ENAC n. 65/2026")).toHaveAttribute("href", "https://comunicati.enac.gov.it/it/announcement/show/enac-e-sacal-firmano-i-contratti-di-programma-2025-2028-per-gli-aeroporti-di-lamezia-terme-e-reggio-calabria-investimenti-per-adeguamenti-infrastrutturali-e-generale-miglioramento-operativo");
     expect(details).toHaveTextContent(/4 milioni.*400\.000.*C85I26000050006.*non attesta l.incasso o l.avvio dei lavori/);
     expect(details).toHaveTextContent(/proposta in valutazione.*5,4 milioni.*non un finanziamento già assegnato/);
     expect(within(details).getByText("Decreto regionale n. 14928")).toHaveAttribute("href", expect.stringContaining("#page=9"));

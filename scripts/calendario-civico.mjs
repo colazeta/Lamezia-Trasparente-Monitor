@@ -12,8 +12,9 @@ const { values } = parseArgs({
   },
 });
 const app = new URL("../artifacts/lamezia-trasparente/", import.meta.url);
-const { episodes, photos, places, areas, themes, sources, reviewedAt } =
+const { episodes: catalogue, photos, places, areas, themes, sources, reviewedAt } =
   JSON.parse(readFileSync(new URL("src/data/calendario.json", app), "utf8"));
+const episodes = [];
 const dayMs = 86400000;
 const yearStart = Date.UTC(2000, 0, 1);
 const days = Array.from({ length: 366 }, (_, i) =>
@@ -33,7 +34,7 @@ const normalise = (url) => {
   return parsed.href.replace(/\/$/, "");
 };
 assert(validDate(reviewedAt), "Invalid reviewedAt");
-assert(episodes.length, "Empty calendar");
+assert(catalogue.length, "Empty catalogue");
 for (const [id, photo] of Object.entries(photos)) {
   assert(
     /^[a-z0-9-]+$/.test(id) &&
@@ -50,7 +51,7 @@ for (const [id, photo] of Object.entries(photos)) {
   );
   if (photo.episode === null) assert(photo.date === null, id);
   else {
-    const match = episodes.find((e) => e.id === photo.episode);
+    const match = catalogue.find((e) => e.id === photo.episode);
     assert(
       match &&
         match.year &&
@@ -72,7 +73,7 @@ for (const [id, source] of Object.entries(sources)) {
   known.add(normalise(source.url));
 }
 let previous = "";
-for (const e of episodes) {
+for (const e of catalogue) {
   const { id, day, year, theme, place, title, story, evidence } = e;
   assert(/^[a-z0-9-]+$/.test(id) && !ids.has(id), id);
   assert(
@@ -107,9 +108,19 @@ for (const e of episodes) {
     id,
   );
   ids.add(id);
-  covered.add(day);
+  if (Object.hasOwn(e, "historicalSignificance")) {
+    assert(
+      year !== null &&
+        typeof e.historicalSignificance === "string" &&
+        e.historicalSignificance.trim(),
+      "Historical entries need an exact year and a reason for inclusion: " + id,
+    );
+    episodes.push(e);
+    covered.add(day);
+  }
   previous = day;
 }
+assert(episodes.length, "No historical anniversaries selected");
 const from =
   values.from ??
   new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome" }).format(
@@ -117,9 +128,9 @@ const from =
   );
 assert(validDate(from), "Use --from YYYY-MM-DD");
 const start = days.indexOf(from.slice(5));
-const gaps = [...days.slice(start), ...days.slice(0, start)]
+const upcoming = [...days.slice(start), ...days.slice(0, start)]
   .slice(0, 28)
-  .filter((day) => !covered.has(day));
+  .filter((day) => covered.has(day));
 const frequency = Object.entries(areas)
   .map(([k, label]) => ({
     label,
@@ -127,19 +138,15 @@ const frequency = Object.entries(areas)
   }))
   .sort((a, b) => a.count - b.count);
 const topics = [
-  "nevicata",
-  "festa di quartiere",
-  "inaugurato",
-  "promozione in serie",
+  "storia di Sambiase",
+  "unificazione dei tre comuni",
+  "ricostruzione dopo il terremoto",
+  "storia di Nicastro",
+  "bonifica della piana",
+  "storia di Sant’Eufemia",
+  "storia delle ferrovie",
+  "memoria collettiva",
   "archivio storico",
-  "eclissi",
-  "prima edizione",
-  "liberata in mare",
-  "antica tradizione",
-  "restaurato",
-  "concerto all’alba",
-  "melodie",
-  "prima corsa",
 ];
 const week = Math.floor((Date.parse(from) - yearStart) / (7 * dayMs));
 const query =
@@ -148,13 +155,14 @@ const query =
 const report = {
   from,
   reviewedAt,
-  episodes: ids.size,
+  episodes: episodes.length,
+  archived: catalogue.length - episodes.length,
   covered: covered.size,
   missing: 366 - covered.size,
   before1968: episodes.filter((e) => e.year !== null && e.year < 1968).length,
-  photos: Object.keys(photos).length,
-  sources: Object.keys(sources).length,
-  upcomingGaps: gaps,
+  photos: new Set(episodes.flatMap((e) => e.photos)).size,
+  sources: new Set(episodes.flatMap((e) => e.evidence.sources)).size,
+  upcomingAnniversaries: upcoming,
   leastRepresentedAreas: frequency.slice(0, 4),
   search: query,
   leads: [],

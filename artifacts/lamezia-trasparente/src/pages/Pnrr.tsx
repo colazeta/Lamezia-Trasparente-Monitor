@@ -214,6 +214,7 @@ export function Pnrr() {
   const view = useMemo(() => buildStaticPnrrViewData(dataset), [dataset]);
   const projects = view.projects;
   const verification = pnrrVerificationFor(dataset);
+  const openCupStaleCount = dataset.coverage.projects_with_opencup_stale ?? 0;
   const payments = useMemo(() => matchPayments(projects), [projects]);
   const register = useContractIndex("register");
   const spending = useMemo(
@@ -520,7 +521,15 @@ export function Pnrr() {
               PNRR e progetti finanziati
             </h1>
             <p className="funds-verified">
-              {verification ? (
+              {openCupStaleCount > 0 ? (
+                <>
+                  OpenCUP: {openCupStaleCount}{" "}
+                  {openCupStaleCount === 1
+                    ? "scheda da un’acquisizione precedente"
+                    : "schede da acquisizioni precedenti"}
+                  . Il controllo non ha restituito dati più recenti.
+                </>
+              ) : verification ? (
                 <>
                   Comune e OpenCUP · Verifica del{" "}
                   {formatDate(verification.checkedAt)}
@@ -669,8 +678,8 @@ export function Pnrr() {
                           {dataset.metadata.opencup_source}
                         </a>
                         <p>
-                          {dataset.coverage.projects_with_opencup} CUP
-                          verificati. Finanziamento pubblico indicato in{" "}
+                          {dataset.coverage.projects_with_opencup} CUP con una scheda
+                          OpenCUP disponibile. Finanziamento pubblico indicato in{" "}
                           {
                             dataset.coverage
                               .projects_with_opencup_public_funding
