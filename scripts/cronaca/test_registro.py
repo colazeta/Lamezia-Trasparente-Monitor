@@ -1,6 +1,6 @@
 import unittest
 from datetime import date
-from registro import candidati, indice, verifica
+from registro import candidati, indice, regola, verifica
 
 HOST = "www.lameziaterme.it"
 LINK = f"https://{HOST}/esempio/"
@@ -30,6 +30,16 @@ class Registro(unittest.TestCase):
         self.assertEqual(set(ridotto), {"chiave", "testata", "pubblicata", "gia_citata"})
         self.assertNotIn(LINK, str(ridotto))
         self.assertEqual(ridotto["chiave"], indice({**riga, "gia_citata": True})["chiave"])
+
+    def test_radici_in_frasi(self):
+        for testo, codice in (("Abusi sessuali", "S01"), ("Documenti falsi", "G03"),
+                              ("Abbandono di rifiuti", "E01"), ("Discariche abusive", "E01"),
+                              ("Fatture per operazioni inesistenti", "G07")):
+            with self.subTest(testo=testo):
+                riga, = candidati(esempio(testo + " a Lamezia"), HOST, OGGI, set())
+                self.assertIn(codice, riga["suggerimenti"])
+        self.assertNotRegex("documenti trovati falsi", regola("document* fals*"))
+        self.assertNotRegex("abbandono di rifiutini", regola("abbandon* di rifiuti"))
 
     def test_esclusioni(self):
         for xml in (esempio("Rapina altrove"), esempio("Rapina Lamezia", anno=2025),

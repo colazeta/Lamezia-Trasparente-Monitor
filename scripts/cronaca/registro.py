@@ -68,16 +68,21 @@ def verifica(originale=None):
                 famiglie=len({v["famiglia"] for v in VOCI}))
 
 
-def normalizza(testo):
+def senza_accenti(testo):
     testo = unicodedata.normalize("NFKD", testo.casefold())
-    return " ".join(re.findall(r"[a-z0-9]+", "".join(c for c in testo if not unicodedata.combining(c))))
+    return "".join(c for c in testo if not unicodedata.combining(c))
+
+
+def normalizza(testo):
+    return " ".join(re.findall(r"[a-z0-9]+", senza_accenti(testo)))
 
 
 def regola(termine):
-    parole = normalizza(termine).split()
+    # Each stem has its own optional wildcard, including inside phrases.
+    parole = re.findall(r"([a-z0-9]+)(\*?)", senza_accenti(termine))
     if not parole:
         return r"(?!)"
-    return r"\b" + " ".join(parole) + (r"\w*" if termine.strip().endswith("*") else "") + r"\b"
+    return r"\b" + " ".join(base + (r"\w*" if suffisso else "") for base, suffisso in parole) + r"\b"
 
 
 REGOLE = {v["codice"]: re.compile("|".join(regola(x) for x in v["termini"].split(","))) for v in VOCI}
