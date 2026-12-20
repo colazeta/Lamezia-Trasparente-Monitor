@@ -832,14 +832,33 @@ describe("councilSessionV0", () => {
     expect(session?.provenance?.documentUrl).toContain("id=757398");
     expect(session?.contextResearch).toEqual(
       expect.objectContaining({
-        status: "checked_no_match",
-        checkedAt: "2026-12-17T17:31:41+01:00",
-        articles: [],
+        status: "reviewed_matches",
+        checkedAt: "2026-12-20T05:31:42+01:00",
         media: [],
       }),
     );
+    expect(session?.contextResearch.articles).toHaveLength(2);
+    expect(session?.contextResearch.articles).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          publisher: "il Lametino",
+          relationship: "possible_same_session",
+          url: "https://www.lametino.it/ultime/lamezia-domani-porta-in-consiglio-comunale-il-tema-dellampliamento-e-riqualificazione-dei-cimiteri-cittadini.html",
+        }),
+        expect.objectContaining({
+          publisher: "LameziaTerme.it",
+          relationship: "possible_same_session",
+          url: "https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/",
+        }),
+      ]),
+    );
+    expect(
+      session?.contextResearch.articles.every(
+        (article) => article.reviewedAt === "2026-12-20T05:31:42+01:00",
+      ),
+    ).toBe(true);
     expect(session?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*2026\/4141.*17 dicembre 2026.*non esclude pubblicazioni successive/is,
+      /Parallel Search.*2026\/4141.*stessa comunicazione.*non costituiscono conferme indipendenti.*non modificano i campi istituzionali/is,
     );
   });
 

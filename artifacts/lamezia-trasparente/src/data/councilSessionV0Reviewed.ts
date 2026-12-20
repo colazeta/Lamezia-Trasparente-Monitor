@@ -82,6 +82,10 @@ const COMMISSION_VI_DECEMBER_17_LAMEZIAINFORMA_URL =
   "https://www.lameziainforma.it/politica/2026/12/17/lamezia-terme-tra-le-citta-scelte-per-celebrare-i-25-anni-del-passaggio-dalla-lira-alleuro/70916/";
 const COMMISSION_VI_DECEMBER_17_CALABRIA_NEWS_24_URL =
   "https://www.calabrianews24.com/news/58960285190/lamezia-terme-celebra-i-25-anni-delleuro-nel-2027";
+const COMMISSION_V_DECEMBER_17_CEMETERIES_LAMETINO_URL =
+  "https://www.lametino.it/ultime/lamezia-domani-porta-in-consiglio-comunale-il-tema-dellampliamento-e-riqualificazione-dei-cimiteri-cittadini.html";
+const COMMISSION_V_DECEMBER_17_CEMETERIES_LAMEZIATERME_URL =
+  "https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/";
 const COMMISSION_I_DECEMBER_21_PREFETTURA_SECURITY_URL =
   "https://prefettura.interno.gov.it/it/prefetture/catanzaro/notizie/sicurezza-urbana";
 const COMMISSION_I_DECEMBER_21_CITY_ONE_SECURITY_URL =
@@ -599,6 +603,8 @@ const DECEMBER_19_LATE_MORNING_COMMISSION_CHECKED_AT =
 const DECEMBER_19_EVENING_COMMISSION_CHECKED_AT = "2026-12-19T17:31:41+01:00";
 const DECEMBER_19_LATE_EVENING_COMMISSION_CHECKED_AT =
   "2026-12-19T23:31:42+01:00";
+const DECEMBER_20_EARLY_MORNING_COMMISSION_CHECKED_AT =
+  "2026-12-20T05:31:42+01:00";
 const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
   checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
@@ -616,11 +622,34 @@ const december16VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   media: [],
 };
 const december17VCommissionContextResearch: CouncilSessionV0ContextResearch = {
-  status: "checked_no_match",
-  checkedAt: DECEMBER_17_EVENING_COMMISSION_CHECKED_AT,
+  status: "reviewed_matches",
+  checkedAt: DECEMBER_20_EARLY_MORNING_COMMISSION_CHECKED_AT,
   searchNote:
-    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4141 e dell'allegato originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Al controllo successivo alla seduta non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla V Commissione del 17 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
-  articles: [],
+    "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta della pubblicazione Albo 2026/4141, dell'allegato originale, dell'Albo corrente e delle pagine originali del Lametino e di LameziaTerme.it. I due articoli del 19 dicembre identificano la V Commissione, presieduta da Salvatore Vescio, e il tema distintivo del riordino e ampliamento dei tre cimiteri cittadini, coincidente con l'ordine del giorno ufficiale del 17 dicembre; non indicano però la data della seduta o la pubblicazione ufficiale e sono quindi classificati `possible_same_session`. Entrambe le testate riprendono la stessa comunicazione di Francesco Caruso per Lamezia Domani e non costituiscono conferme indipendenti. Le fonti editoriali non provano programmazione, costituzione, completezza, presenze, trattazione, votazioni, decisioni o risultati e non modificano i campi istituzionali. Il controllo dell'Albo corrente non ha rilevato nuove convocazioni di Consiglio o Commissioni successive alla pubblicazione 2026/4203; non sono emersi contenuti audiovisivi associabili con sufficiente precisione.",
+  articles: [
+    {
+      title:
+        "Lamezia Domani porta in Consiglio comunale il tema dell'ampliamento e riqualificazione dei cimiteri cittadini",
+      url: COMMISSION_V_DECEMBER_17_CEMETERIES_LAMETINO_URL,
+      publisher: "il Lametino",
+      publishedAt: "2026-12-19T10:11:00+01:00",
+      relationship: "possible_same_session",
+      relevanceNote:
+        "La pagina identifica la V Commissione, presieduta da Salvatore Vescio, e l'ampliamento e riordino dei tre cimiteri cittadini, tema coincidente con l'ordine del giorno ufficiale. Non indica la data della seduta o la pubblicazione Albo: il collegamento resta possibile, non certo. Riprende la stessa comunicazione di Francesco Caruso pubblicata da LameziaTerme.it e non è una conferma indipendente; non certifica stato, completezza, presenze, votazioni o risultati.",
+      reviewedAt: DECEMBER_20_EARLY_MORNING_COMMISSION_CHECKED_AT,
+    },
+    {
+      title:
+        "Lamezia, emergenza cimiteri: 1.600 richieste inevase per nuovi suoli",
+      url: COMMISSION_V_DECEMBER_17_CEMETERIES_LAMEZIATERME_URL,
+      publisher: "LameziaTerme.it",
+      publishedAt: "2026-12-19T10:11:00+01:00",
+      relationship: "possible_same_session",
+      relevanceNote:
+        "La pagina identifica i consiglieri della V Commissione, presieduta da Salvatore Vescio, e l'ampliamento e riordino dei tre cimiteri cittadini, tema coincidente con l'ordine del giorno ufficiale. Non indica la data della seduta o la pubblicazione Albo: il collegamento resta possibile, non certo. Riprende la stessa comunicazione di Francesco Caruso pubblicata dal Lametino e non è una conferma indipendente; non certifica stato, completezza, presenze, votazioni o risultati.",
+      reviewedAt: DECEMBER_20_EARLY_MORNING_COMMISSION_CHECKED_AT,
+    },
+  ],
   media: [],
 };
 const december17VICommissionContextResearch: CouncilSessionV0ContextResearch = {
