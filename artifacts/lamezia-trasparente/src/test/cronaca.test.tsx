@@ -52,6 +52,13 @@ describe("Cronaca di Lamezia", () => {
       { temporal: { start: "2026-02-30", precision: "exact_date" } },
       { sources: [evento.sources[0]] },
       {
+        sources: evento.sources.slice(0, 2).map((s, i) => ({
+          ...s,
+          url: "https://" + (i ? "www." : "") + "cityonelamezia.it/articolo-" + i,
+        })),
+        quality: { ...evento.quality, source_count: 2 },
+      },
+      {
         sources: evento.sources.map((s) => ({
           ...s,
           url: "javascript:alert(1)",

@@ -605,9 +605,10 @@
 .cr-bars i { display: block; height: 100%; background: hsl(var(--primary)); }
 .cr-geo { grid-template-columns: minmax(0, 1fr) minmax(15rem, 28%); }
 .cr-map, .cr-places { height: clamp(22rem, 55vh, 32rem); }
-.cr-map { border-radius: .6rem; isolation: isolate; z-index: 0; background: #f3f1e7; }
-.cr-page .cr-map a { color: #174e67; }
-.cr-map-warning { position: absolute; bottom: 3rem; z-index: 500; color: #333; background: white; }
+.cr-map { border-radius: .6rem; isolation: isolate; z-index: 0; background: hsl(var(--background)); }
+.cr-page .cr-map a { color: hsl(var(--primary)); }
+.cr-map .leaflet-control-attribution, .cr-map .leaflet-control-zoom a { background: hsl(var(--card)); color: hsl(var(--foreground)); }
+.cr-map-warning { position: absolute; bottom: 3rem; z-index: 500; color: hsl(var(--foreground)); background: hsl(var(--card)); }
 .cr-places { overflow: auto; }
 .cr-places button {
   text-align: left;

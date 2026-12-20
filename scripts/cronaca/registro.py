@@ -62,7 +62,7 @@ def verifica(originale=None):
         impronte.add(impronta)
         for fonte in e["sources"]:
             fonti.add(fonte["url"])
-            editori.add(urlsplit(fonte["url"]).hostname)
+            editori.add(urlsplit(fonte["url"]).hostname.removeprefix("www."))
     luoghi = json.loads((DATI / "cronacaLuoghi.json").read_text(encoding="utf-8"))
     if set(luoghi) != ids or any(not isinstance(k, str) or not k for k in luoghi.values()):
         raise ValueError("Verificare il raccordo geografico degli episodi")

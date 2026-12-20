@@ -19,6 +19,7 @@ export const testate: Record<string, string> = {
   "www.lacnews24.it": "LaC News24",
   "www.radioazzurra.news": "Radio Azzurra",
   "cityonelamezia.it": "City One",
+  "www.cityonelamezia.it": "City One",
   "www.soveratoweb.com": "Soverato Web",
   "www.corrieredilamezia.it": "Corriere di Lamezia",
 };
@@ -118,7 +119,7 @@ const scheda = z
         (s) => s.published_at >= start && s.published_at <= updated,
       ) &&
       new Set(e.sources.map((s) => s.url)).size === e.sources.length &&
-      new Set(e.sources.map((s) => new URL(s.url).hostname)).size >= 2 &&
+      new Set(e.sources.map((s) => testate[new URL(s.url).hostname])).size >= 2 &&
       e.quality.source_count === e.sources.length &&
       e.offences.length === codici.length &&
       new Set(codici).size === codici.length &&

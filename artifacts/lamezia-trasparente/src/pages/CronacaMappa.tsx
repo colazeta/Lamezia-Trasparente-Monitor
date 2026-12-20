@@ -26,24 +26,24 @@ function Fondo() {
           attributes={{ viewBox: "-5000 -5000 10000 10000", preserveAspectRatio: "none" }}
           attribution='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>'
         >
-          <rect x={-5000} y={-5000} width={10000} height={10000} fill="#f3f1e7" />
-          <path d={context.sea} fill="#bddde7" />
-          <path d={context.green} fill="#d5e4d1" />
-          <path d={context.urban} fill="#dedad0" />
+          <rect x={-5000} y={-5000} width={10000} height={10000} fill="hsl(var(--background))" />
+          <path d={context.sea} fill="hsl(var(--chart-3) / .24)" />
+          <path d={context.green} fill="hsl(var(--success) / .14)" />
+          <path d={context.urban} fill="hsl(var(--muted-foreground) / .18)" />
           <g fill="none" strokeLinecap="round">
-            <path d={context.water} stroke="#90c4d6" vectorEffect="non-scaling-stroke" />
-            <path d={context.rail} stroke="#958d81" strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
-            <path d={context.runway} stroke="#bcb8b2" strokeWidth={14} />
-            <path d={context.streets} stroke="#fff" vectorEffect="non-scaling-stroke" />
-            <path d={context.main} stroke="#c3b9a1" strokeWidth={3} vectorEffect="non-scaling-stroke" />
-            <path d={context.main} stroke="#fff" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+            <path d={context.water} stroke="hsl(var(--chart-3))" vectorEffect="non-scaling-stroke" />
+            <path d={context.rail} stroke="hsl(var(--muted-foreground))" strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
+            <path d={context.runway} stroke="hsl(var(--border))" strokeWidth={14} />
+            <path d={context.streets} stroke="hsl(var(--card))" vectorEffect="non-scaling-stroke" />
+            <path d={context.main} stroke="hsl(var(--muted-foreground) / .4)" strokeWidth={3} vectorEffect="non-scaling-stroke" />
+            <path d={context.main} stroke="hsl(var(--card))" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
           </g>
         </SVGOverlay>
       </Pane>
       {confine && <GeoJSON
         data={confine as unknown as ComponentProps<typeof GeoJSON>["data"]}
         interactive={false}
-        style={{ color: "#526c67", fill: false, weight: 1.6 }}
+        style={{ color: "hsl(var(--muted-foreground))", fill: false, weight: 1.6 }}
         attribution={confine.metadata.attribution}
       />}
       {confine === null && <div className="cr-map-warning">Confine temporaneamente non disponibile</div>}
@@ -83,13 +83,13 @@ export default function CronacaMappa({ items, selezione, scegli }: {
             .map(({ luogo, n }) => {
               const linee = strade.find(s => s.place === luogo.nome)?.lines;
               const handlers = { click: () => scegli(luogo.id) };
-              const label = <Tooltip permanent={!!attivo || n > 1} direction="top">{luogo.nome} · {n}</Tooltip>;
+              const label = <Tooltip permanent={!!attivo || (n > 1 && luogo.livello === "Strada")} direction="top">{luogo.nome} · {n}</Tooltip>;
               return linee?.length ? (
                 <Polyline key={luogo.id} positions={linee as LatLngTuple[][]} eventHandlers={handlers}
-                  pathOptions={{ color: "#963b14", weight: 5 }}>{label}</Polyline>
+                  pathOptions={{ color: "hsl(var(--chart-2))", weight: 5 }}>{label}</Polyline>
               ) : (
                 <Rectangle key={luogo.id} bounds={luogo.bounds} eventHandlers={handlers}
-                  pathOptions={{ color: "#00665e", weight: 2, dashArray: "5 3", fillOpacity: 0.18 }}>{label}</Rectangle>
+                  pathOptions={{ color: "hsl(var(--primary))", weight: 2, dashArray: "5 3", fillOpacity: 0.18 }}>{label}</Rectangle>
               );
             })}
         </MapContainer>

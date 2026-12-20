@@ -1541,6 +1541,125 @@
         "updated_at": "2026-12-20T18:51:25+00:00",
         "procedural_summary": "A maggio 2026 il giudice ha prosciolto l’unico imputato per non aver commesso il fatto."
       }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a294d7-8a0c-771a-9208-86b998c71188",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Incendio di un camion nella zona industriale",
+        "summary": "Nella notte tra il 4 e il 5 marzo un camion è andato distrutto in località Prato, sulla strada provinciale 113. I vigili del fuoco hanno evitato che le fiamme raggiungessero altri mezzi. Le fonti non precisano la causa.",
+        "temporal": {
+          "start": "2025-03-04",
+          "precision": "bounded_interval",
+          "end": "2025-03-05"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294d7-8a0c-7e1c-8289-a9fc05b1a768",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294d7-8a0c-7891-b2c0-9b14b51b2f71",
+            "source_type": "press_secondary",
+            "url": "https://www.lacnews24.it/cronaca/incendio-nella-zona-industriale-di-lamezia-terme-distrutto-un-camion-di-unazienda-rifiuti-s7n5u12x",
+            "published_at": "2025-03-05"
+          },
+          {
+            "source_id": "01a294d7-8a0c-7e03-b945-527d338f92cc",
+            "source_type": "press_secondary",
+            "url": "https://cn24tv.it/news/lamezia-terme-a-fuoco-camion-della-nettezza-indaga-la-polizia/",
+            "published_at": "2025-03-05"
+          },
+          {
+            "source_id": "01a294d7-8a0c-70ba-b9a1-9ed7087cb495",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/in-fiamme-camion-a-san-pietro-lametino-indagini.html",
+            "published_at": "2025-03-05"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T19:04:43+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a294d7-8a0c-7d90-9eec-abddc4cba710",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Rogo di rifiuti a Ciampa di Cavallo",
+        "summary": "La mattina dell’8 luglio i vigili del fuoco sono intervenuti in via D’Ippolito per un incendio di rifiuti. Le fonti non ne stabiliscono l’origine. La scheda riguarda questo intervento e non gli altri incendi citati nelle cronache.",
+        "temporal": {
+          "start": "2025-07-08",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294d7-8a0c-7c0e-b5ce-135e85289b5d",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294d7-8a0c-7076-8634-8e5060efcb7d",
+            "source_type": "press_secondary",
+            "url": "https://www.cityonelamezia.it/incendi-a-lamezia-escavatore-in-fiamme-e-rogo-vicino-alle-case-popolari/",
+            "published_at": "2025-07-08"
+          },
+          {
+            "source_id": "01a294d7-8a0c-752c-8fad-8608e4ed3fcd",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-ritorna-l-incubo-incendi-in-citta-colonna-di-fumo-nero-a-ciampa-di-cavallo.html",
+            "published_at": "2025-07-08"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T19:04:43+00:00"
+      }
     }
   ]
 }
