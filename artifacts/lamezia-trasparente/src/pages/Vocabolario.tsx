@@ -323,6 +323,14 @@ function TextCard({ reading, open }: { reading: Reading; open: Open }) {
           />
         )}
       </div>
+      {reading.genre === "Poesia" && (
+        <a
+          className="voc-cite"
+          href={"/poesie/?testo=" + encodeURIComponent(reading.id)}
+        >
+          Le poesie del Lametino <ArrowRight size={16} aria-hidden />
+        </a>
+      )}
       {reading.excerpt && <blockquote>«{reading.excerpt}»</blockquote>}
       <p className="voc-prose">{reading.meaning}</p>
       <section>
