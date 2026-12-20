@@ -1,6 +1,6 @@
 import unittest
 from datetime import date
-from registro import candidati, verifica
+from registro import candidati, indice, verifica
 
 HOST = "www.lameziaterme.it"
 LINK = f"https://{HOST}/esempio/"
@@ -23,6 +23,13 @@ class Registro(unittest.TestCase):
         self.assertTrue(rows[0]["gia_citata"])
         self.assertIn("T02", rows[0]["suggerimenti"])
         self.assertEqual(set(rows[0]), {"url", "pubblicata", "gia_citata", "suggerimenti"})
+
+    def test_indice_minimizzato(self):
+        riga, = candidati(esempio("Furto in casa a Lamezia"), HOST, OGGI, set())
+        ridotto = indice(riga)
+        self.assertEqual(set(ridotto), {"chiave", "testata", "pubblicata", "gia_citata"})
+        self.assertNotIn(LINK, str(ridotto))
+        self.assertEqual(ridotto["chiave"], indice({**riga, "gia_citata": True})["chiave"])
 
     def test_esclusioni(self):
         for xml in (esempio("Rapina altrove"), esempio("Rapina Lamezia", anno=2025),

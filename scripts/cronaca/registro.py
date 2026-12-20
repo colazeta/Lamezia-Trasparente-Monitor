@@ -121,7 +121,17 @@ class SenzaRedirect(HTTPRedirectHandler):
         return None
 
 
-def spoglio():
+def indice(riga):
+    # Stable LTCEDS candidate key. Do not retain potentially identifying URL slugs.
+    link = riga["url"]
+    dominio = urlsplit(link).hostname
+    identita = json.dumps([f"rss:{dominio}", f"url:{link}"], separators=(",", ":"), ensure_ascii=False)
+    return dict(testata=dominio, pubblicata=riga["pubblicata"],
+                gia_citata=riga["gia_citata"],
+                chiave="cand_" + hashlib.sha256(identita.encode()).hexdigest())
+
+
+def spoglio(solo_indice=False):
     client = build_opener(SenzaRedirect())
     noti = {s["url"] for r in EDIZIONE["schede"] for s in r["evento"]["sources"]}
     oggi = datetime.now(ROMA).date()
@@ -134,7 +144,7 @@ def spoglio():
             if len(xml) > 2_000_000:
                 raise ValueError("Limite dimensionale")
             for r in candidati(xml, dominio, oggi, noti):
-                proposte[r["url"]] = r
+                proposte[r["url"]] = indice(r) if solo_indice else r
             esiti[dominio] = "ok"
         except (OSError, ValueError, TypeError, ET.ParseError, OverflowError) as err:
             esiti[dominio] = type(err).__name__
@@ -146,9 +156,11 @@ def spoglio():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, help="Confronto integrale con dati/catalogo.csv")
-    parser.add_argument("--rss", action="store_true", help="Solo candidati da verificare, su stdout")
+    modo = parser.add_mutually_exclusive_group()
+    modo.add_argument("--indice", action="store_true", help="Spoglio RSS senza URL né ipotesi di reato")
+    modo.add_argument("--rss", action="store_true", help="Solo candidati da verificare, su stdout")
     args = parser.parse_args()
-    if args.rss:
-        spoglio()
+    if args.rss or args.indice:
+        spoglio(args.indice)
     else:
         print(json.dumps(verifica(args.csv), ensure_ascii=False))
