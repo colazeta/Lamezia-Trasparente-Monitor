@@ -63,7 +63,11 @@ describe("Scouting 25 novembre 2026", () => {
     expect(events).toHaveLength(1);
     expect(events[0]!.type).toBe("aggiornamento");
     expect(events[0]!.date).toBe("2026-11-24");
-    expect(p.lastUpdated).toBe("2026-11-24");
+    expect(p.lastUpdated).toBe("2026-12-19");
+    const dec = p.events.filter(e=>e.id==="corsi-acqua-fella-bagni-sopralluogo-2026-12-19");
+    expect(dec).toHaveLength(1);
+    expect(dec[0]).toMatchObject({date:"2026-12-19",type:"aggiornamento",sourceUrl:"https://www.lameziaterme.it/lamezia-dopo-quasi-30-anni-via-manutenzione-dei-torrenti-fella-bagni/",evidenceLevel:"fonte_stampa"});
+    expect(getProposalInstitutionalState(p).hasInstitutionalFollowUp).toBe(false);
     expect(applyScoutingUpdates20261125CorsiAcqua(p)).toBe(p);
     expect(getProposalInstitutionalState(p).implementation).toBe("none");
     expect(getProposalGeography(id)?.scope).toBe("citywide");

@@ -689,9 +689,14 @@ describe("Scouting 12 dicembre — servizi, sport e Polizia Locale", () => {
       expect(p.promoterId).toBe(c.promoterId);
       expect(p.institutionalRecipient).toBe(c.recipient);
       expect(p.firstSeen).toBe("2026-12-11");
-      expect(p.lastUpdated).toBe("2026-12-11");
+      const policeUpdate = c.id === "polizia-locale-turni-organico-cristiano-villella-2026";
+      expect(p.lastUpdated).toBe(policeUpdate ? "2026-12-18" : "2026-12-11");
       expect(p.status).toBe("proposta_emersa");
-      expect(p.events.map(e => e.type)).toEqual(["emersione"]);
+      expect(p.events.map(e => e.type)).toEqual(policeUpdate ? ["emersione","aggiornamento"] : ["emersione"]);
+      if (policeUpdate) {
+        expect(p.events[1]).toMatchObject({date:"2026-12-18",type:"aggiornamento",sourceUrl:"https://prefettura.interno.gov.it/it/prefetture/catanzaro/notizie/sicurezza-urbana",evidenceLevel:"fonte_ufficiale"});
+        expect(getProposalInstitutionalState(p).hasInstitutionalFollowUp).toBe(false);
+      }
       expect(p.events[0]?.sourceUrl).toBe(c.url);
       expect(getCanonicalProposalPresentationIds()).toContain(c.id);
       const presentation = getCanonicalProposalPresentation(p);

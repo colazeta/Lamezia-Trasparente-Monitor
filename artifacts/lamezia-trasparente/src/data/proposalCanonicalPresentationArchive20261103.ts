@@ -21,6 +21,7 @@ const CANONICAL_20261103: Record<string, CanonicalProposalPresentation> = {
       "Fornire riscontro sulle ragioni degli eventuali ritardi, senza presupporre responsabilità accertate.",
     ],
     expectedOutcome: "Rendere tracciabili gli interventi richiesti e sostenere la prevenzione dei rischi idraulici; criticità e benefici effettivi devono essere verificati.",
+    editorialNote: "Il 19 dicembre il gruppo Bevilacqua riferisce lavori sui torrenti Fella e Bagni e un sopralluogo. Non acquisiti verbali di consegna o di completamento; non attestata l’esecuzione di tutte le misure richieste o il collegamento causale con la proposta.",
   },
   "welfare-tavoli-permanenti-forum-terzo-settore-2025": {
     proposalId: "welfare-tavoli-permanenti-forum-terzo-settore-2025",

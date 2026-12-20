@@ -163,7 +163,7 @@ const CANONICAL: Record<string, CanonicalProposalPresentation> = {
     "Confrontarsi con il personale della Polizia Locale."
   ],
   "expectedOutcome": "Disporre di un quadro verificabile dell’organico e del percorso di organizzazione dei servizi.",
-  "editorialNote": "Il comunicato riferisce un’interrogazione presentata, ma il testo protocollato non è acquisito. I dati di organico e la lettura del regolamento sono dichiarazioni dei promotori, non verifiche indipendenti. Nessuna risposta, formalizzazione, modifica regolamentare o attuazione documentata. La misura riguarda l’organizzazione e la disciplina dei turni, distinta dalle richieste Serratore–Vescio e sindacali. Non si presume competenza sulle singole misure."
+  "editorialNote": "Il comunicato riferisce un’interrogazione presentata, ma il testo protocollato non è acquisito. I dati di organico e la lettura del regolamento sono dichiarazioni dei promotori, non verifiche indipendenti. Nessuna risposta, formalizzazione, modifica regolamentare o attuazione documentata. La misura riguarda l’organizzazione e la disciplina dei turni, distinta dalle richieste Serratore–Vescio e sindacali. Non si presume competenza sulle singole misure. Il 18 dicembre la Prefettura di Catanzaro documenta il finanziamento di 55.411,91 euro e la previsione comunale di due agenti per dodici mesi, di cui uno a tempo parziale. È un aggiornamento amministrativo pertinente al fabbisogno di personale, non una risposta all'interrogazione né prova di assunzioni, revisione dei turni o attuazione."
 },
 "palasparti-cronoprogramma-vitale-2026": {
   "proposalId": "palasparti-cronoprogramma-vitale-2026",

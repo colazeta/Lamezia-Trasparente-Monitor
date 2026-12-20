@@ -12,7 +12,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "year": "2026",
   "theme": "Trasparenza e partecipazione nella pianificazione urbanistica",
   "threadId": "regolamento-edilizio-urbanistico-verifica-2026",
-  "threadLabel": "Verifica e aggiornamento della pianificazione e del regolamento edilizio",
+  "threadLabel": "REU comunale: verifica e adeguamento normativo",
   "territorialArea": "Intero territorio comunale di Lamezia Terme",
   "institutionalRecipient": "Sindaco e assessora all’Urbanistica; per conoscenza Presidente del Consiglio comunale",
   "channel": "interrogazione",
@@ -334,7 +334,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "promoter": "Massimo Cristiano e Carmine Villella (Futuro Nazionale)",
   "promoterType": "consigliere",
   "coPromoters": [],
-  "periodLabel": "11 dicembre 2026",
+  "periodLabel": "11–18 dicembre 2026",
   "year": "2026",
   "theme": "Polizia locale e sicurezza urbana",
   "threadId": "polizia-locale-organico-mobilita-reclutamento",
@@ -346,10 +346,10 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
   "sourceUrl": "https://www.lametino.it/ultime/lamezia-consiglieri-cristiano-e-villella-presentano-interrogazione-su-carenza-personale-polizia-locale-e-sicurezza-urbana.html",
   "status": "proposta_emersa",
   "linkedActs": [],
-  "verificationNote": "Il comunicato riferisce un’interrogazione presentata, ma il testo protocollato non è acquisito. I dati di organico e la lettura del regolamento sono dichiarazioni dei promotori, non verifiche indipendenti. Nessuna risposta, formalizzazione, modifica regolamentare o attuazione documentata. La misura riguarda l’organizzazione e la disciplina dei turni, distinta dalle richieste Serratore–Vescio e sindacali. Non si presume competenza sulle singole misure.",
+  "verificationNote": "Il comunicato riferisce un’interrogazione presentata, ma il testo protocollato non è acquisito. I dati di organico e la lettura del regolamento sono dichiarazioni dei promotori, non verifiche indipendenti. Nessuna risposta, formalizzazione, modifica regolamentare o attuazione documentata. La misura riguarda l’organizzazione e la disciplina dei turni, distinta dalle richieste Serratore–Vescio e sindacali. Non si presume competenza sulle singole misure. Il 18 dicembre la Prefettura di Catanzaro documenta il finanziamento di 55.411,91 euro e la previsione comunale di due agenti per dodici mesi, di cui uno a tempo parziale. È un aggiornamento amministrativo pertinente al fabbisogno di personale, non una risposta all'interrogazione né prova di assunzioni, revisione dei turni o attuazione.",
   "evidenceLevel": "fonte_stampa",
   "firstSeen": "2026-12-11",
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-18",
   "events": [
     {
       "id": "polizia-locale-turni-organico-cristiano-villella-2026-emersione",
@@ -360,6 +360,16 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
       "sourceLabel": "Il Lametino — dichiarazione dei consiglieri Cristiano e Villella",
       "sourceUrl": "https://www.lametino.it/ultime/lamezia-consiglieri-cristiano-e-villella-presentano-interrogazione-su-carenza-personale-polizia-locale-e-sicurezza-urbana.html",
       "evidenceLevel": "fonte_stampa"
+    },
+    {
+      "id": "polizia-locale-turni-cristiano-villella-finanziamento-2026-12-18",
+      "date": "2026-12-18",
+      "type": "aggiornamento",
+      "title": "Finanziamento per due agenti a tempo determinato",
+      "summary": "La Prefettura riferisce un finanziamento di 55.411,91 euro destinato al Comune e un progetto di impiego di due agenti per dodici mesi, di cui uno a tempo parziale. Non documenta assunzioni effettive, modifiche dei turni né un collegamento con l'interrogazione dei consiglieri.",
+      "sourceLabel": "Prefettura di Catanzaro — Sicurezza urbana, 18 dicembre 2026",
+      "sourceUrl": "https://prefettura.interno.gov.it/it/prefetture/catanzaro/notizie/sicurezza-urbana",
+      "evidenceLevel": "fonte_ufficiale"
     }
   ]
 },
