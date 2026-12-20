@@ -1847,7 +1847,7 @@
         "record_status": "published",
         "event_form": "discrete",
         "title": "Aggressione al personale del pronto soccorso",
-        "summary": "Le testate riferiscono di un’aggressione a due medici e due infermieri durante lo stesso intervento al pronto soccorso di Lamezia.",
+        "summary": "Le testate riferiscono di un’aggressione a due medici e due infermiere durante lo stesso intervento al pronto soccorso di Lamezia.",
         "temporal": {
           "start": "2025-04-25",
           "precision": "exact_date"
@@ -2253,7 +2253,7 @@
         "record_status": "published",
         "event_form": "discrete",
         "title": "Rinvenimento di hashish dopo un controllo a Sambiase",
-        "summary": "A un controllo in strada è seguita una perquisizione domiciliare. La polizia riferisce il sequestro di circa 720 grammi di hashish. La posizione della perquisizione resta generica.",
+        "summary": "A un controllo in strada è seguita una perquisizione domiciliare. I carabinieri riferiscono il sequestro di circa 720 grammi di hashish. La posizione della perquisizione resta generica.",
         "temporal": {
           "start": "2025-08-12",
           "precision": "bounded_interval",
@@ -2937,74 +2937,6 @@
     },
     {
       "codici": [
-        "G01"
-      ],
-      "evento": {
-        "event_id": "01a294f5-24a4-748d-82ce-0b7201b3ca72",
-        "schema_version": "1.0-draft.1",
-        "record_status": "published",
-        "event_form": "discrete",
-        "title": "Falso messaggio di convocazione a nome della polizia",
-        "summary": "È stato segnalato un SMS con una falsa convocazione. Le fonti riferiscono un tentativo di truffa. La data è quella dell’avviso della polizia, il giorno di ricezione è incerto.",
-        "temporal": {
-          "start": "2026-07-02",
-          "precision": "exact_date"
-        },
-        "privacy_tier": "suppressed",
-        "locations": [
-          {
-            "role": "occurrence",
-            "municipality": "Lamezia Terme",
-            "precision": "municipality",
-            "sensitivity": "unknown",
-            "privacy_transform": "suppressed",
-            "geometry": null
-          }
-        ],
-        "offences": [
-          {
-            "offence_instance_id": "01a294f5-24a4-7826-a98a-e69ee77c850a",
-            "classification_basis": "behavioural_manual",
-            "attempt_status": "attempted"
-          }
-        ],
-        "sources": [
-          {
-            "source_id": "01a294f5-24a4-7c84-811b-c40fab873774",
-            "source_type": "news_agency",
-            "url": "https://www.ansa.it/calabria/notizie/2026/07/02/falso-sms-a-nome-della-polizia-tentata-truffa-a-lamezia-terme_dda5841f-0902-4bfa-bba0-f48815336e3c.html",
-            "published_at": "2026-07-02"
-          },
-          {
-            "source_id": "01a294f5-24a4-732e-81c5-ede8cf6115a1",
-            "source_type": "press_secondary",
-            "url": "https://www.lacnews24.it/cronaca/tentata-truffa-a-lamezia-riceve-falso-sms-dalla-polizia-che-la-invita-ad-andare-in-questura-a-catanzaro-per-lasciare-libera-casa-q9vllffm",
-            "published_at": "2026-07-02"
-          },
-          {
-            "source_id": "01a294f5-24a4-7498-8b19-33b54fddeca6",
-            "source_type": "press_secondary",
-            "url": "https://www.radioazzurra.news/tentata-truffa-a-lamezia-terme-sms-a-nome-della-polizia-ad-una-cittadina/",
-            "published_at": "2026-07-02"
-          },
-          {
-            "source_id": "01a294f5-24a4-76b4-86b9-d2233aab634b",
-            "source_type": "press_secondary",
-            "url": "https://www.corrieredilamezia.it/cronaca/2026_07_02/lamezia-falsi-sms-a-nome-della-polizia-di-stato-tentativo-di-truffa-per-allontanare-le-vittime-da-casa_64416/",
-            "published_at": "2026-07-02"
-          }
-        ],
-        "quality": {
-          "source_count": 4,
-          "has_source_conflict": false,
-          "classification_pending": true,
-          "privacy_review": "passed"
-        },
-        "updated_at": "2026-12-20T19:37:03+00:00"
-      }
-    },
-    {
-      "codici": [
         "I01"
       ],
       "evento": {
@@ -3057,6 +2989,180 @@
           "privacy_review": "passed"
         },
         "updated_at": "2026-12-20T19:37:03+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a294fb-b180-7453-be06-178d5621c78c",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Incendio in un magazzino di via Grappa",
+        "summary": "Un incendio in tarda mattinata ha coinvolto attrezzature e rifiuti, danneggiando il solaio del magazzino. I vigili del fuoco hanno spento le fiamme. Le cause erano in corso di accertamento.",
+        "temporal": {
+          "start": "2026-05-05",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294fb-b180-761a-811a-c7abb5655125",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294fb-b180-76be-b8c9-dfe0dbdbd6ae",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-incendio-di-un-magazzino-in-via-grappa-accertamenti-in-corso-su-cause.html",
+            "published_at": "2026-05-05"
+          },
+          {
+            "source_id": "01a294fb-b180-7e8d-a294-7bf5f6070755",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-incendio-in-un-magazzino-di-via-grappa-solaio-danneggiato/",
+            "published_at": "2026-05-05"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T19:44:12+00:00"
+      }
+    },
+    {
+      "codici": [
+        "T08"
+      ],
+      "evento": {
+        "event_id": "01a294fb-b180-7dd0-a2e9-7832087b9ddc",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Tentativo di occupazione di alloggi popolari",
+        "summary": "Le cronache riferiscono un unico intervento pomeridiano della polizia locale e della Polizia di Stato per impedire l’occupazione di più alloggi. L’ente gestore ha poi posto i sigilli.",
+        "temporal": {
+          "start": "2026-07-04",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294fb-b180-7b74-93cb-1b3afdc459a7",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "attempted"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294fb-b180-7caa-a885-15968e3ae49e",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/07/04/case-popolari-a-lamezia-intervento-delle-forze-dellordine-per-evitare-occupazioni_2118ee06-090c-4d8a-8fde-3a473aad92b1.html",
+            "published_at": "2026-07-04"
+          },
+          {
+            "source_id": "01a294fb-b180-7642-964f-20782f494964",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/07/04/case-popolari-tensione-a-lamezia-intervengono-le-forze-dellordine-per-evitare-occupazioni/",
+            "published_at": "2026-07-04"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T19:44:12+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a294fb-b180-75f3-8223-77ad2da538a4",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Rogo di rifiuti in via D’Ippolito",
+        "summary": "Nel pomeriggio è stato segnalato un incendio di rifiuti a Ciampa di Cavallo. Le cronache documentano una colonna di fumo e l’intervento dei vigili del fuoco. Le cause restano da accertare.",
+        "temporal": {
+          "start": "2026-10-06",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294fb-b180-7963-a345-6943140efd0c",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294fb-b180-7ed6-89a0-78fff0bd7a95",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-incendio-di-rifiuti-a-ciampa-di-cavallo-nube-nera-e-odore-acre-2.html",
+            "published_at": "2026-10-06"
+          },
+          {
+            "source_id": "01a294fb-b180-75cf-8abb-da8c66c721e7",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/10/06/lamezia-vasto-incendio-in-una-discarica-a-ciampa-di-cavallo-torna-la-nube-nera-sul-quartiere-video/",
+            "published_at": "2026-10-06"
+          },
+          {
+            "source_id": "01a294fb-b180-70a3-9e89-6db575d8146c",
+            "source_type": "press_secondary",
+            "url": "https://calabria7.news/cronaca/incendio-di-rifiuti-nel-quartiere-ciampa-di-cavallo-a-lamezia-terme-paura-e-fumo-denso-tra-i-residenti/",
+            "published_at": "2026-10-06"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T19:44:12+00:00"
       }
     }
   ]

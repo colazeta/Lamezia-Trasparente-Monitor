@@ -280,6 +280,9 @@ describe("Serie temporali della rassegna", () => {
     const scelta = screen.getByLabelText("Periodo · Episodi nel tempo");
     expect(scelta.querySelectorAll("option")).toHaveLength(12);
     expect(screen.getByText("Spoglio degli archivi")).toBeTruthy();
+    fireEvent.change(screen.getByRole("combobox", { name: "Archivio da esplorare" }), { target: { value: "cityonelamezia.it" } });
+    expect(screen.getByText(/Articoli di City One per mese/)).toBeTruthy();
+    expect(screen.getByLabelText("Periodo · Temi nella stampa locale").querySelectorAll("option").length).toBeGreaterThanOrEqual(24);
     fireEvent.change(screen.getByRole("combobox", { name: "Fenomeno da confrontare" }), { target: { value: "Rapine" } });
     expect(screen.getByText(/Rapine \(R01, R02\)/)).toBeTruthy();
   });

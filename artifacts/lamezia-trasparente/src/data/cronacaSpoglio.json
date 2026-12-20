@@ -9,7 +9,12 @@
       "lette": 0,
       "selezionate": 0,
       "stato": "vuoto",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -19,7 +24,12 @@
       "lette": 158,
       "selezionate": 16,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 0,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -29,7 +39,12 @@
       "lette": 221,
       "selezionate": 16,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -39,7 +54,12 @@
       "lette": 0,
       "selezionate": 0,
       "stato": "vuoto",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -49,7 +69,12 @@
       "lette": 134,
       "selezionate": 7,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 0,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -59,7 +84,12 @@
       "lette": 253,
       "selezionate": 6,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 1,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -69,7 +99,12 @@
       "lette": 22,
       "selezionate": 1,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -79,7 +114,12 @@
       "lette": 160,
       "selezionate": 11,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 1,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -89,7 +129,12 @@
       "lette": 258,
       "selezionate": 11,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 1,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -99,7 +144,12 @@
       "lette": 193,
       "selezionate": 12,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 0,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -109,7 +159,12 @@
       "lette": 184,
       "selezionate": 11,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -119,7 +174,12 @@
       "lette": 290,
       "selezionate": 12,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 1,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -129,7 +189,12 @@
       "lette": 203,
       "selezionate": 16,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 2,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -139,7 +204,12 @@
       "lette": 226,
       "selezionate": 23,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 3,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -149,7 +219,12 @@
       "lette": 266,
       "selezionate": 16,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 2,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -159,7 +234,12 @@
       "lette": 245,
       "selezionate": 18,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 2,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -169,7 +249,12 @@
       "lette": 215,
       "selezionate": 18,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 0,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -179,7 +264,12 @@
       "lette": 292,
       "selezionate": 13,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 2,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -189,7 +279,12 @@
       "lette": 284,
       "selezionate": 19,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 6,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -199,7 +294,12 @@
       "lette": 184,
       "selezionate": 12,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 6,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -209,7 +309,12 @@
       "lette": 340,
       "selezionate": 10,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 3,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -219,7 +324,12 @@
       "lette": 275,
       "selezionate": 15,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 4,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -229,7 +339,12 @@
       "lette": 133,
       "selezionate": 7,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 2,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -239,7 +354,12 @@
       "lette": 209,
       "selezionate": 5,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -249,7 +369,12 @@
       "lette": 332,
       "selezionate": 9,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 2,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -259,7 +384,12 @@
       "lette": 189,
       "selezionate": 4,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -269,7 +399,12 @@
       "lette": 206,
       "selezionate": 3,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -279,7 +414,12 @@
       "lette": 385,
       "selezionate": 36,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 4,
+        "incendi": 5,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -289,7 +429,12 @@
       "lette": 171,
       "selezionate": 19,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 5,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -299,7 +444,12 @@
       "lette": 279,
       "selezionate": 12,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 2,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -309,7 +459,12 @@
       "lette": 399,
       "selezionate": 50,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 3,
+        "incendi": 1,
+        "stupefacenti": 3
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -319,7 +474,12 @@
       "lette": 142,
       "selezionate": 25,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -329,7 +489,12 @@
       "lette": 250,
       "selezionate": 14,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 2,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -339,7 +504,12 @@
       "lette": 434,
       "selezionate": 39,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 8,
+        "stupefacenti": 6
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -349,7 +519,12 @@
       "lette": 157,
       "selezionate": 18,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 6,
+        "stupefacenti": 5
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -359,7 +534,12 @@
       "lette": 285,
       "selezionate": 14,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 2,
+        "stupefacenti": 3
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -369,7 +549,12 @@
       "lette": 404,
       "selezionate": 33,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 5,
+        "incendi": 4,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -379,7 +564,12 @@
       "lette": 134,
       "selezionate": 15,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 0,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -389,7 +579,12 @@
       "lette": 380,
       "selezionate": 17,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 1,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -399,7 +594,12 @@
       "lette": 400,
       "selezionate": 30,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 3,
+        "incendi": 4,
+        "stupefacenti": 4
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -409,7 +609,12 @@
       "lette": 130,
       "selezionate": 9,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 0,
+        "stupefacenti": 3
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -419,7 +624,12 @@
       "lette": 361,
       "selezionate": 16,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 4,
+        "stupefacenti": 3
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -429,7 +639,12 @@
       "lette": 437,
       "selezionate": 26,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 0,
+        "stupefacenti": 3
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -439,7 +654,12 @@
       "lette": 127,
       "selezionate": 16,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 6
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -449,7 +669,12 @@
       "lette": 397,
       "selezionate": 13,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 4
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -459,7 +684,12 @@
       "lette": 449,
       "selezionate": 20,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 2,
+        "stupefacenti": 4
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -469,7 +699,12 @@
       "lette": 133,
       "selezionate": 10,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -479,7 +714,12 @@
       "lette": 408,
       "selezionate": 13,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 2,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -489,7 +729,12 @@
       "lette": 496,
       "selezionate": 23,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 4,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -499,7 +744,12 @@
       "lette": 145,
       "selezionate": 16,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -509,7 +759,12 @@
       "lette": 353,
       "selezionate": 5,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -519,7 +774,12 @@
       "lette": 493,
       "selezionate": 37,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 13,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -529,7 +789,12 @@
       "lette": 157,
       "selezionate": 18,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 6,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -539,7 +804,12 @@
       "lette": 414,
       "selezionate": 12,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 4,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -549,7 +819,12 @@
       "lette": 494,
       "selezionate": 22,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 12,
+        "stupefacenti": 3
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -559,7 +834,12 @@
       "lette": 153,
       "selezionate": 14,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 6,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -569,7 +849,12 @@
       "lette": 430,
       "selezionate": 12,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 6,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -579,7 +864,12 @@
       "lette": 360,
       "selezionate": 16,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 8,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -589,7 +879,12 @@
       "lette": 119,
       "selezionate": 7,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 3,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -599,7 +894,12 @@
       "lette": 308,
       "selezionate": 7,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 4,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -609,7 +909,12 @@
       "lette": 424,
       "selezionate": 23,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 2,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -619,7 +924,12 @@
       "lette": 136,
       "selezionate": 15,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 2,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -629,7 +939,12 @@
       "lette": 402,
       "selezionate": 11,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -639,7 +954,12 @@
       "lette": 517,
       "selezionate": 38,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 3,
+        "stupefacenti": 5
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -649,7 +969,12 @@
       "lette": 204,
       "selezionate": 16,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 3
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -659,7 +984,12 @@
       "lette": 412,
       "selezionate": 13,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 4
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -669,7 +999,12 @@
       "lette": 466,
       "selezionate": 36,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 3
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -679,7 +1014,12 @@
       "lette": 161,
       "selezionate": 12,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -689,7 +1029,12 @@
       "lette": 339,
       "selezionate": 21,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "cityonelamezia.it",
@@ -699,7 +1044,12 @@
       "lette": 325,
       "selezionate": 18,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 4,
+        "incendi": 1,
+        "stupefacenti": 1
+      }
     },
     {
       "testata": "www.corrieredellacalabria.it",
@@ -709,7 +1059,12 @@
       "lette": 110,
       "selezionate": 6,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 2
+      }
     },
     {
       "testata": "www.corrieredilamezia.it",
@@ -719,7 +1074,12 @@
       "lette": 263,
       "selezionate": 12,
       "stato": "riscontro",
-      "errori": []
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 1,
+        "stupefacenti": 2
+      }
     }
   ]
 }

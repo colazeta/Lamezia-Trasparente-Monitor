@@ -50,7 +50,18 @@ class Archivi(unittest.TestCase):
         with TemporaryDirectory() as nome:
             cartella = Path(nome)
             self.assertEqual(esporta(esiti, OGGI, cartella), 0)
+            for info, _ in esiti:
+                self.assertEqual(info["temi"], {"furti": 1, "incendi": 0, "stupefacenti": 0})
             self.assertFalse((cartella / "revisione.json").exists())
             indice = json.loads((cartella / "indice.json").read_text())
             self.assertEqual(len(indice), 2)
             self.assertEqual(set(indice[0]), {"testata", "chiave", "pubblicata", "gia_citata"})
+
+    def test_sitemap_solo_per_scoperta(self):
+        from lametino import BASE, trova
+        lista = '<sitemapindex xmlns="urn:x"><sitemap><loc>' + BASE + '/sitemap_xml_1.xml</loc></sitemap></sitemapindex>'
+        pagina = '<urlset xmlns="urn:x"><url><loc>' + BASE + '/cronaca/furto-lamezia.html</loc><lastmod>2025-01-03</lastmod></url></urlset>'
+        dati = trova(lambda url: (lista if url.endswith("/sitemap.xml") else pagina).encode(), "2026-12-20")
+        self.assertEqual(set(dati["proposte"][0]), {"chiave", "ultima_modifica", "gia_citata"})
+        with self.assertRaises(ValueError):
+            trova(lambda url: lista.replace(BASE, "https://example.org").encode(), "2026-12-20")

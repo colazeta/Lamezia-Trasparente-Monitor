@@ -15,6 +15,8 @@ from urllib.robotparser import RobotFileParser
 from registro import EDIZIONE, LUOGO, REGOLE, ROMA, SenzaRedirect, indice, normalizza
 
 FONTI = ("www.corrieredilamezia.it", "cityonelamezia.it", "www.corrieredellacalabria.it", "www.lameziaterme.it")
+TEMI = {"furti": {"T01", "T02", "T03", "T04", "T05", "T06"},
+        "incendi": {"I02"}, "stupefacenti": {"D01", "D02", "D03"}}
 AGENTE = "LameziaTrasparente/1.0 (+https://lamezia-trasparente.pages.dev/cronaca/)"
 NOTI = {s["url"].replace("https://www.", "https://")
         for r in EDIZIONE["schede"] for s in r["evento"]["sources"]}
@@ -166,6 +168,9 @@ def acquisisci(host, periodi, oggi):
 def esporta(esiti, oggi, out, privato=False):
     out.mkdir(exist_ok=True, parents=True)
     verifiche = sorted([info for info, _ in esiti], key=lambda x: (x["mese"], x["testata"]))
+    for info, segnali in esiti:
+        info["temi"] = {tema: sum(not codici.isdisjoint(r["codici"]) for r in segnali)
+                        for tema, codici in TEMI.items()}
     articoli = {r["chiave"]: r for _, righe in esiti for r in righe}
     coda = collega(articoli.values())
     def salva(nome, dati):
@@ -190,6 +195,8 @@ if __name__ == "__main__":
     periodi = list(dict.fromkeys(args.mese or storico))
     if args.rotazione:
         periodi = list(dict.fromkeys([storico[-1], storico[oggi.toordinal() % max(1, len(storico)-1)]]))
+        if oggi.day == 1 and len(storico) > 1 and storico[-2] not in periodi:
+            periodi.append(storico[-2])
     if not set(periodi) <= set(storico):
         p.error("Periodo esterno all’archivio")
     with ThreadPoolExecutor(max_workers=4) as pool:

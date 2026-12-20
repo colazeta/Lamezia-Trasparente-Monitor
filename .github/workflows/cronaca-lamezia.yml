@@ -64,6 +64,13 @@ jobs:
             opzioni=()
           fi
           python3 scripts/cronaca/archivi.py --out "$RUNNER_TEMP/archivi" "${opzioni[@]}"
+      - name: Cerca altri riferimenti sul Lametino ogni domenica o su avvio manuale
+        if: always() && github.event_name != 'push'
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$(date -u +%u)" == 7 ]]; then
+            mkdir -p "$RUNNER_TEMP/archivi"
+            python3 scripts/cronaca/lametino.py --out "$RUNNER_TEMP/archivi/lametino.json"
+          fi
       - name: Conserva copertura e indice minimizzato anche con fonti parziali
         if: always()
         uses: actions/upload-artifact@v4
@@ -72,5 +79,6 @@ jobs:
           path: |
             ${{ runner.temp }}/archivi/indice.json
             ${{ runner.temp }}/archivi/cronacaSpoglio.json
+            ${{ runner.temp }}/archivi/lametino.json
           if-no-files-found: error
           retention-days: 14

@@ -60,7 +60,7 @@ function Grafico({ asse, serie, titolo, nota }: {
                 const prev = s.valori[i-1];
                 return <g key={asse[i]}>
                   {prev != null && <line x1={x(i-1)} x2={x(i)} y1={y(prev)} y2={y(v)}
-                    strokeDasharray={j === 0 ? undefined : j === 1 ? "6 3" : "2 3"} />}
+                    strokeDasharray={j === 0 ? undefined : j === 1 ? "6 3" : j === 2 ? "2 3" : "9 3 2 3"} />}
                   <circle cx={x(i)} cy={y(v)} r={i === attivo ? 5 : 3.3}
                     fill="hsl(var(--card))" />
                 </g>;
@@ -135,6 +135,10 @@ export function CoperturaArchivi() {
   const dati = indice.verifiche;
   const fonti = [...new Set(dati.map(v => v.testata))];
   const mesi = [...new Set(dati.map(v => v.mese))].sort();
+  const [fonte, cambiaFonte] = useState("www.corrieredilamezia.it");
+  const argomenti = [
+    ["furti", "Furti"], ["incendi", "Incendi"], ["stupefacenti", "Stupefacenti"],
+  ] as const;
   const etichette = mesi.map(m => mese(m) + " " + m.slice(0,4));
   const totali = (campo: "lette" | "selezionate") => numero(dati.reduce((n, r) => n + r[campo], 0));
   return (
@@ -143,8 +147,21 @@ export function CoperturaArchivi() {
       <p>Al {indice.al.split("-").reverse().join("/")} abbiamo esaminato titoli ed estratti di <strong>{totali("lette")} pubblicazioni</strong>.
         {" "}<strong>{totali("selezionate")}</strong> contengono riferimenti al territorio e parole del catalogo.
         La selezione automatica può includere repliche, fatti accaduti altrove e falsi positivi.
-        Questo quadro riguarda l’intero spoglio, indipendentemente dai filtri delle schede.</p>
-      <Grafico titolo="Pubblicazioni da esaminare per mese di uscita" asse={etichette}
+        Questo quadro confronta tre archivi, indipendentemente dai filtri delle schede. LameziaTerme.it e il Lametino sono fonti integrative, escluse da questi grafici. Il mese in corso è parziale.</p>
+      <div className="cr-series-controls">
+        <label>Archivio da esplorare
+          <select value={fonte} onChange={e => cambiaFonte(e.target.value)}>
+            {fonti.map(t => <option value={t} key={t}>{testate[t]}</option>)}
+          </select>
+        </label>
+      </div>
+      <Grafico titolo="Temi nella stampa locale" asse={etichette}
+        serie={argomenti.map(([campo, nome]) => ({ nome, valori: mesi.map(m => {
+          const r = dati.find(v => v.testata === fonte && v.mese === m);
+          return r?.stato === "riscontro" ? r.temi[campo] : null;
+        }) }))}
+        nota={"Articoli di " + testate[fonte] + " per mese di pubblicazione. Ogni articolo conta una volta per tema, anche se contiene più parole chiave dello stesso gruppo. I dati sono automatici e includono anche i semplici richiami."} />
+      <Grafico titolo="Pubblicazioni selezionate per mese di uscita" asse={etichette}
         serie={fonti.map(testata => ({ nome: testate[testata], valori: mesi.map(m => {
           const r = dati.find(v => v.mese === m && v.testata === testata);
           return r?.stato === "riscontro" ? r.selezionate : null;
