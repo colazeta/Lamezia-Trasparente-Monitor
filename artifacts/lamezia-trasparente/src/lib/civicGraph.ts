@@ -73,6 +73,7 @@ export interface CivicGraph {
 
 export type CivicGraphValidationCode =
   | "duplicate_node_id"
+  | "duplicate_edge_id"
   | "invalid_edge_relation"
   | "missing_edge_endpoint"
   | "missing_node_field";
@@ -227,6 +228,7 @@ export const buildCivicGraph = (input: CivicGraph): CivicGraphBuildResult => {
 
   const nodesById = new Map(nodes.map((node) => [node.id, node]));
   const edgesById = new Map<string, CivicEdge>();
+  const conflictingEdgeIds = new Set<string>();
 
   for (const edge of input.edges) {
     const normalizedEdge = normalizeEdge(edge);
@@ -253,8 +255,25 @@ export const buildCivicGraph = (input: CivicGraph): CivicGraphBuildResult => {
       continue;
     }
 
-    if (!edgesById.has(edgeId)) {
+    if (conflictingEdgeIds.has(edgeId)) continue;
+
+    const existing = edgesById.get(edgeId);
+    if (!existing) {
       edgesById.set(edgeId, { ...normalizedEdge, id: edgeId });
+    } else if (
+      existing.type !== normalizedEdge.type ||
+      existing.sourceId !== normalizedEdge.sourceId ||
+      existing.targetId !== normalizedEdge.targetId
+    ) {
+      // An identifier cannot describe two different relations. Do not retain
+      // either candidate or allow a later duplicate to restore it.
+      edgesById.delete(edgeId);
+      conflictingEdgeIds.add(edgeId);
+      issues.push({
+        code: "duplicate_edge_id",
+        reason: "One civic edge identifier refers to different relations.",
+        edgeId,
+      });
     }
   }
 

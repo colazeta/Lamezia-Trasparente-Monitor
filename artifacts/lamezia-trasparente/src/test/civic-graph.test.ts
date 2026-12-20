@@ -222,6 +222,51 @@ describe("buildCivicGraph", () => {
     ]);
   });
 
+  it.each([false, true])(
+    "excludes conflicting edge identifiers regardless of input order (reverse=%s)",
+    (reverse) => {
+      const first: CivicGraph["edges"][number] = {
+        id: "shared-edge",
+        type: "participates_in",
+        sourceId: "Persona Demo",
+        targetId: "Seduta Demo",
+        verificationStatus: "partial",
+      };
+      const second: CivicGraph["edges"][number] = {
+        id: "Shared Edge",
+        type: "vote_cast_by",
+        sourceId: "Votazione Demo",
+        targetId: "Persona Demo",
+        verificationStatus: "to_verify",
+      };
+      const candidates = reverse ? [second, first] : [first, second];
+      const result = buildCivicGraph({
+        nodes: baseNodes,
+        edges: [
+          ...candidates,
+          first,
+          {
+            type: "topic_relates_to_act",
+            sourceId: "Tema Demo",
+            targetId: "Atto Demo",
+          },
+        ],
+      });
+
+      expect(result.ok).toBe(false);
+      expect(result.issues).toEqual([
+        expect.objectContaining({
+          code: "duplicate_edge_id",
+          edgeId: "shared-edge",
+        }),
+      ]);
+      expect(result.graph.edges).toEqual([
+        expect.objectContaining({ type: "topic_relates_to_act" }),
+      ]);
+      expect(getBidirectionalRelations(result.graph, "Persona Demo")).toEqual([]);
+    },
+  );
+
   it("does not mutate caller-provided input", () => {
     const input: CivicGraph = {
       nodes: [
