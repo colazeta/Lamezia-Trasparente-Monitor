@@ -78,7 +78,7 @@ export function ContractsPublicSnapshot() {
       <p>Il registro non è disponibile. Questa copia del {formatDateTime(snapshot.generatedAt)} include {snapshot.rows.length} CIG delle fonti pubbliche integrate. Non è un elenco completo di tutti i contratti.</p>
       <div>
         <label htmlFor="contratti-copia-query">Cerca per CIG o oggetto</label>
-        <Input id="contratti-copia-query" type="search" value={query} onChange={(event) => {
+        <Input id="contratti-copia-query" className="min-h-11" type="search" value={query} onChange={(event) => {
           setQuery(event.target.value);
           setLimit(PAGE_SIZE);
         }} />
@@ -92,11 +92,11 @@ export function ContractsPublicSnapshot() {
         ))}
       </ul>
       {results.length > limit && (
-        <Button type="button" variant="outline" onClick={() => setLimit(limit + PAGE_SIZE)}>Mostra altri risultati</Button>
+        <Button type="button" variant="outline" className="min-h-11" onClick={() => setLimit(limit + PAGE_SIZE)}>Mostra altri risultati</Button>
       )}
       <p className="flex flex-wrap gap-4">
-        <a className="underline" href={BDNCP_APPALTI_URL}>Consulta ANAC per i dettagli</a>
-        <a className="underline" href={href} download>Scarica la copia (JSON)</a>
+        <a className="inline-flex min-h-11 items-center underline" href={BDNCP_APPALTI_URL}>Consulta ANAC per i dettagli</a>
+        <a className="inline-flex min-h-11 items-center underline" href={href} download>Scarica la copia (JSON)</a>
       </p>
     </section>
   );

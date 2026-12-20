@@ -1702,6 +1702,33 @@ try {
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
+
+  await request(`${session}/url`, "POST", { url: app + "/contratti/" });
+  const contractSearch = "#contratti-copia-query";
+  const contractCopy = 'section[aria-labelledby="contratti-copia-titolo"]';
+  await until("Public contract snapshot in the static build", () => has(contractSearch));
+  await checkLayout(contractSearch);
+  assert.equal(await run(`
+    const copy = document.querySelector(arguments[0]);
+    return copy.innerText.includes("Questa copia del") &&
+      copy.innerText.includes("Non è un elenco completo") &&
+      [...copy.querySelectorAll("a")].some(link =>
+        link.href.startsWith("https://") && link.innerText.includes("ANAC"));
+  `, [contractCopy]), true, "The snapshot must state its date, scope and official source");
+  await tap(contractSearch);
+  const contractInput = await request(`${session}/element`, "POST",
+    { using: "css selector", value: contractSearch });
+  const contractInputId = contractInput["element-6066-11e4-a52e-4f735466cecf"];
+  assert.ok(contractInputId, "Requires a real search input");
+  await request(`${session}/element/${contractInputId}/value`, "POST", { text: "B63A87D3EA" });
+  await until("Exact Nike CIG in the public snapshot", () => run(`
+    const copy = document.querySelector(arguments[0]);
+    const rows = copy.querySelectorAll("li");
+    return rows.length === 1 && rows[0].querySelector("code")?.textContent === "B63A87D3EA" &&
+      copy.querySelector('[role="status"]')?.textContent === "1 risultato";
+  `, [contractCopy]));
+  console.log("Mobile Chrome 390px: dated public contract snapshot, official source and exact CIG search with a touch target.");
+
   await request(session, "DELETE");
   session = undefined;
   const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
