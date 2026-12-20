@@ -1746,6 +1746,27 @@ try {
   `, [contractCopy]));
   console.log("Mobile Chrome 390px: dated public contract snapshot, official source and exact CIG search with a touch target.");
 
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
+  const pnrrHeader = ".pnrr-heading";
+  const regisLink = pnrrHeader + ' a[href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"]';
+  await until("PNRR heading and search", async () =>
+    await has(pnrrHeader + " h1") && await has(pnrrHeader + ' a[href="#pnrr-filters"]'));
+  const usingOlderOpenCup = await run(`
+    return document.querySelector(arguments[0]).innerText.includes("Il controllo non ha restituito dati più recenti.");
+  `, [pnrrHeader]);
+  assert.equal(await has(regisLink), usingOlderOpenCup, "Show ReGiS only when OpenCUP uses an earlier acquisition");
+  if (usingOlderOpenCup) {
+    await checkLayout(regisLink);
+    assert.equal(await run(`
+      const link = document.querySelector(arguments[0]);
+      const bounds = link.getBoundingClientRect();
+      return bounds.top >= 0 && bounds.bottom <= innerHeight &&
+        link.target === "_blank" && link.relList.contains("noopener") &&
+        link.parentElement.innerText.includes("non aggiorna le schede OpenCUP");
+    `, [regisLink]), true, "Source link and limitation must be reachable from the first view");
+    console.log("Mobile Chrome 390px: ReGiS source link in first view, separate from OpenCUP, without horizontal overflow.");
+  }
+
   await request(session, "DELETE");
   session = undefined;
   const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
