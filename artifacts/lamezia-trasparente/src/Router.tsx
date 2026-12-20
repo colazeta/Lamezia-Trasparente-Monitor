@@ -268,7 +268,7 @@ export function Router() {
                 path="/cronaca"
                 component={Cronaca}
                 title="Cronaca di Lamezia · Archivio per episodio"
-                description="Consulta le notizie di cronaca a Lamezia Terme dal 2026 per periodo e tipologia. Ogni scheda riunisce le fonti e gli eventuali sviluppi."
+                description="Consulta le notizie di cronaca a Lamezia Terme dal 2025 per periodo e tipologia. Ogni scheda riunisce le fonti e gli eventuali sviluppi."
               />
               <PublicRouteWithMeta
                 path="/legalita/timeline"

@@ -210,7 +210,7 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   },
   {
     path: "/cronaca",
-    rationale: "Rassegna cittadina dal 2026 con periodo, tipologie e fonti per episodio. Copertura parziale.",
+    rationale: "Rassegna cittadina dal 2025 con periodo, tipologie e fonti per episodio. Copertura parziale.",
   },
   {
     path: "/legalita/trame-festival",
