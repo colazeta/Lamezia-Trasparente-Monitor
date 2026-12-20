@@ -179,6 +179,27 @@ export function periodo(e: Episodio) {
     : start.slice(0, 7);
 }
 
+// An interval spanning two months belongs only to the separate interval row.
+export function coperturaMensile(items: Episodio[], aggiornato: string) {
+  const gruppi = new Map<string, Episodio[]>();
+  const anno = Number(aggiornato.slice(0, 4));
+  const mesi = (anno - 2026) * 12 + Number(aggiornato.slice(5, 7));
+  for (let i = 0; i < mesi; i++) {
+    const chiave = new Date(Date.UTC(2026, i, 1)).toISOString().slice(0, 7);
+    gruppi.set(chiave, []);
+  }
+  for (const e of items) {
+    const chiave = periodo(e);
+    if (!gruppi.has(chiave)) gruppi.set(chiave, []);
+    gruppi.get(chiave)!.push(e);
+  }
+  return Array.from(gruppi, ([chiave, episodi]) => ({
+    chiave,
+    schede: episodi.length,
+    articoli: numeroArticoli(episodi),
+  }));
+}
+
 function normalizza(s: string) {
   return s
     .toLowerCase()

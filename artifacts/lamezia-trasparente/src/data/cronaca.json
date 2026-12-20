@@ -536,6 +536,82 @@
     },
     {
       "codici": [
+        "T08",
+        "E03"
+      ],
+      "evento": {
+        "event_id": "01a294b1-8a0a-75c7-b8c2-74a41e4f9a7e",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "continuous_episode",
+        "title": "Coltivazioni su un’area del demanio marittimo",
+        "summary": "Durante i controlli del 7 e 8 luglio sul litorale di Lamezia, il gruppo interforze ha rilevato coltivazioni su circa 26.000 m² di demanio. Le contestazioni riguardano l’occupazione senza titolo e i vincoli paesaggistici. Le date indicano il sopralluogo. Non è noto quando sia iniziata la coltivazione.",
+        "temporal": {
+          "start": "2026-07-07",
+          "end": "2026-07-08",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294b1-8a0a-75d2-b70e-82b9e6bc3d1f",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          },
+          {
+            "offence_instance_id": "01a294b1-8a0a-78de-ad10-fb4791005e92",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294b1-8a0a-7035-9c90-28dfd531da78",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/07/15/occupata-abusivamente-per-coltivare-cipolle-sequestrata-unarea-da-26-mila-metri-quadrati-a-lamezia-terme/",
+            "published_at": "2026-07-15"
+          },
+          {
+            "source_id": "01a294b1-8a0a-710a-a9e0-0b913a1f75db",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-sequestrati-26mila-metri-quadrati-area-demaniale-coltivati-cipolle/",
+            "published_at": "2026-07-15"
+          },
+          {
+            "source_id": "01a294b1-8a0a-7255-96e3-cfda521f3c5a",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/07/15/lamezia-controlli-interforze-sul-litorale-lametino-sequestro-di-un-terreno-demaniale-adibito-a-coltivazione/",
+            "published_at": "2026-07-15"
+          },
+          {
+            "source_id": "01a294b1-8a0a-729f-8877-2499e7c26026",
+            "source_type": "press_secondary",
+            "url": "https://www.lacnews24.it/cronaca/lamezia-terme-sequestrati-26mila-metri-quadrati-di-demanio-marittimo-occupati-abusivamente-da-unazienda-agricola-j66i2u4b",
+            "published_at": "2026-07-15"
+          }
+        ],
+        "quality": {
+          "source_count": 4,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:23:12+00:00",
+        "procedural_summary": "Il 14 luglio il giudice ha convalidato il sequestro preventivo dell’area."
+      }
+    },
+    {
+      "codici": [
         "I02"
       ],
       "evento": {
@@ -825,6 +901,62 @@
           "privacy_review": "passed"
         },
         "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "G01"
+      ],
+      "evento": {
+        "event_id": "01a294b1-8a0b-7d95-b22a-1a738ac5dc51",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "continuous_episode",
+        "title": "False comunicazioni di polizia alle gioiellerie",
+        "summary": "Il 10 dicembre la Questura di Catanzaro ha segnalato una campagna di email fraudolente in corso a Lamezia Terme. I messaggi simulavano atti di polizia giudiziaria. La data si riferisce alla segnalazione. Le fonti non precisano il numero degli invii né riportano perdite economiche.",
+        "temporal": {
+          "start": "2026-12-10",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294b1-8a0b-7aa5-af14-33037ad7045f",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294b1-8a0b-7309-8a29-2ea143909d51",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2026_12_10/lamezia-terme-false-e-mail-a-nome-della-polizia-di-stato-nel-mirino-le-gioiellerie-lallarme-della-questura_69074/",
+            "published_at": "2026-12-10"
+          },
+          {
+            "source_id": "01a294b1-8a0b-7461-95d0-55dbda14781c",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-false-email-alle-gioiellerie-truffatori-si-spacciano-per-la-polizia.html",
+            "published_at": "2026-12-10"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:23:12+00:00"
       }
     }
   ]
