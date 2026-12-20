@@ -465,7 +465,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/cronaca",
         label: "Cronaca di Lamezia",
-        description: "Notizie dal 2026 raccolte per episodio, con fonti e sviluppi.",
+        description: "Notizie dal 2025 raccolte per episodio, con fonti e sviluppi.",
         icon: FileText,
         state: "available",
         visibility: "primary",

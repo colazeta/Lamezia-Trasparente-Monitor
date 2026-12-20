@@ -958,6 +958,589 @@
         },
         "updated_at": "2026-12-20T18:23:12+00:00"
       }
+    },
+    {
+      "codici": [
+        "R01"
+      ],
+      "evento": {
+        "event_id": "01a294cb-5ce2-785a-bd64-c264dbb5eb54",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Rapina di una collana in centro",
+        "summary": "Una persona ha raccontato alla polizia di essere stata minacciata con una bottiglia e derubata della collana mentre tornava all’auto. Le fonti collocano l’intervento in piazza Mercato Vecchio poco dopo mezzanotte. L’ora della rapina resta incerta.",
+        "temporal": {
+          "start": "2025-01-18",
+          "precision": "bounded_interval",
+          "end": "2025-01-19"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294cb-5ce2-7d9e-84b3-40776210509d",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294cb-5ce2-7cac-a1f2-0ab3782650d1",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-arrestato-dalla-polizia-giovane-autore-di-rapina.html",
+            "published_at": "2025-01-24"
+          },
+          {
+            "source_id": "01a294cb-5ce2-79e8-8208-cd96010e168d",
+            "source_type": "press_secondary",
+            "url": "https://cn24tv.it/news/lo-minaccia-con-una-bottiglia-di-vetro-e-gli-scippa-la-collana-d-oro-arrestato/",
+            "published_at": "2025-01-24"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:51:25+00:00"
+      }
+    },
+    {
+      "codici": [
+        "V03",
+        "L06"
+      ],
+      "evento": {
+        "event_id": "01a294cb-5ce2-703e-83e4-6fb966c8efb6",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Scontri tra tifosi a Sambiase",
+        "summary": "Durante i festeggiamenti per la promozione della Vigor Lamezia, gruppi delle due tifoserie cittadine si sarebbero affrontati in strada. Gli articoli del 2026 riguardano lo stesso episodio.",
+        "temporal": {
+          "start": "2025-04-06",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294cb-5ce2-7d7d-b9f4-6430572fd5c8",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          },
+          {
+            "offence_instance_id": "01a294cb-5ce2-771a-b10f-e7478f6d5536",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294cb-5ce2-758e-83e3-7da7c0da23d2",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-scontri-tra-tifosi-sambiase-vigor-sei-daspo-fino-5-anni/",
+            "published_at": "2026-06-26"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7187-b53e-e72b8bddddd3",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2025/04/07/rissa-a-festa-promozione-squadra-in-serie-d-accertamenti-dei-cc_8027bace-5838-4631-afe8-bed8ee0a8c08.html",
+            "published_at": "2025-04-07"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7abd-8f41-f740f6d749b9",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/03/14/lamezia-guerriglia-tra-tifosi-vigor-e-sambiase-chiuse-le-indagini-per-9-persone/",
+            "published_at": "2026-03-14"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7aca-9b84-4b1af33c9adc",
+            "source_type": "press_secondary",
+            "url": "https://cn24tv.it/news/calcio-scontri-tra-i-tifosi-di-sambiase-e-lamezia-indagano-i-carabinieri/",
+            "published_at": "2025-04-07"
+          }
+        ],
+        "quality": {
+          "source_count": 4,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:51:25+00:00",
+        "procedural_summary": "Nel 2026 le testate riferiscono la chiusura delle indagini preliminari e sei DASPO."
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a294cb-5ce2-7067-b099-03c265dadc0a",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Incendio in un laboratorio di pasticceria",
+        "summary": "I vigili del fuoco sono intervenuti intorno alle 2.30 in piazza Fiorentino. Un secondo incendio ha interessato più tardi un’altra attività, censita a parte.",
+        "temporal": {
+          "start": "2025-05-17",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294cb-5ce2-7cc0-af89-7cbe19ea88fe",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294cb-5ce2-7d43-b6b5-71870cb5a159",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2025/05/17/incendi-in-due-negozi-a-lamezia-terme-indagini-sulle-cause_5ae6011d-6900-4d09-b45c-a4bdf370188c.html",
+            "published_at": "2025-05-17"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7370-8c47-ba6a5223e786",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-incendio-in-laboratorio-di-pasticceria-e-parrucchieria-indagano-i-carabinieri.html",
+            "published_at": "2025-05-17"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7d98-91f6-6276855bcebd",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-tre-arresti-per-gli-incendi-a-due-attivita-commerciali-avvenuti-a-maggio.html",
+            "published_at": "2025-10-23"
+          },
+          {
+            "source_id": "01a294cb-5ce2-74c2-a59d-dac033243225",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/incendio-in-due-negozi-a-lamezia-per-un-indagato-procedimento-riparte-da-indagini-preliminari.html",
+            "published_at": "2026-02-09"
+          }
+        ],
+        "quality": {
+          "source_count": 4,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:51:25+00:00",
+        "procedural_summary": "Tre arresti riferiti a ottobre. A febbraio 2026, per un imputato, il giudice ha restituito gli atti al PM."
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a294cb-5ce2-78d4-b5b8-556d27a04439",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Incendio in un salone di parrucchiere",
+        "summary": "Poco dopo le 3 le fiamme hanno interessato l’ingresso e la vetrina del salone. Le fonti indicano piazze diverse, Armando Diaz e 5 Dicembre. La posizione resta da verificare.",
+        "temporal": {
+          "start": "2025-05-17",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294cb-5ce2-70a1-b33e-5f64e82ffaa9",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294cb-5ce2-7d43-b6b5-71870cb5a159",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2025/05/17/incendi-in-due-negozi-a-lamezia-terme-indagini-sulle-cause_5ae6011d-6900-4d09-b45c-a4bdf370188c.html",
+            "published_at": "2025-05-17"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7370-8c47-ba6a5223e786",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-incendio-in-laboratorio-di-pasticceria-e-parrucchieria-indagano-i-carabinieri.html",
+            "published_at": "2025-05-17"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7d98-91f6-6276855bcebd",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-tre-arresti-per-gli-incendi-a-due-attivita-commerciali-avvenuti-a-maggio.html",
+            "published_at": "2025-10-23"
+          },
+          {
+            "source_id": "01a294cb-5ce2-74c2-a59d-dac033243225",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/incendio-in-due-negozi-a-lamezia-per-un-indagato-procedimento-riparte-da-indagini-preliminari.html",
+            "published_at": "2026-02-09"
+          }
+        ],
+        "quality": {
+          "source_count": 4,
+          "has_source_conflict": true,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:51:25+00:00",
+        "procedural_summary": "Tre arresti riferiti a ottobre. A febbraio 2026, per un imputato, il giudice ha restituito gli atti al PM."
+      }
+    },
+    {
+      "codici": [
+        "V01",
+        "P05"
+      ],
+      "evento": {
+        "event_id": "01a294cb-5ce2-70aa-b57e-66dc7d1b5ebd",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Aggressione durante una lite in piazza Mazzini",
+        "summary": "Le cronache riferiscono che un agente sarebbe stato aggredito mentre la polizia interveniva per una lite in piazza. Le testate riportano un fermo in attesa di convalida.",
+        "temporal": {
+          "start": "2025-08-02",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294cb-5ce2-7800-84c8-faf3927986d9",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          },
+          {
+            "offence_instance_id": "01a294cb-5ce2-7aba-8d2b-10b74d39dabb",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294cb-5ce2-706d-ae54-aec5384480e3",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-lite-in-piazza-mazzini-un-fermo-eseguito-dalla-polizia-in-attesa-di-convalida.html",
+            "published_at": "2025-08-03"
+          },
+          {
+            "source_id": "01a294cb-5ce2-763e-a9d9-6dbe4f5535c5",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2025/08/03/lite-in-piazza-mazzini-interviene-la-polizia-un-fermo-in-attesa-di-convalida/",
+            "published_at": "2025-08-03"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:51:25+00:00"
+      }
+    },
+    {
+      "codici": [
+        "T02"
+      ],
+      "evento": {
+        "event_id": "0192a200-0000-7001-8000-000000000001",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Furto di offerte parrocchiali",
+        "summary": "Secondo la polizia, da un’abitazione sono stati sottratti circa 28.000 euro provenienti in gran parte da offerte. Le fonti datano il furto al 9 ottobre 2025.",
+        "temporal": {
+          "start": "2025-10-09",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294cb-5ce2-7e61-b2ea-a0ae2ae0727d",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294cb-5ce2-7d97-a93b-4c1afc0874f1",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/06/27/furto-di-offerte-in-parrocchia-per-28mila-euro-un-arresto_c7017d12-3c7c-47a8-bd90-b08cd0dcb9d5.html",
+            "published_at": "2026-06-27"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7994-ac9e-19b313a762be",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2026_06_27/lamezia-terme-arrestato-il-presunto-autore-del-furto-da-28-000-euro-nella-parrocchia-san-giovanni-calabria_64169/",
+            "published_at": "2026-06-27"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7cd9-80bf-ec2f2753a719",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-polizia-arresta-53enne-per-furto-di-circa-28mila-euro-nella-parrocchia-san-giovanni-calabria.html",
+            "published_at": "2026-06-27"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:51:25+00:00",
+        "procedural_summary": "A giugno 2026 le testate hanno riferito un arresto."
+      }
+    },
+    {
+      "codici": [
+        "T01",
+        "I01"
+      ],
+      "evento": {
+        "event_id": "01a294cb-5ce2-738b-ba6d-69e74e1c815a",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Intrusione e danni al distretto sanitario",
+        "summary": "Le cronache descrivono un’effrazione notturna in piazza Borelli. Sono stati danneggiati un distributore di bevande e il dispositivo per la gestione delle code. Non è chiaro se sia stato sottratto denaro.",
+        "temporal": {
+          "start": "2025-11-18",
+          "precision": "bounded_interval",
+          "end": "2025-11-19"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294cb-5ce2-7404-a58c-32ee2fbb136f",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          },
+          {
+            "offence_instance_id": "01a294cb-5ce2-7c77-b500-37244b3ba48c",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294cb-5ce2-79d8-be05-7c1efa52d657",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-furto-con-scasso-al-distretto-sanitario-di-piazza-borelli-danneggiati-distributore-e-totem.html",
+            "published_at": "2025-11-19"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7982-985e-5f8edd607949",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2025/11/19/lamezia-nella-notte-furto-al-distretto-sanitario-di-piazza-borelli/",
+            "published_at": "2025-11-19"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:51:25+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a294cb-5ce2-7bc5-95eb-8616bf0b46e4",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Escavatore incendiato a San Teodoro",
+        "summary": "Nelle prime ore del mattino è andato a fuoco un mezzo utilizzato nel cantiere di riqualificazione del rione. Le dichiarazioni riportate dalle testate ipotizzano un’intimidazione. Il movente resta da accertare.",
+        "temporal": {
+          "start": "2025-12-07",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294cb-5ce2-7dbb-b6a1-8bb04a339439",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294cb-5ce2-7f1f-8bdb-c0c8f66815bf",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/12/07/lamezia-escavatore-dato-alle-fiamme-a-san-teodoro-ferraro-s-p-a-non-arretra-di-un-passo/",
+            "published_at": "2025-12-07"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7cda-8bb4-5c052f2fa8d9",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-atto-intimidatorio-contro-i-lavori-pinqua-a-san-teodoro-bruciato-un-escavatore.html",
+            "published_at": "2025-12-07"
+          },
+          {
+            "source_id": "01a294cb-5ce2-79f5-8072-3fda92009403",
+            "source_type": "press_secondary",
+            "url": "https://www.lacnews24.it/cronaca/nuova-intimidazione-a-lamezia-incendiato-escavatore-il-sindaco-attracco-al-desiderio-di-riscatto-della-citta-hyir0gka",
+            "published_at": "2025-12-07"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:51:25+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a294cb-5ce2-7987-963e-10b5131bb835",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Incendio in un edificio di viale San Bruno",
+        "summary": "Le fiamme hanno interessato un locale commerciale e l’edificio sovrastante. I vigili del fuoco hanno soccorso le persone rimaste nello stabile. La scheda documenta il rogo senza attribuirne la causa.",
+        "temporal": {
+          "start": "2025-12-31",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294cb-5ce2-7fc9-b882-643112649802",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294cb-5ce2-7571-becc-758a313e102d",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-incendio-in-via-san-bruno-famiglia-salvata-dai-vigili-del-fuoco.html",
+            "published_at": "2025-12-31"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7118-8ac8-471d2bb33a35",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/05/27/incendio-nel-negozio-a-lamezia-prosciolto-il-commerciante-non-ha-commesso-il-fatto/",
+            "published_at": "2026-05-27"
+          },
+          {
+            "source_id": "01a294cb-5ce2-7252-95e0-52e5aa65e61b",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-in-fiamme-edificio-in-via-san-bruno-nel-dicembre-2025-prosciolto-lunico-imputato.html",
+            "published_at": "2026-05-28"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:51:25+00:00",
+        "procedural_summary": "A maggio 2026 il giudice ha prosciolto l’unico imputato per non aver commesso il fatto."
+      }
     }
   ]
 }

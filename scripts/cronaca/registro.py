@@ -22,7 +22,7 @@ VOCI = CATALOGO["voci"]
 EDIZIONE = json.loads((DATI / "cronaca.json").read_text(encoding="utf-8"))
 IMPRONTA = "ecdafb5d9e672c660951b84b8b1b05be299c3bcbf4cd39670ab5636f248fdba4"
 FEED = ("www.lameziaterme.it", "www.corrieredilamezia.it", "www.lameziainforma.it", "cityonelamezia.it")
-INIZIO = date(2026, 1, 1)
+INIZIO = date(2025, 1, 1)
 
 
 def verifica(originale=None):
@@ -63,6 +63,9 @@ def verifica(originale=None):
         for fonte in e["sources"]:
             fonti.add(fonte["url"])
             editori.add(urlsplit(fonte["url"]).hostname)
+    luoghi = json.loads((DATI / "cronacaLuoghi.json").read_text(encoding="utf-8"))
+    if set(luoghi) != ids or any(not isinstance(k, str) or not k for k in luoghi.values()):
+        raise ValueError("Verificare il raccordo geografico degli episodi")
     return dict(episodi=len(ids), articoli=len(fonti), testate=len(editori),
                 codici_utilizzati=len(classificazioni), tipologie=len(VOCI),
                 famiglie=len({v["famiglia"] for v in VOCI}))
