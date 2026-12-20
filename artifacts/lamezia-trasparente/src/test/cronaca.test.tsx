@@ -15,6 +15,7 @@ import {
   filtra,
   leggiArchivio,
   numeroArticoli,
+  serieStorica,
   voci,
   vuoti,
 } from "@/lib/cronaca";
@@ -247,5 +248,39 @@ describe("Territorio e statistiche", () => {
     expect(pannello.querySelector("dd")?.textContent).toBe(String(risultati.length));
     expect(pannello.querySelectorAll("dd")[1].textContent).toBe(String(numeroArticoli(risultati)));
     expect(screen.getAllByRole("article")).toHaveLength(Math.min(15, risultati.length));
+  });
+});
+
+describe("Serie temporali della rassegna", () => {
+  it("riassegna un intervallo solo se interamente contenuto nel trimestre", () => {
+    const auto = archivio!.find(e => e.temporal.start === "2026-08-31")!;
+    const mensile = serieStorica([auto], "2026-12", 1);
+    expect(mensile.righe).toHaveLength(24);
+    expect(mensile.esclusi).toBe(1);
+    expect(mensile.righe.flatMap(r => r.eventi)).toHaveLength(0);
+    const trimestri = serieStorica([auto], "2026-12", 3, "2026");
+    expect(trimestri.righe).toHaveLength(4);
+    expect(trimestri.righe[2].eventi).toEqual([auto]);
+    expect(trimestri.esclusi).toBe(0);
+  });
+
+  it("riconcilia schede e periodi senza duplicare i codici multipli", () => {
+    for (const passo of [1, 3] as const) {
+      const { righe, esclusi } = serieStorica(archivio!, archivio!.map(e => e.updated_at).sort().at(-1)!, passo);
+      expect(righe.flatMap(r => r.eventi).length + esclusi).toBe(archivio!.length);
+    }
+  });
+
+  it("aggiorna i grafici e mantiene separato lo spoglio", () => {
+    render(<Cronaca />);
+    fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
+    const intervallo = screen.getByRole("combobox", { name: "Intervallo" });
+    fireEvent.change(intervallo, { target: { value: "1" } });
+    fireEvent.change(screen.getByLabelText("Periodo del fatto"), { target: { value: "2025" } });
+    const scelta = screen.getByLabelText("Periodo · Episodi nel tempo");
+    expect(scelta.querySelectorAll("option")).toHaveLength(12);
+    expect(screen.getByText("Spoglio degli archivi")).toBeTruthy();
+    fireEvent.change(screen.getByRole("combobox", { name: "Fenomeno da confrontare" }), { target: { value: "Rapine" } });
+    expect(screen.getByText(/Rapine \(R01, R02\)/)).toBeTruthy();
   });
 });

@@ -390,7 +390,7 @@ export function Cronaca() {
             </button>
           ))}
         </div>
-        {vista === "Statistiche" && <Statistiche items={risultati} />}
+        {vista === "Statistiche" && <Statistiche items={risultati} fino={aggiornato} filtro={f.mese} />}
         {vista === "Mappa" && (
           <Suspense fallback={<p role="status">Caricamento della mappa…</p>}>
             <Mappa items={filtra(archivio, { ...f, luogo: "" })} selezione={f.luogo}

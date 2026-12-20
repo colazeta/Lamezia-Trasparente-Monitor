@@ -14,6 +14,14 @@ const comune: Luogo = {
 };
 export const luoghi: Record<string, Luogo> = {
   comune,
+  nicotera: { id: "anncsu:1245418", nome: "Corso Giovanni Nicotera", livello: "Strada", bounds: [[38.966, 16.315], [38.976, 16.322]] },
+  marconi: { id: "anncsu:1245459", nome: "Viale Guglielmo Marconi", livello: "Strada", bounds: [[38.964, 16.282], [38.973, 16.315]] },
+  maggio: { id: "anncsu:1245486", nome: "Viale Primo Maggio", livello: "Strada", bounds: [[38.968, 16.319], [38.975, 16.323]] },
+  miceli: { id: "anncsu:1245828", nome: "Via Salvatore Miceli", livello: "Strada", bounds: [[38.964, 16.307], [38.972, 16.314]] },
+  settembre: { id: "anncsu:1246068", nome: "Via XX Settembre", livello: "Strada", bounds: [[38.966, 16.318], [38.973, 16.322]] },
+  piave: { id: "anncsu:1245744", nome: "Via Piave", livello: "Strada", bounds: [[38.968, 16.318], [38.973, 16.322]] },
+  fusco: { id: "anncsu:1245975", nome: "Via Tommaso Maria Fusco", livello: "Strada", bounds: [[38.966, 16.32], [38.973, 16.325]] },
+  ospedale: { id: "edificio:ospedale-giovanni-paolo-ii", nome: "Zona dell’ospedale Giovanni Paolo II", livello: "Zona", bounds: [[38.954, 16.295], [38.963, 16.306]] },
   industriale: { id: "area:industriale-papa", nome: "Area industriale Papa Benedetto XVI", livello: "Zona", bounds: [[38.8537264, 16.2256094], [38.8739096, 16.2603561]] },
   ippolito: { id: "anncsu:1245903", nome: "Via Saverio D’Ippolito", livello: "Strada", bounds: [[38.955, 16.301], [38.96, 16.305]] },
   nicastro: { id: "quartiere:nicastro", nome: "Nicastro", livello: "Zona", bounds: [[38.9678, 16.3075], [38.9838, 16.3295]] },

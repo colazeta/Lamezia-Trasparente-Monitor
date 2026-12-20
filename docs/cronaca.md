@@ -56,3 +56,18 @@ node scripts/architecture/renderConceptualCatalog.mjs
 pnpm run typecheck
 pnpm run build
 ```
+
+## Archivi e serie storiche · [#2391](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2391)
+
+Lo script `scripts/cronaca/archivi.py` consulta gli indici pubblici WordPress di Corriere di Lamezia, City One, LameziaTerme.it e Corriere della Calabria. Per la testata regionale limita la ricerca a «Lamezia». Per il primo quadro sono incluse le tre testate con tutte le finestre interrogate. LameziaTerme.it resta integrativa durante il recupero delle pagine mancanti. Per City One i primi due mesi del 2025 restituiscono zero documenti. LameziaInforma non è inclusa nello spoglio retrospettivo per indisponibilità dell’accesso automatico. Calabria7 (calabria7.news) è una fonte supplementare letta manualmente, come il Lametino e le altre testate citate nelle schede. Non tutte le pubblicazioni citate figurano negli indici consultati.
+
+Si interrogano solo metadati accessibili pubblicamente per selezionare rinvii da leggere, rispettando le direttive robots e i limiti d’accesso. Nessuna licenza di ripubblicazione è presunta. Non distribuire testi, titoli originali o l’elenco delle ipotesi. Riesaminare condizioni e accessibilità prima di estendere l’acquisizione. L’azione giornaliera delle 03:17 UTC e i push pertinenti esaminano il mese aperto e uno storico a rotazione. L’avvio manuale riesamina l’intera serie dal gennaio 2025. I feed restano su ciclo di sei ore. I risultati minimizzati restano artefatti per 14 giorni senza scritture automatiche sul sito.
+
+```sh
+python3 scripts/cronaca/archivi.py --out /tmp/cronaca-indici
+python3 scripts/cronaca/archivi.py --mese 2025-05 --mese 2025-06 --privato --out /tmp/cronaca-lettura
+```
+
+Per ogni mese locale si verificano totale dichiarato, pagine, ID e link distinti. Un errore mantiene le letture utili e segnala esplicitamente la lacuna. L’indice può cambiare nel tempo. Lo script cerca sia il territorio sia almeno una voce del catalogo nel titolo o nell’estratto. Può perdere notizie che citano il luogo solo nel corpo e segnalare fatti di altri comuni. Nella coda privata si propongono confronti fra testate diverse entro tre giorni con codice in comune e almeno due parole significative condivise nel titolo (Jaccard ≥ 0,20). Nessuna fusione automatica. Verificare anche i casi senza confronti e i resoconti cumulativi. Più fonti possono riprendere lo stesso comunicato. Usare l’ID WordPress per leggere la fonte e confrontare il testo con le schede.
+
+Per aggiornare `cronacaSpoglio.json` mantenere una sola riga per coppia testata e mese. Integrare le finestre controllate conservando lo storico, senza sostituire dati completi con risultati parziali. Verificare eventuali cali a ritroso e i mesi vuoti. Il campo `al` indica l’ultimo aggiornamento, non la data degli eventi. Il grafico sulle pubblicazioni usa solo finestre con riscontro positivo sul totale dei documenti. Le serie sulle schede usano data del fatto o del riscontro. Nella zona ospedaliera si usa una finestra ampia attorno al riferimento di `geo-landmarks.ts`. Un conflitto solo di data non annulla un luogo concorde. Per ciascuna serie si conta ogni episodio una volta. Si omettono gli intervalli fuori da un singolo periodo e si riportano gli esclusi. Le serie non sono additive e la selezione delle schede resta incompleta.

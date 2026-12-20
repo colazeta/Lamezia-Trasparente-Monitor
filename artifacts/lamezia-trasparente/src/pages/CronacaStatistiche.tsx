@@ -1,3 +1,4 @@
+import { SerieEpisodi, CoperturaArchivi } from "./CronacaSerie";
 import { annoDelFatto, distribuzione, numeroArticoli, type Episodio } from "@/lib/cronaca";
 
 function Barre({ titolo, righe, totale }: {
@@ -20,7 +21,7 @@ function Barre({ titolo, righe, totale }: {
   );
 }
 
-export function Statistiche({ items }: { items: Episodio[] }) {
+export function Statistiche({ items, fino, filtro }: { items: Episodio[]; fino: string; filtro: string }) {
   const fonti = new Set(items.flatMap(e => e.sources.map(s => s.testata)));
   const locali = items.filter(e => e.luogo.livello !== "Comune").length;
   const anni = distribuzione(items, e => [annoDelFatto(e)]).sort(([a], [b]) => a.localeCompare(b));
@@ -37,6 +38,7 @@ export function Statistiche({ items }: { items: Episodio[] }) {
         <>
           <p>Contiamo gli episodi per data del fatto o del riscontro. La raccolta è in corso.
             Le differenze tra anni e zone dipendono anche dalle ricerche svolte e dalla copertura della stampa.</p>
+          <SerieEpisodi items={items} fino={fino} filtro={filtro} />
           <div className="cr-charts">
             <div>
               <Barre titolo="Anno del fatto" righe={anni} totale={items.length} />
@@ -49,6 +51,7 @@ export function Statistiche({ items }: { items: Episodio[] }) {
             Nella stessa voce conta una sola volta. Le testate possono riprendere lo stesso comunicato.</p>
         </>
       )}
+      <CoperturaArchivi />
     </section>
   );
 }

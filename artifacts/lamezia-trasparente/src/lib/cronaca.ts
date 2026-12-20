@@ -12,6 +12,7 @@ export const famiglie = [...new Set(voci.map((v) => v.famiglia))];
 const perCodice = new Map(voci.map((v) => [v.codice, v]));
 export const testate: Record<string, string> = {
   "www.ansa.it": "ANSA",
+  "calabria7.news": "Calabria7",
   "www.lametino.it": "il Lametino",
   "www.corrieredellacalabria.it": "Corriere della Calabria",
   "www.lameziaterme.it": "LameziaTerme.it",
@@ -253,4 +254,32 @@ export function distribuzione(items: Episodio[], chiavi: (e: Episodio) => string
     for (const k of new Set(chiavi(e))) valori.set(k, (valori.get(k) ?? 0) + 1);
   }
   return [...valori].sort(([a, x], [b, y]) => y - x || a.localeCompare(b, "it"));
+}
+
+// An interval can be counted only when its two ends fall in the same bucket.
+export function serieStorica(items: Episodio[], fino: string, passo: 1 | 3, filtro = "") {
+  const chiave = (iso: string) => {
+    const m = Number(iso.slice(5, 7)) - 1;
+    return iso.slice(0, 4) + "-" + String(1 + passo * Math.floor(m / passo)).padStart(2, "0");
+  };
+  const limite = fino.slice(0, 7);
+  const gruppi = new Map<string, Episodio[]>();
+  const fine = (Number(limite.slice(0, 4)) - 2025) * 12 + Number(limite.slice(-2));
+  for (let i = 0; i < fine; i++) {
+    const mese = new Date(Date.UTC(2025, i, 1)).toISOString().slice(0, 7);
+    if (mese > limite) break;
+    if (!filtro || filtro === "intervallo" || mese.startsWith(filtro))
+      gruppi.set(chiave(mese), []);
+  }
+  let esclusi = 0;
+  for (const e of items) {
+    const { start, end } = e.temporal;
+    const k = chiave(start);
+    if ((end && chiave(end) !== k) || !gruppi.has(k)) {
+      esclusi++;
+      continue;
+    }
+    gruppi.get(k)!.push(e);
+  }
+  return { esclusi, righe: [...gruppi].map(([mese, eventi]) => ({ mese, eventi })) };
 }
