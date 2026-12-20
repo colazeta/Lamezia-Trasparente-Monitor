@@ -76,8 +76,8 @@ async function main() {
         id: "lamezia-demographic-trend",
         themeId: "population-society",
         label: "Osservatorio demografico - Lamezia Terme",
-        source: "ISTAT - Demo e servizi SDMX",
-        sourceUrl: "https://demo.istat.it/",
+        source: residentsReference.source,
+        sourceUrl: residentsReference.sourceUrl,
         latestObservation: residentsReferenceDate,
         latestObservationLabel: residentsReferenceLabel,
         latestObservationNote:
