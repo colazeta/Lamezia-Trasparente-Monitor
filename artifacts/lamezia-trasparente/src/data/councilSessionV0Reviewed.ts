@@ -106,6 +106,8 @@ const COMMISSION_I_DECEMBER_21_GAZZETTA_COISP_URL =
   "https://catanzaro.gazzettadelsud.it/articoli/cronaca/2026/12/19/sicurezza-nel-catanzarese-il-coisp-ora-servono-piu-agenti-per-la-polizia-e-presidi-sul-territorio-7ac0d2c4-668f-420b-b818-4eaf71f59e0b/";
 const COMMISSION_I_DECEMBER_21_LAMETINO_COISP_URL =
   "https://www.lametino.it/ultimora/coisp-incontra-prefetto-di-nuzzo-bene-risorse-per-polizia-locale-ora-piu-agenti-anche-a-polizia-di-stato.html";
+const COMMISSION_II_DECEMBER_21_LAMEZIAINFORMA_BUDGET_URL =
+  "https://www.lameziainforma.it/politica/2026/12/19/anche-per-il-2026-niente-nuovo-bilancio-di-previsione-entro-fine-anno-da-approvare-le-variazioni-anche-natalizie/70959/";
 const SERRA_ANNUNZIATA_LAMETINO_URL =
   "https://www.lametino.it/ultime/lamezia-consigliera-serratore-presenta-mozione-su-rifiuti-e-sicurezza-in-localita-serra-e-annunziata.html";
 const COMMISSION_I_MOTION_LAMETINO_URL =
@@ -605,6 +607,8 @@ const DECEMBER_19_LATE_EVENING_COMMISSION_CHECKED_AT =
   "2026-12-19T23:31:42+01:00";
 const DECEMBER_20_EARLY_MORNING_COMMISSION_CHECKED_AT =
   "2026-12-20T05:31:42+01:00";
+const DECEMBER_20_LATE_MORNING_COMMISSION_CHECKED_AT =
+  "2026-12-20T11:31:42+01:00";
 const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
   checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
@@ -839,11 +843,23 @@ const december21ICommissionContextResearch: CouncilSessionV0ContextResearch = {
   media: [],
 };
 const december21IICommissionContextResearch: CouncilSessionV0ContextResearch = {
-  status: "checked_no_match",
-  checkedAt: DECEMBER_18_EVENING_COMMISSION_CHECKED_AT,
+  status: "reviewed_matches",
+  checkedAt: DECEMBER_20_LATE_MORNING_COMMISSION_CHECKED_AT,
   searchNote:
-    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4203 e del PDF originale, del Comune, di City One, LameziaInforma, LameziaTermeNews, il Lametino, delle altre testate locali indicizzate e delle pagine YouTube e Facebook indicizzate. Non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla II Commissione del 21 dicembre 2026. I contenuti generali sul bilancio o sulle partecipate che non identificano questa seduta non vengono collegati. La convocazione istituzionale prova la programmazione ma non lo svolgimento; l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
-  articles: [],
+    "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta della pubblicazione Albo 2026/4203, del PDF originale e dell'articolo originale di LameziaInforma. L'articolo del 19 dicembre identifica la II Commissione, la discussione di lunedì e le variazioni di bilancio, compresi gli stanziamenti per le manifestazioni natalizie: organo, giorno e tema coincidono con la seduta ufficialmente programmata il 21 dicembre e il collegamento è classificato `same_session`. La fonte editoriale non certifica programmazione ufficiale, costituzione o svolgimento della seduta, partecipanti, completezza, decisioni, votazioni o risultati. Il controllo ha incluso Comune, City One, LameziaTermeNews, il Lametino, le altre testate locali e le pagine YouTube e Facebook indicizzate; non sono emersi contenuti audiovisivi associabili con sufficiente precisione e la finestra resta aperta.",
+  articles: [
+    {
+      title:
+        "Anche per il 2026 niente nuovo bilancio di previsione entro fine anno, da approvare le variazioni anche natalizie",
+      url: COMMISSION_II_DECEMBER_21_LAMEZIAINFORMA_BUDGET_URL,
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-19T10:03:00+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        "L'articolo identifica la II Commissione, la discussione di lunedì e le variazioni di bilancio, comprese quelle relative agli stanziamenti per le manifestazioni natalizie; questi elementi coincidono con l'organo, il giorno e i punti ufficiali della seduta del 21 dicembre. La pagina è una fonte editoriale e non prova programmazione ufficiale, costituzione, svolgimento, completezza, presenze, decisioni, votazioni o risultati.",
+      reviewedAt: DECEMBER_20_LATE_MORNING_COMMISSION_CHECKED_AT,
+    },
+  ],
   media: [],
 };
 const december14To18IVCommissionContextResearch: CouncilSessionV0ContextResearch =
