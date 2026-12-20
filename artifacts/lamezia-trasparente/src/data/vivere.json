@@ -171,6 +171,11 @@
       "area": "Nicastro",
       "address": "Piazza Mazzini"
     },
+    "pan-quotidiano": {
+      "name": "Pan&Quotidiano",
+      "area": "Nicastro",
+      "address": "Piazza Mazzini"
+    },
     "goretti": {
       "name": "Chiesa di Santa Maria Goretti",
       "area": "Lamezia Terme"
@@ -192,6 +197,14 @@
       "name": "Il Santo Bevitore",
       "area": "Nicastro",
       "address": "Salita Fratelli Maruca 28"
+    },
+    "via-trento": {
+      "name": "Via Trento",
+      "area": "Nicastro"
+    },
+    "numistrano": {
+      "name": "Corso Numistrano",
+      "area": "Nicastro"
     }
   },
   "events": [
@@ -496,6 +509,20 @@
       "end": "2026-12-19T19:00"
     },
     {
+      "id": "ri-party",
+      "title": "RI-PARTY · scambio, riuso e condivisione",
+      "category": "Incontri",
+      "place": "pan-quotidiano",
+      "start": "2026-12-19T18:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/ri-party-lamezia-il-natale-diventa-occasione-di-scambio-riuso-condivisione/",
+        "https://www.lametino.it/ultimora/lamezia-il-19-dicembre-in-piazza-mazzini-evento-ri-party-occasione-di-scambio-riuso-e-condivisione.html"
+      ],
+      "checked": "2026-12-19",
+      "note": "Scambio di vestiti, libri, accessori e altri oggetti in buono stato, con attività creative e DJ set."
+    },
+    {
       "id": "antico-oro19",
       "title": "L’arte orafa dalla Magna Grecia a oggi",
       "category": "Incontri",
@@ -684,6 +711,21 @@
       "end": "2026-12-20T15:00"
     },
     {
+      "id": "restart-comics-talk-20",
+      "title": "Dalla tavola al feed · Comics Talk",
+      "category": "Incontri",
+      "place": "hub",
+      "start": "2026-12-20T17:00",
+      "cost": "free",
+      "sources": [
+        "https://www.lameziaterme.it/restart-comics-debutta-al-mercatino-di-natale-nerd-di-lamezia-terme/",
+        "https://www.lametino.it/ultimora/lamezia-il-mercatino-di-natale-nerd-torna-con-35-stand-e-lesordio-di-restart-comics.html"
+      ],
+      "checked": "2026-12-20",
+      "series": "Restart Comics",
+      "note": "SpiegaBro dialoga con Cricca Podcast sul fumetto nell’era dei creator."
+    },
+    {
       "id": "antico-gioco120",
       "title": "Giocare con l’antico",
       "category": "Laboratori",
@@ -760,6 +802,22 @@
       "note": "Partenza dal campetto. Animazione dalle 17.30 in piazza Italia."
     },
     {
+      "id": "regalami-tempo-20",
+      "title": "A Natale regalami il tuo tempo",
+      "category": "Musica",
+      "place": "italia",
+      "start": "2026-12-20T18:00",
+      "cost": "free",
+      "sources": [
+        "https://www.lametino.it/eventi/la-magia-del-natale-con-vivi-santeufemia-19-e-20-dicembre-piazza-italia-si-anima-con-mercatini-spettacoli-e-tradizioni.html",
+        "https://www.lameziainforma.it/istituzione/2026/12/07/lamezia-terme-natale-insieme-2026-2027-primi-6-appuntamenti-piu-un-primo-bonus-approvati/70716/"
+      ],
+      "checked": "2026-12-20",
+      "family": true,
+      "note": "Concerto della scuola dell’infanzia A Piccoli Passi.",
+      "end": "2026-12-20T20:00"
+    },
+    {
       "id": "presepe-sd",
       "title": "Presepe vivente in piazzetta",
       "category": "Tradizioni",
@@ -831,6 +889,21 @@
       "checked": "2026-12-18",
       "note": "Mostra in biblioteca. Verifica i giorni e gli orari di apertura, in particolare durante le feste.",
       "end": "2027-01-20"
+    },
+    {
+      "id": "babbo-natale-via-trento",
+      "title": "Babbo Natale e musica in via Trento",
+      "category": "Tradizioni",
+      "place": "via-trento",
+      "start": "2026-12-22T17:30",
+      "cost": "unknown",
+      "family": true,
+      "sources": [
+        "https://www.lameziaterme.it/natale-via-trento-si-illumina-grazie-commercianti-cittadini/",
+        "https://www.lametino.it/ultimora/lamezia-via-trento-si-illumina-con-il-contributo-di-esercizi-commerciali-e-cittadini.html"
+      ],
+      "checked": "2026-12-19",
+      "note": "Animazione per bambini con musicisti lungo la via."
     },
     {
       "id": "d92d1eb55cd1b9a1",
@@ -1109,6 +1182,20 @@
       "series": "Insieme per Savutano"
     },
     {
+      "id": "calabria-gin-day",
+      "title": "Calabria Gin Day",
+      "category": "Incontri",
+      "place": "complesso",
+      "start": "2026-12-27T18:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/calabria-gin-day-lamezia-celebra-eccellenza-della-distilleria-artigianale-calabrese/",
+        "https://www.lametino.it/ultimora/lamezia-il-27-dicembre-la-prima-edizione-del-calabria-gin-day.html"
+      ],
+      "checked": "2026-12-19",
+      "note": "Incontro con produttori e degustazioni; musica e intrattenimento dalle 22:00."
+    },
+    {
       "id": "sav-dj",
       "title": "Festa di Natale con DJ set",
       "category": "Musica",
@@ -1149,6 +1236,21 @@
       "checked": "2026-12-18",
       "series": "AMA Calabria",
       "note": "Le fonti concordano sull’inizio e indicano orari di fine diversi."
+    },
+    {
+      "id": "mamma-non-sei-sola-28",
+      "title": "Mamma non sei sola · incontro al Chiostro",
+      "category": "Incontri",
+      "place": "chiostro",
+      "start": "2026-12-28T10:00",
+      "end": "2026-12-28T11:30",
+      "cost": "free",
+      "sources": [
+        "https://www.lameziaterme.it/mamma-non-sei-sola-nasce-lamezia-uno-spazio-di-ascolto-condivisione/",
+        "https://www.lametino.it/eventi/mamma-non-sei-sola-nasce-a-lamezia-spazio-di-ascolto-e-condivisione.html",
+        "https://www.corrieredilamezia.it/attualita/2026_12_17/mamma-non-sei-sola-nasce-a-lamezia-uno-spazio-di-ascolto-e-condivisione-primo-appuntamento-il-28-dicembre-al-chiostro_69322/"
+      ],
+      "checked": "2026-12-20"
     },
     {
       "id": "visita-28-1100",
@@ -1211,13 +1313,15 @@
       "category": "Libri",
       "place": "stocco",
       "start": "2026-12-28T19:00",
-      "cost": "unknown",
+      "cost": "free",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/il-pescespada-quando-la-pesca-diventa-un-rito-millenario"
+        "https://comune.lamezia-terme.cz.it/it/eventi/il-pescespada-quando-la-pesca-diventa-un-rito-millenario",
+        "https://comune.lamezia-terme.cz.it/s3/3458/allegati/eventi/2026-12-28-pescespada.jpg",
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
       ],
-      "checked": "2026-12-18",
-      "reservation": "Prenotazione obbligatoria",
-      "note": "Presentazione e degustazione.",
+      "checked": "2026-12-19",
+      "reservation": "Degustazione su prenotazione",
+      "note": "La presentazione è gratuita secondo il programma. La locandina specifica che la degustazione di panino e bibita è riservata agli ospiti e richiede prenotazione.",
       "end": "2026-12-28T20:00"
     },
     {
@@ -1233,6 +1337,21 @@
       "booking": "https://www.diyticket.it/events/teatro/34900/soundtrack-to-a-coup-detat",
       "checked": "2026-12-18",
       "series": "Tempo nostro"
+    },
+    {
+      "id": "samurai-jay-29",
+      "title": "Samurai Jay",
+      "category": "Musica",
+      "place": "numistrano",
+      "start": "2026-12-29",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/lamezia-terme-protagonista-del-capodanno-di-rai-radio2/",
+        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/17/il-29-e-30-dicembre-concerti-organizzati-su-corso-numistrano-per-il-3-gennaio-in-piazza-5-dicembre/70901/",
+        "https://www.lametino.it/ultimora/lamezia-il-29-dicembre-samurai-jay-e-il-30-dicembre-bresh-confermata-presenza-di-tony-effe.html"
+      ],
+      "checked": "2026-12-19",
+      "note": "L’orario non è indicato nelle fonti controllate."
     },
     {
       "id": "visita-29-1100",
@@ -1327,6 +1446,21 @@
       ],
       "checked": "2026-12-18",
       "series": "Tempo nostro"
+    },
+    {
+      "id": "bresh-30",
+      "title": "Bresh",
+      "category": "Musica",
+      "place": "numistrano",
+      "start": "2026-12-30",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziaterme.it/lamezia-terme-protagonista-del-capodanno-di-rai-radio2/",
+        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/17/il-29-e-30-dicembre-concerti-organizzati-su-corso-numistrano-per-il-3-gennaio-in-piazza-5-dicembre/70901/",
+        "https://www.lametino.it/ultimora/lamezia-il-29-dicembre-samurai-jay-e-il-30-dicembre-bresh-confermata-presenza-di-tony-effe.html"
+      ],
+      "checked": "2026-12-19",
+      "note": "L’orario non è indicato nelle fonti controllate."
     },
     {
       "id": "visita-30-1100",

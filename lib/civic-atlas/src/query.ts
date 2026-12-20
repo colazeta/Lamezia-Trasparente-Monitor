@@ -57,7 +57,7 @@ export function placeIdsForRecord(data: CivicIndex, record: CivicRecord) {
         ids.add("foglio:" + p.sheetId);
     }
     if (p?.street && data.places[p.street.id]) ids.add(p.street.id);
-    const parent = p?.parentId;
+    const parent = p?.parentId ?? p?.contextId;
     if (parent) ids.add(parent);
   }
   return [...ids];
@@ -128,7 +128,10 @@ export function filterAtlas(data: CivicIndex, query: URLSearchParams) {
           ...identity(row),
           ...(row.relations ?? []),
           ...row.themes.map((t) => t.label),
-          ...ids.map((i) => data.places[i]?.label),
+          ...ids.flatMap((i) => [
+            data.places[i]?.label,
+            data.places[i]?.sourceLabel,
+          ]),
         ].join(" "),
       );
       return words.every((w) => haystack.includes(w));

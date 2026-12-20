@@ -1,0 +1,220 @@
+import { readFileSync } from "node:fs";
+import { territoryProfile } from "./memory";
+import { collectStreetSpatialEvidence } from "./street-spatial.mjs";
+import type { SpatialResult } from "./street-areas";
+import { strict as assert } from "node:assert";
+import test from "node:test";
+import { registeredPlaces } from "./geography";
+import { odonyms } from "./geo-data.generated";
+import {
+  addCadastralContexts,
+  buildStreetAreaIndex,
+  streetAreaRelations,
+} from "./street-areas";
+import { civicGraph } from "./jsonld";
+import { buildCivicIndex } from "./index";
+
+test("complete registered inventory and traceable non-exclusive street-area assertions", () => {
+  const places = Object.fromEntries(
+    [...registeredPlaces()].map((p) => [p.id, p]),
+  );
+  addCadastralContexts(places);
+  const index = buildStreetAreaIndex(places);
+  assert.equal(index.registeredIds.length, 1320);
+  assert.equal(index.coverage.statisticalLocalities, 69);
+  assert.equal(index.coverage.roads, 1078);
+  assert.equal(index.coverage.otherRoadProfiles, 17);
+  assert.ok(!Object.hasOwn(index.resolution, "area:sp-73"));
+  assert.equal(index.coverage.linkedOdonyms, 295);
+  assert.equal(index.coverage.sourceAssertions, 337);
+  assert.equal(index.coverage.linkedRoads, 283);
+  assert.equal(
+    index.associations.filter((a) => a.method === "anncsu-locality").length,
+    20,
+  );
+  assert.equal(
+    index.unresolvedIds.length + index.coverage.linkedOdonyms,
+    Object.keys(odonyms).length,
+  );
+  assert.equal(
+    new Set(index.associations.map((a) => a.id)).size,
+    index.associations.length,
+  );
+  for (const a of index.associations) {
+    assert.ok(places[a.odonymId] && places[a.areaId]);
+    assert.match(a.source.url, /^https:\/\//);
+    assert.ok(streetAreaRelations(index, a.odonymId).includes(a));
+    assert.ok(streetAreaRelations(index, a.areaId).includes(a));
+  }
+  assert.ok(
+    index.unmatchedSourceLabels.some(
+      (a) => a.reportedLabel === "Piazza Stocco" && a.candidateIds.length > 1,
+    ),
+  );
+  assert.ok(index.associations.some((a) => a.scope === "service-context"));
+  const multi = new Set(
+    index.associations
+      .filter((a) => places[a.odonymId].label === "VIA TOSCANA")
+      .map((a) => a.areaId),
+  );
+  assert.ok(multi.size > 1);
+  const base = buildCivicIndex([], "street-area-test");
+  const graph = civicGraph({ ...base, places, streetAreas: index });
+  assert.equal(
+    graph["@graph"].filter((x) => x["@type"] === "lt:StreetAreaAssociation")
+      .length,
+    index.associations.length,
+  );
+  assert.equal(base.records.length, 0);
+  assert.equal(index.coverage.classified, 1320);
+  assert.equal(Object.keys(index.resolution).length, 1320);
+});
+
+test("homonyms, historical cadastral sources and multiple references stay distinct", () => {
+  const places = Object.fromEntries(
+    [...registeredPlaces()].map((p) => [p.id, p]),
+  );
+  addCadastralContexts(places);
+  const index = buildStreetAreaIndex(places);
+  assert.deepEqual(index.ambiguousLabels["PIAZZA STOCCO"], [
+    "anncsu:1245284",
+    "anncsu:1245950",
+  ]);
+  assert.equal(index.coverage.ambiguousNames, 3);
+  for (const id of index.ambiguousLabels["PIAZZA STOCCO"])
+    assert.equal(index.resolution[id], "unresolved");
+  assert.deepEqual(
+    streetAreaRelations(index, "anncsu:1245360").map((r) => r.areaId),
+    ["catasto:A"],
+  );
+  const links = streetAreaRelations(index, "anncsu:1245818");
+  assert.deepEqual(
+    links.map((a) => a.areaId),
+    ["loc:07916010010", "loc:07916010011"],
+  );
+  assert.ok(links.every((a) => a.extent === "undetermined"));
+  assert.equal(places["anncsu:1245818"].parentId, undefined);
+  assert.ok(index.coverage.uniquePairs < index.coverage.sourceAssertions);
+  assert.equal(index.coverage.documentedLocalityRoads, 279);
+  assert.throws(
+    () =>
+      buildStreetAreaIndex({
+        ...places,
+        "anncsu:1245818": { ...places["anncsu:1245818"], label: "Via diversa" },
+      }),
+    /Missing ANNCSU/,
+  );
+});
+
+test("the pinned spatial edition reconciles without changing administrative attention", () => {
+  const read = (name: string) =>
+    readFileSync(new URL("../../../" + name, import.meta.url), "utf8");
+  const places = Object.fromEntries(
+    [...registeredPlaces()].map((p) => [p.id, p]),
+  );
+  addCadastralContexts(places);
+  const spatial = collectStreetSpatialEvidence(
+    read("data/raw/geo/anncsu_lamezia_stradario_20260602.csv"),
+    read("data/raw/geo/anncsu_lamezia_indirizzario_20260602.csv"),
+    read("data/interim/qa/anncsu_coordinate_suspect_points_2025.csv"),
+    JSON.parse(
+      read(
+        "data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
+      ),
+    ),
+    JSON.parse(read("artifacts/lamezia-trasparente/src/data/casa/fogli.json")),
+    read("data/interim/geo/anncsu_electoral_street_crosswalk_2025.csv"),
+  ) as SpatialResult;
+  const index = buildStreetAreaIndex(places, spatial);
+  const c = index.coverage;
+  assert.deepEqual(
+    [
+      c.documentOnlyRoads,
+      c.bothRoads,
+      c.spatialOnlyRoads,
+      c.referenceOnlyRoads,
+      c.noContextRoads,
+    ],
+    [52, 231, 644, 90, 61],
+  );
+  assert.equal(c.linkedRoads, c.documentedRoads + c.spatialOnlyRoads);
+  assert.equal(c.unresolvedRoads + c.linkedRoads, c.roads);
+  assert.equal(c.spatialRoads, c.bothRoads + c.spatialOnlyRoads);
+  assert.equal(c.sourceAssertions, 3174);
+  assert.equal(c.uniquePairs, 3144);
+  assert.equal(index.spatial?.audit.excludedFlagged, 345);
+  assert.equal(index.spatial?.audit.accesses, 22757);
+  assert.ok(!("relations" in index.spatial!));
+  assert.equal(index.resolution["anncsu:1244976"], "documented");
+  assert.deepEqual(
+    [
+      ...new Set(
+        streetAreaRelations(index, "anncsu:1244976").map((r) => r.areaId),
+      ),
+    ],
+    ["quartiere:bella"],
+  );
+  const base = buildCivicIndex([], "street-area-test");
+  base.places = places;
+  const street = "anncsu:1245818";
+  base.records.push({
+    id: "atto:1",
+    title: "Manutenzione",
+    kind: "atto",
+    date: "2026-06-02",
+    href: "/atto",
+    sources: [{ url: "/atto", label: "Atto" }],
+    phase: "menzione",
+    phaseEvidence: "Atto",
+    themes: [],
+    placeIds: [street],
+    placeConfidence: { [street]: "alta" },
+  });
+  const enriched = { ...base, streetAreas: index };
+  for (const id of [street, "loc:07916010010", "loc:07916010011"]) {
+    const profile = territoryProfile(enriched, new URLSearchParams(), id);
+    assert.deepEqual(
+      profile,
+      territoryProfile(base, new URLSearchParams(), id),
+    );
+    assert.equal(profile.attention, id === street ? 1 : 0);
+  }
+  const graph = civicGraph(enriched)["@graph"];
+  const byId = new Map(graph.map((x) => [x["@id"], x]));
+  assert.equal(graph.length, byId.size);
+  for (const a of graph) {
+    if (!("lt:associationOdonym" in a)) continue;
+    const source = byId.get(a["lt:associationOdonym"]["@id"]);
+    const target = byId.get(a["lt:associationArea"]["@id"]);
+    assert.ok(
+      source &&
+        "lt:hasStreetAreaAssociation" in source &&
+        source["lt:hasStreetAreaAssociation"]?.some(
+          (r) => r["@id"] === a["@id"],
+        ),
+    );
+    assert.ok(
+      target &&
+        "lt:hasAssociatedOdonymRelation" in target &&
+        target["lt:hasAssociatedOdonymRelation"]?.some(
+          (r) => r["@id"] === a["@id"],
+        ),
+    );
+  }
+  assert.throws(
+    () =>
+      buildStreetAreaIndex(places, {
+        ...spatial,
+        relations: [...spatial.relations, spatial.relations[0]],
+      }),
+    /Duplicate street-area/,
+  );
+  assert.throws(
+    () =>
+      buildStreetAreaIndex(places, {
+        ...spatial,
+        dispositions: spatial.dispositions.slice(1),
+      }),
+    /Incomplete street/,
+  );
+});

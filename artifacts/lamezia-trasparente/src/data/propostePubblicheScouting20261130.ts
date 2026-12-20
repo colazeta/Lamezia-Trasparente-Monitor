@@ -1,6 +1,82 @@
 import type { PublicProposal } from "./propostePubblicheCore";
 export const SCOUTED_PUBLIC_PROPOSALS_20261130 = [
 {
+  "id": "urbanistica-tavoli-tecnici-partecipazione-masi-2026",
+  "title": "Lamezia, urbanistica e PSC: Masi interroga l’Amministrazione sui tavoli tecnici",
+  "summary": "Il consigliere chiede di mettere a disposizione gli atti dei tavoli urbanistici del 24 ottobre e del 10 dicembre, riferire sulle direttive agli uffici e coinvolgere il Consiglio prima di eventuali modifiche del PSC e del REU, con un raccordo periodico anche mediante audizioni.",
+  "promoterId": "gennarino-masi",
+  "promoter": "Gennarino Masi",
+  "promoterType": "consigliere",
+  "coPromoters": [],
+  "periodLabel": "19 dicembre 2026",
+  "year": "2026",
+  "theme": "Trasparenza e partecipazione nella pianificazione urbanistica",
+  "threadId": "regolamento-edilizio-urbanistico-verifica-2026",
+  "threadLabel": "Verifica e aggiornamento della pianificazione e del regolamento edilizio",
+  "territorialArea": "Intero territorio comunale di Lamezia Terme",
+  "institutionalRecipient": "Sindaco e assessora all’Urbanistica; per conoscenza Presidente del Consiglio comunale",
+  "channel": "interrogazione",
+  "sourceLabel": "LameziaTerme.it — comunicato firmato da Gennarino Masi, 19 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/lamezia-urbanistica-psc-masi-interroga-amministrazione-sui-tavoli-tecnici/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato firmato riferisce il deposito di un’interrogazione orale; non acquisiti protocollo o testo protocollato. La mancata informazione dei consiglieri è riferita dal promotore, non accertata. Non sono stati verificati decisioni di variante, risposta o attuazione. Gli artt. 42 e 43 TUEL sono richiamati dal promotore; non si attribuisce competenza sulle singole richieste senza completa verifica della disciplina applicabile. Oggetto distinto dalla proposta di verifica del REU e dalla richiesta Masi sulle partecipate.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-19",
+  "lastUpdated": "2026-12-19",
+  "events": [
+    {
+      "id": "urbanistica-tavoli-tecnici-partecipazione-masi-2026-emersione",
+      "date": "2026-12-19",
+      "type": "emersione",
+      "title": "Trasparenza dei tavoli urbanistici e coinvolgimento del Consiglio comunale",
+      "summary": "Il consigliere chiede di mettere a disposizione gli atti dei tavoli urbanistici del 24 ottobre e del 10 dicembre, riferire sulle direttive agli uffici e coinvolgere il Consiglio prima di eventuali modifiche del PSC e del REU, con un raccordo periodico anche mediante audizioni.",
+      "sourceLabel": "LameziaTerme.it — comunicato firmato da Gennarino Masi, 19 dicembre 2026",
+      "sourceUrl": "https://www.lameziaterme.it/lamezia-urbanistica-psc-masi-interroga-amministrazione-sui-tavoli-tecnici/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
+  "id": "cimiteri-ampliamento-riqualificazione-lamezia-domani-2026",
+  "title": "Lamezia, emergenza cimiteri: 1.600 richieste inevase per nuovi suoli",
+  "summary": "Lamezia Domani, insieme ai consiglieri della V Commissione, chiede di discutere l’ampliamento e la riqualificazione dei tre cimiteri, rilevarne la capienza residua e avviare uno studio tecnico-economico valutando forme di finanziamento.",
+  "promoterId": "lamezia-domani",
+  "promoter": "Lamezia Domani",
+  "promoterType": "forza_politica",
+  "coPromoters": [
+    "Consiglieri della V Commissione consiliare (non nominati singolarmente nella fonte)"
+  ],
+  "periodLabel": "19 dicembre 2026",
+  "year": "2026",
+  "theme": "Ampliamento e riqualificazione dei cimiteri esistenti",
+  "threadId": "cimiteri-programmazione-spazi-lamezia-2026",
+  "threadLabel": "Programmazione di nuovi spazi cimiteriali e mantenimento dei cimiteri storici",
+  "territorialArea": "Cimiteri di Nicastro, Sambiase e Sant’Eufemia",
+  "institutionalRecipient": "Presidente del Consiglio comunale, Sindaco e Giunta di Lamezia Terme",
+  "channel": "comunicato",
+  "sourceLabel": "LameziaTerme.it — comunicato firmato da Francesco Caruso, capogruppo Lamezia Domani, 19 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/",
+  "status": "proposta_emersa",
+  "linkedActs": [],
+  "verificationNote": "Il comunicato riferisce un documento indirizzato alla Presidenza e al Sindaco e una richiesta di iscrizione all’ordine del giorno; non acquisiti protocollo, testo del documento o convocazione. Le circa 1.600 richieste e la stima di circa 2.500 loculi sono dichiarazioni riferite, non dati verificati. La scheda del Settore Servizi Manutentivi documenta l’ambito dei servizi cimiteriali, non la ripartizione delle responsabilità per studio, ampliamento o finanziamento. Distinta dalla proposta De Biase di nuovo cimitero monumentale, nello stesso filone; nessuna attuazione o risposta accertata.",
+  "evidenceLevel": "fonte_stampa",
+  "firstSeen": "2026-12-19",
+  "lastUpdated": "2026-12-19",
+  "events": [
+    {
+      "id": "cimiteri-ampliamento-riqualificazione-lamezia-domani-2026-emersione",
+      "date": "2026-12-19",
+      "type": "emersione",
+      "title": "Ampliamento e riqualificazione dei tre cimiteri comunali",
+      "summary": "Lamezia Domani, insieme ai consiglieri della V Commissione, chiede di discutere l’ampliamento e la riqualificazione dei tre cimiteri, rilevarne la capienza residua e avviare uno studio tecnico-economico valutando forme di finanziamento.",
+      "sourceLabel": "LameziaTerme.it — comunicato firmato da Francesco Caruso, capogruppo Lamezia Domani, 19 dicembre 2026",
+      "sourceUrl": "https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/",
+      "evidenceLevel": "fonte_stampa"
+    }
+  ]
+},
+{
   "id": "sanita-organici-specialistica-fdi-lamezia-2026",
   "title": "Sanità lametina, FdI: «Più personale e servizi per l’ospedale e il territorio»",
   "summary": "Il gruppo consiliare di Fratelli d’Italia chiede un incontro con l’ASP per definire priorità e tempi del rafforzamento della sanità lametina, destinare personale infermieristico e sociosanitario al presidio e ai servizi territoriali, potenziare gli organici medici di Urologia e tutelare la continuità di Anatomia patologica, aumentando le ore di specialistica ambulatoriale.",

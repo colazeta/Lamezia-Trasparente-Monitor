@@ -1,3 +1,7 @@
+import { gunzipSync } from "node:zlib";
+import { zoneContext } from "./scripts/zone-context";
+import { busPoints, nightPoints } from "./src/lib/spatial/atlasPoints";
+import { getSpatialLayer } from "./src/lib/spatial/layerRegistry";
 import { openDataPreviews } from "./open-data-previews";
 import { municipalContractEvents } from "./src/lib/municipalContractEvents";
 import { buildJourneys } from "./src/lib/buildJourneys";
@@ -93,6 +97,30 @@ function readValidatedCurrentAlboSnapshot(): string | null {
 `;
 }
 
+// Project only the fields needed by the territorial map from the same
+// snapshots as the specialist views. Do not ship the routing graph on toggle.
+const atlasPointAssets = [
+  {
+    url: "/data/contesto-zone.json",
+    read: () => zoneContext(
+      JSON.parse(readFileSync(path.resolve(import.meta.dirname, "public/ciclabilita/accesso.json"), "utf8")).sections,
+      JSON.parse(readFileSync(path.resolve(import.meta.dirname, "public/ciclabilita/confronto.json"), "utf8")).segments,
+    ),
+  },
+  {
+    url: getSpatialLayer("bus-stops")!.dataPath!,
+    read: () => busPoints(JSON.parse(gunzipSync(readFileSync(
+      path.resolve(import.meta.dirname, "public/data/mobilita/rete.json.gz"),
+    )).toString("utf8"))),
+  },
+  {
+    url: getSpatialLayer("night-priorities")!.dataPath!,
+    read: () => nightPoints(JSON.parse(readFileSync(
+      path.resolve(import.meta.dirname, "src/components/notte/tratti.json"), "utf8",
+    ))),
+  },
+];
+
 function repoPublicDataPlugin(): Plugin {
   return {
     name: "repo-public-data",
@@ -101,6 +129,12 @@ function repoPublicDataPlugin(): Plugin {
         const requestPath = decodeURIComponent(
           request.url?.split("?")[0] ?? "",
         );
+        const atlasAsset = atlasPointAssets.find((asset) => asset.url === requestPath);
+        if (atlasAsset) {
+          response.setHeader("Content-Type", "application/json");
+          response.end(JSON.stringify(atlasAsset.read()));
+          return;
+        }
         const repoFile =
           repoPublicDataFiles.find(
             (candidate) => requestPath === `/${candidate}`,
@@ -177,6 +211,9 @@ function repoPublicDataPlugin(): Plugin {
       });
     },
     generateBundle() {
+      for (const asset of atlasPointAssets) {
+        this.emitFile({ type: "asset", fileName: asset.url.slice(1), source: JSON.stringify(asset.read()) });
+      }
       for (const relativePath of [
         ...repoPublicDataFiles,
         ...alboDocumentServingFiles(repoRoot),

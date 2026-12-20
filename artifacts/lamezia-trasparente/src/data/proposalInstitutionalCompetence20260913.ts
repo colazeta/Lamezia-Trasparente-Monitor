@@ -80,6 +80,17 @@ const PERRI_ORARIO_ASSESSMENT: ProposalCompetenceAssessment = {
 export const PROPOSAL_COMPETENCE_ASSESSMENTS: Readonly<
   Partial<Record<string, ProposalCompetenceAssessment>>
 > = {
+"cimiteri-ampliamento-riqualificazione-lamezia-domani-2026": {
+  "status": "partially_verified",
+  "primaryAuthority": {
+    "id": "comune-lamezia-terme",
+    "label": "Comune di Lamezia Terme — Settore Servizi Manutentivi",
+    "level": "municipal",
+    "sourceLabel": "Comune — scheda istituzionale Settore Servizi Manutentivi",
+    "sourceUrl": "https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/settore-servizi-manutentivi"
+  },
+  "note": "La scheda ufficiale include servizi cimiteriali e lavori tra gli ambiti del settore. Riscontro limitato all’ambito operativo comunale, non prova del potere di approvare lo studio, il finanziamento o l’ampliamento né della ripartizione con il gestore. Destinatario separato."
+},
 "sanita-organici-specialistica-fdi-lamezia-2026": {
   "status": "partially_verified",
   "primaryAuthority": {

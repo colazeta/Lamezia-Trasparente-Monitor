@@ -2,6 +2,44 @@ import type { PublicProposal } from "./propostePubblicheCore";
 import type { CanonicalProposalPresentation } from "./proposalCanonicalPresentation";
 import { getCanonicalProposalPresentation as previousPresentation, getCanonicalProposalPresentationIds as previousIds, hasCanonicalProposalPresentation as previousHas } from "./proposalCanonicalPresentationArchive20261128";
 const CANONICAL: Record<string, CanonicalProposalPresentation> = {
+"urbanistica-tavoli-tecnici-partecipazione-masi-2026": {
+  "proposalId": "urbanistica-tavoli-tecnici-partecipazione-masi-2026",
+  "version": "1.0",
+  "title": "Trasparenza dei tavoli urbanistici e coinvolgimento del Consiglio comunale",
+  "request": "Rendere accessibile la documentazione dei tavoli tecnici urbanistici e assicurare il coinvolgimento preventivo e periodico del Consiglio nelle scelte di pianificazione.",
+  "actionTypes": [
+    "trasparenza",
+    "coordinamento",
+    "organizzazione"
+  ],
+  "measures": [
+    "Chiarire l’istituzione e la natura del Tavolo Tecnico Permanente.",
+    "Trasmettere verbali, resoconti e contributi dei due incontri.",
+    "Riferire sulle direttive agli uffici e sulle eventuali proposte di modifica del PSC e del REU, convenzioni o partenariati.",
+    "Sottoporre preventivamente al Consiglio un documento di indirizzo prima delle eventuali varianti o modifiche regolamentari.",
+    "Attivare un raccordo periodico con il Consiglio, anche mediante audizioni tecniche."
+  ],
+  "editorialNote": "Il comunicato firmato riferisce il deposito di un’interrogazione orale; non acquisiti protocollo o testo protocollato. La mancata informazione dei consiglieri è riferita dal promotore, non accertata. Non sono stati verificati decisioni di variante, risposta o attuazione. Gli artt. 42 e 43 TUEL sono richiamati dal promotore; non si attribuisce competenza sulle singole richieste senza completa verifica della disciplina applicabile. Oggetto distinto dalla proposta di verifica del REU e dalla richiesta Masi sulle partecipate."
+},
+"cimiteri-ampliamento-riqualificazione-lamezia-domani-2026": {
+  "proposalId": "cimiteri-ampliamento-riqualificazione-lamezia-domani-2026",
+  "version": "1.0",
+  "title": "Ampliamento e riqualificazione dei tre cimiteri comunali",
+  "request": "Programmare l’ampliamento e la riqualificazione dei cimiteri esistenti sulla base di una ricognizione della capienza e di uno studio tecnico-economico.",
+  "actionTypes": [
+    "infrastruttura",
+    "manutenzione",
+    "organizzazione"
+  ],
+  "measures": [
+    "Chiedere l’iscrizione del tema alla prima seduta utile del Consiglio comunale.",
+    "Rilevare la capienza residua dei tre cimiteri.",
+    "Avviare uno studio di fattibilità tecnico-economica degli interventi di ampliamento e riqualificazione.",
+    "Valutare autofinanziamento e finanza di progetto tra le opzioni di finanziamento."
+  ],
+  "editorialNote": "Il comunicato riferisce un documento indirizzato alla Presidenza e al Sindaco e una richiesta di iscrizione all’ordine del giorno; non acquisiti protocollo, testo del documento o convocazione. Le circa 1.600 richieste e la stima di circa 2.500 loculi sono dichiarazioni riferite, non dati verificati. La scheda del Settore Servizi Manutentivi documenta l’ambito dei servizi cimiteriali, non la ripartizione delle responsabilità per studio, ampliamento o finanziamento. Distinta dalla proposta De Biase di nuovo cimitero monumentale, nello stesso filone; nessuna attuazione o risposta accertata."
+},
+
 "sanita-organici-specialistica-fdi-lamezia-2026": {
   "proposalId": "sanita-organici-specialistica-fdi-lamezia-2026",
   "version": "1.0",

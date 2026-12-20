@@ -1,3 +1,4 @@
+import { returnCache } from "@/lib/spatial/atlasJourney";
 import { useEffect, useState } from "react";
 import { GeoJSON } from "react-leaflet";
 
@@ -16,6 +17,8 @@ export type MunicipalBoundaryAtlasLayerState =
     }
   | { status: "error"; collection: null; message: string };
 
+const boundaryCache = returnCache<MunicipalBoundarySpatialCollection>();
+
 export function useMunicipalBoundaryAtlasLayer(
   enabled: boolean,
 ): MunicipalBoundaryAtlasLayerState {
@@ -31,12 +34,19 @@ export function useMunicipalBoundaryAtlasLayer(
       return;
     }
 
+    const saved = boundaryCache.read();
+    if (saved) {
+      setState({ status: "ready", collection: saved, message: null });
+      return;
+    }
+    boundaryCache.clear();
     let cancelled = false;
     setState({ status: "loading", collection: null, message: null });
 
     loadMunicipalBoundarySpatialLayer()
       .then((collection) => {
         if (!cancelled) {
+          boundaryCache.save(collection);
           setState({ status: "ready", collection, message: null });
         }
       })

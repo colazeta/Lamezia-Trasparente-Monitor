@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import {
+  journeyTarget,
+  readJourney,
+  territoryHref,
+  type AtlasJourney,
+} from "@/lib/spatial/atlasJourney";
+import { withPublicBasePath } from "@/lib/publicBasePath";
+import {
   Check,
   ChevronDown,
   ChevronRight,
@@ -41,18 +48,23 @@ export function useAtlasShell({
   detail,
   onCloseDetail,
   initialTab = "Esplora",
+  departure,
 }: {
   edition: Edition;
   detail: boolean;
   onCloseDetail: () => void;
   initialTab?: AtlasTab;
+  departure?: () => AtlasJourney;
 }) {
   const frame = useRef<HTMLElement>(null);
   const panelBody = useRef<HTMLDivElement>(null);
   const [smallScreen, setSmallScreen] = useState(() => matches(phone));
   const [panel, setPanel] = useState(
     () =>
-      !matches(phone) && !matches(landscape) && !(detail && matches(narrow)),
+      !matches(phone) &&
+      !matches(landscape) &&
+      !(detail && matches(narrow)) &&
+      !(edition === "territory" && readJourney()?.panel === false),
   );
   const [tab, setTab] = useState<AtlasTab>(initialTab);
   const [isFullPageMap, setFullPageMap] = useState(false);
@@ -172,6 +184,7 @@ export function useAtlasShell({
   }
   return {
     edition,
+    departure,
     frame,
     panelBody,
     panel,
@@ -195,12 +208,22 @@ type Shell = ReturnType<typeof useAtlasShell>;
 export function AtlasSwitcher({
   edition,
   compact = false,
+  departure,
 }: {
   edition: Edition;
   compact?: boolean;
+  departure?: () => AtlasJourney;
 }) {
   const { title, subtitle, Icon, short } = atlases[edition];
   const [open, setOpen] = useState(false);
+  const [carry, setCarry] = useState(true);
+  const journey = !open
+    ? null
+    : departure
+      ? { ...departure(), carry }
+      : edition === "territory"
+        ? null
+        : readJourney();
   const anchor = useRef<HTMLButtonElement>(null);
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -248,15 +271,28 @@ export function AtlasSwitcher({
       </button>
       {open && (
         <nav aria-label="Atlanti di Lamezia Terme" className="atlas-choices">
+          {departure && journey && (
+            <label className="atlas-setting">
+              <input
+                type="checkbox"
+                checked={carry}
+                onChange={(e) => setCarry(e.target.checked)}
+              />
+              Mantieni la zona dove possibile
+            </label>
+          )}
           <AtlasGroups>
             {(item) => {
               const active = item === atlases[edition];
+              const target = active
+                ? { href: item.href, note: undefined }
+                : journeyTarget(item.href, journey);
               const label = (
                 <>
                   <item.Icon size={19} aria-hidden />
                   <span>
                     <b>{item.title}</b>
-                    <small>{item.description}</small>
+                    <small>{target.note ?? item.description}</small>
                   </span>
                   {active && <Check size={17} aria-hidden />}
                 </>
@@ -274,7 +310,23 @@ export function AtlasSwitcher({
                   {label}
                 </button>
               ) : (
-                <Link key={item.href} href={item.href}>
+                <Link
+                  key={item.href}
+                  href={target.href}
+                  state={journey ? { ltAtlas: journey } : undefined}
+                  onClick={() => {
+                    if (!departure || !journey) return;
+                    // Replace only the departing entry so browser Back restores
+                    // the same view as selecting Territorio from another map.
+                    history.replaceState(
+                      { ...history.state, ltAtlas: journey },
+                      "",
+                      withPublicBasePath(
+                        territoryHref(journey) as `/${string}`,
+                      ),
+                    );
+                  }}
+                >
                   {label}
                 </Link>
               );
@@ -289,7 +341,7 @@ export function AtlasSwitcher({
 export function AtlasHeading({ shell }: { shell: Shell }) {
   return (
     <div className="atlas-panel-heading">
-      <AtlasSwitcher edition={shell.edition} />
+      <AtlasSwitcher edition={shell.edition} departure={shell.departure} />
       <button
         type="button"
         className="atlas-collapse"
@@ -356,7 +408,11 @@ export function AtlasToolbar({
     <>
       {!panel && (
         <div className="atlas-launch">
-          <AtlasSwitcher edition={shell.edition} compact />
+          <AtlasSwitcher
+            edition={shell.edition}
+            departure={shell.departure}
+            compact
+          />
           <button
             type="button"
             className="atlas-open"

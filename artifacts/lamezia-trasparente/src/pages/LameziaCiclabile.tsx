@@ -1,3 +1,4 @@
+import { ArchivePlaces } from "@/components/ArchivePlaces";
 import { useCallback, useEffect, useState } from "react";
 import { useSearch } from "wouter";
 import { Bike, Timer, Mountain, TriangleAlert, Undo2 } from "lucide-react";
@@ -423,6 +424,9 @@ function Explorer({ data }: { data: Data }) {
             <Undo2 size={17} />
           </button>
         </div>
+        {mode === "rete" && selected && (
+          <ArchivePlaces archive="percorsi" id={selected.id} />
+        )}
         <div className="bike-visual">
           <BikeMap
             data={data}

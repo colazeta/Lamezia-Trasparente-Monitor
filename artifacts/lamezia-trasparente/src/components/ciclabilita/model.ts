@@ -1,3 +1,5 @@
+import { returnCache } from "@/lib/spatial/atlasJourney";
+
 export const base = import.meta.env.BASE_URL + "ciclabilita/";
 export const modes = {
   rete: "Rete",
@@ -73,17 +75,25 @@ export type Data = {
   };
   grades: Road[];
 };
+// These snapshots also supply the territorial overlays. Keep the unfiltered
+// data for the specialist page only after the overlay validator has run.
+export const cyclingSnapshots = {
+  piste: returnCache<Data["network"]>("journey"),
+  incidenti: returnCache<Data["comparison"]>("journey"),
+};
+
 export async function fetchData(signal: AbortSignal): Promise<Data> {
   async function get(name: string) {
     const res = await fetch(base + name, { signal });
     if (!res.ok) throw new Error(name);
     return res.json();
   }
-  const [network, access, comparison, grades] = await Promise.all(
-    ["rete.geojson", "accesso.json", "confronto.json", "pendenze.json"].map(
-      get,
-    ),
-  );
+  const [network, access, comparison, grades] = await Promise.all([
+    cyclingSnapshots.piste.read() ?? get("rete.geojson"),
+    get("accesso.json"),
+    cyclingSnapshots.incidenti.read() ?? get("confronto.json"),
+    get("pendenze.json"),
+  ]);
   if (
     !network?.features?.length ||
     !access?.sections?.length ||

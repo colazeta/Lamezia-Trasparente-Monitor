@@ -1,0 +1,60 @@
+@prefix lt: <https://lamezia-trasparente.pages.dev/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://lamezia-trasparente.pages.dev/semantic/territory.ttl> a owl:Ontology ;
+  owl:versionInfo "1.4.0" ;
+  dct:title "Stradario e quartieri di Lamezia Terme"@it .
+
+lt:RegisteredOdonym a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ;
+  rdfs:label "Voce dello stradario ANNCSU"@it .
+lt:Street a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ; rdfs:label "Via o spazio di circolazione"@it .
+lt:Neighbourhood a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ; rdfs:label "Quartiere o rione"@it .
+lt:StatisticalLocality a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ; rdfs:label "Località statistica ISTAT"@it .
+lt:StreetAreaAssociation a owl:Class ; rdfs:subClassOf prov:Entity ;
+  rdfs:label "Attestazione di associazione odonimo-area"@it ;
+  rdfs:comment "Una fonte datata associa una voce dello stradario a una località o area. Non implica contenimento geometrico, esclusività, attualità o pertinenza amministrativa."@it .
+lt:associationOdonym a owl:ObjectProperty ; rdfs:domain lt:StreetAreaAssociation ; rdfs:range lt:RegisteredOdonym .
+lt:associationArea a owl:ObjectProperty ; rdfs:domain lt:StreetAreaAssociation ; rdfs:range lt:PlaceIdentity .
+lt:hasStreetAreaAssociation a owl:ObjectProperty ; owl:inverseOf lt:associationOdonym .
+lt:hasAssociatedOdonymRelation a owl:ObjectProperty ; owl:inverseOf lt:associationArea .
+lt:associationScope a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
+lt:associationMethod a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
+lt:matchMethod a owl:DatatypeProperty ; rdfs:comment "Metodo di riconciliazione di una fonte o di un rinvio elettorale."@it .
+lt:sourceStreetLabel a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
+lt:areaAssociationStatus a owl:DatatypeProperty ; rdfs:domain lt:RegisteredOdonym .
+
+lt:CadastralSection a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ; rdfs:label "Sezione catastale"@it .
+lt:historicalAreaContext a owl:ObjectProperty ; rdfs:comment "Contesto nominale, non equivalenza geografica o amministrativa."@it .
+lt:odonymNameReference a owl:ObjectProperty ; rdfs:domain lt:RegisteredOdonym ; rdfs:range lt:RegisteredOdonym .
+lt:electoralRegisterReference a owl:ObjectProperty ; rdfs:domain lt:RegisteredOdonym .
+lt:supportBand a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
+lt:associationConfidence a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation .
+
+lt:CensusSection a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ; rdfs:label "Sezione di censimento ISTAT"@it .
+lt:associationExtent a owl:DatatypeProperty ; rdfs:domain lt:StreetAreaAssociation ;
+  rdfs:comment "undetermined indica che il tratto di strada interessato non è delimitato."@it .
+lt:spatialReviewStatus a owl:DatatypeProperty ; rdfs:domain lt:RegisteredOdonym ;
+  rdfs:comment "Esito del controllo sugli accessi, indipendente dalle attestazioni documentali."@it .
+
+lt:Municipality a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ; rdfs:label "Territorio comunale"@it .
+lt:CadastralSheet a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ; rdfs:label "Foglio catastale"@it .
+lt:PlaceRelation a owl:Class ; rdfs:subClassOf prov:Entity ;
+  rdfs:comment "Relazione qualificata fra due luoghi con tipo, verso e provenienza. Solo le appartenenze territoriali esplicite hanno anche le due proprietà Dublin Core."@it .
+lt:relationFrom a owl:ObjectProperty ; rdfs:domain lt:PlaceRelation ; rdfs:range lt:PlaceIdentity .
+lt:relationTo a owl:ObjectProperty ; rdfs:domain lt:PlaceRelation ; rdfs:range lt:PlaceIdentity .
+lt:outgoingPlaceRelation a owl:ObjectProperty ; owl:inverseOf lt:relationFrom .
+lt:incomingPlaceRelation a owl:ObjectProperty ; owl:inverseOf lt:relationTo .
+lt:sourcePlaceLabel a owl:DatatypeProperty ; rdfs:label "Denominazione nella fonte"@it .
+lt:nameSource a owl:ObjectProperty ; rdfs:label "Fonte della forma estesa"@it .
+lt:headlineEvidence a owl:ObjectProperty ; rdfs:comment "Identificazione testuale nel solo titolo della fonte pubblica."@it .
+lt:mentionedInHeadline a owl:ObjectProperty ; rdfs:domain lt:PlaceIdentity ; rdfs:label "Menzionato nel titolo"@it .
+
+lt:ArchiveReference a owl:Class ; rdfs:subClassOf prov:Entity ;
+  rdfs:label "Riferimento in un archivio pubblico"@it .
+lt:archiveReference a owl:ObjectProperty ; rdfs:domain lt:PlaceIdentity ;
+  rdfs:range lt:ArchiveReference ; rdfs:label "Compare nell’archivio"@it .
+lt:archiveEvidence a owl:ObjectProperty ; rdfs:domain lt:ArchiveReference ;
+  rdfs:comment "Il tipo qualifica il richiamo al luogo. Non implica contenimento, localizzazione puntuale o attuazione di un intervento."@it .

@@ -941,3 +941,68 @@ describe("Scouting 19 dicembre — sviluppi sui due ID esistenti", () => {
     const geo=getProposalGeography(c.id)!; expect(geo.scope).toBe(c.scope); expect(geo.areas).toEqual(c.areas); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(c.id)).toBe(false);
   });
 });
+
+
+describe("Scouting 20 dicembre — tavoli urbanistici e ampliamento cimiteri", () => {
+  const cases = [
+  {
+    "id": "urbanistica-tavoli-tecnici-partecipazione-masi-2026",
+    "promoter": "gennarino-masi",
+    "recipient": "Sindaco e assessora all’Urbanistica; per conoscenza Presidente del Consiglio comunale",
+    "source": "https://www.lameziaterme.it/lamezia-urbanistica-psc-masi-interroga-amministrazione-sui-tavoli-tecnici/",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "secondary": [
+      "GOVE"
+    ],
+    "count": 5,
+    "assessment": "not_assessed"
+  },
+  {
+    "id": "cimiteri-ampliamento-riqualificazione-lamezia-domani-2026",
+    "promoter": "lamezia-domani",
+    "recipient": "Presidente del Consiglio comunale, Sindaco e Giunta di Lamezia Terme",
+    "source": "https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/",
+    "scope": "area",
+    "areas": [
+      "nicastro",
+      "sambiase",
+      "sant_eufemia"
+    ],
+    "secondary": [
+      "2"
+    ],
+    "count": 4,
+    "assessment": "partially_verified"
+  }
+];
+  it("preserva il catalogo ufficiale integrale e l'unicità degli ID", () => {
+    const catalogue=getAllPaPublicServiceSubjects(); expect(catalogue).toHaveLength(15);
+    expect(new Set(catalogue.map(x=>x.code)).size).toBe(15);
+    catalogue.forEach(x=>expect(x.label && x.uri && x.schemeUri && x.authority).toBeTruthy());
+    expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+  });
+  for (const c of cases) it("verifica tutti i livelli per "+c.id, () => {
+    const matches=PUBLIC_PROPOSALS.filter(p=>p.id===c.id); expect(matches).toHaveLength(1); const p=matches[0]!;
+    expect(p.promoterId).toBe(c.promoter); expect(p.institutionalRecipient).toBe(c.recipient); expect(p.sourceUrl).toBe(c.source);
+    expect(p.status).toBe("proposta_emersa"); expect(p.firstSeen).toBe("2026-12-19"); expect(p.lastUpdated).toBe(p.firstSeen);
+    expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events[0]?.sourceUrl).toBe(c.source); expect(p.linkedActs).toHaveLength(0);
+    expect(getCanonicalProposalPresentationIds()).toContain(c.id); const canonical=getCanonicalProposalPresentation(p);
+    expect(canonical.proposalId).toBe(c.id); expect(canonical.request).toBeTruthy(); expect(canonical.measures).toHaveLength(c.count);
+    expect(getProposalPrimaryPaSubject(p).code).toBe("5"); expect(getProposalPrimaryPaSubject(p).source).toBe("schema.gov.it / AgID");
+    expect(getProposalSecondaryPaSubjects(p).map(s=>s.code)).toEqual(c.secondary); expect(c.secondary).not.toContain("5");
+    const assessment=getProposalInstitutionalCompetence(p); expect(assessment.sourceAddressee).toBe(c.recipient);
+    expect(assessment.publicAddressee).toBeTruthy(); expect(assessment.assessmentStatus).toBe(c.assessment);
+    if(c.assessment==="partially_verified") expect(assessment.primaryAuthority?.sourceUrl).toBe("https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/settore-servizi-manutentivi");
+    else expect(assessment.primaryAuthority).toBeUndefined();
+    expect(getProposalInstitutionalCompetence({id:"unrelated-20-dec",institutionalRecipient:c.recipient}).assessmentStatus).toBe("not_assessed");
+    const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false);
+    expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none");
+    expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+    expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+    const geo=getProposalGeography(c.id)!; expect(geo.scope).toBe(c.scope); expect(geo.areas).toEqual(c.areas);
+    expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(c.id)).toBe(false);
+  });
+});

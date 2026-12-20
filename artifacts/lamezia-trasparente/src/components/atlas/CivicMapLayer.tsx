@@ -63,7 +63,9 @@ export function civicBounds(place: GeoMatch): [Point, Point] | null {
 export function uniqueCivicStreet(data: CivicIndex | undefined, name: string) {
   if (!data) return;
   const matches = Object.values(data.places).filter(
-    (place) => place.id.startsWith("anncsu:") && place.label === name,
+    (place) =>
+      place.id.startsWith("anncsu:") &&
+      (place.sourceLabel === name || place.label === name),
   );
   return matches.length === 1 ? matches[0] : undefined;
 }
@@ -78,7 +80,7 @@ function parameters(filters: Filters, id = "") {
   return params;
 }
 
-function themesHref(filters: Filters, id = "", phase = "") {
+export function themesHref(filters: Filters, id = "", phase = "") {
   const params = parameters(filters, id);
   if (phase) params.set("fase", phase);
   return params.size ? "/temi?" + params.toString() : "/temi";
@@ -658,9 +660,11 @@ function Summary({ model, place }: { model: Model; place: GeoMatch }) {
 }
 
 export function CivicProfile({
+  children,
   model,
   close,
 }: {
+  children?: React.ReactNode;
   model: Model;
   close: () => void;
 }) {
@@ -726,6 +730,7 @@ export function CivicProfile({
                 </>
               )}
             </details>
+            {children}
             <Summary
               key={JSON.stringify(model.filters)}
               model={model}

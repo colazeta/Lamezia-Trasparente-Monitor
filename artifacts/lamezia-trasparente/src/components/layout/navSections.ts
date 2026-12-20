@@ -3,6 +3,7 @@ import {
   BarChart3,
   Beaker,
   Bike,
+  BookA,
   BookOpen,
   BookOpenCheck,
   Building2,
@@ -344,6 +345,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "eventi calendario agenda concerti escursioni musica spettacoli cinema teatro mostre weekend bambini libri sport tempo libero",
+      },
+      {
+        href: "/vocabolario",
+        label: "Vocabolario lametino",
+        description: "Parole in dialetto, varianti locali, poesie e filastrocche.",
+        icon: BookA,
+        state: "available",
+        visibility: "primary",
+        keywords: "dialetto dizionario glossario parole etimologia detti proverbi filastrocche poesie nicastro nicastrese sambiase sambiasino sant’eufemia sant'eufemia lametino",
       },
       {
         href: "/calendario-civico",

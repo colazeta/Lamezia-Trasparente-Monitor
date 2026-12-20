@@ -111,6 +111,15 @@ describe("Atlases on the home page and in the public navigation", () => {
     ).toHaveFocus();
   });
 
+  it("offers a direct link to the Vocabolario without loading the dictionary or an API", () => {
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    render(<Home />);
+    const link = screen.getByRole("link", { name: /Vocabolario lametino/ });
+    expect(link).toHaveAttribute("href", "/vocabolario");
+    expect(link.closest("details")).toBeNull();
+    expect(link.querySelector("img")).toHaveAttribute("loading", "lazy");
+  });
+
   it("keeps all atlas links visible without an API and labels the estimated boundaries", () => {
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<Home />);
