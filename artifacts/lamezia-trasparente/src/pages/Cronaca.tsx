@@ -119,7 +119,7 @@ function Scheda({ item, mostra }: { item: Episodio; mostra: () => void }) {
         </time>
         {temporal.end && (
           <small>
-            {quality.has_source_conflict ? "Date discordanti" : "Intervallo"}
+            {quality.has_source_conflict ? "Fonti discordanti" : "Intervallo"}
           </small>
         )}
       </div>
@@ -130,6 +130,16 @@ function Scheda({ item, mostra }: { item: Episodio; mostra: () => void }) {
           <MapPin size={15} aria-hidden="true" />
           {item.luogo.livello === "Comune" ? "Solo comune · Lamezia Terme" : item.luogo.nome}
         </button>
+        {item.procedural_summary && <small> · Sviluppi</small>}
+        {quality.has_source_conflict && !temporal.end && <small> · Fonti discordanti</small>}
+      </div>
+      <details className="cr-sources">
+        <summary>
+          <Newspaper size={17} aria-hidden="true" />
+          Dettagli · {item.sources.length} fonti
+          <span className="sr-only"> per {item.title}</span>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
         <p>{item.summary}</p>
         {item.procedural_summary && (
           <p>
@@ -146,14 +156,6 @@ function Scheda({ item, mostra }: { item: Episodio; mostra: () => void }) {
             </li>
           ))}
         </ul>
-      </div>
-      <details className="cr-sources">
-        <summary>
-          <Newspaper size={17} aria-hidden="true" />
-          {item.sources.length} articoli
-          <span className="sr-only"> per {item.title}</span>
-          <ChevronDown size={16} aria-hidden="true" />
-        </summary>
         <ul>
           {item.sources.map((s) => (
             <li key={s.source_id}>
@@ -168,6 +170,56 @@ function Scheda({ item, mostra }: { item: Episodio; mostra: () => void }) {
         <small>Verifica del {data(item.updated_at)}</small>
       </details>
     </article>
+  );
+}
+
+function Cronologia({ righe, scelta, fino, scegli }: {
+  righe: ReturnType<typeof coperturaMensile>;
+  scelta: string;
+  fino: string;
+  scegli: (v: string) => void;
+}) {
+  const mesi = righe.filter(r => r.chiave !== "intervallo");
+  const extra = righe.find(r => r.chiave === "intervallo");
+  const anni = [...new Set(mesi.map(r => r.chiave.slice(0, 4)))];
+  const massimo = Math.max(1, ...mesi.map(r => r.schede));
+  return (
+    <section className="cr-rhythm" aria-label="Episodi per mese nell’intero archivio">
+      <div className="cr-years">
+        {anni.map(anno => {
+          const gruppo = mesi.filter(r => r.chiave.startsWith(anno));
+          return (
+            <div className="cr-year" key={anno}>
+              <h2>{anno} <span>{gruppo.reduce((acc, r) => acc + r.schede, 0)} episodi datati</span></h2>
+              <div className="cr-bars">
+                {gruppo.map(({ chiave, schede }) => {
+                  const nome = mese.format(new Date(chiave + "-01"));
+                  const parziale = fino.startsWith(chiave);
+                  return (
+                    <button type="button" key={chiave} disabled={!schede}
+                      title={nome + (parziale ? " · parziale" : "")}
+                      aria-label={`Filtra ${chiave} · ${schede} ${schede === 1 ? "episodio" : "episodi"}${parziale ? " · parziale" : ""}`}
+                      aria-pressed={scelta === chiave}
+                      onClick={() => scegli(scelta === chiave ? "" : chiave)}>
+                      <b>{schede || "—"}</b>
+                      <i data-partial={parziale} style={{ height: (schede / massimo) * 62 + "%" }} />
+                      <span>{nome.slice(0, 3)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="cr-caption">
+        <span>Intero archivio · ultimo mese parziale</span>
+        {extra && <button type="button" aria-pressed={scelta === extra.chiave}
+          onClick={() => scegli(scelta === extra.chiave ? "" : extra.chiave)}>
+          {extra.schede} tra più mesi ↗
+        </button>}
+      </div>
+    </section>
   );
 }
 
@@ -234,25 +286,38 @@ export function Cronaca() {
             <ArrowLeft size={16} aria-hidden="true" /> Legalità e memoria
           </Link>
           <h1 className="civic-title">Cronaca di Lamezia</h1>
-          <p className="civic-intro-text">
-            I fatti raccontati dalla stampa a Lamezia Terme dal 1° gennaio 2025.
-            Per ogni episodio puoi confrontare gli articoli e seguirne gli
-            sviluppi.
-          </p>
+          <dl className="cr-numbers" aria-label="Intero archivio">
+            <div><dt>Episodi</dt><dd>{archivio.length}</dd></div>
+            <div><dt>Articoli</dt><dd>{numeroArticoli(archivio)}</dd></div>
+            <div><dt>Testate</dt><dd>{testate.length}</dd></div>
+          </dl>
           <p className="cr-revision">
-            <CalendarDays size={15} aria-hidden="true" /> Ultima revisione{" "}
+            <CalendarDays size={15} aria-hidden="true" /> Aggiornato il{" "}
             <time dateTime={aggiornato}>{data(aggiornato)}</time>
           </p>
         </div>
       </header>
       <div className="civic-wrap">
+        <div id="statistiche" ref={viste} role="group" aria-label="Esplora la rassegna" className="cr-views">
+          {([["Episodi", List], ["Statistiche", BarChart3], ["Mappa", MapPin]] as const).map(([label, Icon]) => (
+            <button type="button" key={label} aria-pressed={vista === label}
+              onClick={() => setVista(label)}>
+              <Icon size={17} aria-hidden="true" />{label}
+            </button>
+          ))}
+        </div>
+        {vista === "Episodi" && (
+          <Cronologia righe={copertura} scelta={f.mese} fino={aggiornato} scegli={chiave => {
+            modifica({ mese: chiave });
+            filtri.current?.focus({ preventScroll: true });
+            filtri.current?.scrollIntoView?.({ block: "start" });
+          }} />
+        )}
         <div className="cr-intro">
           <p className="cr-note">
             <Info size={17} aria-hidden="true" />
             <span>
-              La raccolta è parziale. I conteggi dipendono dalla copertura della
-              stampa e non misurano la criminalità. Le ipotesi e le misure
-              cautelari non accertano responsabilità.
+              Rassegna parziale. Le notizie non misurano la criminalità né accertano responsabilità.
             </span>
           </p>
           <Catalogo
@@ -382,14 +447,6 @@ export function Cronaca() {
             ))}
           </div>
         )}
-        <div id="statistiche" ref={viste} role="group" aria-label="Esplora la rassegna" className="cr-views">
-          {([["Episodi", List], ["Statistiche", BarChart3], ["Mappa", MapPin]] as const).map(([label, Icon]) => (
-            <button type="button" key={label} aria-pressed={vista === label}
-              onClick={() => setVista(label)}>
-              <Icon size={17} aria-hidden="true" />{label}
-            </button>
-          ))}
-        </div>
         {vista === "Statistiche" && <Statistiche items={risultati} fino={aggiornato} filtro={f.mese} />}
         {vista === "Mappa" && (
           <Suspense fallback={<p role="status">Caricamento della mappa…</p>}>
@@ -397,6 +454,57 @@ export function Cronaca() {
               scegli={luogo => modifica({ luogo })} />
           </Suspense>
         )}
+        <section aria-labelledby="cr-list">
+          <div className="cr-result">
+            <h2 id="cr-list" aria-live="polite" aria-atomic="true">
+              {risultati.length}{" "}
+              {risultati.length === 1 ? "episodio" : "episodi"}
+              <span>
+                {" "}
+                · {n} {n === 1 ? "articolo" : "articoli"}{" "}
+                {n === 1 ? "collegato" : "distinti"}
+              </span>
+            </h2>
+            {Object.values(f).some(Boolean) ? (
+              <button
+                type="button"
+                onClick={() => {
+                  modifica(vuoti);
+                  filtri.current?.focus({ preventScroll: true });
+                }}
+              >
+                Azzera filtri
+              </button>
+            ) : (
+              <span className="cr-outlets">
+                {testate.length} {testate.length === 1 ? "testata" : "testate"}
+              </span>
+            )}
+          </div>
+          {risultati.length === 0 && (
+            <p className="cr-empty">
+              Nessuna scheda corrisponde alla ricerca. Prova a togliere un
+              filtro o a cambiare parola.
+            </p>
+          )}
+          {risultati.slice(0, limite).map((e) => (
+            <Scheda key={e.event_id} item={e} mostra={() => {
+              modifica({ luogo: e.luogo.id });
+              setVista("Mappa");
+              viste.current?.querySelectorAll("button")[2]?.focus({ preventScroll: true });
+              viste.current?.scrollIntoView?.({ block: "start" });
+            }} />
+          ))}
+          {risultati.length > limite && (
+            <button
+              className="cr-more"
+              type="button"
+              onClick={() => setLimite(limite + vociPerPagina)}
+            >
+              Mostra altri episodi
+            </button>
+          )}
+        </section>
         <details className="cr-method cr-coverage" ref={quadro}>
           <summary>Copertura mensile e qualità delle date</summary>
           <p>
@@ -457,57 +565,6 @@ export function Cronaca() {
             <Link href="/contatti">contatti del progetto</Link>.
           </p>
         </details>
-        <section aria-labelledby="cr-list">
-          <div className="cr-result">
-            <h2 id="cr-list" aria-live="polite" aria-atomic="true">
-              {risultati.length}{" "}
-              {risultati.length === 1 ? "episodio" : "episodi"}
-              <span>
-                {" "}
-                · {n} {n === 1 ? "articolo" : "articoli"}{" "}
-                {n === 1 ? "collegato" : "distinti"}
-              </span>
-            </h2>
-            {Object.values(f).some(Boolean) ? (
-              <button
-                type="button"
-                onClick={() => {
-                  modifica(vuoti);
-                  filtri.current?.focus({ preventScroll: true });
-                }}
-              >
-                Azzera filtri
-              </button>
-            ) : (
-              <span className="cr-outlets">
-                {testate.length} {testate.length === 1 ? "testata" : "testate"}
-              </span>
-            )}
-          </div>
-          {risultati.length === 0 && (
-            <p className="cr-empty">
-              Nessuna scheda corrisponde alla ricerca. Prova a togliere un
-              filtro o a cambiare parola.
-            </p>
-          )}
-          {risultati.slice(0, limite).map((e) => (
-            <Scheda key={e.event_id} item={e} mostra={() => {
-              modifica({ luogo: e.luogo.id });
-              setVista("Mappa");
-              viste.current?.querySelectorAll("button")[2]?.focus({ preventScroll: true });
-              viste.current?.scrollIntoView?.({ block: "start" });
-            }} />
-          ))}
-          {risultati.length > limite && (
-            <button
-              className="cr-more"
-              type="button"
-              onClick={() => setLimite(limite + vociPerPagina)}
-            >
-              Mostra altri episodi
-            </button>
-          )}
-        </section>
       </div>
     </div>
   );

@@ -64,9 +64,7 @@ export default function CronacaMappa({ items, selezione, scegli }: {
   return (
     <section className="cr-panel" aria-label="Mappa degli episodi">
       <h2>{attivo ? attivo.nome : "Luoghi degli episodi"}</h2>
-      <p>Seleziona un luogo per ingrandire la mappa e leggere le schede corrispondenti.
-        Il contorno indica il comune. Le linee evidenziano strade, i riquadri tratteggiati sono inquadrature indicative.
-        Nessun simbolo identifica un edificio o il punto esatto del fatto.</p>
+      <p>Linee per le strade, riquadri per le zone. Posizioni indicative.</p>
       <div className="cr-geo">
         <MapContainer
           key={finestra.id}
@@ -83,7 +81,7 @@ export default function CronacaMappa({ items, selezione, scegli }: {
             .map(({ luogo, n }) => {
               const linee = strade.find(s => s.place === luogo.nome)?.lines;
               const handlers = { click: () => scegli(luogo.id) };
-              const label = <Tooltip permanent={!!attivo || (n > 1 && luogo.livello === "Strada")} direction="top">{luogo.nome} · {n}</Tooltip>;
+              const label = <Tooltip permanent={!!attivo} direction="top">{luogo.nome} · {n}</Tooltip>;
               return linee?.length ? (
                 <Polyline key={luogo.id} positions={linee as LatLngTuple[][]} eventHandlers={handlers}
                   pathOptions={{ color: "hsl(var(--chart-2))", weight: 5 }}>{label}</Polyline>
@@ -103,9 +101,13 @@ export default function CronacaMappa({ items, selezione, scegli }: {
           ))}
         </div>
       </div>
-      <p>Ogni episodio compare una volta, al livello di dettaglio pubblicabile.
+      <details>
+        <summary>Precisione dei luoghi</summary>
+        <p>Il contorno indica il comune. Nessun simbolo identifica un edificio o il punto esatto del fatto.
+        Ogni episodio compare una volta, al livello di dettaglio pubblicabile.
         «Solo comune» comprende anche i casi con fonti discordanti sul luogo o posizione riservata.
         I conteggi per luogo mantengono gli altri filtri.</p>
+      </details>
     </section>
   );
 }

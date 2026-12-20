@@ -32,7 +32,6 @@ function Grafico({ asse, serie, titolo, nota }: {
   return (
     <div className="cr-times">
       <h3>{titolo}</h3>
-      <p>{nota}</p>
       <div className="cr-key">
         {serie.map((s, j) => <span key={s.nome}>
           <i style={{ background: "hsl(var(--chart-" + (j + 1) + "))" }} />{s.nome}
@@ -54,11 +53,14 @@ function Grafico({ asse, serie, titolo, nota }: {
               <text x={x(i)} y="201" textAnchor="middle">{t.slice(-4)}</text>}
           </g>)}
           {serie.map((s, j) => (
-            <g key={s.nome} stroke={"hsl(var(--chart-" + (j + 1) + "))"} fill="none" strokeWidth="2.5">
+            <g key={s.nome} stroke={"hsl(var(--chart-" + (j + 1) + "))"} fill="none" strokeWidth="3">
               {s.valori.map((v, i) => {
                 if (v === null) return null;
                 const prev = s.valori[i-1];
                 return <g key={asse[i]}>
+                  {serie.length === 1 && <rect x={x(i)-dx*.32} width={dx*.64}
+                    y={y(v)} height={y(0)-y(v)} rx="3" stroke="none"
+                    fill="hsl(var(--chart-1))" opacity={attivo === i ? .32 : .13} />}
                   {prev != null && <line x1={x(i-1)} x2={x(i)} y1={y(prev)} y2={y(v)}
                     strokeDasharray={j === 0 ? undefined : j === 1 ? "6 3" : j === 2 ? "2 3" : "9 3 2 3"} />}
                   <circle cx={x(i)} cy={y(v)} r={i === attivo ? 5 : 3.3}
@@ -79,7 +81,8 @@ function Grafico({ asse, serie, titolo, nota }: {
         {serie.map(s => <span key={s.nome}>{s.nome} <b>{s.valori[attivo] == null ? "—" : numero(s.valori[attivo]!)}</b></span>)}
       </div>
       <details>
-        <summary>Consulta i valori in tabella</summary>
+        <summary>Valori e metodo</summary>
+        <p>{nota}</p>
         <div className="cr-scroll">
           <table aria-label={titolo}><thead><tr><th scope="col">Periodo</th>
             {serie.map(s => <th key={s.nome} scope="col">{s.nome}</th>)}</tr></thead>
@@ -125,8 +128,10 @@ export function SerieEpisodi({ items, fino, filtro }: { items: Episodio[]; fino:
       <Grafico key={"temi" + asse.join()} titolo="Confronto tra fenomeni" asse={asse}
         serie={principali.map(t => ({ nome: t.nome, valori: valori(t.codici) }))}
         nota="Lo zero indica che fra le schede disponibili in quel periodo nessuna rientra nella voce. Lo stesso fatto può comparire in più serie. Le cause degli incendi possono essere ignote." />
-      <p>Intervalli che attraversano più periodi e restano fuori dai grafici delle schede: {esclusi}.
+      <details><summary>Codici ed esclusioni ({esclusi})</summary>
+        <p>Intervalli che attraversano più periodi e restano fuori dai grafici delle schede: {esclusi}.
         {" "}{principali.map(t => t.nome + " (" + t.codici.join(", ") + ")").join(" · ")}.</p>
+      </details>
     </>
   );
 }
@@ -144,10 +149,8 @@ export function CoperturaArchivi() {
   return (
     <section className="cr-panel" aria-label="Copertura dello spoglio">
       <h2>Spoglio degli archivi</h2>
-      <p>Al {indice.al.split("-").reverse().join("/")} abbiamo esaminato titoli ed estratti di <strong>{totali("lette")} pubblicazioni</strong>.
-        {" "}<strong>{totali("selezionate")}</strong> contengono riferimenti al territorio e parole del catalogo.
-        La selezione automatica può includere repliche, fatti accaduti altrove e falsi positivi.
-        Questo quadro confronta quattro archivi, indipendentemente dai filtri delle schede. Il Lametino è una fonte integrativa. Il suo indice riporta la data di modifica, perciò lo teniamo fuori dalle serie. Il mese in corso è parziale.</p>
+      <p><strong>{totali("lette")} pubblicazioni</strong> · {totali("selezionate")} segnalazioni automatiche.
+        {" "}Articoli anche ripetuti, indipendenti dai filtri.</p>
       <div className="cr-series-controls">
         <label>Archivio da esplorare
           <select value={fonte} onChange={e => cambiaFonte(e.target.value)}>
@@ -169,6 +172,10 @@ export function CoperturaArchivi() {
         nota="Per il Corriere della Calabria la ricerca è limitata a «Lamezia». I vuoti indicano indici senza risultati o scansioni incomplete. Il volume della stampa non misura l’andamento dei reati." />
       <details>
         <summary>Copertura per testata e mese</summary>
+      <p>Al {indice.al.split("-").reverse().join("/")} abbiamo esaminato titoli ed estratti di <strong>{totali("lette")} pubblicazioni</strong>.
+        {" "}<strong>{totali("selezionate")}</strong> contengono riferimenti al territorio e parole del catalogo.
+        La selezione automatica può includere repliche, fatti accaduti altrove e falsi positivi.
+        Questo quadro confronta quattro archivi, indipendentemente dai filtri delle schede. Il Lametino è una fonte integrativa. Il suo indice riporta la data di modifica, perciò lo teniamo fuori dalle serie. Il mese in corso è parziale.</p>
         <p>Pubblicazioni lette su quelle dichiarate dall’archivio. Un trattino indica un totale ignoto. Anche con tutte le pagine lette, la testata può avere un archivio incompleto.</p>
         <div className="cr-scroll"><table><thead><tr><th scope="col">Mese</th>
           {fonti.map(t => <th scope="col" key={t}>{testate[t]}</th>)}</tr></thead>

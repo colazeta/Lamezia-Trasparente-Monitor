@@ -3164,6 +3164,886 @@
         },
         "updated_at": "2026-12-20T19:44:12+00:00"
       }
+    },
+    {
+      "codici": [
+        "T05",
+        "I01"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e49-7e24-aa6e-942697f08e32",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Intrusione in un impianto di lavaggio",
+        "summary": "Nella notte è scattato l’allarme in un impianto per veicoli industriali. L’azienda riferisce danni, senza precisare che cosa sia stato sottratto.",
+        "temporal": {
+          "start": "2025-02-09",
+          "precision": "bounded_interval",
+          "end": "2025-02-10"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e49-7b54-9145-ec41688c69ec",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          },
+          {
+            "offence_instance_id": "01a29570-1e49-78aa-ab06-b348f7b0d510",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e49-76d5-b13f-40795ef5e5ac",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-furto-danni-sud-lavaggio-srl-area-industriale/",
+            "published_at": "2025-02-10"
+          },
+          {
+            "source_id": "01a29570-1e49-7a9c-9b6e-6883d86a6ea0",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/02/10/lamezia-furto-ai-danni-della-sud-lavaggio-srl-butera-resistiamo-con-il-sostegno-delle-forze-dellordine-video/",
+            "published_at": "2025-02-10"
+          },
+          {
+            "source_id": "01a29570-1e49-7539-b12c-ce0b02418348",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2025_02_10/lamezia-furto-ai-danni-della-sud-lavaggio-srl-nellarea-industriale-butera-e-figli-tempestivo-lintervento-delle-forze-di-polizia_50992/",
+            "published_at": "2025-02-10"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00"
+      }
+    },
+    {
+      "codici": [
+        "E05"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e49-7398-8b49-d151bca56850",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Soccorsa una gatta ferita in via Perugini",
+        "summary": "I volontari che hanno soccorso l’animale hanno segnalato ai carabinieri possibili ferite da arma da fuoco. La data indica il ritrovamento.",
+        "temporal": {
+          "start": "2025-05-21",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e49-7afd-b948-9fa53117b49a",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e49-72af-a166-33b251025558",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2025/05/31/gattina-colpita-a-colpi-di-arma-da-fuoco-i-volontari-del-rifugio-fata-presentano-denuncia-querela-ai-carabinieri/",
+            "published_at": "2025-05-31"
+          },
+          {
+            "source_id": "01a29570-1e49-7560-b506-056ea355da67",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2025_05_31/lamezia-gattina-colpita-a-colpi-di-arma-da-fuoco-i-volontari-del-rifugio-fata-presentano-denuncia-querela-ai-carabinieri_53261/",
+            "published_at": "2025-05-31"
+          },
+          {
+            "source_id": "01a29570-1e49-75d9-9371-71eb34339b56",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-gattina-colpita-colpi-arma-fuoco-rifugio-fata-presenta-denuncia-carabinieri/",
+            "published_at": "2025-05-31"
+          },
+          {
+            "source_id": "01a29570-1e49-7fbd-a694-5dc69b15a13a",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/05/31/vergogna-a-lamezia-gattina-raggiunta-da-tre-colpi-darma-da-fuoco/",
+            "published_at": "2025-05-31"
+          }
+        ],
+        "quality": {
+          "source_count": 4,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00"
+      }
+    },
+    {
+      "codici": [
+        "T04",
+        "I01"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e49-73de-82a6-695b1f548d70",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Furto in auto nei pressi del santuario di Sant’Antonio",
+        "summary": "Segnalati la rottura di un finestrino e il furto di oggetti dall’auto in sosta. La data indica la segnalazione, distinta da quella del giorno precedente.",
+        "temporal": {
+          "start": "2025-06-01",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e49-7e29-855a-c86303a0fc49",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          },
+          {
+            "offence_instance_id": "01a29570-1e49-747c-a066-4c4274782b50",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e49-7e5b-ad38-2403188c24c7",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-ennesimo-furto-auto-nei-pressi-santuario-di-santantonio/",
+            "published_at": "2025-06-01"
+          },
+          {
+            "source_id": "01a29570-1e49-756f-82eb-4c7414ef987b",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/ultimora/lamezia-cittadini-preoccupati-nuovo-furto-e-danneggiamento-auto-vicino-santuario-di-sant-antonio.html",
+            "published_at": "2025-06-01"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I01"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e49-765b-9e49-1731b9865780",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Rotto il vetro del triage al pronto soccorso",
+        "summary": "Le testate riportano che una persona ha colpito con la testa il vetro della postazione di accettazione, danneggiandolo.",
+        "temporal": {
+          "start": "2025-06-29",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e49-7082-8c84-512aed33a630",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e49-7452-9591-db92b0771413",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/06/30/lamezia-colpisce-a-testate-il-vetro-del-pronto-soccorso-fermato-e-identificato/",
+            "published_at": "2025-06-30"
+          },
+          {
+            "source_id": "01a29570-1e49-73a4-91c9-3f79b6c205fd",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-danneggia-a-testate-vetro-triage-pronto-soccorso-identificato/",
+            "published_at": "2025-06-30"
+          },
+          {
+            "source_id": "01a29570-1e49-7f1b-9047-7ad638e28586",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2025/06/30/lamezia-rompe-vetro-al-pronto-soccorso-identificato-e-denunciato/",
+            "published_at": "2025-06-30"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e49-745c-b131-fe4d8c064be2",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Incendio in un impianto di trattamento dei rifiuti",
+        "summary": "Le fiamme hanno interessato un capannone nei pressi della strada statale 280. Arpacal ha monitorato la qualità dell’aria. Le fonti collocano il rogo in località diverse.",
+        "temporal": {
+          "start": "2025-07-13",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e49-7671-b968-8029ad54de6f",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e49-7527-9670-640a67776308",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/incendio-in-un-capannone-rifiuti-lamezia/",
+            "published_at": "2025-07-13"
+          },
+          {
+            "source_id": "01a29570-1e49-7614-ac5b-4d2afcc1e6fb",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2025/07/13/ampio-incendio-allinterno-azienda-di-rifiuti-video/",
+            "published_at": "2025-07-13"
+          },
+          {
+            "source_id": "01a29570-1e49-7dea-b648-c20343dd4de3",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/07/13/incendio-in-unazienda-di-stoccaggio-rifiuti-a-lamezia-alta-colonna-di-fumo-visibile-dalla-statale-280-video/",
+            "published_at": "2025-07-13"
+          },
+          {
+            "source_id": "01a29570-1e49-7d47-902c-6d61173f1ae6",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2025_07_13/lamezia-incendio-in-un-impianto-di-rifiuti-di-ecologia-oggi-fumo-visibile-a-chilometri-di-distanza_54310/",
+            "published_at": "2025-07-13"
+          },
+          {
+            "source_id": "01a29570-1e49-7918-b732-4628fb2a1329",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/attualita/2025_07_14/lamezia-incendio-in-azienda-rifiuti-arpacal-attivato-monitoraggio-qualita-dellaria-non-registrati-superamenti_54328/",
+            "published_at": "2025-07-14"
+          },
+          {
+            "source_id": "01a29570-1e49-75b1-b07d-eb1c5a1c2eb9",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/07/14/incendio-a-lamezia-terme-arpacal-ha-attivato-il-monitoraggio-della-qualita-dellaria/",
+            "published_at": "2025-07-14"
+          },
+          {
+            "source_id": "01a29570-1e49-7f3f-84f2-15ac0b14f2fe",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/07/16/incendio-a-ecologia-oggi-a-lamezia-arpacal-nessuna-criticita-ambientale-o-sanitaria/",
+            "published_at": "2025-07-16"
+          },
+          {
+            "source_id": "01a29570-1e49-73fe-99b8-5fb8df7639ec",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/attualita/2025_07_17/incendio-ecologia-oggi-a-lamezia-terme-arpacal-comunica-gli-esiti-del-monitoraggio-dellaria_54400/",
+            "published_at": "2025-07-17"
+          }
+        ],
+        "quality": {
+          "source_count": 8,
+          "has_source_conflict": true,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00"
+      }
+    },
+    {
+      "codici": [
+        "W01",
+        "V01",
+        "O02"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e49-721e-83ac-b59285e1641e",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Due feriti in una sparatoria dopo una lite",
+        "summary": "Due persone sono state ferite da colpi d’arma da fuoco. Le prime cronache del 23 ottobre e gli aggiornamenti indicano strade diverse, via Cerasolo e via Cilea.",
+        "temporal": {
+          "start": "2025-10-23",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e49-7ec7-9afc-3c2fca5d757c",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          },
+          {
+            "offence_instance_id": "01a29570-1e49-7c9f-9176-3fce76b75f87",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          },
+          {
+            "offence_instance_id": "01a29570-1e49-77ea-b11f-cd3abd8bad75",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "attempted"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e49-732f-90be-377cc2ef4e31",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/sparatoria-lamezia-terme-autore-si-presenta-dai-carabinieri/",
+            "published_at": "2025-10-23"
+          },
+          {
+            "source_id": "01a29570-1e49-728f-a6f7-b6de52472b56",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2025_10_23/lamezia-sparatoria-al-culmine-di-una-lite-due-feriti_56152/",
+            "published_at": "2025-10-23"
+          },
+          {
+            "source_id": "01a29570-1e49-7c2f-be9e-be21d407c62f",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/10/23/sparatoria-a-lamezia-terme-con-due-feriti-si-costituisce-il-presunto-autore/",
+            "published_at": "2025-10-23"
+          },
+          {
+            "source_id": "01a29570-1e49-71d9-9ccf-2a90906a61f9",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/sparatoria-a-lamezia-terme-due-feriti-dopo-una-lite/",
+            "published_at": "2025-10-23"
+          },
+          {
+            "source_id": "01a29570-1e49-71f1-bc11-e696ab918af6",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/10/24/lamezia-terme-53enne-arrestato-per-tentato-omicidio-a-colpi-darma-da-fuoco-video/",
+            "published_at": "2025-10-24"
+          },
+          {
+            "source_id": "01a29570-1e49-74b2-99e7-bc3d99221f40",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-sparatoria-in-via-cerasolo-due-feriti-dopo-una-lite.html",
+            "published_at": "2025-10-23"
+          },
+          {
+            "source_id": "01a29570-1e49-7759-993c-f0070985b9be",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-processo-su-sparatoria-in-via-cilea-depositata-perizia-balistica.html",
+            "published_at": "2026-05-06"
+          }
+        ],
+        "quality": {
+          "source_count": 7,
+          "has_source_conflict": true,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00",
+        "procedural_summary": "Le fonti riferiscono di un arresto per tentato omicidio e di una perizia balistica nel processo."
+      }
+    },
+    {
+      "codici": [
+        "O01"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e49-740f-a171-99f4cc713961",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Omicidio sul lungomare in località Ginepri",
+        "summary": "Nella notte è stato trovato sul lungomare il corpo di un uomo con ferite da arma da taglio. Sono intervenuti i carabinieri.",
+        "temporal": {
+          "start": "2025-10-23",
+          "precision": "bounded_interval",
+          "end": "2025-10-24"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e49-74e6-9180-6cd109cea964",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e49-731b-9b27-203755655b6c",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/10/24/omicidio-a-lamezia-terme-si-e-costituito-il-presunto-assassino/",
+            "published_at": "2025-10-24"
+          },
+          {
+            "source_id": "01a29570-1e49-77e5-941f-35fb5ab62b5f",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/omicidio-a-lamezia-terme-uomo-si-costituisce/",
+            "published_at": "2025-10-24"
+          },
+          {
+            "source_id": "01a29570-1e49-7970-9468-5c1fe3e9135e",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-terme-uomo-ucciso-a-coltellate-in-localita-ginepri/",
+            "published_at": "2025-10-24"
+          },
+          {
+            "source_id": "01a29570-1e49-74da-b0ed-f98ee0fdd34c",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2025/10/24/lamezia-52enne-ucciso-a-coltellate-nella-zona-del-lungomare-indagano-i-carabinieri/",
+            "published_at": "2025-10-24"
+          },
+          {
+            "source_id": "01a29570-1e49-7740-9a19-09d18c676dc0",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2025_10_24/lamezia-uomo-di-52-anni-ucciso-a-coltellate-sul-lungomare_56156/",
+            "published_at": "2025-10-24"
+          },
+          {
+            "source_id": "01a29570-1e49-7db0-ac88-f1f277a0e9bc",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/10/24/omicidio-a-lamezia-accoltellato-un-52enne-video/",
+            "published_at": "2025-10-24"
+          },
+          {
+            "source_id": "01a29570-1e49-7946-be0d-aff23ebab90f",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/omicidio-lamezia-lunedi-udienza-convalida-autore/",
+            "published_at": "2025-10-25"
+          },
+          {
+            "source_id": "01a29570-1e49-7163-8b6b-e7fd7c9f8a82",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/omicidio-lamezia-responsabile-non-risponde-al-gip/",
+            "published_at": "2025-10-27"
+          }
+        ],
+        "quality": {
+          "source_count": 8,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00",
+        "procedural_summary": "Le cronache riferiscono che una persona si è presentata ai carabinieri e che è seguita un’udienza."
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e49-70fe-a5c2-90cb3bbf008c",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Incendio in un sottoscala in via Conforti",
+        "summary": "Un incendio in un’abitazione ha danneggiato gli arredi. I vigili del fuoco hanno soccorso una persona rimasta sul balcone.",
+        "temporal": {
+          "start": "2026-04-21",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e4a-7a8c-85fe-b612bde311f5",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e4a-731d-b52e-c8b59bf1bbc2",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/04/22/lamezia-incendio-in-via-conforti-donna-tratta-in-salvo-dai-vigili-del-fuoco/",
+            "published_at": "2026-04-22"
+          },
+          {
+            "source_id": "01a29570-1e4a-7a11-a6a2-d662d8ac48a8",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2026_04_22/paura-a-lamezia-per-un-incendio-in-casa-in-via-conforti-donna-tratta-in-salvo-dal-balcone_61986/",
+            "published_at": "2026-04-22"
+          },
+          {
+            "source_id": "01a29570-1e4a-72c4-a46c-fe27300dead4",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/04/22/incendio-in-unabitazione-a-lamezia-i-vigili-del-fuoco-salvano-una-donna-dal-balcone/",
+            "published_at": "2026-04-22"
+          },
+          {
+            "source_id": "01a29570-1e4a-7a4b-a6dc-dc5850f65971",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-incendio-in-una-abitazione-donna-salvata-dal-balcone/",
+            "published_at": "2026-04-22"
+          }
+        ],
+        "quality": {
+          "source_count": 4,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e4a-7fd1-a0eb-cd2411f31fee",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Pneumatici in fiamme a Ciampa di Cavallo",
+        "summary": "Un rogo di pneumatici e altri materiali ha prodotto una colonna di fumo nero. I vigili del fuoco erano impegnati nello spegnimento.",
+        "temporal": {
+          "start": "2026-05-07",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e4a-7d5e-a9ea-48a51bde93cd",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e4a-789f-b9f4-7bd2744b6781",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/rogo-pneumatici-materiale-vario-densa-nube-nera-lamezia/",
+            "published_at": "2026-05-07"
+          },
+          {
+            "source_id": "01a29570-1e4a-783c-be10-21ad915fcaa4",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/05/07/lamezia-rogo-di-pneumatici-e-materiale-vario-densa-nube-nera/",
+            "published_at": "2026-05-07"
+          },
+          {
+            "source_id": "01a29570-1e4a-7a81-a627-85271611625a",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-rogo-di-pneumatici-e-materiale-vario-a-ciampa-di-cavallo.html",
+            "published_at": "2026-05-07"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e4a-7869-b6cb-3560bf5045af",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Incendio a Marinella, interrotta la ferrovia",
+        "summary": "Le fiamme lungo la statale 18 hanno coinvolto anche alcune serre. Le cronache riferiscono la chiusura temporanea della strada e della linea ferroviaria.",
+        "temporal": {
+          "start": "2026-07-16",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e4a-760c-bc3c-7ff52f04eb54",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e4a-7334-8555-8a2caf7aa165",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/vasto-incendio-lamezia-chiuse-ss18-ferrovia/",
+            "published_at": "2026-07-16"
+          },
+          {
+            "source_id": "01a29570-1e4a-7b02-9d59-55e198d7b738",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/07/16/incendio-in-un-vivaio-a-lamezia-terme-paura-sulla-ss18-video-e-foto/",
+            "published_at": "2026-07-16"
+          },
+          {
+            "source_id": "01a29570-1e4a-7734-a686-549ebc87d5c6",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2026_07_16/vasto-incendio-a-lamezia-terme-chiuse-statale-18-e-linea-ferroviaria-fiamme-vicino-allautostrada_64839/",
+            "published_at": "2026-07-16"
+          },
+          {
+            "source_id": "01a29570-1e4a-70d7-8801-1ec4cac1a25e",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/07/16/lamezia-terme-vasto-incendio-in-localita-marinella-fiamme-vicino-alla-ss18-chiuse-strada-e-linea-ferroviaria/",
+            "published_at": "2026-07-16"
+          },
+          {
+            "source_id": "01a29570-1e4a-7ee4-8110-1b9ff057a35d",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/vasto-incendio-lamezia-fiamme-lungo-ss18-coinvolte-serre-strutture-aziendali/",
+            "published_at": "2026-07-16"
+          }
+        ],
+        "quality": {
+          "source_count": 5,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e4a-7223-ba5f-b5b73112724a",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Vegetazione in fiamme tra San Minà e Acquafredda",
+        "summary": "I vigili del fuoco sono intervenuti con squadre a terra e mezzi aerei per un incendio di vegetazione tra le due località.",
+        "temporal": {
+          "start": "2026-07-29",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e4a-7ffb-ad89-f7913d0afa16",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e4a-7ec8-b619-316d59e9a28e",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/07/29/video-lamezia-vasto-incendio-di-vegetazione-tra-le-frazioni-di-san-mina-e-acquafredda/",
+            "published_at": "2026-07-29"
+          },
+          {
+            "source_id": "01a29570-1e4a-7203-bde2-259b1d81798b",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-vasto-incendio-tra-san-mina-acquafredda-mobilitati-uomini-e-mezzi-aerei/",
+            "published_at": "2026-07-29"
+          },
+          {
+            "source_id": "01a29570-1e4a-73c1-8aed-d222215f7e1a",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/07/29/lamezia-incendio-san-mina-acquafredda-canadair-elicotteri/",
+            "published_at": "2026-07-29"
+          },
+          {
+            "source_id": "01a29570-1e4a-70b9-aa44-751c75187813",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2026_07_29/lamezia-incendio-di-vegetazione-tra-san-mina-e-acquafredda_65327/",
+            "published_at": "2026-07-29"
+          }
+        ],
+        "quality": {
+          "source_count": 4,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00"
+      }
+    },
+    {
+      "codici": [
+        "V02"
+      ],
+      "evento": {
+        "event_id": "01a29570-1e4a-7d4b-ad2d-a7dca193e6df",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Minacce via e-mail, evacuato un liceo",
+        "summary": "Un messaggio con minacce di attentato ha portato all’evacuazione di un liceo. La scheda riguarda soltanto l’allarme a Lamezia nella serie di segnalazioni nazionali.",
+        "temporal": {
+          "start": "2026-11-11",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29570-1e4a-7e7a-8a41-f2b94bb5e556",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29570-1e4a-755d-bced-355df43034f9",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/11/11/allarme-bombe-nelle-scuole-anche-a-lamezia-studenti-fatti-evacuare-ecco-il-delirante-messaggio/",
+            "published_at": "2026-11-11"
+          },
+          {
+            "source_id": "01a29570-1e4a-7185-8e17-8158fecebe8f",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/11/11/allarme-bomba-in-quasi-100-scuole-italiane-evacuati-studenti-e-docenti-a-lamezia-paura-anche-nel-cosentino/",
+            "published_at": "2026-11-11"
+          },
+          {
+            "source_id": "01a29570-1e4a-7dae-b9b5-2442b1b5f6db",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/attualita/2026_11_11/allarme-bomba-nelle-scuole-in-tutta-italia-paura-anche-a-lamezia-terme-studenti-evacuati-dopo-le-minacce-via-email_68242/",
+            "published_at": "2026-11-11"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:51:22+00:00"
+      }
     }
   ]
 }

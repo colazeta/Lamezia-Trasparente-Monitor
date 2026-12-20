@@ -14,6 +14,7 @@ const comune: Luogo = {
 };
 export const luoghi: Record<string, Luogo> = {
   comune,
+  marinella: { id: "loc:07916010007", nome: "Marinella", livello: "Zona", bounds: [[38.9212253, 16.2169864], [38.9300642, 16.2330738]] },
   nicotera: { id: "anncsu:1245418", nome: "Corso Giovanni Nicotera", livello: "Strada", bounds: [[38.966, 16.315], [38.976, 16.322]] },
   marconi: { id: "anncsu:1245459", nome: "Viale Guglielmo Marconi", livello: "Strada", bounds: [[38.964, 16.282], [38.973, 16.315]] },
   maggio: { id: "anncsu:1245486", nome: "Viale Primo Maggio", livello: "Strada", bounds: [[38.968, 16.319], [38.975, 16.323]] },
