@@ -894,8 +894,8 @@ export function Vocabolario() {
             area.
           </p>
           <ul className="voc-biblio">
-            {Object.values(sources).map((s) => (
-              <li key={s.url}>
+            {Object.entries(sources).map(([id, s]) => (
+              <li key={id}>
                 <a href={s.url} target="_blank" rel="noopener noreferrer">
                   {s.author}, <i>{s.title}</i>{" "}
                   <ArrowUpRight size={14} aria-hidden="true" />

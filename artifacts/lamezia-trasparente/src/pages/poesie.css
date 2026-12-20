@@ -85,7 +85,7 @@
   align-items: stretch;
   background: var(--sheet);
   border-block: 1px solid var(--line);
-  box-shadow: 0 8px 24px -16px #13294140;
+  box-shadow: 0 8px 24px -16px hsl(var(--foreground) / 0.22);
 }
 .po-catalog {
   background: hsl(var(--card));
@@ -172,7 +172,11 @@
 }
 .poetry article {
   min-width: 0;
-  background: linear-gradient(90deg, #7954210a, transparent 4%);
+  background: linear-gradient(
+    90deg,
+    hsl(var(--warning) / 0.045),
+    transparent 4%
+  );
   scroll-margin-top: 6rem;
 }
 .po-turn {
