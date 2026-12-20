@@ -334,6 +334,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Lamezia ciclabile | Luogo, Osservazione, Rappresentazione geografica | `/lamezia-ciclabile` | files | — | local | Piste OSM, proposte e pendenze. Accessibilità stimata su rete verso i servizi e confronto con i chilometri stradali ACI. |
 | Beni confiscati | Bene, Luogo, Rappresentazione geografica | `/beni-confiscati`, `/beni-confiscati/:slug` | api_and_files | confiscated_assets | local | Il bene, il provvedimento e lo stato di riuso vanno separati mantenendo fonti e limiti di localizzazione. |
 | Legalità ed eventi documentati | Evento documentato, Evidenza di evento, Raggruppamento documentato | `/legalita`, `/legalita/timeline` | api_and_files | crime_events, crime_sources, crime_event_sources, crime_public_events, legality_areas, legality_requirements | local | LTCEDS esiste nel backend; il profilo RDF pubblico non ne copre ancora il modello. Eventi registrati non significa eventi approvati per la pubblicazione. |
+| Cronaca di Lamezia | Contenuto redazionale, Evento documentato, Classificazione, Documento, Fonte | `/cronaca` | files | — | partial | Rassegna per episodio con classificazione di ricerca. Fonti giornalistiche, copertura parziale e nessuna geometria pubblica. |
 | Trame Festival | Proposta civica, Persona, Documento | `/legalita/trame-festival` | files | — | local | Programmi, persone, video, trascrizioni e schede curate restano fuori dalle tabelle applicative. |
 | Proposte civiche | Proposta civica | `/proposte-civiche`, `/archivio-proposte` | files | — | local | Esiste una classificazione PA nelle proposte; non va confusa con un'entità proposta persistita o un export RDF di tutte le schede. |
 | Interventi locali valutati | Valutazione di intervento, Intervento di politica pubblica | `/interventi-locali`, `/interventi-locali/:id` | files | — | local | Interventi, studi, risultati e limiti sono nei file TypeScript; modello e importazione DB ancora assenti. |
@@ -388,6 +389,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 - **Beni confiscati**: [data/curated/territorio/beni_confiscati_lamezia_pilot.json](../../data/curated/territorio/beni_confiscati_lamezia_pilot.json), [artifacts/lamezia-trasparente/src/pages/BeniConfiscati.tsx](../../artifacts/lamezia-trasparente/src/pages/BeniConfiscati.tsx)
 
 - **Legalità ed eventi documentati**: [lib/db/src/schema/crimeEvents.ts](../../lib/db/src/schema/crimeEvents.ts), [artifacts/lamezia-trasparente/src/pages/Legalita.tsx](../../artifacts/lamezia-trasparente/src/pages/Legalita.tsx)
+
+- **Cronaca di Lamezia**: [artifacts/lamezia-trasparente/src/data/cronaca.json](../../artifacts/lamezia-trasparente/src/data/cronaca.json), [artifacts/lamezia-trasparente/src/data/cronacaCatalogo.json](../../artifacts/lamezia-trasparente/src/data/cronacaCatalogo.json), [artifacts/lamezia-trasparente/src/pages/Cronaca.tsx](../../artifacts/lamezia-trasparente/src/pages/Cronaca.tsx), [docs/cronaca.md](../../docs/cronaca.md)
 
 - **Trame Festival**: [data/legalita/trame/trame_events.csv](../../data/legalita/trame/trame_events.csv), [data/legalita/trame/trame_people.csv](../../data/legalita/trame/trame_people.csv), [data/legalita/trame/public_cards/trame_public_cards.public.json](../../data/legalita/trame/public_cards/trame_public_cards.public.json)
 

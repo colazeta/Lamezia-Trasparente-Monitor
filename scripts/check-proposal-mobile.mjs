@@ -1702,6 +1702,23 @@ try {
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
+  const chronicle = ".cr-entry .cr-sources summary";
+  await request(session + "/url", "POST", { url: app + "/cronaca/" });
+  await until("Chronicle on mobile", () => has(chronicle));
+  await checkLayout(".cr-toggle");
+  await checkLayout(".cr-query input");
+  await tap(".cr-toggle");
+  await until("Open mobile filters", () => has('.cr-toggle[aria-expanded="true"]'));
+  await checkLayout("#cr-options select");
+  await tap(".cr-toggle");
+  await until("Close mobile filters", () => has('.cr-toggle[aria-expanded="false"]'));
+  await checkLayout(chronicle);
+  await tap(chronicle);
+  await until("Multiple original publications on mobile", () => run(`
+    return document.querySelectorAll('.cr-sources[open] a[href^="https://"]').length >= 2 &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `));
+  console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
 
   await request(`${session}/url`, "POST", { url: app + "/contratti/" });
   const contractSearch = "#contratti-copia-query";
@@ -1728,6 +1745,27 @@ try {
       copy.querySelector('[role="status"]')?.textContent === "1 risultato";
   `, [contractCopy]));
   console.log("Mobile Chrome 390px: dated public contract snapshot, official source and exact CIG search with a touch target.");
+
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
+  const pnrrHeader = ".pnrr-heading";
+  const regisLink = pnrrHeader + ' a[href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"]';
+  await until("PNRR heading and search", async () =>
+    await has(pnrrHeader + " h1") && await has(pnrrHeader + ' a[href="#pnrr-filters"]'));
+  const usingOlderOpenCup = await run(`
+    return document.querySelector(arguments[0]).innerText.includes("Il controllo non ha restituito dati più recenti.");
+  `, [pnrrHeader]);
+  assert.equal(await has(regisLink), usingOlderOpenCup, "Show ReGiS only when OpenCUP uses an earlier acquisition");
+  if (usingOlderOpenCup) {
+    await checkLayout(regisLink);
+    assert.equal(await run(`
+      const link = document.querySelector(arguments[0]);
+      const bounds = link.getBoundingClientRect();
+      return bounds.top >= 0 && bounds.bottom <= innerHeight &&
+        link.target === "_blank" && link.relList.contains("noopener") &&
+        link.parentElement.innerText.includes("non aggiorna le schede OpenCUP");
+    `, [regisLink]), true, "Source link and limitation must be reachable from the first view");
+    console.log("Mobile Chrome 390px: ReGiS source link in first view, separate from OpenCUP, without horizontal overflow.");
+  }
 
   await request(session, "DELETE");
   session = undefined;
@@ -1869,6 +1907,18 @@ try {
     !new URL(await request(session + "/url")).searchParams.has("dataset") &&
     await has("#opendata-open-lamezia-climate-daily"));
   console.log("Desktop Chrome: precipitation layout, daily/monthly controls, shared dataset refresh and return to catalog.");
+
+  await request(session + "/url", "POST", { url: app + "/cronaca/" });
+  await until("Chronicle on desktop", () => has(chronicle));
+  await clickDesktop(".cr-catalogue > summary");
+  await until("Full chronicle catalogue and desktop filters", () => run(`
+    const mast = document.querySelector(".cr-mast img");
+    return mast?.naturalWidth > 0 && innerWidth >= 1200 &&
+      document.querySelectorAll(".cr-catalogue[open] button").length === 69 &&
+      document.querySelector("#cr-options select").getBoundingClientRect().width > 0 &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `));
+  console.log("Desktop Chrome: Cronaca artwork, catalogue and filters without horizontal overflow.");
 
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});

@@ -193,8 +193,8 @@ const normalizeEdge = (edge: CivicEdge): CivicEdge => {
 
 export const buildCivicGraph = (input: CivicGraph): CivicGraphBuildResult => {
   const issues: CivicGraphValidationIssue[] = [];
-  const nodeIds = new Set<string>();
-  const nodes: CivicNode[] = [];
+  const nodesById = new Map<string, CivicNode>();
+  const conflictingNodeIds = new Set<string>();
 
   for (const node of input.nodes) {
     const normalizedNode = normalizeNode(node);
@@ -213,7 +213,13 @@ export const buildCivicGraph = (input: CivicGraph): CivicGraphBuildResult => {
       continue;
     }
 
-    if (nodeIds.has(normalizedNode.id)) {
+    if (conflictingNodeIds.has(normalizedNode.id)) continue;
+
+    if (nodesById.has(normalizedNode.id)) {
+      // A duplicate identifier cannot establish which node a relation denotes.
+      // Keep neither candidate, including on subsequent occurrences.
+      nodesById.delete(normalizedNode.id);
+      conflictingNodeIds.add(normalizedNode.id);
       issues.push({
         code: "duplicate_node_id",
         reason: "Node identifiers must be unique after civic id normalization.",
@@ -222,11 +228,10 @@ export const buildCivicGraph = (input: CivicGraph): CivicGraphBuildResult => {
       continue;
     }
 
-    nodeIds.add(normalizedNode.id);
-    nodes.push(normalizedNode);
+    nodesById.set(normalizedNode.id, normalizedNode);
   }
 
-  const nodesById = new Map(nodes.map((node) => [node.id, node]));
+
   const edgesById = new Map<string, CivicEdge>();
   const conflictingEdgeIds = new Set<string>();
 
@@ -278,7 +283,7 @@ export const buildCivicGraph = (input: CivicGraph): CivicGraphBuildResult => {
   }
 
   const graph = {
-    nodes: sortNodes(nodes),
+    nodes: sortNodes([...nodesById.values()]),
     edges: sortEdges([...edgesById.values()]),
   };
 

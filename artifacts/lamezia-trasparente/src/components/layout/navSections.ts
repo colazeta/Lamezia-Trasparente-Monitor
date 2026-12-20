@@ -463,6 +463,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "beni confiscati anbsc riuso sociale antimafia",
       },
       {
+        href: "/cronaca",
+        label: "Cronaca di Lamezia",
+        description: "Notizie dal 2025 raccolte per episodio, con fonti e sviluppi.",
+        icon: FileText,
+        state: "available",
+        visibility: "primary",
+        keywords: "cronaca rassegna episodi articoli catalogo reati furti rapine notizie fonti",
+      },
+      {
         href: "/legalita/trame-festival",
         label: "Trame – Festival",
         description:

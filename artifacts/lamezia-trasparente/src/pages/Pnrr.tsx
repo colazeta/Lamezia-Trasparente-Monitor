@@ -538,6 +538,22 @@ export function Pnrr() {
                 <>Edizione comunale del {formatDate(censusLastUpdatedAt)}</>
               )}
             </p>
+            {openCupStaleCount > 0 && (
+              <p className="funds-verified">
+                <a
+                  className="inline-flex min-h-11 items-center underline underline-offset-2"
+                  href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Apri l’estratto ReGiS per Lamezia (JSON)
+                </a>
+                <span className="block">
+                  Fonte separata, distribuita da AgID (CC BY 4.0). La data di
+                  estrazione è nel file e non aggiorna le schede OpenCUP.
+                </span>
+              </p>
+            )}
           </div>
           {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
             <a className="pnrr-go" href="#pnrr-filters">
