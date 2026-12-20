@@ -14,6 +14,7 @@ import {
 import { Link } from "wouter";
 import {
   archivio,
+  coperturaMensile,
   famiglie,
   filtra,
   numeroArticoli,
@@ -164,6 +165,7 @@ function Scheda({ item }: { item: Episodio }) {
 export function Cronaca() {
   const [f, setFiltri] = useState(vuoti);
   const [aperti, setAperti] = useState(false);
+  const quadro = useRef<HTMLDetailsElement>(null);
   const filtri = useRef<HTMLElement>(null);
   const [limite, setLimite] = useState(vociPerPagina);
   function modifica(patch: Partial<typeof vuoti>) {
@@ -190,6 +192,9 @@ export function Cronaca() {
     .map((e) => e.updated_at)
     .sort()
     .at(-1)!;
+  const copertura = coperturaMensile(archivio, aggiornato);
+  const conIntervallo = archivio.filter((e) => e.temporal.end).length;
+  const discordanti = archivio.filter((e) => e.quality.has_source_conflict).length;
   const attivi = [
     {
       key: "mese",
@@ -363,6 +368,44 @@ export function Cronaca() {
             ))}
           </div>
         )}
+        <details className="cr-method cr-coverage" ref={quadro}>
+          <summary>Copertura mensile e qualità delle date</summary>
+          <p>
+            Schede con un intervallo di date nell’intero archivio:{" "}
+            {conIntervallo} su {archivio.length}. Schede con fonti discordanti:{" "}
+            {discordanti}. I mesi senza schede indicano lacune nella raccolta.
+          </p>
+          <p>
+            Seleziona un periodo per vedere tutte le sue schede e azzerare gli
+            altri filtri. Ogni articolo si conta una sola volta per periodo.
+          </p>
+          <div className="cr-months">
+            {copertura.map(({ chiave, schede, articoli }) => (
+              <button
+                key={chiave}
+                type="button"
+                disabled={!schede}
+                onClick={() => {
+                  if (quadro.current) quadro.current.open = false;
+                  modifica({ ...vuoti, mese: chiave });
+                  filtri.current?.focus({ preventScroll: true });
+                  filtri.current?.scrollIntoView?.({ block: "start" });
+                }}
+              >
+                <span>
+                  {chiave === "intervallo"
+                    ? "Tra più mesi"
+                    : mese.format(new Date(chiave + "-01"))}
+                </span>
+                <small>
+                  {schede
+                    ? `${schede} ${schede === 1 ? "scheda" : "schede"} · ${articoli} articoli`
+                    : "Senza schede"}
+                </small>
+              </button>
+            ))}
+          </div>
+        </details>
         <details className="cr-method">
           <summary>Come leggere le schede</summary>
           <p>

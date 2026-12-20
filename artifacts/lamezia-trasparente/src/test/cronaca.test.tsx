@@ -10,6 +10,7 @@ import axe from "axe-core";
 import edizione from "@/data/cronaca.json";
 import {
   archivio,
+  coperturaMensile,
   famiglie,
   filtra,
   leggiArchivio,
@@ -167,6 +168,35 @@ describe("Cronaca di Lamezia", () => {
     expect(filtri.getAttribute("aria-expanded")).toBe("true");
     fireEvent.click(filtri);
     expect(filtri.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("mostra le lacune e conta una sola volta articoli condivisi e intervalli", () => {
+    const gennaio = archivio!.filter((e) => e.temporal.start === "2026-01-11");
+    const lungo = archivio!.find((e) => e.temporal.start === "2026-08-31")!;
+    const righe = coperturaMensile([...gennaio, lungo], "2027-01-10");
+    expect(righe).toHaveLength(14);
+    expect(righe[0]).toEqual({
+      chiave: "2026-01",
+      schede: 2,
+      articoli: numeroArticoli(gennaio),
+    });
+    expect(righe[7].schede + righe[8].schede).toBe(0);
+    expect(righe[12].chiave).toBe("2027-01");
+    expect(righe[13]).toMatchObject({ chiave: "intervallo", schede: 1 });
+  });
+
+  it("apre il mese scelto dalla copertura e azzera la ricerca", () => {
+    render(<Cronaca />);
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "nessunriscontro" },
+    });
+    fireEvent.click(screen.getByText("Copertura mensile e qualità delle date"));
+    fireEvent.click(screen.getByRole("button", { name: /luglio 2026/i }));
+    expect(screen.getByText("Coltivazioni su un’area del demanio marittimo")).toBeTruthy();
+    expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
+    expect(screen.getAllByRole("article").length).toBe(
+      filtra(archivio!, { ...vuoti, mese: "2026-07" }).length,
+    );
   });
 
   it("non presenta violazioni di accessibilità rilevabili in jsdom", async () => {
