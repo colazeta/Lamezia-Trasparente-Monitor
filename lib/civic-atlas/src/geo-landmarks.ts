@@ -115,8 +115,42 @@ export const neighbourhoods: NamedPlace[] = [
     sourceUrl:
       "https://www.lametino.it/ultime/lamezia-strade-dissestate-nel-rione-cafaldo-cristiano-e-villella-chiedono-rifacimento-del-manto-stradale.html",
   },
+  ...["Creparizza", "Patelli"].map((name) => ({
+    key: name.toLowerCase(),
+    label: (name === "Patelli" ? "Quartiere " : "Rione ") + name,
+    source:
+      "Comune di Lamezia Terme · Piano strutturale comunale, rapporto ambientale, pagina 92",
+    sourceUrl:
+      "https://www.comune.lamezia-terme.cz.it/s3prod/uploads/ckeditor/attachments/9/3/8/1/3/1_rapporto_ambientale_ai_fini_della_VAS.pdf#page=92",
+  })),
   { key: "timpone", label: "Timpone", ...project(3295) },
   { key: "anzaro", label: "Anzaro", ...project(3283) },
+  {
+    key: "santa-lucia",
+    label: "Rione Santa Lucia",
+    source: "CNR GNDCI · catalogo AVI, località Rione Santa Lucia",
+    sourceUrl:
+      "https://www.sici.gndci.cnr.it/php2/avi/catalogo_f_riassunto_d.php?comune=Lamezia+Terme&lingua=it",
+  },
+  {
+    key: "caruso",
+    label: "Rione Caruso",
+    source: "Comune di Lamezia Terme · stradario elettorale",
+    sourceUrl:
+      "https://lamezia-terme-api.municipiumapp.it/system/attachments/attachment/attachment/1/8/6/7/8/1/Stradario_elettorale.pdf#page=12",
+  },
+  {
+    key: "pietraliscia",
+    label: "Quartiere Pietraliscia",
+    source: "OpenStreetMap · toponimo tramite Mapcarta (non perimetro)",
+    sourceUrl: "https://mapcarta.com/it/N10006197878",
+  },
+  {
+    key: "orto-di-renda",
+    label: "Quartiere Orto di Renda",
+    source: "OpenStreetMap · toponimo tramite Mapcarta (non perimetro)",
+    sourceUrl: "https://mapcarta.com/N8541228735",
+  },
 ];
 
 // School names must include the school type. In particular, "Fiorentino"
@@ -217,9 +251,17 @@ export const otherPlaces: (NamedPlace & { kind: "microarea" | "strada" })[] = [
   {
     key: "industriale-papa",
     label: "Area produttiva Papa Benedetto XVI",
-    aliases: ["Area industriale Papa Benedetto XVI"],
+    aliases: [
+      "Area industriale Papa Benedetto XVI",
+      "Zona ex Sir",
+      "Area ex Sir",
+      "Area industriale ex Sir",
+    ],
     kind: "microarea",
-    ...anac("B43A3A975A"),
+    source:
+      "Regione Calabria · Valutazione del rumore ambientale, pagina 4, denominazione precedente e attuale",
+    sourceUrl:
+      "https://www.regione.calabria.it/wp-content/uploads/2026/04/Valutazione_rumore_ambientale_2022.pdf#page=4",
   },
   {
     key: "piano-api",
@@ -454,6 +496,59 @@ export const otherPlaces: (NamedPlace & { kind: "microarea" | "strada" })[] = [
 ];
 
 export const landmarks: NamedPlace[] = [
+  {
+    key: "santa-maria-goretti",
+    label: "Chiesa di Santa Maria Goretti",
+    source: "Diocesi di Lamezia Terme · Santa Maria Goretti",
+    sourceUrl:
+      "https://www.diocesidilameziaterme.it/san-giovanni-calabria/s-maria-goretti-in-lamezia-terme",
+  },
+  {
+    key: "redentore",
+    label: "Parrocchia del Santissimo Redentore",
+    source: "Diocesi di Lamezia Terme · Santissimo Redentore",
+    sourceUrl:
+      "https://www.diocesidilameziaterme.it/san-giovanni-calabria/ss-redentore-in-lamezia-terme",
+  },
+  {
+    key: "museo-archeologico",
+    label: "Museo archeologico lametino",
+    source: "Comune di Lamezia Terme · Museo archeologico lametino",
+    sourceUrl: "https://comune.lamezia-terme.cz.it/it/vivere/702726",
+  },
+  {
+    key: "san-domenico",
+    label: "Complesso monumentale di San Domenico",
+    source: "Comune di Lamezia Terme · Complesso monumentale di San Domenico",
+    sourceUrl: "https://comune.lamezia-terme.cz.it/it/vivere/702726",
+  },
+  {
+    key: "chiostro-san-domenico",
+    label: "Chiostro di San Domenico",
+    source: "Comune di Lamezia Terme · Chiostro di San Domenico",
+    sourceUrl:
+      "https://www.comune.lamezia-terme.cz.it/it/vivere/chiostro-ex-convento-san-domenico",
+  },
+  {
+    key: "palazzo-nicotera",
+    label: "Palazzo Nicotera-Severisio",
+    source: "Comune di Lamezia Terme · Palazzo Nicotera-Severisio",
+    sourceUrl: "https://comune.lamezia-terme.cz.it/it/vivere/751221",
+    parentId: "quartiere:nicastro",
+  },
+  {
+    key: "casa-cultura",
+    label: "Hub Casa della cultura",
+    aliases: ["Casa della cultura"],
+    source: "Comune di Lamezia Terme · Hub · Casa della cultura",
+    sourceUrl: "https://comune.lamezia-terme.cz.it/it/vivere/760958",
+  },
+  {
+    key: "abbazia-santa-maria",
+    label: "Abbazia benedettina di Santa Maria",
+    source: "Comune di Lamezia Terme · Abbazia benedettina di Santa Maria",
+    sourceUrl: "https://comune.lamezia-terme.cz.it/it/vivere/702724",
+  },
   {
     key: "palazzo-citta",
     label: "Palazzo di Città",

@@ -14,10 +14,16 @@ import {
 } from "./geo-landmarks";
 export { sectionAreas } from "./geo-sections";
 
+import { displayName } from "./place-names";
 export type GeoMatch = {
+  sourceLabel?: string;
+  nameSource?: string;
+  /** Legacy statistical or declared context for existing aggregate filters only. */
+  contextId?: string;
   id: string;
   label: string;
   kind:
+    | "comune"
     | "quartiere"
     | "frazione"
     | "localita"
@@ -101,6 +107,13 @@ function alias(id: string, label: string, confidence: Confidence) {
 function register(entity: GeoMatch) {
   if (directory.has(entity.id)) throw new Error("Luogo duplicato " + entity.id);
   directory.set(entity.id, entity);
+  // Preserve all prior forms and eligibility rules for context-sensitive
+  // localities. Expanded road and building names share the original trie.
+  if (entity.id.startsWith("area:") || entity.id.startsWith("edificio:")) {
+    const name = displayName(entity.id, entity.label);
+    if (normalize(name) !== normalize(entity.label))
+      alias(entity.id, name, "media");
+  }
 }
 
 const byName = new Map<string, string>();
@@ -194,6 +207,14 @@ for (const { key, aliases, ...item } of neighbourhoods) {
   });
   byName.set(normalize(item.label), id);
   for (const name of [item.label, ...(aliases ?? [])]) {
+    const qualified = /^(?:rione|quartiere) (.+)$/i.exec(name);
+    if (qualified) {
+      // A family name such as Caruso and a church dedication such as Santa
+      // Lucia require an explicit neighbourhood qualifier.
+      for (const prefix of ["rione", "rione di", "quartiere", "quartiere di"])
+        alias(id, prefix + " " + qualified[1], "alta");
+      continue;
+    }
     if (key !== "bella")
       alias(id, name, name === item.label ? "alta" : "media");
     for (const prefix of [
@@ -282,6 +303,10 @@ for (const [code, [label, parent, bounds]] of Object.entries(odonyms)) {
   // Identical place names already have a primary località entry.
   if (type === "localita" && byName.has(name.slice(9))) continue;
   alias(id, name, "alta");
+  if (type === "rione") {
+    for (const prefix of ["rione di", "quartiere", "quartiere di"])
+      alias(id, prefix + " " + name.slice(6), "media");
+  }
   for (const short of extra[label] ?? []) alias(id, short, "media");
   if (
     ["via", "viale", "piazza", "corso", "largo"].includes(type) &&
@@ -438,13 +463,22 @@ function namedStreams(part: string) {
 /** Public metadata in, gazetteer references out. Never emit text fragments,
  * house numbers, inferred private coordinates or nearest-neighbour matches. */
 export function resolveGeography(text: string): GeoMatch[] {
+  return resolveMentions(text).matches;
+}
+
+// Audit ambiguity without persisting the input, matched spans or addresses.
+export function resolveMentions(text: string): {
+  matches: GeoMatch[];
+  ambiguous: string[][];
+} {
+  const ambiguous: string[][] = [];
   // Reject private address contexts even if the caller failed to opt out.
   if (
     /\b(?:domiciliat[oa]|residente|domicilio|abitazione privata|sede legale)\b/i.test(
       text,
     )
   )
-    return [];
+    return { matches: [], ambiguous };
   const references = new Map<string, GeoMatch>();
   // Hard separators prevent matches between different metadata fields.
   const body = text.replace(/\S+/g, (token) =>
@@ -479,7 +513,10 @@ export function resolveGeography(text: string): GeoMatch[] {
     const hits = Array.from(match).filter(
       ([, confidence]) => rank[confidence] === best,
     );
-    if (hits.length !== 1) continue;
+    if (hits.length !== 1) {
+      ambiguous.push(hits.map(([id]) => id).sort());
+      continue;
+    }
     const [id, confidence] = hits[0];
     const prior = references.get(id);
     if (!prior || rank[prior.confidence] < best) {
@@ -487,5 +524,5 @@ export function resolveGeography(text: string): GeoMatch[] {
     }
   }
   for (const part of parts) roadList(part, references);
-  return [...references.values()];
+  return { matches: [...references.values()], ambiguous };
 }

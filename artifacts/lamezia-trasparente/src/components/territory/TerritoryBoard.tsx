@@ -192,7 +192,7 @@ export function TerritoryBoard({ index, query, refreshing }: Props) {
   const onlyWithRecords = query.get("conDati") === "1";
   const terms = fold(name).split(" ");
   const matches = (label: string, id: string) => {
-    const key = fold(label + " " + id);
+    const key = fold([label,index.places[id]?.sourceLabel,id].join(" "));
     const numbered = id.startsWith("sez:") || id.startsWith("foglio:");
     return terms.every((w) =>
       numbered && /^\d+$/.test(w)

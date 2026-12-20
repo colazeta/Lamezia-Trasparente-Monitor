@@ -28,6 +28,22 @@ export const SPATIAL_LAYER_PUBLICATION_POLICY = {
     reason:
       "Only records admitted by the backend fail-closed geolocation publication policy are exposed.",
   },
+  "bus-stops": {
+    eligibility: "conditional",
+    reason: "Only identified OSM stops with a node in the published network. Partial coverage.",
+  },
+  "night-priorities": {
+    eligibility: "conditional",
+    reason: "Only published road midpoints for field verification, with the corresponding dossier and limitations.",
+  },
+  cycleways: {
+    eligibility: "conditional",
+    reason: "Only mapped OSM cycleways included in the public cycling inventory, with attribution and continuity caveat.",
+  },
+  "injury-road-segments": {
+    eligibility: "conditional",
+    reason: "Only published aggregate ACI–ISTAT injury segments, with partial coverage and no event coordinates.",
+  },
   "electoral-estimates-2025-v01": {
     eligibility: "conditional",
     reason:

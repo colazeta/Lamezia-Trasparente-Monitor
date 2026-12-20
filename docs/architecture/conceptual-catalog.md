@@ -327,6 +327,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Atlante territoriale | Luogo, Osservazione, Rappresentazione geografica | `/atlante-territoriale` | files | — | local | Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica. |
 | Atlante elettorale | Luogo, Osservazione, Rappresentazione geografica | `/atlante-elettorale` | files | — | local | Scrutinio ufficioso per sezione. I 77 ambiti stimati sono distinti dai confini ufficiali e dalle sedi. La sezione ospedaliera 78 ha solo dati di voto. |
 | Vivere Lamezia | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/vivere-lamezia` | files | — | local | Agenda degli eventi locali per giorno, luogo e categoria. Rinvii alle fonti e data di controllo per appuntamento. Copertura parziale. |
+| Vocabolario lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/vocabolario` | files | — | partial | Parole e testi con attestazioni per area e rinvii alle fonti. Copertura parziale. Le varianti documentate non delimitano aree linguistiche. |
 | Calendario civico lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/calendario-civico` | files | — | local | Memorie datate e tradizioni documentate, con rinvii a fonti, fotografie, temi e località. Copertura storica parziale. |
 | Lamezia di notte | Luogo, Osservazione, Rappresentazione geografica | `/atlante-notturno` | files | — | local | Confronto sperimentale fra radianza VIIRS e traffico stimato. I 30 tratti sono priorità di sopralluogo. Servono conteggi serali e misure sulla carreggiata. |
 | Atlante della mobilità | Luogo, Osservazione, Rappresentazione geografica | `/atlante-mobilita` | files | — | partial | Schema delle 18 linee e isocrone sperimentali a piedi e in autobus. Le posizioni delle fermate sono parziali. La stima riguarda i residenti nelle zone raggiungibili. |
@@ -373,6 +374,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 - **Atlante elettorale**: [artifacts/lamezia-trasparente/public/data/elezioni/2025/v01](../../artifacts/lamezia-trasparente/public/data/elezioni/2025/v01), [artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx](../../artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx)
 
 - **Vivere Lamezia**: [artifacts/lamezia-trasparente/src/data/vivere.json](../../artifacts/lamezia-trasparente/src/data/vivere.json), [artifacts/lamezia-trasparente/src/pages/VivereLamezia.tsx](../../artifacts/lamezia-trasparente/src/pages/VivereLamezia.tsx), [docs/vivere-lamezia.md](../../docs/vivere-lamezia.md)
+
+- **Vocabolario lametino**: [artifacts/lamezia-trasparente/src/data/vocabolario.ts](../../artifacts/lamezia-trasparente/src/data/vocabolario.ts), [artifacts/lamezia-trasparente/src/pages/Vocabolario.tsx](../../artifacts/lamezia-trasparente/src/pages/Vocabolario.tsx), [docs/vocabolario-lametino.md](../../docs/vocabolario-lametino.md)
 
 - **Calendario civico lametino**: [artifacts/lamezia-trasparente/src/data/calendario.json](../../artifacts/lamezia-trasparente/src/data/calendario.json), [artifacts/lamezia-trasparente/src/pages/CalendarioCivico.tsx](../../artifacts/lamezia-trasparente/src/pages/CalendarioCivico.tsx), [docs/calendario-civico.md](../../docs/calendario-civico.md)
 

@@ -1,3 +1,4 @@
+import { ArchivePlaces } from "@/components/ArchivePlaces";
 import { useState } from "react";
 import { Link } from "wouter";
 import {
@@ -124,6 +125,7 @@ export function Story({
         </div>
         <p className="memory-date">{dateLabel(event)}</p>
         <h2 id="story-title">{event.title}</h2>
+        <ArchivePlaces archive="storie" id={event.id} title={event.title} />
         <Link
           href={atlasLink(place)}
           className="memory-map"

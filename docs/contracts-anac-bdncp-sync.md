@@ -32,7 +32,9 @@ Il file pubblico `data/public/contracts/anac-bdncp/latest.json` e versionato e v
 - `degraded`: la fonte non ha ancora prodotto uno snapshot valido;
 - `pending`: la prima esecuzione non e ancora avvenuta.
 
-Un errore remoto non svuota mai i record gia validati. Se nessun pacchetto e disponibile, la pipeline conserva record, data dell'ultimo successo e periodi consultati; aggiorna soltanto il tentativo e lo stato. Il job termina senza trasformare l'indisponibilita esterna in un falso “zero contratti”. Errori di codice o di schema continuano invece a bloccare il build.
+Un errore remoto non svuota mai i record gia validati. Se nessun pacchetto e disponibile, la pipeline conserva record, data dell'ultimo successo e periodi consultati; aggiorna soltanto il tentativo e lo stato. Anche quando il tentativo e parzialmente riuscito, i pacchetti gia verificati restano documentati con periodo, URL e data di acquisizione originaria; una nuova lettura dello stesso periodo e URL sostituisce soltanto quella voce. Un record letto da un mese precedente non sovrascrive un record in cache proveniente da un mese successivo. Il numero di pacchetti consultati descrive la storia delle acquisizioni conservate, non la scansione del singolo tentativo; i contatori di tentativi e indisponibilita si riferiscono invece al singolo tentativo. La nuova data di successo indica almeno un pacchetto letto, non la riconferma di tutti i precedenti.
+
+Il job termina senza trasformare l'indisponibilita esterna in un falso “zero contratti”. Errori di codice o di schema continuano invece a bloccare il build.
 
 ## Superficie pubblica
 

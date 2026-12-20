@@ -1,3 +1,4 @@
+import { journeyCamera } from "@/lib/spatial/atlasJourney";
 import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import * as L from "leaflet";
@@ -270,7 +271,9 @@ function Layers({
     ].join("/");
     if (camera.current !== key && framing.isValid()) {
       map.invalidateSize();
-      map.fitBounds(framing, {
+      const center = !camera.current && !section && !route && journeyCamera();
+      if (center) map.setView([center[0], center[1]], center[2], { animate: false });
+      else map.fitBounds(framing, {
         padding: [30, 30],
         maxZoom: mode === "accesso" ? 15 : 16,
         animate: false,

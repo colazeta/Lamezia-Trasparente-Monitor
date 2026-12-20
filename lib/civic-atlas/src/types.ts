@@ -1,6 +1,7 @@
 import type { CivicClassification, CivicPhase } from "./classification";
 import type { PopulationContext } from "./population";
 import type { GeoMatch } from "./geography";
+import type { StreetAreaIndex } from "./street-areas";
 
 export const civicKinds = {
   delibera: "Delibere",
@@ -89,6 +90,10 @@ export type CivicIndex = {
   version: string;
   sourceHash: string;
   population?: PopulationContext;
+  streetAreas?: StreetAreaIndex;
+  placeLinks?: import("./place-graph").PlaceLink[];
+  archiveIndex?: import("./archive-places").ArchiveIndex;
+  articleIndex?: ReturnType<typeof import("./article-places").articlePlaces>;
   live?: {
     reports: boolean;
     themes: boolean;

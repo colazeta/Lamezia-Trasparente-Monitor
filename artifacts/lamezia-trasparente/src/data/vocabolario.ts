@@ -1,0 +1,4974 @@
+// One entry per sense. The exact spelling and geographical scope belong to the citation.
+export const checked = "2026-12-19";
+export const localities = {
+  nicastro: { name: "Nicastro", atlas: "quartiere:nicastro" },
+  sambiase: { name: "Sambiase", atlas: "quartiere:sambiase" },
+  eufemia: { name: "Sant’Eufemia", atlas: "loc:07916010011" },
+};
+export type Locality = keyof typeof localities;
+export type Area = Locality | "lametino";
+
+const newspaper = "https://www.lameziaterme.it/";
+export const sources = {
+  nodari: {
+    author: "Rosalba Nodari",
+    title:
+      "L’italiano degli adolescenti. Aspirazione delle occlusive sorde in Calabria e percezione della varietà locale",
+    publication: "Scuola Normale Superiore, 2015/2016",
+    url: "https://ricerca.sns.it/retrieve/e3aacdfe-ad1e-4c98-e053-3705fe0acb7e/Nodari-PhD-Lettere-definitivo.pdf",
+  },
+  festa: {
+    author: "Gaia Materazzo",
+    title:
+      "Una festa a distanza. Il caso di Sant’Antonio da Padova a Lamezia Terme (Nicastro)",
+    publication: "Il Sileno Edizioni, 2022",
+    url: "https://www.ilsileno.it/edizioni/wp-content/uploads/2022/09/Materazzo_Il-Sileno.pdf",
+  },
+  riti: {
+    author: "Giuseppe Ruberto",
+    title: "Riti e tradizioni funerarie a Sambiase",
+    publication: "Sambiase.com",
+    url: "https://www.sambiase.com/index.php?id=52:riti&option=com_content&view=article",
+  },
+  termini: {
+    author: "Sambiase.com",
+    title: "Termini dialettali del territorio lametino",
+    publication:
+      "dialettus.pdf, elenco senza firma visibile. Titolo descrittivo",
+    url: "https://www.sambiase.com/documenti/dialettus.pdf",
+  },
+  proverbi: {
+    author: "Il blog del Marchese",
+    title: "Cumu dicia Mammama! Proverbi lametini di Luisa De Fazio",
+    publication: "Recensione con due proverbi della raccolta",
+    url: "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/",
+  },
+  rime: {
+    author: "Francesco Polopoli",
+    title: "Filastrocche elementari…",
+    publication: "LameziaTerme.it, 20 agosto 2020",
+    url: newspaper + "filastrocche-elementari/",
+  },
+  pigna: {
+    author: "Francesco Polopoli",
+    title: "Pigna e Pignate",
+    publication: "LameziaTerme.it, Dialettando",
+    url: newspaper + "pigna-e-pignate/",
+  },
+  pignatta: {
+    author: "Treccani",
+    title: "Pignatta",
+    publication: "Vocabolario della lingua italiana",
+    url: "https://www.treccani.it/vocabolario/pignatta/",
+  },
+  ceramica: {
+    author: "Felicia Villella",
+    title: "Usi e costumi locali. L’arte dei pignatari di Nicastro",
+    publication: "LameziaTerme.it",
+    url: newspaper + "usi-e-costumi-locali-larte-dei-pignatari-di-nicastro/",
+  },
+  argilla: {
+    author: "Francesco Polopoli",
+    title:
+      "Recipienti e Deterrenti. Quando l’argilla impastava la vita delle genti",
+    publication: "LameziaTerme.it, 21 ottobre 2018",
+    url: newspaper + "recipienti-deterrenti-argilla-genti/",
+  },
+  praja: {
+    author: "Francesco Domenico Mete",
+    title: "Cumu jiamu alla praja navota",
+    publication: "LameziaTerme.it, 21 luglio 2019",
+    url: newspaper + "cumu-jiamu-alla-praja-navota/",
+  },
+  cola: {
+    author: "Francesco Domenico Mete",
+    title: "Cola e lu viscuvu. Strumbelli 'i 'na vota alla vrasera",
+    publication: "LameziaTerme.it, 8 settembre 2019",
+    url: newspaper + "cola-e-lu-viscuvu-strumbelli-i-na-vota-alla-vrasera/",
+  },
+  vindigna: {
+    author: "Antonietta Muraca",
+    title: "‘A vindigna",
+    publication: "LameziaTerme.it, 4 ottobre 2020",
+    url: newspaper + "a-vindigna/",
+  },
+  trottola: {
+    author: "Francesco La Scala, a cura di Francesco Polopoli",
+    title:
+      "Ancora sugli strumbuli… Una radiocronaca letteraria più una riflessione etimologica",
+    publication: "LameziaTerme.it",
+    url:
+      newspaper + "strumbuli-radiocronaca-letteraria-riflessione-etimologica/",
+  },
+  pasqua: {
+    author: "Matteo Scalise",
+    title: "La Pasqua nel Comprensorio Lametino",
+    publication: "Il Reventino, Blabla…Storia!",
+    url: "https://www.ilreventino.it/blabla-storia-la-pasqua-nel-comprensorio-lametino/?noamp=mobile",
+  },
+  organista: {
+    author: "Francesco Gaspare La Scala",
+    title: "Franciscuzzo Mantello, l’organista dal tocco ineffabile",
+    publication: "Sambiase.com",
+    url: "https://www.sambiase.com/index.php?Itemid=28&catid=71&id=255:franciscuzzo-mantello-l-organista-dal-tocco-ineffabile&option=com_content&view=article",
+  },
+  misteri: {
+    author: "il Lametino",
+    title: "Lamezia, rinnovata la tradizionale processione dei Misteri",
+    publication: "Cronaca del Venerdì santo a Sambiase",
+    url: "https://www.lametino.it/cultura/lamezia-rinnovata-la-tradizionale-processione-dei-misteri.html",
+  },
+  canti: {
+    author: "Sambiase.com",
+    title: "Alcuni dei canti popolari religiosi",
+    publication:
+      "Tradizioni, usi, costumi · testi della tradizione orale sambiasina",
+    url: "https://www.sambiase.com/index.php?Itemid=15&catid=53&id=57%3Aalcuni-dei-canti-popolari-religiosi&option=com_content&view=article",
+  },
+  davoli: {
+    author: "Franco Davoli",
+    title: "Si cci piansu",
+    publication:
+      "Rime dialettali · Sambiase.com, con prefazione di Urbano Giorgio Caporale",
+    url: "https://www.sambiase.com/index.php?Itemid=24&catid=57&id=103%3Adavoli-francesco&option=com_content&view=article",
+  },
+  galli: {
+    author: "Dario Galli",
+    title: "Dario Galli – Dialetto nicastrese",
+    publication:
+      "Trascrizione su Dialetto Conflentese, 29 marzo 2010 · da confrontare con l’edizione a stampa",
+    url: "https://dialettoconflentese.blogspot.com/2010/03/",
+  },
+  bella: {
+    author: "Antonietta Muraca",
+    title: "M’arricuardu a fhesta da Bella",
+    publication: "LameziaTerme.it",
+    url: newspaper + "lamezia-marricuardu-a-fhesta-da-bella/",
+  },
+  costa: {
+    author: "Francesco Polopoli",
+    title: "Qualche nome proverbiale: dalla Bella di Nicastro fino a Sambiase",
+    publication: "LameziaTerme.it, Dialettando",
+    url: newspaper + "qualche-nome-proverbiale-bella-nicastro-fino-sambiase/",
+  },
+  costabile: {
+    author: "Franco Costabile",
+    title: "La rosa nel bicchiere",
+    publication:
+      "Associazione Premio Franco Costabile · Piccola antologia delle poesie",
+    url: "https://www.omaggioafrancocostabile.it/calabritudine-e-poesia-in-franco-costabile-antonio-iacopetta-piccola-antologia-delle-poesie/rosa-bicchiere/",
+  },
+  toponimo: {
+    author: "Wikipedia in italiano",
+    title: "Sant’Eufemia Lamezia",
+    publication: "Voce collaborativa, grafia da verificare su una fonte locale",
+    url: "https://it.wikipedia.org/wiki/Sant%27Eufemia_Lamezia",
+  },
+  citta: {
+    author: "Wikipedia in italiano",
+    title: "Lamezia Terme",
+    publication: "Voce collaborativa, grafia da verificare su una fonte locale",
+    url: "https://it.wikipedia.org/wiki/Lamezia_Terme",
+  },
+  bore: {
+    author: "Salvatore Borelli",
+    title: "Quandu vinia Natali",
+    publication: "Sambiase.com, profilo del poeta e raccolta di poesie",
+    url: "https://www.sambiase.com/index.php?Itemid=24&catid=57&id=101%3Aborelli-salvatore&option=com_content&view=article",
+  },
+  zamp: {
+    author: "Redazione di InfoOggi",
+    title:
+      "Lamezia Terme. Incontro all’Uniter sulla zampogna nella tradizione popolare calabrese",
+    publication: "InfoOggi, 19 dicembre 2019",
+    url: "https://www.infooggi.it/articolo/incontro-alluniter-sulla-zampogna-nella-tradizione-popolare-calabrese/118027/amp",
+  },
+  trestr: {
+    author: "Treccani",
+    title: "Strenna",
+    publication: "Vocabolario della lingua italiana",
+    url: "https://www.treccani.it/vocabolario/strenna/",
+  },
+  vij: {
+    author: "Antonella Muraca",
+    title: "A Vijilia i Natali",
+    publication: "LameziaTerme.it, 24 dicembre 2020 · firma in calce",
+    url: newspaper + "a-vijilia-i-natali/",
+  },
+  deblasi: {
+    author: "Nicola De Blasi e Francesco Montuori",
+    title: "Storia di parole tra la Sicilia e Napoli",
+    publication: "Archivio dell’Università di Napoli Federico II, 2012",
+    url: "https://www.iris.unina.it/retrieve/e268a72d-3c21-4c8f-e053-1705fe0a812c/2012_DeBlasi_Montuori_Storia%20di%20parole.pdf",
+  },
+  sesto: {
+    author: "Santo Sesto",
+    title: "Santo Sesto · estratto sul significato dei proverbi",
+    publication:
+      "Quaderni Lametini, n. 7, novembre 1986 · estratto su Sambiase.com",
+    url: "https://www.sambiase.com/index.php?Itemid=155&catid=61%3Ale-note-a-latere&id=264%3Asanto-sesto&option=com_content&view=article",
+  },
+  scene: {
+    author: "Santo Sesto",
+    title: "I proverbi a Sambiase · Scene di vita",
+    publication:
+      "Raccolta attribuita a Sesto dalla pagina di presentazione su Sambiase.com",
+    url: "https://www.sambiase.com/documenti/proverbi.pdf",
+  },
+  anim: {
+    author: "Francesco Polopoli",
+    title:
+      "Il dialetto lametino. Modi di dire, con animali simpatici all’appello!",
+    publication: "LameziaTerme.it, Dialettando",
+    url:
+      newspaper +
+      "dialetto-lametino-modi-di-dire-con-animali-simpatici-appello/",
+  },
+  lupo: {
+    author: "Francesco Polopoli",
+    title: "Il lupo e la gru. Fa…volando in dialetto, sempre!",
+    publication: "LameziaTerme.it, Dialettando",
+    url: newspaper + "lupo-gru-favolando-dialetto-sempre/",
+  },
+  corvo: {
+    author: "Francesco Polopoli",
+    title: "Il corvo e la volpe. Fedro la(me)tino",
+    publication: "LameziaTerme.it, Dialettando",
+    url: newspaper + "corvo-volpe-fedro-lametino/",
+  },
+  rana: {
+    author: "Francesco Polopoli",
+    title: "La rana scoppiata e il bue. Favola la(me)tina…",
+    publication: "LameziaTerme.it, Dialettando",
+    url: newspaper + "rana-scoppiata-bue-favola-lametina/",
+  },
+};
+
+type Source = keyof typeof sources;
+export type Reference = { source: Source; locator: string; page?: number };
+export type Form = Reference & {
+  spelling: string;
+  // Disambiguate works reproduced in the same source.
+  readingId?: string;
+  area: Area;
+  kind: "Glossa" | "Testimonianza" | "Testo" | "Repertorio" | "Da verificare";
+  detail?:
+    | "Variante locale"
+    | "Maiuscole della fonte"
+    | "Con articolo"
+    | "Grafia senza accenti"
+    | "Grafia senza accento"
+    | "Grafia con accento"
+    | "Altra grafia"
+    | "Nel verso, dopo cogli"
+    | "Plurale"
+    | "Plurale nel nome del mercato"
+    | "Plurale nel racconto"
+    | "Altra forma al plurale"
+    | "Presente"
+    | "Passato remoto"
+    | "Gerundio"
+    | "Imperfetto"
+    | "Singolare"
+    | "Plurale sostantivato"
+    | "Nell’invocazione a san Nicola";
+};
+type Origin = Reference & {
+  status: "Analisi linguistica" | "Ipotesi" | "Confronto italiano";
+  language: string;
+  term: string;
+  note?: string;
+};
+export type Entry = {
+  id: string;
+  lemma: string;
+  category: string;
+  italian: string;
+  definition: string;
+  forms: Form[];
+  origins?: Origin[];
+  compare?: string;
+  placeNamed?: Locality;
+};
+export type Reading = Reference & {
+  id: string;
+  title: string;
+  byline: string;
+  meaning: string;
+} & (
+    | {
+        genre:
+          | "Poesia"
+          | "Filastrocca"
+          | "Proverbio"
+          | "Detto"
+          | "Canto popolare"
+          | "Canto d’autore"
+          | "Favola"
+          | "Racconto"
+          | "Memoria";
+        area: Area;
+        excerpt?: string;
+        words: string[];
+      }
+    | {
+        genre: "Poesia in italiano";
+        area: null;
+        excerpt?: never;
+        // Exact Italian token by dictionary sense. No dialect attestations.
+        parallels: Record<string, string>;
+      }
+  );
+
+// A locality describes the scope claimed by a source, never the author's address.
+function attested(
+  spelling: string,
+  area: Area,
+  source: Source,
+  locator: string,
+  detail?: Form["detail"],
+): Form {
+  return { spelling, area, source, locator, kind: "Testo", detail };
+}
+// Infinitives and glosses supplied by a commentator outside the cited passage.
+function gloss(...args: Parameters<typeof attested>): Form {
+  return { ...attested(...args), kind: "Glossa" };
+}
+function reported(
+  spelling: string,
+  area: Area,
+  page: number,
+  detail?: Form["detail"],
+): Form {
+  return {
+    spelling,
+    area,
+    source: "nodari",
+    page,
+    locator: "Questionario, p. " + page,
+    kind: "Testimonianza",
+    detail,
+  };
+}
+function cianflone(
+  spelling: string,
+  page: number,
+  note: number,
+  detail?: Form["detail"],
+): Form {
+  return {
+    ...attested(
+      spelling,
+      "nicastro",
+      "festa",
+      "T. Cianflone, 1923 · p. " + page + ", nota " + note,
+      detail,
+    ),
+    page,
+  };
+}
+function listed(
+  spelling: string,
+  section: string,
+  detail?: Form["detail"],
+): Form {
+  return {
+    spelling,
+    area: "lametino",
+    source: "termini",
+    locator: "Sezione " + section + ", voce «" + spelling + "»",
+    kind: "Repertorio",
+    detail,
+  };
+}
+function hypothesis(
+  language: string,
+  term: string,
+  ref: Reference,
+  note?: string,
+): Origin {
+  return {
+    language,
+    term,
+    source: ref.source,
+    locator: ref.locator,
+    page: ref.page,
+    status: "Ipotesi",
+    note,
+  };
+}
+
+export const entries: Entry[] = [
+  {
+    id: "atu",
+    lemma: "atu",
+    category: "aggettivo",
+    italian: "alto",
+    definition:
+      "Per dire «alto», una testimonianza raccolta da Rosalba Nodari distingue la forma breve di Nicastro da quella di Sambiase, dove dopo la a si sente una u.",
+    forms: [
+      reported("atu", "nicastro", 170),
+      reported("autu", "sambiase", 170, "Variante locale"),
+    ],
+    origins: [
+      {
+        language: "Latino",
+        term: "altu(m)",
+        status: "Analisi linguistica",
+        source: "nodari",
+        page: 129,
+        locator: "§ 7.2.2, p. 129 e commento a p. 170",
+        note: "Nodari collega la differenza al modo in cui si è trasformata la l davanti alla t. A Sambiase ne resta una traccia vocalica in autu.",
+      },
+    ],
+  },
+  {
+    id: "ninnu",
+    lemma: "ninnu",
+    category: "aggettivo",
+    italian: "piccolo",
+    definition:
+      "È la parola che una persona intervistata associa a Nicastro per dire «piccolo». Nello stesso confronto cita un’altra parola per Sambiase.",
+    forms: [
+      reported("NINNU", "nicastro", 185, "Maiuscole della fonte"),
+      attested(
+        "nninni",
+        "lametino",
+        "bella",
+        "Tavolata di grandi e piccoli",
+        "Plurale sostantivato",
+      ),
+    ],
+    compare: "picirillo",
+  },
+  {
+    id: "picirillo",
+    lemma: "picirillo",
+    category: "aggettivo",
+    italian: "piccolo",
+    definition:
+      "Nel questionario compare picirillo. Un canto sambiasino usa piccirillu per Francesco da bambino. Le due grafie, da sole, non dicono come pronunciassero la parola i singoli parlanti.",
+    forms: [
+      reported("picirillo", "sambiase", 185),
+      attested(
+        "piccirillu",
+        "sambiase",
+        "canti",
+        "Canto biografico, infanzia del santo",
+        "Altra grafia",
+      ),
+    ],
+    compare: "ninnu",
+  },
+  {
+    id: "funilla",
+    lemma: "funilla",
+    category: "imperativo",
+    italian: "finiscila",
+    definition:
+      "Invito a smettere. Nel questionario di Nodari le due forme si distinguono per la r in furnila e la doppia l in funilla.",
+    forms: [
+      reported("funilla", "nicastro", 184),
+      reported("furnila", "sambiase", 184, "Variante locale"),
+    ],
+  },
+  {
+    id: "mulingiana",
+    lemma: "mulingiana",
+    category: "nome femminile",
+    italian: "melanzana",
+    definition:
+      "L’ortaggio. In un ricordo delle gite al mare le melanzane ripiene fanno parte del pranzo che le famiglie preparavano la sera prima.",
+    forms: [
+      reported("mulingiana", "sambiase", 184),
+      attested(
+        "mulingiani",
+        "lametino",
+        "praja",
+        "Preparazione del pranzo",
+        "Plurale",
+      ),
+    ],
+  },
+  {
+    id: "miadicu",
+    lemma: "miadicu",
+    category: "nome maschile",
+    italian: "medico",
+    definition:
+      "Nel proverbio tramandato dalla famiglia di Luisa De Fazio è il dottore che riflette così a lungo da arrivare tardi.",
+    forms: [
+      attested("miadicu", "nicastro", "proverbi", "Proverbio di apertura"),
+    ],
+  },
+  {
+    id: "tuselli",
+    lemma: "tusèlli",
+    category: "nome plurale",
+    italian: "baldacchini",
+    definition:
+      "Coperture allestite in occasione del passaggio della statua di sant’Antonio. Cianflone le nomina insieme ai tavoli ornati di rose.",
+    forms: [cianflone("tusèlli", 66, 99)],
+    origins: [hypothesis("Spagnolo", "dosel", cianflone("tusèlli", 66, 99))],
+  },
+  {
+    id: "buffetta",
+    lemma: "buffetta",
+    category: "nome femminile",
+    italian: "tavolo",
+    definition:
+      "Piano su cui si mangia o si scrive. A Nicastro i tavoli preparati davanti alle case durante la processione servivano ad appoggiare la statua del santo.",
+    forms: [
+      listed("buffetta", "francese"),
+      cianflone("buffetti", 66, 100, "Plurale"),
+    ],
+    origins: [
+      hypothesis(
+        "Francese",
+        "buffet",
+        cianflone("buffetti", 66, 100),
+        "La nota al testo richiama il mobile usato come credenza.",
+      ),
+    ],
+  },
+  {
+    id: "panarella",
+    lemma: "panarella",
+    category: "nome plurale",
+    italian: "cestini",
+    definition:
+      "Piccoli panieri che contenevano i premi di un gioco durante la festa di sant’Antonio. Nei versi compaiono accanto alla banda e alla fiaccolata.",
+    forms: [cianflone("panarella", 67, 106)],
+  },
+  {
+    id: "cunzari",
+    lemma: "cunzari",
+    category: "verbo",
+    italian: "sistemare, aggiustare",
+    definition:
+      "Mettere le cose in ordine. Nei versi sulla festa si tratta dei preparativi da portare a termine in ogni angolo della città.",
+    forms: [cianflone("cunzari", 67, 102)],
+  },
+  {
+    id: "cusiri",
+    lemma: "cusiri",
+    category: "verbo",
+    italian: "cucire",
+    definition:
+      "Unire con ago e filo. Una giovane elenca ciò che sa fare, dal cucito alla stiratura alla cucina.",
+    forms: [cianflone("cusiri", 67, 110)],
+  },
+  {
+    id: "a-murra",
+    lemma: "a murra",
+    category: "locuzione",
+    italian: "in gran numero",
+    definition:
+      "Si usa per una grande quantità. Nella preghiera in versi dà la misura dei miracoli attribuiti a sant’Antonio.",
+    forms: [cianflone("a murra", 67, 108)],
+    origins: [
+      hypothesis(
+        "Greco",
+        "mòra",
+        cianflone("a murra", 67, 108),
+        "La nota richiama il nome di un reparto militare spartano. L’accostamento riguarda murra.",
+      ),
+    ],
+  },
+  {
+    id: "puliaju",
+    lemma: "puliaju",
+    category: "nome maschile",
+    italian: "menta selvatica",
+    definition:
+      "Una piccola menta. In chiusura dell’invocazione il poeta paragona i propri versi a un’erba che cresce spontanea.",
+    forms: [cianflone("puliaju", 68, 118)],
+    origins: [hypothesis("Latino", "puleium", cianflone("puliaju", 68, 118))],
+  },
+  {
+    id: "cantinera",
+    lemma: "cantinera",
+    category: "nome femminile",
+    italian: "ostessa",
+    definition:
+      "La donna che gestisce un’osteria e vende vino. È uno dei personaggi che si rivolgono al santo nella poesia nicastrese.",
+    forms: [cianflone("cantinera", 68, 114)],
+  },
+  {
+    id: "cuansulu",
+    lemma: "cùansulu",
+    category: "nome maschile",
+    italian: "pasto offerto alla famiglia in lutto",
+    definition:
+      "Parenti e amici portavano da mangiare nella casa colpita da un lutto. Ruberto ricorda anche l’usanza di tenere spento il focolare.",
+    forms: [
+      attested(
+        "ù cùansulu",
+        "sambiase",
+        "riti",
+        "Offerta del cibo il giorno della morte",
+        "Con articolo",
+      ),
+      attested(
+        "u cuansulu",
+        "sambiase",
+        "riti",
+        "Passaggio sul banchetto funebre",
+        "Grafia senza accenti",
+      ),
+    ],
+  },
+  {
+    id: "ciangia",
+    lemma: "ciangia",
+    category: "verbo, imperfetto",
+    italian: "piangeva",
+    definition:
+      "Salvatore Borelli usa il verbo nel titolo e nell’ultimo verso della poesia ambientata al cimitero.",
+    forms: [
+      attested("ciangia", "sambiase", "riti", "Titolo della poesia di Borelli"),
+      attested(
+        "ciangìa",
+        "sambiase",
+        "riti",
+        "Ultimo verso della poesia",
+        "Grafia con accento",
+      ),
+    ],
+  },
+  {
+    id: "juarnu",
+    lemma: "jùarnu",
+    category: "nome maschile",
+    italian: "giorno",
+    definition:
+      "Nella poesia di Borelli conta la distanza di un giorno tra la visita al cimitero e la commemorazione dei defunti.",
+    forms: [
+      attested("jùarnu", "sambiase", "riti", "Borelli, prima strofa"),
+      attested(
+        "iuarnu",
+        "sambiase",
+        "canti",
+        "Canto biografico, incontro con i due giovani",
+        "Altra grafia",
+      ),
+      attested("jùarnu", "lametino", "davoli", "U patruni, ultima strofa"),
+      attested(
+        "juarnu",
+        "lametino",
+        "bella",
+        "Inizio della processione",
+        "Grafia senza accento",
+      ),
+      attested(
+        "jiuarnu",
+        "lametino",
+        "bella",
+        "Dopo il ballo in piazza",
+        "Altra grafia",
+      ),
+      attested(
+        "jùarni",
+        "sambiase",
+        "riti",
+        "Borelli, risposta della donna",
+        "Plurale",
+      ),
+      attested(
+        "juarnu",
+        "lametino",
+        "cola",
+        "Paga del servitore",
+        "Grafia senza accento",
+      ),
+      attested(
+        "juarni",
+        "lametino",
+        "cola",
+        "Racconto della prima settimana",
+        "Plurale",
+      ),
+      attested("jùarnu", "sambiase", "bore", "Quandu vinia Natali · v. 22"),
+      {
+        ...attested(
+          "juarnu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 44 dall’alto",
+        ),
+        page: 1,
+      },
+      attested(
+        "jùarnu",
+        "lametino",
+        "lupo",
+        "Riscrittura · inizio del racconto",
+      ),
+      attested(
+        "jùarnu",
+        "lametino",
+        "rana",
+        "Riscrittura · inizio del racconto",
+      ),
+    ],
+  },
+  {
+    id: "juri",
+    lemma: "jùri",
+    category: "nome plurale",
+    italian: "fiori",
+    definition:
+      "Borelli parla di fiori artificiali, Muraca di quelli sugli altarini. Nella filastrocca della pioggia li raccoglie la Madonna. Il rosario sambiasino li colloca nell’orto del santo.",
+    forms: [
+      attested("jùri", "sambiase", "riti", "Borelli, elenco dei fiori"),
+      attested(
+        "jiuri",
+        "sambiase",
+        "canti",
+        "Rosario, seconda decade",
+        "Altra grafia",
+      ),
+      attested("jùri", "lametino", "davoli", "U patruni, terza strofa"),
+      attested(
+        "jiuri",
+        "lametino",
+        "bella",
+        "Preparazione degli altarini",
+        "Altra grafia",
+      ),
+      attested(
+        "jjùri",
+        "lametino",
+        "rime",
+        "Filastrocca della pioggia",
+        "Nel verso, dopo cogli",
+      ),
+    ],
+  },
+  {
+    id: "fragune",
+    lemma: "fragùne",
+    category: "nome plurale",
+    italian: "focacce ripiene",
+    definition:
+      "Nella poesia una donna ricorda quelle preparate dalla madre. La descrizione delle tradizioni pasquali del Lametino cita un ripieno di ricotta, salsiccia e formaggio. Borelli ricorda i fhragùni anche tra i doni di Natale.",
+    forms: [
+      attested("fragùne", "sambiase", "riti", "Borelli, lamento della donna"),
+      attested(
+        "Fraguni",
+        "lametino",
+        "pasqua",
+        "Cibi di Pasqua",
+        "Altra forma al plurale",
+      ),
+      attested(
+        "fhragùni",
+        "sambiase",
+        "bore",
+        "Quandu vinia Natali · v. 23, cibi ricevuti",
+      ),
+    ],
+  },
+  {
+    id: "vinella",
+    lemma: "vinella",
+    category: "nome femminile",
+    italian: "vicolo",
+    definition:
+      "Una strada stretta tra le case. Nel ricordo della novena di Natale è all’imbocco della vinella che si ferma chi deve svegliare l’organista.",
+    forms: [
+      attested(
+        "vinella",
+        "sambiase",
+        "organista",
+        "Inizio del ricordo sulla novena",
+      ),
+      listed("vinella", "francese"),
+    ],
+    origins: [hypothesis("Francese", "venelle", listed("vinella", "francese"))],
+  },
+  {
+    id: "risbigghjiati",
+    lemma: "risbigghjiati",
+    category: "imperativo",
+    italian: "svegliati",
+    definition:
+      "Richiamo del mattino rivolto all’organista per la prima messa della novena. La fonte ricorda anche il fischio che accompagnava la chiamata.",
+    forms: [
+      attested(
+        "Risbigghjiati",
+        "sambiase",
+        "organista",
+        "Chiamata nella vinella",
+      ),
+    ],
+  },
+  {
+    id: "vozza",
+    lemma: "vozza",
+    category: "nome femminile",
+    italian: "brocca di terracotta",
+    definition:
+      "Recipiente panciuto a due manici e imboccatura stretta. Serviva a tenere fresca l’acqua anche nelle giornate di lavoro in vigna.",
+    forms: [
+      attested("vozza", "lametino", "ceramica", "Descrizione del vasellame"),
+      attested(
+        "vozzi",
+        "nicastro",
+        "ceramica",
+        "Nome del mercato di piazza Sacchi",
+        "Plurale nel nome del mercato",
+      ),
+      attested("vozza", "lametino", "vindigna", "Pausa per il pranzo"),
+      attested("vozzi", "lametino", "pigna", "Filastrocca iniziale", "Plurale"),
+    ],
+  },
+  {
+    id: "cutrumbulu",
+    lemma: "cutrumbulu",
+    category: "nome maschile",
+    italian: "recipiente di terracotta per l’acqua",
+    definition:
+      "Si riconosce per le due aperture e per il manico ad anello. Polopoli lo illustra accanto alla vozza.",
+    forms: [
+      attested(
+        "cutrumbulu",
+        "lametino",
+        "argilla",
+        "Descrizione e fotografia del recipiente",
+      ),
+    ],
+  },
+  {
+    id: "pignata",
+    lemma: "pignata",
+    category: "nome femminile",
+    italian: "pignatta, pentola di terracotta",
+    definition:
+      "Recipiente per la cottura dei cibi. Ritorna in un proverbio dove il cucchiaio, che gira dentro la pentola, è il solo a conoscerne i guai.",
+    forms: [
+      attested("pignata", "lametino", "pigna", "Proverbio del cucchiaio"),
+      listed("pignata", "spagnola"),
+      {
+        ...attested(
+          "pignata",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 16 dall’alto",
+        ),
+        page: 1,
+      },
+    ],
+    origins: [
+      hypothesis(
+        "Latino",
+        "pineata",
+        { source: "pigna", locator: "Conclusione sulla forma del coperchio" },
+        "Polopoli sottintende olla e richiama la forma di una pigna.",
+      ),
+      hypothesis(
+        "Spagnolo",
+        "pinata",
+        listed("pignata", "spagnola"),
+        "Grafia del repertorio. La direzione del prestito resta da verificare.",
+      ),
+      {
+        language: "Italiano",
+        term: "pigna",
+        source: "pignatta",
+        locator: "Etimologia di pignatta",
+        status: "Confronto italiano",
+        note: "Treccani propone con cautela una somiglianza di forma. La voce riguarda l’italiano pignatta.",
+      },
+    ],
+  },
+  {
+    id: "cucchjara",
+    lemma: "cucchjara",
+    category: "nome femminile",
+    italian: "cucchiaio da cucina",
+    definition:
+      "L’utensile con cui si rimescola il contenuto della pentola. Nel proverbio diventa l’immagine di chi conosce una situazione dall’interno.",
+    forms: [
+      attested("cucchjara", "lametino", "pigna", "Proverbio del cucchiaio"),
+    ],
+  },
+  {
+    id: "tiasti",
+    lemma: "tìasti",
+    category: "nome plurale",
+    italian: "tegami di terracotta",
+    definition:
+      "Recipienti di diverse misure usati per cuocere i legumi, in particolare i fagioli.",
+    forms: [
+      attested(
+        "tìasti",
+        "lametino",
+        "pigna",
+        "Ricordo delle cucine domestiche",
+      ),
+    ],
+  },
+  {
+    id: "strumbulu",
+    lemma: "strùmbulu",
+    category: "nome maschile",
+    italian: "trottola",
+    definition:
+      "Giocattolo che ruota su una punta. Nel racconto della Miraglia due bambini portano le trottole alla forgia per far montare i chiodi.",
+    forms: [
+      listed("strùmbulu", "greca"),
+      attested(
+        "strumbulu",
+        "lametino",
+        "trottola",
+        "La sfida tra i bambini",
+        "Grafia senza accento",
+      ),
+      attested(
+        "strumbula",
+        "lametino",
+        "trottola",
+        "Il dono della fiera",
+        "Plurale nel racconto",
+      ),
+    ],
+    origins: [
+      hypothesis(
+        "Greco",
+        "στρόβιλος · stróbilos",
+        { source: "trottola", locator: "Nota etimologica, dopo il racconto" },
+        "Gli autori richiamano il nome greco della trottola e l’idea del girare.",
+      ),
+    ],
+  },
+  {
+    id: "streuzu",
+    lemma: "streuzu",
+    category: "aggettivo",
+    italian: "storto",
+    definition:
+      "Può descrivere gli occhi, ma anche un ragionamento che non fila. La Scala lo usa per raccontare lo sguardo di Fhilici.",
+    forms: [
+      attested("streuzu", "lametino", "trottola", "Nota sullo sguardo"),
+      attested(
+        "streuzi",
+        "lametino",
+        "trottola",
+        "Ritratto iniziale di Fhilici",
+        "Plurale",
+      ),
+    ],
+    origins: [
+      hypothesis(
+        "Greco",
+        "στρεβλός · streblós",
+        { source: "trottola", locator: "Commento alla voce streuzu" },
+        "La fonte propone un nesso con l’idea di qualcosa di curvo o storto.",
+      ),
+    ],
+  },
+  {
+    id: "stranghjiari",
+    lemma: "stranghjíari",
+    category: "verbo",
+    italian: "stiracchiarsi",
+    definition:
+      "Allungare il corpo per sgranchirsi, come fa il cane che accompagna il bambino nel racconto.",
+    forms: [
+      attested(
+        "stranghjíari",
+        "lametino",
+        "trottola",
+        "Spiegazione del verbo in chiusura",
+      ),
+      attested(
+        "stranghjiava",
+        "lametino",
+        "trottola",
+        "Il cane di Fhilici",
+        "Imperfetto",
+      ),
+    ],
+    origins: [
+      hypothesis(
+        "Greco",
+        "στραγγός",
+        { source: "trottola", locator: "Ultima nota linguistica" },
+        "L’autore suggerisce un legame con la torsione del corpo.",
+      ),
+    ],
+  },
+  {
+    id: "viartula",
+    lemma: "vìartula",
+    category: "nome femminile",
+    italian: "bisaccia",
+    definition:
+      "La sacca in cui un misterioso vecchio porterebbe via i bambini irrequieti. Compare in una formula scherzosa per farli stare buoni.",
+    forms: [attested("vìartula", "lametino", "rime", "Prima filastrocca")],
+  },
+  {
+    id: "chjovi",
+    lemma: "chjòvi",
+    category: "verbo, presente",
+    italian: "piove",
+    definition:
+      "Si ripete all’inizio della cantilena che i bambini recitavano quando cadeva la pioggia con il sole.",
+    forms: [
+      attested("Chjòvi", "lametino", "rime", "Terza filastrocca"),
+      attested(
+        "chjovi",
+        "lametino",
+        "pigna",
+        "Proverbio sulla pioggia",
+        "Grafia senza accento",
+      ),
+    ],
+  },
+  {
+    id: "suli",
+    lemma: "suli",
+    category: "nome maschile",
+    italian: "sole",
+    definition:
+      "Nella cantilena è ancora in cielo quando comincia a piovere. Fa rima con la parola che indica i fiori.",
+    forms: [
+      attested("suli", "lametino", "rime", "Terza filastrocca"),
+      {
+        ...attested(
+          "suli",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 38 dall’alto",
+        ),
+        readingId: "calore",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "fhurniciallu",
+    lemma: "fhurnicìallu",
+    category: "nome maschile",
+    italian: "fornetto",
+    definition:
+      "Nella filastrocca di spiaggia è il piccolo forno di sabbia umida che si modella attorno al pugno e si cerca di lasciare in piedi sfilando la mano.",
+    forms: [attested("Fhurnicìallu", "lametino", "rime", "Quarta filastrocca")],
+  },
+  {
+    id: "paniciallu",
+    lemma: "panicìallu",
+    category: "nome maschile",
+    italian: "piccolo pane",
+    definition:
+      "La pagnottina immaginaria che i bambini chiedono di poter cuocere nel forno di sabbia.",
+    forms: [attested("panicìallu", "lametino", "rime", "Quarta filastrocca")],
+  },
+  {
+    id: "papuzziallu",
+    lemma: "papuzzìallu",
+    category: "nome maschile",
+    italian: "coccinella",
+    definition:
+      "Il piccolo insetto al quale i bambini si rivolgevano prima che spiccasse il volo dalla punta di un dito.",
+    forms: [
+      attested(
+        "Papuzzìallu",
+        "lametino",
+        "rime",
+        "Cantilena portafortuna",
+        "Nell’invocazione a san Nicola",
+      ),
+    ],
+  },
+  {
+    id: "praja",
+    lemma: "praja",
+    category: "nome femminile",
+    italian: "spiaggia",
+    definition:
+      "La meta delle gite estive che, nel ricordo di Mete, cominciavano dopo la festa della Madonna del Carmine.",
+    forms: [
+      attested("praja", "lametino", "praja", "Titolo e inizio del racconto"),
+    ],
+  },
+  {
+    id: "ciambra",
+    lemma: "ciàmbra",
+    category: "nome femminile",
+    italian: "riparo da spiaggia",
+    definition:
+      "Capanna improvvisata per ripararsi dal sole o cambiarsi. Nel racconto si costruisce con le stanghe del carro e qualche lenzuolo.",
+    forms: [
+      listed("ciàmbra", "francese"),
+      attested(
+        "ciambra",
+        "lametino",
+        "praja",
+        "Arrivo alla spiaggia",
+        "Grafia senza accento",
+      ),
+    ],
+    origins: [hypothesis("Francese", "chambre", listed("ciàmbra", "francese"))],
+  },
+  {
+    id: "sciarretta",
+    lemma: "sciarretta",
+    category: "nome femminile",
+    italian: "carretta",
+    definition:
+      "Piccolo carro a trazione animale. Con lo stesso mezzo si portavano al mare passeggeri, stoviglie e provviste.",
+    forms: [
+      listed("sciarretta", "francese"),
+      attested(
+        "sciarrette",
+        "lametino",
+        "praja",
+        "Mezzi di trasporto",
+        "Plurale",
+      ),
+    ],
+    origins: [
+      hypothesis(
+        "Francese",
+        "charrette",
+        listed("sciarretta", "francese"),
+        "Anche Mete indica un prestito dal francese.",
+      ),
+    ],
+  },
+  {
+    id: "pasta-chjina",
+    lemma: "pasta chjina",
+    category: "locuzione nominale",
+    italian: "pasta ripiena",
+    definition:
+      "Preparazione delle feste che si poteva portare anche al mare. Due fonti la scrivono con gruppi di lettere diversi.",
+    forms: [
+      attested(
+        "pasta chjina",
+        "lametino",
+        "praja",
+        "Piatti preparati per il viaggio",
+      ),
+      attested(
+        "pasta chiina",
+        "lametino",
+        "pasqua",
+        "Cibi delle Palme e di Pasqua",
+        "Altra grafia",
+      ),
+    ],
+  },
+  {
+    id: "ciucciu",
+    lemma: "ciucciu",
+    category: "nome maschile",
+    italian: "asino",
+    definition:
+      "Tira il carro nella memoria delle gite al mare. Nella storia di Cola è l’animale che il servitore dovrebbe nutrire con la sua paga.",
+    forms: [
+      attested("ciucciu", "lametino", "praja", "Arrivo al mare"),
+      attested(
+        "ciucciu",
+        "lametino",
+        "cola",
+        "Patto fra il vescovo e il servitore",
+      ),
+      attested("ciucciu", "lametino", "vindigna", "Arrivo dei parenti"),
+      {
+        ...attested(
+          "ciucciu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 9 dall’alto",
+        ),
+        page: 1,
+      },
+      {
+        ...attested(
+          "ciucci",
+          "lametino",
+          "anim",
+          "Modi di dire · la lite degli asini",
+          "Plurale",
+        ),
+        readingId: "barili",
+      },
+    ],
+  },
+  {
+    id: "vinu",
+    lemma: "vinu",
+    category: "nome maschile",
+    italian: "vino",
+    definition:
+      "La bevanda che la filastrocca dei mestieri associa a Sambiase. Compare anche fra le provviste del pranzo in vigna.",
+    forms: [
+      attested(
+        "vinu",
+        "lametino",
+        "pigna",
+        "Ultimo segmento della filastrocca",
+      ),
+      attested("vinu", "lametino", "vindigna", "Pausa per il pranzo"),
+      attested("vinu", "lametino", "praja", "Bevande tenute al fresco"),
+      {
+        ...attested(
+          "vinu",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 68, la cantiniera",
+        ),
+        readingId: "santo",
+        page: 68,
+      },
+      {
+        ...attested(
+          "Vinu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 32 dall’alto",
+        ),
+        readingId: "olio-vino",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "jiascariallu",
+    lemma: "jiascariallu",
+    category: "nome maschile",
+    italian: "fiaschetto",
+    definition:
+      "Piccolo recipiente per il vino. Compare sia nel pranzo dei vendemmiatori sia nel ricordo di una gita al mare, dove lo si tiene al fresco.",
+    forms: [
+      attested("jiascariallu", "lametino", "vindigna", "Pasto in vigna"),
+      attested("jiascariallu", "lametino", "praja", "Ultimo paragrafo"),
+    ],
+  },
+  {
+    id: "vindigna",
+    lemma: "vindigna",
+    category: "nome femminile",
+    italian: "vendemmia",
+    definition:
+      "La raccolta dell’uva. Nei versi di Antonietta Muraca è un lavoro di famiglia che comincia all’alba e passa dalla vigna alla cantina.",
+    forms: [
+      attested("vindigna", "lametino", "vindigna", "Titolo e seconda riga"),
+    ],
+  },
+  {
+    id: "rappu",
+    lemma: "rappu",
+    category: "nome maschile",
+    italian: "grappolo",
+    definition:
+      "L’insieme degli acini attaccati al raspo. Nella poesia i grappoli d’uva scura sono ancora appesi, pronti per essere colti.",
+    forms: [
+      listed("rappu", "francese"),
+      attested(
+        "rappi",
+        "lametino",
+        "vindigna",
+        "Inizio della poesia",
+        "Plurale",
+      ),
+    ],
+  },
+  {
+    id: "viscuvu",
+    lemma: "viscuvu",
+    category: "nome maschile",
+    italian: "vescovo",
+    definition:
+      "Nel racconto popolare è il padrone avaro che Cola riesce a raggirare.",
+    forms: [
+      attested("viscuvu", "lametino", "cola", "Titolo e apertura del racconto"),
+    ],
+  },
+  {
+    id: "liattu",
+    lemma: "lìattu",
+    category: "nome maschile",
+    italian: "letto",
+    definition:
+      "Compare in una buonanotte scherzosa e, senza accento scritto, nel finale del racconto di Cola.",
+    forms: [
+      attested("lìattu", "lametino", "rime", "Seconda filastrocca"),
+      attested(
+        "liattu",
+        "lametino",
+        "cola",
+        "Ultimo paragrafo",
+        "Grafia senza accento",
+      ),
+    ],
+  },
+  {
+    id: "mistiari",
+    lemma: "Mistiari",
+    category: "nome plurale",
+    italian: "Misteri della Passione",
+    definition:
+      "Il nome accompagna la processione del Venerdì santo a Sambiase. Le statue portate per le vie del quartiere raffigurano scene della Passione di Cristo.",
+    forms: [
+      attested(
+        "I Mistiari",
+        "sambiase",
+        "misteri",
+        "Nome della processione, primo paragrafo",
+        "Con articolo",
+      ),
+      attested(
+        "Mistiari",
+        "sambiase",
+        "pasqua",
+        "Riti del Venerdì santo a Sambiase",
+      ),
+    ],
+  },
+  {
+    id: "jiasa",
+    lemma: "jiasa",
+    category: "nome femminile",
+    italian: "chiesa",
+    definition:
+      "Il rosario sambiasino si apre in chiesa. Nella poesia di Muraca, la piazza davanti all’edificio è un luogo d’incontro prima della messa.",
+    forms: [
+      attested(
+        "jiasa",
+        "sambiase",
+        "canti",
+        "Rosario, invocazione sui grani grossi",
+      ),
+      attested(
+        "gghjìasa",
+        "lametino",
+        "davoli",
+        "U patruni, prima strofa",
+        "Altra grafia",
+      ),
+      attested(
+        "gghjiasa",
+        "lametino",
+        "bella",
+        "Piazza e uscita dalla messa",
+        "Grafia senza accento",
+      ),
+      {
+        ...attested(
+          "gghiasa",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 66, la chiesa esposta a nord",
+          "Variante locale",
+        ),
+        readingId: "santo",
+        page: 66,
+      },
+      {
+        ...attested(
+          "Gghiasa",
+          "nicastro",
+          "festa",
+          "U Ceriu · p. 71, arrivo in chiesa",
+        ),
+        readingId: "cerio",
+        page: 71,
+      },
+    ],
+  },
+  {
+    id: "giardiniari",
+    lemma: "giardinìari",
+    category: "nome maschile",
+    italian: "giardiniere",
+    definition:
+      "Nel rosario il santo è raffigurato come un giardiniere che scende nell’orto a seminare.",
+    forms: [
+      attested(
+        "giardinìari",
+        "sambiase",
+        "canti",
+        "Rosario, inizio della seconda decade",
+      ),
+    ],
+  },
+  {
+    id: "uartu",
+    lemma: "uartu",
+    category: "nome maschile",
+    italian: "orto",
+    definition:
+      "Lo spazio coltivato dove il santo semina rose e altri fiori. Nel canto la parola segue la preposizione articolata.",
+    forms: [
+      attested(
+        "uartu",
+        "sambiase",
+        "canti",
+        "Rosario, seconda decade, nella forma all’uartu",
+      ),
+    ],
+  },
+  {
+    id: "cummiantu",
+    lemma: "cummìantu",
+    category: "nome maschile",
+    italian: "convento",
+    definition:
+      "Nel canto su san Francesco è la casa dei frati a Milazzo, meta del viaggio prima dell’incontro con il marinaio.",
+    forms: [
+      attested(
+        "cummìantu",
+        "sambiase",
+        "canti",
+        "Canto biografico, partenza per Milazzo",
+      ),
+    ],
+  },
+  {
+    id: "dinari",
+    lemma: "dinàri",
+    category: "nome plurale",
+    italian: "soldi",
+    definition:
+      "Il marinaio chiede un pagamento per il passaggio in barca. La parola ritorna senza accento scritto quando il santo suggerisce di comprare candele.",
+    forms: [
+      attested(
+        "dinàri",
+        "sambiase",
+        "canti",
+        "Canto biografico, risposta del marinaio",
+      ),
+      attested(
+        "dinari",
+        "sambiase",
+        "canti",
+        "Canto biografico, acquisto delle candele",
+        "Grafia senza accento",
+      ),
+    ],
+  },
+  {
+    id: "candili",
+    lemma: "candili",
+    category: "nome plurale",
+    italian: "candele",
+    definition:
+      "Nella poesia di Borelli illuminano le tombe. Nel racconto cantato dei miracoli di san Francesco un giovane è invitato a comprarle.",
+    forms: [
+      attested(
+        "candili",
+        "sambiase",
+        "riti",
+        "Borelli, elenco dei lumi e dei fiori",
+      ),
+      attested(
+        "candili",
+        "sambiase",
+        "canti",
+        "Canto biografico, consiglio al giovane",
+      ),
+    ],
+  },
+  {
+    id: "fhesta",
+    lemma: "fhesta",
+    category: "nome femminile",
+    italian: "festa",
+    definition:
+      "Nella memoria di Muraca la festa della Bella comprende la messa, la processione e il ballo in piazza. La stessa parola indica anche la gioia di ritrovarsi.",
+    forms: [
+      attested(
+        "fhesta",
+        "lametino",
+        "bella",
+        "Titolo, apertura e ritorno della statua",
+      ),
+      attested("festa", "lametino", "vij", "A Vijilia i Natali · v. 1"),
+    ],
+  },
+  {
+    id: "chjiazza",
+    lemma: "chjiazza",
+    category: "nome femminile",
+    italian: "piazza",
+    definition:
+      "Lo spazio davanti alla chiesa dove si incontrano i parenti. Alla fine della festa si riempie di gente per la tarantella.",
+    forms: [
+      attested("chjiazza", "lametino", "bella", "Fontanella e ballo finale"),
+    ],
+  },
+  {
+    id: "prucissioni",
+    lemma: "prucissioni",
+    category: "nome femminile",
+    italian: "processione",
+    definition:
+      "Il corteo che accompagna la statua della Madonna per le vie del paese sul far della sera.",
+    forms: [
+      attested(
+        "prucissioni",
+        "lametino",
+        "bella",
+        "Passaggio dal pranzo al corteo",
+      ),
+    ],
+  },
+  {
+    id: "organettu",
+    lemma: "organettu",
+    category: "nome maschile",
+    italian: "organetto",
+    definition:
+      "Lo strumento che accompagna la tarantella in piazza alla fine della festa della Bella.",
+    forms: [attested("organettu", "lametino", "bella", "Tarantella in piazza")],
+  },
+  {
+    id: "guagliuni",
+    lemma: "guagliùni",
+    category: "nome plurale",
+    italian: "ragazzi",
+    definition:
+      "Nel canto di Davoli sono i ragazzi partiti per emigrare, che la loro terra vorrebbe riabbracciare ormai anziani.",
+    forms: [
+      attested(
+        "guagliùni",
+        "lametino",
+        "davoli",
+        "Saluti, strofa sui capelli bianchi",
+      ),
+      attested(
+        "guagghjiuni",
+        "lametino",
+        "bella",
+        "Fazzolettoni e abiti del ballo",
+        "Altra grafia",
+      ),
+      {
+        ...attested(
+          "guagghiuni",
+          "nicastro",
+          "festa",
+          "U Ceriu · p. 70, prima strofa",
+        ),
+        readingId: "cerio",
+        page: 70,
+      },
+    ],
+  },
+  {
+    id: "lluntani",
+    lemma: "lluntàni",
+    category: "aggettivo plurale",
+    italian: "lontani",
+    definition:
+      "Nel ritornello il saluto della Calabria raggiunge anche chi vive lontano dalla terra in cui è nato.",
+    forms: [
+      attested("lluntàni", "lametino", "davoli", "Saluti, primo ritornello"),
+    ],
+  },
+  {
+    id: "fhatigaturi",
+    lemma: "fhatigatùri",
+    category: "nome maschile",
+    italian: "lavoratore",
+    definition:
+      "Davoli attribuisce al patrono il lavoro incessante della preghiera. Nel canto dedicato a chi è emigrato usa la stessa forma al plurale per i lavoratori partiti da giovani.",
+    forms: [
+      {
+        ...attested(
+          "fhatigatùri",
+          "lametino",
+          "davoli",
+          "U patruni, ultima strofa",
+          "Singolare",
+        ),
+        readingId: "patrono-davoli",
+      },
+      {
+        ...attested(
+          "fhatigatùri",
+          "lametino",
+          "davoli",
+          "Saluti, strofa sui lavoratori emigrati",
+          "Plurale",
+        ),
+        readingId: "saluti-davoli",
+      },
+    ],
+  },
+  {
+    id: "cori",
+    lemma: "cori",
+    category: "nome maschile",
+    italian: "cuore",
+    definition:
+      "Per Galli è la sede del dolore per una partenza. Davoli dà un cuore alla Calabria, che vi custodisce il ricordo di chi è andato via.",
+    forms: [
+      attested("cori", "nicastro", "galli", "Prima strofa, secondo verso"),
+      attested(
+        "cori",
+        "lametino",
+        "davoli",
+        "Saluti, prima strofa e ritornello",
+      ),
+      {
+        ...attested(
+          "cori",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 19 dall’alto",
+        ),
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "uacchji",
+    lemma: "ùacchji",
+    category: "nome plurale",
+    italian: "occhi",
+    definition:
+      "Nella seconda strofa tornano alla memoria gli occhi chiari della persona amata e le mani che si stringevano.",
+    forms: [
+      attested("ùacchji", "nicastro", "galli", "Seconda strofa, secondo verso"),
+    ],
+  },
+  {
+    id: "tiagnu",
+    lemma: "tìagnu",
+    category: "verbo · prima persona singolare",
+    italian: "ho",
+    definition:
+      "Nella poesia attribuita a Galli esprime un dolore che chi parla porta dentro di sé.",
+    forms: [
+      attested("tìagnu", "nicastro", "galli", "Prima strofa, secondo verso"),
+    ],
+  },
+  {
+    id: "ricuardi",
+    lemma: "ricùardi",
+    category: "nome plurale",
+    italian: "ricordi",
+    definition:
+      "Sono i momenti trascorsi insieme, ora dolorosi. La voce si riferisce al sostantivo alla fine della strofa. La stessa grafia compare prima come verbo.",
+    forms: [
+      attested("ricùardi", "nicastro", "galli", "Seconda strofa, ultimo verso"),
+    ],
+  },
+  {
+    id: "ti-ndi-ricuardi",
+    lemma: "Ti 'ndi ricùardi",
+    category: "locuzione verbale",
+    italian: "te ne ricordi",
+    definition:
+      "La domanda introduce una scena del passato condivisa con la persona a cui si rivolge il poeta. Qui ricùardi è un verbo.",
+    forms: [
+      attested(
+        "Ti 'ndi ricùardi",
+        "nicastro",
+        "galli",
+        "Seconda strofa, primo verso",
+      ),
+    ],
+  },
+  {
+    id: "mi-siarvu",
+    lemma: "mi sìarvu",
+    category: "locuzione verbale",
+    italian: "mi servo",
+    definition:
+      "Chi parla si riserva la prima scelta. Nel detto attribuito a Giovanni Costa gli amici vengono invitati solo se avanza qualcosa.",
+    forms: [
+      attested(
+        "mi sìarvu",
+        "sambiase",
+        "costa",
+        "Detto di Giovanni Costa, primo verso",
+      ),
+    ],
+  },
+  {
+    id: "ppua",
+    lemma: "ppùa",
+    category: "avverbio",
+    italian: "poi",
+    definition:
+      "Indica ciò che avviene in un secondo momento. Segna il turno degli amici nel detto e l’arrivo al chiosco nel ricordo della festa.",
+    forms: [
+      attested(
+        "ppùa",
+        "sambiase",
+        "costa",
+        "Detto di Giovanni Costa, secondo verso",
+      ),
+      attested("pua", "lametino", "bella", "Arrivo al chiosco", "Altra grafia"),
+    ],
+  },
+  {
+    id: "mbitu",
+    lemma: "‘mbìtu",
+    category: "verbo · prima persona singolare",
+    italian: "invito",
+    definition:
+      "Nel secondo verso chi parla promette di invitare gli amici a una condizione. Polopoli rende il verbo in italiano con il futuro «inviterò».",
+    forms: [
+      attested(
+        "‘mbìtu",
+        "sambiase",
+        "costa",
+        "Detto di Giovanni Costa, secondo verso",
+      ),
+    ],
+  },
+  {
+    id: "nicastru",
+    lemma: "Nicastru",
+    category: "nome di luogo",
+    italian: "Nicastro",
+    placeNamed: "nicastro",
+    definition:
+      "Nome di Nicastro nella poesia dedicata a sant’Antonio e nella filastrocca che collega la città alle terraglie.",
+    forms: [
+      {
+        ...attested(
+          "Nicastru",
+          "nicastro",
+          "festa",
+          "Cianflone, invocazione finale, p. 68",
+        ),
+        page: 68,
+      },
+      attested("Nicastru", "lametino", "pigna", "Filastrocca iniziale"),
+    ],
+  },
+  {
+    id: "sambiasi",
+    lemma: "Sambiasi",
+    category: "nome di luogo",
+    italian: "Sambiase",
+    placeNamed: "sambiase",
+    definition:
+      "Nome di Sambiase nella filastrocca che passa in rassegna i mestieri e i prodotti delle città. Il luogo è citato per il suo vino.",
+    forms: [attested("Sambiasi", "lametino", "pigna", "Filastrocca iniziale")],
+  },
+  {
+    id: "santafhemia",
+    lemma: "Santafhémia",
+    category: "nome di luogo",
+    italian: "Sant’Eufemia Lamezia",
+    placeNamed: "eufemia",
+    definition:
+      "Due pagine della stessa enciclopedia riportano il nome con e senza accento. Manca una testimonianza che ne localizzi l’uso tra i parlanti di Sant’Eufemia.",
+    forms: [
+      {
+        spelling: "Santafhémia",
+        area: "lametino",
+        source: "toponimo",
+        kind: "Da verificare",
+        locator: "Incipit della voce",
+      },
+      {
+        spelling: "Santafhemia",
+        area: "lametino",
+        source: "citta",
+        kind: "Da verificare",
+        locator: "Cenni storici su Sant’Eufemia",
+        detail: "Grafia senza accento",
+      },
+    ],
+  },
+  {
+    id: "risulu",
+    lemma: "risulu",
+    category: "aggettivo",
+    italian: "sorridente",
+    definition:
+      "A chi ha aspettato la festa per un anno, il volto del santo appare di nuovo sereno, col sorriso sulle labbra.",
+    forms: [
+      {
+        ...attested(
+          "risulu",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 66, nota 94",
+        ),
+        readingId: "santo",
+        page: 66,
+      },
+    ],
+  },
+  {
+    id: "strata",
+    lemma: "strata",
+    category: "nome femminile",
+    italian: "strada",
+    definition:
+      "Nella poesia di Cianflone è la via da cui si sparano i fuochi. In quella di Borelli, al plurale, sono le strade che la gente percorre per la novena.",
+    forms: [
+      {
+        ...attested(
+          "strata",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 67, fuochi al giruni",
+        ),
+        readingId: "santo",
+        page: 67,
+      },
+      {
+        ...attested(
+          "strati",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 66, nota 95",
+          "Plurale",
+        ),
+        readingId: "santo",
+        page: 66,
+      },
+      attested(
+        "strati",
+        "sambiase",
+        "bore",
+        "Quandu vinia Natali · v. 5",
+        "Plurale",
+      ),
+    ],
+  },
+  {
+    id: "scazuni",
+    lemma: "scazuni",
+    category: "appellativo",
+    italian: "scalzo",
+    definition:
+      "È il nome affettuoso con cui la folla acclama sant’Antonio. La nota alla poesia lo spiega con i piedi nudi della statua del santuario di Nicastro.",
+    forms: [
+      {
+        ...attested(
+          "Scazuni",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 66, nota 97",
+        ),
+        readingId: "santo",
+        page: 66,
+      },
+    ],
+  },
+  {
+    id: "carcassi",
+    lemma: "carcassi",
+    category: "nome plurale",
+    italian: "impalcature per i fuochi d’artificio",
+    definition:
+      "Sono le strutture che reggono i botti. Nel racconto della festa si ammirano per la loro imponenza.",
+    forms: [
+      {
+        ...attested(
+          "carcassi",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 67, nota 104",
+        ),
+        readingId: "santo",
+        page: 67,
+      },
+    ],
+  },
+  {
+    id: "quintina",
+    lemma: "quintina",
+    category: "nome femminile",
+    italian: "cinquina al lotto",
+    definition:
+      "La combinazione dei cinque numeri che escono sulla stessa ruota del lotto. Figura tra i desideri affidati al santo.",
+    forms: [
+      {
+        ...attested(
+          "quintina",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 67, nota 109",
+        ),
+        readingId: "santo",
+        page: 67,
+      },
+    ],
+  },
+  {
+    id: "spicuni",
+    lemma: "spicuni",
+    category: "nome, uso figurato",
+    italian: "donna non sposata",
+    definition:
+      "L’immagine è quella della pannocchia di granoturco. Nei versi una ragazza teme che le venga dato questo soprannome spregiativo se rimarrà senza marito.",
+    forms: [
+      {
+        ...attested(
+          "spicuni",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 68, nota 111",
+        ),
+        readingId: "santo",
+        page: 68,
+      },
+    ],
+  },
+  {
+    id: "arrasa",
+    lemma: "arrasa",
+    category: "verbo, imperativo",
+    italian: "allontana, libera",
+    definition:
+      "La richiesta rivolta al santo è di tenere lontani dalla città tutti i mali.",
+    forms: [
+      {
+        ...attested(
+          "Arrasa",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 68, nota 117",
+        ),
+        readingId: "santo",
+        page: 68,
+      },
+    ],
+  },
+  {
+    id: "cunsigghiu-cumunali",
+    lemma: "cunsigghiu cumunali",
+    category: "locuzione nominale",
+    italian: "consiglio comunale",
+    definition:
+      "L’assemblea degli eletti del Comune. Nella satira del 1923 gli autori della supplica ne chiedono lo scioglimento al santo.",
+    forms: [
+      {
+        ...attested(
+          "Cunsigghiu Cumunali",
+          "nicastro",
+          "festa",
+          "Satira sulle tasse · p. 69, richiesta di scioglimento",
+        ),
+        readingId: "tasse",
+        page: 69,
+      },
+    ],
+  },
+  {
+    id: "bilanciu-cumunali",
+    lemma: "bilanciu cumunali",
+    category: "locuzione nominale",
+    italian: "bilancio comunale",
+    definition:
+      "Il documento che raccoglie entrate e spese del Comune. Il poeta lo usa anche per indicare il denaro a disposizione della città.",
+    forms: [
+      {
+        ...attested(
+          "Bilanciu Cumunali",
+          "nicastro",
+          "festa",
+          "Satira sulle tasse · p. 69, passo sulle spese",
+        ),
+        readingId: "tasse",
+        page: 69,
+      },
+    ],
+  },
+  {
+    id: "giunta-cumunali",
+    lemma: "giunta cumunali",
+    category: "locuzione nominale",
+    italian: "giunta comunale",
+    definition:
+      "L’organo che riunisce sindaco e assessori. La strofa lo nomina alla fine dell’invocazione al santo.",
+    forms: [
+      {
+        ...attested(
+          "Giunta Cumunali",
+          "nicastro",
+          "festa",
+          "Satira sulle tasse · p. 69, ultima strofa della pagina",
+        ),
+        readingId: "tasse",
+        page: 69,
+      },
+    ],
+  },
+  {
+    id: "sindicu",
+    lemma: "sindicu",
+    category: "nome maschile",
+    italian: "sindaco",
+    definition:
+      "La persona a capo dell’amministrazione comunale. Si legge Sindicu nella satira sulle tasse del 1923 e Sindacu nei versi sul cero del 1925, entrambi pubblicati a Nicastro.",
+    forms: [
+      {
+        ...attested(
+          "Sindicu",
+          "nicastro",
+          "festa",
+          "Satira sulle tasse · p. 69, verso sulla fuga",
+        ),
+        readingId: "tasse",
+        page: 69,
+      },
+      {
+        ...attested(
+          "Sindacu",
+          "nicastro",
+          "festa",
+          "U Ceriu · p. 70, arrivo del sindaco",
+          "Altra grafia",
+        ),
+        readingId: "cerio",
+        page: 70,
+      },
+    ],
+  },
+  {
+    id: "assissori",
+    lemma: "assissori",
+    category: "nome plurale",
+    italian: "assessori",
+    definition:
+      "Le persone che affiancano il sindaco nella giunta. La supplica le nomina subito dopo di lui.",
+    forms: [
+      {
+        ...attested(
+          "assissori",
+          "nicastro",
+          "festa",
+          "Satira sulle tasse · p. 69, verso successivo alla nota 120",
+        ),
+        readingId: "tasse",
+        page: 69,
+      },
+    ],
+  },
+  {
+    id: "sciugghiri",
+    lemma: "sciugghiri",
+    category: "verbo",
+    italian: "sciogliere",
+    definition:
+      "Nel linguaggio della satira politica significa porre fine al mandato di un’assemblea.",
+    forms: [
+      {
+        ...attested(
+          "sciugghiri",
+          "nicastro",
+          "festa",
+          "Satira sulle tasse · p. 69, nota 119",
+        ),
+        readingId: "tasse",
+        page: 69,
+      },
+    ],
+  },
+  {
+    id: "assicutari",
+    lemma: "assicutari",
+    category: "verbo",
+    italian: "mandare via",
+    definition:
+      "Nel passo sugli assessori è l’azione di cacciare qualcuno dal posto che occupa.",
+    forms: [
+      {
+        ...attested(
+          "assicutari",
+          "nicastro",
+          "festa",
+          "Satira sulle tasse · p. 69, nota 121",
+        ),
+        readingId: "tasse",
+        page: 69,
+      },
+    ],
+  },
+  {
+    id: "fuijri",
+    lemma: "fuijri",
+    category: "verbo",
+    italian: "fuggire",
+    definition:
+      "Andarsene in fretta. Nei versi si immagina chi debba essere il primo a scappare.",
+    forms: [
+      {
+        ...attested(
+          "fuijri",
+          "nicastro",
+          "festa",
+          "Satira sulle tasse · p. 69, nota 120",
+        ),
+        readingId: "tasse",
+        page: 69,
+      },
+    ],
+  },
+  {
+    id: "cumuni",
+    lemma: "cumuni",
+    category: "nome maschile",
+    italian: "comune, municipio",
+    definition:
+      "Nel racconto della processione indica l’istituzione cittadina e, per estensione, le persone che la rappresentano nel corteo.",
+    forms: [
+      {
+        ...attested(
+          "Cumuni",
+          "nicastro",
+          "festa",
+          "U Ceriu · p. 70, prima strofa",
+        ),
+        readingId: "cerio",
+        page: 70,
+      },
+    ],
+  },
+  {
+    id: "ceriu",
+    lemma: "ceriu",
+    category: "nome maschile",
+    italian: "cero votivo",
+    definition:
+      "La grande candela offerta a sant’Antonio per la festa. Dà il nome a tutta la composizione satirica.",
+    forms: [
+      {
+        ...attested(
+          "Ceriu",
+          "nicastro",
+          "festa",
+          "U Ceriu · p. 70, titolo e strofa sull’offerta",
+        ),
+        readingId: "cerio",
+        page: 70,
+      },
+    ],
+  },
+  {
+    id: "sponza",
+    lemma: "sponza",
+    category: "nome femminile",
+    italian: "aspersorio",
+    definition:
+      "Letteralmente una spugna. Qui è ciò che si usa per spruzzare l’acqua benedetta durante la benedizione.",
+    forms: [
+      {
+        ...attested("sponza", "nicastro", "festa", "U Ceriu · p. 71, nota 128"),
+        readingId: "cerio",
+        page: 71,
+      },
+    ],
+  },
+  {
+    id: "mbrema",
+    lemma: "mbrema",
+    category: "nome",
+    italian: "simbolo, emblema",
+    definition:
+      "Un segno che si porta addosso per essere riconosciuti. Nei versi il personaggio racconta di averne indossato un altro.",
+    forms: [
+      {
+        ...attested("mbrema", "nicastro", "festa", "U Ceriu · p. 71, nota 129"),
+        readingId: "cerio",
+        page: 71,
+      },
+    ],
+  },
+  {
+    id: "dicembri",
+    lemma: "dicèmbri",
+    category: "nome maschile",
+    italian: "dicembre",
+    definition:
+      "Il mese con cui comincia il ricordo di Borelli. L’aria sembra già profumata, ancora prima che si vedano i fiori.",
+    forms: [
+      attested("dicèmbri", "sambiase", "bore", "Quandu vinia Natali · v. 1"),
+    ],
+  },
+  {
+    id: "natali",
+    lemma: "natàli",
+    category: "nome della festa",
+    italian: "Natale",
+    definition:
+      "La festa della Natività. Nelle poesie di Borelli e Muraca l’attesa si misura con i suoni delle strade e con la preparazione della cena.",
+    forms: [
+      attested("Natàli", "sambiase", "bore", "Quandu vinia Natali · v. 4"),
+      attested(
+        "Natali",
+        "lametino",
+        "vij",
+        "A Vijilia i Natali · titolo e v. 24",
+        "Grafia senza accento",
+      ),
+    ],
+  },
+  {
+    id: "nuvena",
+    lemma: "nuvèna",
+    category: "nome femminile",
+    italian: "novena",
+    definition:
+      "La serie di preghiere nei nove giorni che precedono una festa. Qui ci si va infagottati per il freddo, in attesa del Natale.",
+    forms: [
+      attested("nuvèna", "sambiase", "bore", "Quandu vinia Natali · v. 6"),
+      attested(
+        "nuvèni",
+        "sambiase",
+        "bore",
+        "Quandu vinia Natali · v. 12",
+        "Plurale",
+      ),
+    ],
+  },
+  {
+    id: "zzocculi",
+    lemma: "zzòcculi",
+    category: "nome plurale",
+    italian: "zoccoli",
+    definition:
+      "Calzature dal passo rumoroso. A chi ascolta la gente che va a pregare, il loro battere sembra una musica.",
+    forms: [
+      attested("zzòcculi", "sambiase", "bore", "Quandu vinia Natali · v. 8"),
+    ],
+  },
+  {
+    id: "tappini",
+    lemma: "tappini",
+    category: "nome plurale",
+    italian: "pantofole, ciabatte",
+    definition:
+      "Calzature leggere che Borelli fa sentire per strada insieme agli zoccoli di chi va alla novena.",
+    forms: [
+      attested("tappini", "sambiase", "bore", "Quandu vinia Natali · v. 8"),
+    ],
+  },
+  {
+    id: "sirinati",
+    lemma: "sirinàti",
+    category: "nome plurale",
+    italian: "serenate",
+    definition:
+      "Canti eseguiti per qualcuno davanti alla sua casa. Il poeta li ricorda insieme alle novene e alle strine.",
+    forms: [
+      attested("sirinàti", "sambiase", "bore", "Quandu vinia Natali · v. 12"),
+    ],
+  },
+  {
+    id: "strina-canto",
+    lemma: "strina",
+    category: "nome femminile",
+    italian: "canto augurale",
+    definition:
+      "Nel periodo fra Natale e Capodanno si cantava di casa in casa. Borelli ricorda gli strumenti, le voci e il momento in cui si aspettava che il portone si aprisse.",
+    forms: [
+      attested("strina", "sambiase", "bore", "Quandu vinia Natali · v. 14"),
+      attested(
+        "strìni",
+        "sambiase",
+        "bore",
+        "Quandu vinia Natali · v. 12",
+        "Plurale",
+      ),
+      {
+        spelling: "Strina",
+        area: "nicastro",
+        source: "zamp",
+        locator:
+          "Cronaca del concerto all’Uniter · nome della versione nicastrese, senza trascrizione del canto",
+        kind: "Testimonianza",
+      },
+    ],
+  },
+  {
+    id: "zampogni",
+    lemma: "zampògni",
+    category: "nome plurale",
+    italian: "zampogne",
+    definition:
+      "Strumenti a fiato con una sacca d’aria. Nel ricordo di Borelli accompagnano le voci della strina.",
+    forms: [
+      attested("zampògni", "sambiase", "bore", "Quandu vinia Natali · v. 15"),
+    ],
+  },
+  {
+    id: "capadannu",
+    lemma: "capadànnu",
+    category: "nome della festa",
+    italian: "Capodanno",
+    definition:
+      "Il primo giorno dell’anno. Nel ritornello degli auguri la festa è nominata insieme al Natale.",
+    forms: [
+      attested("Capadànnu", "sambiase", "bore", "Quandu vinia Natali · v. 18"),
+    ],
+  },
+  {
+    id: "sgrusciu",
+    lemma: "sgrùsciu",
+    category: "nome maschile",
+    italian: "rumore",
+    definition:
+      "Il suono improvviso che richiama l’attenzione. Per chi canta davanti alla casa è il rumore della maniglia del portone.",
+    forms: [
+      attested("sgrùsciu", "sambiase", "bore", "Quandu vinia Natali · v. 19"),
+    ],
+  },
+  {
+    id: "grispelli",
+    lemma: "grispèlli",
+    category: "nome plurale",
+    italian: "grispelle, frittelle",
+    definition:
+      "Frittelle che si preparano per le feste. Borelli le aspetta davanti alla porta dopo il canto, Muraca le annuncia pronte per tutti la sera della vigilia.",
+    forms: [
+      attested(
+        "grispèlli",
+        "sambiase",
+        "bore",
+        "Quandu vinia Natali · vv. 20 e 23",
+      ),
+      attested(
+        "grispelli",
+        "lametino",
+        "vij",
+        "A Vijilia i Natali · v. 6",
+        "Grafia senza accento",
+      ),
+    ],
+  },
+  {
+    id: "crucetti",
+    lemma: "crucètti",
+    category: "nome plurale",
+    italian: "crocette di fichi secchi",
+    definition:
+      "Fichi aperti e disposti a croce. Nella poesia sulla vigilia arrivano in tavola dopo un passaggio in forno.",
+    forms: [
+      attested("crucètti", "sambiase", "bore", "Quandu vinia Natali · v. 24"),
+      attested(
+        "crucetti",
+        "lametino",
+        "vij",
+        "A Vijilia i Natali · v. 18",
+        "Grafia senza accento",
+      ),
+    ],
+  },
+  {
+    id: "mianduli",
+    lemma: "mianduli",
+    category: "nome plurale",
+    italian: "mandorle",
+    definition:
+      "I frutti del mandorlo che compaiono fra le cose buone da sgranocchiare dopo il giro delle case.",
+    forms: [
+      attested("mianduli", "sambiase", "bore", "Quandu vinia Natali · v. 24"),
+    ],
+  },
+  {
+    id: "fhari-gabbu",
+    lemma: "fhàri gàbbu",
+    category: "locuzione verbale",
+    italian: "prendere in giro",
+    definition:
+      "Borelli chiede a chi lo ascolta di non ridere di lui se confessa di preferire il Natale di una volta.",
+    forms: [
+      attested(
+        "fhàri gàbbu",
+        "sambiase",
+        "bore",
+        "Quandu vinia Natali · v. 27",
+      ),
+    ],
+  },
+  {
+    id: "strina-dono",
+    lemma: "strina",
+    category: "nome femminile",
+    italian: "strenna, dono augurale",
+    definition:
+      "Il regalo offerto come buon augurio per le feste. Il repertorio lo registra in questa accezione. A chi cantava la strina si offrivano anche cibi preparati in casa.",
+    forms: [
+      { ...listed("strina", "latina"), page: 5 },
+      attested(
+        "strina",
+        "sambiase",
+        "bore",
+        "Quandu vinia Natali · v. 17, richiesta del dono nel ritornello",
+      ),
+    ],
+    origins: [
+      hypothesis(
+        "Latino",
+        "strena",
+        {
+          source: "termini",
+          locator: "Sezione latina, voce «strina»",
+          page: 5,
+        },
+        "Proposta del repertorio per il dono augurale.",
+      ),
+      {
+        status: "Confronto italiano",
+        language: "Latino",
+        term: "strēna",
+        source: "trestr",
+        locator: "Etimologia di «strenna»",
+        note: "Treccani ricostruisce l’origine del nome italiano del dono. Il passaggio dal dono al nome del canto richiede uno studio distinto.",
+      },
+    ],
+  },
+  {
+    id: "vijilia",
+    lemma: "vijilia",
+    category: "nome femminile",
+    italian: "vigilia",
+    definition:
+      "La sera che precede una festa. Nel titolo di Muraca è la sera del 24 dicembre, con la cena in famiglia.",
+    forms: [
+      attested("Vijilia", "lametino", "vij", "A Vijilia i Natali · titolo"),
+    ],
+  },
+  {
+    id: "adduru",
+    lemma: "adduru",
+    category: "nome maschile",
+    italian: "odore, profumo",
+    definition:
+      "L’odore che si spande per la casa. Nel ricordo della Vigilia si riconosce quello dei cibi che friggono.",
+    forms: [attested("adduru", "lametino", "vij", "A Vijilia i Natali · v. 5")],
+  },
+  {
+    id: "mullica",
+    lemma: "mullica",
+    category: "nome femminile",
+    italian: "mollica di pane",
+    definition:
+      "La parte interna del pane, qui usata come ingrediente insieme alle sarde in padella.",
+    forms: [
+      attested("mullica", "lametino", "vij", "A Vijilia i Natali · v. 7"),
+    ],
+  },
+  {
+    id: "fhrissura",
+    lemma: "fhrissura",
+    category: "nome femminile",
+    italian: "padella",
+    definition:
+      "Recipiente basso per friggere. Nella poesia ci vanno sarde e mollica. In un proverbio basta strofinarcisi contro per sporcarsi.",
+    forms: [
+      attested("fhrissura", "lametino", "vij", "A Vijilia i Natali · v. 7"),
+      {
+        ...attested(
+          "frissura",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 24 dall’alto",
+        ),
+        readingId: "padella",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "angilli",
+    lemma: "angilli",
+    category: "nome plurale",
+    italian: "anguille",
+    definition:
+      "I pesci che nella cena descritta da Muraca si preparano impanati, insieme al baccalà.",
+    forms: [
+      attested("angilli", "lametino", "vij", "A Vijilia i Natali · v. 9"),
+    ],
+  },
+  {
+    id: "alivi",
+    lemma: "alivi",
+    category: "nome plurale",
+    italian: "olive",
+    definition:
+      "Frutti dell’olivo. Alla cena della Vigilia arrivano essiccati, al pranzo della vendemmia si mangiano schiacciati.",
+    forms: [
+      attested("alivi", "lametino", "vij", "A Vijilia i Natali · v. 10"),
+      attested(
+        "alivi",
+        "lametino",
+        "vindigna",
+        "A vindigna · pranzo, olive schiacciate",
+      ),
+    ],
+  },
+  {
+    id: "fhinuacchj",
+    lemma: "fhinuacchj",
+    category: "nome plurale",
+    italian: "finocchi",
+    definition:
+      "Gli ortaggi serviti tagliati a pezzi, accanto alle arance e alla frutta secca.",
+    forms: [
+      attested("Fhinuacchj", "lametino", "vij", "A Vijilia i Natali · v. 11"),
+    ],
+  },
+  {
+    id: "arangi",
+    lemma: "arangi",
+    category: "nome plurale",
+    italian: "arance",
+    definition:
+      "Gli agrumi che compaiono a tavola tra i finocchi e la frutta secca.",
+    forms: [
+      attested("arangi", "lametino", "vij", "A Vijilia i Natali · v. 11"),
+    ],
+  },
+  {
+    id: "ciciaru",
+    lemma: "cìciaru",
+    category: "nome maschile",
+    italian: "cece, ceci",
+    definition:
+      "Il repertorio registra il singolare. Il plurale si trova nella poesia sulla Vigilia, tra noci e mandarini.",
+    forms: [
+      { ...listed("cìciaru", "latina"), page: 3 },
+      attested(
+        "Ciciari",
+        "lametino",
+        "vij",
+        "A Vijilia i Natali · v. 13",
+        "Plurale",
+      ),
+    ],
+    origins: [
+      hypothesis(
+        "Latino",
+        "cicer",
+        {
+          source: "termini",
+          locator: "Sezione latina, voce «cìciaru»",
+          page: 3,
+        },
+        "Proposta del repertorio lametino, da verificare su un dizionario storico.",
+      ),
+    ],
+  },
+  {
+    id: "ariganu",
+    lemma: "ariganu",
+    category: "nome maschile",
+    italian: "origano",
+    definition:
+      "L’erba aromatica con cui si condiscono i lupini durante la cena della Vigilia.",
+    forms: [
+      attested("ariganu", "lametino", "vij", "A Vijilia i Natali · v. 14"),
+    ],
+  },
+  {
+    id: "cuallu",
+    lemma: "cuallu",
+    category: "nome maschile",
+    italian: "collo",
+    definition:
+      "La parte del corpo che sostiene la testa. Nella poesia vi si porta una collana di dolci. Nella favola è il lungo collo della gru a salvare il lupo.",
+    forms: [
+      attested("cuallu", "lametino", "vij", "A Vijilia i Natali · v. 15"),
+      attested(
+        "cùallu",
+        "lametino",
+        "lupo",
+        "Riscrittura · intervento della gru",
+        "Grafia con accento",
+      ),
+    ],
+  },
+  {
+    id: "pignulata",
+    lemma: "pignulata",
+    category: "nome femminile",
+    italian: "pignolata",
+    definition:
+      "Dolce delle feste che nella poesia compare a tavola alla fine della cena, prima di uscire per la messa.",
+    forms: [
+      attested("pignulata", "lametino", "vij", "A Vijilia i Natali · v. 20"),
+    ],
+  },
+  {
+    id: "missa",
+    lemma: "missa",
+    category: "nome femminile",
+    italian: "messa",
+    definition:
+      "La celebrazione religiosa a cui si va insieme quando la campana interrompe le chiacchiere della sera.",
+    forms: [attested("missa", "lametino", "vij", "A Vijilia i Natali · v. 23")],
+  },
+  {
+    id: "menzannotti",
+    lemma: "menzannotti",
+    category: "nome femminile",
+    italian: "mezzanotte",
+    definition:
+      "L’ora in cui finisce la Vigilia e comincia il giorno di Natale.",
+    forms: [
+      attested("menzannotti", "lametino", "vij", "A Vijilia i Natali · v. 24"),
+    ],
+  },
+  {
+    id: "mbambiniallu",
+    lemma: "mbambiniallu",
+    category: "nome maschile",
+    italian: "Bambinello",
+    definition:
+      "Un modo affettuoso di chiamare Gesù appena nato, nella scena della stalla con Maria e Giuseppe.",
+    forms: [
+      attested("mbambiniallu", "lametino", "vij", "A Vijilia i Natali · v. 25"),
+    ],
+  },
+  {
+    id: "tavutu",
+    lemma: "tavutu",
+    category: "nome maschile",
+    italian: "bara",
+    definition:
+      "Le casse funebri che Ruberto descrive in apertura, dalle più semplici a quelle intagliate e foderate.",
+    forms: [
+      { ...listed("tavutu", "araba"), page: 6 },
+      attested(
+        "tavuti",
+        "sambiase",
+        "riti",
+        "Ruberto, paragrafo sulle sepolture",
+        "Plurale",
+      ),
+    ],
+    origins: [
+      hypothesis(
+        "Arabo",
+        "tābūt",
+        {
+          source: "deblasi",
+          locator: "Discussione di tabuto e tavuto, pp. 168–169",
+          page: 7,
+        },
+        "Per la famiglia di tavuto gli studiosi discutono una possibile mediazione galloromanza o iberoromanza. Il percorso fino a Sambiase resta da accertare.",
+      ),
+    ],
+  },
+  {
+    id: "scasari",
+    lemma: "scasari",
+    category: "verbo",
+    italian: "morire, spirare",
+    definition:
+      "Nel racconto delle credenze sul trapasso l’anima lascia il corpo come si lascia una casa. Si dice di chi fatica a esalare l’ultimo respiro.",
+    forms: [
+      attested(
+        "scasari",
+        "sambiase",
+        "riti",
+        "Ruberto, passo sulla lunga agonia, nota 2",
+      ),
+    ],
+  },
+  {
+    id: "lumera",
+    lemma: "lumera",
+    category: "nome femminile",
+    italian: "lucerna a olio",
+    definition:
+      "La lampada che si reggeva in mano. Ruberto la ricorda nel racconto dei divieti popolari legati al fuoco e alla luce.",
+    forms: [
+      attested("lumera", "sambiase", "riti", "Ruberto, paragrafo sui tabù"),
+    ],
+  },
+  {
+    id: "migere",
+    lemma: "migere",
+    category: "nome plurale",
+    italian: "prefiche, lamentatrici",
+    definition:
+      "Donne che durante il lutto ricordavano a voce alta i meriti di chi era morto. Per questo compito si poteva ricevere un compenso.",
+    forms: [
+      attested(
+        "migere",
+        "sambiase",
+        "riti",
+        "Ruberto, passo sul pianto rituale, nota 4",
+      ),
+    ],
+  },
+  {
+    id: "maccaturu",
+    lemma: "maccaturu",
+    category: "nome maschile",
+    italian: "fazzoletto",
+    definition:
+      "Il panno che si usava legare intorno al capo del defunto per tenere ferma la mandibola.",
+    forms: [
+      attested(
+        "ù maccaturu",
+        "sambiase",
+        "riti",
+        "Ruberto, preparazione della salma",
+        "Con articolo",
+      ),
+    ],
+  },
+  {
+    id: "patrimma",
+    lemma: "pàtrimma",
+    category: "nome con possessivo",
+    italian: "mio padre",
+    definition:
+      "È la parola con cui nel lamento si indica il padre appena perduto. Il possessivo è unito al nome.",
+    forms: [
+      attested(
+        "pàtrimma",
+        "sambiase",
+        "riti",
+        "Ruberto, invocazioni durante la veglia",
+      ),
+    ],
+  },
+  {
+    id: "mammama",
+    lemma: "màmmama",
+    category: "nome con possessivo",
+    italian: "mia madre",
+    definition:
+      "La madre di chi parla. Nel lamento è la persona che è venuta a mancare, nei versi di Cianflone è chi ha cresciuto la ragazza fra le carezze.",
+    forms: [
+      attested(
+        "màmmama",
+        "sambiase",
+        "riti",
+        "Ruberto, invocazioni durante la veglia",
+      ),
+      {
+        ...attested(
+          "mammama",
+          "nicastro",
+          "festa",
+          "Cianflone, 1923 · p. 67, preghiera della ragazza",
+          "Grafia senza accento",
+        ),
+        readingId: "santo",
+        page: 67,
+      },
+    ],
+  },
+  {
+    id: "fhratimma",
+    lemma: "fhràtimma",
+    category: "nome con possessivo",
+    italian: "mio fratello",
+    definition:
+      "La forma riunisce in una sola parola il nome di parentela e il possessivo. Ruberto la registra fra le invocazioni di chi ha perso un familiare.",
+    forms: [
+      attested(
+        "fhràtimma",
+        "sambiase",
+        "riti",
+        "Ruberto, invocazioni durante la veglia",
+      ),
+    ],
+  },
+  {
+    id: "pizzenti",
+    lemma: "pizzenti",
+    category: "nome plurale",
+    italian: "poveri, indigenti",
+    definition:
+      "Le persone che hanno poco da mettere in tavola. Il proverbio ne mette in risalto l’ospitalità.",
+    forms: [
+      {
+        ...attested(
+          "pizzenti",
+          "lametino",
+          "sesto",
+          "Sesto · ospitalità, secondo proverbio",
+        ),
+        readingId: "tozzi",
+      },
+    ],
+  },
+  {
+    id: "strozza",
+    lemma: "strozza",
+    category: "nome plurale",
+    italian: "tozzi di pane",
+    definition:
+      "Piccoli pezzi di pane che bastano a offrire qualcosa da mangiare a chi arriva senza preavviso.",
+    forms: [
+      {
+        ...attested(
+          "strozza",
+          "lametino",
+          "sesto",
+          "Sesto · ospitalità, secondo proverbio",
+        ),
+        readingId: "tozzi",
+      },
+    ],
+  },
+  {
+    id: "gnuri",
+    lemma: "'gnuri",
+    category: "appellativo",
+    italian: "signore",
+    definition:
+      "Il titolo di rispetto che le famiglie degli sposi riservavano al compare d’anello.",
+    forms: [
+      attested(
+        "'gnuri",
+        "lametino",
+        "sesto",
+        "Comparatico · appellativo del compare d’anello",
+      ),
+    ],
+  },
+  {
+    id: "cummari-ugna",
+    lemma: "cummàri 'i l'ugna",
+    category: "locuzione nominale",
+    italian: "comare del primo taglio delle unghie",
+    definition:
+      "La donna, spesso una vicina di casa, che per la prima volta tagliava le unghie a un neonato. Il gesto creava un legame con la famiglia.",
+    forms: [
+      attested(
+        "cummàri 'i l'ugna",
+        "lametino",
+        "sesto",
+        "Comparatico · passo sulla comare del neonato",
+      ),
+    ],
+  },
+  {
+    id: "sangiuanni",
+    lemma: "sangiuànni",
+    category: "nome plurale",
+    italian: "compari e comari",
+    definition:
+      "Un solo nome collettivo per le persone legate dal comparatico. Sesto ricorda quanto potesse estendersi questa rete intorno a una famiglia.",
+    forms: [
+      attested(
+        "sangiuànni",
+        "lametino",
+        "sesto",
+        "Comparatico · commento al proverbio sulla moglie",
+      ),
+    ],
+  },
+  {
+    id: "cumpariallu",
+    lemma: "cumparìallu",
+    category: "nome maschile",
+    italian: "figlioccio",
+    definition:
+      "Il bambino attraverso il quale si stabilisce il rapporto tra la famiglia e i padrini. Sesto lo indica come il punto d’unione del comparatico.",
+    forms: [
+      {
+        ...attested(
+          "cumparìallu",
+          "lametino",
+          "sesto",
+          "Sesto · comparatico, primo proverbio",
+        ),
+        readingId: "figlioccio",
+      },
+      gloss(
+        "cumpariallu",
+        "lametino",
+        "sesto",
+        "Sesto, spiegazione in prosa subito dopo il proverbio sul figlioccio",
+        "Grafia senza accento",
+      ),
+    ],
+  },
+  {
+    id: "ccumpari",
+    lemma: "ccumpàri",
+    category: "nome plurale",
+    italian: "compari",
+    definition:
+      "Persone unite da un legame che nasce, per esempio, da un battesimo o da un matrimonio e che può coinvolgere intere famiglie.",
+    forms: [
+      {
+        ...attested(
+          "ccumpàri",
+          "lametino",
+          "sesto",
+          "Sesto · comparatico, primo proverbio",
+        ),
+        readingId: "figlioccio",
+      },
+      {
+        ...attested(
+          "ccumpàri",
+          "lametino",
+          "sesto",
+          "Sesto · comparatico, secondo proverbio",
+        ),
+        readingId: "rione",
+      },
+    ],
+  },
+  {
+    id: "muartu",
+    lemma: "mùartu",
+    category: "participio passato",
+    italian: "morto",
+    definition:
+      "Nel proverbio sul comparatico indica la morte del figlioccio da cui era nato il legame tra le due famiglie.",
+    forms: [
+      {
+        ...attested(
+          "mùartu",
+          "lametino",
+          "sesto",
+          "Sesto · comparatico, primo proverbio",
+        ),
+        readingId: "figlioccio",
+      },
+      {
+        ...attested(
+          "muartu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 23 dall’alto",
+          "Grafia senza accento",
+        ),
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "muglieri",
+    lemma: "muglièri",
+    category: "nome femminile",
+    italian: "moglie",
+    definition:
+      "La donna che si prende in sposa. Il proverbio riporta il consiglio tradizionale di cercarla tra le ragazze del proprio quartiere.",
+    forms: [
+      {
+        ...attested(
+          "muglièri",
+          "lametino",
+          "sesto",
+          "Sesto · comparatico, secondo proverbio",
+        ),
+        readingId: "rione",
+      },
+      {
+        ...attested(
+          "muglieri",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 40 dall’alto",
+          "Grafia senza accento",
+        ),
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "ruga",
+    lemma: "ruga",
+    category: "nome femminile",
+    italian: "rione, vicinato",
+    definition:
+      "La parte della città in cui si abita, con le persone che si conoscono da vicino. Sesto la contrappone alla lontananza di Roma.",
+    forms: [
+      {
+        ...attested(
+          "ruga",
+          "lametino",
+          "sesto",
+          "Sesto · comparatico, secondo proverbio",
+        ),
+        readingId: "rione",
+      },
+    ],
+  },
+  {
+    id: "mulinu",
+    lemma: "mulìnu",
+    category: "nome maschile",
+    italian: "mulino",
+    definition:
+      "Il luogo in cui l’acqua mette in moto la macina. Nei proverbi conta sia chi riesce a farla arrivare sia il momento in cui passa.",
+    forms: [
+      {
+        ...attested(
+          "mulìnu",
+          "lametino",
+          "sesto",
+          "Sesto · egoismo, primo proverbio",
+        ),
+        readingId: "acqua-mulino",
+      },
+      {
+        ...attested(
+          "mulinu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 26 dall’alto",
+          "Grafia senza accento",
+        ),
+        readingId: "acqua-passata",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "amaru",
+    lemma: "amàru",
+    category: "aggettivo",
+    italian: "sventurato, infelice",
+    definition:
+      "Si dice di chi si trova in difficoltà e deve contare sul soccorso di qualcun altro.",
+    forms: [
+      {
+        ...attested(
+          "amàru",
+          "lametino",
+          "sesto",
+          "Sesto · egoismo, secondo proverbio",
+        ),
+        readingId: "soccorso",
+      },
+    ],
+  },
+  {
+    id: "bbisuagnu",
+    lemma: "bbisùagnu",
+    category: "nome maschile",
+    italian: "bisogno, necessità",
+    definition:
+      "La condizione in cui si è costretti a rivolgersi ad altri per avere una mano.",
+    forms: [
+      {
+        ...attested(
+          "bbisùagnu",
+          "lametino",
+          "sesto",
+          "Sesto · egoismo, secondo proverbio",
+        ),
+        readingId: "soccorso",
+      },
+    ],
+  },
+  {
+    id: "aiutu",
+    lemma: "aiùtu",
+    category: "nome maschile",
+    italian: "aiuto, soccorso",
+    definition:
+      "Il sostegno che si va a chiedere a qualcuno. Il proverbio si ripete quando il sostegno ricevuto è deludente.",
+    forms: [
+      {
+        ...attested(
+          "aiùtu",
+          "lametino",
+          "sesto",
+          "Sesto · egoismo, secondo proverbio",
+        ),
+        readingId: "soccorso",
+      },
+    ],
+  },
+  {
+    id: "mastru-custuliri",
+    lemma: "mastru custuliri",
+    category: "locuzione nominale",
+    italian: "sarto",
+    definition:
+      "L’artigiano che confeziona abiti. È il protagonista del detto sul maestro che perde l’ago.",
+    forms: [
+      {
+        ...attested(
+          "mastru custuliri",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 1 dall’alto",
+        ),
+        readingId: "sarto",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "acu",
+    lemma: "acu",
+    category: "nome maschile",
+    italian: "ago",
+    definition:
+      "Il piccolo strumento del sarto, tanto facile da smarrire quanto indispensabile per cucire.",
+    forms: [
+      {
+        ...attested(
+          "acu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 1 dall’alto",
+        ),
+        readingId: "sarto",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "capu",
+    lemma: "capu",
+    category: "nome femminile",
+    italian: "testa",
+    definition:
+      "La parte del corpo che il sarto si gratta per la perplessità. Nel detto sul pesce rappresenta chi guida un gruppo.",
+    forms: [
+      {
+        ...attested(
+          "capu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 1 dall’alto",
+        ),
+        readingId: "sarto",
+        page: 1,
+      },
+      {
+        ...attested(
+          "capu",
+          "lametino",
+          "anim",
+          "Modi di dire · la testa del pesce",
+        ),
+        readingId: "pesce",
+      },
+    ],
+  },
+  {
+    id: "puarcu",
+    lemma: "puarcu",
+    category: "nome maschile",
+    italian: "maiale",
+    definition:
+      "L’animale da cortile che mangia al truogolo e poi lo capovolge.",
+    forms: [
+      {
+        ...attested(
+          "puarcu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 10 dall’alto",
+        ),
+        readingId: "truogolo",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "scifhu",
+    lemma: "scifhu",
+    category: "nome maschile",
+    italian: "truogolo",
+    definition:
+      "Il recipiente in cui si mette il mangime per i maiali. È l’oggetto rovesciato nel proverbio sull’ingratitudine.",
+    forms: [
+      {
+        ...attested(
+          "scifhu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 10 dall’alto",
+        ),
+        readingId: "truogolo",
+        page: 1,
+      },
+      { ...listed("scifhu", "greca"), page: 2 },
+    ],
+    origins: [
+      hypothesis(
+        "Greco",
+        "skyphos",
+        { source: "termini", locator: "Sezione greca, voce «scifhu»", page: 2 },
+        "Proposta del repertorio lametino, da verificare su un dizionario storico.",
+      ),
+    ],
+  },
+  {
+    id: "viacchju",
+    lemma: "viacchju",
+    category: "aggettivo",
+    italian: "vecchio, invecchiato",
+    definition:
+      "Nel consiglio su cosa portare in tavola si dice del vino maturato col tempo.",
+    forms: [
+      {
+        ...attested(
+          "viacchju",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 32 dall’alto",
+        ),
+        readingId: "olio-vino",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "uagliu",
+    lemma: "uagliu",
+    category: "nome maschile",
+    italian: "olio",
+    definition:
+      "Il condimento ricavato dalle olive. A differenza del vino, nel proverbio si preferisce quello nuovo.",
+    forms: [
+      {
+        ...attested(
+          "uagliu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 32 dall’alto",
+        ),
+        readingId: "olio-vino",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "nuavu",
+    lemma: "nuavu",
+    category: "aggettivo",
+    italian: "nuovo",
+    definition:
+      "Riferito all’olio, indica quello ottenuto dalla raccolta più recente.",
+    forms: [
+      {
+        ...attested(
+          "nuavu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 32 dall’alto",
+        ),
+        readingId: "olio-vino",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "ncujina",
+    lemma: "'ncujina",
+    category: "nome femminile",
+    italian: "incudine",
+    definition:
+      "Il blocco di metallo su cui si batte il ferro. Nel detto rappresenta chi si trova a dover ricevere i colpi.",
+    forms: [
+      {
+        ...attested(
+          "'ncujina",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 33 dall’alto",
+        ),
+        readingId: "incudine",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "martiallu",
+    lemma: "martiallu",
+    category: "nome maschile",
+    italian: "martello",
+    definition:
+      "L’attrezzo del fabbro che batte sul ferro. Nel proverbio rappresenta la possibilità di passare all’azione.",
+    forms: [
+      {
+        ...attested(
+          "martiallu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 33 dall’alto",
+        ),
+        readingId: "incudine",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "vatti",
+    lemma: "vatti",
+    category: "verbo, imperativo",
+    italian: "batti, colpisci",
+    definition:
+      "È l’invito a dare il colpo quando ci si trova dalla parte del martello.",
+    forms: [
+      {
+        ...attested(
+          "vatti",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 33 dall’alto",
+        ),
+        readingId: "incudine",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "scarfa",
+    lemma: "scarfa",
+    category: "verbo, presente",
+    italian: "scalda",
+    definition:
+      "Detto del sole, comunica calore a chi viene raggiunto dai suoi raggi.",
+    forms: [
+      {
+        ...attested(
+          "scarfa",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 38 dall’alto",
+        ),
+        readingId: "calore",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "fuacu",
+    lemma: "fuacu",
+    category: "nome maschile",
+    italian: "fuoco",
+    definition:
+      "Il calore del focolare che si condivide per ospitalità insieme all’acqua e al pane.",
+    forms: [
+      {
+        ...attested(
+          "fuacu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 45 dall’alto",
+        ),
+        readingId: "ospitalita",
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "pani",
+    lemma: "pani",
+    category: "nome maschile",
+    italian: "pane",
+    definition:
+      "Il cibo quotidiano offerto a chi ne ha bisogno. Nella poesia sulla vendemmia è quello fatto in casa e portato tra le vigne.",
+    forms: [
+      {
+        ...attested(
+          "pani",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 45 dall’alto",
+        ),
+        readingId: "ospitalita",
+        page: 1,
+      },
+      attested(
+        "pani",
+        "lametino",
+        "vindigna",
+        "A vindigna · pranzo, pane di casa",
+      ),
+    ],
+  },
+  {
+    id: "panaru",
+    lemma: "panaru",
+    category: "nome maschile",
+    italian: "paniere",
+    definition:
+      "Il cesto in cui si mettono i grappoli appena staccati dalla vite.",
+    forms: [
+      attested(
+        "panaru",
+        "lametino",
+        "vindigna",
+        "A vindigna · raccolta dell’uva",
+      ),
+    ],
+  },
+  {
+    id: "fhuarbici",
+    lemma: "fhuarbici",
+    category: "nome plurale",
+    italian: "forbici",
+    definition:
+      "Lo strumento a due lame che insieme ai coltelli serve a tagliare i grappoli.",
+    forms: [
+      attested(
+        "fhuarbici",
+        "lametino",
+        "vindigna",
+        "A vindigna · taglio dei grappoli",
+      ),
+    ],
+  },
+  {
+    id: "fhilari",
+    lemma: "fhilari",
+    category: "nome plurale",
+    italian: "filari",
+    definition:
+      "Le file ordinate delle viti tra le quali la carriola fa la spola durante la raccolta.",
+    forms: [
+      attested(
+        "fhilari",
+        "lametino",
+        "vindigna",
+        "A vindigna · passaggio della carriola",
+      ),
+    ],
+  },
+  {
+    id: "coccia",
+    lemma: "coccia",
+    category: "nome plurale",
+    italian: "acini d’uva",
+    definition:
+      "I singoli chicchi che si staccano dal grappolo. Nella poesia tocca alla bambina raccogliere quelli caduti per terra.",
+    forms: [
+      attested(
+        "coccia",
+        "lametino",
+        "vindigna",
+        "A vindigna · compiti della bambina",
+      ),
+    ],
+  },
+  {
+    id: "minzighjiuarnu",
+    lemma: "minzighjiuarnu",
+    category: "nome maschile",
+    italian: "mezzogiorno",
+    definition:
+      "L’ora in cui si sente brontolare lo stomaco e si apparecchia davanti alla casetta nella vigna.",
+    forms: [
+      attested(
+        "minzighjiuarnu",
+        "lametino",
+        "vindigna",
+        "A vindigna · preparazione del pranzo",
+      ),
+    ],
+  },
+  {
+    id: "fhurmaggiu",
+    lemma: "fhurmaggiu",
+    category: "nome maschile",
+    italian: "formaggio",
+    definition:
+      "Il cibo che alla vendemmia ciascuno porta da condividere. Nella favola è il boccone che la volpe vuole sottrarre al corvo.",
+    forms: [
+      attested(
+        "fhurmaggiu",
+        "lametino",
+        "vindigna",
+        "A vindigna · pranzo, accanto ai salumi",
+      ),
+      attested(
+        "fhurmaggiu",
+        "lametino",
+        "corvo",
+        "Riscrittura · boccone rubato",
+      ),
+    ],
+    compare: "casu",
+  },
+  {
+    id: "parmiantu",
+    lemma: "parmiantu",
+    category: "nome maschile",
+    italian: "palmento",
+    definition:
+      "La vasca in cui si pigia l’uva. Dopo il pranzo i vendemmiatori vi entrano a piedi nudi.",
+    forms: [
+      attested(
+        "parmiantu",
+        "lametino",
+        "vindigna",
+        "A vindigna · ritorno in cantina",
+      ),
+    ],
+  },
+  {
+    id: "mustu",
+    lemma: "mustu",
+    category: "nome maschile",
+    italian: "mosto",
+    definition:
+      "Il succo ottenuto dalla pigiatura dell’uva. Il racconto ne segue la trasformazione in vino fino a San Martino.",
+    forms: [
+      attested(
+        "mustu",
+        "lametino",
+        "vindigna",
+        "A vindigna · pigiatura e attesa di San Martino",
+      ),
+    ],
+  },
+  {
+    id: "torchjiu",
+    lemma: "torchjiu",
+    category: "nome maschile",
+    italian: "torchio",
+    definition:
+      "L’attrezzo usato in cantina per spremere ciò che rimane dell’uva dopo la pigiatura.",
+    forms: [
+      attested(
+        "torchjiu",
+        "lametino",
+        "vindigna",
+        "A vindigna · dopo la pigiatura",
+      ),
+    ],
+  },
+  {
+    id: "vutti",
+    lemma: "vutti",
+    category: "nome plurale",
+    italian: "botti",
+    definition:
+      "I grandi recipienti da cantina che si tengono pronti per riempirli dopo la spremitura dell’uva.",
+    forms: [
+      attested(
+        "Vutti",
+        "lametino",
+        "vindigna",
+        "A vindigna · riempimento dei recipienti",
+      ),
+      {
+        ...attested(
+          "vutti",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 34 dall’alto",
+        ),
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "varriali",
+    lemma: "varriali",
+    category: "nome plurale",
+    italian: "barili",
+    definition:
+      "Recipienti per contenere e trasportare liquidi. Nella poesia fanno compagnia alle botti, nel detto sono il carico degli asini.",
+    forms: [
+      attested(
+        "varriali",
+        "lametino",
+        "vindigna",
+        "A vindigna · riempimento dei recipienti",
+      ),
+      {
+        ...attested(
+          "varrili",
+          "lametino",
+          "anim",
+          "Modi di dire · la lite degli asini",
+          "Altra forma al plurale",
+        ),
+        readingId: "barili",
+      },
+    ],
+  },
+  {
+    id: "thravasari",
+    lemma: "thravasari",
+    category: "verbo",
+    italian: "travasare",
+    definition:
+      "Trasferire il vino da un recipiente a un altro. È una delle operazioni che richiedono attesa dopo la vendemmia.",
+    forms: [
+      attested(
+        "thravasari",
+        "lametino",
+        "vindigna",
+        "A vindigna · dopo il riempimento delle botti",
+      ),
+    ],
+  },
+  {
+    id: "liticanu",
+    lemma: "si liticanu",
+    category: "verbo, presente",
+    italian: "litigano",
+    definition:
+      "Detto di due o più persone che bisticciano. Nel proverbio a farlo sono gli asini carichi di barili.",
+    forms: [
+      {
+        ...attested(
+          "si liticanu",
+          "lametino",
+          "anim",
+          "Modi di dire · la lite degli asini",
+        ),
+        readingId: "barili",
+      },
+    ],
+  },
+  {
+    id: "rumpinu",
+    lemma: "si rumpinu",
+    category: "verbo, presente",
+    italian: "si rompono",
+    definition:
+      "Vanno in pezzi. Nel detto sono i barili a subire le conseguenze della lite fra gli asini.",
+    forms: [
+      {
+        ...attested(
+          "si rumpinu",
+          "lametino",
+          "anim",
+          "Modi di dire · la lite degli asini",
+        ),
+        readingId: "barili",
+      },
+    ],
+  },
+  {
+    id: "piacura",
+    lemma: "pìacura",
+    category: "nome femminile",
+    italian: "pecora",
+    definition:
+      "Nel detto rappresenta chi si mostra tanto remissivo da diventare facile preda di chi è più forte.",
+    forms: [
+      {
+        ...attested(
+          "pìacura",
+          "lametino",
+          "anim",
+          "Modi di dire · la pecora e il lupo",
+        ),
+        readingId: "pecora",
+      },
+    ],
+  },
+  {
+    id: "lupu",
+    lemma: "lupu",
+    category: "nome maschile",
+    italian: "lupo",
+    definition:
+      "Predatore della pecora nel detto. Nella favola della gru è lui ad avere bisogno di aiuto quando gli si ferma un osso in gola.",
+    forms: [
+      {
+        ...attested(
+          "lupu",
+          "lametino",
+          "anim",
+          "Modi di dire · la pecora e il lupo",
+        ),
+        readingId: "pecora",
+      },
+      attested("lupu", "lametino", "lupo", "Riscrittura · osso inghiottito"),
+    ],
+  },
+  {
+    id: "pisci",
+    lemma: "pisci",
+    category: "nome maschile",
+    italian: "pesce",
+    definition:
+      "L’animale di cui il detto invita a riconoscere il cattivo odore a partire dalla testa.",
+    forms: [
+      {
+        ...attested(
+          "pisci",
+          "lametino",
+          "anim",
+          "Modi di dire · la testa del pesce",
+        ),
+        readingId: "pesce",
+      },
+    ],
+  },
+  {
+    id: "feti",
+    lemma: "feti",
+    category: "verbo, presente",
+    italian: "puzza",
+    definition:
+      "Emana un odore sgradevole. Il verbo è riferito al pesce che comincia ad andare a male.",
+    forms: [
+      {
+        ...attested(
+          "feti",
+          "lametino",
+          "anim",
+          "Modi di dire · la testa del pesce",
+        ),
+        readingId: "pesce",
+      },
+    ],
+  },
+  {
+    id: "uassu",
+    lemma: "uassu",
+    category: "nome maschile",
+    italian: "osso",
+    definition:
+      "Quello che il lupo ingoia intero e che soltanto la gru riesce a tirargli fuori dalla gola.",
+    forms: [
+      attested("uassu", "lametino", "lupo", "Riscrittura · osso inghiottito"),
+      {
+        ...attested(
+          "uassu",
+          "sambiase",
+          "scene",
+          "Scene di vita · p. 1, detto 29 dall’alto",
+        ),
+        page: 1,
+      },
+    ],
+  },
+  {
+    id: "cannarozza",
+    lemma: "cannarozza",
+    category: "nome",
+    italian: "gola",
+    definition:
+      "Il tratto in cui si ferma l’osso che toglie il respiro al lupo.",
+    forms: [
+      attested(
+        "cannarozza",
+        "lametino",
+        "lupo",
+        "Riscrittura · osso rimasto di traverso",
+      ),
+    ],
+  },
+  {
+    id: "vuci",
+    lemma: "vuci",
+    category: "nome femminile",
+    italian: "voce",
+    definition:
+      "Il suono con cui ci si fa sentire. Il lupo grida per la paura, mentre il corvo vuole mostrare come sa cantare.",
+    forms: [
+      attested("vuci", "lametino", "lupo", "Riscrittura · grida del lupo"),
+      attested("vuci", "lametino", "corvo", "Riscrittura · invito al canto"),
+      attested(
+        "vùci",
+        "sambiase",
+        "bore",
+        "Quandu vinia Natali · v. 16",
+        "Plurale",
+      ),
+    ],
+  },
+  {
+    id: "quazari",
+    lemma: "quazàri",
+    category: "verbo",
+    italian: "morire",
+    definition:
+      "Qui significa essere sul punto di morire. È ciò che teme il lupo quando sente di soffocare.",
+    forms: [
+      attested(
+        "quazandu",
+        "lametino",
+        "lupo",
+        "Riscrittura · timore di soffocare",
+        "Gerundio",
+      ),
+      gloss("quazàri", "lametino", "lupo", "Postilla etimologica · infinito"),
+    ],
+    origins: [
+      hypothesis(
+        "Latino",
+        "quatio",
+        { source: "lupo", locator: "Postilla etimologica" },
+        "Polopoli propone il collegamento al verbo latino per «battere». Il valore di «morire» è quello figurato che riconosce in questa favola.",
+      ),
+    ],
+  },
+  {
+    id: "picurella",
+    lemma: "picurella",
+    category: "nome femminile",
+    italian: "pecorella",
+    definition:
+      "Diminutivo di pecora. Il narratore lo sceglie per l’aria improvvisamente mite del lupo in pericolo.",
+    forms: [
+      attested(
+        "picurella",
+        "lametino",
+        "lupo",
+        "Riscrittura · similitudine prima delle promesse",
+      ),
+    ],
+  },
+  {
+    id: "luangu",
+    lemma: "lùangu",
+    category: "aggettivo",
+    italian: "lungo",
+    definition:
+      "La qualità del collo della gru che le permette di raggiungere l’osso in fondo alla gola del lupo.",
+    forms: [
+      attested(
+        "lùangu",
+        "lametino",
+        "lupo",
+        "Riscrittura · intervento della gru",
+      ),
+    ],
+  },
+  {
+    id: "vucca",
+    lemma: "vucca",
+    category: "nome femminile",
+    italian: "bocca",
+    definition:
+      "La bocca del lupo in cui la gru infila il collo. Per il corvo la stessa parola indica il becco che si apre per cantare.",
+    forms: [
+      attested(
+        "vucca",
+        "lametino",
+        "lupo",
+        "Riscrittura · intervento della gru",
+      ),
+      attested(
+        "vucca",
+        "lametino",
+        "corvo",
+        "Riscrittura · tentativo di cantare",
+      ),
+    ],
+  },
+  {
+    id: "prijari",
+    lemma: "prijari",
+    category: "verbo",
+    italian: "lodare",
+    definition:
+      "Rivolge a qualcuno parole di ammirazione. Le lodi della volpe servono a convincere il corvo a cantare.",
+    forms: [
+      attested(
+        "prèja",
+        "lametino",
+        "corvo",
+        "Riscrittura · massima d’apertura",
+        "Presente",
+      ),
+      gloss("prijari", "lametino", "corvo", "Postilla etimologica · infinito"),
+    ],
+    origins: [
+      hypothesis(
+        "Latino",
+        "prĕ(ti)are",
+        { source: "corvo", locator: "Postilla etimologica" },
+        "Polopoli propone un verbo del latino tardo legato a pretium, il valore.",
+      ),
+    ],
+  },
+  {
+    id: "cuarvu",
+    lemma: "cùarvu",
+    category: "nome maschile",
+    italian: "corvo",
+    definition:
+      "L’uccello che, posato su un albero con il formaggio nel becco, si lascia incantare dai complimenti della volpe.",
+    forms: [
+      attested(
+        "cùarvu",
+        "lametino",
+        "corvo",
+        "Riscrittura · inizio del racconto",
+      ),
+      attested(
+        "cuarvu",
+        "lametino",
+        "corvo",
+        "Riscrittura · reazione alle lodi",
+        "Grafia senza accento",
+      ),
+    ],
+  },
+  {
+    id: "arvuru",
+    lemma: "arvuru",
+    category: "nome maschile",
+    italian: "albero",
+    definition:
+      "La pianta in cima alla quale il corvo si è sistemato per mangiare al riparo il suo boccone.",
+    forms: [
+      attested(
+        "arvuru",
+        "lametino",
+        "corvo",
+        "Riscrittura · posizione del corvo",
+      ),
+    ],
+  },
+  {
+    id: "murzicchjiu",
+    lemma: "murzicchjiu",
+    category: "nome maschile",
+    italian: "boccone, pezzetto",
+    definition:
+      "Una piccola quantità di cibo. Qui è il pezzo di formaggio che il corvo tiene stretto nel becco.",
+    forms: [
+      attested(
+        "murzicchjiu",
+        "lametino",
+        "corvo",
+        "Riscrittura · boccone rubato",
+      ),
+    ],
+  },
+  {
+    id: "fhurnesta",
+    lemma: "fhurnesta",
+    category: "nome femminile",
+    italian: "finestra",
+    definition:
+      "L’apertura di una casa vicina da cui il corvo ha portato via il formaggio.",
+    forms: [
+      attested(
+        "fhurnesta",
+        "lametino",
+        "corvo",
+        "Riscrittura · provenienza del boccone",
+      ),
+    ],
+  },
+  {
+    id: "vurpi",
+    lemma: "vurpi",
+    category: "nome femminile",
+    italian: "volpe",
+    definition:
+      "L’animale che nella favola riesce a procurarsi il pranzo con un complimento ben studiato.",
+    forms: [
+      attested(
+        "vurpi",
+        "lametino",
+        "corvo",
+        "Riscrittura · arrivo della volpe",
+      ),
+    ],
+  },
+  {
+    id: "pinni",
+    lemma: "pinni",
+    category: "nome plurale",
+    italian: "penne, piume",
+    definition:
+      "La volpe attira l’attenzione del corvo lodando la lucentezza del suo piumaggio.",
+    forms: [
+      attested("pinni", "lametino", "corvo", "Riscrittura · primo complimento"),
+    ],
+  },
+  {
+    id: "casu",
+    lemma: "casu",
+    category: "nome maschile",
+    italian: "formaggio",
+    definition:
+      "È lo stesso boccone chiamato fhurmaggiu all’inizio della favola. Il narratore cambia parola proprio quando il formaggio cade dal becco.",
+    forms: [
+      attested("casu", "lametino", "corvo", "Riscrittura · caduta del boccone"),
+    ],
+    compare: "fhurmaggiu",
+  },
+  {
+    id: "voi",
+    lemma: "vòi",
+    category: "nome maschile",
+    italian: "bue",
+    definition:
+      "Il grande animale che pascola e che la rana prende a modello per misurare la propria grandezza.",
+    forms: [
+      attested("vòi", "lametino", "rana", "Riscrittura · incontro al pascolo"),
+    ],
+  },
+  {
+    id: "imbidia",
+    lemma: "imbìdia",
+    category: "nome femminile",
+    italian: "invidia",
+    definition:
+      "Il sentimento che spinge la rana a volere a tutti i costi la stessa corporatura del bue.",
+    forms: [
+      attested("imbìdia", "lametino", "rana", "Riscrittura · primo tentativo"),
+    ],
+  },
+  {
+    id: "ujjiari",
+    lemma: "ujjiàri",
+    category: "verbo",
+    italian: "gonfiarsi",
+    definition:
+      "È l’azione della rana che si riempie d’aria per raggiungere la grandezza del bue.",
+    forms: [
+      attested(
+        "ss’ujjiàu",
+        "lametino",
+        "rana",
+        "Riscrittura · primo e ultimo tentativo",
+        "Passato remoto",
+      ),
+      gloss("ujjiàri", "lametino", "rana", "Postilla etimologica · infinito"),
+    ],
+    origins: [
+      hypothesis(
+        "Latino",
+        "sŭfflare",
+        { source: "rana", locator: "Postilla etimologica" },
+        "La postilla propone un legame con il verbo latino per «soffiare». Nel racconto la forma ha valore riflessivo.",
+      ),
+    ],
+  },
+  {
+    id: "sira",
+    lemma: "sira",
+    category: "nome femminile",
+    italian: "sera",
+    definition:
+      "La parte finale del giorno. Il bue passa a mangiare tutto il tempo che va dal mattino alla sera.",
+    forms: [
+      attested("sira", "lametino", "rana", "Riscrittura · descrizione del bue"),
+    ],
+  },
+  {
+    id: "erva",
+    lemma: "erva",
+    category: "nome femminile",
+    italian: "erba",
+    definition:
+      "Quello che il bue bruca al pascolo mentre la rana cerca di imitarne le dimensioni.",
+    forms: [
+      attested("erva", "lametino", "rana", "Riscrittura · descrizione del bue"),
+    ],
+  },
+  {
+    id: "cripau",
+    lemma: "cripàu",
+    category: "verbo, passato remoto",
+    italian: "scoppiò",
+    definition:
+      "Dopo essersi gonfiata oltre misura, la rana scoppia. Il verbo chiude la gara con il bue.",
+    forms: [
+      attested("cripàu", "lametino", "rana", "Riscrittura · ultima riga"),
+    ],
+  },
+  {
+    id: "grasta",
+    lemma: "grasta",
+    category: "nome femminile",
+    italian: "vaso da fiori",
+    definition: "Il recipiente in cui si coltiva una pianta da fiore.",
+    forms: [{ ...listed("grasta", "greca"), page: 2 }],
+    origins: [
+      hypothesis(
+        "Greco",
+        "gàstra",
+        { source: "termini", locator: "Sezione greca, voce «grasta»", page: 2 },
+        "Proposta del repertorio lametino, da verificare su un dizionario storico.",
+      ),
+    ],
+  },
+  {
+    id: "cupiallu",
+    lemma: "cupìallu",
+    category: "nome maschile",
+    italian: "mastello per l’uva",
+    definition:
+      "Recipiente di legno di media grandezza in cui si raccoglie l’uva durante la vendemmia.",
+    forms: [{ ...listed("cupìallu", "greca"), page: 2 }],
+  },
+  {
+    id: "pisualu",
+    lemma: "pisùalu",
+    category: "nome maschile",
+    italian: "sedile in muratura",
+    definition:
+      "Il piccolo sedile costruito vicino alla porta delle case di una volta, dove ci si poteva fermare all’ingresso.",
+    forms: [{ ...listed("pisùalu", "greca"), page: 2 }],
+  },
+  {
+    id: "sulligari",
+    lemma: "sulligari",
+    category: "verbo",
+    italian: "legare i tralci",
+    definition:
+      "Riunire e fissare i tralci della vite per proteggerli dal vento e tenere i grappoli sollevati da terra.",
+    forms: [{ ...listed("sulligari", "greca"), page: 2 }],
+  },
+  {
+    id: "frisculu",
+    lemma: "frìsculu",
+    category: "nome maschile",
+    italian: "fiscolo",
+    definition:
+      "Il disco forato al centro in cui si distribuisce la pasta delle olive prima di spremerla al frantoio.",
+    forms: [{ ...listed("frìsculu", "latina"), page: 4 }],
+    origins: [
+      hypothesis(
+        "Latino",
+        "fisculus",
+        {
+          source: "termini",
+          locator: "Sezione latina, voce «frìsculu»",
+          page: 4,
+        },
+        "Proposta del repertorio lametino, da verificare su un dizionario storico.",
+      ),
+    ],
+  },
+  {
+    id: "piandula",
+    lemma: "pìandula",
+    category: "nome femminile",
+    italian: "uva appesa per conservarla",
+    definition:
+      "Uno o più grappoli d’uva legati per il gambo e lasciati appesi per poterli mangiare anche dopo la vendemmia.",
+    forms: [{ ...listed("pìandula", "latina"), page: 4 }],
+    origins: [
+      hypothesis(
+        "Latino",
+        "pendula",
+        {
+          source: "termini",
+          locator: "Sezione latina, voce «pìandula»",
+          page: 4,
+        },
+        "Proposta del repertorio lametino, da verificare su un dizionario storico.",
+      ),
+    ],
+  },
+  {
+    id: "suraca",
+    lemma: "suràca",
+    category: "nome femminile",
+    italian: "fagiolo",
+    definition:
+      "Il nome del fagiolo nell’elenco dei termini del Lametino. La fonte non precisa la varietà coltivata.",
+    forms: [{ ...listed("suràca", "latina"), page: 5 }],
+  },
+  {
+    id: "trappitu",
+    lemma: "trappitu",
+    category: "nome maschile",
+    italian: "frantoio",
+    definition: "Il luogo in cui si lavorano le olive per ricavarne l’olio.",
+    forms: [{ ...listed("trappitu", "latina"), page: 5 }],
+    origins: [
+      hypothesis(
+        "Latino",
+        "trapetum",
+        {
+          source: "termini",
+          locator: "Sezione latina, voce «trappitu»",
+          page: 5,
+        },
+        "Proposta del repertorio lametino, da verificare su un dizionario storico.",
+      ),
+    ],
+  },
+  {
+    id: "cibbia",
+    lemma: "cìbbia",
+    category: "nome femminile",
+    italian: "vasca per l’irrigazione",
+    definition:
+      "Una riserva d’acqua per i campi. Nella descrizione del repertorio è costruita in muratura e raccoglie la pioggia.",
+    forms: [{ ...listed("cìbbia", "araba"), page: 5 }],
+    origins: [
+      hypothesis(
+        "Arabo",
+        "gàbiya",
+        { source: "termini", locator: "Sezione araba, voce «cìbbia»", page: 5 },
+        "Proposta del repertorio lametino, da verificare su un dizionario storico.",
+      ),
+    ],
+  },
+  {
+    id: "giarra",
+    lemma: "giàrra",
+    category: "nome femminile",
+    italian: "giara da olio",
+    definition:
+      "Un recipiente capace, fatto di argilla, in cui si conserva l’olio dopo la spremitura.",
+    forms: [{ ...listed("giàrra", "araba"), page: 5 }],
+    origins: [
+      hypothesis(
+        "Arabo",
+        "giarrah",
+        { source: "termini", locator: "Sezione araba, voce «giàrra»", page: 5 },
+        "Proposta del repertorio lametino, da verificare su un dizionario storico.",
+      ),
+    ],
+  },
+  {
+    id: "giurgiulena",
+    lemma: "giurgiulèna",
+    category: "nome femminile",
+    italian: "dolce di sesamo e miele",
+    definition:
+      "Una preparazione a base di semi di sesamo legati con il miele. La versione descritta dal repertorio prevede anche farina di frumento.",
+    forms: [{ ...listed("giurgiulèna", "araba"), page: 6 }],
+  },
+  {
+    id: "scirubbetta",
+    lemma: "scirubbetta",
+    category: "nome femminile",
+    italian: "sorbetto di neve e vino cotto",
+    definition:
+      "Un dolce freddo ottenuto profumando con il vino cotto la neve appena caduta.",
+    forms: [{ ...listed("scirubbetta", "araba"), page: 6 }],
+  },
+  {
+    id: "fhari-caviali",
+    lemma: "fhari caviàli",
+    category: "locuzione verbale",
+    italian: "fare caso, notare",
+    definition:
+      "Accorgersi di qualcosa, prestarvi attenzione. Il repertorio riferisce l’espressione a Sambiase e registra caviàli soltanto in questa combinazione.",
+    forms: [
+      {
+        spelling: "fhari caviàli",
+        area: "sambiase",
+        source: "termini",
+        locator:
+          "Sezione latina, p. 3, voce «caviàli», espressione indicata come sambiasina",
+        page: 3,
+        kind: "Repertorio",
+      },
+    ],
+    origins: [
+      hypothesis(
+        "Latino",
+        "cavère",
+        {
+          source: "termini",
+          locator: "Sezione latina, voce «caviàli»",
+          page: 3,
+        },
+        "L’accostamento riguarda il secondo elemento della locuzione e il significato di fare attenzione.",
+      ),
+    ],
+  },
+];
+
+export const readings: Reading[] = [
+  {
+    id: "santo",
+    genre: "Poesia",
+    title: "Santu miraculusu e giuviniallu",
+    byline: "T. Cianflone · 12 giugno 1923",
+    area: "nicastro",
+    excerpt: "T’arma tusèlli e buffetti ccu rosi",
+    meaning:
+      "La città prepara per il santo baldacchini e tavoli con le rose. L’autore intreccia il racconto della festa alle richieste di grazia degli abitanti.",
+    source: "festa",
+    page: 65,
+    locator:
+      "Dall’incipit, pp. 65–68. La Nuova Stampa, n. 7, trascritta in Materazzo",
+    words: [
+      "tuselli",
+      "buffetta",
+      "panarella",
+      "cunzari",
+      "cusiri",
+      "a-murra",
+      "puliaju",
+      "cantinera",
+      "nicastru",
+      "risulu",
+      "strata",
+      "scazuni",
+      "carcassi",
+      "quintina",
+      "spicuni",
+      "arrasa",
+      "jiasa",
+      "vinu",
+      "mammama",
+    ],
+  },
+  {
+    id: "borelli",
+    genre: "Poesia",
+    title: "Unn' era ppi lla mamma chi ciangia",
+    byline: "Salvatore Borelli · Duci e Amaru",
+    area: "sambiase",
+    excerpt: "Làmpadi e candili, rosi e cardinali",
+    meaning:
+      "Tra lumini e fiori, un uomo incontra una donna al cimitero. Il ricordo della madre lascia affiorare l’amarezza per le differenze sociali che si vedono anche sulle tombe.",
+    source: "riti",
+    locator: "Poesia riportata da Ruberto, nota 9",
+    words: ["ciangia", "juarnu", "juri", "fragune", "candili"],
+  },
+  {
+    id: "pioggia",
+    genre: "Filastrocca",
+    title: "Chjòvi, chjòvi ccu llu suli",
+    byline: "Tradizione orale · raccolta da Francesco Polopoli",
+    area: "lametino",
+    excerpt: "‘A Madonna cogli jjùri!",
+    meaning:
+      "Piove mentre splende il sole e la Madonna raccoglie i fiori. Polopoli ricorda il ritornello cantato dai bambini sorpresi da un acquazzone di primavera.",
+    source: "rime",
+    locator: "Terza filastrocca",
+    words: ["chjovi", "suli", "juri"],
+  },
+  {
+    id: "sabbia",
+    genre: "Filastrocca",
+    title: "Il forno di sabbia",
+    byline: "Tradizione orale · raccolta da Francesco Polopoli",
+    area: "lametino",
+    excerpt: "fhammi fhàr’ ‘u panicìallu!",
+    meaning:
+      "Un pugno coperto di sabbia umida diventa un forno. Si chiede al forno un piccolo pane e si sfila la mano cercando di non far crollare la volta.",
+    source: "rime",
+    locator: "Quarta filastrocca, titolo redazionale",
+    words: ["fhurniciallu", "paniciallu"],
+  },
+  {
+    id: "coccinella",
+    genre: "Filastrocca",
+    title: "La coccinella",
+    byline: "Tradizione orale · raccolta da Francesco Polopoli",
+    area: "lametino",
+    excerpt: "Papuzzìallu ‘i Santu Nicola",
+    meaning:
+      "Quando una coccinella saliva sulla mano le si rivolgeva una piccola formula di buon augurio, finché prendeva il volo.",
+    source: "rime",
+    locator: "Cantilena portafortuna, titolo redazionale",
+    words: ["papuzziallu"],
+  },
+  {
+    id: "mestieri",
+    genre: "Filastrocca",
+    title: "Il vino e le terraglie",
+    byline: "Tradizione orale · riportata da Francesco Polopoli",
+    area: "lametino",
+    excerpt: "a Nicastru pignatelli e vozzi",
+    meaning:
+      "A ogni città viene associata una produzione. Dopo Napoli e Catanzaro, il racconto si ferma sulle ceramiche di Nicastro e sul vino di Sambiase.",
+    source: "pigna",
+    locator: "Apertura dell’articolo, titolo redazionale",
+    words: ["nicastru", "vozza", "sambiasi", "vinu"],
+  },
+  {
+    id: "medico",
+    genre: "Proverbio",
+    title: "Il medico e il malato",
+    byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
+    area: "nicastro",
+    excerpt: "Anzina ca u miadicu studia, u malatu si nda va",
+    meaning:
+      "Mentre il medico continua a studiare il caso, il malato muore. Un modo per dire che, a forza di ragionare, si può perdere il momento di agire.",
+    source: "proverbi",
+    locator: "Detto di apertura riportato nella recensione, titolo redazionale",
+    words: ["miadicu"],
+  },
+  {
+    id: "pentola",
+    genre: "Proverbio",
+    title: "I guai della pentola",
+    byline: "Tradizione orale · riportata da Francesco Polopoli",
+    area: "lametino",
+    excerpt: "’i guai d’ ‘a pignata ‘i sa lla cucchjara ca cci ròta",
+    meaning:
+      "Solo il cucchiaio che gira nella pentola ne conosce i guai. Per capire una difficoltà bisogna averla vissuta da vicino.",
+    source: "pigna",
+    locator: "Proverbio dopo la filastrocca, titolo redazionale",
+    words: ["pignata", "cucchjara"],
+  },
+  {
+    id: "vendemmia",
+    genre: "Poesia",
+    title: "‘A vindigna",
+    byline: "Antonietta Muraca · 2020",
+    area: "lametino",
+    excerpt: "L’acqua nthra a vozza a si rimpriscari",
+    meaning:
+      "L’acqua si rinfresca nella brocca. Il pranzo condiviso interrompe il lavoro della vendemmia e riunisce i parenti prima di portare l’uva in cantina.",
+    source: "vindigna",
+    locator: "Poesia, dalla partenza alla pigiatura",
+    words: [
+      "vindigna",
+      "rappu",
+      "ciucciu",
+      "vozza",
+      "jiascariallu",
+      "vinu",
+      "panaru",
+      "fhuarbici",
+      "fhilari",
+      "coccia",
+      "minzighjiuarnu",
+      "fhurmaggiu",
+      "pani",
+      "alivi",
+      "parmiantu",
+      "mustu",
+      "torchjiu",
+      "vutti",
+      "varriali",
+      "thravasari",
+    ],
+  },
+  {
+    id: "spiaggia",
+    genre: "Memoria",
+    title: "Cumu jiamu alla praja navota",
+    byline: "Francesco Domenico Mete · 2019",
+    area: "lametino",
+    excerpt: "na’ ciambra dove ci si spogliava",
+    meaning:
+      "Il racconto ripercorre le gite al mare degli anni Cinquanta e Sessanta. Una volta staccato l’asino, la famiglia trasformava la carretta in uno spogliatoio.",
+    source: "praja",
+    locator: "Ricordo delle gite estive",
+    words: [
+      "praja",
+      "sciarretta",
+      "pasta-chjina",
+      "mulingiana",
+      "ciucciu",
+      "ciambra",
+      "jiascariallu",
+      "vinu",
+    ],
+  },
+  {
+    id: "trottole",
+    genre: "Racconto",
+    title: "Fhilici, dua strumbula shi fhici",
+    byline: "Francesco La Scala",
+    area: "lametino",
+    excerpt: "i mazzi a sti dua strumbula",
+    meaning:
+      "Due trottole ricevute alla fiera vanno portate dal fabbro per dotarle di punta. Il racconto segue i ragazzi dalla Miraglia alla forgia.",
+    source: "trottola",
+    locator: "Racconto e spiegazioni linguistiche in calce",
+    words: ["strumbulu", "streuzu", "stranghjiari"],
+  },
+  {
+    id: "vescovo",
+    genre: "Racconto",
+    title: "Cola e lu viscuvu",
+    byline: "Francesco Domenico Mete · 2019",
+    area: "lametino",
+    excerpt: "Tuttu ppi Cola",
+    meaning:
+      "Il vescovo pretende che una sola paga basti per sfamare lui, il servitore e l’asino. Cola piega a proprio vantaggio il patto e infine le parole del padrone.",
+    source: "cola",
+    locator: "Storia raccontata al braciere",
+    words: ["viscuvu", "ciucciu", "juarnu", "liattu"],
+  },
+  {
+    id: "rosario-francesco",
+    genre: "Canto popolare",
+    title: "Rosario a san Francesco",
+    byline: "Tradizione orale sambiasina · trascrizione di Sambiase.com",
+    area: "sambiase",
+    meaning:
+      "Le invocazioni seguono i grani del rosario. Nella seconda decade il santo coltiva un orto. I fiori, che in altri testi ornano gli altari, qui crescono sotto le sue mani.",
+    source: "canti",
+    locator: "Rosario, apertura e seconda decade",
+    words: ["jiasa", "giardiniari", "uartu", "juri"],
+  },
+  {
+    id: "canto-francesco",
+    genre: "Canto popolare",
+    title: "Canto biografico su san Francesco di Paola",
+    byline: "Tradizione orale sambiasina · trascrizione di Sambiase.com",
+    area: "sambiase",
+    meaning:
+      "Dopo l’infanzia di Francesco il canto racconta il viaggio verso Milazzo. Un marinaio chiede denaro per il passaggio. Il santo stende il mantello sull’acqua e lo usa per attraversare lo Stretto.",
+    source: "canti",
+    locator: "Canto biografico, dall’infanzia all’incontro con i due giovani",
+    words: ["picirillo", "cummiantu", "dinari", "juarnu", "candili"],
+  },
+  {
+    id: "patrono-davoli",
+    genre: "Poesia",
+    title: "U patruni ‘i Sambiasi",
+    byline: "Franco Davoli · Si cci piansu",
+    area: "lametino",
+    meaning:
+      "A giugno, fra i fiori, il patrono attraversa Sambiase. Il poeta lo immagina al lavoro giorno e notte per le famiglie che gli chiedono pace.",
+    source: "davoli",
+    locator: "U patruni ‘i Sambiasi, dalla prima all’ultima strofa",
+    words: ["jiasa", "juri", "fhatigaturi", "juarnu"],
+  },
+  {
+    id: "saluti-davoli",
+    genre: "Canto d’autore",
+    title: "Saluti da’ Calabria",
+    byline: "Franco Davoli · Si cci piansu",
+    area: "lametino",
+    meaning:
+      "Chi canta porta il saluto della Calabria ai suoi emigrati. La terra li ha visti partire ragazzi e li invita a tornare con i capelli bianchi. La raccolta presenta il testo come canto folk.",
+    source: "davoli",
+    locator: "Saluti da’ Calabria, ritornello e strofa sugli emigrati",
+    words: ["cori", "lluntani", "guagliuni", "fhatigaturi"],
+  },
+  {
+    id: "festa-bella",
+    genre: "Poesia",
+    title: "M’arricuardu a fhesta da Bella",
+    byline: "Antonietta Muraca",
+    area: "lametino",
+    meaning:
+      "L’otto settembre una bambina percorre con la nonna le strade della Bella. Dopo i dolci, la messa e il pranzo in famiglia, il racconto segue la processione fino alla tarantella in piazza.",
+    source: "bella",
+    locator: "Dalla visita ai parenti al ballo in piazza",
+    words: [
+      "fhesta",
+      "ppua",
+      "chjiazza",
+      "jiasa",
+      "ninnu",
+      "prucissioni",
+      "juarnu",
+      "juri",
+      "guagliuni",
+      "organettu",
+    ],
+  },
+  {
+    id: "partenza-galli",
+    genre: "Poesia",
+    title: "Il ricordo di una partenza",
+    byline: "Dario Galli · attribuzione della trascrizione online",
+    area: "nicastro",
+    meaning:
+      "Il ricordo degli occhi e delle mani della persona amata riporta il poeta al momento della separazione. Nella seconda strofa ricùardi passa da verbo a sostantivo.",
+    source: "galli",
+    locator:
+      "29 marzo 2010, ore 8.59, prime due strofe. Titolo redazionale, in attesa di riscontro a stampa",
+    words: ["tiagnu", "cori", "ti-ndi-ricuardi", "uacchji", "ricuardi"],
+  },
+  {
+    id: "detto-costa",
+    genre: "Detto",
+    title: "Prima mi sìarvu",
+    byline: "Attribuito a Giovanni Costa · raccolto da Francesco Polopoli",
+    area: "sambiase",
+    meaning:
+      "Chi si serve per primo promette di invitare gli amici se resterà qualcosa. Il detto ironizza su una generosità che comincia solo dopo aver soddisfatto i propri desideri.",
+    source: "costa",
+    locator: "Distico finale, titolo ricavato dall’incipit",
+    words: ["mi-siarvu", "ppua", "mbitu"],
+  },
+  {
+    id: "rosa-costabile",
+    genre: "Poesia in italiano",
+    title: "La rosa nel bicchiere",
+    byline: "Franco Costabile",
+    area: null,
+    meaning:
+      "Costabile ritrae la Calabria attraverso oggetti e scene di ogni giorno. Le carrette e la spiaggia richiamano le gite al mare raccontate da Francesco Domenico Mete. Dalla voce praja si può leggere il suo ricordo.",
+    source: "costabile",
+    locator:
+      "Dall’organetto iniziale alle immagini dell’estate e di san Francesco",
+    parallels: {
+      organettu: "organetto",
+      liattu: "letto",
+      vinu: "Vino",
+      fhesta: "festa",
+      sciarretta: "Carrette",
+      praja: "spiaggia",
+      suli: "sole",
+    },
+  },
+  {
+    id: "tasse",
+    genre: "Poesia",
+    title: "Una preghiera sulle tasse comunali",
+    byline: "La Nuova Stampa · Nicastro, 12 giugno 1923",
+    area: "nicastro",
+    meaning:
+      "In una preghiera satirica gli abitanti affidano al santo le loro lamentele sulle tasse del dopoguerra. I nomi degli organi comunali entrano così nel linguaggio di una supplica.",
+    source: "festa",
+    page: 69,
+    locator:
+      "Titolo redazionale · Materazzo, pp. 69–70, nota 124, n. 7 del giornale",
+    words: [
+      "cunsigghiu-cumunali",
+      "bilanciu-cumunali",
+      "giunta-cumunali",
+      "sindicu",
+      "assissori",
+      "sciugghiri",
+      "assicutari",
+      "fuijri",
+    ],
+  },
+  {
+    id: "cerio",
+    genre: "Poesia",
+    title: "U Ceriu a Sant’Antoni",
+    byline: "La Nuova Stampa · Nicastro, 20 giugno 1925",
+    area: "nicastro",
+    meaning:
+      "Per l’offerta del cero il poeta si aspetta un corteo solenne. A fargli contare i presenti e gli assenti, con ironia, è il contrasto tra il cerimoniale e il piccolo seguito del sindaco.",
+    source: "festa",
+    page: 70,
+    locator: "Materazzo, pp. 70–72, nota 131, n. 22 del giornale",
+    words: [
+      "sindicu",
+      "cumuni",
+      "ceriu",
+      "guagliuni",
+      "jiasa",
+      "sponza",
+      "mbrema",
+    ],
+  },
+  {
+    id: "natale-borelli",
+    genre: "Poesia",
+    title: "Quandu vinia Natali",
+    byline: "Salvatore Borelli",
+    area: "sambiase",
+    meaning:
+      "L’arrivo del Natale si sente dai passi di chi corre alla novena. Le voci dei cantori si fermano davanti alle case e al rumore del portone segue l’arrivo dei doni.",
+    source: "bore",
+    locator:
+      "Raccolta di poesie, sotto il titolo in maiuscolo · versi contati dal primo della poesia",
+    words: [
+      "dicembri",
+      "natali",
+      "strata",
+      "nuvena",
+      "zzocculi",
+      "tappini",
+      "sirinati",
+      "strina-canto",
+      "zampogni",
+      "capadannu",
+      "sgrusciu",
+      "grispelli",
+      "juarnu",
+      "fragune",
+      "crucetti",
+      "mianduli",
+      "fhari-gabbu",
+      "strina-dono",
+      "vuci",
+    ],
+  },
+  {
+    id: "vigilia",
+    genre: "Poesia",
+    title: "A Vijilia i Natali",
+    byline: "Antonella Muraca · 24 dicembre 2020",
+    area: "lametino",
+    meaning:
+      "La Vigilia si racconta seguendo l’odore della frittura, i piatti che arrivano in tavola e le chiacchiere dei commensali. Il suono della campana porta la famiglia a messa.",
+    source: "vij",
+    locator:
+      "Firma in calce alla poesia · numerazione dal primo verso dopo il titolo",
+    words: [
+      "vijilia",
+      "natali",
+      "fhesta",
+      "adduru",
+      "grispelli",
+      "mullica",
+      "fhrissura",
+      "angilli",
+      "alivi",
+      "fhinuacchj",
+      "arangi",
+      "ciciaru",
+      "ariganu",
+      "cuallu",
+      "crucetti",
+      "pignulata",
+      "missa",
+      "menzannotti",
+      "mbambiniallu",
+    ],
+  },
+  {
+    id: "tozzi",
+    genre: "Proverbio",
+    title: "Un pezzo di pane per l’ospite",
+    byline: "Santo Sesto · raccolta e commento",
+    area: "lametino",
+    meaning:
+      "Anche chi ha pochissimo trova un boccone da offrire al vicino. La scena è quella di una visita inaspettata all’ora di pranzo.",
+    source: "sesto",
+    locator: "Titolo redazionale · ospitalità, secondo proverbio",
+    words: ["pizzenti", "strozza"],
+  },
+  {
+    id: "figlioccio",
+    genre: "Proverbio",
+    title: "Quanto dura il comparatico",
+    byline: "Santo Sesto · raccolta e commento",
+    area: "lametino",
+    meaning:
+      "A tenere unite le famiglie è il bambino che ha reso possibile il legame. Il proverbio racconta con amarezza quanto presto lo si possa dimenticare.",
+    source: "sesto",
+    locator: "Titolo redazionale · comparatico, primo proverbio",
+    words: ["cumpariallu", "ccumpari", "muartu"],
+  },
+  {
+    id: "rione",
+    genre: "Proverbio",
+    title: "La moglie del rione e il compare di Roma",
+    byline: "Santo Sesto · raccolta e commento",
+    area: "lametino",
+    meaning:
+      "Alla vicinanza desiderata per la sposa il detto oppone la distanza consigliata per il compare. Roma, spiega Sesto, vale per un posto molto lontano.",
+    source: "sesto",
+    locator: "Titolo redazionale · comparatico, secondo proverbio",
+    words: ["muglieri", "ruga", "ccumpari"],
+  },
+  {
+    id: "acqua-mulino",
+    genre: "Proverbio",
+    title: "L’acqua al proprio mulino",
+    byline: "Santo Sesto · raccolta e commento",
+    area: "lametino",
+    meaning:
+      "Chi devia l’acqua per far girare la propria macina può lasciare gli altri all’asciutto. È l’immagine di chi guarda soltanto al proprio interesse.",
+    source: "sesto",
+    locator: "Titolo redazionale · egoismo, primo proverbio",
+    words: ["mulinu"],
+  },
+  {
+    id: "soccorso",
+    genre: "Proverbio",
+    title: "Quando si chiede aiuto",
+    byline: "Santo Sesto · raccolta e commento",
+    area: "lametino",
+    meaning:
+      "Secondo Sesto lo ripete amareggiato chi ha chiesto una mano e si è sentito rispondere di no o ha ricevuto ben poco.",
+    source: "sesto",
+    locator: "Titolo redazionale · egoismo, secondo proverbio",
+    words: ["amaru", "bbisuagnu", "aiutu"],
+  },
+  {
+    id: "sarto",
+    genre: "Proverbio",
+    title: "Il sarto senza ago",
+    byline: "Raccolta di Santo Sesto",
+    area: "sambiase",
+    meaning:
+      "Il sarto si gratta la testa dopo aver perso l’ago. Basta smarrire l’attrezzo più piccolo perché anche un maestro del mestiere si trovi in difficoltà.",
+    source: "scene",
+    page: 1,
+    locator:
+      "Titolo redazionale · Scene di vita, p. 1, detto 1 contando dall’alto",
+    words: ["mastru-custuliri", "acu", "capu"],
+  },
+  {
+    id: "truogolo",
+    genre: "Proverbio",
+    title: "Il maiale e il truogolo",
+    byline: "Raccolta di Santo Sesto",
+    area: "sambiase",
+    meaning:
+      "Dopo aver mangiato, l’animale rovescia il recipiente che gli ha appena dato da vivere. Il gesto suggerisce l’ingratitudine.",
+    source: "scene",
+    page: 1,
+    locator:
+      "Titolo redazionale · Scene di vita, p. 1, detto 10 contando dall’alto",
+    words: ["puarcu", "scifhu"],
+  },
+  {
+    id: "padella",
+    genre: "Proverbio",
+    title: "La padella che lascia il segno",
+    byline: "Raccolta di Santo Sesto",
+    area: "sambiase",
+    meaning:
+      "Lo sporco della padella resta addosso a chi ci si strofina. L’immagine invita a fare attenzione alle compagnie che si frequentano.",
+    source: "scene",
+    page: 1,
+    locator:
+      "Titolo redazionale · Scene di vita, p. 1, detto 24 contando dall’alto",
+    words: ["fhrissura"],
+  },
+  {
+    id: "acqua-passata",
+    genre: "Proverbio",
+    title: "Quando l’acqua è già passata",
+    byline: "Raccolta di Santo Sesto",
+    area: "sambiase",
+    meaning:
+      "La corrente, una volta oltrepassata la ruota, non può più azionare la macina. Un’immagine per le occasioni perdute.",
+    source: "scene",
+    page: 1,
+    locator:
+      "Titolo redazionale · Scene di vita, p. 1, detto 26 contando dall’alto",
+    words: ["mulinu"],
+  },
+  {
+    id: "olio-vino",
+    genre: "Proverbio",
+    title: "L’età del vino e dell’olio",
+    byline: "Raccolta di Santo Sesto",
+    area: "sambiase",
+    meaning:
+      "A chi si mette a tavola il detto suggerisce di scegliere il vino invecchiato e l’olio della nuova raccolta.",
+    source: "scene",
+    page: 1,
+    locator:
+      "Titolo redazionale · Scene di vita, p. 1, detto 32 contando dall’alto",
+    words: ["viacchju", "uagliu", "nuavu", "vinu"],
+  },
+  {
+    id: "incudine",
+    genre: "Proverbio",
+    title: "L’incudine e il martello",
+    byline: "Raccolta di Santo Sesto",
+    area: "sambiase",
+    meaning:
+      "C’è un momento in cui bisogna reggere i colpi e un altro in cui si può battere il ferro. A ogni attrezzo corrisponde un modo di agire.",
+    source: "scene",
+    page: 1,
+    locator:
+      "Titolo redazionale · Scene di vita, p. 1, detto 33 contando dall’alto",
+    words: ["ncujina", "martiallu", "vatti"],
+  },
+  {
+    id: "calore",
+    genre: "Proverbio",
+    title: "Chi vede il sole",
+    byline: "Raccolta di Santo Sesto",
+    area: "sambiase",
+    meaning:
+      "Il sole scalda chi raggiunge con la sua luce. Il detto gli attribuisce occhi con cui riconoscere le persone che ha davanti.",
+    source: "scene",
+    page: 1,
+    locator:
+      "Titolo redazionale · Scene di vita, p. 1, detto 38 contando dall’alto",
+    words: ["suli", "scarfa"],
+  },
+  {
+    id: "ospitalita",
+    genre: "Proverbio",
+    title: "Le tre cose che si offrono a tutti",
+    byline: "Raccolta di Santo Sesto",
+    area: "sambiase",
+    meaning:
+      "Acqua, fuoco e pane sono tanto necessari che il detto li vorrebbe assicurati persino agli animali.",
+    source: "scene",
+    page: 1,
+    locator:
+      "Titolo redazionale · Scene di vita, p. 1, detto 45 contando dall’alto",
+    words: ["fuacu", "pani"],
+  },
+  {
+    id: "barili",
+    genre: "Detto",
+    title: "La lite degli asini",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    meaning:
+      "Mentre gli asini litigano, a rompersi sono i barili. Polopoli lo riferisce alle conseguenze che le decisioni dei potenti hanno su chi dipende da loro.",
+    source: "anim",
+    locator: "Titolo redazionale · primo detto, con spiegazione",
+    words: ["ciucciu", "liticanu", "varriali", "rumpinu"],
+  },
+  {
+    id: "pecora",
+    genre: "Detto",
+    title: "La pecora e il lupo",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    meaning:
+      "Il detto mette in guardia da un’eccessiva arrendevolezza. Chi si comporta da pecora si espone all’appetito del lupo.",
+    source: "anim",
+    locator: "Titolo redazionale · secondo detto, con spiegazione",
+    words: ["piacura", "lupu"],
+  },
+  {
+    id: "pesce",
+    genre: "Detto",
+    title: "La testa del pesce",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    meaning:
+      "Da quale parte del pesce viene il cattivo odore? La risposta diventa un modo per ricordare che chi comanda dà l’esempio.",
+    source: "anim",
+    locator: "Titolo redazionale · quarto detto, con spiegazione",
+    words: ["pisci", "feti", "capu"],
+  },
+  {
+    id: "favola-lupo",
+    genre: "Favola",
+    title: "Il lupo e la gru",
+    byline: "Francesco Polopoli · riscrittura in dialetto",
+    area: "lametino",
+    meaning:
+      "Un osso rimane in gola al lupo. La gru lo estrae ma, invece di una ricompensa, riceve il consiglio di rallegrarsi di essere uscita viva dalle sue fauci.",
+    source: "lupo",
+    locator: "Riscrittura dialettale, prima della postilla etimologica",
+    words: [
+      "lupu",
+      "juarnu",
+      "uassu",
+      "cannarozza",
+      "vuci",
+      "quazari",
+      "picurella",
+      "cuallu",
+      "luangu",
+      "vucca",
+    ],
+  },
+  {
+    id: "favola-corvo",
+    genre: "Favola",
+    title: "Il corvo e la volpe",
+    byline: "Francesco Polopoli · riscrittura in dialetto",
+    area: "lametino",
+    meaning:
+      "La volpe loda le piume del corvo e finge di volerlo sentire cantare. Il corvo apre il becco e lascia cadere proprio ciò che la volpe voleva.",
+    source: "corvo",
+    locator: "Riscrittura dialettale, prima della postilla etimologica",
+    words: [
+      "prijari",
+      "cuarvu",
+      "arvuru",
+      "murzicchjiu",
+      "fhurmaggiu",
+      "fhurnesta",
+      "vurpi",
+      "pinni",
+      "vuci",
+      "vucca",
+      "casu",
+    ],
+  },
+  {
+    id: "favola-rana",
+    genre: "Favola",
+    title: "La rana scoppiata e il bue",
+    byline: "Francesco Polopoli · riscrittura in dialetto",
+    area: "lametino",
+    meaning:
+      "Una rana vuole diventare grande come il bue che vede al pascolo. Si gonfia e chiede ai figli di confrontarli. Ogni loro risposta la spinge a un nuovo sforzo, fino a scoppiarne.",
+    source: "rana",
+    locator: "Riscrittura dialettale, prima della postilla etimologica",
+    words: ["juarnu", "voi", "imbidia", "ujjiari", "sira", "erva", "cripau"],
+  },
+];

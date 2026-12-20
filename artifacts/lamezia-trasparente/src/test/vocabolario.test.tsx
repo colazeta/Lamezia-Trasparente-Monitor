@@ -1,0 +1,403 @@
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import axe from "axe-core";
+import { geoEntity } from "../../../../lib/civic-atlas/src/geography";
+import {
+  entries,
+  localities,
+  readings,
+  sources,
+  type Reference,
+} from "@/data/vocabolario";
+import {
+  dictionaryPath,
+  dictionaryView,
+  formsIn,
+  normalise,
+  parallelsFor,
+  readingKeys,
+  sourceUrl,
+  textsFor,
+  wordById,
+} from "@/lib/vocabolario";
+import { Vocabolario } from "@/pages/Vocabolario";
+
+const view = (q: string) => dictionaryView(new URLSearchParams(q));
+const show = (q = "") => {
+  window.history.replaceState(null, "", dictionaryPath + "?" + q);
+  return render(<Vocabolario />);
+};
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
+
+describe("Vocabolario lametino", () => {
+  it("uses stable, distinct keys for every sense and reading", () => {
+    const items = [...entries, ...readings];
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+    for (const item of items) {
+      expect(item.id).toMatch(/^[a-z0-9-]+$/);
+      expect(
+        view(("lemma" in item ? "voce" : "testo") + "=" + item.id).selected,
+      ).toEqual(item);
+    }
+    for (const place of Object.values(localities))
+      expect(geoEntity(place.atlas)?.id).toBe(place.atlas);
+  });
+  it("documents spellings and etymologies independently with working internal links", () => {
+    const used = new Set();
+    function check(ref: Reference) {
+      used.add(ref.source);
+      expect(new URL(sourceUrl(ref)).protocol).toBe("https:");
+      expect(ref.locator.trim()).not.toBe("");
+      expect(sources[ref.source].author.trim()).not.toBe("");
+      if (ref.page) expect(sourceUrl(ref)).toMatch(/\.pdf#page=\d+$/);
+    }
+    for (const e of entries) {
+      expect(e.italian.length).toBeGreaterThan(0);
+      expect(e.definition.length).toBeGreaterThan(20);
+      expect(e.forms.length).toBeGreaterThan(0);
+      expect(
+        e.forms.some((f) => normalise(f.spelling).includes(normalise(e.lemma))),
+      ).toBe(true);
+      for (const f of e.forms) {
+        check(f);
+        if (f.readingId) {
+          expect(
+            textsFor(e.id).some(
+              (t) => t.id === f.readingId && formsIn(t, e).includes(f),
+            ),
+          ).toBe(true);
+        }
+        if (f.kind === "Da verificare") expect(f.area).toBe("lametino");
+      }
+      for (const o of e.origins ?? []) {
+        check(o);
+        expect(o.language && o.term).toBeTruthy();
+      }
+      if (e.compare) expect(wordById.get(e.compare)?.compare).toBe(e.id);
+    }
+    for (const t of readings) {
+      check(t);
+      const ids = readingKeys(t);
+      expect(ids.length).toBeGreaterThan(0);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const id of ids) {
+        const word = wordById.get(id)!;
+        expect(word).toBeDefined();
+        if (t.area === null) {
+          expect(t.parallels[id].trim()).not.toBe("");
+          expect(parallelsFor(id)).toContain(t);
+          expect(textsFor(id)).not.toContain(t);
+          expect(word.forms.some((f) => f.source === t.source)).toBe(false);
+        } else {
+          const forms = formsIn(t, word);
+          expect(forms.length).toBeGreaterThan(0);
+          if (
+            textsFor(id).filter(
+              (other) => other.source === t.source && other.area === t.area,
+            ).length > 1
+          )
+            expect(forms.every((f) => f.readingId === t.id)).toBe(true);
+          expect(textsFor(id)).toContain(t);
+        }
+      }
+    }
+    expect(used).toEqual(new Set(Object.keys(sources)));
+  });
+  it("finds every original spelling without accents, with an Italian reverse index", () => {
+    for (const e of entries)
+      for (const f of e.forms) {
+        expect(
+          view("q=" + encodeURIComponent(normalise(f.spelling))).results.some(
+            (r) => r.item === e,
+          ),
+        ).toBe(true);
+      }
+    expect(normalise("Sant'Eufemia")).toBe(normalise("Sant’Eufemia"));
+    expect(view("q=AUTU").selected?.id).toBe("atu");
+    expect(view("q=Trottola").selected?.id).toBe("strumbulu");
+    expect(view("q=pasta+chiina").selected?.id).toBe("pasta-chjina");
+    expect(
+      view("ordine=italiano&iniziale=T").results.map((r) => r.label),
+    ).toContain("trottola");
+    expect(view("vista=testi&q=fiori&genere=Filastrocca").selected?.id).toBe(
+      "pioggia",
+    );
+  });
+  it("keeps each spelling of sindaco with its own Nicastro poem and page", () => {
+    const mayor = wordById.get("sindicu")!;
+    for (const [spelling, id, page] of [
+      ["Sindicu", "tasse", 69],
+      ["Sindacu", "cerio", 70],
+    ] as const) {
+      expect(view("area=nicastro&q=" + spelling).selected).toBe(mayor);
+      const poem = readings.find((text) => text.id === id)!;
+      const attestation = formsIn(poem, mayor);
+      expect(attestation.map((f) => f.spelling)).toEqual([spelling]);
+      expect(sourceUrl(attestation[0])).toMatch(
+        new RegExp("#page=" + page + "$"),
+      );
+    }
+    expect(view("area=nicastro&q=consiglio+comunale").selected?.id).toBe(
+      "cunsigghiu-cumunali",
+    );
+  });
+  it("separates related meanings and filters the evidence for each spelling by area", () => {
+    expect(view("q=strina").results.map((r) => r.item.id)).toEqual(
+      expect.arrayContaining(["strina-canto", "strina-dono"]),
+    );
+    expect(
+      view("area=nicastro&q=strina").results.map((r) => r.item.id),
+    ).toContain("strina-canto");
+    expect(
+      view("area=nicastro&q=strina").results.map((r) => r.item.id),
+    ).not.toContain("strina-dono");
+    expect(view("q=fhari+caviali&area=sambiase").selected?.id).toBe(
+      "fhari-caviali",
+    );
+    expect(view("q=chiesa&area=nicastro").results[0].label).toBe("gghiasa");
+    expect(view("q=chiesa&area=sambiase").results[0].label).toBe("jiasa");
+    expect(view("area=confronti").results.map((r) => r.item.id)).toContain(
+      "mammama",
+    );
+    expect(
+      view("q=grispelli&vista=testi").results.map((r) => r.item.id),
+    ).toEqual(expect.arrayContaining(["natale-borelli", "vigilia"]));
+  });
+  it("shows a verb as written in the fable and its infinitive in the entry", () => {
+    const word = wordById.get("quazari")!;
+    const story = readings.find((t) => t.id === "favola-lupo")!;
+    expect(formsIn(story, word).map((f) => f.spelling)).toEqual(["quazandu"]);
+    expect(word.forms.find((f) => f.kind === "Glossa")?.spelling).toBe(
+      "quazàri",
+    );
+    expect(view("vista=testi&genere=Favola&q=quazandu").selected).toBe(story);
+    expect(view("q=quazari").selected).toBe(word);
+    expect(wordById.get("casu")?.compare).toBe("fhurmaggiu");
+  });
+  it("links synonyms without inferring multiple towns from two words in one fable", () => {
+    const comparisons = view("area=confronti").results.map((r) => r.item.id);
+    expect(comparisons).not.toContain("casu");
+    expect(comparisons).not.toContain("fhurmaggiu");
+    show("voce=casu");
+    const article = within(screen.getByRole("article"));
+    fireEvent.click(
+      article.getByRole("button", { name: /Altra parola per .*fhurmaggiu/ }),
+    );
+    expect(window.location.search).toBe("?voce=fhurmaggiu");
+  });
+  it("navigates both ways between the gift and the song called strina", () => {
+    show("voce=strina-dono");
+    const article = within(screen.getByRole("article"));
+    fireEvent.click(
+      article.getByRole("button", {
+        name: /Altro significato di strina.*canto/,
+      }),
+    );
+    expect(window.location.search).toBe("?voce=strina-canto");
+    fireEvent.click(
+      article.getByRole("button", {
+        name: /Altro significato di strina.*dono/,
+      }),
+    );
+    expect(window.location.search).toBe("?voce=strina-dono");
+  });
+  it("keeps a place mentioned in a text distinct from where a form was attested", () => {
+    expect(view("area=confronti").results.map((r) => r.item.id)).toEqual(
+      expect.arrayContaining(["atu", "ninnu", "picirillo", "funilla"]),
+    );
+    expect(view("area=nicastro&q=autu").results).toHaveLength(0);
+    expect(view("area=sambiase&q=alto").results[0].label).toBe("autu");
+    expect(view("area=sambiase&q=ninnu").results).toHaveLength(0);
+    expect(
+      view("area=sambiase").results.some((r) => r.item.id === "sambiasi"),
+    ).toBe(false);
+    expect(
+      view("area=eufemia").results.some((r) => r.item.id === "santafhemia"),
+    ).toBe(false);
+    expect(view("area=__proto__&voce=__proto__").unavailable).toBe(true);
+    expect(view("area=constructor").area).toBeUndefined();
+  });
+  it("links different words for one meaning without assigning both to one place", () => {
+    show("voce=ninnu");
+    const article = within(screen.getByRole("article"));
+    fireEvent.click(
+      article.getByRole("button", { name: /Altra parola per .*picirillo/ }),
+    );
+    expect(article.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "picirillo",
+    );
+    expect(window.location.search).toBe("?voce=picirillo");
+  });
+  it("links words to readings and back, even from a filtered result", () => {
+    show("area=nicastro");
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "tuselli" },
+    });
+    const article = within(screen.getByRole("article"));
+    fireEvent.click(article.getByRole("button", { name: /Santu miraculusu/ }));
+    expect(window.location.search).toBe("?testo=santo");
+    fireEvent.click(article.getByRole("button", { name: /buffetti/ }));
+    expect(window.location.search).toBe("?voce=buffetta");
+    expect(article.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "buffetta",
+    );
+  });
+  it("distinguishes a song collected locally from an authored song and a saying", () => {
+    expect(
+      view("vista=testi&genere=Canto+popolare&area=sambiase&q=piccirillu")
+        .selected?.id,
+    ).toBe("canto-francesco");
+    expect(
+      view("vista=testi&genere=Canto+popolare&q=davoli").results,
+    ).toHaveLength(0);
+    expect(
+      view("vista=testi&genere=Canto+d’autore&q=davoli").selected?.id,
+    ).toBe("saluti-davoli");
+    expect(view("vista=testi&genere=Detto&q=mi+siarvu").selected?.id).toBe(
+      "detto-costa",
+    );
+    expect(
+      view("area=nicastro&q=ricuardi").results.map((r) => r.item.id),
+    ).toEqual(["ricuardi", "ti-ndi-ricuardi"]);
+    show("testo=canto-francesco");
+    const article = within(screen.getByRole("article"));
+    fireEvent.click(article.getByRole("button", { name: /piccirillu/ }));
+    expect(window.location.search).toBe("?voce=picirillo");
+    expect(article.getByText("piccirillu")).toBeVisible();
+    expect(article.getByText("picirillo", { selector: "b" })).toBeVisible();
+  });
+  it("keeps the number of the noun tied to the correct work of the same author", () => {
+    const word = wordById.get("fhatigaturi")!;
+    expect(
+      textsFor(word.id).map((t) => [
+        t.id,
+        formsIn(t, word).map((f) => f.detail),
+      ]),
+    ).toEqual([
+      ["patrono-davoli", ["Singolare"]],
+      ["saluti-davoli", ["Plurale"]],
+    ]);
+  });
+  it("keeps Italian poems separate from attestations and place filters in both directions", () => {
+    expect(view("vista=testi&q=costabile").selected?.id).toBe("rosa-costabile");
+    for (const area of ["sambiase", "lametino", "nicastro", "eufemia"])
+      expect(view("vista=testi&q=costabile&area=" + area).results).toHaveLength(
+        0,
+      );
+    show("testo=rosa-costabile");
+    const article = within(screen.getByRole("article"));
+    expect(article.getByText("Poesia in italiano")).toBeVisible();
+    fireEvent.click(article.getByRole("button", { name: /spiaggia.*praja/i }));
+    expect(window.location.search).toBe("?voce=praja");
+    expect(article.getByText("Confronti con l’italiano")).toBeVisible();
+    expect(
+      article.getByRole("button", { name: /Cumu jiamu alla praja navota/ }),
+    ).toBeVisible();
+    expect(
+      article.queryByRole("link", { name: /Costabile/ }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(article.getByRole("button", { name: /Costabile/ }));
+    expect(window.location.search).toBe("?testo=rosa-costabile");
+  });
+  it("offers a route out of missing coverage rather than assigning a toponym to a dialect", () => {
+    show("area=eufemia");
+    expect(screen.getByRole("status")).toHaveTextContent("uso specifico");
+    fireEvent.click(screen.getByRole("button", { name: /Il toponimo/ }));
+    expect(screen.getByRole("article")).toHaveTextContent("Da verificare");
+  });
+  it("opens the matching page from the search keyboard without clearing filters", () => {
+    show("area=sambiase&q=autu");
+    fireEvent.keyDown(screen.getByRole("searchbox"), { key: "Enter" });
+    expect(window.location.search).toBe("?area=sambiase&q=autu&voce=atu");
+  });
+  it("opens a different random result within the selected area or genre", () => {
+    show("area=confronti&voce=atu");
+    const result = () => view(window.location.search);
+    fireEvent.click(screen.getByRole("button", { name: "Una voce a caso" }));
+    expect(result().comparisons).toBe(true);
+    expect(result().selected?.id).not.toBe("atu");
+    expect(result().unavailable).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: /^Testi/ }));
+    fireEvent.change(screen.getByLabelText("Genere del testo"), {
+      target: { value: "Filastrocca" },
+    });
+    const first = result().selected;
+    fireEvent.click(screen.getByRole("button", { name: "Un testo a caso" }));
+    expect(result().selected).not.toBe(first);
+    expect(result().genre).toBe("Filastrocca");
+    expect(result().unavailable).toBe(false);
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "coccinella" },
+    });
+    expect(
+      screen.getByRole("button", { name: "Un testo a caso" }),
+    ).toBeDisabled();
+  });
+  it("links each local form to its place and opens the bibliography without changing the selection", () => {
+    show("voce=atu");
+    const card = within(screen.getByRole("article"));
+    for (const name of ["Nicastro", "Sambiase"]) {
+      expect(
+        card.getByRole("link", { name: name + " nell’Atlante" }),
+      ).toHaveAttribute(
+        "href",
+        "/atlante-territoriale?luogo=quartiere%3A" + name.toLowerCase(),
+      );
+    }
+    expect(card.getByText("Da documentare")).toBeVisible();
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "Fonti " + Object.keys(sources).length,
+      }),
+    );
+    const guide = screen.getByText(/Come leggere il vocabolario/);
+    expect(guide).toHaveFocus();
+    expect(guide.closest("details")).toHaveAttribute("open");
+    fireEvent.click(screen.getByRole("button", { name: "Torna alla ricerca" }));
+    expect(guide.closest("details")).not.toHaveAttribute("open");
+    expect(screen.getByRole("searchbox")).toHaveFocus();
+    expect(window.location.search).toBe("?voce=atu");
+  });
+  it("opens all illustrated readings from their catalogue entries even when the previous search is empty", () => {
+    show("area=eufemia");
+    const shelf = within(
+      screen.getByRole("region", { name: "Dalle parole ai testi" }),
+    );
+    for (const id of ["rosa-costabile", "vendemmia", "trottole"]) {
+      const reading = readings.find((t) => t.id === id)!;
+      fireEvent.click(shelf.getByText(reading.title));
+      expect(window.location.search).toBe("?testo=" + id);
+      expect(
+        within(screen.getByRole("article")).getByRole("heading", { level: 2 }),
+      ).toHaveTextContent(reading.title);
+    }
+  });
+  it.each([
+    "voce=sindicu",
+    "testo=natale-borelli",
+    "voce=atu",
+    "testo=borelli",
+    "testo=rosa-costabile",
+  ])(
+    "passes axe checks for %s",
+    async (q) => {
+      const { container } = show(q);
+      const result = await axe.run(container, {
+        rules: { "color-contrast": { enabled: false } },
+      });
+      expect(
+        result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+      ).toEqual([]);
+    },
+    15000,
+  );
+});
