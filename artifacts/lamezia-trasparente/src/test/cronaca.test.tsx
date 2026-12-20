@@ -1,0 +1,179 @@
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import axe from "axe-core";
+import edizione from "@/data/cronaca.json";
+import {
+  archivio,
+  famiglie,
+  filtra,
+  leggiArchivio,
+  numeroArticoli,
+  voci,
+  vuoti,
+} from "@/lib/cronaca";
+import { Cronaca } from "@/pages/Cronaca";
+
+afterEach(cleanup);
+
+describe("Cronaca di Lamezia", () => {
+  it("espone solo proiezioni pubbliche valide e il catalogo completo", () => {
+    expect(voci).toHaveLength(69);
+    expect(new Set(voci.map((t) => t.codice)).size).toBe(69);
+    expect(famiglie).toHaveLength(16);
+    expect(archivio?.length).toBe(edizione.schede.length);
+    expect(archivio?.length).toBeGreaterThan(0);
+  });
+
+  it("rifiuta duplicati e contenuti fuori dal perimetro pubblico", () => {
+    const prima = edizione.schede[0];
+    const evento = prima.evento;
+    for (const patch of [
+      { record_status: "verified_source" },
+      { event_id: "email" },
+      { quality: { ...evento.quality, privacy_review: "required" } },
+      {
+        locations: [
+          {
+            ...evento.locations[0],
+            geometry: { type: "Point", coordinates: [1, 1] },
+          },
+        ],
+      },
+      { locations: [{ ...evento.locations[0], role: "arrest" }] },
+      { locations: [{ ...evento.locations[0], municipality: "Altrove" }] },
+      { temporal: { start: "2025-12-31", precision: "exact_date" } },
+      { temporal: { start: "2026-02-30", precision: "exact_date" } },
+      { sources: [evento.sources[0]] },
+      {
+        sources: evento.sources.map((s) => ({
+          ...s,
+          url: "javascript:alert(1)",
+        })),
+      },
+      {
+        sources: evento.sources.map((s) => ({
+          ...s,
+          url: "https://www.ansa.it@fake.example/f",
+        })),
+      },
+      {
+        sources: evento.sources.map((s) => ({
+          ...s,
+          source_id: evento.sources[0].source_id,
+        })),
+      },
+      { nome: "vietato" },
+    ])
+      expect(
+        leggiArchivio({
+          ...edizione,
+          schede: [{ ...prima, evento: { ...evento, ...patch } }],
+        }),
+      ).toBeNull();
+    expect(leggiArchivio({ ...edizione, schede: [prima, prima] })).toBeNull();
+    expect(
+      leggiArchivio({ ...edizione, schede: [{ ...prima, codici: ["ZZZ"] }] }),
+    ).toBeNull();
+    expect(leggiArchivio({ ...edizione, catalogo: "altro" })).toBeNull();
+  });
+
+  it("distingue gli obiettivi e conta una volta le pubblicazioni condivise", () => {
+    const casi = filtra(archivio!, {
+      ...vuoti,
+      mese: "2026-01",
+      tipo: "T05",
+    }).filter((e) => e.temporal.start === "2026-01-11");
+    expect(casi).toHaveLength(2);
+    expect(numeroArticoli(casi)).toBeLessThan(
+      casi.flatMap((e) => e.sources).length,
+    );
+    expect(casi.some((e) => e.offences[0].attempt_status === "attempted")).toBe(
+      true,
+    );
+  });
+
+  it("separa la data del fatto dalla data di pubblicazione e conserva gli intervalli", () => {
+    const cerca = (mese: string, q: string) =>
+      filtra(archivio!, { ...vuoti, mese, q });
+    expect(cerca("2026-03", "autocarro").length).toBeGreaterThan(0);
+    expect(
+      cerca("2026-04", "autocarro").every(
+        (e) => e.temporal.start !== "2026-03-23",
+      ),
+    ).toBe(true);
+    const auto = cerca("intervallo", "piazzale").find(
+      (e) => e.temporal.start === "2026-08-31",
+    );
+    expect(auto).toBeDefined();
+    for (const m of ["2026-08", "2026-09"])
+      expect(cerca(m, "piazzale")).not.toContain(auto);
+  });
+
+  it("riunisce i codici di un singolo episodio e collega le fonti originali", () => {
+    render(<Cronaca />);
+    fireEvent.change(screen.getByLabelText("Periodo del fatto"), {
+      target: { value: "2026-12" },
+    });
+    fireEvent.change(screen.getByLabelText("Testata"), {
+      target: { value: "LaC News24" },
+    });
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "T02 V01" },
+    });
+    const card = screen
+      .getByText("Tentativo di furto in casa e aggressione")
+      .closest("article")!;
+    expect(within(card).getByText("T02")).toBeTruthy();
+    expect(within(card).getByText("V01")).toBeTruthy();
+    fireEvent.click(card.querySelector("summary")!);
+    expect(
+      card.querySelectorAll("a[href^='https://']").length,
+    ).toBeGreaterThanOrEqual(2);
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "zzzzzzzz" },
+    });
+    expect(screen.getByText(/Nessuna scheda/)).toBeTruthy();
+    fireEvent.click(screen.getByText("Azzera filtri"));
+    expect(screen.getAllByRole("article").length).toBeGreaterThan(1);
+  });
+
+  it("sfoglia tutte le tipologie e passa dal catalogo alle relative schede", () => {
+    const { container } = render(<Cronaca />);
+    const campo = screen.getByRole("searchbox");
+    fireEvent.change(campo, { target: { value: "non-corrisponde" } });
+    const pannello = container.querySelector(".cr-catalogue")!;
+    fireEvent.click(pannello.querySelector("summary")!);
+    expect(pannello.querySelectorAll("button")).toHaveLength(voci.length);
+    const codice = within(pannello as HTMLElement).getByText("T05");
+    fireEvent.click(codice.closest("details")!.querySelector("summary")!);
+    fireEvent.click(codice);
+    expect(pannello.hasAttribute("open")).toBe(false);
+    expect(document.activeElement).toBe(container.querySelector(".cr-filters"));
+    expect(screen.getAllByRole("article").length).toBe(
+      filtra(archivio!, { ...vuoti, tipo: "T05" }).slice(0, 15).length,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Rimuovi filtro/ }));
+    expect(screen.getAllByRole("article").length).toBe(
+      Math.min(archivio!.length, 15),
+    );
+    const filtri = screen.getByRole("button", { name: "Filtri" });
+    fireEvent.click(filtri);
+    expect(filtri.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(filtri);
+    expect(filtri.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("non presenta violazioni di accessibilità rilevabili in jsdom", async () => {
+    const { container } = render(<Cronaca />);
+    const result = await axe.run(container, {
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(result.violations.map((v) => v.id)).toEqual([]);
+  }, 15000);
+});
