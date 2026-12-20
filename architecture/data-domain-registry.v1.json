@@ -2611,6 +2611,33 @@
         "staticPaths": []
       },
       {
+        "id": "/cronaca",
+        "label": "Cronaca di Lamezia",
+        "domain": "crime",
+        "concepts": [
+          "editorial_content",
+          "event",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Eventi e memoria",
+        "routes": [
+          "/cronaca"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/cronaca.json",
+          "artifacts/lamezia-trasparente/src/data/cronacaCatalogo.json",
+          "artifacts/lamezia-trasparente/src/pages/Cronaca.tsx",
+          "docs/cronaca.md"
+        ],
+        "note": "Rassegna per episodio con classificazione di ricerca. Fonti giornalistiche, copertura parziale e nessuna geometria pubblica.",
+        "staticPaths": []
+      },
+      {
         "id": "/legalita/trame-festival",
         "label": "Trame Festival",
         "domain": "monitoring",
