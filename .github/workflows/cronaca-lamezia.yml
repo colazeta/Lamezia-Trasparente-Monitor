@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "37 */6 * * *"
+    - cron: "17 3 * * *"
   push:
     branches: [main]
     paths:
@@ -20,6 +21,7 @@ concurrency:
 
 jobs:
   spoglio:
+    if: github.event.schedule != '17 3 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -39,5 +41,44 @@ jobs:
         with:
           name: cronaca-indice
           path: ${{ runner.temp }}/indice.json
+          if-no-files-found: error
+          retention-days: 14
+
+  archivi:
+    if: github.event.schedule != '37 */6 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/cronaca
+            artifacts/lamezia-trasparente/src/data/cronaca.json
+            artifacts/lamezia-trasparente/src/data/cronacaCatalogo.json
+          sparse-checkout-cone-mode: false
+      - name: Esamina gli archivi per mese di pubblicazione
+        run: |
+          opzioni=(--rotazione)
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            opzioni=()
+          fi
+          python3 scripts/cronaca/archivi.py --out "$RUNNER_TEMP/archivi" "${opzioni[@]}"
+      - name: Cerca altri riferimenti sul Lametino ogni domenica o su avvio manuale
+        if: always() && github.event_name != 'push'
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$(date -u +%u)" == 7 ]]; then
+            mkdir -p "$RUNNER_TEMP/archivi"
+            python3 scripts/cronaca/lametino.py --out "$RUNNER_TEMP/archivi/lametino.json"
+          fi
+      - name: Conserva copertura e indice minimizzato anche con fonti parziali
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cronaca-archivi
+          path: |
+            ${{ runner.temp }}/archivi/indice.json
+            ${{ runner.temp }}/archivi/cronacaSpoglio.json
+            ${{ runner.temp }}/archivi/lametino.json
           if-no-files-found: error
           retention-days: 14

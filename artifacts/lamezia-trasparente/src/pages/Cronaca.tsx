@@ -173,7 +173,7 @@ function Scheda({ item, mostra }: { item: Episodio; mostra: () => void }) {
 
 export function Cronaca() {
   const [f, setFiltri] = useState(vuoti);
-  const [vista, setVista] = useState("Episodi");
+  const [vista, setVista] = useState(() => typeof window !== "undefined" && window.location.hash === "#statistiche" ? "Statistiche" : "Episodi");
   const viste = useRef<HTMLDivElement>(null);
   const [aperti, setAperti] = useState(false);
   const quadro = useRef<HTMLDetailsElement>(null);
@@ -382,7 +382,7 @@ export function Cronaca() {
             ))}
           </div>
         )}
-        <div ref={viste} role="group" aria-label="Esplora la rassegna" className="cr-views">
+        <div id="statistiche" ref={viste} role="group" aria-label="Esplora la rassegna" className="cr-views">
           {([["Episodi", List], ["Statistiche", BarChart3], ["Mappa", MapPin]] as const).map(([label, Icon]) => (
             <button type="button" key={label} aria-pressed={vista === label}
               onClick={() => setVista(label)}>
@@ -390,7 +390,7 @@ export function Cronaca() {
             </button>
           ))}
         </div>
-        {vista === "Statistiche" && <Statistiche items={risultati} />}
+        {vista === "Statistiche" && <Statistiche items={risultati} fino={aggiornato} filtro={f.mese} />}
         {vista === "Mappa" && (
           <Suspense fallback={<p role="status">Caricamento della mappa…</p>}>
             <Mappa items={filtra(archivio, { ...f, luogo: "" })} selezione={f.luogo}
