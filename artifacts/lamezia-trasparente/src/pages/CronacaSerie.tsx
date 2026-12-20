@@ -147,7 +147,7 @@ export function CoperturaArchivi() {
       <p>Al {indice.al.split("-").reverse().join("/")} abbiamo esaminato titoli ed estratti di <strong>{totali("lette")} pubblicazioni</strong>.
         {" "}<strong>{totali("selezionate")}</strong> contengono riferimenti al territorio e parole del catalogo.
         La selezione automatica può includere repliche, fatti accaduti altrove e falsi positivi.
-        Questo quadro confronta tre archivi, indipendentemente dai filtri delle schede. LameziaTerme.it e il Lametino sono fonti integrative, escluse da questi grafici. Il mese in corso è parziale.</p>
+        Questo quadro confronta quattro archivi, indipendentemente dai filtri delle schede. Il Lametino è una fonte integrativa. Il suo indice riporta la data di modifica, perciò lo teniamo fuori dalle serie. Il mese in corso è parziale.</p>
       <div className="cr-series-controls">
         <label>Archivio da esplorare
           <select value={fonte} onChange={e => cambiaFonte(e.target.value)}>

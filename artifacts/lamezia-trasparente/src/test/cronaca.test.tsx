@@ -271,6 +271,27 @@ describe("Serie temporali della rassegna", () => {
     }
   });
 
+  it("riconcilia mesi, testate e conteggi tematici", async () => {
+    const { default: dati } = await import("@/data/cronacaSpoglio.json");
+    const viste = new Set<string>();
+    for (const r of dati.verifiche) {
+      const k = r.testata + "/" + r.mese;
+      expect(viste.has(k)).toBe(false);
+      viste.add(k);
+      expect(r.selezionate).toBeLessThanOrEqual(r.lette);
+      for (const n of Object.values(r.temi)) expect(n).toBeLessThanOrEqual(r.selezionate);
+      if (r.stato === "riscontro") expect(r.lette).toBe(r.attese);
+      if (r.stato === "vuoto") expect(r.lette).toBe(0);
+    }
+    for (const h of ["cityonelamezia.it", "www.lameziaterme.it", "www.corrieredellacalabria.it", "www.corrieredilamezia.it"]) {
+      for (const anno of [2025, 2026]) {
+        for (let m = 1; m <= 12; m++) {
+          expect(viste.has(h + "/" + anno + "-" + String(m).padStart(2, "0"))).toBe(true);
+        }
+      }
+    }
+  });
+
   it("aggiorna i grafici e mantiene separato lo spoglio", () => {
     render(<Cronaca />);
     fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));

@@ -47,6 +47,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-01",
+      "attese": 660,
+      "pagine": 7,
+      "lette": 660,
+      "selezionate": 25,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 1,
+        "stupefacenti": 2
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2025-02",
       "attese": 0,
@@ -92,6 +107,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-02",
+      "attese": 683,
+      "pagine": 7,
+      "lette": 683,
+      "selezionate": 17,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 2,
+        "stupefacenti": 4
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2025-03",
       "attese": 22,
@@ -132,6 +162,21 @@
       "errori": [],
       "temi": {
         "furti": 1,
+        "incendi": 1,
+        "stupefacenti": 2
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-03",
+      "attese": 751,
+      "pagine": 8,
+      "lette": 751,
+      "selezionate": 14,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 2,
         "incendi": 1,
         "stupefacenti": 2
       }
@@ -182,6 +227,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-04",
+      "attese": 786,
+      "pagine": 8,
+      "lette": 786,
+      "selezionate": 23,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 2,
+        "stupefacenti": 0
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2025-05",
       "attese": 203,
@@ -227,6 +287,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-05",
+      "attese": 856,
+      "pagine": 9,
+      "lette": 856,
+      "selezionate": 26,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 3,
+        "stupefacenti": 3
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2025-06",
       "attese": 245,
@@ -267,6 +342,21 @@
       "errori": [],
       "temi": {
         "furti": 2,
+        "incendi": 2,
+        "stupefacenti": 1
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-06",
+      "attese": 773,
+      "pagine": 8,
+      "lette": 773,
+      "selezionate": 26,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 3,
         "incendi": 2,
         "stupefacenti": 1
       }
@@ -317,6 +407,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-07",
+      "attese": 864,
+      "pagine": 9,
+      "lette": 864,
+      "selezionate": 19,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 7,
+        "stupefacenti": 1
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2025-08",
       "attese": 275,
@@ -353,6 +458,21 @@
       "pagine": 3,
       "lette": 209,
       "selezionate": 5,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 2
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-08",
+      "attese": 790,
+      "pagine": 8,
+      "lette": 790,
+      "selezionate": 12,
       "stato": "riscontro",
       "errori": [],
       "temi": {
@@ -407,6 +527,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-09",
+      "attese": 858,
+      "pagine": 9,
+      "lette": 858,
+      "selezionate": 4,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2025-10",
       "attese": 385,
@@ -448,6 +583,21 @@
       "temi": {
         "furti": 2,
         "incendi": 2,
+        "stupefacenti": 0
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-10",
+      "attese": 870,
+      "pagine": 9,
+      "lette": 870,
+      "selezionate": 24,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 5,
         "stupefacenti": 0
       }
     },
@@ -497,6 +647,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-11",
+      "attese": 845,
+      "pagine": 9,
+      "lette": 845,
+      "selezionate": 29,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 0,
+        "stupefacenti": 0
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2025-12",
       "attese": 434,
@@ -542,6 +707,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2025-12",
+      "attese": 861,
+      "pagine": 9,
+      "lette": 861,
+      "selezionate": 28,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 4,
+        "incendi": 5,
+        "stupefacenti": 4
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2026-01",
       "attese": 404,
@@ -583,6 +763,21 @@
       "temi": {
         "furti": 2,
         "incendi": 1,
+        "stupefacenti": 1
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-01",
+      "attese": 809,
+      "pagine": 9,
+      "lette": 809,
+      "selezionate": 18,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 3,
+        "incendi": 0,
         "stupefacenti": 1
       }
     },
@@ -632,6 +827,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-02",
+      "attese": 812,
+      "pagine": 9,
+      "lette": 812,
+      "selezionate": 23,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 2,
+        "stupefacenti": 3
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2026-03",
       "attese": 437,
@@ -674,6 +884,21 @@
         "furti": 0,
         "incendi": 0,
         "stupefacenti": 4
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-03",
+      "attese": 885,
+      "pagine": 9,
+      "lette": 885,
+      "selezionate": 18,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 0,
+        "stupefacenti": 3
       }
     },
     {
@@ -722,6 +947,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-04",
+      "attese": 861,
+      "pagine": 9,
+      "lette": 861,
+      "selezionate": 21,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 2,
+        "stupefacenti": 3
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2026-05",
       "attese": 496,
@@ -763,6 +1003,21 @@
       "temi": {
         "furti": 0,
         "incendi": 1,
+        "stupefacenti": 0
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-05",
+      "attese": 910,
+      "pagine": 10,
+      "lette": 910,
+      "selezionate": 16,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 4,
         "stupefacenti": 0
       }
     },
@@ -812,6 +1067,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-06",
+      "attese": 985,
+      "pagine": 10,
+      "lette": 985,
+      "selezionate": 29,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 2,
+        "incendi": 8,
+        "stupefacenti": 0
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2026-07",
       "attese": 494,
@@ -853,6 +1123,21 @@
       "temi": {
         "furti": 0,
         "incendi": 6,
+        "stupefacenti": 2
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-07",
+      "attese": 910,
+      "pagine": 10,
+      "lette": 910,
+      "selezionate": 24,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 12,
         "stupefacenti": 2
       }
     },
@@ -902,6 +1187,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-08",
+      "attese": 833,
+      "pagine": 9,
+      "lette": 833,
+      "selezionate": 9,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 2,
+        "stupefacenti": 1
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2026-09",
       "attese": 424,
@@ -944,6 +1244,21 @@
         "furti": 0,
         "incendi": 1,
         "stupefacenti": 2
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-09",
+      "attese": 882,
+      "pagine": 9,
+      "lette": 882,
+      "selezionate": 16,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 1,
+        "stupefacenti": 1
       }
     },
     {
@@ -992,6 +1307,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-10",
+      "attese": 944,
+      "pagine": 10,
+      "lette": 944,
+      "selezionate": 25,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 1,
+        "incendi": 3,
+        "stupefacenti": 2
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2026-11",
       "attese": 466,
@@ -1037,6 +1367,21 @@
       }
     },
     {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-11",
+      "attese": 905,
+      "pagine": 10,
+      "lette": 905,
+      "selezionate": 38,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 0,
+        "incendi": 1,
+        "stupefacenti": 3
+      }
+    },
+    {
       "testata": "cityonelamezia.it",
       "mese": "2026-12",
       "attese": 325,
@@ -1078,6 +1423,21 @@
       "temi": {
         "furti": 1,
         "incendi": 1,
+        "stupefacenti": 2
+      }
+    },
+    {
+      "testata": "www.lameziaterme.it",
+      "mese": "2026-12",
+      "attese": 653,
+      "pagine": 7,
+      "lette": 653,
+      "selezionate": 15,
+      "stato": "riscontro",
+      "errori": [],
+      "temi": {
+        "furti": 4,
+        "incendi": 0,
         "stupefacenti": 2
       }
     }
