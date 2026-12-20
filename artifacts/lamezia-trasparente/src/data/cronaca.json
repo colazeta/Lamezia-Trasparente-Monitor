@@ -1,0 +1,963 @@
+{
+  "catalogo": "5.0",
+  "schede": [
+    {
+      "codici": [
+        "T05"
+      ],
+      "evento": {
+        "event_id": "01a29329-9be6-7d9e-bf87-6573fff71445",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Furto in un’azienda vinicola",
+        "summary": "Le cronache riferiscono la sottrazione di denaro e attrezzi. Nella stessa notte è stato preso di mira anche un negozio vicino, descritto in una scheda distinta.",
+        "temporal": {
+          "start": "2026-01-11",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-7cb9-b350-c1ed3104d9f7",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-7456-9d69-845e29b71c2c",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/01/15/compie-un-furto-e-si-nasconde-in-un-cassonetto-dei-rifiuti-arrestato_a2c3a0d8-3292-473f-8ada-46f3c07e7f6e.html",
+            "published_at": "2026-01-15"
+          },
+          {
+            "source_id": "01a29329-9be6-7c35-85ae-6ed098875ec5",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-due-colpi-in-una-notte-ladri-sorpresi-dai-carabinieri-uno-si-nasconde-in-un-cassonetto-dei-rifiuti-e-viene-arrestato.html",
+            "published_at": "2026-01-15"
+          },
+          {
+            "source_id": "01a29329-9be6-7a47-a521-6c5732bceadd",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/01/15/furti-a-lamezia-i-carabinieri-sorprendono-i-ladri-arrestato-un-42enne-si-era-nascosto-in-un-cassonetto/",
+            "published_at": "2026-01-15"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "T05"
+      ],
+      "evento": {
+        "event_id": "01a29329-9be6-75ee-8fbf-fa53c3e0fecb",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Tentativo di ingresso in un negozio",
+        "summary": "Secondo la ricostruzione dei carabinieri, il tentativo di aprire un varco nel muro del negozio si è interrotto all’arrivo delle pattuglie. L’azione è collegata al furto nell’azienda vicina.",
+        "temporal": {
+          "start": "2026-01-11",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-7456-b99d-06e56795eaa2",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "attempted"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-7c35-85ae-6ed098875ec5",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-due-colpi-in-una-notte-ladri-sorpresi-dai-carabinieri-uno-si-nasconde-in-un-cassonetto-dei-rifiuti-e-viene-arrestato.html",
+            "published_at": "2026-01-15"
+          },
+          {
+            "source_id": "01a29329-9be6-7a47-a521-6c5732bceadd",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/01/15/furti-a-lamezia-i-carabinieri-sorprendono-i-ladri-arrestato-un-42enne-si-era-nascosto-in-un-cassonetto/",
+            "published_at": "2026-01-15"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "T01",
+        "I01"
+      ],
+      "evento": {
+        "event_id": "01a07b62-83e8-7f58-bd9d-3610452b3125",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Corona d’argento sottratta da un dipinto",
+        "summary": "Le fonti riferiscono anche danni al dipinto in cattedrale. Le due cronache indicano mattine diverse. L’intervallo comprende le due date possibili.",
+        "temporal": {
+          "start": "2026-01-29",
+          "end": "2026-01-30",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-7b19-bcb3-4ed6910b1ab3",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          },
+          {
+            "offence_instance_id": "01a29329-9be6-7cac-8fd2-2aea85e0b785",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-7f4d-9930-b5c5effd1fff",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-furto-sacrilego-in-cattedrale-rubata-corona-d-argento-da-immagine-gesu-bambino.html",
+            "published_at": "2026-01-29"
+          },
+          {
+            "source_id": "01a29329-9be6-75b3-8c81-5596a2e1969a",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/sito/notizie/cronaca/2026/01/30/furto-in-cattedrale-a-lamezia-rubata-corona-dargento-da-una-immagine-sacra_2c919166-5a2e-4225-bd7e-61dbf62c152d.html",
+            "published_at": "2026-01-30"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": true,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "D01"
+      ],
+      "evento": {
+        "event_id": "01a07a92-b898-7253-bdf8-5eef7b164544",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Sequestro di hashish dopo un controllo",
+        "summary": "Le cronache riferiscono che alla prima verifica è seguita una perquisizione con il ritrovamento di circa 280 grammi di hashish. I due passaggi appartengono allo stesso episodio.",
+        "temporal": {
+          "start": "2026-02-21",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-737e-88a7-969f331298b8",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-7db4-8dff-e23fdf09fef8",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-arrestato-18enne-con-280-grammi-hashish/",
+            "published_at": "2026-02-24"
+          },
+          {
+            "source_id": "01a29329-9be6-7e00-84a3-22a094e6c3b7",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-18enne-trovato-con-280-grammi-di-hashish-pronti-allo-spaccio-obbligo-di-dimora.html",
+            "published_at": "2026-02-24"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00",
+        "procedural_summary": "Il 23 febbraio il giudice ha convalidato l’arresto e disposto l’obbligo di dimora."
+      }
+    },
+    {
+      "codici": [
+        "J01"
+      ],
+      "evento": {
+        "event_id": "01a07ae7-4908-7254-ba23-7d47bd8c0296",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Mancato rientro dopo un permesso",
+        "summary": "Secondo le fonti, durante un controllo i carabinieri hanno rilevato il mancato rientro entro il termine previsto per la detenzione domiciliare. La scheda riguarda il secondo dei due casi descritti negli articoli.",
+        "temporal": {
+          "start": "2026-03-06",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-7271-a8bd-a7c4f0949792",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-736b-bb69-4ac5a6fe1683",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/ultimora/lamezia-due-arresti-dei-carabinieri-violazione-prescrizioni-per-36enne-ai-domiciliari-ed-evasione-di-un-30enne-in-detenzione-domiciliare.html",
+            "published_at": "2026-03-13"
+          },
+          {
+            "source_id": "01a29329-9be6-7327-abd8-4c8df86480f5",
+            "source_type": "press_secondary",
+            "url": "https://cn24tv.it/news/i-domiciliari-non-li-fermano-uno-fuori-a-chiacchierare-e-laltro-se-ne-va-dai-parenti/",
+            "published_at": "2026-03-13"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00",
+        "procedural_summary": "Il 7 marzo il giudice ha convalidato l’arresto e ripristinato la misura precedente."
+      }
+    },
+    {
+      "codici": [
+        "D01"
+      ],
+      "evento": {
+        "event_id": "01a07a15-0cb8-7a2f-8187-6aa249103d8e",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Hashish rinvenuto durante una perquisizione",
+        "summary": "Gli articoli riferiscono il sequestro di circa 53 grammi di hashish e di un bilancino. La classificazione riguarda il ritrovamento della sostanza.",
+        "temporal": {
+          "start": "2026-03-13",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-7ba1-b441-88b5b0a63021",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-72c5-9842-819a332b2ed1",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-19enne-arrestato-con-oltre-50-grammi-di-hashish-droga-era-pronta-per-lo-spaccio.html",
+            "published_at": "2026-03-17"
+          },
+          {
+            "source_id": "01a29329-9be6-7836-bc2b-03ab34d700f2",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/03/17/spaccio-di-droga-19enne-arresto-a-lamezia-terme/",
+            "published_at": "2026-03-17"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00",
+        "procedural_summary": "Il 14 marzo il giudice ha convalidato l’arresto senza disporre altre misure cautelari."
+      }
+    },
+    {
+      "codici": [
+        "E01"
+      ],
+      "evento": {
+        "event_id": "01a29329-9be6-75f0-9b3a-308762017021",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Trasporto di rifiuti speciali su un autocarro",
+        "summary": "I carabinieri hanno segnalato un trasporto che secondo le fonti era privo di autorizzazione. L’intervallo corrisponde alla settimana precedente l’articolo del 3 aprile. Il giorno esatto resta da verificare.",
+        "temporal": {
+          "start": "2026-03-23",
+          "end": "2026-03-29",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-7f19-9f4a-a3a87cf85ca4",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-74a4-bf3a-d8e592140bc8",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/04/03/trasportava-rifiuti-speciali-senza-autorizzazione-denunciato_1e583653-b937-4731-a651-9bb15efd1519.html",
+            "published_at": "2026-04-03"
+          },
+          {
+            "source_id": "01a29329-9be6-71ff-8380-42a5ff3264fe",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-sorpreso-alla-guida-di-un-automezzo-carico-di-rifiuti-speciali-sequestrata-una-tonnellata-di-materiale-ferroso.html",
+            "published_at": "2026-04-03"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "E03"
+      ],
+      "evento": {
+        "event_id": "01a09ffc-30a0-7079-8b81-533fd9a2b267",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "continuous_episode",
+        "title": "Reflui nei canali che confluiscono nel Cantagalli",
+        "summary": "A Sant’Eufemia i controlli hanno rilevato reflui fognari diretti verso il torrente. La data indica il riscontro e il sequestro dell’area. L’inizio dello sversamento resta incerto.",
+        "temporal": {
+          "start": "2026-04-01",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-7e29-91f7-6ee8d5586931",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-7699-a801-fc55f6957430",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/04/03/lamezia-terme-sequestrata-unarea-con-scarichi-fognari_6699f958-4074-4eea-977c-d4ebdbd1b393.html",
+            "published_at": "2026-04-03"
+          },
+          {
+            "source_id": "01a29329-9be6-7901-8d1c-5ff9d30e9a4b",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-scarichi-fognari-che-confluivano-nel-torrente-cantagalli-sequestrata-area-di-60-mq-a-sant-eufemia.html",
+            "published_at": "2026-04-03"
+          },
+          {
+            "source_id": "01a29329-9be6-78df-8260-107b63b79082",
+            "source_type": "press_secondary",
+            "url": "https://cn24tv.it/news/sversamento-di-reflui-a-lamezia-terme-sequestrata-unarea-a-santeufemia/",
+            "published_at": "2026-04-03"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "V01"
+      ],
+      "evento": {
+        "event_id": "01a07b10-6860-7431-854a-a286a3639417",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Aggressione nel parcheggio dell’aeroporto",
+        "summary": "Le fonti riferiscono un ferimento con arma da taglio. Le indagini riportate riguardano la dinamica dell’aggressione e l’identificazione di chi ha colpito.",
+        "temporal": {
+          "start": "2026-05-20",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-72eb-9f37-53381a09eac9",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-7230-8a18-729333913834",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/05/20/pilota-canadair-accoltellato-davanti-allaeroporto-di-lamezia-terme_fb22d5c3-c9ad-4eae-a89c-6bda983cbe88.html",
+            "published_at": "2026-05-20"
+          },
+          {
+            "source_id": "01a29329-9be6-7762-b888-3e958eb282e4",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-pilota-canadair-accoltellato-allaeroporto-aggressore-in-fuga.html",
+            "published_at": "2026-05-20"
+          },
+          {
+            "source_id": "01a29329-9be6-79a0-9fb1-b7f7f74a0afe",
+            "source_type": "press_secondary",
+            "url": "https://www.lacnews24.it/cronaca/dimesso-il-pilota-aggredito-allaeroporto-di-lamezia-non-conosceva-laggressore-e-giallo-sul-movente-jbd79x5c",
+            "published_at": "2026-05-21"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "T08",
+        "E03"
+      ],
+      "evento": {
+        "event_id": "01a294b1-8a0a-75c7-b8c2-74a41e4f9a7e",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "continuous_episode",
+        "title": "Coltivazioni su un’area del demanio marittimo",
+        "summary": "Durante i controlli del 7 e 8 luglio sul litorale di Lamezia, il gruppo interforze ha rilevato coltivazioni su circa 26.000 m² di demanio. Le contestazioni riguardano l’occupazione senza titolo e i vincoli paesaggistici. Le date indicano il sopralluogo. Non è noto quando sia iniziata la coltivazione.",
+        "temporal": {
+          "start": "2026-07-07",
+          "end": "2026-07-08",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294b1-8a0a-75d2-b70e-82b9e6bc3d1f",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          },
+          {
+            "offence_instance_id": "01a294b1-8a0a-78de-ad10-fb4791005e92",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294b1-8a0a-7035-9c90-28dfd531da78",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/07/15/occupata-abusivamente-per-coltivare-cipolle-sequestrata-unarea-da-26-mila-metri-quadrati-a-lamezia-terme/",
+            "published_at": "2026-07-15"
+          },
+          {
+            "source_id": "01a294b1-8a0a-710a-a9e0-0b913a1f75db",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-sequestrati-26mila-metri-quadrati-area-demaniale-coltivati-cipolle/",
+            "published_at": "2026-07-15"
+          },
+          {
+            "source_id": "01a294b1-8a0a-7255-96e3-cfda521f3c5a",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/07/15/lamezia-controlli-interforze-sul-litorale-lametino-sequestro-di-un-terreno-demaniale-adibito-a-coltivazione/",
+            "published_at": "2026-07-15"
+          },
+          {
+            "source_id": "01a294b1-8a0a-729f-8877-2499e7c26026",
+            "source_type": "press_secondary",
+            "url": "https://www.lacnews24.it/cronaca/lamezia-terme-sequestrati-26mila-metri-quadrati-di-demanio-marittimo-occupati-abusivamente-da-unazienda-agricola-j66i2u4b",
+            "published_at": "2026-07-15"
+          }
+        ],
+        "quality": {
+          "source_count": 4,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:23:12+00:00",
+        "procedural_summary": "Il 14 luglio il giudice ha convalidato il sequestro preventivo dell’area."
+      }
+    },
+    {
+      "codici": [
+        "I02"
+      ],
+      "evento": {
+        "event_id": "01a078d8-e720-7bf3-881a-e74bbfa02828",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Auto incendiata in un piazzale",
+        "summary": "Le cronache riferiscono di un incendio nella notte fra agosto e settembre e di accertamenti su una possibile origine dolosa. Le fonti non permettono di stabilire il movente.",
+        "temporal": {
+          "start": "2026-08-31",
+          "end": "2026-09-01",
+          "precision": "bounded_interval"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-75a0-889c-b8bf45e25b79",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-72a6-a451-f9febf37e910",
+            "source_type": "press_secondary",
+            "url": "https://www.radioazzurra.news/lamezia-terme-auto-incendiata-nella-notte-in-una-concessionaria-indaga-la-polizia/",
+            "published_at": "2026-09-01"
+          },
+          {
+            "source_id": "01a29329-9be6-73d3-92a7-a8682ea986aa",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2026/09/01/lamezia-incendiata-nella-notte-automobile-sosta-nel-cortile-di-una-concessionaria-in-via-del-progresso/",
+            "published_at": "2026-09-01"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "T02"
+      ],
+      "evento": {
+        "event_id": "01a29329-9be6-7ee7-8678-8744b7f4cf9c",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Sottrazione di denaro e oggetti in oro in casa",
+        "summary": "Le cronache riportano che alcune persone si sarebbero presentate come appartenenti alle forze dell’ordine. Il furto è stato denunciato ai carabinieri.",
+        "temporal": {
+          "start": "2026-10-15",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-7659-9a02-65ace8f6500f",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-797f-b2a6-6e372a0bdad2",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-furto-in-pieno-giorno-in-unabitazione-di-via-dei-bizantini-rubati-oro-e-denaro.html",
+            "published_at": "2026-10-16"
+          },
+          {
+            "source_id": "01a29329-9be6-782a-924c-82016b9a3aa5",
+            "source_type": "press_secondary",
+            "url": "https://www.soveratoweb.com/ennesimo-furto-in-abitazione-finti-carabinieri-raggirano-unanziana-rubando-soldi-e-oro/",
+            "published_at": "2026-10-17"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "I01"
+      ],
+      "evento": {
+        "event_id": "01a29329-9be6-7d5e-91d6-aef205a55214",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Pneumatici danneggiati su due auto in sosta",
+        "summary": "Le fonti descrivono un unico intervento a Sambiase per i danni a due vetture. I carabinieri hanno acquisito le registrazioni delle telecamere e segnalato il caso alla procura.",
+        "temporal": {
+          "start": "2026-11-04",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-7106-8fb4-f804025d2619",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-766c-a5b0-7ed5727d2a01",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/11/04/raid-vandalico-contro-auto-in-sosta-a-lamezia-terme-denunciato_53cbece1-6456-45ae-8d19-64920f6bf2c0.html",
+            "published_at": "2026-11-04"
+          },
+          {
+            "source_id": "01a29329-9be6-78d3-b317-134a2d0e01c8",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2026_11_04/lamezia-atti-vandalici-contro-auto-in-sosta-una-denuncia_68053/",
+            "published_at": "2026-11-04"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "T02",
+        "V01"
+      ],
+      "evento": {
+        "event_id": "01a29329-9be6-7da6-910f-cb4237f4e59e",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Tentativo di furto in casa e aggressione",
+        "summary": "Secondo le cronache, durante il tentativo di furto una persona è rimasta ferita. Le due condotte sono riferite allo stesso episodio.",
+        "temporal": {
+          "start": "2026-12-03",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-7bad-8d34-a39729a24655",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "attempted"
+          },
+          {
+            "offence_instance_id": "01a29329-9be6-7835-81d1-e0a9dde57b12",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-77fb-8b96-c95b628f78d9",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-ladri-sorpresi-in-casa-aggrediscono-proprietario-che-finisce-in-ospedale-indaga-la-polizia.html",
+            "published_at": "2026-12-03"
+          },
+          {
+            "source_id": "01a29329-9be6-7f0e-acb3-27a14851a367",
+            "source_type": "press_secondary",
+            "url": "https://www.lacnews24.it/cronaca/lamezia-aggredito-in-casa-dai-ladri-finisce-al-pronto-soccorso-e-allarme-furti-in-citta-yd6hxs71",
+            "published_at": "2026-12-04"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "R02"
+      ],
+      "evento": {
+        "event_id": "01a29329-9be6-708b-8ef4-f8ec6c737047",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Rapina in una farmacia del centro",
+        "summary": "Le fonti riferiscono che una persona armata ha minacciato il personale e si è allontanata con l’incasso. Le immagini descritte il giorno seguente riguardano la stessa rapina.",
+        "temporal": {
+          "start": "2026-12-05",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29329-9be6-732a-9c17-02a30ca390e5",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29329-9be6-7266-b8df-b0b9bf866317",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/calabria/notizie/2026/12/05/rapina-a-mano-armata-in-una-farmacia-del-centro-a-lamezia-terme_fc532470-c9aa-4cd2-820a-5dce07d96939.html",
+            "published_at": "2026-12-05"
+          },
+          {
+            "source_id": "01a29329-9be6-7406-bad6-c9a3d21c7722",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-rapina-a-mano-armata-alla-farmacia-furci-indagini.html",
+            "published_at": "2026-12-05"
+          },
+          {
+            "source_id": "01a29329-9be6-76f3-bd9b-b67d9a6cc71d",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2026/12/06/irruzione-nella-farmacia-di-lamezia-il-volto-coperto-la-pistola-e-la-paura-dei-clienti-cosi-ha-agito-il-rapinatore-video/",
+            "published_at": "2026-12-06"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T11:15:07+00:00"
+      }
+    },
+    {
+      "codici": [
+        "G01"
+      ],
+      "evento": {
+        "event_id": "01a294b1-8a0b-7d95-b22a-1a738ac5dc51",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "continuous_episode",
+        "title": "False comunicazioni di polizia alle gioiellerie",
+        "summary": "Il 10 dicembre la Questura di Catanzaro ha segnalato una campagna di email fraudolente in corso a Lamezia Terme. I messaggi simulavano atti di polizia giudiziaria. La data si riferisce alla segnalazione. Le fonti non precisano il numero degli invii né riportano perdite economiche.",
+        "temporal": {
+          "start": "2026-12-10",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a294b1-8a0b-7aa5-af14-33037ad7045f",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "unknown"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a294b1-8a0b-7309-8a29-2ea143909d51",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2026_12_10/lamezia-terme-false-e-mail-a-nome-della-polizia-di-stato-nel-mirino-le-gioiellerie-lallarme-della-questura_69074/",
+            "published_at": "2026-12-10"
+          },
+          {
+            "source_id": "01a294b1-8a0b-7461-95d0-55dbda14781c",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-false-email-alle-gioiellerie-truffatori-si-spacciano-per-la-polizia.html",
+            "published_at": "2026-12-10"
+          }
+        ],
+        "quality": {
+          "source_count": 2,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T18:23:12+00:00"
+      }
+    }
+  ]
+}

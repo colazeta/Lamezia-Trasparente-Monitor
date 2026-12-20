@@ -1702,6 +1702,23 @@ try {
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
+  const chronicle = ".cr-entry .cr-sources summary";
+  await request(session + "/url", "POST", { url: app + "/cronaca/" });
+  await until("Chronicle on mobile", () => has(chronicle));
+  await checkLayout(".cr-toggle");
+  await checkLayout(".cr-query input");
+  await tap(".cr-toggle");
+  await until("Open mobile filters", () => has('.cr-toggle[aria-expanded="true"]'));
+  await checkLayout("#cr-options select");
+  await tap(".cr-toggle");
+  await until("Close mobile filters", () => has('.cr-toggle[aria-expanded="false"]'));
+  await checkLayout(chronicle);
+  await tap(chronicle);
+  await until("Multiple original publications on mobile", () => run(`
+    return document.querySelectorAll('.cr-sources[open] a[href^="https://"]').length >= 2 &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `));
+  console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
 
   await request(`${session}/url`, "POST", { url: app + "/contratti/" });
   const contractSearch = "#contratti-copia-query";
@@ -1890,6 +1907,18 @@ try {
     !new URL(await request(session + "/url")).searchParams.has("dataset") &&
     await has("#opendata-open-lamezia-climate-daily"));
   console.log("Desktop Chrome: precipitation layout, daily/monthly controls, shared dataset refresh and return to catalog.");
+
+  await request(session + "/url", "POST", { url: app + "/cronaca/" });
+  await until("Chronicle on desktop", () => has(chronicle));
+  await clickDesktop(".cr-catalogue > summary");
+  await until("Full chronicle catalogue and desktop filters", () => run(`
+    const mast = document.querySelector(".cr-mast img");
+    return mast?.naturalWidth > 0 && innerWidth >= 1200 &&
+      document.querySelectorAll(".cr-catalogue[open] button").length === 69 &&
+      document.querySelector("#cr-options select").getBoundingClientRect().width > 0 &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `));
+  console.log("Desktop Chrome: Cronaca artwork, catalogue and filters without horizontal overflow.");
 
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});

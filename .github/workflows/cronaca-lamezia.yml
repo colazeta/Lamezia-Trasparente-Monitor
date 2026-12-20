@@ -1,0 +1,43 @@
+name: Cronaca di Lamezia · controllo fonti
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cronaca-lamezia.yml"
+      - "scripts/cronaca/**"
+      - "artifacts/lamezia-trasparente/src/data/cronaca*.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cronaca-lamezia
+  cancel-in-progress: false
+
+jobs:
+  spoglio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/cronaca
+            artifacts/lamezia-trasparente/src/data/cronaca.json
+            artifacts/lamezia-trasparente/src/data/cronacaCatalogo.json
+          sparse-checkout-cone-mode: false
+      - name: Controlla i feed e conserva solo gli indici di ricerca
+        run: python3 scripts/cronaca/registro.py --indice > "$RUNNER_TEMP/indice.json"
+      - name: Conserva anche gli esiti di copertura parziale
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cronaca-indice
+          path: ${{ runner.temp }}/indice.json
+          if-no-files-found: error
+          retention-days: 14
