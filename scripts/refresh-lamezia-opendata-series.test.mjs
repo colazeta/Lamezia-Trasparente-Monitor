@@ -120,10 +120,10 @@ test("permits verified municipal output while checking only stored airport data"
     "Copia pubblicata verificata; nuovi mesi inseriti dopo verifica della fonte");
   assert.equal(result.states[demographic], "checked");
   assert.equal(independentBuild.get(istatTrend).source_url, "https://demo.istat.it/");
-  assert.deepEqual(independentBuild.get(istatTrend).source_links, [{
-    label: "Estratto dei residenti · IstatData",
-    url: JSON.parse(f.read(residentsReference)).sourceUrl,
-  }]);
+  assert.deepEqual(independentBuild.get(istatTrend).source_links, [
+    { label: "Fonte ufficiale", url: "https://demo.istat.it/" },
+    { label: "Estratto dei residenti · IstatData", url: JSON.parse(f.read(residentsReference)).sourceUrl },
+  ]);
   const latest = JSON.parse(f.read(residentsReference)).observations.reduce(
     (newest, observation) => observation.year > newest.year ? observation : newest,
   );

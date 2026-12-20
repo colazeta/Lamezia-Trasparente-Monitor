@@ -62,6 +62,10 @@
       "source_url": "https://demo.istat.it/",
       "source_links": [
         {
+          "label": "Fonte ufficiale",
+          "url": "https://demo.istat.it/"
+        },
+        {
           "label": "Estratto dei residenti · IstatData",
           "url": "https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99"
         }

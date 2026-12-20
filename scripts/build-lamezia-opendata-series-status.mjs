@@ -79,6 +79,7 @@ async function main() {
         source: "ISTAT - Demo e servizi SDMX",
         sourceUrl: "https://demo.istat.it/",
         sourceLinks: [
+          { label: "Fonte ufficiale", url: "https://demo.istat.it/" },
           { label: "Estratto dei residenti · IstatData", url: residentsReference.sourceUrl },
         ],
         latestObservation: residentsReferenceDate,
