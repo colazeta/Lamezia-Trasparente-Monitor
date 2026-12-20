@@ -1,5 +1,16 @@
-import { useState } from "react";
-import { ArrowUpRight, ChevronDown, Search } from "lucide-react";
+import { useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BookOpen,
+  CalendarDays,
+  ChevronDown,
+  Info,
+  Newspaper,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
 import { Link } from "wouter";
 import {
   archivio,
@@ -11,6 +22,7 @@ import {
   vuoti,
   type Episodio,
 } from "@/lib/cronaca";
+import { withPublicBasePath } from "@/lib/publicBasePath";
 import "./cronaca.css";
 
 const giorno = new Intl.DateTimeFormat("it-IT", {
@@ -26,6 +38,64 @@ const mese = new Intl.DateTimeFormat("it-IT", {
 });
 const data = (iso: string) => giorno.format(new Date(iso));
 const vociPerPagina = 15;
+const numeri = new Map<string, number>();
+for (const item of archivio ?? []) {
+  for (const voce of item.tipi) {
+    numeri.set(voce.codice, (numeri.get(voce.codice) ?? 0) + 1);
+  }
+}
+
+function Catalogo({ scegli }: { scegli: (codice: string) => void }) {
+  const pannello = useRef<HTMLDetailsElement>(null);
+  return (
+    <details className="cr-catalogue" ref={pannello}>
+      <summary>
+        <BookOpen size={17} aria-hidden="true" /> Sfoglia il catalogo{" "}
+        <ChevronDown size={16} aria-hidden="true" />
+      </summary>
+      <p>
+        Le {voci.length} tipologie sono raccolte in {famiglie.length} famiglie.
+        Seleziona una voce per cercarla nell’intero archivio. Il numero indica
+        le schede disponibili. Uno stesso episodio può rientrare in più voci.
+      </p>
+      <div className="cr-families">
+        {famiglie.map((nome) => (
+          <details key={nome}>
+            <summary>
+              {nome}
+              <ChevronDown size={16} aria-hidden="true" />
+            </summary>
+            {voci
+              .filter((v) => v.famiglia === nome)
+              .map((v) => {
+                const totale = numeri.get(v.codice) ?? 0;
+                return (
+                  <button
+                    type="button"
+                    key={v.codice}
+                    onClick={() => {
+                      if (pannello.current) pannello.current.open = false;
+                      scegli(v.codice);
+                    }}
+                  >
+                    <b>{v.codice}</b>
+                    <span>{v.tipologia}</span>
+                    <span>
+                      {totale}
+                      <span className="sr-only">
+                        {" "}
+                        {totale === 1 ? "scheda" : "schede"}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+          </details>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 function Scheda({ item }: { item: Episodio }) {
   const { temporal, quality } = item;
@@ -33,12 +103,14 @@ function Scheda({ item }: { item: Episodio }) {
     <article className="cr-entry" id={"fatto-" + item.event_id}>
       <div className="cr-date">
         <time dateTime={temporal.start}>
-          {temporal.end
-            ? giorno.formatRange(
-                new Date(temporal.start),
-                new Date(temporal.end),
-              )
-            : data(temporal.start)}
+          {temporal.end ? (
+            giorno.formatRange(new Date(temporal.start), new Date(temporal.end))
+          ) : (
+            <>
+              <b>{Number(temporal.start.slice(-2))}</b>{" "}
+              {mese.format(new Date(temporal.start))}
+            </>
+          )}
         </time>
         {temporal.end && (
           <small>
@@ -67,7 +139,9 @@ function Scheda({ item }: { item: Episodio }) {
       </div>
       <details className="cr-sources">
         <summary>
-          {item.sources.length} articoli{" "}
+          <Newspaper size={17} aria-hidden="true" />
+          {item.sources.length} articoli
+          <span className="sr-only"> per {item.title}</span>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         <ul>
@@ -89,6 +163,8 @@ function Scheda({ item }: { item: Episodio }) {
 
 export function Cronaca() {
   const [f, setFiltri] = useState(vuoti);
+  const [aperti, setAperti] = useState(false);
+  const filtri = useRef<HTMLElement>(null);
   const [limite, setLimite] = useState(vociPerPagina);
   function modifica(patch: Partial<typeof vuoti>) {
     setFiltri({ ...f, ...patch });
@@ -114,169 +190,248 @@ export function Cronaca() {
     .map((e) => e.updated_at)
     .sort()
     .at(-1)!;
+  const attivi = [
+    {
+      key: "mese",
+      label:
+        f.mese === "intervallo"
+          ? "Tra più mesi"
+          : f.mese && mese.format(new Date(f.mese + "-01")),
+    },
+    { key: "famiglia", label: f.famiglia },
+    { key: "tipo", label: voci.find((v) => v.codice === f.tipo)?.tipologia },
+    { key: "fonte", label: f.fonte },
+  ].filter((filtro) => filtro.label);
   return (
-    <div className="civic-wrap cr-page">
-      <header>
-        <div className="cr-top">
-          <Link href="/legalita">Legalità e memoria</Link>
-          <span>
-            Ultima revisione{" "}
-            <time dateTime={aggiornato}>{data(aggiornato)}</time>
-          </span>
-        </div>
-        <h1 className="civic-title">Cronaca di Lamezia</h1>
-        <p className="civic-intro-text">
-          Dal 1° gennaio 2026 raccogliamo le notizie sui fatti avvenuti a
-          Lamezia Terme. Ogni scheda riunisce gli articoli che raccontano lo
-          stesso episodio.
-        </p>
-        <p className="cr-note">
-          <strong>La raccolta è parziale.</strong> Le notizie dipendono dalla
-          copertura della stampa. I conteggi descrivono l’archivio e non
-          misurano la criminalità. Le ipotesi e le misure cautelari non
-          accertano responsabilità.
-        </p>
-      </header>
-      <section aria-label="Filtri della rassegna" className="cr-filters">
-        <label className="cr-query">
-          Cerca nell’archivio
-          <span>
-            <Search size={18} aria-hidden="true" />
-            <input
-              type="search"
-              value={f.q}
-              placeholder="Parola o codice"
-              onChange={(e) => modifica({ q: e.target.value })}
-            />
-          </span>
-        </label>
-        <label>
-          Periodo del fatto
-          <select
-            value={f.mese}
-            onChange={(e) => modifica({ mese: e.target.value })}
-          >
-            <option value="">Tutti i periodi</option>
-            {periodi
-              .filter((p) => p !== "intervallo")
-              .sort()
-              .reverse()
-              .map((p) => (
-                <option key={p} value={p}>
-                  {mese.format(new Date(p + "-01"))}
-                </option>
-              ))}
-            {periodi.includes("intervallo") && (
-              <option value="intervallo">Tra più mesi</option>
-            )}
-          </select>
-        </label>
-        <label>
-          Famiglia
-          <select
-            value={f.famiglia}
-            onChange={(e) => modifica({ famiglia: e.target.value, tipo: "" })}
-          >
-            <option value="">Tutte le famiglie</option>
-            {famiglie.map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Tipologia
-          <select
-            value={f.tipo}
-            onChange={(e) => modifica({ tipo: e.target.value })}
-          >
-            <option value="">Tutte le tipologie</option>
-            {famiglie
-              .filter((v) => !f.famiglia || v === f.famiglia)
-              .map((v) => (
-                <optgroup label={v} key={v}>
-                  {voci
-                    .filter((t) => t.famiglia === v)
-                    .map((t) => (
-                      <option key={t.codice} value={t.codice}>
-                        {t.codice} · {t.tipologia}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-          </select>
-        </label>
-        <label>
-          Testata
-          <select
-            value={f.fonte}
-            onChange={(e) => modifica({ fonte: e.target.value })}
-          >
-            <option value="">Tutte le testate</option>
-            {testate.map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
-        </label>
-      </section>
-      <details className="cr-method">
-        <summary>Come leggere date, fonti e {voci.length} tipologie</summary>
-        <p>
-          Il catalogo di ricerca raggruppa le tipologie in {famiglie.length}{" "}
-          famiglie. Una scheda può avere più codici descrittivi. Nessun codice
-          equivale a una qualificazione giudiziaria. Un articolo può documentare
-          più azioni distinte e più testate possono riprendere lo stesso
-          comunicato.
-        </p>
-        <p>
-          Le schede seguono la data del fatto o del riscontro indicato. Gli
-          intervalli a cavallo di due mesi compaiono solo in «Tra più mesi» e
-          nella vista completa. I periodi assenti dal filtro sono privi di
-          schede. Le date accanto alle testate indicano la pubblicazione.
-        </p>
-        <p>
-          Il filtro per testata seleziona le schede che la citano e conserva gli
-          altri articoli. Tralasciamo nomi, indirizzi e punti sulla mappa. Per
-          segnalare sviluppi o chiedere una rettifica usa i{" "}
-          <Link href="/contatti">contatti del progetto</Link>.
-        </p>
-      </details>
-      <section aria-labelledby="cr-list">
-        <div className="cr-result">
-          <h2 id="cr-list" aria-live="polite" aria-atomic="true">
-            {risultati.length} {risultati.length === 1 ? "episodio" : "episodi"}
-            <span>
-              {" "}
-              · {n} {n === 1 ? "articolo" : "articoli"}{" "}
-              {n === 1 ? "collegato" : "distinti"}
-            </span>
-          </h2>
-          <button
-            type="button"
-            onClick={() => modifica(vuoti)}
-            disabled={!Object.values(f).some(Boolean)}
-          >
-            Azzera filtri
-          </button>
-        </div>
-        {risultati.length === 0 && (
-          <p className="cr-empty">
-            Nessuna scheda corrisponde alla ricerca. Prova a togliere un filtro
-            o a cambiare parola.
+    <div className="cr-page">
+      <header className="cr-mast">
+        <img
+          src={withPublicBasePath("/lamezia-incisione.webp")}
+          width={1961}
+          height={802}
+          alt=""
+        />
+        <div className="civic-wrap">
+          <Link className="cr-back" href="/legalita">
+            <ArrowLeft size={16} aria-hidden="true" /> Legalità e memoria
+          </Link>
+          <h1 className="civic-title">Cronaca di Lamezia</h1>
+          <p className="civic-intro-text">
+            I fatti raccontati dalla stampa a Lamezia Terme dal 1° gennaio 2026.
+            Per ogni episodio puoi confrontare gli articoli e seguirne gli
+            sviluppi.
           </p>
-        )}
-        {risultati.slice(0, limite).map((e) => (
-          <Scheda key={e.event_id} item={e} />
-        ))}
-        {risultati.length > limite && (
+          <p className="cr-revision">
+            <CalendarDays size={15} aria-hidden="true" /> Ultima revisione{" "}
+            <time dateTime={aggiornato}>{data(aggiornato)}</time>
+          </p>
+        </div>
+      </header>
+      <div className="civic-wrap">
+        <div className="cr-intro">
+          <p className="cr-note">
+            <Info size={17} aria-hidden="true" />
+            <span>
+              La raccolta è parziale. I conteggi dipendono dalla copertura della
+              stampa e non misurano la criminalità. Le ipotesi e le misure
+              cautelari non accertano responsabilità.
+            </span>
+          </p>
+          <Catalogo
+            scegli={(tipo) => {
+              modifica({ ...vuoti, tipo });
+              filtri.current?.focus({ preventScroll: true });
+              filtri.current?.scrollIntoView?.({ block: "start" });
+            }}
+          />
+        </div>
+        <section
+          tabIndex={-1}
+          ref={filtri}
+          aria-label="Filtri della rassegna"
+          className="cr-filters"
+        >
+          <label className="cr-query">
+            <span className="cr-query-name">Cerca nell’archivio</span>
+            <span className="cr-field">
+              <Search size={18} aria-hidden="true" />
+              <input
+                type="search"
+                value={f.q}
+                placeholder="Parola o codice"
+                onChange={(e) => modifica({ q: e.target.value })}
+              />
+            </span>
+          </label>
           <button
-            className="cr-more"
             type="button"
-            onClick={() => setLimite(limite + vociPerPagina)}
+            className="cr-toggle"
+            aria-expanded={aperti}
+            aria-controls="cr-options"
+            onClick={() => setAperti(!aperti)}
           >
-            Mostra altri episodi
+            <SlidersHorizontal size={17} aria-hidden="true" />
+            Filtri{attivi.length > 0 && " (" + attivi.length + ")"}
           </button>
+          <div id="cr-options" className="cr-options" data-open={aperti}>
+            <label>
+              Periodo del fatto
+              <select
+                value={f.mese}
+                onChange={(e) => modifica({ mese: e.target.value })}
+              >
+                <option value="">Tutti i periodi</option>
+                {periodi
+                  .filter((p) => p !== "intervallo")
+                  .sort()
+                  .reverse()
+                  .map((p) => (
+                    <option key={p} value={p}>
+                      {mese.format(new Date(p + "-01"))}
+                    </option>
+                  ))}
+                {periodi.includes("intervallo") && (
+                  <option value="intervallo">Tra più mesi</option>
+                )}
+              </select>
+            </label>
+            <label>
+              Famiglia
+              <select
+                value={f.famiglia}
+                onChange={(e) =>
+                  modifica({ famiglia: e.target.value, tipo: "" })
+                }
+              >
+                <option value="">Tutte le famiglie</option>
+                {famiglie.map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Tipologia
+              <select
+                value={f.tipo}
+                onChange={(e) => modifica({ tipo: e.target.value })}
+              >
+                <option value="">Tutte le tipologie</option>
+                {famiglie
+                  .filter((v) => !f.famiglia || v === f.famiglia)
+                  .map((v) => (
+                    <optgroup label={v} key={v}>
+                      {voci
+                        .filter((t) => t.famiglia === v)
+                        .map((t) => (
+                          <option key={t.codice} value={t.codice}>
+                            {t.codice} · {t.tipologia}
+                          </option>
+                        ))}
+                    </optgroup>
+                  ))}
+              </select>
+            </label>
+            <label>
+              Testata
+              <select
+                value={f.fonte}
+                onChange={(e) => modifica({ fonte: e.target.value })}
+              >
+                <option value="">Tutte le testate</option>
+                {testate.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </section>
+        {attivi.length > 0 && (
+          <div className="cr-active">
+            {attivi.map(({ key, label }) => (
+              <button
+                type="button"
+                key={key}
+                aria-label={"Rimuovi filtro " + label}
+                onClick={() => {
+                  modifica({ [key]: "" });
+                  filtri.current?.focus({ preventScroll: true });
+                }}
+              >
+                {label}
+                <X size={15} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
         )}
-      </section>
+        <details className="cr-method">
+          <summary>Come leggere le schede</summary>
+          <p>
+            Il catalogo di ricerca raggruppa le tipologie in {famiglie.length}{" "}
+            famiglie. Una scheda può avere più codici descrittivi. Nessun codice
+            equivale a una qualificazione giudiziaria. Un articolo può
+            documentare più azioni distinte e più testate possono riprendere lo
+            stesso comunicato.
+          </p>
+          <p>
+            Le schede seguono la data del fatto o del riscontro indicato. Gli
+            intervalli a cavallo di due mesi compaiono solo in «Tra più mesi» e
+            nella vista completa. I periodi assenti dal filtro sono privi di
+            schede. Le date accanto alle testate indicano la pubblicazione.
+          </p>
+          <p>
+            Il filtro per testata seleziona le schede che la citano e conserva
+            gli altri articoli. Tralasciamo nomi, indirizzi e punti sulla mappa.
+            Per segnalare sviluppi o chiedere una rettifica usa i{" "}
+            <Link href="/contatti">contatti del progetto</Link>.
+          </p>
+        </details>
+        <section aria-labelledby="cr-list">
+          <div className="cr-result">
+            <h2 id="cr-list" aria-live="polite" aria-atomic="true">
+              {risultati.length}{" "}
+              {risultati.length === 1 ? "episodio" : "episodi"}
+              <span>
+                {" "}
+                · {n} {n === 1 ? "articolo" : "articoli"}{" "}
+                {n === 1 ? "collegato" : "distinti"}
+              </span>
+            </h2>
+            {Object.values(f).some(Boolean) ? (
+              <button
+                type="button"
+                onClick={() => {
+                  modifica(vuoti);
+                  filtri.current?.focus({ preventScroll: true });
+                }}
+              >
+                Azzera filtri
+              </button>
+            ) : (
+              <span className="cr-outlets">
+                {testate.length} {testate.length === 1 ? "testata" : "testate"}
+              </span>
+            )}
+          </div>
+          {risultati.length === 0 && (
+            <p className="cr-empty">
+              Nessuna scheda corrisponde alla ricerca. Prova a togliere un
+              filtro o a cambiare parola.
+            </p>
+          )}
+          {risultati.slice(0, limite).map((e) => (
+            <Scheda key={e.event_id} item={e} />
+          ))}
+          {risultati.length > limite && (
+            <button
+              className="cr-more"
+              type="button"
+              onClick={() => setLimite(limite + vociPerPagina)}
+            >
+              Mostra altri episodi
+            </button>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

@@ -143,6 +143,32 @@ describe("Cronaca di Lamezia", () => {
     expect(screen.getAllByRole("article").length).toBeGreaterThan(1);
   });
 
+  it("sfoglia tutte le tipologie e passa dal catalogo alle relative schede", () => {
+    const { container } = render(<Cronaca />);
+    const campo = screen.getByRole("searchbox");
+    fireEvent.change(campo, { target: { value: "non-corrisponde" } });
+    const pannello = container.querySelector(".cr-catalogue")!;
+    fireEvent.click(pannello.querySelector("summary")!);
+    expect(pannello.querySelectorAll("button")).toHaveLength(voci.length);
+    const codice = within(pannello as HTMLElement).getByText("T05");
+    fireEvent.click(codice.closest("details")!.querySelector("summary")!);
+    fireEvent.click(codice);
+    expect(pannello.hasAttribute("open")).toBe(false);
+    expect(document.activeElement).toBe(container.querySelector(".cr-filters"));
+    expect(screen.getAllByRole("article").length).toBe(
+      filtra(archivio!, { ...vuoti, tipo: "T05" }).slice(0, 15).length,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Rimuovi filtro/ }));
+    expect(screen.getAllByRole("article").length).toBe(
+      Math.min(archivio!.length, 15),
+    );
+    const filtri = screen.getByRole("button", { name: "Filtri" });
+    fireEvent.click(filtri);
+    expect(filtri.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(filtri);
+    expect(filtri.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("non presenta violazioni di accessibilità rilevabili in jsdom", async () => {
     const { container } = render(<Cronaca />);
     const result = await axe.run(container, {
