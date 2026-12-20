@@ -1384,6 +1384,26 @@ try {
   `));
   console.log("Mobile Chrome 390px: Costabile links to the pre-existing institutional document without confirming reopening.");
 
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=population-society" });
+  const demographicSources = "#opendata-series-status";
+  const demographicSourceToggle = demographicSources + " > summary";
+  const demographicCatalogue = demographicSources + ' a[href="https://demo.istat.it/"]';
+  const demographicExtract = demographicSources +
+    ' a[href="https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99"]';
+  await until("Demographic source links are present in the collapsed disclosure", () => run(`
+    const details = document.querySelector(arguments[0]);
+    return Boolean(details && !details.open && document.querySelector(arguments[1]) &&
+      document.querySelector(arguments[2])?.textContent.includes("Estratto dei residenti"));
+  `, [demographicSources, demographicCatalogue, demographicExtract]));
+  await tap(demographicSourceToggle);
+  await until("Both demographic sources are reachable after one tap", () => run(`
+    return Boolean(document.querySelector(arguments[0])?.open &&
+      [arguments[1], arguments[2]].every(selector => document.querySelector(selector)?.getBoundingClientRect().height > 0));
+  `, [demographicSources, demographicCatalogue, demographicExtract]));
+  await checkLayout(demographicCatalogue);
+  await checkLayout(demographicExtract);
+  console.log("Mobile Chrome 390px: one tap exposes both official ISTAT links as 44px touch targets.");
+
   await request(`${session}/url`, "POST", {
     url: app + "/opendata/?tema=population-society&dataset=lamezia-demographic-trend",
   });
