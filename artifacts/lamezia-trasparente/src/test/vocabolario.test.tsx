@@ -287,6 +287,34 @@ describe("Vocabolario lametino", () => {
       ["saluti-davoli", ["Plurale"]],
     ]);
   });
+  it("indexes the new authored texts without widening their geographical scope", () => {
+    const mamma = readings.find((text) => text.id === "mamma-muraca")!;
+    expect(view("vista=testi&q=mamma&area=lametino").selected).toBe(mamma);
+    expect(
+      formsIn(mamma, wordById.get("mamma")!).map((form) => form.spelling),
+    ).toEqual(["Mammà"]);
+
+    const saveru = readings.find((text) => text.id === "saveru-borelli")!;
+    expect(view("vista=testi&q=saveru&area=sambiase").selected).toBe(saveru);
+    expect(
+      formsIn(saveru, wordById.get("riscuardi")!).map((form) => form.spelling),
+    ).toEqual(["riscùardi"]);
+
+    const carrualu = readings.find((text) => text.id === "carrualu-lascala")!;
+    expect(carrualu.area).toBe("sambiase");
+    expect(view("area=sambiase&q=pesche").selected?.id).toBe("piarsichi");
+    expect(view("area=nicastro&q=piarsichi").results).toHaveLength(0);
+  });
+  it("adds oral-tradition evidence with a distinct reading for each proverb", () => {
+    expect(view("vista=testi&q=vicino&genere=Proverbio").selected?.id).toBe(
+      "vicino-prospero",
+    );
+    const loans = readings.find((text) => text.id === "prestiti-vizi")!;
+    expect(
+      formsIn(loans, wordById.get("rriprindi")!).map((form) => form.spelling),
+    ).toEqual(["rriprìndi"]);
+    expect(view("area=eufemia&q=vicino").results).toHaveLength(0);
+  });
   it("keeps Italian poems separate from attestations and place filters in both directions", () => {
     expect(view("vista=testi&q=costabile").selected?.id).toBe("rosa-costabile");
     for (const area of ["sambiase", "lametino", "nicastro", "eufemia"])
