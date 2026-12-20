@@ -41,8 +41,11 @@ class Registro(unittest.TestCase):
         self.assertNotRegex("documenti trovati falsi", regola("document* fals*"))
         self.assertNotRegex("abbandono di rifiutini", regola("abbandon* di rifiuti"))
 
+    def test_archivio_2025(self):
+        self.assertEqual(len(candidati(esempio("Rapina Lamezia", anno=2025), HOST, OGGI, set())), 1)
+
     def test_esclusioni(self):
-        for xml in (esempio("Rapina altrove"), esempio("Rapina Lamezia", anno=2025),
+        for xml in (esempio("Rapina altrove"), esempio("Rapina Lamezia", anno=2024),
                     esempio("Rapina Lamezia", anno=2027), esempio("Rapina Lamezia", "https://altra.test/x")):
             self.assertEqual(candidati(xml, HOST, OGGI, set()), [])
         with self.assertRaises(ValueError):

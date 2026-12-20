@@ -1,3 +1,4 @@
+import { localizza } from "./cronacaLuoghi";
 import { z } from "zod";
 import {
   LTCEDS_SCHEMA_VERSION,
@@ -18,6 +19,7 @@ export const testate: Record<string, string> = {
   "www.lacnews24.it": "LaC News24",
   "www.radioazzurra.news": "Radio Azzurra",
   "cityonelamezia.it": "City One",
+  "www.cityonelamezia.it": "City One",
   "www.soveratoweb.com": "Soverato Web",
   "www.corrieredilamezia.it": "Corriere di Lamezia",
 };
@@ -110,14 +112,14 @@ const scheda = z
     const { start, end, precision } = e.temporal;
     const updated = e.updated_at.slice(0, 10);
     return (
-      start >= "2026-01-01" &&
+      start >= "2025-01-01" &&
       (end ?? start) <= updated &&
       (precision === "exact_date" ? end === undefined : !!end && end > start) &&
       e.sources.every(
         (s) => s.published_at >= start && s.published_at <= updated,
       ) &&
       new Set(e.sources.map((s) => s.url)).size === e.sources.length &&
-      new Set(e.sources.map((s) => new URL(s.url).hostname)).size >= 2 &&
+      new Set(e.sources.map((s) => testate[new URL(s.url).hostname])).size >= 2 &&
       e.quality.source_count === e.sources.length &&
       e.offences.length === codici.length &&
       new Set(codici).size === codici.length &&
@@ -155,6 +157,7 @@ export function leggiArchivio(input: unknown) {
   return result.data.schede
     .map(({ evento, codici }) => ({
       ...evento,
+      luogo: localizza(evento.event_id),
       tipi: codici.map((key) => perCodice.get(key)!),
       sources: evento.sources
         .map((s) => ({ ...s, testata: testate[new URL(s.url).hostname] }))
@@ -183,9 +186,9 @@ export function periodo(e: Episodio) {
 export function coperturaMensile(items: Episodio[], aggiornato: string) {
   const gruppi = new Map<string, Episodio[]>();
   const anno = Number(aggiornato.slice(0, 4));
-  const mesi = (anno - 2026) * 12 + Number(aggiornato.slice(5, 7));
+  const mesi = (anno - 2025) * 12 + Number(aggiornato.slice(5, 7));
   for (let i = 0; i < mesi; i++) {
-    const chiave = new Date(Date.UTC(2026, i, 1)).toISOString().slice(0, 7);
+    const chiave = new Date(Date.UTC(2025, i, 1)).toISOString().slice(0, 7);
     gruppi.set(chiave, []);
   }
   for (const e of items) {
@@ -207,11 +210,13 @@ function normalizza(s: string) {
     .replace(/\p{M}/gu, "")
     .replace(/[’']/g, " ");
 }
-export const vuoti = { q: "", mese: "", famiglia: "", tipo: "", fonte: "" };
+export const vuoti = { q: "", mese: "", famiglia: "", tipo: "", fonte: "", luogo: "" };
 export function filtra(items: Episodio[], f: typeof vuoti) {
   const query = normalizza(f.q).trim().split(/\s+/);
   return items.filter((e) => {
-    if (f.mese && periodo(e) !== f.mese) return false;
+    if (f.luogo && f.luogo !== e.luogo.id) return false;
+    if (f.mese && (f.mese.length === 4 ? annoDelFatto(e) : periodo(e)) !== f.mese)
+      return false;
     if (f.fonte && !e.sources.some((s) => s.testata === f.fonte)) return false;
     if (
       !e.tipi.some(
@@ -224,6 +229,7 @@ export function filtra(items: Episodio[], f: typeof vuoti) {
     const testo = normalizza(
       [
         e.title,
+        e.luogo.nome,
         e.summary,
         e.procedural_summary,
         ...e.tipi.flatMap((v) => [v.codice, v.tipologia, v.famiglia]),
@@ -232,4 +238,19 @@ export function filtra(items: Episodio[], f: typeof vuoti) {
     );
     return query.every((word) => testo.includes(word));
   });
+}
+
+export function annoDelFatto(e: Episodio) {
+  const { start, end } = e.temporal;
+  const anno = start.slice(0, 4);
+  return end && !end.startsWith(anno) ? "Tra più anni" : anno;
+}
+
+// Each event contributes at most once to each bucket, even with multiple codes.
+export function distribuzione(items: Episodio[], chiavi: (e: Episodio) => string[]) {
+  const valori = new Map<string, number>();
+  for (const e of items) {
+    for (const k of new Set(chiavi(e))) valori.set(k, (valori.get(k) ?? 0) + 1);
+  }
+  return [...valori].sort(([a, x], [b, y]) => y - x || a.localeCompare(b, "it"));
 }

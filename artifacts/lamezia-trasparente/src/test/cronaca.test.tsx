@@ -48,9 +48,16 @@ describe("Cronaca di Lamezia", () => {
       },
       { locations: [{ ...evento.locations[0], role: "arrest" }] },
       { locations: [{ ...evento.locations[0], municipality: "Altrove" }] },
-      { temporal: { start: "2025-12-31", precision: "exact_date" } },
+      { temporal: { start: "2024-12-31", precision: "exact_date" } },
       { temporal: { start: "2026-02-30", precision: "exact_date" } },
       { sources: [evento.sources[0]] },
+      {
+        sources: evento.sources.slice(0, 2).map((s, i) => ({
+          ...s,
+          url: "https://" + (i ? "www." : "") + "cityonelamezia.it/articolo-" + i,
+        })),
+        quality: { ...evento.quality, source_count: 2 },
+      },
       {
         sources: evento.sources.map((s) => ({
           ...s,
@@ -174,15 +181,15 @@ describe("Cronaca di Lamezia", () => {
     const gennaio = archivio!.filter((e) => e.temporal.start === "2026-01-11");
     const lungo = archivio!.find((e) => e.temporal.start === "2026-08-31")!;
     const righe = coperturaMensile([...gennaio, lungo], "2027-01-10");
-    expect(righe).toHaveLength(14);
-    expect(righe[0]).toEqual({
+    expect(righe).toHaveLength(26);
+    expect(righe[12]).toEqual({
       chiave: "2026-01",
       schede: 2,
       articoli: numeroArticoli(gennaio),
     });
-    expect(righe[7].schede + righe[8].schede).toBe(0);
-    expect(righe[12].chiave).toBe("2027-01");
-    expect(righe[13]).toMatchObject({ chiave: "intervallo", schede: 1 });
+    expect(righe[19].schede + righe[20].schede).toBe(0);
+    expect(righe[24].chiave).toBe("2027-01");
+    expect(righe[25]).toMatchObject({ chiave: "intervallo", schede: 1 });
   });
 
   it("apre il mese scelto dalla copertura e azzera la ricerca", () => {
@@ -206,4 +213,39 @@ describe("Cronaca di Lamezia", () => {
     });
     expect(result.violations.map((v) => v.id)).toEqual([]);
   }, 15000);
+});
+
+describe("Territorio e statistiche", () => {
+  it("collega esplicitamente ogni episodio a un luogo ammesso", async () => {
+    const { default: indice } = await import("@/data/cronacaLuoghi.json");
+    const { luoghi } = await import("@/lib/cronacaLuoghi");
+    expect(Object.keys(indice).sort()).toEqual(archivio!.map(e => e.event_id).sort());
+    for (const k of Object.values(indice)) {
+      expect(Object.hasOwn(luoghi, k)).toBe(true);
+      const [[s, w], [n, e]] = luoghi[k].bounds;
+      expect(n).toBeGreaterThan(s);
+      expect(e).toBeGreaterThan(w);
+    }
+  });
+
+  it("separa fatto, pubblicazione e precisione geografica", () => {
+    const anno = filtra(archivio!, { ...vuoti, mese: "2025" });
+    expect(anno.some(e => e.sources.every(s => s.published_at.startsWith("2026")))).toBe(true);
+    const roghi = anno.filter(e => e.temporal.start === "2025-05-17" && e.tipi.some(t => t.codice === "I02"));
+    expect(roghi).toHaveLength(2);
+    expect(numeroArticoli(roghi)).toBeLessThan(roghi.flatMap(e => e.sources).length);
+    expect(roghi.find(e => e.quality.has_source_conflict)?.luogo.livello).toBe("Comune");
+    expect(filtra(roghi, { ...vuoti, luogo: "anncsu:1245327" })).toHaveLength(1);
+  });
+
+  it("aggiorna le statistiche con gli stessi filtri delle schede", () => {
+    render(<Cronaca />);
+    fireEvent.click(screen.getByRole("button", { name: "Statistiche" }));
+    fireEvent.change(screen.getByLabelText("Periodo del fatto"), { target: { value: "2025" } });
+    const pannello = screen.getByRole("region", { name: "Statistiche della selezione" });
+    const risultati = filtra(archivio!, { ...vuoti, mese: "2025" });
+    expect(pannello.querySelector("dd")?.textContent).toBe(String(risultati.length));
+    expect(pannello.querySelectorAll("dd")[1].textContent).toBe(String(numeroArticoli(risultati)));
+    expect(screen.getAllByRole("article")).toHaveLength(Math.min(15, risultati.length));
+  });
 });

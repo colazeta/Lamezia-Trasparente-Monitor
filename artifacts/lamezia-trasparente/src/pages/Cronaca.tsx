@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import {
+  BarChart3, MapPin, List,
   ArrowLeft,
   ArrowUpRight,
   BookOpen,
@@ -24,7 +25,10 @@ import {
   type Episodio,
 } from "@/lib/cronaca";
 import { withPublicBasePath } from "@/lib/publicBasePath";
+import { Statistiche } from "./CronacaStatistiche";
 import "./cronaca.css";
+
+const Mappa = lazy(() => import("./CronacaMappa"));
 
 const giorno = new Intl.DateTimeFormat("it-IT", {
   day: "numeric",
@@ -98,7 +102,7 @@ function Catalogo({ scegli }: { scegli: (codice: string) => void }) {
   );
 }
 
-function Scheda({ item }: { item: Episodio }) {
+function Scheda({ item, mostra }: { item: Episodio; mostra: () => void }) {
   const { temporal, quality } = item;
   return (
     <article className="cr-entry" id={"fatto-" + item.event_id}>
@@ -121,6 +125,11 @@ function Scheda({ item }: { item: Episodio }) {
       </div>
       <div className="cr-story">
         <h3>{item.title}</h3>
+        <button type="button" className="cr-show-place" onClick={mostra}
+          aria-label={"Mostra sulla mappa " + item.luogo.nome + " · " + item.title}>
+          <MapPin size={15} aria-hidden="true" />
+          {item.luogo.livello === "Comune" ? "Solo comune · Lamezia Terme" : item.luogo.nome}
+        </button>
         <p>{item.summary}</p>
         {item.procedural_summary && (
           <p>
@@ -164,6 +173,8 @@ function Scheda({ item }: { item: Episodio }) {
 
 export function Cronaca() {
   const [f, setFiltri] = useState(vuoti);
+  const [vista, setVista] = useState("Episodi");
+  const viste = useRef<HTMLDivElement>(null);
   const [aperti, setAperti] = useState(false);
   const quadro = useRef<HTMLDetailsElement>(null);
   const filtri = useRef<HTMLElement>(null);
@@ -184,6 +195,7 @@ export function Cronaca() {
     );
   const risultati = filtra(archivio, f);
   const n = numeroArticoli(risultati);
+  const anni = [...new Set(archivio.map(e => e.temporal.start.slice(0, 4)))];
   const periodi = [...new Set(archivio.map(periodo))];
   const testate = [
     ...new Set(archivio.flatMap((e) => e.sources.map((s) => s.testata))),
@@ -201,11 +213,12 @@ export function Cronaca() {
       label:
         f.mese === "intervallo"
           ? "Tra più mesi"
-          : f.mese && mese.format(new Date(f.mese + "-01")),
+          : f.mese.length === 4 ? f.mese : f.mese && mese.format(new Date(f.mese + "-01")),
     },
     { key: "famiglia", label: f.famiglia },
     { key: "tipo", label: voci.find((v) => v.codice === f.tipo)?.tipologia },
     { key: "fonte", label: f.fonte },
+    { key: "luogo", label: archivio.find(e => e.luogo.id === f.luogo)?.luogo.nome },
   ].filter((filtro) => filtro.label);
   return (
     <div className="cr-page">
@@ -222,7 +235,7 @@ export function Cronaca() {
           </Link>
           <h1 className="civic-title">Cronaca di Lamezia</h1>
           <p className="civic-intro-text">
-            I fatti raccontati dalla stampa a Lamezia Terme dal 1° gennaio 2026.
+            I fatti raccontati dalla stampa a Lamezia Terme dal 1° gennaio 2025.
             Per ogni episodio puoi confrontare gli articoli e seguirne gli
             sviluppi.
           </p>
@@ -263,7 +276,7 @@ export function Cronaca() {
               <input
                 type="search"
                 value={f.q}
-                placeholder="Parola o codice"
+                placeholder="Parola, luogo o codice"
                 onChange={(e) => modifica({ q: e.target.value })}
               />
             </span>
@@ -286,6 +299,7 @@ export function Cronaca() {
                 onChange={(e) => modifica({ mese: e.target.value })}
               >
                 <option value="">Tutti i periodi</option>
+                {anni.map(anno => <option value={anno} key={anno}>Anno {anno}</option>)}
                 {periodi
                   .filter((p) => p !== "intervallo")
                   .sort()
@@ -368,6 +382,21 @@ export function Cronaca() {
             ))}
           </div>
         )}
+        <div ref={viste} role="group" aria-label="Esplora la rassegna" className="cr-views">
+          {([["Episodi", List], ["Statistiche", BarChart3], ["Mappa", MapPin]] as const).map(([label, Icon]) => (
+            <button type="button" key={label} aria-pressed={vista === label}
+              onClick={() => setVista(label)}>
+              <Icon size={17} aria-hidden="true" />{label}
+            </button>
+          ))}
+        </div>
+        {vista === "Statistiche" && <Statistiche items={risultati} />}
+        {vista === "Mappa" && (
+          <Suspense fallback={<p role="status">Caricamento della mappa…</p>}>
+            <Mappa items={filtra(archivio, { ...f, luogo: "" })} selezione={f.luogo}
+              scegli={luogo => modifica({ luogo })} />
+          </Suspense>
+        )}
         <details className="cr-method cr-coverage" ref={quadro}>
           <summary>Copertura mensile e qualità delle date</summary>
           <p>
@@ -418,12 +447,12 @@ export function Cronaca() {
           <p>
             Le schede seguono la data del fatto o del riscontro indicato. Gli
             intervalli a cavallo di due mesi compaiono solo in «Tra più mesi» e
-            nella vista completa. I periodi assenti dal filtro sono privi di
+            nell’anno di riferimento, se univoco. I periodi assenti dal filtro sono privi di
             schede. Le date accanto alle testate indicano la pubblicazione.
           </p>
           <p>
             Il filtro per testata seleziona le schede che la citano e conserva
-            gli altri articoli. Tralasciamo nomi, indirizzi e punti sulla mappa.
+            gli altri articoli. Omettiamo nomi, numeri civici e posizioni puntuali.
             Per segnalare sviluppi o chiedere una rettifica usa i{" "}
             <Link href="/contatti">contatti del progetto</Link>.
           </p>
@@ -462,7 +491,12 @@ export function Cronaca() {
             </p>
           )}
           {risultati.slice(0, limite).map((e) => (
-            <Scheda key={e.event_id} item={e} />
+            <Scheda key={e.event_id} item={e} mostra={() => {
+              modifica({ luogo: e.luogo.id });
+              setVista("Mappa");
+              viste.current?.querySelectorAll("button")[2]?.focus({ preventScroll: true });
+              viste.current?.scrollIntoView?.({ block: "start" });
+            }} />
           ))}
           {risultati.length > limite && (
             <button
