@@ -10,23 +10,37 @@ La home introduce il confronto tra *atu* e *autu*. Nella pagina del Vocabolario 
 
 Le letture illustrate sono scelte dalla redazione tramite gli identificativi `rosa-costabile`, `vendemmia` e `trottole`. Titoli, autori, luoghi e conteggi vengono dal registro. Il panorama ispirato a Nicastro e le tre vignette sono illustrazioni decorative generate per questa pagina. Non hanno valore di ricostruzione storica o di fonte linguistica.
 
+## Proverbi e modi di dire
+
+Dalla home o dalla scheda «Proverbi» si apre [la raccolta](https://lameziatrasparente.it/vocabolario?vista=proverbi). I 17 proverbi, 4 detti e 9 modi di dire sono un sottoinsieme delle letture. Per 22 schede si può cercare la frase in dialetto. Le altre 8 presentano una sintesi, le parole attestate e un rinvio alla fonte. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+
+Sono localizzati un proverbio a Nicastro e nove schede a Sambiase. Le altre venti hanno come ambito il Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
+
+| Fonte | Passi controllati |
+| --- | --- |
+| [Come mandare «al diavolo!» nel dialetto lametino](https://www.lameziaterme.it/come-mandare-diavolo-dialetto-lametino/) | Quattro modi per congedare qualcuno, nei primi tre capoversi. La grafia *licèrti* si affianca a *Licerti* del microdramma di La Scala, mantenendo distinte le aree. |
+| [Casa Vianello, stile lametino!](https://www.lameziaterme.it/casa-vianello-stile-lametino/) | Le due esclamazioni su Pasquale e Maria. Si indicizzano i modi di dire, senza inferire biografie dei personaggi. |
+| [Il numero tre nei nostri modi di dire](https://www.lameziaterme.it/il-numero-tre-nei-nostri-modi-di-dire/) | I tre gruppi di amici, prima dei confronti messinesi. *Chjazza* rimanda alla voce *chjiazza*. |
+
+Per le schede già presenti sono stati controllati i passi di Santo Sesto, il detto riportato da Polopoli e attribuito a Costa e i tre detti sugli animali citati più avanti. Gli estratti brevi accompagnano il commento. Le fonti sono pubblicamente consultabili e la disponibilità in rete non comporta una licenza aperta. Per ogni aggiunta verificare il passo e le condizioni di riuso, registrare il riferimento, conservare la grafia, compilare `saying.topic` e `saying.example` e lasciare vuoto `excerpt` quando si pubblica la sola sintesi. La sezione si aggiorna dal registro a ogni build. Il collegamento `?vista=proverbi&testo=digiuno` apre la scheda senza ereditare i filtri di chi la condivide.
+
 ## Raccolta al 20 dicembre 2026
 
-Il primo nucleo contava 71 voci, 122 registrazioni di forme, 20 letture e 25 riferimenti bibliografici. L’ampliamento del 19 dicembre ha aggiunto 137 voci, 189 registrazioni, 23 letture e 11 riferimenti. Il ciclo del 20 dicembre aggiunge altre 51 voci, 66 registrazioni, cinque letture e tre riferimenti. Restano validi gli indirizzi delle schede precedenti.
+Il primo nucleo contava 71 voci, 122 registrazioni di forme, 20 letture e 25 riferimenti bibliografici. L’ampliamento del 19 dicembre ha aggiunto 137 voci, 189 registrazioni, 23 letture e 11 riferimenti. Il ciclo del 20 dicembre aggiunge altre 51 voci, 66 registrazioni, cinque letture e tre riferimenti. La sezione Proverbi aggiunge altre sette voci, nove registrazioni, nove letture e tre riferimenti. Restano validi gli indirizzi delle schede precedenti.
 
 | Cosa si può consultare | Come si conta |
 | --- | --- |
-| 259 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
-| 377 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
-| 48 letture | 12 poesie dialettali, 17 proverbi, 4 detti, 4 filastrocche, 3 favole, 3 canti, 3 racconti, una memoria e un confronto con una poesia in italiano. |
-| 39 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
+| 266 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
+| 386 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
+| 57 letture | 12 poesie dialettali, 17 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, una memoria e un confronto con una poesia in italiano. |
+| 42 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
 
 Una voce può comparire sotto più aree. I conteggi per area si sovrappongono.
 
 | Dato | Come leggerlo |
 | --- | --- |
-| 43 voci con riscontro per Nicastro, 100 per Sambiase | Un testo, un uso locale circostanziato o una risposta al questionario documentano la forma. La stessa scheda può avere più aree. |
-| 156 voci con almeno un riscontro di area più ampia o da verificare | Il codice `lametino` conserva la provenienza generale. Non si può estendere la forma a tutti i centri. |
+| 43 voci con riscontro per Nicastro, 108 per Sambiase | Un testo, un uso locale circostanziato o una risposta al questionario documentano la forma. La stessa scheda può avere più aree. |
+| 164 voci con almeno un riscontro di area più ampia o da verificare | Il codice `lametino` conserva la provenienza generale. Non si può estendere la forma a tutti i centri. |
 | Sant’Eufemia | Mancano ancora attestazioni lessicali localizzabili con precisione. Le grafie del toponimo hanno stato «Da verificare». Nodari, p. 129, riporta un esito fonetico locale per il nesso latino -LL-. Da questo dato non si ricavano singole parole. |
 | 26 voci con note etimologiche | Ogni proposta ha un riferimento. L’origine resta aperta quando le fonti non consentono di scegliere. |
 
