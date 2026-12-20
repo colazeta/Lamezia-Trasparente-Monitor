@@ -3167,75 +3167,6 @@
     },
     {
       "codici": [
-        "T05",
-        "I01"
-      ],
-      "evento": {
-        "event_id": "01a29570-1e49-7e24-aa6e-942697f08e32",
-        "schema_version": "1.0-draft.1",
-        "record_status": "published",
-        "event_form": "discrete",
-        "title": "Intrusione in un impianto di lavaggio",
-        "summary": "Nella notte è scattato l’allarme in un impianto per veicoli industriali. L’azienda riferisce danni, senza precisare che cosa sia stato sottratto.",
-        "temporal": {
-          "start": "2025-02-09",
-          "precision": "bounded_interval",
-          "end": "2025-02-10"
-        },
-        "privacy_tier": "suppressed",
-        "locations": [
-          {
-            "role": "occurrence",
-            "municipality": "Lamezia Terme",
-            "precision": "municipality",
-            "sensitivity": "unknown",
-            "privacy_transform": "suppressed",
-            "geometry": null
-          }
-        ],
-        "offences": [
-          {
-            "offence_instance_id": "01a29570-1e49-7b54-9145-ec41688c69ec",
-            "classification_basis": "behavioural_manual",
-            "attempt_status": "unknown"
-          },
-          {
-            "offence_instance_id": "01a29570-1e49-78aa-ab06-b348f7b0d510",
-            "classification_basis": "behavioural_manual",
-            "attempt_status": "completed"
-          }
-        ],
-        "sources": [
-          {
-            "source_id": "01a29570-1e49-76d5-b13f-40795ef5e5ac",
-            "source_type": "press_secondary",
-            "url": "https://www.lameziaterme.it/lamezia-furto-danni-sud-lavaggio-srl-area-industriale/",
-            "published_at": "2025-02-10"
-          },
-          {
-            "source_id": "01a29570-1e49-7a9c-9b6e-6883d86a6ea0",
-            "source_type": "press_secondary",
-            "url": "https://www.corrieredellacalabria.it/2025/02/10/lamezia-furto-ai-danni-della-sud-lavaggio-srl-butera-resistiamo-con-il-sostegno-delle-forze-dellordine-video/",
-            "published_at": "2025-02-10"
-          },
-          {
-            "source_id": "01a29570-1e49-7539-b12c-ce0b02418348",
-            "source_type": "press_secondary",
-            "url": "https://www.corrieredilamezia.it/cronaca/2025_02_10/lamezia-furto-ai-danni-della-sud-lavaggio-srl-nellarea-industriale-butera-e-figli-tempestivo-lintervento-delle-forze-di-polizia_50992/",
-            "published_at": "2025-02-10"
-          }
-        ],
-        "quality": {
-          "source_count": 3,
-          "has_source_conflict": false,
-          "classification_pending": true,
-          "privacy_review": "passed"
-        },
-        "updated_at": "2026-12-20T21:51:22+00:00"
-      }
-    },
-    {
-      "codici": [
         "E05"
       ],
       "evento": {
@@ -3613,8 +3544,8 @@
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T21:51:22+00:00",
-        "procedural_summary": "Le fonti riferiscono di un arresto per tentato omicidio e di una perizia balistica nel processo."
+        "updated_at": "2026-12-20T21:54:41+00:00",
+        "procedural_summary": "City One, 3 giugno 2026, riporta una condanna in primo grado a dieci anni per duplice tentato omicidio."
       }
     },
     {
@@ -3695,10 +3626,10 @@
             "published_at": "2025-10-25"
           },
           {
-            "source_id": "01a29570-1e49-7163-8b6b-e7fd7c9f8a82",
+            "source_id": "01a29573-260d-7589-a2bc-0c4e29a46e84",
             "source_type": "press_secondary",
-            "url": "https://www.lameziaterme.it/omicidio-lamezia-responsabile-non-risponde-al-gip/",
-            "published_at": "2025-10-27"
+            "url": "https://www.lameziaterme.it/omicidio-lamezia-terme-imputato-condannato-13-anni/",
+            "published_at": "2026-11-24"
           }
         ],
         "quality": {
@@ -3707,8 +3638,8 @@
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T21:51:22+00:00",
-        "procedural_summary": "Le cronache riferiscono che una persona si è presentata ai carabinieri e che è seguita un’udienza."
+        "updated_at": "2026-12-20T21:54:41+00:00",
+        "procedural_summary": "Il 24 novembre 2026 le cronache riferiscono una condanna in primo grado a 13 anni e 4 mesi."
       }
     },
     {
@@ -4043,6 +3974,93 @@
           "privacy_review": "passed"
         },
         "updated_at": "2026-12-20T21:51:22+00:00"
+      }
+    },
+    {
+      "codici": [
+        "O01",
+        "W01"
+      ],
+      "evento": {
+        "event_id": "01a29573-260d-7619-808e-410b82f0f890",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Omicidio con arma da fuoco",
+        "summary": "Una persona è stata uccisa da un colpo d’arma da fuoco a Lamezia Terme. La polizia è intervenuta sul posto.",
+        "temporal": {
+          "start": "2025-05-02",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29573-260d-7f4f-b82f-e0fe86ec211d",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          },
+          {
+            "offence_instance_id": "01a29573-260d-7947-b34f-23303fa9e30d",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29573-260d-7bab-a0ef-f8d9abace056",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2025/05/02/uccide-il-figlio-al-termine-di-una-lite-e-si-costituisce/",
+            "published_at": "2025-05-02"
+          },
+          {
+            "source_id": "01a29573-260d-70ec-a847-4b048bd98c80",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/05/02/omicidio-a-lamezia-padre-spara-e-uccide-il-figlio/",
+            "published_at": "2025-05-02"
+          },
+          {
+            "source_id": "01a29573-260d-7b7a-bb3c-b47947cf8ff5",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2025_05_02/tragedia-familiare-a-lamezia-padre-uccide-il-figlio-30enne_52668/",
+            "published_at": "2025-05-02"
+          },
+          {
+            "source_id": "01a29573-260d-7610-abd8-d50d0583eb6c",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/05/03/omicidio-a-lamezia-richieste-di-denaro-e-litigi-alla-base-della-tragedia/",
+            "published_at": "2025-05-03"
+          },
+          {
+            "source_id": "01a29573-260d-7797-a603-0f70e09b1452",
+            "source_type": "press_secondary",
+            "url": "https://cityonelamezia.it/2025/11/19/lamezia-padre-accusato-di-aver-ucciso-il-figlio-rinvio-a-giudizio/",
+            "published_at": "2025-11-19"
+          },
+          {
+            "source_id": "01a29573-260d-7d98-9f9e-1fd004b05a9e",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/omicidio-del-figlio-lamezia-condannato-12-anni/",
+            "published_at": "2026-05-12"
+          }
+        ],
+        "quality": {
+          "source_count": 6,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-20T21:54:41+00:00",
+        "procedural_summary": "Il 12 maggio 2026 le fonti riportano una condanna in primo grado a dodici anni."
       }
     }
   ]

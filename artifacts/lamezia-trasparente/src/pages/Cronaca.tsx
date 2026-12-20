@@ -190,7 +190,7 @@ function Cronologia({ righe, scelta, fino, scegli }: {
           const gruppo = mesi.filter(r => r.chiave.startsWith(anno));
           return (
             <div className="cr-year" key={anno}>
-              <h2>{anno} <span>{gruppo.reduce((acc, r) => acc + r.schede, 0)} episodi datati</span></h2>
+              <h2>{anno} <span>{gruppo.reduce((acc, r) => acc + r.schede, 0)} episodi con mese noto</span></h2>
               <div className="cr-bars">
                 {gruppo.map(({ chiave, schede }) => {
                   const nome = mese.format(new Date(chiave + "-01"));
