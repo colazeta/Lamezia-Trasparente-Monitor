@@ -193,6 +193,21 @@ describe("Cronaca di Lamezia", () => {
     expect(righe[25]).toMatchObject({ chiave: "intervallo", schede: 1 });
   });
 
+  it("filtra dagli istogrammi e conserva gli intervalli fuori dalle barre", () => {
+    const { container } = render(<Cronaca />);
+    const barre = [...container.querySelectorAll<HTMLButtonElement>(".cr-bars button")];
+    const tot = barre.reduce((n, b) => n + (Number(b.querySelector("b")?.textContent) || 0), 0);
+    expect(tot + filtra(archivio!, { ...vuoti, mese: "intervallo" }).length).toBe(archivio!.length);
+    const luglio = screen.getByRole("button", { name: /Filtra 2026-07/ });
+    fireEvent.click(luglio);
+    expect(luglio.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getAllByRole("article")).toHaveLength(Math.min(15, filtra(archivio!, { ...vuoti, mese: "2026-07" }).length));
+    fireEvent.click(luglio);
+    expect(luglio.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(container.querySelector(".cr-caption button")!);
+    expect(screen.getAllByRole("article")).toHaveLength(Math.min(15, filtra(archivio!, { ...vuoti, mese: "intervallo" }).length));
+  });
+
   it("apre il mese scelto dalla copertura e azzera la ricerca", () => {
     render(<Cronaca />);
     fireEvent.change(screen.getByRole("searchbox"), {

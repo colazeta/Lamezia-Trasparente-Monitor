@@ -32,13 +32,15 @@ export function Statistiche({ items, fino, filtro }: { items: Episodio[]; fino: 
         <div><dt>Episodi</dt><dd>{items.length}</dd></div>
         <div><dt>Articoli distinti</dt><dd>{numeroArticoli(items)}</dd></div>
         <div><dt>Testate citate</dt><dd>{fonti.size}</dd></div>
-        <div><dt>Luogo più preciso del comune</dt><dd>{locali} / {items.length}</dd></div>
+        <div><dt>Zona o strada nota</dt><dd>{locali} / {items.length}</dd></div>
       </dl>
       {items.length > 0 && (
         <>
-          <p>Contiamo gli episodi per data del fatto o del riscontro. La raccolta è in corso.
-            Le differenze tra anni e zone dipendono anche dalle ricerche svolte e dalla copertura della stampa.</p>
+          <p>Data del fatto o del riscontro · periodo in corso parziale.
+            {" "}Le lacune indicano periodi senza schede.</p>
           <SerieEpisodi items={items} fino={fino} filtro={filtro} />
+          <details>
+            <summary>Distribuzione per anno, luogo e tipologia</summary>
           <div className="cr-charts">
             <div>
               <Barre titolo="Anno del fatto" righe={anni} totale={items.length} />
@@ -49,6 +51,7 @@ export function Statistiche({ items, fino, filtro }: { items: Episodio[]; fino: 
           </div>
           <p>Ogni barra mostra la quota sul totale selezionato. Un episodio può avere più tipologie o famiglie.
             Nella stessa voce conta una sola volta. Le testate possono riprendere lo stesso comunicato.</p>
+          </details>
         </>
       )}
       <CoperturaArchivi />
