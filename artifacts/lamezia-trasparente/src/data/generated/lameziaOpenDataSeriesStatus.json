@@ -58,8 +58,14 @@
       "id": "lamezia-demographic-trend",
       "theme_id": "population-society",
       "label": "Osservatorio demografico - Lamezia Terme",
-      "source": "ISTAT – IstatData",
-      "source_url": "https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99",
+      "source": "ISTAT - Demo e servizi SDMX",
+      "source_url": "https://demo.istat.it/",
+      "source_links": [
+        {
+          "label": "Estratto dei residenti · IstatData",
+          "url": "https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99"
+        }
+      ],
       "latest_observation": "2026-01-01",
       "latest_observation_label": "1 gen 2026 (estratto ISTAT)",
       "latest_observation_note": "La data si riferisce all’estratto ISTAT pubblicato, non alla disponibilità dell’API demografica canonica.",
