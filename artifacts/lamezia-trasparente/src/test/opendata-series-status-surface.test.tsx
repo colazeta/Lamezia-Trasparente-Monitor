@@ -125,6 +125,10 @@ describe("Open Data discovery surface", () => {
     expect(within(airport).getByText(/copia del portale documentata/i)).toBeInTheDocument();
     const istat = scope.getByText("Osservatorio demografico - Lamezia Terme")
       .parentElement as HTMLElement;
+    expect(within(istat).getByRole("link", { name: "Fonte ufficiale" }))
+      .toHaveAttribute("href", "https://demo.istat.it/");
+    expect(within(istat).getByRole("link", { name: "Estratto dei residenti · IstatData" }))
+      .toHaveAttribute("href", "https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99");
     expect(within(istat).queryByText(/copia del portale documentata/i)).not.toBeInTheDocument();
     expect(scope.getByText(/non alla disponibilità dell’API demografica canonica/i))
       .toBeInTheDocument();

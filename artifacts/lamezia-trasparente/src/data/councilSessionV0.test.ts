@@ -832,14 +832,33 @@ describe("councilSessionV0", () => {
     expect(session?.provenance?.documentUrl).toContain("id=757398");
     expect(session?.contextResearch).toEqual(
       expect.objectContaining({
-        status: "checked_no_match",
-        checkedAt: "2026-12-17T17:31:41+01:00",
-        articles: [],
+        status: "reviewed_matches",
+        checkedAt: "2026-12-20T05:31:42+01:00",
         media: [],
       }),
     );
+    expect(session?.contextResearch.articles).toHaveLength(2);
+    expect(session?.contextResearch.articles).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          publisher: "il Lametino",
+          relationship: "possible_same_session",
+          url: "https://www.lametino.it/ultime/lamezia-domani-porta-in-consiglio-comunale-il-tema-dellampliamento-e-riqualificazione-dei-cimiteri-cittadini.html",
+        }),
+        expect.objectContaining({
+          publisher: "LameziaTerme.it",
+          relationship: "possible_same_session",
+          url: "https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/",
+        }),
+      ]),
+    );
+    expect(
+      session?.contextResearch.articles.every(
+        (article) => article.reviewedAt === "2026-12-20T05:31:42+01:00",
+      ),
+    ).toBe(true);
     expect(session?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*2026\/4141.*17 dicembre 2026.*non esclude pubblicazioni successive/is,
+      /Parallel Search.*2026\/4141.*stessa comunicazione.*non costituiscono conferme indipendenti.*non modificano i campi istituzionali/is,
     );
   });
 
@@ -981,7 +1000,7 @@ describe("councilSessionV0", () => {
     expect(commissionI?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-19T17:31:41+01:00",
+        checkedAt: "2026-12-19T23:31:42+01:00",
         articles: [
           expect.objectContaining({
             publisher: "Prefettura di Catanzaro",
@@ -998,13 +1017,49 @@ describe("councilSessionV0", () => {
             publishedAt: "2026-12-19T12:27:00+01:00",
             relationship: "agenda_item",
           }),
+          expect.objectContaining({
+            publisher: "Gazzetta del Sud",
+            publishedAt: "2026-12-18T12:53:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "il Lametino",
+            publishedAt: "2026-12-18",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "Calabria7",
+            publishedAt: "2026-12-18T12:49:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "CatanzaroOk",
+            publishedAt: "2026-12-18T13:45:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "CalabriaUno",
+            publishedAt: "2026-12-18",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "Gazzetta del Sud",
+            publishedAt: "2026-12-19T09:34:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "il Lametino",
+            publishedAt: "2026-12-19",
+            relationship: "agenda_item",
+          }),
         ],
         media: [],
       }),
     );
     expect(commissionI?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*pubblicazione Albo 2026\/4187.*Prefettura di Catanzaro.*City One.*LameziaTerme\.it.*agenda_item.*non costituiscono tre conferme indipendenti/is,
+      /Parallel Search.*pubblicazione Albo 2026\/4187.*Prefettura di Catanzaro.*City One.*LameziaTerme\.it.*Gazzetta del Sud.*il Lametino.*Calabria7.*CatanzaroOk.*CalabriaUno.*agenda_item.*stessa comunicazione della Prefettura.*medesima nota sindacale.*non costituiscono conferme indipendenti/is,
     );
+    expect(commissionI?.contextResearch.articles).toHaveLength(10);
     expect(commissionV?.contextResearch).toEqual(
       expect.objectContaining({
         status: "checked_no_match",
@@ -1040,14 +1095,20 @@ describe("councilSessionV0", () => {
     expect(commissionII?.sessionStatus.value).toBe("non_verificata");
     expect(commissionII?.contextResearch).toEqual(
       expect.objectContaining({
-        status: "checked_no_match",
-        checkedAt: "2026-12-18T17:31:42+01:00",
-        articles: [],
+        status: "reviewed_matches",
+        checkedAt: "2026-12-20T11:31:42+01:00",
+        articles: [
+          expect.objectContaining({
+            publisher: "LameziaInforma",
+            publishedAt: "2026-12-19T10:03:00+01:00",
+            relationship: "same_session",
+          }),
+        ],
         media: [],
       }),
     );
     expect(commissionII?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*pubblicazione Albo 2026\/4203.*contenuti generali.*non esclude pubblicazioni successive/is,
+      /Parallel Search.*pubblicazione Albo 2026\/4203.*LameziaInforma.*same_session.*non sono emersi contenuti audiovisivi/is,
     );
   });
 

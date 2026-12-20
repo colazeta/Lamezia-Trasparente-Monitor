@@ -711,6 +711,21 @@
       "end": "2026-12-20T15:00"
     },
     {
+      "id": "restart-comics-talk-20",
+      "title": "Dalla tavola al feed · Comics Talk",
+      "category": "Incontri",
+      "place": "hub",
+      "start": "2026-12-20T17:00",
+      "cost": "free",
+      "sources": [
+        "https://www.lameziaterme.it/restart-comics-debutta-al-mercatino-di-natale-nerd-di-lamezia-terme/",
+        "https://www.lametino.it/ultimora/lamezia-il-mercatino-di-natale-nerd-torna-con-35-stand-e-lesordio-di-restart-comics.html"
+      ],
+      "checked": "2026-12-20",
+      "series": "Restart Comics",
+      "note": "SpiegaBro dialoga con Cricca Podcast sul fumetto nell’era dei creator."
+    },
+    {
       "id": "antico-gioco120",
       "title": "Giocare con l’antico",
       "category": "Laboratori",
@@ -785,6 +800,22 @@
       "checked": "2026-12-18",
       "reservation": "Prenotazione richiesta",
       "note": "Partenza dal campetto. Animazione dalle 17.30 in piazza Italia."
+    },
+    {
+      "id": "regalami-tempo-20",
+      "title": "A Natale regalami il tuo tempo",
+      "category": "Musica",
+      "place": "italia",
+      "start": "2026-12-20T18:00",
+      "cost": "free",
+      "sources": [
+        "https://www.lametino.it/eventi/la-magia-del-natale-con-vivi-santeufemia-19-e-20-dicembre-piazza-italia-si-anima-con-mercatini-spettacoli-e-tradizioni.html",
+        "https://www.lameziainforma.it/istituzione/2026/12/07/lamezia-terme-natale-insieme-2026-2027-primi-6-appuntamenti-piu-un-primo-bonus-approvati/70716/"
+      ],
+      "checked": "2026-12-20",
+      "family": true,
+      "note": "Concerto della scuola dell’infanzia A Piccoli Passi.",
+      "end": "2026-12-20T20:00"
     },
     {
       "id": "presepe-sd",
@@ -1205,6 +1236,21 @@
       "checked": "2026-12-18",
       "series": "AMA Calabria",
       "note": "Le fonti concordano sull’inizio e indicano orari di fine diversi."
+    },
+    {
+      "id": "mamma-non-sei-sola-28",
+      "title": "Mamma non sei sola · incontro al Chiostro",
+      "category": "Incontri",
+      "place": "chiostro",
+      "start": "2026-12-28T10:00",
+      "end": "2026-12-28T11:30",
+      "cost": "free",
+      "sources": [
+        "https://www.lameziaterme.it/mamma-non-sei-sola-nasce-lamezia-uno-spazio-di-ascolto-condivisione/",
+        "https://www.lametino.it/eventi/mamma-non-sei-sola-nasce-a-lamezia-spazio-di-ascolto-e-condivisione.html",
+        "https://www.corrieredilamezia.it/attualita/2026_12_17/mamma-non-sei-sola-nasce-a-lamezia-uno-spazio-di-ascolto-e-condivisione-primo-appuntamento-il-28-dicembre-al-chiostro_69322/"
+      ],
+      "checked": "2026-12-20"
     },
     {
       "id": "visita-28-1100",
