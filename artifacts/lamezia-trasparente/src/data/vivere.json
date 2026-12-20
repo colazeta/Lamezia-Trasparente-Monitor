@@ -1207,6 +1207,21 @@
       "note": "Le fonti concordano sull’inizio e indicano orari di fine diversi."
     },
     {
+      "id": "mamma-non-sei-sola-28",
+      "title": "Mamma non sei sola · incontro al Chiostro",
+      "category": "Incontri",
+      "place": "chiostro",
+      "start": "2026-12-28T10:00",
+      "end": "2026-12-28T11:30",
+      "cost": "free",
+      "sources": [
+        "https://www.lameziaterme.it/mamma-non-sei-sola-nasce-lamezia-uno-spazio-di-ascolto-condivisione/",
+        "https://www.lametino.it/eventi/mamma-non-sei-sola-nasce-a-lamezia-spazio-di-ascolto-e-condivisione.html",
+        "https://www.corrieredilamezia.it/attualita/2026_12_17/mamma-non-sei-sola-nasce-a-lamezia-uno-spazio-di-ascolto-e-condivisione-primo-appuntamento-il-28-dicembre-al-chiostro_69322/"
+      ],
+      "checked": "2026-12-20"
+    },
+    {
       "id": "visita-28-1100",
       "title": "Visita accompagnata al museo",
       "category": "Arte",
