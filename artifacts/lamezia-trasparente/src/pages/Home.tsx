@@ -3,6 +3,8 @@ import { Link } from "wouter";
 import {
   CalendarDays,
   Feather,
+  Castle,
+  Quote,
   ChartNoAxesCombined,
   ChartColumn,
   BriefcaseBusiness,
@@ -224,31 +226,35 @@ export function Home() {
           </span>
           <ArrowRight size={20} aria-hidden />
         </Link>
-        <Link
-          href="/poesie"
-          className="mt-4 flex min-h-14 items-center gap-3 border-y border-border px-4 py-3 hover:bg-muted"
-        >
-          <Feather size={21} className="shrink-0 text-primary" aria-hidden />
-          <span className="flex-1 font-serif text-xl font-bold">
-            Le poesie <em className="font-normal">del Lametino</em>
-          </span>
-          <ArrowRight size={18} aria-hidden />
-        </Link>
-        <Suspense fallback={null}>
-          <AccaddeOggi />
-        </Suspense>
-        <div className="home-voc">
-          <Link href="/vocabolario">
+        <nav className="home-voc" aria-label="Lingua e tradizioni del Lametino">
+          <Link href="/vocabolario" className="home-dictionary">
             <span>
               <strong>Vocabolario <em>lametino</em></strong>
               <span>Come si dice «alto» a Nicastro e a Sambiase?</span>
             </span>
             <img width={1380} height={460} src={vocabolario} loading="lazy" alt="" />
           </Link>
-          <Link href="/vocabolario?vista=proverbi">
-            Proverbi e modi di dire <ArrowRight size={18} aria-hidden />
-          </Link>
-        </div>
+          <div className="home-traditions">
+            <Link href="/vocabolario?vista=proverbi">
+              <Quote size={19} aria-hidden />
+              <span>Proverbi e modi di dire</span>
+              <ArrowRight size={17} aria-hidden />
+            </Link>
+            <Link href="/poesie">
+              <Feather size={19} aria-hidden />
+              <span>Le poesie del Lametino</span>
+              <ArrowRight size={17} aria-hidden />
+            </Link>
+            <Link href="/leggende">
+              <Castle size={19} aria-hidden />
+              <span>Leggende del Lametino</span>
+              <ArrowRight size={17} aria-hidden />
+            </Link>
+          </div>
+        </nav>
+        <Suspense fallback={null}>
+          <AccaddeOggi />
+        </Suspense>
         <nav className="home-atlases" aria-labelledby="atlanti">
           <h2 id="atlanti" tabIndex={-1}>
             Gli atlanti di Lamezia
