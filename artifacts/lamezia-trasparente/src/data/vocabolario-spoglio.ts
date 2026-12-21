@@ -624,6 +624,7 @@ export const spoglio: Entry[] = [
     definition: "Esprime in forma esagerata l’intensità della devozione.",
     forms: [
       { spelling: "muriri", area: "nicastro", source: "festa", locator: "Materazzo, p. 66 · Invocazione di Cianflone", page: 66, kind: "Testo", readingId: "santo" },
+      { spelling: "muriri", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 15, proverbio 10 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "tondo-quadrato" },
     ],
   },
   {
@@ -1657,6 +1658,7 @@ export const spoglio: Entry[] = [
     forms: [
       { spelling: "gatta", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 4", page: 1, kind: "Testo", readingId: "gatta-carezze" },
       { spelling: "gatta", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 35 contando dall’alto", page: 3, kind: "Testo", readingId: "gatta-salato" },
+      { spelling: "gatta", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 14, proverbio 2 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "gatta-fretta" },
     ],
   },
   {
@@ -1677,6 +1679,7 @@ export const spoglio: Entry[] = [
     definition: "Il timore che gli uccelli rovinino la semina.",
     forms: [
       { spelling: "pagura", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 5", page: 1, kind: "Testo" },
+      { spelling: "paura", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 14, proverbio 4 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "male-paura" },
     ],
   },
   {
@@ -1737,6 +1740,7 @@ export const spoglio: Entry[] = [
     definition: "Un gran numero di porzioni ricavate da un solo animale.",
     forms: [
       { spelling: "ciantu", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 11", page: 1, kind: "Testo" },
+      { spelling: "ciantu", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 15, proverbio 9 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "madre-cento" },
     ],
   },
   {
@@ -2695,6 +2699,7 @@ export const spoglio: Entry[] = [
       { spelling: "mangiari", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 42", page: 2, kind: "Testo", readingId: "risparmio-fatica" },
       { spelling: "Mangiari", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 21 contando dall’alto", page: 3, kind: "Testo", readingId: "tavola-vestito" },
       { spelling: "mangiari", area: "sambiase", source: "scene", locator: "Amicizia, p. 4, detto 3 contando dall’alto", page: 4, kind: "Testo", readingId: "quintale-sale" },
+      { spelling: "mangiari", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 15, proverbio 3 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "mangiare-bere" },
     ],
   },
   {
@@ -2896,6 +2901,7 @@ export const spoglio: Entry[] = [
     forms: [
       { spelling: "manu", area: "lametino", source: "bella", locator: "Riga 2", kind: "Testo", readingId: "festa-bella" },
       { spelling: "manu", area: "sambiase", source: "scene", locator: "Amicizia, p. 4, detto 1 contando dall’alto", page: 4, kind: "Testo", readingId: "mani-amicizia" },
+      { spelling: "manu", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 14, proverbio 14 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "mani-discrete" },
     ],
   },
   {
@@ -4229,6 +4235,7 @@ export const spoglio: Entry[] = [
     definition: "Il narratore invita a immaginare la scena.",
     forms: [
       { spelling: "vidìri", area: "lametino", source: "lupo", locator: "Riga 7", kind: "Testo", readingId: "favola-lupo" },
+      { spelling: "vidiri", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 14, proverbio 1 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "sordo-cieco" },
     ],
   },
   {
@@ -5735,6 +5742,56 @@ export const spoglio: Entry[] = [
     definition: "Un timbro così acuto da dare fastidio a chi ascolta.",
     forms: [
       { spelling: "gàrgia", area: "lametino", source: "termini", locator: "P. 8, voce «gàrgia»", page: 8, kind: "Repertorio" },
+    ],
+  },
+  {
+    id: "sordi",
+    lemma: "sordi",
+    category: "nome plurale",
+    italian: "soldi",
+    definition: "Il denaro che, nella battuta sulla vista, rende improvvisamente attenti.",
+    forms: [
+      { spelling: "sordi", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 14, proverbio 3 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "soldi-vista" },
+    ],
+  },
+  {
+    id: "surici",
+    lemma: "surici",
+    category: "nome plurale",
+    italian: "topi",
+    definition: "I roditori che si mettono a ballare appena si allontana il gatto.",
+    forms: [
+      { spelling: "surici", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 14, proverbio 10 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "gatto-topi" },
+    ],
+  },
+  {
+    id: "pala",
+    lemma: "pala",
+    category: "nome",
+    italian: "pala",
+    definition: "Attrezzo usato come misura figurata per una grande quantità di guai.",
+    forms: [
+      { spelling: "pala", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 15, proverbio 1 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "guai-pala" },
+    ],
+  },
+  {
+    id: "prisuntusu",
+    lemma: "prisuntusu",
+    category: "aggettivo",
+    italian: "presuntuoso",
+    definition: "Detto di chi avanza pretese anche quando dipende da un aiuto.",
+    forms: [
+      { spelling: "prisuntusu", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 15, proverbio 6 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "bisogno-pretese" },
+    ],
+  },
+  {
+    id: "candila",
+    lemma: "candila",
+    category: "nome",
+    italian: "candela",
+    definition: "Lume votivo offerto per ringraziare un santo.",
+    forms: [
+      { spelling: "candila", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 15, proverbio 13 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "candela-santi" },
     ],
   },
 ];
