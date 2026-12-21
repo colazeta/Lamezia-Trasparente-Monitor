@@ -10,6 +10,8 @@ import {
   extractProjectLinks,
   findNewProjectCups,
   parseOpenCupProject,
+  pnrrFetchFailureLabel,
+  pnrrShouldRetryHttpStatus,
   parseMunicipalPnrrProject,
   reconcileOpenCupAcquisition,
   stableDatasetPayload,
@@ -276,25 +278,27 @@ async function fetchText(url) {
           : /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000
           : Date.parse(retryAfter) - Date.now();
         await response.body?.cancel();
-        lastError = new Error("HTTP 429 Too Many Requests");
+        lastError = "HTTP 429";
         if (attempt === 3 || delay > 60_000 || !Number.isFinite(delay)) break;
         await new Promise((resolve) => setTimeout(resolve, Math.max(delay, 1_000)));
         continue;
       }
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status} ${response.statusText}`);
+        await response.body?.cancel().catch(() => undefined);
+        lastError = `HTTP ${response.status}`;
+        if (!pnrrShouldRetryHttpStatus(response.status)) break;
+        if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 400 * attempt));
+        continue;
       }
       return await response.text();
     } catch (error) {
-      lastError = error;
+      lastError = pnrrFetchFailureLabel(error);
       if (attempt < 3) {
         await new Promise((resolve) => setTimeout(resolve, 400 * attempt));
       }
     }
   }
-  const detail =
-    lastError instanceof Error ? lastError.message : String(lastError);
-  throw new Error(`Unable to fetch ${url}: ${detail}`);
+  throw new Error(`Unable to fetch ${url}: ${lastError ?? "unclassified fetch failure"}`);
 }
 
 async function readJson(filePath, fallback) {
