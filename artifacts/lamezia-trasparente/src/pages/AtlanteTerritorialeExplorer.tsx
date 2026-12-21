@@ -402,9 +402,7 @@ export function AtlanteTerritoriale({
                       (f) => getSectionId(f) === id,
                     );
                     setFocusRequest(requested ? { ...requested } : null);
-                    document
-                      .getElementById("atlante-mappa")
-                      ?.scrollIntoView?.({ block: "start" });
+                    jumpToAtlasPart("atlante-mappa");
                   }}
                 />
                 <CoverageStrip

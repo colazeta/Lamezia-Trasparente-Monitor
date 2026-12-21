@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { MapPin, Search } from "lucide-react";
 
 import {
   type AtlanteFeature,
@@ -71,7 +71,7 @@ export function CensusSectionsDataView({
       <summary className="cursor-pointer px-4 py-3 font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
         Consulta i dati senza mappa
       </summary>
-      <div className="border-t border-border p-4">
+      <div className="border-t border-border p-2 sm:p-4">
         <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
           Le stesse sezioni e gli stessi valori rappresentati sulla mappa sono
           disponibili anche in forma tabellare. Un valore mancante resta
@@ -137,7 +137,7 @@ export function CensusSectionsDataView({
         </section>
 
         <div className="mt-4 grid gap-3 md:grid-cols-2">
-          <label className="block">
+          <label className="block min-w-0">
             <span className="mb-1 block text-xs font-semibold text-foreground">
               Indicatore
             </span>
@@ -155,7 +155,7 @@ export function CensusSectionsDataView({
             </select>
           </label>
 
-          <label className="block">
+          <label className="block min-w-0">
             <span className="mb-1 block text-xs font-semibold text-foreground">
               Cerca una sezione
             </span>
@@ -182,19 +182,19 @@ export function CensusSectionsDataView({
         </p>
 
         <div className="mt-3 max-h-[520px] overflow-auto rounded-lg border border-border">
-          <table className="w-full min-w-[620px] border-collapse text-left text-sm">
+          <table className="w-full table-fixed border-collapse text-left text-sm [overflow-wrap:anywhere] sm:table-auto">
             <thead className="sticky top-0 z-10 bg-muted">
               <tr>
                 <th className="px-3 py-2 font-semibold text-foreground" scope="col">
                   Sezione
                 </th>
-                <th className="px-3 py-2 font-semibold text-foreground" scope="col">
+                <th className="hidden px-3 py-2 font-semibold text-foreground sm:table-cell" scope="col">
                   Codice ISTAT
                 </th>
                 <th className="px-3 py-2 font-semibold text-foreground" scope="col">
                   {activeIndicator.label}
                 </th>
-                <th className="px-3 py-2 font-semibold text-foreground" scope="col">
+                <th className="w-14 px-1 py-2 text-center font-semibold text-foreground sm:w-auto sm:px-3" scope="col">
                   Mappa
                 </th>
               </tr>
@@ -208,22 +208,27 @@ export function CensusSectionsDataView({
                   <tr className="border-t border-border/70" key={sectionId}>
                     <th className="px-3 py-2 font-medium text-foreground" scope="row">
                       {getSectionPublicLabel(feature)}
+                      <span className="block font-mono text-xs font-normal text-muted-foreground sm:hidden">
+                        ISTAT {sectionId}
+                      </span>
                     </th>
-                    <td className="px-3 py-2 font-mono text-xs text-muted-foreground">
+                    <td className="hidden px-3 py-2 font-mono text-xs text-muted-foreground sm:table-cell">
                       {sectionId}
                     </td>
-                    <td className="px-3 py-2 font-semibold text-foreground">
+                    <td className="px-2 py-2 font-semibold tabular-nums text-foreground sm:px-3">
                       {value === null
                         ? "Dato non disponibile"
                         : formatAtlanteValue(value, activeIndicator.unitLabel)}
                     </td>
-                    <td className="px-3 py-2">
+                    <td className="px-1 py-2 text-center sm:px-3">
                       <button
-                        className="rounded-md border border-border bg-background px-2 py-1 text-xs font-semibold text-primary hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        aria-label={`Mostra sulla mappa ${getSectionPublicLabel(feature)}`}
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border bg-background px-2 py-1 text-xs font-semibold text-primary hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         onClick={() => onSectionSelect(sectionId)}
                         type="button"
                       >
-                        Mostra sulla mappa
+                        <MapPin size={18} aria-hidden className="sm:hidden" />
+                        <span className="hidden sm:inline">Mostra sulla mappa</span>
                       </button>
                     </td>
                   </tr>
