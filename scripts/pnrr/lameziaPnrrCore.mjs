@@ -6,6 +6,35 @@ export const COMUNE_PNRR_ORIGIN = "https://www.comune.lamezia-terme.cz.it";
 export const OPENCUP_PROJECT_BASE_URL =
   "https://www.opencup.gov.it/portale/it/web/opencup/home/progetto/-/cup";
 
+const PUBLIC_FETCH_FAILURES = new Map([
+  ["ENOTFOUND", "DNS name not found"],
+  ["EAI_AGAIN", "temporary DNS failure"],
+  ["ECONNREFUSED", "connection refused"],
+  ["ECONNRESET", "connection reset"],
+  ["ETIMEDOUT", "connection timed out"],
+  ["UND_ERR_CONNECT_TIMEOUT", "connection timed out"],
+  ["UND_ERR_HEADERS_TIMEOUT", "response headers timed out"],
+  ["UND_ERR_BODY_TIMEOUT", "response body timed out"],
+  ["CERT_HAS_EXPIRED", "TLS certificate expired"],
+  ["UNABLE_TO_VERIFY_LEAF_SIGNATURE", "TLS certificate verification failed"],
+  ["SELF_SIGNED_CERT_IN_CHAIN", "TLS certificate verification failed"],
+  ["ERR_TLS_CERT_ALTNAME_INVALID", "TLS hostname verification failed"],
+]);
+
+export function pnrrFetchFailureLabel(error) {
+  if (error?.name === "TimeoutError") return "request timed out";
+  if (error?.name === "AbortError") return "request aborted";
+  for (const code of [error?.cause?.code, error?.code]) {
+    const label = PUBLIC_FETCH_FAILURES.get(code);
+    if (label) return `${label} (${code})`;
+  }
+  return "unclassified fetch failure";
+}
+
+export function pnrrShouldRetryHttpStatus(status) {
+  return status === 408 || status === 429 || (status >= 500 && status <= 599);
+}
+
 const CUP_RE = /\b[A-Z][0-9]{2}[A-Z][0-9]{11}\b/g;
 const MISSION_RE = /\bM[1-7]\s*C[0-9]+(?:\s*I\s*[0-9]+(?:\.[0-9]+)*)?/gi;
 const EXPLICIT_PNRR_RE =
