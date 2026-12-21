@@ -440,6 +440,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "controlli obblighi facoltà prevenzione monitoraggio",
       },
       {
+        href: "/piao",
+        label: "PIAO e presìdi",
+        description: "Misure anticorruzione e antiriciclaggio, obiettivi e scadenze.",
+        icon: FileSearch,
+        state: "available",
+        visibility: "secondary",
+        keywords: "piano integrato attività organizzazione PIAO rischi corruttivi antiriciclaggio UIF trasparenza RPCT",
+      },
+      {
         href: "/monitoraggio",
         label: "Monitor civico",
         description:

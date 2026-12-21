@@ -192,6 +192,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Controlli comunali, obblighi, scelte e relative evidenze.",
   },
   {
+    path: "/piao",
+    rationale: "Presìdi del PIAO comunale con indicatori, scadenze e fonti.",
+  },
+  {
     path: "/monitoraggio",
     rationale: "Indice pubblico del monitoraggio civico.",
   },

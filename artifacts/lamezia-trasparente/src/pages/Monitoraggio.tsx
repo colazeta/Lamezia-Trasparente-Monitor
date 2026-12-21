@@ -69,6 +69,7 @@ const HUB_MODULES = [
     title: "Quali controlli spettano al Comune?",
     links: [
       { href: "/presidi", label: "Presìdi comunali" },
+      { href: "/piao", label: "PIAO · Misure e scadenze" },
       {
         href: "/presidi?vista=casi&stato=da_verificare",
         label: "Casi da chiarire",

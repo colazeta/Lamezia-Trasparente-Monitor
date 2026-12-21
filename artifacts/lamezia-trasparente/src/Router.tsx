@@ -37,6 +37,7 @@ const AttiFondamentali = lazyNamed(() => import("./pages/AttiFondamentali"), "At
 const BeniConfiscati = lazyNamed(() => import("./pages/BeniConfiscati"), "BeniConfiscati");
 const BeneConfiscatoDetail = lazyNamed(() => import("./pages/BeneConfiscatoDetail"), "BeneConfiscatoDetail");
 const AccessoCivico = lazyNamed(() => import("./pages/AccessoCivico"), "AccessoCivico");
+const Piao = lazyNamed(() => import("./pages/Piao"), "Piao");
 const Presidi = lazyNamed(() => import("./pages/Presidi"), "Presidi");
 const Monitoraggio = lazyNamed(() => import("./pages/Monitoraggio"), "Monitoraggio");
 const MonitoraggioDetail = lazyNamed(() => import("./pages/MonitoraggioDetail"), "MonitoraggioDetail");
@@ -221,6 +222,12 @@ export function Router() {
                 component={Presidi}
                 title="Presìdi comunali"
                 description="I controlli del Comune di Lamezia Terme, gli atti disponibili e le domande ancora aperte su appalti, territorio, servizi e organizzazione."
+              />
+              <PublicRouteWithMeta
+                path="/piao"
+                component={Piao}
+                title="PIAO 2026–2028 · Presìdi e controlli"
+                description="Le misure anticorruzione e i presìdi antiriciclaggio del Comune di Lamezia Terme, con responsabilità, scadenze, obiettivi e riferimenti agli allegati."
               />
               <PublicRouteWithMeta
                 path="/monitoraggio"

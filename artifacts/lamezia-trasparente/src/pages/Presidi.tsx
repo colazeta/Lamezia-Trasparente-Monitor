@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useLocation, useSearch } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -680,6 +680,9 @@ export function Quaderno({ d: archivio }: { d: Edizione }) {
           <div className="po-header">
             <div>
               <h1 className="civic-title">Presìdi comunali</h1>
+              <Link href="/piao" className="inline-flex min-h-11 items-center gap-2 text-sm">
+                PIAO 2026–2028 · Misure e scadenze <ArrowRight size={16} aria-hidden />
+              </Link>
             </div>
             <div className="po-head-right">
               <div className="po-meta">
