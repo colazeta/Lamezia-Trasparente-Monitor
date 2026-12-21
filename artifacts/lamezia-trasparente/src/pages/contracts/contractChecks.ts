@@ -49,7 +49,7 @@ export function analyseContracts(input: Evidence[], visible: Set<number>) {
   for (const amounts of values.values()) amounts.sort((a,b) => a-b);
   const comparable = lots.filter(r => values.get(group(r)!)!.length >= 10);
   return [
-    rule("Fonti discordanti", "Differenze già documentate nel fascicolo. Questi CIG sono esclusi dagli altri confronti.", all,
+    rule("Discordanze e annullamenti", "Differenze tra fonti o CIG annullato secondo ANAC. Verifica lo stato nel fascicolo. Questi CIG sono esclusi dagli altri confronti.", all,
       r => r.issues?.join(" ")),
     rule("Affidamenti ravvicinati", "Stesso CUP, affidamenti diretti di gare diverse pubblicati entro 30 giorni. Escluse le adesioni note ad accordi quadro. Verifica gli oggetti dei lotti.",
       projects, r => {
