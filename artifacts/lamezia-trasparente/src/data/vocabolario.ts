@@ -352,25 +352,24 @@ export type Reading = Reference & {
   title: string;
   byline: string;
   meaning: string;
-  // Editorial illustration, never a second attestation.
-  saying?: {
-    topic:
-      | "A tavola"
-      | "Relazioni"
-      | "Tempo"
-      | "Lavoro"
-      | "Battute"
-      | "Animali";
-    example: string;
-  };
 } & (
     | {
+        genre: "Proverbio" | "Detto" | "Modo di dire";
+        area: Area;
+        words: string[];
+        excerpt: string;
+        saying: {
+          topic: "A tavola" | "Relazioni" | "Tempo" | "Lavoro" | "Battute" | "Animali";
+          translation: string;
+          // Editorial illustration, never a second attestation.
+          example: string;
+        };
+      }
+    | {
+        saying?: never;
         genre:
           | "Poesia"
           | "Filastrocca"
-          | "Proverbio"
-          | "Detto"
-          | "Modo di dire"
           | "Canto popolare"
           | "Canto d’autore"
           | "Favola"
@@ -381,6 +380,7 @@ export type Reading = Reference & {
         words: string[];
       }
     | {
+        saying?: never;
         genre: "Poesia in italiano";
         area: null;
         excerpt?: never;
@@ -6846,6 +6846,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "Va’ scurìna citròla!",
     saying: {
+      translation: "Va’ a tagliare i germogli dei cetrioli!",
       topic: "Battute",
       example:
         "Dopo il terzo consiglio non richiesto su come curare l’orto, perdi la pazienza.",
@@ -6864,6 +6865,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "ma va ‘a spàraci",
     saying: {
+      translation: "Ma va’ a raccogliere asparagi!",
       topic: "Battute",
       example:
         "Un amico ti stuzzica da tutta la mattina. Con una battuta gli fai capire che può bastare.",
@@ -6882,6 +6884,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "va’jòca alli stacci!",
     saying: {
+      translation: "Va’ a giocare con le piastrelle!",
       topic: "Battute",
       example:
         "Un adulto cambia le regole della partita appena comincia a perdere.",
@@ -6900,6 +6903,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "va’ nchjàcca licèrti!",
     saying: {
+      translation: "Va’ a prendere lucertole!",
       topic: "Battute",
       example:
         "Un amico continua a nasconderti le chiavi per scherzo. Lo mandi a giocare altrove.",
@@ -6918,6 +6922,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "Mastru Pasquàli, dumàni, dijùna!",
     saying: {
+      translation: "Mastro Pasquale digiunerà domani!",
       topic: "Tempo",
       example:
         "Ogni domenica qualcuno promette che da lunedì andrà a correre. È già la quarta domenica.",
@@ -6936,6 +6941,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "Tira, Pasquàli, e mbutta, Maria!",
     saying: {
+      translation: "Tira, Pasquale, e spingi, Maria!",
       topic: "Lavoro",
       example: "Per spostare un comodino in due vi incastrate sulla porta.",
     },
@@ -6953,6 +6959,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "Cricchi, crùaccu e mmànicu ᾿i ᾿ncinu",
     saying: {
+      translation: "Cric, croc e manico d’uncino.",
       topic: "Battute",
       example:
         "Riconosci i tre cugini che l’anno scorso hanno fatto saltare la corrente alla festa.",
@@ -6971,6 +6978,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "i tri ddi l’Ariènti",
     saying: {
+      translation: "I tre dell’Oriente.",
       topic: "Relazioni",
       example:
         "Al bar entra uno dei tre amici. Prima ancora che si sieda, spuntano gli altri due.",
@@ -6989,6 +6997,7 @@ export const readings: Reading[] = [
     area: "lametino",
     excerpt: "i tre d’a chjazza!",
     saying: {
+      translation: "I tre della piazza!",
       topic: "Relazioni",
       example:
         "Cambi strada per andare al mercato. Sulla solita panchina ci sono già tutti e tre.",
@@ -7142,7 +7151,9 @@ export const readings: Reading[] = [
   },
   {
     id: "vicino-prospero",
+    excerpt: "quandu 'u vicìnu teni 'addùru ti ndi veni",
     saying: {
+      translation: "Quando il vicino ha da mangiare, te ne arriva il profumo.",
       topic: "Relazioni",
       example:
         "Il vicino ha raccolto più fichi del solito. La sera ne trovi un cestino sulla soglia.",
@@ -7159,7 +7170,9 @@ export const readings: Reading[] = [
   },
   {
     id: "prestiti-vizi",
+    excerpt: "si vua acquistàri 'nimicizzi, 'mpresta dinàri e rriprìndi vizzi",
     saying: {
+      translation: "Se vuoi farti dei nemici, presta denaro e rimprovera i vizi.",
       topic: "Relazioni",
       example:
         "Un amico ti chiede un prestito e ti torna in mente come si è concluso l’ultimo.",
@@ -7356,6 +7369,7 @@ export const readings: Reading[] = [
   {
     id: "medico",
     saying: {
+      translation: "Mentre il medico studia, il malato se ne va.",
       topic: "Tempo",
       example:
         "Siete ancora a discutere su quale treno prendere e intanto è partito anche l’ultimo.",
@@ -7374,6 +7388,7 @@ export const readings: Reading[] = [
   {
     id: "pentola",
     saying: {
+      translation: "I guai della pentola li conosce il cucchiaio che ci gira dentro.",
       topic: "A tavola",
       example:
         "Tutti hanno un consiglio per chi si prende cura di un familiare. Chi passa le notti in bianco è uno solo.",
@@ -7693,6 +7708,7 @@ export const readings: Reading[] = [
     excerpt:
       "prima mi sìarvu, iu, Ggiuànn’ ‘i Costa e, ppùa, ndì ‘mbìtu amìci, si ndi resta!",
     saying: {
+      translation: "Prima mi servo io, Giovanni di Costa, poi invito gli amici, se ne resta!",
       topic: "A tavola",
       example:
         "Al taglio della torta qualcuno tiene per sé la fetta più grande e poi chiede chi ne vuole.",
@@ -7889,6 +7905,7 @@ export const readings: Reading[] = [
     id: "tozzi",
     excerpt: "a ccasa 'i pizzenti 'u' mmanca strozza",
     saying: {
+      translation: "A casa dei poveri un boccone non manca.",
       topic: "A tavola",
       example: "Passa un amico mentre scoli la pasta. Prendi un altro piatto.",
     },
@@ -7904,7 +7921,9 @@ export const readings: Reading[] = [
   },
   {
     id: "figlioccio",
+    excerpt: "mùartu 'u cumparìallu 'u' ssimu cchjù ccumpàri",
     saying: {
+      translation: "Morto il figlioccio, non siamo più compari.",
       topic: "Relazioni",
       example:
         "Dopo la perdita del figlioccio, le due famiglie che si vedevano ogni domenica hanno smesso di frequentarsi.",
@@ -7923,6 +7942,7 @@ export const readings: Reading[] = [
     id: "rione",
     excerpt: "muglièri 'i ruga e ccumpàri 'i Roma",
     saying: {
+      translation: "Moglie del vicinato e compare di Roma.",
       topic: "Relazioni",
       example:
         "A un matrimonio si scherza sulla scelta del compare che abita proprio alla porta accanto.",
@@ -7941,6 +7961,7 @@ export const readings: Reading[] = [
     id: "acqua-mulino",
     excerpt: "ognùnu tira ll'acqua allu mulìnu sua",
     saying: {
+      translation: "Ognuno tira l’acqua al proprio mulino.",
       topic: "Lavoro",
       example:
         "Si preparano i turni. Chi scrive il calendario si è tenuto tutte le domeniche libere.",
@@ -7957,7 +7978,9 @@ export const readings: Reading[] = [
   },
   {
     id: "soccorso",
+    excerpt: "amàru chi teni bbisùagnu e ccerca aiùtu",
     saying: {
+      translation: "Povero chi ha bisogno e chiede aiuto.",
       topic: "Relazioni",
       example:
         "Per il trasloco si erano offerti in dieci. Il giorno delle scatole non si presenta nessuno.",
@@ -7974,7 +7997,9 @@ export const readings: Reading[] = [
   },
   {
     id: "sarto",
+    excerpt: "U mastru custuliri perdi l'acu e si gratta lla capu.",
     saying: {
+      translation: "Il sarto perde l’ago e si gratta la testa.",
       topic: "Lavoro",
       example:
         "La sarta ha già preso tutte le misure e tagliato il tessuto. Adesso non trova più l’ago.",
@@ -8001,6 +8026,7 @@ export const readings: Reading[] = [
     id: "truogolo",
     excerpt: "U puarcu mangia e arruazzula llu scifhu.",
     saying: {
+      translation: "Il maiale mangia e rovescia il truogolo.",
       topic: "Animali",
       example:
         "Un amico ti presta la macchina e gliela riporti col serbatoio vuoto.",
@@ -8023,7 +8049,9 @@ export const readings: Reading[] = [
   },
   {
     id: "padella",
+    excerpt: "Chi si strica alla frissura si tingi.",
     saying: {
+      translation: "Chi si strofina alla padella si sporca.",
       topic: "Relazioni",
       example:
         "Hai passato il pomeriggio con quelli che hanno combinato il guaio. Ora chiedono spiegazioni anche a te.",
@@ -8047,6 +8075,7 @@ export const readings: Reading[] = [
     id: "acqua-passata",
     excerpt: "Acqua passata un macina mulinu.",
     saying: {
+      translation: "L’acqua passata non fa girare il mulino.",
       topic: "Tempo",
       example:
         "Ripensi a cosa avresti potuto dire a un colloquio ormai finito.",
@@ -8070,6 +8099,7 @@ export const readings: Reading[] = [
     id: "olio-vino",
     excerpt: "Vinu viacchju, ma uagliu nuavu.",
     saying: {
+      translation: "Vino vecchio, ma olio nuovo.",
       topic: "A tavola",
       example:
         "È arrivato l’olio del frantoio. Per le bruschette si apre la latta di oggi e si stappa una bottiglia di qualche anno fa.",
@@ -8088,7 +8118,9 @@ export const readings: Reading[] = [
   },
   {
     id: "incudine",
+    excerpt: "Quandu si 'ncujina statti, quandu si martiallu vatti.",
     saying: {
+      translation: "Quando sei incudine sta’ fermo, quando sei martello batti.",
       topic: "Lavoro",
       example:
         "Da apprendista hai dovuto accettare gli orari degli altri. Adesso tocca a te stabilire i turni.",
@@ -8114,6 +8146,7 @@ export const readings: Reading[] = [
     id: "calore",
     excerpt: "U suli a chini vidi scarfa.",
     saying: {
+      translation: "Il sole scalda chi vede.",
       topic: "Tempo",
       example:
         "È inverno. Al bar sposti la sedia di mezzo metro per trovare un po’ di sole.",
@@ -8132,7 +8165,9 @@ export const readings: Reading[] = [
   },
   {
     id: "ospitalita",
+    excerpt: "Acqua, fuacu e pani un si neganu mancu alli cani.",
     saying: {
+      translation: "Acqua, fuoco e pane non si negano nemmeno ai cani.",
       topic: "A tavola",
       example:
         "Un passante chiede un bicchiere d’acqua. Lo fai entrare e gli offri anche del pane.",
@@ -8157,6 +8192,7 @@ export const readings: Reading[] = [
     id: "barili",
     excerpt: "Quandu i ciucci si liticanu i varrili si rumpinu.",
     saying: {
+      translation: "Quando gli asini litigano si rompono i barili.",
       topic: "Animali",
       example: "Due soci litigano e a restare senza paga sono i dipendenti.",
     },
@@ -8174,6 +8210,7 @@ export const readings: Reading[] = [
     id: "pecora",
     excerpt: "Si pìacura ti fhai, lupu ti mangia.",
     saying: {
+      translation: "Se ti fai pecora, il lupo ti mangia.",
       topic: "Animali",
       example:
         "Hai accettato di coprire un turno per cortesia. Adesso ti chiedono di farlo ogni sabato.",
@@ -8192,6 +8229,7 @@ export const readings: Reading[] = [
     id: "pesce",
     excerpt: "’U pisci feti da capu.",
     saying: {
+      translation: "Il pesce puzza dalla testa.",
       topic: "Animali",
       example:
         "Il responsabile si lamenta dei ritardi, ma è sempre l’ultimo ad arrivare.",
@@ -8492,5 +8530,545 @@ export const readings: Reading[] = [
       "duarmi",
       "cantari",
     ],
+  },
+  {
+    id: "povero-ricco",
+    genre: "Proverbio",
+    title: "Il riso del diavolo",
+    excerpt: "Si u povaru duna allu riccu, llu diavulu si 'ndi ridi.",
+    saying: {
+      topic: "Relazioni",
+      translation: "Se il povero dà al ricco, il diavolo se la ride.",
+      example: "Al pranzo comune chi ha il salario più basso finisce per pagare anche per gli altri.",
+    },
+    meaning: "La scena capovolge l’idea dell’elemosina. A privarsi di qualcosa è proprio chi ha meno.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 2 contando dall’alto",
+    words: ["povaru", "duna", "diavulu", "ridi"],
+  },
+  {
+    id: "gallina-cammina",
+    genre: "Proverbio",
+    title: "La gallina in cammino",
+    excerpt: "A gallina chi camina porta la vozza chjina.",
+    saying: {
+      topic: "Animali",
+      translation: "La gallina che cammina torna col gozzo pieno.",
+      example: "Hai chiesto lavoro in tre botteghe. Nella quarta ti hanno detto di tornare lunedì.",
+    },
+    meaning: "La gallina becca un po’ qua e un po’ là. Chi si muove trova occasioni che da fermo non vedrebbe.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 3 contando dall’alto",
+    words: ["gallina"],
+  },
+  {
+    id: "semina-uccelli",
+    genre: "Proverbio",
+    title: "Gli uccelli e la semina",
+    excerpt: "Ppi pagura d'aggialli un siminu ranu?",
+    saying: {
+      topic: "Lavoro",
+      translation: "Per paura degli uccelli non semino grano?",
+      example: "Un amico ha già pronti i disegni per una mostra ma teme che non venga nessuno.",
+    },
+    meaning: "La domanda mette a confronto una perdita possibile con quella certa di chi rinuncia a seminare.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 5 contando dall’alto",
+    words: ["pagura"],
+  },
+  {
+    id: "rugiada-pozzo",
+    genre: "Proverbio",
+    title: "La rugiada e il pozzo",
+    excerpt: "L'acquazzina un linchji puzzu.",
+    saying: {
+      topic: "Lavoro",
+      translation: "La rugiada non riempie il pozzo.",
+      example: "Al tetto servono travi nuove e qualcuno propone di cambiare due tegole.",
+    },
+    meaning: "Al mattino la terra sembra bagnata, ma in fondo al pozzo manca ancora l’acqua. Per certi bisogni un piccolo aiuto non basta.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 15 contando dall’alto",
+    words: ["acquazzina", "linchji", "puzzu"],
+  },
+  {
+    id: "pentola-fredda",
+    genre: "Proverbio",
+    title: "Una pentola silenziosa",
+    excerpt: "Si a pignata un vulli malu signu.",
+    saying: {
+      topic: "A tavola",
+      translation: "Se la pentola non bolle, è un brutto segno.",
+      example: "È mezzogiorno e nella casa di fronte da giorni non si accende il fuoco.",
+    },
+    meaning: "Una cucina silenziosa all’ora del pasto può tradire la mancanza di cibo in casa.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 16 contando dall’alto",
+    words: ["pignata", "vulli", "signu"],
+  },
+  {
+    id: "amici-prova",
+    genre: "Proverbio",
+    title: "Gli amici alla prova",
+    excerpt: "Carciru, malatia e nicissità scumborginu u'cori d'amici.",
+    saying: {
+      topic: "Relazioni",
+      translation: "Carcere, malattia e necessità svelano il cuore degli amici.",
+      example: "Durante la convalescenza ti porta la spesa un vicino con cui scambiavi appena un saluto.",
+    },
+    meaning: "Quando aiutare costa tempo o fatica si capisce su chi contare.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 19 contando dall’alto",
+    words: ["cori", "carciru", "malatia", "nicissita"],
+  },
+  {
+    id: "serpe-pietra",
+    genre: "Proverbio",
+    title: "Il morso della serpe",
+    excerpt: "A serpa a cacci di sutta a petra e ppua ti muzzica.",
+    saying: {
+      topic: "Animali",
+      translation: "Tiri fuori la serpe da sotto la pietra e poi ti morde.",
+      example: "Hai presentato un amico a un cliente e lui ha cercato di farti perdere il lavoro.",
+    },
+    meaning: "Il morso è la risposta ingrata di chi ha appena ricevuto aiuto.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 35 contando dall’alto",
+    words: ["serpa", "sutta", "petra", "muzzica"],
+  },
+  {
+    id: "sole-tutti",
+    genre: "Proverbio",
+    title: "Un’alba per tutti",
+    excerpt: "Quandu u suli nesci, nesci ppi tutti.",
+    saying: {
+      topic: "Tempo",
+      translation: "Quando il sole sorge, sorge per tutti.",
+      example: "Tuo fratello è scoraggiato perché gli amici hanno già trovato lavoro.",
+    },
+    meaning: "La luce del giorno è un bene che nessuno può riservare a sé. Si può dire anche per incoraggiare chi aspetta la propria occasione.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 37 contando dall’alto",
+    words: ["nesci"],
+  },
+  {
+    id: "cane-stracci",
+    genre: "Proverbio",
+    title: "Il cane e gli stracci",
+    excerpt: "U cani muzzica sempri a llu strazzatu.",
+    saying: {
+      topic: "Animali",
+      translation: "Il cane morde sempre chi è vestito di stracci.",
+      example: "Proprio il mese in cui hai perso un’entrata, si rompe la lavatrice.",
+    },
+    meaning: "Le disgrazie sembrano accanirsi su chi è già in difficoltà.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 39 contando dall’alto",
+    words: ["strazzatu"],
+  },
+  {
+    id: "due-manici",
+    genre: "Proverbio",
+    title: "Le due anse del vaso",
+    excerpt: "U pignataru na manica a minti n'duvi vo, ma l'autra l'à di mintiri 'nduvi cadi.",
+    saying: {
+      topic: "Lavoro",
+      translation: "Il vasaio mette un manico dove vuole, ma l’altro deve metterlo dove capita.",
+      example: "Hai deciso dove mettere la scala e adesso ti resta un solo posto per la porta.",
+    },
+    meaning: "Una volta fissata la prima ansa, la seconda ha il posto quasi obbligato. La prima scelta condiziona quelle successive.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 41 contando dall’alto",
+    words: ["pignataru", "manica", "mintiri"],
+  },
+  {
+    id: "gallo-uovo",
+    genre: "Proverbio",
+    title: "Chi fa l’uovo e chi si lamenta",
+    excerpt: "A gallina fha l'uavu e allu gallu ci vrusa llu culu.",
+    saying: {
+      topic: "Battute",
+      translation: "La gallina fa l’uovo e al gallo brucia il culo.",
+      example: "Hai portato su tutti gli scatoloni e chi ti ha tenuto aperta la porta vuole riposare.",
+    },
+    meaning: "La battuta, volutamente volgare, prende in giro chi si lamenta della fatica fatta da un altro.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 43 contando dall’alto",
+    words: ["uavu", "gallu", "vrusa", "culu"],
+  },
+  {
+    id: "giorno-gallo",
+    genre: "Proverbio",
+    title: "Il giorno senza il gallo",
+    excerpt: "Ccu llu gallu e senza gallu Diu fha juarnu.",
+    saying: {
+      topic: "Animali",
+      translation: "Con il gallo o senza il gallo, Dio fa giorno.",
+      example: "Un organizzatore si ritira convinto che la festa salterà, ma la piazza si riempie lo stesso.",
+    },
+    meaning: "Il gallo annuncia l’alba e può anche illudersi di farla arrivare. Si dice a chi si sente indispensabile.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 44 contando dall’alto",
+    words: ["juarnu", "diu"],
+  },
+  {
+    id: "fame-bosco",
+    genre: "Proverbio",
+    title: "Il lupo fuori dal bosco",
+    excerpt: "A fami caccia llu lupu d'u vuascu.",
+    saying: {
+      topic: "Animali",
+      translation: "La fame spinge il lupo fuori dal bosco.",
+      example: "Un parente che non voleva allontanarsi dal paese accetta un lavoro fuori.",
+    },
+    meaning: "Il bisogno fa lasciare perfino un rifugio sicuro.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 1,
+    locator: "Scene di vita, p. 1, detto 46 contando dall’alto",
+    words: ["vuascu"],
+  },
+  {
+    id: "pentimento-tardi",
+    genre: "Proverbio",
+    title: "Il rimpianto tardivo",
+    excerpt: "U pentari i pua a nenti t'aggiuva.",
+    saying: {
+      topic: "Tempo",
+      translation: "Pentirsi dopo non ti serve a niente.",
+      example: "Un amico sta per vendere un oggetto di famiglia a cui tiene molto.",
+    },
+    meaning: "Il momento per ripensarci è prima che la decisione diventi definitiva.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 1 contando dall’alto",
+    words: ["pentari", "nenti", "aggiuva"],
+  },
+  {
+    id: "prima-pensa",
+    genre: "Proverbio",
+    title: "Prima di agire",
+    excerpt: "Prima penza e pua fà, nun curriri 'nvuluntà.",
+    saying: {
+      topic: "Tempo",
+      translation: "Prima pensa e poi agisci, non precipitarti seguendo l’impulso.",
+      example: "Hai scritto una risposta arrabbiata. Prima di inviarla la rileggi a mente fredda.",
+    },
+    meaning: "Una pausa fra la prima reazione e il gesto può evitare un errore.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 3 contando dall’alto",
+    words: ["penza", "curriri"],
+  },
+  {
+    id: "spartitore",
+    genre: "Proverbio",
+    title: "La parte di chi divide",
+    excerpt: "Spartituri sparti beni ca un sai chillu chi ti veni.",
+    saying: {
+      topic: "A tavola",
+      translation: "Dividi bene, perché non sai quale parte toccherà a te.",
+      example: "Uno taglia la torta e gli altri prendono la fetta per primi.",
+    },
+    meaning: "Chi prepara le porzioni ha un buon motivo per farle uguali se sceglie per ultimo.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 7 contando dall’alto",
+    words: ["spartituri"],
+  },
+  {
+    id: "vita-come-viene",
+    genre: "Proverbio",
+    title: "La vita come viene",
+    excerpt: "Si vua jiri beni piglia a vita cumu veni.",
+    saying: {
+      topic: "Tempo",
+      translation: "Se vuoi stare bene, prendi la vita come viene.",
+      example: "Il temporale interrompe la gita e si improvvisa il pranzo sotto un portico.",
+    },
+    meaning: "È un invito ad adattarsi agli imprevisti che non si possono cambiare.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 9 contando dall’alto",
+    words: ["jiri"],
+  },
+  {
+    id: "silenzio-nemico",
+    genre: "Proverbio",
+    title: "La risposta che manca",
+    excerpt: "Si vua cripàri 'u tua nimicu illu mu parra e tu stai citu.",
+    saying: {
+      topic: "Relazioni",
+      translation: "Se vuoi far crepare il tuo nemico, lascialo parlare e tu sta’ zitto.",
+      example: "Un conoscente ti punzecchia davanti a tutti e tu riprendi la conversazione di prima.",
+    },
+    meaning: "Chi provoca conta sulla risposta per continuare la lite. Il silenzio gli toglie l’occasione.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 10 contando dall’alto",
+    words: ["parra", "citu"],
+  },
+  {
+    id: "togliere-rimettere",
+    genre: "Proverbio",
+    title: "La scorta che finisce",
+    excerpt: "'Nduvi cacci e un minti resta vacandi.",
+    saying: {
+      topic: "Lavoro",
+      translation: "Dove togli e non rimetti, resta il vuoto.",
+      example: "In ogni turno qualcuno prende gli attrezzi dall’armadio e nessuno li riporta.",
+    },
+    meaning: "Nessuna riserva dura se si continua ad attingervi senza ricostituirla.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 11 contando dall’alto",
+    words: ["vacandi"],
+  },
+  {
+    id: "pelle-tesa",
+    genre: "Proverbio",
+    title: "Quanto si può tirare",
+    excerpt: "A pella s'à di tirari però un s'à da guastari.",
+    saying: {
+      topic: "Lavoro",
+      translation: "La pelle va tirata, ma non bisogna rovinarla.",
+      example: "Dopo una settimana di straordinari si chiede alla squadra di lavorare anche domenica.",
+    },
+    meaning: "Nel tendere la pelle bisogna sentire quando fermarsi. Vale anche per le richieste che si fanno agli altri.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 12 contando dall’alto",
+    words: ["pella", "tirari", "guastari"],
+  },
+  {
+    id: "spine-scalzo",
+    genre: "Proverbio",
+    title: "Le spine sotto i piedi",
+    excerpt: "Chi simina spini un pò jiri scàuzu.",
+    saying: {
+      topic: "Relazioni",
+      translation: "Chi semina spine non può andare scalzo.",
+      example: "Hai voluto una regola rigidissima per tutti e ora avresti bisogno di un’eccezione.",
+    },
+    meaning: "Chi crea difficoltà agli altri rischia di ritrovarle sulla propria strada.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 18 contando dall’alto",
+    words: ["spini"],
+  },
+  {
+    id: "ferro-caldo",
+    genre: "Proverbio",
+    title: "Il ferro sulla forgia",
+    excerpt: "'U fhiarru vò vattutu quandu è càudu.",
+    saying: {
+      topic: "Lavoro",
+      translation: "Il ferro va battuto quando è caldo.",
+      example: "I vicini sono finalmente d’accordo sul progetto e proponi di fissare subito la data.",
+    },
+    meaning: "Il fabbro ha poco tempo per dare forma al metallo. Anche un’occasione favorevole può durare poco.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 23 contando dall’alto",
+    words: ["fhiarru", "caudu"],
+  },
+  {
+    id: "tino-pieno",
+    genre: "Proverbio",
+    title: "Il fondo del tino",
+    excerpt: "Spiragna a tina quandu è chjina, ca quandu u culacchjiu pari cchi servi stu spiragnari?",
+    saying: {
+      topic: "A tavola",
+      translation: "Risparmia quando il tino è pieno. Quando si vede il fondo, a che serve risparmiare?",
+      example: "Appena fatto l’olio, in famiglia si decide quanto tenerne da parte per l’estate.",
+    },
+    meaning: "Il momento per dosare le provviste arriva quando sembrano abbondanti.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 28 contando dall’alto",
+    words: ["tina", "spiragnari"],
+  },
+  {
+    id: "pesce-anticipo",
+    genre: "Proverbio",
+    title: "Il pesce già pagato",
+    excerpt: "Chi paga prima si mangia llu pisci fhitusu.",
+    saying: {
+      topic: "A tavola",
+      translation: "Chi paga prima si mangia il pesce puzzolente.",
+      example: "Al mercato vuoi vedere il contenuto della cassetta prima di saldare il conto.",
+    },
+    meaning: "Chi ha già pagato tutto ha meno forza per protestare se riceve merce scadente.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 30 contando dall’alto",
+    words: ["fhitusu"],
+  },
+  {
+    id: "prezzo-bellezza",
+    genre: "Proverbio",
+    title: "Il prezzo della bellezza",
+    excerpt: "Chi biallu vò pariri, gran duluri ha di sentiri.",
+    saying: {
+      topic: "Battute",
+      translation: "Chi vuole apparire bello deve sopportare un gran dolore.",
+      example: "A metà del matrimonio ti togli di nascosto le scarpe nuove.",
+    },
+    meaning: "Si scherza sui disagi che si accettano pur di fare bella figura.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 32 contando dall’alto",
+    words: ["pariri"],
+  },
+  {
+    id: "piatto-ingratitudine",
+    genre: "Proverbio",
+    title: "Il piatto di ieri",
+    excerpt: "'Nto piattu chi prima si ci ha mangiatu un ci ha di sputari.",
+    saying: {
+      topic: "A tavola",
+      translation: "Non si sputa nel piatto in cui si è mangiato.",
+      example: "Un ex apprendista deride la bottega dove ha imparato il mestiere.",
+    },
+    meaning: "Il piatto ricorda il sostegno ricevuto. Disprezzarlo dopo averne approfittato è un segno d’ingratitudine.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 33 contando dall’alto",
+    words: ["piattu", "sputari"],
+  },
+  {
+    id: "gobba-propria",
+    genre: "Proverbio",
+    title: "La propria gobba",
+    excerpt: "Ognunu mu si guarda lu jimbu sua.",
+    saying: {
+      topic: "Relazioni",
+      translation: "Ciascuno guardi la propria gobba.",
+      example: "A tavola tutti criticano un assente per un’abitudine che hanno anche loro.",
+    },
+    meaning: "Il detto usa un tratto fisico come immagine dei difetti che è più facile vedere negli altri.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 34 contando dall’alto",
+    words: ["jimbu"],
+  },
+  {
+    id: "marinaio-rischio",
+    genre: "Proverbio",
+    title: "Il marinaio in porto",
+    excerpt: "U' marinaru chi 'un arrizica nè perdi nè guadagna.",
+    saying: {
+      topic: "Lavoro",
+      translation: "Il marinaio che non rischia non perde e non guadagna.",
+      example: "Una sarta valuta se affittare il primo locale per aprire la sua bottega.",
+    },
+    meaning: "Restare al riparo evita una perdita ma può anche far rinunciare al guadagno.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 43 contando dall’alto",
+    words: ["marinaru", "arrizica"],
+  },
+  {
+    id: "ricambiare",
+    genre: "Proverbio",
+    title: "Chi ti chiama",
+    excerpt: "Ama a chi ti ama e rispundi a chi ti chiama.",
+    saying: {
+      topic: "Relazioni",
+      translation: "Ama chi ti ama e rispondi a chi ti chiama.",
+      example: "Una zia telefona sempre per prima e oggi decidi di chiamarla tu.",
+    },
+    meaning: "Il secondo gesto rende concreto il primo. L’affetto si ricambia anche facendosi trovare.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 44 contando dall’alto",
+    words: ["rispundi"],
+  },
+  {
+    id: "barba-coda",
+    genre: "Proverbio",
+    title: "La barba e la coda",
+    excerpt: "Un tuccari varva ad omu e nemmenu cuda a cani.",
+    saying: {
+      topic: "Battute",
+      translation: "Non toccare la barba a un uomo e nemmeno la coda a un cane.",
+      example: "Un amico insiste con una battuta che ha già messo a disagio chi la riceve.",
+    },
+    meaning: "La coppia di immagini suggerisce di non provocare qualcuno proprio nel suo punto sensibile.",
+    area: "sambiase",
+    byline: "Raccolta di Santo Sesto",
+    source: "scene",
+    page: 2,
+    locator: "Consigli, p. 2, detto 51 contando dall’alto",
+    words: ["tuccari", "varva", "cuda"],
   },
 ];
