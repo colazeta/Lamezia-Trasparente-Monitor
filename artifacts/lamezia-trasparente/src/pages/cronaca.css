@@ -773,6 +773,10 @@
 .cr-heat-frame { position: relative; min-width: 0; }
 .cr-heat-frame .cr-map { background: #101e34; }
 .cr-heat-frame .cr-toponimo {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border: none;
   font: 600 12px/20px system-ui, sans-serif;
   text-shadow: 0 1px 3px #081122, 0 0 5px #081122, 0 0 7px #081122;
   color: #fff;

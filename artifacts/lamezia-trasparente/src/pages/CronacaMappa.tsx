@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ComponentProps } from "react";
-import { GeoJSON, ImageOverlay, MapContainer, Marker, Pane, Polyline, Rectangle, SVGOverlay, Tooltip } from "react-leaflet";
-import { divIcon, latLngBounds, type LatLngTuple } from "leaflet";
+import { GeoJSON, ImageOverlay, MapContainer, CircleMarker, Pane, Polyline, Rectangle, SVGOverlay, Tooltip } from "react-leaflet";
+import { latLngBounds, type LatLngTuple } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import context from "@/components/atlas/roads/context.json";
 import strade from "@/components/atlas/roads/streets.json";
@@ -114,8 +114,12 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia }
             <Fondo />
             {url && <ImageOverlay url={url} bounds={limiti} interactive={false} alt="" />}
             {nomi.map(l => (
-              <Marker key={l.id} position={l.bounds[1]} keyboard={false} interactive={false}
-                icon={divIcon({ className: "cr-toponimo", html: l.nome, iconSize: [92, 20], iconAnchor: [46, 22] })} />
+              <CircleMarker key={l.id} center={l.bounds[1]} radius={0} interactive={false}
+                pathOptions={{ fill: false, stroke: false }}>
+                <Tooltip permanent direction="center" offset={[0, -12]} opacity={1} className="cr-toponimo">
+                  {l.nome}
+                </Tooltip>
+              </CircleMarker>
             ))}
             {zone.map(({ luogo, n }) => {
               const linee = tracciati.get(luogo.nome);
