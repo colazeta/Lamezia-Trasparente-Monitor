@@ -10,6 +10,18 @@ export type Area = Locality | "lametino";
 
 const newspaper = "https://www.lameziaterme.it/";
 export const sources = {
+  ieri: {
+    author: "Giuseppe Ruberto (a cura di)",
+    title: "Ricerca e testimonianza nella Sambiase di ieri",
+    publication: "Sambiase.com",
+    url: "https://www.sambiase.com/index.php?Itemid=15&catid=53&id=65%3Aricerca-e-testimonianza-nella-sambiase-di-ieri&option=com_content&view=article",
+  },
+  cuzzupa: {
+    author: "Francesco Polopoli",
+    title: "La Cuzzùpa",
+    publication: "LameziaTerme.it",
+    url: newspaper + "la-cuzzupa/",
+  },
   nodari: {
     author: "Rosalba Nodari",
     title:
@@ -4452,6 +4464,7 @@ export const entries: Entry[] = [
     definition: "Il luogo in cui si lavorano le olive per ricavarne l’olio.",
     forms: [
       { ...listed("trappitu", "latina"), page: 5 },
+      work("trappiti", "sambiase", "ieri", "Frantoi lungo il Cantagalli", "campi-sambiase", "Plurale"),
       work(
         "Trappìta",
         "sambiase",
@@ -5288,6 +5301,1529 @@ export const entries: Entry[] = [
       "I difetti del prossimo che il proverbio sconsiglia di riprendere apertamente.",
     forms: [
       work("vizzi", "lametino", "sesto", "Prestiti e vizi", "prestiti-vizi"),
+    ],
+  },
+  {
+    id: "ajimu",
+    lemma: "ájimu",
+    category: "aggettivo",
+    italian: "azzimo",
+    definition: "Si dice di pane preparato senza far lievitare l’impasto.",
+    forms: [
+      { ...listed("ájimu", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "amprari",
+    lemma: "amprári",
+    category: "verbo",
+    italian: "stendere",
+    definition: "Aprire del tutto qualcosa che era ripiegato.",
+    forms: [
+      { ...listed("amprári", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "astutari",
+    lemma: "astutári",
+    category: "verbo",
+    italian: "spegnere",
+    definition: "Far cessare una fiamma o un fuoco acceso.",
+    forms: [
+      { ...listed("astutári", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "cacentaru",
+    lemma: "cacentaru",
+    category: "nome",
+    italian: "lombrico",
+    definition: "Il verme che si incontra smuovendo la terra.",
+    forms: [
+      { ...listed("cacentaru", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "cacumbaru",
+    lemma: "cacúmbaru",
+    category: "nome",
+    italian: "corbezzolo",
+    definition: "Il nome del corbezzolo nel repertorio del Lametino.",
+    forms: [
+      { ...listed("cacúmbaru", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "cantaru",
+    lemma: "cántaru",
+    category: "nome",
+    italian: "vaso da notte",
+    definition: "Recipiente che si teneva in camera per i bisogni notturni.",
+    forms: [
+      { ...listed("cántaru", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "carusari",
+    lemma: "carusári",
+    category: "verbo",
+    italian: "rapare",
+    definition: "Tagliare i capelli fino a lasciare la testa quasi rasata.",
+    forms: [
+      { ...listed("carusári", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "catuaju",
+    lemma: "catúaju",
+    category: "nome",
+    italian: "sottoscala",
+    definition: "Lo spazio sotto la scala dove si accatastava la legna. Poteva ospitare anche il maiale.",
+    forms: [
+      { ...listed("catúaju", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "ciaramiru",
+    lemma: "ciaramíru",
+    category: "nome",
+    italian: "tegola",
+    definition: "Uno degli elementi che si sovrappongono per coprire il tetto.",
+    forms: [
+      { ...listed("ciaramíru", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "cillunaru",
+    lemma: "cillunáru",
+    category: "nome",
+    italian: "mezzadro",
+    definition: "Contadino che coltiva un fondo dividendo il raccolto con il proprietario.",
+    forms: [
+      { ...listed("cillunáru", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "ciumari",
+    lemma: "ciumári",
+    category: "verbo",
+    italian: "sonnecchiare",
+    definition: "Prendere un po’ di sonno durante una pausa.",
+    forms: [
+      { ...listed("ciumári", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "copanata",
+    lemma: "copanáta",
+    category: "nome",
+    italian: "batosta",
+    definition: "Un colpo dato con forza.",
+    forms: [
+      { ...listed("copanáta", "greca"), page: 1 },
+    ],
+  },
+  {
+    id: "curtaglia",
+    lemma: "curtàglia",
+    category: "nome",
+    italian: "letame",
+    definition: "Lo stallatico che si sparge sulla terra per concimarla.",
+    forms: [
+      { ...listed("curtàglia", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "cuzzupa",
+    lemma: "cuzzupa",
+    category: "nome",
+    italian: "dolce pasquale",
+    definition: "Un uovo intero resta incastonato nella pasta del dolce durante la cottura.",
+    forms: [
+      { ...listed("cuzzupa", "greca"), page: 2 },
+      gloss("Cuzzupa", "lametino", "cuzzupa", "Elenco delle denominazioni, Lamezia Terme", "Maiuscole della fonte"),
+    ],
+  },
+  {
+    id: "friscatula",
+    lemma: "friscàtula",
+    category: "nome",
+    italian: "polenta",
+    definition: "Pietanza che si ottiene cuocendo e mescolando la farina in acqua.",
+    forms: [
+      { ...listed("friscàtula", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "gurna",
+    lemma: "gurna",
+    category: "nome",
+    italian: "pozza",
+    definition: "Un avvallamento in cui si raccoglie l’acqua.",
+    forms: [
+      { ...listed("gurna", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "jascu",
+    lemma: "jàscu",
+    category: "nome",
+    italian: "fiasco",
+    definition: "Un recipiente dal collo stretto e dalla pancia larga.",
+    forms: [
+      { ...listed("jàscu", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "mimmillu",
+    lemma: "mimmillu",
+    category: "nome",
+    italian: "ugola",
+    definition: "La piccola parte del palato che pende in fondo alla bocca.",
+    forms: [
+      { ...listed("mimmillu", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "muca",
+    lemma: "muca",
+    category: "nome",
+    italian: "muffa",
+    definition: "La patina che si può formare sugli alimenti o sulle pareti umide.",
+    forms: [
+      { ...listed("muca", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "ncignari",
+    lemma: "'ncignari",
+    category: "verbo",
+    italian: "inaugurare",
+    definition: "Cominciare a usare qualcosa per la prima volta.",
+    forms: [
+      { ...listed("'ncignari", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "parrasia",
+    lemma: "parrasìa",
+    category: "nome",
+    italian: "loquacità eccessiva",
+    definition: "Un parlare così fitto che le parole sembrano non finire mai.",
+    forms: [
+      { ...listed("parrasìa", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "pissulu",
+    lemma: "pìssulu",
+    category: "nome",
+    italian: "scheggia di legna",
+    definition: "Un frammento di legno da mettere sul fuoco.",
+    forms: [
+      { ...listed("pìssulu", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "putiga",
+    lemma: "putìga",
+    category: "nome",
+    italian: "bottega",
+    definition: "Lo spazio in cui un artigiano lavora o un commerciante vende la sua merce.",
+    forms: [
+      { ...listed("putìga", "greca"), page: 2 },
+      work("putiga", "sambiase", "ieri", "La bottega dell’artigiano", "botteghe-sambiase", "Grafia senza accento"),
+    ],
+  },
+  {
+    id: "quatraru",
+    lemma: "quatràru",
+    category: "nome",
+    italian: "ragazzo",
+    definition: "Una persona giovane, indicata al maschile.",
+    forms: [
+      { ...listed("quatràru", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "rugagnu",
+    lemma: "rugagnu",
+    category: "nome",
+    italian: "recipiente",
+    definition: "Un contenitore in terracotta o latta. Poteva servire anche da vaso da notte.",
+    forms: [
+      { ...listed("rugagnu", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "sciartu",
+    lemma: "sciàrtu",
+    category: "nome",
+    italian: "fune",
+    definition: "Una corda di grosso spessore.",
+    forms: [
+      { ...listed("sciàrtu", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "spinzu",
+    lemma: "spinzu",
+    category: "nome",
+    italian: "fringuello",
+    definition: "Il piccolo uccello dal canto vivace e dalle barre bianche sulle ali.",
+    forms: [
+      { ...listed("spinzu", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "spissula",
+    lemma: "spìssula",
+    category: "nome",
+    italian: "scintilla",
+    definition: "Una particella incandescente che si stacca dal fuoco.",
+    forms: [
+      { ...listed("spìssula", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "tuppitiari",
+    lemma: "tuppitiàri",
+    category: "verbo",
+    italian: "battere più volte",
+    definition: "Dare una serie di colpi uno dopo l’altro.",
+    forms: [
+      { ...listed("tuppitiàri", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "vrullu",
+    lemma: "vrullu",
+    category: "nome",
+    italian: "giunco",
+    definition: "Si usava il fusto flessibile di questa pianta d’acqua per fare legature.",
+    forms: [
+      { ...listed("vrullu", "greca"), page: 2 },
+    ],
+  },
+  {
+    id: "abbacari",
+    lemma: "abbacàri",
+    category: "verbo",
+    italian: "avere tempo libero",
+    definition: "Essere disponibili perché liberi da impegni.",
+    forms: [
+      { ...listed("abbacàri", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "addimmurari",
+    lemma: "addimmurari",
+    category: "verbo",
+    italian: "indugiare",
+    definition: "Trattenersi più del previsto e fare tardi.",
+    forms: [
+      { ...listed("addimmurari", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "antura",
+    lemma: "antùra",
+    category: "avverbio",
+    italian: "poco fa",
+    definition: "Colloca un fatto appena prima del momento in cui si parla.",
+    forms: [
+      { ...listed("antùra", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "aunu",
+    lemma: "àunu",
+    category: "nome",
+    italian: "agnello",
+    definition: "Il piccolo della pecora.",
+    forms: [
+      { ...listed("àunu", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "biafha",
+    lemma: "biàfha",
+    category: "nome",
+    italian: "foraggio",
+    definition: "Il cibo che si dà agli animali della stalla.",
+    forms: [
+      { ...listed("biàfha", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "caccavella",
+    lemma: "caccavella",
+    category: "nome",
+    italian: "pentola",
+    definition: "Un recipiente di terracotta o metallo in cui si cucinavano le vivande.",
+    forms: [
+      { ...listed("caccavella", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "cardillu",
+    lemma: "cardillu",
+    category: "nome",
+    italian: "lucchetto",
+    definition: "Una chiusura mobile che si aggancia, per esempio, agli anelli di una catena.",
+    forms: [
+      { ...listed("cardillu", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "chjaccu",
+    lemma: "chjàccu",
+    category: "nome",
+    italian: "cappio",
+    definition: "Il nodo che lascia un anello di corda.",
+    forms: [
+      { ...listed("chjàccu", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "cipulla",
+    lemma: "cipulla",
+    category: "nome",
+    italian: "cipolla",
+    definition: "L’ortaggio a bulbo le cui parti si staccano a strati.",
+    forms: [
+      { ...listed("cipulla", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "crivu",
+    lemma: "crivu",
+    category: "nome",
+    italian: "crivello",
+    definition: "Un setaccio che separa i chicchi dalle impurità.",
+    forms: [
+      { ...listed("crivu", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "cucuzza",
+    lemma: "cucuzza",
+    category: "nome",
+    italian: "zucca",
+    definition: "L’ortaggio dalla scorza dura che racchiude polpa e semi.",
+    forms: [
+      { ...listed("cucuzza", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "dipillari",
+    lemma: "dipillari",
+    category: "verbo",
+    italian: "depilare",
+    definition: "Togliere i peli dalla pelle.",
+    forms: [
+      { ...listed("dipillari", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "fhella",
+    lemma: "fhella",
+    category: "nome",
+    italian: "fetta",
+    definition: "La porzione che si stacca con un taglio, per esempio da una pagnotta.",
+    forms: [
+      { ...listed("fhella", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "fhitazzu",
+    lemma: "fhitazzu",
+    category: "nome",
+    italian: "staccio",
+    definition: "Un setaccio come quello che si usa per vagliare la farina.",
+    forms: [
+      { ...listed("fhitazzu", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "fhora",
+    lemma: "fhora",
+    category: "avverbio",
+    italian: "fuori",
+    definition: "Indica una posizione all’esterno o un movimento verso l’esterno.",
+    forms: [
+      { ...listed("fhora", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "fhrusculu",
+    lemma: "fhrùsculu",
+    category: "nome",
+    italian: "cucciolo",
+    definition: "Un animale piccolo, anche appena nato.",
+    forms: [
+      { ...listed("fhrùsculu", "latina"), page: 3 },
+    ],
+  },
+  {
+    id: "garabbattuli",
+    lemma: "garabbàttuli",
+    category: "nome plurale",
+    italian: "cianfrusaglie",
+    definition: "Oggetti di casa di poco valore che si accumulano alla rinfusa.",
+    forms: [
+      { ...listed("garabbàttuli", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "gavita",
+    lemma: "gàvita",
+    category: "nome",
+    italian: "cunetta",
+    definition: "Il piccolo canale che raccoglie l’acqua al margine della strada.",
+    forms: [
+      { ...listed("gàvita", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "gliombaru",
+    lemma: "gliòmbaru",
+    category: "nome",
+    italian: "gomitolo",
+    definition: "Un filo avvolto su sé stesso fino a formare una palla.",
+    forms: [
+      { ...listed("gliòmbaru", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "guvitu",
+    lemma: "gùvitu",
+    category: "nome",
+    italian: "gomito",
+    definition: "Il punto in cui il braccio si piega.",
+    forms: [
+      { ...listed("gùvitu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "jatu",
+    lemma: "jàtu",
+    category: "nome",
+    italian: "fiato",
+    definition: "L’aria che si manda fuori respirando o soffiando.",
+    forms: [
+      { ...listed("jàtu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "jiancu",
+    lemma: "jìancu",
+    category: "nome",
+    italian: "giovenco",
+    definition: "Un bovino maschio ancora giovane.",
+    forms: [
+      { ...listed("jìancu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "jiniparu",
+    lemma: "jinìparu",
+    category: "nome",
+    italian: "ginepro",
+    definition: "L’arbusto sempreverde dalle foglie pungenti e dalle bacche aromatiche.",
+    forms: [
+      { ...listed("jinìparu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "jiunta",
+    lemma: "jìunta",
+    category: "nome",
+    italian: "quantità contenuta nelle mani",
+    definition: "Una misura che si prende accostando le mani a coppa.",
+    forms: [
+      { ...listed("jìunta", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "juacculu",
+    lemma: "jùacculu",
+    category: "nome",
+    italian: "nappa",
+    definition: "Un ciuffo di fili legati insieme a un’estremità per ornamento.",
+    forms: [
+      { ...listed("jùacculu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "junda",
+    lemma: "jùnda",
+    category: "nome",
+    italian: "fionda",
+    definition: "L’attrezzo con cui si scaglia a distanza un sassolino.",
+    forms: [
+      { ...listed("jùnda", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "juvu",
+    lemma: "jùvu",
+    category: "nome",
+    italian: "giogo",
+    definition: "La traversa che unisce gli animali da tiro per farli lavorare in coppia.",
+    forms: [
+      { ...listed("jùvu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "lavina",
+    lemma: "lavìna",
+    category: "nome",
+    italian: "rivolo di fango",
+    definition: "L’acqua trascina con sé la terra e forma un piccolo corso dopo un forte rovescio.",
+    forms: [
+      { ...listed("lavìna", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "miarulu",
+    lemma: "mìarulu",
+    category: "nome",
+    italian: "merlo",
+    definition: "L’uccello canoro il cui maschio adulto ha piume nere e becco giallo.",
+    forms: [
+      { ...listed("mìarulu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "mintumari",
+    lemma: "mintumari",
+    category: "verbo",
+    italian: "menzionare",
+    definition: "Richiamare qualcuno o qualcosa alla memoria facendone il nome.",
+    forms: [
+      { ...listed("mintumari", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "palumbu",
+    lemma: "palumbu",
+    category: "nome",
+    italian: "colombo",
+    definition: "L’uccello che in italiano si chiama anche piccione.",
+    forms: [
+      { ...listed("palumbu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "pircuacu",
+    lemma: "pircùacu",
+    category: "nome",
+    italian: "pesca precoce",
+    definition: "Una varietà di pesca che matura all’inizio della stagione.",
+    forms: [
+      { ...listed("pircùacu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "primura",
+    lemma: "primùra",
+    category: "nome",
+    italian: "fretta",
+    definition: "L’urgenza di sbrigarsi per fare qualcosa.",
+    forms: [
+      { ...listed("primùra", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "pullura",
+    lemma: "pùllura",
+    category: "nome",
+    italian: "farfalla",
+    definition: "L’insetto dalle grandi ali che si sviluppa dal bruco.",
+    forms: [
+      { ...listed("pùllura", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "purtusu",
+    lemma: "purtusu",
+    category: "nome",
+    italian: "foro",
+    definition: "Una piccola apertura attraverso cui si può passare o guardare.",
+    forms: [
+      { ...listed("purtusu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "rijillu",
+    lemma: "rijìllu",
+    category: "nome",
+    italian: "scricciolo",
+    definition: "Un uccellino minuto che tiene spesso la coda sollevata.",
+    forms: [
+      { ...listed("rijìllu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "ruviattu",
+    lemma: "ruvìattu",
+    category: "nome",
+    italian: "rovo",
+    definition: "La pianta spinosa delle more e, per estensione, il groviglio dei suoi rami.",
+    forms: [
+      { ...listed("ruvìattu", "latina"), page: 4 },
+    ],
+  },
+  {
+    id: "scapolari",
+    lemma: "scapolari",
+    category: "verbo",
+    italian: "finire la giornata di lavoro",
+    definition: "Smettere di lavorare quando si è conclusa la giornata.",
+    forms: [
+      { ...listed("scapolari", "latina"), page: 5 },
+    ],
+  },
+  {
+    id: "scrima",
+    lemma: "scrima",
+    category: "nome",
+    italian: "riga dei capelli",
+    definition: "La linea che divide i capelli quando li si pettina in due direzioni.",
+    forms: [
+      { ...listed("scrima", "latina"), page: 5 },
+    ],
+  },
+  {
+    id: "scupulu",
+    lemma: "scùpulu",
+    category: "nome",
+    italian: "scopetta",
+    definition: "Una scopa di dimensioni ridotte.",
+    forms: [
+      { ...listed("scùpulu", "latina"), page: 5 },
+    ],
+  },
+  {
+    id: "scutulari",
+    lemma: "scutulari",
+    category: "verbo",
+    italian: "scuotere",
+    definition: "Muovere qualcosa a scatti per far cadere ciò che vi è rimasto attaccato.",
+    forms: [
+      { ...listed("scutulari", "latina"), page: 5 },
+    ],
+  },
+  {
+    id: "suvaru",
+    lemma: "sùvaru",
+    category: "nome",
+    italian: "sughera",
+    definition: "Il nome vale anche per il sughero che si ricava dalla corteccia dell’albero.",
+    forms: [
+      { ...listed("sùvaru", "latina"), page: 5 },
+    ],
+  },
+  {
+    id: "tanticchja",
+    lemma: "tantìcchja",
+    category: "locuzione quantitativa",
+    italian: "un pochino",
+    definition: "Una quantità minima, appena un poco.",
+    forms: [
+      { ...listed("tantìcchja", "latina"), page: 5 },
+    ],
+  },
+  {
+    id: "trastujina",
+    lemma: "trastùjina",
+    category: "nome",
+    italian: "testuggine",
+    definition: "L’animale protetto dal guscio, chiamato anche tartaruga.",
+    forms: [
+      { ...listed("trastùjina", "latina"), page: 5 },
+    ],
+  },
+  {
+    id: "vadu",
+    lemma: "vadu",
+    category: "nome",
+    italian: "guado",
+    definition: "Il punto in cui si riesce ad attraversare un corso d’acqua.",
+    forms: [
+      { ...listed("vadu", "latina"), page: 5 },
+    ],
+  },
+  {
+    id: "vignanu",
+    lemma: "vignanu",
+    category: "nome",
+    italian: "pianerottolo",
+    definition: "Il ripiano a cui si arriva salendo la scala esterna di una casa.",
+    forms: [
+      { ...listed("vignanu", "latina"), page: 5 },
+    ],
+  },
+  {
+    id: "caciuaffulu",
+    lemma: "caciùaffulu",
+    category: "nome",
+    italian: "carciofo",
+    definition: "L’ortaggio di cui si mangia il capolino prima che il fiore si apra.",
+    forms: [
+      { ...listed("caciùaffulu", "araba"), page: 5 },
+    ],
+  },
+  {
+    id: "catusu",
+    lemma: "catùsu",
+    category: "nome",
+    italian: "canale di scolo",
+    definition: "Un fosso coperto di pietre che permette all’acqua di defluire.",
+    forms: [
+      { ...listed("catùsu", "araba"), page: 5 },
+    ],
+  },
+  {
+    id: "garrubba",
+    lemma: "garrubba",
+    category: "nome",
+    italian: "carrubo",
+    definition: "L’albero che produce le carrube, lunghi baccelli dolci.",
+    forms: [
+      { ...listed("garrubba", "araba"), page: 5 },
+    ],
+  },
+  {
+    id: "fhundu",
+    lemma: "fhundu",
+    category: "nome",
+    italian: "podere",
+    definition: "Una proprietà agricola che può estendersi su un’ampia superficie.",
+    forms: [
+      { ...listed("fhundu", "araba"), page: 5 },
+    ],
+  },
+  {
+    id: "margiu",
+    lemma: "màrgiu",
+    category: "nome",
+    italian: "terreno incolto",
+    definition: "Un appezzamento lasciato senza colture o che non dà raccolto.",
+    forms: [
+      { ...listed("màrgiu", "araba"), page: 6 },
+    ],
+  },
+  {
+    id: "mazzara",
+    lemma: "màzzara",
+    category: "nome",
+    italian: "pietra da salamoia",
+    definition: "Si posa sulle conserve per tenerle premute sotto il livello della salamoia.",
+    forms: [
+      { ...listed("màzzara", "araba"), page: 6 },
+    ],
+  },
+  {
+    id: "sanzali",
+    lemma: "sanzàli",
+    category: "nome",
+    italian: "sensale",
+    definition: "Chi mette in contatto compratore e venditore e li aiuta a concludere l’affare.",
+    forms: [
+      { ...listed("sanzàli", "araba"), page: 6 },
+    ],
+  },
+  {
+    id: "sunnacca",
+    lemma: "sunnacca",
+    category: "nome",
+    italian: "collana",
+    definition: "Un ornamento che si porta intorno al collo.",
+    forms: [
+      { ...listed("sunnacca", "araba"), page: 6 },
+    ],
+  },
+  {
+    id: "trabbacca",
+    lemma: "trabbacca",
+    category: "nome",
+    italian: "spalliera del letto",
+    definition: "La parte del letto che si alza dietro i cuscini.",
+    forms: [
+      { ...listed("trabbacca", "araba"), page: 6 },
+    ],
+  },
+  {
+    id: "zagarella",
+    lemma: "zagarella",
+    category: "nome",
+    italian: "nastro",
+    definition: "Una striscia di tessuto stretta e lunga, da legare o usare come ornamento.",
+    forms: [
+      { ...listed("zagarella", "araba"), page: 6 },
+    ],
+  },
+  {
+    id: "ammurzari",
+    lemma: "ammurzari",
+    category: "verbo",
+    italian: "fare merenda",
+    definition: "Mangiare qualcosa tra un pasto e l’altro.",
+    forms: [
+      { ...listed("ammurzari", "spagnola"), page: 6 },
+    ],
+  },
+  {
+    id: "assaramintari",
+    lemma: "assaramintàri",
+    category: "verbo",
+    italian: "raccogliere sarmenti",
+    definition: "Radunare i tralci tagliati durante la potatura della vite.",
+    forms: [
+      { ...listed("assaramintàri", "spagnola"), page: 6 },
+    ],
+  },
+  {
+    id: "atturrari",
+    lemma: "atturrari",
+    category: "verbo",
+    italian: "tostare",
+    definition: "Far prendere colore a un alimento esponendolo al calore secco.",
+    forms: [
+      { ...listed("atturrari", "spagnola"), page: 6 },
+    ],
+  },
+  {
+    id: "gregna",
+    lemma: "gregna",
+    category: "nome",
+    italian: "mannello di grano",
+    definition: "Un fascio di spighe raccolte insieme durante la mietitura.",
+    forms: [
+      { ...listed("gregna", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "jennaru",
+    lemma: "jènnaru",
+    category: "nome",
+    italian: "genero",
+    definition: "Il marito di una figlia rispetto ai genitori di lei.",
+    forms: [
+      { ...listed("jènnaru", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "jinostra",
+    lemma: "jinòstra",
+    category: "nome",
+    italian: "ginestra",
+    definition: "L’arbusto dai fiori gialli che cresce sui pendii assolati.",
+    forms: [
+      { ...listed("jinòstra", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "juavi",
+    lemma: "jùavi",
+    category: "nome",
+    italian: "giovedì",
+    definition: "Il giorno della settimana fra mercoledì e venerdì.",
+    forms: [
+      { ...listed("jùavi", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "lumia",
+    lemma: "lumìa",
+    category: "nome",
+    italian: "limone dolce",
+    definition: "Un agrume che dà poco succo e ha un sapore dolce.",
+    forms: [
+      { ...listed("lumìa", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "mulinaru",
+    lemma: "mulinàru",
+    category: "nome",
+    italian: "mugnaio",
+    definition: "Chi lavora al mulino e macina il grano.",
+    forms: [
+      { ...listed("mulinàru", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "pisari",
+    lemma: "pisari",
+    category: "verbo",
+    italian: "trebbiare",
+    definition: "Separare i chicchi del cereale dalle spighe dopo la mietitura.",
+    forms: [
+      { ...listed("pisari", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "scampari",
+    lemma: "scampàri",
+    category: "verbo impersonale",
+    italian: "spiovere",
+    definition: "Si usa quando la pioggia smette di cadere.",
+    forms: [
+      { ...listed("scampàri", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "scattagnola",
+    lemma: "scattagnola",
+    category: "nome",
+    italian: "fico acerbo",
+    definition: "Il frutto ha già preso forma sull’albero ma deve ancora maturare.",
+    forms: [
+      { ...listed("scattagnola", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "simana",
+    lemma: "simana",
+    category: "nome",
+    italian: "settimana",
+    definition: "Un periodo di sette giorni.",
+    forms: [
+      { ...listed("simana", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "suprissata",
+    lemma: "suprissata",
+    category: "nome",
+    italian: "soppressata",
+    definition: "Un salume di carne suina insaccata e stagionata.",
+    forms: [
+      { ...listed("suprissata", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "tuvaglia",
+    lemma: "tuvaglia",
+    category: "nome",
+    italian: "asciugamano",
+    definition: "Il panno con cui ci si asciuga dopo essersi lavati.",
+    forms: [
+      { ...listed("tuvaglia", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "vrasa",
+    lemma: "vrasa",
+    category: "nome",
+    italian: "brace",
+    definition: "Quel che resta acceso sotto la cenere quando la fiamma si abbassa.",
+    forms: [
+      { ...listed("vrasa", "spagnola"), page: 7 },
+    ],
+  },
+  {
+    id: "accattari",
+    lemma: "accattari",
+    category: "verbo",
+    italian: "comprare",
+    definition: "Ottenere qualcosa pagandone il prezzo.",
+    forms: [
+      { ...listed("accattari", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "acciu",
+    lemma: "àcciu",
+    category: "nome",
+    italian: "sedano",
+    definition: "L’ortaggio di cui si usano in cucina le coste e le foglie.",
+    forms: [
+      { ...listed("àcciu", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "allumari",
+    lemma: "allumari",
+    category: "verbo",
+    italian: "accendere",
+    definition: "Dare fuoco o far partire una fiamma.",
+    forms: [
+      { ...listed("allumari", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "buatta",
+    lemma: "buàtta",
+    category: "nome",
+    italian: "barattolo",
+    definition: "Un contenitore per alimenti o altri prodotti, spesso di latta.",
+    forms: [
+      { ...listed("buàtta", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "cirasu",
+    lemma: "cirasu",
+    category: "nome",
+    italian: "ciliegia",
+    definition: "Il nome indica sia il frutto sia il ciliegio che lo produce.",
+    forms: [
+      { ...listed("cirasu", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "ciarvuni",
+    lemma: "ciarvùni",
+    category: "nome",
+    italian: "listello del tetto",
+    definition: "La striscia di legno sulla quale poggiano le tegole.",
+    forms: [
+      { ...listed("ciarvùni", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "fhermatura",
+    lemma: "fhermatura",
+    category: "nome",
+    italian: "serratura",
+    definition: "Il meccanismo in cui si gira la chiave per chiudere una porta.",
+    forms: [
+      { ...listed("fhermatura", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "galissu",
+    lemma: "galissu",
+    category: "nome",
+    italian: "calesse",
+    definition: "Una carrozza leggera a due ruote trainata da un animale.",
+    forms: [
+      { ...listed("galissu", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "gradiglia",
+    lemma: "gradìglia",
+    category: "nome",
+    italian: "graticola",
+    definition: "La griglia che regge il cibo sopra le braci.",
+    forms: [
+      { ...listed("gradìglia", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "guastella",
+    lemma: "guastella",
+    category: "nome",
+    italian: "focaccia",
+    definition: "Un pane basso e schiacciato.",
+    forms: [
+      { ...listed("guastella", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "gugliata",
+    lemma: "gugliàta",
+    category: "nome",
+    italian: "gugliata",
+    definition: "La lunghezza di filo che si infila nell’ago per una volta.",
+    forms: [
+      { ...listed("gugliàta", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "mantera",
+    lemma: "mantèra",
+    category: "nome",
+    italian: "grembiule da lavoro",
+    definition: "Fabbri e calzolai lo indossavano per proteggersi con uno strato di cuoio o di tessuto robusto.",
+    forms: [
+      { ...listed("mantèra", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "marvizza",
+    lemma: "marvizza",
+    category: "nome",
+    italian: "tordo",
+    definition: "L’uccello dal petto chiaro punteggiato di macchie scure.",
+    forms: [
+      { ...listed("marvizza", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "mbrocca",
+    lemma: "mbrocca",
+    category: "nome",
+    italian: "forchetta",
+    definition: "La posata con i rebbi per infilzare il cibo.",
+    forms: [
+      { ...listed("mbrocca", "francese"), page: 8 },
+    ],
+  },
+  {
+    id: "pirrera",
+    lemma: "pirrera",
+    category: "nome",
+    italian: "cava di pietra",
+    definition: "Il luogo in cui si estrae la pietra da costruzione.",
+    forms: [
+      { ...listed("pirrera", "francese"), page: 9 },
+    ],
+  },
+  {
+    id: "pumu",
+    lemma: "pumu",
+    category: "nome",
+    italian: "mela",
+    definition: "Il frutto del melo, con i semi raccolti nel torsolo.",
+    forms: [
+      { ...listed("pumu", "francese"), page: 9 },
+    ],
+  },
+  {
+    id: "riscignualu",
+    lemma: "riscignùalu",
+    category: "nome",
+    italian: "usignolo",
+    definition: "Un piccolo uccello che si fa riconoscere per il canto anche di notte.",
+    forms: [
+      { ...listed("riscignùalu", "francese"), page: 9 },
+    ],
+  },
+  {
+    id: "sciafferru",
+    lemma: "sciafferru",
+    category: "nome",
+    italian: "autista",
+    definition: "Chi guida un’automobile per mestiere.",
+    forms: [
+      { ...listed("sciafferru", "francese"), page: 9 },
+    ],
+  },
+  {
+    id: "spergia",
+    lemma: "spèrgia",
+    category: "nome",
+    italian: "albicocca",
+    definition: "La voce designa il frutto e anche l’albero che lo produce.",
+    forms: [
+      { ...listed("spèrgia", "francese"), page: 9 },
+      { ...listed("sbercia", "francese", "Altra grafia"), page: 9 },
+    ],
+  },
+  {
+    id: "tirabuso",
+    lemma: "tirabusò",
+    category: "nome",
+    italian: "cavatappi",
+    definition: "L’utensile a vite con cui si estrae il tappo dalla bottiglia.",
+    forms: [
+      { ...listed("tirabusò", "francese"), page: 9 },
+    ],
+  },
+  {
+    id: "tuppu",
+    lemma: "tuppu",
+    category: "nome",
+    italian: "crocchia",
+    definition: "I capelli raccolti e avvolti dietro la nuca.",
+    forms: [
+      { ...listed("tuppu", "francese"), page: 9 },
+    ],
+  },
+  {
+    id: "vagliu",
+    lemma: "vàgliu",
+    category: "nome",
+    italian: "cortile",
+    definition: "Lo spazio aperto su cui si affacciano una o più abitazioni.",
+    forms: [
+      { ...listed("vàgliu", "francese"), page: 9 },
+    ],
+  },
+  {
+    id: "vriastu",
+    lemma: "vrìastu",
+    category: "nome",
+    italian: "mattone crudo",
+    definition: "Si mescolano argilla e paglia e si lascia asciugare il mattone al sole. Nella memoria di Sambiase la parola designa anche l’impasto.",
+    forms: [
+      { ...listed("vrìastu", "francese"), page: 9 },
+    ],
+  },
+  {
+    id: "vucciari",
+    lemma: "vuccìari",
+    category: "nome",
+    italian: "macellaio",
+    definition: "Chi taglia e vende la carne in bottega.",
+    forms: [
+      { ...listed("vuccìari", "francese"), page: 9 },
+    ],
+  },
+  {
+    id: "vucciria",
+    lemma: "vuccirìa",
+    category: "nome",
+    italian: "macelleria",
+    definition: "La bottega dove si acquistano i tagli di carne.",
+    forms: [
+      { ...listed("vuccirìa", "francese"), page: 9 },
+    ],
+  },
+  {
+    id: "cruaccu",
+    lemma: "crùaccu",
+    category: "nome",
+    italian: "uncino",
+    definition: "Un gancio che può essere ricavato anche dalla punta ricurva di un bastone.",
+    forms: [
+      { ...listed("crùaccu", "germanica"), page: 9 },
+    ],
+  },
+  {
+    id: "fhauda",
+    lemma: "fhàuda",
+    category: "nome",
+    italian: "lembo dell’abito",
+    definition: "Una parte del vestito che forma una piega o ricade sul bordo.",
+    forms: [
+      { ...listed("fhàuda", "germanica"), page: 9 },
+    ],
+  },
+  {
+    id: "ganga",
+    lemma: "ganga",
+    category: "nome",
+    italian: "guancia",
+    definition: "La parte del viso fra la bocca e l’orecchio.",
+    forms: [
+      { ...listed("ganga", "germanica"), page: 9 },
+    ],
+  },
+  {
+    id: "turra",
+    lemma: "turra",
+    category: "nome",
+    italian: "casetta",
+    definition: "Un’unica stanza, con pareti di mattoni di terra asciugati al sole.",
+    forms: [
+      work("turra", "sambiase", "ieri", "Abitazioni, pavimenti e muri", "casa-sambiase"),
+    ],
+  },
+  {
+    id: "vriastu-impasto",
+    lemma: "vrìastu",
+    category: "nome",
+    italian: "impasto per mattoni",
+    definition: "Terra bagnata, argilla e paglia si lavoravano insieme prima di dare forma ai mattoni.",
+    forms: [
+      work("vriastu", "sambiase", "ieri", "Abitazioni, preparazione dei mattoni", "casa-sambiase", "Grafia senza accento"),
+    ],
+  },
+  {
+    id: "littera",
+    lemma: "littera",
+    category: "nome",
+    italian: "letto di famiglia",
+    definition: "Il letto della stanza comune era tanto alto che per salirci occorreva una sedia.",
+    forms: [
+      work("littera", "sambiase", "ieri", "Camera da letto", "casa-sambiase"),
+    ],
+  },
+  {
+    id: "allu-capizzu",
+    lemma: "allu capizzu",
+    category: "locuzione",
+    italian: "a capo del letto",
+    definition: "Il posto dalla parte dei cuscini, riservato nel racconto ai genitori e alle figlie.",
+    forms: [
+      work("allu capizzu", "sambiase", "ieri", "Camera da letto, disposizione della famiglia", "casa-sambiase"),
+    ],
+  },
+  {
+    id: "alli-pidizzi",
+    lemma: "alli pidizzi",
+    category: "locuzione",
+    italian: "ai piedi del letto",
+    definition: "L’estremità opposta alla testata, dove dormivano i figli maschi.",
+    forms: [
+      work("alli pidizzi", "sambiase", "ieri", "Camera da letto, disposizione della famiglia", "casa-sambiase"),
+    ],
+  },
+  {
+    id: "lissia",
+    lemma: "lissìa",
+    category: "nome",
+    italian: "bucato con la cenere",
+    definition: "Si usava la cenere cotta per lavare i panni e si andava al fiume a risciacquarli.",
+    forms: [
+      work("lissìa", "sambiase", "ieri", "Bucato, Cantagalli e fiume Calabria", "casa-sambiase"),
+    ],
+  },
+  {
+    id: "tata",
+    lemma: "tata",
+    category: "nome",
+    italian: "papà",
+    definition: "Il nome con cui i figli chiamavano il padre che la sera tornava dai campi.",
+    forms: [
+      work("tata", "sambiase", "ieri", "Cena, ritorno del padre", "casa-sambiase"),
+    ],
+  },
+  {
+    id: "limba",
+    lemma: "limba",
+    category: "nome",
+    italian: "piatto comune",
+    definition: "Un grande piatto fondo al centro della tavola. Tutta la famiglia mangiava dallo stesso recipiente.",
+    forms: [
+      work("limba", "sambiase", "ieri", "Cena in famiglia", "casa-sambiase"),
+    ],
+  },
+  {
+    id: "stiavuccu",
+    lemma: "stiavuccu",
+    category: "nome",
+    italian: "fagotto del pranzo",
+    definition: "Il bracciante avvolgeva pane, olive e sarde in una tovaglietta e la legava allo zappone.",
+    forms: [
+      work("stiavuccu", "sambiase", "ieri", "Braccianti in attesa di lavoro", "campi-sambiase"),
+    ],
+  },
+  {
+    id: "gregni",
+    lemma: "gregni",
+    category: "nome plurale",
+    italian: "fasci di lino",
+    definition: "Dopo il taglio si legavano insieme gli steli del lino per farli seccare al sole.",
+    forms: [
+      work("gregni", "sambiase", "ieri", "Lino, taglio ed essiccazione", "campi-sambiase"),
+    ],
+  },
+  {
+    id: "cunocchia",
+    lemma: "cunocchia",
+    category: "nome",
+    italian: "conocchia",
+    definition: "La rocca che regge le fibre da filare. Il racconto la ricorda insieme al fuso.",
+    forms: [
+      work("cunocchia", "sambiase", "ieri", "Lino, filatura", "campi-sambiase"),
+    ],
+  },
+  {
+    id: "fusu",
+    lemma: "fusu",
+    category: "nome",
+    italian: "fuso",
+    definition: "Lo strumento che gira fra le dita per torcere il filo e avvolgerlo durante la filatura.",
+    forms: [
+      work("fusu", "sambiase", "ieri", "Lino, filatura", "campi-sambiase"),
+    ],
+  },
+  {
+    id: "scarma",
+    lemma: "scarma",
+    category: "nome",
+    italian: "caduta delle olive",
+    definition: "Le prime olive cadevano a terra fra agosto e settembre e le raccoglitrici passavano da un fondo all’altro.",
+    forms: [
+      work("scarma", "sambiase", "ieri", "Raccolta delle olive, primo passaggio", "campi-sambiase"),
+    ],
+  },
+  {
+    id: "morga",
+    lemma: "morga",
+    category: "nome",
+    italian: "residuo dell’olio",
+    definition: "Ciò che restava della lavorazione delle olive trovava ancora un impiego nella preparazione del sapone.",
+    forms: [
+      work("morga", "sambiase", "ieri", "Olio e sapone", "campi-sambiase"),
+    ],
+  },
+  {
+    id: "barchi",
+    lemma: "barchi",
+    category: "nome plurale",
+    italian: "agrumeti",
+    definition: "Gli appezzamenti coltivati ad agrumi, in particolare per la vendita delle arance.",
+    forms: [
+      work("barchi", "sambiase", "ieri", "Agrumi e gelso", "campi-sambiase"),
+    ],
+  },
+  {
+    id: "mbastari",
+    lemma: "mbastari",
+    category: "nome plurale",
+    italian: "bastai",
+    definition: "Artigiani che preparavano il basto da mettere sul dorso dell’asino per trasportare i carichi.",
+    forms: [
+      work("mbastari", "sambiase", "ieri", "Asini e bardature", "botteghe-sambiase"),
+    ],
+  },
+  {
+    id: "scarparu",
+    lemma: "scarparu",
+    category: "nome",
+    italian: "calzolaio",
+    definition: "Nella sua bottega faceva scarpe nuove e riparava quelle consumate.",
+    forms: [
+      work("scarparu", "sambiase", "ieri", "Mestieri, ciabattino", "botteghe-sambiase"),
+    ],
+  },
+  {
+    id: "umbrillaru",
+    lemma: "umbrillaru",
+    category: "nome",
+    italian: "ombrellaio",
+    definition: "Passava per le strade a riparare ombrelli. Si poteva pagarlo anche con vino, olio o legumi.",
+    forms: [
+      work("umbrillaru", "sambiase", "ieri", "Mestieri, riparazione degli ombrelli", "botteghe-sambiase"),
+    ],
+  },
+  {
+    id: "seggiaru",
+    lemma: "seggiaru",
+    category: "nome",
+    italian: "riparatore di sedie",
+    definition: "Girava per il paese e si fermava a casa di chi aveva una sedia da aggiustare.",
+    forms: [
+      work("seggiaru", "sambiase", "ieri", "Mestieri, riparazioni a domicilio", "botteghe-sambiase"),
+    ],
+  },
+  {
+    id: "summastru",
+    lemma: "summastru",
+    category: "appellativo",
+    italian: "signor maestro",
+    definition: "Titolo di rispetto per chi dirigeva la bottega. Bastava il titolo, senza aggiungere il nome.",
+    forms: [
+      work("summastru", "sambiase", "ieri", "Gerarchia fra artigiani", "botteghe-sambiase"),
+    ],
+  },
+  {
+    id: "mastru",
+    lemma: "mastru",
+    category: "appellativo",
+    italian: "maestro artigiano",
+    definition: "Davanti al nome di battesimo indicava il grado di maestro nella bottega.",
+    forms: [
+      work("mastru", "sambiase", "ieri", "Gerarchia fra artigiani", "botteghe-sambiase"),
+    ],
+  },
+  {
+    id: "crivaru",
+    lemma: "crivaru",
+    category: "nome",
+    italian: "setacciaio",
+    definition: "Fabbricava crivelli per pulire il grano. Trovava la materia prima nelle zone umide della piana di Sant’Eufemia.",
+    forms: [
+      work("crivaru", "sambiase", "ieri", "Scomparsa del setacciaio", "botteghe-sambiase"),
     ],
   },
 ];
@@ -6411,5 +7947,65 @@ export const readings: Reading[] = [
     source: "rana",
     locator: "Riscrittura dialettale, prima della postilla etimologica",
     words: ["juarnu", "voi", "imbidia", "ujjiari", "sira", "erva", "cripau"],
+  },
+  {
+    id: "casa-sambiase",
+    title: "Una stanza per tutti",
+    genre: "Memoria",
+    area: "sambiase",
+    byline: "Giuseppe Ruberto (a cura di)",
+    meaning: "Per salire sul letto serviva una sedia. La sera i posti si dividevano fra la testata e i piedi del letto. A cena, invece, un unico piatto raccoglieva tutta la famiglia.",
+    source: "ieri",
+    locator: "Abitazioni, bucato e cena",
+    words: [
+      "turra",
+      "vriastu-impasto",
+      "littera",
+      "allu-capizzu",
+      "alli-pidizzi",
+      "lissia",
+      "tata",
+      "limba"
+    ]
+  },
+  {
+    id: "campi-sambiase",
+    title: "Il pranzo legato alla zappa",
+    genre: "Memoria",
+    area: "sambiase",
+    byline: "Giuseppe Ruberto (a cura di)",
+    meaning: "Il bracciante portava il pranzo annodato alla zappa. Il racconto segue anche le donne che filavano il lino, raccoglievano le olive e recuperavano perfino i residui dell’olio per farne sapone.",
+    source: "ieri",
+    locator: "Braccianti, lino, olive e agrumi",
+    words: [
+      "stiavuccu",
+      "gregni",
+      "cunocchia",
+      "fusu",
+      "scarma",
+      "morga",
+      "barchi",
+      "trappitu"
+    ]
+  },
+  {
+    id: "botteghe-sambiase",
+    title: "Chi lavorava per strada e chi in bottega",
+    genre: "Memoria",
+    area: "sambiase",
+    byline: "Giuseppe Ruberto (a cura di)",
+    meaning: "L’ombrellaio e il riparatore di sedie cercavano i clienti di porta in porta. In bottega si poteva capire chi dirigeva il lavoro già dal modo in cui gli altri lo salutavano.",
+    source: "ieri",
+    locator: "Dal basto al mestiere del setacciaio",
+    words: [
+      "mbastari",
+      "scarparu",
+      "umbrillaru",
+      "seggiaru",
+      "summastru",
+      "mastru",
+      "crivaru",
+      "putiga"
+    ]
   },
 ];

@@ -39,6 +39,20 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("distingue il mattone dall’impasto e mantiene le varianti nella stessa scheda", () => {
+    expect(view("q=vriastu").results.map((r) => r.item.id).sort()).toEqual([
+      "vriastu",
+      "vriastu-impasto",
+    ]);
+    expect(view("q=vriastu&area=sambiase").selected?.id).toBe("vriastu-impasto");
+    expect(view("q=sbercia").selected?.id).toBe("spergia");
+    expect(sourceUrl(wordById.get("vriastu")!.forms[0])).toBe(
+      sources.termini.url + "#page=9",
+    );
+    expect(textsFor("putiga").map((t) => t.id)).toContain("botteghe-sambiase");
+    expect(textsFor("trappitu").map((t) => t.id)).toContain("campi-sambiase");
+  });
+
   it("distingue le due soste di Saveru e la forma del detto su Pasquale", () => {
     expect(wordById.get("fhirmava")?.forms.map((f) => f.locator)).toEqual([
       "v. 11",

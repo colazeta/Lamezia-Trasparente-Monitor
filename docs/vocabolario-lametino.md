@@ -30,10 +30,10 @@ Il primo nucleo contava 71 voci, 122 registrazioni di forme, 20 letture e 25 rif
 
 | Cosa si può consultare | Come si conta |
 | --- | --- |
-| 277 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
-| 405 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
-| 57 letture | 12 poesie dialettali, 17 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, una memoria e un confronto con una poesia in italiano. |
-| 42 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
+| 429 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
+| 561 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
+| 60 letture | 12 poesie dialettali, 17 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, 4 memorie e un confronto con una poesia in italiano. |
+| 44 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
 
 Una voce può comparire sotto più aree. I conteggi per area si sovrappongono.
 
@@ -105,6 +105,16 @@ Controllare la versione su `main` e la PR in revisione prima di ampliare il regi
 In *Ha turnatu ’u zzu Saveru* (Borelli) dieci nuove schede e sette rinvii a voci esistenti. Si contano i versi dal primo dopo il titolo. *Fhirmàva* ricorre ai vv. 11 e 32 con soggetti diversi. Nel detto su Pasquale raccolto da Polopoli, *dijùna* conserva il futuro della traduzione italiana senza inferirne il tempo morfologico. Nessun nuovo etimo.
 
 Da riprendere nell’Archivio sonoro calabrese la ricerca per località di raccolta e provenienza della voce. Le ricerche su Sant’Eufemia Vetere e sul centro ferroviario non hanno dato forme localizzabili. Cercare testi pubblicati di Luciana Parlati oltre alle cronache delle letture.
+
+## Casa, campi e botteghe · 21 dicembre 2026
+
+L’ampliamento straordinario aggiunge 152 schede, 156 registrazioni, tre letture e due riferimenti bibliografici. I collegamenti esistenti restano invariati.
+
+- 130 schede rimandano alla pagina e alla voce del [repertorio lametino](https://www.sambiase.com/documenti/dialettus.pdf). I nomi delle sezioni servono a ritrovare le parole. Le derivazioni proposte richiedono verifiche separate. *Spèrgia* e *sbercia* sono due grafie nella stessa voce. [Francesco Polopoli](https://www.lameziaterme.it/la-cuzzupa/) menziona esplicitamente Lamezia Terme nell’elenco delle denominazioni del dolce pasquale.
+- 22 schede e due riscontri aggiuntivi (*putiga*, *trappiti*) vengono da [Ricerca e testimonianza nella Sambiase di ieri](https://www.sambiase.com/index.php?Itemid=15&catid=53&id=65%3Aricerca-e-testimonianza-nella-sambiase-di-ieri&option=com_content&view=article), a cura di Giuseppe Ruberto. I tre titoli e le sintesi sono redazionali. Si tratta di una sola fonte, che cita a sua volta *Sambiase casa mia* (1988). L’indicazione di Sant’Eufemia come luogo di provenienza dei materiali per i crivelli non localizza lì la voce *crivaru*.
+- La grafia di intestazione *vrìastu* unisce due schede distinte. A p. 9 del repertorio è il mattone. Nella testimonianza sambiasina *vriastu* è l’impasto. Il filtro territoriale segue la singola attestazione.
+
+Lo spoglio è manuale e selettivo. Si riportano parole isolate, rinvii e spiegazioni originali. Le pagine pubbliche restano presso gli editori e non si presume una licenza di ripubblicazione dei testi. A ogni revisione controllare grafia, pagina, accezione e attribuzione geografica prima di aggiungere attestazioni.
 
 ## Ampliare il censimento
 
