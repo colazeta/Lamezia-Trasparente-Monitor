@@ -1,0 +1,40 @@
+[
+  {
+    "gara": 318,
+    "numero": 1817,
+    "proposta": "2026-04-21",
+    "decisione": "2026-05-25",
+    "pagine": {
+      "BADCF087C1": 4,
+      "BADCF09894": 5
+    },
+    "dispositivo": 8,
+    "url": "https://cmdrc.tuttogare.it/allegati/open.php?codice=3574&filename=bGFtZXppYS10LXNpcHJpb21pLTItbG90dGktZGV0LWFnZ2l1ZGljLi1yLmctbi4xODcxLTIwMjYucGRm&sourceID=334&sourceType=Z2FyZS1wdWJsaWM=&general_connection=1",
+    "sha256": "6b3c5f0c314080f2b9b519406b2409f1ce6763b8221224a891a81760b37a7a25"
+  },
+  {
+    "gara": 309,
+    "numero": 2692,
+    "proposta": "2026-06-09",
+    "decisione": "2026-08-07",
+    "pagine": {
+      "BAB04D9AD6": 7,
+      "BAB04DABA9": 7
+    },
+    "dispositivo": 12,
+    "url": "https://cmdrc.tuttogare.it/allegati/open.php?codice=4047&filename=ZXN0cmF0dG8tZGV0ZXJtaW5hLWFnZ2l1ZC1lZmYtbGFtZXppYS0zLWxvdHRpLXJnLi1uLi0yNjkyLTIwMjYucGRm&sourceID=323&sourceType=Z2FyZS1wdWJsaWM=&general_connection=1",
+    "sha256": "bf118035967ab26c4a25225f34fcf8e081ea2c6267ba345d559da6225cec995f"
+  },
+  {
+    "gara": 7,
+    "numero": 4327,
+    "proposta": "2024-11-18",
+    "decisione": "2024-12-18",
+    "pagine": {
+      "B312BA58C7": 4
+    },
+    "dispositivo": 5,
+    "url": "https://cmdrc.tuttogare.it/allegati/open.php?codice=2871&filename=ZXN0cmF0dG8tZGV0ZXJtaW5hLWFnZ2l1ZGljYXppb25lLWVmZmljYWNlLXJnLi00MzI3LTIwMjQucGRm&sourceID=7&sourceType=Z2FyZS1wdWJsaWM=&general_connection=1",
+    "sha256": "845df8ea0cd5b3d9f6e088ea3769a39c186568075b9650aba4e37301373fab03"
+  }
+]

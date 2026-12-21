@@ -54,7 +54,10 @@ const d: Edizione = {
       const g = gestione(dataFatto);
       return { ...f, dataFatto, ambito: g.ambito, gestione: g.nome };
     }),
-  serie,
+  serie: {
+    ...serie,
+    letture: serie.letture.filter((r) => r.data === "2026-12-13"),
+  },
   misure: [],
   prove: [],
   attuali: [],

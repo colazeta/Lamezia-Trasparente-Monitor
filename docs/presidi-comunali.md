@@ -44,6 +44,16 @@ Il selettore conserva il repertorio di 59 schede. Le 37 griglie di pubblicazione
 
 `presidi:registra` aggiorna anche `storicoMandati.json`, con una serie per ciascun ambito e data di subentro. Prima di ogni ciclo verificare gli avvicendamenti. In caso di nuova amministrazione aggiungere la fonte e il periodo più recente in `periodi.ts`, aggiornare `inizioMandato`, verificare i casi a cavallo, rigenerare e collaudare i dati. Il nuovo confronto parte da una prima lettura autonoma. Conservare le serie precedenti.
 
+### Lettura del 21 dicembre 2026
+
+Il [registro](https://lamezia-trasparente.pages.dev/presidi/?vista=casi) copre 21 domande su 19 schede. Le tre osservazioni aggiunte per APP-13 e URB-02 costituiscono due nuove basi. Le 42 verifiche del mandato comprendono 19 passaggi con antecedenti. Il protocollo n. 977 del 7 gennaio 2025, richiamato a p. 2 della delibera n. 216/2026, riguarda anche due verifiche già presenti. L’archivio generale conserva 22 verifiche precedenti e 31 senza periodo certo. Le modifiche ai riferimenti non costituiscono nuovi esiti favorevoli.
+
+- **APP-13.** Dopo la lettura delle griglie, eseguire anche `python -B scripts/presidi/rinvii.py`. Il programma riconcilia la [rubrica 4705](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4705) con i dettagli e registra solo estremi, CIG e indirizzo BDNCP. Verifica griglia completa su una pagina, identificativo, titolo, date e origine. Ambiguità o errori conservano la lettura valida con la data originaria. Non aggiornare il registro in caso di divergenza col totale del giorno. Il controllo riguarda il link osservato per ciascuna pubblicazione. Al 21 dicembre, la scheda 238174 rimanda al proprio CIG, la 238251 al quadro generale. Non dimostra lo stato della trasmissione né il link presente al momento iniziale.
+- **APP-08.** Per le gare delegate [7](https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=7), [309](https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=309) e [318](https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=318), verificare ogni volta PDF, impronte SHA-256 e pagine in `proposte.json`. Sono estratti pubblici della stazione appaltante. La build abbina gara, CIG, numero e data dell’atto, senza riscaricare il PDF. La data di confronto temporale è la decisione se entrambe le date ricadono nella stessa gestione. Per la gara 318 vale il registro generale n. 1817 sul frontespizio, confermato dai due avvisi al punto 10. Il nome del file riporta 1871. Le cinque coincidenze fra data ANAC e proposta richiamata nel verbale non certificano la semantica del campo.
+- **URB-02 e URB-03.** Nella copia pubblicabile della Giunta 216/2026, p. 3, 5.755 m² di lotto più 990 m² di standard corrispondono a 6.745 m². Le pp. 4–6 descrivono gli adempimenti necessari per completare lo schema di convenzione. Servono altri atti per verificare cessione ed eventuali scadenze. Il controllo usa la stessa impronta della verifica dei pareri.
+- **CONF-01.** Il passaggio da due a tre righe della [rubrica 4893](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/igrid/4893) dipende dalla [scheda 293672](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-g/-/papca/display/293672?p_p_state=pop_up), determina 2066 del 15 dicembre su un servizio. Le due registrazioni dell’elenco di novembre indicano zero allegati. L’effettiva consistenza dell’inventario rimane da verificare.
+- **Fonti e limiti.** Per APP-09 e ORG-03 `copia` affianca il collegamento iniziale con l’allegato sul deposito comunale Municipium, verificato alle pagine citate. Impronte rispettive `d6c746715856785dbca3f98b3f5054b4b43f41488af116dc1ddb74b208eb8be0` e `b1d5e79072c1eb232fa01996f6342f3fd41ec160e05f932c9ccb814a745a3bb2`. Per SPL-03 è disponibile la lettura indicizzata della relazione storica, con accesso diretto instabile. Il richiamo nell’avviso di progressione del personale non chiude GOV-02. Si riportano solo sintesi ed estremi pubblici necessari alla verifica, senza fascicoli, dati personali o informazioni riservate. Restano aperti i seguiti APP-09, GOV-02, FOI-01 e CTL-03.
+
 ## Quattro livelli di osservazione
 
 | Livello | Fonte e unità | Aggiornamento e limite |
@@ -104,6 +114,7 @@ La raccolta è separata dalla build. Il ciclo programmato avvia il raccoglitore 
 ```sh
 python -B scripts/presidi/rileva.py
 python -B scripts/presidi/inventario.py
+python -B scripts/presidi/rinvii.py
 python -B -m unittest discover -s scripts/presidi
 pnpm --filter @workspace/lamezia-trasparente run presidi:registra
 pnpm --filter @workspace/lamezia-trasparente run test src/lib/presidi src/pages/Presidi.test.tsx src/pages/AccessoCivico.test.tsx

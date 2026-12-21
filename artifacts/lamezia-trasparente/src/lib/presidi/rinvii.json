@@ -1,0 +1,21 @@
+{
+  "osservata": "2026-12-21",
+  "atti": [
+    {
+      "id": "238174",
+      "cig": "B107E4A97D",
+      "numero": "1632",
+      "data": "2026-10-28",
+      "pubblicazione": "2026-10-30",
+      "destinazione": "https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=B107E4A97D"
+    },
+    {
+      "id": "238251",
+      "cig": "BD8278D8F6",
+      "numero": "1650",
+      "data": "2026-10-29",
+      "pubblicazione": "2026-10-30",
+      "destinazione": "https://dati.anticorruzione.it/superset/dashboard/appalti"
+    }
+  ]
+}
