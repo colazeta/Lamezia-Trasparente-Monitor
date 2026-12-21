@@ -1,6 +1,11 @@
 name: Contratti dall’Albo
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/contracts-albo.yml"
+      - "scripts/contracts/albo*.mjs"
   workflow_dispatch:
   schedule:
     - cron: "23 9,16 * * *"
@@ -11,6 +16,7 @@ on:
       - ".github/workflows/contracts-albo.yml"
       - "scripts/contracts/alboCurrentContracts.mjs"
       - "scripts/contracts/alboReview.mjs"
+      - "scripts/contracts/alboAlignment.mjs"
       - "scripts/albo-jcitygov-current.mjs"
       - "data/public/contracts/albo-current/latest.json"
 
@@ -19,14 +25,14 @@ permissions:
   actions: read
 
 concurrency:
-  group: contracts-albo-review
+  group: contracts-albo-review-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,30 +43,39 @@ jobs:
       - name: Validate the reader and review queue
         run: node --test scripts/albo-jcitygov-current.test.mjs scripts/contracts/alboCurrentContracts.test.mjs
 
-      - name: Restore only the last successful main observation
+      - name: Restore the last main acquisition even if alignment failed
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/contracts-albo.yml/runs?branch=main&status=success&per_page=30" \
-            --jq '[.workflow_runs[] | select(.head_branch == "main" and .head_repository.full_name == .repository.full_name and (.event == "schedule" or .event == "workflow_dispatch" or .event == "push"))] | sort_by(.updated_at) | last | .id // empty')
-          if [[ -n "$previous" ]]; then
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/contracts-albo.yml/runs?branch=main&status=completed&per_page=50" \
+            --jq '[.workflow_runs[] | select(.head_branch == "main" and .head_repository.full_name == .repository.full_name and (.event == "schedule" or .event == "workflow_dispatch" or .event == "push"))] | sort_by(.updated_at) | reverse[] | .id')
+          test -n "$runs"
+          for previous in $runs; do
             [[ "$previous" =~ ^[0-9]+$ ]]
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous/artifacts" --jq '[.artifacts[] | select(.name == "albo-review")] | length')
+            if [[ "$found" == 0 ]]; then continue; fi
             gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name albo-review --dir "$RUNNER_TEMP/previous"
-            test -s "$RUNNER_TEMP/previous/pending.json"
-          fi
+            break
+          done
+          test -s "$RUNNER_TEMP/previous/pending.json"
 
       - name: Acquire and compare municipal contract references
+        if: github.ref == 'refs/heads/main'
         shell: bash
         run: |
           args=()
           prior="$RUNNER_TEMP/previous/pending.json"
           if [[ -f "$prior" ]]; then args+=("$prior"); fi
+          signals="$RUNNER_TEMP/previous/cup-signals.json"
+          if [[ -f "$signals" ]]; then args+=("$signals"); fi
           node scripts/contracts/alboReview.mjs "${args[@]}"
           file=data/public/contracts/albo-current/latest.json
           git diff --no-ext-diff --full-index -- "$file" > albo-current.patch
 
-      - name: Store the filtered queue and review patch only
+      - name: Preserve the filtered queue before any downstream checks
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: albo-review
@@ -68,5 +83,41 @@ jobs:
           path: |
             pending.json
             albo-current.patch
+            cup-signals.json
+          if-no-files-found: error
+          retention-days: 60
+
+      - name: Use only committed data for pull request tests
+        if: github.event_name == 'pull_request'
+        run: |
+          echo null > pending.json
+          echo '[]' > cup-signals.json
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.1
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - name: Check contract evidence and geographic boundaries
+        run: pnpm --dir scripts exec node --import tsx --test contracts/alboAlignment.test.mjs
+      - name: Compare pending CIGs against ANAC in the disposable checkout
+        if: github.ref == 'refs/heads/main'
+        run: |
+          pnpm --dir scripts exec node --import tsx contracts/alboAlignment.mjs cards
+          git diff --no-ext-diff --full-index -- data/public/contracts/anac-bdncp/latest.json > anac-cards.patch
+      - name: Rebuild the civic atlas and reconcile every determination
+        run: |
+          test -f card-conflicts.json || echo '[]' > card-conflicts.json
+          pnpm --dir artifacts/lamezia-trasparente run presidi
+          pnpm --dir artifacts/lamezia-trasparente run atlante
+          pnpm --dir scripts exec node --import tsx contracts/alboAlignment.mjs report
+      - name: Store cross-checks for review
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: albo-alignment
+          overwrite: true
+          path: |
+            alignment.json
+            anac-cards.patch
           if-no-files-found: error
           retention-days: 60
