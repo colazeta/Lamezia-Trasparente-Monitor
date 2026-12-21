@@ -6,6 +6,7 @@ import {
   BookOpen,
   BookOpenText,
   BookA,
+  MessagesSquare,
   LibraryBig,
   MapPin,
   ArrowDownAZ,
@@ -46,6 +47,9 @@ import {
   places,
   readingKeys,
   readingLabel,
+  sayings,
+  sayingGenres,
+  topics,
   sourceUrl,
   textsFor,
   wordById,
@@ -340,22 +344,49 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   );
 }
 
-function TextCard({ reading, open }: { reading: Reading; open: Open }) {
+function TextCard({
+  reading,
+  open,
+  proverbs,
+}: {
+  reading: Reading;
+  open: Open;
+  proverbs: boolean;
+}) {
   return (
     <>
-      <div className="voc-reading-heading">
-        <div>
-          <h2 className="voc-text-title">{reading.title}</h2>
-          <p className="voc-byline">{reading.byline}</p>
+      {proverbs ? (
+        <div className="voc-saying">
+          <h2>{reading.excerpt ? <>«{reading.excerpt}»</> : reading.title}</h2>
+          {reading.excerpt ? (
+            <p>{reading.title}</p>
+          ) : (
+            <a
+              className="voc-cite"
+              href={sourceUrl(reading)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Sintesi · Leggi il dialetto nella fonte{" "}
+              <ArrowUpRight size={15} aria-hidden />
+            </a>
+          )}
         </div>
-        {suggestions.includes(reading) && (
-          <span
-            className="voc-engraving"
-            data-reading={reading.id}
-            aria-hidden
-          />
-        )}
-      </div>
+      ) : (
+        <div className="voc-reading-heading">
+          <div>
+            <h2 className="voc-text-title">{reading.title}</h2>
+            <p className="voc-byline">{reading.byline}</p>
+          </div>
+          {suggestions.includes(reading) && (
+            <span
+              className="voc-engraving"
+              data-reading={reading.id}
+              aria-hidden
+            />
+          )}
+        </div>
+      )}
       {reading.genre === "Poesia" && (
         <a
           className="voc-cite"
@@ -364,8 +395,19 @@ function TextCard({ reading, open }: { reading: Reading; open: Open }) {
           Le poesie del Lametino <ArrowRight size={16} aria-hidden />
         </a>
       )}
-      {reading.excerpt && <blockquote>«{reading.excerpt}»</blockquote>}
+      {!proverbs && reading.excerpt && (
+        <blockquote>«{reading.excerpt}»</blockquote>
+      )}
+
       <p className="voc-prose">{reading.meaning}</p>
+      {proverbs && reading.saying && (
+        <div className="voc-example">
+          <h3>
+            Quando si dice? <small>Esempio</small>
+          </h3>
+          <p>{reading.saying.example}</p>
+        </div>
+      )}
       <section>
         {reading.area === null ? (
           <>
@@ -403,6 +445,7 @@ function TextCard({ reading, open }: { reading: Reading; open: Open }) {
       </section>
       <section>
         <h3>Leggi nella fonte</h3>
+        {proverbs && <p className="voc-byline">{reading.byline}</p>}
         <Citation cite={reading} full />
       </section>
     </>
@@ -431,23 +474,28 @@ function saveProposal(event: FormEvent<HTMLFormElement>) {
   window.setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-function Proposal() {
+function Proposal({ proverbs }: { proverbs: boolean }) {
+  const title = proverbs ? "Proponi un detto" : "Proponi una voce";
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <>
       <button
         className="voc-propose"
         onClick={() => ref.current?.showModal()}
-        aria-label="Proponi una voce"
+        aria-label={title}
+        title={title}
       >
         <PenLine size={16} aria-hidden="true" />{" "}
         <span>
-          Proponi<span className="voc-long"> una voce</span>
+          Proponi
+          <span className="voc-long">
+            {proverbs ? " un detto" : " una voce"}
+          </span>
         </span>
       </button>
       <dialog ref={ref} aria-labelledby="voc-propose">
         <div className="voc-bar">
-          <h2 id="voc-propose">Proponi una voce</h2>
+          <h2 id="voc-propose">{title}</h2>
           <button aria-label="Chiudi" onClick={() => ref.current?.close()}>
             <X size={20} aria-hidden="true" />
           </button>
@@ -458,7 +506,7 @@ function Proposal() {
         </p>
         <form onSubmit={saveProposal}>
           <label>
-            Parola o espressione
+            {proverbs ? "Come si dice a casa tua?" : "Parola o espressione"}
             <input required name="Forma dialettale" maxLength={140} />
           </label>
           <label>
@@ -512,12 +560,17 @@ function Proposal() {
   );
 }
 
-function CopyLink({ item }: { item: Item }) {
+function CopyLink({ item, proverbs }: { item: Item; proverbs: boolean }) {
   const [status, setStatus] = useState<"copied" | "manual">();
   const [url, setUrl] = useState("");
   async function copy() {
     const link = new URL(
-      dictionaryPath + "/?" + itemKey(item) + "=" + item.id,
+      dictionaryPath +
+        "/?" +
+        (proverbs ? "vista=proverbi&" : "") +
+        itemKey(item) +
+        "=" +
+        item.id,
       window.location.origin,
     );
     try {
@@ -556,6 +609,8 @@ export function Vocabolario() {
   const params = new URLSearchParams(queryString);
   const {
     texts,
+    proverbs,
+    topic,
     italian,
     comparisons,
     area,
@@ -593,18 +648,20 @@ export function Vocabolario() {
     const next = new URLSearchParams(params);
     next.delete("voce");
     next.delete("testo");
-    if (texts) next.set("vista", "testi");
+    if (texts) next.set("vista", proverbs ? "proverbi" : "testi");
     if (key !== "iniziale") next.delete("iniziale");
     if (value) next.set(key, value);
     else next.delete(key);
     go(next, key === "q");
   }
-  function reset(view = texts) {
-    go(new URLSearchParams(view ? "vista=testi" : ""));
+  function reset(view = proverbs ? "proverbi" : texts ? "testi" : "") {
+    go(new URLSearchParams(view ? "vista=" + view : ""));
     setShowIndex(false);
   }
   function open(item: Item, keep = false) {
     const next = keep ? new URLSearchParams(params) : new URLSearchParams();
+    if (!keep && "genre" in item && sayings.includes(item))
+      next.set("vista", "proverbi");
     next.set(itemKey(item), item.id);
     go(next);
     setShowIndex(false);
@@ -628,22 +685,39 @@ export function Vocabolario() {
   }
 
   const filters = Boolean(
-    comparisons || area || letter || genre || query || italian,
+    comparisons || area || letter || genre || topic || query || italian,
   );
+  const shuffleLabel = proverbs
+    ? "Una frase a caso"
+    : texts
+      ? "Un testo a caso"
+      : "Una voce a caso";
   return (
-    <div className="voc">
+    <div className="voc" data-proverbs={proverbs}>
       <div className="civic-wrap">
         <div className="voc-head">
           <div>
-            <p className="voc-places">{places.map(nameOf).join("  ·  ")}</p>
-            <h1>
-              Vocabolario <em>lametino</em>
-            </h1>
-            <p className="voc-lead">
-              <a className="voc-cite" href="/poesie/">
-                Sfoglia le poesie del Lametino <ArrowRight size={16} aria-hidden />
-              </a>
-            </p>
+            {proverbs ? (
+              <>
+                <p className="voc-places">Vocabolario lametino</p>
+                <h1>
+                  Proverbi <em>e modi di dire</em>
+                </h1>
+                <p className="voc-lead">Come si dice a casa tua?</p>
+              </>
+            ) : (
+              <>
+                <p className="voc-places">{places.map(nameOf).join("  ·  ")}</p>
+                <h1>
+                  Vocabolario <em>lametino</em>
+                </h1>
+                <p className="voc-lead">
+                  <a className="voc-cite" href="/poesie/">
+                    Sfoglia le poesie del Lametino <ArrowRight size={16} aria-hidden />
+                  </a>
+                </p>
+              </>
+            )}
           </div>
           <img
             src={panorama}
@@ -655,11 +729,18 @@ export function Vocabolario() {
         </div>
         <div className="voc-nav">
           <div className="voc-tabs" role="group" aria-label="Sezione">
-            <button aria-pressed={!texts} onClick={() => reset(false)}>
+            <button aria-pressed={!texts} onClick={() => reset("")}>
               <BookA size={18} aria-hidden /> Parole{" "}
               <span>{entries.length}</span>
             </button>
-            <button aria-pressed={texts} onClick={() => reset(true)}>
+            <button aria-pressed={proverbs} onClick={() => reset("proverbi")}>
+              <MessagesSquare size={18} aria-hidden /> Proverbi{" "}
+              <span>{sayings.length}</span>
+            </button>
+            <button
+              aria-pressed={texts && !proverbs}
+              onClick={() => reset("testi")}
+            >
               <BookOpenText size={18} aria-hidden /> Testi{" "}
               <span>{readings.length}</span>
             </button>
@@ -668,13 +749,19 @@ export function Vocabolario() {
               <span>{Object.keys(sources).length}</span>
             </button>
           </div>
-          <Proposal />
+          <Proposal proverbs={proverbs} />
         </div>
         <div className="voc-tools">
           <label className="voc-search">
             <Search size={19} aria-hidden="true" />
             <input
-              aria-label={texts ? "Cerca un testo" : "Cerca una parola"}
+              aria-label={
+                proverbs
+                  ? "Cerca un proverbio o un modo di dire"
+                  : texts
+                    ? "Cerca un testo"
+                    : "Cerca una parola"
+              }
               ref={search}
               type="search"
               enterKeyHint="search"
@@ -685,7 +772,11 @@ export function Vocabolario() {
               value={query}
               onChange={(e) => change("q", e.target.value)}
               placeholder={
-                texts ? "Titolo, autore o parola…" : "Dialetto o italiano…"
+                proverbs
+                  ? "Frase o significato…"
+                  : texts
+                    ? "Titolo, autore o parola…"
+                    : "Dialetto o italiano…"
               }
             />
           </label>
@@ -719,7 +810,7 @@ export function Vocabolario() {
                 onChange={(e) => change("genere", e.target.value)}
               >
                 <option value="">Tutti i generi</option>
-                {genres.map((g) => (
+                {(proverbs ? sayingGenres : genres).map((g) => (
                   <option key={g}>{g}</option>
                 ))}
               </select>
@@ -736,32 +827,44 @@ export function Vocabolario() {
             <ChevronDown size={16} aria-hidden />
           </label>
           <button
-            title={texts ? "Un testo a caso" : "Una voce a caso"}
+            title={shuffleLabel}
             className="voc-shuffle"
             onClick={surprise}
             disabled={results.length < 2}
           >
-            <Shuffle size={17} aria-hidden />{" "}
-            {texts ? "Un testo a caso" : "Una voce a caso"}
+            <Shuffle size={17} aria-hidden /> {shuffleLabel}
           </button>
         </div>
         <div
           className="voc-alphabet"
           role="group"
-          aria-label="Iniziale nell’indice"
+          aria-label={proverbs ? "Tema" : "Iniziale nell’indice"}
         >
-          <button aria-pressed={!letter} onClick={() => change("iniziale", "")}>
-            Tutte
+          <button
+            aria-pressed={proverbs ? !topic : !letter}
+            onClick={() => change(proverbs ? "tema" : "iniziale", "")}
+          >
+            {proverbs ? "Tutti i temi" : "Tutte"}
           </button>
-          {letters.map((l) => (
-            <button
-              key={l}
-              aria-pressed={letter === l}
-              onClick={() => change("iniziale", letter === l ? "" : l)}
-            >
-              {l}
-            </button>
-          ))}
+          {proverbs
+            ? topics.map((t) => (
+                <button
+                  key={t}
+                  aria-pressed={topic === t}
+                  onClick={() => change("tema", topic === t ? "" : t)}
+                >
+                  {t}
+                </button>
+              ))
+            : letters.map((l) => (
+                <button
+                  key={l}
+                  aria-pressed={letter === l}
+                  onClick={() => change("iniziale", letter === l ? "" : l)}
+                >
+                  {l}
+                </button>
+              ))}
           {filters && (
             <button className="voc-clear" onClick={() => reset()}>
               <X size={14} aria-hidden="true" /> Azzera filtri
@@ -826,7 +929,11 @@ export function Vocabolario() {
                     ? readingLabel(selected)
                     : selected.category}
                 </p>
-                <CopyLink key={selected.id} item={selected} />
+                <CopyLink
+                  key={selected.id + String(proverbs)}
+                  item={selected}
+                  proverbs={proverbs}
+                />
                 <div className="voc-step">
                   <button
                     disabled={position <= 0}
@@ -848,7 +955,7 @@ export function Vocabolario() {
                 </div>
               </div>
               {"genre" in selected ? (
-                <TextCard reading={selected} open={open} />
+                <TextCard reading={selected} open={open} proverbs={proverbs} />
               ) : (
                 <WordCard entry={selected} open={open} />
               )}
@@ -894,11 +1001,16 @@ export function Vocabolario() {
               </>
             )}
             <button className="voc-outline" onClick={() => reset()}>
-              Mostra {texts ? "tutti i testi" : "tutte le parole"}
+              Mostra{" "}
+              {proverbs
+                ? "tutte le espressioni"
+                : texts
+                  ? "tutti i testi"
+                  : "tutte le parole"}
             </button>
           </div>
         )}
-        <ReadingShelf open={open} />
+        {!proverbs && <ReadingShelf open={open} />}
         <details id="voc-method" ref={method} className="voc-method">
           <summary>
             <BookOpen size={18} aria-hidden="true" /> Come leggere il
@@ -927,6 +1039,11 @@ export function Vocabolario() {
             le poesie in italiano rimandano alle voci del vocabolario e restano
             fuori dai conteggi delle attestazioni dialettali e dai filtri per
             area.
+          </p>
+          <p>
+            Nei proverbi e nei modi di dire le frasi tra caporali seguono la
+            grafia della fonte. Le schede con la sola sintesi rimandano al testo
+            originale. Gli esempi d’uso sono scritti dalla redazione.
           </p>
           <ul className="voc-biblio">
             {Object.entries(sources).map(([id, s]) => (

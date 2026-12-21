@@ -237,14 +237,18 @@ export function Home() {
         <Suspense fallback={null}>
           <AccaddeOggi />
         </Suspense>
-        <Link className="home-voc" href="/vocabolario">
-          <span>
-            <strong>Vocabolario <em>lametino</em></strong>
-            <span>Come si dice «alto» a Nicastro e a Sambiase?</span>
-          </span>
-          <img width={1380} height={460} src={vocabolario} loading="lazy" alt="" />
-          <span>Sfoglia il vocabolario <ArrowRight size={18} aria-hidden /></span>
-        </Link>
+        <div className="home-voc">
+          <Link href="/vocabolario">
+            <span>
+              <strong>Vocabolario <em>lametino</em></strong>
+              <span>Come si dice «alto» a Nicastro e a Sambiase?</span>
+            </span>
+            <img width={1380} height={460} src={vocabolario} loading="lazy" alt="" />
+          </Link>
+          <Link href="/vocabolario?vista=proverbi">
+            Proverbi e modi di dire <ArrowRight size={18} aria-hidden />
+          </Link>
+        </div>
         <nav className="home-atlases" aria-labelledby="atlanti">
           <h2 id="atlanti" tabIndex={-1}>
             Gli atlanti di Lamezia

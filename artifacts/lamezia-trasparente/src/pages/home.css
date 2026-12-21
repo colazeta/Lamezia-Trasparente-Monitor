@@ -535,7 +535,7 @@
 
 .home-voc {
   display: grid;
-  grid-template-columns: 1fr minmax(13rem, 34%) auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 1.3rem;
   margin-top: 1.5rem;
@@ -544,6 +544,13 @@
   border-block: 1px solid color-mix(in srgb, hsl(var(--brand)) 20%, hsl(var(--background)));
   font-size: .96rem;
 }
+.home-voc > a:first-child {
+  display: grid;
+  grid-template-columns: 1fr minmax(13rem, 45%);
+  gap: 1rem;
+  align-items: center;
+}
+.home-voc > a:first-child:hover strong { text-decoration: underline; }
 .home-voc strong {
   display: block;
   margin-bottom: .35rem;
@@ -553,19 +560,18 @@
 .home-voc em { font-weight: normal; color: hsl(var(--brand)); }
 .home-voc img { width: 100%; mix-blend-mode: multiply; }
 .dark .home-voc img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
-.home-voc > span:last-child {
+.home-voc > a:last-child {
   display: flex;
   align-items: center;
   gap: .55rem;
   font-size: .9rem;
   font-weight: 650;
 }
-.home-voc:hover > span:last-child { color: hsl(var(--brand)); text-decoration: underline; text-underline-offset: .25rem; }
+.home-voc > a:last-child:hover { color: hsl(var(--brand)); text-decoration: underline; text-underline-offset: .25rem; }
 @media (max-width: 62rem) {
-  .home-voc { grid-template-columns: 1fr 38%; gap: .7rem; padding: 1.1rem; }
-  .home-voc img { grid-area: 1 / 2 / 3; }
+  .home-voc { grid-template-columns: 1fr; gap: .7rem; padding: 1.1rem; }
 }
 @media (max-width: 40rem) {
-  .home-voc { grid-template-columns: 1fr; text-align: center; justify-items: center; font-size: .9rem; }
+  .home-voc, .home-voc > a:first-child { grid-template-columns: 1fr; text-align: center; justify-items: center; font-size: .9rem; }
   .home-voc img { grid-area: auto; max-width: 19rem; }
 }

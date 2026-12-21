@@ -116,6 +116,9 @@ describe("Atlases on the home page and in the public navigation", () => {
     render(<Home />);
     const link = screen.getByRole("link", { name: /Vocabolario lametino/ });
     expect(link).toHaveAttribute("href", "/vocabolario");
+    expect(screen.getByRole("link", { name: "Proverbi e modi di dire" })).toHaveAttribute(
+      "href", "/vocabolario?vista=proverbi",
+    );
     expect(link.closest("details")).toBeNull();
     expect(link.querySelector("img")).toHaveAttribute("loading", "lazy");
   });
