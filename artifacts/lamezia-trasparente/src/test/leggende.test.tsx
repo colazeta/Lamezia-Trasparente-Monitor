@@ -45,6 +45,8 @@ it("apre il racconto dal link permanente", () => {
   render(<Leggende />);
   expect(screen.getAllByRole("article")).toHaveLength(1);
   expect(screen.getByText("L’ultima riva di Ligea")).toBeTruthy();
+  expect(screen.getByText("Fonti e illustrazioni")).toBeTruthy();
+  expect(screen.getByText(/generate con IA/)).toBeTruthy();
 });
 
 it("mantiene la ricerca passando dalla mappa al racconto e ritorno", () => {

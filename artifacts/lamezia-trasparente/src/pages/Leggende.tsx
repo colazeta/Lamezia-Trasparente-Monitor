@@ -66,6 +66,18 @@ function Print({ id }: { id: string }) {
     </div>
   );
 }
+function EditorialNote() {
+  return (
+    <details>
+      <summary>Fonti e illustrazioni</summary>
+      <p>
+        Raccolta parziale. Le sintesi seguono le versioni citate in ogni scheda.
+        Le interpretazioni sono ipotesi degli autori. Le illustrazioni sono di
+        fantasia, generate con IA.
+      </p>
+    </details>
+  );
+}
 function atlas(area?: Zone) {
   return (
     <a
@@ -199,7 +211,10 @@ export function Leggende() {
           </div>
         </article>
         <div className="lt-foot">
-          {atlas(selected.zone)}
+          <div>
+            {atlas(selected.zone)}
+            <EditorialNote />
+          </div>
           {list.length > 1 && (
             <Link className="lt-next" href={storyLink(next.id)}>
               Continua con “{next.title}” <ArrowRight size={19} />
@@ -351,14 +366,7 @@ export function Leggende() {
       </div>
       <div className="lt-foot">
         {atlas(area)}
-        <details>
-          <summary>Fonti e illustrazioni</summary>
-          <p>
-            Raccolta parziale. Le sintesi seguono le versioni citate in ogni
-            scheda. Le interpretazioni sono ipotesi degli autori. Le
-            illustrazioni sono di fantasia, generate con IA.
-          </p>
-        </details>
+        <EditorialNote />
       </div>
     </div>
   );
