@@ -595,6 +595,7 @@
 }
 .voc dialog label,
 .voc dialog input,
+.voc dialog select,
 .voc dialog textarea {
   display: block;
   width: 100%;
@@ -604,7 +605,7 @@
   font-weight: 600;
   font-size: 0.93rem;
 }
-.voc dialog :is(input, textarea) {
+.voc dialog :is(input, textarea, select) {
   margin-top: 0.2rem;
   font-weight: 400;
 }
@@ -726,7 +727,7 @@
     padding-left: 0.75rem;
   }
   .voc .voc-tools select,
-  .voc dialog :is(input, textarea) {
+  .voc dialog :is(input, textarea, select) {
     font-size: 1rem;
   }
 }

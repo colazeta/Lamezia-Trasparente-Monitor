@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type Ref } from "react";
 import { useLocation, useSearch } from "wouter";
 import {
   ArrowRight,
@@ -463,14 +463,19 @@ function saveProposal(event: FormEvent<HTMLFormElement>) {
   window.setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-function Proposal({ proverbs }: { proverbs: boolean }) {
+function Proposal({ proverbs, eufemia, dialogRef, onOpen }: {
+  proverbs: boolean;
+  eufemia: boolean;
+  dialogRef: Ref<HTMLDialogElement>;
+  onOpen: () => void;
+}) {
   const title = proverbs ? "Proponi un detto" : "Proponi una voce";
-  const ref = useRef<HTMLDialogElement>(null);
+
   return (
     <>
       <button
         className="voc-propose"
-        onClick={() => ref.current?.showModal()}
+        onClick={onOpen}
         aria-label={title}
         title={title}
       >
@@ -482,10 +487,10 @@ function Proposal({ proverbs }: { proverbs: boolean }) {
           </span>
         </span>
       </button>
-      <dialog ref={ref} aria-labelledby="voc-propose">
+      <dialog ref={dialogRef} aria-labelledby="voc-propose">
         <div className="voc-bar">
           <h2 id="voc-propose">{title}</h2>
-          <button aria-label="Chiudi" onClick={() => ref.current?.close()}>
+          <button aria-label="Chiudi" onClick={(e) => e.currentTarget.closest("dialog")?.close()}>
             <X size={20} aria-hidden="true" />
           </button>
         </div>
@@ -493,24 +498,47 @@ function Proposal({ proverbs }: { proverbs: boolean }) {
           Prepara una scheda da conservare o inviare alla redazione. Evita nomi
           di privati e testi integrali.
         </p>
-        <form onSubmit={saveProposal}>
+        <form key={proverbs ? "detto" : "voce"} onSubmit={saveProposal}>
           <label>
             {proverbs ? "Come si dice a casa tua?" : "Parola o espressione"}
-            <input required name="Forma dialettale" maxLength={140} />
+            <input required name="Forma dialettale" maxLength={proverbs ? 320 : 140} />
           </label>
           <label>
             Altre grafie, se le conosci
             <input name="Varianti grafiche" maxLength={180} />
           </label>
-          <label>
-            Luogo d’uso
-            <input
-              required
-              name="Luogo"
-              placeholder="Centro, rione o frazione"
-              maxLength={120}
-            />
-          </label>
+          {eufemia ? (
+            <label>
+              Dove hai sentito il detto?
+              <select name="Luogo" required defaultValue="">
+                <option value="" disabled>Scegli il luogo d’uso</option>
+                <option>Sant’Eufemia Vetere</option>
+                <option>Sant’Eufemia Lamezia · centro ferroviario</option>
+                <option>Sant’Eufemia · zona da precisare</option>
+              </select>
+            </label>
+          ) : (
+            <label>
+              Luogo d’uso
+              <input
+                required
+                name="Luogo"
+                placeholder="Centro, rione o frazione"
+                maxLength={120}
+              />
+            </label>
+          )}
+          {proverbs && (
+            <label>
+              Come hai recuperato la frase?
+              <select name="Tipo di testimonianza" required defaultValue="">
+                <option value="" disabled>Scegli una modalità</option>
+                <option>Ricordo spontaneo</option>
+                <option>Ricordo dopo un suggerimento</option>
+                <option>Testo scritto o registrazione</option>
+              </select>
+            </label>
+          )}
           <label>
             Significato in italiano
             <input required name="Significato" maxLength={220} />
@@ -529,8 +557,8 @@ function Proposal({ proverbs }: { proverbs: boolean }) {
             />
           </label>
           <label>
-            Etimo, solo se hai una fonte
-            <input name="Origine proposta e riferimento" maxLength={250} />
+            {proverbs ? "Parole incerte o particolari della pronuncia" : "Etimo, solo se hai una fonte"}
+            <input name={proverbs ? "Dubbi e pronuncia" : "Origine proposta e riferimento"} maxLength={250} />
           </label>
           <button className="voc-outline" type="submit">
             <Download size={16} aria-hidden="true" /> Scarica la scheda
@@ -616,6 +644,8 @@ export function Vocabolario() {
   const pageStart = Math.floor(Math.max(0, position) / pageSize) * pageSize;
   const pageEnd = Math.min(pageStart + pageSize, results.length);
   const [showIndex, setShowIndex] = useState(false);
+  const proposal = useRef<HTMLDialogElement>(null);
+  const openProposal = () => proposal.current?.showModal();
   const method = useRef<HTMLDetailsElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const card = useRef<HTMLElement>(null);
@@ -755,7 +785,12 @@ export function Vocabolario() {
               <span>{Object.keys(sources).length}</span>
             </button>
           </div>
-          <Proposal proverbs={proverbs} />
+          <Proposal
+            proverbs={proverbs}
+            eufemia={proverbs && area === "eufemia"}
+            dialogRef={proposal}
+            onOpen={openProposal}
+          />
         </div>
         <div className="voc-tools">
           <label className="voc-search">
@@ -981,7 +1016,23 @@ export function Vocabolario() {
           </div>
         ) : (
           <div className="voc-empty">
-            {area === "eufemia" ? (
+            {area === "eufemia" && proverbs && !query && !topic && !sayings.some((t) => t.area === "eufemia") ? (
+              <>
+                <h2>Ti ricordi un proverbio di Sant’Eufemia?</h2>
+                <p role="status">
+                  Cerchiamo la prima testimonianza in dialetto. A Vetere, cosa si
+                  diceva durante la raccolta? In zona stazione, quale frase si
+                  ripeteva fra un turno e l’altro?
+                </p>
+                <p>
+                  Scrivila come l’hai sentita e racconta in quale occasione.
+                  Anche una parola incerta si può segnalare.
+                </p>
+                <button className="voc-outline" onClick={openProposal}>
+                  <PenLine size={16} aria-hidden="true" /> Ricorda un detto
+                </button>
+              </>
+            ) : area === "eufemia" && !proverbs ? (
               <>
                 <h2>Le voci di Sant’Eufemia</h2>
                 <p role="status">
