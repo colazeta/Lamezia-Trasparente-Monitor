@@ -1,23 +1,23 @@
 .ct-pulse,.ct-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1rem 0}
-.ct-pulse{background:#103638;color:#fff;align-items:start;border-radius:1rem;padding:1.25rem}
-.ct-pulse small,.ct-pulse summary,.ct-pulse details{color:#c6eee2;font-size:.86rem}
+.ct-pulse{background:hsl(var(--foreground));color:hsl(var(--background));align-items:start;border-radius:1rem;padding:1.25rem}
+.ct-pulse small,.ct-pulse summary,.ct-pulse details{color:hsl(var(--background));font-size:.86rem}
 .ct-pulse strong,.ct-options strong{display:block;font-size:clamp(1.2rem,2.1vw,1.75rem);letter-spacing:-.03em}
 .ct-pulse summary{cursor:pointer}
 .ct-bars{display:flex;align-items:end;gap:4px;height:2rem;margin-top:.4rem}
-.ct-bars i{flex:1;background:#82e0bc;border-radius:2px}
+.ct-bars i{flex:1;background:hsl(var(--background));border-radius:2px}
 .ct-check{padding-block:1.5rem}
 .ct-check h2{font-size:clamp(1.35rem,3vw,2rem);font-weight:680;letter-spacing:-.035em}
 .ct-check h3{font-size:1.15rem;font-weight:650}
 .ct-check p{font-size:.94rem;max-width:78ch;margin:.4rem 0}
 .ct-options button{text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:.7rem;padding:1rem;border:var(--register-rule);border-radius:.9rem;font-weight:600}
-.ct-options button[aria-pressed=true]{background:#103638;color:white;box-shadow:inset 0 0 0 2px #4ba78c}
+.ct-options button[aria-pressed=true]{background:hsl(var(--foreground));color:hsl(var(--background));box-shadow:inset 0 0 0 2px hsl(var(--primary))}
 .ct-options small{font-size:.9rem;font-weight:400}
-.ct-track{width:100%;height:.4rem;background:#819c993f;border-radius:1rem}
-.ct-track i{display:block;background:#14765f;height:100%;border-radius:1rem}
-.ct-options button[aria-pressed=true] i{background:#82e0bc}
+.ct-track{width:100%;height:.4rem;background:hsl(var(--muted-foreground) / .32);border-radius:1rem}
+.ct-track i{display:block;background:hsl(var(--primary));height:100%;border-radius:1rem}
+.ct-options button[aria-pressed=true] i{background:hsl(var(--background))}
 .ct-check li{border-top:var(--register-rule);padding:1rem 0}
 .ct-check a{font-weight:600;text-decoration:underline;text-underline-offset:.2rem}
-.ct-check button:focus-visible,.ct-pulse summary:focus-visible{outline:3px solid #d88a22;outline-offset:3px}
+.ct-check button:focus-visible,.ct-pulse summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 @media(max-width:850px){
 .ct-pulse,.ct-options,.contract-register .register-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
 .ct-pulse,.ct-options button{padding:.8rem}
