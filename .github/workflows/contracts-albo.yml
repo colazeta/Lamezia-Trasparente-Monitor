@@ -107,6 +107,7 @@ jobs:
       - name: Rebuild the civic atlas and reconcile every determination
         run: |
           test -f card-conflicts.json || echo '[]' > card-conflicts.json
+          pnpm --dir artifacts/lamezia-trasparente run presidi
           pnpm --dir artifacts/lamezia-trasparente run atlante
           pnpm --dir scripts exec node --import tsx contracts/alboAlignment.mjs report
       - name: Store cross-checks for review
