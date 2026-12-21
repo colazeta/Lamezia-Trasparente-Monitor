@@ -464,3 +464,15 @@
 .lt-reader {
   scroll-margin-top: 85px;
 }
+.lt-map.leaflet-container {
+  background: hsl(var(--primary) / 0.14);
+}
+@media (max-width: 370px) {
+  .lt-area svg {
+    display: none;
+  }
+  .lt-tools .lt-area {
+    padding-inline: 6px;
+    max-width: 48%;
+  }
+}
