@@ -961,6 +961,69 @@
     },
     {
       "codici": [
+        "L02"
+      ],
+      "evento": {
+        "event_id": "01a29743-eec5-7350-8dda-99ec71de6ce6",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Caduta mortale da un’impalcatura nella zona industriale",
+        "summary": "Le cronache riferiscono che il 3 gennaio un operaio è deceduto dopo una caduta da un’impalcatura in uno stabilimento nella zona industriale di San Pietro Lametino. La Procura ha avviato accertamenti sulle circostanze e sulle misure di sicurezza.",
+        "temporal": {
+          "start": "2025-01-03",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29743-eec5-7eca-baff-d206706f4d4d",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29743-eec5-7046-9b24-8ebdd0bdb777",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2025_01_03/lamezia-incidente-sul-lavoro-muore-operaio-di-38-anni_50348/",
+            "published_at": "2025-01-03"
+          },
+          {
+            "source_id": "01a29743-eec5-7720-8486-62ed526f07f1",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredellacalabria.it/2025/01/03/operaio-morto-a-lamezia-la-procura-apre-unindagine/",
+            "published_at": "2025-01-03"
+          },
+          {
+            "source_id": "01a29743-eec5-7b91-a53e-93393e383946",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-tragico-incidente-sul-lavoro-38enne-perde-vita/",
+            "published_at": "2025-01-03"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-21T07:22:21+01:00",
+        "procedural_summary": "Le fonti riferiscono l’apertura di un’inchiesta e il sequestro dell’area. La scheda non attribuisce responsabilità."
+      }
+    },
+    {
+      "codici": [
         "R01"
       ],
       "evento": {
