@@ -36,6 +36,8 @@
 /accesso-civico/*    /index.html    200
 /presidi    /presidi/    301
 /presidi/*    /index.html    200
+/piao    /piao/    301
+/piao/*    /index.html    200
 /monitoraggio    /monitoraggio/    301
 /monitoraggio/*    /index.html    200
 /promessometro    /promessometro/    301
