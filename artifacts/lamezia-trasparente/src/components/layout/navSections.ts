@@ -14,6 +14,7 @@ import {
   ClipboardList,
   Code2,
   Database,
+  Feather,
   FileSearch,
   FileText,
   Gauge,
@@ -354,6 +355,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "dialetto dizionario glossario parole etimologia detti proverbi filastrocche poesie nicastro nicastrese sambiase sambiasino sant’eufemia sant'eufemia lametino",
+      },
+      {
+        href: "/poesie",
+        label: "Le poesie del Lametino",
+        description: "Versi in dialetto, poeti e parole del territorio.",
+        icon: Feather,
+        state: "available",
+        visibility: "primary",
+        keywords: "antologia poesia dialettale vernacolo poeti dialetto nicastro sambiase borelli muraca la scala agatone",
       },
       {
         href: "/calendario-civico",
