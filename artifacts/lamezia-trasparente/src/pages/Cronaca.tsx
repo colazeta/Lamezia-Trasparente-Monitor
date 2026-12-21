@@ -26,6 +26,7 @@ import {
 } from "@/lib/cronaca";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { Statistiche } from "./CronacaStatistiche";
+import ipotesi from "@/data/cronacaIpotesi.json";
 import "./cronaca.css";
 
 const Mappa = lazy(() => import("./CronacaMappa"));
@@ -225,7 +226,11 @@ function Cronologia({ righe, scelta, fino, scegli }: {
 
 export function Cronaca() {
   const [f, setFiltri] = useState(vuoti);
-  const [vista, setVista] = useState(() => typeof window !== "undefined" && window.location.hash === "#statistiche" ? "Statistiche" : "Episodi");
+  const [vista, setVista] = useState(() => {
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    return hash === "#mappa" ? "Mappa" : hash === "#statistiche" ? "Statistiche" : "Episodi";
+  });
+  const [tutta, setTutta] = useState(false);
   const viste = useRef<HTMLDivElement>(null);
   const [aperti, setAperti] = useState(false);
   const quadro = useRef<HTMLDetailsElement>(null);
@@ -245,7 +250,10 @@ export function Cronaca() {
         </p>
       </section>
     );
-  const risultati = filtra(archivio, f);
+  const base = vista === "Mappa" && !tutta
+    ? archivio.filter(e => Object.hasOwn(ipotesi, e.event_id))
+    : archivio;
+  const risultati = filtra(base, f);
   const n = numeroArticoli(risultati);
   const anni = [...new Set(archivio.map(e => e.temporal.start.slice(0, 4)))];
   const periodi = [...new Set(archivio.map(periodo))];
@@ -298,7 +306,7 @@ export function Cronaca() {
         </div>
       </header>
       <div className="civic-wrap">
-        <div id="statistiche" ref={viste} role="group" aria-label="Esplora la rassegna" className="cr-views">
+        <div id={vista === "Mappa" ? "mappa" : "statistiche"} ref={viste} role="group" aria-label="Esplora la rassegna" className="cr-views">
           {([["Episodi", List], ["Statistiche", BarChart3], ["Mappa", MapPin]] as const).map(([label, Icon]) => (
             <button type="button" key={label} aria-pressed={vista === label}
               onClick={() => setVista(label)}>
@@ -450,7 +458,11 @@ export function Cronaca() {
         {vista === "Statistiche" && <Statistiche items={risultati} fino={aggiornato} filtro={f.mese} />}
         {vista === "Mappa" && (
           <Suspense fallback={<p role="status">Caricamento della mappa…</p>}>
-            <Mappa items={filtra(archivio, { ...f, luogo: "" })} selezione={f.luogo}
+            <Mappa items={filtra(base, { ...f, luogo: "" })} selezione={f.luogo}
+              tutta={tutta} cambia={valore => {
+                setTutta(valore);
+                modifica({ luogo: "" });
+              }}
               scegli={luogo => modifica({ luogo })} />
           </Suspense>
         )}
@@ -490,6 +502,7 @@ export function Cronaca() {
           {risultati.slice(0, limite).map((e) => (
             <Scheda key={e.event_id} item={e} mostra={() => {
               modifica({ luogo: e.luogo.id });
+              if (!Object.hasOwn(ipotesi, e.event_id)) setTutta(true);
               setVista("Mappa");
               viste.current?.querySelectorAll("button")[2]?.focus({ preventScroll: true });
               viste.current?.scrollIntoView?.({ block: "start" });
