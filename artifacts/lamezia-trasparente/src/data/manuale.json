@@ -84,6 +84,21 @@
       "area": "Nicastro",
       "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 3 dall’alto, fotografia nella recensione",
       "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "G2": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 15, detto 2 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "F14": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 14 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "F4": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 4 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
     }
   },
   "chapters": [
@@ -146,7 +161,9 @@
             }
           ]
         }
-      ]
+      ],
+      "part": "I · Fonetica e grafia",
+      "summary": "Accento · esiti di lt · apostrofo"
     },
     {
       "id": "articoli",
@@ -231,7 +248,9 @@
             }
           ]
         }
-      ]
+      ],
+      "part": "II · Morfologia nominale",
+      "summary": "Determinativi singolari u, a, la, llu · plurali i, lli · indeterminativi nu, ’na"
     },
     {
       "id": "accordo",
@@ -279,8 +298,46 @@
               "ref": "F10"
             }
           ]
+        },
+        {
+          "title": "L’aggettivo attributivo e il predicativo",
+          "text": "L’aggettivo attributivo entra nel gruppo del nome. Quello predicativo attribuisce una qualità attraverso un verbo. Nella seconda costruzione il nome e l’aggettivo sono uniti dalla copula. L’accordo resta visibile in entrambi i casi.",
+          "examples": [
+            {
+              "form": "’A gatta presciarola",
+              "it": "la gatta frettolosa",
+              "note": "Attributo femminile singolare",
+              "ref": "F2"
+            },
+            {
+              "form": "’U bisugnusu è prisuntusu",
+              "it": "il bisognoso è presuntuoso",
+              "note": "Aggettivo predicativo maschile singolare",
+              "ref": "G6"
+            }
+          ]
+        },
+        {
+          "title": "Il comparativo di maggioranza",
+          "text": "Il comparativo mette in relazione due termini rispetto alla stessa qualità. La parola di grado precede l’aggettivo. Il secondo termine di paragone viene dopo l’aggettivo ed è introdotto qui da d’a.",
+          "examples": [
+            {
+              "form": "Cchju scura",
+              "it": "più buia",
+              "note": "Avverbio di grado e aggettivo",
+              "ref": "G2"
+            },
+            {
+              "form": "d’a menzannotti",
+              "it": "della mezzanotte",
+              "note": "Secondo termine di paragone",
+              "ref": "G2"
+            }
+          ]
         }
-      ]
+      ],
+      "part": "II · Morfologia nominale",
+      "summary": "Genere e numero · accordo · attributo e predicato · comparazione"
     },
     {
       "id": "pronomi",
@@ -328,8 +385,58 @@
               "ref": "F12"
             }
           ]
+        },
+        {
+          "title": "Si pronome, si verbo, si congiunzione",
+          "text": "Tre parole hanno la stessa grafia. Se si accompagna un verbo pronominale è una particella. Se collega il soggetto sottinteso a un nome è una voce di essere. Se apre una frase che esprime una condizione è una congiunzione. Il criterio è la costruzione in cui compare.",
+          "examples": [
+            {
+              "form": "si nda va",
+              "it": "se ne va",
+              "note": "Particella pronominale",
+              "ref": "D"
+            },
+            {
+              "form": "si martiallu",
+              "it": "sei martello",
+              "note": "Presente di essere",
+              "ref": "S"
+            },
+            {
+              "form": "Si a pignata",
+              "it": "se la pentola",
+              "note": "Congiunzione",
+              "ref": "S"
+            }
+          ]
+        },
+        {
+          "title": "I pronomi dimostrativi",
+          "text": "Il dimostrativo può occupare da solo la posizione di un nome. Nella coppia chistu e chillu il primo presenta un referente come vicino e il secondo come lontano. Davanti a una relativa, chillu può anche indicare una persona o una cosa identificata dalla frase che segue.",
+          "examples": [
+            {
+              "form": "a chistu",
+              "it": "a questo",
+              "note": "Dimostrativo di vicinanza",
+              "ref": "S"
+            },
+            {
+              "form": "a chillu",
+              "it": "a quello",
+              "note": "Dimostrativo di lontananza",
+              "ref": "S"
+            },
+            {
+              "form": "chillu chi fha",
+              "it": "quello che fa",
+              "note": "Dimostrativo seguito da relativa",
+              "ref": "F14"
+            }
+          ]
         }
-      ]
+      ],
+      "part": "II · Morfologia nominale",
+      "summary": "Particelle a, ti, si, nda, ndi · dimostrativi chistu, chillu"
     },
     {
       "id": "presente",
@@ -413,8 +520,52 @@
               "ref": "G3"
             }
           ]
+        },
+        {
+          "title": "Il participio e la persona dell’ausiliare",
+          "text": "In un tempo composto la persona si legge sull’ausiliare. In hàju pinsàtu è hàju a identificare chi parla. In simu ristati la forma plurale dell’ausiliare è accompagnata dalla terminazione plurale del participio.",
+          "examples": [
+            {
+              "form": "pinsàtu",
+              "it": "pensato",
+              "note": "Participio dopo avere",
+              "ref": "B"
+            },
+            {
+              "form": "ristati",
+              "it": "rimasti",
+              "note": "Participio dopo essere",
+              "ref": "I"
+            }
+          ]
+        },
+        {
+          "title": "L’imperativo e il divieto",
+          "text": "Un ordine rivolto a una persona può essere espresso senza pronome soggetto. Nel comando affermativo statti la particella ti è unita al verbo e lo segue. Nei due divieti nicastresi la negazione precede l’infinito. Non si può desumere da questi soli esempi la forma rivolta a più persone.",
+          "examples": [
+            {
+              "form": "statti",
+              "it": "sta’ fermo",
+              "note": "Imperativo con particella finale",
+              "ref": "S"
+            },
+            {
+              "form": "’un fari",
+              "it": "non fare",
+              "note": "Divieto con infinito",
+              "ref": "F4"
+            },
+            {
+              "form": "’unn aviri",
+              "it": "non avere",
+              "note": "Negazione davanti a vocale",
+              "ref": "F4"
+            }
+          ]
         }
-      ]
+      ],
+      "part": "III · Morfologia verbale",
+      "summary": "Presente -a / -anu · essere · infinito · participio · imperativo"
     },
     {
       "id": "passato",
@@ -487,7 +638,9 @@
             }
           ]
         }
-      ]
+      ],
+      "part": "III · Morfologia verbale",
+      "summary": "Tempi semplici e composti · valore dell’imperfetto · ausiliari"
     },
     {
       "id": "avverbi",
@@ -541,8 +694,28 @@
               "ref": "F12"
             }
           ]
+        },
+        {
+          "title": "Avverbi correlativi di tempo",
+          "text": "Due avverbi possono richiamarsi tra loro. Nel detto sul mercante e sul maiale, tandu rinvia a un momento che viene precisato soltanto dopo, nella proposizione introdotta da quandu. La traduzione «allora… quando…» conserva il rapporto tra le due parti.",
+          "examples": [
+            {
+              "form": "tandu",
+              "it": "allora",
+              "note": "Avverbio nella principale",
+              "ref": "S"
+            },
+            {
+              "form": "quandu è muartu",
+              "it": "quando è morto",
+              "note": "Determinazione temporale",
+              "ref": "S"
+            }
+          ]
         }
-      ]
+      ],
+      "part": "IV · Parti invariabili",
+      "summary": "Tempo e frequenza · dubbio · negazione · correlazione"
     },
     {
       "id": "preposizioni",
@@ -603,7 +776,9 @@
             }
           ]
         }
-      ]
+      ],
+      "part": "IV · Parti invariabili",
+      "summary": "Forme semplici ccu, senza, di · forme articolate allu, alla, alli"
     },
     {
       "id": "proposizioni",
@@ -669,8 +844,75 @@
               "ref": "G9"
             }
           ]
+        },
+        {
+          "title": "Analisi del periodo, un esempio completo",
+          "text": "Quandu ’u gattu un c’è, i surici abballanu. La prima parte colloca la seconda nel tempo. La virgola segna il confine tra due proposizioni. Il soggetto della subordinata è singolare. Quello della principale è plurale. La negazione un riguarda la presenza del gatto, non il ballo dei topi.",
+          "examples": [
+            {
+              "form": "Quandu ’u gattu un c’è",
+              "it": "quando il gatto non c’è",
+              "note": "Subordinata temporale esplicita",
+              "ref": "F10"
+            },
+            {
+              "form": "i surici abballanu",
+              "it": "i topi ballano",
+              "note": "Principale affermativa",
+              "ref": "F10"
+            }
+          ]
         }
-      ]
+      ],
+      "part": "V · Sintassi",
+      "summary": "Principale e dipendenti · chi, quandu, si, ma · analisi del periodo"
     }
+  ],
+  "glossary": [
+    [
+      "Antecedente",
+      "Nome o pronome a cui si riferisce una relativa.",
+      "9.1"
+    ],
+    [
+      "Ausiliare",
+      "Verbo che forma un tempo composto insieme a un participio.",
+      "6.2"
+    ],
+    [
+      "Clitico",
+      "Parola priva di accento autonomo che si appoggia a un’altra parola.",
+      "4.2"
+    ],
+    [
+      "Copula",
+      "Verbo che collega il soggetto a un nome o a un aggettivo.",
+      "5.2"
+    ],
+    [
+      "Desinenza",
+      "Parte finale variabile della parola che esprime informazioni grammaticali.",
+      "5.1"
+    ],
+    [
+      "Ellissi",
+      "Omissione di un elemento che si può ricostruire dal contesto.",
+      "9.2"
+    ],
+    [
+      "Paradigma",
+      "Insieme ordinato delle forme di una stessa parola.",
+      "5.2"
+    ],
+    [
+      "Predicato",
+      "Ciò che si afferma del soggetto, per mezzo di un verbo o di una copula e una parte nominale.",
+      "9.4"
+    ],
+    [
+      "Sillaba tonica",
+      "Sillaba su cui cade l’accento della parola.",
+      "1.1"
+    ]
   ]
 }

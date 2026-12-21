@@ -33,6 +33,10 @@ it("apre il manuale completo senza richiedere esercizi e cerca anche senza accen
   render(<Grammatica />);
   expect(screen.getAllByRole("article")).toHaveLength(manual.chapters.length);
   expect(screen.queryByRole("progressbar")).toBeNull();
+  expect(document.getElementById("par-4-3")?.textContent).toContain("si martiallu");
+  const links = document.querySelectorAll<HTMLAnchorElement>('.gm-layout a[href^="#"]');
+  expect(links.length).toBeGreaterThan(50);
+  links.forEach(a => expect(document.getElementById(a.hash.slice(1))).toBeTruthy());
   const field = screen.getByRole("searchbox");
   fireEvent.change(field, { target: { value: "pinsatu" } });
   expect(screen.getByText("hàju pinsàtu")).toBeTruthy();
