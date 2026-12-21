@@ -669,6 +669,9 @@ export function CivicProfile({
   close: () => void;
 }) {
   const place = model.selected;
+  const poetryArea = model.selectedId === "quartiere:nicastro"
+    ? "nicastro"
+    : model.selectedId === "quartiere:sambiase" ? "sambiase" : null;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -730,6 +733,14 @@ export function CivicProfile({
                 </>
               )}
             </details>
+            {poetryArea && (
+              <Link
+                href={"/poesie/?area=" + poetryArea}
+                className="mb-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
+              >
+                Poesie in dialetto · {place.label} →
+              </Link>
+            )}
             {children}
             <Summary
               key={JSON.stringify(model.filters)}

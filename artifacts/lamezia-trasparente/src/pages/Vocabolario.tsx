@@ -55,6 +55,7 @@ import {
   wordById,
   type Item,
 } from "@/lib/vocabolario";
+import { poems } from "@/data/poesie";
 import panorama from "@/assets/vocabolario.webp";
 import "./vocabolario.css";
 
@@ -143,6 +144,7 @@ function ReadingShelf({ open }: { open: Open }) {
 
 function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const texts = textsFor(entry.id);
+  const relatedPoems = poems.filter((poem) => !poem.dictionary && poem.words.includes(entry.id));
   const parallels = parallelsFor(entry.id);
   const related = entry.compare ? wordById.get(entry.compare) : undefined;
   const senses = entries.filter(
@@ -263,13 +265,44 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
         <section>
           <h3>Nei testi</h3>
           {texts.map((t) => (
-            <button className="voc-cross" key={t.id} onClick={() => open(t)}>
+            <div key={t.id}>
+              <button className="voc-cross" onClick={() => open(t)}>
+                <span>
+                  <small>{readingLabel(t)}</small>
+                  <b>{t.title}</b>
+                </span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+              {t.genre === "Poesia" && (
+                <a
+                  className="voc-cite"
+                  aria-label={"Leggi nell’antologia · " + t.title}
+                  href={"/poesie/?testo=" + encodeURIComponent(t.id)}
+                >
+                  Leggi nell’antologia →
+                </a>
+              )}
+            </div>
+          ))}
+        </section>
+      )}
+      {relatedPoems.length > 0 && (
+        <section>
+          <h3>Altre poesie</h3>
+          {relatedPoems.map((poem) => (
+            <a
+              className="voc-cross"
+              key={poem.id}
+              href={"/poesie/?testo=" + encodeURIComponent(poem.id)}
+            >
               <span>
-                <small>{readingLabel(t)}</small>
-                <b>{t.title}</b>
+                <small>
+                  {poem.author ?? "Firma non indicata"} · Per confronto
+                </small>
+                <b>{poem.title}</b>
               </span>
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
+              <ArrowRight size={18} aria-hidden />
+            </a>
           ))}
         </section>
       )}
@@ -354,9 +387,18 @@ function TextCard({
           )}
         </div>
       )}
+      {reading.genre === "Poesia" && (
+        <a
+          className="voc-cite"
+          href={"/poesie/?testo=" + encodeURIComponent(reading.id)}
+        >
+          Le poesie del Lametino <ArrowRight size={16} aria-hidden />
+        </a>
+      )}
       {!proverbs && reading.excerpt && (
         <blockquote>«{reading.excerpt}»</blockquote>
       )}
+
       <p className="voc-prose">{reading.meaning}</p>
       {proverbs && reading.saying && (
         <div className="voc-example">
@@ -670,8 +712,9 @@ export function Vocabolario() {
                   Vocabolario <em>lametino</em>
                 </h1>
                 <p className="voc-lead">
-                  Le parole di Lamezia tra voci di casa, poesie e canti
-                  popolari.
+                  <a className="voc-cite" href="/poesie/">
+                    Sfoglia le poesie del Lametino <ArrowRight size={16} aria-hidden />
+                  </a>
                 </p>
               </>
             )}
@@ -1003,8 +1046,8 @@ export function Vocabolario() {
             originale. Gli esempi d’uso sono scritti dalla redazione.
           </p>
           <ul className="voc-biblio">
-            {Object.values(sources).map((s) => (
-              <li key={s.url}>
+            {Object.entries(sources).map(([id, s]) => (
+              <li key={id}>
                 <a href={s.url} target="_blank" rel="noopener noreferrer">
                   {s.author}, <i>{s.title}</i>{" "}
                   <ArrowUpRight size={14} aria-hidden="true" />

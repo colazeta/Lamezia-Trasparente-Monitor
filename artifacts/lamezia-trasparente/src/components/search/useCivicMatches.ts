@@ -5,6 +5,7 @@ export const MIN_CIVIC_QUERY_LENGTH = 2;
 
 export const CIVIC_RESULT_KIND_LABELS = {
   memoria: "Memoria lametina",
+  poesia: "Poesia dialettale",
   seduta: "Seduta",
   proposta: "Proposta civica",
   dataset: "Dataset",

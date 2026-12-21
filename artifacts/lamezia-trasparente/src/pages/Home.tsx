@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import {
   CalendarDays,
+  Feather,
   ChartNoAxesCombined,
   ChartColumn,
   BriefcaseBusiness,
@@ -222,6 +223,16 @@ export function Home() {
             <span>Scopri cosa fare oggi e nel fine settimana</span>
           </span>
           <ArrowRight size={20} aria-hidden />
+        </Link>
+        <Link
+          href="/poesie"
+          className="mt-4 flex min-h-14 items-center gap-3 border-y border-border px-4 py-3 hover:bg-muted"
+        >
+          <Feather size={21} className="shrink-0 text-primary" aria-hidden />
+          <span className="flex-1 font-serif text-xl font-bold">
+            Le poesie <em className="font-normal">del Lametino</em>
+          </span>
+          <ArrowRight size={18} aria-hidden />
         </Link>
         <Suspense fallback={null}>
           <AccaddeOggi />

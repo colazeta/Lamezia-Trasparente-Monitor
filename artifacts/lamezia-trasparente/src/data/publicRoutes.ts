@@ -280,6 +280,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Vocabolario lametino con fonti, grafie, proposte etimologiche e testi. Raccolta parziale.",
   },
   {
+    path: "/poesie",
+    rationale: "Antologia parziale della poesia dialettale lametina con estratti, note e fonti.",
+  },
+  {
     path: "/calendario-civico",
     rationale: "Calendario perpetuo con episodi storici documentati, fotografie e fonti. Copertura parziale.",
   },
