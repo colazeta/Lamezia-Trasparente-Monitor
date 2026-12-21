@@ -1,0 +1,354 @@
+.poetry {
+  --ink: hsl(var(--foreground));
+  --paper: hsl(var(--background));
+  --sheet: color-mix(in srgb, hsl(var(--warning)) 4%, hsl(var(--card)));
+  --rust: color-mix(in srgb, hsl(var(--brand)) 72%, var(--ink));
+  --line: color-mix(in srgb, var(--ink) 16%, var(--sheet));
+  --faint: hsl(var(--muted-foreground));
+  --serif: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  padding: 0 0 3rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.poetry :is(button, a, summary, select) {
+  cursor: pointer;
+}
+.poetry :is(button, a, input, select, summary):focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: -3px;
+  border-radius: 4px;
+}
+.poetry :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.poetry svg {
+  flex-shrink: 0;
+}
+.po-head,
+.po-spread {
+  display: grid;
+  align-items: center;
+}
+.po-head {
+  grid-template-columns: 58% 42%;
+  padding: 1rem 0;
+}
+.po-head img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.dark .po-head img {
+  mix-blend-mode: screen;
+  filter: invert(1) hue-rotate(180deg);
+}
+.po-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--rust);
+}
+.po-head h1 {
+  font: bold clamp(2.4rem, 4.6vw, 4.5rem)/1.07 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 0.55rem 0;
+}
+.po-head h1 em {
+  color: var(--rust);
+  font-weight: 400;
+}
+.po-head a,
+.po-source,
+.po-controls button,
+.po-turn button,
+.po-search,
+.po-controls,
+.po-turn,
+.po-words {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.po-head a,
+.po-source {
+  width: fit-content;
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-height: 44px;
+}
+.po-spread {
+  grid-template-columns: minmax(18rem, 32%) 1fr;
+  align-items: stretch;
+  background: var(--sheet);
+  border-block: 1px solid var(--line);
+  box-shadow: 0 8px 24px -16px hsl(var(--foreground) / 0.22);
+}
+.po-catalog {
+  background: hsl(var(--card));
+  border-right: 1px solid var(--line);
+  min-width: 0;
+  padding: 1.15rem 1rem 0;
+}
+.po-filters {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+.po-search,
+.po-filters select {
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, var(--sheet));
+  background: var(--sheet);
+  border-radius: 0.4rem;
+  padding: 0 0.6rem;
+  min-height: 44px;
+  min-width: 0;
+  color: var(--ink);
+}
+.po-filters select {
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+}
+.po-search input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  background: transparent;
+}
+.po-search input::placeholder {
+  color: var(--faint);
+}
+.po-controls {
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--faint);
+  min-height: 3rem;
+}
+.po-controls button {
+  font-weight: 600;
+  color: var(--rust);
+  min-height: 44px;
+}
+.po-controls .po-toggle {
+  display: none;
+}
+.po-index {
+  position: relative;
+  max-height: clamp(28rem, 63vh, 42rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.po-index button {
+  display: grid;
+  grid-template-columns: 1.9rem 1fr;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 0.9rem 0.65rem;
+  text-align: left;
+}
+.po-index strong {
+  display: block;
+  font: 600 1.15rem/1.2 var(--serif);
+}
+.po-index small,
+.po-index button > span:first-child {
+  color: var(--faint);
+  font-size: 0.82rem;
+}
+.po-index small {
+  display: block;
+  margin-top: 0.22rem;
+}
+.po-index button[aria-current] {
+  box-shadow: inset 3px 0 var(--rust);
+  background: color-mix(in srgb, var(--rust) 7%, var(--sheet));
+}
+.po-index button[aria-current] strong {
+  color: var(--rust);
+}
+.poetry article {
+  min-width: 0;
+  background: linear-gradient(
+    90deg,
+    hsl(var(--warning) / 0.045),
+    transparent 4%
+  );
+  scroll-margin-top: 6rem;
+}
+.po-turn {
+  justify-content: space-between;
+  padding: 0.75rem 1.2rem 0;
+  color: var(--faint);
+  font: italic 1rem var(--serif);
+}
+.po-turn button {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.po-turn button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.po-turn button:not(:disabled):hover {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.po-page,
+.po-empty {
+  max-width: 44rem;
+  margin: auto;
+  padding: 0 clamp(1.25rem, 4vw, 4rem) 2rem;
+  text-align: center;
+}
+.po-page h2 {
+  font: 600 clamp(2rem, 3.55vw, 3.3rem)/1.06 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 0.6rem 0;
+}
+.po-sign {
+  font: italic 1.3rem var(--serif);
+}
+.po-page blockquote {
+  white-space: pre-line;
+  margin: 1.65rem auto 1.5rem;
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+  font: italic clamp(1.35rem, 2.1vw, 1.85rem)/1.37 var(--serif);
+  color: var(--rust);
+}
+.po-page blockquote::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--rust);
+  margin: 0 auto 1.3rem;
+}
+.po-note {
+  font: 1.14rem/1.55 var(--serif);
+  text-wrap: pretty;
+  text-align: left;
+}
+.po-source {
+  background: var(--ink);
+  color: var(--sheet);
+  border-radius: 0.35rem;
+  padding: 0.65rem 1.1rem;
+  margin: 1.3rem auto 0.65rem;
+}
+.po-credit {
+  color: var(--faint);
+  font-size: 0.84rem;
+  margin-top: 0.55rem;
+  text-wrap: balance;
+}
+.po-page section {
+  border-top: 1px solid var(--line);
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+}
+.po-words {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem 1.1rem;
+  margin-top: 0.35rem;
+}
+.po-words a {
+  font-size: 0.86rem;
+  padding: 0.6rem 0.15rem;
+  color: var(--faint);
+}
+.po-words b {
+  font: 600 1.08rem var(--serif);
+  color: var(--ink);
+  margin-right: 0.2rem;
+}
+.po-words .po-all,
+.po-empty button {
+  color: var(--rust);
+  font-weight: 600;
+}
+.poetry details {
+  font-size: 0.9rem;
+  max-width: 70ch;
+  color: var(--faint);
+  margin: 1rem 0;
+}
+.poetry summary {
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0.75rem 0;
+}
+.poetry details p {
+  margin-bottom: 0.55rem;
+}
+@media (max-width: 780px) {
+  .po-head {
+    grid-template-columns: 1fr;
+    padding-bottom: 0.5rem;
+    position: relative;
+  }
+  .po-head h1 {
+    font-size: clamp(2rem, 7.8vw, 3.5rem);
+  }
+  .po-head img {
+    position: absolute;
+    width: 37%;
+    right: 0;
+    bottom: 0.4rem;
+    max-width: 10rem;
+  }
+  .po-head a {
+    margin-top: 0.7rem;
+  }
+  .po-spread {
+    display: block;
+  }
+  .po-catalog {
+    padding: 0.75rem 0.75rem 0;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .po-controls .po-toggle {
+    display: flex;
+  }
+  .po-index[data-expanded="false"] {
+    display: none;
+  }
+  .po-index {
+    max-height: 45vh;
+  }
+  .po-turn {
+    padding: 0.6rem 0.85rem 0;
+  }
+  .po-page {
+    padding: 0 1.1rem 1.25rem;
+  }
+  .po-page h2 {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+  }
+  .po-page blockquote {
+    margin: 1.1rem auto;
+    font-size: 1.35rem;
+  }
+  .po-empty {
+    padding-top: 2rem;
+  }
+  .po-filters select {
+    font-size: 1rem;
+    padding: 0 0.3rem;
+  }
+  .po-sign {
+    font-size: 1.13rem;
+  }
+}

@@ -61,6 +61,7 @@ const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
+const Poesie = lazyNamed(() => import("./pages/Poesie"), "Poesie");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
 const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "LameziaCiclabile");
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
@@ -418,6 +419,12 @@ export function Router() {
                 component={Vocabolario}
                 title="Vocabolario lametino · Parole e testi"
                 description="Cerca in italiano e in dialetto, confronta le forme documentate a Lamezia e ritrovale in poesie, filastrocche e proverbi con le loro fonti."
+              />
+              <PublicRouteWithMeta
+                path="/poesie"
+                component={Poesie}
+                title="Le poesie del Lametino"
+                description="Sfoglia le poesie in dialetto dei poeti lametini. Cerca per autore, titolo o parola, leggi i versi nelle fonti e scopri le voci del Vocabolario."
               />
               <PublicRouteWithMeta
                 path="/calendario-civico"

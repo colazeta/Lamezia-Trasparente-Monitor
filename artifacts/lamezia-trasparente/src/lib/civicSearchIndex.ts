@@ -9,9 +9,11 @@ import { councilSessionV0StatusLabels } from "@/data/councilSessionV0";
 import { PUBLIC_PROPOSALS, type PublicProposal } from "@/data/propostePubbliche";
 import { proposalDossierHref } from "@/data/proposalSessionRelations";
 
+import { poems } from "@/data/poesie";
+import { nameOf, wordById } from "@/lib/vocabolario";
 import { calendar, dateLabel, storyPath } from "./civicCalendar";
 
-export type CivicSearchKind = "memoria" | "dataset" | "organo" | "persona" | "seduta" | "proposta";
+export type CivicSearchKind = "poesia" | "memoria" | "dataset" | "organo" | "persona" | "seduta" | "proposta";
 
 export interface CivicSearchItem {
   id: string;
@@ -34,6 +36,7 @@ const KIND_PRIORITY: Record<CivicSearchKind, number> = {
   dataset: 3,
   proposta: 4,
   memoria: 5,
+  poesia: 6,
 };
 
 const DATASET_SEARCH_ALIASES: Record<string, readonly string[]> = {
@@ -164,7 +167,23 @@ export function buildCivicSearchIndex(): CivicSearchItem[] {
     keywords: "calendario accadde oggi " + calendar.themes[event.theme] + " " + event.story,
     statusLabel: event.year === null ? "Tradizione" : "Memoria documentata",
   }));
-  return [...sessions, ...officials, ...organi, ...datasets, ...proposals, ...memories];
+  const poetry: CivicSearchItem[] = poems.map((p) => ({
+    id: "poesia:" + p.id,
+    kind: "poesia",
+    label: p.title,
+    detail: [p.author ?? "Firma non indicata", nameOf(p.area)].join(" · "),
+    href: "/poesie/?testo=" + encodeURIComponent(p.id),
+    keywords: [
+      "poesia poesie dialetto lametino",
+      p.excerpt,
+      ...p.words.flatMap((id) => {
+        const word = wordById.get(id);
+        return word ? [word.lemma, word.italian] : [];
+      }),
+    ].join(" "),
+    statusLabel: "Versi e fonte",
+  }));
+  return [...sessions, ...officials, ...organi, ...datasets, ...proposals, ...memories, ...poetry];
 }
 
 export const CIVIC_SEARCH_INDEX = buildCivicSearchIndex();
@@ -192,6 +211,10 @@ function scoreItem(item: CivicSearchItem, normalizedQuery: string): number {
     else if (keywords.includes(token)) score += 10;
   }
 
+  // A generic word from a poem should not displace a public service or dataset.
+  if (item.kind === "poesia" && tokens.length === 1 && !label.includes(normalizedQuery) && !detail.includes(normalizedQuery)) {
+    return Math.min(score, 8);
+  }
   // One-word topic matches in proposals or historical accounts must not displace existing
   // archive results. A full proposal title or a more specific query keeps
   // its normal relevance score.

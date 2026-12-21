@@ -83,6 +83,8 @@
 /vivere-lamezia/*    /index.html    200
 /vocabolario    /vocabolario/    301
 /vocabolario/*    /index.html    200
+/poesie    /poesie/    301
+/poesie/*    /index.html    200
 /calendario-civico    /calendario-civico/    301
 /calendario-civico/*    /index.html    200
 /atlante-mobilita    /atlante-mobilita/    301
