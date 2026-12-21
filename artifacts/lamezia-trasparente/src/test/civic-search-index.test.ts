@@ -8,6 +8,14 @@ import {
 } from "@/lib/civicSearchIndex";
 
 describe("civic search index", () => {
+  it("opens poems by author and title without losing the reading id", () => {
+    expect(searchCivicIndex("borelli natali")[0]).toMatchObject({
+      kind: "poesia",
+      href: "/poesie/?testo=natale-borelli",
+    });
+    expect(searchCivicIndex("vindigna")[0].href).toBe("/poesie/?testo=vendemmia");
+  });
+
   it("indexes the real static institutional registry and published datasets", () => {
     const kinds = CIVIC_SEARCH_INDEX.reduce<Record<string, number>>(
       (counts, item) => {
