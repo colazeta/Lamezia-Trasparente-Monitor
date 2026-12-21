@@ -1031,3 +1031,70 @@
     break-inside: avoid;
   }
 }
+
+.voc[data-proverbs="true"] .voc-alphabet button {
+  font-family: inherit;
+  font-size: 0.89rem;
+  font-weight: 600;
+  padding-inline: 0.78rem;
+}
+.voc-saying {
+  margin-block: 0.8rem 1rem;
+  text-wrap: balance;
+}
+.voc-saying h2 {
+  color: var(--rust);
+  font: italic clamp(2.2rem, 4vw, 3.65rem)/1.1 var(--serif);
+  letter-spacing: -0.035em;
+}
+.voc-saying > p {
+  margin-top: 0.65rem;
+  font: bold 1.25rem/1.3 var(--serif);
+}
+.voc-example {
+  padding: 1rem 1.25rem;
+  background: var(--wash);
+  border-left: 3px solid var(--rust);
+  margin-top: 1.15rem;
+}
+.voc-example h3 {
+  font-weight: 650;
+  margin-bottom: 0.3rem;
+}
+.voc-example small {
+  margin-left: 0.35rem;
+  font-weight: 400;
+}
+.voc-example p {
+  font: 1.24rem/1.4 var(--serif);
+}
+@media (max-width: 53rem) {
+  .voc-tabs svg,
+  .voc-long {
+    display: none;
+  }
+}
+@media (max-width: 33rem) {
+  .voc-tabs span,
+  .voc-propose > span {
+    display: none;
+  }
+  .voc .voc-propose svg {
+    display: inline-block;
+  }
+  .voc-propose {
+    min-width: 2rem;
+    justify-content: center;
+  }
+  .voc-tabs {
+    flex: 1;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+  .voc[data-proverbs="true"] .voc-alphabet button {
+    padding-inline: 0.52rem;
+  }
+  .voc-saying h2 {
+    font-size: 1.95rem;
+  }
+}

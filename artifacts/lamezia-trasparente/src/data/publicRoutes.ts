@@ -209,6 +209,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
       "Archivio pubblico di interventi locali accompagnati da valutazioni empiriche.",
   },
   {
+    path: "/cronaca",
+    rationale: "Rassegna cittadina dal 2025 con periodo, tipologie e fonti per episodio. Copertura parziale.",
+  },
+  {
     path: "/legalita/trame-festival",
     rationale:
       "Raccolta pubblica selettiva di idee e analisi da Trame Festival, solo dopo verifica redazionale.",
@@ -274,6 +278,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   {
     path: "/vocabolario",
     rationale: "Vocabolario lametino con fonti, grafie, proposte etimologiche e testi. Raccolta parziale.",
+  },
+  {
+    path: "/poesie",
+    rationale: "Antologia parziale della poesia dialettale lametina con estratti, note e fonti.",
   },
   {
     path: "/calendario-civico",

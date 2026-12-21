@@ -577,6 +577,36 @@ test("Albo keeps the last confirmed reading behind a skipped run", async () => {
   assert.equal(row.alert, true);
 });
 
+test("Rome guard skips are neutral only behind a fresh confirmed Albo reading", async () => {
+  const now = Date.parse("2026-12-21T00:29:00Z");
+  const latest = { ...success, id: 33, created_at: "2026-12-20T22:19:04Z", updated_at: "2026-12-20T22:19:24Z" };
+  const earlier = { ...success, id: 32, created_at: "2026-12-20T18:18:00Z", updated_at: "2026-12-20T18:19:00Z" };
+  const get = (guardAt: string, runs = [latest, earlier], guardEnd = guardAt) =>
+    inspect(feeds[0], now, async (path) => {
+      if (path === "runs/33/jobs") return { jobs: [{ steps: [
+        { name: "Check Rome monitoring window", conclusion: "success",
+          started_at: guardAt, completed_at: guardEnd },
+        { name: "Fetch current aggregate counts from the official Albo", conclusion: "skipped" },
+      ] }] };
+      if (path === "runs/32/jobs") return { jobs: [{ steps: [
+        { name: "Fetch current aggregate counts from the official Albo", conclusion: "success" },
+      ] }] };
+      if (path.endsWith("/jobs")) return { jobs: [] };
+      return { workflow_runs: runs };
+    });
+  const night = "2026-12-20T22:19:20Z";
+  const expected = await get(night);
+  assert.equal(expected.alert, false);
+  assert.match(expected.state, /Pausa prevista/);
+  assert.equal(expected.success?.id, earlier.id);
+  assert.equal((await get("2026-12-20T19:19:20Z")).alert, true);
+  assert.equal((await get("2026-12-20T19:59:59Z", [latest, earlier], "2026-12-20T20:00:00Z")).alert, true);
+  assert.equal((await get(night, [latest])).alert, true);
+  assert.equal((await get(night, [latest, { ...earlier, created_at: "2026-12-19T18:18:00Z" }])).alert, true);
+  const recentFailure = { ...failed, id: 34, created_at: "2026-12-20T19:18:00Z" };
+  assert.match((await get(night, [latest, recentFailure, earlier])).state, /Errore/);
+});
+
 test("metadata failures are isolated, private error text never reaches the register", async () => {
   const result = await report(moment, async (path) => {
     if (path.includes("anac-bdncp")) throw new Error("sensitive content");

@@ -39,6 +39,92 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("distingue le due soste di Saveru e la forma del detto su Pasquale", () => {
+    expect(wordById.get("fhirmava")?.forms.map((f) => f.locator)).toEqual([
+      "v. 11",
+      "v. 32",
+    ]);
+    expect(wordById.get("cupiallu")?.forms).toContainEqual(
+      expect.objectContaining({ spelling: "cupìalli", readingId: "saveru-borelli" }),
+    );
+    expect(textsFor("dijuna").map((t) => t.id)).toEqual(["digiuno"]);
+  });
+
+  it("keeps every saying discoverable by genre, theme and attested spelling", () => {
+    const all = view("vista=proverbi");
+    const subset = readings.filter((t) =>
+      ["Proverbio", "Detto", "Modo di dire"].includes(t.genre),
+    );
+    expect(new Set(all.results.map((r) => r.item))).toEqual(new Set(subset));
+    for (const t of subset) {
+      expect(t.saying?.example).toBeTruthy();
+      const p = new URLSearchParams({
+        vista: "proverbi",
+        tema: t.saying!.topic,
+        genere: t.genre,
+        testo: t.id,
+        q: normalise(t.excerpt ?? t.title),
+      });
+      expect(dictionaryView(p).selected).toBe(t);
+    }
+    expect(view("vista=proverbi&area=nicastro&q=miadicu").selected?.id).toBe(
+      "medico",
+    );
+    expect(view("vista=proverbi&area=eufemia").results).toHaveLength(0);
+    expect(view("vista=proverbi&area=sambiase&q=licerti").results).toHaveLength(
+      0,
+    );
+    expect(view("vista=proverbi&genere=Poesia&testo=mamma").unavailable).toBe(
+      true,
+    );
+    expect(view("vista=proverbi&q=bruschette").selected?.id).toBe("olio-vino");
+  });
+  it("keeps the saying view during filters, navigation and reset and links to the right word", () => {
+    show();
+    fireEvent.click(screen.getByRole("button", { name: /^Proverbi/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Battute" }));
+    fireEvent.change(screen.getByLabelText("Genere del testo"), {
+      target: { value: "Modo di dire" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Una frase a caso" }));
+    expect(view(window.location.search)).toMatchObject({
+      proverbs: true,
+      topic: "Battute",
+      genre: "Modo di dire",
+      unavailable: false,
+    });
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "licerti" },
+    });
+    const card = within(screen.getByRole("article"));
+    expect(card.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "licèrti",
+    );
+    fireEvent.click(card.getByRole("button", { name: /licèrti/ }));
+    expect(window.location.search).toBe("?voce=licerti");
+    fireEvent.click(
+      card.getByRole("button", { name: /A caccia di lucertole/ }),
+    );
+    expect(window.location.search).toBe("?vista=proverbi&testo=lucertole");
+    fireEvent.change(screen.getByLabelText("Area di attestazione"), {
+      target: { value: "eufemia" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Mostra tutte le espressioni" }),
+    );
+    expect(window.location.search).toBe("?vista=proverbi");
+  });
+  it("marks summaries and links directly to the corresponding source page", () => {
+    show("vista=proverbi&testo=sarto");
+    const card = within(screen.getByRole("article"));
+    expect(card.getByRole("link", { name: /Sintesi/ })).toHaveAttribute(
+      "href",
+      sources.scene.url + "#page=1",
+    );
+    expect(card.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Il sarto senza ago",
+    );
+  });
   it("uses stable, distinct keys for every sense and reading", () => {
     const items = [...entries, ...readings];
     expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
@@ -287,6 +373,34 @@ describe("Vocabolario lametino", () => {
       ["saluti-davoli", ["Plurale"]],
     ]);
   });
+  it("indexes the new authored texts without widening their geographical scope", () => {
+    const mamma = readings.find((text) => text.id === "mamma-muraca")!;
+    expect(view("vista=testi&q=mamma&area=lametino").selected).toBe(mamma);
+    expect(
+      formsIn(mamma, wordById.get("mamma")!).map((form) => form.spelling),
+    ).toEqual(["Mammà"]);
+
+    const saveru = readings.find((text) => text.id === "saveru-borelli")!;
+    expect(view("vista=testi&q=saveru&area=sambiase").selected).toBe(saveru);
+    expect(
+      formsIn(saveru, wordById.get("riscuardi")!).map((form) => form.spelling),
+    ).toEqual(["riscùardi"]);
+
+    const carrualu = readings.find((text) => text.id === "carrualu-lascala")!;
+    expect(carrualu.area).toBe("sambiase");
+    expect(view("area=sambiase&q=pesche").selected?.id).toBe("piarsichi");
+    expect(view("area=nicastro&q=piarsichi").results).toHaveLength(0);
+  });
+  it("adds oral-tradition evidence with a distinct reading for each proverb", () => {
+    expect(view("vista=testi&q=vicino&genere=Proverbio").selected?.id).toBe(
+      "vicino-prospero",
+    );
+    const loans = readings.find((text) => text.id === "prestiti-vizi")!;
+    expect(
+      formsIn(loans, wordById.get("rriprindi")!).map((form) => form.spelling),
+    ).toEqual(["rriprìndi"]);
+    expect(view("area=eufemia&q=vicino").results).toHaveLength(0);
+  });
   it("keeps Italian poems separate from attestations and place filters in both directions", () => {
     expect(view("vista=testi&q=costabile").selected?.id).toBe("rosa-costabile");
     for (const area of ["sambiase", "lametino", "nicastro", "eufemia"])
@@ -382,6 +496,8 @@ describe("Vocabolario lametino", () => {
     }
   });
   it.each([
+    "vista=proverbi&testo=digiuno",
+    "vista=proverbi&testo=sarto",
     "voce=sindicu",
     "testo=natale-borelli",
     "voce=atu",

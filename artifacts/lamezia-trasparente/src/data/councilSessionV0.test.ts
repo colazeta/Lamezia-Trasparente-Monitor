@@ -1000,7 +1000,7 @@ describe("councilSessionV0", () => {
     expect(commissionI?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-19T23:31:42+01:00",
+        checkedAt: "2026-12-20T23:31:41+01:00",
         articles: [
           expect.objectContaining({
             publisher: "Prefettura di Catanzaro",
@@ -1043,6 +1043,11 @@ describe("councilSessionV0", () => {
             relationship: "agenda_item",
           }),
           expect.objectContaining({
+            publisher: "NtaCalabria",
+            publishedAt: "2026-12-18T13:42:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
             publisher: "Gazzetta del Sud",
             publishedAt: "2026-12-19T09:34:00+01:00",
             relationship: "agenda_item",
@@ -1057,9 +1062,9 @@ describe("councilSessionV0", () => {
       }),
     );
     expect(commissionI?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*pubblicazione Albo 2026\/4187.*Prefettura di Catanzaro.*City One.*LameziaTerme\.it.*Gazzetta del Sud.*il Lametino.*Calabria7.*CatanzaroOk.*CalabriaUno.*agenda_item.*stessa comunicazione della Prefettura.*medesima nota sindacale.*non costituiscono conferme indipendenti/is,
+      /Parallel Search.*pubblicazione Albo 2026\/4187.*Prefettura di Catanzaro.*City One.*LameziaTerme\.it.*Gazzetta del Sud.*il Lametino.*Calabria7.*CatanzaroOk.*CalabriaUno.*NtaCalabria.*agenda_item.*stessa comunicazione della Prefettura.*medesima nota sindacale.*non costituiscono conferme indipendenti/is,
     );
-    expect(commissionI?.contextResearch.articles).toHaveLength(10);
+    expect(commissionI?.contextResearch.articles).toHaveLength(11);
     expect(commissionV?.contextResearch).toEqual(
       expect.objectContaining({
         status: "checked_no_match",
@@ -1095,14 +1100,20 @@ describe("councilSessionV0", () => {
     expect(commissionII?.sessionStatus.value).toBe("non_verificata");
     expect(commissionII?.contextResearch).toEqual(
       expect.objectContaining({
-        status: "checked_no_match",
-        checkedAt: "2026-12-18T17:31:42+01:00",
-        articles: [],
+        status: "reviewed_matches",
+        checkedAt: "2026-12-20T11:31:42+01:00",
+        articles: [
+          expect.objectContaining({
+            publisher: "LameziaInforma",
+            publishedAt: "2026-12-19T10:03:00+01:00",
+            relationship: "same_session",
+          }),
+        ],
         media: [],
       }),
     );
     expect(commissionII?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*pubblicazione Albo 2026\/4203.*contenuti generali.*non esclude pubblicazioni successive/is,
+      /Parallel Search.*pubblicazione Albo 2026\/4203.*LameziaInforma.*same_session.*non sono emersi contenuti audiovisivi/is,
     );
   });
 

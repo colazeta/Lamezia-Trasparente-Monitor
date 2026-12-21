@@ -10,23 +10,37 @@ La home introduce il confronto tra *atu* e *autu*. Nella pagina del Vocabolario 
 
 Le letture illustrate sono scelte dalla redazione tramite gli identificativi `rosa-costabile`, `vendemmia` e `trottole`. Titoli, autori, luoghi e conteggi vengono dal registro. Il panorama ispirato a Nicastro e le tre vignette sono illustrazioni decorative generate per questa pagina. Non hanno valore di ricostruzione storica o di fonte linguistica.
 
-## Raccolta del 19 dicembre 2026
+## Proverbi e modi di dire
 
-Il primo nucleo contava 71 voci, 122 registrazioni di forme, 20 letture e 25 riferimenti bibliografici. L’ampliamento aggiunge 137 voci, 189 registrazioni, 23 letture e 11 riferimenti. Restano validi gli indirizzi delle schede precedenti.
+Dalla home o dalla scheda «Proverbi» si apre [la raccolta](https://lameziatrasparente.it/vocabolario?vista=proverbi). I 17 proverbi, 4 detti e 9 modi di dire sono un sottoinsieme delle letture. Per 22 schede si può cercare la frase in dialetto. Le altre 8 presentano una sintesi, le parole attestate e un rinvio alla fonte. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+
+Sono localizzati un proverbio a Nicastro e nove schede a Sambiase. Le altre venti hanno come ambito il Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
+
+| Fonte | Passi controllati |
+| --- | --- |
+| [Come mandare «al diavolo!» nel dialetto lametino](https://www.lameziaterme.it/come-mandare-diavolo-dialetto-lametino/) | Quattro modi per congedare qualcuno, nei primi tre capoversi. La grafia *licèrti* si affianca a *Licerti* del microdramma di La Scala, mantenendo distinte le aree. |
+| [Casa Vianello, stile lametino!](https://www.lameziaterme.it/casa-vianello-stile-lametino/) | Le due esclamazioni su Pasquale e Maria. Si indicizzano i modi di dire, senza inferire biografie dei personaggi. |
+| [Il numero tre nei nostri modi di dire](https://www.lameziaterme.it/il-numero-tre-nei-nostri-modi-di-dire/) | I tre gruppi di amici, prima dei confronti messinesi. *Chjazza* rimanda alla voce *chjiazza*. |
+
+Per le schede già presenti sono stati controllati i passi di Santo Sesto, il detto riportato da Polopoli e attribuito a Costa e i tre detti sugli animali citati più avanti. Gli estratti brevi accompagnano il commento. Le fonti sono pubblicamente consultabili e la disponibilità in rete non comporta una licenza aperta. Per ogni aggiunta verificare il passo e le condizioni di riuso, registrare il riferimento, conservare la grafia, compilare `saying.topic` e `saying.example` e lasciare vuoto `excerpt` quando si pubblica la sola sintesi. La sezione si aggiorna dal registro a ogni build. Il collegamento `?vista=proverbi&testo=digiuno` apre la scheda senza ereditare i filtri di chi la condivide.
+
+## Raccolta al 21 dicembre 2026
+
+Il primo nucleo contava 71 voci, 122 registrazioni di forme, 20 letture e 25 riferimenti bibliografici. L’ampliamento del 19 dicembre ha aggiunto 137 voci, 189 registrazioni, 23 letture e 11 riferimenti. Il ciclo del 20 dicembre aggiunge altre 51 voci, 66 registrazioni, cinque letture e tre riferimenti. La sezione Proverbi aggiunge altre sette voci, nove registrazioni, nove letture e tre riferimenti. Il 21 dicembre lo spoglio di due testi già presenti aggiunge 11 voci e 19 registrazioni. Restano validi gli indirizzi delle schede precedenti.
 
 | Cosa si può consultare | Come si conta |
 | --- | --- |
-| 208 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
-| 311 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
-| 43 letture | 10 poesie dialettali, 15 proverbi, 4 detti, 4 filastrocche, 3 favole, 3 canti, 2 racconti, una memoria e un confronto con una poesia in italiano. |
-| 36 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
+| 277 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
+| 405 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
+| 57 letture | 12 poesie dialettali, 17 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, una memoria e un confronto con una poesia in italiano. |
+| 42 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
 
 Una voce può comparire sotto più aree. I conteggi per area si sovrappongono.
 
 | Dato | Come leggerlo |
 | --- | --- |
-| 43 voci con riscontro per Nicastro, 72 per Sambiase | Un testo, un uso locale circostanziato o una risposta al questionario documentano la forma. La stessa scheda può avere più aree. |
-| 133 voci con almeno un riscontro di area più ampia o da verificare | Il codice `lametino` conserva la provenienza generale. Non si può estendere la forma a tutti i centri. |
+| 43 voci con riscontro per Nicastro, 123 per Sambiase | Un testo, un uso locale circostanziato o una risposta al questionario documentano la forma. La stessa scheda può avere più aree. |
+| 165 voci con almeno un riscontro di area più ampia o da verificare | Il codice `lametino` conserva la provenienza generale. Non si può estendere la forma a tutti i centri. |
 | Sant’Eufemia | Mancano ancora attestazioni lessicali localizzabili con precisione. Le grafie del toponimo hanno stato «Da verificare». Nodari, p. 129, riporta un esito fonetico locale per il nesso latino -LL-. Da questo dato non si ricavano singole parole. |
 | 26 voci con note etimologiche | Ogni proposta ha un riferimento. L’origine resta aperta quando le fonti non consentono di scegliere. |
 
@@ -62,9 +76,14 @@ Il registro contiene autore, titolo, sede di pubblicazione e collegamento. Il ca
 | [Dario Galli, trascrizione del 29 marzo 2010](https://dialettoconflentese.blogspot.com/2010/03/) | La rubrica attribuisce esplicitamente le due strofe al nicastrese. La data è quella della pubblicazione sul blog. Usato un titolo redazionale, in attesa di collazione con la stampa. |
 | [La festa della Bella](https://www.lameziaterme.it/lamezia-marricuardu-a-fhesta-da-bella/) e [il detto attribuito a Giovanni Costa](https://www.lameziaterme.it/qualche-nome-proverbiale-bella-nicastro-fino-sambiase/) | Il racconto di Muraca evoca un quartiere. Polopoli attribuisce un detto a un parlante di Sambiase. Si distingue il primo caso dal secondo. |
 | [Franco Costabile, La rosa nel bicchiere](https://www.omaggioafrancocostabile.it/calabritudine-e-poesia-in-franco-costabile-antonio-iacopetta-piccola-antologia-delle-poesie/rosa-bicchiere/) | Sette parole italiane rimandano a voci già documentate. La poesia ha una sintesi originale. Non si inseriscono versi o traduzioni attribuite al poeta. |
+| [Antonietta Muraca, Mammà](https://www.lameziaterme.it/mamma/) | La redazione presenta il testo come poesia in vernacolo e in dialetto lametino. Si conserva quindi l’area generale, senza attribuire le forme a Nicastro, Sambiase o Sant’Eufemia. |
+| [Salvatore Borelli, Ha turnatu ’u zzu Saveru](https://www.sambiase.com/index.php?Itemid=24&catid=57&id=101%3Aborelli-salvatore&option=com_content&view=article) | La pagina identifica l’autore come poeta in vernacolo sambiasino e collega il testo all’edizione di *Duci e Amaru*, Rubbettino, 1986. Il rinvio all’opera è separato da quello alla poesia natalizia già censita. |
+| [Francesco Gaspare La Scala, U carrualu d’u Vuascu](https://www.sambiase.com/index.php?Itemid=24&catid=57%3Al-angolo-della-poesia&id=273%3Afrancesco-la-scala&option=com_content&view=article) | L’autore definisce il testo «Micro Dramma Sambiasino». La localizzazione vale per questo brano, non automaticamente per le altre poesie pubblicate nella stessa pagina. |
 
 ### Riscontri dell’ampliamento
 
+- Nel ciclo del 20 dicembre *Mammà* aggiunge il lessico della memoria familiare, fra cui *fhigghjia*, *pinitianza* e *tiampu*. *Ha turnatu ’u zzu Saveru* documenta il ritorno dell’emigrato e le trasformazioni del paesaggio sambiasino con forme come *rùajuli*, *arbulatùra* e *fhràga*. Il microdramma di La Scala porta un secondo filone sambiasino, rurale e crepuscolare, con *carrualu*, *piarsichi* e *runduni*. Le definizioni del registro descrivono l’uso nel singolo testo e non pretendono di esaurire tutte le accezioni possibili.
+- Dall’estratto di Santo Sesto sono stati aggiunti due proverbi ancora non indicizzati: quello sul benessere del vicino e quello su prestiti, rimproveri e inimicizie. Restano a livello lametino come dichiarato dalla fonte. Non sono state create etimologie nuove: nessuno dei tre testi d’autore consultati offre un’analisi verificabile dell’origine delle forme.
 - Le due satire nicastresi hanno un rimando ciascuna. In [quella del 1923](https://www.ilsileno.it/edizioni/wp-content/uploads/2022/09/Materazzo_Il-Sileno.pdf#page=69) si legge *Sindicu*, in [quella del 1925](https://www.ilsileno.it/edizioni/wp-content/uploads/2022/09/Materazzo_Il-Sileno.pdf#page=70) *Sindacu*. Si registrano le due grafie nella stessa voce. La differenza fra due testi non dimostra un cambiamento nel parlato della città.
 - [Salvatore Borelli](https://www.sambiase.com/index.php?Itemid=24&catid=57&id=101%3Aborelli-salvatore&option=com_content&view=article) è presentato esplicitamente come poeta in vernacolo sambiasino. In *Quandu vinia Natali* la numerazione parte dal primo verso sotto il titolo, escluse le righe vuote. Per [A Vijilia i Natali](https://www.lameziaterme.it/a-vijilia-i-natali/) si segue la firma in calce, Antonella Muraca. [A vindigna](https://www.lameziaterme.it/a-vindigna/) è firmata Antonietta Muraca. Le due attribuzioni restano separate. La nuova attestazione natalizia di *fhragùni* amplia la descrizione delle focacce già censite per Pasqua.
 - Il [resoconto musicale dell’Uniter](https://www.infooggi.it/articolo/incontro-alluniter-sulla-zampogna-nella-tradizione-popolare-calabrese/118027/amp) nomina una versione nicastrese della *strina*. Si indicizza il nome del canto senza ricostruire i versi. Il confronto con [strenna](https://www.treccani.it/vocabolario/strenna/) riguarda il dono. Le due accezioni sono collegate. Per *tavutu* si distingue la famiglia etimologica discussa da [De Blasi e Montuori](https://www.iris.unina.it/retrieve/e268a72d-3c21-4c8f-e053-1705fe0a812c/2012_DeBlasi_Montuori_Storia%20di%20parole.pdf#page=7) dalla storia del termine locale.
@@ -78,7 +97,14 @@ Controllare la versione su `main` e la PR in revisione prima di ampliare il regi
 
 - Usare `readingId` su ciascuna forma quando due opere nella stessa fonte e nella stessa area usano la medesima voce. Il test richiede un riferimento alla singola opera. Se una scheda descrive un confronto letterario in italiano usare `area: null` e `parallels` con le parole italiane esatte indicizzate per identificativo della voce. Il tipo esclude la lista di attestazioni dialettali.
 - Distinguere le trascrizioni dai documenti sonori. Per questi ultimi verificare il minuto di ascolto, attribuire raccolta, esecuzione e rielaborazione separatamente. Conservare il riferimento all’originale, senza caricare la registrazione. Evitare di ricavare lemmi dal solo titolo di un brano.
-- Nel prossimo ciclo cercare edizioni a stampa di Galli e confrontare le [rielaborazioni del coro Madonna di Dipodi](https://www.lametino.it/eventi/lamezia-tra-jiocarialli-e-cartuzzi-i-giu-giu-la-poesia-di-dario-galli-diventa-musica-il-26-aprile-a-santa-maria-maggiore.html). Verificare la disponibilità effettiva dei brani segnalati da [Giuseppe Ruberto](https://www.sambiase.com/index.php?Itemid=6&catid=40&id=17%3Asambiase-attraverso-la-canzone-popolare&option=com_content&view=article), a partire dagli arrangiamenti del 1974. Cercare testimonianze specifiche sul lessico ferroviario e agricolo di Sant’Eufemia, distinguendo gli insediamenti. Queste piste restano fuori dai conteggi delle fonti utilizzate.
+- Nel prossimo ciclo cercare edizioni a stampa di Galli e confrontare le [rielaborazioni del coro Madonna di Dipodi](https://www.lametino.it/eventi/lamezia-tra-jiocarialli-e-cartuzzi-i-giu-giu-la-poesia-di-dario-galli-diventa-musica-il-26-aprile-a-santa-maria-maggiore.html). Verificare la disponibilità effettiva dei brani segnalati da [Giuseppe Ruberto](https://www.sambiase.com/index.php?Itemid=6&catid=40&id=17%3Asambiase-attraverso-la-canzone-popolare&option=com_content&view=article), a partire dagli arrangiamenti del 1974. Cercare inoltre le opere di Luciana Parlati citate come nicastresi e gli eventuali risultati pubblici del progetto «Dialetti e Culture».
+- Per Sant’Eufemia sono state controllate la [Giornata nazionale del dialetto al Dopolavoro Ferroviario](https://www.lameziaterme.it/lamezia-celebrata-giornata-nazionale-del-dialetto-e-delle-lingue-locali/) e la presentazione del [manifesto storico-linguistico](https://www.lametino.it/cultura/lamezia-creare-un-manifesto-storico-linguistico-per-le-future-generazioni-parte-progetto-da-un-idea-della-professoressa-butera.html). Le pagine attestano sede, progetto e raccolta di materiali, ma non pubblicano forme attribuibili al centro della stazione o a Sant’Eufemia Vetere. Non entrano quindi nella bibliografia del registro. Il ciclo seguente deve cercare gli esiti del progetto, archivi ferroviari e testimonianze agricole distinguendo esplicitamente i due insediamenti.
+
+## Spoglio del 21 dicembre 2026
+
+In *Ha turnatu ’u zzu Saveru* (Borelli) dieci nuove schede e sette rinvii a voci esistenti. Si contano i versi dal primo dopo il titolo. *Fhirmàva* ricorre ai vv. 11 e 32 con soggetti diversi. Nel detto su Pasquale raccolto da Polopoli, *dijùna* conserva il futuro della traduzione italiana senza inferirne il tempo morfologico. Nessun nuovo etimo.
+
+Da riprendere nell’Archivio sonoro calabrese la ricerca per località di raccolta e provenienza della voce. Le ricerche su Sant’Eufemia Vetere e sul centro ferroviario non hanno dato forme localizzabili. Cercare testi pubblicati di Luciana Parlati oltre alle cronache delle letture.
 
 ## Ampliare il censimento
 
