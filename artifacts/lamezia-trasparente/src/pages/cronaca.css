@@ -770,25 +770,50 @@
   border-radius: .48rem;
 }
 .cr-scope button[aria-pressed=true] { color: hsl(var(--primary-foreground)); background: hsl(var(--primary)); }
-.cr-heat-frame { position: relative; min-width: 0; }
-.cr-heat-frame .cr-map { background: #101e34; }
+/* Fondo cartografico costante nei due temi. La scala segue cronacaCalore.ts. */
+.cr-heat-frame {
+  position: relative;
+  min-width: 0;
+  --cr-map-land: rgb(16 30 52);
+  --cr-map-sea: rgb(8 56 81);
+  --cr-map-green: rgb(23 60 66);
+  --cr-map-urban: rgb(34 55 80);
+  --cr-map-river: rgb(39 105 137);
+  --cr-map-line: rgb(132 150 170);
+  --cr-map-runway: rgb(97 121 143);
+  --cr-map-street: rgb(53 77 102);
+  --cr-map-casing: rgb(18 38 62);
+  --cr-map-road: rgb(99 129 158);
+  --cr-map-shadow: rgb(8 17 34);
+  --cr-map-key: rgb(8 20 38 / 0.9294);
+  --cr-map-rule: rgb(255 255 255 / 0.2118);
+  --cr-map-label: rgb(255 255 255);
+  --cr-map-low: rgb(29 43 99);
+  --cr-map-blue: rgb(72 91 250);
+  --cr-map-violet: rgb(155 75 235);
+  --cr-map-magenta: rgb(235 63 139);
+  --cr-map-orange: rgb(255 104 57);
+  --cr-map-amber: rgb(255 181 41);
+  --cr-map-high: rgb(255 245 148);
+}
+.cr-heat-frame .cr-map { background: var(--cr-map-land); }
 .cr-heat-frame .cr-toponimo {
   background: transparent;
   box-shadow: none;
   padding: 0;
   border: none;
   font: 600 12px/20px system-ui, sans-serif;
-  text-shadow: 0 1px 3px #081122, 0 0 5px #081122, 0 0 7px #081122;
-  color: #fff;
+  text-shadow: 0 1px 3px var(--cr-map-shadow), 0 0 5px var(--cr-map-shadow), 0 0 7px var(--cr-map-shadow);
+  color: var(--cr-map-label);
   text-align: center;
   pointer-events: none;
 }
 .cr-heat-empty, .cr-heat-key {
   position: absolute;
   z-index: 1;
-  background: #081426ed;
-  color: #fff;
-  border: 1px solid #ffffff36;
+  background: var(--cr-map-key);
+  color: var(--cr-map-label);
+  border: 1px solid var(--cr-map-rule);
   border-radius: .55rem;
   pointer-events: none;
   padding: .6rem .8rem;
@@ -800,7 +825,7 @@
   height: .42rem;
   width: 7rem;
   border-radius: 1rem;
-  background: linear-gradient(90deg, #1d2b63, #485bfa 4%, #9b4beb 11.67%, #eb3f8b 23.33%, #ff6839 40%, #ffb529 66.67%, #fff594);
+  background: linear-gradient(90deg, var(--cr-map-low), var(--cr-map-blue) 4%, var(--cr-map-violet) 11.67%, var(--cr-map-magenta) 23.33%, var(--cr-map-orange) 40%, var(--cr-map-amber) 66.67%, var(--cr-map-high));
 }
 @media (max-width: 600px) {
   .cr-heat-key {

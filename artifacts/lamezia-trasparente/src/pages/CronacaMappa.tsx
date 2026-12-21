@@ -27,24 +27,24 @@ function Fondo() {
           attributes={{ viewBox: "-5000 -5000 10000 10000", preserveAspectRatio: "none" }}
           attribution='<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>'
         >
-          <rect x={-5000} y={-5000} width={10000} height={10000} fill="#101e34" />
-          <path d={context.sea} fill="#083851" />
-          <path d={context.green} fill="#173c42" />
-          <path d={context.urban} fill="#223750" />
+          <rect x={-5000} y={-5000} width={10000} height={10000} fill="var(--cr-map-land)" />
+          <path d={context.sea} fill="var(--cr-map-sea)" />
+          <path d={context.green} fill="var(--cr-map-green)" />
+          <path d={context.urban} fill="var(--cr-map-urban)" />
           <g fill="none" strokeLinecap="round">
-            <path d={context.water} stroke="#276989" vectorEffect="non-scaling-stroke" />
-            <path d={context.rail} stroke="#8496aa" strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
-            <path d={context.runway} stroke="#61798f" strokeWidth={14} />
-            <path d={context.streets} stroke="#354d66" vectorEffect="non-scaling-stroke" />
-            <path d={context.main} stroke="#12263e" strokeWidth={3} vectorEffect="non-scaling-stroke" />
-            <path d={context.main} stroke="#63819e" strokeWidth={1.3} vectorEffect="non-scaling-stroke" />
+            <path d={context.water} stroke="var(--cr-map-river)" vectorEffect="non-scaling-stroke" />
+            <path d={context.rail} stroke="var(--cr-map-line)" strokeDasharray="4 3" vectorEffect="non-scaling-stroke" />
+            <path d={context.runway} stroke="var(--cr-map-runway)" strokeWidth={14} />
+            <path d={context.streets} stroke="var(--cr-map-street)" vectorEffect="non-scaling-stroke" />
+            <path d={context.main} stroke="var(--cr-map-casing)" strokeWidth={3} vectorEffect="non-scaling-stroke" />
+            <path d={context.main} stroke="var(--cr-map-road)" strokeWidth={1.3} vectorEffect="non-scaling-stroke" />
           </g>
         </SVGOverlay>
       </Pane>
       {confine && <GeoJSON
         data={confine as unknown as ComponentProps<typeof GeoJSON>["data"]}
         interactive={false}
-        style={{ color: "#8496aa", fill: false, weight: 1.6 }}
+        style={{ color: "var(--cr-map-line)", fill: false, weight: 1.6 }}
         attribution={confine.metadata.attribution}
       />}
       {confine === null && <div className="cr-map-warning">Confine temporaneamente non disponibile</div>}
@@ -127,7 +127,7 @@ export default function CronacaMappa({ items, selezione, scegli, tutta, cambia }
               const label = <Tooltip direction="top">{luogo.nome} · {n}</Tooltip>;
               return linee?.length ? (
                 <Polyline key={luogo.id} positions={linee} eventHandlers={handlers}
-                  pathOptions={{ color: "#fff", opacity: attivo ? 0.8 : 0, weight: attivo ? 2 : 12 }}>{label}</Polyline>
+                  pathOptions={{ color: "var(--cr-map-label)", opacity: attivo ? 0.8 : 0, weight: attivo ? 2 : 12 }}>{label}</Polyline>
               ) : (
                 <Rectangle key={luogo.id} bounds={luogo.bounds} eventHandlers={handlers}
                   pathOptions={{ stroke: false, fill: true, fillOpacity: 0 }}>{label}</Rectangle>
