@@ -2457,6 +2457,32 @@
         "staticPaths": []
       },
       {
+        "id": "/leggende",
+        "label": "Leggende del Lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/leggende"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/leggende.ts",
+          "artifacts/lamezia-trasparente/src/pages/Leggende.tsx",
+          "docs/leggende-del-lametino.md"
+        ],
+        "note": "Miti e leggende con fonti e riferimenti territoriali indicativi.",
+        "staticPaths": []
+      },
+      {
         "id": "/poesie",
         "label": "Le poesie del Lametino",
         "domain": "territory",
