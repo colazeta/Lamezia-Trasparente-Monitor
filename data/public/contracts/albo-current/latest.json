@@ -1,8 +1,48 @@
 {
   "schemaVersion": "albo-current-contracts.v1",
-  "observedAt": "2026-12-21T06:41:19.581Z",
+  "observedAt": "2026-12-21T17:59:55.051Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
+    {
+      "cig": "B6203B7834",
+      "publicationNumber": "2026/4238",
+      "actDate": "2026-12-21",
+      "publicationDate": "2026-12-21",
+      "expiresOn": "2027-01-05",
+      "kind": "other",
+      "direct": false,
+      "subject": "Asilo nido"
+    },
+    {
+      "cig": "Z993CA6668",
+      "publicationNumber": "2026/4237",
+      "actDate": "2026-12-21",
+      "publicationDate": "2026-12-21",
+      "expiresOn": "2027-01-05",
+      "kind": "liquidation",
+      "direct": true,
+      "subject": "Videosorveglianza"
+    },
+    {
+      "cig": "BCDCE030F5",
+      "publicationNumber": "2026/4218",
+      "actDate": "2026-12-18",
+      "publicationDate": "2026-12-21",
+      "expiresOn": "2027-01-05",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BCDCE02022",
+      "publicationNumber": "2026/4217",
+      "actDate": "2026-12-18",
+      "publicationDate": "2026-12-21",
+      "expiresOn": "2027-01-05",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Asilo nido"
+    },
     {
       "cig": "BCDCE01F4A",
       "publicationNumber": "2026/4214",

@@ -3166,6 +3166,31 @@
         "outcome": "AGGIUDICATA"
       },
       {
+        "cig": "B6203B7834",
+        "acquiredAt": "2026-12-21T18:13:19.537Z",
+        "contractType": "Lavori",
+        "tenderId": "PCP-20250319-12912",
+        "lotCount": 1,
+        "frameworkCig": "B280C7CFC7",
+        "cups": [
+          "C86F24000180006"
+        ],
+        "primary": {
+          "code": "45454000-4",
+          "description": "LAVORI DI RISTRUTTURAZIONE"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 804338.02,
+        "tenderTotal": 804338.02,
+        "ordinaryProcurement": false,
+        "creation": "2025-03-19",
+        "perfected": "2025-03-19",
+        "publication": "2025-03-19",
+        "deadline": "2025-03-19",
+        "outcomeDate": "2025-03-19",
+        "outcome": "AGGIUDICATA"
+      },
+      {
         "cig": "B63775A764",
         "acquiredAt": "2026-12-12T14:06:11.436Z",
         "contractType": "Servizi",
@@ -7301,6 +7326,18 @@
         "perfected": "2026-12-16",
         "publication": "2026-12-16",
         "deadline": "2026-12-16"
+      },
+      {
+        "cig": "Z993CA6668",
+        "acquiredAt": "2026-12-21T18:13:15.610Z",
+        "contractType": "Servizi",
+        "tenderId": "Z993CA6668",
+        "lotCount": 1,
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 21133.86,
+        "tenderTotal": 21133.86,
+        "creation": "2023-09-29",
+        "publication": "2023-09-29"
       }
     ]
   }
