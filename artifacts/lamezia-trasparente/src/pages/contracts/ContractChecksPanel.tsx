@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import type { ContractReferences } from "@/lib/contractIndex";
-import { isCancelled, type Journeys } from "@/lib/contractJourney";
+import type { Journeys } from "@/lib/contractJourney";
+import { contractEvidence } from "./contractEvidence";
 import { analyseContracts } from "./contractChecks";
 import "./contractChecks.css";
 
@@ -40,14 +41,7 @@ export function ContractChecks({ journeys, refs, visible }: {
   journeys: Journeys; refs: ContractReferences; visible: {id:number; title:string}[];
 }) {
   const titles = new Map(visible.map(c => [c.id,c.title]));
-  const rules = analyseContracts(Object.entries(journeys).map(([cig,j]) => {
-    const ref = refs[cig];
-    return { cig, id:j.id, title:j.headline || titles.get(j.id) || cig,
-      cup:j.cup, day:ref?.publication, cpv:ref?.cpvCode, lot:ref?.tender,
-      tenderId:ref?.tenderId, framework:ref?.frameworkCig, procedure:ref?.procedure,
-      issues:ref?.discrepancies,
-      procedureOutcome:j.outcome, bidders:j.tenderers, excluded:j.withheld || isCancelled(j) };
-  }), new Set(titles.keys()));
+  const rules = analyseContracts(contractEvidence(journeys, refs, titles), new Set(titles.keys()));
   const [picked, pick] = useState<number>();
   const current = picked ?? Math.max(0, rules.findIndex(r => r.hits.length));
   const rule = rules[current]!;
@@ -63,6 +57,7 @@ export function ContractChecks({ journeys, refs, visible }: {
       </button>)}</div>
     <div role="status"><h3>{rule.label}</h3>
       <p>{rule.method}</p>
+      <Link className="inline-flex min-h-11 items-center font-semibold underline" href={"/monitoraggio?verifica="+rule.code}>Apri il controllo nel Monitor civico (tutto il registro) →</Link>
       {!rule.count ? <p>Dati insufficienti nella selezione.</p> :
         !rule.hits.length ? <p>Nessun riscontro tra i CIG valutabili.</p> :
           <p>{rule.hits.length} CIG da consultare</p>}
