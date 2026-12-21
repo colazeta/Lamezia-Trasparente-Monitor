@@ -431,8 +431,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/grammatica"
                 component={Grammatica}
-                title="Grammatica del lametino · Corso di dialetto"
-                description="Impara il dialetto con esempi di Nicastro e Sambiase, esercizi e fonti. Dalla pronuncia alle forme del passato."
+                title="Grammatica del lametino · Manuale e corso"
+                description="Consulta il manuale di grammatica con tabelle, regole ed esempi di Nicastro e Sambiase. Esercizi nel corso collegato."
               />
               <PublicRouteWithMeta
                 path="/poesie"

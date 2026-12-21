@@ -1,3 +1,4 @@
+import manual from "@/data/manuale.json";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import { Grammatica } from "@/pages/Grammatica";
@@ -25,4 +26,31 @@ it("corregge gli esercizi e conserva una sola volta ogni lezione risolta", () =>
     expect(progress.value).toBe(i + 1);
     view.unmount();
   });
+});
+
+it("apre il manuale completo senza richiedere esercizi e cerca anche senza accenti", () => {
+  window.history.replaceState(null, "", "/grammatica/");
+  render(<Grammatica />);
+  expect(screen.getAllByRole("article")).toHaveLength(manual.chapters.length);
+  expect(screen.queryByRole("progressbar")).toBeNull();
+  const field = screen.getByRole("searchbox");
+  fireEvent.change(field, { target: { value: "pinsatu" } });
+  expect(screen.getByText("hàju pinsàtu")).toBeTruthy();
+  fireEvent.click(screen.getByText("Mostra tutto"));
+  expect(screen.getAllByRole("table").length).toBeGreaterThanOrEqual(23);
+});
+
+it("mantiene i rimandi tra manuale, corso e fonti", () => {
+  const keys = manual.chapters.map(c => c.id);
+  expect(new Set(keys).size).toBe(keys.length);
+  for (const chapter of manual.chapters) {
+    expect(lessons.some(l => l.id === chapter.id)).toBe(true);
+    for (const section of chapter.sections) {
+      expect(section.examples.length).toBeGreaterThan(0);
+      for (const e of section.examples) {
+        expect(manual.sources[e.ref as keyof typeof manual.sources].url).toMatch(/^https:/);
+        expect([e.form, e.note, e.it, section.text].every(v => v.trim())).toBe(true);
+      }
+    }
+  }
 });

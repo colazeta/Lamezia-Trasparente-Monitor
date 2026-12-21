@@ -1,0 +1,676 @@
+{
+  "sources": {
+    "N": {
+      "area": "Nicastro e Sambiase",
+      "credit": "Rosalba Nodari, L’italiano degli adolescenti, tesi di perfezionamento, 2015/16, pp. 169–170, testimonianza SP",
+      "url": "https://ricerca.sns.it/retrieve/e3aacdfe-ad1e-4c98-e053-3705fe0acb7e/Nodari-PhD-Lettere-definitivo.pdf#page=170"
+    },
+    "D": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, proverbio d’apertura riportato dal Blog del Marchese",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "S": {
+      "area": "Sambiase",
+      "credit": "Santo Sesto, I proverbi a Sambiase, Scene di vita, p. 1",
+      "url": "https://www.sambiase.com/documenti/proverbi.pdf#page=1"
+    },
+    "B": {
+      "area": "Sambiase",
+      "credit": "Salvatore Borelli, Eranu i matinati, in L’angolo della poesia. Le forme sono estratti separati",
+      "url": "https://www.sambiase.com/index.php?Itemid=24&catid=57&id=101%3Aborelli-salvatore&option=com_content&view=article"
+    },
+    "I": {
+      "area": "Sambiase",
+      "credit": "Aurelio d’Ippolito, L’angolo della poesia, strofa «Cuntu e ricuntu»",
+      "url": "https://www.sambiase.com/index.php?Itemid=24&catid=57&id=99%3Adippolito-aurelio&option=com_content&view=article"
+    },
+    "F10": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 10 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "F2": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 2 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "G9": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 15, detto 9 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "G13": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 15, detto 13 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "F12": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 12 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "G6": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 15, detto 6 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "F9": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 9 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "G10": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 15, detto 10 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "F1": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 1 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "G3": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 15, detto 3 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "F6": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 6 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    },
+    "F3": {
+      "area": "Nicastro",
+      "credit": "Luisa De Fazio, Cumu dicia Mammama!, p. 14, detto 3 dall’alto, fotografia nella recensione",
+      "url": "https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/"
+    }
+  },
+  "chapters": [
+    {
+      "id": "suoni",
+      "title": "Suoni, accento e scrittura",
+      "lead": "La stessa parola può avere più pronunce e la stessa pronuncia può essere scritta in modi diversi. Qui il corsivo riproduce le forme delle fonti. Le indicazioni sulla pronuncia sono distinte dalle osservazioni sulla grafia.",
+      "sections": [
+        {
+          "title": "Accento tonico",
+          "text": "La sillaba tonica è quella che riceve il maggiore rilievo nella parola. Borelli marca la vocale tonica anche quando l’italiano di solito la lascerebbe senza accento. Nel passaggio dal presente all’imperfetto di «parlare» cambia la posizione dell’accento rispetto all’inizio della parola.",
+          "examples": [
+            {
+              "form": "pàrra",
+              "it": "parla",
+              "note": "Prima sillaba, pàr-",
+              "ref": "B"
+            },
+            {
+              "form": "parràva",
+              "it": "parlava",
+              "note": "Seconda sillaba, -rà-",
+              "ref": "B"
+            }
+          ]
+        },
+        {
+          "title": "La laterale davanti a consonante",
+          "text": "La parola italiana «alto» conserva una l davanti a t. Per la stessa parola un intervistato distingue due esiti lametini. Nodari interpreta il primo come caduta della laterale e il secondo come velarizzazione. Il confronto riguarda questa testimonianza e non consente di prevedere l’esito di ogni gruppo lt.",
+          "examples": [
+            {
+              "form": "atu",
+              "it": "alto",
+              "note": "Nicastro, senza l né u interna",
+              "ref": "N"
+            },
+            {
+              "form": "autu",
+              "it": "alto",
+              "note": "Sambiase, con u prima di t",
+              "ref": "N"
+            }
+          ]
+        },
+        {
+          "title": "Apostrofo e varianti grafiche",
+          "text": "Nella raccolta nicastrese l’articolo maschile compare con e senza apostrofo. La funzione rimane la stessa. Nella lettura di un testo conviene distinguere questa oscillazione dal cambiamento di genere o di numero.",
+          "examples": [
+            {
+              "form": "u miadicu",
+              "it": "il medico",
+              "note": "Maschile singolare",
+              "ref": "D"
+            },
+            {
+              "form": "’u gattu",
+              "it": "il gatto",
+              "note": "Maschile singolare",
+              "ref": "F10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "articoli",
+      "title": "Gli articoli",
+      "lead": "L’articolo apre il gruppo del nome. Segnala se il referente è presentato come identificabile e può contribuire a riconoscerne genere e numero. Nel proverbio può anche indicare una classe intera, come «il gatto» in un’affermazione valida in generale.",
+      "sections": [
+        {
+          "title": "Determinativi al singolare",
+          "text": "Davanti a consonante si incontrano u per il maschile e a per il femminile. Accanto alle forme brevi compaiono forme con l o ll. Il confronto tra a e la nello stesso detto mostra perché non si possono attribuire automaticamente le due forme a paesi diversi.",
+          "examples": [
+            {
+              "form": "u malatu",
+              "it": "il malato",
+              "note": "Maschile",
+              "ref": "D"
+            },
+            {
+              "form": "A gallina",
+              "it": "la gallina",
+              "note": "Femminile",
+              "ref": "S"
+            },
+            {
+              "form": "la vozza",
+              "it": "il gozzo",
+              "note": "Femminile in dialetto",
+              "ref": "S"
+            },
+            {
+              "form": "llu gallu",
+              "it": "il gallo",
+              "note": "Maschile dopo ccu",
+              "ref": "S"
+            }
+          ]
+        },
+        {
+          "title": "Davanti a vocale e al plurale",
+          "text": "Davanti a vocale la grafia l’ lascia implicito il genere. Al plurale, negli esempi nicastresi maschili, si leggono i e lli. Mancano confronti sufficienti per stabilire quando sia obbligatoria la forma lunga.",
+          "examples": [
+            {
+              "form": "l’uavu",
+              "it": "l’uovo",
+              "note": "Articolo eliso, apostrofo tipografico",
+              "ref": "S"
+            },
+            {
+              "form": "i surici",
+              "it": "i topi",
+              "note": "Plurale",
+              "ref": "F10"
+            },
+            {
+              "form": "lli fhigghj",
+              "it": "i figli",
+              "note": "Plurale",
+              "ref": "F2"
+            }
+          ]
+        },
+        {
+          "title": "Indeterminativi",
+          "text": "Nu e ’na introducono un elemento al singolare. La forma femminile ricorre anche quando il nome è oggetto del verbo. Il genere dell’articolo dipende dal nome che segue, mentre la funzione di soggetto o oggetto dipende dalla frase.",
+          "examples": [
+            {
+              "form": "nu rivàzzu",
+              "it": "un pendio",
+              "note": "Maschile, dopo di",
+              "ref": "S"
+            },
+            {
+              "form": "’Na mamma",
+              "it": "una madre",
+              "note": "Soggetto di guverna",
+              "ref": "G9"
+            },
+            {
+              "form": "’na candila",
+              "it": "una candela",
+              "note": "Oggetto di divi",
+              "ref": "G13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accordo",
+      "title": "Nome, aggettivo e numero",
+      "lead": "Il genere è una proprietà grammaticale del nome. Quando un aggettivo descrive quel nome, normalmente ne riprende genere e numero. Per identificarli sono utili articolo, aggettivo e verbo considerati insieme.",
+      "sections": [
+        {
+          "title": "L’accordo nel gruppo nominale",
+          "text": "Nel primo esempio la traduzione cambia genere. Il femminile chjina concorda con vozza, anche se la resa italiana richiede «pieno». Nel terzo esempio l’aggettivo plurale descrive i figli.",
+          "examples": [
+            {
+              "form": "vozza chjina",
+              "it": "gozzo pieno",
+              "note": "Femminile singolare",
+              "ref": "S"
+            },
+            {
+              "form": "Vinu viacchju",
+              "it": "vino vecchio",
+              "note": "Maschile singolare",
+              "ref": "S"
+            },
+            {
+              "form": "fhigghj cicati",
+              "it": "figli ciechi",
+              "note": "Maschile plurale",
+              "ref": "F2"
+            }
+          ]
+        },
+        {
+          "title": "Il plurale senza articolo",
+          "text": "Il numerale può introdurre il nome senza articolo. Il plurale si riconosce anche dalla relazione con il verbo. In ciantu fhigghj il gruppo vale «cento figli» sia quando riceve l’azione sia quando la compie. Solo nel secondo caso determina la persona e il numero del verbo.",
+          "examples": [
+            {
+              "form": "ciantu fhigghj",
+              "it": "cento figli",
+              "note": "Numerale e nome plurale",
+              "ref": "G9"
+            },
+            {
+              "form": "i surici abballanu",
+              "it": "i topi ballano",
+              "note": "Articolo e verbo plurali",
+              "ref": "F10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pronomi",
+      "title": "Pronomi e particelle",
+      "lead": "Un pronome può riprendere un nome già espresso. Le particelle atone, dette clitici, si appoggiano a un verbo. La posizione è decisiva per distinguere una particella da un articolo della stessa forma.",
+      "sections": [
+        {
+          "title": "Articolo o pronome?",
+          "text": "Nella sequenza sambiasina la prima a introduce il nome serpa. La seconda riprende quel nome davanti al verbo. Il parlante mette in primo piano la serpe e poi dice che cosa le accade. Questa costruzione si chiama dislocazione a sinistra.",
+          "examples": [
+            {
+              "form": "A serpa",
+              "it": "la serpe",
+              "note": "Articolo davanti al nome",
+              "ref": "S"
+            },
+            {
+              "form": "a cacci",
+              "it": "la tiri fuori",
+              "note": "Pronome oggetto davanti al verbo",
+              "ref": "S"
+            },
+            {
+              "form": "ti muzzica",
+              "it": "ti morde",
+              "note": "L’oggetto ora è chi ascolta",
+              "ref": "S"
+            }
+          ]
+        },
+        {
+          "title": "Due particelle davanti al verbo",
+          "text": "In si nda va le due particelle precedono il verbo di movimento. La traduzione richiede l’intero gruppo «se ne va». In un altro detto nicastrese compare la sequenza si ndi. Il confronto documenta due grafie in contesti diversi e non prova che siano sempre intercambiabili.",
+          "examples": [
+            {
+              "form": "si nda va",
+              "it": "se ne va",
+              "note": "Verbo pronominale",
+              "ref": "D"
+            },
+            {
+              "form": "si ndi canta",
+              "it": "se ne canta",
+              "note": "Costruzione con si e ndi",
+              "ref": "F12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presente",
+      "title": "Il verbo e il presente",
+      "lead": "La forma finita del verbo esprime persona, numero, modo e tempo. Il soggetto può restare sottinteso quando la desinenza o il contesto permettono di riconoscerlo.",
+      "sections": [
+        {
+          "title": "Terza persona singolare e plurale",
+          "text": "Il proverbio nicastrese sulla madre rovescia i ruoli. Prima una madre accudisce cento figli, poi i figli non accudiscono una madre. Il confronto isola la base guvern- e le due uscite -a e -anu. La negazione è una parola separata e non fa parte della desinenza.",
+          "examples": [
+            {
+              "form": "guverna",
+              "it": "accudisce",
+              "note": "3ª singolare, soggetto ’na mamma",
+              "ref": "G9"
+            },
+            {
+              "form": "guvernanu",
+              "it": "accudiscono",
+              "note": "3ª plurale, soggetto ciantu fhigghj",
+              "ref": "G9"
+            },
+            {
+              "form": "abballanu",
+              "it": "ballano",
+              "note": "Altro esempio in -anu",
+              "ref": "F10"
+            }
+          ]
+        },
+        {
+          "title": "Essere al presente",
+          "text": "Quando unisce il soggetto a una qualità, essere ha funzione di copula. Le forme sono qui ordinate per persona. I testi appartengono a più varietà e non costituiscono il paradigma di un singolo parlante.",
+          "examples": [
+            {
+              "form": "sùgnu",
+              "it": "sono",
+              "note": "1ª singolare",
+              "ref": "B"
+            },
+            {
+              "form": "si",
+              "it": "sei",
+              "note": "2ª singolare in quandu si martiallu",
+              "ref": "S"
+            },
+            {
+              "form": "è",
+              "it": "è",
+              "note": "3ª singolare",
+              "ref": "G6"
+            },
+            {
+              "form": "simu",
+              "it": "siamo",
+              "note": "1ª plurale",
+              "ref": "F9"
+            }
+          ]
+        },
+        {
+          "title": "Infinito e verbi modali",
+          "text": "L’infinito non specifica la persona. In queste costruzioni la persona è espressa dalla forma di potere o volere che lo precede. La terminazione -iri ricorre anche quando l’infinito è introdotto da una preposizione.",
+          "examples": [
+            {
+              "form": "po’ muriri",
+              "it": "può morire",
+              "note": "Potere e infinito",
+              "ref": "G10"
+            },
+            {
+              "form": "bo sintiri",
+              "it": "vuole sentire",
+              "note": "Volere e infinito",
+              "ref": "F1"
+            },
+            {
+              "form": "Di mangiari",
+              "it": "di mangiare",
+              "note": "Preposizione e infinito",
+              "ref": "G3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passato",
+      "title": "I tempi del passato",
+      "lead": "Per descrivere il passato occorre distinguere il tempo dell’evento dal modo in cui chi parla lo presenta. L’imperfetto mostra la situazione nel suo svolgimento. Le forme perfettive presentano un evento come un tutto.",
+      "sections": [
+        {
+          "title": "Imperfetto e passato remoto",
+          "text": "Nel racconto di Borelli una persona sta parlando. Il narratore a un certo punto si fa coraggio. Il primo verbo mette a fuoco ciò che era in corso, il secondo introduce un fatto che fa avanzare il racconto. Anche un evento lungo può essere presentato come concluso.",
+          "examples": [
+            {
+              "form": "parràva",
+              "it": "parlava",
+              "note": "Imperfetto, 3ª singolare",
+              "ref": "B"
+            },
+            {
+              "form": "fhìci",
+              "it": "feci",
+              "note": "Passato remoto, 1ª singolare",
+              "ref": "B"
+            },
+            {
+              "form": "fhici",
+              "it": "fece",
+              "note": "Passato remoto, soggetto la gatta",
+              "ref": "F2"
+            }
+          ]
+        },
+        {
+          "title": "Passato prossimo e trapassato prossimo",
+          "text": "Un tempo composto contiene un ausiliare coniugato e un participio. Nel passato prossimo l’ausiliare è al presente. Nel trapassato prossimo è all’imperfetto e situa il fatto prima di un altro momento passato. Nella poesia il narratore rientrava dopo aver suonato con gli amici.",
+          "examples": [
+            {
+              "form": "hàju pinsàtu",
+              "it": "ho pensato",
+              "note": "Presente di avere + participio",
+              "ref": "B"
+            },
+            {
+              "form": "avia sunàtu",
+              "it": "avevo suonato",
+              "note": "Imperfetto di avere + participio",
+              "ref": "B"
+            },
+            {
+              "form": "simu ristati",
+              "it": "siamo rimasti",
+              "note": "Essere + participio plurale",
+              "ref": "I"
+            }
+          ]
+        },
+        {
+          "title": "La scelta dell’ausiliare",
+          "text": "Con arrivare Borelli impiega una forma di avere dove l’italiano comune usa essere. Con restare, d’Ippolito usa essere. Le due attestazioni suggeriscono di registrare l’ausiliare insieme al verbo e alla fonte. Non documentano una regola valida per tutti i verbi di movimento.",
+          "examples": [
+            {
+              "form": "hàju arrivàtu",
+              "it": "sono arrivato",
+              "note": "Ausiliare avere",
+              "ref": "B"
+            },
+            {
+              "form": "simu ristati",
+              "it": "siamo rimasti",
+              "note": "Ausiliare essere",
+              "ref": "I"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avverbi",
+      "title": "Avverbi e negazione",
+      "lead": "Un avverbio può precisare la frequenza di un’azione, ordinare due eventi o esprimere il giudizio del parlante sull’intera frase.",
+      "sections": [
+        {
+          "title": "Frequenza, successione e dubbio",
+          "text": "Sempri riguarda il ripetersi dell’azione. Ppua dispone due azioni in successione. Fhòrsi segnala che chi parla non garantisce la verità di ciò che segue. Spostare l’attenzione dal verbo alla frase intera aiuta a distinguere questi usi.",
+          "examples": [
+            {
+              "form": "sempri",
+              "it": "sempre",
+              "note": "Frequenza",
+              "ref": "S"
+            },
+            {
+              "form": "ppua",
+              "it": "poi",
+              "note": "Successione",
+              "ref": "S"
+            },
+            {
+              "form": "fhòrsi",
+              "it": "forse",
+              "note": "Dubbio",
+              "ref": "B"
+            }
+          ]
+        },
+        {
+          "title": "La negazione preverbale",
+          "text": "Negli esempi nicastresi la negazione precede il verbo. Se il verbo ha particelle atone, la negazione precede anche queste. Il detto sull’occhio e sul cuore usa nello stesso periodo due grafie diverse.",
+          "examples": [
+            {
+              "form": "non vidi",
+              "it": "non vede",
+              "note": "Negazione + verbo",
+              "ref": "F6"
+            },
+            {
+              "form": "’un doli",
+              "it": "non duole",
+              "note": "Negazione + verbo",
+              "ref": "F6"
+            },
+            {
+              "form": "’un si ndi canta",
+              "it": "non se ne canta",
+              "note": "Negazione + particelle + verbo",
+              "ref": "F12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preposizioni",
+      "title": "Le preposizioni",
+      "lead": "La preposizione introduce un complemento e ne precisa il rapporto con il resto della frase. Può precedere un nome, un gruppo con articolo o un infinito.",
+      "sections": [
+        {
+          "title": "Preposizioni semplici",
+          "text": "Nel proverbio sul gallo, ccu e senza introducono lo stesso nome. Il primo gruppo contiene un articolo, il secondo ne è privo. In di viviri il complemento è invece un’azione espressa all’infinito.",
+          "examples": [
+            {
+              "form": "Ccu llu gallu",
+              "it": "con il gallo",
+              "note": "Compagnia o presenza",
+              "ref": "S"
+            },
+            {
+              "form": "senza gallu",
+              "it": "senza gallo",
+              "note": "Assenza",
+              "ref": "S"
+            },
+            {
+              "form": "di viviri",
+              "it": "di bere",
+              "note": "Infinito nel detto sul sostentamento",
+              "ref": "G3"
+            }
+          ]
+        },
+        {
+          "title": "Le forme articolate",
+          "text": "La relazione espressa da a può essere scritta insieme all’articolo. Le forme allu, alla e alli si distinguono per genere o numero del gruppo introdotto. La grafia separata a llu è anch’essa documentata.",
+          "examples": [
+            {
+              "form": "allu riccu",
+              "it": "al ricco",
+              "note": "Maschile singolare",
+              "ref": "S"
+            },
+            {
+              "form": "alla pompa",
+              "it": "alla pompa",
+              "note": "Femminile singolare",
+              "ref": "S"
+            },
+            {
+              "form": "alli cicati",
+              "it": "ai ciechi",
+              "note": "Maschile plurale",
+              "ref": "F3"
+            },
+            {
+              "form": "a llu strazzatu",
+              "it": "allo straccione",
+              "note": "Grafia separata",
+              "ref": "S"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proposizioni",
+      "title": "La frase e il periodo",
+      "lead": "Una proposizione si organizza intorno a un predicato. Più proposizioni possono essere coordinate sullo stesso piano oppure dipendere l’una dall’altra. Un tempo composto conta come un unico predicato.",
+      "sections": [
+        {
+          "title": "Relativa e temporale",
+          "text": "La relativa si aggancia a un nome, detto antecedente. La temporale indica quando si svolge l’evento della principale. Nel primo esempio chi riprende la gallina e funge da soggetto di camina. Nel secondo la subordinata ha già un soggetto espresso, il medico.",
+          "examples": [
+            {
+              "form": "chi camina",
+              "it": "che cammina",
+              "note": "Relativa riferita a gallina",
+              "ref": "S"
+            },
+            {
+              "form": "Anzina ca u miadicu studia",
+              "it": "mentre il medico studia",
+              "note": "Temporale",
+              "ref": "D"
+            },
+            {
+              "form": "u malatu si nda va",
+              "it": "il malato se ne va",
+              "note": "Principale",
+              "ref": "D"
+            }
+          ]
+        },
+        {
+          "title": "Condizione e frase senza copula",
+          "text": "Nel detto della pentola si introduce la condizione. La conseguenza si riduce a un nome e al suo aggettivo. La traduzione italiana può esplicitare la copula «è» anche se nella formulazione proverbiale manca.",
+          "examples": [
+            {
+              "form": "Si a pignata un vulli",
+              "it": "se la pentola non bolle",
+              "note": "Condizione",
+              "ref": "S"
+            },
+            {
+              "form": "malu signu",
+              "it": "brutto segno",
+              "note": "Conseguenza implicita",
+              "ref": "S"
+            }
+          ]
+        },
+        {
+          "title": "Coordinazione avversativa",
+          "text": "Ma collega due predicati sullo stesso piano e segnala che il secondo contrasta con un’attesa suscitata dal primo. Nel detto della madre il cambiamento di soggetto si riflette anche nella desinenza del verbo.",
+          "examples": [
+            {
+              "form": "ma",
+              "it": "ma",
+              "note": "Congiunzione avversativa",
+              "ref": "G9"
+            },
+            {
+              "form": "’un guvernanu",
+              "it": "non accudiscono",
+              "note": "Secondo predicato",
+              "ref": "G9"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
