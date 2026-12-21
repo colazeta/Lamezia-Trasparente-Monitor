@@ -13,6 +13,8 @@ import {
   findNewProjectCups,
   parseMunicipalPnrrProject,
   parseOpenCupProject,
+  pnrrFetchFailureLabel,
+  pnrrShouldRetryHttpStatus,
   reconcileOpenCupAcquisition,
   stableDatasetPayload,
   stableStringify,
@@ -814,4 +816,17 @@ test("remote receipts distinguish the retained edition, reject partial checks an
   const changed = structuredClone(candidate);
   changed.projects[0].amount_eur = 5;
   assert.throws(() => buildPnrrVerification(changed, published, checkedAt), /differ/);
+});
+
+test("PNRR fetch diagnostics distinguish safe failure classes without raw messages", () => {
+  const hidden = "sensitive network details";
+  assert.equal(pnrrFetchFailureLabel(new TypeError(hidden, { cause: { code: "ENOTFOUND" } })), "DNS name not found (ENOTFOUND)");
+  assert.equal(pnrrFetchFailureLabel({ name: "TimeoutError", message: hidden }), "request timed out");
+  assert.equal(pnrrFetchFailureLabel({ cause: { code: "CERT_HAS_EXPIRED", message: hidden } }), "TLS certificate expired (CERT_HAS_EXPIRED)");
+  assert.equal(pnrrFetchFailureLabel({ code: hidden, message: hidden }), "unclassified fetch failure");
+});
+
+test("PNRR fetch only retries explicitly transient HTTP outcomes", () => {
+  for (const status of [401, 403, 404, 410, 418]) assert.equal(pnrrShouldRetryHttpStatus(status), false);
+  for (const status of [408, 429, 500, 503]) assert.equal(pnrrShouldRetryHttpStatus(status), true);
 });
