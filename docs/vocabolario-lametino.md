@@ -30,17 +30,17 @@ Il primo nucleo contava 71 voci, 122 registrazioni di forme, 20 letture e 25 rif
 
 | Cosa si può consultare | Come si conta |
 | --- | --- |
-| 429 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
-| 561 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
-| 60 letture | 12 poesie dialettali, 17 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, 4 memorie e un confronto con una poesia in italiano. |
-| 44 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
+| 1.000 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
+| 1.135 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
+| 63 letture | 15 poesie dialettali, 17 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, 4 memorie e un confronto con una poesia in italiano. |
+| 45 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
 
 Una voce può comparire sotto più aree. I conteggi per area si sovrappongono.
 
 | Dato | Come leggerlo |
 | --- | --- |
-| 43 voci con riscontro per Nicastro, 123 per Sambiase | Un testo, un uso locale circostanziato o una risposta al questionario documentano la forma. La stessa scheda può avere più aree. |
-| 165 voci con almeno un riscontro di area più ampia o da verificare | Il codice `lametino` conserva la provenienza generale. Non si può estendere la forma a tutti i centri. |
+| 207 voci con riscontro per Nicastro, 321 per Sambiase | Un testo, un uso locale circostanziato o una risposta al questionario documentano la forma. La stessa scheda può avere più aree. |
+| 530 voci con almeno un riscontro di area più ampia o da verificare | Il codice `lametino` conserva la provenienza generale. Non si può estendere la forma a tutti i centri. |
 | Sant’Eufemia | Mancano ancora attestazioni lessicali localizzabili con precisione. Le grafie del toponimo hanno stato «Da verificare». Nodari, p. 129, riporta un esito fonetico locale per il nesso latino -LL-. Da questo dato non si ricavano singole parole. |
 | 26 voci con note etimologiche | Ogni proposta ha un riferimento. L’origine resta aperta quando le fonti non consentono di scegliere. |
 
@@ -115,6 +115,19 @@ L’ampliamento straordinario aggiunge 152 schede, 156 registrazioni, tre lettur
 - La grafia di intestazione *vrìastu* unisce due schede distinte. A p. 9 del repertorio è il mattone. Nella testimonianza sambiasina *vriastu* è l’impasto. Il filtro territoriale segue la singola attestazione.
 
 Lo spoglio è manuale e selettivo. Si riportano parole isolate, rinvii e spiegazioni originali. Le pagine pubbliche restano presso gli editori e non si presume una licenza di ripubblicazione dei testi. A ogni revisione controllare grafia, pagina, accezione e attribuzione geografica prima di aggiungere attestazioni.
+
+## Mille voci · 21 dicembre 2026
+
+Il secondo ampliamento porta il registro da 429 a 1.000 schede per accezione, con 997 intestazioni distinte contando accenti e grafie. Aggiunge 571 schede e 574 attestazioni. I confronti si leggono anche dalle forme flesse. Per esempio *Jiu* nella satira nicastrese rimanda a *jiri* nei consigli sambiasini. I due *cantu* indicano un luogo e un canto. *Cántaru* e *cantàru* si distinguono per accento e significato.
+
+Le nuove voci sono in [vocabolario-spoglio.ts](../artifacts/lamezia-trasparente/src/data/vocabolario-spoglio.ts). Il registro principale le include e conserva gli identificativi delle letture. Ogni aggiornamento richiede il controllo di forma, contesto, accezione, pagina o posizione e possibili doppioni.
+
+- [Materazzo, pp. 64–72](https://www.ilsileno.it/edizioni/wp-content/uploads/2022/09/Materazzo_Il-Sileno.pdf#page=64) trascrive due preghiere da *A Sbumba* (1904 e 1906) e testi di *La Nuova Stampa*. Le due nuove letture hanno titoli redazionali. Le date sono quelle indicate nelle note della trascrizione. La prosa prima della poesia di Cianflone menziona il 1921, la nota finale cita il giornale del 1923.
+- [Santo Sesto, pp. 1–2](https://www.sambiase.com/documenti/proverbi.pdf#page=1) fornisce riscontri nelle sezioni *Scene di vita* e *Consigli*. Si numerano i punti elenco da uno per ciascuna sezione. Le parole estratte non aumentano il conteggio dei proverbi pubblicati integralmente. Il [repertorio](https://www.sambiase.com/documenti/dialettus.pdf) conserva l’ambito lametino.
+- In [Ninna allu Bambiniallu](https://www.sambiase.com/index.php?Itemid=24&catid=57%3Al-angolo-della-poesia&id=273%3Afrancesco-la-scala&option=com_content&view=article) la dizione *Versi natalizi sambiasini* motiva l’indicazione locale. La pagina ospita anche il microdramma già censito. Sono due opere dello stesso autore.
+- Per Galli, Muraca, Borelli, La Scala e le favole di Polopoli si contano righe di testo non vuote a partire dalla prima sotto il titolo o sotto l’indicazione della riscrittura, esclusi i ritorni a capo dovuti alla larghezza dello schermo. Nel racconto della spiaggia si parte dal capoverso sugli anni Cinquanta e Sessanta. Per i PDF vale la pagina del file.
+
+Le glosse sono redazionali e riguardano il passo indicato. Non rappresentano un censimento del parlato odierno. Si pubblicano forme isolate con rimando ai testi, senza riprodurre le opere. Nessun nuovo etimo o uso specifico di Sant’Eufemia è stato inferito.
 
 ## Ampliare il censimento
 

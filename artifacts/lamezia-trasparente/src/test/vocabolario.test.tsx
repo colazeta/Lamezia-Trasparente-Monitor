@@ -39,6 +39,22 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("distingue gli accenti, i significati e le forme verbali dello spoglio", () => {
+    expect(entries.length).toBeGreaterThanOrEqual(1000);
+    expect(view("q=cantaru").results.map((r) => r.item.id)).toEqual(
+      expect.arrayContaining(["cantaru", "cantaru-peso"]),
+    );
+    expect(view("q=cantu&area=nicastro").selected?.id).toBe("cantu-luogo");
+    expect(view("q=cantu&area=lametino").selected?.id).toBe("cantu-voce");
+    expect(view("q=jiu&area=nicastro").selected).toBe(wordById.get("jiri"));
+    expect(view("q=chiarusu&area=sambiase").results).toHaveLength(0);
+    expect(textsFor("chiarusu").map((r) => r.id)).toContain("vigne-nicastro");
+    expect(textsFor("nivi").map((r) => r.id)).toContain("ninna-bambiniallu");
+    expect(view("ordine=italiano&iniziale=V&q=vino+rosato").selected?.id).toBe(
+      "chiarusu",
+    );
+  });
+
   it("distingue il mattone dall’impasto e mantiene le varianti nella stessa scheda", () => {
     expect(view("q=vriastu").results.map((r) => r.item.id).sort()).toEqual([
       "vriastu",
