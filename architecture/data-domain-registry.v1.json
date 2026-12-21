@@ -2457,6 +2457,59 @@
         "staticPaths": []
       },
       {
+        "id": "/leggende",
+        "label": "Leggende del Lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/leggende"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/leggende.ts",
+          "artifacts/lamezia-trasparente/src/pages/Leggende.tsx",
+          "docs/leggende-del-lametino.md"
+        ],
+        "note": "Miti e leggende con fonti e riferimenti territoriali indicativi.",
+        "staticPaths": []
+      },
+      {
+        "id": "/poesie",
+        "label": "Le poesie del Lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/poesie"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/poesie.ts",
+          "artifacts/lamezia-trasparente/src/data/vocabolario.ts",
+          "artifacts/lamezia-trasparente/src/pages/Poesie.tsx",
+          "docs/poesie-del-lametino.md"
+        ],
+        "note": "Antologia dialettale parziale. Le schede distinguono firme, titoli redazionali e fonti dei versi.",
+        "staticPaths": []
+      },
+      {
         "id": "/calendario-civico",
         "label": "Calendario civico lametino",
         "domain": "territory",

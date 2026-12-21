@@ -428,8 +428,14 @@ export function Lettura({
                   <p className="pr-muted">{f.limite}</p>
                   {f.seguito && !q.prove.length && <p>{f.seguito}</p>}
                   <small>
-                    <Fonte url={f.url}>Apri la fonte</Fonte> · verificata il{" "}
-                    {data(f.osservata)}
+                    <Fonte url={f.url}>Apri la fonte</Fonte>
+                    {f.copia && (
+                      <>
+                        {" "}
+                        · <Fonte url={f.copia}>Copia comunale</Fonte>
+                      </>
+                    )}{" "}
+                    · verificata il {data(f.osservata)}
                   </small>
                 </details>
               ))}

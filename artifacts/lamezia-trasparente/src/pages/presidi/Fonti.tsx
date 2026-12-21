@@ -340,7 +340,7 @@ export function Fonti({ d, apri }: { d: Edizione; apri: Salva }) {
         <div className="po-doc" key={f.scheda + f.url + f.titolo}>
           <span>{f.data ? data(f.data) : "Senza data"}</span>
           <div>
-            <Fonte url={f.url}>{f.titolo}</Fonte>
+            <Fonte url={f.copia ?? f.url}>{f.titolo}</Fonte>
             <small className="pm-then">
               {f.gestione}
               {f.dataFatto !== f.data ? " · atto del " + data(f.dataFatto) : ""}

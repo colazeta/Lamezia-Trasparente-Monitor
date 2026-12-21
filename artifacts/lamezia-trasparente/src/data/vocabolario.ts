@@ -1,5 +1,5 @@
 // One entry per sense. The exact spelling and geographical scope belong to the citation.
-export const checked = "2026-12-20";
+export const checked = "2026-12-21";
 export const localities = {
   nicastro: { name: "Nicastro", atlas: "quartiere:nicastro" },
   sambiase: { name: "Sambiase", atlas: "quartiere:sambiase" },
@@ -234,6 +234,24 @@ export const sources = {
       "Raccolta attribuita a Sesto dalla pagina di presentazione su Sambiase.com",
     url: "https://www.sambiase.com/documenti/proverbi.pdf",
   },
+  congedi: {
+    author: "Francesco Polopoli",
+    title: "Come mandare «al diavolo!» nel dialetto lametino",
+    publication: "LameziaTerme.it, Dialettando",
+    url: newspaper + "come-mandare-diavolo-dialetto-lametino/",
+  },
+  pasquale: {
+    author: "Francesco Polopoli",
+    title: "Casa Vianello, stile lametino!",
+    publication: "LameziaTerme.it, Dialettando",
+    url: newspaper + "casa-vianello-stile-lametino/",
+  },
+  trii: {
+    author: "Francesco Polopoli",
+    title: "Il numero tre nei nostri modi di dire",
+    publication: "LameziaTerme.it, Dialettando",
+    url: newspaper + "il-numero-tre-nei-nostri-modi-di-dire/",
+  },
   anim: {
     author: "Francesco Polopoli",
     title:
@@ -314,6 +332,17 @@ export type Reading = Reference & {
   title: string;
   byline: string;
   meaning: string;
+  // Editorial illustration, never a second attestation.
+  saying?: {
+    topic:
+      | "A tavola"
+      | "Relazioni"
+      | "Tempo"
+      | "Lavoro"
+      | "Battute"
+      | "Animali";
+    example: string;
+  };
 } & (
     | {
         genre:
@@ -321,6 +350,7 @@ export type Reading = Reference & {
           | "Filastrocca"
           | "Proverbio"
           | "Detto"
+          | "Modo di dire"
           | "Canto popolare"
           | "Canto d’autore"
           | "Favola"
@@ -428,6 +458,125 @@ function hypothesis(
 }
 
 export const entries: Entry[] = [
+  {
+    id: "citrola",
+    lemma: "citròla",
+    category: "nome plurale",
+    italian: "cetrioli",
+    definition:
+      "Gli ortaggi di cui si invita l’interlocutore a tagliare i germogli.",
+    forms: [
+      work(
+        "citròla",
+        "lametino",
+        "congedi",
+        "Primo capoverso, cetrioli",
+        "cetrioli",
+      ),
+    ],
+  },
+  {
+    id: "sparaci",
+    lemma: "spàraci",
+    category: "nome plurale",
+    italian: "asparagi",
+    definition:
+      "I germogli da andare a cercare nella finta commissione con cui si congeda un seccatore.",
+    forms: [
+      work(
+        "spàraci",
+        "lametino",
+        "congedi",
+        "Primo capoverso, asparagi",
+        "asparagi",
+      ),
+    ],
+  },
+  {
+    id: "stacci",
+    lemma: "stacci",
+    category: "nome plurale",
+    italian: "piastrelle",
+    definition:
+      "I pezzi usati nel gioco infantile evocato per prendere in giro un adulto.",
+    forms: [
+      work(
+        "stacci",
+        "lametino",
+        "congedi",
+        "Secondo capoverso, gioco delle piastrelle",
+        "piastrelle",
+      ),
+    ],
+  },
+  {
+    id: "dumani",
+    lemma: "dumàni",
+    category: "avverbio",
+    italian: "domani",
+    definition:
+      "Il giorno dopo quello in cui si parla. Per mastro Pasquale è il giorno, sempre rinviato, del digiuno.",
+    forms: [
+      work(
+        "dumàni",
+        "lametino",
+        "pasquale",
+        "Prima esclamazione, il digiuno",
+        "digiuno",
+      ),
+    ],
+  },
+  {
+    id: "mbutta",
+    lemma: "mbutta",
+    category: "imperativo",
+    italian: "spingi",
+    definition:
+      "L’ordine rivolto a Maria mentre Pasquale tira dalla parte opposta.",
+    forms: [
+      work(
+        "mbutta",
+        "lametino",
+        "pasquale",
+        "Seconda esclamazione, trasporto di un peso",
+        "tira-spingi",
+      ),
+    ],
+  },
+  {
+    id: "mmanicu",
+    lemma: "mmànicu",
+    category: "nome",
+    italian: "manico",
+    definition:
+      "La parte dell’uncino che si impugna. Qui completa il ritratto scherzoso di un terzetto.",
+    forms: [
+      work(
+        "mmànicu",
+        "lametino",
+        "trii",
+        "Il trio e il manico dell’uncino",
+        "trio-guai",
+      ),
+    ],
+  },
+  {
+    id: "arienti",
+    lemma: "Ariènti",
+    category: "nome",
+    italian: "Oriente",
+    definition:
+      "Il punto cardinale evocato nell’appellativo scherzoso per tre persone inseparabili.",
+    forms: [
+      work(
+        "Ariènti",
+        "lametino",
+        "trii",
+        "Il gruppo dei tre dell’Oriente",
+        "trio-oriente",
+      ),
+    ],
+  },
   {
     id: "atu",
     lemma: "atu",
@@ -885,6 +1034,7 @@ export const entries: Entry[] = [
     definition:
       "Recipiente per la cottura dei cibi. Ritorna in un proverbio dove il cucchiaio, che gira dentro la pentola, è il solo a conoscerne i guai.",
     forms: [
+      work("pignàti", "sambiase", "boreSaveru", "v. 48", "saveru-borelli", "Plurale"),
       attested("pignata", "lametino", "pigna", "Proverbio del cucchiaio"),
       listed("pignata", "spagnola"),
       {
@@ -1166,6 +1316,7 @@ export const entries: Entry[] = [
     definition:
       "Piccolo carro a trazione animale. Con lo stesso mezzo si portavano al mare passeggeri, stoviglie e provviste.",
     forms: [
+      work("sciarrètti", "sambiase", "boreSaveru", "v. 27", "saveru-borelli", "Plurale"),
       listed("sciarretta", "francese"),
       attested(
         "sciarrette",
@@ -1560,6 +1711,14 @@ export const entries: Entry[] = [
     definition:
       "Lo spazio davanti alla chiesa dove si incontrano i parenti. Alla fine della festa si riempie di gente per la tarantella.",
     forms: [
+      work(
+        "chjazza",
+        "lametino",
+        "trii",
+        "Il gruppo che si incontra in piazza",
+        "trio-piazza",
+        "Altra grafia",
+      ),
       attested("chjiazza", "lametino", "bella", "Fontanella e ballo finale"),
     ],
   },
@@ -1873,6 +2032,7 @@ export const entries: Entry[] = [
     definition:
       "Nella poesia di Cianflone è la via da cui si sparano i fuochi. In quella di Borelli, al plurale, sono le strade che la gente percorre per la novena.",
     forms: [
+      work("stràti", "sambiase", "boreSaveru", "v. 46", "saveru-borelli", "Plurale"),
       {
         ...attested(
           "strata",
@@ -2506,7 +2666,10 @@ export const entries: Entry[] = [
     italian: "odore, profumo",
     definition:
       "L’odore che si spande per la casa. Nel ricordo della Vigilia si riconosce quello dei cibi che friggono.",
-    forms: [attested("adduru", "lametino", "vij", "A Vijilia i Natali · v. 5")],
+    forms: [
+      work("addùru", "sambiase", "boreSaveru", "v. 47", "saveru-borelli"),
+      attested("adduru", "lametino", "vij", "A Vijilia i Natali · v. 5"),
+    ],
   },
   {
     id: "mullica",
@@ -3949,6 +4112,7 @@ export const entries: Entry[] = [
     definition:
       "La bocca del lupo in cui la gru infila il collo. Per il corvo la stessa parola indica il becco che si apre per cantare.",
     forms: [
+      work("vùcchi", "sambiase", "boreSaveru", "v. 31", "saveru-borelli", "Plurale"),
       attested(
         "vucca",
         "lametino",
@@ -4203,7 +4367,10 @@ export const entries: Entry[] = [
     italian: "mastello per l’uva",
     definition:
       "Recipiente di legno di media grandezza in cui si raccoglie l’uva durante la vendemmia.",
-    forms: [{ ...listed("cupìallu", "greca"), page: 2 }],
+    forms: [
+      work("cupìalli", "sambiase", "boreSaveru", "v. 40", "saveru-borelli", "Plurale"),
+      { ...listed("cupìallu", "greca"), page: 2 },
+    ],
   },
   {
     id: "pisualu",
@@ -4230,7 +4397,10 @@ export const entries: Entry[] = [
     italian: "fiscolo",
     definition:
       "Il disco forato al centro in cui si distribuisce la pasta delle olive prima di spremerla al frantoio.",
-    forms: [{ ...listed("frìsculu", "latina"), page: 4 }],
+    forms: [
+      work("fhrìsculi", "sambiase", "boreSaveru", "v. 48", "saveru-borelli", "Plurale"),
+      { ...listed("frìsculu", "latina"), page: 4 },
+    ],
     origins: [
       hypothesis(
         "Latino",
@@ -4568,6 +4738,128 @@ export const entries: Entry[] = [
     forms: [work("campari", "lametino", "mamma", "v. 37", "mamma-muraca")],
   },
   {
+    id: "jucavamu",
+    lemma: "jucàvamu",
+    category: "verbo",
+    italian: "giocavamo",
+    definition:
+      "Il narratore ricorda i giochi che faceva da ragazzo con i compagni nell’orto.",
+    forms: [
+      work("jucàvamu", "sambiase", "boreSaveru", "v. 16", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "fhami",
+    lemma: "fhàmi",
+    category: "nome femminile",
+    italian: "fame",
+    definition:
+      "Il bisogno di mangiare con cui Saveru spiega le incursioni nell’orto.",
+    forms: [
+      work("fhàmi", "sambiase", "boreSaveru", "v. 19", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "spartia",
+    lemma: "spartìa",
+    category: "verbo",
+    italian: "divideva o dividevo",
+    definition:
+      "Il pane veniva diviso fra amici. Il contesto non scioglie con certezza la persona dell’imperfetto.",
+    forms: [
+      work("spartìa", "sambiase", "boreSaveru", "v. 20", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "spicchjava",
+    lemma: "spicchjàva",
+    category: "verbo",
+    italian: "si specchiava",
+    definition:
+      "Con si, indica il riflesso della luna sulla superficie dell’acqua.",
+    forms: [
+      work("spicchjàva", "sambiase", "boreSaveru", "v. 25", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "vacchi",
+    lemma: "vàcchi",
+    category: "nome plurale",
+    italian: "vacche",
+    definition:
+      "Bovine adulte ricordate insieme agli asini e ai muli.",
+    forms: [
+      work("vàcchi", "sambiase", "boreSaveru", "v. 26", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "muli",
+    lemma: "mùli",
+    category: "nome plurale",
+    italian: "muli",
+    definition:
+      "Animali da lavoro che compaiono accanto ai carri nel ricordo di Saveru.",
+    forms: [
+      work("mùli", "sambiase", "boreSaveru", "v. 26", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "sdanghi",
+    lemma: "sdànghi",
+    category: "nome plurale",
+    italian: "stanghe",
+    definition:
+      "Le aste delle carrette fra le quali si attacca l’animale da tiro.",
+    forms: [
+      work("sdànghi", "sambiase", "boreSaveru", "v. 27", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "cialu",
+    lemma: "cìalu",
+    category: "nome maschile",
+    italian: "cielo",
+    definition:
+      "Nel ricordo di Saveru le cime degli alberi sembravano toccarlo.",
+    forms: [
+      work("cìalu", "sambiase", "boreSaveru", "v. 28", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "fhuntani",
+    lemma: "fhuntàni",
+    category: "nome plurale",
+    italian: "fontane",
+    definition:
+      "I due punti d’acqua dove chi passava poteva dissetarsi e lavarsi.",
+    forms: [
+      work("fhuntàni", "sambiase", "boreSaveru", "v. 30", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "fhirmava",
+    lemma: "fhirmàva",
+    category: "verbo",
+    italian: "si fermava",
+    definition:
+      "Con si, indica le soste di Saveru lungo il percorso. Al verso 32 si ferma chi cerca ristoro alle fontane.",
+    forms: [
+      work("fhirmàva", "sambiase", "boreSaveru", "v. 11", "saveru-borelli"),
+      work("fhirmàva", "sambiase", "boreSaveru", "v. 32", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "dijuna",
+    lemma: "dijùna",
+    category: "verbo",
+    italian: "digiunerà",
+    definition:
+      "Nel detto su Pasquale il digiuno è rimandato al giorno dopo. La traduzione di Polopoli usa il futuro.",
+    forms: [
+      work("dijùna", "lametino", "pasquale", "Prima esclamazione, il digiuno", "digiuno"),
+    ],
+  },
+  {
     id: "larghimi",
     lemma: "làrghimi",
     category: "nome plurale",
@@ -4779,6 +5071,14 @@ export const entries: Entry[] = [
     definition:
       "Le lucertole in movimento lungo la strada, nella scena naturale che apre il microdramma.",
     forms: [
+      work(
+        "licèrti",
+        "lametino",
+        "congedi",
+        "Terzo capoverso, lucertole",
+        "lucertole",
+        "Altra grafia",
+      ),
       work("Licerti", "sambiase", "lascala", "Prima frase", "carrualu-lascala"),
     ],
   },
@@ -4994,6 +5294,167 @@ export const entries: Entry[] = [
 
 export const readings: Reading[] = [
   {
+    id: "cetrioli",
+    genre: "Modo di dire",
+    title: "I germogli dei cetrioli",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    excerpt: "Va’ scurìna citròla!",
+    saying: {
+      topic: "Battute",
+      example:
+        "Dopo il terzo consiglio non richiesto su come curare l’orto, perdi la pazienza.",
+    },
+    meaning:
+      "L’invito a tagliare i germogli dei cetrioli è un modo brusco per mandare via qualcuno.",
+    source: "congedi",
+    locator: "Primo capoverso, cetrioli",
+    words: ["citrola"],
+  },
+  {
+    id: "asparagi",
+    genre: "Modo di dire",
+    title: "A raccogliere asparagi",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    excerpt: "ma va ‘a spàraci",
+    saying: {
+      topic: "Battute",
+      example:
+        "Un amico ti stuzzica da tutta la mattina. Con una battuta gli fai capire che può bastare.",
+    },
+    meaning:
+      "Si manda qualcuno a raccogliere asparagi per fargli capire che è ora di togliersi di mezzo.",
+    source: "congedi",
+    locator: "Primo capoverso, asparagi",
+    words: ["sparaci"],
+  },
+  {
+    id: "piastrelle",
+    genre: "Modo di dire",
+    title: "Il gioco delle piastrelle",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    excerpt: "va’jòca alli stacci!",
+    saying: {
+      topic: "Battute",
+      example:
+        "Un adulto cambia le regole della partita appena comincia a perdere.",
+    },
+    meaning:
+      "Si rimanda una persona ai giochi dell’infanzia per farle notare che si comporta da bambino.",
+    source: "congedi",
+    locator: "Secondo capoverso, gioco delle piastrelle",
+    words: ["stacci"],
+  },
+  {
+    id: "lucertole",
+    genre: "Modo di dire",
+    title: "A caccia di lucertole",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    excerpt: "va’ nchjàcca licèrti!",
+    saying: {
+      topic: "Battute",
+      example:
+        "Un amico continua a nasconderti le chiavi per scherzo. Lo mandi a giocare altrove.",
+    },
+    meaning:
+      "L’invito ad andare a prendere lucertole serve a liquidare con una battuta chi si comporta in modo infantile.",
+    source: "congedi",
+    locator: "Terzo capoverso, lucertole",
+    words: ["licerti"],
+  },
+  {
+    id: "digiuno",
+    genre: "Modo di dire",
+    title: "Il digiuno di mastro Pasquale",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    excerpt: "Mastru Pasquàli, dumàni, dijùna!",
+    saying: {
+      topic: "Tempo",
+      example:
+        "Ogni domenica qualcuno promette che da lunedì andrà a correre. È già la quarta domenica.",
+    },
+    meaning:
+      "Mastro Pasquale digiunerà domani. È la risposta ironica a chi rimanda di giorno in giorno un buon proposito.",
+    source: "pasquale",
+    locator: "Prima esclamazione, il digiuno",
+    words: ["dumani", "dijuna"],
+  },
+  {
+    id: "tira-spingi",
+    genre: "Modo di dire",
+    title: "Pasquale e Maria alle prese con un peso",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    excerpt: "Tira, Pasquàli, e mbutta, Maria!",
+    saying: {
+      topic: "Lavoro",
+      example: "Per spostare un comodino in due vi incastrate sulla porta.",
+    },
+    meaning:
+      "Pasquale tira e Maria spinge. Si scherza su due persone che fanno fatica insieme per un lavoro che una sola sbrigherebbe prima.",
+    source: "pasquale",
+    locator: "Seconda esclamazione, trasporto di un peso",
+    words: ["mbutta"],
+  },
+  {
+    id: "trio-guai",
+    genre: "Modo di dire",
+    title: "Tre combinaguai",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    excerpt: "Cricchi, crùaccu e mmànicu ᾿i ᾿ncinu",
+    saying: {
+      topic: "Battute",
+      example:
+        "Riconosci i tre cugini che l’anno scorso hanno fatto saltare la corrente alla festa.",
+    },
+    meaning:
+      "Due suoni e un manico d’uncino diventano i soprannomi di tre amici che insieme finiscono sempre per combinare qualche guaio.",
+    source: "trii",
+    locator: "Il trio e il manico dell’uncino",
+    words: ["mmanicu"],
+  },
+  {
+    id: "trio-oriente",
+    genre: "Modo di dire",
+    title: "I tre dell’Oriente",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    excerpt: "i tri ddi l’Ariènti",
+    saying: {
+      topic: "Relazioni",
+      example:
+        "Al bar entra uno dei tre amici. Prima ancora che si sieda, spuntano gli altri due.",
+    },
+    meaning:
+      "Si dà questo nome, con una punta di sarcasmo, a tre persone che si vedono sempre insieme.",
+    source: "trii",
+    locator: "Il gruppo dei tre dell’Oriente",
+    words: ["arienti"],
+  },
+  {
+    id: "trio-piazza",
+    genre: "Modo di dire",
+    title: "I tre della piazza",
+    byline: "Francesco Polopoli · raccolta e commento",
+    area: "lametino",
+    excerpt: "i tre d’a chjazza!",
+    saying: {
+      topic: "Relazioni",
+      example:
+        "Cambi strada per andare al mercato. Sulla solita panchina ci sono già tutti e tre.",
+    },
+    meaning:
+      "Un soprannome per tre amici che si ritrovano sempre nella stessa piazza a chiacchierare e curiosare.",
+    source: "trii",
+    locator: "Il gruppo che si incontra in piazza",
+    words: ["chjiazza"],
+  },
+  {
     id: "mamma-muraca",
     genre: "Poesia",
     title: "Mammà",
@@ -5037,6 +5498,23 @@ export const readings: Reading[] = [
     source: "boreSaveru",
     locator: "Dal libro Duci e Amaru · poesia e note riprodotte nella pagina",
     words: [
+      "jucavamu",
+      "fhami",
+      "spartia",
+      "spicchjava",
+      "vacchi",
+      "muli",
+      "sdanghi",
+      "cialu",
+      "fhuntani",
+      "fhirmava",
+      "sciarretta",
+      "vucca",
+      "cupiallu",
+      "strata",
+      "adduru",
+      "frisculu",
+      "pignata",
       "larghimi",
       "riscuardi",
       "ruajuli",
@@ -5095,6 +5573,11 @@ export const readings: Reading[] = [
   },
   {
     id: "vicino-prospero",
+    saying: {
+      topic: "Relazioni",
+      example:
+        "Il vicino ha raccolto più fichi del solito. La sera ne trovi un cestino sulla soglia.",
+    },
     genre: "Proverbio",
     title: "Il benessere del vicino",
     byline: "Santo Sesto · raccolta e commento",
@@ -5107,6 +5590,11 @@ export const readings: Reading[] = [
   },
   {
     id: "prestiti-vizi",
+    saying: {
+      topic: "Relazioni",
+      example:
+        "Un amico ti chiede un prestito e ti torna in mente come si è concluso l’ultimo.",
+    },
     genre: "Proverbio",
     title: "Prestiti e rimproveri",
     byline: "Santo Sesto · raccolta e commento",
@@ -5219,6 +5707,11 @@ export const readings: Reading[] = [
   },
   {
     id: "medico",
+    saying: {
+      topic: "Tempo",
+      example:
+        "Siete ancora a discutere su quale treno prendere e intanto è partito anche l’ultimo.",
+    },
     genre: "Proverbio",
     title: "Il medico e il malato",
     byline: "Raccolta di Luisa De Fazio · Cumu dicia Mammama!",
@@ -5232,6 +5725,11 @@ export const readings: Reading[] = [
   },
   {
     id: "pentola",
+    saying: {
+      topic: "A tavola",
+      example:
+        "Tutti hanno un consiglio per chi si prende cura di un familiare. Chi passa le notti in bianco è uno solo.",
+    },
     genre: "Proverbio",
     title: "I guai della pentola",
     byline: "Tradizione orale · riportata da Francesco Polopoli",
@@ -5411,6 +5909,13 @@ export const readings: Reading[] = [
   },
   {
     id: "detto-costa",
+    excerpt:
+      "prima mi sìarvu, iu, Ggiuànn’ ‘i Costa e, ppùa, ndì ‘mbìtu amìci, si ndi resta!",
+    saying: {
+      topic: "A tavola",
+      example:
+        "Al taglio della torta qualcuno tiene per sé la fetta più grande e poi chiede chi ne vuole.",
+    },
     genre: "Detto",
     title: "Prima mi sìarvu",
     byline: "Attribuito a Giovanni Costa · raccolto da Francesco Polopoli",
@@ -5554,6 +6059,11 @@ export const readings: Reading[] = [
   },
   {
     id: "tozzi",
+    excerpt: "a ccasa 'i pizzenti 'u' mmanca strozza",
+    saying: {
+      topic: "A tavola",
+      example: "Passa un amico mentre scoli la pasta. Prendi un altro piatto.",
+    },
     genre: "Proverbio",
     title: "Un pezzo di pane per l’ospite",
     byline: "Santo Sesto · raccolta e commento",
@@ -5566,18 +6076,29 @@ export const readings: Reading[] = [
   },
   {
     id: "figlioccio",
+    saying: {
+      topic: "Relazioni",
+      example:
+        "Dopo la perdita del figlioccio, le due famiglie che si vedevano ogni domenica hanno smesso di frequentarsi.",
+    },
     genre: "Proverbio",
     title: "Quanto dura il comparatico",
     byline: "Santo Sesto · raccolta e commento",
     area: "lametino",
     meaning:
-      "A tenere unite le famiglie è il bambino che ha reso possibile il legame. Il proverbio racconta con amarezza quanto presto lo si possa dimenticare.",
+      "Il detto racconta con amarezza che, alla morte del bambino, si scioglie anche il legame tra i genitori e i padrini.",
     source: "sesto",
     locator: "Titolo redazionale · comparatico, primo proverbio",
     words: ["cumpariallu", "ccumpari", "muartu"],
   },
   {
     id: "rione",
+    excerpt: "muglièri 'i ruga e ccumpàri 'i Roma",
+    saying: {
+      topic: "Relazioni",
+      example:
+        "A un matrimonio si scherza sulla scelta del compare che abita proprio alla porta accanto.",
+    },
     genre: "Proverbio",
     title: "La moglie del rione e il compare di Roma",
     byline: "Santo Sesto · raccolta e commento",
@@ -5590,6 +6111,12 @@ export const readings: Reading[] = [
   },
   {
     id: "acqua-mulino",
+    excerpt: "ognùnu tira ll'acqua allu mulìnu sua",
+    saying: {
+      topic: "Lavoro",
+      example:
+        "Si preparano i turni. Chi scrive il calendario si è tenuto tutte le domeniche libere.",
+    },
     genre: "Proverbio",
     title: "L’acqua al proprio mulino",
     byline: "Santo Sesto · raccolta e commento",
@@ -5602,6 +6129,11 @@ export const readings: Reading[] = [
   },
   {
     id: "soccorso",
+    saying: {
+      topic: "Relazioni",
+      example:
+        "Per il trasloco si erano offerti in dieci. Il giorno delle scatole non si presenta nessuno.",
+    },
     genre: "Proverbio",
     title: "Quando si chiede aiuto",
     byline: "Santo Sesto · raccolta e commento",
@@ -5614,6 +6146,11 @@ export const readings: Reading[] = [
   },
   {
     id: "sarto",
+    saying: {
+      topic: "Lavoro",
+      example:
+        "La sarta ha già preso tutte le misure e tagliato il tessuto. Adesso non trova più l’ago.",
+    },
     genre: "Proverbio",
     title: "Il sarto senza ago",
     byline: "Raccolta di Santo Sesto",
@@ -5628,6 +6165,12 @@ export const readings: Reading[] = [
   },
   {
     id: "truogolo",
+    excerpt: "U puarcu mangia e arruazzula llu scifhu.",
+    saying: {
+      topic: "Animali",
+      example:
+        "Un amico ti presta la macchina e gliela riporti col serbatoio vuoto.",
+    },
     genre: "Proverbio",
     title: "Il maiale e il truogolo",
     byline: "Raccolta di Santo Sesto",
@@ -5642,6 +6185,11 @@ export const readings: Reading[] = [
   },
   {
     id: "padella",
+    saying: {
+      topic: "Relazioni",
+      example:
+        "Hai passato il pomeriggio con quelli che hanno combinato il guaio. Ora chiedono spiegazioni anche a te.",
+    },
     genre: "Proverbio",
     title: "La padella che lascia il segno",
     byline: "Raccolta di Santo Sesto",
@@ -5656,6 +6204,12 @@ export const readings: Reading[] = [
   },
   {
     id: "acqua-passata",
+    excerpt: "Acqua passata un macina mulinu.",
+    saying: {
+      topic: "Tempo",
+      example:
+        "Ripensi a cosa avresti potuto dire a un colloquio ormai finito.",
+    },
     genre: "Proverbio",
     title: "Quando l’acqua è già passata",
     byline: "Raccolta di Santo Sesto",
@@ -5670,6 +6224,12 @@ export const readings: Reading[] = [
   },
   {
     id: "olio-vino",
+    excerpt: "Vinu viacchju, ma uagliu nuavu.",
+    saying: {
+      topic: "A tavola",
+      example:
+        "È arrivato l’olio del frantoio. Per le bruschette si apre la latta di oggi e si stappa una bottiglia di qualche anno fa.",
+    },
     genre: "Proverbio",
     title: "L’età del vino e dell’olio",
     byline: "Raccolta di Santo Sesto",
@@ -5684,6 +6244,11 @@ export const readings: Reading[] = [
   },
   {
     id: "incudine",
+    saying: {
+      topic: "Lavoro",
+      example:
+        "Da apprendista hai dovuto accettare gli orari degli altri. Adesso tocca a te stabilire i turni.",
+    },
     genre: "Proverbio",
     title: "L’incudine e il martello",
     byline: "Raccolta di Santo Sesto",
@@ -5698,6 +6263,12 @@ export const readings: Reading[] = [
   },
   {
     id: "calore",
+    excerpt: "U suli a chini vidi scarfa.",
+    saying: {
+      topic: "Tempo",
+      example:
+        "È inverno. Al bar sposti la sedia di mezzo metro per trovare un po’ di sole.",
+    },
     genre: "Proverbio",
     title: "Chi vede il sole",
     byline: "Raccolta di Santo Sesto",
@@ -5712,6 +6283,11 @@ export const readings: Reading[] = [
   },
   {
     id: "ospitalita",
+    saying: {
+      topic: "A tavola",
+      example:
+        "Un passante chiede un bicchiere d’acqua. Lo fai entrare e gli offri anche del pane.",
+    },
     genre: "Proverbio",
     title: "Le tre cose che si offrono a tutti",
     byline: "Raccolta di Santo Sesto",
@@ -5726,6 +6302,11 @@ export const readings: Reading[] = [
   },
   {
     id: "barili",
+    excerpt: "Quandu i ciucci si liticanu i varrili si rumpinu.",
+    saying: {
+      topic: "Animali",
+      example: "Due soci litigano e a restare senza paga sono i dipendenti.",
+    },
     genre: "Detto",
     title: "La lite degli asini",
     byline: "Francesco Polopoli · raccolta e commento",
@@ -5738,6 +6319,12 @@ export const readings: Reading[] = [
   },
   {
     id: "pecora",
+    excerpt: "Si pìacura ti fhai, lupu ti mangia.",
+    saying: {
+      topic: "Animali",
+      example:
+        "Hai accettato di coprire un turno per cortesia. Adesso ti chiedono di farlo ogni sabato.",
+    },
     genre: "Detto",
     title: "La pecora e il lupo",
     byline: "Francesco Polopoli · raccolta e commento",
@@ -5750,6 +6337,12 @@ export const readings: Reading[] = [
   },
   {
     id: "pesce",
+    excerpt: "’U pisci feti da capu.",
+    saying: {
+      topic: "Animali",
+      example:
+        "Il responsabile si lamenta dei ritardi, ma è sempre l’ultimo ad arrivare.",
+    },
     genre: "Detto",
     title: "La testa del pesce",
     byline: "Francesco Polopoli · raccolta e commento",

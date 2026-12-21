@@ -148,7 +148,11 @@ export function fattiSeguiti(
           stato: ritorno ? "riscontrato" : "non_osservabile",
           fatto: ritorno?.fatto ?? d.fatto,
           atti: [...avvio, ...(ritorno ? [ritorno] : [])].map(
-            ({ titolo, url, data }) => ({ titolo, url, data }),
+            ({ titolo, url, data, copia }) => ({
+              titolo,
+              url: copia ?? url,
+              data,
+            }),
           ),
         },
       ],

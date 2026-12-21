@@ -669,6 +669,14 @@ export function CivicProfile({
   close: () => void;
 }) {
   const place = model.selected;
+  const legendArea = new Map([
+    ["quartiere:nicastro", "nicastro"], ["quartiere:sambiase", "sambiase"],
+    ["loc:07916010004", "sambiase"], ["loc:07916010014", "zangarona"],
+    ["loc:07916010011", "eufemia"], ["loc:07916010012", "eufemia"],
+  ]).get(model.selectedId ?? "");
+  const poetryArea = model.selectedId === "quartiere:nicastro"
+    ? "nicastro"
+    : model.selectedId === "quartiere:sambiase" ? "sambiase" : null;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -730,6 +738,20 @@ export function CivicProfile({
                 </>
               )}
             </details>
+            {legendArea && (
+              <Link href={"/leggende/?area=" + legendArea}
+                className="mb-2 flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline">
+                Miti e leggende della zona →
+              </Link>
+            )}
+            {poetryArea && (
+              <Link
+                href={"/poesie/?area=" + poetryArea}
+                className="mb-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
+              >
+                Poesie in dialetto · {place.label} →
+              </Link>
+            )}
             {children}
             <Summary
               key={JSON.stringify(model.filters)}

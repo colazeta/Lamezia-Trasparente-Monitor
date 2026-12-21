@@ -7,6 +7,7 @@
 import { acquire, OFFICIAL_URL, parseCsv } from "../albo-jcitygov-current.mjs";
 import { readFile, mkdir, writeFile, rename, rm } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const schemaVersion = "albo-current-contracts.v1";
@@ -22,6 +23,9 @@ const departments = new Set([
   "Servizi amministrativi per le politiche educative",
   "Mobilità urbana",
   "Opere Pubbliche",
+  "Entrate comunali",
+  "Segreteria Generale",
+  "Programmazione economico finanziaria",
 ]);
 const subjects = [
   [/\bIMPIANTI\b.*\bSTADIO\b/, "Impianti dello stadio"],
@@ -78,10 +82,36 @@ const kinds = new Set([
 const fail = () => {
   throw Error("unsafe-or-inconsistent-albo-contracts");
 };
+// A unified CIG can contain letters only. For that rare case require a
+// pre-existing, unique municipal ANAC card and corroborate its CUP on intake.
+let letters;
+function confirmedCup(cig) {
+  if (!letters) {
+    const path = new URL(
+      "../../data/public/contracts/anac-bdncp/latest.json",
+      import.meta.url,
+    );
+    const { cigDetails } = JSON.parse(readFileSync(path, "utf8"));
+    letters = new Map();
+    for (const card of cigDetails?.records ?? []) {
+      if (!/^[A-UXYZ][A-F]{9}$/.test(card.cig)) continue;
+      const cup = card.cups?.length === 1 ? card.cups[0] : null;
+      letters.set(
+        card.cig,
+        !letters.has(card.cig) &&
+          !card.delegated &&
+          !card.cancelled &&
+          /^[A-Z]\d\d[A-Z][A-Z0-9]{11}$/.test(cup)
+          ? cup
+          : null,
+      );
+    }
+  }
+  return letters.get(cig);
+}
 const validCode = (s) =>
   typeof s === "string" &&
   /^(?:\d{7}[A-F0-9]{3}|[A-UXYZ][A-F0-9]{9})$/.test(s) &&
-  /\d/.test(s) &&
   !/^(.)\1+$/.test(s);
 const time = (s) =>
   typeof s === "string" &&
@@ -166,14 +196,26 @@ export function projectDetermination(row) {
   )
     return;
   const t = row[2].normalize("NFKC").toUpperCase().replace(/\s+/g, " ");
+  // Only the name of the sports facility is unambiguous. Any other
+  // occurrence of a protected term in the same act still excludes it.
+  const screened = t.replace(/\bCAMPO DA CALCIO MINORE\b/g, "CAMPO DA CALCIO");
   if (
     /\b(?:MINOR[EI]|DISABIL|FRAGIL|SANITAR|BENEFICIAR|RISERVAT|OMISSIS|GIUDIZ|PIGNOR|CONTENZIOS|PENALE|RICORSO|SENTENZA|ASSISTEN|LEGALE|INCIDENTE|SOCCORSO|PERSONALE|NUCLEI|FAMIGL|DISAGIO)/.test(
-      t,
+      screened,
     )
   )
     return;
   const marks = t.match(/\bC\.?I\.?G\b/g);
   const cig = t.match(/\bC\.?I\.?G[.:\s-]*(?:N\.?\s+)?([A-Z0-9]{10})\b/)?.[1];
+  if (cig && !/\d/.test(cig)) {
+    const cups = t.match(/\b[A-Z]\d\d[A-Z][A-Z0-9]{11}\b/g) ?? [];
+    if (
+      cups.length !== 1 ||
+      cups[0] !== confirmedCup(cig) ||
+      !/\bC\.?U\.?P[.:\s-]+[A-Z]\d\d[A-Z][A-Z0-9]{11}\b/.test(t)
+    )
+      return;
+  }
   if (
     marks?.length !== 1 ||
     !validCode(cig) ||
@@ -232,7 +274,25 @@ export function mergeObserved(prior, observedAt, active) {
     return prior;
   return { schemaVersion, observedAt, officialUrl: OFFICIAL_URL, records };
 }
-export async function collect(prior, fetcher = fetch, now = () => new Date()) {
+// A separate review signal only. Never change the published projection.
+export function cupSignal(text) {
+  const title = text.normalize("NFKC").toUpperCase();
+  const labels = title.match(/\bC\.?U\.?P\b/g) ?? [];
+  if (!labels.length) return null;
+  const code = title.match(/\bC\.?U\.?P[.:\s-]+([A-Z]\d{2}[A-Z]\d{11})\b/)?.[1];
+  return labels.length === 1 &&
+    code &&
+    title.match(/\b[A-Z]\d{2}[A-Z][A-Z0-9]{11}\b/g)?.length === 1
+    ? code
+    : "ambiguous";
+}
+
+export async function collect(
+  prior,
+  fetcher = fetch,
+  now = () => new Date(),
+  signals,
+) {
   // Reuse all transport, identity, live-window and pagination checks. Only
   // consume the CSV after acquire has accepted the entire response.
   const chunks = [];
@@ -262,7 +322,13 @@ export async function collect(prior, fetcher = fetch, now = () => new Date()) {
   const csv = new TextDecoder("utf-8", { fatal: true }).decode(
     Buffer.concat(chunks),
   );
-  const records = parseCsv(csv).map(projectDetermination).filter(Boolean);
+  const records = [];
+  for (const row of parseCsv(csv)) {
+    const act = projectDetermination(row);
+    if (!act) continue;
+    records.push(act);
+    signals?.set(act.publicationNumber, cupSignal(row[2]));
+  }
   return mergeObserved(prior, observed.observedAt, records);
 }
 async function run() {

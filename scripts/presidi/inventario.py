@@ -22,7 +22,7 @@ GRIGLIA = next(f["url"] for f in r.FONTI if f["id"] == "4893")
 BASE = GRIGLIA.split("/igrid/")[0]
 MESI = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
 OGGETTO = re.compile(r"elenco beni confiscati aggiornato a ([a-z]+) (20[0-9]{2})")
-CAMPI = {"ap-sottocategoria", "ap-oggetto", "ap-stato", "ap-numeroAllegati", "ap-dataPubblicazione"}
+CAMPI = {"ap-dataAtto", "ap-numeroAtto", "ap-sottocategoria", "ap-oggetto", "ap-stato", "ap-numeroAllegati", "ap-dataPubblicazione"}
 
 
 class Pagina(r.Pagina):
@@ -31,6 +31,7 @@ class Pagina(r.Pagina):
     def __init__(self, html):
         self.pubblicazioni = []
         self.righe_indice = []
+        self.bdncp = {}
         self.campi = {}
         self.campo = self.riga = self.cella = None
         super().__init__(html)
@@ -47,6 +48,8 @@ class Pagina(r.Pagina):
             self.colonne, self.link = [], []
         if tag == "td" and (self.campo or self.riga):
             self.cella = []
+        if tag == "a" and self.riga and "anticorruzione.it/" in (a.get("href") or ""):
+            self.bdncp.setdefault(self.riga, []).append(a["href"])
         if tag == "a" and self.riga and "master-detail-list-link-a" in classi:
             self.link.append(a.get("href"))
 

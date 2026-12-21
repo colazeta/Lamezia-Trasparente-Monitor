@@ -365,7 +365,8 @@
     "limite": "La data riguarda la rettifica pubblicata. Distinguere gli incarichi professionali da quelli dirigenziali. L’inserimento in elenco non attesta un incarico o una verifica conclusa.",
     "osservata": "2026-12-13",
     "tipo": "documento",
-    "livello": "avviso"
+    "livello": "avviso",
+    "copia": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/servizi-sociali/long-list-2026/manifestazione-di-interesse-assistenti-sociali-e-mediatori.pdf#page=11"
   },
   {
     "scheda": "ORG-03",
@@ -410,7 +411,8 @@
     "tipo": "documento",
     "osservata": "2026-12-13",
     "livello": "decisione",
-    "passaggio": "elenco-235"
+    "passaggio": "elenco-235",
+    "copia": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/3458/allegati/avvocatura/copia_attoesecutivo_n_235_prop_2026_407_1.pdf#page=2"
   },
   {
     "scheda": "GOV-02",
@@ -491,5 +493,71 @@
     "osservata": "2026-12-13",
     "livello": "resoconto",
     "passaggio": "controlli-dichiarati"
+  },
+  {
+    "scheda": "APP-08",
+    "titolo": "Gara delegata 318 · R.G. 1817/2026, pp. 4–8",
+    "url": "https://cmdrc.tuttogare.it/allegati/open.php?codice=3574&filename=bGFtZXppYS10LXNpcHJpb21pLTItbG90dGktZGV0LWFnZ2l1ZGljLi1yLmctbi4xODcxLTIwMjYucGRm&sourceID=334&sourceType=Z2FyZS1wdWJsaWM=&general_connection=1#page=4",
+    "data": "2026-05-25",
+    "fatto": "Il provvedimento distingue la proposta del 21/04/2026 dalla decisione del 25/05/2026.",
+    "limite": "Le date si riferiscono a fasi della gara. Restano da riconciliare i campi trasmessi ad ANAC.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "decisione"
+  },
+  {
+    "scheda": "APP-08",
+    "titolo": "Gara delegata 309 · R.G. 2692/2026, pp. 7–12",
+    "url": "https://cmdrc.tuttogare.it/allegati/open.php?codice=4047&filename=ZXN0cmF0dG8tZGV0ZXJtaW5hLWFnZ2l1ZC1lZmYtbGFtZXppYS0zLWxvdHRpLXJnLi1uLi0yNjkyLTIwMjYucGRm&sourceID=323&sourceType=Z2FyZS1wdWJsaWM=&general_connection=1#page=7",
+    "data": "2026-08-07",
+    "fatto": "Il provvedimento distingue la proposta del 09/06/2026 dalla decisione del 07/08/2026.",
+    "limite": "Le date si riferiscono a fasi della gara. Restano da riconciliare i campi trasmessi ad ANAC.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "decisione"
+  },
+  {
+    "scheda": "APP-08",
+    "titolo": "Gara delegata 7 · R.G. 4327/2024, pp. 4–5",
+    "url": "https://cmdrc.tuttogare.it/allegati/open.php?codice=2871&filename=ZXN0cmF0dG8tZGV0ZXJtaW5hLWFnZ2l1ZGljYXppb25lLWVmZmljYWNlLXJnLi00MzI3LTIwMjQucGRm&sourceID=7&sourceType=Z2FyZS1wdWJsaWM=&general_connection=1#page=4",
+    "data": "2024-12-18",
+    "fatto": "Il provvedimento distingue la proposta del 18/11/2024 dalla decisione del 18/12/2024.",
+    "limite": "Le date si riferiscono a fasi della gara. Restano da riconciliare i campi trasmessi ad ANAC.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "decisione"
+  },
+  {
+    "scheda": "URB-03",
+    "titolo": "Giunta n. 216/2026 · schema di convenzione, pp. 4–6",
+    "url": "/data/public/albo/documents/2026/b02f6768f54f8a9096b21adc7ce1f434bf69ae455dfce05d7124f0e9568b5908.pdf#page=4",
+    "data": "2026-08-24",
+    "fatto": "La Giunta approva lo schema. La delibera prevede il completamento con i dati del frazionamento e la planimetria delle aree da cedere.",
+    "limite": "Restano da verificare stipula, scadenze ed effettiva cessione. Nessun termine è desunto dalla sola approvazione.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "decisione"
+  },
+  {
+    "scheda": "SPL-03",
+    "titolo": "Servizi cimiteriali · ricognizione allegata al Consiglio n. 169, p. 38",
+    "url": "https://trasparenza.tinnvision.cloud/traspamm/documenti/00301390795/2025/135/DOC_2025_135_Razionalizzazione_delle_partecipate_e_Relazione_spl_anno_2023.pdf#page=38",
+    "data": "2024-12-31",
+    "fatto": "La ricognizione segnala carenze strutturali e richiama l’indirizzo del DUP n. 8 del 22 aprile 2024 per la continuità del servizio durante la valutazione della proposta.",
+    "limite": "Fonte storica indicizzata, collegamento instabile. L’indirizzo gestionale non documenta un piano correttivo con scadenze, la sua attuazione o la situazione attuale.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "resoconto"
+  },
+  {
+    "scheda": "GOV-02",
+    "titolo": "PIAO 2026–2028 · rinvio nell’avviso di progressione, p. 1",
+    "url": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/pas?p_p_id=jcitygovalbosoggetti_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=pop_up&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&_jcitygovalbosoggetti_WAR_jcitygovalbiportlet_downloadSigned=false&_jcitygovalbosoggetti_WAR_jcitygovalbiportlet_id=739553&_jcitygovalbosoggetti_WAR_jcitygovalbiportlet_action=mostraLista&_jcitygovalbosoggetti_WAR_jcitygovalbiportlet_fromAction=eseguiFiltro#page=1",
+    "data": "2026-11-19",
+    "fatto": "L’avviso richiama la delibera di Giunta n. 241 del 30 settembre 2026 e l’allegato sul fabbisogno di personale.",
+    "limite": "Il richiamo al piano non rende verificabile la mappa dei processi a rischio.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "richiamo"
   }
 ]
