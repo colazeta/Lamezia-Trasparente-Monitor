@@ -133,3 +133,18 @@
   .gm-print-key { display: block; font-style: italic; }
   .gm-print-key::before { content: "Soluzione · "; font-weight: bold; }
 }
+
+.gm-definition { border-left: 2px solid var(--rust); padding-left: 1rem; margin: .5rem 0; }
+.gm-definition summary { font: bold 1.08rem Georgia,serif; }
+.gm-definition p { margin: .25rem 0 .75rem; }
+@media screen and (max-width: 600px) {
+  .gm-layout table, .gm-layout tbody { display: block; }
+  .gm-layout thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gm-layout tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-top: 1px solid var(--ink); }
+  .gm-layout tbody th, .gm-layout tbody td { border: 0; padding: .65rem .5rem; }
+  .gm-layout tbody th { font-size: 1.12rem; }
+  .gm-layout tbody td { font-size: 1rem; }
+  .gm-layout tbody .gm-note { grid-column: 1 / -1; font-size: .92rem; padding: .4rem .5rem .85rem; }
+  .gm-note br { display: none; }
+  .gm-note a { display: inline-block; margin-left: .5rem; padding-block: .2rem; }
+}

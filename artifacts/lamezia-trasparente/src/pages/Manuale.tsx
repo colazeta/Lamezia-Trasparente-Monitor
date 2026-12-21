@@ -21,6 +21,10 @@ const topics = chapters.flatMap((c, i) => c.sections.map((s, j) => ({
   ...s, ref: (i + 1) + "." + (j + 1),
 })));
 const examples = topics.flatMap(t => t.examples);
+const terms = manual.glossary.map(([word, definition, ref]) => ({ word, definition, ref }));
+const termsFor = (id: string) => terms.filter(term => term.ref === id);
+const workshopText = (unit: typeof chapters[number]["workshop"]) =>
+  unit ? normalize([unit.title, unit.analysis, unit.question, unit.answer, ...unit.forms].join(" ")) : "";
 function Reference({ id }: { id: string }) {
   return <a href={"#" + anchor(id)}>§ {id} · {topics.find(t => t.ref === id)?.title}</a>;
 }
@@ -57,13 +61,14 @@ export function Manuale() {
   const [query, setQuery] = useState("");
   const q = normalize(query.trim());
   const results = chapters.map((chapter, i) => ({
-    ...chapter, i,
+    ...chapter, i, showWorkshop: !q || workshopText(chapter.workshop).includes(q),
     sections: chapter.sections.map((s, j) => ({ ...s, j })).filter(s =>
-      normalize([chapter.title, chapter.lead, chapter.summary, ...Object.values(chapter.workshop ?? {}).flat(), s.title, s.text,
+      normalize([chapter.title, chapter.lead, chapter.summary, s.title, s.text,
+        ...termsFor((i + 1) + "." + (s.j + 1)).flatMap(t => [t.word, t.definition]),
         ...s.examples.flatMap(e => [e.form, e.it, e.note, sources[e.ref as keyof typeof sources].area])
       ].join(" ")).includes(q)
     )
-  })).filter(c => c.sections.length);
+  })).filter(c => c.sections.length || c.showWorkshop);
 
   return (
     <div className="gm-layout">
@@ -77,9 +82,9 @@ export function Manuale() {
         <div id="gm-chapters" className={expanded || q ? "" : "gm-folded"}>
         <ol>
           {results.map((c, index) => <li key={c.id}>{results[index - 1]?.part !== c.part && <strong>{c.part}</strong>}<a href={"#cap-" + c.id}><span>{number(c.i)}</span>{c.title}</a>
-            <details><summary>Paragrafi del capitolo {c.i + 1}</summary>
+            {c.sections.length > 0 && <details><summary>Paragrafi del capitolo {c.i + 1}</summary>
               {c.sections.map(s => <Reference key={s.j} id={(c.i + 1) + "." + (s.j + 1)} />)}
-            </details></li>)}
+            </details>}</li>)}
         </ol>
         {!q && <><a href="#dubbi">Dubbi frequenti</a><a href="#forme">Indice analitico delle forme</a><a href="#glossario">Glossario grammaticale</a></>}
         <a href="#bibliografia">Fonti e riferimenti</a>
@@ -106,19 +111,28 @@ export function Manuale() {
               <section key={s.title} id={anchor((c.i + 1) + "." + (s.j + 1))}>
                 <h3><span><a href={"#" + anchor((c.i + 1) + "." + (s.j + 1))}>§ {c.i + 1}.{s.j + 1}</a></span> {s.title}</h3>
                 <p>{s.text}</p>
-                <table aria-label={s.title}>
-                  <thead><tr><th scope="col">Forma</th><th scope="col">Italiano</th><th scope="col">Analisi e fonte</th></tr></thead>
-                  <tbody>{s.examples.map(e => {
+                <table role="table" aria-label={s.title}>
+                  <thead role="rowgroup"><tr role="row">
+                    <th role="columnheader" scope="col">Forma</th>
+                    <th role="columnheader" scope="col">Italiano</th>
+                    <th role="columnheader" scope="col">Analisi e fonte</th>
+                  </tr></thead>
+                  <tbody role="rowgroup">{s.examples.map(e => {
                     const source = sources[e.ref as keyof typeof sources];
-                    return <tr key={e.form}>
-                      <th scope="row"><i>{e.form}</i></th><td>{e.it}</td>
-                      <td>{e.note}<br /><a href={"#fonte-" + e.ref} title={source.credit}>{source.area} · {e.ref}</a></td>
+                    return <tr role="row" key={e.form}>
+                      <th role="rowheader" scope="row"><i>{e.form}</i></th><td role="cell">{e.it}</td>
+                      <td role="cell" className="gm-note">{e.note}<br /><a href={"#fonte-" + e.ref} title={source.credit}>{source.area} · {e.ref}</a></td>
                     </tr>;
                   })}</tbody>
                 </table>
+                {termsFor((c.i + 1) + "." + (s.j + 1)).map(t =>
+                  <details key={t.word} className="gm-definition" open={!!q && normalize(t.word + " " + t.definition).includes(q)}>
+                    <summary>{t.word}</summary><p>{t.definition}</p>
+                  </details>
+                )}
               </section>
             ))}
-            {(!q || normalize(Object.values(c.workshop ?? {}).flat().join(" ")).includes(q)) &&
+            {c.showWorkshop &&
               <div id={"analisi-" + c.id}><Workshop unit={c.workshop} filtered={!!q} /></div>}
             <footer><a href="#indice">↑ Indice</a><a href={"/grammatica/?lezione=" + c.id}>Esercizio sul capitolo →</a></footer>
           </article>

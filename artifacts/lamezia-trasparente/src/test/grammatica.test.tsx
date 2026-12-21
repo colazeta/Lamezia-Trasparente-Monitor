@@ -74,3 +74,18 @@ it("collega ogni analisi agli esempi, al ripasso e alla soluzione", () => {
   expect(screen.getAllByRole("article")).toHaveLength(1);
   expect(document.getElementById("analisi-passato")).toBeTruthy();
 });
+
+it("rende consultabili le definizioni nei paragrafi e nella ricerca", () => {
+  render(<Grammatica />);
+  for (const [word, definition, ref] of manual.glossary) {
+    const section = document.getElementById("par-" + ref.replace(".", "-"));
+    const notes = Array.from(section?.querySelectorAll(".gm-definition") ?? []);
+    expect(notes.some(note => note.textContent === word + definition)).toBe(true);
+  }
+  const input = screen.getByRole("searchbox");
+  fireEvent.change(input, { target: { value: "insieme ordinato" } });
+  expect(document.querySelector(".gm-definition[open] summary")?.textContent).toBe("Paradigma");
+  fireEvent.change(input, { target: { value: "quale azione viene prima" } });
+  expect(screen.queryAllByRole("table")).toHaveLength(0);
+  expect(document.querySelector("#analisi-passato")).toBeTruthy();
+});

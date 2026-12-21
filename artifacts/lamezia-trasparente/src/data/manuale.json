@@ -170,7 +170,7 @@
           "pàrra",
           "parràva"
         ],
-        "analysis": "Leggi scandendo le sillabe. In pàr-ra senti più forte la prima, in par-rà-va la seconda. Ora conta dalla fine. In entrambi i casi la sillaba tonica è la penultima. Le due parole sono piane.",
+        "analysis": "Dividi le parole in sillabe, pàr-ra e par-rà-va. Contando da sinistra, l’accento cade prima sulla prima sillaba e poi sulla seconda. Ora conta dalla fine. In entrambi i casi la sillaba tonica è la penultima. Per questo le due parole si chiamano piane.",
         "question": "In u miadicu e ’u gattu, che cosa cambia nella scrittura dell’articolo? Cambia anche il numero?",
         "answer": "Solo il secondo articolo ha l’apostrofo. Entrambi accompagnano un nome maschile singolare. Per riconoscere il numero, guarda il gruppo intero.",
         "review": "1.3",
@@ -270,8 +270,8 @@
           "i surici"
         ],
         "analysis": "Copri la traduzione e separa la prima parola dal nome. ’Na introduce una candela senza identificarla. I presenta i topi come un gruppo identificabile. Nel primo caso l’articolo è indeterminativo e singolare, nel secondo determinativo e plurale.",
-        "question": "Dividi A gallina e la vozza in articolo e nome. Quale tratto hanno in comune i due articoli?",
-        "answer": "A e la sono determinativi femminili singolari. Le troviamo nello stesso detto. La differenza di grafia, da sola, non basta per attribuirle a due località diverse.",
+        "question": "Dividi A gallina e la vozza in articolo e nome. Quali caratteristiche hanno in comune i due articoli?",
+        "answer": "A e la sono articoli determinativi femminili singolari. Compaiono nello stesso detto sambiasino. Sarebbe quindi un errore assegnare una forma a Nicastro e l’altra a Sambiase sulla sola base di questi esempi.",
         "review": "2.1",
         "related": "3.1"
       }
@@ -306,8 +306,8 @@
           ]
         },
         {
-          "title": "Il plurale senza articolo",
-          "text": "Il numerale può introdurre il nome senza articolo. Il plurale si riconosce anche dalla relazione con il verbo. In ciantu fhigghj il gruppo vale «cento figli» sia quando riceve l’azione sia quando la compie. Solo nel secondo caso determina la persona e il numero del verbo.",
+          "title": "Il plurale con e senza articolo",
+          "text": "In ciantu fhigghj il numerale «cento» basta a indicare che i figli sono più di uno. In i surici abballanu il plurale è segnalato sia dall’articolo i sia dal verbo abballanu. Nel proverbio della madre, ciantu fhigghj compare due volte. Prima è il complemento oggetto, poi è il soggetto. Solo in questo secondo caso il verbo concorda con fhigghj.",
           "examples": [
             {
               "form": "ciantu fhigghj",
@@ -368,7 +368,7 @@
           "la vozza",
           "vozza chjina"
         ],
-        "analysis": "Parti da la. L’articolo ti dice che vozza è femminile. Accosta poi chjina al nome che descrive. L’aggettivo è femminile singolare perché concorda con vozza. Traducendo, anche l’aggettivo passa al maschile insieme a «gozzo».",
+        "analysis": "In la vozza, l’articolo la segnala che il nome è femminile. In vozza chjina anche l’aggettivo è femminile singolare. Traducendo vozza con il maschile «gozzo», cambia anche la forma dell’aggettivo italiano, «pieno».",
         "question": "In ’A gatta presciarola e ’U bisugnusu è prisuntusu, quale qualità viene attribuita attraverso un verbo?",
         "answer": "Prisuntusu. La copula è collega la qualità al soggetto. Presciarola accompagna direttamente gatta e fa parte dello stesso gruppo nominale.",
         "review": "3.3",
@@ -474,7 +474,7 @@
       "part": "II · Morfologia nominale",
       "summary": "Particelle a, ti, si, nda, ndi · dimostrativi chistu, chillu",
       "workshop": {
-        "title": "La stessa parola può avere due funzioni?",
+        "title": "Come distinguere l’articolo a dal pronome a?",
         "forms": [
           "A serpa",
           "a cacci"
@@ -615,12 +615,12 @@
       "part": "III · Morfologia verbale",
       "summary": "Presente -a / -anu · essere · infinito · participio · imperativo",
       "workshop": {
-        "title": "Come si passa da uno a molti?",
+        "title": "Perché il verbo passa dal singolare al plurale?",
         "forms": [
           "guverna",
           "guvernanu"
         ],
-        "analysis": "Isola la parte che rimane uguale, guvern-. Restano due desinenze. Con -a il soggetto è la madre, con -anu sono i figli. Per scegliere la forma conta chi compie l’azione, anche quando il nome più vicino al verbo indica chi la riceve.",
+        "analysis": "Separa la parte comune guvern- dalle desinenze -a e -anu. Nel primo caso il soggetto è ’na mamma, nel secondo è ciantu fhigghj. Il verbo concorda con il soggetto. Perciò, quando una sola madre accudisce cento figli, il verbo rimane al singolare.",
         "question": "In po’ muriri quale delle due parole è all’infinito? Da quale ricavi la persona?",
         "answer": "Muriri è l’infinito. Po’ corrisponde a «può» e indica la terza persona singolare. I due verbi insieme esprimono un solo predicato.",
         "review": "5.3",
@@ -634,7 +634,7 @@
       "sections": [
         {
           "title": "Imperfetto e passato remoto",
-          "text": "Nel racconto di Borelli una persona sta parlando. Il narratore a un certo punto si fa coraggio. Il primo verbo mette a fuoco ciò che era in corso, il secondo introduce un fatto che fa avanzare il racconto. Anche un evento lungo può essere presentato come concluso.",
+          "text": "Nel racconto di Borelli una persona sta parlando. Il narratore a un certo punto si fa coraggio. Il primo verbo mette a fuoco ciò che era in corso, il secondo introduce un fatto che fa avanzare il racconto. Anche un evento lungo può essere presentato come concluso. Le grafie fhìci e fhici provengono da testi diversi. Per riconoscere la persona del verbo occorre leggere il contesto. La sola presenza o assenza dell’accento scritto non permette di distinguerle.",
           "examples": [
             {
               "form": "parràva",
@@ -767,8 +767,8 @@
           ]
         },
         {
-          "title": "Avverbi correlativi di tempo",
-          "text": "Due avverbi possono richiamarsi tra loro. Nel detto sul mercante e sul maiale, tandu rinvia a un momento che viene precisato soltanto dopo, nella proposizione introdotta da quandu. La traduzione «allora… quando…» conserva il rapporto tra le due parti.",
+          "title": "La coppia tandu e quandu",
+          "text": "Nel detto sul mercante e sul maiale, tandu anticipa un momento che viene precisato soltanto dopo. Quale momento? Lo dice la subordinata introdotta da quandu. Nella traduzione «allora… quando…», «allora» è un avverbio e «quando» introduce la frase temporale.",
           "examples": [
             {
               "form": "tandu",
@@ -863,7 +863,7 @@
       "part": "IV · Parti invariabili",
       "summary": "Forme semplici ccu, senza, di · forme articolate allu, alla, alli",
       "workshop": {
-        "title": "Quando c’è anche l’articolo?",
+        "title": "Come si distingue la preposizione dall’articolo?",
         "forms": [
           "Ccu llu gallu",
           "senza gallu"
@@ -917,7 +917,7 @@
             {
               "form": "malu signu",
               "it": "brutto segno",
-              "note": "Conseguenza implicita",
+              "note": "Conseguenza espressa senza copula",
               "ref": "S"
             }
           ]
@@ -942,7 +942,7 @@
         },
         {
           "title": "Analisi del periodo, un esempio completo",
-          "text": "Quandu ’u gattu un c’è, i surici abballanu. La prima parte colloca la seconda nel tempo. La virgola segna il confine tra due proposizioni. Il soggetto della subordinata è singolare. Quello della principale è plurale. La negazione un riguarda la presenza del gatto, non il ballo dei topi.",
+          "text": "Quandu ’u gattu un c’è, i surici abballanu. Per ricostruire il periodo parti dai due predicati. Il primo, un c’è, nega la presenza del gatto. Il secondo, abballanu, dice che cosa fanno i topi. Quandu introduce la proposizione che indica quando si svolge l’azione della principale. La virgola separa le due proposizioni.",
           "examples": [
             {
               "form": "Quandu ’u gattu un c’è",
@@ -967,7 +967,7 @@
           "Quandu ’u gattu un c’è",
           "i surici abballanu"
         ],
-        "analysis": "Parti dalla frase che può stare da sola. I topi ballano. Ora chiedi «quando?». Risponde tutta la parte introdotta da Quandu. È una subordinata temporale. Nell’ordine del proverbio viene per prima, ma dipende dalla proposizione che la segue.",
+        "analysis": "Parti da «i topi ballano». La frase ha senso anche da sola. Ora chiedi «quando ballano?». Risponde tutta la parte introdotta da Quandu. È una subordinata temporale. Nell’ordine del proverbio viene per prima, ma dipende dalla proposizione che la segue.",
         "question": "Nel detto Anzina ca u miadicu studia, u malatu si nda va, trova il soggetto di ciascun verbo e individua la principale.",
         "answer": "Il medico è il soggetto di studia. Il malato è il soggetto di va. La principale è u malatu si nda va. La temporale introdotta da Anzina ca presenta l’azione contemporanea del medico.",
         "review": "9.1",
@@ -977,9 +977,19 @@
   ],
   "glossary": [
     [
+      "Accordo",
+      "Corrispondenza tra le forme di parole collegate, per esempio nel genere e nel numero tra nome e aggettivo.",
+      "3.1"
+    ],
+    [
       "Antecedente",
       "Nome o pronome a cui si riferisce una relativa.",
       "9.1"
+    ],
+    [
+      "Attributo",
+      "Aggettivo che accompagna direttamente un nome per precisarne una caratteristica.",
+      "3.3"
     ],
     [
       "Ausiliare",
@@ -990,6 +1000,16 @@
       "Clitico",
       "Parola priva di accento autonomo che si appoggia a un’altra parola.",
       "4.2"
+    ],
+    [
+      "Complemento oggetto",
+      "Elemento che dipende direttamente da un verbo transitivo. Nel primo esempio sulla madre indica chi riceve le cure.",
+      "3.2"
+    ],
+    [
+      "Congiunzione",
+      "Parola che collega elementi della frase o intere proposizioni. Ma introduce un contrasto.",
+      "9.3"
     ],
     [
       "Copula",
@@ -1007,8 +1027,23 @@
       "9.2"
     ],
     [
+      "Infinito",
+      "Forma del verbo che non indica la persona né il numero del soggetto.",
+      "5.3"
+    ],
+    [
       "Paradigma",
       "Insieme ordinato delle forme di una stessa parola.",
+      "5.2"
+    ],
+    [
+      "Participio passato",
+      "Forma verbale che, insieme all’ausiliare, permette di costruire tempi come il passato prossimo.",
+      "5.4"
+    ],
+    [
+      "Persona",
+      "Categoria che distingue chi parla, chi ascolta e ciò di cui si parla. Si distingue tra singolare e plurale.",
       "5.2"
     ],
     [
@@ -1017,9 +1052,24 @@
       "9.4"
     ],
     [
+      "Proposizione principale",
+      "Proposizione che non dipende sintatticamente da un’altra. Può trovarsi anche alla fine del periodo.",
+      "9.4"
+    ],
+    [
       "Sillaba tonica",
       "Sillaba su cui cade l’accento della parola.",
       "1.1"
+    ],
+    [
+      "Soggetto",
+      "Elemento con cui il verbo di modo finito concorda per persona e numero. Può essere sottinteso.",
+      "5.1"
+    ],
+    [
+      "Subordinata temporale",
+      "Proposizione dipendente che colloca nel tempo il fatto espresso nella reggente.",
+      "9.4"
     ]
   ]
 }
