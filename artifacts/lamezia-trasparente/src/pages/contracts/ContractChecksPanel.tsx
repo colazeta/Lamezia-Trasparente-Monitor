@@ -45,7 +45,8 @@ export function ContractChecks({ journeys, refs, visible }: {
     return { cig, id:j.id, title:j.headline || titles.get(j.id) || cig,
       cup:j.cup, day:ref?.publication, cpv:ref?.cpvCode, lot:ref?.tender,
       tenderId:ref?.tenderId, framework:ref?.frameworkCig, procedure:ref?.procedure,
-      issues:ref?.discrepancies, bidders:j.tenderers, excluded:j.withheld || isCancelled(j) };
+      issues:ref?.discrepancies,
+      procedureOutcome:j.outcome, bidders:j.tenderers, excluded:j.withheld || isCancelled(j) };
   }), new Set(titles.keys()));
   const [picked, pick] = useState<number>();
   const current = picked ?? Math.max(0, rules.findIndex(r => r.hits.length));

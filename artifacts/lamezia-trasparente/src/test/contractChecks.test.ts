@@ -7,6 +7,15 @@ function row(id: number): Evidence {
 }
 const run = (rows: Evidence[]) => analyseContracts(rows, new Set([1]));
 describe("Verifiche dei contratti", () => {
+  it("distinguishes procedure cancellation from CIG status and unsuccessful tenders", () => {
+    for (const procedureOutcome of ["ANNULLATA", "REVOCATA", "ANNULLATA/REVOCATA"]) {
+      const result = run([{...row(1),procedureOutcome},row(2)]);
+      expect(result[0]!.hits[0]!.note).toContain(procedureOutcome);
+      expect(result[1]!.count).toBe(0);
+    }
+    for (const procedureOutcome of ["DESERTA", "NON AGGIUDICATA", null])
+      expect(run([{...row(1),excluded:true,procedureOutcome}])[0]!.hits.length).toBe(0);
+  });
   it("uses other CIGs outside the selection within 30 days", () => {
     expect(run([row(1),{...row(2),day:"2026-03-31"}])[1]!.hits.length).toBe(1);
     for(const patch of [{day:"2026-04-01"},{cup:null},{excluded:true},{framework:"X"},{tenderId:"1"},{issues:["CUP"]}])
