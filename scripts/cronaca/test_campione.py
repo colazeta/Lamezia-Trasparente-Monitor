@@ -77,6 +77,13 @@ class Scoperta(unittest.TestCase):
             self.assertTrue(r["supplemento"])
         self.assertFalse(esamina("Lamezia, bando alloggi e case popolari")["supplemento"])
         self.assertFalse(esamina("Terreno demaniale sequestrato a Tropea")["supplemento"])
+        self.assertFalse(esamina("Lamezia, nuova cartuccia per stampante")["supplemento"])
+        self.assertFalse(esamina("Lamezia, dibattito sui prodotti non a norma")["supplemento"])
+        self.assertEqual(esamina("Sambiase, sequestro di una cartuccia calibro 12")["supplemento"],
+                         "verifica_munizione")
+        self.assertEqual(esamina("S. Eufemia, reflui fognari nel torrente")["supplemento"],
+                         "verifica_reflui")
+        self.assertEqual(esamina("Lamezia, sequestrati prodotti non sicuri")["coda"], "contesto")
 
     def test_esclusi_validi_non_contano_come_selezioni(self):
         righe = [esempio("Lamezia, in fiamme"), esempio("Risultati sportivi", 2),

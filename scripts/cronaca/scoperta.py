@@ -6,7 +6,7 @@ from registro import LUOGO, REGOLE, indice
 
 LESSICO = "lt-2026-12-21.1"
 GEOGRAFIA = "lt-2026-12-21.1"
-SUPPLEMENTO = "lt-2026-12-21.2"
+SUPPLEMENTO = "lt-2026-12-21.3"
 
 
 def termini(pattern):
@@ -42,6 +42,10 @@ CONTROLLO = termini(r"denunc\w*|sequestr\w*|abusiv\w*|illecit\w*")
 OCCUPAZIONE = termini(r"occupat[ioae] abusivamente|(?:evitare|impedire) (?:le )?occupazioni")
 DEMANIO = termini(r"(?:terreno|area|suolo) demaniale|demanio marittimo")
 ALLOGGI = termini(r"alloggi|case popolari|aterp|abitazioni")
+REFLUI = termini(r"reflui fognari|fuoriuscita di liquami")
+PRODOTTI = termini(r"(?:prodotti|articoli) non (?:sicuri|a norma)")
+CARTUCCIA = termini(r"cartuccia")
+ARMA = termini(r"calibro|munizione|proiettile|controlli in aeroporto")
 ESITO = termini(r"assolt[ioae]|assoluzion[ei]|prosciolt\w*|archiviazion[ei]|"
                 r"annullat[oaie] (?:il |la )?(?:sequestro|condanna|misura)|ingiusta detenzione")
 PROCEDURA = termini(r"indagat\w*|arrest\w*|perquisizion\w*|rinvi\w* a giudizio|"
@@ -95,7 +99,7 @@ def traccia(r, host, mese, pagina, segnale):
 
     if canale == "esclusa":
         coda = "residuo"
-    elif esito or "antefatto" in avvisi or canale == "esito":
+    elif esito or "antefatto" in avvisi:
         coda = "sviluppi"
     elif "contesto" in avvisi:
         coda = "contesto"
@@ -122,8 +126,14 @@ def traccia(r, host, mese, pagina, segnale):
             supplemento = "verifica_demanio"
         elif OCCUPAZIONE.search(testo) and (ALLOGGI.search(testo) or CONTROLLO.search(testo)):
             supplemento = "verifica_occupazione"
+        elif REFLUI.search(testo):
+            supplemento = "verifica_reflui"
+        elif CARTUCCIA.search(testo) and ARMA.search(testo) and CONTROLLO.search(testo):
+            supplemento = "verifica_munizione"
+        elif PRODOTTI.search(testo) and CONTROLLO.search(testo):
+            supplemento = "verifica_prodotti"
         if supplemento:
-            coda = "verifica_luogo"
+            coda = "contesto" if supplemento == "verifica_prodotti" else "verifica_luogo"
 
     link = r["link"]
     base = indice(dict(url=link, pubblicata=r["date"][:10],
