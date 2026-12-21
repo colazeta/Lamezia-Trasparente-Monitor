@@ -86,3 +86,27 @@ it("trova i racconti anche dai dettagli del contesto", () => {
   expect(screen.getAllByRole("article")).toHaveLength(1);
   expect(screen.getByText("Scheria era qui?")).toBeTruthy();
 });
+
+it("accompagna la lettura attraverso l’intera raccolta", () => {
+  render(<Leggende />);
+  fireEvent.click(screen.getByText("Inizia il viaggio"));
+  for (const [index, s] of stories.entries()) {
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(s.title);
+    const paragraphs = screen
+      .getByRole("article")
+      .querySelectorAll(".lt-body p");
+    expect(Array.from(paragraphs, (p) => p.textContent)).toEqual(s.story);
+    expect(s.onward.id).toBe(stories[(index + 1) % stories.length].id);
+    fireEvent.click(screen.getByText(s.onward.lead));
+  }
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+    stories[0].title,
+  );
+});
+it("non anticipa una leggenda fuori dalla zona scelta", () => {
+  history.replaceState(null, "", "/leggende/?area=nicastro&storia=ingrid");
+  render(<Leggende />);
+  const next = screen.getByRole("link", { name: /Torna all’inizio/ });
+  expect(next.getAttribute("href")).toContain("storia=canne");
+  expect(next.textContent).not.toContain("Sambiase");
+});
