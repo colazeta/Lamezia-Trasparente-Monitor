@@ -71,9 +71,10 @@ function EditorialNote() {
     <details>
       <summary>Fonti e illustrazioni</summary>
       <p>
-        Raccolta parziale. Le sintesi seguono le versioni citate in ogni scheda.
-        Le interpretazioni sono ipotesi degli autori. Le illustrazioni sono di
-        fantasia, generate con IA.
+        Raccolta parziale. I racconti sono riscritture redazionali delle
+        versioni citate. Le scene immaginate e i raccordi fra le storie sono
+        scelte narrative. Le interpretazioni sono ipotesi degli autori. Le
+        illustrazioni sono di fantasia, generate con IA.
       </p>
     </details>
   );
@@ -154,7 +155,7 @@ export function Leggende() {
         s.title,
         s.genre,
         s.place,
-        s.story,
+        ...s.story,
         zones[s.zone].name,
         s.credit,
         s.context.heading,
@@ -196,7 +197,9 @@ export function Leggende() {
         <article>
           <Print id={selected.id} />
           <div>
-            <p className="lt-kind">{selected.genre}</p>
+            <p className="lt-kind">
+              {selected.genre} · {list.indexOf(selected) + 1} di {list.length}
+            </p>
             <h1 ref={reader} tabIndex={-1}>
               {selected.title}
             </h1>
@@ -212,7 +215,11 @@ export function Leggende() {
               <MapPin size={16} />
               {selected.place} · {labels[selected.zone]}
             </Link>
-            <p className="lt-body">{selected.story}</p>
+            <div className="lt-body">
+              {selected.story.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
             <a className="lt-credit" href={selected.url}>
               Fonte · {selected.credit}&nbsp;
               <ArrowUpRight size={15} />
@@ -234,16 +241,28 @@ export function Leggende() {
             </a>
           </div>
         </section>
+        {list.length > 1 && (
+          <Link className="lt-next lt-journey" href={storyLink(next.id)}>
+            <Print id={next.id} />
+            <div>
+              <span className="lt-kind">
+                {next.id === list[0].id
+                  ? "Torna all’inizio"
+                  : "Prosegui il viaggio"}{" "}
+                · {labels[next.zone]}
+              </span>
+              {selected.onward.id === next.id && <p>{selected.onward.lead}</p>}
+              <span className="lt-destination">
+                {next.title} <ArrowRight size={19} />
+              </span>
+            </div>
+          </Link>
+        )}
         <div className="lt-foot">
           <div>
             {atlas(selected.zone)}
             <EditorialNote />
           </div>
-          {list.length > 1 && (
-            <Link className="lt-next" href={storyLink(next.id)}>
-              Continua con “{next.title}” <ArrowRight size={19} />
-            </Link>
-          )}
         </div>
       </div>
     );
@@ -258,7 +277,14 @@ export function Leggende() {
           Leggende <em>del Lametino</em>
         </h1>
         <div>
-          {stories.length} racconti <span>·</span> {keys.length} zone
+          {!q && !area && !map ? (
+            <Link className="lt-start" href={storyLink(stories[0].id)}>
+              Inizia il viaggio <ArrowRight size={17} />
+            </Link>
+          ) : null}
+          <small>
+            {stories.length} racconti <span>·</span> {keys.length} zone
+          </small>
         </div>
       </header>
       <div className="lt-tools">
