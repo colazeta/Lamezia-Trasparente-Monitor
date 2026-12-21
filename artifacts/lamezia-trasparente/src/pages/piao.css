@@ -60,26 +60,26 @@
   min-width: 0;
 }
 .pi-lead {
-  background: #123486;
-  color: #fff;
+  background: var(--coverage-highlight);
+  color: hsl(var(--coverage-text));
   border-radius: 1rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 .pi-page .pi-lead button {
-  color: #122c69;
-  background: #fff;
+  color: var(--coverage-surface);
+  background: hsl(var(--coverage-text));
   border-radius: 0.5rem;
   padding: 0.45rem 1rem;
   margin-top: 1.2rem;
   gap: 1rem;
 }
 .pi-page .pi-lead button:hover {
-  background: #dce7ff;
+  background: hsl(var(--coverage-text) / 0.88);
 }
 .pi-page .pi-lead button:focus-visible {
-  outline-color: #fff;
+  outline-color: hsl(var(--coverage-text));
 }
 .pi-eyebrow,
 .pi-body h3 {
@@ -89,7 +89,7 @@
   font-weight: 720;
 }
 .pi-eyebrow {
-  color: #cddcff;
+  color: hsl(var(--coverage-text) / 0.86);
 }
 .pi-lead h2,
 .pi-matrix h2,
@@ -100,13 +100,13 @@
   line-height: 1.16;
 }
 .pi-lead h2 {
-  color: #fff;
+  color: hsl(var(--coverage-text));
   font-size: clamp(1.65rem, 2.5vw, 2.15rem);
   margin-block: 0.75rem;
 }
 .pi-lead p {
   max-width: 51ch;
-  color: #ebf1ff;
+  color: hsl(var(--coverage-text) / 0.95);
 }
 .pi-matrix {
   display: flex;
@@ -131,25 +131,25 @@
   margin-block: 1.25rem 0.95rem;
 }
 .pi-page [data-stato="Descritto"] {
-  --pi-color: #097467;
+  --pi-color: var(--coverage-source);
 }
 .pi-page [data-stato="Programmato"] {
-  --pi-color: #2858cd;
+  --pi-color: var(--pi-blue);
 }
 .pi-page [data-stato="Da verificare"] {
-  --pi-color: #ab4b1f;
+  --pi-color: var(--coverage-gap);
 }
 .pi-page .pi-track button {
   justify-content: center;
   background: var(--pi-color);
-  color: white;
+  color: hsl(var(--background));
   font-size: 1rem;
   min-height: 4.25rem;
   border-radius: 0.45rem;
   font-variant-numeric: tabular-nums;
 }
 .pi-page .pi-track button:hover {
-  box-shadow: inset 0 0 0 3px #ffffff90;
+  box-shadow: inset 0 0 0 3px hsl(var(--coverage-text) / 0.56);
 }
 .pi-key,
 .pi-state {
@@ -173,15 +173,6 @@
   flex: none;
   border-radius: 50%;
   background: var(--pi-color);
-}
-.dark .pi-page i[data-stato="Da verificare"] {
-  --pi-color: #faa571;
-}
-.dark .pi-page i[data-stato="Descritto"] {
-  --pi-color: #69ddc9;
-}
-.dark .pi-page i[data-stato="Programmato"] {
-  --pi-color: #96baff;
 }
 .pi-switch {
   gap: 0.35rem;
