@@ -97,6 +97,26 @@ try {
     `, [section]), true, "Source link and limitation must stay visible");
   }
 
+  // Verify the canonical Open Data deep link on a real 390px touch viewport.
+  const censusPath = "/opendata?tema=population-society&dataset=lamezia-demographic-trend";
+  const censusDetails = "#istat-resident-years";
+  const censusSummary = censusDetails + " > summary";
+  await request(session + "/url", "POST", { url: app + censusPath });
+  await until("Census archive fallback and disclosure on mobile", () => has(censusSummary));
+  await checkLayout(censusSummary);
+  await tap(censusSummary);
+  await until("Definitive census row after one mobile tap", () => run(`
+    const details = document.querySelector(arguments[0]);
+    const records = [...details.querySelectorAll("tbody tr")];
+    const row = records.find(r => r.querySelector("th")?.textContent.trim() === "2026");
+    const cells = [...(row?.querySelectorAll("td") ?? [])];
+    const link = details.parentElement.querySelector('a[href="https://demo.istat.it/app/?i=D7B&a=2026&l=it"]');
+    return details.open && cells[0]?.textContent.trim() === "67.020" &&
+      cells[1]?.textContent.trim() === "Definitivo (Istat Demo)" && link?.getClientRects().length > 0 &&
+      details.scrollWidth <= details.clientWidth + 1;
+  `, [censusDetails]));
+  console.log("Mobile Chrome 390px: definitive Istat series, touch disclosure and visible proof link.");
+
   await request(`${session}/url`, "POST", { url: app + proposalPath });
   await until("Shared dossier URL", () => has(first));
   await checkLayout(first);
