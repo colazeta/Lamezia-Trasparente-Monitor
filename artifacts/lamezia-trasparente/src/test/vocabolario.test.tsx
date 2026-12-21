@@ -98,8 +98,10 @@ describe("Vocabolario lametino", () => {
       ["Proverbio", "Detto", "Modo di dire"].includes(t.genre),
     );
     expect(new Set(all.results.map((r) => r.item))).toEqual(new Set(subset));
-    expect(subset.length).toBeGreaterThanOrEqual(113);
-    expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(100);
+    expect(subset.length).toBeGreaterThanOrEqual(130);
+    expect(view("vista=proverbi&area=nicastro&genere=Proverbio").results.length).toBeGreaterThanOrEqual(18);
+    expect(view("vista=proverbi&area=nicastro&q=abballanu").selected?.id).toBe("gatto-topi");
+    expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(117);
     expect(view("vista=proverbi&genere=Proverbio&q=quintali").selected?.id).toBe("quintale-sale");
     const phrases = subset.map((t) => normalise(t.excerpt ?? ""));
     expect(new Set(phrases).size).toBe(subset.length);
@@ -126,7 +128,9 @@ describe("Vocabolario lametino", () => {
     expect(view("vista=proverbi&area=nicastro&q=miadicu").selected?.id).toBe(
       "medico",
     );
-    expect(view("vista=proverbi&area=eufemia").results).toHaveLength(0);
+    expect(new Set(view("vista=proverbi&area=eufemia").results.map((r) => r.item))).toEqual(
+      new Set(subset.filter((t) => t.area === "eufemia")),
+    );
     expect(view("vista=proverbi&area=sambiase&q=licerti").results).toHaveLength(
       0,
     );
