@@ -2,6 +2,12 @@
 
 Prima selezione del 20 dicembre 2026. La pagina pubblica `/poesie/` raccoglie versi in dialetto di autori legati al territorio e testimonianze poetiche della stampa locale. La copertura è parziale. Nessuna scheda della prima selezione documenta in modo specifico la parlata di Sant’Eufemia.
 
+## Percorsi nel sito
+
+La home e la ricerca generale aprono l’antologia e le singole schede. L’indice di ricerca usa titoli, firme, estratti e parole collegate. Il profilo di Nicastro o Sambiase nell’Atlante apre il relativo filtro. Il collegamento inverso riguarda l’ambito linguistico documentato e non localizza la scena o il domicilio del poeta. Le schede di ambito generico restano prive di un punto sulla mappa.
+
+Il Vocabolario distingue i versi in cui la parola è attestata dai confronti suggeriti dalla redazione. Il filtro per firma riunisce le poesie pubblicate con la stessa firma.
+
 ## Fonti e attribuzioni
 
 Il registro è in [poesie.ts](../artifacts/lamezia-trasparente/src/data/poesie.ts). Ogni scheda rimanda al testo consultato. I frammenti di testo negli URL aiutano a raggiungere un componimento in pagine lunghe. Se il browser non li supporta, cercare il titolo nella pagina. Per i PDF sono indicati i numeri di pagina.

@@ -51,6 +51,20 @@ describe("Le poesie del Lametino", () => {
     ).toBe(true);
     expect(searchPoems("d'ippolito", "", "sambiase").length).toBeGreaterThan(0);
   });
+  it("connects a documented area to the Atlas and keeps generic records unlocated", () => {
+    show("?area=sambiase&testo=ninna-bambiniallu");
+    expect(screen.getByRole("link", { name: "Sambiase nell’Atlante" }))
+      .toHaveAttribute("href", "/atlante-territoriale/?luogo=quartiere%3Asambiase");
+    cleanup();
+    show("?testo=vendemmia");
+    expect(screen.queryByRole("link", { name: /nell’Atlante/ })).toBeNull();
+  });
+  it("distinguishes a lexical comparison from an attestation", () => {
+    window.history.replaceState(null, "", "/vocabolario/?voce=stilli");
+    render(<Vocabolario />);
+    expect(screen.getByRole("link", { name: /Per confronto.*Ninna allu Bambiniallu/ }))
+      .toHaveAttribute("href", "/poesie/?testo=ninna-bambiniallu");
+  });
   it("opens a deep link and returns from the dictionary to the same poem", () => {
     show("?testo=vendemmia");
     const page = within(screen.getByRole("article"));

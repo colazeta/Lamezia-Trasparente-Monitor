@@ -6,9 +6,11 @@ import {
   ChevronLeft,
   ChevronRight,
   List,
+  MapPin,
   Search,
   X,
 } from "lucide-react";
+import { localities } from "@/data/vocabolario";
 import hill from "@/assets/vocabolario.webp";
 import {
   poems,
@@ -27,7 +29,17 @@ const areaLabel = (area: Poem["area"]) =>
 function Reading({ poem }: { poem: Poem }) {
   return (
     <div className="po-page">
-      <p className="po-label">{areaLabel(poem.area)}</p>
+      {poem.area === "lametino" ? (
+        <p className="po-label">{areaLabel(poem.area)}</p>
+      ) : (
+        <a
+          className="po-label inline-flex min-h-11 items-center gap-1"
+          href={"/atlante-territoriale/?luogo=" + encodeURIComponent(localities[poem.area].atlas)}
+          aria-label={nameOf(poem.area) + " nell’Atlante"}
+        >
+          <MapPin size={15} aria-hidden /> {nameOf(poem.area)}
+        </a>
+      )}
       <h2>{poem.title}</h2>
       <p className="po-sign">{poem.author ?? unsigned}</p>
       {poem.excerpt && (
@@ -46,6 +58,14 @@ function Reading({ poem }: { poem: Poem }) {
         Leggi nella fonte <ArrowUpRight size={17} aria-hidden />
       </a>
       <p className="po-credit">{poem.credit}</p>
+      {poem.author && poems.some((other) => other.id !== poem.id && other.author === poem.author) && (
+        <a
+          className="po-all inline-flex min-h-11 items-center text-sm font-semibold"
+          href={"/poesie/?firma=" + encodeURIComponent(poem.author) + "&testo=" + encodeURIComponent(poem.id)}
+        >
+          Sfoglia le poesie di {poem.author} →
+        </a>
+      )}
       <section>
         <h3 className="po-label">
           {poem.dictionary ? "Parole del testo" : "Rimandi al Vocabolario"}
@@ -68,6 +88,9 @@ function Reading({ poem }: { poem: Poem }) {
             </a>
           )}
         </div>
+        <a className="po-credit inline-flex min-h-11 items-center underline" href="/vocabolario/?vista=testi&genere=Proverbio">
+          Proverbi del Lametino
+        </a>
       </section>
     </div>
   );
