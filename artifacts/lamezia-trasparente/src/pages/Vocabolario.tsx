@@ -271,7 +271,8 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
               <button className="voc-cross" onClick={() => open(t)}>
                 <span>
                   <small>{readingLabel(t)}</small>
-                  <b>{t.title}</b>
+                  <b>{t.saying ? t.excerpt : t.title}</b>
+                  {t.saying && <small>{t.title}</small>}
                 </span>
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
@@ -349,30 +350,16 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
 function TextCard({
   reading,
   open,
-  proverbs,
 }: {
   reading: Reading;
   open: Open;
-  proverbs: boolean;
 }) {
   return (
     <>
-      {proverbs ? (
+      {reading.saying ? (
         <div className="voc-saying">
-          <h2>{reading.excerpt ? <>«{reading.excerpt}»</> : reading.title}</h2>
-          {reading.excerpt ? (
-            <p>{reading.title}</p>
-          ) : (
-            <a
-              className="voc-cite"
-              href={sourceUrl(reading)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Sintesi · Leggi il dialetto nella fonte{" "}
-              <ArrowUpRight size={15} aria-hidden />
-            </a>
-          )}
+          <h2>«{reading.excerpt}»</h2>
+          <p lang="it">{reading.saying.translation}</p>
         </div>
       ) : (
         <div className="voc-reading-heading">
@@ -397,12 +384,12 @@ function TextCard({
           Le poesie del Lametino <ArrowRight size={16} aria-hidden />
         </a>
       )}
-      {!proverbs && reading.excerpt && (
+      {!reading.saying && reading.excerpt && (
         <blockquote>«{reading.excerpt}»</blockquote>
       )}
 
       <p className="voc-prose">{reading.meaning}</p>
-      {proverbs && reading.saying && (
+      {reading.saying && (
         <div className="voc-example">
           <h3>
             Quando si dice? <small>Esempio</small>
@@ -447,7 +434,7 @@ function TextCard({
       </section>
       <section>
         <h3>Leggi nella fonte</h3>
-        {proverbs && <p className="voc-byline">{reading.byline}</p>}
+        {reading.saying && <p className="voc-byline">{reading.byline}</p>}
         <Citation cite={reading} full />
       </section>
     </>
@@ -734,6 +721,9 @@ export function Vocabolario() {
                 </p>
               </>
             )}
+            <a className="voc-cite" href="/grammatica/">
+              Manuale di grammatica <ArrowRight size={16} aria-hidden />
+            </a>
           </div>
           <img
             src={panorama}
@@ -983,7 +973,7 @@ export function Vocabolario() {
                 </div>
               </div>
               {"genre" in selected ? (
-                <TextCard reading={selected} open={open} proverbs={proverbs} />
+                <TextCard reading={selected} open={open} />
               ) : (
                 <WordCard entry={selected} open={open} />
               )}
@@ -1070,8 +1060,8 @@ export function Vocabolario() {
           </p>
           <p>
             Nei proverbi e nei modi di dire le frasi tra caporali seguono la
-            grafia della fonte. Le schede con la sola sintesi rimandano al testo
-            originale. Gli esempi d’uso sono scritti dalla redazione.
+            grafia della fonte. Traduzioni, spiegazioni ed esempi d’uso sono
+            della redazione.
           </p>
           <ul className="voc-biblio">
             {Object.entries(sources).map(([id, s]) => (

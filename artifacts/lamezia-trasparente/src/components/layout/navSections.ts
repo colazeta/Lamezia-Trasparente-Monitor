@@ -366,6 +366,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "miti leggende fate racconti Ligea Lamo Gerlando Ingrid Zangarona Caronte Nicastro Sant’Eufemia Sambiase",
       },
       {
+        href: "/grammatica",
+        label: "Grammatica del lametino",
+        description: "Manuale, forme dialettali, esempi e corso con esercizi.",
+        icon: BookOpenCheck,
+        state: "available",
+        visibility: "primary",
+        keywords: "corso dialetto lingua verbi articoli fonetica pronuncia esercizi nicastro sambiase",
+      },
+      {
         href: "/poesie",
         label: "Le poesie del Lametino",
         description: "Versi in dialetto, poeti e parole del territorio.",

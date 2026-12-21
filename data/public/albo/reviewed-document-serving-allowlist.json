@@ -1,6 +1,6 @@
 {
   "schema_version": "albo-reviewed-document-serving.v1",
-  "reviewed_at": "2026-12-18T17:31:42+01:00",
+  "reviewed_at": "2026-12-21T17:31:42+01:00",
   "source": "Albo Pretorio online del Comune di Lamezia Terme (piattaforme Tinnvision e Trasparenza Valutazione Merito)",
   "source_url": "https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio",
   "known_limits": [
@@ -390,6 +390,14 @@
       "review_status": "approved_public_civic_document",
       "evidence_ref": "docs/data-sources/council-and-commission-sessions.md",
       "reason": "Convocazione istituzionale revisionata e usata come fonte della seduta della II Commissione del 21 dicembre 2026; copia immutabile acquisita dall'allegato originale dell'Albo."
+    },
+    {
+      "storage_path": "data/public/albo/documents/2026/79d89e53489db84e003d0d48b744ee36f0a577c5eae6c4996ae68543a59e1b22.pdf",
+      "sha256": "79d89e53489db84e003d0d48b744ee36f0a577c5eae6c4996ae68543a59e1b22",
+      "source_publication_number": "2026/4223",
+      "review_status": "approved_public_civic_document",
+      "evidence_ref": "docs/data-sources/council-and-commission-sessions.md",
+      "reason": "Convocazione istituzionale revisionata e usata come fonte della seduta della V Commissione del 22 dicembre 2026; copia immutabile acquisita dall'allegato originale dell'Albo."
     }
   ]
 }

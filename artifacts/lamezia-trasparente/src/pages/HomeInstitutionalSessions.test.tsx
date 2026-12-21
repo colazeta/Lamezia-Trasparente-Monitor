@@ -28,7 +28,12 @@ describe("HomeInstitutionalSessions", () => {
         'a[href="/convocazioni/albo-2026-295333-commissione-ii-2026-12-21"]',
       ),
     ).toBeVisible();
-    expect(within(upcoming).getByText("09:30")).toBeVisible();
+    expect(
+      upcoming.querySelector(
+        'a[href="/convocazioni/albo-2026-296164-commissione-v-2026-12-22"]',
+      ),
+    ).toBeVisible();
+    expect(within(upcoming).getAllByText("09:30")).toHaveLength(2);
     expect(within(upcoming).getByText("10:30")).toBeVisible();
     expect(document.querySelectorAll('a[href="/convocazioni"]')).toHaveLength(
       1,
@@ -36,8 +41,11 @@ describe("HomeInstitutionalSessions", () => {
     expect(
       document.querySelectorAll(".civic-archive .civic-date-stamp"),
     ).toHaveLength(2);
+    const archive = screen.getByRole("region", {
+      name: "Dall’archivio delle sedute",
+    });
     expect(
-      screen.getByRole("heading", { name: "V Commissione" }),
+      within(archive).getByRole("heading", { name: "V Commissione" }),
     ).toBeVisible();
   });
 

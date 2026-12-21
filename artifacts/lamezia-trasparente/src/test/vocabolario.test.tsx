@@ -98,21 +98,39 @@ describe("Vocabolario lametino", () => {
       ["Proverbio", "Detto", "Modo di dire"].includes(t.genre),
     );
     expect(new Set(all.results.map((r) => r.item))).toEqual(new Set(subset));
+    expect(subset.length).toBeGreaterThanOrEqual(130);
+    expect(view("vista=proverbi&area=nicastro&genere=Proverbio").results.length).toBeGreaterThanOrEqual(18);
+    expect(view("vista=proverbi&area=nicastro&q=abballanu").selected?.id).toBe("gatto-topi");
+    expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(117);
+    expect(view("vista=proverbi&genere=Proverbio&q=quintali").selected?.id).toBe("quintale-sale");
+    const phrases = subset.map((t) => normalise(t.excerpt ?? ""));
+    expect(new Set(phrases).size).toBe(subset.length);
     for (const t of subset) {
+      expect(t.excerpt?.trim()).toBeTruthy();
+      expect(t.excerpt).not.toBe(t.title);
+      expect(t.saying?.translation.trim()).toBeTruthy();
+      for (const id of readingKeys(t)) {
+        const forms = formsIn(t, wordById.get(id)!);
+        expect(forms.some((f) =>
+          normalise(t.excerpt!).includes(normalise(f.spelling)),
+        )).toBe(true);
+      }
       expect(t.saying?.example).toBeTruthy();
       const p = new URLSearchParams({
         vista: "proverbi",
         tema: t.saying!.topic,
         genere: t.genre,
         testo: t.id,
-        q: normalise(t.excerpt ?? t.title),
+        q: normalise(t.excerpt!),
       });
       expect(dictionaryView(p).selected).toBe(t);
     }
     expect(view("vista=proverbi&area=nicastro&q=miadicu").selected?.id).toBe(
       "medico",
     );
-    expect(view("vista=proverbi&area=eufemia").results).toHaveLength(0);
+    expect(new Set(view("vista=proverbi&area=eufemia").results.map((r) => r.item))).toEqual(
+      new Set(subset.filter((t) => t.area === "eufemia")),
+    );
     expect(view("vista=proverbi&area=sambiase&q=licerti").results).toHaveLength(
       0,
     );
@@ -156,16 +174,20 @@ describe("Vocabolario lametino", () => {
     );
     expect(window.location.search).toBe("?vista=proverbi");
   });
-  it("marks summaries and links directly to the corresponding source page", () => {
+  it("mostra la forma dialettale, la traduzione e la pagina della fonte", () => {
     show("vista=proverbi&testo=sarto");
     const card = within(screen.getByRole("article"));
-    expect(card.getByRole("link", { name: /Sintesi/ })).toHaveAttribute(
+    expect(card.getByRole("link", { name: /Scene di vita/ })).toHaveAttribute(
       "href",
       sources.scene.url + "#page=1",
     );
     expect(card.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "Il sarto senza ago",
+      "U mastru custuliri perdi l'acu e si gratta lla capu.",
     );
+    expect(card.getByText("Il sarto perde l’ago e si gratta la testa.")).toBeVisible();
+    for (const q of ["fhiarru vo vattutu", "il ferro va battuto"]) {
+      expect(view("vista=proverbi&q=" + encodeURIComponent(q)).selected?.id).toBe("ferro-caldo");
+    }
   });
   it("uses stable, distinct keys for every sense and reading", () => {
     const items = [...entries, ...readings];
