@@ -479,3 +479,32 @@
 .lt-reader .lt-foot details {
   margin-top: 12px;
 }
+
+.lt-context {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 7%;
+  border-top: 1px solid var(--rule);
+  margin-top: clamp(24px, 4vw, 52px);
+  padding-top: clamp(24px, 4vw, 42px);
+}
+.lt-context h2 {
+  margin-top: 10px;
+  font: normal clamp(28px, 3vw, 38px)/1.1 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.lt-context div + div p {
+  margin-bottom: 16px;
+  font-size: 17px;
+  line-height: 1.68;
+}
+@media (max-width: 1000px) {
+  .lt-context {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .lt-context div + div p {
+    font-size: 16px;
+  }
+}

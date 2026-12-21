@@ -150,9 +150,17 @@ export function Leggende() {
   const q = params.get("q") || "";
   const matches = stories.filter((s) =>
     clean(
-      [s.title, s.genre, s.place, s.story, zones[s.zone].name, s.credit].join(
-        " ",
-      ),
+      [
+        s.title,
+        s.genre,
+        s.place,
+        s.story,
+        zones[s.zone].name,
+        s.credit,
+        s.context.heading,
+        ...s.context.paragraphs,
+        s.context.credit,
+      ].join(" "),
     ).includes(clean(q)),
   );
   const visible = matches.filter((s) => !area || s.zone === area);
@@ -206,10 +214,26 @@ export function Leggende() {
             </Link>
             <p className="lt-body">{selected.story}</p>
             <a className="lt-credit" href={selected.url}>
-              Fonte · {selected.credit} <ArrowUpRight size={15} />
+              Fonte · {selected.credit}&nbsp;
+              <ArrowUpRight size={15} />
             </a>
           </div>
         </article>
+        <section className="lt-context" aria-labelledby="lt-context-heading">
+          <div>
+            <p className="lt-kind">Il contesto</p>
+            <h2 id="lt-context-heading">{selected.context.heading}</h2>
+          </div>
+          <div>
+            {selected.context.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <a className="lt-credit" href={selected.context.url}>
+              Per approfondire · {selected.context.credit}{" "}
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </section>
         <div className="lt-foot">
           <div>
             {atlas(selected.zone)}

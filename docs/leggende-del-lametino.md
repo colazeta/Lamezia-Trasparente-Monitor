@@ -17,6 +17,12 @@ Fondo OpenStreetMap con attribuzione e collegamento alla licenza, richiesto dal 
 
 ## Come ampliare la raccolta
 
-Verificare il legame con il Lametino e leggere la fonte prima di aggiungere una voce a src/data/leggende.ts. Conservare gli identificativi dei link ?storia= e ?area=. Confrontare trama, protagonisti e luoghi per distinguere una variante da una ripubblicazione. Tenere traccia delle divergenze. Le attestazioni solo nominali, come la chioccia e i pulcini d’oro [ricordati da Villella](https://www.lameziastorica.it/castello-mito.html), attendono una versione narrata.
+Verificare il legame con il Lametino e leggere la fonte prima di aggiungere una voce a src/data/leggende.ts. Conservare gli identificativi dei link ?storia= e ?area=. Confrontare trama, protagonisti e luoghi per distinguere una variante da una ripubblicazione. Tenere traccia delle divergenze. Per le attestazioni solo nominali cercare una versione narrata prima di inserirle.
 
 L’aggiornamento è editoriale. Ricontrollare le fonti a ogni revisione. La pubblicazione online non concede automaticamente diritti di riproduzione. Usare sintesi originali e collegamenti. Per testimonianze registrate documentare consenso, attribuzione e diritti prima della pubblicazione. Eseguire i test di leggende, Atlante, navigazione e sitemap.
+
+## Il contesto di ciascuna storia
+
+Dal 21 dicembre 2026 la lettura distingue la sintesi del racconto dal suo contesto. In ogni voce compilare anche context con un titolo specifico, due paragrafi brevi, credito e URL di approfondimento. Il primo collegamento rimanda alla versione raccontata, il secondo alla lettura complementare. Entrambe le fonti possono riferire la stessa tradizione, come nel caso della ricostruzione di Antonio Zaffina su Porto Salvo. Non contarle automaticamente come attestazioni indipendenti.
+
+Conservare nel testo l’attribuzione delle ipotesi e distinguere i riscontri storici dai dettagli narrativi. La chioccia e i dodici pulcini d’oro sono ora menzionati nella scheda del Canne sulla base del resoconto di Vincenzo Villella, senza contarli come scheda autonoma. La ricerca comprende anche questi approfondimenti.
