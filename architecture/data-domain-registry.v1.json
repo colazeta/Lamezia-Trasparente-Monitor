@@ -2483,6 +2483,32 @@
         "staticPaths": []
       },
       {
+        "id": "/grammatica",
+        "label": "Grammatica del lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/grammatica"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/grammatica.json",
+          "artifacts/lamezia-trasparente/src/pages/Grammatica.tsx",
+          "docs/grammatica.md"
+        ],
+        "note": "Corso parziale con esempi dialettali attribuiti alle fonti, esercizi e varianti locali.",
+        "staticPaths": []
+      },
+      {
         "id": "/poesie",
         "label": "Le poesie del Lametino",
         "domain": "territory",
