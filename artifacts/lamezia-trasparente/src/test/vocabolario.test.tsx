@@ -98,7 +98,9 @@ describe("Vocabolario lametino", () => {
       ["Proverbio", "Detto", "Modo di dire"].includes(t.genre),
     );
     expect(new Set(all.results.map((r) => r.item))).toEqual(new Set(subset));
-    expect(subset.length).toBeGreaterThanOrEqual(60);
+    expect(subset.length).toBeGreaterThanOrEqual(113);
+    expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(100);
+    expect(view("vista=proverbi&genere=Proverbio&q=quintali").selected?.id).toBe("quintale-sale");
     const phrases = subset.map((t) => normalise(t.excerpt ?? ""));
     expect(new Set(phrases).size).toBe(subset.length);
     for (const t of subset) {

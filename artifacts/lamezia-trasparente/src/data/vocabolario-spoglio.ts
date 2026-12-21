@@ -80,6 +80,7 @@ export const spoglio: Entry[] = [
     definition: "Si parla delle disponibilità del futuro sposo.",
     forms: [
       { spelling: "riccu", area: "nicastro", source: "festa", locator: "Materazzo, p. 64 · A Sbumba, 1904", page: 64, kind: "Testo", readingId: "sposo-nicastro" },
+      { spelling: "riccu", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 16 contando dall’alto", page: 4, kind: "Testo", readingId: "gennaio-massaro" },
     ],
   },
   {
@@ -140,6 +141,7 @@ export const spoglio: Entry[] = [
     definition: "Qualità che la giovane riconosce al santo.",
     forms: [
       { spelling: "bùanu", area: "nicastro", source: "festa", locator: "Materazzo, p. 64 · A Sbumba, 1904", page: 64, kind: "Testo", readingId: "sposo-nicastro" },
+      { spelling: "bùanu", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 14 contando dall’alto", page: 3, kind: "Testo", readingId: "buon-pagatore" },
     ],
   },
   {
@@ -420,6 +422,7 @@ export const spoglio: Entry[] = [
     definition: "L’abbondanza dei pesci diventa misura del vino desiderato.",
     forms: [
       { spelling: "mari", area: "nicastro", source: "festa", locator: "Materazzo, p. 65 · A Sbumba, 1906", page: 65, kind: "Testo", readingId: "vigne-nicastro" },
+      { spelling: "mari", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 44 contando dall’alto", page: 3, kind: "Testo", readingId: "fortuna-mare" },
     ],
   },
   {
@@ -550,6 +553,7 @@ export const spoglio: Entry[] = [
     definition: "Riferito al volto sorridente del santo.",
     forms: [
       { spelling: "biallu", area: "nicastro", source: "festa", locator: "Materazzo, p. 66 · Invocazione di Cianflone", page: 66, kind: "Testo", readingId: "santo" },
+      { spelling: "biallu", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 19 contando dall’alto", page: 3, kind: "Testo", readingId: "bello-piace" },
     ],
   },
   {
@@ -760,6 +764,7 @@ export const spoglio: Entry[] = [
     definition: "Modificare il corso degli eventi umani.",
     forms: [
       { spelling: "mutari", area: "nicastro", source: "festa", locator: "Materazzo, p. 66 · Invocazione di Cianflone", page: 66, kind: "Testo", readingId: "santo" },
+      { spelling: "mutari", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 14 contando dall’alto", page: 4, kind: "Testo", readingId: "saio-maggio" },
     ],
   },
   {
@@ -1390,6 +1395,7 @@ export const spoglio: Entry[] = [
     definition: "Il poeta invita il santo a prendere conoscenza dei fatti.",
     forms: [
       { spelling: "sapiri", area: "nicastro", source: "festa", locator: "Materazzo, p. 69 · Satira sulle tasse", page: 69, kind: "Testo", readingId: "tasse" },
+      { spelling: "sapiri", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 1 contando dall’alto", page: 3, kind: "Testo", readingId: "sapere-abbastanza" },
     ],
   },
   {
@@ -1649,7 +1655,8 @@ export const spoglio: Entry[] = [
     italian: "gatta",
     definition: "La protagonista del detto sulle carezze.",
     forms: [
-      { spelling: "gatta", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 4", page: 1, kind: "Testo" },
+      { spelling: "gatta", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 4", page: 1, kind: "Testo", readingId: "gatta-carezze" },
+      { spelling: "gatta", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 35 contando dall’alto", page: 3, kind: "Testo", readingId: "gatta-salato" },
     ],
   },
   {
@@ -1969,7 +1976,8 @@ export const spoglio: Entry[] = [
     italian: "serpe",
     definition: "Il rettile che morde chi lo ha liberato.",
     forms: [
-      { spelling: "serpa", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 35", page: 1, kind: "Testo" },
+      { spelling: "serpa", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 35", page: 1, kind: "Testo", readingId: "serpe-pietra" },
+      { spelling: "serpa", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 5 contando dall’alto", page: 3, kind: "Testo", readingId: "serpe-paolo" },
     ],
   },
   {
@@ -1989,7 +1997,8 @@ export const spoglio: Entry[] = [
     italian: "pietra",
     definition: "Il sasso che fa da riparo alla serpe.",
     forms: [
-      { spelling: "petra", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 35", page: 1, kind: "Testo" },
+      { spelling: "petra", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 35", page: 1, kind: "Testo", readingId: "serpe-pietra" },
+      { spelling: "petra", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 24 contando dall’alto", page: 3, kind: "Testo", readingId: "succo-pietra" },
     ],
   },
   {
@@ -2099,7 +2108,8 @@ export const spoglio: Entry[] = [
     italian: "uovo",
     definition: "Quello deposto dalla gallina.",
     forms: [
-      { spelling: "uavu", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 43", page: 1, kind: "Testo" },
+      { spelling: "uavu", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 43", page: 1, kind: "Testo", readingId: "gallo-uovo" },
+      { spelling: "uavu", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 33 contando dall’alto", page: 4, kind: "Testo", readingId: "uovo-oggi" },
     ],
   },
   {
@@ -2340,7 +2350,8 @@ export const spoglio: Entry[] = [
     italian: "parla",
     definition: "Il nemico continua a dire la sua.",
     forms: [
-      { spelling: "parra", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 10", page: 2, kind: "Testo" },
+      { spelling: "parra", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 10", page: 2, kind: "Testo", readingId: "silenzio-nemico" },
+      { spelling: "parra", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 4 contando dall’alto", page: 3, kind: "Testo", readingId: "parole-vento" },
     ],
   },
   {
@@ -2480,7 +2491,8 @@ export const spoglio: Entry[] = [
     italian: "peccato",
     definition: "Una colpa che il detto esclude per chi ricambia un gesto.",
     forms: [
-      { spelling: "piccatu", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 27", page: 2, kind: "Testo" },
+      { spelling: "piccatu", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 27", page: 2, kind: "Testo", readingId: "ricambio-gesto" },
+      { spelling: "Piccatu", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 52 contando dall’alto", page: 3, kind: "Testo", readingId: "peccato-nascosto" },
     ],
   },
   {
@@ -2680,7 +2692,9 @@ export const spoglio: Entry[] = [
     italian: "mangiare",
     definition: "Consumare il cibo, qui con un invito alla misura.",
     forms: [
-      { spelling: "mangiari", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 42", page: 2, kind: "Testo" },
+      { spelling: "mangiari", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 42", page: 2, kind: "Testo", readingId: "risparmio-fatica" },
+      { spelling: "Mangiari", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 21 contando dall’alto", page: 3, kind: "Testo", readingId: "tavola-vestito" },
+      { spelling: "mangiari", area: "sambiase", source: "scene", locator: "Amicizia, p. 4, detto 3 contando dall’alto", page: 4, kind: "Testo", readingId: "quintale-sale" },
     ],
   },
   {
@@ -2881,6 +2895,7 @@ export const spoglio: Entry[] = [
     definition: "La bambina tiene per mano la nonna.",
     forms: [
       { spelling: "manu", area: "lametino", source: "bella", locator: "Riga 2", kind: "Testo", readingId: "festa-bella" },
+      { spelling: "manu", area: "sambiase", source: "scene", locator: "Amicizia, p. 4, detto 1 contando dall’alto", page: 4, kind: "Testo", readingId: "mani-amicizia" },
     ],
   },
   {
@@ -3461,6 +3476,7 @@ export const spoglio: Entry[] = [
     definition: "Una delle esigenze dimenticate nella giornata di festa.",
     forms: [
       { spelling: "suannu", area: "lametino", source: "bella", locator: "Riga 33", kind: "Testo", readingId: "festa-bella" },
+      { spelling: "suannu", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 12 contando dall’alto", page: 4, kind: "Testo", readingId: "sonno-maggio" },
     ],
   },
   {
@@ -4131,6 +4147,7 @@ export const spoglio: Entry[] = [
     definition: "L’aiuto offerto a chi è in difficoltà.",
     forms: [
       { spelling: "beni", area: "lametino", source: "lupo", locator: "Riga 1", kind: "Testo", readingId: "favola-lupo" },
+      { spelling: "beni", area: "sambiase", source: "scene", locator: "Amicizia, p. 4, detto 15 contando dall’alto", page: 4, kind: "Testo", readingId: "visita-affetto" },
     ],
   },
   {
@@ -4181,6 +4198,7 @@ export const spoglio: Entry[] = [
     definition: "La fine che il lupo crede ormai vicina.",
     forms: [
       { spelling: "morti", area: "lametino", source: "lupo", locator: "Riga 5", kind: "Testo", readingId: "favola-lupo" },
+      { spelling: "morti", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 2 contando dall’alto", page: 3, kind: "Testo", readingId: "vizio-natura" },
     ],
   },
   {
@@ -4481,6 +4499,7 @@ export const spoglio: Entry[] = [
     definition: "L’anfibio che vuole raggiungere le dimensioni del bue.",
     forms: [
       { spelling: "rana", area: "lametino", source: "rana", locator: "Riga 2", kind: "Testo", readingId: "favola-rana" },
+      { spelling: "rana", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 53 contando dall’alto", page: 3, kind: "Testo", readingId: "fretta-rana" },
     ],
   },
   {
@@ -4973,6 +4992,7 @@ export const spoglio: Entry[] = [
     definition: "La precipitazione invernale a cui somiglia la caduta delle stelle.",
     forms: [
       { spelling: "nivi", area: "sambiase", source: "ninnaScala", locator: "Riga 4 · Ninna allu Bambiniallu", kind: "Testo", readingId: "ninna-bambiniallu" },
+      { spelling: "nivi", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 6 contando dall’alto", page: 4, kind: "Testo", readingId: "neve-santi" },
     ],
   },
   {
@@ -5013,6 +5033,7 @@ export const spoglio: Entry[] = [
     definition: "L’astro che rischiara la notte sui tetti.",
     forms: [
       { spelling: "luna", area: "sambiase", source: "ninnaScala", locator: "Riga 9 · Ninna allu Bambiniallu", kind: "Testo", readingId: "ninna-bambiniallu" },
+      { spelling: "luna", area: "sambiase", source: "scene", locator: "Tempo, p. 4, detto 29 contando dall’alto", page: 4, kind: "Testo", readingId: "luna-gennaio" },
     ],
   },
   {
@@ -5573,6 +5594,7 @@ export const spoglio: Entry[] = [
     definition: "Il garbo che si dimostra nei rapporti con gli altri.",
     forms: [
       { spelling: "crianza", area: "lametino", source: "termini", locator: "P. 6, voce «crianza»", page: 6, kind: "Repertorio" },
+      { spelling: "crianza", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 23 contando dall’alto", page: 3, kind: "Testo", readingId: "confidenza-educazione" },
     ],
   },
   {
