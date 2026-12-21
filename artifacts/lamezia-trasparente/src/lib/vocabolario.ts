@@ -14,6 +14,11 @@ export const dictionaryPath = "/vocabolario";
 export const places = Object.keys(localities) as Locality[];
 export const areas = [...places, "lametino"] as const;
 export const genres = [...new Set(readings.map((t) => t.genre))];
+export const sayingGenres = ["Proverbio", "Detto", "Modo di dire"];
+export const sayings = readings.filter((t) => sayingGenres.includes(t.genre));
+export const topics = [
+  ...new Set(sayings.flatMap((t) => (t.saying ? [t.saying.topic] : []))),
+].sort((a, b) => a.localeCompare(b, "it"));
 export const nameOf = (area: Area) =>
   area === "lametino" ? "Lametino" : localities[area].name;
 export const sourceUrl = (ref: Reference) =>
@@ -24,7 +29,7 @@ export function normalise(value: string) {
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .toLocaleLowerCase("it")
-    .replace(/['’‘ʼ]/g, "")
+    .replace(/['’‘ʼ᾿]/g, "")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
@@ -84,6 +89,8 @@ function searchFields(item: Item) {
           item.genre,
           item.excerpt ?? "",
           item.meaning,
+          item.saying?.topic ?? "",
+          item.saying?.example ?? "",
           ...readingKeys(item).flatMap((id) => {
             const word = wordById.get(id)!;
             return item.area === null
@@ -126,26 +133,36 @@ function rank(item: Item, q: string, area?: Area) {
 }
 
 export function dictionaryView(params: URLSearchParams) {
-  const texts = params.has("testo") || params.get("vista") === "testi";
+  const proverbs = params.get("vista") === "proverbi";
+  const topic = proverbs
+    ? topics.find((t) => t === params.get("tema"))
+    : undefined;
+  const texts =
+    proverbs || params.has("testo") || params.get("vista") === "testi";
   const italian = !texts && params.get("ordine") === "italiano";
   const area = areas.find((a) => a === params.get("area"));
   const comparisons = !texts && params.get("area") === "confronti";
   const genre = texts
-    ? genres.find((g) => g === params.get("genere"))
+    ? (proverbs ? sayingGenres : genres).find((g) => g === params.get("genere"))
     : undefined;
   const query = params.get("q") || "";
   const q = normalise(query);
-  const items: Item[] = texts ? readings : entries;
+  const items: Item[] = proverbs ? sayings : texts ? readings : entries;
   const rows = items
     .filter((item) =>
       isText(item)
-        ? (!area || item.area === area) && (!genre || item.genre === genre)
+        ? (!area || item.area === area) &&
+          (!genre || item.genre === genre) &&
+          (!topic || item.saying?.topic === topic)
         : comparisons
           ? coversSeveralPlaces(item)
           : !area || item.forms.some((f) => f.area === area),
     )
     .map((item) => {
-      const [label, sub] = indexLabel(item, italian, area);
+      const [label, sub] =
+        proverbs && isText(item) && item.excerpt
+          ? [item.excerpt, item.title]
+          : indexLabel(item, italian, area);
       const sortKey = normalise(label);
       return {
         item,
@@ -161,7 +178,9 @@ export function dictionaryView(params: URLSearchParams) {
       (a, b) => a.score - b.score || a.sortKey.localeCompare(b.sortKey, "it"),
     );
   const letters = [...new Set(rows.map((r) => r.initial))].sort();
-  const letter = letters.find((l) => l === params.get("iniziale"));
+  const letter = proverbs
+    ? undefined
+    : letters.find((l) => l === params.get("iniziale"));
   const results = rows.filter((r) => !letter || letter === r.initial);
   const id = params.get(texts ? "testo" : "voce");
   const requested = results.find((r) => r.item.id === id);
@@ -173,6 +192,8 @@ export function dictionaryView(params: URLSearchParams) {
   const selected = (requested || first || results[0])?.item;
   return {
     texts,
+    proverbs,
+    topic,
     italian,
     comparisons,
     area,
