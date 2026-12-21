@@ -17,13 +17,49 @@ chapters.forEach((c, i) => c.sections.forEach((s, j) => {
 const entries = [...forms.entries()].sort(([a], [b]) => normalize(a).localeCompare(normalize(b), "it"));
 const anchor = (key: string) => "par-" + key.replace(".", "-");
 
+const topics = chapters.flatMap((c, i) => c.sections.map((s, j) => ({
+  ...s, ref: (i + 1) + "." + (j + 1),
+})));
+const examples = topics.flatMap(t => t.examples);
+function Reference({ id }: { id: string }) {
+  return <a href={"#" + anchor(id)}>§ {id} · {topics.find(t => t.ref === id)?.title}</a>;
+}
+
+function Workshop({ unit, filtered }: { filtered: boolean; unit: typeof chapters[number]["workshop"] }) {
+  if (!unit) return null;
+  return <section className="gm-work">
+    <span className="gl-label">Analisi svolta</span>
+    <h3>{unit.title}</h3>
+    <dl>{unit.forms.map(form => {
+      const e = examples.find(item => item.form === form);
+      return e && <div key={form}>
+        <dt>{e.form}</dt>
+        <dd>{e.it} <a href={"#fonte-" + e.ref}>{sources[e.ref as keyof typeof sources].area} · {e.ref}</a></dd>
+      </div>;
+    })}</dl>
+    <p>{unit.analysis}</p>
+    <div className="gm-try">
+      <h4>Prova tu</h4>
+      <p>{unit.question}</p>
+      <details>
+        <summary>Soluzione commentata</summary>
+        <p>{unit.answer}</p>
+      </details>
+      <div className="gm-print-key">{unit.answer}</div>
+      {!filtered && <><div>Ripassa il <Reference id={unit.review} /></div>
+      <div>Vedi anche il <Reference id={unit.related} /></div></>}
+    </div>
+  </section>;
+}
+
 export function Manuale() {
+  const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
   const q = normalize(query.trim());
   const results = chapters.map((chapter, i) => ({
     ...chapter, i,
     sections: chapter.sections.map((s, j) => ({ ...s, j })).filter(s =>
-      normalize([chapter.title, chapter.lead, s.title, s.text,
+      normalize([chapter.title, chapter.lead, chapter.summary, ...Object.values(chapter.workshop ?? {}).flat(), s.title, s.text,
         ...s.examples.flatMap(e => [e.form, e.it, e.note, sources[e.ref as keyof typeof sources].area])
       ].join(" ")).includes(q)
     )
@@ -35,16 +71,27 @@ export function Manuale() {
         <h2 className="gl-label">Indice del manuale</h2>
         <input type="search" aria-label="Cerca nel manuale" placeholder="Cerca una forma o una regola" value={query} onChange={e => setQuery(e.target.value)} />
         {query && <button onClick={() => setQuery("")}>Mostra tutto</button>}
+        <button className="gm-toggle" hidden={!!q} aria-expanded={expanded} aria-controls="gm-chapters" onClick={() => setExpanded(!expanded)}>
+          {expanded ? "Chiudi indice" : "Sfoglia i capitoli"}
+        </button>
+        <div id="gm-chapters" className={expanded || q ? "" : "gm-folded"}>
         <ol>
-          {results.map(c => <li key={c.id}>{chapters[c.i - 1]?.part !== c.part && <strong>{c.part}</strong>}<a href={"#cap-" + c.id}><span>{number(c.i)}</span>{c.title}</a></li>)}
+          {results.map((c, index) => <li key={c.id}>{results[index - 1]?.part !== c.part && <strong>{c.part}</strong>}<a href={"#cap-" + c.id}><span>{number(c.i)}</span>{c.title}</a>
+            <details><summary>Paragrafi del capitolo {c.i + 1}</summary>
+              {c.sections.map(s => <Reference key={s.j} id={(c.i + 1) + "." + (s.j + 1)} />)}
+            </details></li>)}
         </ol>
-        {!q && <><a href="#forme">Indice analitico delle forme</a><a href="#glossario">Glossario grammaticale</a></>}
+        {!q && <><a href="#dubbi">Dubbi frequenti</a><a href="#forme">Indice analitico delle forme</a><a href="#glossario">Glossario grammaticale</a></>}
         <a href="#bibliografia">Fonti e riferimenti</a>
         <button onClick={() => window.print()}>{q ? "Stampa la selezione" : "Stampa il manuale"}</button>
+        </div>
       </nav>
       <div>
         {!q && <div className="gm-preface">
-          <h2>Come consultare il manuale</h2>
+          <h2 id="dubbi">Dubbi frequenti</h2>
+          <ol className="gm-questions">{chapters.map((c, i) =>
+            c.workshop && <li key={c.id}><a href={"#analisi-" + c.id}>{c.workshop.title}</a> <span>Cap. {number(i)}</span></li>
+          )}</ol>
           <p>Per cercare una parola parti dall’<a href="#forme">indice delle forme</a>. Per capire una costruzione segui i rimandi ai paragrafi. Ad esempio, <i>si</i> può valere «sei», introdurre una condizione o accompagnare un verbo. Confronta i tre usi al <a href="#par-4-3">§ 4.3</a>.</p>
         </div>}
         <p className="gm-intro">Le forme di Nicastro e Sambiase sono presentate con la grafia delle fonti. Le tabelle raccolgono gli usi documentati. Per Sant’Eufemia mancano ancora esempi verificati in questa edizione.</p>
@@ -71,6 +118,8 @@ export function Manuale() {
                 </table>
               </section>
             ))}
+            {(!q || normalize(Object.values(c.workshop ?? {}).flat().join(" ")).includes(q)) &&
+              <div id={"analisi-" + c.id}><Workshop unit={c.workshop} filtered={!!q} /></div>}
             <footer><a href="#indice">↑ Indice</a><a href={"/grammatica/?lezione=" + c.id}>Esercizio sul capitolo →</a></footer>
           </article>
         ))}

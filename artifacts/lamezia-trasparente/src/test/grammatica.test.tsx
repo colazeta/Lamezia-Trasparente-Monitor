@@ -58,3 +58,19 @@ it("mantiene i rimandi tra manuale, corso e fonti", () => {
     }
   }
 });
+
+it("collega ogni analisi agli esempi, al ripasso e alla soluzione", () => {
+  render(<Grammatica />);
+  const forms = manual.chapters.flatMap(c => c.sections.flatMap(s => s.examples.map(e => e.form)));
+  for (const chapter of manual.chapters) {
+    const unit = chapter.workshop;
+    const block = document.getElementById("analisi-" + chapter.id);
+    expect(block?.querySelector("h3")?.textContent).toBe(unit.title);
+    for (const form of unit.forms) expect(forms).toContain(form);
+    expect(block?.querySelector("details p")?.textContent).toBe(unit.answer);
+    expect(block?.querySelectorAll('a[href^="#par-"]')).toHaveLength(2);
+  }
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "quale azione viene prima" } });
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+  expect(document.getElementById("analisi-passato")).toBeTruthy();
+});

@@ -163,7 +163,19 @@
         }
       ],
       "part": "I · Fonetica e grafia",
-      "summary": "Accento · esiti di lt · apostrofo"
+      "summary": "Accento · esiti di lt · apostrofo",
+      "workshop": {
+        "title": "Dove cade l’accento?",
+        "forms": [
+          "pàrra",
+          "parràva"
+        ],
+        "analysis": "Leggi scandendo le sillabe. In pàr-ra senti più forte la prima, in par-rà-va la seconda. Ora conta dalla fine. In entrambi i casi la sillaba tonica è la penultima. Le due parole sono piane.",
+        "question": "In u miadicu e ’u gattu, che cosa cambia nella scrittura dell’articolo? Cambia anche il numero?",
+        "answer": "Solo il secondo articolo ha l’apostrofo. Entrambi accompagnano un nome maschile singolare. Per riconoscere il numero, guarda il gruppo intero.",
+        "review": "1.3",
+        "related": "2.1"
+      }
     },
     {
       "id": "articoli",
@@ -250,7 +262,19 @@
         }
       ],
       "part": "II · Morfologia nominale",
-      "summary": "Determinativi singolari u, a, la, llu · plurali i, lli · indeterminativi nu, ’na"
+      "summary": "Determinativi singolari u, a, la, llu · plurali i, lli · indeterminativi nu, ’na",
+      "workshop": {
+        "title": "Come si riconosce un articolo?",
+        "forms": [
+          "’na candila",
+          "i surici"
+        ],
+        "analysis": "Copri la traduzione e separa la prima parola dal nome. ’Na introduce una candela senza identificarla. I presenta i topi come un gruppo identificabile. Nel primo caso l’articolo è indeterminativo e singolare, nel secondo determinativo e plurale.",
+        "question": "Dividi A gallina e la vozza in articolo e nome. Quale tratto hanno in comune i due articoli?",
+        "answer": "A e la sono determinativi femminili singolari. Le troviamo nello stesso detto. La differenza di grafia, da sola, non basta per attribuirle a due località diverse.",
+        "review": "2.1",
+        "related": "3.1"
+      }
     },
     {
       "id": "accordo",
@@ -337,7 +361,19 @@
         }
       ],
       "part": "II · Morfologia nominale",
-      "summary": "Genere e numero · accordo · attributo e predicato · comparazione"
+      "summary": "Genere e numero · accordo · attributo e predicato · comparazione",
+      "workshop": {
+        "title": "Perché chjina è al femminile?",
+        "forms": [
+          "la vozza",
+          "vozza chjina"
+        ],
+        "analysis": "Parti da la. L’articolo ti dice che vozza è femminile. Accosta poi chjina al nome che descrive. L’aggettivo è femminile singolare perché concorda con vozza. Traducendo, anche l’aggettivo passa al maschile insieme a «gozzo».",
+        "question": "In ’A gatta presciarola e ’U bisugnusu è prisuntusu, quale qualità viene attribuita attraverso un verbo?",
+        "answer": "Prisuntusu. La copula è collega la qualità al soggetto. Presciarola accompagna direttamente gatta e fa parte dello stesso gruppo nominale.",
+        "review": "3.3",
+        "related": "5.2"
+      }
     },
     {
       "id": "pronomi",
@@ -436,7 +472,19 @@
         }
       ],
       "part": "II · Morfologia nominale",
-      "summary": "Particelle a, ti, si, nda, ndi · dimostrativi chistu, chillu"
+      "summary": "Particelle a, ti, si, nda, ndi · dimostrativi chistu, chillu",
+      "workshop": {
+        "title": "La stessa parola può avere due funzioni?",
+        "forms": [
+          "A serpa",
+          "a cacci"
+        ],
+        "analysis": "Nel primo gruppo chiediti quale nome viene introdotto. La risposta è serpa. Nel secondo chiediti che cosa viene tirato fuori. La risposta è ancora la serpe. La seconda a riprende il nome già comparso e svolge la funzione di complemento oggetto.",
+        "question": "In si martiallu e si nda va individua la parola che porta l’informazione sulla persona del verbo.",
+        "answer": "In si martiallu è si, seconda persona singolare di essere. In si nda va è va, terza persona singolare. Qui si è una particella.",
+        "review": "4.3",
+        "related": "5.2"
+      }
     },
     {
       "id": "presente",
@@ -565,7 +613,19 @@
         }
       ],
       "part": "III · Morfologia verbale",
-      "summary": "Presente -a / -anu · essere · infinito · participio · imperativo"
+      "summary": "Presente -a / -anu · essere · infinito · participio · imperativo",
+      "workshop": {
+        "title": "Come si passa da uno a molti?",
+        "forms": [
+          "guverna",
+          "guvernanu"
+        ],
+        "analysis": "Isola la parte che rimane uguale, guvern-. Restano due desinenze. Con -a il soggetto è la madre, con -anu sono i figli. Per scegliere la forma conta chi compie l’azione, anche quando il nome più vicino al verbo indica chi la riceve.",
+        "question": "In po’ muriri quale delle due parole è all’infinito? Da quale ricavi la persona?",
+        "answer": "Muriri è l’infinito. Po’ corrisponde a «può» e indica la terza persona singolare. I due verbi insieme esprimono un solo predicato.",
+        "review": "5.3",
+        "related": "9.1"
+      }
     },
     {
       "id": "passato",
@@ -640,7 +700,18 @@
         }
       ],
       "part": "III · Morfologia verbale",
-      "summary": "Tempi semplici e composti · valore dell’imperfetto · ausiliari"
+      "summary": "Tempi semplici e composti · valore dell’imperfetto · ausiliari",
+      "workshop": {
+        "title": "Quale azione viene prima?",
+        "forms": [
+          "avia sunàtu"
+        ],
+        "analysis": "Nel racconto il musicista tornava a casa. A quel punto aveva già suonato. Prendi il rientro come punto di riferimento. Il trapassato colloca la musica prima di quel momento. Riconosci il tempo da avia, imperfetto dell’ausiliare, seguito dal participio sunàtu.",
+        "question": "Scomponi simu ristati in ausiliare e participio. Quale parola permette di tradurre «noi»?",
+        "answer": "Simu è la prima persona plurale di essere. Ristati è il participio plurale. Il plurale da solo non distingue «noi» da «voi» o «loro».",
+        "review": "6.2",
+        "related": "5.4"
+      }
     },
     {
       "id": "avverbi",
@@ -715,7 +786,19 @@
         }
       ],
       "part": "IV · Parti invariabili",
-      "summary": "Tempo e frequenza · dubbio · negazione · correlazione"
+      "summary": "Tempo e frequenza · dubbio · negazione · correlazione",
+      "workshop": {
+        "title": "Dove si mette la negazione?",
+        "forms": [
+          "’un doli",
+          "’un si ndi canta"
+        ],
+        "analysis": "Cerca prima il verbo, doli oppure canta. Nel primo esempio la negazione lo precede immediatamente. Nel secondo, tra la negazione e il verbo trovi due particelle. Leggi il gruppo da sinistra a destra seguendo l’ordine negazione, particelle, verbo.",
+        "question": "Quale parola sceglieresti fra sempri, ppua e fhòrsi per far capire che non sei sicuro di ciò che racconti?",
+        "answer": "Fhòrsi esprime dubbio. Sempri risponde a una domanda sulla frequenza, ppua indica che un fatto segue un altro.",
+        "review": "7.1",
+        "related": "4.2"
+      }
     },
     {
       "id": "preposizioni",
@@ -778,7 +861,19 @@
         }
       ],
       "part": "IV · Parti invariabili",
-      "summary": "Forme semplici ccu, senza, di · forme articolate allu, alla, alli"
+      "summary": "Forme semplici ccu, senza, di · forme articolate allu, alla, alli",
+      "workshop": {
+        "title": "Quando c’è anche l’articolo?",
+        "forms": [
+          "Ccu llu gallu",
+          "senza gallu"
+        ],
+        "analysis": "Allinea i due gruppi a partire dall’ultima parola. Gallu rimane uguale. Prima del nome trovi llu soltanto nel primo gruppo. Ccu e senza sono le preposizioni, llu è l’articolo. Il confronto descrive questi due passi del proverbio.",
+        "question": "In allu riccu e a llu strazzatu come viene scritto l’incontro fra preposizione e articolo?",
+        "answer": "Allu riunisce in una sola parola la preposizione e l’articolo. In a llu i due elementi sono separati da uno spazio. In entrambi i gruppi l’articolo è maschile singolare.",
+        "review": "8.2",
+        "related": "2.1"
+      }
     },
     {
       "id": "proposizioni",
@@ -865,7 +960,19 @@
         }
       ],
       "part": "V · Sintassi",
-      "summary": "Principale e dipendenti · chi, quandu, si, ma · analisi del periodo"
+      "summary": "Principale e dipendenti · chi, quandu, si, ma · analisi del periodo",
+      "workshop": {
+        "title": "Come si divide un periodo?",
+        "forms": [
+          "Quandu ’u gattu un c’è",
+          "i surici abballanu"
+        ],
+        "analysis": "Parti dalla frase che può stare da sola. I topi ballano. Ora chiedi «quando?». Risponde tutta la parte introdotta da Quandu. È una subordinata temporale. Nell’ordine del proverbio viene per prima, ma dipende dalla proposizione che la segue.",
+        "question": "Nel detto Anzina ca u miadicu studia, u malatu si nda va, trova il soggetto di ciascun verbo e individua la principale.",
+        "answer": "Il medico è il soggetto di studia. Il malato è il soggetto di va. La principale è u malatu si nda va. La temporale introdotta da Anzina ca presenta l’azione contemporanea del medico.",
+        "review": "9.1",
+        "related": "4.2"
+      }
     }
   ],
   "glossary": [

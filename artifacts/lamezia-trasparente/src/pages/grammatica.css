@@ -106,3 +106,30 @@
 .gm-layout h3 a { text-decoration: none; }
 .gm-layout h3 a:hover { text-decoration: underline; }
 @media print { .gm-layout nav { break-after: page; } .gm-layout nav a { padding: .25rem 0; } }
+
+.gm-layout summary { cursor: pointer; color: var(--rust); padding: .5rem 0; }
+.gm-layout nav details { font-size: .86rem; padding-left: 1.8rem; }
+.gm-questions { margin-bottom: 1.5rem; }
+.gm-questions li { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; padding: .55rem 0; border-bottom: 1px dotted currentColor; }
+.gm-questions span { white-space: nowrap; color: var(--rust); font-size: .82rem; }
+.gm-work { margin: 2rem 0; padding: clamp(1rem,3vw,2rem); background: var(--wash); border-top: 3px double var(--rust); }
+.gm-work h3 { margin-top: .5rem; font-size: 1.6rem; }
+.gm-work dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(13rem,100%),1fr)); gap: .85rem; margin: 1.3rem 0; }
+.gm-work dt { font: italic 1.6rem/1.3 Georgia,serif; color: var(--rust); }
+.gm-work dd a { display: block; font-size: .82rem; }
+.gm-try { border-top: 1px solid var(--rust); padding-top: 1rem; }
+.gm-try h4 { font: bold 1.2rem Georgia,serif; }
+.gm-try p { margin: .4rem 0; }
+.gm-try details { background: var(--paper); padding: .25rem .8rem; margin: .85rem 0; }
+.gm-try > div { font-size: .94rem; padding: .3rem 0; }
+.gm-print-key, .gm-layout nav .gm-toggle { display: none; }
+@media screen and (max-width: 850px) {
+  .gm-layout nav .gm-toggle:not([hidden]) { display: block; }
+  .gm-folded { display: none; }
+}
+@media print {
+  .gm-layout details { display: none; }
+  .gm-work, .gm-try { break-inside: avoid; }
+  .gm-print-key { display: block; font-style: italic; }
+  .gm-print-key::before { content: "Soluzione · "; font-weight: bold; }
+}
