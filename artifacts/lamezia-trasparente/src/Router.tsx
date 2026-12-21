@@ -52,6 +52,7 @@ const InterventoEvidenceDetail = lazyNamed(
   "InterventoEvidenceDetail",
 );
 const MacchinaComunale = lazyNamed(() => import("./pages/MacchinaComunale"), "MacchinaComunale");
+const Cronaca = lazyNamed(() => import("./pages/Cronaca"), "Cronaca");
 const Legalita = lazyNamed(() => import("./pages/Legalita"), "Legalita");
 const TrameFestival = lazyNamed(() => import("./pages/TrameFestival"), "TrameFestival");
 const Performance = lazyNamed(() => import("./pages/Performance"), "Performance");
@@ -263,6 +264,12 @@ export function Router() {
                 description="Modulo prudente sulla capacità amministrativa, organico, scoperture e stato delle fonti, senza valutazioni individuali."
               />
               <Route path="/monitoraggio/:id" component={MonitoraggioDetail} />
+              <PublicRouteWithMeta
+                path="/cronaca"
+                component={Cronaca}
+                title="Cronaca di Lamezia · Archivio per episodio"
+                description="Consulta le notizie di cronaca a Lamezia Terme dal 2025 per periodo e tipologia. Ogni scheda riunisce le fonti e gli eventuali sviluppi."
+              />
               <PublicRouteWithMeta
                 path="/legalita/timeline"
                 component={LegalitaTimelineRedirect}

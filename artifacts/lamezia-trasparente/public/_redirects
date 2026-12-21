@@ -77,6 +77,8 @@
 /atlante-territoriale    /atlante-territoriale/    301
 /atlante-territoriale/*    /index.html    200
 /atlante-elettorale    /atlante-elettorale/    301
+/cronaca    /cronaca/    301
+/cronaca/*    /index.html    200
 /vivere-lamezia    /vivere-lamezia/    301
 /vivere-lamezia/*    /index.html    200
 /vocabolario    /vocabolario/    301
