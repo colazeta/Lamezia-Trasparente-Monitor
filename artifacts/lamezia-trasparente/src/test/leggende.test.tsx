@@ -68,3 +68,21 @@ it("azzera anche la zona quando la ricerca non restituisce risultati", () => {
   fireEvent.click(screen.getByText("Azzera i filtri"));
   expect(screen.getAllByRole("article")).toHaveLength(stories.length);
 });
+
+it.each(stories)("mostra contesto e fonti distinte per $id", (s) => {
+  history.replaceState(null, "", "/leggende/?storia=" + s.id);
+  render(<Leggende />);
+  const block = screen.getByRole("region", { name: s.context.heading });
+  for (const p of s.context.paragraphs) expect(block.textContent).toContain(p);
+  expect(block.querySelector("a")?.getAttribute("href")).toBe(s.context.url);
+  expect(new URL(s.context.url).protocol).toBe("https:");
+  expect(s.context.url).not.toBe(s.url);
+});
+it("trova i racconti anche dai dettagli del contesto", () => {
+  render(<Leggende />);
+  fireEvent.change(screen.getByRole("searchbox"), {
+    target: { value: "Tiriolo" },
+  });
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+  expect(screen.getByText("Scheria era qui?")).toBeTruthy();
+});

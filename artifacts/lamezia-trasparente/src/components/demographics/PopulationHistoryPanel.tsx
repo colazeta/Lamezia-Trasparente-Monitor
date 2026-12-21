@@ -171,8 +171,8 @@ function IstatPopulationReference({ archiveState }: { archiveState: ArchiveState
           </strong>{" "}
           residenti al 1° gennaio {latest.year} · {referenceStatus(latest)}.
         </p>
-        <details className="text-sm">
-          <summary className="cursor-pointer font-medium">
+        <details id="istat-resident-years" className="text-sm">
+          <summary className="cursor-pointer py-3 font-medium">
             Mostra gli anni {observations[0]!.year}–{latest.year}
           </summary>
           <table className="mt-2 w-full table-fixed text-left">
