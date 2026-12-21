@@ -357,6 +357,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "dialetto dizionario glossario parole etimologia detti proverbi filastrocche poesie nicastro nicastrese sambiase sambiasino sant’eufemia sant'eufemia lametino",
       },
       {
+        href: "/leggende",
+        label: "Leggende del Lametino",
+        description: "Miti, racconti popolari e luoghi sulla mappa.",
+        icon: MoonStar,
+        state: "available",
+        visibility: "primary",
+        keywords: "miti leggende fate racconti Ligea Lamo Gerlando Ingrid Zangarona Caronte Nicastro Sant’Eufemia Sambiase",
+      },
+      {
         href: "/poesie",
         label: "Le poesie del Lametino",
         description: "Versi in dialetto, poeti e parole del territorio.",
