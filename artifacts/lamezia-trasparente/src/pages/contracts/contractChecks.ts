@@ -23,6 +23,13 @@ const group = (r: Evidence) =>
     ? [r.cpv.slice(0, 3), r.day?.slice(0, 4), r.procedure.toLowerCase()].join(" · ")
     : null;
 
+export type CheckId = "fonti" | "ravvicinati" | "valore" | "offerte";
+
+export function nearby(row: Evidence, pool: Evidence[]) {
+  return pool.filter(other => other.cup === row.cup && other.tenderId !== row.tenderId &&
+    Math.abs(day(other) - day(row)) <= 30);
+}
+
 export function analyseContracts(input: Evidence[], visible: Set<number>) {
   const all = [...new Map(input.map(r => [r.cig, r])).values()];
   const cancellation = (r: Evidence) =>
@@ -36,13 +43,13 @@ export function analyseContracts(input: Evidence[], visible: Set<number>) {
   const open = clean.filter(r => r.procedure?.toLowerCase() === "procedura aperta" &&
     Number.isInteger(r.bidders) && (r.bidders ?? 0) > 0);
 
-  function rule(label: string, method: string, pool: Evidence[], reason: (r: Evidence) => string | undefined) {
+  function rule(code: CheckId, label: string, method: string, pool: Evidence[], reason: (r: Evidence) => string | undefined) {
     const sample = pool.filter(r => visible.has(r.id));
     const hits = sample.flatMap(row => {
       const note = reason(row);
       return note ? [{ row, note }] : [];
     });
-    return { label, method, count: sample.length, hits };
+    return { code, label, method, count: sample.length, hits };
   }
 
   const values = new Map<string, number[]>();
@@ -54,16 +61,15 @@ export function analyseContracts(input: Evidence[], visible: Set<number>) {
   for (const amounts of values.values()) amounts.sort((a,b) => a-b);
   const comparable = lots.filter(r => values.get(group(r)!)!.length >= 10);
   return [
-    rule("Discordanze e annullamenti", "Differenze tra fonti, CIG annullati, procedure annullate o revocate. Verifica lo stato nel fascicolo. Questi CIG sono esclusi dagli altri confronti.", all,
+    rule("fonti", "Discordanze e annullamenti", "Differenze tra fonti, CIG annullati, procedure annullate o revocate. Verifica lo stato nel fascicolo. Questi CIG sono esclusi dagli altri confronti.", all,
       r => [...(r.issues ?? []), cancellation(r)].filter(Boolean).join(" ")),
-    rule("Affidamenti ravvicinati", "Stesso CUP, affidamenti diretti di gare diverse pubblicati entro 30 giorni. Escluse le adesioni note ad accordi quadro. Verifica gli oggetti dei lotti.",
+    rule("ravvicinati", "Affidamenti ravvicinati", "Stesso CUP, affidamenti diretti di gare diverse pubblicati entro 30 giorni. Escluse le adesioni note ad accordi quadro. Verifica gli oggetti dei lotti.",
       projects, r => {
-        const peers = projects.filter(x => x.cup === r.cup && x.tenderId !== r.tenderId &&
-          Math.abs(day(x) - day(r)) <= 30);
+        const peers = nearby(r, projects);
         return peers.length ? "CUP " + r.cup + " · " + r.day + " · altri CIG " +
           peers.map(x => x.cig + " (" + x.day + ")").join(", ") : undefined;
       }),
-    rule("Lotti di valore insolito", "Escluse le adesioni note ad accordi quadro. Almeno 10 lotti positivi per gruppo CPV (3 cifre), anno di pubblicazione e procedura. Soglia esplorativa Q3 + 1,5 × (Q3 − Q1), quartili per rango superiore. Confronta quantità e durata.",
+    rule("valore", "Lotti di valore insolito", "Escluse le adesioni note ad accordi quadro. Almeno 10 lotti positivi per gruppo CPV (3 cifre), anno di pubblicazione e procedura. Soglia esplorativa Q3 + 1,5 × (Q3 − Q1), quartili per rango superiore. Confronta quantità e durata.",
       comparable, r => {
         const amounts = values.get(group(r)!)!;
         const q1 = amounts[Math.ceil(amounts.length / 4) - 1]!;
@@ -72,7 +78,7 @@ export function analyseContracts(input: Evidence[], visible: Set<number>) {
         return r.lot! > limit ? euros.format(r.lot!) + " · soglia " + euros.format(limit) +
           " su " + amounts.length + " lotti · CPV " + group(r) : undefined;
       }),
-    rule("Un solo offerente", "Procedure aperte con numero di offerenti noto e positivo. Consulta il verbale di gara per le condizioni di partecipazione.",
+    rule("offerte", "Un solo offerente", "Procedure aperte con numero di offerenti noto e positivo. Consulta il verbale di gara per le condizioni di partecipazione.",
       open, r => r.bidders === 1 ? "Procedura aperta · 1 offerente registrato" : undefined),
   ];
 }
