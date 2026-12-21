@@ -307,14 +307,44 @@ test("Albo procurement intake runs independently without write permissions or ra
   );
   assert.match(yaml, /permissions:\s+contents: read\s+actions: read/);
   assert.match(yaml, /cron: "23 9,16 \* \* \*"\s+timezone: "Europe\/Rome"/);
-  assert.match(yaml, /branch=main&status=success/);
+  assert.match(yaml, /branch=main&status=completed/);
   assert.match(yaml, /persist-credentials: false/);
   assert.match(
     yaml,
-    /path: \|\s+pending.json\s+albo-current.patch\s+if-no-files-found: error/,
+    /path: \|\s+pending.json\s+albo-current.patch\s+cup-signals.json\s+if-no-files-found: error/,
   );
   assert.doesNotMatch(
     yaml,
-    /: write|git push|gh pr|needs:|pull_request|sync:anac|submit-data-refresh-pr/,
+    /: write|git push|gh pr|needs:|pull_request_target|sync:anac|submit-data-refresh-pr/,
+  );
+});
+
+import { cupSignal } from "./alboCurrentContracts.mjs";
+import { reviewSignals } from "./alboReview.mjs";
+test("review retains only labelled CUPs and flags conflicting or expired observations", () => {
+  const cup = "C86F24000150006";
+  assert.equal(cupSignal("C.U.P.: " + cup), cup);
+  assert.equal(cupSignal(cup), null);
+  assert.equal(cupSignal("CUP " + cup + " C81B21003570001"), "ambiguous");
+  assert.equal(cupSignal("CUP non disponibile"), "ambiguous");
+  const saved = reviewSignals(
+    [record],
+    [],
+    new Map([[record.publicationNumber, cup]]),
+  );
+  assert.deepEqual(saved, [
+    { publicationNumber: record.publicationNumber, cig: record.cig, cup },
+  ]);
+  assert.deepEqual(reviewSignals([record], saved, new Map()), saved);
+  assert.equal(
+    reviewSignals(
+      [record],
+      saved,
+      new Map([[record.publicationNumber, null]]),
+    )[0].cup,
+    "ambiguous",
+  );
+  assert.throws(() =>
+    reviewSignals([record], [{ ...saved[0], cup: "text" }], new Map()),
   );
 });

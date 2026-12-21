@@ -55,6 +55,33 @@ export function reviewDelta(published, base, candidate) {
   };
 }
 
+export function reviewSignals(records, previous, active) {
+  const saved = new Map(
+    previous.map(({ publicationNumber, cig, cup }) => [
+      publicationNumber,
+      { cig, cup },
+    ]),
+  );
+  if (saved.size !== previous.length) throw Error("duplicate signal");
+  return records.flatMap(({ publicationNumber, cig }) => {
+    const prior = saved.get(publicationNumber);
+    if (
+      prior &&
+      (prior.cig !== cig ||
+        (prior.cup !== "ambiguous" &&
+          (typeof prior.cup !== "string" ||
+            !/^[A-Z]\d{2}[A-Z]\d{11}$/.test(prior.cup))))
+    )
+      throw Error("invalid signal");
+    let cup = prior?.cup;
+    if (active.has(publicationNumber)) {
+      const current = active.get(publicationNumber);
+      cup = cup && current !== cup ? "ambiguous" : current;
+    }
+    return cup ? [{ publicationNumber, cig, cup }] : [];
+  });
+}
+
 async function run() {
   const file = new URL(
     "../../data/public/contracts/albo-current/latest.json",
@@ -64,7 +91,15 @@ async function run() {
   const published = await read(file);
   const prev = process.argv[2] ? await read(process.argv[2]) : null;
   const base = reviewBase(published, prev);
-  const result = await collect(base);
+  const active = new Map();
+  const result = await collect(base, fetch, undefined, active);
+  const oldSignals = process.argv[3] ? await read(process.argv[3]) : [];
+  await writeFile(
+    "cup-signals.json",
+    JSON.stringify(reviewSignals(result.records, oldSignals, active), null, 2) +
+      "\n",
+    { flag: "wx" },
+  );
   const { added, pending, cigs, snapshot } = reviewDelta(
     published,
     base,
