@@ -594,6 +594,7 @@ export const spoglio: Entry[] = [
     definition: "L’albero da frutto ricordato accanto alla vite.",
     forms: [
       { spelling: "ficu", area: "nicastro", source: "festa", locator: "Materazzo, p. 66 · Invocazione di Cianflone", page: 66, kind: "Testo", readingId: "santo" },
+      { spelling: "ficu", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 15, formula 2 nella trascrizione", kind: "Testo", readingId: "olivo-fico" },
     ],
   },
   {
@@ -2607,6 +2608,7 @@ export const spoglio: Entry[] = [
     definition: "Il corso d’acqua messo a confronto con il mare.",
     forms: [
       { spelling: "jiummi", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 35", page: 2, kind: "Testo" },
+      { spelling: "jùmmi", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 29, formula 2 nella trascrizione", kind: "Testo", readingId: "fiume-grande" },
     ],
   },
   {
@@ -3422,6 +3424,7 @@ export const spoglio: Entry[] = [
     definition: "Danzare davanti al pubblico della festa.",
     forms: [
       { spelling: "abballari", area: "lametino", source: "bella", locator: "Riga 29", kind: "Testo", readingId: "festa-bella" },
+      { spelling: "abballa", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 43 dall’alto", page: 5, kind: "Testo", readingId: "fuori-dal-ballo" },
     ],
   },
   {
@@ -4256,6 +4259,7 @@ export const spoglio: Entry[] = [
     definition: "Con i mari rappresentano una promessa esagerata.",
     forms: [
       { spelling: "munti", area: "lametino", source: "lupo", locator: "Riga 8", kind: "Testo", readingId: "favola-lupo" },
+      { spelling: "Munti", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 51 dall’alto", page: 5, kind: "Testo", readingId: "monti-incontri" },
     ],
   },
   {
@@ -4607,6 +4611,7 @@ export const spoglio: Entry[] = [
     definition: "Con il pronome esprime la speranza di guarire.",
     forms: [
       { spelling: "sarvari", area: "lametino", source: "mamma", locator: "Riga 11", kind: "Testo", readingId: "mamma-muraca" },
+      { spelling: "sarvau", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 23, formula 3 nella trascrizione", kind: "Testo", readingId: "prudenza-salvezza" },
     ],
   },
   {
@@ -5010,6 +5015,7 @@ export const spoglio: Entry[] = [
     definition: "La temperatura che spinge gli uccelli a ripararsi.",
     forms: [
       { spelling: "fhriddu", area: "sambiase", source: "ninnaScala", locator: "Riga 5 · Ninna allu Bambiniallu", kind: "Testo", readingId: "ninna-bambiniallu" },
+      { spelling: "friddu", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 4, formula 1 nella trascrizione", kind: "Testo", readingId: "natale-freddo" },
     ],
   },
   {
@@ -5201,6 +5207,7 @@ export const spoglio: Entry[] = [
     definition: "La mangiatoia lascia poco spazio a chi vi si affaccia.",
     forms: [
       { spelling: "stritta", area: "sambiase", source: "ninnaScala", locator: "Riga 43 · Ninna allu Bambiniallu", kind: "Testo", readingId: "ninna-bambiniallu" },
+      { spelling: "stritta", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 50 dall’alto", page: 5, kind: "Testo", readingId: "casa-stretta" },
     ],
   },
   {
@@ -5792,6 +5799,216 @@ export const spoglio: Entry[] = [
     definition: "Lume votivo offerto per ringraziare un santo.",
     forms: [
       { spelling: "candila", area: "nicastro", source: "proverbi", locator: "Cumu dicia Mammama!, p. 15, proverbio 13 dall’alto · fotografia nella recensione", kind: "Testo", readingId: "candela-santi" },
+    ],
+  },
+  {
+    id: "aprili",
+    lemma: "aprili",
+    category: "nome",
+    italian: "aprile",
+    definition: "Il mese che comincia con la giornata degli scherzi.",
+    forms: [
+      { spelling: "aprili", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 7, formula 3 nella trascrizione", kind: "Testo", readingId: "scherzo-aprile" },
+    ],
+  },
+  {
+    id: "levante",
+    lemma: "levante",
+    category: "nome",
+    italian: "levante",
+    definition: "Il vento da est a cui la rima attribuisce un carattere dispettoso.",
+    forms: [
+      { spelling: "levante", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 8, formula 2 nella trascrizione", kind: "Testo", readingId: "due-venti" },
+    ],
+  },
+  {
+    id: "picurelli",
+    lemma: "picurelli",
+    category: "nome plurale",
+    italian: "pecorelle",
+    definition: "Piccoli fiocchi di nuvole che ricordano un gregge.",
+    forms: [
+      { spelling: "picurelli", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 9, formula 1 nella trascrizione", kind: "Testo", readingId: "sole-finestrelle" },
+    ],
+  },
+  {
+    id: "cuccagna",
+    lemma: "cuccagna",
+    category: "nome",
+    italian: "abbondanza",
+    definition: "La prosperità che il proverbio fa derivare dal lavoro dei campi.",
+    forms: [
+      { spelling: "cuccagna", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 15, formula 1 nella trascrizione", kind: "Testo", readingId: "ricchezza-campi" },
+    ],
+  },
+  {
+    id: "mpiarnu",
+    lemma: "mpiarnu",
+    category: "nome",
+    italian: "inferno",
+    definition: "Termine di paragone per i rigori della stagione fredda.",
+    forms: [
+      { spelling: "mpiarnu", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 17, formula 2 nella trascrizione", kind: "Testo", readingId: "inverno-inferno" },
+    ],
+  },
+  {
+    id: "fhatti",
+    lemma: "fhatti",
+    category: "nome plurale",
+    italian: "fatti",
+    definition: "Nella seconda occorrenza indica gli affari personali di cui occuparsi.",
+    forms: [
+      { spelling: "fhatti", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 23, formula 1 nella trascrizione", kind: "Testo", readingId: "affari-propri" },
+    ],
+  },
+  {
+    id: "bbespa",
+    lemma: "bbespa",
+    category: "nome",
+    italian: "vespa",
+    definition: "L’insetto accostato alla mosca nella rima che invita a tacere.",
+    forms: [
+      { spelling: "bbespa", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 23, formula 2 nella trascrizione", kind: "Testo", readingId: "mosca-vespa" },
+    ],
+  },
+  {
+    id: "suppa",
+    lemma: "suppa",
+    category: "nome",
+    italian: "zuppa",
+    definition: "Pietanza messa a confronto con il pane intriso d’acqua.",
+    forms: [
+      { spelling: "suppa", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 39, formula 2 nella trascrizione", kind: "Testo", readingId: "zuppa-pane" },
+    ],
+  },
+  {
+    id: "luci",
+    lemma: "luci",
+    category: "verbo",
+    italian: "luccica",
+    definition: "Risplende alla vista come un oggetto prezioso.",
+    forms: [
+      { spelling: "luci", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 5 dall’alto", page: 5, kind: "Testo", readingId: "oro-luce" },
+    ],
+  },
+  {
+    id: "caduta",
+    lemma: "caduta",
+    category: "nome",
+    italian: "caduta",
+    definition: "Un capitombolo che nell’immagine del detto rappresenta un insuccesso.",
+    forms: [
+      { spelling: "caduta", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 11 dall’alto", page: 5, kind: "Testo", readingId: "cadere-rialzarsi" },
+    ],
+  },
+  {
+    id: "guallara",
+    lemma: "guallara",
+    category: "nome",
+    italian: "ernia",
+    definition: "Il malanno evocato scherzosamente nel confronto fra persone acciaccate.",
+    forms: [
+      { spelling: "guallara", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 12 dall’alto", page: 5, kind: "Testo", readingId: "sano-ernia" },
+    ],
+  },
+  {
+    id: "lana",
+    lemma: "lana",
+    category: "nome",
+    italian: "lana",
+    definition: "La fibra da districare prima della filatura.",
+    forms: [
+      { spelling: "lana", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 13 dall’alto", page: 5, kind: "Testo", readingId: "lana-da-cardare" },
+    ],
+  },
+  {
+    id: "curnutu-corna",
+    lemma: "curnutu",
+    category: "aggettivo",
+    italian: "provvisto di corna",
+    definition: "La qualità che il bue attribuisce all’asino pur essendo sua.",
+    forms: [
+      { spelling: "curnutu", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 15 dall’alto", page: 5, kind: "Testo", readingId: "bue-asino" },
+    ],
+  },
+  {
+    id: "saccu",
+    lemma: "saccu",
+    category: "nome",
+    italian: "sacco",
+    definition: "Un contenitore flessibile che senza il suo contenuto si affloscia.",
+    forms: [
+      { spelling: "saccu", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 16 dall’alto", page: 5, kind: "Testo", readingId: "sacco-vuoto" },
+    ],
+  },
+  {
+    id: "mussu",
+    lemma: "mussu",
+    category: "nome",
+    italian: "muso",
+    definition: "Qui indica scherzosamente la bocca di chi mangia.",
+    forms: [
+      { spelling: "mussu", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 18 dall’alto", page: 5, kind: "Testo", readingId: "maiale-annata" },
+    ],
+  },
+  {
+    id: "panni",
+    lemma: "panni",
+    category: "nome plurale",
+    italian: "vestiti",
+    definition: "Gli abiti che il proverbio immagina di voler portare con sé in paradiso.",
+    forms: [
+      { spelling: "panni", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 21 dall’alto", page: 5, kind: "Testo", readingId: "paradiso-vestiti" },
+    ],
+  },
+  {
+    id: "tussa",
+    lemma: "tussa",
+    category: "nome",
+    italian: "tosse",
+    definition: "Il rumore che perfino una pulce si vanta di poter fare.",
+    forms: [
+      { spelling: "tussa", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 24 dall’alto", page: 5, kind: "Testo", readingId: "tosse-pulci" },
+    ],
+  },
+  {
+    id: "cordi",
+    lemma: "cordi",
+    category: "nome plurale",
+    italian: "corde",
+    definition: "Funi che, lasciate troppo lunghe, si attorcigliano come serpenti.",
+    forms: [
+      { spelling: "cordi", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 33 dall’alto", page: 5, kind: "Testo", readingId: "corde-lunghe" },
+    ],
+  },
+  {
+    id: "filari",
+    lemma: "filari",
+    category: "verbo",
+    italian: "filare",
+    definition: "Trasformare le fibre in filo prima di passare al telaio.",
+    forms: [
+      { spelling: "filari", area: "sambiase", source: "scene", locator: "Varie, p. 5, voce 41 dall’alto", page: 5, kind: "Testo", readingId: "tessere-filare" },
+    ],
+  },
+  {
+    id: "patutu",
+    lemma: "patutu",
+    category: "participio sostantivato",
+    italian: "chi ha sofferto",
+    definition: "Persona che conosce una difficoltà perché l’ha vissuta direttamente.",
+    forms: [
+      { spelling: "patutu", area: "sambiase", source: "scene", locator: "Salute, p. 6, voce 10 dall’alto", page: 6, kind: "Testo", readingId: "sapere-esperienza" },
+    ],
+  },
+  {
+    id: "ricadia",
+    lemma: "ricadìa",
+    category: "nome",
+    italian: "ricaduta",
+    definition: "Il ritorno di un disturbo dopo un periodo di miglioramento.",
+    forms: [
+      { spelling: "ricadìa", area: "sambiase", source: "scene", locator: "Salute, p. 6, voce 14 dall’alto", page: 6, kind: "Testo", readingId: "ricaduta" },
     ],
   },
 ];

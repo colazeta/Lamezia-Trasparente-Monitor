@@ -12,7 +12,7 @@ Le letture illustrate sono scelte dalla redazione tramite gli identificativi `ro
 
 ## Proverbi e modi di dire
 
-Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 117 proverbi, 4 detti e 9 modi di dire hanno tutti la frase dialettale in apertura. Le 130 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 150 proverbi, 4 detti e 9 modi di dire hanno tutti la frase dialettale in apertura. Le 163 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
 
 Sono localizzati un proverbio a Nicastro e 39 schede a Sambiase. Le altre venti hanno come ambito il Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
 
@@ -26,11 +26,19 @@ Per le schede già presenti sono stati controllati i passi di Santo Sesto, il de
 
 ### Verifica delle frasi del 21 dicembre
 
+### Dai 117 ai 150 proverbi
+
+- 13 formule di area lametina dal [progetto dell’Alberghiero Einaudi](https://www.slideserve.com/tashar/progetto-scuola-e-territorio-proverbi-e-modi-di-dire-lametini-powerpoint-ppt-presentation). Si conta dalla prima diapositiva di titolo nella trascrizione. Si mantengono le grafie leggibili e si escludono le stringhe con parole fuse di dubbia segmentazione. La formula sulla prudenza compare nelle diapositive 23 e 42 e conta una volta sola. La scuola non identifica il rione di provenienza dei detti.
+- 20 formule sambiasine da [Santo Sesto, pp. 5–6](https://www.sambiase.com/documenti/proverbi.pdf#page=5), con numerazione dei punti per sezione. Le formule sui malanni e sul tempo documentano credenze popolari. Le interpretazioni sono redazionali.
+- Le 33 letture aggiungono 21 accezioni e 12 attestazioni a lemmi esistenti. Restano 18 proverbi per Nicastro, 111 per Sambiase e 21 per il Lametino senza centro specificato.
+
+Nel [catalogo della Banca della memoria](https://sblametino.it/banca-della-memoria-del-lametino-2/) e negli indici DIALECTUS per [mestieri e agricoltura](https://www.labfon.it/dialectus/natura-agricoltura-artigianato/) la sola indicazione comunale non consente l'attribuzione a Sant’Eufemia. Proseguire con le singole registrazioni e con le testimonianze locali. Nella vista `/vocabolario?vista=proverbi&area=eufemia` il modulo distingue Vetere, centro ferroviario e zona da precisare. Chiedere prima il racconto spontaneo, annotare eventuali suggerimenti e dubbi di pronuncia. La scheda scaricata rimane privata e da verificare.
+
 ### Nicastro · le pagine di Luisa De Fazio
 
 Alle 100 formule precedenti si aggiungono 17 proverbi dalla [fotografia delle pagine 14 e 15](https://www.ilblogdelmarchese.com/wp-content/uploads/2020/09/proverbi-1024x695.jpg) di *Cumu dicia Mammama!*. La [recensione](https://www.ilblogdelmarchese.com/cumu-dicia-mammama-proverbi-lametini-di-luisa-de-fazio/) identifica il vernacolo come nicastrese, precisazione della più ampia indicazione lametina. La localizzazione riguarda questa testimonianza familiare, senza attribuire a Nicastro l’origine esclusiva delle massime. Si contano i pallini a partire da uno su ciascuna pagina. Traduzioni, titoli e situazioni sono redazionali. Le formule sulla fortuna in mare e sul cane che morde lo straccione (p. 14, nn. 5 e 7) sono varianti di schede già presenti e restano fuori dal conteggio delle novità.
 
-Le 17 attestazioni comprendono cinque nuovi lemmi. Il filtro dei soli proverbi restituisce 18 schede per Nicastro, 91 per Sambiase e 8 per il Lametino. A Sant’Eufemia resta da verificare una prima formula integrale. Tenere separati il centro ferroviario e Vetere, escludendo omonimi, semplici menzioni del golfo e sedi di manifestazioni. La verifica del filtro non deve impedire di aggiungere in futuro una testimonianza localizzata.
+Le 17 attestazioni comprendono cinque nuovi lemmi. A chiusura di questa fase il filtro restituiva 18 proverbi per Nicastro, 91 per Sambiase e 8 per il Lametino. A Sant’Eufemia resta da verificare una prima formula integrale. Tenere separati il centro ferroviario e Vetere, escludendo omonimi, semplici menzioni del golfo e sedi di manifestazioni. La verifica del filtro non deve impedire di aggiungere in futuro una testimonianza localizzata.
 
 ### Sambiase · le prime cento formule della raccolta
 
@@ -46,17 +54,17 @@ Il primo nucleo contava 71 voci, 122 registrazioni di forme, 20 letture e 25 rif
 
 | Cosa si può consultare | Come si conta |
 | --- | --- |
-| 1.005 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
-| 1.181 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
-| 163 letture | 15 poesie dialettali, 117 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, 4 memorie e un confronto con una poesia in italiano. |
-| 45 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
+| 1.026 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
+| 1.214 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
+| 196 letture | 15 poesie dialettali, 150 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, 4 memorie e un confronto con una poesia in italiano. |
+| 46 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
 
 Una voce può comparire sotto più aree. I conteggi per area si sovrappongono.
 
 | Dato | Come leggerlo |
 | --- | --- |
-| 222 voci con riscontro per Nicastro, 335 per Sambiase | Un testo, un uso locale circostanziato o una risposta al questionario documentano la forma. La stessa scheda può avere più aree. |
-| 530 voci con almeno un riscontro di area più ampia o da verificare | Il codice `lametino` conserva la provenienza generale. Non si può estendere la forma a tutti i centri. |
+| 222 voci con riscontro per Nicastro, 353 per Sambiase | Un testo, un uso locale circostanziato o una risposta al questionario documentano la forma. La stessa scheda può avere più aree. |
+| 541 voci con almeno un riscontro di area più ampia o da verificare | Il codice `lametino` conserva la provenienza generale. Non si può estendere la forma a tutti i centri. |
 | Sant’Eufemia | Mancano ancora attestazioni lessicali localizzabili con precisione. Le grafie del toponimo hanno stato «Da verificare». Nodari, p. 129, riporta un esito fonetico locale per il nesso latino -LL-. Da questo dato non si ricavano singole parole. |
 | 26 voci con note etimologiche | Ogni proposta ha un riferimento. L’origine resta aperta quando le fonti non consentono di scegliere. |
 

@@ -98,10 +98,12 @@ describe("Vocabolario lametino", () => {
       ["Proverbio", "Detto", "Modo di dire"].includes(t.genre),
     );
     expect(new Set(all.results.map((r) => r.item))).toEqual(new Set(subset));
-    expect(subset.length).toBeGreaterThanOrEqual(130);
+    expect(subset.length).toBeGreaterThanOrEqual(163);
     expect(view("vista=proverbi&area=nicastro&genere=Proverbio").results.length).toBeGreaterThanOrEqual(18);
     expect(view("vista=proverbi&area=nicastro&q=abballanu").selected?.id).toBe("gatto-topi");
-    expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(117);
+    expect(subset.filter((t) => t.genre === "Proverbio").length).toBeGreaterThanOrEqual(150);
+    expect(view("vista=proverbi&area=lametino&q=finistrelli").selected?.id).toBe("sole-finestrelle");
+    expect(view("vista=proverbi&area=eufemia&q=finistrelli").results).toHaveLength(0);
     expect(view("vista=proverbi&genere=Proverbio&q=quintali").selected?.id).toBe("quintale-sale");
     const phrases = subset.map((t) => normalise(t.excerpt ?? ""));
     expect(new Set(phrases).size).toBe(subset.length);
@@ -485,6 +487,16 @@ describe("Vocabolario lametino", () => {
     ).not.toBeInTheDocument();
     fireEvent.click(article.getByRole("button", { name: /Costabile/ }));
     expect(window.location.search).toBe("?testo=rosa-costabile");
+  });
+  it("keeps the two places of use distinct in an oral history proposal", () => {
+    const { container } = show("vista=proverbi&area=eufemia");
+    const form = container.querySelector("dialog form")!;
+    const place = form.querySelector<HTMLSelectElement>('select[name="Luogo"]')!;
+    expect(place).toBeRequired();
+    expect(place.value).toBe("");
+    expect(place).toHaveTextContent("Sant’Eufemia Vetere");
+    expect(place).toHaveTextContent("Sant’Eufemia Lamezia · centro ferroviario");
+    expect(form.querySelector('select[name="Tipo di testimonianza"]')).toBeRequired();
   });
   it("offers a route out of missing coverage rather than assigning a toponym to a dialect", () => {
     show("area=eufemia");
