@@ -1,8 +1,418 @@
 {
   "schemaVersion": "albo-current-contracts.v1",
-  "observedAt": "2026-12-12T11:46:41.466Z",
+  "observedAt": "2026-12-21T17:59:55.051Z",
   "officialUrl": "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713",
   "records": [
+    {
+      "cig": "B6203B7834",
+      "publicationNumber": "2026/4238",
+      "actDate": "2026-12-21",
+      "publicationDate": "2026-12-21",
+      "expiresOn": "2027-01-05",
+      "kind": "other",
+      "direct": false,
+      "subject": "Asilo nido"
+    },
+    {
+      "cig": "Z993CA6668",
+      "publicationNumber": "2026/4237",
+      "actDate": "2026-12-21",
+      "publicationDate": "2026-12-21",
+      "expiresOn": "2027-01-05",
+      "kind": "liquidation",
+      "direct": true,
+      "subject": "Videosorveglianza"
+    },
+    {
+      "cig": "BCDCE030F5",
+      "publicationNumber": "2026/4218",
+      "actDate": "2026-12-18",
+      "publicationDate": "2026-12-21",
+      "expiresOn": "2027-01-05",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BCDCE02022",
+      "publicationNumber": "2026/4217",
+      "actDate": "2026-12-18",
+      "publicationDate": "2026-12-21",
+      "expiresOn": "2027-01-05",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Asilo nido"
+    },
+    {
+      "cig": "BCDCE01F4A",
+      "publicationNumber": "2026/4214",
+      "actDate": "2026-12-18",
+      "publicationDate": "2026-12-19",
+      "expiresOn": "2027-01-03",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Asilo nido"
+    },
+    {
+      "cig": "BCDCE00E77",
+      "publicationNumber": "2026/4207",
+      "actDate": "2026-12-18",
+      "publicationDate": "2026-12-18",
+      "expiresOn": "2027-01-02",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Asilo"
+    },
+    {
+      "cig": "BCDCDFDBFE",
+      "publicationNumber": "2026/4205",
+      "actDate": "2026-12-18",
+      "publicationDate": "2026-12-18",
+      "expiresOn": "2027-01-02",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BE1BF950EF",
+      "publicationNumber": "2026/4194",
+      "actDate": "2026-12-17",
+      "publicationDate": "2026-12-17",
+      "expiresOn": "2027-01-01",
+      "kind": "other",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BCDCE041C8",
+      "publicationNumber": "2026/4181",
+      "actDate": "2026-12-17",
+      "publicationDate": "2026-12-17",
+      "expiresOn": "2027-01-01",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "A01B55677B",
+      "publicationNumber": "2026/4180",
+      "actDate": "2026-12-17",
+      "publicationDate": "2026-12-17",
+      "expiresOn": "2027-01-01",
+      "kind": "progress",
+      "direct": false,
+      "subject": "Lavori di riqualificazione"
+    },
+    {
+      "cig": "B1E53206FF",
+      "publicationNumber": "2026/4179",
+      "actDate": "2026-12-17",
+      "publicationDate": "2026-12-17",
+      "expiresOn": "2027-01-01",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BE47FA1063",
+      "publicationNumber": "2026/4177",
+      "actDate": "2026-12-17",
+      "publicationDate": "2026-12-17",
+      "expiresOn": "2027-01-01",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BE538DDC98",
+      "publicationNumber": "2026/4176",
+      "actDate": "2026-12-17",
+      "publicationDate": "2026-12-17",
+      "expiresOn": "2027-01-01",
+      "kind": "decision",
+      "direct": true,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BB2E3FFED3",
+      "publicationNumber": "2026/4174",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-17",
+      "expiresOn": "2027-01-01",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BE2F5B9096",
+      "publicationNumber": "2026/4171",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-17",
+      "expiresOn": "2027-01-01",
+      "kind": "other",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BE215BDA1C",
+      "publicationNumber": "2026/4169",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Spazi espositivi"
+    },
+    {
+      "cig": "B5E30AA802",
+      "publicationNumber": "2026/4168",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Progetto territoriale digitale"
+    },
+    {
+      "cig": "B76C806050",
+      "publicationNumber": "2026/4167",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Progetto territoriale digitale"
+    },
+    {
+      "cig": "BD04E667B1",
+      "publicationNumber": "2026/4166",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Progetto territoriale digitale"
+    },
+    {
+      "cig": "9368175E8F",
+      "publicationNumber": "2026/4160",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Lavori"
+    },
+    {
+      "cig": "BB787D2810",
+      "publicationNumber": "2026/4159",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Videosorveglianza"
+    },
+    {
+      "cig": "B470341059",
+      "publicationNumber": "2026/4158",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Videosorveglianza"
+    },
+    {
+      "cig": "A0187A63A4",
+      "publicationNumber": "2026/4157",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Lavori di riqualificazione"
+    },
+    {
+      "cig": "BD0E68E7E6",
+      "publicationNumber": "2026/4154",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Progetto territoriale digitale"
+    },
+    {
+      "cig": "BDFA79F6F4",
+      "publicationNumber": "2026/4152",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BD5BCB26DE",
+      "publicationNumber": "2026/4146",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Progetto territoriale digitale"
+    },
+    {
+      "cig": "BD04E68957",
+      "publicationNumber": "2026/4145",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Videosorveglianza"
+    },
+    {
+      "cig": "BD04E656DE",
+      "publicationNumber": "2026/4143",
+      "actDate": "2026-12-16",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Progetto territoriale digitale"
+    },
+    {
+      "cig": "BDE1CA11BF",
+      "publicationNumber": "2026/4140",
+      "actDate": "2026-12-15",
+      "publicationDate": "2026-12-16",
+      "expiresOn": "2026-12-31",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Lavori"
+    },
+    {
+      "cig": "BE29F4ACCB",
+      "publicationNumber": "2026/4130",
+      "actDate": "2026-12-15",
+      "publicationDate": "2026-12-15",
+      "expiresOn": "2026-12-30",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "B99154EB30",
+      "publicationNumber": "2026/4128",
+      "actDate": "2026-12-15",
+      "publicationDate": "2026-12-15",
+      "expiresOn": "2026-12-30",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BE3EA961E2",
+      "publicationNumber": "2026/4127",
+      "actDate": "2026-12-15",
+      "publicationDate": "2026-12-15",
+      "expiresOn": "2026-12-30",
+      "kind": "decision",
+      "direct": true,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BE3D61AA63",
+      "publicationNumber": "2026/4126",
+      "actDate": "2026-12-15",
+      "publicationDate": "2026-12-15",
+      "expiresOn": "2026-12-30",
+      "kind": "decision",
+      "direct": true,
+      "subject": "Fornitura"
+    },
+    {
+      "cig": "BD675F8B56",
+      "publicationNumber": "2026/4121",
+      "actDate": "2026-12-11",
+      "publicationDate": "2026-12-14",
+      "expiresOn": "2026-12-29",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizio in concessione"
+    },
+    {
+      "cig": "B5E1FED7EA",
+      "publicationNumber": "2026/4120",
+      "actDate": "2026-12-14",
+      "publicationDate": "2026-12-14",
+      "expiresOn": "2026-12-29",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BD2566FD36",
+      "publicationNumber": "2026/4117",
+      "actDate": "2026-12-14",
+      "publicationDate": "2026-12-14",
+      "expiresOn": "2026-12-29",
+      "kind": "liquidation",
+      "direct": true,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BCC50BDDEC",
+      "publicationNumber": "2026/4116",
+      "actDate": "2026-12-14",
+      "publicationDate": "2026-12-14",
+      "expiresOn": "2026-12-29",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BDE5711B1E",
+      "publicationNumber": "2026/4115",
+      "actDate": "2026-12-14",
+      "publicationDate": "2026-12-14",
+      "expiresOn": "2026-12-29",
+      "kind": "decision",
+      "direct": true,
+      "subject": "Fornitura"
+    },
+    {
+      "cig": "BB2D24B2EA",
+      "publicationNumber": "2026/4104",
+      "actDate": "2026-12-14",
+      "publicationDate": "2026-12-14",
+      "expiresOn": "2026-12-29",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
+    {
+      "cig": "BE2E761A58",
+      "publicationNumber": "2026/4098",
+      "actDate": "2026-12-14",
+      "publicationDate": "2026-12-14",
+      "expiresOn": "2026-12-29",
+      "kind": "other",
+      "direct": false,
+      "subject": "Servizi"
+    },
+    {
+      "cig": "BD8278D8F6",
+      "publicationNumber": "2026/4092",
+      "actDate": "2026-12-14",
+      "publicationDate": "2026-12-14",
+      "expiresOn": "2026-12-29",
+      "kind": "liquidation",
+      "direct": false,
+      "subject": "Determina comunale"
+    },
     {
       "cig": "B2A77B5F72",
       "publicationNumber": "2026/4086",
