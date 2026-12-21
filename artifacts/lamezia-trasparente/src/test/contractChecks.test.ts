@@ -16,7 +16,7 @@ describe("Verifiche dei contratti", () => {
     const rows = Array.from({length:9},(_,i) => row(i+2));
     const big = {...row(1),lot:500};
     expect(run([big,...rows])[2]!.hits.length).toBe(1);
-    for(const patch of [{lot:null},{lot:0},{cpv:"00312345-2"},{day:"2025-03-01"},{procedure:"Altra"}])
+    for(const patch of [{framework:"X"},{lot:null},{lot:0},{cpv:"00312345-2"},{day:"2025-03-01"},{procedure:"Altra"}])
       expect(run([big,big,...rows.slice(1),{...row(2),...patch}])[2]!.count).toBe(0);
   });
   it("separates conflicts and unknown participation from one tenderer", () => {

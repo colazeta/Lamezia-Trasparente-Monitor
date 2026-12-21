@@ -26,7 +26,7 @@ export function ContractPulse({ journeys, observed, count }: {
     <div><small>Rilevazione Albo</small><strong>{date(observed)}</strong></div>
     <details>
       <summary>
-        <span>{count} determine in archivio · ultimi 14 giorni</span>
+        <span>{count} determine in archivio · andamento a 14 giorni</span>
         <span className="ct-bars" aria-hidden="true">{days.map(d =>
           <i key={d.day} title={date(d.day) + " · " + d.count} style={{height: Math.max(3, d.count*100/peak)+"%"}} />)}</span>
       </summary>
@@ -48,15 +48,16 @@ export function ContractChecks({ journeys, refs, visible }: {
       issues:ref?.discrepancies, bidders:j.tenderers, excluded:j.withheld || isCancelled(j) };
   }), new Set(titles.keys()));
   const [picked, pick] = useState<number>();
-  const current = picked ?? Math.max(0,rules.findIndex(r => r.hits.length));
+  const current = picked ?? Math.max(0, rules.findIndex(r => r.hits.length));
   const rule = rules[current]!;
+  const unique = new Set(rules.flatMap(r => r.hits.map(hit => hit.row.cig))).size;
   return <section className="ct-check" aria-label="Verifiche sui contratti">
-    <h2>Segnali da verificare</h2>
-    <p>Ogni conteggio riguarda i CIG valutabili nella selezione. I confronti usano l’intero indice. Un segnale non dimostra irregolarità.</p>
+    <h2>Segnali da verificare · {unique} CIG distinti</h2>
+    <p>Ogni conteggio riguarda i CIG valutabili nella selezione. I confronti usano l’intero indice. Uno stesso CIG può comparire più volte. Un segnale non dimostra irregolarità.</p>
     <div className="ct-options">{rules.map((r,i) =>
       <button key={r.label} type="button" aria-pressed={i===current} onClick={() => pick(i)}>
         <span>{r.label}</span>
-        <strong>{r.count ? r.hits.length : "—"} <small>su {r.count}</small></strong>
+        <strong>{r.count ? <>{r.hits.length} <small>su {r.count}</small></> : <small>Dati insufficienti</small>}</strong>
         <span className="ct-track"><i style={{width: (r.count ? 100*r.hits.length/r.count : 0)+"%"}} /></span>
       </button>)}</div>
     <div role="status"><h3>{rule.label}</h3>

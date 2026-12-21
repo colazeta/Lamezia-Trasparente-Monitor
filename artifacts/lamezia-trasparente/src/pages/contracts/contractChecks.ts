@@ -27,7 +27,7 @@ export function analyseContracts(input: Evidence[], visible: Set<number>) {
   const clean = all.filter(r => !r.excluded && !r.issues?.length);
   const projects = clean.filter(r => direct(r) && !r.framework && r.tenderId &&
     /^[A-Z0-9]{15}$/.test(r.cup || "") && Number.isFinite(day(r)));
-  const lots = clean.filter(r => group(r) && r.lot && r.lot > 0 && Number.isFinite(r.lot));
+  const lots = clean.filter(r => !r.framework && group(r) && r.lot && r.lot > 0 && Number.isFinite(r.lot));
   const open = clean.filter(r => r.procedure?.toLowerCase() === "procedura aperta" &&
     Number.isInteger(r.bidders) && (r.bidders ?? 0) > 0);
 
@@ -40,7 +40,14 @@ export function analyseContracts(input: Evidence[], visible: Set<number>) {
     return { label, method, count: sample.length, hits };
   }
 
-  const comparable = lots.filter(r => lots.filter(x => group(x) === group(r)).length >= 10);
+  const values = new Map<string, number[]>();
+  for (const r of lots) {
+    const key = group(r)!;
+    if (!values.has(key)) values.set(key, []);
+    values.get(key)!.push(r.lot!);
+  }
+  for (const amounts of values.values()) amounts.sort((a,b) => a-b);
+  const comparable = lots.filter(r => values.get(group(r)!)!.length >= 10);
   return [
     rule("Fonti discordanti", "Differenze già documentate nel fascicolo. Questi CIG sono esclusi dagli altri confronti.", all,
       r => r.issues?.join(" ")),
@@ -51,9 +58,9 @@ export function analyseContracts(input: Evidence[], visible: Set<number>) {
         return peers.length ? "CUP " + r.cup + " · " + r.day + " · altri CIG " +
           peers.map(x => x.cig + " (" + x.day + ")").join(", ") : undefined;
       }),
-    rule("Lotti di valore insolito", "Almeno 10 lotti positivi per gruppo CPV (3 cifre), anno di pubblicazione e procedura. Soglia esplorativa Q3 + 1,5 × (Q3 − Q1), quartili per rango superiore. Confronta quantità e durata.",
+    rule("Lotti di valore insolito", "Escluse le adesioni note ad accordi quadro. Almeno 10 lotti positivi per gruppo CPV (3 cifre), anno di pubblicazione e procedura. Soglia esplorativa Q3 + 1,5 × (Q3 − Q1), quartili per rango superiore. Confronta quantità e durata.",
       comparable, r => {
-        const amounts = lots.filter(x => group(x) === group(r)).map(x => x.lot!).sort((a,b) => a-b);
+        const amounts = values.get(group(r)!)!;
         const q1 = amounts[Math.ceil(amounts.length / 4) - 1]!;
         const q3 = amounts[Math.ceil(amounts.length * .75) - 1]!;
         const limit = q3 + 1.5 * (q3 - q1);
