@@ -31,15 +31,15 @@ export function Leggende() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
       <header
-        className="rounded-3xl bg-slate-950 bg-cover bg-center px-6 py-10 text-white md:p-12"
+        className="rounded-3xl bg-foreground bg-cover bg-center px-6 py-10 text-background md:p-12"
         style={{
           backgroundImage:
-            "linear-gradient(90deg,#08182afc,#08182abb 60%,#08182a66), url(" +
+            "linear-gradient(90deg,hsl(var(--foreground) / .99),hsl(var(--foreground) / .88) 60%,hsl(var(--foreground) / .68)), url(" +
             hill +
             ")",
         }}
       >
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-200">
+        <p className="text-xs font-bold uppercase tracking-widest text-background">
           Memoria orale e scritta · Lamezia Terme
         </p>
         <h1 className="my-4 font-serif text-4xl md:text-6xl">
@@ -56,7 +56,7 @@ export function Leggende() {
             key={k}
             href={k ? "/leggende/?area=" + k : "/leggende/"}
             aria-current={(!k && !area) || k === area ? "page" : undefined}
-            className="rounded-full border px-4 py-3 text-sm font-medium aria-[current=page]:bg-slate-900 aria-[current=page]:text-white"
+            className="rounded-full border px-4 py-3 text-sm font-medium aria-[current=page]:bg-foreground aria-[current=page]:text-background"
           >
             {k ? zones[k].name : "Tutte le zone"}
           </a>
@@ -85,9 +85,10 @@ export function Leggende() {
                   center={[z.lat, z.lon]}
                   radius={area === k ? 16 : 12}
                   pathOptions={{
-                    color: "#fff",
+                    color: "hsl(var(--card))",
                     weight: 3,
-                    fillColor: area === k ? "#b43d12" : "#133954",
+                    fillColor:
+                      area === k ? "hsl(var(--brand))" : "hsl(var(--primary))",
                     fillOpacity: 1,
                   }}
                   eventHandlers={{
