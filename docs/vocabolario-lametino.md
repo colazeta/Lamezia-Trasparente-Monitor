@@ -12,7 +12,7 @@ Le letture illustrate sono scelte dalla redazione tramite gli identificativi `ro
 
 ## Proverbi e modi di dire
 
-Dalla home o dalla scheda «Proverbi» si apre [la raccolta](https://lameziatrasparente.it/vocabolario?vista=proverbi). I 47 proverbi, 4 detti e 9 modi di dire hanno tutti la frase dialettale in apertura. Le 60 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 100 proverbi, 4 detti e 9 modi di dire hanno tutti la frase dialettale in apertura. Le 113 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
 
 Sono localizzati un proverbio a Nicastro e 39 schede a Sambiase. Le altre venti hanno come ambito il Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
 
@@ -26,6 +26,8 @@ Per le schede già presenti sono stati controllati i passi di Santo Sesto, il de
 
 ### Verifica delle frasi del 21 dicembre
 
+Per arrivare a cento proverbi sono state aggiunte 53 formule sambiasine dalla [raccolta di Santo Sesto](https://www.sambiase.com/documenti/proverbi.pdf). Le prime 24 riprendono passi già indicizzati nelle prime due pagine. Altre 29 aggiungono un riscontro lessicale ciascuna da *Filosofia*, *Amicizia* e *Tempo*. La numerazione riparte da uno per sezione. In *Amicizia* si contano le frasi separate dal punto. La variante sul carcere, la malattia e il bisogno è già rappresentata da «Gli amici alla prova». Le massime sui mesi documentano la tradizione agricola locale e non hanno valore di previsione meteorologica.
+
 Confrontate le 22 frasi già trascritte e recuperati gli otto testi mancanti. Per *vicino-prospero*, *prestiti-vizi*, *figlioccio* e *soccorso* si uniscono i versi dell’estratto dei Quaderni Lametini senza la virgola che introduce il commento. Per *sarto*, *padella*, *incudine* e *ospitalita* si segue la prima pagina di [Scene di vita](https://www.sambiase.com/documenti/proverbi.pdf#page=1).
 
 Le 30 aggiunte sono proverbi tradizionali selezionati nelle sezioni *Scene di vita* e *Consigli*. Il numero del detto riparte da uno per ciascuna sezione. Si conservano anche gli apostrofi e gli accenti inconsueti. Si riportano le singole formule popolari, con rinvii alla raccolta e commenti originali. I collegamenti riutilizzano le attestazioni già registrate nella stessa posizione. Il numero di voci lessicali e quello delle attestazioni restano invariati.
@@ -37,15 +39,15 @@ Il primo nucleo contava 71 voci, 122 registrazioni di forme, 20 letture e 25 rif
 | Cosa si può consultare | Come si conta |
 | --- | --- |
 | 1.000 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
-| 1.135 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
-| 93 letture | 15 poesie dialettali, 47 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, 4 memorie e un confronto con una poesia in italiano. |
+| 1.164 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
+| 146 letture | 15 poesie dialettali, 100 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, 4 memorie e un confronto con una poesia in italiano. |
 | 45 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
 
 Una voce può comparire sotto più aree. I conteggi per area si sovrappongono.
 
 | Dato | Come leggerlo |
 | --- | --- |
-| 207 voci con riscontro per Nicastro, 321 per Sambiase | Un testo, un uso locale circostanziato o una risposta al questionario documentano la forma. La stessa scheda può avere più aree. |
+| 207 voci con riscontro per Nicastro, 335 per Sambiase | Un testo, un uso locale circostanziato o una risposta al questionario documentano la forma. La stessa scheda può avere più aree. |
 | 530 voci con almeno un riscontro di area più ampia o da verificare | Il codice `lametino` conserva la provenienza generale. Non si può estendere la forma a tutti i centri. |
 | Sant’Eufemia | Mancano ancora attestazioni lessicali localizzabili con precisione. Le grafie del toponimo hanno stato «Da verificare». Nodari, p. 129, riporta un esito fonetico locale per il nesso latino -LL-. Da questo dato non si ricavano singole parole. |
 | 26 voci con note etimologiche | Ogni proposta ha un riferimento. L’origine resta aperta quando le fonti non consentono di scegliere. |
