@@ -157,6 +157,7 @@ export function Poesie() {
             <h1>
               Le poesie <em>del Lametino</em>
             </h1>
+            <a href="/grammatica/">Corso di grammatica →</a>{" "}
             <a href="/vocabolario/">
               <BookA size={16} aria-hidden /> Vocabolario lametino
             </a>

@@ -284,6 +284,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Mappa parziale delle tradizioni narrative con fonti e riferimenti geografici indicativi.",
   },
   {
+    path: "/grammatica",
+    rationale: "Corso introduttivo con esercizi, fonti e varianti locali. Copertura parziale.",
+  },
+  {
     path: "/poesie",
     rationale: "Antologia parziale della poesia dialettale lametina con estratti, note e fonti.",
   },
