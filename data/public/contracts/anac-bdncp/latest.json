@@ -1133,6 +1133,32 @@
         "outcome": "AGGIUDICATA"
       },
       {
+        "cig": "A01B55677B",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Lavori",
+        "tenderId": "9367410",
+        "lotCount": 1,
+        "frameworkCig": "9181061337",
+        "cui": "L00301390795202100005",
+        "cups": [
+          "C81B21003510001"
+        ],
+        "primary": {
+          "code": "45215214-0",
+          "description": "LAVORI DI COSTRUZIONE DI CASE RESIDENZIALI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO IN ADESIONE AD ACCORDO QUADRO/CONVENZIONE",
+        "tender": 4687165.4,
+        "tenderTotal": 4687165.4,
+        "ordinaryProcurement": false,
+        "creation": "2023-10-09",
+        "perfected": "2023-12-14",
+        "publication": "2023-10-09",
+        "deadline": "2023-10-09",
+        "outcomeDate": "2024-03-25",
+        "outcome": "AGGIUDICATA"
+      },
+      {
         "cig": "A01D5289C5",
         "acquiredAt": "2026-12-12T14:01:23.176Z",
         "contractType": "Lavori",
@@ -1320,6 +1346,26 @@
         "publication": "2024-05-15",
         "deadline": "2024-05-14",
         "outcomeDate": "2024-05-16",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "B1E53206FF",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Servizi",
+        "tenderId": "4391402",
+        "lotCount": 1,
+        "cups": [
+          "C81B21003570001"
+        ],
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 16800,
+        "tenderTotal": 16800,
+        "ordinaryProcurement": true,
+        "creation": "2024-05-29",
+        "perfected": "2024-05-29",
+        "publication": "2024-05-30",
+        "deadline": "2024-05-29",
+        "outcomeDate": "2024-06-05",
         "outcome": "AGGIUDICATA"
       },
       {
@@ -4582,6 +4628,27 @@
         "deadline": "2025-12-29"
       },
       {
+        "cig": "B99154EB30",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_RDO_5888075",
+        "lotCount": 1,
+        "primary": {
+          "code": "85100000-0",
+          "description": "SERVIZI SANITARI"
+        },
+        "procedure": "PROCEDURA RISTRETTA",
+        "tender": 48500,
+        "tenderTotal": 48500,
+        "ordinaryProcurement": true,
+        "creation": "2025-12-12",
+        "perfected": "2025-12-12",
+        "publication": "2025-12-16",
+        "deadline": "2025-12-12",
+        "outcomeDate": "2025-12-12",
+        "outcome": "AGGIUDICATA"
+      },
+      {
         "cig": "B995BAAB29",
         "acquiredAt": "2026-12-12T14:04:31.104Z",
         "contractType": "Lavori",
@@ -6571,7 +6638,7 @@
       },
       {
         "cig": "BD04E667B1",
-        "acquiredAt": "2026-12-12T14:01:43.454Z",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
         "contractType": "Forniture",
         "tenderId": "1d8a0cad-2159-40b1-a5bb-85a23822829a@2188-G-74",
         "lotCount": 6,
@@ -6591,6 +6658,7 @@
         "perfected": "2026-09-17",
         "publication": "2026-09-21",
         "deadline": "2026-10-19",
+        "outcome": "AGGIUDICATA",
         "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=74"
       },
       {
@@ -6619,7 +6687,7 @@
       },
       {
         "cig": "BD04E68957",
-        "acquiredAt": "2026-12-12T14:01:42.992Z",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
         "contractType": "Forniture",
         "tenderId": "1d8a0cad-2159-40b1-a5bb-85a23822829a@2188-G-74",
         "lotCount": 6,
@@ -6639,6 +6707,7 @@
         "perfected": "2026-09-17",
         "publication": "2026-09-21",
         "deadline": "2026-10-19",
+        "outcome": "AGGIUDICATA",
         "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=74"
       },
       {
@@ -6667,7 +6736,7 @@
       },
       {
         "cig": "BD0E68E7E6",
-        "acquiredAt": "2026-12-12T14:01:46.133Z",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
         "contractType": "Servizi",
         "tenderId": "ae5d5763-a694-417c-9ab0-007c88062964@2188-G-76",
         "lotCount": 1,
@@ -6688,6 +6757,8 @@
         "invitation": "2026-09-22",
         "publication": "2026-09-23",
         "deadline": "2026-10-12",
+        "outcomeDate": "2026-12-15",
+        "outcome": "AGGIUDICATA",
         "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=76"
       },
       {
@@ -6779,7 +6850,7 @@
       },
       {
         "cig": "BD5BCB26DE",
-        "acquiredAt": "2026-12-12T14:02:06.800Z",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
         "contractType": "Servizi",
         "tenderId": "734e4732-321f-496b-bbd4-9a53c0fca9a7@2188-G-93",
         "lotCount": 1,
@@ -6800,6 +6871,8 @@
         "invitation": "2026-10-14",
         "publication": "2026-10-15",
         "deadline": "2026-10-27",
+        "outcomeDate": "2026-12-15",
+        "outcome": "AGGIUDICATA",
         "buyerUrl": "https://saq-lameziamultiservizi.tuttogare.it/gare/dettaglio.php?codice=93"
       },
       {
@@ -6821,6 +6894,27 @@
         "invitation": "2026-10-22",
         "publication": "2026-10-20",
         "deadline": "2026-11-02"
+      },
+      {
+        "cig": "BD8278D8F6",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9236929",
+        "lotCount": 1,
+        "primary": {
+          "code": "72512000-7",
+          "description": "SERVIZI DI GESTIONE DOCUMENTI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 24585,
+        "tenderTotal": 24585,
+        "ordinaryProcurement": true,
+        "creation": "2026-10-26",
+        "perfected": "2026-10-26",
+        "publication": "2026-10-27",
+        "deadline": "2026-10-26",
+        "outcomeDate": "2026-10-26",
+        "outcome": "AGGIUDICATA"
       },
       {
         "cig": "BD986D6CB7",
@@ -6935,6 +7029,27 @@
         "outcome": "AGGIUDICATA"
       },
       {
+        "cig": "BDE5711B1E",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20261119-13483",
+        "lotCount": 1,
+        "primary": {
+          "code": "44316000-8",
+          "description": "FERRAMENTA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 1974.59,
+        "tenderTotal": 1974.59,
+        "ordinaryProcurement": true,
+        "creation": "2026-11-19",
+        "perfected": "2026-11-19",
+        "publication": "2026-11-19",
+        "deadline": "2026-11-19",
+        "outcomeDate": "2026-11-19",
+        "outcome": "AGGIUDICATA"
+      },
+      {
         "cig": "BDE5776E76",
         "acquiredAt": "2026-12-12T14:01:15.818Z",
         "contractType": "Forniture",
@@ -6974,6 +7089,27 @@
         "publication": "2026-11-26",
         "deadline": "2026-11-25",
         "outcomeDate": "2026-11-25",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BE1BF950EF",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9306667",
+        "lotCount": 1,
+        "primary": {
+          "code": "79132100-9",
+          "description": "SERVIZI DI CERTIFICAZIONE DELLA FIRMA ELETTRONICA"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 1400,
+        "tenderTotal": 1400,
+        "ordinaryProcurement": true,
+        "creation": "2026-12-03",
+        "perfected": "2026-12-03",
+        "publication": "2026-12-03",
+        "deadline": "2026-12-03",
+        "outcomeDate": "2026-12-03",
         "outcome": "AGGIUDICATA"
       },
       {
@@ -7017,6 +7153,21 @@
         "deadline": "2026-12-04"
       },
       {
+        "cig": "BE29F4ACCB",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_UNBOUND_1796627440636",
+        "lotCount": 1,
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 2900,
+        "tenderTotal": 2900,
+        "ordinaryProcurement": false,
+        "creation": "2026-12-07",
+        "perfected": "2026-12-07",
+        "publication": "2026-12-07",
+        "deadline": "2026-12-07"
+      },
+      {
         "cig": "BE2D08E48E",
         "acquiredAt": "2026-12-12T14:01:05.562Z",
         "contractType": "Forniture",
@@ -7036,6 +7187,120 @@
         "deadline": "2026-12-09",
         "outcomeDate": "2026-12-09",
         "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BE2E761A58",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_ORDINE_9313298",
+        "lotCount": 1,
+        "primary": {
+          "code": "72500000-0",
+          "description": "SERVIZI INFORMATICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 59400,
+        "tenderTotal": 59400,
+        "ordinaryProcurement": true,
+        "creation": "2026-12-09",
+        "perfected": "2026-12-09",
+        "publication": "2026-12-17",
+        "deadline": "2026-12-09",
+        "outcomeDate": "2026-12-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BE2F5B9096",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Forniture",
+        "tenderId": "CONSIP_ORDINE_9312534",
+        "lotCount": 1,
+        "primary": {
+          "code": "38520000-6",
+          "description": "SCANNER"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 27265,
+        "tenderTotal": 27265,
+        "ordinaryProcurement": true,
+        "creation": "2026-12-09",
+        "perfected": "2026-12-09",
+        "publication": "2026-12-10",
+        "deadline": "2026-12-09",
+        "outcomeDate": "2026-12-09",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BE3D61AA63",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20261211-04754",
+        "lotCount": 1,
+        "primary": {
+          "code": "72000000-5",
+          "description": "SERVIZI INFORMATICI: CONSULENZA, SVILUPPO DI SOFTWARE, INTERNET E SUPPORTO"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4860,
+        "tenderTotal": 4860,
+        "ordinaryProcurement": true,
+        "creation": "2026-12-11",
+        "perfected": "2026-12-11",
+        "publication": "2026-12-11",
+        "deadline": "2026-12-11",
+        "outcomeDate": "2026-12-11",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BE3EA961E2",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Forniture",
+        "tenderId": "PCP-20261211-07587",
+        "lotCount": 1,
+        "primary": {
+          "code": "80533200-1",
+          "description": "CORSI INFORMATICI"
+        },
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4600,
+        "tenderTotal": 4600,
+        "ordinaryProcurement": true,
+        "creation": "2026-12-11",
+        "perfected": "2026-12-11",
+        "publication": "2026-12-11",
+        "deadline": "2026-12-11",
+        "outcomeDate": "2026-12-11",
+        "outcome": "AGGIUDICATA"
+      },
+      {
+        "cig": "BE47FA1063",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_UNBOUND_1797260012907",
+        "lotCount": 1,
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4500,
+        "tenderTotal": 4500,
+        "ordinaryProcurement": false,
+        "creation": "2026-12-14",
+        "perfected": "2026-12-14",
+        "publication": "2026-12-14",
+        "deadline": "2026-12-14"
+      },
+      {
+        "cig": "BE538DDC98",
+        "acquiredAt": "2026-12-21T06:50:09.722Z",
+        "contractType": "Servizi",
+        "tenderId": "CONSIP_UNBOUND_1797417397337",
+        "lotCount": 1,
+        "procedure": "AFFIDAMENTO DIRETTO",
+        "tender": 4500,
+        "tenderTotal": 4500,
+        "ordinaryProcurement": false,
+        "creation": "2026-12-16",
+        "perfected": "2026-12-16",
+        "publication": "2026-12-16",
+        "deadline": "2026-12-16"
       }
     ]
   }
