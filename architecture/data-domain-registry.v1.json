@@ -2810,6 +2810,30 @@
         "staticPaths": []
       },
       {
+        "id": "/piao",
+        "label": "PIAO e presìdi",
+        "domain": "monitoring",
+        "concepts": [
+          "indicator",
+          "evidence",
+          "evaluation"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Verifiche civiche",
+        "routes": [
+          "/piao"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/lib/piao/registro.ts",
+          "artifacts/lamezia-trasparente/src/lib/piao/fonti.ts",
+          "artifacts/lamezia-trasparente/src/pages/Piao.tsx"
+        ],
+        "note": "La lettura editoriale distingue le misure previste dal piano, i riscontri storici e le verifiche di attuazione ancora aperte.",
+        "staticPaths": []
+      },
+      {
         "id": "/monitoraggio",
         "label": "Segnalazioni e monitoraggio",
         "domain": "monitoring",

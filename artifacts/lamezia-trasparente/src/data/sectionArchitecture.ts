@@ -175,6 +175,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/atti-fondamentali": "Atti fondamentali",
   "/beni-confiscati": "Beni confiscati",
   "/presidi": "Presìdi comunali",
+  "/piao": "PIAO e presìdi",
   "/legalita": "Legalita",
   "/legalita/trame-festival": "Trame - Festival",
   "/proposte-civiche": "Proposte civiche",
@@ -745,7 +746,7 @@ function groupFor(path: PublicPath) {
   if (path === "/temi" || path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-mobilita" || path === "/lamezia-ciclabile" || path === "/atlante-notturno") return GROUPS.places;
   if (/^\/(beni-confiscati|legalita)/.test(path)) return GROUPS.memory;
   if (
-    /^\/(accesso-civico|monitoraggio|presidi|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
+    /^\/(accesso-civico|monitoraggio|presidi|piao|promessometro|proposte-civiche|criticita-pubbliche|segnalazioni|iscrizioni)/.test(
       path,
     )
   ) {
@@ -789,6 +790,7 @@ function readinessFor(path: PublicPath): SectionLaunchReadiness {
 }
 
 function filtersFor(group: string, path: PublicPath) {
+  if (path === "/piao") return ["Ambito", "Parola o codice"];
   if (path === "/vivere-lamezia") return ["Data", "Categoria", "Zona", "Ingresso"];
   if (path === "/cronaca") return ["Periodo", "Famiglia", "Tipologia", "Fonte"];
   if (path === "/vocabolario") return ["Parola", "Iniziale", "Area", "Genere"];
@@ -818,7 +820,8 @@ function relatedFor(path: PublicPath) {
     "/beni-confiscati": ["/legalita", "/legalita/trame-festival", "/fonti-dati"],
     "/legalita/trame-festival": ["/legalita", "/beni-confiscati", "/fonti-dati"],
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],
-    "/presidi": ["/monitoraggio", "/legalita", "/accesso-civico"],
+    "/piao": ["/presidi", "/monitoraggio", "/performance"],
+    "/presidi": ["/piao", "/monitoraggio", "/legalita", "/accesso-civico"],
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
     "/vivere-lamezia": ["/atlante-territoriale", "/calendario-civico"],
     "/cronaca": ["/legalita", "/metodologia", "/fonti-dati"],

@@ -342,6 +342,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Proposte civiche | Proposta civica | `/proposte-civiche`, `/archivio-proposte` | files | — | local | Esiste una classificazione PA nelle proposte; non va confusa con un'entità proposta persistita o un export RDF di tutte le schede. |
 | Interventi locali valutati | Valutazione di intervento, Intervento di politica pubblica | `/interventi-locali`, `/interventi-locali/:id` | files | — | local | Interventi, studi, risultati e limiti sono nei file TypeScript; modello e importazione DB ancora assenti. |
 | Presìdi comunali | Scheda di monitoraggio, Indicatore, Osservazione, Evidenza di evento, Valutazione di intervento | `/presidi` | files | — | local | La raccolta distingue gli indicatori, le fonti pubbliche e le verifiche di singoli requisiti con riesame redazionale. |
+| PIAO e presìdi | Indicatore, Evidenza di evento, Valutazione di intervento | `/piao` | files | — | partial | La lettura editoriale distingue le misure previste dal piano, i riscontri storici e le verifiche di attuazione ancora aperte. |
 | Segnalazioni e monitoraggio | Segnalazione civica, Scheda di monitoraggio | `/monitoraggio`, `/monitoraggio/nuovo`, `/monitoraggio/:id`, `/criticita-pubbliche`, `/segnalazioni` | api_and_files | reports, monitoring_reports | local | Segnalazione e analisi curata hanno responsabilità distinte; le due route di segnalazione non rappresentano due entità. |
 | Accesso civico | Richiesta di accesso | `/accesso-civico` | api | accesso_civico_requests | local | La richiesta è un procedimento con esiti, non un documento generico o un fatto verificato. |
 | Bandi (percorsi precedenti) | Bando o avviso | `/bandi`, `/bandi/:slug` | redirect | bandi, bando_matches | local | Le route reindirizzano; le tabelle restano nello schema. La presenza della route non prova una raccolta attiva. |
@@ -408,6 +409,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 - **Interventi locali valutati**: [artifacts/lamezia-trasparente/src/data/evidenceInterventionsArchive.ts](../../artifacts/lamezia-trasparente/src/data/evidenceInterventionsArchive.ts)
 
 - **Presìdi comunali**: [artifacts/lamezia-trasparente/src/lib/presidi/edizione.ts](../../artifacts/lamezia-trasparente/src/lib/presidi/edizione.ts), [scripts/presidi/rileva.py](../../scripts/presidi/rileva.py)
+
+- **PIAO e presìdi**: [artifacts/lamezia-trasparente/src/lib/piao/registro.ts](../../artifacts/lamezia-trasparente/src/lib/piao/registro.ts), [artifacts/lamezia-trasparente/src/lib/piao/fonti.ts](../../artifacts/lamezia-trasparente/src/lib/piao/fonti.ts), [artifacts/lamezia-trasparente/src/pages/Piao.tsx](../../artifacts/lamezia-trasparente/src/pages/Piao.tsx)
 
 - **Segnalazioni e monitoraggio**: [artifacts/lamezia-trasparente/src/pages/Reports.tsx](../../artifacts/lamezia-trasparente/src/pages/Reports.tsx), [artifacts/lamezia-trasparente/src/pages/Monitoraggio.tsx](../../artifacts/lamezia-trasparente/src/pages/Monitoraggio.tsx)
 
