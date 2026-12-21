@@ -722,7 +722,7 @@ export function Vocabolario() {
               </>
             )}
             <a className="voc-cite" href="/grammatica/">
-              Corso di grammatica <ArrowRight size={16} aria-hidden />
+              Manuale di grammatica <ArrowRight size={16} aria-hidden />
             </a>
           </div>
           <img

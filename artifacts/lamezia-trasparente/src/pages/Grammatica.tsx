@@ -1,3 +1,4 @@
+import { Manuale } from "./Manuale";
 import { useRef, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import course from "@/data/grammatica.json";
@@ -79,9 +80,11 @@ export function Grammatica() {
       <div className="civic-wrap">
         <header className="gl-cover">
           <div>
-            <span className="gl-label">Quaderno di lingua · Corso base</span>
+            <span className="gl-label">{id ? "Corso · Esercizi" : "Manuale di grammatica · Prima edizione"}</span>
             <h1>Grammatica <em>del lametino</em></h1>
             <nav aria-label="Raccolte linguistiche">
+              <a href="/grammatica/" aria-current={!id ? "page" : undefined}>Manuale</a>
+              <a href="/grammatica/?lezione=suoni" aria-current={id ? "page" : undefined}>Corso</a>
               <a href="/vocabolario/">Vocabolario</a>
               <a href="/vocabolario/?vista=proverbi">Proverbi</a>
               <a href="/poesie/">Poesie</a>
@@ -89,7 +92,7 @@ export function Grammatica() {
           </div>
           <img src={hill} width="1380" height="460" alt="" />
         </header>
-        <div className="gl-grid">
+        {!id ? <Manuale /> : <div className="gl-grid">
           <nav aria-label="Lezioni">
             <div className="gl-label">{done.length} / {lessons.length} completate</div>
             <progress aria-label="Lezioni completate" value={done.length} max={lessons.length} />
@@ -134,7 +137,7 @@ export function Grammatica() {
               <p>Annota frase, traduzione e luogo dove chi parla ha imparato il dialetto. Chiedi il consenso prima di registrare e, separatamente, prima di pubblicare. Cerchiamo in particolare testimonianze di Sant’Eufemia.</p>
             </details>
           </article>
-        </div>
+        </div>}
       </div>
     </div>
   );

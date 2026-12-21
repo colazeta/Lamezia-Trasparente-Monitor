@@ -368,7 +368,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/grammatica",
         label: "Grammatica del lametino",
-        description: "Impara il dialetto con lezioni, fonti ed esercizi.",
+        description: "Manuale, forme dialettali, esempi e corso con esercizi.",
         icon: BookOpenCheck,
         state: "available",
         visibility: "primary",
