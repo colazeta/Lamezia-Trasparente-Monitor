@@ -95,6 +95,47 @@ test("uses BDNCP identifier shapes and fixed categories for subjects", () => {
     requireSafeContractSnapshot({ ...snapshot, records: [item] });
   }
 });
+test("letters alone require an exact municipal CIG and a single matching CUP", () => {
+  const heading = "Liquidazione CUP C81B21003550001 CIG BCDCDFDBFE";
+  const event = projectDetermination(row(heading));
+  assert.equal(event.cig, "BCDCDFDBFE");
+  assert.equal(event.kind, "liquidation");
+  requireSafeContractSnapshot({ ...snapshot, records: [event] });
+  for (const bad of [
+    "CIG BCDCDFDBFE",
+    heading.replace("50001", "50002"),
+    heading.replace("BCDCDFDBFE", "BABCDEFABC"),
+    heading + " CUP C81B21003550002",
+    heading + " CIG B123456780",
+    heading + " ASSISTENZA",
+  ])
+    assert.equal(projectDetermination(row(bad)), undefined);
+});
+test("recognises three internal offices while excluding sensitive and external acts", () => {
+  for (const office of [
+    "Entrate comunali",
+    "Segreteria Generale",
+    "Programmazione economico finanziaria",
+  ]) {
+    assert.equal(
+      projectDetermination(row(text, { 1: office })).kind,
+      "liquidation",
+    );
+    assert.equal(
+      projectDetermination(row(text, { 1: office, 13: "Altri" })),
+      undefined,
+    );
+    assert.equal(
+      projectDetermination(row(text + " CONTENZIOSO", { 1: office })),
+      undefined,
+    );
+  }
+  const field = "LAVORI CAMPO DA CALCIO MINORE " + text;
+  assert.equal(projectDetermination(row(field)).subject, "Lavori");
+  for (const word of ["MINORI", "MINORE", "BENEFICIARI", "FAMIGLIE"]) {
+    assert.equal(projectDetermination(row(field + " " + word)), undefined);
+  }
+});
 test("labels only the action evidenced by the heading, never payment", () => {
   for (const [title, kind] of [
     ["Decisione a contrarre, affidamento diretto", "decision"],
@@ -215,4 +256,65 @@ test("extracts only eligible determinations from a validated complete grid and C
   const result = await collect(null, request, () => new Date(now));
   assert.deepEqual(calls, [snapshot.officialUrl, exportUrl]);
   assert.deepEqual(result, snapshot);
+});
+
+import { reviewBase, reviewDelta } from "./alboReview.mjs";
+
+test("review retains expired pending acts, deduplicates and reconciles partial approval", () => {
+  const b = {
+    ...record,
+    publicationNumber: "2026/4001",
+    expiresOn: "2026-12-15",
+  };
+  const c = { ...record, publicationNumber: "2026/4002", cig: "B123456782" };
+  const first = mergeObserved(snapshot, "2026-12-13T10:00:00.000Z", [
+    record,
+    b,
+    c,
+  ]);
+  const initial = reviewDelta(snapshot, snapshot, first);
+  assert.deepEqual([initial.added, initial.pending, initial.cigs], [2, 2, 2]);
+  const combined = reviewBase(snapshot, initial.snapshot);
+  const next = mergeObserved(combined, "2026-12-16T10:00:00.000Z", [record, c]);
+  assert.equal(next, combined);
+  const pending = reviewDelta(snapshot, combined, next);
+  assert.deepEqual([pending.added, pending.pending], [0, 2]);
+  const approved = mergeObserved(snapshot, "2026-12-16T09:00:00.000Z", [
+    record,
+    c,
+  ]);
+  const merged = reviewBase(approved, pending.snapshot);
+  assert.deepEqual(reviewDelta(approved, merged, merged).snapshot.records, [b]);
+  assert.equal(reviewDelta(first, first, first).snapshot, null);
+  assert.equal(reviewBase(first, null), first);
+  assert.equal(reviewBase(first, pending.snapshot), first);
+  assert.throws(() =>
+    mergeObserved(combined, "2026-12-16T10:00:00.000Z", [record]),
+  );
+  assert.throws(() => reviewDelta(snapshot, combined, approved));
+});
+test("rejects unsafe and conflicting carry-over", () => {
+  for (const extra of [{ cig: "B123456782" }, { name: "private" }])
+    assert.throws(() =>
+      reviewBase(snapshot, { ...snapshot, records: [{ ...record, ...extra }] }),
+    );
+  assert.throws(() => reviewBase(snapshot, false));
+});
+test("Albo procurement intake runs independently without write permissions or raw files", async () => {
+  const yaml = await readFile(
+    new URL("../../.github/workflows/contracts-albo.yml", import.meta.url),
+    "utf8",
+  );
+  assert.match(yaml, /permissions:\s+contents: read\s+actions: read/);
+  assert.match(yaml, /cron: "23 9,16 \* \* \*"\s+timezone: "Europe\/Rome"/);
+  assert.match(yaml, /branch=main&status=success/);
+  assert.match(yaml, /persist-credentials: false/);
+  assert.match(
+    yaml,
+    /path: \|\s+pending.json\s+albo-current.patch\s+if-no-files-found: error/,
+  );
+  assert.doesNotMatch(
+    yaml,
+    /: write|git push|gh pr|needs:|pull_request|sync:anac|submit-data-refresh-pr/,
+  );
 });

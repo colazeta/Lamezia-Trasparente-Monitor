@@ -1,0 +1,72 @@
+name: Contratti dall’Albo
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 9,16 * * *"
+      timezone: "Europe/Rome"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/contracts-albo.yml"
+      - "scripts/contracts/alboCurrentContracts.mjs"
+      - "scripts/contracts/alboReview.mjs"
+      - "scripts/albo-jcitygov-current.mjs"
+      - "data/public/contracts/albo-current/latest.json"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: contracts-albo-review
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate the reader and review queue
+        run: node --test scripts/albo-jcitygov-current.test.mjs scripts/contracts/alboCurrentContracts.test.mjs
+
+      - name: Restore only the last successful main observation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/contracts-albo.yml/runs?branch=main&status=success&per_page=30" \
+            --jq '[.workflow_runs[] | select(.head_branch == "main" and .head_repository.full_name == .repository.full_name and (.event == "schedule" or .event == "workflow_dispatch" or .event == "push"))] | sort_by(.updated_at) | last | .id // empty')
+          if [[ -n "$previous" ]]; then
+            [[ "$previous" =~ ^[0-9]+$ ]]
+            gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name albo-review --dir "$RUNNER_TEMP/previous"
+            test -s "$RUNNER_TEMP/previous/pending.json"
+          fi
+
+      - name: Acquire and compare municipal contract references
+        shell: bash
+        run: |
+          args=()
+          prior="$RUNNER_TEMP/previous/pending.json"
+          if [[ -f "$prior" ]]; then args+=("$prior"); fi
+          node scripts/contracts/alboReview.mjs "${args[@]}"
+          file=data/public/contracts/albo-current/latest.json
+          git diff --no-ext-diff --full-index -- "$file" > albo-current.patch
+
+      - name: Store the filtered queue and review patch only
+        uses: actions/upload-artifact@v4
+        with:
+          name: albo-review
+          overwrite: true
+          path: |
+            pending.json
+            albo-current.patch
+          if-no-files-found: error
+          retention-days: 60
