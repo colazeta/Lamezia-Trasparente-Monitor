@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(101);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(102);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -1000,7 +1000,7 @@ describe("councilSessionV0", () => {
     expect(commissionI?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-20T23:31:41+01:00",
+        checkedAt: "2026-12-21T17:31:42+01:00",
         articles: [
           expect.objectContaining({
             publisher: "Prefettura di Catanzaro",
@@ -1057,14 +1057,24 @@ describe("councilSessionV0", () => {
             publishedAt: "2026-12-19",
             relationship: "agenda_item",
           }),
+          expect.objectContaining({
+            publisher: "LameziaTerme.it",
+            publishedAt: "2026-12-21T11:53:00+01:00",
+            relationship: "same_session",
+          }),
+          expect.objectContaining({
+            publisher: "il Lametino",
+            publishedAt: "2026-12-21T16:46:00+01:00",
+            relationship: "same_session",
+          }),
         ],
         media: [],
       }),
     );
     expect(commissionI?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*pubblicazione Albo 2026\/4187.*Prefettura di Catanzaro.*City One.*LameziaTerme\.it.*Gazzetta del Sud.*il Lametino.*Calabria7.*CatanzaroOk.*CalabriaUno.*NtaCalabria.*agenda_item.*stessa comunicazione della Prefettura.*medesima nota sindacale.*non costituiscono conferme indipendenti/is,
+      /Parallel Search.*pubblicazione Albo 2026\/4187.*LameziaTerme\.it.*il Lametino.*same_session.*stessa dichiarazione di Bernadette Serratore.*non costituiscono conferme indipendenti.*agenda_item.*stessa comunicazione della Prefettura.*medesima nota sindacale/is,
     );
-    expect(commissionI?.contextResearch.articles).toHaveLength(11);
+    expect(commissionI?.contextResearch.articles).toHaveLength(13);
     expect(commissionV?.contextResearch).toEqual(
       expect.objectContaining({
         status: "checked_no_match",
@@ -1075,6 +1085,41 @@ describe("councilSessionV0", () => {
     );
     expect(commissionV?.contextResearch.searchNote).toMatch(
       /Parallel Search.*pubblicazione Albo 2026\/4186.*non esclude pubblicazioni successive/is,
+    );
+  });
+
+  it("materializes the V Commission session from publication 2026/4223", () => {
+    const commissionV = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-296164-commissione-v-2026-12-22",
+    );
+
+    expect(commissionV?.scheduledAt.value).toBe("2026-12-22T09:30:00+01:00");
+    expect(commissionV?.agenda.value?.join(" ")).toMatch(
+      /2807.*Regolamento.*sanzioni pecuniarie amministrative.*edilizia.*paesaggistica.*380\/2001/is,
+    );
+    expect(commissionV?.provenance).toMatchObject({
+      publicationNumber: "2026/4223",
+      documentSha256:
+        "79d89e53489db84e003d0d48b744ee36f0a577c5eae6c4996ae68543a59e1b22",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/79d89e53489db84e003d0d48b744ee36f0a577c5eae6c4996ae68543a59e1b22.pdf",
+    });
+    expect(commissionV?.provenance?.sourceUrl).toContain("/display/296164");
+    expect(commissionV?.provenance?.documentUrl).toContain("id=762223");
+    expect(commissionV?.sessionStatus.value).toBe("non_verificata");
+    expect(commissionV?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-21T17:31:42+01:00",
+        articles: [],
+        media: [],
+      }),
+    );
+    expect(commissionV?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*2026\/4223.*circa sedici ore.*sede della seduta non è indicata.*non esclude pubblicazioni successive/is,
+    );
+    expect(commissionV?.dataLimits.value?.join(" ")).toMatch(
+      /sede non è indicata.*non viene inferita/is,
     );
   });
 
