@@ -1024,6 +1024,75 @@
     },
     {
       "codici": [
+        "T07",
+        "W02"
+      ],
+      "evento": {
+        "event_id": "01a29762-78d1-75a2-be59-b19d21f547d6",
+        "schema_version": "1.0-draft.1",
+        "record_status": "published",
+        "event_form": "discrete",
+        "title": "Sequestro di un’arma clandestina e munizioni in un’abitazione",
+        "summary": "Le cronache riferiscono che, durante perquisizioni domiciliari del 15 gennaio a Lamezia Terme, i Carabinieri hanno rinvenuto in un’abitazione una pistola con matricola abrasa e munizioni. Il materiale è stato sequestrato e sono stati avviati accertamenti.",
+        "temporal": {
+          "start": "2025-01-15",
+          "precision": "exact_date"
+        },
+        "privacy_tier": "suppressed",
+        "locations": [
+          {
+            "role": "occurrence",
+            "municipality": "Lamezia Terme",
+            "precision": "municipality",
+            "sensitivity": "unknown",
+            "privacy_transform": "suppressed",
+            "geometry": null
+          }
+        ],
+        "offences": [
+          {
+            "offence_instance_id": "01a29762-78d2-739e-8a5c-1f85ce98c6db",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          },
+          {
+            "offence_instance_id": "01a29762-78d3-75f3-940b-a81ce3b50397",
+            "classification_basis": "behavioural_manual",
+            "attempt_status": "completed"
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "01a29762-78d4-7530-bad6-14e5de3d7b1d",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-detenzione-di-arma-clandestina-e-ricettazione-carabinieri-arrestano-48enne.html",
+            "published_at": "2025-01-17"
+          },
+          {
+            "source_id": "01a29762-78d5-7ee8-a26e-55e0ffc15472",
+            "source_type": "press_secondary",
+            "url": "https://www.lameziaterme.it/lamezia-detenzione-arma-clandestina-arrestato-carabinieri/",
+            "published_at": "2025-01-17"
+          },
+          {
+            "source_id": "01a29762-78d6-7402-9544-7234ee79b127",
+            "source_type": "press_secondary",
+            "url": "https://www.corrieredilamezia.it/cronaca/2025_01_17/lamezia-arrestato-48enne-per-detenzione-di-arma-clandestina-ricettazione-e-detenzione-abusiva-di-munizioni_50522/",
+            "published_at": "2025-01-17"
+          }
+        ],
+        "quality": {
+          "source_count": 3,
+          "has_source_conflict": false,
+          "classification_pending": true,
+          "privacy_review": "passed"
+        },
+        "updated_at": "2026-12-21T08:18:00+01:00",
+        "procedural_summary": "Le fonti riferiscono l’arresto in flagranza e la convalida; i procedimenti erano alle indagini preliminari."
+      }
+    },
+    {
+      "codici": [
         "R01"
       ],
       "evento": {
