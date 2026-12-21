@@ -67,7 +67,7 @@ export function ContractChecks({ journeys, refs, visible }: {
           <p>{rule.hits.length} CIG da consultare</p>}
     </div>
     <ul>{rule.hits.map(({row,note}) =>
-      <li key={row.cig}><Link href={"/contratti/"+row.id}>{row.cig} · {row.title} ↗</Link><p>{note}</p></li>
+      <li key={row.cig}><Link href={"/contratti/"+row.id} state={{ contractsSearch: window.location.search }}>{row.cig} · {row.title} ↗</Link><p>{note}</p></li>
     )}</ul>
   </section>;
 }
