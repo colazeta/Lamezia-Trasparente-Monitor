@@ -108,6 +108,10 @@ const COMMISSION_I_DECEMBER_21_GAZZETTA_COISP_URL =
   "https://catanzaro.gazzettadelsud.it/articoli/cronaca/2026/12/19/sicurezza-nel-catanzarese-il-coisp-ora-servono-piu-agenti-per-la-polizia-e-presidi-sul-territorio-7ac0d2c4-668f-420b-b818-4eaf71f59e0b/";
 const COMMISSION_I_DECEMBER_21_LAMETINO_COISP_URL =
   "https://www.lametino.it/ultimora/coisp-incontra-prefetto-di-nuzzo-bene-risorse-per-polizia-locale-ora-piu-agenti-anche-a-polizia-di-stato.html";
+const COMMISSION_I_DECEMBER_21_LAMEZIATERME_SESSION_URL =
+  "https://www.lameziaterme.it/polizia-locale-serratore-maggioranza-assente-minoranza-alloscuro/";
+const COMMISSION_I_DECEMBER_21_LAMETINO_SESSION_URL =
+  "https://www.lametino.it/ultime/lamezia-consigliera-serratore-minoranza-tenuta-alloscuro-sulla-situazione-della-polizia-locale.html";
 const COMMISSION_II_DECEMBER_21_LAMEZIAINFORMA_BUDGET_URL =
   "https://www.lameziainforma.it/politica/2026/12/19/anche-per-il-2026-niente-nuovo-bilancio-di-previsione-entro-fine-anno-da-approvare-le-variazioni-anche-natalizie/70959/";
 const SERRA_ANNUNZIATA_LAMETINO_URL =
@@ -613,6 +617,16 @@ const DECEMBER_20_LATE_MORNING_COMMISSION_CHECKED_AT =
   "2026-12-20T11:31:42+01:00";
 const DECEMBER_20_LATE_EVENING_COMMISSION_CHECKED_AT =
   "2026-12-20T23:31:41+01:00";
+const DECEMBER_21_EVENING_COMMISSION_CHECKED_AT =
+  "2026-12-21T17:31:42+01:00";
+const december22VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "checked_no_match",
+  checkedAt: DECEMBER_21_EVENING_COMMISSION_CHECKED_AT,
+  searchNote:
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4223, del PDF originale e del Comune, oltre ai controlli su City One, LameziaInforma, LameziaTermeNews, il Lametino, altre testate locali e pagine YouTube e Facebook indicizzate. Alla prima verifica, circa sedici ore prima dell'orario programmato, non sono emersi articoli, dirette, registrazioni, clip o interviste riferibili con precisione alla V Commissione del 22 dicembre 2026. La convocazione istituzionale prova la programmazione ma non lo svolgimento; la sede della seduta non è indicata nell'allegato e l'esito negativo non esclude pubblicazioni successive entro la finestra attiva.",
+  articles: [],
+  media: [],
+};
 const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
   checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
@@ -729,9 +743,9 @@ const december18VCommissionContextResearch: CouncilSessionV0ContextResearch = {
 };
 const december21ICommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: DECEMBER_20_LATE_EVENING_COMMISSION_CHECKED_AT,
+  checkedAt: DECEMBER_21_EVENING_COMMISSION_CHECKED_AT,
   searchNote:
-    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4187 e del PDF originale, della pagina istituzionale della Prefettura di Catanzaro e delle pagine originali di City One, LameziaTerme.it, Gazzetta del Sud, il Lametino, Calabria7, CatanzaroOk, CalabriaUno e NtaCalabria, oltre ai controlli su Comune, LameziaInforma, LameziaTermeNews e pagine YouTube e Facebook indicizzate. La Prefettura documenta il 18 dicembre un finanziamento di 55.411,91 euro e due assunzioni a tempo determinato per rafforzare la Polizia Locale di Lamezia; dieci articoli editoriali trattano lo stesso finanziamento o il connesso tema della carenza di organico. Tutti gli undici collegamenti riguardano il punto ufficiale sulla carenza di organico e sono classificati `agenda_item`, ma nessuno identifica la I Commissione o la seduta del 21 dicembre. City One, LameziaTerme.it, Gazzetta del Sud, il Lametino, Calabria7, CatanzaroOk, CalabriaUno e NtaCalabria dipendono dalla stessa comunicazione della Prefettura; i due articoli del 19 dicembre sulla posizione del COISP dipendono dalla medesima nota sindacale e non costituiscono conferme indipendenti tra loro. Le fonti non certificano programmazione, costituzione, completezza, presenze, trattazione, decisioni o risultati e non modificano i campi istituzionali. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione.",
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4187 e del PDF originale, della pagina istituzionale della Prefettura di Catanzaro e delle pagine originali di City One, LameziaTerme.it, Gazzetta del Sud, il Lametino, Calabria7, CatanzaroOk, CalabriaUno e NtaCalabria, oltre ai controlli su Comune, LameziaInforma, LameziaTermeNews e pagine YouTube e Facebook indicizzate. Due nuovi articoli del 21 dicembre identificano direttamente la I Commissione e il punto sulla Polizia Locale, riferendo che l'assenza dei consiglieri di maggioranza ha impedito la trattazione: sono classificati `same_session`. I due articoli riprendono la stessa dichiarazione di Bernadette Serratore e non costituiscono conferme indipendenti. Gli undici collegamenti precedenti restano `agenda_item`: riguardano il finanziamento, le due assunzioni o la carenza di organico, ma non identificano la seduta; le pagine sul finanziamento dipendono dalla stessa comunicazione della Prefettura e quelle sul COISP dalla medesima nota sindacale. Le fonti editoriali non certificano programmazione ufficiale, costituzione, completezza delle presenze, trattazione, votazioni, decisioni o risultati e non modificano i campi istituzionali. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione.",
   articles: [
     {
       title:
@@ -852,6 +866,28 @@ const december21ICommissionContextResearch: CouncilSessionV0ContextResearch = {
       relevanceNote:
         "L'articolo riporta la stessa nota del COISP sulla carenza di personale della Polizia Locale di Lamezia e sul finanziamento ai Comuni. È pertinente al punto ufficiale, ma non identifica la I Commissione o il 21 dicembre, non certifica la seduta e non costituisce una conferma indipendente rispetto alla ripresa di Gazzetta del Sud.",
       reviewedAt: DECEMBER_19_LATE_EVENING_COMMISSION_CHECKED_AT,
+    },
+    {
+      title:
+        "Polizia Locale, Serratore: «Maggioranza assente, minoranza all’oscuro»",
+      url: COMMISSION_I_DECEMBER_21_LAMEZIATERME_SESSION_URL,
+      publisher: "LameziaTerme.it",
+      publishedAt: "2026-12-21T11:53:00+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        "La pagina identifica direttamente la I Commissione e il punto sulla Polizia Locale, riferendo che l'assenza dei consiglieri di maggioranza ha impedito la trattazione. È una fonte editoriale, riprende la stessa dichiarazione di Bernadette Serratore pubblicata dal Lametino e non costituisce una conferma indipendente; non certifica programmazione ufficiale, costituzione, completezza delle presenze, votazioni, decisioni o risultati.",
+      reviewedAt: DECEMBER_21_EVENING_COMMISSION_CHECKED_AT,
+    },
+    {
+      title:
+        "Lamezia, consigliera Serratore: \"Minoranza tenuta all’oscuro sulla situazione della Polizia Locale\"",
+      url: COMMISSION_I_DECEMBER_21_LAMETINO_SESSION_URL,
+      publisher: "il Lametino",
+      publishedAt: "2026-12-21T16:46:00+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        "La pagina identifica direttamente la I Commissione e il punto sulla Polizia Locale, riferendo che l'assenza dei consiglieri di maggioranza ha impedito la trattazione. È una fonte editoriale, riprende la stessa dichiarazione di Bernadette Serratore pubblicata da LameziaTerme.it e non costituisce una conferma indipendente; non certifica programmazione ufficiale, costituzione, completezza delle presenze, votazioni, decisioni o risultati.",
+      reviewedAt: DECEMBER_21_EVENING_COMMISSION_CHECKED_AT,
     },
   ],
   media: [],
@@ -2499,6 +2535,18 @@ const commissionIIDecember21Notice = directAlboNotice({
   subject: "Convocazione 2° Commissione Consiliare Permanente.",
   documentSha256:
     "ca9be95d1d1b33bfc06742e2a35614a279dbdcce1f9a455e08c78a6641025b5b",
+});
+
+const commissionVDecember22Notice = directAlboNotice({
+  recordId: 296164,
+  attachmentId: 762223,
+  publicationNumber: "2026/4223",
+  publicationStart: "2026-12-21",
+  publicationEnd: "2026-12-24",
+  reviewedAt: DECEMBER_21_EVENING_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "79d89e53489db84e003d0d48b744ee36f0a577c5eae6c4996ae68543a59e1b22",
 });
 
 const commissionVIDecember17And18Notice = directAlboNotice({
@@ -6114,6 +6162,20 @@ const commissionIVDecember14To18Sessions = (
 );
 
 export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
+  septemberCommissionSession({
+    id: "albo-2026-296164-commissione-v-2026-12-22",
+    title: "V Commissione consiliare permanente — seduta del 22 dicembre 2026",
+    scheduledAt: "2026-12-22T09:30:00+01:00",
+    agenda: [
+      "Esame della proposta di deliberazione di Consiglio comunale n. 2807 del 14 dicembre 2026: approvazione del Regolamento delle sanzioni pecuniarie amministrative in materia edilizia e paesaggistica previste dal D.P.R. n. 380/2001 e ss.mm.ii.",
+    ],
+    candidate: commissionVDecember22Notice.candidate,
+    provenance: commissionVDecember22Notice.provenance,
+    contextResearch: december22VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata il 21 dicembre programma la seduta della V Commissione il 22 dicembre 2026 alle 09:30. La pubblicazione all'Albo dal 21 al 24 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
   septemberCommissionSession({
     id: "albo-2026-295333-commissione-ii-2026-12-21",
     title: "II Commissione consiliare permanente — seduta del 21 dicembre 2026",
