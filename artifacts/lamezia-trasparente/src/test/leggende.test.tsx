@@ -46,3 +46,23 @@ it("apre il racconto dal link permanente", () => {
   expect(screen.getAllByRole("article")).toHaveLength(1);
   expect(screen.getByText("L’ultima riva di Ligea")).toBeTruthy();
 });
+
+it("mantiene la ricerca passando dalla mappa al racconto e ritorno", () => {
+  render(<Leggende />);
+  fireEvent.change(screen.getByRole("searchbox"), {
+    target: { value: "fate" },
+  });
+  fireEvent.click(screen.getByRole("link", { name: "Mappa" }));
+  expect(screen.getAllByRole("article")).toHaveLength(2);
+  fireEvent.click(screen.getByText("Le fate del Canne"));
+  expect(screen.getByText(/Fonte ·/)).toBeTruthy();
+  fireEvent.click(screen.getByText(/Torna alla mappa/));
+  expect(screen.getByRole("searchbox").getAttribute("value")).toBe("fate");
+  expect(screen.getAllByRole("article")).toHaveLength(2);
+});
+it("azzera anche la zona quando la ricerca non restituisce risultati", () => {
+  history.replaceState(null, "", "/leggende/?area=nicastro&q=jestima");
+  render(<Leggende />);
+  fireEvent.click(screen.getByText("Azzera i filtri"));
+  expect(screen.getAllByRole("article")).toHaveLength(stories.length);
+});

@@ -1,166 +1,310 @@
-import { useState } from "react";
-import { useSearch } from "wouter";
+import { useEffect, useRef } from "react";
+import { Link, useLocation, useSearch } from "wouter";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Map as MapIcon,
+  MapPin,
+  Search,
+  X,
+} from "lucide-react";
 import { CircleMarker, MapContainer, TileLayer, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { stories, zones, type Zone } from "@/data/leggende";
-import hill from "@/assets/vocabolario.webp";
+import "./leggende.css";
 
 const keys = Object.keys(zones) as Zone[];
+const bounds = keys.map(
+  (k) => [zones[k].lat, zones[k].lon] as [number, number],
+);
+const labels: Record<Zone, string> = {
+  nicastro: "Nicastro",
+  zangarona: "Zangarona",
+  sambiase: "Caronte",
+  eufemia: "Sant’Eufemia",
+};
+const panels = [
+  "anello",
+  "canne",
+  "ingrid",
+  "caronte",
+  "ligea",
+  "lamo",
+  "portosalvo",
+  "scheria",
+];
 const clean = (s: string) =>
   s
     .normalize("NFD")
     .replace(/[\u0300-\u036f’']/g, "")
     .toLowerCase()
     .trim();
-
+function Print({ id }: { id: string }) {
+  const i = panels.indexOf(id);
+  return (
+    <div aria-hidden="true" className="lt-print">
+      <span
+        className={i < 0 ? "lt-hill" : undefined}
+        style={
+          i < 0
+            ? undefined
+            : {
+                backgroundPosition:
+                  ((i % 4) * 100) / 3 + "% " + (i < 4 ? 0 : 100) + "%",
+              }
+        }
+      />
+    </div>
+  );
+}
+function atlas(area?: Zone) {
+  return (
+    <a
+      className="lt-atlas"
+      href={
+        "/atlante-territoriale/" +
+        (area ? "?luogo=" + encodeURIComponent(zones[area].atlas) : "")
+      }
+    >
+      Apri l’Atlante territoriale <ArrowUpRight size={16} />
+    </a>
+  );
+}
 export function Leggende() {
+  const [path, navigate] = useLocation();
   const params = new URLSearchParams(useSearch());
   const selected = stories.find((s) => s.id === params.get("storia"));
-  const area = selected?.zone ?? keys.find((k) => k === params.get("area"));
-  const [query, setQuery] = useState("");
+  const area = keys.find((k) => k === params.get("area"));
+  const map = params.get("vista") === "mappa";
+  const q = params.get("q") || "";
   const matches = stories.filter((s) =>
     clean(
       [s.title, s.genre, s.place, s.story, zones[s.zone].name, s.credit].join(
         " ",
       ),
-    ).includes(clean(query)),
+    ).includes(clean(q)),
   );
-  const visible = matches.filter((s) =>
-    selected ? selected.id === s.id : !area || s.zone === area,
-  );
+  const visible = matches.filter((s) => !area || s.zone === area);
+  const reader = useRef<HTMLHeadingElement>(null);
+  const previous = useRef(selected?.id);
+  useEffect(() => {
+    if (selected) {
+      reader.current?.focus({ preventScroll: true });
+      document
+        .querySelector(".lt-reader")
+        ?.scrollIntoView?.({ block: "start" });
+    } else if (previous.current)
+      document.getElementById("racconto-" + previous.current)?.focus();
+    previous.current = selected?.id;
+  }, [selected]);
+  function href(changes: Record<string, string>) {
+    const next = new URLSearchParams(params);
+    Object.entries(changes).forEach(([k, v]) =>
+      v ? next.set(k, v) : next.delete(k),
+    );
+    return path + (next.size ? "?" + next : "");
+  }
+  const storyLink = (id: string) => href({ storia: id });
+  if (selected) {
+    const list = visible.includes(selected) ? visible : stories;
+    const next = list[(list.indexOf(selected) + 1) % list.length];
+    return (
+      <div className="lt-tales lt-reader">
+        <Link href={storyLink("")} className="lt-back">
+          <ArrowLeft size={18} />
+          {map ? "Torna alla mappa" : "Torna ai racconti"}
+        </Link>
+        <article>
+          <Print id={selected.id} />
+          <div>
+            <p className="lt-kind">{selected.genre}</p>
+            <h1 ref={reader} tabIndex={-1}>
+              {selected.title}
+            </h1>
+            <Link
+              href={href({
+                storia: "",
+                area: selected.zone,
+                vista: "mappa",
+                q: "",
+              })}
+              className="lt-place"
+            >
+              <MapPin size={16} />
+              {selected.place} · {labels[selected.zone]}
+            </Link>
+            <p className="lt-body">{selected.story}</p>
+            <a className="lt-credit" href={selected.url}>
+              Fonte · {selected.credit} <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </article>
+        <div className="lt-foot">
+          {atlas(selected.zone)}
+          {list.length > 1 && (
+            <Link className="lt-next" href={storyLink(next.id)}>
+              Continua con “{next.title}” <ArrowRight size={19} />
+            </Link>
+          )}
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6">
-      <header
-        className="rounded-3xl bg-foreground bg-cover bg-center px-6 py-10 text-background md:p-12"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg,hsl(var(--foreground) / .99),hsl(var(--foreground) / .88) 60%,hsl(var(--foreground) / .68)), url(" +
-            hill +
-            ")",
-        }}
-      >
-        <p className="text-xs font-bold uppercase tracking-widest text-background">
-          Memoria orale e scritta · Lamezia Terme
-        </p>
-        <h1 className="my-4 font-serif text-4xl md:text-6xl">
-          Leggende del Lametino
-        </h1>
+    <div className="lt-tales">
+      <header className="lt-night">
         <p>
-          Di giorno le fate ballano a Zangarona. Di notte scendono lungo il
-          Canne.
+          <span aria-hidden="true">✦</span> Lamezia Terme
         </p>
+        <h1>
+          Leggende <em>del Lametino</em>
+        </h1>
+        <div>
+          {stories.length} racconti <span>·</span> {keys.length} zone
+        </div>
       </header>
-      <nav aria-label="Zone dei racconti" className="my-5 flex flex-wrap gap-2">
-        {(["", ...keys] as (Zone | "")[]).map((k) => (
-          <a
-            key={k}
-            href={k ? "/leggende/?area=" + k : "/leggende/"}
-            aria-current={(!k && !area) || k === area ? "page" : undefined}
-            className="rounded-full border px-4 py-3 text-sm font-medium aria-[current=page]:bg-foreground aria-[current=page]:text-background"
+      <div className="lt-tools">
+        <nav aria-label="Esplora la raccolta">
+          <Link
+            aria-current={!map ? "page" : undefined}
+            href={href({ vista: "" })}
           >
-            {k ? zones[k].name : "Tutte le zone"}
-          </a>
-        ))}
-      </nav>
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <aside className="lg:sticky lg:top-24">
-          <MapContainer
-            className="isolate z-0 h-64 rounded-2xl lg:h-[420px]"
-            bounds={keys.map(
-              (k) => [zones[k].lat, zones[k].lon] as [number, number],
-            )}
-            boundsOptions={{ padding: [32, 36] }}
-            scrollWheelZoom={false}
+            <BookOpen size={18} />
+            Racconti
+          </Link>
+          <Link
+            aria-current={map ? "page" : undefined}
+            href={href({ vista: "mappa" })}
           >
-            <TileLayer
-              url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            />
-            {keys.map((k) => {
-              const z = zones[k];
-              const count = matches.filter((s) => s.zone === k).length;
-              return count ? (
-                <CircleMarker
-                  key={k}
-                  center={[z.lat, z.lon]}
-                  radius={area === k ? 16 : 12}
-                  pathOptions={{
-                    color: "hsl(var(--card))",
-                    weight: 3,
-                    fillColor:
-                      area === k ? "hsl(var(--brand))" : "hsl(var(--primary))",
-                    fillOpacity: 1,
-                  }}
-                  eventHandlers={{
-                    click: () => window.location.assign("/leggende/?area=" + k),
-                  }}
-                >
-                  <Tooltip direction="top">
-                    {z.name} · {count}
-                  </Tooltip>
-                </CircleMarker>
-              ) : null;
-            })}
-          </MapContainer>
-          <p className="my-3 text-sm text-muted-foreground">
-            Seleziona un cerchio per leggere le storie della zona. I cerchi
-            indicano riferimenti geografici, anche per racconti che abbracciano
-            l’intera piana.
-          </p>
-          <a
-            className="underline"
-            href={
-              "/atlante-territoriale/" +
-              (area ? "?luogo=" + encodeURIComponent(zones[area].atlas) : "")
+            <MapIcon size={18} />
+            Mappa
+          </Link>
+        </nav>
+        <label className="lt-find">
+          <Search size={17} />
+          <input
+            type="search"
+            aria-label="Cerca nei racconti"
+            value={q}
+            onChange={(e) =>
+              navigate(href({ q: e.target.value }), { replace: true })
             }
+            placeholder="Cerca nei racconti"
+          />
+        </label>
+        <label className="lt-area">
+          <MapPin size={16} />
+          <select
+            aria-label="Zona"
+            value={area ?? ""}
+            onChange={(e) => navigate(href({ area: e.target.value }))}
           >
-            Apri l’Atlante territoriale →
-          </a>
-        </aside>
-        <section aria-label="Racconti">
-          {!selected && (
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Cerca fate, Ligea, castello…"
-              aria-label="Cerca nei racconti"
-              className="w-full rounded-xl border bg-background p-3"
-            />
-          )}
-          <p role="status" className="my-4 text-sm text-muted-foreground">
-            {visible.length} di {stories.length} · Raccolta parziale
-          </p>
-          {!visible.length && (
-            <button className="underline" onClick={() => setQuery("")}>
-              Nessun risultato. Cancella la ricerca
-            </button>
-          )}
+            <option value="">Tutte le zone</option>
+            {keys.map((k) => (
+              <option key={k} value={k}>
+                {labels[k]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <span className="sr-only" role="status">
+        {visible.length} di {stories.length} racconti
+      </span>
+      <div className={map ? "lt-spread" : undefined}>
+        {map && (
+          <aside>
+            <MapContainer
+              className="lt-map"
+              bounds={bounds}
+              boundsOptions={{ padding: [58, 52] }}
+              zoomSnap={0.25}
+              scrollWheelZoom={false}
+            >
+              <TileLayer
+                url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+              />
+              {keys.map((k) => {
+                const count = matches.filter((s) => s.zone === k).length;
+                return count ? (
+                  <CircleMarker
+                    key={k}
+                    center={[zones[k].lat, zones[k].lon]}
+                    radius={area === k ? 15 : 11}
+                    pathOptions={{
+                      color: "hsl(var(--card))",
+                      weight: 3,
+                      fillColor:
+                        area === k
+                          ? "hsl(var(--brand))"
+                          : "hsl(var(--primary))",
+                      fillOpacity: 1,
+                    }}
+                    eventHandlers={{
+                      click: () =>
+                        navigate(href({ area: k === area ? "" : k })),
+                    }}
+                  >
+                    <Tooltip
+                      permanent
+                      direction={k === "nicastro" ? "top" : "bottom"}
+                      offset={[
+                        k === "eufemia" ? 9 : k === "zangarona" ? -6 : 0,
+                        k === "nicastro" ? -12 : 12,
+                      ]}
+                    >
+                      {labels[k]} · {count}
+                    </Tooltip>
+                  </CircleMarker>
+                ) : null;
+              })}
+            </MapContainer>
+            <p>
+              Le posizioni indicano le zone dei racconti e sono approssimative.
+            </p>
+          </aside>
+        )}
+        <section aria-label="Racconti" className="lt-shelf">
           {visible.map((s) => (
-            <article key={s.id} className="border-t py-6">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {s.genre} · {zones[s.zone].name}
-              </p>
-              <h2 className="my-2 font-serif text-3xl">
-                <a
-                  className="hover:underline"
-                  href={"/leggende/?storia=" + s.id}
-                >
-                  {s.title}
-                </a>
-              </h2>
-              <p className="text-sm font-medium">{s.place}</p>
-              <p className="my-4 leading-7">{s.story}</p>
-              <a className="text-sm underline underline-offset-4" href={s.url}>
-                Fonte · {s.credit} ↗
-              </a>
+            <article key={s.id}>
+              <Link href={storyLink(s.id)} id={"racconto-" + s.id}>
+                <Print id={s.id} />
+                <div className="lt-info">
+                  <p className="lt-kind">{s.genre}</p>
+                  <h2>{s.title}</h2>
+                  <p className="lt-location">
+                    <MapPin size={14} />
+                    {labels[s.zone]}
+                    <ArrowRight size={17} />
+                  </p>
+                </div>
+              </Link>
             </article>
           ))}
-          <p className="border-t py-4 text-sm">
-            Sintesi redazionali. Le fonti documentano le versioni dei racconti.
-            Le interpretazioni sono ipotesi degli autori.
-          </p>
+          {!visible.length && (
+            <div className="lt-empty">
+              <p>Nessun racconto trovato.</p>
+              <Link href={href({ area: "", q: "" })}>
+                <X size={16} />
+                Azzera i filtri
+              </Link>
+            </div>
+          )}
         </section>
+      </div>
+      <div className="lt-foot">
+        {atlas(area)}
+        <details>
+          <summary>Fonti e illustrazioni</summary>
+          <p>
+            Raccolta parziale. Le sintesi seguono le versioni citate in ogni
+            scheda. Le interpretazioni sono ipotesi degli autori. Le
+            illustrazioni sono di fantasia, generate con IA.
+          </p>
+        </details>
       </div>
     </div>
   );
