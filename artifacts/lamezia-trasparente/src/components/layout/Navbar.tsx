@@ -342,8 +342,10 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                       aria-current={activeHref === href ? "page" : undefined}
                     >
                       <Icon size={18} aria-hidden="true" />
+                      <span className="sm:hidden">
+                        {short}<span className="sr-only"> — </span>
+                      </span>
                       <span className="max-sm:sr-only">{title}</span>
-                      <span className="sm:hidden" aria-hidden="true">{short}</span>
                     </Link>
                   )}
                 </AtlasGroups>
