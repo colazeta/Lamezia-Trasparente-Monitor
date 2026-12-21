@@ -39,3 +39,35 @@ it("mantiene il collegamento alla singola scheda e permette una ricerca trasvers
   fireEvent.click(screen.getByRole("button", { name: "Cancella la ricerca" }));
   expect(screen.getAllByRole("article")).toHaveLength(12);
 });
+
+it("apre il settore selezionato e consente di consultare il dettaglio anche con la tastiera", () => {
+  render(<Piao />);
+  const arc = screen.getByRole("link", {
+    name: /D4 · Valutazione delle anomalie/,
+  });
+  expect(arc.getAttribute("href")).toBe("/piao?scheda=D4");
+  fireEvent.focus(arc);
+  fireEvent.click(arc);
+  expect(window.location.search).toBe("?scheda=D4");
+  expect(document.activeElement?.id).toBe("voce-D4");
+  expect(document.getElementById("testo-D4")).toBeTruthy();
+});
+it("filtra per riscontro, mantiene il filtro sul dettaglio e lo rimuove al cambio di gruppo", () => {
+  render(<Piao />);
+  fireEvent.click(screen.getByRole("button", { name: "4 da verificare" }));
+  expect(
+    screen.getAllByRole("article").map((a) => a.querySelector("button")?.id),
+  ).toEqual(["voce-D1", "voce-D2", "voce-D3", "voce-D6"]);
+  fireEvent.click(
+    screen.getByRole("button", { name: /Banche dati e software/ }),
+  );
+  expect(window.location.search).toContain("stato=verifica");
+  expect(screen.getAllByRole("article")).toHaveLength(4);
+  fireEvent.click(screen.getByRole("button", { name: /Rimuovi filtro/ }));
+  expect(screen.getAllByRole("article")).toHaveLength(7);
+  fireEvent.click(screen.getByRole("button", { name: "1 programmato" }));
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button", { name: /Misure specifiche/ }));
+  expect(window.location.search).not.toContain("stato");
+  expect(screen.getAllByRole("article")).toHaveLength(12);
+});

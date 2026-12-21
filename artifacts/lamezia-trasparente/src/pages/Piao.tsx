@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
+  ChevronLeft,
   FileText,
   Search,
   X,
@@ -27,19 +28,20 @@ import {
   type Documento,
   type Rimando,
 } from "../lib/piao/fonti";
+import { GraficoPiao } from "./GraficoPiao";
 import "./piao.css";
 
 const inEvidenza = specifiche.find((v) => v.id === "MS10")!;
 const gruppi = { AML: dimensioni, MS: specifiche, MG: generali };
 const descrizione = {
-  AML: "Sette domande per distinguere i compiti descritti dalle verifiche ancora aperte.",
+  AML: "«Da verificare» indica che servono altri documenti per accertare il presidio.",
   MS: "Le dodici misure dell’allegato 9, nello stesso ordine della tabella comunale.",
   MG: "Le famiglie dell’allegato 8 e il programma di trasparenza, con una selezione di indicatori.",
 };
 const legenda = [
-  ["Descritto", "descritti"],
-  ["Programmato", "programmato"],
-  ["Da verificare", "da verificare"],
+  ["Da verificare", "da verificare", "verifica"],
+  ["Descritto", "descritti", "descritti"],
+  ["Programmato", "programmato", "programmati"],
 ] as const;
 function fonte(r: Rimando) {
   const f = fonti[r.documento];
@@ -237,15 +239,33 @@ export function Piao() {
         ? "MG"
         : "AML");
   const testo = params.get("q") ?? "";
-  const risultati = testo.trim() ? cerca(testo) : gruppi[sezione];
+  const stato =
+    sezione === "AML" && !testo.trim()
+      ? legenda.find(
+          ([s, , slug]) =>
+            slug === params.get("stato") && (!aperta || s === aperta.stato),
+        )
+      : undefined;
+  const risultati = testo.trim()
+    ? cerca(testo)
+    : stato
+      ? dimensioni.filter((v) => v.stato === stato[0])
+      : gruppi[sezione];
   const [salta, setSalta] = useState(Boolean(aperta));
   const registro = useRef<HTMLDivElement>(null);
 
-  function vai(gruppo: Sezione, scheda?: string, q = "", sostituisci = false) {
+  function vai(
+    gruppo: Sezione,
+    scheda?: string,
+    q = "",
+    sostituisci = false,
+    filtro?: string,
+  ) {
     const filtri = new URLSearchParams();
     if (gruppo !== "AML") filtri.set("gruppo", gruppo);
     if (scheda) filtri.set("scheda", scheda);
     if (q) filtri.set("q", q);
+    if (filtro) filtri.set("stato", filtro);
     navigate("/piao" + (filtri.size ? "?" + filtri : ""), {
       replace: sostituisci,
     });
@@ -274,7 +294,12 @@ export function Piao() {
     <div className="civic-wrap pi-page">
       <header>
         <div className="pi-top">
-          <Link href="/presidi">Presìdi comunali</Link>
+          <Link href="/presidi" aria-label="Presìdi comunali">
+            <ChevronLeft size={17} aria-hidden />
+            <span>
+              Presìdi<span className="pi-wide"> comunali</span>
+            </span>
+          </Link>
           <div>
             <button onClick={apriFonti}>
               <FileText size={16} aria-hidden />
@@ -286,62 +311,101 @@ export function Piao() {
             </button>
           </div>
         </div>
-        <h1 className="civic-title">PIAO 2026–2028</h1>
-        <p className="civic-intro-text">
-          Quali controlli prevede il Comune di Lamezia Terme e come verificarli?
-        </p>
+        <div className="pi-feature">
+          <div className="pi-head">
+            <p className="pi-eyebrow">
+              Lamezia Terme <span aria-hidden="true">/</span> 2026–2028
+            </p>
+            <h1>I presìdi del PIAO</h1>
+            <p>
+              Quali controlli prevede il Comune?
+              <br />
+              Cosa possiamo verificare?
+            </p>
+          </div>
+          <GraficoPiao
+            apri={evidenzia}
+            filtro={stato?.[0]}
+            attiva={id ?? undefined}
+          />
+          <div
+            className="pi-key"
+            role="group"
+            aria-label="Filtra gli ambiti antiriciclaggio"
+          >
+            <h2>Antiriciclaggio</h2>
+            <div>
+              {legenda.map(([valore, label, slug]) => {
+                const numero = dimensioni.filter(
+                  (v) => v.stato === valore,
+                ).length;
+                return (
+                  <button
+                    key={slug}
+                    data-stato={valore}
+                    aria-pressed={stato?.[0] === valore}
+                    onClick={() => {
+                      setSalta(true);
+                      vai(
+                        "AML",
+                        undefined,
+                        "",
+                        false,
+                        stato?.[0] === valore ? undefined : slug,
+                      );
+                    }}
+                  >
+                    <strong>
+                      <i />
+                      {numero}
+                    </strong>
+                    <span>
+                      {label}
+                      <ChevronDown size={14} aria-hidden />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </header>
-      <div className="pi-feature">
-        <div className="pi-lead">
-          <span className="pi-eyebrow">Antiriciclaggio · Misura 10</span>
+      <section className="pi-lead" aria-label="In evidenza">
+        <span className="pi-eyebrow">Misura 10</span>
+        <div>
           <h2>Almeno un controllo entro l’anno</h2>
           <p>
-            Il piano fissa un obiettivo del 100% per il 2026–2027. Quali
-            controlli entrano nel calcolo? Quali risultano svolti?
+            Il piano fissa un obiettivo del 100% per il 2026–2027. Su quale base
+            si calcola?
           </p>
-          <button onClick={() => evidenzia(inEvidenza)}>
-            Leggi la misura <ArrowRight size={18} aria-hidden />
-          </button>
         </div>
-        <section
-          aria-label="Sette dimensioni antiriciclaggio"
-          className="pi-matrix"
-        >
-          <h2>I presìdi antiriciclaggio</h2>
-          <p>Seleziona una voce per leggere il riscontro.</p>
-          <div className="pi-track">
-            {dimensioni.map((v) => (
-              <button
-                key={v.id}
-                data-stato={v.stato}
-                aria-label={v.id + " · " + v.titolo + " · " + v.stato}
-                title={v.titolo}
-                onClick={() => evidenzia(v)}
-              >
-                {v.id}
-              </button>
-            ))}
-          </div>
-          <ul className="pi-key">
-            {legenda.map(([stato, label]) => (
-              <li key={stato}>
-                <i data-stato={stato} />
-                {dimensioni.filter((v) => v.stato === stato).length} {label}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+        <button onClick={() => evidenzia(inEvidenza)}>
+          Leggi la misura <ArrowRight size={17} aria-hidden />
+        </button>
+      </section>
       <div className="pi-reg" id="registro-piao" tabIndex={-1} ref={registro}>
         <div className="pi-controls">
           <div className="pi-switch" role="group" aria-label="Ambito del piano">
             {(Object.keys(sezioni) as Sezione[]).map((k) => (
               <button
                 key={k}
+                aria-label={sezioni[k] + " " + gruppi[k].length}
                 aria-pressed={!testo.trim() && sezione === k}
                 onClick={() => vai(k)}
               >
-                {sezioni[k]} <span>{gruppi[k].length}</span>
+                {k === "AML" ? (
+                  sezioni[k]
+                ) : (
+                  <>
+                    <b className="pi-wide" aria-hidden="true">
+                      {sezioni[k]}
+                    </b>
+                    <b className="pi-compact" aria-hidden="true">
+                      {k === "MS" ? "Specifiche" : "Generali"}
+                    </b>
+                  </>
+                )}{" "}
+                <span>{gruppi[k].length}</span>
               </button>
             ))}
           </div>
@@ -350,16 +414,31 @@ export function Piao() {
             <input
               type="search"
               aria-label="Cerca in tutto il PIAO analizzato"
-              placeholder="Cerca in tutte le schede"
+              placeholder={`Cerca nelle ${voci.length} schede`}
               value={testo}
               onChange={(e) => vai(sezione, undefined, e.target.value, true)}
             />
           </label>
         </div>
+        {stato && (
+          <button
+            className="pi-filter"
+            onClick={() => vai("AML")}
+            aria-label="Rimuovi filtro e mostra tutti gli ambiti"
+          >
+            {risultati.length} {stato[1]} <X size={15} aria-hidden />
+          </button>
+        )}
         <p className="pi-note" role="status">
           {testo.trim()
             ? risultati.length + " risultati in tutti i gruppi"
-            : descrizione[sezione]}
+            : stato
+              ? "Mostrati " +
+                risultati.length +
+                " di " +
+                dimensioni.length +
+                " ambiti antiriciclaggio."
+              : descrizione[sezione]}
         </p>
         {id && (!aperta || !risultati.includes(aperta)) && (
           <p role="alert">Scheda non trovata. Scegli una voce dall’elenco.</p>
@@ -381,15 +460,24 @@ export function Piao() {
                   aria-controls={open ? "testo-" + v.id : undefined}
                   onClick={() => {
                     if (!open && aperta) setSalta(true);
-                    vai(v.sezione, open ? undefined : v.id, testo);
+                    vai(
+                      v.sezione,
+                      open ? undefined : v.id,
+                      testo,
+                      false,
+                      stato?.[2],
+                    );
                   }}
                 >
                   <span className="pi-code">{v.id}</span>
                   <span>{v.titolo}</span>
-                  <span className="pi-state">
+                  <span
+                    className="pi-state"
+                    data-stato={v.sezione === "AML" ? v.stato : undefined}
+                  >
                     {v.sezione === "AML" ? (
                       <>
-                        <i data-stato={v.stato} />
+                        <i />
                         {v.stato}
                       </>
                     ) : v.sezione === "MS" ? (
