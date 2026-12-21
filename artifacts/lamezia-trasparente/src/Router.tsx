@@ -62,6 +62,7 @@ const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
 const Leggende = lazyNamed(() => import("./pages/Leggende"), "Leggende");
+const Grammatica = lazyNamed(() => import("./pages/Grammatica"), "Grammatica");
 const Poesie = lazyNamed(() => import("./pages/Poesie"), "Poesie");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
 const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "LameziaCiclabile");
@@ -426,6 +427,12 @@ export function Router() {
                 component={Leggende}
                 title="Leggende del Lametino"
                 description="Esplora la mappa dei miti e delle leggende di Lamezia Terme, dal castello di Nicastro alle rive del golfo di Sant’Eufemia."
+              />
+              <PublicRouteWithMeta
+                path="/grammatica"
+                component={Grammatica}
+                title="Grammatica del lametino · Corso di dialetto"
+                description="Impara il dialetto con esempi di Nicastro e Sambiase, esercizi e fonti. Dalla pronuncia alle forme del passato."
               />
               <PublicRouteWithMeta
                 path="/poesie"

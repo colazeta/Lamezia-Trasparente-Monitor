@@ -84,6 +84,8 @@
 /vocabolario    /vocabolario/    301
 /vocabolario/*    /index.html    200
 /leggende    /leggende/    301
+/grammatica    /grammatica/    301
+/grammatica/*    /index.html    200
 /poesie    /poesie/    301
 /leggende/*    /index.html    200
 /poesie/*    /index.html    200
