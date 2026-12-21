@@ -756,6 +756,7 @@ async function main() {
   const healthzPath = path.join(absoluteDistDir, STATIC_HEALTHZ_MARKER);
   const redirectsPath = path.join(absoluteDistDir, CLOUDFLARE_REDIRECTS_FILE);
   const workerPath = path.join(absoluteDistDir, CLOUDFLARE_WORKER_FILE);
+  const invocationPath = path.join(absoluteDistDir, "_routes.json");
   const headersPath = path.join(absoluteDistDir, CLOUDFLARE_HEADERS_FILE);
   const sitemapPath = path.join(absoluteDistDir, "sitemap.xml");
   const provenancePath = path.join(absoluteDistDir, DEPLOY_PROVENANCE_FILE);
@@ -801,6 +802,12 @@ async function main() {
       redirectsPath,
       canonicalSource,
     );
+  }
+  const invocation = await readJsonFile(invocationPath, "Cloudflare Pages _routes.json");
+  if (invocation.version !== 1 ||
+      JSON.stringify(invocation.include) !== JSON.stringify(["/*"]) ||
+      JSON.stringify(invocation.exclude) !== JSON.stringify(["/assets/*", "/data/*"])) {
+    throw new Error("Cloudflare routing must exempt only public static assets/data and retain API, feeds and Archive protections.");
   }
   const workerText = await readFile(workerPath, "utf8");
   assertEdgeFallback(workerText, workerPath);
