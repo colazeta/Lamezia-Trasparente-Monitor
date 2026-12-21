@@ -1,3 +1,4 @@
+import proposte from "./proposte.json";
 // Solo in generazione. L'abbinamento è sempre sul CIG, mai su nomi, oggetti o CUP.
 import gare from "../../../../../data/public/contracts/anac-authority/latest.json";
 import esiti from "../../../../../data/public/contracts/anac-awards/latest.json";
@@ -40,6 +41,41 @@ const indice = (
   titolo: "Albo " + r.publicationNumber + " · " + titolo,
   url: "/contratti?q=" + r.cig,
 });
+
+// Trascrizioni verificate il 21 dicembre 2026. La corrispondenza tra le
+// date non chiarisce da sola il significato del campo trasmesso ad ANAC.
+export function propostaPer(
+  cig: string,
+  data: string,
+  url: string,
+  titolo: string,
+) {
+  const righe = proposte.filter(
+    (r) =>
+      Object.hasOwn(r.pagine, cig) &&
+      r.decisione === data &&
+      url ===
+        "https://cmdrc.tuttogare.it/gare/dettaglio.php?codice=" + r.gara &&
+      titolo.endsWith("atto " + r.numero),
+  );
+  if (righe.length !== 1) return;
+  const r = righe[0],
+    pagina = (r.pagine as Record<string, number | undefined>)[cig];
+  if (!pagina) return;
+  return {
+    data: r.proposta,
+    verbale: {
+      titolo: "Verbale della proposta citato a p. " + pagina,
+      url: r.url + "#page=" + pagina,
+      data: r.proposta,
+    },
+    decisione: {
+      titolo: "R.G. " + r.numero + " · dispositivo da p. " + r.dispositivo,
+      url: r.url + "#page=" + r.dispositivo,
+      data: r.decisione,
+    },
+  };
+}
 
 function caso(
   id: string,
@@ -360,19 +396,26 @@ export function fattiContratti(): ProvaFattuale[] {
         ),
       );
     }
-    if (esito && attiDiGara.length === 1 && atto?.date && atto.url)
+    if (esito && attiDiGara.length === 1 && atto?.date && atto.url) {
+      const letto = propostaPer(cig, atto.date, atto.url, atto.source);
+      const riscontro = letto && letto.data === esito;
       gareConAtto.push(
         caso(
           cig,
           esito === atto.date ? "riscontrato" : "da_verificare",
-          "ANAC " + it(esito) + " · atto di gara " + it(atto.date),
+          (riscontro ? "ANAC e proposta " : "ANAC ") +
+            it(esito) +
+            " · atto di gara " +
+            it(atto.date),
           [
             anac(cig, "aggiudicazione", esito),
             { titolo: atto.source, data: atto.date, url: atto.url },
+            ...(letto ? [letto.verbale, letto.decisione] : []),
           ],
-          gestione(atto.date).nome === gestione(esito).nome ? esito : null,
+          gestione(atto.date).nome === gestione(esito).nome ? atto.date : null,
         ),
       );
+    }
   }
   const fonti = [
     { titolo: "ANAC · dati elaborati, CC BY-SA 4.0", url: BDNCP_APPALTI_URL },
@@ -484,7 +527,7 @@ export function fattiContratti(): ProvaFattuale[] {
       limite:
         "Le date possono riferirsi a passaggi diversi. I lotti di una gara possono condividere un atto.",
       prossimo:
-        "Ricostruire decisione, aggiudicazione ed efficacia dal provvedimento.",
+        "Verificare a quale fase si riferisce il campo ANAC e cercare eventuali rettifiche.",
       casi: gareConAtto,
     },
   ];
