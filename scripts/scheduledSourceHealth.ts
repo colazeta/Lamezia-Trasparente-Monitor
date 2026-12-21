@@ -87,20 +87,45 @@ async function failureStage(run: Run, read: Read) {
   return "fase da verificare";
 }
 
-async function hasAlboReading(run: Run, read: Read): Promise<boolean> {
+const romeHour = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Rome",
+  hour: "2-digit",
+  hourCycle: "h23",
+});
+
+function outsideRomeWindow(value: string) {
+  const localHour = Number(romeHour.format(Date.parse(value)));
+  return localHour < 8 || localHour > 20;
+}
+
+async function alboReading(run: Run, read: Read): Promise<"read" | "planned-pause" | "unknown"> {
   try {
     const { jobs } = (await read(`runs/${run.id}/jobs`)) as {
-      jobs: { steps: { name: string; conclusion: string }[] }[];
+      jobs: { steps: {
+        name: string;
+        conclusion: string;
+        started_at: string;
+        completed_at: string;
+      }[] }[];
     };
-    return jobs.some((job) =>
-      job.steps.some(
-        (step) =>
-          step.name === "Fetch current aggregate counts from the official Albo" &&
-          step.conclusion === "success",
-      ),
-    );
+    let plannedPause = false;
+    for (const { steps } of jobs) {
+      const reading = steps.find((step) =>
+        step.name === "Fetch current aggregate counts from the official Albo",
+      );
+      if (reading?.conclusion === "success") return "read";
+      const guard = steps.find((step) => step.name === "Check Rome monitoring window");
+      if (
+        reading?.conclusion === "skipped" && guard?.conclusion === "success" &&
+        validTime(guard.started_at) && validTime(guard.completed_at) &&
+        Date.parse(guard.completed_at) >= Date.parse(guard.started_at) &&
+        Date.parse(guard.completed_at) - Date.parse(guard.started_at) < 60_000 &&
+        outsideRomeWindow(guard.started_at) && outsideRomeWindow(guard.completed_at)
+      ) plannedPause = true;
+    }
+    return plannedPause ? "planned-pause" : "unknown";
   } catch {
-    return false;
+    return "unknown";
   }
 }
 
@@ -145,10 +170,13 @@ export async function inspect(
     const completed = runs.filter((r) => r.status === "completed");
     const successful = completed.filter((r) => r.conclusion === "success");
     let success: Run | undefined = successful[0];
+    const plannedPauses = new Set<number>();
     if (id === "albo-ingestion") {
       success = undefined;
       for (const candidate of successful) {
-        if (await hasAlboReading(candidate, read)) {
+        const reading = await alboReading(candidate, read);
+        if (reading === "planned-pause") plannedPauses.add(candidate.id);
+        if (reading === "read") {
           success = candidate;
           break;
         }
@@ -161,7 +189,7 @@ export async function inspect(
         state: "Nessun avvio nelle ultime " + limit + " ore",
         alert: true,
       };
-    const last = completed[0];
+    const last = completed.find((run) => !plannedPauses.has(run.id));
     if (
       latest.status !== "completed" &&
       now - Date.parse(latest.created_at) > 2 * hour
@@ -184,8 +212,13 @@ export async function inspect(
     }
     if (latest.status !== "completed")
       return { ...row, state: "In corso", alert: false };
-    if (id === "albo-ingestion" && success?.id !== latest.id)
+    if (id === "albo-ingestion" && success?.id !== latest.id) {
+      if (
+        plannedPauses.has(latest.id) && success && last?.id === success.id &&
+        now - Date.parse(success.created_at) <= limit * hour
+      ) return { ...row, state: "Pausa prevista · nessuna lettura", alert: false };
       return { ...row, state: "Lettura Albo non confermata", alert: true };
+    }
     return { ...row, state: "Ciclo riuscito", alert: false };
   } catch {
     return {
