@@ -164,6 +164,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/vivere-lamezia": "Vivere Lamezia",
   "/cronaca": "Cronaca di Lamezia",
   "/vocabolario": "Vocabolario lametino",
+  "/leggende": "Leggende del Lametino",
   "/poesie": "Le poesie del Lametino",
   "/calendario-civico": "Calendario civico lametino",
   "/atlante-mobilita": "Atlante della mobilità",
@@ -736,6 +737,7 @@ function groupFor(path: PublicPath) {
   if (path === "/vivere-lamezia") return GROUPS.places;
   if (path === "/cronaca") return GROUPS.memory;
   if (path === "/vocabolario") return GROUPS.places;
+  if (path === "/leggende") return GROUPS.places;
   if (path === "/poesie") return GROUPS.places;
   if (path === "/calendario-civico") return GROUPS.places;
   if (path === "/temi" || path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-mobilita" || path === "/lamezia-ciclabile" || path === "/atlante-notturno") return GROUPS.places;
@@ -788,6 +790,7 @@ function filtersFor(group: string, path: PublicPath) {
   if (path === "/vivere-lamezia") return ["Data", "Categoria", "Zona", "Ingresso"];
   if (path === "/cronaca") return ["Periodo", "Famiglia", "Tipologia", "Fonte"];
   if (path === "/vocabolario") return ["Parola", "Iniziale", "Area", "Genere"];
+  if (path === "/leggende") return ["Parola", "Zona"];
   if (path === "/poesie") return ["Titolo o parola", "Firma", "Area"];
   if (path === "/calendario-civico") return ["Giorno", "Tema", "Luogo", "Periodo"];
   if (path === "/atlante-mobilita") return ["Partenza", "Orario", "Linea", "Tempo di viaggio"];
@@ -816,6 +819,7 @@ function relatedFor(path: PublicPath) {
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
     "/vivere-lamezia": ["/atlante-territoriale", "/calendario-civico"],
     "/cronaca": ["/legalita", "/metodologia", "/fonti-dati"],
+    "/leggende": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
     "/poesie": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
     "/vocabolario": ["/poesie", "/atlante-territoriale", "/calendario-civico", "/vivere-lamezia"],
     "/calendario-civico": ["/atlante-territoriale", "/legalita/trame-festival", "/fonti-dati"],

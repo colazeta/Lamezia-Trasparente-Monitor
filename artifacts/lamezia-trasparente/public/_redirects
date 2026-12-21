@@ -83,7 +83,9 @@
 /vivere-lamezia/*    /index.html    200
 /vocabolario    /vocabolario/    301
 /vocabolario/*    /index.html    200
+/leggende    /leggende/    301
 /poesie    /poesie/    301
+/leggende/*    /index.html    200
 /poesie/*    /index.html    200
 /calendario-civico    /calendario-civico/    301
 /calendario-civico/*    /index.html    200
