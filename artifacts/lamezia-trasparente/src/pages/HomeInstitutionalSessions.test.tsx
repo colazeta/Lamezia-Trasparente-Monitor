@@ -41,8 +41,11 @@ describe("HomeInstitutionalSessions", () => {
     expect(
       document.querySelectorAll(".civic-archive .civic-date-stamp"),
     ).toHaveLength(2);
+    const archive = screen.getByRole("region", {
+      name: "Dall’archivio delle sedute",
+    });
     expect(
-      screen.getByRole("heading", { name: "V Commissione" }),
+      within(archive).getByRole("heading", { name: "V Commissione" }),
     ).toBeVisible();
   });
 
