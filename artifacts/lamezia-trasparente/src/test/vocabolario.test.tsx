@@ -39,6 +39,18 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("sfoglia l’indice in entrambe le direzioni mantenendo l’area", () => {
+    const rows = view("area=nicastro").results;
+    const { container } = show("area=nicastro");
+    const list = container.querySelector<HTMLElement>("#voc-index")!;
+    expect(list.querySelectorAll("button").length).toBeLessThanOrEqual(42);
+    fireEvent.click(within(list).getByText("Successivi →"));
+    expect(view(location.search).selected).toBe(rows[40].item);
+    expect(new URLSearchParams(location.search).get("area")).toBe("nicastro");
+    fireEvent.click(within(list).getByText("← Precedenti"));
+    expect(view(location.search).selected).toBe(rows[0].item);
+  });
+
   it("distingue gli accenti, i significati e le forme verbali dello spoglio", () => {
     expect(entries.length).toBeGreaterThanOrEqual(1000);
     expect(view("q=cantaru").results.map((r) => r.item.id)).toEqual(
