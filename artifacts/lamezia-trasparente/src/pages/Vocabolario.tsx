@@ -144,7 +144,9 @@ function ReadingShelf({ open }: { open: Open }) {
 
 function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const texts = textsFor(entry.id);
-  const relatedPoems = poems.filter((poem) => !poem.dictionary && poem.words.includes(entry.id));
+  const relatedPoems = poems.filter((poem) =>
+    (poem.dictionary ? poem.comparisons : poem.words)?.includes(entry.id),
+  );
   const parallels = parallelsFor(entry.id);
   const related = entry.compare ? wordById.get(entry.compare) : undefined;
   const senses = entries.filter(
@@ -623,6 +625,9 @@ export function Vocabolario() {
     unavailable,
   } = dictionaryView(params);
   const position = results.findIndex((r) => r.item === selected);
+  const pageSize = 40;
+  const pageStart = Math.floor(Math.max(0, position) / pageSize) * pageSize;
+  const pageEnd = Math.min(pageStart + pageSize, results.length);
   const [showIndex, setShowIndex] = useState(false);
   const method = useRef<HTMLDetailsElement>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -671,6 +676,17 @@ export function Vocabolario() {
       if (top !== undefined && (top < 76 || top > window.innerHeight * 0.65))
         card.current?.scrollIntoView?.({ block: "start" });
     });
+  }
+  function jumpTo(start: number) {
+    const item = results[start]?.item;
+    if (!item) return;
+    const next = new URLSearchParams(params);
+    next.set(itemKey(item), item.id);
+    go(next);
+    if (index.current) index.current.scrollTop = 0;
+    requestAnimationFrame(() =>
+      index.current?.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus(),
+    );
   }
   function surprise() {
     // Draw from the current results, excluding the open page.
@@ -904,7 +920,13 @@ export function Vocabolario() {
                 data-open={showIndex}
                 ref={index}
               >
-                {results.map(({ item, label, sub }) => (
+                {pageStart > 0 && (
+                  <button type="button" onClick={() => jumpTo(pageStart - pageSize)}>
+                    <span>← Precedenti</span>
+                    <small>{pageStart - pageSize + 1}–{pageStart}</small>
+                  </button>
+                )}
+                {results.slice(pageStart, pageEnd).map(({ item, label, sub }) => (
                   <button
                     key={item.id}
                     aria-current={item === selected}
@@ -915,6 +937,12 @@ export function Vocabolario() {
                     {item === selected && <ArrowRight size={17} aria-hidden />}
                   </button>
                 ))}
+                {pageEnd < results.length && (
+                  <button type="button" onClick={() => jumpTo(pageEnd)}>
+                    <span>Successivi →</span>
+                    <small>{pageEnd + 1}–{Math.min(pageEnd + pageSize, results.length)}</small>
+                  </button>
+                )}
               </div>
             </div>
             <article

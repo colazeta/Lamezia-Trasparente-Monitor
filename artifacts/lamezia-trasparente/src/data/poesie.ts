@@ -18,6 +18,7 @@ export type Poem = {
   url: string;
   words: string[];
   dictionary?: boolean;
+  comparisons?: string[];
   caution?: string;
 };
 
@@ -25,8 +26,21 @@ export type Poem = {
 // links in the dictionary. A newspaper's name is never a poet's signature.
 const details: Record<
   string,
-  { excerpt?: string; anchor?: string; caution?: string }
+  { excerpt?: string; anchor?: string; caution?: string; comparisons?: string[] }
 > = {
+  "sposo-nicastro": {
+    excerpt: "dammi tu ‘nu maritìallu",
+    caution: "Titolo redazionale. Il giornale non è una firma d’autore.",
+  },
+  "vigne-nicastro": {
+    excerpt: "Puru alli vigni dùnacci n’ucchijata",
+    caution: "Titolo redazionale. Il giornale non è una firma d’autore.",
+  },
+  "ninna-bambiniallu": {
+    excerpt: "U cialu cerni stilli\nParu paru.\nCadinu d'intra i vagghji\nCumu a nivi!",
+    anchor: "Ninna allu Bambiniallu",
+    comparisons: ["stilli", "vinella", "fhurnesta", "mbambiniallu"],
+  },
   "mamma-muraca": {
     excerpt:
       "Vu dicu puru iu ccu bbuci carma\nca un c’è nissunu miagghjiu di na mamma",
@@ -80,7 +94,7 @@ const fromDictionary = readings.flatMap<Poem>((r) => {
   const extra = details[r.id];
   const source = sources[r.source];
   const [signature] = r.byline.split(" · ");
-  const unsigned = signature === "La Nuova Stampa";
+  const unsigned = signature === "La Nuova Stampa" || signature === "A Sbumba";
   const galli = r.id === "partenza-galli";
   return [
     {
@@ -91,6 +105,7 @@ const fromDictionary = readings.flatMap<Poem>((r) => {
       excerpt: r.excerpt ?? extra?.excerpt ?? "",
       note: r.meaning,
       words: r.words,
+      comparisons: extra?.comparisons,
       dictionary: true,
       caution: extra?.caution,
       url: galli
@@ -111,18 +126,6 @@ const agatone =
 const ippolito =
   "https://www.sambiase.com/index.php?Itemid=24&catid=57&id=99%3Adippolito-aurelio&option=com_content&view=article";
 const additional: Poem[] = [
-  {
-    id: "ninna-bambiniallu",
-    title: "Ninna allu Bambiniallu",
-    author: "Francesco Gaspare La Scala",
-    area: "sambiase",
-    excerpt:
-      "U cialu cerni stilli\nParu paru.\nCadinu d'intra i vagghji\nCumu a nivi!",
-    note: "Il cielo setaccia le stelle come neve sui cortili. Nella casa senza luce, la luna si riflette in uno specchio rotto. Chi ha cantato tante ninne nanne ora cerca le parole per il Bambinello.",
-    credit: "Versi natalizi sambiasini · 18 dicembre 2018 · Sambiase.com",
-    url: at(sources.lascala.url, "Ninna allu Bambiniallu"),
-    words: ["stilli", "vinella", "fhurnesta", "mbambiniallu"],
-  },
   {
     id: "tre-paesi",
     title: "Lamezia Tèrmi, bbona pinzàta mala ‘ndirizzàta",
@@ -227,7 +230,7 @@ export const scopes = [...new Set(poems.map((p) => p.area))].sort();
 const fields = new Map(
   poems.map((p) => {
     const reading = p.dictionary && readings.find((r) => r.id === p.id);
-    const words = p.words.flatMap((id) => {
+    const words = [...p.words, ...(p.comparisons ?? [])].flatMap((id) => {
       const word = wordById.get(id)!;
       return [
         word.lemma,

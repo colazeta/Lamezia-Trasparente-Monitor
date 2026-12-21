@@ -39,6 +39,48 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("sfoglia l’indice in entrambe le direzioni mantenendo l’area", () => {
+    const rows = view("area=nicastro").results;
+    const { container } = show("area=nicastro");
+    const list = container.querySelector<HTMLElement>("#voc-index")!;
+    expect(list.querySelectorAll("button").length).toBeLessThanOrEqual(42);
+    fireEvent.click(within(list).getByText("Successivi →"));
+    expect(view(location.search).selected).toBe(rows[40].item);
+    expect(new URLSearchParams(location.search).get("area")).toBe("nicastro");
+    fireEvent.click(within(list).getByText("← Precedenti"));
+    expect(view(location.search).selected).toBe(rows[0].item);
+  });
+
+  it("distingue gli accenti, i significati e le forme verbali dello spoglio", () => {
+    expect(entries.length).toBeGreaterThanOrEqual(1000);
+    expect(view("q=cantaru").results.map((r) => r.item.id)).toEqual(
+      expect.arrayContaining(["cantaru", "cantaru-peso"]),
+    );
+    expect(view("q=cantu&area=nicastro").selected?.id).toBe("cantu-luogo");
+    expect(view("q=cantu&area=lametino").selected?.id).toBe("cantu-voce");
+    expect(view("q=jiu&area=nicastro").selected).toBe(wordById.get("jiri"));
+    expect(view("q=chiarusu&area=sambiase").results).toHaveLength(0);
+    expect(textsFor("chiarusu").map((r) => r.id)).toContain("vigne-nicastro");
+    expect(textsFor("nivi").map((r) => r.id)).toContain("ninna-bambiniallu");
+    expect(view("ordine=italiano&iniziale=V&q=vino+rosato").selected?.id).toBe(
+      "chiarusu",
+    );
+  });
+
+  it("distingue il mattone dall’impasto e mantiene le varianti nella stessa scheda", () => {
+    expect(view("q=vriastu").results.map((r) => r.item.id).sort()).toEqual([
+      "vriastu",
+      "vriastu-impasto",
+    ]);
+    expect(view("q=vriastu&area=sambiase").selected?.id).toBe("vriastu-impasto");
+    expect(view("q=sbercia").selected?.id).toBe("spergia");
+    expect(sourceUrl(wordById.get("vriastu")!.forms[0])).toBe(
+      sources.termini.url + "#page=9",
+    );
+    expect(textsFor("putiga").map((t) => t.id)).toContain("botteghe-sambiase");
+    expect(textsFor("trappitu").map((t) => t.id)).toContain("campi-sambiase");
+  });
+
   it("distingue le due soste di Saveru e la forma del detto su Pasquale", () => {
     expect(wordById.get("fhirmava")?.forms.map((f) => f.locator)).toEqual([
       "v. 11",
