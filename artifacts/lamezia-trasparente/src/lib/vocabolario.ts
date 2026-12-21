@@ -89,6 +89,7 @@ function searchFields(item: Item) {
           item.genre,
           item.excerpt ?? "",
           item.meaning,
+          item.saying?.translation ?? "",
           item.saying?.topic ?? "",
           item.saying?.example ?? "",
           ...readingKeys(item).flatMap((id) => {

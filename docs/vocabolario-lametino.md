@@ -12,9 +12,9 @@ Le letture illustrate sono scelte dalla redazione tramite gli identificativi `ro
 
 ## Proverbi e modi di dire
 
-Dalla home o dalla scheda «Proverbi» si apre [la raccolta](https://lameziatrasparente.it/vocabolario?vista=proverbi). I 17 proverbi, 4 detti e 9 modi di dire sono un sottoinsieme delle letture. Per 22 schede si può cercare la frase in dialetto. Le altre 8 presentano una sintesi, le parole attestate e un rinvio alla fonte. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+Dalla home o dalla scheda «Proverbi» si apre [la raccolta](https://lameziatrasparente.it/vocabolario?vista=proverbi). I 47 proverbi, 4 detti e 9 modi di dire hanno tutti la frase dialettale in apertura. Le 60 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
 
-Sono localizzati un proverbio a Nicastro e nove schede a Sambiase. Le altre venti hanno come ambito il Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
+Sono localizzati un proverbio a Nicastro e 39 schede a Sambiase. Le altre venti hanno come ambito il Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
 
 | Fonte | Passi controllati |
 | --- | --- |
@@ -22,7 +22,13 @@ Sono localizzati un proverbio a Nicastro e nove schede a Sambiase. Le altre vent
 | [Casa Vianello, stile lametino!](https://www.lameziaterme.it/casa-vianello-stile-lametino/) | Le due esclamazioni su Pasquale e Maria. Si indicizzano i modi di dire, senza inferire biografie dei personaggi. |
 | [Il numero tre nei nostri modi di dire](https://www.lameziaterme.it/il-numero-tre-nei-nostri-modi-di-dire/) | I tre gruppi di amici, prima dei confronti messinesi. *Chjazza* rimanda alla voce *chjiazza*. |
 
-Per le schede già presenti sono stati controllati i passi di Santo Sesto, il detto riportato da Polopoli e attribuito a Costa e i tre detti sugli animali citati più avanti. Gli estratti brevi accompagnano il commento. Le fonti sono pubblicamente consultabili e la disponibilità in rete non comporta una licenza aperta. Per ogni aggiunta verificare il passo e le condizioni di riuso, registrare il riferimento, conservare la grafia, compilare `saying.topic` e `saying.example` e lasciare vuoto `excerpt` quando si pubblica la sola sintesi. La sezione si aggiorna dal registro a ogni build. Il collegamento `?vista=proverbi&testo=digiuno` apre la scheda senza ereditare i filtri di chi la condivide.
+Per le schede già presenti sono stati controllati i passi di Santo Sesto, il detto riportato da Polopoli e attribuito a Costa e i tre detti sugli animali citati più avanti. Gli estratti brevi accompagnano il commento. Le fonti sono pubblicamente consultabili e la disponibilità in rete non comporta una licenza aperta. Per ogni aggiunta verificare il passo e le condizioni di riuso, registrare il riferimento, conservare la grafia, compilare `excerpt` con la frase dialettale completa e `saying` con `topic`, `translation` ed `example`. Se manca il testo dialettale, tenere la proposta fuori dalla raccolta pubblica. La sezione si aggiorna dal registro a ogni build. Il collegamento `?vista=proverbi&testo=digiuno` apre la scheda senza ereditare i filtri di chi la condivide.
+
+### Verifica delle frasi del 21 dicembre
+
+Confrontate le 22 frasi già trascritte e recuperati gli otto testi mancanti. Per *vicino-prospero*, *prestiti-vizi*, *figlioccio* e *soccorso* si uniscono i versi dell’estratto dei Quaderni Lametini senza la virgola che introduce il commento. Per *sarto*, *padella*, *incudine* e *ospitalita* si segue la prima pagina di [Scene di vita](https://www.sambiase.com/documenti/proverbi.pdf#page=1).
+
+Le 30 aggiunte sono proverbi tradizionali selezionati nelle sezioni *Scene di vita* e *Consigli*. Il numero del detto riparte da uno per ciascuna sezione. Si conservano anche gli apostrofi e gli accenti inconsueti. Si riportano le singole formule popolari, con rinvii alla raccolta e commenti originali. I collegamenti riutilizzano le attestazioni già registrate nella stessa posizione. Il numero di voci lessicali e quello delle attestazioni restano invariati.
 
 ## Raccolta al 21 dicembre 2026
 
@@ -32,7 +38,7 @@ Il primo nucleo contava 71 voci, 122 registrazioni di forme, 20 letture e 25 rif
 | --- | --- |
 | 1.000 voci | Una scheda per accezione. Sono inclusi tre toponimi, locuzioni e forme flesse quando è questa la forma documentata nel testo. |
 | 1.135 registrazioni | Una stessa grafia può essere attestata più volte. Sono incluse due grafie toponimiche da verificare. |
-| 63 letture | 15 poesie dialettali, 17 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, 4 memorie e un confronto con una poesia in italiano. |
+| 93 letture | 15 poesie dialettali, 47 proverbi, 4 detti, 9 modi di dire, 4 filastrocche, 3 favole, 3 canti, 3 racconti, 4 memorie e un confronto con una poesia in italiano. |
 | 45 riferimenti | La bibliografia comprende due pagine della stessa enciclopedia collaborativa. Il numero di fonti elencate non misura quante testimonianze indipendenti esistano per una forma. |
 
 Una voce può comparire sotto più aree. I conteggi per area si sovrappongono.
