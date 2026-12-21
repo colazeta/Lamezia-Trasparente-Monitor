@@ -1,5 +1,5 @@
 // One entry per sense. The exact spelling and geographical scope belong to the citation.
-export const checked = "2026-12-20";
+export const checked = "2026-12-21";
 export const localities = {
   nicastro: { name: "Nicastro", atlas: "quartiere:nicastro" },
   sambiase: { name: "Sambiase", atlas: "quartiere:sambiase" },
@@ -1034,6 +1034,7 @@ export const entries: Entry[] = [
     definition:
       "Recipiente per la cottura dei cibi. Ritorna in un proverbio dove il cucchiaio, che gira dentro la pentola, è il solo a conoscerne i guai.",
     forms: [
+      work("pignàti", "sambiase", "boreSaveru", "v. 48", "saveru-borelli", "Plurale"),
       attested("pignata", "lametino", "pigna", "Proverbio del cucchiaio"),
       listed("pignata", "spagnola"),
       {
@@ -1315,6 +1316,7 @@ export const entries: Entry[] = [
     definition:
       "Piccolo carro a trazione animale. Con lo stesso mezzo si portavano al mare passeggeri, stoviglie e provviste.",
     forms: [
+      work("sciarrètti", "sambiase", "boreSaveru", "v. 27", "saveru-borelli", "Plurale"),
       listed("sciarretta", "francese"),
       attested(
         "sciarrette",
@@ -2030,6 +2032,7 @@ export const entries: Entry[] = [
     definition:
       "Nella poesia di Cianflone è la via da cui si sparano i fuochi. In quella di Borelli, al plurale, sono le strade che la gente percorre per la novena.",
     forms: [
+      work("stràti", "sambiase", "boreSaveru", "v. 46", "saveru-borelli", "Plurale"),
       {
         ...attested(
           "strata",
@@ -2663,7 +2666,10 @@ export const entries: Entry[] = [
     italian: "odore, profumo",
     definition:
       "L’odore che si spande per la casa. Nel ricordo della Vigilia si riconosce quello dei cibi che friggono.",
-    forms: [attested("adduru", "lametino", "vij", "A Vijilia i Natali · v. 5")],
+    forms: [
+      work("addùru", "sambiase", "boreSaveru", "v. 47", "saveru-borelli"),
+      attested("adduru", "lametino", "vij", "A Vijilia i Natali · v. 5"),
+    ],
   },
   {
     id: "mullica",
@@ -4106,6 +4112,7 @@ export const entries: Entry[] = [
     definition:
       "La bocca del lupo in cui la gru infila il collo. Per il corvo la stessa parola indica il becco che si apre per cantare.",
     forms: [
+      work("vùcchi", "sambiase", "boreSaveru", "v. 31", "saveru-borelli", "Plurale"),
       attested(
         "vucca",
         "lametino",
@@ -4360,7 +4367,10 @@ export const entries: Entry[] = [
     italian: "mastello per l’uva",
     definition:
       "Recipiente di legno di media grandezza in cui si raccoglie l’uva durante la vendemmia.",
-    forms: [{ ...listed("cupìallu", "greca"), page: 2 }],
+    forms: [
+      work("cupìalli", "sambiase", "boreSaveru", "v. 40", "saveru-borelli", "Plurale"),
+      { ...listed("cupìallu", "greca"), page: 2 },
+    ],
   },
   {
     id: "pisualu",
@@ -4387,7 +4397,10 @@ export const entries: Entry[] = [
     italian: "fiscolo",
     definition:
       "Il disco forato al centro in cui si distribuisce la pasta delle olive prima di spremerla al frantoio.",
-    forms: [{ ...listed("frìsculu", "latina"), page: 4 }],
+    forms: [
+      work("fhrìsculi", "sambiase", "boreSaveru", "v. 48", "saveru-borelli", "Plurale"),
+      { ...listed("frìsculu", "latina"), page: 4 },
+    ],
     origins: [
       hypothesis(
         "Latino",
@@ -4723,6 +4736,128 @@ export const entries: Entry[] = [
     definition:
       "Continuare a vivere. Nel congedo della poesia indica ciò che la figlia ha dovuto imparare senza la madre.",
     forms: [work("campari", "lametino", "mamma", "v. 37", "mamma-muraca")],
+  },
+  {
+    id: "jucavamu",
+    lemma: "jucàvamu",
+    category: "verbo",
+    italian: "giocavamo",
+    definition:
+      "Il narratore ricorda i giochi che faceva da ragazzo con i compagni nell’orto.",
+    forms: [
+      work("jucàvamu", "sambiase", "boreSaveru", "v. 16", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "fhami",
+    lemma: "fhàmi",
+    category: "nome femminile",
+    italian: "fame",
+    definition:
+      "Il bisogno di mangiare con cui Saveru spiega le incursioni nell’orto.",
+    forms: [
+      work("fhàmi", "sambiase", "boreSaveru", "v. 19", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "spartia",
+    lemma: "spartìa",
+    category: "verbo",
+    italian: "divideva o dividevo",
+    definition:
+      "Il pane veniva diviso fra amici. Il contesto non scioglie con certezza la persona dell’imperfetto.",
+    forms: [
+      work("spartìa", "sambiase", "boreSaveru", "v. 20", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "spicchjava",
+    lemma: "spicchjàva",
+    category: "verbo",
+    italian: "si specchiava",
+    definition:
+      "Con si, indica il riflesso della luna sulla superficie dell’acqua.",
+    forms: [
+      work("spicchjàva", "sambiase", "boreSaveru", "v. 25", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "vacchi",
+    lemma: "vàcchi",
+    category: "nome plurale",
+    italian: "vacche",
+    definition:
+      "Bovine adulte ricordate insieme agli asini e ai muli.",
+    forms: [
+      work("vàcchi", "sambiase", "boreSaveru", "v. 26", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "muli",
+    lemma: "mùli",
+    category: "nome plurale",
+    italian: "muli",
+    definition:
+      "Animali da lavoro che compaiono accanto ai carri nel ricordo di Saveru.",
+    forms: [
+      work("mùli", "sambiase", "boreSaveru", "v. 26", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "sdanghi",
+    lemma: "sdànghi",
+    category: "nome plurale",
+    italian: "stanghe",
+    definition:
+      "Le aste delle carrette fra le quali si attacca l’animale da tiro.",
+    forms: [
+      work("sdànghi", "sambiase", "boreSaveru", "v. 27", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "cialu",
+    lemma: "cìalu",
+    category: "nome maschile",
+    italian: "cielo",
+    definition:
+      "Nel ricordo di Saveru le cime degli alberi sembravano toccarlo.",
+    forms: [
+      work("cìalu", "sambiase", "boreSaveru", "v. 28", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "fhuntani",
+    lemma: "fhuntàni",
+    category: "nome plurale",
+    italian: "fontane",
+    definition:
+      "I due punti d’acqua dove chi passava poteva dissetarsi e lavarsi.",
+    forms: [
+      work("fhuntàni", "sambiase", "boreSaveru", "v. 30", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "fhirmava",
+    lemma: "fhirmàva",
+    category: "verbo",
+    italian: "si fermava",
+    definition:
+      "Con si, indica le soste di Saveru lungo il percorso. Al verso 32 si ferma chi cerca ristoro alle fontane.",
+    forms: [
+      work("fhirmàva", "sambiase", "boreSaveru", "v. 11", "saveru-borelli"),
+      work("fhirmàva", "sambiase", "boreSaveru", "v. 32", "saveru-borelli"),
+    ],
+  },
+  {
+    id: "dijuna",
+    lemma: "dijùna",
+    category: "verbo",
+    italian: "digiunerà",
+    definition:
+      "Nel detto su Pasquale il digiuno è rimandato al giorno dopo. La traduzione di Polopoli usa il futuro.",
+    forms: [
+      work("dijùna", "lametino", "pasquale", "Prima esclamazione, il digiuno", "digiuno"),
+    ],
   },
   {
     id: "larghimi",
@@ -5246,7 +5381,7 @@ export const readings: Reading[] = [
       "Mastro Pasquale digiunerà domani. È la risposta ironica a chi rimanda di giorno in giorno un buon proposito.",
     source: "pasquale",
     locator: "Prima esclamazione, il digiuno",
-    words: ["dumani"],
+    words: ["dumani", "dijuna"],
   },
   {
     id: "tira-spingi",
@@ -5363,6 +5498,23 @@ export const readings: Reading[] = [
     source: "boreSaveru",
     locator: "Dal libro Duci e Amaru · poesia e note riprodotte nella pagina",
     words: [
+      "jucavamu",
+      "fhami",
+      "spartia",
+      "spicchjava",
+      "vacchi",
+      "muli",
+      "sdanghi",
+      "cialu",
+      "fhuntani",
+      "fhirmava",
+      "sciarretta",
+      "vucca",
+      "cupiallu",
+      "strata",
+      "adduru",
+      "frisculu",
+      "pignata",
       "larghimi",
       "riscuardi",
       "ruajuli",

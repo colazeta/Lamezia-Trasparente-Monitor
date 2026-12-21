@@ -39,6 +39,17 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("distingue le due soste di Saveru e la forma del detto su Pasquale", () => {
+    expect(wordById.get("fhirmava")?.forms.map((f) => f.locator)).toEqual([
+      "v. 11",
+      "v. 32",
+    ]);
+    expect(wordById.get("cupiallu")?.forms).toContainEqual(
+      expect.objectContaining({ spelling: "cupìalli", readingId: "saveru-borelli" }),
+    );
+    expect(textsFor("dijuna").map((t) => t.id)).toEqual(["digiuno"]);
+  });
+
   it("keeps every saying discoverable by genre, theme and attested spelling", () => {
     const all = view("vista=proverbi");
     const subset = readings.filter((t) =>
