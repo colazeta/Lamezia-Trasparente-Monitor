@@ -30,6 +30,8 @@
 /albo/*    /index.html    200
 /atti-fondamentali    /atti-fondamentali/    301
 /atti-fondamentali/*    /index.html    200
+/regolamenti    /regolamenti/    301
+/regolamenti/*    /index.html    200
 /beni-confiscati    /beni-confiscati/    301
 /beni-confiscati/*    /index.html    200
 /accesso-civico    /accesso-civico/    301

@@ -183,6 +183,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Pagina pubblica degli atti fondamentali.",
   },
   {
+    path: "/regolamenti",
+    rationale: "Versioni dei regolamenti comunali e atti che li cambiano.",
+  },
+  {
     path: "/beni-confiscati",
     rationale: "Indice pubblico dei beni confiscati.",
   },

@@ -34,6 +34,8 @@ const OpendataDetail = lazyNamed(() => import("./pages/OpendataDetail"), "Openda
 const Feeds = lazyNamed(() => import("./pages/Feeds"), "Feeds");
 const Sviluppatori = lazyNamed(() => import("./pages/Sviluppatori"), "Sviluppatori");
 const AttiFondamentali = lazyNamed(() => import("./pages/AttiFondamentali"), "AttiFondamentali");
+const Regolamenti = lazyNamed(() => import("./pages/Regolamenti"), "Regolamenti");
+const Regolamento = lazyNamed(() => import("./pages/Regolamento"), "Regolamento");
 const BeniConfiscati = lazyNamed(() => import("./pages/BeniConfiscati"), "BeniConfiscati");
 const BeneConfiscatoDetail = lazyNamed(() => import("./pages/BeneConfiscatoDetail"), "BeneConfiscatoDetail");
 const AccessoCivico = lazyNamed(() => import("./pages/AccessoCivico"), "AccessoCivico");
@@ -203,6 +205,13 @@ export function Router() {
                 title="Atti fondamentali"
                 description="Documenti di programmazione e atti fondamentali raccolti per agevolare la consultazione pubblica."
               />
+              <PublicRouteWithMeta
+                path="/regolamenti"
+                component={Regolamenti}
+                title="Regolamenti"
+                description="I regolamenti del Comune di Lamezia Terme, versione dopo versione: che cosa è cambiato, quando e con quale atto."
+              />
+              <Route path="/regolamenti/:id" component={Regolamento} />
               <Route path="/bandi" component={BandiRedirect} />
               <Route path="/bandi/:slug" component={BandiRedirect} />
               <PublicRouteWithMeta

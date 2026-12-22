@@ -33,6 +33,7 @@ Le route incluse sono mantenute in `PUBLIC_INDEXABLE_ROUTES` e verificate dal te
 - `/incarichimetro`
 - `/albo`
 - `/atti-fondamentali`
+- `/regolamenti`
 - `/beni-confiscati`
 - `/accesso-civico`
 - `/monitoraggio`

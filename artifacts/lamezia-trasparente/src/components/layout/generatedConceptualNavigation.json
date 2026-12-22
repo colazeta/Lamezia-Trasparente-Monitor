@@ -5,6 +5,8 @@
   "/atti-fondamentali": "Atti e documenti",
   "/pareri": "Atti e documenti",
   "/pareri/:id": "Atti e documenti",
+  "/regolamenti": "Atti e documenti",
+  "/regolamenti/:id": "Atti e documenti",
   "/contratti": "Appalti",
   "/contratti/:id": "Appalti",
   "/incarichimetro": "Appalti",
