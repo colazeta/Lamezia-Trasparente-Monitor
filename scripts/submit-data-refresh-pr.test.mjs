@@ -261,6 +261,67 @@ esac
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+test("ANAC skips an orphan only when main covers its census and every CIG detail", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "lamezia-anac-covered-"));
+  try {
+    const cwd = path.join(root, "work"), bin = path.join(root, "bin");
+    mkdirSync(cwd); mkdirSync(bin);
+    const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: "pipe" }).trim();
+    git("init", "--bare", path.join(root, "remote.git")); git("init", "-b", "main");
+    git("config", "user.name", "Test"); git("config", "user.email", "test@example.invalid");
+    git("remote", "add", "origin", path.join(root, "remote.git"));
+    const authority = "data/public/contracts/anac-authority/latest.json";
+    const tracked = "data/public/contracts/anac-bdncp/latest.json";
+    for (const file of [authority, tracked]) mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
+    const day = (n) => `2026-03-0${n}T04:00:00.000Z`;
+    const write = (at, title, details, trackedTitle = "same") => {
+      const metadata = { status: "current", lastSuccessAt: at, generatedAt: at, lastAttemptAt: at,
+        consultedArchives: [{ retrievedAt: at, recordsScanned: 10 }] };
+      writeFileSync(path.join(cwd, authority), JSON.stringify({ ...metadata,
+        targetAuthority: { taxId: "00301390795" }, completedPeriods: ["2026-03"], limitations: [`run ${at}`],
+        records: [{ cig: "B123456789", title, acquiredAt: at }] }));
+      writeFileSync(path.join(cwd, tracked), JSON.stringify({ ...metadata,
+        records: [{ cig: "B123456789", title: trackedTitle, acquiredAt: at }],
+        cigDetails: { records: Object.entries(details).map(([cig, acquiredAt]) => ({ cig, acquiredAt })) } }));
+    };
+    writeFileSync(path.join(bin, "gh"), `#!/bin/bash
+case "$*" in
+  *"--state all"*) echo 0 ;;
+  "pr create"*) echo "https://github.com/test/project/pull/123" ;;
+esac
+`, { mode: 0o755 });
+    const invoke = (run) => execFileSync("bash", [script, "anac", "Refresh", tracked, authority], {
+      cwd, encoding: "utf8", stdio: "pipe", env: { ...process.env, PATH: `${bin}:${process.env.PATH}`,
+        GH_TOKEN: "fixture", GITHUB_REPOSITORY: "test/project", GITHUB_RUN_ID: String(run), GITHUB_RUN_ATTEMPT: "1" },
+    });
+    const orphan = "data/refresh-anac-census-1-1";
+    const orphanHead = () => git("ls-remote", "--heads", "origin", `refs/heads/${orphan}`);
+    write(day(1), "old", { A: day(1) }); git("add", "."); git("commit", "-m", "baseline");
+    const base = git("rev-parse", "HEAD");
+    // The orphan has a later census date than main, but identical census facts.
+    git("switch", "-c", "orphan"); write(day(3), "old", { A: day(3) });
+    git("commit", "-am", "orphan"); git("push", "origin", `HEAD:refs/heads/${orphan}`);
+    const preserved = orphanHead();
+    const attempt = (run, title, details, trackedTitle) => {
+      git("switch", "-C", "main", base); write(day(2), title, details, trackedTitle);
+      git("commit", "-am", "main advances"); write(day(5), "new", { A: day(5) });
+      return invoke(run);
+    };
+    for (const [title, details, trackedTitle] of [
+      ["old", { A: day(2) }], ["old", { B: day(4) }],
+      ["different", { A: day(4) }], ["old", { A: day(4) }, "different"],
+    ]) {
+      assert.throws(() => attempt(2, title, details, trackedTitle),
+        (error) => /Different ANAC delivery/.test(String(error.stderr)));
+      git("reset", "--hard");
+    }
+    const output = attempt(3, "old", { A: day(4), B: day(4) });
+    assert.match(output, /already covered by main/);
+    assert.match(output, /pull\/123/);
+    assert.equal(orphanHead(), preserved);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test("delibere proposes only a fresh append on its own manual JCityGov branch", () => {
   const root = mkdtempSync(path.join(tmpdir(), "lamezia-delibere-refresh-"));
   try {

@@ -200,6 +200,23 @@ while IFS= read -r candidate; do
             ([$old.records[].cig] - [$main.records[].cig] | length == 0)' >/dev/null; then
           continue
         fi
+        # Main may also publish newer point CIG details without a new census
+        # date. Skip an orphan only if its authority, coverage and records match
+        # main apart from observation times, and main covers every CIG detail
+        # with an observation at least as recent. Run diagnostics may differ.
+        if { git show "FETCH_HEAD:$authority"; git show "HEAD:$authority";
+             git show "FETCH_HEAD:$tracked"; git show "HEAD:$tracked"; } |
+          jq -se 'def facts: {taxId: .targetAuthority.taxId, completedPeriods, completedYears,
+              records: [.records[] | del(.acquiredAt)]};
+            def details: [.cigDetails.records[]? | {key: .cig, value: .acquiredAt}] | from_entries;
+            length == 4 and (.[0] | facts) == (.[1] | facts) and
+            (.[2] | facts.records) == (.[3] | facts.records) and
+            (.[2] | details) as $old | (.[3] | details) as $main |
+            ($old | length > 0) and
+            all($old | to_entries[]; .value != null and $main[.key] != null and $main[.key] >= .value)' >/dev/null; then
+          echo "::notice::Preserving an ANAC orphan already covered by main: $candidate"
+          continue
+        fi
         echo "::error::Different ANAC delivery still pending. No new branch created. Review https://github.com/$GITHUB_REPOSITORY/compare/main...$candidate" >&2
         exit 1
       fi
