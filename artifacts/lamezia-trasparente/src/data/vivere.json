@@ -877,6 +877,19 @@
       "note": "Un viaggio a piedi lungo il Sentiero Italia, raccontato al cinema."
     },
     {
+      "id": "candles-sounds-lamezia-22",
+      "title": "Candles’ Sounds",
+      "category": "Musica",
+      "place": "chiostro",
+      "start": "2026-12-22",
+      "cost": "unknown",
+      "sources": [
+        "https://calabriastraordinaria.it/en/events/candles-sounds"
+      ],
+      "checked": "2026-12-22",
+      "note": "Concerto al Caffè Letterario di San Domenico. Orario e condizioni di accesso non indicati nella scheda regionale."
+    },
+    {
       "id": "mostra-presepe",
       "title": "Il presepe, luce che illumina le nostre strade",
       "category": "Arte",
@@ -884,10 +897,11 @@
       "start": "2026-12-22",
       "cost": "free",
       "sources": [
-        "https://comune.lamezia-terme.cz.it/it/eventi/il-presepe-luce-che-illumina-le-nostre-strade"
+        "https://comune.lamezia-terme.cz.it/it/eventi/il-presepe-luce-che-illumina-le-nostre-strade",
+        "https://www.lametino.it/eventi/lamezia-al-via-la-mostra-tematica-e-il-concorso-il-presepe-luce-che-illumina-le-nostre-strade.html"
       ],
-      "checked": "2026-12-18",
-      "note": "Mostra in biblioteca. Verifica i giorni e gli orari di apertura, in particolare durante le feste.",
+      "checked": "2026-12-22",
+      "note": "Orari annunciati dall’organizzatore: lun–gio 9:00–13:00 e 15:30–17:45; ven 9:00–13:00; sab e dom chiuso. Confermare le aperture festive con la biblioteca.",
       "end": "2027-01-20"
     },
     {
@@ -1223,6 +1237,22 @@
       "series": "Color Fest"
     },
     {
+      "id": "50cbd4a24cf320e1",
+      "title": "L’anno nuovo che non arriva",
+      "category": "Cinema",
+      "place": "chiostro",
+      "start": "2026-12-27T21:00",
+      "cost": "paid",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/l-anno-nuovo-che-non-arriva",
+        "https://www.lametino.it/ultimora/lamezia-lassociazione-una-chiude-la-rassegna-con-tre-film-sotto-le-feste.html",
+        "https://calabriastraordinaria.it/en/events/una-film-festival-in-the-original-language"
+      ],
+      "checked": "2026-12-22",
+      "series": "UNA · Cinema in lingua originale",
+      "note": "Versione originale con sottotitoli italiani. Ingresso gratuito per i soci; tessera speciale da 10 € per le tre proiezioni."
+    },
+    {
       "id": "f61df5e50b41477b",
       "title": "La notte del Gospel",
       "category": "Musica",
@@ -1504,6 +1534,37 @@
       "note": "Con il personale del museo. Verifica la tariffa d’ingresso."
     },
     {
+      "id": "50aab594540b2b62",
+      "title": "Era meglio domani",
+      "category": "Cinema",
+      "place": "chiostro",
+      "start": "2026-12-30T21:00",
+      "cost": "paid",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/era-meglio-domani",
+        "https://www.lametino.it/ultimora/lamezia-lassociazione-una-chiude-la-rassegna-con-tre-film-sotto-le-feste.html",
+        "https://calabriastraordinaria.it/en/events/una-film-festival-in-the-original-language"
+      ],
+      "checked": "2026-12-22",
+      "series": "UNA · Cinema in lingua originale",
+      "note": "Versione originale con sottotitoli italiani. Ingresso gratuito per i soci; tessera speciale da 10 € per le tre proiezioni."
+    },
+    {
+      "id": "capodanno-radio2-2027",
+      "title": "Tutto il Capodanno minuto per minuto · Lamezia",
+      "category": "Musica",
+      "place": "numistrano",
+      "start": "2026-12-31",
+      "cost": "unknown",
+      "sources": [
+        "https://www.regione.calabria.it/capodanno-diffuso-sette-citta-e-ununica-grande-festa-la-calabria-protagonista-su-rai-radio2/",
+        "https://www.civediamoincalabria.it/eventi/capodanno-2027-a-lamezia-terme-concerto-di-tony-effe-anna-tatangelo-e-luigi-strangis",
+        "https://www.lameziaterme.it/lamezia-terme-protagonista-del-capodanno-di-rai-radio2/"
+      ],
+      "checked": "2026-12-22",
+      "note": "Annunciati Tony Effe, Anna Tatangelo e Luigi Strangis. La diretta radio inizia alle 23:00; orario di apertura della piazza e costi non verificati."
+    },
+    {
       "id": "mulino-festa31",
       "title": "Mulino in festa",
       "category": "Tradizioni",
@@ -1626,6 +1687,20 @@
       "reservation": "Prenotazione obbligatoria"
     },
     {
+      "id": "cece-barretta-03",
+      "title": "Cecè Barretta",
+      "category": "Musica",
+      "place": "dicembre",
+      "start": "2027-01-03",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/musica/lamezia-sara-cece-barretta-a-salire-sul-palco-di-piazza-5-dicembre-il-3-gennaio.html",
+        "https://www.calabriaok.it/lamezia-attesa-per-il-concerto-di-cece-barretta"
+      ],
+      "checked": "2026-12-22",
+      "note": "Concerto annunciato dal sindaco per piazza 5 Dicembre. Orario e condizioni di accesso non indicati."
+    },
+    {
       "id": "mulino-festa3",
       "title": "Mulino in festa",
       "category": "Tradizioni",
@@ -1669,6 +1744,22 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "690ff90173bf34d5",
+      "title": "Bugonia",
+      "category": "Cinema",
+      "place": "chiostro",
+      "start": "2027-01-03T21:00",
+      "cost": "paid",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/bugonia",
+        "https://www.lametino.it/ultimora/lamezia-lassociazione-una-chiude-la-rassegna-con-tre-film-sotto-le-feste.html",
+        "https://calabriastraordinaria.it/en/events/una-film-festival-in-the-original-language"
+      ],
+      "checked": "2026-12-22",
+      "series": "UNA · Cinema in lingua originale",
+      "note": "Versione originale con sottotitoli italiani. Ingresso gratuito per i soci; tessera speciale da 10 € per le tre proiezioni."
     },
     {
       "id": "mulino-bosco4",
