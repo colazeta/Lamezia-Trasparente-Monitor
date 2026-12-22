@@ -391,7 +391,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         icon: Layers,
         state: "available",
         visibility: "primary",
-        keywords: "monumenti spagnoli storia greci romani brettii bizantini arabi normanni svevi angioini terina castello abbazia giudecca borbone",
+        keywords: "monumenti storia greci romani brettii bizantini arabi normanni svevi angioini aragonesi terina castello abbazia giudecca borbone",
       },
       {
         href: "/calendario-civico",

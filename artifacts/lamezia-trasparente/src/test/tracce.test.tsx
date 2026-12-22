@@ -172,6 +172,9 @@ it("legge gli strati di un luogo dal più recente", async () => {
       .getAllByRole("listitem")
       .map((li) => li.querySelector("p")?.firstChild?.textContent),
   ).toEqual(["Angioini", "Svevi", "Normanni"]);
+  const links = within(card)
+    .getAllByRole("link")
+    .map((a) => a.getAttribute("href"));
   for (const href of [
     traceHref("enrico"),
     "/leggende/?storia=ingrid",
@@ -179,7 +182,7 @@ it("legge gli strati di un luogo dal più recente", async () => {
     "/atlante-territoriale/?luogo=edificio%3Acastello-normanno-svevo",
     "https://www.openstreetmap.org/way/264774159",
   ])
-    expect(card.querySelector(`a[href="${href}"]`), href).toBeTruthy();
+    expect(links).toContain(href);
   expect(map.setView).toHaveBeenCalledWith(
     places.castello.at,
     16,
