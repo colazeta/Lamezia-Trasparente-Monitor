@@ -45,6 +45,7 @@ export function Statistiche({ items, fino, filtro }: { items: Episodio[]; fino: 
             <div>
               <Barre titolo="Anno del fatto" righe={anni} totale={items.length} />
               <Barre titolo="Precisione del luogo" righe={distribuzione(items, e => [e.luogo.livello])} totale={items.length} />
+              <Barre titolo="Sviluppi riferiti dalla stampa" righe={distribuzione(items, e => [e.fase?.nome ?? "Nessuno raccolto"])} totale={items.length} />
             </div>
             <Barre titolo="Famiglie" righe={distribuzione(items, e => e.tipi.map(t => t.famiglia))} totale={items.length} />
             <Barre titolo="Tipologie" righe={distribuzione(items, e => e.tipi.map(t => t.tipologia))} totale={items.length} />
