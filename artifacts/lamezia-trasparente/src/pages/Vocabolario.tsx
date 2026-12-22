@@ -56,6 +56,7 @@ import {
   type Item,
 } from "@/lib/vocabolario";
 import { poems } from "@/data/poesie";
+import { periodOfWord } from "@/data/tracce";
 import panorama from "@/assets/vocabolario.webp";
 import "./vocabolario.css";
 
@@ -144,6 +145,7 @@ function ReadingShelf({ open }: { open: Open }) {
 
 function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const texts = textsFor(entry.id);
+  const layer = periodOfWord(entry.id);
   const relatedPoems = poems.filter((poem) =>
     (poem.dictionary ? poem.comparisons : poem.words)?.includes(entry.id),
   );
@@ -261,6 +263,11 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
             Etimo da documentare. Le fonti citate riguardano la forma o il
             significato.
           </p>
+        )}
+        {layer && (
+          <a className="voc-cite" href={"/tracce/#" + layer.id}>
+            Tracce del Lametino · {layer.name} →
+          </a>
         )}
       </section>
       {texts.length > 0 && (

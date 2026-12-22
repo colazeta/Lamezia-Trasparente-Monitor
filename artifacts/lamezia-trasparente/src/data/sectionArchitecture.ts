@@ -797,7 +797,7 @@ function filtersFor(group: string, path: PublicPath) {
   if (path === "/leggende") return ["Parola", "Zona"];
   if (path === "/grammatica") return ["Lezione"];
   if (path === "/poesie") return ["Titolo o parola", "Firma", "Area"];
-  if (path === "/tracce") return ["Periodo", "Luoghi", "Parole"];
+  if (path === "/tracce") return ["Epoca", "Luogo"];
   if (path === "/calendario-civico") return ["Giorno", "Tema", "Luogo", "Periodo"];
   if (path === "/atlante-mobilita") return ["Partenza", "Orario", "Linea", "Tempo di viaggio"];
   if (path === "/lamezia-ciclabile") return ["Percorso", "Pendenza", "Servizio", "Anno"];
@@ -825,10 +825,10 @@ function relatedFor(path: PublicPath) {
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
     "/vivere-lamezia": ["/atlante-territoriale", "/calendario-civico"],
     "/cronaca": ["/legalita", "/metodologia", "/fonti-dati"],
-    "/leggende": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
+    "/leggende": ["/tracce", "/vocabolario", "/atlante-territoriale", "/calendario-civico"],
     "/grammatica": ["/vocabolario", "/poesie", "/leggende"],
     "/poesie": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
-    "/tracce": ["/leggende", "/vocabolario", "/atlante-territoriale"],
+    "/tracce": ["/leggende", "/vocabolario", "/calendario-civico", "/atlante-territoriale"],
     "/vocabolario": ["/poesie", "/atlante-territoriale", "/calendario-civico", "/vivere-lamezia"],
     "/calendario-civico": ["/atlante-territoriale", "/legalita/trame-festival", "/fonti-dati"],
     "/atlante-mobilita": ["/lamezia-ciclabile", "/atlante-territoriale", "/fonti-dati"],

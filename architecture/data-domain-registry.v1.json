@@ -2555,10 +2555,11 @@
         "tables": [],
         "evidence": [
           "artifacts/lamezia-trasparente/src/data/tracce.ts",
+          "artifacts/lamezia-trasparente/src/data/tracceLuoghi.ts",
           "artifacts/lamezia-trasparente/src/pages/Tracce.tsx",
           "docs/tracce-del-lametino.md"
         ],
-        "note": "Luoghi, toponimi e parole legati alle dominazioni storiche, con fonti e voci del Vocabolario. Copertura parziale.",
+        "note": "Luoghi, toponimi e parole legati alle dominazioni storiche, con fonti, posizioni e collegamenti a leggende, calendario, vocabolario e atti. Copertura parziale.",
         "staticPaths": []
       },
       {

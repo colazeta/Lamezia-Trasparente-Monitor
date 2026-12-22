@@ -1,36 +1,14 @@
+import { lazy, Suspense, useEffect } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { Link, useSearch } from "wouter";
+import { textures } from "@/assets/tracce";
 import castle from "@/assets/tracce/castello.webp";
-import angioini from "@/assets/tracce/angioini.svg";
-import arabi from "@/assets/tracce/arabi.svg";
-import bizantini from "@/assets/tracce/bizantini.svg";
-import borbone from "@/assets/tracce/borbone.svg";
-import brettii from "@/assets/tracce/brettii.svg";
-import francesi from "@/assets/tracce/francesi.svg";
-import greci from "@/assets/tracce/greci.svg";
-import normanni from "@/assets/tracce/normanni.svg";
-import origini from "@/assets/tracce/origini.svg";
-import romani from "@/assets/tracce/romani.svg";
-import spagnoli from "@/assets/tracce/spagnoli.svg";
-import svevi from "@/assets/tracce/svevi.svg";
+import { MoreLinks } from "@/components/tracce/MoreLinks";
 import { periods, type Source } from "@/data/tracce";
+import { placeHref } from "@/data/tracceLuoghi";
 import "./tracce.css";
 
-const textures: Record<string, string> = {
-  borbone,
-  francesi,
-  spagnoli,
-  angioini,
-  svevi,
-  normanni,
-  arabi,
-  bizantini,
-  romani,
-  brettii,
-  greci,
-  origini,
-};
-const atlasHref = (id: string) =>
-  "/atlante-territoriale/?luogo=" + encodeURIComponent(id);
+const Places = lazy(() => import("@/components/tracce/Places"));
 
 function SourceLink({ source }: { source: Source }) {
   return (
@@ -41,34 +19,21 @@ function SourceLink({ source }: { source: Source }) {
   );
 }
 
-export function Tracce() {
+function Timeline() {
+  // The page loads after the browser has looked for the anchor.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView?.();
+  }, []);
   return (
-    <div className="tr-page">
-      <header>
-        <img src={castle} width={562} height={216} alt="" />
-        <div>
-          <h1>
-            Tracce <em>del Lametino</em>
-          </h1>
-          <p>Più scendi, più torni indietro nel tempo.</p>
-          <ul className="tr-key" aria-label="Legenda">
-            <li>da vedere</li>
-            <li className="tr-heard">da ascoltare</li>
-          </ul>
-          <nav aria-label="Periodi">
-            <ul className="tr-index">
-              {periods.map((p) => (
-                <li key={p.id}>
-                  <a href={"#" + p.id}>{p.name}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </header>
-
+    <>
       {periods.map((p) => (
-        <section key={p.id} id={p.id} aria-labelledby={"tr-" + p.id}>
+        <section
+          key={p.id}
+          id={p.id}
+          className="tr-period"
+          aria-labelledby={"tr-" + p.id}
+        >
           <div
             className="tr-core"
             aria-hidden="true"
@@ -86,16 +51,20 @@ export function Tracce() {
             {p.sights.map((s) => (
               <article
                 className={s.heard ? "tr-find tr-heard" : "tr-find"}
-                key={s.title}
+                id={s.id}
+                key={s.id}
               >
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
                 <p className="tr-links">
-                  {s.atlas && (
-                    <a href={atlasHref(s.atlas)}>
-                      <MapPin size={15} aria-hidden="true" /> Mappa
-                      <span className="sr-only">: {s.title}</span>
-                    </a>
+                  {s.related && <MoreLinks items={s.related} />}
+                  {s.place && (
+                    <Link className="tr-more" href={placeHref(s.place)}>
+                      <MapPin size={16} aria-hidden="true" />
+                      <span>
+                        Mappa<span className="sr-only">: {s.title}</span>
+                      </span>
+                    </Link>
                   )}
                   {s.sources.map((source) => (
                     <SourceLink key={source.url} source={source} />
@@ -110,7 +79,7 @@ export function Tracce() {
                 <ul className="tr-words">
                   {p.names.items.map((n) => (
                     <li key={n.name}>
-                      <a href={atlasHref(n.atlas)}>{n.name}</a>
+                      <Link href={placeHref(n.place)}>{n.name}</Link>
                       <span>{n.meaning}</span>
                     </li>
                   ))}
@@ -126,11 +95,11 @@ export function Tracce() {
                 <ul className="tr-words">
                   {p.words.map((w) => (
                     <li key={w.voce}>
-                      <a
+                      <Link
                         href={"/vocabolario/?voce=" + encodeURIComponent(w.voce)}
                       >
                         {w.lemma.replace("'", "’")}
-                      </a>
+                      </Link>
                       <span>{w.italian}</span>
                     </li>
                   ))}
@@ -140,10 +109,68 @@ export function Tracce() {
           </div>
         </section>
       ))}
+    </>
+  );
+}
 
-      <p className="tr-end">
+export function Tracce() {
+  const onMap = new URLSearchParams(useSearch()).get("vista") === "luoghi";
+  return (
+    <div className="tr-page">
+      <header>
+        <img src={castle} width={562} height={216} alt="" />
+        <div>
+          <h1>
+            Tracce <em>del Lametino</em>
+          </h1>
+          <nav className="tr-views" aria-label="Vista">
+            <Link href="/tracce/" aria-current={onMap ? undefined : "page"}>
+              Per epoca
+            </Link>
+            <Link
+              href="/tracce/?vista=luoghi"
+              aria-current={onMap ? "page" : undefined}
+            >
+              Per luogo
+            </Link>
+          </nav>
+          <p>
+            {onMap
+              ? "Scegli un luogo e leggi gli strati che conserva."
+              : "Più scendi, più torni indietro nel tempo."}
+          </p>
+          <ul className="tr-key" aria-label="Legenda">
+            <li>da vedere</li>
+            <li className="tr-heard">da ascoltare</li>
+            {onMap && <li className="tr-near">zona indicativa</li>}
+          </ul>
+          {!onMap && (
+            <nav aria-label="Periodi">
+              <ul className="tr-index">
+                {periods.map((p) => (
+                  <li key={p.id}>
+                    <a href={"#" + p.id}>{p.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
+      </header>
+
+      {onMap ? (
+        <Suspense fallback={<p role="status">Carico la mappa…</p>}>
+          <Places />
+        </Suspense>
+      ) : (
+        <Timeline />
+      )}
+
+      <p className={onMap ? "tr-end tr-wide" : "tr-end"}>
         Raccolta parziale. Le origini di parole e contrade sono proposte di
         repertori locali, da verificare.
+        {onMap &&
+          " Le posizioni vengono da OpenStreetMap, dall’ISTAT e dal Catalogo dei beni culturali. Prima di una visita, verifica che il luogo sia accessibile."}
       </p>
     </div>
   );

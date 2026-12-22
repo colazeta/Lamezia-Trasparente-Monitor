@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import {
   ArrowLeft,
@@ -10,16 +10,11 @@ import {
   Search,
   X,
 } from "lucide-react";
-import {
-  CircleMarker,
-  GeoJSON as Geometry,
-  Pane,
-  MapContainer,
-  TileLayer,
-  Tooltip,
-} from "react-leaflet";
+import { CircleMarker, MapContainer, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import { BaseMap } from "@/components/territory/BaseMap";
 import { stories, zones, type Zone } from "@/data/leggende";
+import { traceHref, tracesLinkedTo } from "@/data/tracce";
 import "./leggende.css";
 
 const keys = Object.keys(zones) as Zone[];
@@ -90,56 +85,6 @@ function atlas(area?: Zone) {
     >
       Apri l’Atlante territoriale <ArrowUpRight size={16} />
     </a>
-  );
-}
-function BaseMap() {
-  const [missing, setMissing] = useState(false);
-  const [sections, setSections] = useState<GeoJSON.FeatureCollection>();
-  useEffect(() => {
-    if (!missing) return;
-    const controller = new AbortController();
-    fetch(
-      "/data/processed/territorio/istat_sezioni_censimento_lamezia.geojson",
-      { signal: controller.signal },
-    )
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data?.type === "FeatureCollection" && Array.isArray(data.features))
-          setSections(data);
-      })
-      .catch(() => {
-        /* Zone links and markers still work without either layer. */
-      });
-    return () => controller.abort();
-  }, [missing]);
-  return (
-    <>
-      <TileLayer
-        eventHandlers={{ tileerror: () => setMissing(true) }}
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      />
-
-      {sections && (
-        <Pane
-          name="leggende-sezioni"
-          style={{ zIndex: 190, pointerEvents: "none" }}
-        >
-          <Geometry
-            data={sections}
-            interactive={false}
-            attribution='Sezioni ISTAT 2021 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
-            style={{
-              color: "hsl(var(--foreground))",
-              opacity: 0.36,
-              weight: 1,
-              fillColor: "hsl(var(--card))",
-              fillOpacity: 0.73,
-            }}
-          />
-        </Pane>
-      )}
-    </>
   );
 }
 export function Leggende() {
@@ -261,6 +206,17 @@ export function Leggende() {
         <div className="lt-foot">
           <div>
             {atlas(selected.zone)}
+            {tracesLinkedTo("/leggende/?storia=" + selected.id).map(
+              ({ sight }) => (
+                <Link
+                  key={sight.id}
+                  className="lt-atlas"
+                  href={traceHref(sight.id)}
+                >
+                  Traccia storica · {sight.title} <ArrowRight size={16} />
+                </Link>
+              ),
+            )}
             <EditorialNote />
           </div>
         </div>

@@ -1,6 +1,8 @@
 # Tracce del Lametino
 
-Selezione del 22 dicembre 2026. La pagina `/tracce/` aiuta a riconoscere ciò che le dominazioni storiche hanno lasciato nel territorio: luoghi e oggetti da vedere, nomi e parole da ascoltare. Si legge come un carotaggio sotto il castello di Nicastro, dai Borbone fino ai Lametìnoi. L’indice in alto porta a ogni periodo.
+Selezione del 22 dicembre 2026. La pagina `/tracce/` aiuta a riconoscere ciò che le dominazioni storiche hanno lasciato nel territorio: luoghi e oggetti da vedere, nomi e parole da ascoltare. Si legge come un carotaggio sotto il castello di Nicastro, dal Novecento fino ai Lametìnoi. L’indice in alto porta a ogni periodo.
+
+La vista «Per luogo» (`/tracce/?vista=luoghi`) mostra le stesse tracce sulla mappa. Ogni luogo ha una scheda con i suoi strati, dal più recente. Il filtro per epoca e il luogo aperto restano nell’indirizzo: `epoca=normanni`, `luogo=castello`.
 
 ## Fonti
 
@@ -11,6 +13,13 @@ Selezione del 22 dicembre 2026. La pagina `/tracce/` aiuta a riconoscere ciò ch
 | Terina, damiurgo, monete, San Sidero, sarcofago, mosaico, Aquae Angae, colonne dell’abbazia | D. Mastroianni, [Layers 4, 2019](https://ojs.unica.it/index.php/layers/article/download/3473/3446), pp. 39–57 | Lo studio riporta per Aquae Angae anche Nicastro e Terravecchia. La mappa apre Caronte |
 | Tesoro di Sant’Eufemia | [Ministero della Cultura](https://cultura.gov.it/evento/tutte-le-cose-si-compiono-al-museo-archeologico-lametino) | |
 | Terina presa dai Brettii | W. Smith, voce [Terina](https://www.gtp.gr/destinations/terina) | Riporta Diodoro XVI, 15. Opera ottocentesca |
+| Villaggio di Sant’Eufemia Lamezia, coloni del Polesine | G. Masi, [Rivista calabrese di storia del ’900, 2016](https://www.icsaicstoria.it/wp-content/uploads/2018/03/Masi_Bonifica_icsaic.pdf), nota 46 e pp. 50–55 | |
+| Zuccherificio | [Italia Nostra](https://www.italianostra.org/wp-content/uploads/zuccherificio.pdf) | Date approssimate nella fonte |
+| Santa Caterina, Sant’Antonio, Veterana, Santa Maria Maggiore, convento dei Minimi | Schede del Catalogo generale [ICCD14441291](https://sigecweb.beniculturali.it/sigec/item/print/ICCD14441291), [ICCD16594328](https://sigecweb.beniculturali.it/sigec/item/print/ICCD16594328), [ICCD14441360](https://sigecweb.beniculturali.it/sigec/item/print/ICCD14441360), [ICCD14441371](https://sigecweb.beniculturali.it/sigec/item/print/ICCD14441371), [ICCD15977549](https://sigecweb.beniculturali.it/sigec/item/print/ICCD15977549) | La data della Veterana, fine del Duecento, è una tradizione. Il 1400 di Santa Maria Maggiore è riferito da padre Fiore |
+| San Domenico | [Ministero della Cultura](https://cultura.gov.it/luogo/museo-archeologico-lametino) | |
+| Mulino delle Fate | [Meraviglie di Calabria](https://www.meravigliedicalabria.it/un-posto-da-favola-a-lamezia-terme-allantico-mulino-delle-fate-un-riconoscimento-unesco/) | La datazione al Seicento è ipotetica nella fonte |
+| Abbazia dei Quaranta Martiri a Mitoio | [il Lametino, 2015](https://www.lametino.it/Cultura/lamezia-alla-riscoperta-dell-abbazia-dei-quaranta-martiri.html) | |
+| Torri dell’Ogliastro e di Mezza Praia, Vena di Maida | [Regione Calabria](https://calabriastraordinaria.it/luoghi/torre-di-capo-suvero-gizzeria), [e-borghi](https://www.e-borghi.com/en/what-to-see/mezza-praias-tower-in-curinga), [I Calabresi](https://www.icalabresi.it/archivio/vena-di-maida-il-paese-delle-porte-arbereshe/) | |
 | Nome di Lamezia, gurna, statua di Federico II, Casa del Libro Antico | [Italia.it](https://www.italia.it/it/calabria/lamezia-terme) | |
 | Terme di Acconia, Sant’Elia Vecchio | [Italia.it, Curinga](https://www.italia.it/it/calabria/catanzaro/curinga) | La pagina data la villa al «III–IV secolo a.C.» e cita Diocleziano: refuso probabile, data omessa |
 | Fondazione di Sant’Elia Vecchio | A. Magnelli, [Fortunatae 33, 2021](https://flore.unifi.it/handle/2158/1238238) | Ipotesi dell’autore |
@@ -26,6 +35,20 @@ Selezione del 22 dicembre 2026. La pagina `/tracce/` aiuta a riconoscere ciò ch
 
 Ogni parola apre la sua voce del Vocabolario, che conserva grafie e citazioni.
 
+## Posizioni
+
+I luoghi sono in `src/data/tracceLuoghi.ts`. Le coordinate vengono dagli oggetti OpenStreetMap indicati in `osm`, letti il 22 dicembre 2026 (© OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)). Bucolia, Carrà, Caria, Bosco Amatello e Zinnavo usano il centro della località ISTAT 2021. Santa Maria Maggiore usa il punto della scheda di catalogo, ricavato da cartografia senza sopralluogo.
+
+`approximate: true` disegna un cerchio tratteggiato e dice che il punto indica la zona, non un edificio. Vale per rioni, contrade e paesi. Il Timpone orienta sulla Giudecca, di cui le fonti consultate non danno i confini. Un punto non è un confine e non indica che il luogo sia aperto o raggiungibile.
+
+Restano senza posizione le tracce che non hanno un luogo unico o verificato: i boschi dei conventi, il lago Imbutillo, Pitizzanni, il tesoro al British Museum, Maida Vale, i nomi di Nicastro e di Lamezia.
+
+L’Atlante territoriale riceve una inquadratura per abbazia di Santa Maria, San Domenico con il chiostro, Museo archeologico, Palazzo Nicotera ed ex Zuccherificio, in `lib/civic-atlas/src/geo-frames.ts`.
+
+## Collegamenti con le altre sezioni
+
+`related` porta da una traccia a una leggenda, a una data del Calendario, a una voce del Vocabolario o agli atti del luogo in Temi. Il ritorno è automatico: la pagina collegata cerca le tracce che puntano al suo indirizzo. L’Atlante usa l’identificativo `atlas` del luogo. Gli `id` di periodi, tracce e luoghi sono indirizzi permanenti e non vanno rinominati.
+
 ## Limiti
 
 - Le date dei periodi sono indicative e semplificano passaggi graduali. Alcuni periodi si sovrappongono.
@@ -33,11 +56,12 @@ Ogni parola apre la sua voce del Vocabolario, che conserva grafie e citazioni.
 - Nelle fonti consultate non emerge un dominio arabo stabile sul Lametino. La pagina lo dichiara.
 - Albanesi di Zangarona ed ebrei della Giudecca sono comunità, non dominatori. Il testo lo rende chiaro.
 - Alcune tracce sono state scavate e non risultano visitabili, per esempio San Sidero e il mosaico del Carmine. Verificare prima di proporre una visita.
-- Il collegamento alla mappa indica la zona, non sempre il punto esatto. Le tracce fuori comune non hanno collegamento.
+- Il Novecento non è una dominazione. Chiude il racconto con la bonifica, che ha dato forma alla piana di oggi.
+- Il collegamento agli atti elenca i documenti che citano il luogo. Non prova un nesso con la sua storia.
 
 ## Come ampliare la raccolta
 
-Dati in `src/data/tracce.ts`. Aggiungere una traccia solo con una fonte aperta e consultata, distinguendo ciò che è documentato da ciò che è ipotesi. Usare `heard: true` per i nomi. Per le parole creare prima la voce del Vocabolario: il test controlla lemma, significato e identificativi dell’Atlante. Aggiornamento manuale.
+Testi in `src/data/tracce.ts`, luoghi in `src/data/tracceLuoghi.ts`. Aggiungere una traccia solo con una fonte aperta e consultata, distinguendo ciò che è documentato da ciò che è ipotesi. Usare `heard: true` per i nomi. Per le parole creare prima la voce del Vocabolario: il test controlla lemma, significato, collegamenti e posizioni. Aggiornamento manuale.
 
 ## Illustrazioni
 

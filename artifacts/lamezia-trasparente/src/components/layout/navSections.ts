@@ -387,11 +387,11 @@ const RAW_NAV_GROUPS: NavSection[] = [
       {
         href: "/tracce",
         label: "Tracce del Lametino",
-        description: "Luoghi, nomi e parole lasciati da chi ha governato qui.",
+        description: "Monumenti, nomi e parole lasciati da chi ha governato qui, anche sulla mappa.",
         icon: Layers,
         state: "available",
         visibility: "primary",
-        keywords: "storia greci romani brettii bizantini arabi normanni svevi angioini terina castello abbazia giudecca borbone spagnoli",
+        keywords: "monumenti spagnoli storia greci romani brettii bizantini arabi normanni svevi angioini terina castello abbazia giudecca borbone",
       },
       {
         href: "/calendario-civico",
