@@ -114,7 +114,7 @@ describe("Atlases on the home page and in the public navigation", () => {
   it("keeps every atlas one tap away on the home page", () => {
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<Home />);
-    const nav = screen.getByRole("navigation", { name: "Mappe" });
+    const nav = screen.getByRole("navigation", { name: "Le mappe" });
     expect(
       Array.from(nav.querySelectorAll("a"), (a) => a.getAttribute("href")).sort(),
     ).toEqual(destinations.map(([, href]) => href).sort());
@@ -124,7 +124,7 @@ describe("Atlases on the home page and in the public navigation", () => {
     window.history.replaceState({}, "", "/#atlanti");
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<Home />);
-    const heading = screen.getByRole("heading", { name: "Mappe" });
+    const heading = screen.getByRole("heading", { name: "Le mappe" });
     await waitFor(() => expect(heading).toHaveFocus(), { timeout: 5000 });
   });
 

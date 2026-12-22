@@ -65,10 +65,10 @@ describe("home procurement links", () => {
       config.configuredApiBaseUrl = base;
       stub([row]);
       render(<HomeNews now={now} />);
-      const award = await screen.findByText(/Aggiudicazione 28\.900\s€/);
+      const award = await screen.findByText(/^28\.900\s€$/);
       const link = award.closest("a");
       expect(link).toHaveAttribute("href", href);
-      expect(link).toHaveTextContent(/10 dic.*Lavori allo stadio/);
+      expect(link).toHaveTextContent(/10 dic.*Lavori allo stadio.*Aggiudicazione/);
       expect(link).not.toHaveTextContent(/lotto/);
     },
   );
@@ -79,16 +79,17 @@ describe("home procurement links", () => {
       { ...row, id: 45, cig: "B123456788", awardAmount: null, tender: null },
     ]);
     render(<HomeNews now={now} />);
-    expect(await screen.findByText(/Valore del lotto 4,20\s€/)).toBeVisible();
+    const lot = await screen.findByText(/^4,20\s€$/);
+    expect(lot.closest("a")).toHaveTextContent(/Valore del lotto/);
     expect(screen.getByText(/CIG B123456788/)).toBeVisible();
   });
 
   it("mixes one session with two contracts, and keeps three items without contracts", async () => {
     stub([row, { ...row, id: 45, cig: "B123456788" }, { ...row, id: 46, cig: "B123456787" }]);
     const { unmount } = render(<HomeNews now={now} />);
-    await screen.findAllByText(/Contratto ·/);
+    await screen.findAllByText("Aggiudicazione");
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
-    expect(screen.getAllByText(/Contratto ·/)).toHaveLength(2);
+    expect(screen.getAllByText("Aggiudicazione")).toHaveLength(2);
     unmount();
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<HomeNews now={now} />);
@@ -98,7 +99,8 @@ describe("home procurement links", () => {
   it("puts the next documented meeting first and keeps its uncertainty", () => {
     const [next, ...past] = sessionNews(councilSessionV0ReviewedRecords, now);
     expect(Date.parse(next.date)).toBeGreaterThan(now);
-    expect(next.detail).toMatch(/^Ore \d{2}:\d{2} · .*(non verificato|programmata)/);
+    expect(next.figure).toMatch(/^\d{2}:\d{2}$/);
+    expect(next.detail).toMatch(/non verificato|programmata/);
     for (const item of past)
       expect(Date.parse(item.date)).toBeLessThanOrEqual(now);
   });

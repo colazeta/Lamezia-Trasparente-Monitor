@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import {
   officialSessionDate,
@@ -28,6 +28,8 @@ type NewsItem = {
   key: string;
   date: string;
   title: string;
+  /** The hour of a meeting or the amount of a contract. */
+  figure: string | null;
   detail: string;
   href: string;
 };
@@ -65,9 +67,8 @@ export function sessionNews(
         key: session.id,
         date,
         title: sessionTitle(session),
-        detail: date.includes("T")
-          ? `Ore ${hour.format(new Date(date))} · ${status}`
-          : status,
+        figure: date.includes("T") ? hour.format(new Date(date)) : null,
+        detail: status,
         href: `/convocazioni/${session.id}`,
       };
     });
@@ -83,17 +84,22 @@ export default function HomeNews({
   const contracts = (useContractIndex("news")?.latest ?? [])
     .slice(0, SIZE - 1)
     .map((row): NewsItem => {
-      const amount =
-        row.awardAmount != null && row.awardAmount > 0
-          ? `Aggiudicazione ${formatEuro(row.awardAmount)}`
-          : row.tender != null && row.tender > 0
-            ? `Valore del lotto ${formatEuro(row.tender)}`
-            : `CIG ${row.cig}`;
+      const award = row.awardAmount != null && row.awardAmount > 0;
+      const lot = !award && row.tender != null && row.tender > 0;
       return {
         key: row.cig,
         date: row.day,
         title: row.title,
-        detail: `Contratto · ${amount}`,
+        figure: award
+          ? formatEuro(row.awardAmount)
+          : lot
+            ? formatEuro(row.tender)
+            : null,
+        detail: award
+          ? "Aggiudicazione"
+          : lot
+            ? "Valore del lotto"
+            : `Contratto, CIG ${row.cig}`,
         href: configuredApiBaseUrl
           ? `/contratti?q=${encodeURIComponent(row.cig)}`
           : `/contratti/${row.id}`,
@@ -114,11 +120,10 @@ export default function HomeNews({
             <time dateTime={item.date}>
               {dayMonth.format(new Date(item.date))}
             </time>
-            <span>
-              <strong>{item.title}</strong>
-              <small>{item.detail}</small>
-            </span>
-            <ChevronRight size={20} aria-hidden="true" />
+            <strong>{item.title}</strong>
+            {item.figure && <b>{item.figure}</b>}
+            <small>{item.detail}</small>
+            <ArrowRight size={20} aria-hidden="true" />
           </Link>
         </li>
       ))}

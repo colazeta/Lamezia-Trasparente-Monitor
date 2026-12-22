@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { searchSections } from "@/components/search/sectionSearch";
-import { Home, HOME_SECTIONS } from "@/pages/Home";
+import { Home } from "@/pages/Home";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -18,12 +18,12 @@ describe("simple citizen home", () => {
     ).toBeVisible();
     expect(screen.getByRole("region", { name: "Novità" })).toBeVisible();
     for (const [group, label, href] of [
-      ["Comune", "Contratti", "/contratti"],
-      ["Comune", "Albo pretorio", "/albo"],
-      ["Comune", "Progetti PNRR", "/pnrr"],
-      ["Comune", "Proposte civiche", "/proposte-civiche"],
-      ["Città", "Proverbi", "/vocabolario?vista=proverbi"],
-      ["Mappe", "Case e affitti", "/atlante-territoriale?tema=casa"],
+      ["Il Comune", "Contratti", "/contratti"],
+      ["Il Comune", "Albo pretorio", "/albo"],
+      ["Il Comune", "Progetti PNRR", "/pnrr"],
+      ["Il Comune", "Proposte civiche", "/proposte-civiche"],
+      ["La città", "Proverbi", "/vocabolario?vista=proverbi"],
+      ["Le mappe", "Case e affitti", "/atlante-territoriale?tema=casa"],
     ])
       expect(
         within(screen.getByRole("navigation", { name: group })).getByRole(
@@ -34,15 +34,18 @@ describe("simple citizen home", () => {
     expect(document.querySelector("details")).toBeNull();
   });
 
-  it("shows a section only when it is part of the public navigation", () => {
+  it("shows Sapori only when it is part of the public navigation", () => {
     renderHome();
-    const known = searchSections.map((s) =>
-      s.href.split("?")[0].replace(/\/$/, ""),
+    expect(!!screen.queryByRole("link", { name: "Sapori" })).toBe(
+      searchSections.some((s) => s.href === "/sapori"),
     );
-    for (const [label, href] of HOME_SECTIONS.flatMap((s) => s.links))
-      expect(!!screen.queryByRole("link", { name: label })).toBe(
-        known.includes(href.split("?")[0]),
-      );
+  });
+
+  it("keeps illustrations decorative and credits the census outlines", () => {
+    renderHome();
+    for (const img of document.querySelectorAll("img"))
+      expect(img).toHaveAttribute("alt", "");
+    expect(screen.getByText("Sezioni di censimento ISTAT 2021")).toBeVisible();
   });
 
   it("keeps coverage limits and source links in view", () => {

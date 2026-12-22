@@ -391,7 +391,7 @@ describe("Albo public run surface", () => {
   it("keeps the full Albo reachable from the simpler Home without copying its digest", () => {
     window.history.replaceState({}, "", "/");
     renderPage(Home);
-    const utilities = within(screen.getByRole("navigation", { name: "Comune" }));
+    const utilities = within(screen.getByRole("navigation", { name: "Il Comune" }));
     const archiveLink = utilities.getByRole("link", { name: "Albo pretorio" });
     expect(archiveLink).toHaveAttribute("href", "/albo");
     expect(archiveLink).toBeVisible();
