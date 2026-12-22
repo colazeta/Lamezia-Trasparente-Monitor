@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import {
   officialSessionDate,
@@ -116,10 +115,9 @@ export default function HomeNews({
             <time dateTime={item.date}>
               {dayMonth.format(new Date(item.date))}
             </time>
-            <strong>{item.title}</strong>
             {item.figure && <b>{item.figure}</b>}
+            <strong>{item.title}</strong>
             <small>{item.detail}</small>
-            <ArrowRight size={20} aria-hidden="true" />
           </Link>
         </li>
       ))}

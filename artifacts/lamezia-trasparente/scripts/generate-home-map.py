@@ -46,6 +46,6 @@ for ring in rings:
 
 TARGET.write_text(
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 {WIDTH + 8} {height + 8}">'
-    f'<path d="{path}" fill="#8ec5ff" fill-opacity=".07" stroke="#9fcfff" '
-    'stroke-width=".9" stroke-linejoin="round"/></svg>\n'
+    f'<path d="{path}" fill="#1f4a94" fill-opacity=".03" stroke="#1f4a94" '
+    'stroke-width=".8" stroke-linejoin="round"/></svg>\n'
 )
