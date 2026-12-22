@@ -3,10 +3,10 @@ import {
   renderHook,
   screen,
   waitFor,
-  within,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HomeContracts } from "@/pages/Home";
+import HomeNews, { sessionNews } from "@/pages/HomeNews";
+import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import { useContractIndex } from "@/lib/useContractIndex";
 
 const config = vi.hoisted(() => ({
@@ -43,106 +43,63 @@ describe("home procurement links", () => {
     },
   );
 
-  it("shows spending, stage and award ahead of the lot regardless of source", async () => {
-    vi.stubGlobal("fetch", async () =>
-      Response.json({
-        count: 25,
-        latest: [
-          {
-            id: 44,
-            cig: "B123456789",
-            day: "2026-11-26",
-            number: "2026/123",
-            title: "Lavori allo stadio",
-            tender: 35000,
-            awardAmount: 28900,
-            categoryLabel: "Sport",
-            stageLabel: "Esecuzione",
-            source: "Albo e ANAC",
-          },
-          {
-            id: 45,
-            cig: "B123456788",
-            day: "2026-11-25",
-            title: "Mensa scolastica",
-            categoryLabel: "Scuola",
-            stageLabel: "Procedura",
-            source: "ANAC",
-            tender: null,
-          },
-        ],
-      }),
-    );
-    render(<HomeContracts />);
-    const section = within(
-      await screen.findByRole("region", {
-        name: "Contratti recenti",
-      }),
-    );
-    expect(
-      section.getByRole("link", {
-        name: /26 nov 2026 Sport Lavori allo stadio Esecuzione Aggiudicazione 28\.900\s€ CIG B123456789/,
-      }),
-    ).toHaveAttribute("href", "/contratti/44");
-    expect(section.getByText("26 nov 2026")).toHaveAttribute(
-      "datetime",
-      "2026-11-26",
-    );
-    expect(section.queryByText(/Albo|ANAC|lotto/i)).not.toBeInTheDocument();
-    expect(
-      section.getByRole("link", {
-        name: "25 nov 2026 Scuola Mensa scolastica Procedura CIG B123456788",
-      }),
-    ).toHaveAttribute("href", "/contratti/45");
-    expect(
-      section.getByRole("link", { name: "Tutti i contratti (25)" }),
-    ).toHaveAttribute("href", "/contratti");
-  });
+  const now = Date.parse("2026-12-12T08:00:00+01:00");
+  const row = {
+    id: 44,
+    cig: "B123456789",
+    day: "2026-12-10",
+    title: "Lavori allo stadio",
+    tender: 35000,
+    awardAmount: 28900,
+    source: "ANAC",
+  };
+  const stub = (latest: unknown[]) =>
+    vi.stubGlobal("fetch", async () => Response.json({ count: 25, latest }));
 
   it.each([
-    [null, "/contratti/44", "Tutti i contratti (25)"],
-    ["https://api.example.org", "/contratti?q=B123456789", "Tutti i contratti"],
+    [null, "/contratti/44"],
+    ["https://api.example.org", "/contratti?q=B123456789"],
   ] as const)(
-    "uses the correct links for API base %s and makes the lot and date explicit",
-    async (base, link, label) => {
+    "shows the award ahead of the lot and links correctly for API base %s",
+    async (base, href) => {
       config.configuredApiBaseUrl = base;
-      const fetch = vi.fn(async () =>
-        Response.json({
-          count: 25,
-          latest: [
-            {
-              id: 44,
-              cig: "B123456789",
-              day: "2026-11-26",
-              title: "Lavori allo stadio",
-              tender: 4.2,
-              source: "ANAC",
-            },
-          ],
-        }),
-      );
-      vi.stubGlobal("fetch", fetch);
-      render(<HomeContracts />);
-      const section = within(
-        await screen.findByRole("region", { name: "Contratti recenti" }),
-      );
-      expect(
-        section.getByRole("link", {
-          name: /26 nov 2026 Lavori allo stadio Valore del lotto 4,20\s€ CIG B123456789/,
-        }),
-      ).toHaveAttribute("href", link);
-      expect(section.getByRole("link", { name: label })).toHaveAttribute(
-        "href",
-        "/contratti",
-      );
-      const histogram = section.queryByRole("link", { name: /soglie UE/ });
-      if (base) expect(histogram).toBeNull();
-      else expect(histogram).toHaveAttribute("href", "/contratti?grafico=eu");
-      expect(fetch).toHaveBeenCalledTimes(1);
-      expect(fetch).toHaveBeenCalledWith(
-        "/data/processed/contracts/ultimi.json",
-        expect.anything(),
-      );
+      stub([row]);
+      render(<HomeNews now={now} />);
+      const award = await screen.findByText(/Aggiudicazione 28\.900\s€/);
+      const link = award.closest("a");
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveTextContent(/10 dic.*Lavori allo stadio/);
+      expect(link).not.toHaveTextContent(/lotto/);
     },
   );
+
+  it("names the lot value explicitly and falls back to the CIG", async () => {
+    stub([
+      { ...row, awardAmount: null, tender: 4.2 },
+      { ...row, id: 45, cig: "B123456788", awardAmount: null, tender: null },
+    ]);
+    render(<HomeNews now={now} />);
+    expect(await screen.findByText(/Valore del lotto 4,20\s€/)).toBeVisible();
+    expect(screen.getByText(/CIG B123456788/)).toBeVisible();
+  });
+
+  it("mixes one session with two contracts, and keeps three items without contracts", async () => {
+    stub([row, { ...row, id: 45, cig: "B123456788" }, { ...row, id: 46, cig: "B123456787" }]);
+    const { unmount } = render(<HomeNews now={now} />);
+    await screen.findAllByText(/Contratto ·/);
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(screen.getAllByText(/Contratto ·/)).toHaveLength(2);
+    unmount();
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    render(<HomeNews now={now} />);
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+  });
+
+  it("puts the next documented meeting first and keeps its uncertainty", () => {
+    const [next, ...past] = sessionNews(councilSessionV0ReviewedRecords, now);
+    expect(Date.parse(next.date)).toBeGreaterThan(now);
+    expect(next.detail).toMatch(/^Ore \d{2}:\d{2} · .*(non verificato|programmata)/);
+    for (const item of past)
+      expect(Date.parse(item.date)).toBeLessThanOrEqual(now);
+  });
 });
