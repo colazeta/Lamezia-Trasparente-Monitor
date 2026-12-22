@@ -64,6 +64,7 @@ const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario"
 const Leggende = lazyNamed(() => import("./pages/Leggende"), "Leggende");
 const Grammatica = lazyNamed(() => import("./pages/Grammatica"), "Grammatica");
 const Poesie = lazyNamed(() => import("./pages/Poesie"), "Poesie");
+const Tracce = lazyNamed(() => import("./pages/Tracce"), "Tracce");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
 const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "LameziaCiclabile");
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
@@ -439,6 +440,12 @@ export function Router() {
                 component={Poesie}
                 title="Le poesie del Lametino"
                 description="Sfoglia le poesie in dialetto dei poeti lametini. Cerca per autore, titolo o parola, leggi i versi nelle fonti e scopri le voci del Vocabolario."
+              />
+              <PublicRouteWithMeta
+                path="/tracce"
+                component={Tracce}
+                title="Tracce del Lametino · Dai greci ai Borbone"
+                description="Luoghi, nomi e parole che greci, romani, bizantini, normanni, svevi, spagnoli e Borbone hanno lasciato a Lamezia Terme e dintorni, con mappa e fonti."
               />
               <PublicRouteWithMeta
                 path="/calendario-civico"

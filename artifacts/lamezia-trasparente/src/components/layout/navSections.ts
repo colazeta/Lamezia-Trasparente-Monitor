@@ -20,6 +20,7 @@ import {
   Gauge,
   Gavel,
   Landmark,
+  Layers,
   MapPinned,
   MoonStar,
   Megaphone,
@@ -382,6 +383,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "antologia poesia dialettale vernacolo poeti dialetto nicastro sambiase borelli muraca la scala agatone",
+      },
+      {
+        href: "/tracce",
+        label: "Tracce del Lametino",
+        description: "Luoghi, nomi e parole lasciati da chi ha governato qui.",
+        icon: Layers,
+        state: "available",
+        visibility: "primary",
+        keywords: "storia greci romani brettii bizantini arabi normanni svevi angioini terina castello abbazia giudecca borbone spagnoli",
       },
       {
         href: "/calendario-civico",

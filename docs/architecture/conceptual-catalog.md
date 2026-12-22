@@ -331,6 +331,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Leggende del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/leggende` | files | — | partial | Miti e leggende con fonti e riferimenti territoriali indicativi. |
 | Grammatica del lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/grammatica` | files | — | partial | Corso parziale con esempi dialettali attribuiti alle fonti, esercizi e varianti locali. |
 | Le poesie del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/poesie` | files | — | partial | Antologia dialettale parziale. Le schede distinguono firme, titoli redazionali e fonti dei versi. |
+| Tracce del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/tracce` | files | — | partial | Luoghi, toponimi e parole legati alle dominazioni storiche, con fonti e voci del Vocabolario. Copertura parziale. |
 | Calendario civico lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/calendario-civico` | files | — | local | Memorie datate e tradizioni documentate, con rinvii a fonti, fotografie, temi e località. Copertura storica parziale. |
 | Lamezia di notte | Luogo, Osservazione, Rappresentazione geografica | `/atlante-notturno` | files | — | local | Confronto sperimentale fra radianza VIIRS e traffico stimato. I 30 tratti sono priorità di sopralluogo. Servono conteggi serali e misure sulla carreggiata. |
 | Atlante della mobilità | Luogo, Osservazione, Rappresentazione geografica | `/atlante-mobilita` | files | — | partial | Schema delle 18 linee e isocrone sperimentali a piedi e in autobus. Le posizioni delle fermate sono parziali. La stima riguarda i residenti nelle zone raggiungibili. |
@@ -386,6 +387,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 - **Grammatica del lametino**: [artifacts/lamezia-trasparente/src/data/grammatica.json](../../artifacts/lamezia-trasparente/src/data/grammatica.json), [artifacts/lamezia-trasparente/src/pages/Grammatica.tsx](../../artifacts/lamezia-trasparente/src/pages/Grammatica.tsx), [docs/grammatica.md](../../docs/grammatica.md)
 
 - **Le poesie del Lametino**: [artifacts/lamezia-trasparente/src/data/poesie.ts](../../artifacts/lamezia-trasparente/src/data/poesie.ts), [artifacts/lamezia-trasparente/src/data/vocabolario.ts](../../artifacts/lamezia-trasparente/src/data/vocabolario.ts), [artifacts/lamezia-trasparente/src/pages/Poesie.tsx](../../artifacts/lamezia-trasparente/src/pages/Poesie.tsx), [docs/poesie-del-lametino.md](../../docs/poesie-del-lametino.md)
+
+- **Tracce del Lametino**: [artifacts/lamezia-trasparente/src/data/tracce.ts](../../artifacts/lamezia-trasparente/src/data/tracce.ts), [artifacts/lamezia-trasparente/src/pages/Tracce.tsx](../../artifacts/lamezia-trasparente/src/pages/Tracce.tsx), [docs/tracce-del-lametino.md](../../docs/tracce-del-lametino.md)
 
 - **Calendario civico lametino**: [artifacts/lamezia-trasparente/src/data/calendario.json](../../artifacts/lamezia-trasparente/src/data/calendario.json), [artifacts/lamezia-trasparente/src/pages/CalendarioCivico.tsx](../../artifacts/lamezia-trasparente/src/pages/CalendarioCivico.tsx), [docs/calendario-civico.md](../../docs/calendario-civico.md)
 

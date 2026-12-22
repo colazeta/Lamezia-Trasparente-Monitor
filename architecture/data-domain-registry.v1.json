@@ -2536,6 +2536,32 @@
         "staticPaths": []
       },
       {
+        "id": "/tracce",
+        "label": "Tracce del Lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/tracce"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/tracce.ts",
+          "artifacts/lamezia-trasparente/src/pages/Tracce.tsx",
+          "docs/tracce-del-lametino.md"
+        ],
+        "note": "Luoghi, toponimi e parole legati alle dominazioni storiche, con fonti e voci del Vocabolario. Copertura parziale.",
+        "staticPaths": []
+      },
+      {
         "id": "/calendario-civico",
         "label": "Calendario civico lametino",
         "domain": "territory",

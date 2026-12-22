@@ -292,6 +292,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Antologia parziale della poesia dialettale lametina con estratti, note e fonti.",
   },
   {
+    path: "/tracce",
+    rationale: "Selezione parziale di luoghi, toponimi e parole legati alle dominazioni storiche, con fonti e origini da verificare.",
+  },
+  {
     path: "/calendario-civico",
     rationale: "Calendario perpetuo con episodi storici documentati, fotografie e fonti. Copertura parziale.",
   },
