@@ -373,7 +373,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         icon: Utensils,
         state: "available",
         visibility: "primary",
-        keywords: "cibo cucina prodotti tipici olio Lametia DOP Carolea vino Lamezia DOC clementine IGP grispelle crocette pignolata cuzzupa fragune Vigilia Natale Pasqua ricette",
+        keywords: "cibo cucina olio vino clementine grispelle crocette pignolata cuzzupa fragune ricette",
       },
       {
         href: "/grammatica",

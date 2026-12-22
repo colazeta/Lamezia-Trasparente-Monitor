@@ -292,9 +292,14 @@
   .sp-oil > div {
     padding-top: clamp(48px, 6vw, 80px);
   }
+  .sp-page > .sp-oil {
+    overflow: hidden;
+  }
   .sp-branch {
     width: 100%;
     margin: 0;
+    transform: scale(1.4);
+    transform-origin: 100% 0;
   }
   .sp-dishes {
     grid-auto-columns: minmax(0, 1fr);

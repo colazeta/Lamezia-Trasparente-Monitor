@@ -1,11 +1,13 @@
 import { afterEach, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
+import { defaultFilter } from "cmdk";
 import {
   christmasEve,
   clementineInSeason,
   easter,
   sources,
 } from "@/data/sapori";
+import { searchSections } from "@/components/search/sectionSearch";
 import { entries } from "@/data/vocabolario";
 import { Sapori } from "@/pages/Sapori";
 
@@ -46,4 +48,12 @@ it("dichiara i limiti della raccolta e l’assenza di promozione", () => {
     "non promuoviamo aziende",
   );
   expect(screen.getByText(/Resta da confrontare/)).toBeTruthy();
+});
+
+it("non compare nelle ricerche civiche per coincidenze di lettere", () => {
+  const item = searchSections.find((s) => s.href === "/sapori")!;
+  const value = `${item.label} ${item.keywords ?? ""} ${item.group}`;
+  for (const query of ["Scordovillo", "Aeroporto", "Microforesta"])
+    expect(defaultFilter(value, query)).toBe(0);
+  expect(defaultFilter(value, "olio")).toBeGreaterThan(0);
 });
