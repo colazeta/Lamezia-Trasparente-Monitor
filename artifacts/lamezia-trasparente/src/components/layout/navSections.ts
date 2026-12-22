@@ -373,7 +373,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         icon: Utensils,
         state: "available",
         visibility: "primary",
-        keywords: "cibo cucina olio vino clementine grispelle crocette pignolata cuzzupa fragune ricette",
+        keywords: "cibo cucina olio vino clementine crocette grispelle cuzzupa fragune ricette",
       },
       {
         href: "/grammatica",
