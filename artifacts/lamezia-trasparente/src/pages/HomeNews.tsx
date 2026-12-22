@@ -84,20 +84,16 @@ export default function HomeNews({
   const contracts = (useContractIndex("news")?.latest ?? [])
     .slice(0, SIZE - 1)
     .map((row): NewsItem => {
-      const award = row.awardAmount != null && row.awardAmount > 0;
-      const lot = !award && row.tender != null && row.tender > 0;
+      const award = (row.awardAmount ?? 0) > 0;
+      const amount = (award ? row.awardAmount : row.tender) ?? 0;
       return {
         key: row.cig,
         date: row.day,
         title: row.title,
-        figure: award
-          ? formatEuro(row.awardAmount)
-          : lot
-            ? formatEuro(row.tender)
-            : null,
+        figure: amount > 0 ? formatEuro(amount) : null,
         detail: award
           ? "Aggiudicazione"
-          : lot
+          : amount > 0
             ? "Valore del lotto"
             : `Contratto, CIG ${row.cig}`,
         href: configuredApiBaseUrl
