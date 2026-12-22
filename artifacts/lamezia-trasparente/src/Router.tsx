@@ -444,8 +444,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/tracce"
                 component={Tracce}
-                title="Tracce del Lametino · Dai greci ai Borbone"
-                description="Luoghi, nomi e parole che greci, romani, bizantini, normanni, svevi, spagnoli e Borbone hanno lasciato a Lamezia Terme e dintorni, con mappa e fonti."
+                title="Tracce del Lametino · Monumenti, nomi e parole"
+                description="Monumenti, nomi e parole che greci, romani, bizantini, normanni, svevi, spagnoli e Borbone hanno lasciato a Lamezia Terme e dintorni, con mappa e fonti."
               />
               <PublicRouteWithMeta
                 path="/calendario-civico"

@@ -76,8 +76,10 @@ function Marks({
   const [, redraw] = useState(map.getZoom());
   useMapEvents({ zoomend: () => redraw(map.getZoom()) });
   const framed = frame.map((e) => e.id).join();
+  const opened = useRef(false);
   useEffect(() => {
-    const motion = { animate: !still() };
+    const motion = { animate: opened.current && !still() };
+    opened.current = true;
     if (selected)
       map.setView(
         selected.place.at,

@@ -6,9 +6,10 @@
   --serif: Georgia, "Times New Roman", serif;
   --core: clamp(3.25rem, 21vw, 15rem);
   --gap: clamp(1.25rem, 6vw, 5rem);
+  --side: clamp(1rem, 4vw, 3rem);
   max-width: 68rem;
   margin: auto;
-  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+  padding: 2rem var(--side) 4rem;
   color: hsl(var(--foreground));
 }
 .dark .tr-page {
@@ -318,7 +319,7 @@
   filter: invert(1) grayscale(1) sepia(0.6) hue-rotate(178deg) saturate(1.6)
     brightness(0.85);
 }
-.tr-pin {
+.tr-map .tr-pin {
   display: grid;
   place-items: center;
 }
@@ -518,7 +519,7 @@
   }
   .tr-map {
     position: static;
-    margin-inline: -1rem;
+    margin-inline: calc(var(--side) * -1);
   }
   .tr-map .leaflet-container {
     height: 48svh;
