@@ -20,7 +20,6 @@ import {
   MessagesSquare,
   ChevronRight,
   Users,
-  Utensils,
 } from "lucide-react";
 import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import { useContractIndex } from "@/lib/useContractIndex";
@@ -249,11 +248,6 @@ export function Home() {
             <Link href="/leggende">
               <Castle size={19} aria-hidden />
               <span>Leggende del Lametino</span>
-              <ArrowRight size={17} aria-hidden />
-            </Link>
-            <Link href="/sapori">
-              <Utensils size={19} aria-hidden />
-              <span>Sapori del Lametino</span>
               <ArrowRight size={17} aria-hidden />
             </Link>
           </div>
