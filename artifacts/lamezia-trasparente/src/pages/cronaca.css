@@ -181,7 +181,7 @@
   display: grid;
   min-width: 0;
   gap: 0.85rem;
-  grid-template-columns: 1fr 1fr 1.2fr 1fr;
+  grid-template-columns: 1fr 1fr 1.2fr 1fr 1fr;
 }
 .cr-toggle {
   display: none;
@@ -307,6 +307,38 @@
   border-bottom: var(--cr-rule);
   padding: 1.25rem 0;
 }
+.cr-entry { position: relative; scroll-margin-top: 1rem; }
+.cr-entry:focus { outline: none; }
+.cr-entry[data-linked="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem auto 1.25rem -0.75rem;
+  width: 3px;
+  border-radius: 3px;
+  background: hsl(var(--primary));
+}
+.cr-entry .cr-story > small { display: inline-block; margin: .35rem .9rem 0 0; }
+/* The outcome is read before opening the sources. The label carries the meaning, not the colour. */
+.cr-outcome {
+  margin-top: .5rem;
+  padding: .55rem .8rem;
+  max-width: 70ch;
+  border-radius: .4rem;
+  background: hsl(var(--muted));
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.cr-outcome strong { display: block; font-weight: 700; }
+.cr-outcome[data-fase="proscioglimento"] { background: hsl(var(--success) / .12); }
+.cr-actions, .cr-copy, .cr-copy button, .cr-actions button {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.cr-actions { flex-wrap: wrap; gap: 0 1.5rem; font-size: .9rem; border-bottom: var(--cr-rule); }
+.cr-actions button, .cr-copy button { min-height: 2.75rem; }
+.cr-copy { flex-wrap: wrap; }
+.cr-copy [role="status"] { color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; min-width: 0; }
 .cr-date {
   font-weight: 650;
   font-size: 0.93rem;

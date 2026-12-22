@@ -12,6 +12,7 @@ import {
   archivio,
   coperturaMensile,
   famiglie,
+  fasi,
   filtra,
   leggiArchivio,
   numeroArticoli,
@@ -19,9 +20,13 @@ import {
   voci,
   vuoti,
 } from "@/lib/cronaca";
+import { ancora, csv, episodioDa, leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
 import { Cronaca } from "@/pages/Cronaca";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
 
 describe("Cronaca di Lamezia", () => {
   it("espone solo proiezioni pubbliche valide e il catalogo completo", () => {
@@ -321,5 +326,60 @@ describe("Serie temporali della rassegna", () => {
     expect(screen.getByLabelText("Periodo · Temi nella stampa locale").querySelectorAll("option").length).toBeGreaterThanOrEqual(24);
     fireEvent.change(screen.getByRole("combobox", { name: "Fenomeno da confrontare" }), { target: { value: "Rapine" } });
     expect(screen.getByText(/Rapine \(R01, R02\)/)).toBeTruthy();
+  });
+});
+
+describe("Sviluppi, collegamenti e riuso", () => {
+  const prosciolto = archivio!.find((e) => e.fase?.id === "proscioglimento")!;
+
+  it("assegna una fase a ogni sviluppo e a nessun altro episodio", () => {
+    for (const e of archivio!) expect(!!e.fase).toBe(!!e.procedural_summary);
+    const conta = (sviluppi: string) => filtra(archivio!, { ...vuoti, sviluppi }).length;
+    expect(conta("noti")).toBeGreaterThan(0);
+    expect(fasi.reduce((n, f) => n + conta(f.id), 0)).toBe(conta("noti"));
+    expect(conta("noti") + conta("nessuno")).toBe(archivio!.length);
+    const senza = edizione.schede.find((s) => !("fase" in s))!;
+    for (const fase of ["indagini", "colpevole"])
+      expect(leggiArchivio({ ...edizione, schede: [{ ...senza, fase }] })).toBeNull();
+  });
+
+  it("mostra l’esito prima di aprire le fonti", () => {
+    window.history.replaceState(null, "", "/cronaca/?sviluppi=proscioglimento");
+    const { container } = render(<Cronaca />);
+    const schede = [...container.querySelectorAll("article")];
+    expect(schede).toHaveLength(filtra(archivio!, { ...vuoti, sviluppi: "proscioglimento" }).length);
+    const esito = schede[0].querySelector(".cr-outcome")!;
+    expect(esito.closest("details")).toBeNull();
+    expect(esito.textContent).toContain(prosciolto.procedural_summary!);
+  });
+
+  it("apre la scheda collegata anche oltre la prima pagina", () => {
+    window.history.replaceState(null, "", "/cronaca/" + ancora(prosciolto.event_id));
+    const { container } = render(<Cronaca />);
+    const scheda = container.querySelector(`[id="fatto-${prosciolto.event_id}"]`)!;
+    expect(archivio!.indexOf(prosciolto)).toBeGreaterThan(15);
+    expect(scheda.querySelector("details")!.open).toBe(true);
+    expect(document.activeElement).toBe(scheda);
+    expect(episodioDa("#fatto-inesistente")).toBeUndefined();
+    expect(episodioDa("#statistiche")).toBeUndefined();
+  });
+
+  it("conserva i filtri in un indirizzo e ignora i valori sconosciuti", () => {
+    const f = { ...vuoti, q: "via D’Ippolito", mese: "2025", tipo: "I02", fonte: "City One", sviluppi: "nessuno" };
+    expect(leggiFiltri(scriviFiltri(f))).toEqual(f);
+    expect(scriviFiltri(vuoti)).toBe("");
+    expect(leggiFiltri("?tipo=ZZ9&periodo=1999&testata=altro&sviluppi=colpevole&luogo=x")).toEqual(vuoti);
+  });
+
+  it("esporta la selezione con fonti, collegamento e avvertenza", () => {
+    const testo = csv([prosciolto], "https://esempio.test/cronaca/");
+    const [intestazione, riga, ...altre] = testo.split("\r\n");
+    expect(altre).toHaveLength(0);
+    expect(intestazione.split(",")).toContain("avvertenza");
+    expect(riga).toContain("https://esempio.test/cronaca/#fatto-" + prosciolto.event_id);
+    for (const s of prosciolto.sources) expect(riga).toContain(s.url);
+    expect(riga).toContain("Non misura i reati");
+    const virgolette = { ...prosciolto, title: 'Detto "Prova", via X' };
+    expect(csv([virgolette], "")).toContain('"Detto ""Prova"", via X"');
   });
 });

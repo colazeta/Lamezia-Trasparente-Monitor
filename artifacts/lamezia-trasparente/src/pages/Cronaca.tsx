@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   BarChart3, MapPin, List,
   ArrowLeft,
@@ -6,7 +6,9 @@ import {
   BookOpen,
   CalendarDays,
   ChevronDown,
+  Download,
   Info,
+  Link2,
   Newspaper,
   Search,
   SlidersHorizontal,
@@ -17,6 +19,7 @@ import {
   archivio,
   coperturaMensile,
   famiglie,
+  fasi,
   filtra,
   numeroArticoli,
   periodo,
@@ -24,6 +27,7 @@ import {
   vuoti,
   type Episodio,
 } from "@/lib/cronaca";
+import { ancora, csv, episodioDa, leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { Statistiche } from "./CronacaStatistiche";
 import "./cronaca.css";
@@ -43,6 +47,7 @@ const mese = new Intl.DateTimeFormat("it-IT", {
 });
 const data = (iso: string) => giorno.format(new Date(iso));
 const vociPerPagina = 15;
+const pagina = () => window.location.origin + withPublicBasePath("/cronaca/");
 const numeri = new Map<string, number>();
 for (const item of archivio ?? []) {
   for (const voce of item.tipi) {
@@ -102,10 +107,43 @@ function Catalogo({ scegli }: { scegli: (codice: string) => void }) {
   );
 }
 
-function Scheda({ item, mostra }: { item: Episodio; mostra: () => void }) {
+function CopiaLink({ indirizzo, children }: { indirizzo: () => string; children: string }) {
+  const [esito, setEsito] = useState("");
+  async function copia() {
+    const link = indirizzo();
+    try {
+      await navigator.clipboard.writeText(link);
+      setEsito("Link copiato");
+    } catch {
+      setEsito(link);
+    }
+  }
+  return (
+    <span className="cr-copy">
+      <button type="button" onClick={copia}>
+        <Link2 size={16} aria-hidden="true" /> {children}
+      </button>
+      <span role="status">{esito}</span>
+    </span>
+  );
+}
+
+function scarica(items: Episodio[]) {
+  const blob = new Blob(["\uFEFF" + csv(items, pagina())], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "cronaca-lamezia-rassegna-parziale.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function Scheda({ item, aperta, mostra }: { item: Episodio; aperta: boolean; mostra: () => void }) {
   const { temporal, quality } = item;
   return (
-    <article className="cr-entry" id={"fatto-" + item.event_id}>
+    <article className="cr-entry" id={"fatto-" + item.event_id} tabIndex={-1} data-linked={aperta}>
       <div className="cr-date">
         <time dateTime={temporal.start}>
           {temporal.end ? (
@@ -125,15 +163,23 @@ function Scheda({ item, mostra }: { item: Episodio; mostra: () => void }) {
       </div>
       <div className="cr-story">
         <h3>{item.title}</h3>
-        <button type="button" className="cr-show-place" onClick={mostra}
-          aria-label={"Mostra sulla mappa " + item.luogo.nome + " · " + item.title}>
-          <MapPin size={15} aria-hidden="true" />
-          {item.luogo.livello === "Comune" ? "Solo comune · Lamezia Terme" : item.luogo.nome}
-        </button>
-        {item.procedural_summary && <small> · Sviluppi</small>}
-        {quality.has_source_conflict && !temporal.end && <small> · Fonti discordanti</small>}
+        {item.luogo.livello === "Comune" ? (
+          <small>Zona non indicata</small>
+        ) : (
+          <button type="button" className="cr-show-place" onClick={mostra}
+            aria-label={"Mostra sulla mappa " + item.luogo.nome + " · " + item.title}>
+            <MapPin size={15} aria-hidden="true" />
+            {item.luogo.nome}
+          </button>
+        )}
+        {quality.has_source_conflict && !temporal.end && <small>Fonti discordanti</small>}
+        {item.procedural_summary && (
+          <p className="cr-outcome" data-fase={item.fase?.id}>
+            <strong>{item.fase?.nome ?? "Sviluppi"}</strong> {item.procedural_summary}
+          </p>
+        )}
       </div>
-      <details className="cr-sources">
+      <details className="cr-sources" open={aperta}>
         <summary>
           <Newspaper size={17} aria-hidden="true" />
           Dettagli · {item.sources.length} fonti
@@ -141,11 +187,6 @@ function Scheda({ item, mostra }: { item: Episodio; mostra: () => void }) {
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
         <p>{item.summary}</p>
-        {item.procedural_summary && (
-          <p>
-            <strong>Sviluppi</strong> · {item.procedural_summary}
-          </p>
-        )}
         <ul className="cr-codes" aria-label="Tipologie di ricerca">
           {item.tipi.map((v, i) => (
             <li key={v.codice}>
@@ -167,7 +208,9 @@ function Scheda({ item, mostra }: { item: Episodio; mostra: () => void }) {
             </li>
           ))}
         </ul>
+        {item.fase && <small>{item.fase.nome}. {item.fase.nota}</small>}
         <small>Verifica del {data(item.updated_at)}</small>
+        <CopiaLink indirizzo={() => pagina() + ancora(item.event_id)}>Copia link alla scheda</CopiaLink>
       </details>
     </article>
   );
@@ -231,6 +274,29 @@ export function Cronaca() {
   const quadro = useRef<HTMLDetailsElement>(null);
   const filtri = useRef<HTMLElement>(null);
   const [limite, setLimite] = useState(vociPerPagina);
+  const [collegata, setCollegata] = useState("");
+  // A link can carry a search or one episode, to reach even beyond the first page.
+  useEffect(() => {
+    setFiltri(leggiFiltri(window.location.search));
+    function apri() {
+      const episodio = episodioDa(window.location.hash);
+      if (!archivio || !episodio) return;
+      const pagine = Math.ceil((archivio.indexOf(episodio) + 1) / vociPerPagina);
+      setVista("Episodi");
+      setFiltri(vuoti);
+      setLimite(pagine * vociPerPagina);
+      setCollegata(episodio.event_id);
+    }
+    apri();
+    window.addEventListener("hashchange", apri);
+    return () => window.removeEventListener("hashchange", apri);
+  }, []);
+  useEffect(() => {
+    if (!collegata) return;
+    const scheda = document.getElementById("fatto-" + collegata);
+    scheda?.focus({ preventScroll: true });
+    scheda?.scrollIntoView?.({ block: "start" });
+  }, [collegata]);
   function modifica(patch: Partial<typeof vuoti>) {
     setFiltri({ ...f, ...patch });
     setLimite(vociPerPagina);
@@ -271,6 +337,11 @@ export function Cronaca() {
     { key: "tipo", label: voci.find((v) => v.codice === f.tipo)?.tipologia },
     { key: "fonte", label: f.fonte },
     { key: "luogo", label: archivio.find(e => e.luogo.id === f.luogo)?.luogo.nome },
+    {
+      key: "sviluppi",
+      label: f.sviluppi === "noti" ? "Con sviluppi" : f.sviluppi === "nessuno" ? "Senza sviluppi raccolti"
+        : fasi.find(v => v.id === f.sviluppi)?.nome,
+    },
   ].filter((filtro) => filtro.label);
   return (
     <div className="cr-page">
@@ -427,6 +498,20 @@ export function Cronaca() {
                 ))}
               </select>
             </label>
+            <label>
+              Sviluppi
+              <select
+                value={f.sviluppi}
+                onChange={(e) => modifica({ sviluppi: e.target.value })}
+              >
+                <option value="">Tutti gli episodi</option>
+                <option value="noti">Con sviluppi</option>
+                {fasi.map((v) => (
+                  <option key={v.id} value={v.id}>{v.nome}</option>
+                ))}
+                <option value="nessuno">Senza sviluppi raccolti</option>
+              </select>
+            </label>
           </div>
         </section>
         {attivi.length > 0 && (
@@ -481,6 +566,16 @@ export function Cronaca() {
               </span>
             )}
           </div>
+          {risultati.length > 0 && (
+            <div className="cr-actions">
+              <CopiaLink key={scriviFiltri(f)} indirizzo={() => pagina() + scriviFiltri(f)}>
+                {attivi.length || f.q ? "Copia link alla ricerca" : "Copia link"}
+              </CopiaLink>
+              <button type="button" onClick={() => scarica(risultati)}>
+                <Download size={16} aria-hidden="true" /> Scarica CSV
+              </button>
+            </div>
+          )}
           {risultati.length === 0 && (
             <p className="cr-empty">
               Nessuna scheda corrisponde alla ricerca. Prova a togliere un
@@ -488,7 +583,7 @@ export function Cronaca() {
             </p>
           )}
           {risultati.slice(0, limite).map((e) => (
-            <Scheda key={e.event_id} item={e} mostra={() => {
+            <Scheda key={e.event_id} item={e} aperta={e.event_id === collegata} mostra={() => {
               modifica({ luogo: e.luogo.id });
               setVista("Mappa");
               viste.current?.querySelectorAll("button")[2]?.focus({ preventScroll: true });
@@ -557,6 +652,11 @@ export function Cronaca() {
             intervalli a cavallo di due mesi compaiono solo in «Tra più mesi» e
             nell’anno di riferimento, se univoco. I periodi assenti dal filtro sono privi di
             schede. Le date accanto alle testate indicano la pubblicazione.
+          </p>
+          <p>
+            «Sviluppi» riporta ciò che le testate hanno riferito dopo il fatto. Se manca, non ne abbiamo
+            trovati: non significa che il caso sia chiuso o irrisolto. Chi è coinvolto resta innocente
+            fino a una condanna definitiva.
           </p>
           <p>
             Il filtro per testata seleziona le schede che la citano e conserva
