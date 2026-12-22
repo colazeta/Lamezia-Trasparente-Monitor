@@ -1,317 +1,121 @@
-/* Fixed poster palette in both themes: each block sets its own ground and ink. */
 .sp-page {
-  --sp-ink: hsl(221 77% 17%);
-  --sp-paper: hsl(0 0% 100%);
-  --sp-orange: hsl(14 90% 58%);
-  --sp-lime: hsl(70 56% 66%);
-  --sp-olive: hsl(71 68% 26%);
-  --sp-olive-dark: hsl(72 75% 17%);
-  --sp-plum: hsl(323 61% 22%);
-  --sp-yellow: hsl(43 100% 62%);
-  --sp-sky: hsl(221 100% 81%);
-  --sp-pink: hsl(330 62% 75%);
-  --sp-cobalt: hsl(221 87% 45%);
-  background: var(--sp-paper);
-  color: var(--sp-ink);
-  font-family: "Bricolage Grotesque", var(--app-font-sans);
-  font-size: 17px;
-  line-height: 1.45;
+  --sp-olive: hsl(78 34% 38%);
+  --sp-wine: hsl(335 38% 38%);
+  --sp-citrus: hsl(26 78% 54%);
+  max-width: 920px;
+  margin: auto;
+  padding: 32px 20px 64px;
+  color: hsl(var(--foreground));
 }
-.sp-page > :is(header, section),
-.sp-pair > section {
-  padding: clamp(32px, 6vw, 80px) max(20px, calc((100% - 1160px) / 2));
+.dark .sp-page {
+  --sp-olive: hsl(78 34% 56%);
+  --sp-wine: hsl(335 42% 62%);
 }
-.sp-page [id] {
-  scroll-margin-top: 80px;
-}
-.sp-page :is(h1, h2, h3) {
-  margin: 0;
-  color: inherit;
-  font-family: inherit;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.9;
+.sp-page h1 {
+  margin: 0 0 40px;
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
   text-wrap: balance;
 }
+.sp-page section {
+  margin-bottom: 44px;
+}
 .sp-page h2 {
-  font-size: clamp(46px, 6.4vw, 88px);
-}
-.sp-page p {
   margin: 0;
-  max-width: 58ch;
-}
-.sp-page p a {
-  color: inherit;
+  padding-bottom: 12px;
+  border-bottom: 2px solid hsl(var(--foreground));
+  font-size: 20px;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  letter-spacing: -0.01em;
 }
-.sp-page :is(a, summary):focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
-}
-.sp-hero {
-  background: var(--sp-orange);
-}
-.sp-hero .sp-name {
-  font-size: 19px;
-  font-weight: 700;
-}
-.sp-hero h1 {
-  margin: 14px 0 22px;
-  max-width: 9ch;
-  font-size: clamp(68px, 13vw, 184px);
-  line-height: 0.84;
-}
-.sp-hero .sp-saying {
-  margin-bottom: 6px;
-  max-width: 30ch;
-  font-size: clamp(21px, 2.4vw, 30px);
-  font-weight: 700;
-  line-height: 1.25;
-}
-.sp-nav {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: var(--sp-ink);
-}
-.sp-nav a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 56px;
-  color: var(--sp-paper);
-  font-weight: 700;
-}
-.sp-nav a:hover {
-  background: var(--sp-paper);
-  color: var(--sp-ink);
-}
-.sp-nav a:focus-visible {
-  outline-offset: -6px;
-}
-.sp-page > .sp-oil {
-  padding-top: 0;
-  background: var(--sp-lime);
-}
-.sp-branch {
-  display: block;
-  width: calc(100% + 40px);
-  max-width: none;
-  margin-inline: -20px;
-}
-.sp-page .sp-lead {
-  margin: 18px 0 24px;
-  font-size: clamp(20px, 2vw, 26px);
-  line-height: 1.3;
-}
-.sp-page .sp-figure {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  margin-bottom: 24px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-.sp-figure strong {
-  font-size: clamp(92px, 11vw, 150px);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.78;
-}
-.sp-figure span {
-  max-width: 17ch;
-}
-.sp-page details {
-  margin-top: 22px;
-  background: var(--sp-ink);
-  color: var(--sp-paper);
-}
-.sp-page summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 52px;
-  padding: 0 16px;
-  cursor: pointer;
-  font-size: 18px;
-  font-weight: 700;
-  list-style: none;
-}
-.sp-page summary::-webkit-details-marker {
-  display: none;
-}
-.sp-page details[open] summary svg {
-  transform: rotate(180deg);
-}
-.sp-page details p {
-  padding: 0 16px 14px;
-  font-size: 16px;
-}
-.sp-pair > section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(96px, 28vw, 190px);
-  gap: 16px;
-  align-items: center;
-}
-.sp-pair h2 {
-  margin-bottom: 14px;
-  font-size: clamp(40px, 4.6vw, 64px);
-}
-.sp-pair svg:not(summary svg) {
-  width: 100%;
-}
-.sp-wine {
-  background: var(--sp-plum);
-  color: var(--sp-paper);
-}
-.sp-citrus {
-  background: var(--sp-yellow);
-}
-.sp-eve {
-  background: var(--sp-ink);
-  color: var(--sp-paper);
-}
-.sp-eve > p {
-  margin-top: 14px;
-}
-.sp-dishes {
-  display: grid;
-  gap: 6px;
-  margin: 24px 0 0;
+.sp-page ul {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.sp-dishes a {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 18px;
-  background: var(--sp-yellow);
-  color: var(--sp-ink);
+.sp-page li {
+  border-bottom: 1px solid hsl(var(--border));
 }
-.sp-dishes li:nth-child(2) a {
-  background: var(--sp-sky);
-}
-.sp-dishes li:nth-child(3) a {
-  background: var(--sp-pink);
-}
-.sp-easter .sp-dishes li:first-child a {
-  background: var(--sp-lime);
-}
-.sp-dishes a:hover h3 {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
-}
-.sp-dishes h3 {
-  font-size: clamp(36px, 4vw, 52px);
-  line-height: 1.05;
-}
-.sp-dishes p {
-  margin: 8px 0 16px;
-}
-.sp-dishes span {
+.sp-page li a {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  font-weight: 700;
+  gap: 18px;
+  min-height: 64px;
+  padding: 16px 0;
 }
-.sp-page > .sp-tell {
-  padding-top: 0;
+.sp-page li a > div {
+  flex: 1;
+  min-width: 0;
 }
-.sp-tell h2 {
-  max-width: 18ch;
-  font-size: clamp(34px, 4.4vw, 60px);
-  line-height: 0.98;
+.sp-page li a > svg {
+  flex: none;
 }
-.sp-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 420px;
-  min-height: 60px;
-  margin: 20px 0 16px;
-  background: var(--sp-cobalt);
-  color: var(--sp-paper);
+.sp-page li a > svg:first-child {
+  width: 64px;
+  height: 64px;
+}
+.sp-page h3 {
+  margin: 0;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
-.sp-button:hover {
-  background: var(--sp-ink);
+.sp-page li p {
+  margin: 4px 0 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 16px;
+  line-height: 1.45;
 }
-.sp-wood {
+.sp-page small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  color: hsl(var(--primary));
+  font-size: 14px;
+  font-weight: 500;
+}
+.sp-page a:hover h3 {
+  color: hsl(var(--primary));
+}
+.sp-page a:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.sp-note {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 15px;
+}
+.sp-line {
   fill: none;
-  stroke: var(--sp-olive-dark);
+  stroke: var(--sp-olive);
+  stroke-width: 3;
+  stroke-linecap: round;
 }
-.sp-leaf {
+.sp-olive {
   fill: var(--sp-olive);
 }
-.sp-shade {
-  fill: var(--sp-olive-dark);
-}
-.sp-shine,
-.sp-vine {
-  fill: var(--sp-lime);
-}
-.sp-stalk {
-  fill: none;
-  stroke: var(--sp-lime);
-  stroke-width: 8;
-}
-.sp-ripe {
-  fill: var(--sp-ink);
-}
-.sp-glint {
-  fill: var(--sp-sky);
-}
 .sp-grape {
-  fill: var(--sp-pink);
+  fill: var(--sp-wine);
 }
-.sp-grape-dark {
-  fill: hsl(329 48% 55%);
+.sp-citrus {
+  fill: var(--sp-citrus);
 }
-.sp-peel {
-  fill: hsl(14 90% 53%);
-}
-.sp-pith {
-  fill: hsl(19 100% 90%);
-}
-@media (min-width: 820px) {
+@media (min-width: 760px) {
   .sp-page {
-    font-size: 19px;
+    padding-top: 56px;
   }
-  .sp-oil {
+  .sp-page section {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px;
-    align-items: start;
+    grid-template-columns: 220px minmax(0, 1fr);
+    border-top: 2px solid hsl(var(--foreground));
   }
-  .sp-oil > div {
-    padding-top: clamp(48px, 6vw, 80px);
-  }
-  .sp-page > .sp-oil {
-    overflow: hidden;
-  }
-  .sp-branch {
-    width: 100%;
-    margin: 0;
-    transform: scale(1.4);
-    transform-origin: 100% 0;
-  }
-  .sp-dishes {
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-  }
-}
-@media (min-width: 1080px) {
-  .sp-pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .sp-pair > section {
-    padding: 64px 40px;
+  .sp-page h2 {
+    padding-top: 18px;
+    border: 0;
   }
 }

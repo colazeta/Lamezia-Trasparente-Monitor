@@ -1,53 +1,37 @@
 import { afterEach, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { defaultFilter } from "cmdk";
-import {
-  christmasEve,
-  clementineInSeason,
-  easter,
-  sources,
-} from "@/data/sapori";
+import { feasts, products } from "@/data/sapori";
 import { searchSections } from "@/components/search/sectionSearch";
 import { entries } from "@/data/vocabolario";
 import { Sapori } from "@/pages/Sapori";
 
 afterEach(cleanup);
 
-it("collega ogni piatto a una voce documentata del Vocabolario", () => {
+it("collega ogni piatto alla voce documentata del Vocabolario", () => {
   const words = new Map(entries.map((e) => [e.id, e.lemma]));
-  for (const dish of [...christmasEve, ...easter])
-    expect(words.get(dish.voce)).toBe(dish.name);
-  expect(words.has("uagliu")).toBe(true);
-  expect(words.has("vinu")).toBe(true);
-});
-
-it("rende raggiungibili le fonti dei prodotti", () => {
   render(<Sapori />);
-  for (const source of Object.values(sources)) {
-    expect(new URL(source.url).protocol).toBe("https:");
-    const link = screen
-      .getAllByRole("link", { hidden: true })
-      .find((a) => a.getAttribute("href") === source.url);
-    expect(link?.textContent).toBe(source.title);
+  for (const dish of feasts.flatMap((f) => f.dishes)) {
+    expect(words.get(dish.voce)).toBe(dish.name);
+    expect(
+      screen.getByText(dish.name).closest("a")?.getAttribute("href"),
+    ).toBe("/vocabolario/?voce=" + dish.voce);
   }
 });
 
-it("segnala le clementine solo nel periodo di raccolta", () => {
-  expect(clementineInSeason(new Date(2026, 8, 30))).toBe(false);
-  expect(clementineInSeason(new Date(2026, 9, 1))).toBe(true);
-  expect(clementineInSeason(new Date(2027, 1, 28))).toBe(true);
-  expect(clementineInSeason(new Date(2027, 2, 1))).toBe(false);
-  render(<Sapori today={new Date(2027, 5, 1)} />);
-  expect(screen.queryByText(/Adesso sono di stagione/)).toBeNull();
+it("rende raggiungibile la fonte di ogni prodotto", () => {
+  render(<Sapori />);
+  for (const p of products) {
+    expect(new URL(p.url).protocol).toBe("https:");
+    const link = screen.getByText(p.name).closest("a");
+    expect(link?.getAttribute("href")).toBe(p.url);
+    expect(link?.textContent).toContain(p.source);
+  }
 });
 
-it("dichiara i limiti della raccolta e l’assenza di promozione", () => {
+it("dichiara che la raccolta è parziale", () => {
   render(<Sapori />);
-  expect(screen.getByRole("heading", { level: 1 })).toBeTruthy();
-  expect(screen.getByText(/Raccolta parziale/).textContent).toContain(
-    "non promuoviamo aziende",
-  );
-  expect(screen.getByText(/Resta da confrontare/)).toBeTruthy();
+  expect(screen.getByText(/Raccolta parziale/)).toBeTruthy();
 });
 
 it("non compare nelle ricerche civiche per coincidenze di lettere", () => {

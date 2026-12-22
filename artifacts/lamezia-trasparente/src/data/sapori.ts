@@ -1,29 +1,36 @@
 // Editorial selection, not a complete census. See docs/sapori-del-lametino.md.
-export const checked = "2026-12-22";
+export type Product = {
+  id: "olio" | "vino" | "clementine";
+  name: string;
+  text: string;
+  /** What the link opens, shown to readers. */
+  source: string;
+  url: string;
+};
 
-export const sources = {
-  decretoOlio: {
-    title: "Decreto 22 luglio 2026, disciplinare della DOP «Lametia»",
-    publication: "Gazzetta Ufficiale n. 175 del 30 luglio 2026, 26A03786",
+export const products: Product[] = [
+  {
+    id: "olio",
+    name: "Olio Lametia DOP",
+    text: "Almeno il 90% di olive Carolea, raccolte entro il 15 gennaio.",
+    source: "Gazzetta Ufficiale",
     url: "https://www.gazzettaufficiale.it/eli/gu/2026/07/30/175/sg/pdf",
   },
-  disciplinareVino: {
-    title: "Disciplinare dei vini DOC «Lamezia»",
-    publication: "Testo consolidato riprodotto da AIS Italia",
+  {
+    id: "vino",
+    name: "Vino Lamezia DOC",
+    text: "Bianco, rosso e rosato da nove comuni, tra cui Lamezia Terme.",
+    source: "Disciplinare, copia AIS",
     url: "https://aisitalia.it/Disciplinari/Calabria/Lamezia.pdf",
   },
-  arsac: {
-    title: "DOP, IGP e PAT della Calabria",
-    publication: "ARSAC, Regione Calabria",
+  {
+    id: "clementine",
+    name: "Clementine di Calabria IGP",
+    text: "Si raccolgono da ottobre a febbraio, anche nella Piana.",
+    source: "ARSAC",
     url: "https://www.arsacweb.it/wp-content/uploads/2023/09/Opuscolo-DOP-IGP-PAT_web.pdf",
   },
-} as const;
-
-/** Harvest window for Clementine di Calabria IGP in the ARSAC booklet: October to February. */
-export function clementineInSeason(date: Date) {
-  const month = date.getMonth() + 1;
-  return month >= 10 || month <= 2;
-}
+];
 
 export type Dish = {
   /** Entry id in the Vocabolario, which holds spellings and citations. */
@@ -32,33 +39,24 @@ export type Dish = {
   text: string;
 };
 
-export const christmasEve: Dish[] = [
+export const feasts: { title: string; dishes: Dish[] }[] = [
   {
-    voce: "grispelli",
-    name: "grispèlli",
-    text: "Le frittelle delle feste, attese davanti alla porta dopo il canto.",
+    title: "Vigilia di Natale",
+    dishes: [
+      { voce: "grispelli", name: "grispèlli", text: "Frittelle" },
+      { voce: "crucetti", name: "crucètti", text: "Fichi secchi al forno" },
+      { voce: "pignulata", name: "pignulata", text: "Dolce di fine cena" },
+    ],
   },
   {
-    voce: "crucetti",
-    name: "crucètti",
-    text: "Fichi secchi aperti, disposti a croce e passati in forno.",
-  },
-  {
-    voce: "pignulata",
-    name: "pignulata",
-    text: "Il dolce di fine cena, prima di uscire per la messa.",
-  },
-];
-
-export const easter: Dish[] = [
-  {
-    voce: "fragune",
-    name: "fragùne",
-    text: "Focacce ripiene di ricotta, salsiccia e formaggio.",
-  },
-  {
-    voce: "cuzzupa",
-    name: "cuzzupa",
-    text: "Il dolce con un uovo intero incastonato nella pasta.",
+    title: "Pasqua",
+    dishes: [
+      {
+        voce: "fragune",
+        name: "fragùne",
+        text: "Focacce con ricotta, salsiccia e formaggio",
+      },
+      { voce: "cuzzupa", name: "cuzzupa", text: "Dolce con un uovo intero" },
+    ],
   },
 ];

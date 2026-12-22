@@ -1,12 +1,12 @@
 # Sapori del Lametino
 
-Prima selezione del 22 dicembre 2026. La pagina `/sapori/` presenta prodotti a denominazione e piatti di festa. È anche la prima pagina con la grafica «Manifesto»: blocchi di colore, caratteri grandi, illustrazioni vettoriali originali.
+Prima selezione del 22 dicembre 2026. La pagina `/sapori/` presenta prodotti a denominazione e piatti di festa. È un elenco essenziale: una riga per voce e un solo collegamento, alla fonte per i prodotti e al Vocabolario per i piatti. Usa colori e caratteri del sito.
 
 ## Fonti e limiti
 
-- **Olio Lametia DOP**: valori dal disciplinare consolidato nel [decreto 22 luglio 2026](https://www.gazzettaufficiale.it/eli/gu/2026/07/30/175/sg/pdf), Gazzetta Ufficiale n. 175 del 30 luglio 2026, 26A03786. Il testo non evidenzia le differenze dal precedente. La pagina lo dichiara e non descrive che cosa sia cambiato.
+- **Olio Lametia DOP**: valori dal disciplinare consolidato nel [decreto 22 luglio 2026](https://www.gazzettaufficiale.it/eli/gu/2026/07/30/175/sg/pdf), Gazzetta Ufficiale n. 175 del 30 luglio 2026, 26A03786. Il testo non evidenzia le differenze dal precedente. La pagina riporta i valori vigenti e non parla di modifiche.
 - **Vino Lamezia DOC**: dal [disciplinare riprodotto da AIS Italia](https://aisitalia.it/Disciplinari/Calabria/Lamezia.pdf). Riproduzione di terzi, da confrontare con il testo ministeriale a ogni revisione.
-- **Clementine di Calabria IGP**: dall'[opuscolo ARSAC](https://www.arsacweb.it/wp-content/uploads/2023/09/Opuscolo-DOP-IGP-PAT_web.pdf). La denominazione è regionale. L'avviso di stagione usa il periodo di raccolta indicato, da ottobre a febbraio.
+- **Clementine di Calabria IGP**: dall'[opuscolo ARSAC](https://www.arsacweb.it/wp-content/uploads/2023/09/Opuscolo-DOP-IGP-PAT_web.pdf). La denominazione è regionale.
 - **Piatti di festa**: ogni scheda rinvia a una voce del Vocabolario lametino, che conserva grafie, aree e citazioni. Le definizioni riportano ciò che dicono i testi citati, non la diffusione di una ricetta.
 
 I prodotti agroalimentari tradizionali (PAT) legati alla zona non sono ancora verificati e non compaiono.
