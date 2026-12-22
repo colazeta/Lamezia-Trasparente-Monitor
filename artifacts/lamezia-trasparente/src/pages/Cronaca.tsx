@@ -156,7 +156,7 @@ function Scheda({ item, aperta, mostra }: { item: Episodio; aperta: boolean; mos
       <div className="cr-story">
         <h3>{item.title}</h3>
         {item.luogo.livello === "Comune" ? (
-          <small>Zona non indicata</small>
+          <small>Senza posizione in mappa</small>
         ) : (
           <button type="button" className="cr-show-place" onClick={mostra}
             aria-label={"Mostra sulla mappa " + item.luogo.nome + " · " + item.title}>
