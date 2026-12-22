@@ -227,7 +227,7 @@ try {
       rect.bottom <= innerHeight && document.activeElement === heading;
   `));
   console.log("Mobile Chrome 390px: cold Scordovillo link opened and focused its heading without manual scrolling.");
-  const utilities = 'nav[aria-label="Atti e dati del Comune"]';
+  const utilities = 'nav[aria-labelledby="comune"]';
   const homeAlbo = `${utilities} a[href="/albo"]`;
   const homeOpenData = `${utilities} a[href="/opendata"]`;
   await request(`${session}/url`, "POST", { url: app + "/" });
@@ -850,11 +850,11 @@ try {
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
-    source: 'if (location.pathname === "/") Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
+    source: 'if (location.pathname.startsWith("/convocazioni")) Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
   });
   const sharedMeetingPath = "/convocazioni/albo-2026-289929-commissione-iv-2026-12-09";
-  const sharedMeeting = `section[aria-labelledby="home-upcoming-sessions"] a[href="${sharedMeetingPath}"]`;
-  await request(`${session}/url`, "POST", { url: app + "/" });
+  const sharedMeeting = `section[aria-labelledby="prossime-convocazioni"] a[href="${sharedMeetingPath}"]`;
+  await request(`${session}/url`, "POST", { url: app + "/convocazioni/" });
   await until("Shared official notice is not presented as a per-date agenda", () => run(`
     const link = document.querySelector(arguments[0]);
     return Boolean(link?.innerText.includes("L’avviso riguarda più date") &&
