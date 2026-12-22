@@ -208,12 +208,28 @@ while IFS= read -r candidate; do
              git show "FETCH_HEAD:$tracked"; git show "HEAD:$tracked"; } |
           jq -se 'def facts: {taxId: .targetAuthority.taxId, completedPeriods, completedYears,
               records: [.records[] | del(.acquiredAt)]};
-            def details: [.cigDetails.records[]? | {key: .cig, value: .acquiredAt}] | from_entries;
-            (.[2] | details) as $old | (.[3] | details) as $main |
-            (length == 4) and ((.[0] | facts) == (.[1] | facts)) and
-            ((.[2] | facts | .records) == (.[3] | facts | .records)) and
-            ($old | length > 0) and
-            all($old | to_entries[]; .value != null and $main[.key] != null and $main[.key] >= .value)' >/dev/null; then
+            def archives: [.consultedArchives[]? |
+              {period, year, url, recordsScanned, matchedRecords}];
+            def details: [.cigDetails.records[]?];
+            (.[0]) as $oldAuthority | (.[1]) as $mainAuthority |
+            (.[2]) as $oldTracked | (.[3]) as $mainTracked |
+            ($oldTracked | details) as $oldDetails |
+            ($mainTracked | details | map({key: .cig, value: .}) | from_entries) as $mainDetails |
+            (length == 4) and (($oldAuthority | facts) == ($mainAuthority | facts)) and
+            (($oldTracked | facts | .records) == ($mainTracked | facts | .records)) and
+            ((($oldAuthority | archives) - ($mainAuthority | archives) | length) == 0) and
+            (($oldTracked | archives) | length > 0) and
+            ((($oldTracked | archives) - ($mainTracked | archives) | length) == 0) and
+            ($oldDetails | length > 0) and
+            all($oldDetails[];
+              . as $old | ($mainDetails[.cig]) as $main |
+              ($main != null) and ($old.acquiredAt != null) and
+              ($main.acquiredAt != null) and ($main.acquiredAt >= $old.acquiredAt) and
+              (($old | del(.acquiredAt, .cig)) as $oldFacts |
+               ($main | del(.acquiredAt, .cig)) as $mainFacts |
+               all($oldFacts | to_entries[];
+                 . as $field | ($mainFacts | has($field.key)) and
+                 ($mainFacts[$field.key] == $field.value))))' >/dev/null; then
           echo "::notice::Preserving an ANAC orphan already covered by main: $candidate"
           continue
         fi
