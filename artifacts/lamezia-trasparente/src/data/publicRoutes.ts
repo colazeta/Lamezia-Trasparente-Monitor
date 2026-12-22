@@ -284,6 +284,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Mappa parziale delle tradizioni narrative con fonti e riferimenti geografici indicativi.",
   },
   {
+    path: "/sapori",
+    rationale: "Selezione parziale di prodotti e piatti di festa con disciplinari, fonti e voci del Vocabolario. Nessuna promozione commerciale.",
+  },
+  {
     path: "/grammatica",
     rationale: "Corso introduttivo con esercizi, fonti e varianti locali. Copertura parziale.",
   },

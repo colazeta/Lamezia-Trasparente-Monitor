@@ -2483,6 +2483,32 @@
         "staticPaths": []
       },
       {
+        "id": "/sapori",
+        "label": "Sapori del Lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/sapori"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/sapori.ts",
+          "artifacts/lamezia-trasparente/src/pages/Sapori.tsx",
+          "docs/sapori-del-lametino.md"
+        ],
+        "note": "Prodotti e piatti di festa con disciplinari, fonti e voci del Vocabolario. Copertura parziale.",
+        "staticPaths": []
+      },
+      {
         "id": "/grammatica",
         "label": "Grammatica del lametino",
         "domain": "territory",

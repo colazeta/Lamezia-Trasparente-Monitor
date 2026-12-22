@@ -165,6 +165,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/cronaca": "Cronaca di Lamezia",
   "/vocabolario": "Vocabolario lametino",
   "/leggende": "Leggende del Lametino",
+  "/sapori": "Sapori del Lametino",
   "/grammatica": "Grammatica del lametino",
   "/poesie": "Le poesie del Lametino",
   "/calendario-civico": "Calendario civico lametino",
@@ -739,6 +740,7 @@ function groupFor(path: PublicPath) {
   if (path === "/cronaca") return GROUPS.memory;
   if (path === "/vocabolario") return GROUPS.places;
   if (path === "/leggende") return GROUPS.places;
+  if (path === "/sapori") return GROUPS.places;
   if (path === "/grammatica") return GROUPS.places;
   if (path === "/poesie") return GROUPS.places;
   if (path === "/calendario-civico") return GROUPS.places;
@@ -793,6 +795,7 @@ function filtersFor(group: string, path: PublicPath) {
   if (path === "/cronaca") return ["Periodo", "Famiglia", "Tipologia", "Fonte"];
   if (path === "/vocabolario") return ["Parola", "Iniziale", "Area", "Genere"];
   if (path === "/leggende") return ["Parola", "Zona"];
+  if (path === "/sapori") return ["Prodotti", "Vigilia", "Pasqua"];
   if (path === "/grammatica") return ["Lezione"];
   if (path === "/poesie") return ["Titolo o parola", "Firma", "Area"];
   if (path === "/calendario-civico") return ["Giorno", "Tema", "Luogo", "Periodo"];
@@ -823,6 +826,7 @@ function relatedFor(path: PublicPath) {
     "/vivere-lamezia": ["/atlante-territoriale", "/calendario-civico"],
     "/cronaca": ["/legalita", "/metodologia", "/fonti-dati"],
     "/leggende": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
+    "/sapori": ["/vocabolario", "/poesie", "/calendario-civico"],
     "/grammatica": ["/vocabolario", "/poesie", "/leggende"],
     "/poesie": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
     "/vocabolario": ["/poesie", "/atlante-territoriale", "/calendario-civico", "/vivere-lamezia"],
