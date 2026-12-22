@@ -27,8 +27,10 @@ import {
   vuoti,
   type Episodio,
 } from "@/lib/cronaca";
+import { finoAl } from "@/lib/cronacaConfronto";
 import { ancora, csv, episodioDa, leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
 import { withPublicBasePath } from "@/lib/publicBasePath";
+import { Cifre, ConfrontoAnnuale } from "./CronacaConfronto";
 import { Statistiche } from "./CronacaStatistiche";
 import "./cronaca.css";
 
@@ -48,14 +50,8 @@ const mese = new Intl.DateTimeFormat("it-IT", {
 const data = (iso: string) => giorno.format(new Date(iso));
 const vociPerPagina = 15;
 const pagina = () => window.location.origin + withPublicBasePath("/cronaca/");
-const numeri = new Map<string, number>();
-for (const item of archivio ?? []) {
-  for (const voce of item.tipi) {
-    numeri.set(voce.codice, (numeri.get(voce.codice) ?? 0) + 1);
-  }
-}
 
-function Catalogo({ scegli }: { scegli: (codice: string) => void }) {
+function Catalogo({ fino, scegli }: { fino: string; scegli: (codice: string) => void }) {
   const pannello = useRef<HTMLDetailsElement>(null);
   return (
     <details className="cr-catalogue" ref={pannello}>
@@ -64,42 +60,38 @@ function Catalogo({ scegli }: { scegli: (codice: string) => void }) {
         <ChevronDown size={16} aria-hidden="true" />
       </summary>
       <p>
-        Le {voci.length} tipologie sono raccolte in {famiglie.length} famiglie.
-        Seleziona una voce per cercarla nell’intero archivio. Il numero indica
-        le schede disponibili. Uno stesso episodio può rientrare in più voci.
+        Schede raccolte dal 1° gennaio al {finoAl(fino)} di ciascun anno. Zero significa nessuna scheda,
+        non nessun reato. Un episodio può rientrare in più voci.
       </p>
       <div className="cr-families">
+        <div className="cr-figures-head" aria-hidden="true">
+          <span>{Number(fino.slice(0, 4)) - 1}</span>
+          <span>{fino.slice(0, 4)}</span>
+          <span>Var.</span>
+        </div>
         {famiglie.map((nome) => (
           <details key={nome}>
             <summary>
-              {nome}
+              <span>{nome}</span>
+              <Cifre items={filtra(archivio ?? [], { ...vuoti, famiglia: nome })} fino={fino} />
               <ChevronDown size={16} aria-hidden="true" />
             </summary>
             {voci
               .filter((v) => v.famiglia === nome)
-              .map((v) => {
-                const totale = numeri.get(v.codice) ?? 0;
-                return (
-                  <button
-                    type="button"
-                    key={v.codice}
-                    onClick={() => {
-                      if (pannello.current) pannello.current.open = false;
-                      scegli(v.codice);
-                    }}
-                  >
-                    <b>{v.codice}</b>
-                    <span>{v.tipologia}</span>
-                    <span>
-                      {totale}
-                      <span className="sr-only">
-                        {" "}
-                        {totale === 1 ? "scheda" : "schede"}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
+              .map((v) => (
+                <button
+                  type="button"
+                  key={v.codice}
+                  onClick={() => {
+                    if (pannello.current) pannello.current.open = false;
+                    scegli(v.codice);
+                  }}
+                >
+                  <b>{v.codice}</b>
+                  <span>{v.tipologia}</span>
+                  <Cifre items={filtra(archivio ?? [], { ...vuoti, tipo: v.codice })} fino={fino} />
+                </button>
+              ))}
           </details>
         ))}
       </div>
@@ -216,7 +208,8 @@ function Scheda({ item, aperta, mostra }: { item: Episodio; aperta: boolean; mos
   );
 }
 
-function Cronologia({ righe, scelta, fino, scegli }: {
+function Cronologia({ righe, items, scelta, fino, scegli }: {
+  items: Episodio[];
   righe: ReturnType<typeof coperturaMensile>;
   scelta: string;
   fino: string;
@@ -233,7 +226,7 @@ function Cronologia({ righe, scelta, fino, scegli }: {
           const gruppo = mesi.filter(r => r.chiave.startsWith(anno));
           return (
             <div className="cr-year" key={anno}>
-              <h2>{anno} <span>{gruppo.reduce((acc, r) => acc + r.schede, 0)} episodi con mese noto</span></h2>
+              <h2>{anno}</h2>
               <div className="cr-bars">
                 {gruppo.map(({ chiave, schede }) => {
                   const nome = mese.format(new Date(chiave + "-01"));
@@ -255,6 +248,7 @@ function Cronologia({ righe, scelta, fino, scegli }: {
           );
         })}
       </div>
+      <ConfrontoAnnuale items={items} fino={fino} />
       <div className="cr-caption">
         <span>Intero archivio · ultimo mese parziale</span>
         {extra && <button type="button" aria-pressed={scelta === extra.chiave}
@@ -343,6 +337,9 @@ export function Cronaca() {
         : fasi.find(v => v.id === f.sviluppi)?.nome,
     },
   ].filter((filtro) => filtro.label);
+  // The comparison sets its own period and follows every other choice.
+  const confrontabili = [...attivi.filter(({ key }) => key !== "mese").map(({ label }) => label), f.q.trim()]
+    .filter(Boolean).join(" · ");
   return (
     <div className="cr-page">
       <header className="cr-mast">
@@ -378,7 +375,7 @@ export function Cronaca() {
           ))}
         </div>
         {vista === "Episodi" && (
-          <Cronologia righe={copertura} scelta={f.mese} fino={aggiornato} scegli={chiave => {
+          <Cronologia righe={copertura} items={archivio} scelta={f.mese} fino={aggiornato} scegli={chiave => {
             modifica({ mese: chiave });
             filtri.current?.focus({ preventScroll: true });
             filtri.current?.scrollIntoView?.({ block: "start" });
@@ -392,6 +389,7 @@ export function Cronaca() {
             </span>
           </p>
           <Catalogo
+            fino={aggiornato}
             scegli={(tipo) => {
               modifica({ ...vuoti, tipo });
               filtri.current?.focus({ preventScroll: true });
@@ -531,6 +529,10 @@ export function Cronaca() {
               </button>
             ))}
           </div>
+        )}
+        {(vista === "Statistiche" || confrontabili) && (
+          <ConfrontoAnnuale items={filtra(archivio, { ...f, mese: "" })} fino={aggiornato}
+            titolo={confrontabili || "Intero archivio"} />
         )}
         {vista === "Statistiche" && <Statistiche items={risultati} fino={aggiornato} filtro={f.mese} />}
         {vista === "Mappa" && (

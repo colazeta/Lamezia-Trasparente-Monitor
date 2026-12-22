@@ -19,7 +19,9 @@ import {
   serieStorica,
   voci,
   vuoti,
+  type Episodio,
 } from "@/lib/cronaca";
+import { allaStessaData, variazione } from "@/lib/cronacaConfronto";
 import { ancora, csv, episodioDa, leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
 import { Cronaca } from "@/pages/Cronaca";
 
@@ -381,5 +383,54 @@ describe("Sviluppi, collegamenti e riuso", () => {
     expect(riga).toContain("Non misura i reati");
     const virgolette = { ...prosciolto, title: 'Detto "Prova", via X' };
     expect(csv([virgolette], "")).toContain('"Detto ""Prova"", via X"');
+  });
+});
+
+describe("Confronto con l’anno precedente", () => {
+  const fino = archivio!.map((e) => e.updated_at).sort().at(-1)!;
+  const caso = (start: string, end?: string) =>
+    ({ ...archivio![0], temporal: { start, ...(end && { end }), precision: "exact_date" } }) as Episodio;
+
+  it("conta fino alla stessa data dei due anni e lascia fuori il resto", () => {
+    const items = [
+      caso("2025-01-01"), caso("2025-12-21"), caso("2025-12-22"), caso("2025-12-20", "2025-12-22"),
+      caso("2025-12-31", "2026-01-01"), caso("2026-01-01", "2026-01-29"), caso("2026-08-31", "2026-09-01"),
+      caso("2026-12-21"),
+    ];
+    expect(allaStessaData(items, "2026-12-21T10:00:00+00:00")).toEqual({ anno: 2026, prima: 2, ora: 3 });
+    expect(allaStessaData(items, "2027-01-31T10:00:00+00:00")).toEqual({ anno: 2027, prima: 1, ora: 0 });
+  });
+
+  it("indica la percentuale solo quando la base la rende leggibile", () => {
+    expect(variazione({ anno: 2026, prima: 40, ora: 35 })).toEqual({ differenza: "−5", percentuale: "−13%" });
+    expect(variazione({ anno: 2026, prima: 13, ora: 15 })).toEqual({ differenza: "+2", percentuale: "+15%" });
+    expect(variazione({ anno: 2026, prima: 1, ora: 3 })).toEqual({ differenza: "+2", percentuale: "" });
+    expect(variazione({ anno: 2026, prima: 19, ora: 19 })).toEqual({ differenza: "=", percentuale: "" });
+  });
+
+  it("offre il confronto per ogni famiglia e tipologia del catalogo", () => {
+    const { container } = render(<Cronaca />);
+    const cifre = (el: Element) =>
+      [...el.querySelectorAll(":scope > .cr-figures > span")].map((x) => x.lastChild!.textContent);
+    const attese = (filtro: Partial<typeof vuoti>) => {
+      const c = allaStessaData(filtra(archivio!, { ...vuoti, ...filtro }), fino);
+      return [String(c.prima), String(c.ora), variazione(c).differenza];
+    };
+    const righe = [...container.querySelectorAll(".cr-families summary")];
+    expect(righe.map(cifre)).toEqual(famiglie.map((famiglia) => attese({ famiglia })));
+    const tipi = [...container.querySelectorAll(".cr-families button")];
+    expect(tipi.map(cifre)).toEqual(voci.map((v) => attese({ tipo: v.codice })));
+  });
+
+  it("segue la ricerca ma non il periodo, che appartiene al confronto", () => {
+    const { container } = render(<Cronaca />);
+    const pannelli = () => [...container.querySelectorAll(".cr-compare")];
+    const valori = (el: Element) => [...el.querySelectorAll("dd")].slice(0, 2).map((d) => Number(d.textContent));
+    const atteso = (c: ReturnType<typeof allaStessaData>) => [c.prima, c.ora];
+    expect(pannelli().map(valori)).toEqual([atteso(allaStessaData(archivio!, fino))]);
+    fireEvent.change(screen.getByLabelText("Periodo del fatto"), { target: { value: "2025" } });
+    expect(pannelli()).toHaveLength(1);
+    fireEvent.change(screen.getByLabelText("Tipologia"), { target: { value: "I02" } });
+    expect(valori(pannelli()[1])).toEqual(atteso(allaStessaData(filtra(archivio!, { ...vuoti, tipo: "I02" }), fino)));
   });
 });
