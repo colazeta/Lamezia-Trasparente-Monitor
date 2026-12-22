@@ -2,7 +2,7 @@ import { onlineManager, QueryClient, QueryClientProvider } from "@tanstack/react
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ChangeDriversPanel } from "@/components/demographics/ChangeDriversPanel";
-import { monthlyD7bSnapshot } from "@/data/monthlyD7bSnapshot";
+import { monthlyD7bSnapshot, d7bSnapshotPeriod } from "@/data/monthlyD7bSnapshot";
 
 afterEach(() => {
   cleanup();
@@ -57,7 +57,11 @@ describe("ChangeDriversPanel", () => {
 
     expect(screen.queryByText(/Ultima edizione ISTAT disponibile/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Mensile" }));
-    expect(await screen.findByText(/Ultima edizione ISTAT disponibile/i)).toBeInTheDocument();
+    const fallback = await screen.findByText(/Ultima edizione ISTAT disponibile/i);
+    expect(fallback).toHaveTextContent(d7bSnapshotPeriod);
+    expect(fallback).toHaveTextContent(/popolazione iniziale di gennaio è definitiva/i);
+    const points = monthlyD7bSnapshot.current.slice(-24);
+    expect(screen.getByText(`${points[0].period}–${points.at(-1)!.period} · persone`)).toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
 
     act(() => onlineManager.setOnline(true));

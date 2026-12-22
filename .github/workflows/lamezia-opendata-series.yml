@@ -20,6 +20,8 @@ on:
       - "scripts/build-lamezia-demographic-trend-data.mjs"
       - "scripts/build-lamezia-istat-resident-reference.mjs"
       - "scripts/build-lamezia-istat-resident-reference.test.mjs"
+      - "scripts/build-lamezia-d7b-snapshot.mjs"
+      - "scripts/build-lamezia-d7b-snapshot.test.mjs"
       - "scripts/build-lamezia-foreign-residents-data.mjs"
       - "scripts/build-lamezia-families-children-data.mjs"
       - "artifacts/api-server/src/data/lameziaHouseholdComposition2023.json"
@@ -56,7 +58,7 @@ jobs:
           node --check scripts/refresh-lamezia-air-traffic-data.mjs
           node --check scripts/refresh-lamezia-opendata-series.mjs
           node --check scripts/build-lamezia-opendata-series-status.mjs
-          node --test scripts/refresh-lamezia-opendata-series.test.mjs scripts/build-lamezia-istat-resident-reference.test.mjs
+          node --test scripts/refresh-lamezia-opendata-series.test.mjs scripts/build-lamezia-istat-resident-reference.test.mjs scripts/build-lamezia-d7b-snapshot.test.mjs
 
       - name: Check the independent ISTAT population reference
         id: istat_reference
@@ -74,6 +76,11 @@ jobs:
           test "$status" = 200
           grep -Eiq '^content-type: application/vnd.sdmx.data[+]csv([;[:space:]]|$)' "$temp/headers"
           node scripts/build-lamezia-istat-resident-reference.mjs "$temp/istat" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+      - name: Check official ISTAT monthly demographic balance
+        id: d7b_snapshot
+        continue-on-error: true
+        run: node scripts/build-lamezia-d7b-snapshot.mjs --fetch
 
       # Build the public manifest from the newly verified ISTAT reference, if available.
       - name: Check official sources and refresh changed series
@@ -165,11 +172,13 @@ jobs:
           artifacts/lamezia-trasparente/src/data/generated/lameziaFamiliesChildren.json
           artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json
           artifacts/lamezia-trasparente/src/data/generated/lameziaIstatResidentsReference.json
+          artifacts/lamezia-trasparente/src/data/generated/lameziaD7bSnapshot.json
 
       - name: Report unsuccessful source checks after staging verified results
         if: >-
           always() && (
             steps.istat_reference.outcome == 'failure' ||
+            steps.d7b_snapshot.outcome == 'failure' ||
             (steps.source_refresh.outcome == 'success' && steps.source_refresh.outputs.failed_sources != '0')
           )
         run: |

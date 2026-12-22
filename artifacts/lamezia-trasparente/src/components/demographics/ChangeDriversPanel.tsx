@@ -29,7 +29,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { monthlyD7bSnapshot, d7bSnapshotEdition } from "@/data/monthlyD7bSnapshot";
+import { monthlyD7bSnapshot, d7bSnapshotEdition, d7bSnapshotPeriod } from "@/data/monthlyD7bSnapshot";
 
 type Granularity = "annual" | "monthly";
 type SummaryWindow = "last5" | "last10" | "full";
@@ -284,8 +284,9 @@ export function ChangeDriversPanel() {
       {header}
       {useSnapshot && (
         <p role="status" className="text-sm text-muted-foreground">
-          Ultima edizione ISTAT disponibile sul portale: gennaio–agosto 2026,
-          dati provvisori del {d7bSnapshotEdition}.{" "}
+          Ultima edizione ISTAT disponibile sul portale: {d7bSnapshotPeriod}.
+          Dati mensili provvisori, consultati il {d7bSnapshotEdition}; la popolazione
+          iniziale di gennaio è definitiva.{" "}
           <a className="underline" href={monthlyD7bSnapshot.source.url}>Fonte ISTAT · CC BY 4.0</a>
         </p>
       )}
