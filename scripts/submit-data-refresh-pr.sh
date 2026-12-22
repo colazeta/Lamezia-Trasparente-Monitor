@@ -209,9 +209,9 @@ while IFS= read -r candidate; do
           jq -se 'def facts: {taxId: .targetAuthority.taxId, completedPeriods, completedYears,
               records: [.records[] | del(.acquiredAt)]};
             def details: [.cigDetails.records[]? | {key: .cig, value: .acquiredAt}] | from_entries;
-            length == 4 and (.[0] | facts) == (.[1] | facts) and
-            (.[2] | facts.records) == (.[3] | facts.records) and
             (.[2] | details) as $old | (.[3] | details) as $main |
+            (length == 4) and ((.[0] | facts) == (.[1] | facts)) and
+            ((.[2] | facts | .records) == (.[3] | facts | .records)) and
             ($old | length > 0) and
             all($old | to_entries[]; .value != null and $main[.key] != null and $main[.key] >= .value)' >/dev/null; then
           echo "::notice::Preserving an ANAC orphan already covered by main: $candidate"
