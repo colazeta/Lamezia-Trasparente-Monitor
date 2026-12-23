@@ -44,7 +44,7 @@ function formatDateRange(
   }
   if (startDate) return `dal ${formatDate(startDate)}`;
   if (endDate) return `fino al ${formatDate(endDate)}`;
-  return "Periodo da documentare";
+  return null;
 }
 
 function missingCompositionText(type: string) {
@@ -215,17 +215,20 @@ export function OrganoDetail() {
                               )}
                             </div>
                             <p className="mt-1 text-sm text-muted-foreground">
-                              {term.status !== "current" &&
-                              term.startDate &&
-                              !term.endDate
-                                ? "Data di riferimento · " +
-                                  formatDate(term.startDate)
-                                : formatDateRange(
-                                    term.startDate,
-                                    term.endDate,
-                                  )}{" "}
-                              · {term.members.length} component
-                              {term.members.length === 1 ? "e" : "i"}
+                              {[
+                                term.status !== "current" &&
+                                term.startDate &&
+                                !term.endDate
+                                  ? "Data di riferimento · " +
+                                    formatDate(term.startDate)
+                                  : formatDateRange(
+                                      term.startDate,
+                                      term.endDate,
+                                    ),
+                                `${term.members.length} component${term.members.length === 1 ? "e" : "i"}`,
+                              ]
+                                .filter(Boolean)
+                                .join(" · ")}
                             </p>
                           </div>
                           {term.sourceUrl ? (

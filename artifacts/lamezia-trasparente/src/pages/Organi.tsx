@@ -23,7 +23,7 @@ function countsFor(item: Organo, hasFeed: boolean) {
       item.sedutaCount > 0 &&
       `${item.sedutaCount} sedut${item.sedutaCount === 1 ? "a" : "e"}`,
   ].filter(Boolean);
-  return counts.join(" · ") || "Composizione da documentare";
+  return counts.join(" · ");
 }
 
 function CommissionRows({
