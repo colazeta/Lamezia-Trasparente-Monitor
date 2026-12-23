@@ -9,6 +9,8 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
+from luoghi import check_place, registry, review as review_places
+
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "artifacts/lamezia-trasparente/src/data/vivere.json"
 SOURCES = json.loads((HERE / "fonti.json").read_text())
@@ -140,6 +142,7 @@ def validate(data):
             lat, lon = v["point"]
             if not (38.84 < lat < 39.08 and 16.12 < lon < 16.43 and host(v["geoSource"])):
                 raise ValueError(venue)
+        check_place(venue, v)
     for e in data["events"]:
         try:
             if not re.fullmatch(r"[a-z0-9-]+", e["id"]) or e["id"] in ids or identity(e) in seen:
@@ -312,6 +315,38 @@ def scan(data, fetch, today, sources=SOURCES):
     return dict(date=today, sources=results, additions=candidates, review=review, leads=leads)
 
 
+def summary(result, data):
+    """Riepilogo leggibile: prima le novità, poi che cosa resta da leggere."""
+    def line(url, label, note=""):
+        label = re.sub(r"[\[\]<>|`@]", " ", label).strip() or "senza titolo"
+        return f"- [{label}]({url})" + (f" · {note}" if note else "")
+
+    today = result["date"]
+    down = [n for n, s in result["sources"].items() if "error" in s or s.get("warning")]
+    alerts = [x for x in result["leads"] if x["alert"]]
+    others = [x for x in result["leads"] if not x["alert"]]
+    missing = sorted({data["places"][e["place"]]["name"] for e in data["events"]
+                      if (e.get("end") or e["start"])[:10] >= today
+                      and "point" not in data["places"][e["place"]]})
+    out = [f"# Vivere Lamezia · controllo del {today}", "",
+           f"Appuntamenti nuovi: {len(result['additions'])} · Schede da rivedere: {len(result['review'])} · "
+           f"Notizie da leggere: {len(result['leads'])} · "
+           f"Fonti raggiunte: {len(result['sources']) - len(down)} su {len(result['sources'])}"]
+    for title, rows in (
+            ("Nuovi appuntamenti", [line(e["sources"][0], e["title"], f"{e['start']} · {data['places'][e['place']]['name']}")
+                                    for e in result["additions"]]),
+            ("Possibili variazioni", [line(x["url"], x["title"], x["source"]) for x in alerts]
+             + [line(x["url"], x["id"], "cambia " + ", ".join(x["change"])) for x in result["review"] if "change" in x]),
+            ("Da rivedere", [line(x["url"], x.get("title") or x.get("id") or x["url"], x["reason"])
+                             for x in result["review"] if "change" not in x]),
+            ("Notizie da leggere", [line(x["url"], x["title"], x["source"]) for x in others]),
+            ("Sedi senza posizione", ["- " + name for name in missing]),
+            ("Fonti da controllare", ["- " + name for name in down])):
+        if rows:
+            out += ["", "## " + title, ""] + rows
+    return "\n".join(out) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="directory esterna per esito e proposta, senza pubblicazione")
@@ -324,7 +359,9 @@ def main():
         return
     today = datetime.now(ZoneInfo("Europe/Rome")).date().isoformat()
     result = scan(data, Fetch(), today)
+    result["positions"] = review_places(data["places"], registry())
     args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "riepilogo.md").write_text(summary(result, data))
     (args.out / "controlli.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     draft = dict(data, events=sorted(data["events"] + result["additions"], key=lambda e: (e["start"], e["id"])))
     validate(draft)

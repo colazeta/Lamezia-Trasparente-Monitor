@@ -1,6 +1,6 @@
 from unittest import TestCase
 from bs4 import BeautifulSoup
-from agenda import ama, event, host, key, municipal, scan, tip, validate
+from agenda import ama, event, host, key, municipal, scan, summary, tip, validate
 
 
 def html(s):
@@ -90,3 +90,16 @@ class AgendaTests(TestCase):
             validate({"places": PLACES, "events": [e, dict(e, id="bis")]})
         with self.assertRaises(ValueError):
             host("http://example.org")
+
+    def test_summary(self):
+        data = {"places": {"tip": {"name": "Sala", "area": "Nicastro"}}, "events": [
+            event(URL, "Titolo", "Cinema", "tip", "2027-02-06T21:00")]}
+        result = dict(date="2027-01-01", sources={"a": {"links": 1}, "b": {"error": "Timeout"}},
+                      additions=data["events"], review=[dict(url=URL, id="x", change={"start": "1"})],
+                      leads=[dict(source="a", title="[Concerto](x) rinviato", url=URL, alert=True)])
+        body = summary(result, data)
+        self.assertIn("Appuntamenti nuovi: 1 ·", body)
+        self.assertIn("Fonti raggiunte: 1 su 2", body)
+        self.assertIn("- [Concerto (x) rinviato](https://example.org/a) · a", body)
+        self.assertIn("cambia start", body)
+        self.assertIn("## Sedi senza posizione\n\n- Sala", body)
