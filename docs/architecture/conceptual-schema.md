@@ -97,7 +97,7 @@ Procedura, lotto, aggiudicazione, contratto e pagamento hanno granularità diver
 
 ## Regolamenti
 
-Il **regolamento** resta lo stesso mentre le sue **versioni** cambiano. Un atto introduce una versione e la versione rinvia al documento ufficiale da cui è stata letta. Così si può andare dalla norma all’atto e dall’atto alla norma. Le relazioni sono `target` finché la sezione Regolamenti (#2447) non entra in `main`.
+Il **regolamento** resta lo stesso mentre le sue **versioni** cambiano. Un atto introduce una versione e la versione rinvia al documento ufficiale da cui è stata letta. Così si può andare dalla norma all’atto e dall’atto alla norma. La sezione `/regolamenti` applica queste relazioni al solo regolamento TARI. Restano `partial`: gli altri regolamenti mancano e di un atto non risulta pubblicato il testo.
 
 ## Memoria, lingua e tradizioni
 
@@ -114,9 +114,9 @@ flowchart TD
   E --> L
 ```
 
-Natale, Vocabolario, Poesie, Leggende, Grammatica, Calendario e Vivere Lamezia erano classificati con concetti generici. I loro dati contengono già rinvii reciproci e ora il modello li descrive. Dal luogo si passa agli atti e ai progetti, quindi una leggenda e una determina possono riguardare lo stesso quartiere senza confondersi.
+Natale, Vocabolario, Poesie, Leggende, Grammatica, Calendario, Vivere Lamezia, Tracce e Sapori erano classificati con concetti generici. I loro dati contengono già rinvii reciproci e ora il modello li descrive. Dal luogo si passa agli atti e ai progetti, quindi una leggenda e una determina possono riguardare lo stesso quartiere senza confondersi.
 
-Una fonte attesta un racconto o una forma, non l’origine o la diffusione di un’usanza. La testata che pubblica non è l’autore. `public_event` non è un evento di cronaca. `historical_period` e `local_product` attendono le sezioni Tracce (#2449) e Sapori (#2443).
+Una fonte attesta un racconto o una forma, non l’origine o la diffusione di un’usanza. La testata che pubblica non è l’autore. `public_event` non è un evento di cronaca. In `/tracce` un `historical_period` si lega ai luoghi e alle parole; in `/sapori` un `local_product` rinvia al documento che lo descrive. Il territorio di produzione resta `target`: nei dati non è ancora un luogo identificato.
 
 ## Misure, luoghi e contenuti civici
 
