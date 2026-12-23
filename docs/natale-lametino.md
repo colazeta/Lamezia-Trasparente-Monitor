@@ -4,7 +4,7 @@ Sezione pubblica `/natale/`, aperta il 23 dicembre 2026. Racconta le feste dall�
 
 - Testi e fonti: `artifacts/lamezia-trasparente/src/data/natale.ts`
 - Pagina: `artifacts/lamezia-trasparente/src/pages/Natale.tsx`
-- Immagini e video: `artifacts/lamezia-trasparente/src/assets/natale/`
+- Immagini: `artifacts/lamezia-trasparente/src/assets/natale/`
 
 ## Fonti
 
@@ -34,9 +34,9 @@ I testi sono riscritture brevi di articoli della stampa locale, con autore, test
 
 ## Illustrazioni
 
-Le immagini e il video sono originali, disegnati via codice con IA nello stesso stile. La veduta iniziale accosta il castello, San Teodoro, la cattedrale e il corso. È una composizione di fantasia. I due palazzi a sinistra non esistono. L’avviso è nella pagina, sotto «Fonti e illustrazioni».
+Le immagini sono originali, disegnate via codice con IA nello stesso stile. La veduta iniziale accosta il castello, San Teodoro, la cattedrale e il corso. È una composizione di fantasia. I due palazzi a sinistra non esistono. L’avviso è nella pagina, sotto «Fonti e illustrazioni».
 
-Il video parte da solo senza audio, si può fermare e resta fermo quando il dispositivo chiede di ridurre le animazioni.
+La veduta iniziale è composta da livelli WebP mossi via CSS (luci, mezzi, primo piano, neve). Non usare un file video: `scripts/archivio_sedute/guard.py` blocca ogni file audio o video nel sito distribuito, a tutela delle registrazioni delle sedute. L’animazione si può fermare e resta ferma quando il dispositivo chiede di ridurre il movimento.
 
 ## Aggiornare la sezione
 

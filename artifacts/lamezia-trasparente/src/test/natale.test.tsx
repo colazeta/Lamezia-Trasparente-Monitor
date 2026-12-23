@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { canti, giorni, pastorali, piatti } from "@/data/natale";
 import calendario from "@/data/calendario.json";
 import vivere from "@/data/vivere.json";
@@ -43,11 +43,20 @@ it("mostra giorni, piatti e canti con un’illustrazione per scheda", () => {
   expect(screen.getByRole("heading", { level: 1 }).textContent).toContain(
     "Natale lametino",
   );
-  expect(screen.getAllByRole("img")).toHaveLength(cards.length);
+  // Una per scheda più la veduta iniziale. I livelli animati sono decorativi.
+  expect(screen.getAllByRole("img")).toHaveLength(cards.length + 1);
   for (const image of screen.getAllByRole("img")) {
     expect(image.getAttribute("src")).toBeTruthy();
     expect(image.getAttribute("alt")).toBeTruthy();
   }
   expect(screen.getByText(/realizzate con IA/)).toBeTruthy();
-  expect(screen.getByRole("button").textContent).toBe("Avvia l’animazione");
+});
+
+it("permette di fermare e riavviare l’animazione", () => {
+  render(<Natale />);
+  const button = screen.getByRole("button");
+  expect(button.textContent).toBe("Ferma l’animazione");
+  fireEvent.click(button);
+  expect(button.textContent).toBe("Avvia l’animazione");
+  expect(document.querySelector('.na-scene[data-paused="true"]')).toBeTruthy();
 });

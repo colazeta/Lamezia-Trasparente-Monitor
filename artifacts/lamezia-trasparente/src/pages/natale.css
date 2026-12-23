@@ -53,6 +53,7 @@
 .na-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
   background: var(--night);
   color: var(--cream);
   border-radius: 20px;
@@ -60,16 +61,95 @@
 }
 .na-scene {
   position: relative;
-  margin: 0;
+  overflow: hidden;
   order: 2;
-}
-.na-scene video {
-  display: block;
-  width: 100%;
-  height: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: bottom;
+  container-type: inline-size;
+}
+.na-scene > img,
+.na-snow {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  max-width: none;
+}
+.na-lights {
+  animation: na-glow 2.4s ease-in-out infinite alternate;
+}
+.na-lights-late {
+  animation-delay: -2.4s;
+}
+.na-scene > .na-front {
+  top: 74.07%;
+}
+/* I mezzi passano dietro alle figure in primo piano. */
+.na-scene > .na-car {
+  top: 70.67%;
+  width: 57.4%;
+  animation: na-leftwards 14s linear infinite;
+}
+.na-scene > .na-car-late {
+  top: 71.3%;
+  animation-delay: -7.6s;
+}
+.na-scene > .na-vespa {
+  top: 69.6%;
+  width: 42.6%;
+  animation: na-rightwards 14s linear -9s infinite;
+}
+.na-snow {
+  inset: -240px 0 0;
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff6dc 0 1.2px, transparent 2px),
+    radial-gradient(circle at 78% 9%, #fff6dc 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 44% 41%, #fff6dc 0 1px, transparent 1.8px),
+    radial-gradient(circle at 91% 57%, #fff6dc 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 27% 72%, #fff6dc 0 1.7px, transparent 2.5px),
+    radial-gradient(circle at 63% 88%, #fff6dc 0 1.1px, transparent 1.9px);
+  background-size: 190px 240px;
+  opacity: 0.85;
+  animation: na-fall 15s linear infinite;
+}
+.na-snow-near {
+  background-image:
+    radial-gradient(circle at 22% 31%, rgb(255 246 220 / 80%) 0 1.8px, transparent 5px),
+    radial-gradient(circle at 81% 76%, rgb(255 246 220 / 70%) 0 2.2px, transparent 6px);
+  background-size: 260px 240px;
+  animation-duration: 8s;
+}
+.na-scene[data-paused="true"] :is(img, .na-snow) {
+  animation-play-state: paused;
+}
+@keyframes na-glow {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@keyframes na-leftwards {
+  from {
+    transform: translateX(102cqw);
+  }
+  to {
+    transform: translateX(-60cqw);
+  }
+}
+@keyframes na-rightwards {
+  from {
+    transform: translateX(-45cqw);
+  }
+  to {
+    transform: translateX(102cqw);
+  }
+}
+@keyframes na-fall {
+  to {
+    transform: translateY(240px);
+  }
 }
 .na-scene button {
   position: absolute;

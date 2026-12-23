@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import {
   canti,
@@ -9,8 +9,6 @@ import {
   type Fonte,
   type Rimando,
 } from "@/data/natale";
-import scena from "@/assets/natale/scena.mp4";
-import poster from "@/assets/natale/scena.webp";
 import "./natale.css";
 
 const images = import.meta.glob<string>("../assets/natale/*.webp", {
@@ -63,38 +61,32 @@ function References({
   );
 }
 
+function Layer({ name, className }: { name: string; className: string }) {
+  return <img className={className} src={imageOf(name)} alt="" />;
+}
+
+/** Livelli fermi mossi via CSS. Il sito non pubblica file audio o video. */
 function Scene() {
-  const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    const reduced = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (!reduced) void video.current?.play?.()?.catch(() => undefined);
-  }, []);
-  function toggle() {
-    const element = video.current;
-    if (!element) return;
-    if (element.paused) void element.play()?.catch(() => undefined);
-    else element.pause();
-  }
+  const [playing, setPlaying] = useState(
+    () => !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  );
   return (
-    <figure className="na-scene">
-      <video
-        ref={video}
-        src={scena}
-        poster={poster}
-        width={720}
-        height={1280}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-label="Illustrazione animata di Nicastro a Natale, con il castello, il rione San Teodoro, la cattedrale, gli zampognari e le pacchiane sotto la neve"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
+    <div className="na-scene" data-paused={!playing}>
+      <img
+        src={imageOf("scena")}
+        width={1080}
+        height={1350}
+        alt="Nicastro a Natale in un’illustrazione, con il castello, il rione San Teodoro e la cattedrale. In piazza ci sono l’albero, gli zampognari e le pacchiane sotto la neve."
       />
-      <button type="button" onClick={toggle}>
+      <Layer name="luci-a" className="na-lights" />
+      <Layer name="luci-b" className="na-lights na-lights-late" />
+      <Layer name="vespa" className="na-vespa" />
+      <Layer name="auto-rossa" className="na-car" />
+      <Layer name="auto-verde" className="na-car na-car-late" />
+      <Layer name="primo-piano" className="na-front" />
+      <span className="na-snow" aria-hidden />
+      <span className="na-snow na-snow-near" aria-hidden />
+      <button type="button" onClick={() => setPlaying(!playing)}>
         {playing ? (
           <Pause size={18} aria-hidden />
         ) : (
@@ -104,7 +96,7 @@ function Scene() {
           {playing ? "Ferma l’animazione" : "Avvia l’animazione"}
         </span>
       </button>
-    </figure>
+    </div>
   );
 }
 
