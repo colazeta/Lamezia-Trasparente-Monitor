@@ -22,7 +22,7 @@ REGISTRY = ROOT / "data/raw/geo/anncsu_lamezia_indirizzario_20260602.csv"
 PRECISION = ("sede", "piazza", "strada", "zona")
 # Centro e raggio in metri entro cui deve cadere una sede del quartiere.
 AREAS = {
-    "Nicastro": (38.9740, 16.3180, 1900),
+    "Nicastro": (38.9740, 16.3180, 2300),
     "Sambiase": (38.9668, 16.2825, 1300),
     "Sant’Eufemia": (38.9202, 16.2525, 1500),
     "Sant’Eufemia Vetere": (38.9360, 16.2360, 1200),

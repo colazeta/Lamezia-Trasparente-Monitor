@@ -331,6 +331,17 @@
       ],
       "precision": "strada",
       "geoSource": "https://www.openstreetmap.org/way/263121975"
+    },
+    "raffaele": {
+      "name": "Parrocchia San Raffaele Arcangelo",
+      "area": "Nicastro",
+      "address": "Via del Progresso",
+      "point": [
+        38.956438,
+        16.327813
+      ],
+      "precision": "sede",
+      "geoSource": "https://gcatholic.org/churches/italia/70295"
     }
   },
   "events": [
@@ -1193,6 +1204,20 @@
       "end": "2026-12-26T20:30"
     },
     {
+      "id": "gara-natale-27",
+      "title": "La gara di Natale",
+      "category": "Sport",
+      "place": "numistrano",
+      "start": "2026-12-27",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/eventi/lamezia-su-corso-numistrano-la-terza-edizione-de-la-gara-di-natale-il-27-dicembre.html",
+        "https://www.lameziainforma.it/istituzione/2026/12/11/stanzati-5-000-euro-in-contributi-a-valere-sul-bilancio-comunale-per-le-tre-giornate-natalizie-di-sport/70790/"
+      ],
+      "checked": "2026-12-23",
+      "note": "Terza edizione, organizzata dal Violetta Club."
+    },
+    {
       "id": "mulino-festa27",
       "title": "Mulino in festa",
       "category": "Tradizioni",
@@ -1347,6 +1372,18 @@
       ],
       "checked": "2026-12-19",
       "series": "Color Fest"
+    },
+    {
+      "id": "50cbd4a24cf320e1",
+      "title": "L’anno nuovo che non arriva",
+      "category": "Cinema",
+      "place": "chiostro",
+      "start": "2026-12-27T21:00",
+      "cost": "unknown",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/l-anno-nuovo-che-non-arriva"
+      ],
+      "checked": "2026-12-23"
     },
     {
       "id": "f61df5e50b41477b",
@@ -1630,6 +1667,32 @@
       "note": "Con il personale del museo. Verifica la tariffa d’ingresso."
     },
     {
+      "id": "50aab594540b2b62",
+      "title": "Era meglio domani",
+      "category": "Cinema",
+      "place": "chiostro",
+      "start": "2026-12-30T21:00",
+      "cost": "unknown",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/era-meglio-domani"
+      ],
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "capodanno-radio2-31",
+      "title": "Capodanno con Tony Effe, Anna Tatangelo e Luigi Strangis",
+      "category": "Musica",
+      "place": "numistrano",
+      "start": "2026-12-31",
+      "cost": "unknown",
+      "sources": [
+        "https://calabriastraordinaria.it/en/events/new-years-eve-minute-by-minute",
+        "https://www.lametino.it/ultimora/lamezia-il-29-dicembre-samurai-jay-e-il-30-dicembre-bresh-confermata-presenza-di-tony-effe.html"
+      ],
+      "checked": "2026-12-23",
+      "note": "Dalle 23 collegamento in diretta con Rai Radio2."
+    },
+    {
       "id": "mulino-festa31",
       "title": "Mulino in festa",
       "category": "Tradizioni",
@@ -1752,6 +1815,19 @@
       "reservation": "Prenotazione obbligatoria"
     },
     {
+      "id": "concerto-dicembre-3",
+      "title": "Concerto del 3 gennaio",
+      "category": "Musica",
+      "place": "dicembre",
+      "start": "2027-01-03",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/ultimora/lamezia-il-comune-annuncia-un-altro-concerto-appuntamento-il-3-gennaio-in-piazza-5-dicembre.html"
+      ],
+      "checked": "2026-12-23",
+      "note": "Annunciato dal Comune nel programma di Natale."
+    },
+    {
       "id": "mulino-festa3",
       "title": "Mulino in festa",
       "category": "Tradizioni",
@@ -1795,6 +1871,18 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "690ff90173bf34d5",
+      "title": "Bugonia",
+      "category": "Cinema",
+      "place": "chiostro",
+      "start": "2027-01-03T21:00",
+      "cost": "unknown",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/bugonia"
+      ],
+      "checked": "2026-12-23"
     },
     {
       "id": "mulino-bosco4",
@@ -1855,6 +1943,19 @@
       "family": true,
       "note": "Navetta dall’area mercatale G. Lucchino.",
       "end": "2027-01-06T20:30"
+    },
+    {
+      "id": "presepe-raffaele-6",
+      "title": "Presepe vivente · Un Natale che scomoda",
+      "category": "Tradizioni",
+      "place": "raffaele",
+      "start": "2027-01-06T18:00",
+      "end": "2027-01-06T20:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziainforma.it/religione/2026/12/23/terza-edizione-del-presepe-vivente-nella-parrocchia-san-raffaele-arcangelo/71057/"
+      ],
+      "checked": "2026-12-23"
     },
     {
       "id": "adoremus-6",

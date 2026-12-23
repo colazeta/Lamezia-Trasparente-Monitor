@@ -1,10 +1,13 @@
 import agenda from "../data/vivere.json";
 
+/** How far the point can be trusted: the venue, its square, its street or only the area. */
+export type Precision = "sede" | "piazza" | "strada" | "zona";
 export interface EventPlace {
   name: string;
   area: string;
   address?: string;
   point?: [number, number];
+  precision?: Precision;
   geoSource?: string;
 }
 export interface Appointment {
@@ -25,6 +28,24 @@ export interface Appointment {
   status?: "cancelled" | "postponed" | "soldout" | "changed" | "scheduled";
 }
 export const places = agenda.places as unknown as Record<string, EventPlace>;
+export const approximate = (p: EventPlace) =>
+  p.precision === "strada" || p.precision === "zona";
+/** Two rooms of one building share a point, so they are found together. */
+export const sameSpot = (a: string, b: string) =>
+  a === b ||
+  (places[a]?.point !== undefined &&
+    places[a].point?.join() === places[b]?.point?.join());
+/** A venue opens on its own point. Otherwise its name and address are safer. */
+export function directionsTo(p: EventPlace) {
+  const destination =
+    p.precision === "sede" && p.point
+      ? p.point.join(",")
+      : [p.name, p.address, "Lamezia Terme"].filter(Boolean).join(", ");
+  return (
+    "https://www.google.com/maps/dir/?api=1&destination=" +
+    encodeURIComponent(destination)
+  );
+}
 export const events = agenda.events as Appointment[];
 export const categories = [...new Set(events.map((e) => e.category))].sort();
 export const areas = [
@@ -105,6 +126,8 @@ export const endsOn = (e: Appointment) => (e.end ?? e.start).slice(0, 10);
 export function ended(e: Appointment, now: string) {
   return e.end?.includes("T") ? e.end <= now : endsOn(e) < now.slice(0, 10);
 }
+/** Open on more than one day, such as an exhibition. */
+export const lasting = (e: Appointment) => endsOn(e) !== e.start.slice(0, 10);
 export const available = (e: Appointment) =>
   e.status !== "cancelled" && e.status !== "postponed";
 export interface Filters {
@@ -150,7 +173,7 @@ export function selectEvents(
       (f.free && e.cost !== "free") ||
       (f.family && !e.family) ||
       (f.category && e.category !== f.category) ||
-      (f.venue && f.venue !== e.place) ||
+      (f.venue && !sameSpot(f.venue, e.place)) ||
       (f.area && p.area !== f.area)
     )
       return false;
@@ -174,6 +197,37 @@ export function selectEvents(
   });
   return !f.day && f.period === "past" ? out.reverse() : out;
 }
+export interface Row {
+  event: Appointment;
+  others: Appointment[];
+}
+/** The same activity on three or more dates takes one row, at its first date. */
+export function foldRepeats(items: Appointment[]): Row[] {
+  const key = (e: Appointment) => clean(e.title) + "|" + e.place;
+  const dates = new Map<string, Appointment[]>();
+  for (const e of items)
+    if (!lasting(e)) dates.set(key(e), [...(dates.get(key(e)) ?? []), e]);
+  return items.flatMap((event): Row[] => {
+    const all = dates.get(key(event)) ?? [];
+    if (lasting(event) || all.length < 3) return [{ event, others: [] }];
+    return all[0] === event ? [{ event, others: all.slice(1) }] : [];
+  });
+}
+/** Joins the points that would overlap on screen. */
+export function joinNear<T extends { x: number; y: number }>(
+  points: T[],
+  distance: number,
+) {
+  const groups: { x: number; y: number; members: T[] }[] = [];
+  for (const p of points) {
+    const near = groups.find(
+      (g) => Math.hypot(g.x - p.x, g.y - p.y) < distance,
+    );
+    if (near) near.members.push(p);
+    else groups.push({ x: p.x, y: p.y, members: [p] });
+  }
+  return groups;
+}
 export function sourceName(link: string) {
   const key = new URL(link).hostname.replace(/^www\./, "");
   return (
@@ -185,6 +239,8 @@ export function sourceName(link: string) {
         "lametino.it": "il Lametino",
         "lameziaterme.it": "LameziaTerme.it",
         "corrieredilamezia.it": "Corriere di Lamezia",
+        "lameziainforma.it": "LameziaInforma",
+        "calabriastraordinaria.it": "Calabria Straordinaria",
       } as Record<string, string>
     )[key] ?? key
   );
@@ -234,6 +290,7 @@ export function calendarFile(e: Appointment, now = new Date()) {
       escapeIcs(
         [p.name, p.address, "Lamezia Terme"].filter(Boolean).join(", "),
       ),
+    p.precision === "sede" && p.point ? "GEO:" + p.point.join(";") : "",
     timed ? "DTSTART:" + utc(e.start) : "DTSTART;VALUE=DATE:" + asDay(e.start),
     e.end
       ? timed
