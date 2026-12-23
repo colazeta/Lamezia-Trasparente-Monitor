@@ -2299,23 +2299,23 @@ const PnrrCard = memo(function PnrrCard({
                 </section>
               )}
 
-              <section
-                className="rounded-xl border border-border/70 bg-card p-4"
-                aria-labelledby={`pnrr-acts-${project.id}`}
-              >
-                <h4
-                  id={`pnrr-acts-${project.id}`}
-                  className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+              {asApiList<PnrrViewProject["documents"][number]>(
+                project.documents,
+              ).length > 0 && (
+                <section
+                  className="rounded-xl border border-border/70 bg-card p-4"
+                  aria-labelledby={`pnrr-acts-${project.id}`}
                 >
-                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                  Atti Albo Pretorio importati per CUP
-                  <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
-                    {project.documentsCount}
-                  </span>
-                </h4>
-                {asApiList<PnrrViewProject["documents"][number]>(
-                  project.documents,
-                ).length > 0 ? (
+                  <h4
+                    id={`pnrr-acts-${project.id}`}
+                    className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+                  >
+                    <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                    Atti Albo Pretorio importati per CUP
+                    <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
+                      {project.documentsCount}
+                    </span>
+                  </h4>
                   <div className="space-y-2">
                     {asApiList<PnrrViewProject["documents"][number]>(
                       project.documents,
@@ -2348,12 +2348,8 @@ const PnrrCard = memo(function PnrrCard({
                       </div>
                     ))}
                   </div>
-                ) : (
-                  <p className="text-sm text-muted-foreground">
-                    Consulta anche la cronologia e i contratti.
-                  </p>
-                )}
-              </section>
+                </section>
+              )}
 
               {!!project.linkedContracts?.length && (
                 <LinkedContractsSection project={project} />
@@ -2379,6 +2375,7 @@ function ProjectEvidenceTimeline({
   );
   const visibleEvents = timeline?.events.slice(0, 8) ?? [];
   const remainingEvents = timeline?.events.slice(8) ?? [];
+  if (timeline && !timeline.events.length) return null;
 
   return (
     <section
@@ -2404,36 +2401,24 @@ function ProjectEvidenceTimeline({
         </div>
       </div>
 
-      {timeline &&
-        visibleEvents.length > 0 && (
-          <div className="mt-4">
-            <EvidenceTimelineList events={visibleEvents} />
-            {remainingEvents.length > 0 && (
-              <details className="group/timeline mt-3 border-t border-border/60 pt-3">
-                <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-primary marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <ChevronDown
-                    className="h-4 w-4 transition-transform group-open/timeline:rotate-180"
-                    aria-hidden="true"
-                  />
-                  Mostra altri {remainingEvents.length} eventi datati
-                </summary>
-                <div className="mt-3">
-                  <EvidenceTimelineList events={remainingEvents} />
-                </div>
-              </details>
-            )}
-          </div>
-        )}
-
-      {timeline && timeline.undatedEvidenceCount > 0 && (
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          {timeline.undatedEvidenceCount}{" "}
-          {timeline.undatedEvidenceCount === 1
-            ? "documento privo"
-            : "documenti privi"}{" "}
-          di una data sufficientemente precisa restano consultabili
-          nell'archivio documentale, ma non vengono ordinati nella cronologia.
-        </p>
+      {visibleEvents.length > 0 && (
+        <div className="mt-4">
+          <EvidenceTimelineList events={visibleEvents} />
+          {remainingEvents.length > 0 && (
+            <details className="group/timeline mt-3 border-t border-border/60 pt-3">
+              <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-primary marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <ChevronDown
+                  className="h-4 w-4 transition-transform group-open/timeline:rotate-180"
+                  aria-hidden="true"
+                />
+                Mostra altri {remainingEvents.length} eventi datati
+              </summary>
+              <div className="mt-3">
+                <EvidenceTimelineList events={remainingEvents} />
+              </div>
+            </details>
+          )}
+        </div>
       )}
     </section>
   );
