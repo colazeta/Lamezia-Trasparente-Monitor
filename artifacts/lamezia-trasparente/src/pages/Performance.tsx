@@ -104,10 +104,8 @@ export function Performance() {
               Dai dati pubblicati ai risultati verificabili
             </h1>
             <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
-              Questa sezione non assegna un voto al Comune. Organizza gli
-              indicatori disponibili e rende esplicito quanto è possibile
-              verificare, distinguendo i dati di contesto dalla catena
-              documentale tra obiettivi, target, risultati ed evidenze.
+              Che cosa si può verificare oggi su obiettivi e risultati. Questa
+              sezione non assegna un voto al Comune.
             </p>
           </div>
           <div className="rounded-xl border border-card-border bg-muted/30 p-4 text-sm">
@@ -136,9 +134,8 @@ export function Performance() {
             </h2>
           </div>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            I conteggi sono calcolati sul corpus effettivamente restituito dalla
-            sezione. Non rappresentano una valutazione della qualità
-            amministrativa.
+            Contiamo gli indicatori pubblicati qui. Non valutano la qualità
+            dell’amministrazione.
           </p>
         </div>
 
@@ -156,25 +153,25 @@ export function Performance() {
               icon={Database}
               value={coverage.total}
               label="Indicatori censiti"
-              note="Corpus disponibile"
+              note="Indicatori in elenco"
             />
             <MetricCard
               icon={CheckCircle2}
               value={coverage.withLatestValue}
               label="Con valore pubblicato"
-              note={`${coveragePercentage(coverage.withLatestValue, coverage.total)}% del corpus`}
+              note={`${coveragePercentage(coverage.withLatestValue, coverage.total)}% degli indicatori`}
             />
             <MetricCard
               icon={TrendingUp}
               value={coverage.withRecentSeries}
               label="Con serie recente"
-              note={`${coveragePercentage(coverage.withRecentSeries, coverage.total)}% del corpus`}
+              note={`${coveragePercentage(coverage.withRecentSeries, coverage.total)}% degli indicatori`}
             />
             <MetricCard
               icon={FileText}
               value={coverage.withSource}
               label="Con fonte dichiarata"
-              note={`${coveragePercentage(coverage.withSource, coverage.total)}% del corpus`}
+              note={`${coveragePercentage(coverage.withSource, coverage.total)}% degli indicatori`}
             />
           </div>
         )}
@@ -200,11 +197,8 @@ export function Performance() {
                 La catena documentale della performance
               </h2>
               <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-                La catena combina due corpus distinti: gli indicatori già
-                pubblicati e il nuovo registro delle fonti amministrative. Un
-                passaggio è disponibile solo quando esiste evidenza verificata
-                per quel livello; la sola esistenza del documento non completa
-                automaticamente obiettivi o target.
+                Un passaggio risulta disponibile solo con una prova verificata:
+                avere il documento non basta.
               </p>
             </div>
           </div>
@@ -281,10 +275,8 @@ export function Performance() {
           <div>
             <p className="font-display font-bold">Regola di lettura</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Un indicatore territoriale o di contesto può essere informativo,
-              ma non dimostra da solo il raggiungimento di un obiettivo del
-              Comune. Allo stesso modo, una pagina istituzionale OIV documenta
-              il presidio di valutazione, non una specifica validazione annuale.
+              Un indicatore di contesto non dimostra da solo un obiettivo
+              raggiunto. La pagina dell’OIV non è una validazione annuale.
             </p>
           </div>
           <Link
@@ -310,12 +302,11 @@ export function Performance() {
               id="measurement-coverage-heading"
               className="mt-1 text-2xl font-display font-bold tracking-tight"
             >
-              Quanto è leggibile il corpus degli indicatori?
+              Quanto sono completi gli indicatori?
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Queste barre riguardano esclusivamente il corpus degli indicatori.
-              La copertura documentale di obiettivi e validazioni è mostrata
-              separatamente nel registro delle fonti.
+              Solo gli indicatori. Obiettivi e validazioni sono nel registro
+              delle fonti.
             </p>
           </div>
           <div className="space-y-4">

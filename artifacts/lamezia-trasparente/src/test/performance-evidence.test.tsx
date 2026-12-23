@@ -105,7 +105,7 @@ describe("Performance evidence-first landing", () => {
     expect(screen.getByText("3 risultati collegati")).toBeInTheDocument();
     expect(screen.getAllByText("Da acquisire").length).toBeGreaterThanOrEqual(2);
     expect(
-      screen.getByText(/non dimostra da solo il raggiungimento di un obiettivo/i),
+      screen.getByText(/non dimostra da solo un obiettivo raggiunto/i),
     ).toBeInTheDocument();
   });
 
@@ -116,7 +116,7 @@ describe("Performance evidence-first landing", () => {
       screen.getByRole("heading", { name: "Le fonti prima degli obiettivi" }),
     ).toBeInTheDocument();
     expect(screen.getAllByText("Metadati verificati")).toHaveLength(5);
-    expect(screen.getAllByText("Estrazione pending")).toHaveLength(5);
+    expect(screen.getAllByText("Obiettivi da estrarre")).toHaveLength(5);
     expect(screen.getByText("PDF indicizzato · pagine verificate")).toBeInTheDocument();
     expect(screen.getByText("Estrazione verificata")).toBeInTheDocument();
     expect(metricValue("Obiettivi verificati").getByText("3")).toBeInTheDocument();
@@ -128,7 +128,7 @@ describe("Performance evidence-first landing", () => {
         name: "Inclusione ed accessibilità dell'Amministrazione",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/I campi non acquisiti restano null/i)).toBeInTheDocument();
+    expect(screen.getByText(/I campi mancanti restano vuoti/i)).toBeInTheDocument();
   });
 
   it("renders the derived phase progress without presenting it as OIV validation", () => {

@@ -118,8 +118,8 @@ function OrganicoComunale() {
         .
       </p>
       <p>
-        È un dato complessivo del Comune. Non indica il personale oggi in
-        servizio, la disponibilità nei singoli uffici o i bandi aperti.
+        È il totale del Comune. Non indica il personale oggi in servizio, i
+        posti nei singoli uffici o i bandi aperti.
       </p>
       <a href={source.url}>
         Consulta l’allegato {source.annex} sull’Albo comunale
@@ -149,8 +149,7 @@ function HiringPlan() {
       </p>
       <p>
         Sono posti programmati, non bandi aperti o assunzioni concluse. Non
-        indicano quante persone sono in servizio e non alimentano gli indicatori
-        dimostrativi qui sotto.
+        alimentano gli indicatori dimostrativi qui sotto.
       </p>
       <div className="work-links">
         <a href={dotazioneComunale.source.url}>
@@ -243,9 +242,8 @@ function SampleStaffing() {
     <section aria-label="Sintesi degli indicatori" className="work-block">
       <h2>Dataset dimostrativo</h2>
       <p>
-        La simulazione per area usa dati di esempio, separati dai dati comunali.
-        Gli indicatori sono segnali di monitoraggio aggregato e non valutano
-        produttività individuale, responsabilità personali o correttezza degli
+        Simulazione con dati di esempio, non comunali. Gli indicatori sono
+        aggregati: non valutano persone, responsabilità o correttezza degli
         uffici.
       </p>
       <details className="work-fold">

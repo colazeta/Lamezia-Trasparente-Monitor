@@ -61,7 +61,7 @@ function formatDateRange(
   }
   if (startDate) return `dal ${formatDate(startDate)}`;
   if (endDate) return `fino al ${formatDate(endDate)}`;
-  return "Periodo da documentare";
+  return null;
 }
 
 function formatAmount(value: number | null | undefined) {
@@ -252,12 +252,12 @@ export function AmministratoreDetail() {
                   </span>
                 )}
               </div>
-              <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-                <CalendarClock className="h-4 w-4" aria-hidden="true" />
-                {civilDayKey(official.appointmentDate)
-                  ? `Inizio incarico · ${formatDate(official.appointmentDate)}`
-                  : "Data di inizio da documentare"}
-              </div>
+              {civilDayKey(official.appointmentDate) && (
+                <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+                  <CalendarClock className="h-4 w-4" aria-hidden="true" />
+                  Inizio incarico · {formatDate(official.appointmentDate)}
+                </div>
+              )}
             </div>
           </header>
 

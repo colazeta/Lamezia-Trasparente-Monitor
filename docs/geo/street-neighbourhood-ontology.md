@@ -50,6 +50,12 @@ L’indice `streetAreas` in `/data/atlante-civico.json` mantiene risoluzione per
 
 Per i casi residui servono tratti stradali ufficiali identificati e delimitazioni o raccordi documentati del Comune. Vedere lo [schema di richiesta al SIT](richiesta-raccordo-stradario-quartieri.md).
 
+## Tipi di luogo e modello generale · revisione del 23 dicembre 2026
+
+Ogni luogo pubblicato nel grafo ha almeno un tipo specifico oltre a `lt:PlaceIdentity`. `lt:Building` riguarda edifici, complessi e sedi. `lt:NamedArea` riguarda parchi, corsi d’acqua, cimiteri, piste ciclabili, località e aree di intervento. Nessuno dei due prova proprietà, uso attuale o perimetro.
+
+Questo vocabolario è un modulo del [modello concettuale](../architecture/conceptual-schema.md#luoghi). Una nuova classe in `territory.ttl` va assegnata a un concetto in `modules`, dentro `architecture/data-domain-registry.v1.json`. Senza assegnazione il controllo architetturale si ferma.
+
 ## Identità geografiche e citazioni negli articoli · edizione del 19 dicembre 2026
 
 Il collegamento stabile è l’identificativo del luogo, per esempio `quartiere:timpone`, `anncsu:1245701` o `comune:079160`. Per aprire la scheda si usa `/temi?luogo=` seguito dall’identificativo codificato. A parità di nome si tengono separati i codici di Piazza Stocco, Via Calia e Contrada Annunziata. Il riconoscimento automatico si astiene quando più luoghi hanno la stessa priorità.
@@ -73,6 +79,8 @@ Ogni elemento di `placeLinks` ha origine, destinazione, tipo e fonte. Il grafo J
 | pointSection, pointSheet | 3 + 3 | Posizione di un punto rappresentativo, senza inferenza sull’intero fabbricato |
 | statistical, cadastralName | 2 + 3 | Raccordo di consultazione o corrispondenza del nome |
 | formerName | 2 | Denominazione storica condivisa da due plessi |
+| register | 269 | Voce dello stradario comunale senza un’area documentata |
+| gazetteer | 40 | Altro luogo del repertorio senza un’area documentata |
 
 Solo le prime quattro righe generano anche `dct:isPartOf` e `dct:hasPart`. Le 20 località dichiarate nello stradario sono già in `streetAreas`. Il percorso analitico esistente usa `contextId` per quelle voci e per Nicastro e Sambiase. I 21 rimandi a strade precedentemente espressi come contenimento diventano riferimenti alla via. Una nuova via collegata a un edificio non estende automaticamente le serie storiche. Il Comune consente di raggiungere i record classificati di ambito comunale. Non è attribuito a ogni atto pubblicato dall’ente.
 
@@ -89,6 +97,12 @@ A ogni esecuzione di `pnpm --filter @workspace/lamezia-trasparente run atlante` 
 `articlePlaces` riutilizza il riconoscimento dei luoghi soltanto sul titolo pubblico degli articoli già esaminati per le sedute. Esclude esempi dimostrativi, indirizzi web non pubblici, contesti privati e titoli discordanti per lo stesso indirizzo web. La deduplicazione avviene per indirizzo web esatto e conserva i rimandi a tutte le sedute. Il titolo e il collegamento provengono dall’archivio editoriale esistente. Nessun testo integrale viene acquisito. Il grado di certezza riguarda il riconoscimento del toponimo. Un titolo può citare la sede della riunione.
 
 L’edizione comprende 162 articoli distinti, 34 con 36 menzioni. Il piccolo indice `/data/atlante-civico.articoli.json` permette alle rassegne di collegarsi ai luoghi senza caricare l’intero grafo. L’interfaccia controlla anche il titolo prima di mostrare il collegamento. In caso di aggiornamento o ritiro rigenerare e distribuire insieme le quattro proiezioni. Nell’indice principale `articleIndex` è separato dagli atti. Il grafo espone `schema:mentions`, `lt:mentionedInHeadline` e la relativa evidenza. La citazione non si trasmette ai luoghi sovraordinati, agli altri articoli o ai punti all’ordine del giorno.
+
+### Luoghi senza un’area documentata
+
+Dal 23 dicembre 2026 ogni luogo raggiunge il Comune. Prima 309 gruppi erano separati fra loro. I legami `register` e `gazetteer` dicono soltanto quale repertorio registra il nome. Non sono appartenenze, non entrano in `dct:isPartOf` e non modificano menzioni o indicatori. Riguardano anche corsi d’acqua e strade provinciali che possono superare i confini comunali.
+
+La scheda del Comune elenca queste voci e fa da coda di lavoro per la [#2358](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2358). Quando una fonte documenta l’area, il legame generico scompare alla generazione successiva.
 
 ## Altri archivi · revisione [#2355](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2355)
 

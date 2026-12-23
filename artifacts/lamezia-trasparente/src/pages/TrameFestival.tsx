@@ -179,10 +179,8 @@ export function TrameFestival() {
           Filtro editoriale prima della pubblicazione
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Formule generiche come "serve piu legalita", "bisogna fare rete" o
-          "la cultura e importante" restano escluse se non sono accompagnate da
-          analisi concreta, meccanismo causale, proposta operativa o riferimento
-          territoriale verificabile.
+          Restano fuori le frasi generiche, se non portano un’analisi, una
+          proposta o un riferimento verificabile al territorio.
         </p>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {trameFestivalQualityCriteria.map((criterion) => (

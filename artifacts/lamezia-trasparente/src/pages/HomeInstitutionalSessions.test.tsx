@@ -111,16 +111,14 @@ describe("HomeInstitutionalSessions", () => {
   });
   it("keeps uncertainty beside the record without operational counts", () => {
     render(<HomeInstitutionalSessions now={afterLastNotice} />);
-    expect(screen.getByText(/Data da verificare/)).toBeInTheDocument();
     expect(screen.getByText(/Seduta sospesa/)).toBeInTheDocument();
+    expect(screen.getByText("Solo fonti editoriali")).toBeInTheDocument();
     expect(
-      screen.getByText(
-        /Solo fonti editoriali\. Convocazione ufficiale non acquisita/,
-      ),
+      screen.getByText(/non prova che la seduta si sia svolta/),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/non calendario delle prossime sedute/),
-    ).toBeInTheDocument();
+      screen.queryByText(/da verificare|non verificat/i),
+    ).not.toBeInTheDocument();
     expect(screen.queryByText(/articoli ·/)).not.toBeInTheDocument();
   });
 });
@@ -226,7 +224,7 @@ describe("HomeUpcomingSessions", () => {
         .closest("a"),
     ).toHaveAttribute("href", `/convocazioni/${firstId}`);
     expect(
-      within(region).getByText(/La convocazione non prova lo svolgimento/),
+      within(region).getByText("Possono mancare altre date o variazioni."),
     ).toBeInTheDocument();
   });
 
@@ -273,16 +271,9 @@ describe("HomeUpcomingSessions", () => {
   });
 
   it("does not turn an empty source result into a claim of no scheduled meetings", () => {
-    render(<HomeUpcomingSessions records={[]} now={now} />);
-    expect(
-      screen.getByText(
-        /Questo non significa che non siano previste altre sedute/,
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", {
-        name: "Consulta l’archivio delle convocazioni",
-      }),
-    ).toHaveAttribute("href", "/convocazioni");
+    const { container } = render(
+      <HomeUpcomingSessions records={[]} now={now} />,
+    );
+    expect(container).toBeEmptyDOMElement();
   });
 });

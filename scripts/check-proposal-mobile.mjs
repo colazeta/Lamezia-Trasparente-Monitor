@@ -472,15 +472,16 @@ try {
   await until("Archive search is visible without scrolling or opening a menu", () => run(`
     const input = document.querySelector(arguments[0]);
     const box = input?.getBoundingClientRect();
+    // The section exists only while there are upcoming meetings to show.
+    const upcoming = document.querySelector('#prossime-convocazioni');
     return Boolean(box && box.top >= 0 && box.bottom <= innerHeight &&
-      document.querySelector('#prossime-convocazioni') &&
-      input.compareDocumentPosition(document.querySelector('#prossime-convocazioni')) &
-        Node.DOCUMENT_POSITION_FOLLOWING);
+      (!upcoming || input.compareDocumentPosition(upcoming) &
+        Node.DOCUMENT_POSITION_FOLLOWING));
   `, [sessionsInput]));
   await checkLayout(sessionsInput);
   await until("The independent archive stays searchable without presenting dead supplemental filters", () => run(`
-    const fallback = document.querySelector("#convocazioni-elenco");
-    return fallback?.innerText.includes("Puoi continuare a cercare nelle schede dell’archivio qui sopra") &&
+    return document.querySelector("#archivio-sedute .session-list-item") &&
+      !document.querySelector("#convocazioni-elenco") &&
       !document.querySelector('[aria-label="Filtri convocazioni"]') &&
       !document.querySelector('#archivio-sedute a[href="#convocazioni-elenco"]') &&
       !document.body.innerText.includes("0 sedute visibili");

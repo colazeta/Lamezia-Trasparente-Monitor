@@ -166,10 +166,8 @@ export function BeniConfiscati() {
           Beni confiscati alle mafie
         </h1>
         <p className="text-muted-foreground">
-          Un censimento progressivo dei beni immobili sequestrati e confiscati
-          alla criminalità organizzata sul territorio di Lamezia Terme. Le
-          schede separano ciò che è documentato, ciò che resta da verificare e
-          ciò che può essere pubblicato come posizione cartografica.
+          Censimento in corso degli immobili sequestrati e confiscati alla
+          criminalità organizzata, con lo stato di verifica di ogni scheda.
         </p>
         <CivicMonitorReturn percorso="riuso" context="Le schede sui beni confiscati alimentano la memoria civica del Monitor e possono collegarsi ad atti, requisiti di legalità e fonti pubbliche." />
       </div>
@@ -181,10 +179,8 @@ export function BeniConfiscati() {
           Layer cartografico verificato
         </h2>
         <p className="text-sm leading-6 text-muted-foreground">
-          La mappa e i conteggi sottostanti includono soltanto record con una
-          localizzazione puntuale ammessa dalla politica di pubblicazione. Le
-          schede documentali prive di coordinate verificate restano visibili
-          sopra, ma non diventano punti stimati.
+          Mappa e conteggi includono solo i beni con una posizione verificata.
+          Gli altri sono nelle schede qui sopra.
         </p>
       </div>
 

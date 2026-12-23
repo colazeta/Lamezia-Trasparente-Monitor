@@ -18,7 +18,8 @@
   dct:issued "2026-09-03"^^xsd:date ;
   dct:modified "{{MODIFIED}}"^^xsd:date ;
   owl:versionInfo "{{VERSION}}" ;
-  rdfs:seeAlso <https://www.w3.org/TR/vocab-dcat-3/> ,
+  rdfs:seeAlso <https://lamezia-trasparente.pages.dev/semantic/territory.ttl> ,
+    <https://www.w3.org/TR/vocab-dcat-3/> ,
     <https://semiceu.github.io/DCAT-AP/releases/3.0.1/> ,
     <https://www.w3.org/TR/prov-o/> ,
     <https://www.w3.org/TR/skos-reference/> ,
@@ -40,12 +41,14 @@ lt:ValidationShapeGraph a owl:Class ;
 lt:AdministrativeAct a owl:Class ;
   rdfs:label "Administrative act"@en , "Atto amministrativo"@it ;
   rdfs:comment "Compatibility class for the legacy public API administrative record. It does not identify a canonical publication event, document resource or administrative decision; those have distinct classes in version 1.3.0."@en ;
+  rdfs:seeAlso lt:AdministrativeDecision , lt:PublicationEvent , lt:DocumentResource ;
   rdfs:subClassOf foaf:Document , prov:Entity .
 
 lt:AdministrativeActTextRepresentation a owl:Class ;
   rdfs:label "Administrative act text representation"@en ,
     "Rappresentazione testuale di atto amministrativo"@it ;
   rdfs:comment "A public-safe textual representation derived from an administrative act, such as extracted Markdown."@en ;
+  rdfs:seeAlso lt:DocumentResource ;
   rdfs:subClassOf prov:Entity .
 
 lt:isTextRepresentationOf a owl:ObjectProperty ;
@@ -56,6 +59,7 @@ lt:isTextRepresentationOf a owl:ObjectProperty ;
 lt:PublicProcurementRecord a owl:Class ;
   rdfs:label "Public procurement record"@en , "Record di contratto pubblico"@it ;
   rdfs:comment "A public-safe record describing a procurement contract or related procurement object. It is not declared equivalent to epo:Contract because the source projection can expose only part of the legal procurement lifecycle."@en ;
+  rdfs:seeAlso lt:ProcurementProcedure , lt:ProcurementLot , lt:ProcurementContract ;
   rdfs:subClassOf prov:Entity .
 
 lt:describesContract a owl:ObjectProperty ;
@@ -66,11 +70,13 @@ lt:describesContract a owl:ObjectProperty ;
 lt:CivicTheme a owl:Class ;
   rdfs:label "Civic monitoring theme"@en , "Tema di monitoraggio civico"@it ;
   rdfs:comment "A governed concept used to classify and organise civic monitoring content. Public theme taxonomies should be published as SKOS concept schemes rather than as free-text labels."@en ;
+  rdfs:seeAlso lt:TaxonomyConcept ;
   rdfs:subClassOf skos:Concept .
 
 lt:PerformanceIndicator a owl:Class ;
   rdfs:label "Performance indicator"@en , "Indicatore di performance"@it ;
   rdfs:comment "A defined municipal performance concept whose time-specific values can be represented as RDF Data Cube observations. OntoPiA Indicator remains an Italian-domain reference until property-level alignment is validated."@en ;
+  rdfs:seeAlso lt:IndicatorDefinition ;
   rdfs:subClassOf skos:Concept .
 
 lt:hasObservation a owl:ObjectProperty ;
@@ -81,6 +87,7 @@ lt:hasObservation a owl:ObjectProperty ;
 lt:PnrrProject a owl:Class ;
   rdfs:label "PNRR project"@en , "Progetto PNRR"@it ;
   rdfs:comment "A project financed or tracked within the Italian National Recovery and Resilience Plan. The DIPE/ISTAT Public Investment ontology, derived from CUP and OpenCUP semantics, is the primary Italian-domain reference. Procurement semantics are attached only when a source-backed procurement relation exists."@en ;
+  rdfs:seeAlso lt:PublicProject ;
   rdfs:subClassOf schema:Project , prov:Entity .
 
 lt:validationShapes a owl:ObjectProperty ;
@@ -122,3 +129,45 @@ lt:italianTransparencyReference a owl:ObjectProperty ;
   rdfs:label "Italian transparency ontology reference"@en ;
   rdfs:domain lt:SemanticProfile ;
   rdfs:range rdfs:Resource .
+
+# Properties already used by the public civic atlas export (/data/atlante-civico.jsonld).
+lt:sessionEvidence a owl:DatatypeProperty ;
+  rdfs:label "evidenza della seduta"@it ;
+  rdfs:comment "Tipo di riscontro disponibile sulla seduta: avviso, ordine del giorno, notizia riportata o discussione. Non attesta l'esito."@it ;
+  rdfs:range xsd:string .
+
+lt:proponent a owl:DatatypeProperty ;
+  rdfs:label "proponente riportato"@it ;
+  rdfs:comment "Nome del proponente come compare nella fonte. Non identifica una persona o un'organizzazione canonica."@it ;
+  rdfs:range xsd:string .
+
+lt:firstReported a owl:DatatypeProperty ;
+  rdfs:label "prima emersione pubblica"@it ;
+  rdfs:comment "Data della prima notizia pubblica nota, distinta dalla data del fatto."@it ;
+  rdfs:range xsd:string .
+
+lt:reportStatus a owl:DatatypeProperty ;
+  rdfs:label "stato della segnalazione"@it ;
+  rdfs:comment "Stato di lavorazione della segnalazione, non un accertamento."@it ;
+  rdfs:range xsd:string .
+
+lt:geographicScope a owl:DatatypeProperty ;
+  rdfs:label "ambito geografico"@it ;
+  rdfs:comment "Estensione territoriale attribuita al record: locale, comunale, generale, limitato o da verificare."@it ;
+  rdfs:range xsd:string .
+
+lt:scopeEvidence a owl:DatatypeProperty ;
+  rdfs:label "motivo dell'ambito geografico"@it ;
+  rdfs:range xsd:string .
+
+lt:projectFunding a owl:ObjectProperty ;
+  rdfs:label "finanziamento del progetto"@it ;
+  rdfs:comment "Importi di un progetto a una data, con CUP e fonte."@it ;
+  rdfs:domain lt:PublicProject .
+
+lt:fundedPNRR a owl:DatatypeProperty ;
+  rdfs:label "importo finanziato dal PNRR"@it .
+
+lt:paidPNRR a owl:DatatypeProperty ;
+  rdfs:label "importo pagato dal PNRR"@it ;
+  rdfs:comment "Assente quando la fonte non riporta il pagamento. L'assenza non equivale a zero."@it .

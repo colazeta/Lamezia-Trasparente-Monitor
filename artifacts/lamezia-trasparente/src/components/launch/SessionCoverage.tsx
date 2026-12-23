@@ -357,7 +357,7 @@ function PressDigest({
 }
 
 export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
-  const { articles, media, status, editorialAgenda, searchNote, checkedAt } =
+  const { articles, media, editorialAgenda, searchNote, checkedAt } =
     session.contextResearch;
   const count = articles.length + media.length;
   const section = useRef<HTMLElement>(null);
@@ -368,6 +368,7 @@ export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
     }
   }, [session.id]);
 
+  if (!count && !editorialAgenda?.length) return null;
   return (
     <section
       ref={section}
@@ -382,13 +383,11 @@ export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
         >
           Copertura della seduta
         </h2>
-        <span className="press-count">
-          {count
-            ? count + (count === 1 ? " collegamento" : " collegamenti")
-            : status === "not_run"
-              ? "Da controllare"
-              : "Nessun risultato"}
-        </span>
+        {count > 0 && (
+          <span className="press-count">
+            {count + (count === 1 ? " collegamento" : " collegamenti")}
+          </span>
+        )}
       </div>
       {count > 0 && (
         <p className="press-caption">
@@ -401,8 +400,7 @@ export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
         <div className="press-block">
           <h3>Temi emersi dalla copertura</h3>
           <p className="press-caption">
-            Ricostruzione editoriale distinta dall'ordine del giorno ufficiale.
-            Trattazione, votazioni ed esiti da verificare.
+            Ricostruzione dagli articoli, non dall’ordine del giorno ufficiale.
           </p>
           <ul className="press-topics">
             {editorialAgenda.map((item) => (
@@ -445,19 +443,6 @@ export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
       )}
       <details className="press-method">
         <summary>Dettagli della ricerca</summary>
-        {count === 0 && (
-          <p>
-            {status === "not_run"
-              ? "Nessun contenuto ancora revisionato."
-              : "Nessun articolo o video pertinente trovato."}
-          </p>
-        )}
-        {count > 0 && !media.length && (
-          <p>Nessun video verificabile trovato.</p>
-        )}
-        {count > 0 && !articles.length && (
-          <p>Nessun articolo pertinente trovato.</p>
-        )}
         <p>{searchNote}</p>
         {checkedAt && <p>Controllata il {reviewed(checkedAt)}.</p>}
       </details>
