@@ -40,7 +40,7 @@ I nomi vengono dagli archivi ANAC degli aggiudicatari già usati nella pagina Fo
 ## Correzione degli importi
 
 - In due gare ANAC riporta su ogni lotto il totale aggiudicato (`CONSIP_RDO_5503882`, 7 lotti; `CONSIP_RDO_5638614`, 3 lotti). Se tutti i lotti sono noti e la somma dei loro valori coincide con quel totale, ogni lotto conta per il proprio valore. La scheda lo dichiara.
-- I CIG annullati non entrano nelle somme. Uno di essi era stato sostituito da un nuovo CIG per lo stesso acquisto.
+- I CIG annullati non entrano nelle somme, né qui né nella pagina Fornitori. Uno di essi era stato sostituito da un nuovo CIG per lo stesso acquisto.
 
 Il totale delle aggiudicazioni passa da 55.509.782,20 € a 51.769.029,58 €: 859.905,50 € per i lotti ripetuti e 2.880.847,12 € per i CIG annullati.
 
@@ -50,7 +50,6 @@ Il totale delle aggiudicazioni passa da 55.509.782,20 € a 51.769.029,58 €: 8
 - La pubblicazione registrata da ANAC può seguire quella del bando: i giorni disponibili possono essere di più.
 - Avvio e firma possono riguardare prestazioni diverse dello stesso CIG, soprattutto negli accordi quadro.
 - Varianti e proroghe si vedono solo se l’atto è stato raccolto.
-- La pagina Fornitori somma ancora i CIG annullati.
 
 ## Prima di cambiare una regola
 

@@ -321,6 +321,8 @@ function AwardEvidence({ row }: { row: SupplierAward }) {
         <p>
           {amount !== null ? (
             <strong>{euro.format(amount)} aggiudicati</strong>
+          ) : row.cancelled ? (
+            "Codice annullato in ANAC · importo escluso dal totale"
           ) : !row.solo ? (
             "Più soggetti o ruoli · quota individuale esclusa dal totale"
           ) : row.lotCount > 1 ? (
