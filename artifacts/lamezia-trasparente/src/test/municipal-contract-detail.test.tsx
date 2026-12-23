@@ -118,6 +118,7 @@ describe("Contract detail by spending and process", () => {
     expect(summary).toHaveTextContent("Esecuzione");
     expect(summary).not.toHaveTextContent(/Albo|ANAC/);
     expect(screen.queryByText("Confronto con ANAC")).toBeNull();
+    expect(screen.queryByRole("region", { name: "Da verificare" })).toBeNull();
   });
 
   it("separates the official contract type, primary and secondary CPVs from the spending category", () => {
@@ -159,8 +160,17 @@ describe("Contract detail by spending and process", () => {
     expect(codes.getByText(/3 lotti/)).toBeVisible();
     expect(codes.getByText(/ha delegato la gara/)).toBeVisible();
     expect(
-      codes.getByText("I due importi dichiarati differiscono."),
+      within(header).getByRole("link", {
+        name: "Da verificare: Le fonti non concordano",
+      }),
+    ).toHaveAttribute("href", "#da-verificare");
+    const signals = within(
+      screen.getByRole("region", { name: "Da verificare" }),
+    );
+    expect(
+      signals.getByText("I due importi dichiarati differiscono."),
     ).toBeVisible();
+    expect(signals.getByText(/Non dimostra irregolarità/)).toBeVisible();
     expect(codes.getByText("CPV secondari")).not.toBeVisible();
     fireEvent.click(codes.getByText("Altri dati di gara"));
     expect(codes.getByRole("link", { name: /CPV 39160000-1/ })).toHaveAttribute(

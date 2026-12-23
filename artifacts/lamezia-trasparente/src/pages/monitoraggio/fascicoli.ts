@@ -1,6 +1,7 @@
 import { bdncpUrlForCig } from "../../lib/bdncp";
 import { stati, type ProvaFattuale } from "../../lib/presidi/fatto";
 import type { Signals } from "../contracts/contractEvidence";
+import { azioni, limiti } from "../contracts/signalGuide";
 
 export const esiti = {
   da_verificare: stati.da_verificare,
@@ -103,22 +104,6 @@ export function controlli(prove: ProvaFattuale[]) {
     }),
   );
 }
-
-const azioni = {
-  fonti: "Confronta la scheda ANAC con l’atto del Comune e cerca eventuali rettifiche.",
-  ravvicinati:
-    "Confronta le determine a contrarre, il progetto e il quadro economico. Verifica se le prestazioni erano previste insieme e se sono utilizzabili separatamente.",
-  valore: "Confronta capitolato, quantità, durata e prezzi unitari con quelli dei lotti comparabili.",
-  offerte: "Controlla bando, tempi per presentare l’offerta, requisiti e verbale di gara.",
-};
-const limiti = {
-  fonti:
-    "Un annullamento può essere motivato. Gli aggiornamenti delle fonti possono avere tempi diversi.",
-  ravvicinati:
-    "Stesso progetto, date vicine e codici merceologici simili non provano un frazionamento artificioso. Gli importi sono valori dei lotti, non pagamenti.",
-  valore: "La soglia è statistica. Oggetti e durate possono essere diversi.",
-  offerte: "Un solo offerente non dimostra restrizioni alla concorrenza.",
-};
 
 // Ciascuna coppia è contata una volta. A–B e B–C non implicano A–C.
 export function confronti(lotti: Lotto[]) {

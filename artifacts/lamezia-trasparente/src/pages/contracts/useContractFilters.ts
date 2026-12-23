@@ -2,11 +2,13 @@ import { spendingLabels } from "@/lib/contractSpending";
 import { stageLabels, typeLabels } from "@/lib/contractProcess";
 import { isFilter } from "@/lib/contractJourney";
 import { useSearch } from "wouter";
+import { isSignalFilter } from "./signalGuide";
 
 // Keep a single list entry in browser history. The six main filters follow
 // the public WebMCP links, the others refine the same view in the browser.
 const defaults = {
   q: "",
+  segnale: "all",
   fase: "all",
   categoria: "all",
   stato: "all",
@@ -29,8 +31,13 @@ type Filter = keyof typeof defaults;
 
 function valueOf(params: URLSearchParams, name: Filter) {
   const value = params.get(name);
+  // I collegamenti già condivisi con vista=segnali aprono l'elenco dei contratti segnalati.
+  if (name === "segnale" && !value && params.get("vista") === "segnali")
+    return "tutti";
   if (!value) return defaults[name];
   switch (name) {
+    case "segnale":
+      return isSignalFilter(value) ? value : "all";
     case "categoria":
       return Object.hasOwn(spendingLabels, value) ? value : "all";
     case "stato":
@@ -97,6 +104,11 @@ export function useContractFilters() {
     // Retire the old source selection but retain all other shareable filters.
     url.searchParams.delete("fonte");
     if (name !== "pagina") url.searchParams.delete("pagina");
+    if (url.searchParams.get("vista") === "segnali") {
+      url.searchParams.delete("vista");
+      if (!url.searchParams.has("segnale"))
+        url.searchParams.set("segnale", "tutti");
+    }
     if (!name) {
       for (const key of Object.keys(defaults)) url.searchParams.delete(key);
     } else if (!value || value === defaults[name]) {

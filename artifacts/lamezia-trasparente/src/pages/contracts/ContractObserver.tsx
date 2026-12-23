@@ -31,6 +31,7 @@ import {
   type Stage,
 } from "@/lib/contractProcess";
 import { formatDate, formatEuro } from "./contractValues";
+import { signalFilterLabel } from "./signalGuide";
 import "./contractJourney.css";
 
 const icons: Record<SpendingKey, LucideIcon> = {
@@ -142,9 +143,14 @@ export function ObservationSelection({
   category,
   stage,
   selected,
+  signal,
   update,
-}: Pick<Props, "category" | "stage" | "selected" | "update">) {
+}: Pick<Props, "category" | "stage" | "selected"> & {
+  signal: string;
+  update: (key: "categoria" | "stato" | "fase" | "segnale", value: string) => void;
+}) {
   const chips = [
+    { name: "segnale", label: signalFilterLabel(signal) },
     { name: "categoria", label: spendingLabels[category as SpendingKey] },
     { name: "stato", label: stageLabels[stage as Stage] },
     { name: "fase", label: isFilter(selected) ? filters[selected] : undefined },

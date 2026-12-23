@@ -1,5 +1,5 @@
 import { CivicRecordLink } from "@/components/CivicRecordLink";
-import { useState, type ComponentType } from "react";
+import { useMemo, useState, type ComponentType } from "react";
 import { Link, useRoute } from "wouter";
 import "./contractRegister.css";
 import {
@@ -34,6 +34,8 @@ import { ContractTrail } from "./ContractTrail";
 import { ContractIdentifiers } from "./ContractIdentifiers";
 import { ContractSpendingSummary, MunicipalRecord } from "./MunicipalRecord";
 import { SourceCredit } from "./ContractObserver";
+import { contractFlags } from "./contractFlags";
+import { ContractSignals, SignalLines } from "./ContractSignals";
 import { supplierKey } from "./contractCitizenSignals";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatEuro } from "./contractValues";
@@ -194,7 +196,13 @@ function StorylineContent({
   const anac=bdncpUrlForCig(contract.cig);
   const source = contract.cig ? register?.refs[contract.cig] : null;
   const process = journey ? contractProcess(contract, journey, source) : null;
-  const nationalTitle = journey?.anacTitle && process?.title === journey.anacTitle;
+  const nationalTitle = process?.titleSource === "anac";
+  const flags = useMemo(
+    () => journey && register && observation
+      ? contractFlags(observation.journeys, register.refs).flags.get(contract.id)
+      : undefined,
+    [contract.id, journey, observation, register],
+  );
   const tender = source?.tender ?? timeline.find(event => event.progressivo === `ANAC:${contract.cig}`)?.estimatedAmount;
   const status = STATUS_META[indicators.status];
   const signals = journey?[]:detailSignals(contract, indicators);
@@ -229,6 +237,11 @@ function StorylineContent({
         <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-[-.035em] md:text-[2rem]">
           {process?.title || contract.title}
         </h1>
+        {flags && (
+          <a href="#da-verificare" className="signal-jump">
+            <SignalLines flags={flags} />
+          </a>
+        )}
         {journey && contract.cig && (
           <ContractIdentifiers cig={contract.cig} cup={cup} source={source} journey={journey} />
         )}
@@ -289,6 +302,9 @@ function StorylineContent({
           </div>
         ) : null}
       {signals.length > 0 ? <SignalsSection signals={signals} /> : null}
+      {flags && observation && register && (
+        <ContractSignals flags={flags} journeys={observation.journeys} refs={register.refs} />
+      )}
       {journey && contract.cig?<ContractTrail key={contract.cig} journey={journey} cig={contract.cig}/>:<>
       <ContractTimeline title={contract.title} timeline={timeline} indicators={indicators} />
       <ProgressSection contract={contract} indicators={indicators} /></>}
@@ -339,7 +355,9 @@ function StorylineContent({
               {source?.contractType
                 ? " Il tipo di contratto è quello dichiarato in ANAC."
                 : process?.type !== "altro" && " Il tipo di contratto è stimato dal CPV o dall’oggetto."}
-              {journey.tenderTitle
+              {process?.titleSource === "cpv"
+                ? " Il titolo riprende la voce CPV del lotto."
+                : journey.tenderTitle
                 ? " Il titolo riassume l’oggetto del lotto indicato negli atti di gara."
                 : nationalTitle
                 ? " Il titolo riprende l’oggetto del lotto in ANAC."

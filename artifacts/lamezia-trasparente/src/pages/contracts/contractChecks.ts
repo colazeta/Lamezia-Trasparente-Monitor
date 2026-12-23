@@ -30,13 +30,14 @@ export function nearby(row: Evidence, pool: Evidence[]) {
     Math.abs(day(other) - day(row)) <= 30);
 }
 
+export const revocation = (r: Evidence) =>
+  /^(?:ANNULLAT|REVOCAT)/i.test(r.procedureOutcome?.trim() ?? "")
+    ? "Esito della procedura: " + r.procedureOutcome + ". Lo stato del CIG è distinto."
+    : undefined;
+
 export function analyseContracts(input: Evidence[], visible: Set<number>) {
   const all = [...new Map(input.map(r => [r.cig, r])).values()];
-  const cancellation = (r: Evidence) =>
-    /^(?:ANNULLAT|REVOCAT)/i.test(r.procedureOutcome?.trim() ?? "")
-      ? "Esito della procedura: " + r.procedureOutcome + ". Lo stato del CIG è distinto."
-      : undefined;
-  const clean = all.filter(r => !cancellation(r) && !r.excluded && !r.issues?.length);
+  const clean = all.filter(r => !revocation(r) && !r.excluded && !r.issues?.length);
   const projects = clean.filter(r => direct(r) && !r.framework && r.tenderId &&
     /^[A-Z0-9]{15}$/.test(r.cup || "") && Number.isFinite(day(r)));
   const lots = clean.filter(r => !r.framework && group(r) && r.lot && r.lot > 0 && Number.isFinite(r.lot));
@@ -62,7 +63,7 @@ export function analyseContracts(input: Evidence[], visible: Set<number>) {
   const comparable = lots.filter(r => values.get(group(r)!)!.length >= 10);
   return [
     rule("fonti", "Discordanze e annullamenti", "Differenze tra fonti, CIG annullati, procedure annullate o revocate. Verifica lo stato nel fascicolo. Questi CIG sono esclusi dagli altri confronti.", all,
-      r => [...(r.issues ?? []), cancellation(r)].filter(Boolean).join(" ")),
+      r => [...(r.issues ?? []), revocation(r)].filter(Boolean).join(" ")),
     rule("ravvicinati", "Affidamenti ravvicinati", "Stesso CUP, affidamenti diretti di gare diverse pubblicati entro 30 giorni. Escluse le adesioni note ad accordi quadro. Verifica gli oggetti dei lotti.",
       projects, r => {
         const peers = nearby(r, projects);

@@ -4,7 +4,11 @@ import {
   type ContractReferences,
 } from "@/lib/contractIndex";
 import { getJourney, type Journeys } from "@/lib/contractJourney";
-import { awardTotals, type ContractProcess } from "@/lib/contractProcess";
+import {
+  awardTotals,
+  type ContractProcess,
+  type Stage,
+} from "@/lib/contractProcess";
 import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import { formatDate, formatEuro } from "./contractValues";
 import { useMemo, type ReactNode } from "react";
@@ -12,6 +16,8 @@ import type { Contract } from "@workspace/api-client-react";
 import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supplierKey, type AttentionSignal } from "./contractCitizenSignals";
+import type { Flag } from "./contractFlags";
+import { SignalLines } from "./ContractSignals";
 
 export function FilterGroup({
   label,
@@ -192,12 +198,42 @@ export function AttentionContracts({
   );
 }
 
+const steps: Stage[] = [
+  "procedura",
+  "affidamento",
+  "stipula",
+  "esecuzione",
+  "chiusura",
+];
+
+function StageSteps({ stage }: { stage: Stage }) {
+  const reached = steps.indexOf(stage);
+  if (reached < 0) return null;
+  return (
+    <span className="ledger-steps" aria-hidden="true">
+      {steps.map((step, i) => (
+        <i key={step} data-reached={i <= reached} />
+      ))}
+    </span>
+  );
+}
+
+// La voce CPV dice che cosa si compra. Se il titolo la contiene già, non si ripete.
+function purchaseNote(process: ContractProcess) {
+  const { cpvLabel, title } = process;
+  if (!cpvLabel) return null;
+  return title.toLocaleLowerCase("it").includes(cpvLabel.toLocaleLowerCase("it"))
+    ? null
+    : cpvLabel;
+}
+
 export function ContractsList({
   processes,
   showLots,
   journeys,
   refs,
   contracts,
+  flags,
   signalsByContractId,
   loading,
   onOpen,
@@ -207,6 +243,7 @@ export function ContractsList({
   journeys?: Journeys;
   showLots?: boolean;
   processes?: Map<number, ContractProcess>;
+  flags?: Map<number, Flag[]>;
   signalsByContractId: Map<number, AttentionSignal[]>;
   loading: boolean;
   onOpen: (contract: Contract) => void;
@@ -251,12 +288,9 @@ export function ContractsList({
     >
       <thead>
         <tr>
-          <th scope="col" className="ledger-date">
-            {journeys ? "Ultimo passaggio" : "Data"}
-          </th>
-          <th scope="col">Oggetto e operatore</th>
+          <th scope="col">Che cosa si compra</th>
           <th scope="col" className="ledger-stage">
-            {journeys ? "Fase e procedura" : "Stato e procedura"}
+            {journeys ? "Fase documentata" : "Stato e data"}
           </th>
           {showAmounts && (
             <th scope="col" className="ledger-price">
@@ -273,6 +307,20 @@ export function ContractsList({
           const row = getJourney(contract, journeys);
           const process = processes?.get(contract.id);
           const ref = contract.cig ? refs?.[contract.cig] : null;
+          const day = formatDate(
+            process?.lastDay ?? referenceDay(contract, refs),
+            "short",
+          );
+          const scope =
+            row && process
+              ? [
+                  process.category !== "altro" && process.categoryLabel,
+                  process.type !== "altro" &&
+                    process.typeLabel + (ref?.contractType ? "" : " (stima)"),
+                ].filter(Boolean)
+              : [];
+          const note = row && process ? purchaseNote(process) : null;
+          const warnings = row ? flags?.get(contract.id) : undefined;
           const signals = (signalsByContractId.get(contract.id) ?? []).filter(
             (signal) =>
               signal.key !== "direct-award" ||
@@ -281,28 +329,19 @@ export function ContractsList({
                 .includes("affidamento diretto"),
           );
           return (
-            <tr key={contract.id} onClick={() => onOpen(contract)}>
-              <td className="ledger-date">
-                {formatDate(
-                  process?.lastDay ?? referenceDay(contract, refs),
-                  "short",
-                )}
-                {row && process?.lastDay && (
-                  <span className="ledger-event">{process.lastLabel}</span>
-                )}
-              </td>
+            <tr
+              key={contract.id}
+              data-flagged={warnings?.length ? true : undefined}
+              onClick={() => onOpen(contract)}
+            >
               <td className="ledger-title">
-                {row && process && (
-                  <span className="ledger-category">
-                    {process.categoryLabel} · {process.typeLabel}
-                    {!ref?.contractType &&
-                      process.type !== "altro" &&
-                      " (stima)"}
-                  </span>
+                {scope.length > 0 && (
+                  <span className="ledger-category">{scope.join(" · ")}</span>
                 )}
                 <button type="button">
                   {process?.title || row?.headline || contract.title}
                 </button>
+                {note && <span>{note}</span>}
                 {supplierKey(contract.supplier) ? (
                   <span>{contract.supplier}</span>
                 ) : (
@@ -312,29 +351,27 @@ export function ContractsList({
                       : contract.supplier || "Operatore non indicato"}
                   </span>
                 )}
+                <SignalLines flags={warnings} />
                 {contract.cig && (
-                  <span className="ledger-code">
-                    CIG {contract.cig}
-                    {ref?.cpvCode && (
-                      <span title={ref.cpvDescription || undefined}>
-                        {" "}
-                        · CPV {ref.cpvCode}
-                      </span>
-                    )}
-                  </span>
+                  <span className="ledger-code">CIG {contract.cig}</span>
                 )}
               </td>
               <td className="ledger-stage">
                 {row && process ? (
                   <>
-                    <span className="ledger-phase" data-stage={process.stage}>
-                      {process.stageLabel}
-                    </span>
+                    <StageSteps stage={process.stage} />
+                    <span className="ledger-phase">{process.stageLabel}</span>
+                    {process.lastDay && (
+                      <span>
+                        {process.lastLabel} · {day}
+                      </span>
+                    )}
                     {process.method && <span>{process.method}</span>}
                   </>
                 ) : (
                   <>
                     <span>{contract.status}</span>
+                    <span>{day}</span>
                     {contract.procedureType && (
                       <span>
                         {contract.procedureType ===

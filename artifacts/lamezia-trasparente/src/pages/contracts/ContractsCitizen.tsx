@@ -9,7 +9,6 @@ import {
 import {
   ArrowUpRight,
   ChartColumnIncreasing,
-  ScanSearch,
   ChartNoAxesGantt,
   ChevronDown,
   List,
@@ -31,7 +30,10 @@ import {
   procedureName,
   typeLabels,
 } from "@/lib/contractProcess";
-import { ContractChecks, ContractPulse } from "./ContractChecksPanel";
+import { spendingLabels } from "@/lib/contractSpending";
+import { contractFlags, signalCounts } from "./contractFlags";
+import { ContractPulse } from "./ContractPulse";
+import { SignalPanel } from "./ContractSignals";
 import { ContractDistribution } from "./ContractDistribution";
 import {
   ContractObserver,
@@ -80,10 +82,9 @@ const InterventionsMap = lazy(() =>
 const MISSING_EVALUATION_LABEL = "Verifica finale non riscontrata";
 
 const views = [
-  { key: "spese", label: "Spese e fasi", Icon: ChartNoAxesGantt },
-  { key: "distribuzione", label: "Distribuzione", Icon: ChartColumnIncreasing },
-  { key: "segnali", label: "Segnali", Icon: ScanSearch },
   { key: "elenco", label: "Elenco", Icon: List },
+  { key: "spese", label: "Spese e fasi", Icon: ChartNoAxesGantt },
+  { key: "distribuzione", label: "Importi e soglie", Icon: ChartColumnIncreasing },
 ] as const;
 type RegisterView = (typeof views)[number]["key"];
 
@@ -93,21 +94,23 @@ function useRegisterView() {
   const metric = params.get("grafico");
   const hasChart = metric === "eu" || metric === "it" || metric === "award";
   const view: RegisterView =
-    explicit === "segnali" || explicit === "elenco" || explicit === "spese"
-      ? explicit
-      : hasChart
+    explicit === "spese"
+      ? "spese"
+      : hasChart && explicit !== "elenco" && explicit !== "segnali"
         ? "distribuzione"
-        : "spese";
+        : "elenco";
 
   function choose(next: RegisterView) {
     if (view === next) return;
     const url = new URL(window.location.href);
+    if (explicit === "segnali" && !url.searchParams.has("segnale"))
+      url.searchParams.set("segnale", "tutti");
     // Keep the selected threshold and range when reading the register or
     // filtering by category. Existing chart URLs work without a view key.
     if (next === "distribuzione") {
       url.searchParams.delete("vista");
       if (!hasChart) url.searchParams.set("grafico", "eu");
-    } else if (next === "spese" && !hasChart) {
+    } else if (next === "elenco" && !hasChart) {
       url.searchParams.delete("vista");
     } else {
       url.searchParams.set("vista", next);
@@ -128,6 +131,7 @@ export function Contracts() {
   const type = read("tipo");
   const search = read("q");
   const phase = read("fase");
+  const signal = read("segnale");
   const year = read("anno");
   const procedureType = configuredApiBaseUrl
     ? read("procedureType")
@@ -196,6 +200,10 @@ export function Contracts() {
         ]),
       ),
     [contractsData, journeys, refs],
+  );
+  const signals = useMemo(
+    () => (journeys && refs ? contractFlags(journeys, refs) : undefined),
+    [journeys, refs],
   );
   // Static searches also cover verified short titles and CUPs added by the index.
   // An external API remains responsible for its own search and pagination.
@@ -325,17 +333,31 @@ export function Contracts() {
     .flatMap((c) => getJourney(c, journeys) ?? []);
   const unavailableFilter =
     !observation &&
-    [phase, year, category, stage, type].some((v) => v !== "all");
-  const byEvent =
+    [phase, year, category, stage, type, signal].some((v) => v !== "all");
+  const beforeSignals =
     phase === "all"
       ? cohort
       : cohort.filter((c) => {
           const row = getJourney(c, journeys);
           return row && hasEvidence(row, phase);
         });
+  const byEvent =
+    signal === "all"
+      ? beforeSignals
+      : beforeSignals.filter((c) =>
+          signals?.flags
+            .get(c.id)
+            ?.some(({ code }) => signal === "tutti" || code === signal),
+        );
   const forStages = byEvent.filter(matchesCategory);
   const forCategories = byEvent.filter(matchesStage);
   const visibleContracts = forStages.filter(matchesStage);
+  const signalPool = beforeSignals.filter(
+    (c) => matchesCategory(c) && matchesStage(c),
+  );
+  const counts =
+    signals &&
+    signalCounts(signals.rows, new Set(signalPool.map(({ id }) => id)));
   const sortableAmounts = visibleContracts.some((c) =>
     journeys ? !!getJourney(c, journeys)?.awardAmount : c.amount > 0,
   );
@@ -450,6 +472,7 @@ export function Contracts() {
   );
 
   const advancedFilterCount = [
+    type,
     procedureType,
     minAmount,
     maxAmount,
@@ -469,7 +492,7 @@ export function Contracts() {
     requestedOrder !== "recenti" ||
     category !== "all" ||
     stage !== "all" ||
-    type !== "all",
+    signal !== "all",
   );
 
   const resetFilters = () => {
@@ -490,6 +513,11 @@ export function Contracts() {
               <span aria-hidden="true">?</span>
             </h2>
           )}
+          {observation && (
+            <p className="civic-intro-text">
+              Che cosa compra il Comune, a quanto e a che punto è, secondo gli atti pubblici.
+            </p>
+          )}
         </div>
         <div className="contract-heading-links">
           <Link
@@ -504,15 +532,20 @@ export function Contracts() {
         </div>
       </header>
 
-      {journeys && register?.albo && !isLoading && (
-        <ContractPulse journeys={journeys} observed={register.albo.observedAt} count={register.albo.currentItems} />
-      )}
       <div className="contract-notes">
         {register ? (
           <details className="contract-sources">
             <summary>
-              Copertura parziale · Fonti e metodo{" "}
-              <ChevronDown size={16} aria-hidden="true" />
+              <span className="contract-coverage">
+                Parziale
+                {register.albo && (
+                  <> · Albo {formatDate(register.albo.observedAt, "short")}</>
+                )}
+                {observation && (
+                  <> · ANAC {formatDate(observation.awardsAt, "short")}</>
+                )}
+              </span>{" "}
+              Fonti e metodo <ChevronDown size={16} aria-hidden="true" />
             </summary>
             <p>
               Ogni CIG compare una volta, nella fase più avanzata documentata.
@@ -558,6 +591,12 @@ export function Contracts() {
                 {register.cpvCount} con CPV principale. I lotti di una gara
                 hanno ciascuno la propria cronologia.
               </p>
+            )}
+            {journeys && register.albo && (
+              <ContractPulse
+                journeys={journeys}
+                observed={register.albo.observedAt}
+              />
             )}
             {observation && (
               <SourceCredit
@@ -634,14 +673,14 @@ export function Contracts() {
               {observation && (
                 <>
                   <select
-                    aria-label="Tipo di acquisto"
-                    value={type}
-                    onChange={(e) => update("tipo", e.target.value)}
+                    aria-label="Settore di spesa"
+                    value={category}
+                    onChange={(e) => update("categoria", e.target.value)}
                   >
-                    <option value="all">Tutti i tipi</option>
-                    {Object.entries(typeLabels).map(([k, label]) => (
-                      <option key={k} value={k}>
-                        {k === "altro" ? "Da determinare" : label}
+                    <option value="all">Tutti i settori</option>
+                    {Object.entries(spendingLabels).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
                       </option>
                     ))}
                   </select>
@@ -779,6 +818,20 @@ export function Contracts() {
               </div>
 
               <div className="mt-4 grid gap-3 md:grid-cols-3">
+                {observation && (
+                  <select
+                    aria-label="Tipo di acquisto"
+                    value={type}
+                    onChange={(e) => update("tipo", e.target.value)}
+                  >
+                    <option value="all">Lavori, servizi e forniture</option>
+                    {Object.entries(typeLabels).map(([k, label]) => (
+                      <option key={k} value={k}>
+                        {k === "altro" ? "Da determinare" : label}
+                      </option>
+                    ))}
+                  </select>
+                )}
                 <Select
                   value={themeId}
                   onValueChange={(value) => update("themeId", value)}
@@ -962,6 +1015,7 @@ export function Contracts() {
                 category={category}
                 stage={stage}
                 selected={phase}
+                signal={view === "elenco" ? "all" : signal}
                 update={update}
               />
             </>
@@ -988,8 +1042,14 @@ export function Contracts() {
                 journeys={journeys}
               />
             )}
-          {refs && journeys && !isLoading && !unavailableFilter && view === "segnali" && (
-            <ContractChecks journeys={journeys} refs={refs} visible={visibleContracts} />
+          {counts && !isLoading && !unavailableFilter && view === "elenco" && (
+            <SignalPanel
+              items={counts.items}
+              flagged={counts.flagged}
+              total={signalPool.length}
+              selected={signal}
+              onSelect={(value) => update("segnale", value)}
+            />
           )}
           {unavailableFilter ? (
             <p className="py-5" role="status">
@@ -1077,6 +1137,7 @@ export function Contracts() {
                 showLots={order === "lotto"}
                 journeys={journeys}
                 signalsByContractId={signalsByContractId}
+                flags={signals?.flags}
                 loading={isLoading}
                 onOpen={openContract}
               />

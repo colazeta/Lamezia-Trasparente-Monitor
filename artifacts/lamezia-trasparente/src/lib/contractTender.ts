@@ -2,6 +2,9 @@ import type { AnacBdncpRecord } from "./anacBdncpSync";
 import { usableCpv, type CigDetail } from "./anacCigDetails";
 import { procurementHeading } from "./procurementText";
 
+export const CANCELLED_CIG_NOTE =
+  "ANAC indica il CIG come annullato. Lo stato del codice e l’esito dell’affidamento sono informazioni distinte.";
+
 // The municipality's CIG is the join key. A tender, a CUP and a framework
 // agreement can all cover several distinct contracts.
 export function tenderFacts(
@@ -26,9 +29,7 @@ export function tenderFacts(
       "Il bando e l’avviso del Comune indicano il CUP C87B20000610001. Le determine n. 595 e n. 1952 riportano un CUP diverso, a parità di CIG e intervento.",
     );
   if (detail?.cancelled)
-    discrepancies.push(
-      "ANAC indica il CIG come annullato. Lo stato del codice e l’esito dell’affidamento sono informazioni distinte.",
-    );
+    discrepancies.push(CANCELLED_CIG_NOTE);
   if (historical && primary && historical !== primary.code)
     discrepancies.push(
       "Il CPV principale della scheda di gara differisce da quello dell’archivio (" +
