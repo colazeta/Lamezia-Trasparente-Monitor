@@ -421,7 +421,7 @@ export function Router() {
                 path="/natale"
                 component={Natale}
                 title="Natale lametino · Feste, cibi e canti"
-                description="Le tradizioni di Natale a Lamezia Terme, dall’Immacolata all’Epifania. Le grispelle, la cena della Vigilia, la strina, la fhocara e il presepe vivente, con le fonti."
+                description="Le tradizioni di Natale a Lamezia Terme, dall’Immacolata all’Epifania. Le grispelle, la cena della Vigilia, la strina, la fhocara, il presepe vivente e una poesia, con le fonti."
               />
               <PublicRouteWithMeta
                 path="/vocabolario"
