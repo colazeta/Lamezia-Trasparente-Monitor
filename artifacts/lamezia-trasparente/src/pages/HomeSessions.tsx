@@ -6,6 +6,7 @@ import {
   SessionTime,
   UpcomingSessions,
 } from "@/components/launch/UpcomingSessions";
+import { CalendarLeaves } from "@/components/home/motion/reveal";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import { knownSessionStatus } from "@/data/councilSessionV0";
 
@@ -61,11 +62,14 @@ export function HomeInstitutionalSessions({ now = Date.now() }: { now?: number }
                 className="civic-agenda-date grid w-[3.375rem] shrink-0 place-items-center text-muted-foreground"
               >
                 {date ? (
-                  <CivicDateStamp
-                    value={date}
-                    tone={session.kind === "council" ? "brand" : "primary"}
-                    compact
-                  />
+                  <>
+                    <CivicDateStamp
+                      value={date}
+                      tone={session.kind === "council" ? "brand" : "primary"}
+                      compact
+                    />
+                    <CalendarLeaves value={date} />
+                  </>
                 ) : (
                   <CalendarSearch size={25} strokeWidth={1.6} />
                 )}
