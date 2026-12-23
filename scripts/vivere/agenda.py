@@ -187,7 +187,10 @@ def published(url, item=None):
 
 def hints(doc, today, places):
     """Giorni futuri, orari e sedi note citati da una notizia. Solo dati, nessun testo."""
-    body = text(doc.select_one("article") or doc.select_one("main") or doc)
+    # Molte testate usano «article» anche per i richiami: conta quello col titolo della pagina.
+    blocks = [b for b in doc.select("article, main") if b.select_one("h1")] or doc.select("article, main")
+    body = text(min((b for b in blocks if len(text(b)) > 400), key=lambda b: len(text(b)), default=None)
+                or (blocks or [doc])[0])
     now, days = date.fromisoformat(today), set()
     for d, m, y in MENTION.findall(body):
         month = MONTHS.index(m.lower()) + 1
@@ -196,7 +199,7 @@ def hints(doc, today, places):
                 when = date(year, month, int(d))
             except ValueError:
                 continue
-            if now <= when <= now + timedelta(days=300):
+            if now < when <= now + timedelta(days=300):
                 days.add(when.isoformat())
     low = body.casefold()
     return dict(days=sorted(days),
@@ -336,15 +339,24 @@ def scan(data, fetch, today, sources=SOURCES):
                         if previous:
                             fields = ("title", "category", "place", "start", "end", "cost", "booking")
                             diff = {k: e.get(k) for k in fields if e.get(k) != previous.get(k)}
+                            # Le verifiche manuali sanno più della scheda: contano solo le smentite.
+                            if identity(e) == identity(previous):
+                                diff.pop("title", None)
+                            if e["cost"] == "unknown":
+                                diff.pop("cost", None)
+                            if not previous.get("end") or kind == "comune":
+                                diff.pop("end", None)
                             if diff:
                                 review.append(dict(url=url, id=e["id"], change=diff))
                         elif duplicate or url in reviewed:
-                            review.append(dict(url=url, reason="fonte già presente o doppione", candidate=e))
+                            review.append(dict(url=url, title=title, reason="fonte già presente o doppione",
+                                               known=True, candidate=e))
                         else:
                             candidates.append(e)
                             by_key[identity(e)] = e
                 except (ValueError, StopIteration, KeyError, TypeError, AttributeError) as err:
-                    review.append(dict(url=url, title=title, reason=str(err) or "formato cambiato"))
+                    review.append(dict(url=url, title=title, reason=str(err) or "formato cambiato",
+                                       known=url in reviewed))
                 except Exception as err:
                     stats["errors"] += 1
                     review.append(dict(url=url, reason=type(err).__name__))
@@ -360,7 +372,8 @@ def scan(data, fetch, today, sources=SOURCES):
             lead["unread"] = type(err).__name__
     for e in events:
         if e.get("end", e["start"])[:10] >= today and e["sources"][0] not in visited:
-            review.append(dict(id=e["id"], url=e["sources"][0], reason="verificare fonte esterna o scheda non più in elenco"))
+            review.append(dict(id=e["id"], url=e["sources"][0], known=True,
+                               reason="verificare fonte esterna o scheda non più in elenco"))
     return dict(date=today, sources=results, additions=candidates, review=review, leads=leads)
 
 
@@ -387,12 +400,12 @@ def summary(result, data):
     again = {}
     for x in result["review"]:
         if "change" not in x:
-            again.setdefault((x["url"], x["reason"]), []).append(x.get("title") or titles.get(x.get("id")) or x["url"])
+            again.setdefault((x["url"], x["reason"], x.get("known", False)), []).append(x.get("title") or titles.get(x.get("id")) or x["url"])
     missing = sorted({data["places"][e["place"]]["name"] for e in data["events"]
                       if (e.get("end") or e["start"])[:10] >= today
                       and "point" not in data["places"][e["place"]]})
     out = [f"# Vivere Lamezia · controllo del {today}", "",
-           f"Appuntamenti nuovi: {len(result['additions'])} · Schede da rivedere: {len(result['review'])} · "
+           f"Appuntamenti nuovi: {len(result['additions'])} · Schede da rivedere: {sum(not x.get('known') for x in result['review'])} · "
            f"Notizie con date future: {len(ahead)} su {len(result['leads'])} · "
            f"Fonti raggiunte: {len(result['sources']) - len(down)} su {len(result['sources'])}"]
     for title, rows in (
@@ -402,8 +415,10 @@ def summary(result, data):
              + [line(x["url"], titles.get(x["id"], x["id"]), "cambia " + ", ".join(x["change"])) for x in result["review"] if "change" in x]),
             ("Notizie da leggere", [line(x["url"], x["title"], signs(x)) for x in ahead]),
             ("Notizie non aperte", [line(x["url"], x["title"], x["source"]) for x in unread]),
-            ("Da rivedere", [line(url, names[0] + (f" e altre {len(names) - 1}" if len(names) > 1 else ""), reason)
-                             for (url, reason), names in again.items()]),
+            ("Da rivedere", [line(url, names[0], reason) for (url, reason, known), names in again.items() if not known]),
+            ("Già in agenda, da ricontrollare alla fonte", [
+                line(url, names[0] + (f" (+{len(names) - 1})" if len(names) > 1 else ""))
+                for url, names in {url: names for (url, _, known), names in again.items() if known}.items()]),
             ("Sedi senza posizione", ["- " + name for name in missing]),
             ("Fonti da controllare", ["- " + name for name in down])):
         if rows:
