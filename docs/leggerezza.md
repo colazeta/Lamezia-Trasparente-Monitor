@@ -10,6 +10,7 @@ Una didascalia serve solo se cambia ciò che il lettore capisce o fa. Altrimenti
 4. **Niente cucina.** Il lettore non deve sapere come funziona il sito: niente payload, endpoint, pipeline, JSON, batch, locator, record, corpus, null, «materializzato», «versionato».
 5. **Una volta per pagina.** La stessa cautela non si ripete in ogni riquadro.
 6. **Il vuoto non si annuncia.** Se un dato manca, la riga non c'è: niente «Data da verificare», «Non acquisito», «Nessun documento disponibile».
+7. **Niente frasi fatte.** Se la frase starebbe bene sul sito di qualunque altra città, si toglie o si sostituisce con il fatto: niente «cuore pulsante», «a 360 gradi», «in continua evoluzione», «non è solo un sito, è…».
 
 Il vuoto si scrive solo in quattro casi:
 
@@ -29,7 +30,7 @@ Accorciare non vuol dire togliere una cautela. Restano sempre visibili, vicino a
 
 I sei campi di [`public-copy-safety.md`](public-copy-safety.md) restano obbligatori: questa regola dice come scriverli, non se scriverli.
 
-Le pagine di lettura (note legali, metodologia, chi siamo, manuale) non hanno il limite delle 20 parole. La regola 4 vale anche lì.
+Le pagine di lettura (note legali, metodologia, chi siamo, manuale) non hanno il limite delle 20 parole. Le regole 4 e 7 valgono anche lì.
 
 ## Prima e dopo
 
@@ -46,4 +47,8 @@ Le pagine di lettura (note legali, metodologia, chi siamo, manuale) non hanno il
 node scripts/check-leggerezza.mjs
 ```
 
-Elenca i testi visibili oltre le 20 parole e quelli con parole di cucina, pagina per pagina. Segnala e non blocca. Con `--severo` esce con errore; con `--file <parte del percorso>` guarda solo quei file.
+Elenca i testi visibili oltre le 20 parole, quelli con parole di cucina e quelli con frasi fatte, pagina per pagina. Segnala e non blocca. Con `--severo` esce con errore; con `--file <parte del percorso>` guarda solo quei file.
+
+Le frasi fatte si cercano anche nei titoli e nei testi dei file di dati. L'elenco è in `scripts/cliche.mjs`: per aggiungerne una basta una riga, più un esempio in `scripts/cliche.test.mjs`. Le parole fra «virgolette» non contano, perché sono di chi le ha dette.
+
+Una segnalazione dice che la frase va riletta, non che è sbagliata né che l'ha scritta un'intelligenza artificiale. Una cautela come «non è una prova, ma un segnale» non è una frase fatta e resta.
