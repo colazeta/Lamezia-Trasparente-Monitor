@@ -316,10 +316,10 @@ export function Metodologia() {
             .
           </p>
           <p className="reader-note">
-            rendiamoLameziaTrasparente è un progetto civico indipendente gestito
-            da cittadini. Non è un sito istituzionale e non ha alcun legame con
-            il Comune di Lamezia Terme. Tutti i dati sono raccolti da fonti
-            pubbliche o dichiarati come estratti, arricchiti o da verificare.
+            Lumera è un progetto civico indipendente gestito da cittadini. Non è
+            un sito istituzionale e non ha alcun legame con il Comune di Lamezia
+            Terme. Tutti i dati sono raccolti da fonti pubbliche o dichiarati
+            come estratti, arricchiti o da verificare.
           </p>
         </Chapter>
       </CivicReader>

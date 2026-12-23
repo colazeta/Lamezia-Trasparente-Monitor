@@ -196,9 +196,7 @@ export function Story({
                   <Link href={profile}>Memoria amministrativa del luogo ↗</Link>
                 </p>
               )}
-              {other && (
-                <Link href={other[1]}>{other[0]} su Lamezia Trasparente ↗</Link>
-              )}
+              {other && <Link href={other[1]}>{other[0]} su Lumera ↗</Link>}
             </div>
           </details>
           <Share event={event} />

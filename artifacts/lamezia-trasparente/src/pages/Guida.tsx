@@ -161,7 +161,7 @@ export function Guida() {
     <div className="civic-wrap site-directory">
       <PageMeta
         title="Mappa del sito e guida"
-        description="Cerca le pagine di Lamezia Trasparente per argomento o in ordine alfabetico. Consulta atti, spesa, amministratori, dati e proposte."
+        description="Cerca le pagine di Lumera per argomento o in ordine alfabetico. Consulta atti, spesa, amministratori, dati e proposte."
         path="/guida"
       />
       <header className="map-intro">

@@ -44,7 +44,7 @@ export function Roadmap() {
     <>
       <PageMeta
         title="Roadmap pubblica"
-        description="Stato prudente dei moduli di Lamezia Trasparente Monitor, con fonti, limiti e priorità senza promesse non verificate."
+        description="Stato prudente dei moduli di Lumera, con fonti, limiti e priorità senza promesse non verificate."
         path="/roadmap"
       />
       <div className="container mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
@@ -58,8 +58,8 @@ export function Roadmap() {
               Roadmap pubblica del monitor civico
             </h1>
             <p className="text-lg leading-8 text-muted-foreground">
-              Questa pagina descrive lo stato dei moduli di Lamezia Trasparente
-              Monitor con linguaggio prudente. Serve a distinguere ciò che è già
+              Questa pagina descrive lo stato dei moduli di Lumera con
+              linguaggio prudente. Serve a distinguere ciò che è già
               consultabile, ciò che è sperimentale e ciò che richiede ulteriori
               verifiche, senza promettere date o copertura completa.
             </p>

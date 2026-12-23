@@ -793,7 +793,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/chi-siamo",
         label: "Chi siamo",
         description:
-          "Obiettivi, natura civica e approccio documentale di Lamezia Trasparente.",
+          "Obiettivi, natura civica e approccio documentale di Lumera.",
         icon: Users,
         state: "available",
         visibility: "search_only",

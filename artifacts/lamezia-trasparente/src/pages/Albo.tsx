@@ -1053,7 +1053,7 @@ export function Albo() {
           )}
           <FeedSubscribeButton
             feedPath="/feeds/albo.xml"
-            title="Albo Pretorio Civico - Lamezia Trasparente"
+            title="Albo Pretorio Civico — a Lumera"
             variant="ghost"
             label="RSS"
             className="min-h-11 text-primary"
