@@ -80,13 +80,11 @@ Le date di creazione e perfezionamento riguardano il CIG. La pubblicazione può 
 - `cd scripts && node --import tsx contracts/verifyBuyerActs.ts` confronta le schede pubbliche TuttoGare di Lamezia Multiservizi e Città metropolitana di Reggio Calabria con i lotti in `contractBuyerActs.ts`. Un errore richiede di verificare la pagina. Il controllo non riscrive il registro.
 - Per gli affidamenti delegati di Bagni e Calvario sono indicati il fascicolo o il documento, le date dei singoli passaggi e le pagine. La lettura di determine, allegati e atti richiamati va ripetuta manualmente quando la documentazione cambia. I riferimenti storici non costituiscono un inventario completo.
 
-## Importi di aggiudicazione e soglie
+## Con o senza gara
 
 La proiezione delle schede CIG memorizza anche `IMPORTO_COMPLESSIVO_GARA` e un indicatore congiunto ricavato da settore, modalità, stato e flag di esclusione. Lo script di sincronizzazione aggiorna questi campi ad ogni acquisizione valida. Per il primo popolamento sono state riproiettate le 285 risposte ANAC verificate, mantenendo le date di acquisizione. Le risposte integrali restano fuori dal repository.
 
-La pagina distingue gli importi aggiudicati per CIG dalla stima per numero di gara. Se almeno un lotto è visibile, l’istogramma delle soglie conta l’intero importo una sola volta, dopo aver verificato nella base completa consistenza, numero di lotti e classificazione. Vengono esclusi dati incompleti, importi mancanti, esiti negativi riconosciuti, deleghe, accordi quadro e categorie non coperte. L’elenco positivo di famiglie CPV e servizi specifici è in `lib/contractDistribution.ts`. Un nuovo codice richiede verifica prima di estendere il perimetro. I limiti dei bienni sono espliciti e non si estendono automaticamente oltre il 2027.
-
-Il grafico confronta la distanza percentuale (valore / soglia − 1) in dieci classi della stessa ampiezza, con limite sinistro incluso. Sono consultabili anche le due code. La stima ANAC e la pubblicazione sono approssimazioni. Per accertare valore netto, opzioni, rinnovi, data di avvio e disciplina occorrono gli atti. Il quadro non attribuisce irregolarità, non testa la significatività statistica e non misura pagamenti.
+La vista `/contratti?vista=gara` usa questi campi per tre domande: come è stata scelta l’impresa, quanti affidamenti diretti si fermano poco sotto il limite di legge, quali lo superano. Regole, esclusioni e limiti sono in [docs/contracts/segnali-contratti.md](../../docs/contracts/segnali-contratti.md#con-o-senza-gara). Il confronto con le soglie europee non è più in pagina: riguardava poche gare e richiedeva di stimare la disciplina dal CPV. I vecchi collegamenti con `grafico=` aprono la nuova vista.
 
 Riferimenti pubblici per la lettura civica dei dati aggregati, consultati il 12 dicembre 2026.
 

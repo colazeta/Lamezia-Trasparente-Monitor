@@ -6,7 +6,7 @@ import {
   Castle,
   Quote,
   ChartNoAxesCombined,
-  ChartColumn,
+  Scale,
   BriefcaseBusiness,
   Gavel,
   ChevronDown,
@@ -345,11 +345,8 @@ export function HomeContracts() {
       <div className="home-contracts-head">
         <h2 id="latest-contracts">Contratti recenti</h2>
         {!configuredApiBaseUrl && (
-          <Link
-            href="/contratti?grafico=eu"
-            aria-label="Distribuzione degli importi e soglie UE"
-          >
-            <ChartColumn aria-hidden="true" size={18} /> Soglie UE
+          <Link href="/contratti?vista=gara">
+            <Scale aria-hidden="true" size={18} /> Con o senza gara
           </Link>
         )}
       </div>

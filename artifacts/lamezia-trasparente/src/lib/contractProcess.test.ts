@@ -103,6 +103,27 @@ describe("Oggetto e procedura", () => {
     }
   });
 
+  it.each([
+    ["Servizi", "SERVIZI INFORMATICI", "Servizi informatici", "cpv"],
+    ["6551376 - lotto 7", "SERVIZI DI INGEGNERIA", "Servizi di ingegneria · lotto 7", "cpv"],
+    ["Servizi", null, "Servizi, oggetto da leggere nell’atto", null],
+    ["Determina comunale", null, "Oggetto da leggere nell’atto", null],
+    ["Asilo nido", "LAVORI DI RISTRUTTURAZIONE", "Asilo nido", "oggetto"],
+    [
+      "Food academy. CUP: C85H22003140002.cucine industriali",
+      null,
+      "Food academy · cucine industriali",
+      "oggetto",
+    ],
+  ])(
+    "rende leggibile un oggetto generico senza inventarlo • %s",
+    (headline, cpvDescription, title, titleSource) => {
+      expect(
+        contractProcess(contract, journey({ headline }), { ...ref, cpvDescription }),
+      ).toMatchObject({ title, titleSource });
+    },
+  );
+
   it("mostra lo stesso processo a prescindere dall'archivio di provenienza", () => {
     const from = (source: string) =>
       contractProcess(

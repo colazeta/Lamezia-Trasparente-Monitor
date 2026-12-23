@@ -13,6 +13,8 @@ export type SupplierAward = Omit<
   category: string | null;
   contractId: Contract["id"];
   title: string;
+  // Cancelled in ANAC. Listed for reference, never added to a total.
+  cancelled?: true;
 };
 
 // Keep the register as the authority for accessible detail links. An operator
@@ -20,6 +22,7 @@ export type SupplierAward = Omit<
 export function matchSupplierAwards(
   contracts: readonly Pick<Contract, "id" | "cig" | "title">[],
   rows: readonly SourceRow[] = snapshot.records,
+  cancelled?: ReadonlySet<string>,
 ): SupplierAward[] {
   const available = new Map(
     contracts.map((c) => [c.cig?.trim().toUpperCase(), c]),
@@ -28,13 +31,19 @@ export function matchSupplierAwards(
   for (const row of rows) {
     const contract = available.get(row.cig);
     if (!contract || !row.operatorKey) continue;
-    matches.push({ ...row, contractId: contract.id, title: contract.title });
+    matches.push({
+      ...row,
+      contractId: contract.id,
+      title: contract.title,
+      ...(cancelled?.has(row.cig) ? { cancelled: true as const } : {}),
+    });
   }
   return matches;
 }
 
 export function comparableAmount(row: SupplierAward) {
-  return row.solo &&
+  return !row.cancelled &&
+    row.solo &&
     row.lotCount === 1 &&
     row.amount != null &&
     Number.isFinite(row.amount) &&

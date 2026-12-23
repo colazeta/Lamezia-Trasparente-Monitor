@@ -100,6 +100,13 @@
   --coverage-gap-bg: #fff2d6;
   --coverage-internal: #4b5a77;
   --coverage-internal-bg: #e9eef6;
+  /* Modalità di affidamento: tinte distinguibili anche con daltonismo. */
+  --route-accordo: 257 70% 70%;
+  --route-inviti: 174 79% 33%;
+  --route-gara: 155 81% 22%;
+  --route-altro: 219 14% 60%;
+  --route-on-dark: 0 0% 100%;
+  --route-on-light: 220 45% 8%;
   --button-outline: rgba(2, 12, 27, .12);
   --badge-outline: rgba(2, 12, 27, .06);
 
@@ -205,6 +212,10 @@
   --coverage-gap-bg: #3a2e24;
   --coverage-internal: #c8d6ed;
   --coverage-internal-bg: #26354b;
+  --route-accordo: 287 59% 63%;
+  --route-inviti: 171 59% 44%;
+  --route-gara: 145 62% 32%;
+  --route-altro: 219 12% 49%;
   --button-outline: rgba(255, 255, 255, .12);
   --badge-outline: rgba(255, 255, 255, .07);
 
