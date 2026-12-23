@@ -419,7 +419,6 @@ td.ledger-price { font-size: 1.0625rem; font-weight: 650; }
   outline: 2px solid hsl(var(--primary));
   outline-offset: 2px;
 }
-.contract-register .cdist { scroll-margin-top: 9.5rem; }
 @media (max-width:56rem) {
   .process-panels { grid-template-columns:minmax(0,1fr); gap:1.1rem; }
   .contract-query > div { flex-basis:100%; }
