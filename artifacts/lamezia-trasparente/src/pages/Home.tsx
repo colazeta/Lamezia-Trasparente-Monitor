@@ -1,131 +1,89 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Link } from "wouter";
-import {
-  CalendarDays,
-  Feather,
-  Castle,
-  Quote,
-  ChartNoAxesCombined,
-  ChartColumn,
-  BriefcaseBusiness,
-  Gavel,
-  ChevronDown,
-  ClipboardCheck,
-  Database,
-  FileText,
-  Landmark,
-  Map,
-  ArrowDown,
-  ArrowRight,
-  MessagesSquare,
-  ChevronRight,
-  Users,
-} from "lucide-react";
-import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
-import { useContractIndex } from "@/lib/useContractIndex";
-import { formatDate, formatEuro } from "./contracts/contractValues";
 import { HomeSearch } from "@/components/home/HomeSearch";
+import { searchSections } from "@/components/search/sectionSearch";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { withPublicBasePath } from "@/lib/publicBasePath";
-import { AtlasGroups } from "@/components/atlas/AtlasGroups";
-import panorama from "@/assets/lamezia.svg";
-import vocabolario from "@/assets/vocabolario.webp";
+import sections from "@/assets/lamezia-sezioni.svg";
+import legends from "@/assets/leggende-notte.webp";
+import drawings from "@/assets/letture.webp";
+import words from "@/assets/vocabolario.webp";
 import "./home.css";
 
-const AccaddeOggi = lazy(() => import("@/components/calendar/AccaddeOggi"));
-const HomeSessions = lazy(() => import("./HomeSessions"));
+const HomeNews = lazy(() => import("./HomeNews"));
 
-export const HOME_PRIMARY_GATEWAYS = [
-  {
-    title: "Sedute e decisioni",
-    description: "Consiglio e commissioni",
-    href: "/convocazioni",
-    icon: CalendarDays,
-  },
-  {
-    title: "Contratti pubblici",
-    description: "Gare, importi e affidamenti",
-    href: "/contratti",
-    icon: Landmark,
-  },
-  {
-    title: "Amministratori",
-    description: "Organi, ruoli e profili",
-    href: "/organi",
-    icon: Users,
-  },
+type Destination = readonly [label: string, href: string];
+
+export const HOME_LINKS = {
+  primary: [
+    ["Sedute", "/convocazioni"],
+    ["Contratti", "/contratti"],
+    ["Amministratori", "/organi"],
+  ],
+  council: [
+    ["Albo pretorio", "/albo"],
+    ["Delibere", "/delibere"],
+    ["Progetti PNRR", "/pnrr"],
+    ["Fornitori", "/incarichimetro"],
+    ["Programma del sindaco", "/promessometro"],
+    ["Proposte civiche", "/proposte-civiche"],
+    ["Legalità", "/legalita"],
+    ["Open Data", "/opendata"],
+  ],
+  city: [
+    ["Cosa fare", "/vivere-lamezia"],
+    ["Accadde oggi", "/calendario-civico"],
+  ],
+  maps: [
+    ["Territorio", "/atlante-territoriale"],
+    ["Case e affitti", "/atlante-territoriale?tema=casa"],
+    ["Autobus", "/atlante-mobilita"],
+    ["Piste ciclabili", "/lamezia-ciclabile"],
+    ["Incidenti stradali", "/atlante-territoriale?tema=incidenti"],
+    ["Lamezia di notte", "/atlante-notturno"],
+    ["Temi per quartiere", "/temi"],
+    ["Elezioni 2025", "/atlante-elettorale"],
+  ],
+} satisfies Record<string, readonly Destination[]>;
+
+// Position of each drawing in the shared illustration strip.
+const DRAWINGS = [
+  ["Poesie", "/poesie", "0%"],
+  ["Proverbi", "/vocabolario?vista=proverbi", "100%"],
+  ["Sapori", "/sapori", "50%"],
 ] as const;
 
-const OTHER_TOPICS = [
-  ["Atti fondamentali", "/atti-fondamentali"],
-  ["Mappe del territorio", "/atlante-territoriale"],
-  ["Legalità e memoria", "/legalita"],
-  ["Beni confiscati", "/beni-confiscati"],
-  ["Come chiedere un documento", "/accesso-civico"],
-  ["Mappa del sito", "/guida"],
-] as const;
+// A section appears here only once it is part of the public navigation.
+const published = new Set(
+  searchSections.map(({ href }) => href.split("?")[0].replace(/\/$/, "")),
+);
 
-export function openGlobalSearch() {
-  document.dispatchEvent(
-    new KeyboardEvent("keydown", { key: "/", bubbles: true }),
+const isPublished = (href: string) => published.has(href.split("?")[0]);
+
+function Links({
+  items,
+  className,
+}: {
+  items: readonly Destination[];
+  className: string;
+}) {
+  return (
+    <ul className={className}>
+      {items.map(([label, href]) => (
+        <li key={href}>
+          <Link href={href}>{label}</Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-const QUICK_LINKS = [
-  {
-    href: "/pnrr",
-    label: (
-      <>
-        <span className="max-sm:sr-only">Progetti </span>PNRR
-      </>
-    ),
-    icon: ChartNoAxesCombined,
-  },
-  { href: "/incarichimetro", label: "Fornitori", icon: BriefcaseBusiness },
-  {
-    href: "/albo",
-    label: (
-      <>
-        Albo<span className="max-sm:sr-only"> pretorio</span>
-      </>
-    ),
-    icon: FileText,
-  },
-  { href: "/delibere", label: "Delibere", icon: Gavel },
-  { href: "/opendata", label: "Open Data", icon: Database },
-] as const;
-
 export function Home() {
-  const bulletin = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    // Cold fragment links arrive before the lazy page. Sessions and contracts
-    // can then change the height above the heading independently.
     const target = document.getElementById("atlanti");
     if (!target || window.location.hash !== "#atlanti") return;
-    if (
-      document.activeElement !== document.body &&
-      document.activeElement !== target
-    )
-      return;
     target.focus({ preventScroll: true });
     target.scrollIntoView?.({ block: "start" });
-    if (!bulletin.current || typeof ResizeObserver === "undefined") return;
-    let position = window.scrollY;
-    const observer = new ResizeObserver(() => {
-      // Leave manual scrolling, focus changes and history navigation alone.
-      if (
-        document.activeElement !== target ||
-        window.location.hash !== "#atlanti" ||
-        window.scrollY !== position
-      ) {
-        observer.disconnect();
-        return;
-      }
-      target.scrollIntoView?.({ block: "start" });
-      position = window.scrollY;
-    });
-    observer.observe(bulletin.current);
-    return () => observer.disconnect();
   }, []);
   return (
     <div className="civic-service-home">
@@ -139,294 +97,102 @@ export function Home() {
         data-tour="home-hero"
         aria-labelledby="home-title"
       >
-        <picture className="home-sky" aria-hidden="true">
-          <source
-            media="(min-width: 52.01rem)"
-            srcSet={withPublicBasePath("/lamezia-incisione.webp")}
+        <div className="home-sky">
+          <img
             width={1961}
             height={802}
-          />
-          <img
-            width={1600}
-            height={300}
             alt=""
-            src={panorama}
+            src={withPublicBasePath("/lamezia-incisione.webp")}
             fetchPriority="high"
           />
-        </picture>
+        </div>
         <div className="civic-wrap">
           <p className="home-kicker">Osservatorio civico indipendente</p>
           <h1 id="home-title">
             Lamezia <span>in chiaro</span>
-            <em>.</em>
           </h1>
           <HomeSearch />
         </div>
       </section>
 
-      <div className="civic-wrap">
-        <section data-tour="home-themes" aria-labelledby="home-choices">
-          <h2 id="home-choices" className="sr-only">
-            Oppure scegli da dove partire
-          </h2>
-          <div className="civic-service-paths">
-            {HOME_PRIMARY_GATEWAYS.map(
-              ({ title, description, href, icon: Icon }) => (
-                <Link key={href} href={href}>
-                  <Icon
-                    className="civic-path-icon"
-                    aria-hidden="true"
-                    size={26}
-                    strokeWidth={1.7}
-                  />
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </div>
-                  <ArrowRight aria-hidden="true" size={20} />
-                </Link>
-              ),
-            )}
-          </div>
-        </section>
-
-        <nav className="civic-quick-links" aria-label="Atti e dati del Comune">
-          {QUICK_LINKS.map(({ href, label, icon: Icon }) => (
-            <Link href={href} key={href}>
-              <Icon size={19} aria-hidden="true" />
-              <span>{label}</span>
-            </Link>
-          ))}
-          <a href="#atlanti">
-            <Map size={19} aria-hidden="true" />
-            Atlanti <ArrowDown size={15} aria-hidden="true" />
-          </a>
-        </nav>
-
-        <div className="civic-bulletin" ref={bulletin}>
-          <Suspense
-            fallback={
-              <div className="home-agenda-loading" role="status">
-                Carico le sedute…
-              </div>
-            }
-          >
-            <HomeSessions />
-          </Suspense>
-          <div className="home-follow">
-            <HomeContracts />
-            <HomeCivicJourneys />
-          </div>
-        </div>
-        <Link className="home-vivere" href="/vivere-lamezia">
-          <CalendarDays size={23} aria-hidden />
-          <span>
-            <strong>Vivere Lamezia</strong>
-            <span>Scopri cosa fare oggi e nel fine settimana</span>
-          </span>
-          <ArrowRight size={20} aria-hidden />
-        </Link>
-        <nav className="home-voc" aria-label="Lingua e tradizioni del Lametino">
-          <Link href="/vocabolario" className="home-dictionary">
-            <span>
-              <strong>Vocabolario <em>lametino</em></strong>
-              <span>Come si dice «alto» a Nicastro e a Sambiase?</span>
-            </span>
-            <img width={1380} height={460} src={vocabolario} loading="lazy" alt="" />
-          </Link>
-          <div className="home-traditions">
-            <Link href="/vocabolario?vista=proverbi">
-              <Quote size={19} aria-hidden />
-              <span>Proverbi e modi di dire</span>
-              <ArrowRight size={17} aria-hidden />
-            </Link>
-            <Link href="/poesie">
-              <Feather size={19} aria-hidden />
-              <span>Le poesie del Lametino</span>
-              <ArrowRight size={17} aria-hidden />
-            </Link>
-            <Link href="/leggende">
-              <Castle size={19} aria-hidden />
-              <span>Leggende del Lametino</span>
-              <ArrowRight size={17} aria-hidden />
-            </Link>
-          </div>
-        </nav>
-        <Suspense fallback={null}>
-          <AccaddeOggi />
+      <section className="civic-wrap home-part" aria-labelledby="novita">
+        <h2 id="novita">Novità</h2>
+        <Suspense
+          fallback={
+            <p className="home-loading" role="status">
+              Carico le novità…
+            </p>
+          }
+        >
+          <HomeNews />
         </Suspense>
-        <nav className="home-atlases" aria-labelledby="atlanti">
-          <h2 id="atlanti" tabIndex={-1}>
-            Gli atlanti di Lamezia
-          </h2>
-          <div>
-            <AtlasGroups>
-              {({ href, title, description, Icon }) => (
-                <Link href={href} key={href}>
-                  <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
-                  <span>
-                    <strong>{title}</strong>
-                    <small>{description}</small>
-                  </span>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-              )}
-            </AtlasGroups>
-          </div>
-        </nav>
-        <div className="civic-rail">
-          <details className="civic-service-disclosure">
-            <summary>
-              Altri argomenti e strumenti <ChevronDown aria-hidden="true" />
-            </summary>
-            <ul className="grid gap-1 pb-5 sm:grid-cols-2">
-              {OTHER_TOPICS.map(([label, href]) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="inline-flex min-h-11 items-center text-primary hover:underline"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </details>
+      </section>
 
-          <details className="civic-service-disclosure">
-            <summary>
-              Fonti e aggiornamenti <ChevronDown aria-hidden="true" />
-            </summary>
-            <div className="max-w-3xl space-y-3 pb-6 leading-6 text-muted-foreground">
-              <p>
-                Una notizia non conferma da sola una decisione del Comune. La
-                copertura è parziale. Altri atti possono essere disponibili
-                presso il Comune.
-              </p>
-              <p>
-                L’Albo corrente è distinto dall’archivio storico. Trovi il link
-                al portale ufficiale e la data dell’ultima rilevazione
-                verificata, quando disponibile.
-              </p>
-              <div className="home-source-links">
-                <Link
-                  href="/fonti-dati"
-                  className="font-semibold text-primary hover:underline"
-                >
-                  Consulta le fonti
-                </Link>
-                <Link
-                  href="/stato-monitoraggio"
-                  className="font-semibold text-primary hover:underline"
-                >
-                  Controlla gli aggiornamenti
-                </Link>
-                <Link
-                  href="/metodologia"
-                  className="font-semibold text-primary hover:underline"
-                >
-                  Come lavoriamo
-                </Link>
-              </div>
-            </div>
-          </details>
+      <nav
+        className="civic-wrap home-part home-council"
+        data-tour="home-themes"
+        aria-labelledby="comune"
+      >
+        <h2 id="comune">Il Comune</h2>
+        <Links className="home-primary" items={HOME_LINKS.primary} />
+        <Links className="home-links" items={HOME_LINKS.council} />
+      </nav>
+
+      <nav className="home-part" aria-labelledby="citta">
+        <h2 id="citta" className="sr-only">
+          La città
+        </h2>
+        <Link href="/leggende" className="home-legends">
+          <img src={legends} width={1680} height={560} alt="" loading="lazy" />
+          <span className="civic-wrap">Leggende</span>
+        </Link>
+        <div className="civic-wrap home-drawings">
+          <Link href="/vocabolario" className="home-words">
+            <img src={words} width={1380} height={460} alt="" loading="lazy" />
+            <span>Vocabolario</span>
+          </Link>
+          {DRAWINGS.filter(([, href]) => isPublished(href)).map(
+            ([label, href, position]) => (
+              <Link href={href} key={href}>
+                <i
+                  aria-hidden="true"
+                  style={{
+                    backgroundImage: `url(${drawings})`,
+                    backgroundPosition: `${position} 50%`,
+                  }}
+                />
+                <span>{label}</span>
+              </Link>
+            ),
+          )}
         </div>
+        <div className="civic-wrap">
+          <Links className="home-links" items={HOME_LINKS.city} />
+        </div>
+      </nav>
+
+      <nav className="civic-wrap home-part home-maps" aria-labelledby="atlanti">
+        <div>
+          {/* Shared links point to /#atlanti. */}
+          <h2 id="atlanti" tabIndex={-1}>
+            Le mappe
+          </h2>
+          <Links className="home-primary" items={HOME_LINKS.maps} />
+        </div>
+        <figure>
+          <img src={sections} width={608} height={889} alt="" loading="lazy" />
+          <figcaption>Sezioni di censimento ISTAT 2021</figcaption>
+        </figure>
+      </nav>
+
+      <div className="civic-wrap">
+        <p className="home-note">
+          La copertura è parziale. Una notizia non conferma da sola una
+          decisione del Comune. <Link href="/fonti-dati">Fonti</Link>{" "}
+          <Link href="/stato-monitoraggio">Aggiornamenti</Link>{" "}
+          <Link href="/metodologia">Metodo</Link>
+        </p>
       </div>
     </div>
-  );
-}
-
-export function HomeContracts() {
-  const news = useContractIndex("news");
-  if (!news?.latest.length) return null;
-  return (
-    <section className="home-contracts" aria-labelledby="latest-contracts">
-      <div className="home-contracts-head">
-        <h2 id="latest-contracts">Contratti recenti</h2>
-        {!configuredApiBaseUrl && (
-          <Link
-            href="/contratti?grafico=eu"
-            aria-label="Distribuzione degli importi e soglie UE"
-          >
-            <ChartColumn aria-hidden="true" size={18} /> Soglie UE
-          </Link>
-        )}
-      </div>
-      <ul>
-        {news.latest.map((row) => (
-          <li key={row.cig}>
-            <Link
-              href={
-                configuredApiBaseUrl
-                  ? `/contratti?q=${encodeURIComponent(row.cig)}`
-                  : `/contratti/${row.id}`
-              }
-            >
-              <span className="home-contract-meta">
-                <time dateTime={row.day}>{formatDate(row.day, "short")}</time>
-                {row.categoryLabel && <span>{row.categoryLabel}</span>}
-              </span>
-              <strong>{row.title}</strong>
-              <small>
-                {row.stageLabel && <span>{row.stageLabel}</span>}
-                {row.awardAmount != null && row.awardAmount > 0 ? (
-                  <span>
-                    Aggiudicazione <b>{formatEuro(row.awardAmount)}</b>
-                  </span>
-                ) : row.tender != null && row.tender > 0 ? (
-                  <span>
-                    Valore del lotto <b>{formatEuro(row.tender)}</b>
-                  </span>
-                ) : null}
-                <span className={row.stageLabel ? "sr-only" : undefined}>
-                  CIG {row.cig}
-                </span>
-              </small>
-              <ChevronRight aria-hidden="true" size={18} />
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <Link
-        href="/contratti"
-        className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
-      >
-        Tutti i contratti{configuredApiBaseUrl ? "" : ` (${news.count})`}{" "}
-        <ArrowRight aria-hidden="true" size={17} />
-      </Link>
-    </section>
-  );
-}
-
-const CIVIC_JOURNEYS = [
-  {
-    href: "/proposte-civiche",
-    title: "Proposte civiche",
-    description: "Dossier, discussioni e atti collegati",
-    icon: MessagesSquare,
-  },
-  {
-    href: "/promessometro",
-    title: "Programma del sindaco",
-    description: "Impegni programmatici e risultati documentati",
-    icon: ClipboardCheck,
-  },
-] as const;
-
-export function HomeCivicJourneys() {
-  return (
-    <section aria-labelledby="home-civic-journeys" className="civic-journeys">
-      <h2 id="home-civic-journeys">Segui le questioni della città</h2>
-      {CIVIC_JOURNEYS.map(({ href, title, description, icon: Icon }) => (
-        <Link key={href} href={href}>
-          <Icon size={23} strokeWidth={1.8} aria-hidden="true" />
-          <div>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </div>
-          <ArrowRight size={17} aria-hidden="true" />
-        </Link>
-      ))}
-    </section>
   );
 }

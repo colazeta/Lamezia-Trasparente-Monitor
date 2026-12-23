@@ -111,44 +111,20 @@ describe("Atlases on the home page and in the public navigation", () => {
     ).toHaveFocus();
   });
 
-  it("offers a direct link to the Vocabolario without loading the dictionary or an API", () => {
+  it("keeps every atlas one tap away on the home page", () => {
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<Home />);
-    const link = screen.getByRole("link", { name: /Vocabolario lametino/ });
-    expect(link).toHaveAttribute("href", "/vocabolario");
-    expect(screen.getByRole("link", { name: "Proverbi e modi di dire" })).toHaveAttribute(
-      "href", "/vocabolario?vista=proverbi",
-    );
-    expect(link.closest("details")).toBeNull();
-    expect(link.querySelector("img")).toHaveAttribute("loading", "lazy");
-  });
-
-  it("keeps all atlas links visible without an API and labels the estimated boundaries", () => {
-    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
-    render(<Home />);
-    const nav = screen.getByRole("navigation", {
-      name: "Gli atlanti di Lamezia",
-    });
-    expectAtlasGroups(nav);
-    const target = screen.getByRole("link", { name: "Atlanti" });
-    expect(target.getAttribute("href")).toBe(
-      "#" + nav.getAttribute("aria-labelledby"),
-    );
-    for (const [name, href] of destinations) {
-      const link = within(nav).getByRole("link", { name: new RegExp(name) });
-      expect(link).toHaveAttribute("href", href);
-      expect(link.closest("details")).toBeNull();
-    }
-    expect(within(nav).getByText(/Confini stimati/)).toBeVisible();
+    const nav = screen.getByRole("navigation", { name: "Le mappe" });
+    expect(
+      Array.from(nav.querySelectorAll("a"), (a) => a.getAttribute("href")).sort(),
+    ).toEqual(destinations.map(([, href]) => href).sort());
   });
 
   it("focuses the atlas heading when a shared home link loads before the agenda", async () => {
     window.history.replaceState({}, "", "/#atlanti");
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<Home />);
-    const heading = screen.getByRole("heading", {
-      name: "Gli atlanti di Lamezia",
-    });
+    const heading = screen.getByRole("heading", { name: "Le mappe" });
     await waitFor(() => expect(heading).toHaveFocus(), { timeout: 5000 });
   });
 

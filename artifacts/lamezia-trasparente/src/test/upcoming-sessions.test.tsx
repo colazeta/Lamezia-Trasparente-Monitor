@@ -1,0 +1,155 @@
+import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import {
+  selectUpcomingHomeSessions,
+  UpcomingSessions,
+} from "@/components/launch/UpcomingSessions";
+import type { CouncilSessionV0 } from "@/data/councilSessionV0";
+import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
+
+describe("UpcomingSessions", () => {
+  const now = Date.parse("2026-11-29T18:00:00+01:00");
+  const firstId = "albo-2026-287733-commissione-v-2026-11-30";
+  const secondId = "albo-2026-287714-commissione-iii-2026-11-30";
+  const thirdId = "albo-2026-287718-commissione-iv-2026-11-30";
+  const official = councilSessionV0ReviewedRecords.find(
+    (session) => session.id === firstId,
+  )!;
+  const sample = [
+    "albo-2026-287720-commissione-vi-2026-11-30",
+    thirdId,
+    firstId,
+    secondId,
+  ].map(
+    (id) =>
+      councilSessionV0ReviewedRecords.find((session) => session.id === id)!,
+  );
+
+  it("selects the earliest three verified future convocations, not dataset order", () => {
+    expect(
+      selectUpcomingHomeSessions(sample, now).map((session) => session.id),
+    ).toEqual([firstId, secondId, thirdId]);
+  });
+
+  it("excludes fixtures, editorial-only or unverified notices, past or date-only records and non-upcoming statuses", () => {
+    const variants: CouncilSessionV0[] = [
+      { ...official, id: "fixture", isDemoFixture: true },
+      { ...official, id: "editorial", provenance: undefined },
+      {
+        ...official,
+        id: "unverified",
+        scheduledAt: { ...official.scheduledAt, sourceStatus: "da_verificare" },
+      },
+      {
+        ...official,
+        id: "metadata-only",
+        provenance: {
+          ...official.provenance!,
+          sourceReviewStatus: "official_metadata_only",
+        },
+      },
+      {
+        ...official,
+        id: "past",
+        scheduledAt: {
+          ...official.scheduledAt,
+          value: "2026-11-28T10:00:00+01:00",
+        },
+      },
+      {
+        ...official,
+        id: "date-only",
+        scheduledAt: { ...official.scheduledAt, value: "2026-12-01" },
+      },
+      {
+        ...official,
+        id: "no-zone",
+        scheduledAt: {
+          ...official.scheduledAt,
+          value: "2026-12-01T10:00:00",
+        },
+      },
+      ...(["sospesa", "rinviata", "svolta"] as const).map((value) => ({
+        ...official,
+        id: value,
+        sessionStatus: { ...official.sessionStatus, value },
+      })),
+      official,
+    ];
+    expect(selectUpcomingHomeSessions(variants, now).map((s) => s.id)).toEqual([
+      firstId,
+    ]);
+  });
+
+  it("links the documented convocations to the existing detail pages without certifying occurrence", () => {
+    render(<UpcomingSessions records={sample} now={now} />);
+    const region = screen.getByRole("region", {
+      name: "Prossime convocazioni documentate",
+    });
+    expect(within(region).getAllByRole("listitem")).toHaveLength(3);
+    expect(
+      within(region)
+        .getByText(/30 novembre 2026 alle ore 09:00/)
+        .closest("a"),
+    ).toHaveAttribute("href", `/convocazioni/${firstId}`);
+    expect(
+      within(region).getByText(/La convocazione non prova lo svolgimento/),
+    ).toBeInTheDocument();
+  });
+
+  it("does not assign a shared agenda to one date, even if the other dates are outside the visible subset", () => {
+    const dates = ["09", "10", "11"].map(
+      (day) =>
+        councilSessionV0ReviewedRecords.find(
+          (session) =>
+            session.id === `albo-2026-289929-commissione-iv-2026-12-${day}`,
+        )!,
+    );
+    const oneDay = councilSessionV0ReviewedRecords.find(
+      (session) => session.id === "albo-2026-289930-commissione-v-2026-12-09",
+    )!;
+    render(
+      <UpcomingSessions
+        records={[...dates, oneDay]}
+        now={Date.parse("2026-12-10T12:00:00+01:00")}
+      />,
+    );
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(screen.getByText(/L’avviso riguarda più date/)).toBeInTheDocument();
+    expect(
+      screen.queryByText(/Ordine del giorno \(primo punto\)/),
+    ).not.toBeInTheDocument();
+  });
+
+  it("keeps the first verified agenda item for a single-date notice", () => {
+    const oneDay = councilSessionV0ReviewedRecords.find(
+      (session) => session.id === "albo-2026-289930-commissione-v-2026-12-09",
+    )!;
+    render(
+      <UpcomingSessions
+        records={[oneDay]}
+        now={Date.parse("2026-12-07T12:00:00+01:00")}
+      />,
+    );
+    expect(
+      screen.getByText(/Ordine del giorno \(primo punto\)/),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/L’avviso riguarda più date/),
+    ).not.toBeInTheDocument();
+  });
+
+  it("does not turn an empty source result into a claim of no scheduled meetings", () => {
+    render(<UpcomingSessions records={[]} now={now} />);
+    expect(
+      screen.getByText(
+        /Questo non significa che non siano previste altre sedute/,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: "Consulta l’archivio delle convocazioni",
+      }),
+    ).toHaveAttribute("href", "/convocazioni");
+  });
+});
