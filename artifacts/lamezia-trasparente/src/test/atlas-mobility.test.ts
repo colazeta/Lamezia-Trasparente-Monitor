@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { cyclingSnapshots, fetchData } from "@/components/ciclabilita/model";
 import { useMobilityLayers } from "@/components/atlas/MobilityLayers";
 import { mobilityLines } from "@/components/atlas/mobilityLines";
 import { atlasViewHref, readAtlasView } from "@/lib/spatial/atlasView";
@@ -190,4 +191,45 @@ describe("Fermate e verifiche notturne", () => {
     expect(result.current.notte.data).toHaveLength(30);
     expect(fetch).toHaveBeenCalledTimes(2);
   });
+});
+
+it("reuses validated overlays on the cycling page without filtering its original network", async () => {
+  const saved = history.state,
+    previous = location.href;
+  const calls: string[] = [];
+  vi.stubGlobal("fetch", async (url: string) => {
+    const file = url.split("/").pop()!;
+    calls.push(file);
+    return new Response(
+      readFileSync(resolve("public/ciclabilita", file), "utf8"),
+    );
+  });
+  try {
+    const { result, unmount } = renderHook(() =>
+      useMobilityLayers(["piste", "incidenti"]),
+    );
+    await waitFor(() => expect(result.current.incidenti.data).not.toBeNull());
+    expect(result.current.piste.data).toHaveLength(20);
+    unmount();
+    history.replaceState(
+      {
+        ltAtlas: { search: "?vista=1", carry: true, panel: false, focus: null },
+      },
+      "",
+      "/lamezia-ciclabile",
+    );
+    const cycling = await fetchData(new AbortController().signal);
+    expect(cycling.network).toEqual(bikes);
+    expect(cycling.comparison).toEqual(roads);
+    expect(calls.sort()).toEqual([
+      "accesso.json",
+      "confronto.json",
+      "pendenze.json",
+      "rete.geojson",
+    ]);
+  } finally {
+    history.replaceState(saved, "", previous);
+    cyclingSnapshots.piste.clear();
+    cyclingSnapshots.incidenti.clear();
+  }
 });

@@ -2,6 +2,9 @@ import { lazy, Suspense, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import {
   CalendarDays,
+  Feather,
+  Castle,
+  Quote,
   ChartNoAxesCombined,
   ChartColumn,
   BriefcaseBusiness,
@@ -21,11 +24,13 @@ import {
 import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatEuro } from "./contracts/contractValues";
+import { HomeNatale } from "@/components/home/HomeNatale";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { AtlasGroups } from "@/components/atlas/AtlasGroups";
 import panorama from "@/assets/lamezia.svg";
+import vocabolario from "@/assets/vocabolario.webp";
 import "./home.css";
 
 const AccaddeOggi = lazy(() => import("@/components/calendar/AccaddeOggi"));
@@ -222,6 +227,32 @@ export function Home() {
           </span>
           <ArrowRight size={20} aria-hidden />
         </Link>
+        <nav className="home-voc" aria-label="Lingua e tradizioni del Lametino">
+          <Link href="/vocabolario" className="home-dictionary">
+            <span>
+              <strong>Vocabolario <em>lametino</em></strong>
+              <span>Come si dice «alto» a Nicastro e a Sambiase?</span>
+            </span>
+            <img width={1380} height={460} src={vocabolario} loading="lazy" alt="" />
+          </Link>
+          <div className="home-traditions">
+            <Link href="/vocabolario?vista=proverbi">
+              <Quote size={19} aria-hidden />
+              <span>Proverbi e modi di dire</span>
+              <ArrowRight size={17} aria-hidden />
+            </Link>
+            <Link href="/poesie">
+              <Feather size={19} aria-hidden />
+              <span>Le poesie del Lametino</span>
+              <ArrowRight size={17} aria-hidden />
+            </Link>
+            <Link href="/leggende">
+              <Castle size={19} aria-hidden />
+              <span>Leggende del Lametino</span>
+              <ArrowRight size={17} aria-hidden />
+            </Link>
+          </div>
+        </nav>
         <Suspense fallback={null}>
           <AccaddeOggi />
         </Suspense>
@@ -244,6 +275,9 @@ export function Home() {
             </AtlasGroups>
           </div>
         </nav>
+      </div>
+      <HomeNatale />
+      <div className="civic-wrap">
         <div className="civic-rail">
           <details className="civic-service-disclosure">
             <summary>

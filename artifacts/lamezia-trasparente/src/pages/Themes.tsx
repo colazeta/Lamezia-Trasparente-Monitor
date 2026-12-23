@@ -1,3 +1,4 @@
+import { readJourney, territoryHref } from "@/lib/spatial/atlasJourney";
 import { useListThemes } from "@workspace/api-client-react";
 import { ThemeCard } from "@/components/theme/ThemeCard";
 import { ArrowRight } from "lucide-react";
@@ -406,6 +407,7 @@ function Explorer({
     else params.delete(key);
     navigate("/temi" + (params.size ? "?" + params : ""), {
       replace: key === "q",
+      state: { ltAtlas: readJourney() },
     });
   };
   function except(...keys: string[]) {
@@ -576,7 +578,7 @@ function Explorer({
               <X size={15} aria-label="Rimuovi periodo" />
             </button>
           )}
-          <Link href="/temi">Azzera filtri</Link>
+          <Link href="/temi" state={{ ltAtlas: readJourney() }}>Azzera filtri</Link>
         </div>
       )}
       <div className="ct-summary">
@@ -864,6 +866,7 @@ function EditorialFallback() {
 export function Themes() {
   const search = useSearch();
   const query = new URLSearchParams(search);
+  const journey = readJourney();
   const board = query.get("vista") === "territori";
   const id = query.get("luogo") || "";
   const { data, isError, refreshing } = useCivicAtlas();
@@ -884,13 +887,20 @@ export function Themes() {
       {data ? (
         <>
           <nav className="ct tm-nav" aria-label="Viste dell’atlante">
+            {journey && (
+              <Link href={territoryHref(journey)} state={{ ltAtlas: journey }}>
+                Riprendi la mappa
+              </Link>
+            )}
             <Link
+              state={{ ltAtlas: journey }}
               href={profileUrl(query, id)}
               aria-current={!board ? "page" : undefined}
             >
               Temi e documenti
             </Link>
             <Link
+              state={{ ltAtlas: journey }}
               href={
                 board
                   ? "/temi?" + query

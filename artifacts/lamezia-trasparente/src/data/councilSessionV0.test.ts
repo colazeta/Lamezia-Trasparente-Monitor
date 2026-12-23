@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(101);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(102);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -832,14 +832,33 @@ describe("councilSessionV0", () => {
     expect(session?.provenance?.documentUrl).toContain("id=757398");
     expect(session?.contextResearch).toEqual(
       expect.objectContaining({
-        status: "checked_no_match",
-        checkedAt: "2026-12-17T17:31:41+01:00",
-        articles: [],
+        status: "reviewed_matches",
+        checkedAt: "2026-12-20T05:31:42+01:00",
         media: [],
       }),
     );
+    expect(session?.contextResearch.articles).toHaveLength(2);
+    expect(session?.contextResearch.articles).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          publisher: "il Lametino",
+          relationship: "possible_same_session",
+          url: "https://www.lametino.it/ultime/lamezia-domani-porta-in-consiglio-comunale-il-tema-dellampliamento-e-riqualificazione-dei-cimiteri-cittadini.html",
+        }),
+        expect.objectContaining({
+          publisher: "LameziaTerme.it",
+          relationship: "possible_same_session",
+          url: "https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/",
+        }),
+      ]),
+    );
+    expect(
+      session?.contextResearch.articles.every(
+        (article) => article.reviewedAt === "2026-12-20T05:31:42+01:00",
+      ),
+    ).toBe(true);
     expect(session?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*2026\/4141.*17 dicembre 2026.*non esclude pubblicazioni successive/is,
+      /Parallel Search.*2026\/4141.*stessa comunicazione.*non costituiscono conferme indipendenti.*non modificano i campi istituzionali/is,
     );
   });
 
@@ -981,7 +1000,7 @@ describe("councilSessionV0", () => {
     expect(commissionI?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-19T11:31:41+01:00",
+        checkedAt: "2026-12-21T17:31:42+01:00",
         articles: [
           expect.objectContaining({
             publisher: "Prefettura di Catanzaro",
@@ -993,13 +1012,69 @@ describe("councilSessionV0", () => {
             publishedAt: "2026-12-18",
             relationship: "agenda_item",
           }),
+          expect.objectContaining({
+            publisher: "LameziaTerme.it",
+            publishedAt: "2026-12-19T12:27:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "Gazzetta del Sud",
+            publishedAt: "2026-12-18T12:53:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "il Lametino",
+            publishedAt: "2026-12-18",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "Calabria7",
+            publishedAt: "2026-12-18T12:49:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "CatanzaroOk",
+            publishedAt: "2026-12-18T13:45:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "CalabriaUno",
+            publishedAt: "2026-12-18",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "NtaCalabria",
+            publishedAt: "2026-12-18T13:42:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "Gazzetta del Sud",
+            publishedAt: "2026-12-19T09:34:00+01:00",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "il Lametino",
+            publishedAt: "2026-12-19",
+            relationship: "agenda_item",
+          }),
+          expect.objectContaining({
+            publisher: "LameziaTerme.it",
+            publishedAt: "2026-12-21T11:53:00+01:00",
+            relationship: "same_session",
+          }),
+          expect.objectContaining({
+            publisher: "il Lametino",
+            publishedAt: "2026-12-21T16:46:00+01:00",
+            relationship: "same_session",
+          }),
         ],
         media: [],
       }),
     );
     expect(commissionI?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*pubblicazione Albo 2026\/4187.*Prefettura di Catanzaro.*City One.*agenda_item.*non costituiscono due conferme indipendenti/is,
+      /Parallel Search.*pubblicazione Albo 2026\/4187.*LameziaTerme\.it.*il Lametino.*same_session.*stessa dichiarazione di Bernadette Serratore.*non costituiscono conferme indipendenti.*agenda_item.*stessa comunicazione della Prefettura.*medesima nota sindacale/is,
     );
+    expect(commissionI?.contextResearch.articles).toHaveLength(13);
     expect(commissionV?.contextResearch).toEqual(
       expect.objectContaining({
         status: "checked_no_match",
@@ -1010,6 +1085,41 @@ describe("councilSessionV0", () => {
     );
     expect(commissionV?.contextResearch.searchNote).toMatch(
       /Parallel Search.*pubblicazione Albo 2026\/4186.*non esclude pubblicazioni successive/is,
+    );
+  });
+
+  it("materializes the V Commission session from publication 2026/4223", () => {
+    const commissionV = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-296164-commissione-v-2026-12-22",
+    );
+
+    expect(commissionV?.scheduledAt.value).toBe("2026-12-22T09:30:00+01:00");
+    expect(commissionV?.agenda.value?.join(" ")).toMatch(
+      /2807.*Regolamento.*sanzioni pecuniarie amministrative.*edilizia.*paesaggistica.*380\/2001/is,
+    );
+    expect(commissionV?.provenance).toMatchObject({
+      publicationNumber: "2026/4223",
+      documentSha256:
+        "79d89e53489db84e003d0d48b744ee36f0a577c5eae6c4996ae68543a59e1b22",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/79d89e53489db84e003d0d48b744ee36f0a577c5eae6c4996ae68543a59e1b22.pdf",
+    });
+    expect(commissionV?.provenance?.sourceUrl).toContain("/display/296164");
+    expect(commissionV?.provenance?.documentUrl).toContain("id=762223");
+    expect(commissionV?.sessionStatus.value).toBe("non_verificata");
+    expect(commissionV?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "checked_no_match",
+        checkedAt: "2026-12-21T17:31:42+01:00",
+        articles: [],
+        media: [],
+      }),
+    );
+    expect(commissionV?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*2026\/4223.*circa sedici ore.*sede della seduta non è indicata.*non esclude pubblicazioni successive/is,
+    );
+    expect(commissionV?.dataLimits.value?.join(" ")).toMatch(
+      /sede non è indicata.*non viene inferita/is,
     );
   });
 
@@ -1035,14 +1145,20 @@ describe("councilSessionV0", () => {
     expect(commissionII?.sessionStatus.value).toBe("non_verificata");
     expect(commissionII?.contextResearch).toEqual(
       expect.objectContaining({
-        status: "checked_no_match",
-        checkedAt: "2026-12-18T17:31:42+01:00",
-        articles: [],
+        status: "reviewed_matches",
+        checkedAt: "2026-12-20T11:31:42+01:00",
+        articles: [
+          expect.objectContaining({
+            publisher: "LameziaInforma",
+            publishedAt: "2026-12-19T10:03:00+01:00",
+            relationship: "same_session",
+          }),
+        ],
         media: [],
       }),
     );
     expect(commissionII?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*pubblicazione Albo 2026\/4203.*contenuti generali.*non esclude pubblicazioni successive/is,
+      /Parallel Search.*pubblicazione Albo 2026\/4203.*LameziaInforma.*same_session.*non sono emersi contenuti audiovisivi/is,
     );
   });
 

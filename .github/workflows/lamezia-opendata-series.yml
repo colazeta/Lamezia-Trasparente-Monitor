@@ -58,10 +58,6 @@ jobs:
           node --check scripts/build-lamezia-opendata-series-status.mjs
           node --test scripts/refresh-lamezia-opendata-series.test.mjs scripts/build-lamezia-istat-resident-reference.test.mjs
 
-      - name: Check official sources and refresh changed series
-        id: source_refresh
-        run: node scripts/refresh-lamezia-opendata-series.mjs --workflow-report
-
       - name: Check the independent ISTAT population reference
         id: istat_reference
         continue-on-error: true
@@ -78,6 +74,11 @@ jobs:
           test "$status" = 200
           grep -Eiq '^content-type: application/vnd.sdmx.data[+]csv([;[:space:]]|$)' "$temp/headers"
           node scripts/build-lamezia-istat-resident-reference.mjs "$temp/istat" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+      # Build the public manifest from the newly verified ISTAT reference, if available.
+      - name: Check official sources and refresh changed series
+        id: source_refresh
+        run: node scripts/refresh-lamezia-opendata-series.mjs --workflow-report
 
       - name: Validate freshness manifest
         run: |

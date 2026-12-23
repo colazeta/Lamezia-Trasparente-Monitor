@@ -116,6 +116,9 @@ export function Legalita() {
           punteggio calcolato automaticamente.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
+          <Link href="/cronaca" className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary">
+            Cronaca di Lamezia <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
           <Link href="/presidi" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
             Presìdi comunali <ArrowRight className="h-4 w-4" />
           </Link>

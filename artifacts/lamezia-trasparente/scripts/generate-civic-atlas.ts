@@ -144,7 +144,13 @@ const emit = (ext: string, value: unknown) =>
     new URL("../public/data/atlante-civico." + ext, import.meta.url),
     JSON.stringify(value) + "\n",
   );
-Object.assign(index, buildPlaceGraph(index.places));
+Object.assign(
+  index,
+  buildPlaceGraph(
+    index.places,
+    new Set(index.streetAreas.associations.map((a) => a.odonymId)),
+  ),
+);
 index.articleIndex = articlePlaces(
   councilSessionV0ReviewedRecords,
   index.places,

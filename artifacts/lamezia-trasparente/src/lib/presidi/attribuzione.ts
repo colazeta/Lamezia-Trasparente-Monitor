@@ -7,10 +7,12 @@ import { originiContratti } from "./originiContratti";
 import { originiPnrr, anagrafichePnrr } from "./originiPnrr";
 
 const criteri: Record<string, string> = {
+  "rinvii-bdncp": "Inizio pubblicazione dell’atto",
+  "piano-superfici": "Approvazione del piano",
   "anac-avvio": "Inizio effettivo",
   "anac-chiusura": "Certificazione o, se non riscontrata, ultimazione",
   "anac-varianti": "Data comune o prima modifica nello stesso periodo",
-  "anac-gara": "Aggiudicazione ANAC e atto di gara nello stesso periodo",
+  "anac-gara": "Atto di gara, se la data ANAC ricade nella stessa gestione",
   "anac-subappalto": "Prima autorizzazione",
   "anac-liquidazione":
     "Liquidazione successiva o, se assente, regolare esecuzione",
@@ -69,7 +71,22 @@ export function colloca(prove: ProvaFattuale[], oggi: string): ProvaFattuale[] {
           gestione: nome,
         };
         let fonti: Riferimento[] = [];
-        if (p.unita === "CIG") fonti = cig.get(c.id) ?? [];
+        const piano = c.atti.find((a) =>
+          a.url
+            .split("#")[0]
+            .endsWith(
+              "/b02f6768f54f8a9096b21adc7ce1f434bf69ae455dfce05d7124f0e9568b5908.pdf",
+            ),
+        );
+        if (c.id === "giunta-2026-216" && piano) {
+          fonti = [
+            {
+              titolo: "Istanza prot. 977 citata dalla Giunta · p. 2",
+              data: "2025-01-07",
+              url: piano.url.split("#")[0] + "#page=2",
+            },
+          ];
+        } else if (p.unita === "CIG") fonti = cig.get(c.id) ?? [];
         else if (p.id.startsWith("riuso-"))
           fonti = cig.get(siti.get(c.id) ?? "") ?? [];
         else if (p.id.startsWith("pnrr-")) {

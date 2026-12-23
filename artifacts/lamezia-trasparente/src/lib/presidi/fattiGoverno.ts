@@ -215,6 +215,58 @@ export function fattiGoverno(righe: Riga[] = archivio): ProvaFattuale[] {
       });
     }
     if (id === "giunta-2026-216") {
+      // Superfici territoriali a p. 3 della copia verificata sopra.
+      const area = 6745,
+        lotto = 5755,
+        standard = 990;
+      prove.push({
+        id: "piano-superfici",
+        scheda: "URB-02",
+        unita: "piani",
+        periodo: "Agosto 2026",
+        domanda: "Lotto e aree per servizi coprono la superficie del piano?",
+        perimetro: "Piano approvato dalla Giunta n. 216/2026.",
+        regola:
+          "Somma delle superfici del lotto e degli standard urbanistici confrontata con l’area territoriale dichiarata.",
+        limite:
+          "Verifica aritmetica interna alla delibera. La cessione al Comune e la destinazione effettiva restano da documentare.",
+        prossimo:
+          "Confrontare frazionamento, planimetria e atto di cessione con i 990 m² previsti.",
+        fonti,
+        casi: [
+          {
+            id,
+            titolo,
+            evento: data,
+            stato: lotto + standard === area ? "riscontrato" : "da_verificare",
+            fatto:
+              "Lotto " +
+              lotto.toLocaleString("it-IT") +
+              " m² e standard " +
+              standard +
+              " m² su " +
+              area.toLocaleString("it-IT") +
+              " m².",
+            atti: [
+              {
+                titolo: "Superfici previste · p. 3",
+                data,
+                url: url + "#page=3",
+              },
+              {
+                titolo: "Frazionamento e area da cedere · p. 4",
+                data,
+                url: url + "#page=4",
+              },
+              {
+                titolo: "Schema di convenzione · pp. 5–6",
+                data,
+                url: url + "#page=5",
+              },
+            ],
+          },
+        ],
+      });
       const inizio = r.publication_start;
       const letta = r.first_observed_at.slice(0, 10);
       if (!dataValida(letta)) throw Error("Data di osservazione non valida");

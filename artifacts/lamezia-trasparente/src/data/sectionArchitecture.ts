@@ -162,7 +162,12 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/atlante-territoriale": "Atlante territoriale",
   "/atlante-elettorale": "Atlante elettorale",
   "/vivere-lamezia": "Vivere Lamezia",
+  "/cronaca": "Cronaca di Lamezia",
+  "/natale": "Natale lametino",
   "/vocabolario": "Vocabolario lametino",
+  "/leggende": "Leggende del Lametino",
+  "/grammatica": "Grammatica del lametino",
+  "/poesie": "Le poesie del Lametino",
   "/calendario-civico": "Calendario civico lametino",
   "/atlante-mobilita": "Atlante della mobilità",
   "/lamezia-ciclabile": "Lamezia ciclabile",
@@ -732,7 +737,12 @@ function groupFor(path: PublicPath) {
     return GROUPS.works;
   }
   if (path === "/vivere-lamezia") return GROUPS.places;
+  if (path === "/cronaca") return GROUPS.memory;
+  if (path === "/natale") return GROUPS.places;
   if (path === "/vocabolario") return GROUPS.places;
+  if (path === "/leggende") return GROUPS.places;
+  if (path === "/grammatica") return GROUPS.places;
+  if (path === "/poesie") return GROUPS.places;
   if (path === "/calendario-civico") return GROUPS.places;
   if (path === "/temi" || path === "/atlante-territoriale" || path === "/atlante-elettorale" || path === "/atlante-mobilita" || path === "/lamezia-ciclabile" || path === "/atlante-notturno") return GROUPS.places;
   if (/^\/(beni-confiscati|legalita)/.test(path)) return GROUPS.memory;
@@ -782,7 +792,12 @@ function readinessFor(path: PublicPath): SectionLaunchReadiness {
 
 function filtersFor(group: string, path: PublicPath) {
   if (path === "/vivere-lamezia") return ["Data", "Categoria", "Zona", "Ingresso"];
+  if (path === "/cronaca") return ["Periodo", "Famiglia", "Tipologia", "Fonte"];
+  if (path === "/natale") return ["Giorno", "Piatto", "Canto"];
   if (path === "/vocabolario") return ["Parola", "Iniziale", "Area", "Genere"];
+  if (path === "/leggende") return ["Parola", "Zona"];
+  if (path === "/grammatica") return ["Lezione"];
+  if (path === "/poesie") return ["Titolo o parola", "Firma", "Area"];
   if (path === "/calendario-civico") return ["Giorno", "Tema", "Luogo", "Periodo"];
   if (path === "/atlante-mobilita") return ["Partenza", "Orario", "Linea", "Tempo di viaggio"];
   if (path === "/lamezia-ciclabile") return ["Percorso", "Pendenza", "Servizio", "Anno"];
@@ -808,8 +823,13 @@ function relatedFor(path: PublicPath) {
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],
     "/presidi": ["/monitoraggio", "/legalita", "/accesso-civico"],
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
+    "/natale": ["/vocabolario", "/poesie", "/vivere-lamezia", "/calendario-civico"],
     "/vivere-lamezia": ["/atlante-territoriale", "/calendario-civico"],
-    "/vocabolario": ["/atlante-territoriale", "/calendario-civico", "/vivere-lamezia"],
+    "/cronaca": ["/legalita", "/metodologia", "/fonti-dati"],
+    "/leggende": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
+    "/grammatica": ["/vocabolario", "/poesie", "/leggende"],
+    "/poesie": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
+    "/vocabolario": ["/poesie", "/atlante-territoriale", "/calendario-civico", "/vivere-lamezia"],
     "/calendario-civico": ["/atlante-territoriale", "/legalita/trame-festival", "/fonti-dati"],
     "/atlante-mobilita": ["/lamezia-ciclabile", "/atlante-territoriale", "/fonti-dati"],
     "/lamezia-ciclabile": ["/atlante-mobilita", "/atlante-territoriale", "/atlante-notturno", "/metodologia"],

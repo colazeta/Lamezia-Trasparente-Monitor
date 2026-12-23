@@ -97,6 +97,26 @@ try {
     `, [section]), true, "Source link and limitation must stay visible");
   }
 
+  // Verify the canonical Open Data deep link on a real 390px touch viewport.
+  const censusPath = "/opendata?tema=population-society&dataset=lamezia-demographic-trend";
+  const censusDetails = "#istat-resident-years";
+  const censusSummary = censusDetails + " > summary";
+  await request(session + "/url", "POST", { url: app + censusPath });
+  await until("Census archive fallback and disclosure on mobile", () => has(censusSummary));
+  await checkLayout(censusSummary);
+  await tap(censusSummary);
+  await until("Definitive census row after one mobile tap", () => run(`
+    const details = document.querySelector(arguments[0]);
+    const records = [...details.querySelectorAll("tbody tr")];
+    const row = records.find(r => r.querySelector("th")?.textContent.trim() === "2026");
+    const cells = [...(row?.querySelectorAll("td") ?? [])];
+    const link = details.parentElement.querySelector('a[href="https://demo.istat.it/app/?i=D7B&a=2026&l=it"]');
+    return details.open && cells[0]?.textContent.trim() === "67.020" &&
+      cells[1]?.textContent.trim() === "Definitivo (Istat Demo)" && link?.getClientRects().length > 0 &&
+      details.scrollWidth <= details.clientWidth + 1;
+  `, [censusDetails]));
+  console.log("Mobile Chrome 390px: definitive Istat series, touch disclosure and visible proof link.");
+
   await request(`${session}/url`, "POST", { url: app + proposalPath });
   await until("Shared dossier URL", () => has(first));
   await checkLayout(first);
@@ -1384,6 +1404,26 @@ try {
   `));
   console.log("Mobile Chrome 390px: Costabile links to the pre-existing institutional document without confirming reopening.");
 
+  await request(`${session}/url`, "POST", { url: app + "/opendata/?tema=population-society" });
+  const demographicSources = "#opendata-series-status";
+  const demographicSourceToggle = demographicSources + " > summary";
+  const demographicCatalogue = demographicSources + ' a[href="https://demo.istat.it/"]';
+  const demographicExtract = demographicSources +
+    ' a[href="https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99"]';
+  await until("Demographic source links are present in the collapsed disclosure", () => run(`
+    const details = document.querySelector(arguments[0]);
+    return Boolean(details && !details.open && document.querySelector(arguments[1]) &&
+      document.querySelector(arguments[2])?.textContent.includes("Estratto dei residenti"));
+  `, [demographicSources, demographicCatalogue, demographicExtract]));
+  await tap(demographicSourceToggle);
+  await until("Both demographic sources are reachable after one tap", () => run(`
+    return Boolean(document.querySelector(arguments[0])?.open &&
+      [arguments[1], arguments[2]].every(selector => document.querySelector(selector)?.getBoundingClientRect().height > 0));
+  `, [demographicSources, demographicCatalogue, demographicExtract]));
+  await checkLayout(demographicCatalogue);
+  await checkLayout(demographicExtract);
+  console.log("Mobile Chrome 390px: one tap exposes both official ISTAT links as 44px touch targets.");
+
   await request(`${session}/url`, "POST", {
     url: app + "/opendata/?tema=population-society&dataset=lamezia-demographic-trend",
   });
@@ -1682,6 +1722,71 @@ try {
   `));
   console.log("Mobile Chrome 390px: climate source status separates Forecast, ERA5 and official alerts.");
 
+  const chronicle = ".cr-entry .cr-sources summary";
+  await request(session + "/url", "POST", { url: app + "/cronaca/" });
+  await until("Chronicle on mobile", () => has(chronicle));
+  await checkLayout(".cr-toggle");
+  await checkLayout(".cr-query input");
+  await tap(".cr-toggle");
+  await until("Open mobile filters", () => has('.cr-toggle[aria-expanded="true"]'));
+  await checkLayout("#cr-options select");
+  await tap(".cr-toggle");
+  await until("Close mobile filters", () => has('.cr-toggle[aria-expanded="false"]'));
+  await checkLayout(chronicle);
+  await tap(chronicle);
+  await until("Multiple original publications on mobile", () => run(`
+    return document.querySelectorAll('.cr-sources[open] a[href^="https://"]').length >= 2 &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `));
+  console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
+
+  await request(`${session}/url`, "POST", { url: app + "/contratti/" });
+  const contractSearch = "#contratti-copia-query";
+  const contractCopy = 'section[aria-labelledby="contratti-copia-titolo"]';
+  await until("Public contract snapshot in the static build", () => has(contractSearch));
+  await checkLayout(contractSearch);
+  assert.equal(await run(`
+    const copy = document.querySelector(arguments[0]);
+    return copy.innerText.includes("Questa copia del") &&
+      copy.innerText.includes("Non è un elenco completo") &&
+      [...copy.querySelectorAll("a")].some(link =>
+        link.href.startsWith("https://") && link.innerText.includes("ANAC"));
+  `, [contractCopy]), true, "The snapshot must state its date, scope and official source");
+  await tap(contractSearch);
+  const contractInput = await request(`${session}/element`, "POST",
+    { using: "css selector", value: contractSearch });
+  const contractInputId = contractInput["element-6066-11e4-a52e-4f735466cecf"];
+  assert.ok(contractInputId, "Requires a real search input");
+  await request(`${session}/element/${contractInputId}/value`, "POST", { text: "B63A87D3EA" });
+  await until("Exact Nike CIG in the public snapshot", () => run(`
+    const copy = document.querySelector(arguments[0]);
+    const rows = copy.querySelectorAll("li");
+    return rows.length === 1 && rows[0].querySelector("code")?.textContent === "B63A87D3EA" &&
+      copy.querySelector('[role="status"]')?.textContent === "1 risultato";
+  `, [contractCopy]));
+  console.log("Mobile Chrome 390px: dated public contract snapshot, official source and exact CIG search with a touch target.");
+
+  await request(`${session}/url`, "POST", { url: app + "/pnrr/" });
+  const pnrrHeader = ".pnrr-heading";
+  const regisLink = pnrrHeader + ' a[href="https://cruscotto-italia.dati.gov.it/data/pnrr/079160.json"]';
+  await until("PNRR heading and search", async () =>
+    await has(pnrrHeader + " h1") && await has(pnrrHeader + ' a[href="#pnrr-filters"]'));
+  const usingOlderOpenCup = await run(`
+    return document.querySelector(arguments[0]).innerText.includes("Il controllo non ha restituito dati più recenti.");
+  `, [pnrrHeader]);
+  assert.equal(await has(regisLink), usingOlderOpenCup, "Show ReGiS only when OpenCUP uses an earlier acquisition");
+  if (usingOlderOpenCup) {
+    await checkLayout(regisLink);
+    assert.equal(await run(`
+      const link = document.querySelector(arguments[0]);
+      const bounds = link.getBoundingClientRect();
+      return bounds.top >= 0 && bounds.bottom <= innerHeight &&
+        link.target === "_blank" && link.relList.contains("noopener") &&
+        link.parentElement.innerText.includes("non aggiorna le schede OpenCUP");
+    `, [regisLink]), true, "Source link and limitation must be reachable from the first view");
+    console.log("Mobile Chrome 390px: ReGiS source link in first view, separate from OpenCUP, without horizontal overflow.");
+  }
+
   await request(session, "DELETE");
   session = undefined;
   const desktop = await request("/session", "POST", { capabilities: { alwaysMatch: {
@@ -1822,6 +1927,18 @@ try {
     !new URL(await request(session + "/url")).searchParams.has("dataset") &&
     await has("#opendata-open-lamezia-climate-daily"));
   console.log("Desktop Chrome: precipitation layout, daily/monthly controls, shared dataset refresh and return to catalog.");
+
+  await request(session + "/url", "POST", { url: app + "/cronaca/" });
+  await until("Chronicle on desktop", () => has(chronicle));
+  await clickDesktop(".cr-catalogue > summary");
+  await until("Full chronicle catalogue and desktop filters", () => run(`
+    const mast = document.querySelector(".cr-mast img");
+    return mast?.naturalWidth > 0 && innerWidth >= 1200 &&
+      document.querySelectorAll(".cr-catalogue[open] button").length === 69 &&
+      document.querySelector("#cr-options select").getBoundingClientRect().width > 0 &&
+      document.documentElement.scrollWidth <= innerWidth + 1;
+  `));
+  console.log("Desktop Chrome: Cronaca artwork, catalogue and filters without horizontal overflow.");
 
 } finally {
   if (session) await request(session, "DELETE").catch(() => {});

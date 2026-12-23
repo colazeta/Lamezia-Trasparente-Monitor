@@ -148,6 +148,8 @@ export type PlaceLink = {
     | "streetGroup"
     | "directory"
     | "municipality"
+    | "register"
+    | "gazetteer"
     | "census"
     | "sheet"
     | "historic"
@@ -210,9 +212,36 @@ export function checkLinks(
   for (const id of parents.keys()) visit(id);
 }
 
+// Every profile can reach the municipality. These links state which register
+// names the place, never membership: only documented links enter dct:isPartOf.
+function withRegisters(
+  places: Record<string, GeoMatch>,
+  documented: PlaceLink[],
+  associated: ReadonlySet<string>,
+) {
+  const linked = new Set(documented.map((e) => e.from));
+  const links = [...documented];
+  for (const p of Object.values(places)) {
+    if (p.id === city || linked.has(p.id) || associated.has(p.id)) continue;
+    links.push({
+      from: p.id,
+      to: city,
+      type: p.id.startsWith("anncsu:") ? "register" : "gazetteer",
+      source: p.source,
+      url: p.sourceUrl!,
+    });
+  }
+  checkLinks(places, links);
+  return links;
+}
+
 // Projection after register reconciliation. Never add ancestors to record.placeIds.
 // The existing analytical roll-ups in query.ts remain independent of these edges.
-export function buildPlaceGraph(raw: Record<string, GeoMatch>) {
+// `associated` holds the odonyms that already have a documented area elsewhere.
+export function buildPlaceGraph(
+  raw: Record<string, GeoMatch>,
+  associated: ReadonlySet<string> = new Set(),
+) {
   const places: Record<string, GeoMatch> = {},
     placeLinks: PlaceLink[] = [];
   if (raw[city]) throw Error("Municipality already present");
@@ -392,7 +421,10 @@ export function buildPlaceGraph(raw: Record<string, GeoMatch>) {
     url: "https://www.lameziaterme.it/abbazia-benedettina-sant-eufemia-vetere/",
   });
   checkLinks(places, placeLinks);
-  return { places, placeLinks };
+  return {
+    places,
+    placeLinks: withRegisters(places, placeLinks, associated),
+  };
 }
 
 // Keep service zones, plans and contested identifications out of isPartOf.

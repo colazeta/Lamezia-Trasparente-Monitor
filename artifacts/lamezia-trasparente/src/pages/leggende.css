@@ -1,0 +1,608 @@
+.lt-tales {
+  --ink: hsl(var(--foreground));
+  --dim: hsl(var(--muted-foreground));
+  --rule: hsl(var(--border));
+  --gold: hsl(40 89% 74%);
+  --paper: hsl(43 75% 95%);
+  --night: hsl(201 85% 10%);
+  --serif: Georgia, "Times New Roman", serif;
+  max-width: 1260px;
+  margin: auto;
+  padding: 24px clamp(16px, 4vw, 48px) 56px;
+  color: var(--ink);
+}
+.lt-tales svg {
+  flex: none;
+}
+.lt-tales a:focus-visible,
+.lt-tales summary:focus-visible,
+.lt-tools label:focus-within {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.lt-night {
+  background: var(--night) url("../assets/leggende-notte.webp") center 44% /
+    cover;
+  border-radius: 20px;
+  padding: clamp(28px, 3vw, 48px) 5%;
+  color: var(--paper);
+}
+.lt-night p,
+.lt-kind {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.lt-night p,
+.lt-night em,
+.lt-night span {
+  color: var(--gold);
+}
+.lt-night p span {
+  font-size: 20px;
+  line-height: 1;
+}
+.lt-night h1 {
+  font: normal clamp(52px, 5.6vw, 80px)/0.98 var(--serif);
+  letter-spacing: -0.045em;
+  color: inherit;
+  margin: 18px 0 24px;
+}
+.lt-night em {
+  display: block;
+  font-size: 0.88em;
+}
+.lt-night div {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.lt-tools,
+.lt-tools nav,
+.lt-tools a,
+.lt-tools label,
+.lt-foot,
+.lt-atlas,
+.lt-back,
+.lt-next,
+.lt-location,
+.lt-place,
+.lt-empty a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lt-tools {
+  margin: 24px 0;
+  gap: 12px;
+}
+.lt-tools nav {
+  margin-right: auto;
+  gap: 22px;
+}
+.lt-tools a {
+  height: 44px;
+  color: var(--dim);
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+.lt-tools a[aria-current],
+.lt-tools a:hover {
+  color: var(--ink);
+  border-color: currentColor;
+}
+.lt-tools label {
+  height: 44px;
+  background: hsl(var(--card));
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  padding: 0 12px;
+  font-size: 14px;
+  min-width: 0;
+}
+.lt-tools input,
+.lt-tools select {
+  outline: 0;
+  background: transparent;
+  height: 100%;
+  min-width: 0;
+  width: 100%;
+}
+.lt-tools select {
+  cursor: pointer;
+}
+.lt-tools option {
+  color: var(--ink);
+  background: hsl(var(--card));
+}
+.lt-find {
+  width: 242px;
+}
+.lt-tools input::placeholder,
+.lt-location,
+.lt-foot,
+.lt-kind,
+.lt-spread aside p {
+  color: var(--dim);
+}
+.lt-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 22px;
+}
+.lt-shelf article > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 14px;
+  scroll-margin-top: 100px;
+}
+.lt-print {
+  overflow: hidden;
+  aspect-ratio: 1.55;
+  border-radius: 14px;
+  flex: none;
+  background: var(--night);
+}
+.lt-print span {
+  display: block;
+  height: 100%;
+  background: url("../assets/leggende-storie.webp") no-repeat;
+  background-size: 404% 204%;
+  transform: scale(1.055);
+}
+.lt-print .lt-hill {
+  background-image: url("../assets/leggende-notte.webp");
+  background-size: cover;
+  background-position: right;
+}
+.lt-info {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  flex-direction: column;
+  padding: 15px 2px 0;
+  min-width: 0;
+}
+.lt-kind {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.lt-shelf h2 {
+  font: normal 25px/1.1 var(--serif);
+  letter-spacing: -0.03em;
+  margin: 6px 0 14px;
+  text-wrap: balance;
+}
+.lt-location {
+  font-size: 13px;
+  width: 100%;
+  margin-top: auto;
+  gap: 5px;
+}
+.lt-location svg:last-child {
+  margin-left: auto;
+  color: var(--ink);
+}
+.lt-shelf article > a:hover h2,
+.lt-tales a.lt-place:hover,
+.lt-foot a:hover,
+.lt-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lt-print span {
+    transition: transform 0.35s ease;
+  }
+  .lt-shelf article > a:hover .lt-print span {
+    transform: scale(1.11);
+  }
+}
+.lt-foot {
+  border-top: 1px solid var(--rule);
+  padding: 20px 0;
+  margin-top: 32px;
+  justify-content: space-between;
+  font-size: 14px;
+  align-items: start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.lt-foot summary {
+  cursor: pointer;
+}
+.lt-foot details {
+  max-width: 500px;
+}
+.lt-foot p {
+  padding-top: 10px;
+}
+.lt-atlas,
+.lt-back,
+.lt-next,
+.lt-empty a {
+  font-weight: 600;
+  color: var(--ink);
+}
+.lt-empty {
+  grid-column: 1/-1;
+  padding: 44px 0;
+  text-align: center;
+}
+.lt-empty a {
+  justify-content: center;
+  min-height: 44px;
+}
+.lt-spread {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+.lt-spread aside {
+  position: sticky;
+  top: 98px;
+  min-width: 0;
+}
+.lt-spread aside p {
+  font-size: 13px;
+  margin: 12px 0;
+}
+.lt-map {
+  height: clamp(340px, 56vh, 660px);
+  border-radius: 16px;
+  isolation: isolate;
+  z-index: 0;
+}
+.lt-map .leaflet-tooltip {
+  font-weight: 600;
+  font-size: 12px;
+  border: 0;
+  border-radius: 6px;
+}
+.lt-reader {
+  max-width: 1140px;
+}
+.lt-reader article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: center;
+  margin-top: 32px;
+}
+.lt-reader h1 {
+  font: normal clamp(36px, 4vw, 58px)/1.04 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 14px 0;
+  text-wrap: balance;
+  outline: 0;
+}
+.lt-place,
+.lt-credit {
+  font-size: 14px;
+  color: var(--dim);
+}
+.lt-credit {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lt-credit svg {
+  display: inline;
+}
+.lt-body {
+  font: normal 22px/1.55 var(--serif);
+  margin: 24px 0;
+}
+.lt-back {
+  font-size: 14px;
+  min-height: 44px;
+}
+@media (max-width: 1000px) {
+  .lt-shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lt-spread {
+    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .lt-reader article {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .lt-reader {
+    max-width: 720px;
+  }
+}
+@media (max-width: 760px) {
+  .lt-tools {
+    flex-wrap: wrap;
+    gap: 12px 8px;
+    margin: 12px 0 20px;
+  }
+  .lt-tools nav {
+    width: 100%;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lt-tools a {
+    flex: 1;
+    justify-content: center;
+  }
+  .lt-find {
+    flex: 1;
+  }
+  .lt-tools label {
+    font-size: 16px;
+    gap: 6px;
+    padding: 0 9px;
+  }
+  .lt-area {
+    max-width: 46%;
+  }
+  .lt-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 16px;
+  }
+  .lt-spread {
+    display: block;
+  }
+  .lt-spread aside {
+    position: static;
+  }
+  .lt-map {
+    height: 280px;
+  }
+  .lt-night {
+    background-position: 57% center;
+  }
+  .lt-night h1 {
+    font-size: 44px;
+  }
+  .lt-reader article {
+    margin-top: 12px;
+  }
+  .lt-body {
+    font-size: 20px;
+  }
+  .lt-foot {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .lt-tales {
+    padding: 14px 16px 30px;
+  }
+  .lt-night {
+    background-image:
+      linear-gradient(90deg, hsl(201 85% 9%/0.85), transparent 82%),
+      url("../assets/leggende-notte.webp");
+    background-position: 66% center;
+    border-radius: 14px;
+    padding: 24px 18px;
+  }
+  .lt-night p {
+    font-size: 9px;
+  }
+  .lt-night h1 {
+    font-size: clamp(35px, 10.5vw, 51px);
+    margin: 16px 0 23px;
+    text-shadow: 0 1px 5px var(--night);
+  }
+  .lt-night div {
+    font-size: 12px;
+  }
+  .lt-tools select {
+    font-size: 14px;
+  }
+  .lt-tools input::placeholder {
+    font-size: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .lt-shelf,
+  .lt-spread .lt-shelf {
+    display: block;
+  }
+  .lt-shelf article > a {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+  }
+  .lt-shelf article:first-child > a {
+    padding-top: 0;
+  }
+  .lt-shelf article + article {
+    border-top: 1px solid var(--rule);
+  }
+  .lt-shelf .lt-print {
+    width: 33%;
+    aspect-ratio: 1.07;
+    border-radius: 11px;
+  }
+  .lt-shelf .lt-print span {
+    width: 139%;
+    margin-left: -19.5%;
+  }
+  .lt-info {
+    padding: 0;
+  }
+  .lt-shelf h2 {
+    font-size: 21px;
+    margin: 5px 0 9px;
+  }
+  .lt-kind {
+    font-size: 9px;
+  }
+  .lt-location {
+    font-size: 12px;
+  }
+  .lt-tools label {
+    padding: 0 7px;
+  }
+  .lt-foot {
+    font-size: 13px;
+  }
+  .lt-reader h1 {
+    font-size: 35px;
+  }
+}
+.lt-spread .lt-shelf {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 14px;
+}
+.lt-spread h2 {
+  font-size: 21px;
+}
+.lt-reader {
+  scroll-margin-top: 85px;
+}
+.lt-map.leaflet-container {
+  background: hsl(var(--primary) / 0.14);
+}
+@media (max-width: 370px) {
+  .lt-area svg {
+    display: none;
+  }
+  .lt-tools .lt-area {
+    padding-inline: 6px;
+    max-width: 48%;
+  }
+}
+.lt-reader .lt-foot details {
+  margin-top: 12px;
+}
+
+.lt-context {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 7%;
+  border-top: 1px solid var(--rule);
+  margin-top: clamp(24px, 4vw, 52px);
+  padding-top: clamp(24px, 4vw, 42px);
+}
+.lt-context h2 {
+  margin-top: 10px;
+  font: normal clamp(28px, 3vw, 38px)/1.1 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.lt-context div + div p {
+  margin-bottom: 16px;
+  font-size: 17px;
+  line-height: 1.68;
+}
+@media (max-width: 1000px) {
+  .lt-context {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .lt-context div + div p {
+    font-size: 16px;
+  }
+}
+.lt-reader article {
+  align-items: start;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+}
+.lt-reader article > .lt-print {
+  position: sticky;
+  top: 96px;
+}
+.lt-body p + p {
+  margin-top: 1em;
+}
+.lt-body p:first-child::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.85;
+  margin: 0.07em 0.09em 0 0;
+  color: var(--ink);
+}
+.lt-journey {
+  margin-top: 32px;
+  border-block-start: 1px solid var(--rule);
+  padding: 26px 0 0;
+  gap: 24px;
+  font-weight: normal;
+}
+.lt-journey .lt-print {
+  width: clamp(128px, 19%, 196px);
+}
+.lt-journey p {
+  font: italic 20px/1.45 var(--serif);
+  max-width: 58ch;
+  margin: 9px 0;
+}
+.lt-destination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.lt-journey:hover .lt-destination {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1000px) {
+  .lt-reader article {
+    grid-template-columns: 1fr;
+  }
+  .lt-reader article > .lt-print {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .lt-journey {
+    display: block;
+  }
+  .lt-journey .lt-print {
+    width: 128px;
+    margin-bottom: 16px;
+  }
+  .lt-journey p {
+    font-size: 19px;
+  }
+}
+.lt-night div {
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 18px;
+}
+.lt-night small {
+  font-size: inherit;
+}
+.lt-night .lt-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  background: var(--gold);
+  color: var(--night);
+  padding: 0 16px;
+  border-radius: 24px;
+  font-weight: 700;
+}
+.lt-start:hover {
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .lt-night div {
+    column-gap: 12px;
+  }
+  .lt-night .lt-start {
+    padding: 0 12px;
+  }
+  .lt-night .lt-start + small {
+    display: none;
+  }
+}

@@ -1,0 +1,133 @@
+# Cronaca di Lamezia
+
+La [rassegna](/artifacts/lamezia-trasparente/src/pages/Cronaca.tsx) raccoglie episodi descritti dalla stampa nel comune di Lamezia Terme dal 1° gennaio 2025. Si trova in **Territorio e legalità → Cronaca di Lamezia**, all’indirizzo `/cronaca/`. Riferimento [#2384](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2384).
+
+L’archivio documenta quello che si è riusciti a ricostruire dalle notizie. Copertura dei siti, riprese di comunicati e disponibilità di aggiornamenti condizionano la selezione. I periodi senza schede restano scoperti. Le frequenze non stimano i reati avvenuti, denunciati o accertati. La questione delle statistiche ufficiali e dell’eventuale cartografia resta distinta in [#401](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/401).
+
+## Catalogo e unità di lettura
+
+Il [catalogo di ricerca](../artifacts/lamezia-trasparente/src/data/cronacaCatalogo.json) riproduce le 69 voci in 16 famiglie di `dati/catalogo.csv` del registro di Caivano 5.0, edizione del 20 dicembre 2026. Conserva ordine, codici, denominazioni, corrispondenze ICCS orientative e termini. Il controllo confronta i cinque campi di ogni riga con l’impronta dell’originale. Le parole chiave aiutano a trovare notizie. L’attribuzione del codice richiede la lettura del testo. Le voci locali non sostituiscono le classificazioni ufficiali.
+
+Una [scheda](../artifacts/lamezia-trasparente/src/data/cronaca.json) identifica un episodio. Le voci in `codici` seguono l’ordine delle condotte in `evento.offences`. Con più codici si ritrova la stessa scheda sotto più voci. Il filtro per testata mantiene visibili anche le altre fonti dell’episodio. I conteggi distinguono gli ID degli episodi dagli ID degli articoli, anche quando la relazione è molti a molti.
+
+- L’11 gennaio le cronache distinguono un furto e il tentativo nel negozio accanto. I due obiettivi hanno schede distinte e condividono pubblicazioni. Il numero di persone o di articoli non determina il numero di episodi.
+- Due ricostruzioni riferiscono a giorni diversi la sottrazione di una corona in cattedrale. La scheda conserva entrambi gli estremi e segnala il conflitto.
+- Un intervallo ricavato da un’espressione relativa richiede una motivazione nel testo. Per «la settimana scorsa» si usa la precedente settimana di calendario, lunedì–domenica. Le schede a cavallo di più mesi hanno una voce dedicata. Un riscontro di una situazione in corso si distingue dal suo inizio.
+- La pubblicazione di un articolo, un controllo, un arresto, un provvedimento o un’assoluzione non datano automaticamente la condotta. Aggiornare la scheda pertinente con fonte ed esito, anche favorevole. Escludere dai conteggi i fatti anteriori al 2025, quelli senza periodo sostenibile, i resoconti cumulativi irrisolti e i casi per i quali si conosce soltanto la residenza, la sede dell’autorità o il luogo dell’arresto.
+
+### Confronto con l’anno precedente
+
+Su richiesta del titolare la pagina confronta il cumulato dal 1° gennaio con quello dell’anno precedente alla stessa data, per l’intero archivio, per la ricerca attiva e per ogni famiglia e tipologia del catalogo. La data limite è l’ultimo aggiornamento delle schede, non il giorno della visita. Un intervallo conta quando è concluso entro la data limite e resta dentro l’anno. Il filtro per periodo non modifica il confronto, gli altri filtri sì. La differenza è sempre in numero di schede. La percentuale compare solo con almeno 10 schede nell’anno precedente, perché sotto quella soglia uno o due episodi la farebbero oscillare troppo.
+
+La variazione dipende anche dal lavoro di raccolta: quanti articoli sono stati letti, quali archivi erano accessibili, quanto del periodo è già stato recuperato. Cambia quando si aggiungono schede agli anni passati. Le ultime settimane dell’anno in corso sono di solito meno complete di quelle dell’anno precedente. Zero indica nessuna scheda, non l’assenza di fatti. Non usare colori o parole che facciano leggere un aumento come peggioramento della sicurezza o un calo come miglioramento.
+
+### Sviluppi riferiti dalla stampa
+
+Quando una scheda ha uno sviluppo (`procedural_summary`), il campo `fase` accanto a `codici` lo colloca in una delle voci di [cronacaFasi.json](../artifacts/lamezia-trasparente/src/data/cronacaFasi.json): indagini o misure, verso il giudizio, condanna, proscioglimento. Il testo dello sviluppo si legge nella scheda prima di aprire le fonti, così un esito favorevole è visibile quanto un arresto. La fase riassume l’ultimo passaggio riferito dalle testate, non è uno stato ufficiale del procedimento e non appartiene a LTCEDS. Con più persone o esiti diversi si usa la fase meno avanzata e si spiega nel testo. L’assenza significa che non abbiamo raccolto sviluppi, non che il caso sia chiuso.
+
+### Collegamenti e riuso
+
+- `/cronaca/#fatto-<event_id>` apre una scheda, anche oltre la prima pagina dell’elenco. L’`event_id` resta stabile alle correzioni.
+- `/cronaca/?periodo=2025&tipo=I02&sviluppi=noti` riapre una ricerca. I parametri sono `q`, `periodo`, `famiglia`, `tipo`, `testata`, `luogo` e `sviluppi`. I valori sconosciuti si ignorano. L’indirizzo si forma solo con «Copia link», non durante la digitazione.
+- «Scarica CSV» esporta le schede selezionate con formulazioni proprie, collegamenti agli articoli e avvertenza in ogni riga. Nessun testo delle testate.
+
+## Statistiche e mappa · [#2389](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2389)
+
+La selezione per anno include gli intervalli interamente contenuti in quell’anno, anche a cavallo di due mesi. Gli intervalli tra anni restano nel totale e nella classe separata. Il riepilogo segue i filtri e precede la paginazione. Ogni episodio contribuisce una volta a ciascuna famiglia o tipologia pertinente. Le barre non sono additive. La copertura mensile descrive sempre l’archivio intero. I mesi vuoti indicano lacune. Il recupero 2025 è iniziato con undici schede in nove mesi, senza campionamento rappresentativo. Nessuna graduatoria di rischio o inferenza sull’incidenza dei reati è giustificata. Il confronto annuale descritto sotto riguarda le schede raccolte.
+
+Il raccordo pubblico in `src/data/cronacaLuoghi.json` associa ogni event_id a una sola chiave di `src/lib/cronacaLuoghi.ts`. Dopo aver letto le fonti della scheda, scegliere la strada, la piazza, la zona o il comune del fatto o del riscontro. Escludere luoghi di arresto e residenze incidentali. Generalizzare se necessario. Nessun civico, punto o centroide di comodo. Conservare solo il comune in caso di incertezza, contrasto o rischio di identificazione. Per esempio il 17 maggio le fonti indicano piazze differenti per il salone. Per la rapina di gennaio si conserva Nicastro, evitando di equiparare luogo dell’intervento e luogo preciso del fatto. Nel caso del distretto in piazza Borelli si usa Nicastro per mancanza di inquadratura della piazza nel repertorio.
+
+Per la rappresentazione si riusano il livello comunale dell’Atlante con attribuzione dai metadati, il fondo locale e i tracciati di `components/atlas/roads` (© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL). Finestre WGS84 in ordine latitudine e longitudine tratte da `lib/civic-atlas/src/geo-data.generated.ts`, `geo-frames.generated.ts` e riferimenti di `geo-frames.ts`. Per Sambiase e Nicastro sono viste ampie attorno ai riferimenti di quartiere, per San Teodoro si usa il riferimento della zona di via Santissimo Salvatore. Per la zona industriale si combinano le due finestre ISTAT dell’Atlante. Per via D’Ippolito il rione citato nelle due cronache disambigua il nome ([riscontro toponomastico](https://www.waze.com/live-map/directions/it/calabria/lamezia-terme/rione-ciampa-di-cavallo?to=place.ChIJGTKoGfzlPxMRdL8rebGaBuw), solo per il nome, inquadratura dall’Atlante). Per le strade presenti nello stradario cartografico l’inquadratura comprende i segmenti rappresentati. I riquadri servono per orientarsi e non delimitano quartieri o superfici di rischio. Verificare nuovamente identificatori e inquadrature quando cambiano le basi territoriali. La selezione per luogo è esatta, senza aggregazione spaziale tra livelli sovrapposti.
+
+## Fonti e aggiornamenti
+
+| Fonte | Uso | Limite |
+| --- | --- | --- |
+| [LameziaTerme.it](https://www.lameziaterme.it/feed/), [Corriere di Lamezia](https://www.corrieredilamezia.it/feed/), [LameziaInforma](https://www.lameziainforma.it/feed/), [City One](https://cityonelamezia.it/feed/) | Scansione dei feed pubblici e ricerca negli archivi | Le finestre RSS sono brevi. Il luogo può essere citato solo incidentalmente. |
+| [il Lametino](https://www.lametino.it/cronaca/), [ANSA Calabria](https://www.ansa.it/calabria/), [Corriere della Calabria](https://www.corrieredellacalabria.it/), [LaC News24](https://www.lacnews24.it/), [CN24TV](https://cn24tv.it/), [Radio Azzurra](https://www.radioazzurra.news/), [Soverato Web](https://www.soveratoweb.com/) | Spoglio per periodo, luogo e condotta, verifica sulla pagina originale | Le testate possono riprendere la stessa nota. Una data di aggiornamento può differire dalla prima pubblicazione. |
+| [Questura di Catanzaro](https://questure.poliziadistato.it/it/Catanzaro), [Carabinieri](https://www.carabinieri.it/), [Guardia di Finanza](https://www.gdf.gov.it/), [Vigili del fuoco](https://www.vigilfuoco.it/) | Ricerca di conferme, smentite, contesto e sviluppi | Comunicati selettivi. I riferimenti a indagini non dimostrano responsabilità. |
+
+Usare pagine pubbliche nel rispetto delle condizioni di accesso. Non si presume licenza aperta per testi, foto, video o banche dati. Conservare solo riferimenti bibliografici e formulazioni proprie limitate ai fatti essenziali. Le pagine esterne possono contenere particolari personali assenti dalla rassegna. Scartare URL con nomi di privati o informazioni identificative sensibili. Non riprodurre dettagli che rendano riconoscibili vittime, persone indagate o minori. Sospendere i casi ad alto rischio per revisione umana.
+
+[GitHub Actions](../.github/workflows/cronaca-lamezia.yml) controlla i quattro feed ogni sei ore, al minuto 37 UTC, e a ogni nuova edizione integrata. L’esito in `cronaca-indice` resta disponibile per 14 giorni. Conserva testata, data di pubblicazione, impronta del collegamento e presenza in archivio. Omette titoli, URL e classificazioni proposte. La chiave stabile consente il confronto con altri spogli. Il processo ha permessi di sola lettura sul repository. Un risultato positivo richiede di consultare il feed o l’archivio della testata per quella data.
+
+Lo spoglio redazionale completa i feed con le novità e il recupero dei mesi meno coperti. Il sito distribuisce l’ultima edizione integrata dopo il passaggio in pull request e la distribuzione. La revisione esposta in pagina è quella delle schede, mai l’ora di un tentativo di connessione.
+
+1. Eseguire lo spoglio in una directory di lavoro e consultare anche gli archivi. Un canale fallito produce un esito esplicito e codice 2. Il file di proposte rimane fuori dal repository. Esaminare i risultati anche se il link è già citato. Ripetere la ricerca per rettifiche, archiviazioni, assoluzioni e sentenze successive.
+2. Leggere i testi. Confrontare data, comune, dinamica, obiettivo e riferimenti con le schede, comprese quelle di altri mesi, e con l’inventario interno se disponibile. Nessun trasferimento automatico dall’inbox LTCEDS. Due testate diverse sono il minimo scelto per la rassegna giornalistica. Non sono necessariamente riscontri indipendenti.
+3. Per inserimenti nuovi usare UUIDv7 stabili. Per un evento già risolto riutilizzare l’identificativo canonico quando l’unità coincide. Verificare manualmente suddivisioni, fusioni e contraddizioni. Mantenere lo stesso `source_id` per lo stesso articolo, comprese le fonti condivise. Conservare gli identificativi alle correzioni. Aggiungere domini verificati solo aggiornando anche l’elenco `testate` in [cronaca.ts](../artifacts/lamezia-trasparente/src/lib/cronaca.ts) e documentando i canali.
+4. Redigere una proiezione pubblica minima secondo [LTCEDS](architecture/ltceds-v1.md) e validare schema, semantica, pertinenza e riservatezza. In LTCEDS la posizione rimane comunale e priva di geometria. Dopo la revisione associare esplicitamente anche il luogo editoriale, al massimo dettaglio sostenibile. `classification_pending` riguarda il raccordo ufficiale. La scheda editoriale è autonoma rispetto alle tabelle operative e non modifica gli stati del monitor o dell’API. Sono escluse pubblicazioni automatiche da un titolo o da un esito RSS.
+5. Se una fonte corregge o smentisce il fatto, integrare lo sviluppo o ritirare la scheda dalla distribuzione, documentando la modifica nella PR. Eseguire i controlli, ispezionare il diff e proporre solo modifiche sostanziali. Dopo l’integrazione controllare la pagina distribuita.
+
+## Dalla notizia alla scheda
+
+`scripts/cronaca/redazione.py` accompagna i passaggi manuali dell’elenco precedente. Non legge gli articoli, non decide e non pubblica.
+
+1. **Vedere se c’è da leggere.** Ogni esecuzione di [Cronaca di Lamezia · controllo fonti](https://github.com/colazeta/Lamezia-Trasparente-Monitor/actions/workflows/cronaca-lamezia.yml) mostra nel riepilogo quante pubblicazioni attendono una lettura, per testata e data, e quali canali non hanno risposto. Nessun titolo, collegamento o ipotesi.
+2. **Preparare la lista.** Riunisce gli spogli privati, toglie le notizie già citate o escluse, mette per primi i gruppi con più testate e segnala la scheda di cui la notizia potrebbe essere uno sviluppo. Il file contiene collegamenti: il comando rifiuta un percorso dentro il progetto.
+
+   ```sh
+   python3 scripts/cronaca/registro.py --rss > /tmp/rss.json
+   python3 scripts/cronaca/archivi.py --mese 2026-12 --privato --out /tmp/archivi
+   python3 scripts/cronaca/lametino.py --privato --out /tmp/lametino.json
+   python3 scripts/cronaca/redazione.py coda --rss /tmp/rss.json --archivi /tmp/archivi/revisione.json --lametino /tmp/lametino.json --out /tmp/lista.md
+   ```
+
+3. **Escludere ciò che non serve.** `redazione.py scarta <indirizzo o chiave> --motivo altro-comune` annota la notizia in [scarti.json](../scripts/cronaca/scarti.json), così non torna in lista e non pesa sul riepilogo. Si conservano solo impronta, motivo e data. Altri motivi: `fuori-periodo`, `non-pertinente`, `gia-in-scheda`, `non-verificabile`. L’impronta non è una forma di anonimato: chi conosce l’indirizzo può ricalcolarla.
+4. **Compilare la scheda.** Dopo aver letto le fonti si scrive una bozza breve. Senza `--scrivi` il comando mostra soltanto il risultato.
+
+   ```json
+   {
+     "titolo": "Titolo descrittivo, senza nomi",
+     "descrizione": "I fatti essenziali con parole nostre.",
+     "dal": "2026-12-20",
+     "voci": [{ "codice": "I01", "tentativo": false }],
+     "luogo": "gorizia",
+     "fonti": [
+       { "url": "https://www.lameziaterme.it/…/", "pubblicata": "2026-12-20" },
+       { "url": "https://www.corrieredilamezia.it/…/", "pubblicata": "2026-12-21" }
+     ],
+     "riservatezza_verificata": true
+   }
+   ```
+
+   Facoltativi: `al` per un intervallo, `continuato`, `fonti_discordanti`, `sviluppi` con `fase`, `distinta_da`. `luogo` usa le chiavi di `cronacaLuoghi.ts`. Il comando genera gli identificativi, riusa quelli degli articoli già in archivio e aggiorna insieme schede e luoghi. Un errore elenca tutto ciò che manca. Si ferma con meno di due testate, con età, iniziali, targhe, telefoni o numeri civici nel testo e davanti a una scheda simile per data e voce o luogo. Se il fatto è davvero un altro, l’identificativo della scheda simile va in `distinta_da`.
+5. **Aggiornare una scheda.** `redazione.py scheda --da <event_id>` ne stampa la bozza. Si corregge e si ripassa allo stesso comando. Identificativi e fonti restano invariati.
+
+Il riconoscimento dei particolari personali copre solo le forme più comuni e non sostituisce la rilettura. Anche l’indirizzo di un articolo può contenere un nome. Le corrispondenze usano le parole degli indirizzi. Sulle 242 fonti già lette, escludendo di volta in volta quella in esame, la prima scheda proposta è giusta in 151 casi, sbagliata in 10 e assente in 81. È un controllo interno sulle stesse notizie usate per scegliere la soglia, non una misura su notizie nuove.
+
+## Verifica riproducibile
+
+Dalla radice del progetto con Python 3.11 o successivo, `jsonschema` 4 e dipendenze pnpm installate. Lo spoglio RSS usa solo la libreria standard. L’opzione facoltativa `--csv` di registro.py consente il confronto diretto con il CSV di riferimento senza includere l’archivio di ricerca.
+
+```sh
+python3 scripts/cronaca/registro.py
+python3 -m unittest discover -s scripts/cronaca
+pnpm --filter @workspace/lamezia-trasparente run test src/test/cronaca.test.tsx
+node scripts/architecture/renderConceptualCatalog.mjs
+pnpm run typecheck
+pnpm run build
+```
+
+## Archivi e serie storiche · [#2391](https://github.com/colazeta/Lamezia-Trasparente-Monitor/issues/2391)
+
+Lo script `scripts/cronaca/archivi.py` consulta gli indici pubblici WordPress di Corriere di Lamezia, City One, LameziaTerme.it e Corriere della Calabria. Per la testata regionale limita la ricerca a «Lamezia». Nella prima edizione sono state interrogate 96 finestre mensili su quattro testate e riconciliate le 443 pagine di risultati, incluse le pagine di LameziaTerme.it recuperate dopo errori temporanei. Al 20 dicembre 2026 risultano 39.401 pubblicazioni distinte e 1.645 riscontri lessicali, di cui 765 per il 2025 e 880 per il 2026. Per City One i primi due mesi del 2025 restituiscono zero documenti. LameziaInforma non è inclusa nello spoglio retrospettivo per indisponibilità dell’accesso automatico. Calabria7 (calabria7.news) è una fonte supplementare letta manualmente, come il Lametino e le altre testate citate nelle schede. Non tutte le pubblicazioni citate figurano negli indici consultati.
+
+Si interrogano solo metadati accessibili pubblicamente per selezionare rinvii da leggere, rispettando le direttive robots e i limiti d’accesso. Nessuna licenza di ripubblicazione è presunta. Non distribuire testi, titoli originali o l’elenco delle ipotesi. Riesaminare condizioni e accessibilità prima di estendere l’acquisizione. L’azione giornaliera delle 03:17 UTC e i push pertinenti esaminano il mese aperto e uno storico a rotazione. L’avvio manuale riesamina l’intera serie dal gennaio 2025. I feed restano su ciclo di sei ore. I risultati minimizzati restano artefatti per 14 giorni senza scritture automatiche sul sito.
+
+```sh
+python3 scripts/cronaca/archivi.py --out /tmp/cronaca-indici
+python3 scripts/cronaca/archivi.py --mese 2025-05 --mese 2025-06 --privato --out /tmp/cronaca-lettura
+```
+
+Per ogni mese locale si verificano totale dichiarato, pagine, ID e link distinti. Un errore mantiene le letture utili e segnala esplicitamente la lacuna. L’indice può cambiare nel tempo. Lo script cerca sia il territorio sia almeno una voce del catalogo nel titolo o nell’estratto. Può perdere notizie che citano il luogo solo nel corpo e segnalare fatti di altri comuni. Nella coda privata si propongono confronti fra testate diverse entro tre giorni con codice in comune e almeno due parole significative condivise nel titolo (Jaccard ≥ 0,20). Nessuna fusione automatica. Verificare anche i casi senza confronti e i resoconti cumulativi. Più fonti possono riprendere lo stesso comunicato. Usare l’ID WordPress per leggere la fonte e confrontare il testo con le schede.
+
+Per aggiornare `cronacaSpoglio.json` mantenere una sola riga per coppia testata e mese. Integrare le finestre controllate conservando lo storico, senza sostituire dati completi con risultati parziali. Verificare eventuali cali a ritroso e i mesi vuoti. Il campo `al` indica l’ultimo aggiornamento, non la data degli eventi. Il grafico sulle pubblicazioni usa solo finestre con riscontro positivo sul totale dei documenti. Le serie sulle schede usano data del fatto o del riscontro. Nella zona ospedaliera si usa una finestra ampia attorno al riferimento di `geo-landmarks.ts`. Un conflitto solo di data non annulla un luogo concorde. Per ciascuna serie si conta ogni episodio una volta. Si omettono gli intervalli fuori da un singolo periodo e si riportano gli esclusi. Le serie non sono additive e la selezione delle schede resta incompleta.
+
+La pagina si può aprire con la vista già attiva da `/cronaca/#statistiche`. La serie tematica della stampa usa gruppi T01–T06, I02 e D01–D03, una sola occorrenza per documento e gruppo. La scelta di un singolo archivio evita di sommare testate con diversa copertura. Il primo giorno di ogni mese la rotazione include anche il mese appena chiuso.
+
+Il comando `python3 scripts/cronaca/lametino.py --out /tmp/lametino.json` legge l’indice pubblico https://www.lametino.it/sitemap.xml e le relative mappe. Limita la selezione a /cronaca/ e ai percorsi con termini geografici e del catalogo. Il campo lastmod serve solo alla ricerca. Modifiche di articoli più vecchi possono apparire fra i risultati, mentre URL generici, privi di data o di altre sezioni possono sfuggire. Queste piste sono escluse da tutte le serie sulle pubblicazioni. Con `--privato` i link rimangono in una copia locale temporanea destinata alla sola lettura. Il controllo settimanale della domenica e quello manuale conservano solo chiavi, stato di citazione e ultima modifica.
+
+La cronologia iniziale mostra l’intero archivio con una scala comune ai due anni. Ogni barra attiva o rimuove il filtro mensile rispettando gli altri filtri. Il tratteggio evidenzia il mese dell’ultimo aggiornamento. Le barre comprendono soltanto le schede assegnabili a un mese. Quelle a cavallo di più mesi hanno un filtro separato. Le statistiche seguono la selezione, i volumi degli archivi giornalistici restano indipendenti.
+
+Nella revisione di ottobre 2025 si separano gli spari con feriti del 23 e l’omicidio sul lungomare della notte tra il 23 e il 24. Gli sviluppi sullo stesso fatto non aggiungono episodi. Per le strade discordanti si conserva il comune. Marinella usa la finestra della località dell’Atlante. Gli incendi I02 con origine incerta rimangono descrittivi e non attestano dolo.

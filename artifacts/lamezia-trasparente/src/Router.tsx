@@ -52,6 +52,7 @@ const InterventoEvidenceDetail = lazyNamed(
   "InterventoEvidenceDetail",
 );
 const MacchinaComunale = lazyNamed(() => import("./pages/MacchinaComunale"), "MacchinaComunale");
+const Cronaca = lazyNamed(() => import("./pages/Cronaca"), "Cronaca");
 const Legalita = lazyNamed(() => import("./pages/Legalita"), "Legalita");
 const TrameFestival = lazyNamed(() => import("./pages/TrameFestival"), "TrameFestival");
 const Performance = lazyNamed(() => import("./pages/Performance"), "Performance");
@@ -59,7 +60,11 @@ const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
+const Natale = lazyNamed(() => import("./pages/Natale"), "Natale");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
+const Leggende = lazyNamed(() => import("./pages/Leggende"), "Leggende");
+const Grammatica = lazyNamed(() => import("./pages/Grammatica"), "Grammatica");
+const Poesie = lazyNamed(() => import("./pages/Poesie"), "Poesie");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
 const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "LameziaCiclabile");
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
@@ -264,6 +269,12 @@ export function Router() {
               />
               <Route path="/monitoraggio/:id" component={MonitoraggioDetail} />
               <PublicRouteWithMeta
+                path="/cronaca"
+                component={Cronaca}
+                title="Cronaca di Lamezia · Archivio per episodio"
+                description="Consulta le notizie di cronaca a Lamezia Terme dal 2025 per periodo e tipologia. Ogni scheda riunisce le fonti e gli eventuali sviluppi."
+              />
+              <PublicRouteWithMeta
                 path="/legalita/timeline"
                 component={LegalitaTimelineRedirect}
                 title="Timeline legalità e memoria civica"
@@ -407,10 +418,34 @@ export function Router() {
                 description="Scopri gli eventi a Lamezia Terme. Teatro, film, concerti, libri, mostre ed escursioni con orari, mappa, costi e fonti."
               />
               <PublicRouteWithMeta
+                path="/natale"
+                component={Natale}
+                title="Natale lametino · Feste, cibi e canti"
+                description="Le tradizioni di Natale a Lamezia Terme, dall’Immacolata all’Epifania. Le grispelle, la cena della Vigilia, la strina, la fhocara, il presepe vivente e una poesia, con le fonti."
+              />
+              <PublicRouteWithMeta
                 path="/vocabolario"
                 component={Vocabolario}
                 title="Vocabolario lametino · Parole e testi"
                 description="Cerca in italiano e in dialetto, confronta le forme documentate a Lamezia e ritrovale in poesie, filastrocche e proverbi con le loro fonti."
+              />
+              <PublicRouteWithMeta
+                path="/leggende"
+                component={Leggende}
+                title="Leggende del Lametino"
+                description="Esplora la mappa dei miti e delle leggende di Lamezia Terme, dal castello di Nicastro alle rive del golfo di Sant’Eufemia."
+              />
+              <PublicRouteWithMeta
+                path="/grammatica"
+                component={Grammatica}
+                title="Grammatica del lametino · Manuale e corso"
+                description="Consulta il manuale di grammatica con tabelle, regole ed esempi di Nicastro e Sambiase. Esercizi nel corso collegato."
+              />
+              <PublicRouteWithMeta
+                path="/poesie"
+                component={Poesie}
+                title="Le poesie del Lametino"
+                description="Sfoglia le poesie in dialetto dei poeti lametini. Cerca per autore, titolo o parola, leggi i versi nelle fonti e scopri le voci del Vocabolario."
               />
               <PublicRouteWithMeta
                 path="/calendario-civico"

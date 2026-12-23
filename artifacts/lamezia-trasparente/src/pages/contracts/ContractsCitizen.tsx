@@ -9,6 +9,7 @@ import {
 import {
   ArrowUpRight,
   ChartColumnIncreasing,
+  ScanSearch,
   ChartNoAxesGantt,
   ChevronDown,
   List,
@@ -30,6 +31,7 @@ import {
   procedureName,
   typeLabels,
 } from "@/lib/contractProcess";
+import { ContractChecks, ContractPulse } from "./ContractChecksPanel";
 import { ContractDistribution } from "./ContractDistribution";
 import {
   ContractObserver,
@@ -40,6 +42,7 @@ import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatDateTime } from "./contractValues";
 import { Link, useLocation, useSearch } from "wouter";
 import { useContractFilters } from "./useContractFilters";
+import { ContractsPublicSnapshot } from "./ContractsPublicSnapshot";
 
 import { Button } from "@/components/ui/button";
 import "./contractRegister.css";
@@ -79,6 +82,7 @@ const MISSING_EVALUATION_LABEL = "Verifica finale non riscontrata";
 const views = [
   { key: "spese", label: "Spese e fasi", Icon: ChartNoAxesGantt },
   { key: "distribuzione", label: "Distribuzione", Icon: ChartColumnIncreasing },
+  { key: "segnali", label: "Segnali", Icon: ScanSearch },
   { key: "elenco", label: "Elenco", Icon: List },
 ] as const;
 type RegisterView = (typeof views)[number]["key"];
@@ -89,7 +93,7 @@ function useRegisterView() {
   const metric = params.get("grafico");
   const hasChart = metric === "eu" || metric === "it" || metric === "award";
   const view: RegisterView =
-    explicit === "elenco" || explicit === "spese"
+    explicit === "segnali" || explicit === "elenco" || explicit === "spese"
       ? explicit
       : hasChart
         ? "distribuzione"
@@ -500,6 +504,9 @@ export function Contracts() {
         </div>
       </header>
 
+      {journeys && register?.albo && !isLoading && (
+        <ContractPulse journeys={journeys} observed={register.albo.observedAt} count={register.albo.currentItems} />
+      )}
       <div className="contract-notes">
         {register ? (
           <details className="contract-sources">
@@ -561,9 +568,9 @@ export function Contracts() {
           </details>
         ) : (
           <>
-            <p>
-              Ultimo aggiornamento: {formatDateTime(feedStatus?.lastUpdatedAt)}
-            </p>
+            {feedStatus?.lastUpdatedAt && (
+              <p>Ultimo aggiornamento: {formatDateTime(feedStatus.lastUpdatedAt)}</p>
+            )}
             <p>
               I dati mancanti non sono trattati come zero e non indicano
               irregolarità.
@@ -578,6 +585,7 @@ export function Contracts() {
             sourceHref={BDNCP_APPALTI_URL}
             sourceLabel="Verifica su BDNCP ANAC"
           />
+          {!configuredApiBaseUrl && <ContractsPublicSnapshot />}
           {hasActiveFilters && (
             <Button variant="outline" type="button" onClick={resetFilters}>
               Azzera filtri
@@ -980,6 +988,9 @@ export function Contracts() {
                 journeys={journeys}
               />
             )}
+          {refs && journeys && !isLoading && !unavailableFilter && view === "segnali" && (
+            <ContractChecks journeys={journeys} refs={refs} visible={visibleContracts} />
+          )}
           {unavailableFilter ? (
             <p className="py-5" role="status">
               I dati sulle fasi non sono ancora disponibili. Puoi{" "}

@@ -62,6 +62,14 @@ const labels: Record<Edge["type"], [string, string]> = {
     "Riferimento storico del nome",
     "Sezione catastale con nome corrispondente",
   ],
+  register: [
+    "Stradario comunale · area da documentare",
+    "Voci dello stradario con area da documentare",
+  ],
+  gazetteer: [
+    "Repertorio dell’Atlante · area da documentare",
+    "Altri luoghi con area da documentare",
+  ],
 };
 function Group({
   heading,

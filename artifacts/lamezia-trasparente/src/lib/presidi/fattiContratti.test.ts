@@ -107,13 +107,26 @@ describe("Confronti puntuali per CIG", () => {
   });
   it("separa la data dell’atto di gara dagli avvisi e la liquidazione dal pagamento", () => {
     for (const c of per("gara")) {
-      expect(c.atti).toHaveLength(2);
+      const verbale = c.atti.find((a) =>
+        a.titolo.startsWith("Verbale della proposta"),
+      );
+      expect(c.atti).toHaveLength(verbale ? 4 : 2);
       expect(
         c.atti.some(
           (r) => r.titolo.includes("TuttoGare") && r.titolo.includes("atto"),
         ),
       ).toBe(true);
-      expect(c.stato === "riscontrato").toBe(c.atti[0].data === c.atti[1].data);
+      const anac = c.atti.find((a) => a.titolo.startsWith("ANAC"))!;
+      const gara = c.atti.find((a) => a.titolo.startsWith("TuttoGare"))!;
+      expect(c.stato === "riscontrato").toBe(anac.data === gara.data);
+      if (verbale) {
+        expect(c.atti.find((a) => a.titolo.startsWith("R.G."))?.data).toBe(
+          gara.data,
+        );
+        expect(c.fatto.includes("ANAC e proposta")).toBe(
+          anac.data === verbale.data,
+        );
+      }
     }
     for (const c of per("liquidazione")) {
       if (c.stato === "riscontrato")

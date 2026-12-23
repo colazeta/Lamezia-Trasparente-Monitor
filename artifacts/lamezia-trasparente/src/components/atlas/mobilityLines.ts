@@ -1,4 +1,8 @@
-import { geometry, type Data } from "@/components/ciclabilita/model";
+import {
+  cyclingSnapshots,
+  geometry,
+  type Data,
+} from "@/components/ciclabilita/model";
 import { checkedPoints, type PointKey } from "@/lib/spatial/atlasPoints";
 import type { MobilityKey } from "@/lib/spatial/atlasView";
 import { getSpatialLayer } from "@/lib/spatial/layerRegistry";
@@ -83,7 +87,11 @@ export async function loadMobilityLines(
   key: Exclude<MobilityKey, PointKey>,
   signal: AbortSignal,
 ) {
-  return mobilityLines(key, await fetchLayer(key, signal));
+  cyclingSnapshots[key].clear();
+  const raw = await fetchLayer(key, signal);
+  const lines = mobilityLines(key, raw);
+  if (!signal.aborted) cyclingSnapshots[key].save(raw);
+  return lines;
 }
 
 export async function loadMobilityPoints(key: PointKey, signal: AbortSignal) {

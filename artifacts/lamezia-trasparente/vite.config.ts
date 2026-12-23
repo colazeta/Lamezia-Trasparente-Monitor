@@ -1,9 +1,11 @@
 import { gunzipSync } from "node:zlib";
+import { zoneContext } from "./scripts/zone-context";
 import { busPoints, nightPoints } from "./src/lib/spatial/atlasPoints";
 import { getSpatialLayer } from "./src/lib/spatial/layerRegistry";
 import { openDataPreviews } from "./open-data-previews";
 import { municipalContractEvents } from "./src/lib/municipalContractEvents";
 import { buildJourneys } from "./src/lib/buildJourneys";
+import { contractSignals } from "./src/pages/contracts/contractEvidence";
 import { buildContractIndex, CONTRACT_INDEX_PATH, CONTRACT_NEWS_PATH } from "./src/lib/contractIndex";
 import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
@@ -49,6 +51,12 @@ const port = Number(rawPort);
 
 if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
+}
+
+const signalsPath = "data/processed/contracts/segnali.json";
+function monitorSignals({ register }: ReturnType<typeof readContractIndex>) {
+  if (!register.observation) throw Error("Indice delle procedure mancante");
+  return JSON.stringify(contractSignals(register.observation.journeys, register.refs, register.generatedAt));
 }
 
 const basePath = process.env.BASE_PATH ?? "/";
@@ -99,6 +107,13 @@ function readValidatedCurrentAlboSnapshot(): string | null {
 // Project only the fields needed by the territorial map from the same
 // snapshots as the specialist views. Do not ship the routing graph on toggle.
 const atlasPointAssets = [
+  {
+    url: "/data/contesto-zone.json",
+    read: () => zoneContext(
+      JSON.parse(readFileSync(path.resolve(import.meta.dirname, "public/ciclabilita/accesso.json"), "utf8")).sections,
+      JSON.parse(readFileSync(path.resolve(import.meta.dirname, "public/ciclabilita/confronto.json"), "utf8")).segments,
+    ),
+  },
   {
     url: getSpatialLayer("bus-stops")!.dataPath!,
     read: () => busPoints(JSON.parse(gunzipSync(readFileSync(
@@ -159,11 +174,11 @@ function repoPublicDataPlugin(): Plugin {
           return;
         }
 
-        if (requestPath === `/${CONTRACT_INDEX_PATH}` || requestPath === `/${CONTRACT_NEWS_PATH}`) {
+        if (requestPath === `/${signalsPath}` || requestPath === `/${CONTRACT_INDEX_PATH}` || requestPath === `/${CONTRACT_NEWS_PATH}`) {
           const index = readContractIndex(readStaticContractsDataset());
           response.statusCode = 200;
           response.setHeader("Content-Type", "application/json; charset=utf-8");
-          response.end(JSON.stringify(requestPath === `/${CONTRACT_NEWS_PATH}` ? index.news : index.register));
+          response.end(requestPath === `/${signalsPath}` ? monitorSignals(index) : JSON.stringify(requestPath === `/${CONTRACT_NEWS_PATH}` ? index.news : index.register));
           return;
         }
 
@@ -260,6 +275,7 @@ function repoPublicDataPlugin(): Plugin {
 
       const contracts = readStaticContractsDataset();
       const index = readContractIndex(contracts);
+      this.emitFile({ type: "asset", fileName: signalsPath, source: monitorSignals(index) });
       this.emitFile({ type: "asset", fileName: CONTRACT_INDEX_PATH, source: JSON.stringify(index.register) });
       this.emitFile({ type: "asset", fileName: CONTRACT_NEWS_PATH, source: JSON.stringify(index.news) });
       this.emitFile({
