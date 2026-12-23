@@ -83,6 +83,8 @@
 /cronaca/*    /index.html    200
 /vivere-lamezia    /vivere-lamezia/    301
 /vivere-lamezia/*    /index.html    200
+/natale    /natale/    301
+/natale/*    /index.html    200
 /vocabolario    /vocabolario/    301
 /vocabolario/*    /index.html    200
 /leggende    /leggende/    301
@@ -90,6 +92,8 @@
 /grammatica/*    /index.html    200
 /poesie    /poesie/    301
 /leggende/*    /index.html    200
+/sapori    /sapori/    301
+/sapori/*    /index.html    200
 /poesie/*    /index.html    200
 /calendario-civico    /calendario-civico/    301
 /calendario-civico/*    /index.html    200

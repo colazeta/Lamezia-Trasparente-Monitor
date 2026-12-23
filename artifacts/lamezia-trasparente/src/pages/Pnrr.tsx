@@ -565,7 +565,7 @@ export function Pnrr() {
         <div id="pnrr-elenco" />
         {sourceUnavailable ? (
           <SourceAvailabilityNotice
-            description="Il servizio dati PNRR non risponde con un payload verificabile. Schede, importi e indicatori restano nascosti finché la fonte non viene collegata; questo stato non significa che non esistano progetti."
+            description="Il servizio dati PNRR non risponde: schede e importi sono nascosti. Non significa che non esistano progetti."
             sourceHref={COMUNE_PNRR_URL}
             sourceLabel="Consulta la sezione PNRR del Comune"
           />
@@ -998,9 +998,8 @@ export function Pnrr() {
                   Documenti Albo PNRR non associati al censimento
                 </h2>
                 <p className="mb-4 text-sm text-muted-foreground">
-                  Documenti PNRR rilevati sull'Albo Pretorio il cui CUP non
-                  corrisponde a una scheda del censimento disponibile. Il
-                  collegamento richiede verifica sulla fonte ufficiale.
+                  Documenti dell’Albo il cui CUP non ha una scheda nel
+                  censimento. Da verificare sulla fonte ufficiale.
                 </p>
                 <div className="space-y-2">
                   {uncensored.map((doc) => (
@@ -1129,7 +1128,7 @@ function PnrrProjectPermalinkPage({
           </div>
         ) : sourceUnavailable ? (
           <SourceAvailabilityNotice
-            description="Il servizio dati PNRR non risponde con un payload verificabile e non è disponibile una scheda materializzata per il CUP richiesto. Questo stato non dimostra l'assenza del progetto."
+            description="Il servizio dati PNRR non risponde e non abbiamo una scheda per questo CUP. Il progetto può esistere lo stesso."
             sourceHref={COMUNE_PNRR_URL}
             sourceLabel="Consulta la sezione PNRR del Comune"
           />
@@ -1193,10 +1192,8 @@ function CantieriometroSection({
           <h2 id="cantieriometro-bridge">Opere e interventi</h2>
         </div>
         <p>
-          Qui puoi confrontare località, aggiornamenti e documenti degli stessi
-          progetti. I filtri di questa vista sono indipendenti. Le informazioni
-          mancanti richiedono una verifica e non dimostrano ritardi o
-          responsabilità.
+          Confronta luoghi e documenti degli stessi progetti, con filtri propri.
+          Un dato mancante non dimostra ritardi o responsabilità.
         </p>
       </div>
 
@@ -1284,12 +1281,11 @@ function CantieriometroSection({
                         CUP da verificare
                       </Badge>
                     )}
-                    <Badge
-                      variant={card.hasLocation ? "outline" : "secondary"}
-                      className="text-xs shadow-none"
-                    >
-                      {locationQualityLabel(card.locationQuality)}
-                    </Badge>
+                    {card.hasLocation && (
+                      <Badge variant="outline" className="text-xs shadow-none">
+                        {locationQualityLabel(card.locationQuality)}
+                      </Badge>
+                    )}
                     {card.needsDataVerification && (
                       <Badge
                         variant="outline"
@@ -1311,7 +1307,6 @@ function CantieriometroSection({
                     <MetaRow
                       label="Localizzazione"
                       value={card.location}
-                      fallback="Localizzazione non disponibile"
                     />
                     <MetaRow
                       label="Stato progetto"
@@ -1337,10 +1332,11 @@ function CantieriometroSection({
                       }
                     />
                   </dl>
-                  <p className="mt-3 text-xs text-muted-foreground">
-                    {card.locationNote ||
-                      "La localizzazione richiede verifica sulla fonte ufficiale."}
-                  </p>
+                  {card.locationNote && (
+                    <p className="mt-3 text-xs text-muted-foreground">
+                      {card.locationNote}
+                    </p>
+                  )}
                 </article>
               ))}
             </div>
@@ -1420,10 +1416,8 @@ export function OpenCupProjectDetails({
       >
         <p className="font-semibold">OpenCUP in acquisizione automatica</p>
         <p className="mt-1 text-xs">
-          Il CUP è presente nella scheda comunale, ma il corredo OpenCUP non era
-          disponibile quando lo stato è stato registrato il{" "}
-          {formatDate(acquisition.status_observed_at)}. Il flusso lo ritenterà
-          automaticamente al prossimo controllo.
+          Il CUP è nella scheda comunale, ma OpenCUP non lo mostrava il{" "}
+          {formatDate(acquisition.status_observed_at)}. Riproviamo al prossimo controllo.
         </p>
       </div>
     );
@@ -2099,13 +2093,12 @@ const PnrrCard = memo(function PnrrCard({
                   )}
                 </dd>
               </div>
-              <div>
-                <dt>Atti dell’Albo nel censimento PNRR</dt>
-                <dd>
-                  {project.documentsCount ||
-                    "Nessun atto nei dati importati per questo CUP nel censimento PNRR."}
-                </dd>
-              </div>
+              {project.documentsCount > 0 && (
+                <div>
+                  <dt>Atti dell’Albo nel censimento PNRR</dt>
+                  <dd>{project.documentsCount}</dd>
+                </div>
+              )}
               <div>
                 <dt>CIG collegati nel registro</dt>
                 <dd>
@@ -2216,22 +2209,18 @@ const PnrrCard = memo(function PnrrCard({
                     <MetaRow
                       label="Missione"
                       value={project.mission}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Componente"
                       value={project.component}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Misura / investimento"
                       value={project.investment}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Intervento"
                       value={project.intervention}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Importo finanziato"
@@ -2249,12 +2238,10 @@ const PnrrCard = memo(function PnrrCard({
                     <MetaRow
                       label="Soggetto titolare"
                       value={project.holder}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Soggetto attuatore"
                       value={project.attuatore}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Soggetto sub-attuatore"
@@ -2263,23 +2250,24 @@ const PnrrCard = memo(function PnrrCard({
                     <MetaRow
                       label="Localizzazione"
                       value={project.location}
-                      fallback="Localizzazione non disponibile"
                     />
                     <MetaRow
                       label="Qualità localizzazione"
-                      value={locationQualityLabel(project.locationQuality)}
+                      value={
+                        project.location
+                          ? locationQualityLabel(project.locationQuality)
+                          : null
+                      }
                     />
                     <MetaRow
                       label="Stato procedurale / lavori"
                       value={project.status}
-                      fallback="Stato non disponibile"
                     />
                     <MetaRow
                       label="Scadenza / milestone"
                       value={
                         project.endDate ? formatDate(project.endDate) : null
                       }
-                      fallback="Scadenza non disponibile"
                     />
                     <MetaRow
                       label="Disponibilità dati"
@@ -2311,23 +2299,23 @@ const PnrrCard = memo(function PnrrCard({
                 </section>
               )}
 
-              <section
-                className="rounded-xl border border-border/70 bg-card p-4"
-                aria-labelledby={`pnrr-acts-${project.id}`}
-              >
-                <h4
-                  id={`pnrr-acts-${project.id}`}
-                  className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+              {asApiList<PnrrViewProject["documents"][number]>(
+                project.documents,
+              ).length > 0 && (
+                <section
+                  className="rounded-xl border border-border/70 bg-card p-4"
+                  aria-labelledby={`pnrr-acts-${project.id}`}
                 >
-                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                  Atti Albo Pretorio importati per CUP
-                  <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
-                    {project.documentsCount}
-                  </span>
-                </h4>
-                {asApiList<PnrrViewProject["documents"][number]>(
-                  project.documents,
-                ).length > 0 ? (
+                  <h4
+                    id={`pnrr-acts-${project.id}`}
+                    className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+                  >
+                    <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                    Atti Albo Pretorio importati per CUP
+                    <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-bold tabular-nums text-foreground">
+                      {project.documentsCount}
+                    </span>
+                  </h4>
                   <div className="space-y-2">
                     {asApiList<PnrrViewProject["documents"][number]>(
                       project.documents,
@@ -2360,12 +2348,8 @@ const PnrrCard = memo(function PnrrCard({
                       </div>
                     ))}
                   </div>
-                ) : (
-                  <p className="text-sm text-muted-foreground">
-                    Consulta anche la cronologia e i contratti.
-                  </p>
-                )}
-              </section>
+                </section>
+              )}
 
               {!!project.linkedContracts?.length && (
                 <LinkedContractsSection project={project} />
@@ -2391,6 +2375,7 @@ function ProjectEvidenceTimeline({
   );
   const visibleEvents = timeline?.events.slice(0, 8) ?? [];
   const remainingEvents = timeline?.events.slice(8) ?? [];
+  if (timeline && !timeline.events.length) return null;
 
   return (
     <section
@@ -2416,41 +2401,24 @@ function ProjectEvidenceTimeline({
         </div>
       </div>
 
-      {timeline &&
-        (visibleEvents.length > 0 ? (
-          <div className="mt-4">
-            <EvidenceTimelineList events={visibleEvents} />
-            {remainingEvents.length > 0 && (
-              <details className="group/timeline mt-3 border-t border-border/60 pt-3">
-                <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-primary marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <ChevronDown
-                    className="h-4 w-4 transition-transform group-open/timeline:rotate-180"
-                    aria-hidden="true"
-                  />
-                  Mostra altri {remainingEvents.length} eventi datati
-                </summary>
-                <div className="mt-3">
-                  <EvidenceTimelineList events={remainingEvents} />
-                </div>
-              </details>
-            )}
-          </div>
-        ) : (
-          <p className="mt-4 rounded-lg bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
-            Nessuna evidenza con una data utilizzabile è disponibile per questa
-            scheda.
-          </p>
-        ))}
-
-      {timeline && timeline.undatedEvidenceCount > 0 && (
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          {timeline.undatedEvidenceCount}{" "}
-          {timeline.undatedEvidenceCount === 1
-            ? "documento privo"
-            : "documenti privi"}{" "}
-          di una data sufficientemente precisa restano consultabili
-          nell'archivio documentale, ma non vengono ordinati nella cronologia.
-        </p>
+      {visibleEvents.length > 0 && (
+        <div className="mt-4">
+          <EvidenceTimelineList events={visibleEvents} />
+          {remainingEvents.length > 0 && (
+            <details className="group/timeline mt-3 border-t border-border/60 pt-3">
+              <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-primary marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <ChevronDown
+                  className="h-4 w-4 transition-transform group-open/timeline:rotate-180"
+                  aria-hidden="true"
+                />
+                Mostra altri {remainingEvents.length} eventi datati
+              </summary>
+              <div className="mt-3">
+                <EvidenceTimelineList events={remainingEvents} />
+              </div>
+            </details>
+          )}
+        </div>
       )}
     </section>
   );
@@ -2649,17 +2617,14 @@ function SourceTraceability({ project }: { project: PnrrViewProject }) {
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               Scheda Attuazione Misure PNRR del Comune
             </a>
-          ) : (
-            <p className="text-muted-foreground">
-              Link comunale puntuale non rilevato nei dati disponibili.
-            </p>
-          )}
+          ) : null}
         </div>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">
-        {project.locationNote ||
-          "La qualità della localizzazione richiede verifica sulla fonte ufficiale."}
-      </p>
+      {project.locationNote && (
+        <p className="mt-2 text-xs text-muted-foreground">
+          {project.locationNote}
+        </p>
+      )}
     </section>
   );
 }
@@ -2746,10 +2711,8 @@ function LinkedContractsSection({ project }: { project: PnrrViewProject }) {
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Nessun contratto o affidamento collegato tramite CUP nei dati
-          disponibili. La sezione resta predisposta per mostrare solo relazioni
-          verificabili, senza dedurre collegamenti da CIG, titolo, importo o
-          somiglianza descrittiva.
+          Nessun contratto collegato con lo stesso CUP. Non deduciamo legami da
+          CIG, titolo, importo o somiglianza.
         </p>
       )}
     </section>

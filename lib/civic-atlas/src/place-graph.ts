@@ -141,8 +141,15 @@ export type PlaceLink = {
   from: string;
   to: string;
   type:
+    | "districtContext"
+    | "parkAccess"
+    | "districtService"
+    | "disputedDistrict"
+    | "streetGroup"
     | "directory"
     | "municipality"
+    | "register"
+    | "gazetteer"
     | "census"
     | "sheet"
     | "historic"
@@ -205,9 +212,36 @@ export function checkLinks(
   for (const id of parents.keys()) visit(id);
 }
 
+// Every profile can reach the municipality. These links state which register
+// names the place, never membership: only documented links enter dct:isPartOf.
+function withRegisters(
+  places: Record<string, GeoMatch>,
+  documented: PlaceLink[],
+  associated: ReadonlySet<string>,
+) {
+  const linked = new Set(documented.map((e) => e.from));
+  const links = [...documented];
+  for (const p of Object.values(places)) {
+    if (p.id === city || linked.has(p.id) || associated.has(p.id)) continue;
+    links.push({
+      from: p.id,
+      to: city,
+      type: p.id.startsWith("anncsu:") ? "register" : "gazetteer",
+      source: p.source,
+      url: p.sourceUrl!,
+    });
+  }
+  checkLinks(places, links);
+  return links;
+}
+
 // Projection after register reconciliation. Never add ancestors to record.placeIds.
 // The existing analytical roll-ups in query.ts remain independent of these edges.
-export function buildPlaceGraph(raw: Record<string, GeoMatch>) {
+// `associated` holds the odonyms that already have a documented area elsewhere.
+export function buildPlaceGraph(
+  raw: Record<string, GeoMatch>,
+  associated: ReadonlySet<string> = new Set(),
+) {
   const places: Record<string, GeoMatch> = {},
     placeLinks: PlaceLink[] = [];
   if (raw[city]) throw Error("Municipality already present");
@@ -311,6 +345,7 @@ export function buildPlaceGraph(raw: Record<string, GeoMatch>) {
         url: plan + page,
       });
   }
+  placeLinks.push(...districtLinks);
   // Registry scope is weaker than territorial membership. Expose rioni
   // with no documented intermediate parent, without fabricating one.
   for (const p of Object.values(places)) {
@@ -386,5 +421,202 @@ export function buildPlaceGraph(raw: Record<string, GeoMatch>) {
     url: "https://www.lameziaterme.it/abbazia-benedettina-sant-eufemia-vetere/",
   });
   checkLinks(places, placeLinks);
-  return { places, placeLinks };
+  return {
+    places,
+    placeLinks: withRegisters(places, placeLinks, associated),
+  };
 }
+
+// Keep service zones, plans and contested identifications out of isPartOf.
+const districtLinks: PlaceLink[] = [
+  {
+    from: "quartiere:pietraliscia",
+    to: "quartiere:sambiase",
+    type: "historic",
+    source:
+      "Sambiase.com · Case palazziate nel centro storico, rione Pietraliscia",
+    url: "https://www.sambiase.com/index.php?Itemid=15&catid=53&id=66%3Atra-alcune-delle-famiglie-notabili-case-palazziate-e-casali-di-sambiase&option=com_content&view=article",
+  },
+  {
+    from: "quartiere:orto-di-renda",
+    to: "quartiere:sambiase",
+    type: "historic",
+    source: "LameziaTerme.it · itinerario nel centro storico di Sambiase",
+    url: "https://www.lameziaterme.it/escursione-centro-storico-di-sambiase-luogo-riappropriarsi/",
+  },
+  {
+    from: "quartiere:bella",
+    to: "quartiere:nicastro",
+    type: "districtContext",
+    source: "Piano tecnico economico 2016 · zona 3, pagina 19",
+    url: "https://www.lametino.it/images/Piano_tecnico_economico_2016.pdf#page=19",
+  },
+  {
+    from: "quartiere:anzaro",
+    to: "quartiere:sambiase",
+    type: "districtContext",
+    source: "OpenCUP · progetto C81B21003510001, ex comune di Sambiase",
+    url: "https://www.opencup.gov.it/portale/web/opencup/home/progetto/-/cup/C81B21003510001",
+  },
+  {
+    from: "quartiere:savutano",
+    to: "quartiere:sambiase",
+    type: "districtContext",
+    source: "Italiani.it · Savutano, zona sud di Sambiase",
+    url: "https://www.italiani.it/il-quartiere-savutano-da-vigneto-della-citta-a-zona-residenziale-di-prestigio/",
+  },
+  {
+    from: "anncsu:1245709",
+    to: "quartiere:sambiase",
+    type: "districtContext",
+    source: "Il Lametino · viabilità del rione Ospedale a Sambiase",
+    url: "https://www.lametino.it/ultimora/lamezia-buche-e-strade-colabrodo-a-sambiase-l-appello-dei-cittadini-per-una-viabilita-piu-sicura.html",
+  },
+  {
+    from: "quartiere:capizzaglie",
+    to: "area:parco-mastroianni",
+    type: "parkAccess",
+    source: "Comune · percorsi trasversali previsti tra Scinà e Capizzaglie",
+    url: "https://www.comune.lamezia-terme.cz.it/it/page/parco-fluviale-area-sud",
+  },
+  {
+    from: "quartiere:caruso",
+    to: "loc:07916010014",
+    type: "districtService",
+    source: "Comune · Strade con presenza di verde, pagina 3",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245139",
+    to: "loc:07916010005",
+    type: "districtService",
+    source: "Comune · Strade con presenza di verde, pagina 3",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245082",
+    to: "loc:07916010005",
+    type: "districtService",
+    source: "Comune · Strade con presenza di verde, pagina 4",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=4",
+  },
+  {
+    from: "anncsu:1245449",
+    to: "loc:07916010005",
+    type: "districtService",
+    source: "Comune · Strade con presenza di verde, pagina 4",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=4",
+  },
+  {
+    from: "anncsu:1245138",
+    to: "loc:07916010005",
+    type: "disputedDistrict",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · grafia «Case Nove» da verificare",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245604",
+    to: "loc:07916010005",
+    type: "disputedDistrict",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · accessi associati ad Acquafredda",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245962",
+    to: "loc:07916010014",
+    type: "disputedDistrict",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · accessi associati ad Acquafredda",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1246133",
+    to: "anncsu:1244992",
+    type: "disputedDistrict",
+    source:
+      "Comune · Strade con presenza di verde, pagina 2 · zona di servizio di Via Aldo Moro, accessi associati ad Acquafredda",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=2",
+  },
+  {
+    from: "anncsu:1245484",
+    to: "loc:07916010014",
+    type: "streetGroup",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · numero progressivo assente",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245491",
+    to: "loc:07916010014",
+    type: "streetGroup",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · numero progressivo assente",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245496",
+    to: "loc:07916010014",
+    type: "streetGroup",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · numero progressivo assente",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245515",
+    to: "loc:07916010014",
+    type: "streetGroup",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · numero progressivo assente",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245516",
+    to: "loc:07916010014",
+    type: "streetGroup",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · numero progressivo assente",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245530",
+    to: "loc:07916010014",
+    type: "streetGroup",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · numero progressivo assente",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245557",
+    to: "loc:07916010014",
+    type: "streetGroup",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · numero progressivo assente",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245526",
+    to: "loc:07916010014",
+    type: "streetGroup",
+    source:
+      "Comune · Strade con presenza di verde, pagina 3 · numero progressivo assente",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+  },
+  {
+    from: "anncsu:1245528",
+    to: "quartiere:san-teodoro",
+    type: "streetGroup",
+    source:
+      "Comune · Strade con presenza di verde, pagina 2 · numero progressivo assente",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=2",
+  },
+  {
+    from: "anncsu:1245523",
+    to: "anncsu:1245036",
+    type: "streetGroup",
+    source:
+      "Comune · Strade con presenza di verde, pagina 9 · numero progressivo assente",
+    url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=9",
+  },
+];

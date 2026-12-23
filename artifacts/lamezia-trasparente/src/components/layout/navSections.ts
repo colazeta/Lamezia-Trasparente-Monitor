@@ -29,11 +29,13 @@ import {
   Scale,
   Scale3D,
   ScrollText,
+  TreePine,
   ShieldAlert,
   ShieldCheck,
   ShieldOff,
   Telescope,
   Users,
+  Utensils,
 } from "lucide-react";
 import {
   getPublicV0RouteContract,
@@ -360,6 +362,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "eventi calendario agenda concerti escursioni musica spettacoli cinema teatro mostre weekend bambini libri sport tempo libero",
       },
       {
+        href: "/natale",
+        label: "Natale lametino",
+        description: "Le feste, i cibi e i canti dall’Immacolata all’Epifania.",
+        icon: TreePine,
+        state: "available",
+        visibility: "primary",
+        keywords: "natale tradizioni vigilia immacolata santa lucia epifania capodanno grispelle grispelli crocette pignolata turdilli strina zampogna focara presepe pacchiana ricette dolci novena",
+      },
+      {
         href: "/vocabolario",
         label: "Vocabolario lametino",
         description: "Parole in dialetto, varianti locali, poesie e filastrocche.",
@@ -376,6 +387,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "miti leggende fate racconti Ligea Lamo Gerlando Ingrid Zangarona Caronte Nicastro Sant’Eufemia Sambiase",
+      },
+      {
+        href: "/sapori",
+        label: "Sapori del Lametino",
+        description: "Olio, vino e piatti di festa con le fonti.",
+        icon: Utensils,
+        state: "available",
+        visibility: "primary",
+        keywords: "cibo cucina olio vino clementine crocette grispelle cuzzupa fragune ricette",
       },
       {
         href: "/grammatica",

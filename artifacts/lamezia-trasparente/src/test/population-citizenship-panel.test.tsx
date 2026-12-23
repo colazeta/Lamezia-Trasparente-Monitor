@@ -132,7 +132,7 @@ describe("PopulationCitizenshipPanel", () => {
     expect(within(countriesCard as HTMLElement).getByText("Romania")).toBeInTheDocument();
     expect(within(countriesCard as HTMLElement).getByText("Ucraina")).toBeInTheDocument();
     expect(countriesCard).toHaveTextContent(
-      /differenza rispetto al totale stranieri 30/i,
+      /differenza tra la somma dei paesi e il totale degli stranieri: 30/i,
     );
 
     expect(document.body).toHaveTextContent(/paese di nascita/i);

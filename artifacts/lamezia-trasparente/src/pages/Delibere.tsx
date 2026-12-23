@@ -289,9 +289,6 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
             {item.publicationEnd && (
               <span>Fine pubblicazione {formatDate(item.publicationEnd)}</span>
             )}
-            {!item.archivedDocumentPath && !item.attachments.length && (
-              <span>Nessuna copia in archivio</span>
-            )}
             {item.verificationStatus && (
               <span>
                 Verifica · {ALBO_VERIFICATION_LABELS[item.verificationStatus]}

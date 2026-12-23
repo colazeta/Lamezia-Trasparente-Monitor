@@ -62,8 +62,10 @@ const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
+const Natale = lazyNamed(() => import("./pages/Natale"), "Natale");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
 const Leggende = lazyNamed(() => import("./pages/Leggende"), "Leggende");
+const Sapori = lazyNamed(() => import("./pages/Sapori"), "Sapori");
 const Grammatica = lazyNamed(() => import("./pages/Grammatica"), "Grammatica");
 const Poesie = lazyNamed(() => import("./pages/Poesie"), "Poesie");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
@@ -426,6 +428,12 @@ export function Router() {
                 description="Scopri gli eventi a Lamezia Terme. Teatro, film, concerti, libri, mostre ed escursioni con orari, mappa, costi e fonti."
               />
               <PublicRouteWithMeta
+                path="/natale"
+                component={Natale}
+                title="Natale lametino · Feste, cibi e canti"
+                description="Le tradizioni di Natale a Lamezia Terme, dall’Immacolata all’Epifania. Le grispelle, la cena della Vigilia, la strina, la fhocara, il presepe vivente e una poesia, con le fonti."
+              />
+              <PublicRouteWithMeta
                 path="/vocabolario"
                 component={Vocabolario}
                 title="Vocabolario lametino · Parole e testi"
@@ -436,6 +444,12 @@ export function Router() {
                 component={Leggende}
                 title="Leggende del Lametino"
                 description="Esplora la mappa dei miti e delle leggende di Lamezia Terme, dal castello di Nicastro alle rive del golfo di Sant’Eufemia."
+              />
+              <PublicRouteWithMeta
+                path="/sapori"
+                component={Sapori}
+                title="Sapori del Lametino · Olio, vino e piatti di festa"
+                description="Olio Lametia DOP, vino Lamezia DOC, clementine e piatti della Vigilia e di Pasqua, con le parole in dialetto e le fonti da verificare."
               />
               <PublicRouteWithMeta
                 path="/grammatica"

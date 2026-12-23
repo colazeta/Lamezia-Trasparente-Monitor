@@ -29,8 +29,7 @@ const STATUS_LABEL: Record<PerformanceProcessEvent["evidenceStatus"], string> = 
   "pending-document": "Documento da acquisire",
 };
 
-function formatDate(value: string | null) {
-  if (!value) return "Data da acquisire";
+function formatDate(value: string) {
   const [year, month, day] = value.split("-");
   return `${day}/${month}/${year}`;
 }
@@ -55,10 +54,8 @@ export function PerformanceProcessChainPanel() {
             Dove siamo nella catena di rendicontazione
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            Il percorso distingue ciò che è già verificato in un documento da
-            ciò che è soltanto censito nel registro ufficiale e dai passaggi per
-            cui il documento specifico non è ancora stato acquisito. Un passaggio
-            pendente non equivale a un esito negativo.
+            Che cosa è documentato e che cosa manca. Un passaggio pendente non
+            equivale a un esito negativo.
           </p>
         </div>
         <dl className="grid grid-cols-3 gap-2 text-center text-xs">
@@ -83,11 +80,9 @@ export function PerformanceProcessChainPanel() {
         <div className="flex items-start gap-3">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
           <p className="text-muted-foreground">
-            La consultazione del 14 ottobre 2025 documenta che la Relazione 2024
-            avrebbe seguito la sequenza validazione OIV → approvazione della
-            Giunta → pubblicazione permanente. Finché i tre documenti successivi
-            non sono localizzati e verificati, la piattaforma non li presenta
-            come già avvenuti.
+            Sequenza annunciata il 14 ottobre 2025: validazione OIV →
+            approvazione della Giunta → pubblicazione permanente. Non abbiamo
+            ancora trovato i tre documenti.
           </p>
         </div>
       </div>
@@ -136,21 +131,25 @@ function ProcessEventRow({
           {event.title}
         </h3>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <CalendarCheck2 className="h-3.5 w-3.5" />
-            {formatDate(event.date)}
-          </span>
+          {event.date && (
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarCheck2 className="h-3.5 w-3.5" />
+              {formatDate(event.date)}
+            </span>
+          )}
           <span className="inline-flex items-center gap-1.5">
             <Icon className="h-3.5 w-3.5" />
             {STATUS_LABEL[event.evidenceStatus]}
           </span>
         </div>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          {event.note}
-        </p>
+        {event.evidenceStatus !== "pending-document" && (
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            {event.note}
+          </p>
+        )}
         {event.sourceLocator ? (
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-            Locator: {event.sourceLocator}
+            Dove: {event.sourceLocator}
           </p>
         ) : null}
       </div>
@@ -165,11 +164,7 @@ function ProcessEventRow({
           Fonte
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
-      ) : (
-        <span className="text-xs font-medium text-muted-foreground">
-          Nessun link verificato
-        </span>
-      )}
+      ) : null}
     </li>
   );
 }

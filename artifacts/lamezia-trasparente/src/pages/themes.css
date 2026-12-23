@@ -117,6 +117,10 @@
   padding: 0.65rem 0.95rem;
   border-radius: 0.6rem;
 }
+/* The global heading and link colours are unreadable on this dark surface. */
+.ct .ct-summary :is(h2, a) {
+  color: inherit;
+}
 .ct-phases {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

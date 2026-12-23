@@ -127,11 +127,8 @@ export function DemographicTrendDatasetCard() {
           </a>
         </div>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Questa vista usa l'archivio demografico versionato di
-          LameziaTrasparente per popolazione, struttura, cittadinanza, paese di
-          nascita, famiglie e bilancio. Se l'archivio non fornisce la serie dei
-          residenti, il relativo pannello mostra un estratto ISTAT datato, senza
-          revisioni. L'estratto non sostituisce le altre serie.
+          Popolazione, età, cittadinanza, famiglie e bilancio. Se la serie dei
+          residenti manca, vedi un estratto ISTAT con la sua data.
         </p>
       </section>
 
@@ -139,15 +136,8 @@ export function DemographicTrendDatasetCard() {
         <CardContent className="flex gap-3 p-5 text-sm leading-6 text-muted-foreground">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
           <p>
-            La precedente serie generata dal CSV del Portale OpenData comunale e
-            le precedenti distribuzioni statiche restano fonti di confronto e
-            provenienza documentale, ma non alimentano più l'Osservatorio quando
-            esiste una serie ISTAT canonica. Per le famiglie, la distribuzione
-            comunale per numero di figli resta un arricchimento separato perché
-            non espone l'anno di riferimento e non comprende esplicitamente le
-            famiglie senza figli. Cittadinanza e paese di nascita restano assi
-            separati e le ricostruzioni storiche sono qualificate esplicitamente
-            quando presenti.
+            La fonte è ISTAT. Il file comunale sui figli resta a parte: non
+            indica l’anno né le famiglie senza figli.
           </p>
         </CardContent>
       </Card>

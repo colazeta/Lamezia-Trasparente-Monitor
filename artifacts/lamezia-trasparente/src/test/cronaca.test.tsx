@@ -12,16 +12,23 @@ import {
   archivio,
   coperturaMensile,
   famiglie,
+  fasi,
   filtra,
   leggiArchivio,
   numeroArticoli,
   serieStorica,
   voci,
   vuoti,
+  type Episodio,
 } from "@/lib/cronaca";
+import { allaStessaData, variazione } from "@/lib/cronacaConfronto";
+import { ancora, csv, episodioDa, leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
 import { Cronaca } from "@/pages/Cronaca";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
 
 describe("Cronaca di Lamezia", () => {
   it("espone solo proiezioni pubbliche valide e il catalogo completo", () => {
@@ -321,5 +328,109 @@ describe("Serie temporali della rassegna", () => {
     expect(screen.getByLabelText("Periodo · Temi nella stampa locale").querySelectorAll("option").length).toBeGreaterThanOrEqual(24);
     fireEvent.change(screen.getByRole("combobox", { name: "Fenomeno da confrontare" }), { target: { value: "Rapine" } });
     expect(screen.getByText(/Rapine \(R01, R02\)/)).toBeTruthy();
+  });
+});
+
+describe("Sviluppi, collegamenti e riuso", () => {
+  const prosciolto = archivio!.find((e) => e.fase?.id === "proscioglimento")!;
+
+  it("assegna una fase a ogni sviluppo e a nessun altro episodio", () => {
+    for (const e of archivio!) expect(!!e.fase).toBe(!!e.procedural_summary);
+    const conta = (sviluppi: string) => filtra(archivio!, { ...vuoti, sviluppi }).length;
+    expect(conta("noti")).toBeGreaterThan(0);
+    expect(fasi.reduce((n, f) => n + conta(f.id), 0)).toBe(conta("noti"));
+    expect(conta("noti") + conta("nessuno")).toBe(archivio!.length);
+    const senza = edizione.schede.find((s) => !("fase" in s))!;
+    for (const fase of ["indagini", "colpevole"])
+      expect(leggiArchivio({ ...edizione, schede: [{ ...senza, fase }] })).toBeNull();
+  });
+
+  it("mostra l’esito prima di aprire le fonti", () => {
+    window.history.replaceState(null, "", "/cronaca/?sviluppi=proscioglimento");
+    const { container } = render(<Cronaca />);
+    const schede = [...container.querySelectorAll("article")];
+    expect(schede).toHaveLength(filtra(archivio!, { ...vuoti, sviluppi: "proscioglimento" }).length);
+    const esito = schede[0].querySelector(".cr-outcome")!;
+    expect(esito.closest("details")).toBeNull();
+    expect(esito.textContent).toContain(prosciolto.procedural_summary!);
+  });
+
+  it("apre la scheda collegata anche oltre la prima pagina", () => {
+    window.history.replaceState(null, "", "/cronaca/" + ancora(prosciolto.event_id));
+    const { container } = render(<Cronaca />);
+    const scheda = container.querySelector(`[id="fatto-${prosciolto.event_id}"]`)!;
+    expect(archivio!.indexOf(prosciolto)).toBeGreaterThan(15);
+    expect(scheda.querySelector("details")!.open).toBe(true);
+    expect(document.activeElement).toBe(scheda);
+    expect(episodioDa("#fatto-inesistente")).toBeUndefined();
+    expect(episodioDa("#statistiche")).toBeUndefined();
+  });
+
+  it("conserva i filtri in un indirizzo e ignora i valori sconosciuti", () => {
+    const f = { ...vuoti, q: "via D’Ippolito", mese: "2025", tipo: "I02", fonte: "City One", sviluppi: "nessuno" };
+    expect(leggiFiltri(scriviFiltri(f))).toEqual(f);
+    expect(scriviFiltri(vuoti)).toBe("");
+    expect(leggiFiltri("?tipo=ZZ9&periodo=1999&testata=altro&sviluppi=colpevole&luogo=x")).toEqual(vuoti);
+  });
+
+  it("esporta la selezione con fonti, collegamento e avvertenza", () => {
+    const testo = csv([prosciolto], "https://esempio.test/cronaca/");
+    const [intestazione, riga, ...altre] = testo.split("\r\n");
+    expect(altre).toHaveLength(0);
+    expect(intestazione.split(",")).toContain("avvertenza");
+    expect(riga).toContain("https://esempio.test/cronaca/#fatto-" + prosciolto.event_id);
+    for (const s of prosciolto.sources) expect(riga).toContain(s.url);
+    expect(riga).toContain("Non misura i reati");
+    const virgolette = { ...prosciolto, title: 'Detto "Prova", via X' };
+    expect(csv([virgolette], "")).toContain('"Detto ""Prova"", via X"');
+  });
+});
+
+describe("Confronto con l’anno precedente", () => {
+  const fino = archivio!.map((e) => e.updated_at).sort().at(-1)!;
+  const caso = (start: string, end?: string) =>
+    ({ ...archivio![0], temporal: { start, ...(end && { end }), precision: "exact_date" } }) as Episodio;
+
+  it("conta fino alla stessa data dei due anni e lascia fuori il resto", () => {
+    const items = [
+      caso("2025-01-01"), caso("2025-12-21"), caso("2025-12-22"), caso("2025-12-20", "2025-12-22"),
+      caso("2025-12-31", "2026-01-01"), caso("2026-01-01", "2026-01-29"), caso("2026-08-31", "2026-09-01"),
+      caso("2026-12-21"),
+    ];
+    expect(allaStessaData(items, "2026-12-21T10:00:00+00:00")).toEqual({ anno: 2026, prima: 2, ora: 3 });
+    expect(allaStessaData(items, "2027-01-31T10:00:00+00:00")).toEqual({ anno: 2027, prima: 1, ora: 0 });
+  });
+
+  it("indica la percentuale solo quando la base la rende leggibile", () => {
+    expect(variazione({ anno: 2026, prima: 40, ora: 35 })).toEqual({ differenza: "−5", percentuale: "−13%" });
+    expect(variazione({ anno: 2026, prima: 13, ora: 15 })).toEqual({ differenza: "+2", percentuale: "+15%" });
+    expect(variazione({ anno: 2026, prima: 1, ora: 3 })).toEqual({ differenza: "+2", percentuale: "" });
+    expect(variazione({ anno: 2026, prima: 19, ora: 19 })).toEqual({ differenza: "=", percentuale: "" });
+  });
+
+  it("offre il confronto per ogni famiglia e tipologia del catalogo", () => {
+    const { container } = render(<Cronaca />);
+    const cifre = (el: Element) =>
+      [...el.querySelectorAll(":scope > .cr-figures > span")].map((x) => x.lastChild!.textContent);
+    const attese = (filtro: Partial<typeof vuoti>) => {
+      const c = allaStessaData(filtra(archivio!, { ...vuoti, ...filtro }), fino);
+      return [String(c.prima), String(c.ora), variazione(c).differenza];
+    };
+    const righe = [...container.querySelectorAll(".cr-families summary")];
+    expect(righe.map(cifre)).toEqual(famiglie.map((famiglia) => attese({ famiglia })));
+    const tipi = [...container.querySelectorAll(".cr-families button")];
+    expect(tipi.map(cifre)).toEqual(voci.map((v) => attese({ tipo: v.codice })));
+  });
+
+  it("segue la ricerca ma non il periodo, che appartiene al confronto", () => {
+    const { container } = render(<Cronaca />);
+    const pannelli = () => [...container.querySelectorAll(".cr-compare")];
+    const valori = (el: Element) => [...el.querySelectorAll("dd")].slice(0, 2).map((d) => Number(d.textContent));
+    const atteso = (c: ReturnType<typeof allaStessaData>) => [c.prima, c.ora];
+    expect(pannelli().map(valori)).toEqual([atteso(allaStessaData(archivio!, fino))]);
+    fireEvent.change(screen.getByLabelText("Periodo del fatto"), { target: { value: "2025" } });
+    expect(pannelli()).toHaveLength(1);
+    fireEvent.change(screen.getByLabelText("Tipologia"), { target: { value: "I02" } });
+    expect(valori(pannelli()[1])).toEqual(atteso(allaStessaData(filtra(archivio!, { ...vuoti, tipo: "I02" }), fino)));
   });
 });
