@@ -63,6 +63,7 @@ const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLa
 const Natale = lazyNamed(() => import("./pages/Natale"), "Natale");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
 const Leggende = lazyNamed(() => import("./pages/Leggende"), "Leggende");
+const Sapori = lazyNamed(() => import("./pages/Sapori"), "Sapori");
 const Grammatica = lazyNamed(() => import("./pages/Grammatica"), "Grammatica");
 const Poesie = lazyNamed(() => import("./pages/Poesie"), "Poesie");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
@@ -434,6 +435,12 @@ export function Router() {
                 component={Leggende}
                 title="Leggende del Lametino"
                 description="Esplora la mappa dei miti e delle leggende di Lamezia Terme, dal castello di Nicastro alle rive del golfo di Sant’Eufemia."
+              />
+              <PublicRouteWithMeta
+                path="/sapori"
+                component={Sapori}
+                title="Sapori del Lametino · Olio, vino e piatti di festa"
+                description="Olio Lametia DOP, vino Lamezia DOC, clementine e piatti della Vigilia e di Pasqua, con le parole in dialetto e le fonti da verificare."
               />
               <PublicRouteWithMeta
                 path="/grammatica"

@@ -457,6 +457,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Natale lametino | Contenuto redazionale, Classificazione, Documento, Fonte, Tradizione locale, Voce del vocabolario, Testo letterario o di tradizione | `/natale` | files | — | partial | Feste, cibi e canti di Natale con rinvii alla stampa locale. Raccolta parziale, controllata il 23 dicembre 2026. |
 | Vocabolario lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Voce del vocabolario, Testo letterario o di tradizione | `/vocabolario` | files | — | partial | Parole e testi con attestazioni per area e rinvii alle fonti. Copertura parziale. Le varianti documentate non delimitano aree linguistiche. |
 | Leggende del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Testo letterario o di tradizione | `/leggende` | files | — | partial | Miti e leggende con fonti e riferimenti territoriali indicativi. |
+| Sapori del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/sapori` | files | — | partial | Prodotti e piatti di festa con disciplinari, fonti e voci del Vocabolario. Copertura parziale. |
 | Grammatica del lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Argomento di grammatica | `/grammatica` | files | — | partial | Corso parziale con esempi dialettali attribuiti alle fonti, esercizi e varianti locali. |
 | Le poesie del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Testo letterario o di tradizione, Voce del vocabolario | `/poesie` | files | — | partial | Antologia dialettale parziale. Le schede distinguono firme, titoli redazionali e fonti dei versi. |
 | Calendario civico lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Memoria civica | `/calendario-civico` | files | — | local | Memorie datate e tradizioni documentate, con rinvii a fonti, fotografie, temi e località. Copertura storica parziale. |
@@ -512,6 +513,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 - **Vocabolario lametino**: [artifacts/lamezia-trasparente/src/data/vocabolario.ts](../../artifacts/lamezia-trasparente/src/data/vocabolario.ts), [artifacts/lamezia-trasparente/src/pages/Vocabolario.tsx](../../artifacts/lamezia-trasparente/src/pages/Vocabolario.tsx), [docs/vocabolario-lametino.md](../../docs/vocabolario-lametino.md)
 
 - **Leggende del Lametino**: [artifacts/lamezia-trasparente/src/data/leggende.ts](../../artifacts/lamezia-trasparente/src/data/leggende.ts), [artifacts/lamezia-trasparente/src/pages/Leggende.tsx](../../artifacts/lamezia-trasparente/src/pages/Leggende.tsx), [docs/leggende-del-lametino.md](../../docs/leggende-del-lametino.md)
+
+- **Sapori del Lametino**: [artifacts/lamezia-trasparente/src/data/sapori.ts](../../artifacts/lamezia-trasparente/src/data/sapori.ts), [artifacts/lamezia-trasparente/src/pages/Sapori.tsx](../../artifacts/lamezia-trasparente/src/pages/Sapori.tsx), [docs/sapori-del-lametino.md](../../docs/sapori-del-lametino.md)
 
 - **Grammatica del lametino**: [artifacts/lamezia-trasparente/src/data/grammatica.json](../../artifacts/lamezia-trasparente/src/data/grammatica.json), [artifacts/lamezia-trasparente/src/pages/Grammatica.tsx](../../artifacts/lamezia-trasparente/src/pages/Grammatica.tsx), [docs/grammatica.md](../../docs/grammatica.md)
 

@@ -34,6 +34,7 @@ import {
   ShieldOff,
   Telescope,
   Users,
+  Utensils,
 } from "lucide-react";
 import {
   getPublicV0RouteContract,
@@ -374,6 +375,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "miti leggende fate racconti Ligea Lamo Gerlando Ingrid Zangarona Caronte Nicastro Sant’Eufemia Sambiase",
+      },
+      {
+        href: "/sapori",
+        label: "Sapori del Lametino",
+        description: "Olio, vino e piatti di festa con le fonti.",
+        icon: Utensils,
+        state: "available",
+        visibility: "primary",
+        keywords: "cibo cucina olio vino clementine crocette grispelle cuzzupa fragune ricette",
       },
       {
         href: "/grammatica",
