@@ -974,7 +974,7 @@ export function Explorer({ data }: { data: Data }) {
             </p>
             <p>
               Orari di Lamezia Multiservizi S.p.A., consultati il 18 dicembre
-              2026 e rielaborati da Lamezia Trasparente. Usiamo le schede di
+              2026 e rielaborati da Lumera. Usiamo le schede di
               linea anche in caso di differenze con il prospetto festivo. Per
               cautela le corse via Sirio sono escluse nei festivi. Festività
               speciali e cambi stagionali richiedono verifica con{" "}

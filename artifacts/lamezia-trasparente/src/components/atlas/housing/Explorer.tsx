@@ -298,7 +298,7 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
         dal: times[first],
         var_pct: first < end ? q.change : null,
         fonte:
-          "Agenzia delle Entrate - OMI · CC BY 4.0 · Lamezia Trasparente · geometrie semplificate",
+          "Agenzia delle Entrate - OMI · CC BY 4.0 · a Lumera · geometrie semplificate",
       };
     }
     saveFile(
@@ -1051,8 +1051,8 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
                   >
                     metodo e audit ↗
                   </a>
-                  . Rielaborazioni di Lamezia Trasparente. Licenza OMI secondo
-                  AgID e fondo ISTAT{" "}
+                  . Rielaborazioni di Lumera. Licenza OMI secondo AgID e fondo
+                  ISTAT{" "}
                   <a
                     className="hm-link"
                     href="https://creativecommons.org/licenses/by/4.0/"

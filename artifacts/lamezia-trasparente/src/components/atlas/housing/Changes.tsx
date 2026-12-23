@@ -1110,8 +1110,7 @@ export default function Changes() {
           <a href="https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/index.htm">
             Agenzia Entrate - OMI
           </a>{" "}
-          · Cartografia catastale tramite AgID, elaborazione Lamezia Trasparente
-          ·{" "}
+          · Cartografia catastale tramite AgID, elaborazione Lumera ·{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/deed.it">
             CC BY 4.0
           </a>{" "}
