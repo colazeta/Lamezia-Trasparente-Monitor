@@ -1,9 +1,10 @@
 .na-page {
   --dim: hsl(var(--muted-foreground));
   --rule: hsl(var(--border));
-  --night: #07161a;
-  --cream: #f6ecd4;
-  --gold: #f0bd63;
+  --night: hsl(193 58% 6%);
+  --cream: hsl(42 65% 90%);
+  --flake: hsl(45 100% 93%);
+  --gold: hsl(38 82% 66%);
   --serif: Georgia, "Times New Roman", serif;
   max-width: 1260px;
   margin: auto;
@@ -102,20 +103,20 @@
 .na-snow {
   inset: -240px 0 0;
   background-image:
-    radial-gradient(circle at 12% 18%, #fff6dc 0 1.2px, transparent 2px),
-    radial-gradient(circle at 78% 9%, #fff6dc 0 1.6px, transparent 2.4px),
-    radial-gradient(circle at 44% 41%, #fff6dc 0 1px, transparent 1.8px),
-    radial-gradient(circle at 91% 57%, #fff6dc 0 1.4px, transparent 2.2px),
-    radial-gradient(circle at 27% 72%, #fff6dc 0 1.7px, transparent 2.5px),
-    radial-gradient(circle at 63% 88%, #fff6dc 0 1.1px, transparent 1.9px);
+    radial-gradient(circle at 12% 18%, var(--flake) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 78% 9%, var(--flake) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 44% 41%, var(--flake) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 91% 57%, var(--flake) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 27% 72%, var(--flake) 0 1.7px, transparent 2.5px),
+    radial-gradient(circle at 63% 88%, var(--flake) 0 1.1px, transparent 1.9px);
   background-size: 190px 240px;
   opacity: 0.85;
   animation: na-fall 15s linear infinite;
 }
 .na-snow-near {
   background-image:
-    radial-gradient(circle at 22% 31%, rgb(255 246 220 / 80%) 0 1.8px, transparent 5px),
-    radial-gradient(circle at 81% 76%, rgb(255 246 220 / 70%) 0 2.2px, transparent 6px);
+    radial-gradient(circle at 22% 31%, hsl(45 100% 93% / 80%) 0 1.8px, transparent 5px),
+    radial-gradient(circle at 81% 76%, hsl(45 100% 93% / 70%) 0 2.2px, transparent 6px);
   background-size: 260px 240px;
   animation-duration: 8s;
 }
@@ -160,7 +161,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgb(7 22 26 / 78%);
+  background: hsl(193 58% 6% / 78%);
   color: var(--cream);
   cursor: pointer;
 }
