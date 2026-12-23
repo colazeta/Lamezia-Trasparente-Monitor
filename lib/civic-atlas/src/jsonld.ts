@@ -13,7 +13,7 @@ const types: Record<CivicKind, string> = {
   monitoraggio: "MonitoringCase",
   proposta: "CivicProposal",
   progetto: "PublicProject",
-  intervento: "PolicyIntervention",
+  intervento: "PlannedPublicWork",
   contratto: "PublicProcurementRecord",
   programma: "CivicProposal",
   tema: "CivicTheme",

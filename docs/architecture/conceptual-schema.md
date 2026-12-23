@@ -10,11 +10,11 @@ Revisione del 4 ottobre 2026 (#1651, #1653), dopo la [migrazione canonica PNRR](
 | Logico | Quale tabella conserva entità, record di fonte, associazione o proiezione? | Mappa delle 89 tabelle nel medesimo registro, con granularità esplicita |
 | Fisico | Quali colonne, tipi, PK, FK, vincoli e indici esistono? | `lib/db/src/schema`, migrazioni versionate e catalogo PostgreSQL effettivo nell’Archivio interno |
 
-Il profilo RDF 1.4.0 definisce una classe distinta per ciascuno dei 69 concetti civici censiti; contenuti redazionali e stato applicativo hanno esclusione esplicita. `model-mapping.json` collega le 89 tabelle ai concetti e conserva granularità e ruolo. Il collegamento è responsabilità concettuale: non afferma che tutte le righe legacy siano istanze RDF della classe o che tutti i record siano importati ed esportati. I domini del catalogo sono raggruppamenti, non nuovi schemi SQL.
+Il profilo RDF 1.4.0 definisce una classe distinta per ciascuno dei 70 concetti civici censiti; contenuti redazionali e stato applicativo hanno esclusione esplicita. `model-mapping.json` collega le 89 tabelle ai concetti e conserva granularità e ruolo. Il collegamento è responsabilità concettuale: non afferma che tutte le righe legacy siano istanze RDF della classe o che tutti i record siano importati ed esportati. I domini del catalogo sono raggruppamenti, non nuovi schemi SQL.
 
 ## Un solo grafo
 
-Fino al profilo 1.3.0 i 57 concetti formavano 19 gruppi separati e 12 concetti non avevano alcun legame. Beni, bandi, richieste di accesso e mandati avevano una definizione, ma dal modello non si poteva arrivare a un atto, a un luogo o a un progetto. Ora i 69 concetti formano un gruppo solo, con 124 relazioni.
+Fino al profilo 1.3.0 i 57 concetti formavano 19 gruppi separati e 12 concetti non avevano alcun legame. Beni, bandi, richieste di accesso e mandati avevano una definizione, ma dal modello non si poteva arrivare a un atto, a un luogo o a un progetto. Ora i 70 concetti formano un gruppo solo, con 131 relazioni.
 
 Tre concetti fanno da snodo. Il **luogo** unisce atti, contratti, progetti, proposte, beni, memorie e parole. L’**identità canonica** unisce fonti, atti e appalti. L’**atto** unisce organi, progetti, contratti, luoghi e regolamenti.
 
@@ -90,6 +90,8 @@ flowchart TD
 `attuazione_pnrr_projects` e `italiadomani_projects` sono rappresentazioni per fonte del medesimo tipo di oggetto. La prima è identificata da `source_id`; la seconda dal CUP nel suo schema attuale. Il progetto canonico in `project_projects` usa un UUIDv7, identificatori qualificati in `project_identifiers` e scelte dei valori sostenute da asserzioni; mantiene versioni e divergenze di fonte. La mancanza di CUP non deve eliminare il record sorgente.
 
 Procedura, lotto, aggiudicazione, contratto e pagamento hanno granularità diverse. Il CIG collega informazioni della procedura o del lotto, ma non identifica indistintamente ogni contratto, pagamento e menzione. `procurement_procedures`, `procurement_lots`, `procurement_contracts` e `procurement_financial_events` hanno identità, vincoli e evidenze distinti; il loro popolamento da fonti strutturate è ancora da riconciliare. I 41 candidati in `procurement_mentions` non generano contratti sintetici. `contracts` rimane una rappresentazione legacy; parti e attraversamento tra domini restano nel piano di migrazione.
+
+`public_work` è un’opera iscritta nel programma triennale. Condivide il CUP con il progetto, ma può esistere prima del finanziamento, della gara e dei lavori. L’export dell’Atlante la classificava come intervento di politica pubblica, concetto riservato agli strumenti studiati in Interventi locali.
 
 `economic_operator` separa l’impresa dal contratto e dall’organo che affida. Oggi il fornitore è un testo in `contracts.supplier`: il nome da solo non unisce due record.
 

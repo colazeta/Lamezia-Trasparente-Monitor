@@ -536,6 +536,12 @@ lt:LocationEvidence a owl:Class ;
   lt:conceptKey "location_evidence" ;
   lt:identityRule "Evento o soggetto, fonte, ruolo e versione; non crea automaticamente un luogo canonico."@it .
 
+lt:PlannedPublicWork a owl:Class ;
+  rdfs:label "Opera in programma"@it ;
+  rdfs:comment "Un’opera o un lavoro iscritto nella programmazione comunale, prima e indipendentemente dalla sua realizzazione."@it ;
+  lt:conceptKey "public_work" ;
+  lt:identityRule "CUP e programma che la iscrive; non prova l’avvio dei lavori e non coincide con il progetto finanziato, la gara o il contratto."@it .
+
 lt:EconomicOperator a owl:Class ;
   rdfs:label "Operatore economico"@it ;
   rdfs:comment "Un’impresa o un altro soggetto che partecipa a una procedura o esegue un contratto, nel ruolo riportato dalla fonte."@it ;
@@ -686,11 +692,25 @@ lt:hasSessionDocument a owl:ObjectProperty ;
   lt:implementationStatus "partial" .
 
 lt:contributesToProject a owl:ObjectProperty ;
-  rdfs:label "Contribuisce alla realizzazione di progetti"@it ;
+  rdfs:label "Riguarda progetti, quando una fonte unisce CIG e CUP"@it ;
   rdfs:domain lt:ProcurementProcedure ;
   rdfs:range lt:PublicProject ;
   lt:modelCardinality "N:M" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
+
+lt:plannedForProject a owl:ObjectProperty ;
+  rdfs:label "Ha lo stesso CUP di un progetto"@it ;
+  rdfs:domain lt:PlannedPublicWork ;
+  rdfs:range lt:PublicProject ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:plannedInDocument a owl:ObjectProperty ;
+  rdfs:label "È iscritta in uno schema di programma"@it ;
+  rdfs:domain lt:PlannedPublicWork ;
+  rdfs:range lt:DocumentResource ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
 
 lt:hasIndicatorObservation a owl:ObjectProperty ;
   rdfs:label "Definisce valori osservati"@it ;
@@ -767,7 +787,14 @@ lt:hasInterventionEvaluation a owl:ObjectProperty ;
   rdfs:domain lt:PolicyIntervention ;
   rdfs:range lt:InterventionEvaluation ;
   lt:modelCardinality "1:N" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
+
+lt:hasEvaluationArea a owl:ObjectProperty ;
+  rdfs:label "È ordinata per area tematica"@it ;
+  rdfs:domain lt:InterventionEvaluation ;
+  rdfs:range lt:TaxonomyConcept ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "implemented" .
 
 lt:hasSourceAssertion a owl:ObjectProperty ;
   rdfs:label "Conserva le asserzioni estratte"@it ;
@@ -1019,7 +1046,14 @@ lt:mandateRole a owl:ObjectProperty ;
   rdfs:domain lt:InstitutionalMandate ;
   rdfs:range lt:InstitutionalRole ;
   lt:modelCardinality "N:1" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
+
+lt:mandateAttestedBy a owl:ObjectProperty ;
+  rdfs:label "È attestato da documenti istituzionali"@it ;
+  rdfs:domain lt:InstitutionalMandate ;
+  rdfs:range lt:DocumentResource ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
 
 lt:hasProgrammeProposal a owl:ObjectProperty ;
   rdfs:label "Porta proposte di programma"@it ;
@@ -1196,6 +1230,13 @@ lt:projectRefersToPlace a owl:ObjectProperty ;
   lt:modelCardinality "N:M" ;
   lt:implementationStatus "partial" .
 
+lt:workRefersToPlace a owl:ObjectProperty ;
+  rdfs:label "Si riferisce a luoghi"@it ;
+  rdfs:domain lt:PlannedPublicWork ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
 lt:contractRefersToPlace a owl:ObjectProperty ;
   rdfs:label "Si riferisce a luoghi"@it ;
   rdfs:domain lt:ProcurementContract ;
@@ -1257,7 +1298,14 @@ lt:isSubjectOfDecision a owl:ObjectProperty ;
   rdfs:domain lt:AssetIdentity ;
   rdfs:range lt:AdministrativeDecision ;
   lt:modelCardinality "N:M" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
+
+lt:hasAssetProject a owl:ObjectProperty ;
+  rdfs:label "Ha interventi identificati dal CUP"@it ;
+  rdfs:domain lt:AssetIdentity ;
+  rdfs:range lt:PublicProject ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
 
 lt:groupsDocumentedEvent a owl:ObjectProperty ;
   rdfs:label "Raggruppa eventi con criterio documentato"@it ;
@@ -1335,6 +1383,13 @@ lt:monitorsProject a owl:ObjectProperty ;
   rdfs:range lt:PublicProject ;
   lt:modelCardinality "N:1" ;
   lt:implementationStatus "implemented" .
+
+lt:checkedWithinMandate a owl:ObjectProperty ;
+  rdfs:label "Si colloca in un mandato solo se la data è certa"@it ;
+  rdfs:domain lt:MonitoringCase ;
+  rdfs:range lt:InstitutionalMandate ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
 
 lt:requirementCheckedIn a owl:ObjectProperty ;
   rdfs:label "È verificato in schede di monitoraggio"@it ;

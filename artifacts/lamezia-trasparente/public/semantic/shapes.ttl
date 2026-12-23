@@ -582,6 +582,11 @@ lt:LocationEvidenceModelShape a sh:NodeShape ;
   sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
   sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
 
+lt:PlannedPublicWorkModelShape a sh:NodeShape ;
+  sh:targetClass lt:PlannedPublicWork ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
 lt:EconomicOperatorModelShape a sh:NodeShape ;
   sh:targetClass lt:EconomicOperator ;
   sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;

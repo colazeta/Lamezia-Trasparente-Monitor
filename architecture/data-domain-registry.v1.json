@@ -1051,6 +1051,21 @@
         }
       },
       {
+        "id": "public_work",
+        "label": "Opera in programma",
+        "definition": "Un’opera o un lavoro iscritto nella programmazione comunale, prima e indipendentemente dalla sua realizzazione.",
+        "identityRule": "CUP e programma che la iscrive; non prova l’avvio dei lavori e non coincide con il progetto finanziato, la gara o il contratto.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:PlannedPublicWork"
+        ],
+        "rdfClass": "lt:PlannedPublicWork",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
         "id": "economic_operator",
         "label": "Operatore economico",
         "definition": "Un’impresa o un altro soggetto che partecipa a una procedura o esegue un contratto, nel ruolo riportato dalla fonte.",
@@ -1960,9 +1975,28 @@
         "source": "procurement",
         "target": "project",
         "cardinality": "N:M",
-        "label": "Contribuisce alla realizzazione di progetti",
-        "status": "target",
-        "rdfProperty": "lt:contributesToProject"
+        "label": "Riguarda progetti, quando una fonte unisce CIG e CUP",
+        "status": "partial",
+        "rdfProperty": "lt:contributesToProject",
+        "evidence": "artifacts/lamezia-trasparente/src/lib/buildJourneys.ts"
+      },
+      {
+        "source": "public_work",
+        "target": "project",
+        "cardinality": "N:1",
+        "label": "Ha lo stesso CUP di un progetto",
+        "status": "partial",
+        "rdfProperty": "lt:plannedForProject",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-acts.ts"
+      },
+      {
+        "source": "public_work",
+        "target": "document",
+        "cardinality": "N:1",
+        "label": "È iscritta in uno schema di programma",
+        "status": "partial",
+        "rdfProperty": "lt:plannedInDocument",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-acts.ts"
       },
       {
         "source": "indicator",
@@ -2056,8 +2090,18 @@
         "target": "evaluation",
         "cardinality": "1:N",
         "label": "è oggetto di",
-        "status": "target",
-        "rdfProperty": "lt:hasInterventionEvaluation"
+        "status": "partial",
+        "rdfProperty": "lt:hasInterventionEvaluation",
+        "evidence": "artifacts/lamezia-trasparente/src/data/evidenceInterventionsArchive.ts"
+      },
+      {
+        "source": "evaluation",
+        "target": "taxonomy",
+        "cardinality": "N:M",
+        "label": "È ordinata per area tematica",
+        "status": "implemented",
+        "rdfProperty": "lt:hasEvaluationArea",
+        "evidence": "artifacts/lamezia-trasparente/src/data/evidenceInterventions.ts"
       },
       {
         "source": "source_record",
@@ -2377,8 +2421,18 @@
         "target": "role",
         "cardinality": "N:1",
         "label": "Riguarda un incarico definito",
-        "status": "target",
-        "rdfProperty": "lt:mandateRole"
+        "status": "partial",
+        "rdfProperty": "lt:mandateRole",
+        "evidence": "lib/db/src/schema/officials.ts"
+      },
+      {
+        "source": "mandate",
+        "target": "document",
+        "cardinality": "N:M",
+        "label": "È attestato da documenti istituzionali",
+        "status": "partial",
+        "rdfProperty": "lt:mandateAttestedBy",
+        "evidence": "artifacts/lamezia-trasparente/src/lib/presidi/periodi.ts"
       },
       {
         "source": "mandate",
@@ -2603,6 +2657,15 @@
         "evidence": "lib/civic-atlas/src/jsonld.ts"
       },
       {
+        "source": "public_work",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Si riferisce a luoghi",
+        "status": "partial",
+        "rdfProperty": "lt:workRefersToPlace",
+        "evidence": "lib/civic-atlas/src/jsonld.ts"
+      },
+      {
         "source": "contract",
         "target": "place",
         "cardinality": "N:M",
@@ -2679,8 +2742,18 @@
         "target": "act",
         "cardinality": "N:M",
         "label": "È destinatario di provvedimenti distinti nel tempo",
-        "status": "target",
-        "rdfProperty": "lt:isSubjectOfDecision"
+        "status": "partial",
+        "rdfProperty": "lt:isSubjectOfDecision",
+        "evidence": "data/curated/territorio/beni_confiscati_lamezia_pilot.json"
+      },
+      {
+        "source": "asset",
+        "target": "project",
+        "cardinality": "N:M",
+        "label": "Ha interventi identificati dal CUP",
+        "status": "partial",
+        "rdfProperty": "lt:hasAssetProject",
+        "evidence": "data/curated/territorio/beni_confiscati_lamezia_pilot.json"
       },
       {
         "source": "cluster",
@@ -2779,6 +2852,15 @@
         "status": "implemented",
         "rdfProperty": "lt:monitorsProject",
         "evidence": "lib/db/src/schema/monitoringReports.ts"
+      },
+      {
+        "source": "monitoring_case",
+        "target": "mandate",
+        "cardinality": "N:1",
+        "label": "Si colloca in un mandato solo se la data è certa",
+        "status": "partial",
+        "rdfProperty": "lt:checkedWithinMandate",
+        "evidence": "artifacts/lamezia-trasparente/src/lib/presidi/attribuzione.ts"
       },
       {
         "source": "control_requirement",
@@ -3134,7 +3216,8 @@
         "label": "Progetti PNRR",
         "domain": "projects",
         "concepts": [
-          "project"
+          "project",
+          "public_work"
         ],
         "storage": "files_with_domain_projection",
         "semanticCoverage": "local",

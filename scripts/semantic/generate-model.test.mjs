@@ -102,7 +102,7 @@ test("the public atlas export uses only declared lt terms", async () => {
     ...source.match(/(?<=")lt:[A-Za-z]\w*(?=")/g),
     ...[...kinds.matchAll(/: "(\w+)"/g)].map((m) => `lt:${m[1]}`),
   ]);
-  assert.ok(used.has("lt:projectFunding") && used.has("lt:CivicProposal"));
+  assert.ok(used.has("lt:projectFunding") && used.has("lt:PlannedPublicWork"));
   assert.deepEqual(
     [...used].filter((term) => !declared.has(term)),
     [],
