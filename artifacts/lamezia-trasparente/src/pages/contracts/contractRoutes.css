@@ -1,22 +1,11 @@
 /* Quattro modalità in ordine fisso, dal confronto più ristretto al più aperto. Tinte verificate per daltonismo e contrasto. */
 .routes {
-  --route-diretto: hsl(var(--primary));
-  --route-accordo: #9a7be8;
-  --route-inviti: #12988a;
-  --route-gara: #0b6640;
-  --route-altro: #8a94a6;
   --flag-ink: var(--coverage-gap);
   --flag-bg: var(--coverage-gap-bg);
   --flag-mark: hsl(var(--warning));
   min-width: 0;
   overflow-wrap: anywhere;
   scroll-margin-top: 9rem;
-}
-.dark .routes {
-  --route-accordo: #c06ad8;
-  --route-inviti: #2fb5a2;
-  --route-gara: #1f8449;
-  --route-altro: #6d788c;
 }
 .routes-block { padding-block: 1.5rem; border-bottom: 1px solid hsl(var(--border)); }
 .routes h3 {
@@ -38,7 +27,7 @@
   min-width: 3px;
   padding-inline: .35rem 0;
   border-radius: .25rem;
-  color: #fff;
+  color: hsl(var(--route-on-dark));
   font-size: .8125rem;
   font-style: normal;
   font-weight: 650;
@@ -47,14 +36,14 @@
 }
 .routes-bar i:empty { padding: 0; }
 .routes .routes-bar i[data-dim=true] { opacity: .3; color: transparent; }
-.routes [data-route=diretto] { background: var(--route-diretto); }
-.routes [data-route=accordo] { background: var(--route-accordo); }
-.routes [data-route=inviti] { background: var(--route-inviti); }
-.routes [data-route=gara] { background: var(--route-gara); }
-.routes [data-route=altro] { background: var(--route-altro); }
-.routes-bar i:is([data-route=accordo], [data-route=inviti], [data-route=altro]) { color: #0b111d; }
-.dark .routes-bar i { color: #0b111d; }
-.dark .routes-bar i[data-route=gara] { color: #fff; }
+.routes [data-route=diretto] { background: hsl(var(--primary)); }
+.routes [data-route=accordo] { background: hsl(var(--route-accordo)); }
+.routes [data-route=inviti] { background: hsl(var(--route-inviti)); }
+.routes [data-route=gara] { background: hsl(var(--route-gara)); }
+.routes [data-route=altro] { background: hsl(var(--route-altro)); }
+.routes-bar i:is([data-route=accordo], [data-route=inviti], [data-route=altro]) { color: hsl(var(--route-on-light)); }
+.dark .routes-bar i { color: hsl(var(--route-on-light)); }
+.dark .routes-bar i[data-route=gara] { color: hsl(var(--route-on-dark)); }
 
 .routes-list { display: grid; margin-top: .75rem; }
 .routes-list button {

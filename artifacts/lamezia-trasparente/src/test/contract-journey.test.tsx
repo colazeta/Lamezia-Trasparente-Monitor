@@ -259,15 +259,17 @@ describe("Contract observation register", () => {
       "aria-pressed",
       "true",
     );
-    expect(screen.queryByText("Distribuzione degli importi")).toBeNull();
+    expect(screen.queryByRole("region", { name: "Con o senza gara" })).toBeNull();
     fireEvent.click(views.getByRole("button", { name: "Spese e fasi" }));
     expect(screen.getByText("Categorie di spesa")).toBeVisible();
-    fireEvent.click(views.getByRole("button", { name: "Importi e soglie" }));
-    expect(screen.getByText("Distribuzione degli importi")).toBeVisible();
+    fireEvent.click(views.getByRole("button", { name: "Con o senza gara" }));
+    expect(
+      screen.getByRole("region", { name: "Con o senza gara" }),
+    ).toBeVisible();
     expect(screen.queryByText("Categorie di spesa")).toBeNull();
     expect(results()).toEqual(["Scuola"]);
     fireEvent.click(views.getByRole("button", { name: "Elenco" }));
-    expect(screen.queryByText("Distribuzione degli importi")).toBeNull();
+    expect(screen.queryByRole("region", { name: "Con o senza gara" })).toBeNull();
     expect(results()).toEqual(["Scuola"]);
     fireEvent.click(
       screen.getByRole("button", {
