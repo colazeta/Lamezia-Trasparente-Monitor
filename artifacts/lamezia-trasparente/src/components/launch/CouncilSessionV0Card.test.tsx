@@ -402,7 +402,7 @@ describe("CouncilSessionV0Card", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Ricostruzione editoriale distinta dall'ordine del giorno/i,
+        /non dall’ordine del giorno ufficiale/i,
       ),
     ).toBeInTheDocument();
     expect(
