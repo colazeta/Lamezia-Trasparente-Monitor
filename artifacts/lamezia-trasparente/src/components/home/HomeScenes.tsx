@@ -1,29 +1,30 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
-import avambraccio from "@/assets/home-piazza/avambraccio.webp";
-import avviso from "@/assets/home-piazza/avviso.webp";
-import bandiere from "@/assets/home-piazza/bandiere.webp";
-import benna from "@/assets/home-piazza/benna.webp";
-import betoniera from "@/assets/home-piazza/betoniera.webp";
-import braccio from "@/assets/home-piazza/braccio.webp";
-import campana from "@/assets/home-piazza/campana.webp";
-import cantiere from "@/assets/home-piazza/cantiere.webp";
-import cantiereMedio from "@/assets/home-piazza/cantiere-medio.webp";
-import cantiereLuciA from "@/assets/home-piazza/cantiere-luci-a.webp";
-import cantiereLuciB from "@/assets/home-piazza/cantiere-luci-b.webp";
-import carico from "@/assets/home-piazza/carico.webp";
-import carrello from "@/assets/home-piazza/carrello.webp";
-import carriola from "@/assets/home-piazza/carriola.webp";
-import colombo from "@/assets/home-piazza/colombo.webp";
-import comune from "@/assets/home-piazza/comune.webp";
-import comuneMedio from "@/assets/home-piazza/comune-medio.webp";
-import comuneLuciA from "@/assets/home-piazza/comune-luci-a.webp";
-import comuneLuciB from "@/assets/home-piazza/comune-luci-b.webp";
-import muratore from "@/assets/home-piazza/muratore.webp";
-import passoA from "@/assets/home-piazza/passo-a.webp";
-import passoB from "@/assets/home-piazza/passo-b.webp";
-import passoC from "@/assets/home-piazza/passo-c.webp";
-import scuolabus from "@/assets/home-piazza/scuolabus.webp";
+// «no-inline»: le immagini piccole restano file, così non appesantiscono la home.
+import avambraccio from "@/assets/home-piazza/avambraccio.webp?url&no-inline";
+import avviso from "@/assets/home-piazza/avviso.webp?url&no-inline";
+import bandiere from "@/assets/home-piazza/bandiere.webp?url&no-inline";
+import benna from "@/assets/home-piazza/benna.webp?url&no-inline";
+import betoniera from "@/assets/home-piazza/betoniera.webp?url&no-inline";
+import braccio from "@/assets/home-piazza/braccio.webp?url&no-inline";
+import campana from "@/assets/home-piazza/campana.webp?url&no-inline";
+import cantiere from "@/assets/home-piazza/cantiere.webp?url&no-inline";
+import cantiereMedio from "@/assets/home-piazza/cantiere-medio.webp?url&no-inline";
+import cantiereLuciA from "@/assets/home-piazza/cantiere-luci-a.webp?url&no-inline";
+import cantiereLuciB from "@/assets/home-piazza/cantiere-luci-b.webp?url&no-inline";
+import carico from "@/assets/home-piazza/carico.webp?url&no-inline";
+import carrello from "@/assets/home-piazza/carrello.webp?url&no-inline";
+import carriola from "@/assets/home-piazza/carriola.webp?url&no-inline";
+import colombo from "@/assets/home-piazza/colombo.webp?url&no-inline";
+import comune from "@/assets/home-piazza/comune.webp?url&no-inline";
+import comuneMedio from "@/assets/home-piazza/comune-medio.webp?url&no-inline";
+import comuneLuciA from "@/assets/home-piazza/comune-luci-a.webp?url&no-inline";
+import comuneLuciB from "@/assets/home-piazza/comune-luci-b.webp?url&no-inline";
+import muratore from "@/assets/home-piazza/muratore.webp?url&no-inline";
+import passoA from "@/assets/home-piazza/passo-a.webp?url&no-inline";
+import passoB from "@/assets/home-piazza/passo-b.webp?url&no-inline";
+import passoC from "@/assets/home-piazza/passo-c.webp?url&no-inline";
+import scuolabus from "@/assets/home-piazza/scuolabus.webp?url&no-inline";
 import { spendingLabels, type SpendingKey } from "@/lib/contractSpending";
 import { canAnimate, setPaused, usePaused } from "./motion/clock";
 import { useReveal } from "./motion/reveal";
@@ -202,7 +203,7 @@ export function WorksScene() {
 
 const pictures = import.meta.glob<string>(
   "../../assets/home-piazza/ambiti/*.webp",
-  { eager: true, import: "default" },
+  { eager: true, query: "?url&no-inline", import: "default" },
 );
 const picture = (name: string) =>
   pictures[`../../assets/home-piazza/ambiti/${name}.webp`];
