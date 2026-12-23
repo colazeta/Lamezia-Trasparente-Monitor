@@ -125,7 +125,8 @@ function useRegisterView() {
 
 export function Contracts() {
   const listStart = useRef<HTMLDivElement>(null);
-  const index = useContractIndex("register");
+  const [indexSettled, setIndexSettled] = useState(false);
+  const index = useContractIndex("register", () => setIndexSettled(true));
   const searchInput = useRef<HTMLInputElement>(null);
   const { read, update } = useContractFilters();
   const { view, choose } = useRegisterView();
@@ -184,7 +185,8 @@ export function Contracts() {
   } = useListContracts(filters);
   const contractsUnavailable =
     contractsError || (!isLoading && !Array.isArray(contractsData));
-  const { data: feedStatus } = useGetContractsFeedStatus();
+  const { data: feedStatus, isLoading: feedLoading } =
+    useGetContractsFeedStatus();
   const register =
     index?.generatedAt === feedStatus?.lastUpdatedAt ? index : undefined;
   const refs = register?.refs;
@@ -1071,7 +1073,11 @@ export function Contracts() {
               onSelect={(value) => update("segnale", value)}
             />
           )}
-          {unavailableFilter ? (
+          {unavailableFilter && (!indexSettled || feedLoading) ? (
+            <p className="py-5" role="status">
+              Caricamento dei contratti…
+            </p>
+          ) : unavailableFilter ? (
             <p className="py-5" role="status">
               I dati sulle fasi non sono ancora disponibili. Puoi{" "}
               <button

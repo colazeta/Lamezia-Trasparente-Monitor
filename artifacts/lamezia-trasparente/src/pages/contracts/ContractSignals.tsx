@@ -141,7 +141,7 @@ export function SignalPanel({
       {flagged > 0 && (
         <div className="signal-head">
           <GroupToggle value="tutti" selected={selected} onToggle={toggle}>
-            {flagged === 1 ? "Mostra il contratto" : `Mostra tutti i ${flagged}`}
+            {flagged === 1 ? "Mostra il contratto" : `Mostra tutti: ${flagged}`}
           </GroupToggle>
           {(multiple > 0 || selected === "multipli") && (
             <GroupToggle value="multipli" selected={selected} onToggle={toggle}>

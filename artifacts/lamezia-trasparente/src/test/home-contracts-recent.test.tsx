@@ -43,6 +43,17 @@ describe("home procurement links", () => {
     },
   );
 
+  it.each([
+    ["loads", async () => Response.json({ refs: {} })],
+    ["fails", async () => Promise.reject(new Error("offline"))],
+  ] as const)("reports the index as settled when it %s", async (_, fetch) => {
+    vi.stubGlobal("fetch", fetch);
+    const settled = vi.fn();
+    renderHook(() => useContractIndex("register", settled));
+    expect(settled).not.toHaveBeenCalled();
+    await waitFor(() => expect(settled).toHaveBeenCalledOnce());
+  });
+
   it("shows spending, stage and award ahead of the lot regardless of source", async () => {
     vi.stubGlobal("fetch", async () =>
       Response.json({
