@@ -46,7 +46,7 @@ function parseNumericId(raw: string): number {
 router.get("/", (req, res) => {
   const base = baseUrl(req);
   res.json({
-    name: "rendiamoLameziaTrasparente — API pubblica",
+    name: "a Lumera — API pubblica",
     version: "1.0.0",
     description:
       "API pubblica in sola lettura sui dati civici di Lamezia Terme: atti, " +

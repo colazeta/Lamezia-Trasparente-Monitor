@@ -126,7 +126,7 @@ function toFeature(asset: ConfiscatedAsset): ConfiscatedAssetSpatialFeature {
   const dataSourceLabel = anbscBacked
     ? ANBSC_DATASET_LABEL
     : asset.source === "manual"
-      ? "Scheda curata dalla redazione di Lamezia Trasparente"
+      ? "Scheda curata dalla redazione di Lumera"
       : "Fonte del bene non qualificata";
   const dataSourceUrl =
     asset.officialUrl || (anbscBacked ? ANBSC_DATASET_URL : null);
@@ -161,7 +161,7 @@ function toFeature(asset: ConfiscatedAsset): ConfiscatedAssetSpatialFeature {
       is_inferred: !manualLocation,
       source_id: asset.geoSource,
       source_label: manualLocation
-        ? "Localizzazione fissata dalla redazione di Lamezia Trasparente"
+        ? "Localizzazione fissata dalla redazione di Lumera"
         : `${NOMINATIM_LABEL} – geocodifica automatica`,
       source_url: manualLocation
         ? null

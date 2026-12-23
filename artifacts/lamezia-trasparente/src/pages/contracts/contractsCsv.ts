@@ -8,7 +8,7 @@ import { supplierKey } from "./contractCitizenSignals";
 import type { Flag } from "./contractFlags";
 
 const source =
-  "Albo pretorio e ANAC, elaborazione Lamezia Trasparente, CC BY-SA 4.0. Copertura parziale. Un segnale non dimostra irregolarità.";
+  "Albo pretorio e ANAC, elaborazione Lumera, CC BY-SA 4.0. Copertura parziale. Un segnale non dimostra irregolarità.";
 const headers = [
   "CIG",
   "CUP",

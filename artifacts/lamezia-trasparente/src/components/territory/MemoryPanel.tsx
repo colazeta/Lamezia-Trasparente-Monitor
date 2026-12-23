@@ -702,7 +702,7 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
           particelle.{" "}
           <a href={place.sourceUrl}>Agenzia delle Entrate tramite AgID</a> ·{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
-          intersezioni e semplificazione di Lamezia Trasparente.
+          intersezioni e semplificazione di Lumera.
         </p>
       )}
       {p.records.length === 0 && (

@@ -337,7 +337,7 @@ export function ElectoralSources({ back }: { back: () => void }) {
         </div>
       </div>
       <p className={note}>
-        Il fondo cartografico è un’elaborazione di Lamezia Trasparente dalle{" "}
+        Il fondo cartografico è un’elaborazione di Lumera dalle{" "}
         <a
           className={link}
           href="https://www.istat.it/storage/cartografia/basi_territoriali/2021/R18_21.zip"

@@ -369,7 +369,7 @@ router.post("/helper/ask", async (req, res) => {
 
   const assistantContext = buildAssistantContext();
 
-  const systemPrompt = `Sei l'assistente civico di rendiamoLameziaTrasparente, un osservatorio civico indipendente sui dati pubblici del Comune di Lamezia Terme (Calabria, Italia).
+  const systemPrompt = `Sei l'assistente civico di Lumera (fino a dicembre 2026 il sito si chiamava Lamezia Trasparente), un osservatorio civico indipendente sui dati pubblici del Comune di Lamezia Terme (Calabria, Italia).
 
 Il tuo ruolo è aiutare i cittadini a orientarsi nel sito, capire le funzionalità disponibili, trovare le informazioni che cercano e comprendere come usare i dati pubblici a loro vantaggio.
 
