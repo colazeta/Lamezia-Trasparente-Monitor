@@ -128,10 +128,12 @@ export function ContractSpendingSummary({
         </div>
       </div>
       <dl className="contract-parties">
-        <div>
-          <dt>Procedura</dt>
-          <dd>{process.method || "Non indicata"}</dd>
-        </div>
+        {process.method && (
+          <div>
+            <dt>Procedura</dt>
+            <dd>{process.method}</dd>
+          </div>
+        )}
         <div>
           <dt>Operatore</dt>
           <dd>{supplier || "Non indicato"}</dd>

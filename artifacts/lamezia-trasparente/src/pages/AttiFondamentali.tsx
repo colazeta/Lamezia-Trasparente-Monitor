@@ -46,19 +46,13 @@ export function AttiFondamentali() {
           Atti fondamentali
         </h1>
         <p className="text-muted-foreground">
-          I principali documenti di programmazione e regolamentazione del
-          Comune: PIAO, DUP, bilanci, rendiconto, statuto, regolamenti e piano
-          delle opere pubbliche. Per ogni atto è mostrata l'ultima versione
-          disponibile, con il documento consultabile (copia archiviata o link
-          ufficiale).
+          PIAO, DUP, bilanci, rendiconto, statuto, regolamenti e opere
+          pubbliche. Per ogni atto trovi l’ultima versione disponibile.
         </p>
         <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
           <p className="text-sm leading-6 text-muted-foreground">
-            Alcuni documenti sono letti anche come evidenze utili per le
-            dimensioni osservate dal censimento ISTAT delle istituzioni
-            pubbliche: formazione, organizzazione, digitalizzazione, servizi e
-            sostenibilità. I badge segnalano una pista documentale, non una
-            valutazione automatica del Comune.
+            Le etichette ISTAT segnalano un documento utile da leggere. Non sono
+            una valutazione del Comune.
           </p>
           <IstatDimensionChips
             className="mt-3"

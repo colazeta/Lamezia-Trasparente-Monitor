@@ -102,18 +102,15 @@ export function Legalita() {
           Legalità e Trasparenza
         </h1>
         <p className="mt-3 text-muted-foreground text-lg max-w-3xl">
-          Monitoriamo l'impegno del{" "}
+          L’impegno del{" "}
           <span className="font-medium text-foreground">
             Comune di Lamezia Terme
           </span>{" "}
-          su trasparenza, partecipazione democratica, antiriciclaggio e
-          contrasto alla criminalità organizzata. Per ogni area indichiamo i
-          requisiti che il Comune dovrebbe soddisfare, il loro stato, gli atti
-          collegati e un giudizio scritto dalla Redazione.
+          su trasparenza, partecipazione, antiriciclaggio e contrasto alla
+          criminalità organizzata.
         </p>
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
-          Tutte le valutazioni sono redazionali e non sono il frutto di un
-          punteggio calcolato automaticamente.
+          Le valutazioni sono redazionali, non un punteggio automatico.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link href="/cronaca" className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary">

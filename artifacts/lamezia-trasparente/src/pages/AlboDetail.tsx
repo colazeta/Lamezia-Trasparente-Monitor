@@ -298,10 +298,8 @@ export function AlboDetail() {
               </h2>
             </div>
             <p className="mb-4 text-sm text-muted-foreground">
-              Atti collegati quando esistono dati che permettono un collegamento
-              documentale dichiarabile: via CUP, via CIG, via seduta o via
-              categoria quando disponibile. Non vengono inventate relazioni non
-              presenti nei dati.
+              Atti collegati per CUP, CIG, seduta o categoria. Mostriamo solo i
+              legami presenti nei dati.
             </p>
 
             {storiaLoading ? (
