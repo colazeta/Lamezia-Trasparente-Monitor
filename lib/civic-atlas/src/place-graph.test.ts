@@ -107,6 +107,26 @@ test("distinguishes historic, statistical, street, school and cadastral scopes",
     /container/,
   );
 });
+test("connects every place to the municipality without claiming membership", () => {
+  const documented = "anncsu:1245010";
+  const linked = buildPlaceGraph(raw, new Set([documented])).placeLinks;
+  const next = new Map<string, string[]>();
+  for (const e of [...linked, { from: documented, to: "comune:079160" }])
+    next.set(e.from, [...(next.get(e.from) ?? []), e.to]);
+  for (const id of Object.keys(places)) {
+    const seen = new Set([id]);
+    for (const current of seen)
+      for (const to of next.get(current) ?? []) seen.add(to);
+    assert.ok(seen.has("comune:079160"), "Isolated place " + id);
+  }
+  assert.ok(!linked.some((e) => e.from === documented));
+  for (const e of placeLinks)
+    if (e.type === "register" || e.type === "gazetteer") {
+      assert.equal(e.type === "register", e.from.startsWith("anncsu:"));
+      assert.ok(!isContainment(e.type));
+      assert.equal(placeLinks.filter((x) => x.from === e.from).length, 1);
+    }
+});
 test("reconciles all legacy analytical paths, no extra attention through the graph", () => {
   const base = buildCivicIndex(
     [
