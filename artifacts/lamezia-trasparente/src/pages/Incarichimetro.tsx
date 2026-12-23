@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Link, useSearch } from "wouter";
 import { matchSupplierAwards } from "@/lib/incarichiRicorrenze";
+import { useContractIndex } from "@/lib/useContractIndex";
 import { IncarichiFornitori, Consulenze } from "./IncarichiFornitori";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 import { supplierKey } from "./contracts/contractCitizenSignals";
@@ -135,7 +136,13 @@ export function Incarichimetro() {
     isError: contractsFailure,
   } = useListContracts();
   const contracts = asApiList<Contract>(contractsFailure ? [] : contractsData);
-  const awards = useMemo(() => matchSupplierAwards(contracts), [contracts]);
+  const refs = useContractIndex("register")?.refs;
+  const awards = useMemo(() => {
+    const cancelled = Object.entries(refs ?? {}).flatMap(([cig, ref]) =>
+      ref.cancelled ? cig : [],
+    );
+    return matchSupplierAwards(contracts, undefined, new Set(cancelled));
+  }, [contracts, refs]);
   const search = new URLSearchParams(useSearch());
   const param = search.get("vista");
   const isProfile = search.has("fornitore");

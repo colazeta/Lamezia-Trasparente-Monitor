@@ -1,8 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "wouter";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 import type { Journey, MunicipalReference } from "@/lib/contractJourney";
 import type { ContractProcess } from "@/lib/contractProcess";
 import type { ContractReference } from "@/lib/contractIndex";
+import { companyName } from "@/lib/companyName";
+import { supplierPath } from "@/lib/supplierPath";
 import { JCITYGOV_ALBO_OFFICIAL_URL } from "@/lib/jcitygovAlboSnapshot";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { formatDate, formatEuro } from "./contractValues";
@@ -69,11 +72,16 @@ export function ContractSpendingSummary({
   process,
   tender,
   supplier,
+  source,
+  tenderAward,
 }: {
   process: ContractProcess;
   tender?: number | null;
   supplier?: string;
+  source?: ContractReference | null;
+  tenderAward?: Journey["tenderAward"];
 }) {
+  const suppliers = source?.suppliers;
   const hasLot = tender != null && tender > 0;
   const award = process.awardAmount;
   return (
@@ -89,6 +97,8 @@ export function ContractSpendingSummary({
               <dd>
                 {award != null ? (
                   <strong>{formatEuro(award)}</strong>
+                ) : source?.cancelled ? (
+                  "Codice annullato"
                 ) : process.stage === "interrotta" ? (
                   "Non aggiudicata"
                 ) : (
@@ -108,7 +118,15 @@ export function ContractSpendingSummary({
             </div>
           </dl>
           {(hasLot || award != null) && (
-            <p>Gli importi indicati non attestano un pagamento.</p>
+            <p>
+              {tenderAward && (
+                <>
+                  ANAC registra {formatEuro(tenderAward.total)} per tutti i{" "}
+                  {tenderAward.lots} lotti: qui c’è la parte di questo.{" "}
+                </>
+              )}
+              Gli importi indicati non attestano un pagamento.
+            </p>
           )}
         </div>
         <div className="contract-last-step">
@@ -135,8 +153,25 @@ export function ContractSpendingSummary({
           </div>
         )}
         <div>
-          <dt>Operatore</dt>
-          <dd>{supplier || "Non indicato"}</dd>
+          <dt>{suppliers && suppliers.length > 1 ? "Imprese" : "Operatore"}</dt>
+          {suppliers ? (
+            suppliers.map(({ key, name, role }) => (
+              <dd key={key}>
+                <Link href={supplierPath(key)}>{companyName(name)}</Link>
+                {role && role !== "consorzio" && ` (${role})`}
+              </dd>
+            ))
+          ) : (
+            <dd>
+              {supplier || "Non indicato"}
+              {!supplier && award != null && (
+                <small>
+                  Il nome non è nell’estratto usato qui. Verifica nella scheda
+                  ANAC.
+                </small>
+              )}
+            </dd>
+          )}
         </div>
       </dl>
     </section>
