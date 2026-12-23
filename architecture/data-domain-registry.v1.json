@@ -2431,6 +2431,31 @@
         "staticPaths": []
       },
       {
+        "id": "/natale",
+        "label": "Natale lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/natale"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/natale.ts",
+          "artifacts/lamezia-trasparente/src/pages/Natale.tsx",
+          "docs/natale-lametino.md"
+        ],
+        "note": "Feste, cibi e canti di Natale con rinvii alla stampa locale. Raccolta parziale, controllata il 23 dicembre 2026.",
+        "staticPaths": []
+      },
+      {
         "id": "/vocabolario",
         "label": "Vocabolario lametino",
         "domain": "territory",

@@ -327,6 +327,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Atlante territoriale | Luogo, Osservazione, Rappresentazione geografica | `/atlante-territoriale` | files | — | local | Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica. |
 | Atlante elettorale | Luogo, Osservazione, Rappresentazione geografica | `/atlante-elettorale` | files | — | local | Scrutinio ufficioso per sezione. I 77 ambiti stimati sono distinti dai confini ufficiali e dalle sedi. La sezione ospedaliera 78 ha solo dati di voto. |
 | Vivere Lamezia | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/vivere-lamezia` | files | — | local | Agenda degli eventi locali per giorno, luogo e categoria. Rinvii alle fonti e data di controllo per appuntamento. Copertura parziale. |
+| Natale lametino | Contenuto redazionale, Classificazione, Documento, Fonte | `/natale` | files | — | partial | Feste, cibi e canti di Natale con rinvii alla stampa locale. Raccolta parziale, controllata il 23 dicembre 2026. |
 | Vocabolario lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/vocabolario` | files | — | partial | Parole e testi con attestazioni per area e rinvii alle fonti. Copertura parziale. Le varianti documentate non delimitano aree linguistiche. |
 | Leggende del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/leggende` | files | — | partial | Miti e leggende con fonti e riferimenti territoriali indicativi. |
 | Grammatica del lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/grammatica` | files | — | partial | Corso parziale con esempi dialettali attribuiti alle fonti, esercizi e varianti locali. |
@@ -378,6 +379,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 - **Atlante elettorale**: [artifacts/lamezia-trasparente/public/data/elezioni/2025/v01](../../artifacts/lamezia-trasparente/public/data/elezioni/2025/v01), [artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx](../../artifacts/lamezia-trasparente/src/pages/AtlanteElettorale.tsx)
 
 - **Vivere Lamezia**: [artifacts/lamezia-trasparente/src/data/vivere.json](../../artifacts/lamezia-trasparente/src/data/vivere.json), [artifacts/lamezia-trasparente/src/pages/VivereLamezia.tsx](../../artifacts/lamezia-trasparente/src/pages/VivereLamezia.tsx), [docs/vivere-lamezia.md](../../docs/vivere-lamezia.md)
+
+- **Natale lametino**: [artifacts/lamezia-trasparente/src/data/natale.ts](../../artifacts/lamezia-trasparente/src/data/natale.ts), [artifacts/lamezia-trasparente/src/pages/Natale.tsx](../../artifacts/lamezia-trasparente/src/pages/Natale.tsx), [docs/natale-lametino.md](../../docs/natale-lametino.md)
 
 - **Vocabolario lametino**: [artifacts/lamezia-trasparente/src/data/vocabolario.ts](../../artifacts/lamezia-trasparente/src/data/vocabolario.ts), [artifacts/lamezia-trasparente/src/pages/Vocabolario.tsx](../../artifacts/lamezia-trasparente/src/pages/Vocabolario.tsx), [docs/vocabolario-lametino.md](../../docs/vocabolario-lametino.md)
 
