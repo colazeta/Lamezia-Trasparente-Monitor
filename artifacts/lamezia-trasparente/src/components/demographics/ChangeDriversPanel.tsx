@@ -219,8 +219,8 @@ export function ChangeDriversPanel() {
             Perché cambia Lamezia
           </h2>
           <p className="mt-2 max-w-3xl text-muted-foreground">
-            Da che cosa dipende la variazione dei residenti. Sopra lo zero la
-            popolazione cresce, sotto lo zero cala.
+            Da che cosa dipende la variazione dei residenti. Sopra lo zero una
+            voce ne aggiunge, sotto lo zero ne toglie.
           </p>
         </div>
         <div className="flex gap-2" aria-label="Granularità del bilancio demografico">

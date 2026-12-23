@@ -52,9 +52,9 @@ export function Statistics() {
           Quadro riassuntivo dell'attività dell'osservatorio civico e del coinvolgimento della cittadinanza.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Contiamo documenti raccolti e interazioni registrate: non tutta
-          l’attività comunale né tutta la partecipazione. I dati mancanti non
-          valgono zero.
+          Fonte: documenti e interazioni registrati dall’osservatorio, non tutta
+          l’attività comunale o la partecipazione. I dati mancanti non valgono
+          zero.
         </p>
         {(statsError || themesError || shareError || activityError || timelineError) && (
           <p role="status" className="mt-4 rounded-lg border border-border bg-muted p-4 text-sm">
