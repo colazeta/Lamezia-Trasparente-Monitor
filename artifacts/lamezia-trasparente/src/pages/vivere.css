@@ -581,22 +581,22 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  border: 2px solid #fff;
+  border: 2px solid hsl(var(--coverage-text));
   border-radius: 50%;
   background: var(--poster-ink);
-  color: #fff;
+  color: hsl(var(--coverage-text));
   font: 700 0.86rem/1 var(--app-font-sans);
-  box-shadow: 0 2px 7px rgb(2 12 27 / 0.35);
+  box-shadow: 0 2px 7px hsl(var(--foreground) / 0.32);
 }
 .vl-pin.is-vague b {
   border: 2px dashed var(--poster-ink);
-  background: #fff;
+  background: hsl(var(--coverage-text));
   color: var(--poster-ink);
 }
 .vl-pin.is-active b {
-  border: 2px solid #fff;
+  border: 2px solid hsl(var(--coverage-text));
   background: hsl(var(--brand));
-  color: #fff;
+  color: hsl(var(--coverage-text));
   transform: scale(1.18);
 }
 .vl-pin:focus-visible {
