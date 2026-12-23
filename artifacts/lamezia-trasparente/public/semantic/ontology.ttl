@@ -692,11 +692,11 @@ lt:hasSessionDocument a owl:ObjectProperty ;
   lt:implementationStatus "partial" .
 
 lt:contributesToProject a owl:ObjectProperty ;
-  rdfs:label "Riguarda progetti, quando una fonte unisce CIG e CUP"@it ;
+  rdfs:label "Contribuisce alla realizzazione di progetti"@it ;
   rdfs:domain lt:ProcurementProcedure ;
   rdfs:range lt:PublicProject ;
   lt:modelCardinality "N:M" ;
-  lt:implementationStatus "partial" .
+  lt:implementationStatus "target" .
 
 lt:plannedForProject a owl:ObjectProperty ;
   rdfs:label "Ha lo stesso CUP di un progetto"@it ;

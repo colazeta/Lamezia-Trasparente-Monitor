@@ -100,7 +100,7 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Organizzazione o organo | È il contesto dell'incarico | Incarico o partecipazione | 1:N | partial | [organi.ts](../../lib/db/src/schema/organi.ts) |
 | Organizzazione o organo | Tiene sedute | Seduta | 1:N | implemented | [sedute.ts](../../lib/db/src/schema/sedute.ts) |
 | Seduta | Ha resoconti e documenti | Documento | 1:N | partial | [sessionReports.ts](../../lib/db/src/schema/sessionReports.ts) |
-| Procedura di affidamento | Riguarda progetti, quando una fonte unisce CIG e CUP | Progetto pubblico | N:M | partial | [buildJourneys.ts](../../artifacts/lamezia-trasparente/src/lib/buildJourneys.ts) |
+| Procedura di affidamento | Contribuisce alla realizzazione di progetti | Progetto pubblico | N:M | target | — |
 | Opera in programma | Ha lo stesso CUP di un progetto | Progetto pubblico | N:1 | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
 | Opera in programma | È iscritta in uno schema di programma | Documento | N:1 | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
 | Indicatore | Definisce valori osservati | Osservazione | 1:N | partial | [performanceIndicatorValues.ts](../../lib/db/src/schema/performanceIndicatorValues.ts) |

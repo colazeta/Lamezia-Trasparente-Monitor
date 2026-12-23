@@ -1571,10 +1571,9 @@
       "source": "procurement",
       "target": "project",
       "cardinality": "N:M",
-      "label": "Riguarda progetti, quando una fonte unisce CIG e CUP",
-      "status": "partial",
-      "rdfProperty": "lt:contributesToProject",
-      "evidence": "artifacts/lamezia-trasparente/src/lib/buildJourneys.ts"
+      "label": "Contribuisce alla realizzazione di progetti",
+      "status": "target",
+      "rdfProperty": "lt:contributesToProject"
     },
     {
       "source": "public_work",
