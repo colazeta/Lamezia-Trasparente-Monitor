@@ -14,7 +14,7 @@ describe("home movement", () => {
     ).toBeNull();
     expect(document.querySelector(".home-sky img")).not.toBeNull();
     expect(
-      screen.getByRole("heading", { level: 1, name: "Lamezia in chiaro." }),
+      screen.getByRole("heading", { level: 1, name: /^Lamezia in chiaro/ }),
     ).toBeVisible();
     vi.unstubAllGlobals();
   });

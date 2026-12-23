@@ -189,7 +189,7 @@ export function createGulf(options: Options) {
 
     if (shade > 0) {
       world(0.7);
-      c.fillStyle = "#dfe9ff";
+      c.fillStyle = "hsl(221.2 100% 93.7%)";
       for (const [x, y, r, phase] of STARS) {
         c.globalAlpha = shade * (0.45 + 0.45 * Math.sin(now / 900 + phase * 3));
         dot(x, y, r);
@@ -205,10 +205,10 @@ export function createGulf(options: Options) {
     c.globalAlpha = 0.82 + 0.18 * Math.sin(now / 1600);
     dot(SUN.x, y, 118);
     c.globalAlpha = 1;
-    c.fillStyle = moon ? "#f6efd9" : "#ff783e";
+    c.fillStyle = moon ? "hsl(45.5 61.7% 90.8%)" : "hsl(18 100% 62.2%)";
     dot(SUN.x, y, SUN.r);
     if (moon) {
-      c.fillStyle = "#e2d8bb";
+      c.fillStyle = "hsl(44.6 40.2% 81%)";
       dot(SUN.x - 22, y - 16, 13);
       dot(SUN.x + 17, y + 13, 17);
       dot(SUN.x + 13, y - 28, 8);
@@ -294,7 +294,7 @@ export function createGulf(options: Options) {
       c.fill(boat.hull);
       c.restore();
     });
-    c.strokeStyle = "#fff";
+    c.strokeStyle = "hsl(0 0% 100%)";
     c.lineWidth = 2;
     art.glints.forEach(([x, line, length], i) => {
       const wave = 0.5 + 0.5 * Math.sin(now / 900 + i * 1.9);
@@ -318,7 +318,7 @@ export function createGulf(options: Options) {
     c.save();
     c.translate(1342, 133);
     c.rotate(Math.sin(now / 330) * 0.34 * clamp(Math.sin(now / 5200) * 3));
-    c.fillStyle = "#ffd27a";
+    c.fillStyle = "hsl(39.7 100% 73.9%)";
     c.fill(new Path2D("M-2.2 0H2.2L3.5 6.5H-3.5Z"));
     dot(0, 7.6, 1.1);
     c.restore();

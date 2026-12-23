@@ -43,9 +43,34 @@ type View = {
 };
 
 const TOWN: View["box"] = [-3300, -6500, 7000, 3000];
-const BLUES = ["#1b3f78", "#24569f", "#2f72cd", "#4d95ee", "#82b9fb", "#bcdcff", "#f2f8ff"];
-const LIGHTS = ["#1b2b46", "#2b3e67", "#484f81", "#66568a", "#8c5983", "#b8697c", "#e49067", "#f4a656", "#ffcf7a", "#fff1b0"];
-const INK = "#10294f";
+const BLUES = [
+  "hsl(216.8 63.3% 28.8%)",
+  "hsl(215.6 63.1% 38.2%)",
+  "hsl(214.6 62.7% 49.4%)",
+  "hsl(213.2 82.6% 61.8%)",
+  "hsl(212.7 93.8% 74.7%)",
+  "hsl(211.3 100% 86.9%)",
+  "hsl(212.3 100% 97.5%)",
+];
+const LIGHTS = [
+  "hsl(217.7 44.3% 19%)",
+  "hsl(221 41.1% 28.6%)",
+  "hsl(232.6 28.4% 39.4%)",
+  "hsl(258.5 23.2% 43.9%)",
+  "hsl(310.6 22.3% 44.9%)",
+  "hsl(345.6 35.7% 56.7%)",
+  "hsl(19.7 69.8% 64.9%)",
+  "hsl(30.4 87.8% 64.7%)",
+  "hsl(38.3 100% 73.9%)",
+  "hsl(49.4 100% 84.5%)",
+];
+const ORANGES = [
+  "hsl(35.2 100% 82%)",
+  "hsl(31.7 100% 72.5%)",
+  "hsl(23.9 100% 68%)",
+  "hsl(16.9 100% 65.1%)",
+];
+const INK = "hsl(216.2 66.3% 18.6%)";
 const FONT = "600 13px Inter, system-ui, sans-serif";
 const number = new Intl.NumberFormat("it-IT", {
   useGrouping: "always",
@@ -268,7 +293,7 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
     const tip = clamp(px, x + 12, x + w - 12);
     const [edge, end] = above ? [y + 26, y + 33] : [y + 1, y - 6];
     c.globalAlpha = alpha;
-    c.fillStyle = "#fff";
+    c.fillStyle = "hsl(0 0% 100%)";
     c.beginPath();
     c.roundRect(x, y, w, 27, 8);
     c.moveTo(tip - 5, edge);
@@ -299,14 +324,14 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
     c.lineJoin = "round";
     c.lineWidth = 4;
     c.strokeStyle = "rgba(13,33,70,.92)";
-    c.fillStyle = "#fff";
+    c.fillStyle = "hsl(0 0% 100%)";
     c.strokeText(text, x, y);
     c.fillText(text, x, y);
     c.restore();
   }
   function outline(c: CanvasRenderingContext2D, item: Area, k: number, alpha: number, text: string) {
     c.globalAlpha = alpha;
-    c.strokeStyle = "#fff";
+    c.strokeStyle = "hsl(0 0% 100%)";
     c.lineWidth = 2.4 * k;
     c.lineJoin = "round";
     c.stroke(item.path);
@@ -324,7 +349,7 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
     c.translate(x, y - 5 * k);
     c.scale(k * (left ? -1.05 : 1.05), k * 1.05);
     disc(c, 0, 0, 11, INK);
-    c.strokeStyle = "#fff";
+    c.strokeStyle = "hsl(0 0% 100%)";
     c.lineWidth = 1.5;
     c.beginPath();
     c.arc(-4.2, 2.6, 3, 0, 7);
@@ -373,9 +398,9 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
     "/atlante-notturno": {
       box: [-7200, -11000, 9400, 9600],
       lasts: 2300,
-      ground: "#0b1a33",
+      ground: "hsl(217.5 64.5% 12.2%)",
       base(c, p, k) {
-        c.fillStyle = "#101f3b";
+        c.fillStyle = "hsl(219.1 57.3% 14.7%)";
         c.fill(boundary);
         for (const cell of light) {
           const shown = entrance(p, cell.order, 0.25);
@@ -392,7 +417,7 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
         c.stroke(boundary);
       },
       over(c, t, k) {
-        c.strokeStyle = "#ffe27a";
+        c.strokeStyle = "hsl(46.9 100% 73.9%)";
         c.lineCap = "round";
         stretches.forEach((s, i) => {
           const pulse = 0.5 + 0.5 * Math.sin(t / 620 - i * 0.7);
@@ -422,7 +447,7 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
         });
         c.setLineDash([]);
         c.globalAlpha = clamp((p - 0.55) * 3);
-        c.fillStyle = "#fff";
+        c.fillStyle = "hsl(0 0% 100%)";
         c.strokeStyle = INK;
         c.lineWidth = 1.2 * k;
         for (const [x, y, sw, sh] of data.stops) {
@@ -440,7 +465,7 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
         buses.forEach((bus, i) => {
           const [x, y] = along(bus, shuttle(bus, t + i * 3100, 0.075).at);
           disc(c, x, y, 5.6 * k, INK);
-          disc(c, x, y, 4.3 * k, "#fff");
+          disc(c, x, y, 4.3 * k, "hsl(0 0% 100%)");
           disc(c, x, y, 2.5 * k, bus.colour);
         });
         c.globalAlpha = 1;
@@ -458,7 +483,7 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
       base(c, p, k) {
         ground(c, k, 1);
         c.lineCap = c.lineJoin = "round";
-        c.strokeStyle = "#5fe3d2";
+        c.strokeStyle = "hsl(172.3 70.2% 63.1%)";
         cycleways.forEach((track, i) => {
           const shown = entrance(p, i / cycleways.length, 0.6);
           if (shown <= 0) return;
@@ -499,11 +524,11 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
           const shown = entrance(p, i / accidents.length, 0.3);
           c.globalAlpha = shown;
           for (const { path } of lines) {
-            c.strokeStyle = "#8fb7ee";
+            c.strokeStyle = "hsl(214.7 73.6% 74.7%)";
             c.lineWidth = 1.8 * k;
             c.stroke(path);
             if (!count) continue;
-            c.strokeStyle = ["#ffd9a3", "#ffbd73", "#ff9d5c", "#ff7f4d"][bin(count, [3, 6, 12])];
+            c.strokeStyle = ORANGES[bin(count, [3, 6, 12])];
             c.lineWidth = (2 + count * 0.62) * k * shown;
             c.stroke(path);
           }
@@ -513,7 +538,7 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
       over(c, t, k) {
         const [item, alpha] = turn(tour.accidents, t, 2400);
         c.globalAlpha = alpha;
-        c.strokeStyle = "#fff";
+        c.strokeStyle = "hsl(0 0% 100%)";
         c.lineWidth = 1.6 * k;
         for (const { path } of item.lines) c.stroke(path);
         c.globalAlpha = 1;
@@ -550,15 +575,15 @@ export function createAtlasMaps(canvas: HTMLCanvasElement, data: HomeMaps) {
           if (!at || shown <= 0) return;
           const [x, y] = at;
           const wave = (t / 2600 + i * 0.23) % 1;
-          c.strokeStyle = "#ffb08a";
+          c.strokeStyle = "hsl(19.5 100% 77.1%)";
           c.globalAlpha = (1 - wave) * 0.8;
           c.lineWidth = 1.5 * k;
           c.beginPath();
           c.arc(x, y, (5 + 20 * wave) * k, 0, 7);
           c.stroke();
           c.globalAlpha = 1;
-          disc(c, x, y, 5 * k * shown, "#ff7a45");
-          disc(c, x, y, 1.9 * k * shown, "#fff");
+          disc(c, x, y, 5 * k * shown, "hsl(17.1 100% 63.5%)");
+          disc(c, x, y, 1.9 * k * shown, "hsl(0 0% 100%)");
           name(c, [x, y + (label === "Magolà" ? 34 : -9) * k], label, clamp(p * 2 - i * 0.07));
         });
       },
