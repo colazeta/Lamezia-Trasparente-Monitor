@@ -24,6 +24,7 @@ import {
 import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatEuro } from "./contracts/contractValues";
+import { HomeNatale } from "@/components/home/HomeNatale";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { HomeAtlases } from "@/components/home/HomeAtlases";
@@ -271,6 +272,7 @@ export function Home() {
           <AccaddeOggi />
         </Suspense>
         <HomeAtlases />
+        <HomeNatale />
         <div className="civic-rail">
           <details className="civic-service-disclosure">
             <summary>

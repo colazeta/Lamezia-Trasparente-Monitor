@@ -60,6 +60,7 @@ const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
+const Natale = lazyNamed(() => import("./pages/Natale"), "Natale");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
 const Leggende = lazyNamed(() => import("./pages/Leggende"), "Leggende");
 const Grammatica = lazyNamed(() => import("./pages/Grammatica"), "Grammatica");
@@ -415,6 +416,12 @@ export function Router() {
                 component={VivereLamezia}
                 title="Vivere Lamezia · Cosa fare in città"
                 description="Scopri gli eventi a Lamezia Terme. Teatro, film, concerti, libri, mostre ed escursioni con orari, mappa, costi e fonti."
+              />
+              <PublicRouteWithMeta
+                path="/natale"
+                component={Natale}
+                title="Natale lametino · Feste, cibi e canti"
+                description="Le tradizioni di Natale a Lamezia Terme, dall’Immacolata all’Epifania. Le grispelle, la cena della Vigilia, la strina, la fhocara, il presepe vivente e una poesia, con le fonti."
               />
               <PublicRouteWithMeta
                 path="/vocabolario"

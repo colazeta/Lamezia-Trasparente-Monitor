@@ -1,0 +1,79 @@
+.home-natale {
+  --night: hsl(193 58% 6%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 11rem;
+  margin-block: 2rem;
+  padding: 1.25rem clamp(1.15rem, 3.4vw, 2.75rem);
+  border-radius: 1rem;
+  background: var(--night);
+  color: hsl(42 65% 90%);
+}
+.home-natale img {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(66%, 46rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 15%;
+  mask-image: linear-gradient(90deg, transparent 4%, black 38%);
+}
+.home-natale > span {
+  flex: 1;
+}
+.home-natale strong {
+  display: block;
+  font: 400 clamp(2.05rem, 4.2vw, 3.1rem)/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.035em;
+}
+.home-natale em {
+  color: hsl(38 82% 66%);
+}
+.home-natale span span {
+  display: block;
+  margin-top: 0.7rem;
+}
+.home-natale svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: 0.6rem;
+  border-radius: 50%;
+  background: hsl(193 58% 6% / 82%);
+}
+.home-natale:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+.home-natale:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+@media (max-width: 40rem) {
+  .home-natale {
+    min-height: 8.25rem;
+    margin-block: 1.5rem;
+    align-items: end;
+    padding: 1rem;
+  }
+  .home-natale img {
+    width: 60%;
+    object-position: 41% 0;
+    mask-image: linear-gradient(90deg, transparent 6%, black 58%);
+  }
+  .home-natale strong em {
+    display: block;
+  }
+  .home-natale span span {
+    max-width: 10rem;
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+}
