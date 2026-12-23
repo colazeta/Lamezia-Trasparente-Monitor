@@ -31,13 +31,13 @@ La vista `/contratti?vista=gara` sostituisce «Importi e soglie». Segue i filtr
 
 | Modalità | Procedure ANAC | Contratti | Valore |
 |---|---|---|---|
-| Affidamento diretto | Affidamento diretto, senza accordo quadro collegato | 209 | 10,2 Mln € |
-| Accordo già aggiudicato | Adesioni e ordini con un CIG di accordo quadro collegato | 21 | 25,2 Mln € |
-| Gara a inviti | Negoziate senza bando, anche sotto soglia | 13 | 8,3 Mln € |
-| Gara con bando | Aperte, ristrette, negoziate con pubblicazione | 37 | 50,7 Mln € |
-| Altre modalità | Società in house, partenariati, procedure non precisate | 17 | 2,3 Mln € |
+| Affidamento diretto | Affidamento diretto, senza accordo quadro collegato | 209 | 10,2 mln € |
+| Accordo già aggiudicato | Adesioni e ordini con un CIG di accordo quadro collegato | 21 | 25,2 mln € |
+| Gara a inviti | Negoziate senza bando, anche sotto soglia | 13 | 8,3 mln € |
+| Gara con bando | Aperte, ristrette, negoziate con pubblicazione | 37 | 50,7 mln € |
+| Altre modalità | Società in house, partenariati, procedure non precisate | 17 | 2,3 mln € |
 
-**Vicino al limite** (`src/pages/contracts/contractLimits.ts`). Stessa base del segnale `limite`, divisa in dieci fasce uguali del limite applicabile. Una gara con più lotti conta una volta. L’ultima fascia coincide con il segnale `limite`, escluso ciò che supera il limite: 13 affidamenti, contro 3 nella fascia precedente. È una descrizione, non un test statistico.
+**Vicino al limite** (`src/pages/contracts/contractLimits.ts`). Stessa base del segnale `limite`, divisa in dieci fasce uguali del limite applicabile. Una gara con più lotti conta una volta. Con meno di cinque affidamenti il grafico non compare. L’ultima fascia coincide con il segnale `limite`, escluso ciò che supera il limite: 13 affidamenti, contro 3 nella fascia precedente. È una descrizione, non un test statistico.
 
 **Oltre il limite.** Affidamenti senza una nuova gara, pubblicati dal 1° luglio 2023, con valore pari o superiore al limite. Il motivo si mostra solo se è nei dati ANAC: accordo quadro o adesione, società in house, regime diverso dall’appalto ordinario. Senza motivo il caso è da verificare: 1 su 11.
 

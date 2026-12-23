@@ -36,7 +36,11 @@ const journey = (id: number, method: string) => ({
 });
 
 it("answers in plain words, opens a column and filters by route", () => {
-  const rows = [award(1, 139000), award(2, 200000), award(3, 20000)];
+  const rows = [
+    award(1, 139000),
+    award(2, 200000),
+    ...[3, 4, 5, 6].map((id) => award(id, 20000)),
+  ];
   const onSelect = vi.fn();
   const props = {
     contracts: rows.map(({ id, cig }) => ({ id, cig })),
@@ -44,7 +48,7 @@ it("answers in plain words, opens a column and filters by route", () => {
     journeys: Object.fromEntries(
       rows.map((r) => [
         r.cig,
-        journey(r.id, r.id === 3 ? "Procedura aperta" : "Affidamento diretto"),
+        journey(r.id, r.id > 2 ? "Procedura aperta" : "Affidamento diretto"),
       ]),
     ),
     rows,
@@ -54,7 +58,7 @@ it("answers in plain words, opens a column and filters by route", () => {
   };
   const { rerender } = render(<ContractRoutes {...props} selected="all" />);
   expect(
-    screen.getByRole("heading", { name: "2 contratti su 3 senza gara" }),
+    screen.getByRole("heading", { name: "2 contratti su 6 senza gara" }),
   ).toBeVisible();
   expect(screen.queryByRole("link", { name: "Mensa" })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: /^da 126\.000.*: 1$/ }));

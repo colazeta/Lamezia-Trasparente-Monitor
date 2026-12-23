@@ -28,12 +28,13 @@ type Props = {
   arrived?: { current: boolean };
 };
 
-const short = new Intl.NumberFormat("it-IT", {
-  style: "currency",
-  currency: "EUR",
-  notation: "compact",
-  maximumFractionDigits: 1,
-});
+const short = (value: number) =>
+  value < 1000000
+    ? formatEuro(Math.round(value))
+    : (value / 1000000).toLocaleString("it-IT", {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      }) + " mln €";
 const percent = (share: number) => {
   const value = Math.round(share * 100);
   return value === 0 && share > 0 ? "<1%" : value + "%";
@@ -87,18 +88,16 @@ export function ContractRoutes({
         </h3>
         {direct && shares.value > 0 && (
           <p>
-            Il Comune ha scelto direttamente l’impresa. Sul valore totale sono{" "}
-            {direct.valueShare < 0.005
-              ? "meno di 1"
-              : Math.round(direct.valueShare * 100)}{" "}
-            € ogni 100.
+            Il Comune ha scelto direttamente l’impresa.
+            {direct.count < shares.count &&
+              ` Sul valore totale sono ${direct.valueShare < 0.005 ? "meno di 1" : Math.round(direct.valueShare * 100)} € ogni 100.`}
           </p>
         )}
         <div className="routes-bars">
           {(
             [
               ["Contratti", String(shares.count), "countShare"],
-              ["Valore", short.format(shares.value), "valueShare"],
+              ["Valore", short(shares.value), "valueShare"],
             ] as const
           ).map(
             ([name, total, share]) =>
@@ -160,7 +159,7 @@ export function ContractRoutes({
               <b>
                 {count} <span className="sr-only">{people(count)}, </span>
               </b>
-              <small>{value > 0 && short.format(value)}</small>
+              <small>{value > 0 && short(value)}</small>
             </button>
           ))}
         </div>
@@ -225,7 +224,8 @@ function LimitChart({
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const total = steps.flat().length;
-  if (!total) return null;
+  // Con pochi affidamenti la forma non dice nulla: basta l'elenco.
+  if (total < 5) return null;
   const last = steps[9].length;
   const peak = Math.max(...steps.map((step) => step.length));
   const range = (i: number) => {
@@ -243,6 +243,7 @@ function LimitChart({
       </h3>
       <p>
         {last > 0 &&
+          steps[8].length > 0 &&
           `Nella fascia precedente ${steps[8].length === 1 ? "è 1" : "sono " + steps[8].length}. `}
         Restare sotto il limite è ammesso e da solo non prova nulla.
       </p>
