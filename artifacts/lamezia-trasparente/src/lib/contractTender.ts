@@ -77,6 +77,8 @@ export function tenderFacts(
       checkedAt: detail?.acquiredAt,
       buyerUrl: detail?.buyerUrl,
       delegated: detail?.delegated,
+      cancelled: detail?.cancelled,
+      deadline: record?.submissionDeadline ?? detail?.deadline,
       discrepancies: discrepancies.length ? discrepancies : undefined,
     },
   };

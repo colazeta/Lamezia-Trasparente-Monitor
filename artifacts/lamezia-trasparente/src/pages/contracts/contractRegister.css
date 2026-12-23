@@ -123,6 +123,15 @@
   font-weight: 600;
   font-size: .9375rem;
 }
+.contract-export {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  color: hsl(var(--primary));
+}
+.contract-export:hover { text-decoration: underline; text-underline-offset: .2em; }
+.contract-export:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
 .contract-results select {
   max-width: 100%;
   min-height: 2.75rem;
@@ -198,6 +207,7 @@
   line-height: 1.45;
   color: hsl(var(--muted-foreground));
 }
+.ledger-title > span.ledger-supplier:not(.sr-only) { color: hsl(var(--foreground)); font-weight: 550; }
 .ledger-title > .signal-lines { margin-top: .6rem; }
 .ledger-title > span.ledger-category:not(.sr-only) { margin-top: 0; }
 .ledger-title > span.ledger-code:not(.sr-only) {
@@ -261,7 +271,7 @@ td.ledger-price { font-size: 1.0625rem; font-weight: 650; }
 }
 @media (max-width: 38rem) {
   .contract-results { width: 100%; margin-left: 0; padding-block: 0; }
-  .contract-results select { margin-left: -.25rem; }
+  .contract-results select { order: -1; margin-left: -.25rem; }
   .contract-toolbar { margin-bottom: 0; }
   .contract-query > div { flex-basis: 100%; }
   .contract-query { justify-content: space-between; }

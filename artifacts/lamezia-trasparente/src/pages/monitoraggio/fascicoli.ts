@@ -297,6 +297,14 @@ export function bozza(f: Fascicolo, v: Verifica) {
       " e il quadro economico del progetto, per confrontare oggetto, importo e programmazione delle prestazioni",
     offerte:
       "il disciplinare e il verbale di gara nella parte relativa al numero di offerte pervenute e ammesse",
+    limite:
+      "la decisione di contrarre, la stima del valore e gli eventuali preventivi acquisiti prima dell’affidamento",
+    impresa:
+      "la decisione di contrarre nella parte che motiva la scelta dell’impresa e l’eventuale deroga alla rotazione",
+    termine:
+      "il bando, le eventuali proroghe del termine per le offerte e la motivazione dei termini ridotti",
+    modifiche: "la perizia o la determina che approva la modifica, con motivazione, importo e scadenza",
+    avvio: "il verbale di consegna o di avvio, con la motivazione dell’urgenza, e la data di stipula",
     "pnrr-rendiconti": "il rendiconto allegato alla determina e l’eventuale rettifica del CUP",
     "anac-gara": "il verbale con la proposta di aggiudicazione e il provvedimento di aggiudicazione",
     "seguito-accessi":

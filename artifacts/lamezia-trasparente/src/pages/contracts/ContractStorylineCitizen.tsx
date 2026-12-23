@@ -275,6 +275,8 @@ function StorylineContent({
           process={process}
           tender={tender}
           supplier={supplierKey(contract.supplier) ? contract.supplier : undefined}
+          source={source}
+          tenderAward={journey?.tenderAward}
         />
       ) : (
       <section aria-labelledby="contract-summary-title">

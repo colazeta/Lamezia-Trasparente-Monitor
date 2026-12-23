@@ -320,6 +320,29 @@ describe("Contract observation register", () => {
     expect(results()).toHaveLength(3);
   });
 
+  it("finds a contract by the company named in the national archive", () => {
+    selectedRegister = {
+      ...register,
+      refs: {
+        ...register.refs,
+        B123456780: {
+          ...register.refs.B123456780,
+          suppliers: [{ name: "ALFA SERVIZI S.R.L.", key: "abc", solo: true }],
+        },
+      },
+    };
+    try {
+      list("q=alfa");
+      expect(results()).toEqual(["Scuola"]);
+      expect(screen.getByRole("row", { name: /Scuola/ })).toHaveTextContent(
+        "Alfa Servizi S.r.l.",
+      );
+      expect(screen.getByRole("button", { name: "Scarica CSV" })).toBeVisible();
+    } finally {
+      selectedRegister = register;
+    }
+  });
+
   it("keeps shared links to the former signals view working", () => {
     list("vista=segnali");
     expect(results()).toEqual(["Giardino"]);

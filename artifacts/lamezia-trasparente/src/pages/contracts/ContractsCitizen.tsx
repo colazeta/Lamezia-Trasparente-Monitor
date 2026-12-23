@@ -11,6 +11,7 @@ import {
   ChartColumnIncreasing,
   ChartNoAxesGantt,
   ChevronDown,
+  Download,
   List,
   MapPin,
   Search,
@@ -34,6 +35,8 @@ import { spendingLabels } from "@/lib/contractSpending";
 import { contractFlags, signalCounts } from "./contractFlags";
 import { ContractPulse } from "./ContractPulse";
 import { SignalPanel } from "./ContractSignals";
+import { contractsCsv, downloadCsv } from "./contractsCsv";
+import { isSignalFilter, matchesSignal } from "./signalGuide";
 import { ContractDistribution } from "./ContractDistribution";
 import {
   ContractObserver,
@@ -224,6 +227,7 @@ export function Contracts() {
             processes.get(contract.id)?.typeLabel,
             processes.get(contract.id)?.title,
             contract.supplier,
+            ref?.suppliers?.map(({ name }) => name).join(" "),
             contract.cig,
             contract.cup,
             ref?.cpvCode,
@@ -344,10 +348,13 @@ export function Contracts() {
   const byEvent =
     signal === "all"
       ? beforeSignals
-      : beforeSignals.filter((c) =>
-          signals?.flags
-            .get(c.id)
-            ?.some(({ code }) => signal === "tutti" || code === signal),
+      : beforeSignals.filter(
+          (c) =>
+            isSignalFilter(signal) &&
+            matchesSignal(
+              signals?.flags.get(c.id)?.map(({ code }) => code),
+              signal,
+            ),
         );
   const forStages = byEvent.filter(matchesCategory);
   const forCategories = byEvent.filter(matchesStage);
@@ -386,7 +393,10 @@ export function Contracts() {
       );
     }
     const direction = order === "meno-recenti" ? 1 : -1;
+    const weight = (c: Contract) => signals?.flags.get(c.id)?.length ?? 0;
     return rows.sort((a, b) => {
+      if (order === "segnali" && weight(a) !== weight(b))
+        return weight(b) - weight(a);
       const first = Date.parse(processes.get(a.id)?.lastDay ?? "");
       const second = Date.parse(processes.get(b.id)?.lastDay ?? "");
       if (!Number.isFinite(first) || !Number.isFinite(second))
@@ -400,7 +410,7 @@ export function Contracts() {
       }
       return direction * (first - second);
     });
-  }, [order, refs, journeys, visibleContracts, processes]);
+  }, [order, refs, journeys, visibleContracts, processes, signals]);
 
   const pageSize = 20;
   const pages = Math.ceil(orderedContracts.length / pageSize);
@@ -561,8 +571,17 @@ export function Contracts() {
             <p>
               Sommiamo solo gli importi di aggiudicazione disponibili. Il valore
               del lotto può essere diverso. Aggiudicazioni e liquidazioni non
-              dimostrano l’effettivo pagamento.
+              dimostrano l’effettivo pagamento. I CIG annullati restano fuori
+              dalle somme. Se ANAC ripete su ogni lotto il totale della gara,
+              ogni lotto conta per il proprio valore.
             </p>
+            {!!register.named && (
+              <p>
+                Il nome dell’impresa viene dagli archivi ANAC degli
+                aggiudicatari e copre {register.named} contratti. Professionisti
+                e ditte individuali non sono riportati.
+              </p>
+            )}
             <p>
               L’Albo pretorio documenta {register.local} CIG, di cui{" "}
               {register.overlap} con riscontri ANAC. Ultimo atto del{" "}
@@ -1046,6 +1065,7 @@ export function Contracts() {
             <SignalPanel
               items={counts.items}
               flagged={counts.flagged}
+              multiple={counts.multiple}
               total={signalPool.length}
               selected={signal}
               onSelect={(value) => update("segnale", value)}
@@ -1089,6 +1109,26 @@ export function Contracts() {
                       ? "Ricerca in corso…"
                       : `${visibleContracts.length} ${visibleContracts.length === 1 ? "risultato" : "risultati"}`}
                   </p>
+                  {visibleContracts.length > 0 && observation && (
+                    <button
+                      type="button"
+                      className="contract-export"
+                      onClick={() =>
+                        downloadCsv(
+                          `contratti-lamezia-${register?.generatedAt.slice(0, 10)}.csv`,
+                          contractsCsv(orderedContracts, {
+                            processes,
+                            journeys,
+                            refs,
+                            flags: signals?.flags,
+                            origin: window.location.origin,
+                          }),
+                        )
+                      }
+                    >
+                      <Download size={17} aria-hidden="true" /> Scarica CSV
+                    </button>
+                  )}
                   {visibleContracts.length > 1 && (
                     <select
                       aria-label="Ordina i contratti"
@@ -1097,6 +1137,7 @@ export function Contracts() {
                     >
                       <option value="recenti">Più recenti</option>
                       <option value="meno-recenti">Meno recenti</option>
+                      {signals && <option value="segnali">Più segnali</option>}
                       {sortableLots && (
                         <option value="lotto">Valore del lotto più alto</option>
                       )}
@@ -1138,6 +1179,7 @@ export function Contracts() {
                 journeys={journeys}
                 signalsByContractId={signalsByContractId}
                 flags={signals?.flags}
+                signal={signal}
                 loading={isLoading}
                 onOpen={openContract}
               />

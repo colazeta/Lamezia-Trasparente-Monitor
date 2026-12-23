@@ -9,6 +9,7 @@ import {
   type ContractProcess,
   type Stage,
 } from "@/lib/contractProcess";
+import { supplierId, supplierLine } from "@/lib/contractSuppliers";
 import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import { formatDate, formatEuro } from "./contractValues";
 import { useMemo, type ReactNode } from "react";
@@ -57,7 +58,12 @@ export function CitizenSummary({
       0,
     );
     const knownSuppliers = contracts
-      .map((contract) => supplierKey(contract.supplier))
+      .map((contract) =>
+        supplierId(
+          contract.cig ? refs?.[contract.cig] : null,
+          supplierKey(contract.supplier),
+        ),
+      )
       .filter((value): value is string => Boolean(value));
     const years = contracts
       .map((contract) => civilDayKey(referenceDay(contract, refs)))
@@ -234,6 +240,7 @@ export function ContractsList({
   refs,
   contracts,
   flags,
+  signal,
   signalsByContractId,
   loading,
   onOpen,
@@ -244,6 +251,7 @@ export function ContractsList({
   showLots?: boolean;
   processes?: Map<number, ContractProcess>;
   flags?: Map<number, Flag[]>;
+  signal?: string;
   signalsByContractId: Map<number, AttentionSignal[]>;
   loading: boolean;
   onOpen: (contract: Contract) => void;
@@ -320,6 +328,10 @@ export function ContractsList({
                 ].filter(Boolean)
               : [];
           const note = row && process ? purchaseNote(process) : null;
+          const supplier = supplierLine(
+            ref,
+            supplierKey(contract.supplier) && contract.supplier,
+          );
           const warnings = row ? flags?.get(contract.id) : undefined;
           const signals = (signalsByContractId.get(contract.id) ?? []).filter(
             (signal) =>
@@ -342,8 +354,8 @@ export function ContractsList({
                   {process?.title || row?.headline || contract.title}
                 </button>
                 {note && <span>{note}</span>}
-                {supplierKey(contract.supplier) ? (
-                  <span>{contract.supplier}</span>
+                {supplier ? (
+                  <span className="ledger-supplier">{supplier}</span>
                 ) : (
                   <span className="sr-only">
                     {row
@@ -351,7 +363,7 @@ export function ContractsList({
                       : contract.supplier || "Operatore non indicato"}
                   </span>
                 )}
-                <SignalLines flags={warnings} />
+                <SignalLines flags={warnings} first={signal} limit={2} />
                 {contract.cig && (
                   <span className="ledger-code">CIG {contract.cig}</span>
                 )}

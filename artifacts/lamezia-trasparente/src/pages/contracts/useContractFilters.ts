@@ -53,6 +53,7 @@ function valueOf(params: URLSearchParams, name: Filter) {
     case "ordine":
       return value === "importo" ||
         value === "lotto" ||
+        value === "segnali" ||
         value === "meno-recenti"
         ? value
         : "recenti";

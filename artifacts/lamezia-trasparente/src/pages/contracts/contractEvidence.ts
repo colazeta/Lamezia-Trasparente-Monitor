@@ -1,7 +1,33 @@
 import { contractPlan } from "../../lib/contractPlans";
 import type { ContractReferences } from "../../lib/contractIndex";
-import { isCancelled, type Journeys } from "../../lib/contractJourney";
+import { eventTitle, inPhase, isCancelled, type Journey, type Journeys } from "../../lib/contractJourney";
 import { analyseContracts, nearby, type Evidence } from "./contractChecks";
+
+// Solo eventi del CIG. Quelli del progetto (CUP) fanno da contesto e non lo descrivono.
+function timing(journey: Journey) {
+  const events = journey.events.filter((e) => !e.context);
+  const first = (...kinds: string[]) =>
+    events
+      .flatMap((e) => (e.date && e.kinds.some((k) => kinds.includes(k)) ? e.date.slice(0, 10) : []))
+      .sort()[0];
+  const changes = events
+    .filter((e) => e.kinds.includes("change") || e.kinds.includes("extension"))
+    .sort((a, b) => (a.date ?? "z").localeCompare(b.date ?? "z"))
+    .map((e) => ({
+      kind: e.kinds.includes("change") ? ("modifica" as const) : ("proroga" as const),
+      label: eventTitle(e),
+      date: e.date?.slice(0, 10) ?? null,
+      source: e.source,
+      url: e.url ?? e.archive,
+    }));
+  const signed = first("signature");
+  return {
+    started: first("start", "delivery"),
+    signed,
+    running: !!signed || inPhase(journey, "esecuzione") || inPhase(journey, "chiusura"),
+    changes,
+  };
+}
 
 // Un'unica proiezione per la selezione in Contratti e il monitor sull'intero indice.
 export function contractEvidence(
@@ -14,7 +40,7 @@ export function contractEvidence(
     return {
       cig,
       id: j.id,
-      title: j.headline || titles.get(j.id) || cig,
+      title: j.headline || titles.get(j.id) || ref?.title || cig,
       cup: j.cup,
       day: ref?.publication,
       cpv: ref?.cpvCode,
@@ -25,6 +51,14 @@ export function contractEvidence(
       issues: ref?.discrepancies,
       procedureOutcome: j.outcome,
       bidders: j.tenderers,
+      type: ref?.contractType,
+      total: ref?.tenderTotal,
+      ordinary: ref?.ordinaryProcurement,
+      deadline: ref?.deadline,
+      award: j.awardAmount,
+      awardDate: j.awardDate,
+      operator: ref?.suppliers?.length === 1 && ref.suppliers[0].solo ? ref.suppliers[0].key : undefined,
+      ...timing(j),
       excluded: j.withheld || isCancelled(j),
     };
   });
