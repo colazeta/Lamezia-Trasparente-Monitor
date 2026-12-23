@@ -170,6 +170,7 @@
   padding: 40px clamp(24px, 5vw, 72px);
 }
 .na-intro h1 {
+  color: inherit;
   font-size: clamp(56px, 6.4vw, 92px);
   line-height: 0.95;
   letter-spacing: -0.045em;
