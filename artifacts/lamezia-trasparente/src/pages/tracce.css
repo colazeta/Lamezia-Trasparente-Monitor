@@ -1,0 +1,532 @@
+/* One idea: a core drilled under the castle. Each period is a layer, each red
+   mark a trace. Drawings are decorative, the text stands on its own. */
+.tr-page {
+  --ink: hsl(218 62% 31%);
+  --sun: hsl(14 96% 50%);
+  --serif: Georgia, "Times New Roman", serif;
+  --core: clamp(3.25rem, 21vw, 15rem);
+  --gap: clamp(1.25rem, 6vw, 5rem);
+  --side: clamp(1rem, 4vw, 3rem);
+  max-width: 68rem;
+  margin: auto;
+  padding: 2rem var(--side) 4rem;
+  color: hsl(var(--foreground));
+}
+.dark .tr-page {
+  --ink: hsl(215 88% 78%);
+}
+.tr-page header,
+.tr-period {
+  display: grid;
+  grid-template-columns: var(--core) minmax(0, 1fr);
+  column-gap: var(--gap);
+}
+.tr-page header {
+  align-items: end;
+}
+.tr-page header img {
+  width: calc(100% + var(--gap) * 0.8);
+  max-width: none;
+  height: auto;
+  margin-left: calc(var(--gap) * -0.4);
+  mix-blend-mode: multiply;
+  mask-image:
+    linear-gradient(90deg, transparent, black 14% 86%, transparent),
+    linear-gradient(transparent, black 12% 80%, transparent);
+  mask-composite: intersect;
+}
+.dark .tr-page header img {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+.tr-page h1 {
+  margin: 0;
+  font: 700 clamp(3rem, 7vw, 6rem) / 0.92 var(--app-font-sans);
+  letter-spacing: -0.065em;
+}
+.tr-page h1 em {
+  display: block;
+  font: italic 400 1em/1 var(--serif);
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+.tr-page header p {
+  margin: 1.25rem 0 0;
+  font-size: 1.15rem;
+}
+.tr-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: hsl(var(--muted-foreground));
+}
+.tr-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.tr-key li::before,
+.tr-find::after {
+  content: "";
+  box-sizing: border-box;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 0.22rem solid var(--sun);
+  border-radius: 50%;
+  background: var(--sun);
+}
+.tr-key .tr-heard::before,
+.tr-find.tr-heard::after {
+  background: hsl(var(--background));
+}
+.tr-key .tr-near::before {
+  border: 1.5px dashed var(--ink);
+  background: none;
+}
+.tr-views {
+  display: flex;
+  gap: 1.6rem;
+  margin-top: 1.1rem;
+}
+.tr-page .tr-views a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: hsl(var(--muted-foreground));
+  box-shadow: inset 0 -2px hsl(var(--border));
+}
+.tr-page .tr-views a[aria-current] {
+  color: var(--ink);
+  box-shadow: inset 0 -3px var(--sun);
+}
+.tr-page .tr-views + p {
+  margin-top: 0.8rem;
+}
+
+.tr-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin: 1.1rem 0 2.25rem;
+  padding: 0;
+  list-style: none;
+}
+.tr-index a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font: italic 400 1.3rem/1.2 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.tr-period,
+.tr-find,
+.tr-places {
+  scroll-margin-top: 6rem;
+}
+.tr-core {
+  position: relative;
+  border-inline: 1.5px solid var(--ink);
+}
+.tr-core::before,
+.tr-core::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  mask: var(--tile) 0 0 / 200px;
+}
+/* Closer lines at the sides make the core look round. */
+.tr-core::after {
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 4px);
+  mask: linear-gradient(90deg, black, transparent 22% 70%, black);
+  opacity: 0.55;
+}
+.tr-core svg {
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  overflow: visible;
+  fill: none;
+}
+.tr-core path {
+  stroke: var(--ink);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 3px 0 hsl(var(--background)))
+    drop-shadow(0 -3px 0 hsl(var(--background)));
+}
+.tr-period:last-of-type .tr-core {
+  mask: linear-gradient(black 65%, transparent) 0 -10px / 100%
+    calc(100% + 10px) no-repeat no-clip;
+}
+
+.tr-layer {
+  padding-block: 2.25rem clamp(2.5rem, 6vw, 4.5rem);
+}
+.tr-page h2 {
+  margin: 0;
+  font: italic 400 clamp(2.2rem, 4.6vw, 3.5rem) / 1 var(--serif);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.tr-years {
+  margin: 0.45rem 0 0;
+  color: hsl(var(--muted-foreground));
+}
+.tr-find {
+  position: relative;
+  margin-top: 1.9rem;
+}
+/* The leader line runs from the text to its mark inside the core. */
+.tr-find::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0.8rem;
+  right: calc(100% + 0.6rem);
+  width: calc(var(--gap) - 0.6rem + var(--core) * var(--deep, 0.36));
+  height: 1.5px;
+  background: var(--ink);
+}
+.tr-find::after {
+  position: absolute;
+  z-index: 2;
+  top: calc(0.8rem - 0.42rem);
+  right: calc(100% + var(--gap) + var(--core) * var(--deep, 0.36) - 0.475rem);
+  box-shadow: 0 0 0 3px hsl(var(--background));
+}
+.tr-find:nth-of-type(even) {
+  --deep: 0.62;
+}
+.tr-page h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.tr-find > p {
+  max-width: 34rem;
+  margin: 0.4rem 0 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.tr-note {
+  max-width: 34rem;
+  margin: 1.9rem 0 0;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+}
+.tr-note + .tr-find {
+  margin-top: 1.25rem;
+}
+.tr-find > .tr-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin: 0.1rem 0 0;
+  font-size: 0.97rem;
+}
+.tr-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  color: hsl(var(--muted-foreground));
+}
+.tr-links .tr-more {
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.tr-links svg {
+  flex: none;
+}
+.tr-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.25rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tr-words a {
+  display: flex;
+  align-items: end;
+  min-height: 2.75rem;
+  font: italic 400 1.75rem/1.2 var(--serif);
+  letter-spacing: -0.03em;
+}
+.tr-words span {
+  color: hsl(var(--muted-foreground));
+}
+.tr-page a {
+  text-decoration: underline transparent;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.2em;
+}
+.tr-page a:hover {
+  text-decoration-color: var(--sun);
+}
+.tr-page a:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.tr-end {
+  max-width: 34rem;
+  margin: 1rem 0 0 calc(var(--core) + var(--gap));
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+}
+
+/* By place: the same layers, read point by point on the map. */
+.tr-places {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: 2.25rem;
+}
+.tr-map {
+  position: sticky;
+  top: 6rem;
+}
+.tr-map .leaflet-container {
+  height: min(38rem, calc(100svh - 8rem));
+  isolation: isolate;
+  z-index: 0;
+  border: 1.5px solid var(--ink);
+  background: hsl(var(--background));
+  font: inherit;
+}
+/* The street map printed in the same ink as the drawings. */
+.tr-map .leaflet-tile-pane {
+  filter: grayscale(1) sepia(0.5) hue-rotate(178deg) saturate(1.5)
+    contrast(0.92) brightness(1.08);
+}
+.dark .tr-map .leaflet-tile-pane {
+  filter: invert(1) grayscale(1) sepia(0.6) hue-rotate(178deg) saturate(1.6)
+    brightness(0.85);
+}
+.tr-map .tr-pin {
+  display: grid;
+  place-items: center;
+}
+.tr-pin i {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0.28rem solid var(--sun);
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 3px hsl(var(--background));
+}
+.tr-pin.tr-heard i {
+  background: hsl(var(--background));
+}
+.tr-pin.tr-near::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed var(--ink);
+  border-radius: 50%;
+}
+.tr-pin.tr-many i {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0;
+  background: var(--ink);
+  font: 700 1rem/1 var(--app-font-sans);
+  color: hsl(var(--background));
+}
+.tr-pin.tr-on i {
+  box-shadow:
+    0 0 0 3px hsl(var(--background)),
+    0 0 0 6px var(--ink);
+}
+.tr-pin:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  border-radius: 50%;
+}
+.tr-sheet {
+  display: grid;
+  gap: 1.75rem;
+}
+.tr-card {
+  position: relative;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+.tr-card h2 {
+  padding-right: 3rem;
+  font-size: clamp(2rem, 3.6vw, 2.7rem);
+  outline: none;
+}
+.tr-close {
+  position: absolute;
+  top: -0.3rem;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+/* A small core with only the layers of this place. */
+.tr-card ol {
+  margin: 1.1rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.tr-card li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 4.6rem;
+}
+.tr-card li::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3.4rem;
+  background: var(--ink);
+  mask: var(--tile) 0 0 / 120px;
+}
+.tr-card li::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  box-sizing: border-box;
+  width: 3.4rem;
+  border: 1.5px solid var(--ink);
+  border-bottom-width: 0;
+}
+.tr-card li:last-child::after {
+  border-bottom-width: 1.5px;
+}
+.tr-card li p {
+  margin: 0;
+  color: var(--ink);
+  font: italic 400 1.25rem/1.3 var(--serif);
+}
+.tr-card small {
+  margin-left: 0.3rem;
+  font: 400 0.92rem/1.3 var(--app-font-sans);
+  color: hsl(var(--muted-foreground));
+}
+.tr-card li a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+.tr-card .tr-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin: 0;
+}
+.tr-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.tr-filter select {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: hsl(var(--background));
+  font-size: 1rem;
+  color: inherit;
+}
+.tr-sheet div h2 {
+  font-size: 1.75rem;
+}
+.tr-sheet div ul {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tr-sheet div li a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.tr-sheet div li span {
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+.tr-sheet div li small {
+  font-size: 0.95rem;
+  color: hsl(var(--muted-foreground));
+}
+.tr-sheet div li a[aria-current] {
+  box-shadow: inset 4px 0 var(--sun);
+  padding-left: 0.8rem;
+}
+.tr-end.tr-wide {
+  margin: 2.5rem 0 0;
+  max-width: 44rem;
+}
+
+@media (max-width: 40rem) {
+  .tr-page {
+    padding-top: 0.75rem;
+  }
+  .tr-page header {
+    display: block;
+  }
+  /* Sits on the core like the ground above it. */
+  .tr-page header img {
+    width: calc(100% + 2rem);
+    margin-left: -1rem;
+  }
+  .tr-page header > div {
+    margin-top: 0.5rem;
+  }
+  .tr-index {
+    column-gap: 1.15rem;
+  }
+  .tr-page h1 {
+    font-size: clamp(3.2rem, 17vw, 5rem);
+  }
+  .tr-words {
+    column-gap: 1.6rem;
+  }
+  .tr-places {
+    display: block;
+    margin-top: 1.25rem;
+  }
+  .tr-map {
+    position: static;
+    margin-inline: calc(var(--side) * -1);
+  }
+  .tr-map .leaflet-container {
+    height: 48svh;
+    min-height: 17rem;
+    border-inline: 0;
+  }
+  .tr-sheet {
+    margin-top: 1.5rem;
+  }
+}

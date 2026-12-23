@@ -216,6 +216,9 @@
   gap: 20px;
   flex-wrap: wrap;
 }
+.lt-foot .lt-atlas {
+  min-height: 44px;
+}
 .lt-foot summary {
   cursor: pointer;
 }

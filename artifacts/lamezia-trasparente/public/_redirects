@@ -97,6 +97,8 @@
 /poesie/*    /index.html    200
 /calendario-civico    /calendario-civico/    301
 /calendario-civico/*    /index.html    200
+/tracce    /tracce/    301
+/tracce/*    /index.html    200
 /atlante-mobilita    /atlante-mobilita/    301
 /atlante-mobilita/*    /index.html    200
 /lamezia-ciclabile    /lamezia-ciclabile/    301
