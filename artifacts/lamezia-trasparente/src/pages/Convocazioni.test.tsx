@@ -61,20 +61,19 @@ describe("Convocazioni: citizen entry routes", () => {
     }
   });
 
-  it("shows a clear fallback instead of zero counters or dead filters", () => {
+  it("shows only the archive instead of zero counters or dead filters", () => {
     render(<Convocazioni />);
-    expect(screen.getByText(/L’elenco aggiuntivo delle sedute non è disponibile/)).toBeVisible();
+    expect(screen.queryByText(/elenco aggiuntivo/)).not.toBeInTheDocument();
     expect(screen.queryByText("0 sedute visibili")).not.toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Filtri convocazioni" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Filtri e documenti delle sedute aggiuntive" })).not.toBeInTheDocument();
     expect(screen.getByRole("searchbox")).toBeVisible();
   });
 
-  it("distinguishes a successful empty list from an unavailable feed", () => {
+  it("does not announce an additional list that is empty", () => {
     useListSedute.mockReturnValue({ data: [], isLoading: false, isError: false });
     render(<Convocazioni />);
-    expect(screen.getByText(/Non ci sono schede nell’elenco aggiuntivo/)).toBeVisible();
-    expect(screen.queryByText(/non è disponibile/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/elenco aggiuntivo/)).not.toBeInTheDocument();
     expect(screen.queryByText("0 sedute visibili")).not.toBeInTheDocument();
   });
 
@@ -84,7 +83,6 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(screen.getByText(/Vedi le ultime schede disponibili/)).toBeVisible();
     expect(screen.getByText(extraSession.agenda)).toBeVisible();
     expect(screen.getByText(extraSession.agenda).closest("a")).toBeNull();
-    expect(screen.getByText("Nessuna scheda collegata a questa seduta.")).toBeVisible();
     expect(screen.getByRole("combobox", { name: "Filtra per votazioni" })).toBeVisible();
     expect(screen.getByRole("combobox", { name: "Filtra per organo" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Filtri e documenti delle sedute aggiuntive" })).toBeVisible();
@@ -261,7 +259,7 @@ describe("Convocazioni: citizen entry routes", () => {
     expect(location.search).toContain("mese=2026-09");
     expect(location.search).not.toContain("giorno=");
     expect(screen.getByRole("status")).toHaveTextContent("Nessuna scheda trovata");
-    fireEvent.click(screen.getByRole("button", { name: /Senza data verificata/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Senza data/ }));
     expect(location.search).toContain("senzaData=1");
     expect(location.search).not.toContain("mese=");
     expect(screen.getByRole("status")).toHaveTextContent("2 schede trovate");

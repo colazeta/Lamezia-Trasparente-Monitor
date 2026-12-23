@@ -186,6 +186,7 @@
       "codici": [
         "D01"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a07a92-b898-7253-bdf8-5eef7b164544",
         "schema_version": "1.0-draft.1",
@@ -243,6 +244,7 @@
       "codici": [
         "J01"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a07ae7-4908-7254-ba23-7d47bd8c0296",
         "schema_version": "1.0-draft.1",
@@ -300,6 +302,7 @@
       "codici": [
         "D01"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a07a15-0cb8-7a2f-8187-6aa249103d8e",
         "schema_version": "1.0-draft.1",
@@ -551,6 +554,7 @@
         "T08",
         "E03"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a294b1-8a0a-75c7-b8c2-74a41e4f9a7e",
         "schema_version": "1.0-draft.1",
@@ -975,6 +979,7 @@
       "codici": [
         "L02"
       ],
+      "fase": "giudizio",
       "evento": {
         "event_id": "01a29743-eec5-7350-8dda-99ec71de6ce6",
         "schema_version": "1.0-draft.1",
@@ -1063,6 +1068,7 @@
         "T07",
         "W02"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a29762-78d1-75a2-be59-b19d21f547d6",
         "schema_version": "1.0-draft.1",
@@ -1189,6 +1195,7 @@
         "V03",
         "L06"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a294cb-5ce2-703e-83e4-6fb966c8efb6",
         "schema_version": "1.0-draft.1",
@@ -1263,6 +1270,7 @@
       "codici": [
         "I02"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a294cb-5ce2-7067-b099-03c265dadc0a",
         "schema_version": "1.0-draft.1",
@@ -1332,6 +1340,7 @@
       "codici": [
         "I02"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a294cb-5ce2-78d4-b5b8-556d27a04439",
         "schema_version": "1.0-draft.1",
@@ -1463,6 +1472,7 @@
       "codici": [
         "T02"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "0192a200-0000-7001-8000-000000000001",
         "schema_version": "1.0-draft.1",
@@ -1669,6 +1679,7 @@
       "codici": [
         "I02"
       ],
+      "fase": "proscioglimento",
       "evento": {
         "event_id": "01a294cb-5ce2-7987-963e-10b5131bb835",
         "schema_version": "1.0-draft.1",
@@ -1869,6 +1880,7 @@
       "codici": [
         "D01"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a294f5-24a3-7750-924b-e99c9633a4a4",
         "schema_version": "1.0-draft.1",
@@ -2102,6 +2114,7 @@
         "V01",
         "O02"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a294f5-24a3-7684-a42c-a56bd2a6fee8",
         "schema_version": "1.0-draft.1",
@@ -2368,6 +2381,7 @@
       "codici": [
         "G03"
       ],
+      "fase": "condanna",
       "evento": {
         "event_id": "01a294f5-24a3-7386-be8f-8f38c8f0c720",
         "schema_version": "1.0-draft.1",
@@ -3707,6 +3721,7 @@
         "V01",
         "O02"
       ],
+      "fase": "condanna",
       "evento": {
         "event_id": "01a29570-1e49-721e-83ac-b59285e1641e",
         "schema_version": "1.0-draft.1",
@@ -3804,6 +3819,7 @@
       "codici": [
         "O01"
       ],
+      "fase": "condanna",
       "evento": {
         "event_id": "01a29570-1e49-740f-a171-99f4cc713961",
         "schema_version": "1.0-draft.1",
@@ -4233,6 +4249,7 @@
         "O01",
         "W01"
       ],
+      "fase": "condanna",
       "evento": {
         "event_id": "01a29573-260d-7619-808e-410b82f0f890",
         "schema_version": "1.0-draft.1",
@@ -4375,6 +4392,7 @@
       "codici": [
         "D01"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a297de-79fd-7ecf-b871-4ff13504d15c",
         "schema_version": "1.0-draft.1",
@@ -4439,6 +4457,7 @@
       "codici": [
         "L02"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a297de-79fd-75b9-81eb-c3a4efe66f08",
         "schema_version": "1.0-draft.1",
@@ -4571,6 +4590,7 @@
         "E01",
         "E03"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a297de-79fe-7de7-86da-9524c5a6910f",
         "schema_version": "1.0-draft.1",

@@ -67,10 +67,8 @@ export function DocumentedConfiscatedAssetsRegistry() {
             Primi siti di riuso documentati
           </h2>
           <p className="text-sm leading-6 text-muted-foreground">
-            Queste schede ricostruiscono il contesto di due siti reali. Non
-            sostituiscono l'inventario ANBSC e non attribuiscono automaticamente
-            un identificativo o un punto sulla mappa: ogni passaggio resta
-            separato e verificabile.
+            Il contesto di due siti reali. Non sostituisce l’inventario ANBSC e
+            non assegna identificativi o punti sulla mappa.
           </p>
         </div>
 
@@ -93,10 +91,8 @@ export function DocumentedConfiscatedAssetsRegistry() {
           <div>
             <p className="font-semibold">Tre livelli di verifica</p>
             <p className="text-muted-foreground">
-              L'indirizzo può essere documentato anche quando la coordinata
-              puntuale non lo è. Il collegamento al record ANBSC richiede una
-              prova ulteriore. Finché manca, il sito resta fuori dal layer
-              cartografico e non viene collocato sul centroide comunale.
+              L’indirizzo non basta: finché manca la prova del collegamento
+              all’inventario ANBSC, il sito non compare sulla mappa.
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
               Fonti ricontrollate il {formatIsoDate(registry.last_verified_at)}.

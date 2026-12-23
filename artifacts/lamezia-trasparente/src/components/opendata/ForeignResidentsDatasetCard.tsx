@@ -71,9 +71,8 @@ export function ForeignResidentsDatasetCard() {
         <ForeignResidentsPyramid records={records} />
 
         <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          Le barre mostrano maschi a sinistra e femmine a destra. Le quote e i
-          totali sono calcolati dalla pipeline locale a partire dal CSV
-          comunale.
+          Maschi a sinistra, femmine a destra. Quote e totali calcolati da noi
+          sul file del Comune.
         </p>
 
         <details className="mt-5 rounded-lg border border-border bg-muted/20 text-sm leading-6">

@@ -28,6 +28,7 @@ import {
   Scale,
   Scale3D,
   ScrollText,
+  TreePine,
   ShieldAlert,
   ShieldCheck,
   ShieldOff,
@@ -347,6 +348,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "eventi calendario agenda concerti escursioni musica spettacoli cinema teatro mostre weekend bambini libri sport tempo libero",
+      },
+      {
+        href: "/natale",
+        label: "Natale lametino",
+        description: "Le feste, i cibi e i canti dall’Immacolata all’Epifania.",
+        icon: TreePine,
+        state: "available",
+        visibility: "primary",
+        keywords: "natale tradizioni vigilia immacolata santa lucia epifania capodanno grispelle grispelli crocette pignolata turdilli strina zampogna focara presepe pacchiana ricette dolci novena",
       },
       {
         href: "/vocabolario",

@@ -942,7 +942,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByTestId("population-history-panel")).toBeInTheDocument();
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
     expect(
-      screen.getByText(/il relativo pannello mostra un estratto ISTAT datato/i),
+      screen.getByText(/vedi un estratto ISTAT con la sua data/i),
     ).toBeInTheDocument();
     expect(screen.getByText("Fonte canonica: ISTAT")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Vai ai dati per età" })).toHaveAttribute("href", "#chi-vive");
@@ -965,7 +965,7 @@ describe("OpenData climate territory card", () => {
     );
     expect(
       screen.getByText(
-        /precedente serie generata dal CSV del Portale OpenData comunale/i,
+        /Il file comunale sui figli resta a parte/i,
       ),
     ).toBeInTheDocument();
   });
@@ -1051,10 +1051,10 @@ describe("OpenData climate territory card", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("27.591 famiglie totali")).toBeInTheDocument();
     expect(
-      screen.getByText(/non possono essere trattate come un sottoinsieme/i),
+      screen.getByText(/I due totali non si confrontano/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /Apri il benchmark ISTAT/i }),
+      screen.getByRole("link", { name: /Apri il dato ISTAT/i }),
     ).toHaveAttribute(
       "href",
       "/opendata?tema=population-society&dataset=lamezia-household-composition-2023",

@@ -62,11 +62,6 @@ describe("institutional static data fallback", () => {
     expect(
       screen.getByRole("link", { name: "Cerca un amministratore per nome" }),
     ).toHaveAttribute("href", "/amministratori");
-    expect(
-      screen.getByText(
-        /Il registro locale non riporta i collegamenti alle sedute/,
-      ),
-    ).toBeVisible();
     expect(screen.queryByText("0 sedute")).not.toBeInTheDocument();
   });
 
@@ -204,11 +199,6 @@ describe("institutional static data fallback", () => {
     try {
       window.history.replaceState(null, "", "/organi/consiglio-comunale");
       const organo = render(<OrganoDetail />);
-      expect(
-        screen.getByText(
-          /Il registro locale non riporta i collegamenti alle sedute/,
-        ),
-      ).toBeVisible();
       expect(screen.queryByText("0 sedute")).not.toBeInTheDocument();
       expect(
         screen.getByRole("link", {

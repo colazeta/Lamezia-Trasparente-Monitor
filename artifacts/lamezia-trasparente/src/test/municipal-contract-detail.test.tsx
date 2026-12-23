@@ -282,7 +282,7 @@ describe("Contract detail by spending and process", () => {
     });
     expect(summary).toHaveTextContent("Esito senza aggiudicazione");
     expect(summary).toHaveTextContent("Data non disponibile");
-    expect(summary).toHaveTextContent("ProceduraNon indicata");
+    expect(summary).not.toHaveTextContent("Procedura");
     expect(summary).not.toHaveTextContent(/€|pagamento/);
   });
 
