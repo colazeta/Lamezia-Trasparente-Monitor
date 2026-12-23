@@ -444,6 +444,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | --- | --- | --- | --- | --- | --- | --- |
 | Albo e delibere | Pubblicazione, Atto amministrativo, Documento | `/albo`, `/albo/:id`, `/delibere` | files_with_snapshot_ledger | publications, acts, source_records | local | Le due raccolte sono archiviate nel registro fonte; le tabelle degli atti restano un percorso da riconciliare. |
 | Atti fondamentali e pareri | Atto amministrativo, Documento | `/atti-fondamentali`, `/pareri`, `/pareri/:id` | api_and_files | fundamental_acts, oversight_opinions, oversight_opinion_documents | local | La selezione editoriale non costituisce una nuova identità dell'atto. |
+| Regolamenti | Atto amministrativo, Documento | `/regolamenti`, `/regolamenti/:id` | files | — | local | Testi estratti dai PDF ufficiali; il legame fra atto e articoli deriva dal confronto fra versioni consecutive. |
 | Contratti e incarichi | Procedura di affidamento, Contratto pubblico, Operatore economico | `/contratti`, `/contratti/:id`, `/incarichimetro` | api_and_files | contracts, source_records | local | La proiezione pubblica da atti non equivale a un contratto canonico o alla copertura completa ANAC. |
 | Progetti PNRR | Progetto pubblico, Opera in programma | `/pnrr`, `/pnrr/:cup` | files_with_domain_projection | attuazione_pnrr_projects, italiadomani_projects, source_records, project_projects, project_identifiers, project_field_resolutions, core_assertions, core_resolution_outcomes | local | Persistono i record della fonte comunale; manca l'identità progetto condivisa tra tutte le fonti. |
 | Persone e organi | Persona, Organizzazione o organo, Incarico o partecipazione, Mandato istituzionale | `/organi`, `/organi/:slug`, `/amministratori`, `/amministratori/:id` | api_and_files | officials, organi, organi_members | local | I profili statici alimentano il sito anche quando le tabelle sono vuote; cariche e persone vanno riconciliate. |
@@ -487,6 +488,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 - **Albo e delibere**: [data/public/albo/latest.json](../../data/public/albo/latest.json), [data/public/albo/delibere-archive.json](../../data/public/albo/delibere-archive.json)
 
 - **Atti fondamentali e pareri**: [artifacts/lamezia-trasparente/src/pages/AttiFondamentali.tsx](../../artifacts/lamezia-trasparente/src/pages/AttiFondamentali.tsx), [artifacts/lamezia-trasparente/src/pages/PareriVigilanza.tsx](../../artifacts/lamezia-trasparente/src/pages/PareriVigilanza.tsx)
+
+- **Regolamenti**: [data/public/norme/registro.json](../../data/public/norme/registro.json), [data/public/norme/indice.json](../../data/public/norme/indice.json)
 
 - **Contratti e incarichi**: [artifacts/lamezia-trasparente/src/lib/staticContractsDataset.ts](../../artifacts/lamezia-trasparente/src/lib/staticContractsDataset.ts), [data/public/contracts/anac-bdncp/latest.json](../../data/public/contracts/anac-bdncp/latest.json)
 

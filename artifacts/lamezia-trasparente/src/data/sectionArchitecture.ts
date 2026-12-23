@@ -175,6 +175,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/atlante-notturno": "Lamezia di notte",
   "/criticita-pubbliche": "Criticita pubbliche",
   "/atti-fondamentali": "Atti fondamentali",
+  "/regolamenti": "Regolamenti",
   "/beni-confiscati": "Beni confiscati",
   "/presidi": "Presìdi comunali",
   "/legalita": "Legalita",
@@ -729,7 +730,7 @@ function groupFor(path: PublicPath) {
   if (path === "/" || ["/domande", "/statistiche"].includes(path)) {
     return GROUPS.orient;
   }
-  if (/^\/(convocazioni|delibere|albo|atti-fondamentali|pareri)/.test(path)) {
+  if (/^\/(convocazioni|delibere|albo|atti-fondamentali|regolamenti|pareri)/.test(path)) {
     return GROUPS.decide;
   }
   if (/^\/(organi|amministratori)/.test(path)) return GROUPS.people;
@@ -759,7 +760,7 @@ function groupFor(path: PublicPath) {
 }
 
 function sourceTypeFor(path: PublicPath): SectionSourceType {
-  if (/^\/(albo|atti-fondamentali|convocazioni|delibere|organi|amministratori|pareri)/.test(path)) {
+  if (/^\/(albo|atti-fondamentali|regolamenti|convocazioni|delibere|organi|amministratori|pareri)/.test(path)) {
     return "primary";
   }
   if (/^\/(opendata|feeds|sviluppatori|stato-monitoraggio|statistiche|iscrizioni|atlante-territoriale)/.test(path)) {

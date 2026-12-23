@@ -11,7 +11,8 @@
     "*.ts",
     "territorio/**/*.ts",
     "contracts/**/*.ts",
-    "legalita/**/*.ts"
+    "legalita/**/*.ts",
+    "norme/**/*.ts"
   ],
   "exclude": ["**/*.test.ts"]
 }

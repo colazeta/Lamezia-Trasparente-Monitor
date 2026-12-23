@@ -127,6 +127,7 @@ import { TrameFestival } from "@/pages/TrameFestival";
 import { Albo } from "@/pages/Albo";
 import { AlboDetail } from "@/pages/AlboDetail";
 import { AttiFondamentali } from "@/pages/AttiFondamentali";
+import { Regolamenti } from "@/pages/Regolamenti";
 import { Delibere } from "@/pages/Delibere";
 import { Convocazioni } from "@/pages/Convocazioni";
 import { SedutaDetail } from "@/pages/SedutaDetail";
@@ -164,6 +165,7 @@ export const PAGES: Array<[string, PageComponent]> = [
   ["Albo", Albo],
   ["AlboDetail", AlboDetail],
   ["AttiFondamentali", AttiFondamentali],
+  ["Regolamenti", Regolamenti],
   ["Delibere", Delibere],
   ["Convocazioni", Convocazioni],
   ["SedutaDetail", SedutaDetail],

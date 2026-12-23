@@ -3183,6 +3183,29 @@
         "staticPaths": []
       },
       {
+        "id": "/regolamenti",
+        "label": "Regolamenti",
+        "domain": "documents",
+        "concepts": [
+          "act",
+          "document"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Atti e documenti",
+        "routes": [
+          "/regolamenti",
+          "/regolamenti/:id"
+        ],
+        "tables": [],
+        "evidence": [
+          "data/public/norme/registro.json",
+          "data/public/norme/indice.json"
+        ],
+        "note": "Testi estratti dai PDF ufficiali; il legame fra atto e articoli deriva dal confronto fra versioni consecutive.",
+        "staticPaths": []
+      },
+      {
         "id": "/contratti",
         "label": "Contratti e incarichi",
         "domain": "procurement",

@@ -15,6 +15,7 @@ import {
   Code2,
   Database,
   Feather,
+  FileDiff,
   FileSearch,
   FileText,
   Gauge,
@@ -142,6 +143,17 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         hasUsefulPage: true,
         keywords: "statuto regolamenti atti fondamentali programmazione",
+      },
+      {
+        href: "/regolamenti",
+        label: "Regolamenti",
+        description:
+          "Le regole del Comune versione dopo versione, con gli atti che le hanno cambiate.",
+        icon: FileDiff,
+        state: "in_progress",
+        visibility: "primary",
+        hasUsefulPage: true,
+        keywords: "regolamento tari modifiche versioni confronto norme articoli",
       },
       {
         href: "/pareri",

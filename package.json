@@ -14,6 +14,7 @@
     "albo:fetch": "pnpm --filter @workspace/scripts run fetch:albo",
     "albo:sanitise-public": "pnpm --filter @workspace/scripts run sanitise:albo-public",
     "albo:seed-delibere-archive": "pnpm --filter @workspace/scripts run seed:delibere-archive",
+    "norme:genera": "pnpm --filter @workspace/scripts exec tsx ./norme/genera.ts",
     "contracts:anac-sync": "pnpm --filter @workspace/scripts run sync:anac-bdncp",
     "contracts:anac-authority-sync": "pnpm --filter @workspace/scripts run sync:anac-authority",
     "contracts:anac-operators-sync": "pnpm --filter @workspace/scripts run sync:anac-operators",
