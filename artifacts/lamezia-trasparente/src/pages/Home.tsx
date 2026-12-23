@@ -24,6 +24,7 @@ import {
 import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatEuro } from "./contracts/contractValues";
+import { HomeNatale } from "@/components/home/HomeNatale";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { withPublicBasePath } from "@/lib/publicBasePath";
@@ -165,6 +166,7 @@ export function Home() {
       </section>
 
       <div className="civic-wrap">
+        <HomeNatale />
         <section data-tour="home-themes" aria-labelledby="home-choices">
           <h2 id="home-choices" className="sr-only">
             Oppure scegli da dove partire

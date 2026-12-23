@@ -48,6 +48,10 @@ Le immagini sono originali, disegnate via codice con IA nello stesso stile. La v
 
 La veduta iniziale è composta da livelli WebP mossi via CSS (luci, mezzi, primo piano, neve). Non usare un file video: `scripts/archivio_sedute/guard.py` blocca ogni file audio o video nel sito distribuito, a tutela delle registrazioni delle sedute. L’animazione si può fermare e resta ferma quando il dispositivo chiede di ridurre il movimento.
 
+## Banner nella pagina iniziale
+
+`src/components/home/HomeNatale.tsx` mostra il rimando subito sotto la ricerca. Compare da solo dall’8 dicembre al 6 gennaio di ogni anno, con il calendario italiano, e poi sparisce. Le date sono in `src/lib/christmasSeason.ts`. L’immagine è un ritaglio della veduta iniziale.
+
 ## Aggiornare la sezione
 
 1. Leggere la fonte e verificare che parli di Lamezia prima di aggiungere una scheda.
