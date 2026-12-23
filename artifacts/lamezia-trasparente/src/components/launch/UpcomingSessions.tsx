@@ -1,10 +1,10 @@
 import { Link } from "wouter";
-import { ArrowRight, CalendarClock, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
 import "./sessionProgramme.css";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import {
-  councilSessionV0StatusLabels,
+  knownSessionStatus,
   type CouncilSessionV0,
 } from "@/data/councilSessionV0";
 
@@ -25,10 +25,10 @@ export function officialSessionDate(session: CouncilSessionV0) {
 }
 
 export function formatSessionDate(value: string | null) {
-  if (!value) return "Data da verificare";
+  if (!value) return "";
   const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
   const date = new Date(dateOnly ? `${value}T00:00:00Z` : value);
-  if (Number.isNaN(date.getTime())) return "Data da verificare";
+  if (Number.isNaN(date.getTime())) return "";
   return new Intl.DateTimeFormat("it-IT", {
     timeZone: dateOnly ? "UTC" : "Europe/Rome",
     dateStyle: "long",
@@ -92,19 +92,8 @@ export function UpcomingSessions({
   compact?: boolean;
 } = {}) {
   const sessions = selectUpcomingHomeSessions(records, now);
-  if (compact && !sessions.length) {
-    return (
-      <section aria-labelledby={headingId} className={className}>
-        <h2 id={headingId} className="sr-only">
-          Prossime convocazioni documentate
-        </h2>
-        <p className="civic-upcoming-empty text-sm leading-5 text-muted-foreground">
-          Non abbiamo nuove convocazioni con data e ora verificate. Potrebbero
-          esserci altre sedute in programma.
-        </p>
-      </section>
-    );
-  }
+  // An empty source result is not a claim that no meeting is scheduled.
+  if (!sessions.length) return null;
   // Count dates in the full reviewed collection, not only the visible subset.
   const datesByNotice = new Map<string, Set<string>>();
   for (const record of records) {
@@ -153,92 +142,77 @@ export function UpcomingSessions({
           </Link>
         ) : null}
       </div>
-      {sessions.length > 0 ? (
-        <ul className="mt-4 divide-y divide-border border-y border-border">
-          {sessions.map((session) => {
-            const noticeId = session.provenance?.noticeId;
-            const hasSharedNotice = noticeId
-              ? (datesByNotice.get(noticeId)?.size ?? 0) > 1
-              : false;
-            const title =
-              session.title.value?.replace(
-                / — seduta del(?:l[’']| )\d{1,2} [a-z]+ \d{4}$/i,
-                "",
-              ) ?? "Convocazione";
-            return (
-              <li key={session.id}>
-                <Link
-                  href={`/convocazioni/${session.id}`}
-                  className="session-next civic-service-session group"
-                >
-                  <div className="session-mark" aria-hidden="true">
-                    <CivicDateStamp
-                      value={session.scheduledAt.value}
-                      tone={session.kind === "council" ? "brand" : "primary"}
-                      compact
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <SessionTime value={session.scheduledAt.value!} />
-                    <h3 className="group-hover:text-primary">
-                      {compact
-                        ? title.replace(" consiliare permanente", "")
-                        : title}
-                    </h3>
+      <ul className="mt-4 divide-y divide-border border-y border-border">
+        {sessions.map((session) => {
+          const noticeId = session.provenance?.noticeId;
+          const hasSharedNotice = noticeId
+            ? (datesByNotice.get(noticeId)?.size ?? 0) > 1
+            : false;
+          const title =
+            session.title.value?.replace(
+              / — seduta del(?:l[’']| )\d{1,2} [a-z]+ \d{4}$/i,
+              "",
+            ) ?? "Convocazione";
+          return (
+            <li key={session.id}>
+              <Link
+                href={`/convocazioni/${session.id}`}
+                className="session-next civic-service-session group"
+              >
+                <div className="session-mark" aria-hidden="true">
+                  <CivicDateStamp
+                    value={session.scheduledAt.value}
+                    tone={session.kind === "council" ? "brand" : "primary"}
+                    compact
+                  />
+                </div>
+                <div className="min-w-0">
+                  <SessionTime value={session.scheduledAt.value!} />
+                  <h3 className="group-hover:text-primary">
+                    {compact
+                      ? title.replace(" consiliare permanente", "")
+                      : title}
+                  </h3>
+                  {knownSessionStatus(session) && (
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                      {
-                        councilSessionV0StatusLabels[
-                          session.sessionStatus.value ?? "non_verificata"
-                        ]
-                      }
+                      {knownSessionStatus(session)}
                     </p>
-                    {hasSharedNotice ? (
-                      <p className="mt-1 text-sm leading-6">
-                        L’avviso riguarda più date.
-                        {!compact &&
-                          " Consulta l’ordine del giorno nella scheda."}
-                      </p>
-                    ) : (
-                      session.agenda.sourceStatus === "verificato" &&
-                      session.agenda.value?.[0] && (
-                        <p className="mt-1 text-sm leading-6">
-                          Ordine del giorno (primo punto) ·{" "}
-                          {session.agenda.value[0]}
-                        </p>
-                      )
-                    )}
-                    {!compact && (
-                      <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                        Scheda e fonte
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                    )}
-                  </div>
-                  {compact && (
-                    <ChevronRight
-                      className="text-primary"
-                      size={18}
-                      aria-hidden="true"
-                    />
                   )}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <div className="session-next-empty">
-          <CalendarClock size={23} aria-hidden="true" />
-          <p>
-            Nessuna prossima convocazione con data e ora verificate nelle fonti
-            acquisite. Questo non significa che non siano previste altre sedute.
-          </p>
-        </div>
-      )}
+                  {hasSharedNotice ? (
+                    <p className="mt-1 text-sm leading-6">
+                      L’avviso riguarda più date.
+                      {!compact &&
+                        " Consulta l’ordine del giorno nella scheda."}
+                    </p>
+                  ) : (
+                    session.agenda.sourceStatus === "verificato" &&
+                    session.agenda.value?.[0] && (
+                      <p className="mt-1 text-sm leading-6">
+                        Ordine del giorno (primo punto) ·{" "}
+                        {session.agenda.value[0]}
+                      </p>
+                    )
+                  )}
+                  {!compact && (
+                    <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                      Scheda e fonte
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  )}
+                </div>
+                {compact && (
+                  <ChevronRight
+                    className="text-primary"
+                    size={18}
+                    aria-hidden="true"
+                  />
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
-        {compact
-          ? "Fino a tre date. La convocazione non prova lo svolgimento della seduta."
-          : "Mostriamo fino a tre convocazioni ufficiali. La convocazione non prova lo svolgimento della seduta."}{" "}
         Possono mancare altre date o variazioni.
       </p>
     </section>

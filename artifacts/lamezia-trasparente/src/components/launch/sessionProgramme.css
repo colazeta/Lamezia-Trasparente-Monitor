@@ -109,15 +109,6 @@
 .session-next { padding-block: 1em; }
 .session-next h3 { margin-top: .35rem; }
 .session-next:hover h3 { text-decoration: underline; text-underline-offset: .16em; }
-.session-next-empty {
-  display: flex;
-  align-items: flex-start;
-  gap: .875rem;
-  margin-top: .75rem;
-  font-size: .9rem;
-  line-height: 1.6;
-}
-.session-next-empty svg { flex: none; color: hsl(var(--primary)); }
 
 .session-detail-page {
   max-width: 59rem;

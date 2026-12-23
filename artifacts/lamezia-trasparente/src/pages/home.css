@@ -274,13 +274,6 @@
 .civic-home-agenda .session-next p { color: hsl(var(--muted-foreground)); line-height:1.35; }
 .civic-home-agenda .session-upcoming h2 { padding-block: .4rem; }
 .civic-home-agenda .session-upcoming ul { margin-top:.85rem; }
-.civic-upcoming-empty { margin-bottom: 1rem; }
-.civic-home-agenda:has(.civic-upcoming-empty) {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: .65rem;
-}
 .civic-agenda-note { margin-top: .5rem; }
 .civic-agenda-head { margin-bottom: .85rem; }
 .civic-journeys { margin-block: 2rem .65rem; }
