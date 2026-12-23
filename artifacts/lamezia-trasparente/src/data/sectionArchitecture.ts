@@ -150,7 +150,7 @@ const sourceFamilies: Record<SectionSourceType, string> = {
 };
 
 const titleOverrides: Partial<Record<PublicPath, string>> = {
-  "/": "Lamezia Trasparente Monitor",
+  "/": "a Lumera",
   "/pnrr": "PNRR",
   "/opendata": "Open data",
   "/fonti-dati": "Fonti dati",

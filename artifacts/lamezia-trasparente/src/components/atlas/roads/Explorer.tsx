@@ -657,8 +657,7 @@ export default function Explorer() {
   const [mode, setMode] = useState<Mode>("news");
   useEffect(() => {
     const old = document.title;
-    document.title =
-      "Sicurezza stradale · Atlante territoriale | Lamezia Trasparente";
+    document.title = "Sicurezza stradale · Atlante territoriale — a Lumera";
     return () => {
       document.title = old;
     };

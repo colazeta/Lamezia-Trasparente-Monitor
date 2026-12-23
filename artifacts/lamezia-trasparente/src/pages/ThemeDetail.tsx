@@ -382,7 +382,7 @@ export function ThemeDetail() {
               <Separator className="my-4" />
               <FeedSubscribeButton
                 feedPath={`/feeds/temi/${themeId}.xml`}
-                title={`Tema: ${theme.title} — Lamezia Trasparente`}
+                title={`Tema: ${theme.title} — a Lumera`}
                 label="Abbonati al feed RSS"
                 variant="ghost"
                 className="w-full justify-start text-muted-foreground"

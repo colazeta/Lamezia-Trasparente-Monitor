@@ -10,7 +10,7 @@ import { Link, useLocation, useSearch } from "wouter";
 import { ArrowRight, ChevronDown, Map, Menu, Search, X } from "lucide-react";
 import { AtlasGroups } from "@/components/atlas/AtlasGroups";
 import { atlases } from "@/components/atlas/editions";
-import { LogoMark } from "@/components/brand/Logo";
+import { LogoMark, LogoName } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import {
   DropdownMenu,
@@ -164,14 +164,12 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
         <div className="civic-wrap civic-topbar">
           <Link
             href="/"
-            aria-label="Lamezia Trasparente — home"
+            aria-label="a Lumera, pagina iniziale"
             className="civic-identity"
             onClick={() => setMobile(false)}
           >
             <LogoMark />
-            <span>
-              Lamezia<span>Trasparente</span>
-            </span>
+            <LogoName />
           </Link>
 
           <nav

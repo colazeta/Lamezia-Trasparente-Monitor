@@ -137,7 +137,7 @@ export function AtlanteMobilita() {
       <div className="bus-sheet">
         <header>
           <div>
-            <p>Lamezia Trasparente　 /　 Atlante della mobilità</p>
+            <p>a Lumera　 /　 Atlante della mobilità</p>
             <h1 id="bus-title">Lamezia in autobus</h1>
           </div>
           <div className="bus-brand">

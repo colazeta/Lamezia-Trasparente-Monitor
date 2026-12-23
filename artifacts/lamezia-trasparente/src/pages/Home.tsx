@@ -31,7 +31,7 @@ import { HomeAtlases } from "@/components/home/HomeAtlases";
 import { HomeLandscape } from "@/components/home/HomeLandscape";
 import { usePaused } from "@/components/home/motion/clock";
 import { Reveal, RollingAmount } from "@/components/home/motion/reveal";
-import { useWatchfulEye } from "@/components/home/motion/useWatchfulEye";
+import { useLivingFlame } from "@/components/home/motion/useLivingFlame";
 import vocabolario from "@/assets/vocabolario.webp";
 import "./home.css";
 import "./homeMotion.css";
@@ -103,7 +103,7 @@ export function Home() {
   const bulletin = useRef<HTMLDivElement>(null);
   const titleDot = useRef<HTMLElement>(null);
   const moving = !usePaused();
-  useWatchfulEye(moving);
+  useLivingFlame(moving);
   useEffect(() => {
     // Cold fragment links arrive before the lazy page. Sessions and contracts
     // can then change the height above the heading independently.
@@ -137,7 +137,7 @@ export function Home() {
   return (
     <div className="civic-service-home" data-motion={moving || undefined}>
       <PageMeta
-        title="Lamezia Trasparente — orientarsi tra decisioni, spesa e amministratori"
+        title="a Lumera — decisioni, spesa e amministratori di Lamezia Terme"
         description="Cerca un argomento o esplora sedute del Comune, spesa pubblica, amministratori e proposte civiche. Documenti e fonti per capire la città."
         path="/"
       />

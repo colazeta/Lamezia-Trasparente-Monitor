@@ -332,7 +332,7 @@ export function bozza(f: Fascicolo, v: Verifica) {
 
 export function schedaTesto(f: Fascicolo, edizione: string, assoluto: (s: string) => string) {
   return [
-    "Monitor civico · Lamezia Trasparente",
+    "Monitor civico · a Lumera",
     f.titolo,
     f.contesto ?? "",
     edizione,

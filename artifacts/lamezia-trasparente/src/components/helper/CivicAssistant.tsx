@@ -26,7 +26,7 @@ const WELCOME_MESSAGE: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Ciao! Sono l'assistente civico di rendiamoLameziaTrasparente.\n\nPuoi chiedermi di **contratti pubblici**, **atti ufficiali**, **progetti PNRR**, **indicatori di performance** o semplicemente come orientarti nel sito. Rispondo in italiano con link alle sezioni giuste.",
+    "Ciao! Sono l'assistente civico di Lumera.\n\nPuoi chiedermi di **contratti pubblici**, **atti ufficiali**, **progetti PNRR**, **indicatori di performance** o semplicemente come orientarti nel sito. Rispondo in italiano con link alle sezioni giuste.",
 };
 
 const SUGGESTIONS = [
@@ -281,7 +281,7 @@ export function CivicAssistant() {
           </div>
           <div>
             <p className="text-sm font-semibold leading-none">Assistente Civico</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">rendiamoLameziaTrasparente</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">a Lumera</p>
           </div>
         </div>
         <div className="flex items-center gap-1">

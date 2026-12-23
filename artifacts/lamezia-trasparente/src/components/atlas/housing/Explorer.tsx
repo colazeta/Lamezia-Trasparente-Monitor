@@ -74,8 +74,7 @@ export default function Explorer() {
   const url = useMemo(read, []);
   useEffect(() => {
     const old = document.title;
-    document.title =
-      "Atlante immobiliare di Lamezia Terme · Lamezia Trasparente";
+    document.title = "Atlante immobiliare di Lamezia Terme — a Lumera";
     return () => {
       document.title = old;
     };

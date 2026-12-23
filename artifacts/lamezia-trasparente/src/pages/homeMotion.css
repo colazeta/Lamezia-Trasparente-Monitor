@@ -259,11 +259,16 @@
   .home-atlas-stage p { padding-left: var(--pad); }
 }
 
-/* The eye of the logo blinks now and then and follows the reader. */
-[data-eye] .civic-identity svg > circle {
-  translate: var(--gaze-x, 0) var(--gaze-y, 0);
-  transform-origin: 16px 16px;
-  transition: translate .45s cubic-bezier(.2,.75,.2,1);
-  animation: home-blink 7s 2s ease-in-out infinite;
+/* The flame of the logo breathes and leans with the page. */
+[data-flame] .civic-identity .lumera-flame {
+  transform-origin: 18.700px 17.100px;
+  rotate: var(--flame-lean, 0deg);
+  transition: rotate .5s cubic-bezier(.2,.75,.2,1);
+  animation: home-flame 2.8s ease-in-out infinite;
 }
-@keyframes home-blink { 0%, 94%, 100% { scale: 1 1; } 97% { scale: 1 .05; } }
+@keyframes home-flame {
+  0%, 100% { scale: 1 1; }
+  30% { scale: .95 1.06; }
+  55% { scale: 1.03 .97; }
+  80% { scale: .97 1.03; }
+}

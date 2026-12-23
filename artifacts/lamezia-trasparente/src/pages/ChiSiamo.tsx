@@ -43,12 +43,12 @@ export function ChiSiamo() {
     <>
       <PageMeta
         title="Chi siamo"
-        description="Informazioni sulla natura civica e indipendente di rendiamoLameziaTrasparente, su cosa il portale fa e non fa e sui rimandi metodologici."
+        description="Informazioni sulla natura civica e indipendente di Lumera, su cosa il portale fa e non fa e sui rimandi metodologici."
         path="/chi-siamo"
       />
       <CivicReader
         title="Chi siamo"
-        intro="rendiamoLameziaTrasparente è un progetto civico indipendente che aggrega e spiega informazioni amministrative di interesse pubblico per facilitarne la consultazione. Non è un sito istituzionale e non rappresenta il Comune di Lamezia Terme."
+        intro="Lumera è un progetto civico indipendente che aggrega e spiega informazioni amministrative di interesse pubblico per facilitarne la consultazione. Non è un sito istituzionale e non rappresenta il Comune di Lamezia Terme."
       >
         <Chapter
           id="natura-indipendente"
@@ -67,6 +67,14 @@ export function ChiSiamo() {
             Pubblicheremo nomi e recapiti dei referenti solo dopo le necessarie
             verifiche e autorizzazioni.
           </p>
+        </Chapter>
+        <Chapter id="nome" title="Il nome">
+          <p>
+            In lametino la <Link href="/vocabolario?voce=lumera">lumera</Link> è
+            la lucerna a olio, quella che si reggeva in mano. Nel segno ha la
+            forma del Bastione di Malta.
+          </p>
+          <p>Fino a dicembre 2026 il sito si chiamava Lamezia Trasparente.</p>
         </Chapter>
         <Chapter id="cosa-fa" title="Cosa fa il portale">
           <ul>

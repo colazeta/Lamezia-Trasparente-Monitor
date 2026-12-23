@@ -55,7 +55,7 @@
   .civic-service-shell { --civic-header: 4rem; }
 }
 .civic-service-shell footer a:focus-visible { outline-color: hsl(var(--primary)); }
-.civic-service-shell footer .civic-identity { font-size: 1.125rem; }
+.civic-service-shell footer .civic-identity { font-size: 1.35rem; }
 
 .civic-title {
   font: 650 clamp(2.15rem, 3.8vw, 3.375rem)/1.07 var(--app-font-sans);
