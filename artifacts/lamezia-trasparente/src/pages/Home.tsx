@@ -26,11 +26,14 @@ import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatEuro } from "./contracts/contractValues";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { PageMeta } from "@/components/seo/PageMeta";
-import { withPublicBasePath } from "@/lib/publicBasePath";
-import { AtlasGroups } from "@/components/atlas/AtlasGroups";
-import panorama from "@/assets/lamezia.svg";
+import { HomeAtlases } from "@/components/home/HomeAtlases";
+import { HomeLandscape } from "@/components/home/HomeLandscape";
+import { usePaused } from "@/components/home/motion/clock";
+import { Reveal, RollingAmount } from "@/components/home/motion/reveal";
+import { useWatchfulEye } from "@/components/home/motion/useWatchfulEye";
 import vocabolario from "@/assets/vocabolario.webp";
 import "./home.css";
+import "./homeMotion.css";
 
 const AccaddeOggi = lazy(() => import("@/components/calendar/AccaddeOggi"));
 const HomeSessions = lazy(() => import("./HomeSessions"));
@@ -97,6 +100,9 @@ const QUICK_LINKS = [
 
 export function Home() {
   const bulletin = useRef<HTMLDivElement>(null);
+  const titleDot = useRef<HTMLElement>(null);
+  const moving = !usePaused();
+  useWatchfulEye(moving);
   useEffect(() => {
     // Cold fragment links arrive before the lazy page. Sessions and contracts
     // can then change the height above the heading independently.
@@ -128,7 +134,7 @@ export function Home() {
     return () => observer.disconnect();
   }, []);
   return (
-    <div className="civic-service-home">
+    <div className="civic-service-home" data-motion={moving || undefined}>
       <PageMeta
         title="Lamezia Trasparente — orientarsi tra decisioni, spesa e amministratori"
         description="Cerca un argomento o esplora sedute del Comune, spesa pubblica, amministratori e proposte civiche. Documenti e fonti per capire la città."
@@ -139,26 +145,12 @@ export function Home() {
         data-tour="home-hero"
         aria-labelledby="home-title"
       >
-        <picture className="home-sky" aria-hidden="true">
-          <source
-            media="(min-width: 52.01rem)"
-            srcSet={withPublicBasePath("/lamezia-incisione.webp")}
-            width={1961}
-            height={802}
-          />
-          <img
-            width={1600}
-            height={300}
-            alt=""
-            src={panorama}
-            fetchPriority="high"
-          />
-        </picture>
+        <HomeLandscape titleDot={titleDot} />
         <div className="civic-wrap">
           <p className="home-kicker">Osservatorio civico indipendente</p>
           <h1 id="home-title">
             Lamezia <span>in chiaro</span>
-            <em>.</em>
+            <em ref={titleDot}>.</em>
           </h1>
           <HomeSearch />
         </div>
@@ -169,7 +161,7 @@ export function Home() {
           <h2 id="home-choices" className="sr-only">
             Oppure scegli da dove partire
           </h2>
-          <div className="civic-service-paths">
+          <Reveal className="civic-service-paths">
             {HOME_PRIMARY_GATEWAYS.map(
               ({ title, description, href, icon: Icon }) => (
                 <Link key={href} href={href}>
@@ -187,10 +179,14 @@ export function Home() {
                 </Link>
               ),
             )}
-          </div>
+          </Reveal>
         </section>
 
-        <nav className="civic-quick-links" aria-label="Atti e dati del Comune">
+        <Reveal
+          as="nav"
+          className="civic-quick-links"
+          aria-label="Atti e dati del Comune"
+        >
           {QUICK_LINKS.map(({ href, label, icon: Icon }) => (
             <Link href={href} key={href}>
               <Icon size={19} aria-hidden="true" />
@@ -201,7 +197,7 @@ export function Home() {
             <Map size={19} aria-hidden="true" />
             Atlanti <ArrowDown size={15} aria-hidden="true" />
           </a>
-        </nav>
+        </Reveal>
 
         <div className="civic-bulletin" ref={bulletin}>
           <Suspense
@@ -226,11 +222,30 @@ export function Home() {
           </span>
           <ArrowRight size={20} aria-hidden />
         </Link>
-        <nav className="home-voc" aria-label="Lingua e tradizioni del Lametino">
+        <Reveal
+          as="nav"
+          className="home-voc"
+          aria-label="Lingua e tradizioni del Lametino"
+        >
           <Link href="/vocabolario" className="home-dictionary">
             <span>
               <strong>Vocabolario <em>lametino</em></strong>
               <span>Come si dice «alto» a Nicastro e a Sambiase?</span>
+              <span className="home-words">
+                <span>
+                  <small>Nicastro</small> <b>atu</b>
+                </span>{" "}
+                <span>
+                  <small>Sambiase</small>{" "}
+                  <b>
+                    <span className="sr-only">autu</span>
+                    <span aria-hidden="true">
+                      a<i>u</i>
+                      <i>tu</i>
+                    </span>
+                  </b>
+                </span>
+              </span>
             </span>
             <img width={1380} height={460} src={vocabolario} loading="lazy" alt="" />
           </Link>
@@ -251,29 +266,11 @@ export function Home() {
               <ArrowRight size={17} aria-hidden />
             </Link>
           </div>
-        </nav>
+        </Reveal>
         <Suspense fallback={null}>
           <AccaddeOggi />
         </Suspense>
-        <nav className="home-atlases" aria-labelledby="atlanti">
-          <h2 id="atlanti" tabIndex={-1}>
-            Gli atlanti di Lamezia
-          </h2>
-          <div>
-            <AtlasGroups>
-              {({ href, title, description, Icon }) => (
-                <Link href={href} key={href}>
-                  <Icon size={24} strokeWidth={1.7} aria-hidden="true" />
-                  <span>
-                    <strong>{title}</strong>
-                    <small>{description}</small>
-                  </span>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-              )}
-            </AtlasGroups>
-          </div>
-        </nav>
+        <HomeAtlases />
         <div className="civic-rail">
           <details className="civic-service-disclosure">
             <summary>
@@ -371,11 +368,13 @@ export function HomeContracts() {
                 {row.stageLabel && <span>{row.stageLabel}</span>}
                 {row.awardAmount != null && row.awardAmount > 0 ? (
                   <span>
-                    Aggiudicazione <b>{formatEuro(row.awardAmount)}</b>
+                    Aggiudicazione{" "}
+                    <RollingAmount>{formatEuro(row.awardAmount)}</RollingAmount>
                   </span>
                 ) : row.tender != null && row.tender > 0 ? (
                   <span>
-                    Valore del lotto <b>{formatEuro(row.tender)}</b>
+                    Valore del lotto{" "}
+                    <RollingAmount>{formatEuro(row.tender)}</RollingAmount>
                   </span>
                 ) : null}
                 <span className={row.stageLabel ? "sr-only" : undefined}>
@@ -415,7 +414,11 @@ const CIVIC_JOURNEYS = [
 
 export function HomeCivicJourneys() {
   return (
-    <section aria-labelledby="home-civic-journeys" className="civic-journeys">
+    <Reveal
+      as="section"
+      aria-labelledby="home-civic-journeys"
+      className="civic-journeys"
+    >
       <h2 id="home-civic-journeys">Segui le questioni della città</h2>
       {CIVIC_JOURNEYS.map(({ href, title, description, icon: Icon }) => (
         <Link key={href} href={href}>
@@ -427,6 +430,6 @@ export function HomeCivicJourneys() {
           <ArrowRight size={17} aria-hidden="true" />
         </Link>
       ))}
-    </section>
+    </Reveal>
   );
 }
