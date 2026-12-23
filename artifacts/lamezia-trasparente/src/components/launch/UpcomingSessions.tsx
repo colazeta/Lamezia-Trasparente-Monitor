@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { CivicDateStamp, civilDayKey } from "@/components/civic/CivicDateStamp";
@@ -83,6 +84,7 @@ export function UpcomingSessions({
   archiveHref = "/convocazioni",
   className = "mt-12",
   compact = false,
+  scene,
 }: {
   records?: readonly CouncilSessionV0[];
   now?: number;
@@ -90,6 +92,8 @@ export function UpcomingSessions({
   archiveHref?: string | null;
   className?: string;
   compact?: boolean;
+  /** Illustration between the heading and the list. */
+  scene?: ReactNode;
 } = {}) {
   const sessions = selectUpcomingHomeSessions(records, now);
   // An empty source result is not a claim that no meeting is scheduled.
@@ -114,14 +118,20 @@ export function UpcomingSessions({
   return (
     <section
       aria-labelledby={headingId}
-      className={`session-upcoming ${className}`}
+      className={`session-upcoming ${scene ? "has-scene " : ""}${className}`}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
+      <div
+        className={
+          scene
+            ? "home-scene-head"
+            : "flex flex-wrap items-baseline justify-between gap-3"
+        }
+      >
         <h2
           id={headingId}
           className="font-display text-2xl font-bold sm:text-3xl"
         >
-          Prossime convocazioni{" "}
+          Prossime {scene ? <em>convocazioni</em> : "convocazioni"}{" "}
           <span className={compact ? "max-sm:sr-only" : undefined}>
             documentate
           </span>
@@ -142,6 +152,7 @@ export function UpcomingSessions({
           </Link>
         ) : null}
       </div>
+      {scene}
       <ul className="mt-4 divide-y divide-border border-y border-border">
         {sessions.map((session) => {
           const noticeId = session.provenance?.noticeId;
