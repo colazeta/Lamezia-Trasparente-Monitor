@@ -2,7 +2,7 @@
 
 > Generato da `architecture/data-domain-registry.v1.json`. Modificare il registro e rieseguire `node scripts/architecture/renderConceptualCatalog.mjs --write`.
 
-Versione 1.1.0; revisione del 2026-10-04. La classificazione non certifica popolamento o completezza.
+Versione 1.2.0; revisione del 2026-12-23. La classificazione non certifica popolamento o completezza.
 
 Leggere prima [il disegno concettuale e le regole di identità](conceptual-schema.md). Per i conteggi effettivi e i limiti: [assessment](conceptual-assessment-2026-09-07.md).
 
@@ -69,54 +69,181 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Corrispondenza di identità | Una decisione storicizzata che collega una identità precedente a un soggetto canonico. | Namespace, tipo e chiave precedente, periodo di validità e decisione; distinto dal soggetto. | local · lt:LegacyIdentityMapping |
 | Scelta di valore di campo | Una scelta documentata di asserzione per un campo, che conserva le alternative e la storia. | Soggetto, campo, asserzione scelta, regola e intervallo; distinta dalla risoluzione dell’identità. | local · lt:FieldValueResolution |
 | Attestazione di localizzazione | Una localizzazione sostenuta da fonte, con ruolo, precisione, confidenza e limite di pubblicazione. | Evento o soggetto, fonte, ruolo e versione; non crea automaticamente un luogo canonico. | local · lt:LocationEvidence |
+| Opera in programma | Un’opera o un lavoro iscritto nella programmazione comunale, prima e indipendentemente dalla sua realizzazione. | CUP e programma che la iscrive; non prova l’avvio dei lavori e non coincide con il progetto finanziato, la gara o il contratto. | local · lt:PlannedPublicWork |
+| Operatore economico | Un’impresa o un altro soggetto che partecipa a una procedura o esegue un contratto, nel ruolo riportato dalla fonte. | Identificativo qualificato, trattato secondo le regole di pubblicazione; il solo nome del fornitore non basta a unire due record. | local · lt:EconomicOperator |
+| Requisito di controllo | La definizione di un punto da osservare nell’attività comunale, con natura e riferimento normativo. | Codice del requisito; non è un esito, un rilievo o un’attestazione di conformità. | local · lt:ControlRequirement |
+| Regolamento | Un testo normativo comunale che resta lo stesso mentre le sue versioni cambiano. | Codice stabile del regolamento; distinto dagli atti che lo approvano o modificano e dai singoli testi. | local · lt:Regulation |
+| Versione di regolamento | Il testo di un regolamento introdotto da un atto, diviso in articoli. | Regolamento, atto che introduce il testo e hash del documento di origine; le differenze si calcolano fra versioni. | local · lt:RegulationVersion |
+| Memoria civica | La scheda documentata di un episodio o di una tradizione legata a un giorno e a un luogo. | ID della scheda; correggere la data non crea una nuova memoria. Distinta dagli atti e dagli eventi LTCEDS. | local · lt:CivicMemory |
+| Tradizione locale | Una festa, un rito, un cibo o un canto d’uso raccontato da una fonte sul Lametino. | ID della tradizione; una fonte ne attesta il racconto, non l’origine, l’antichità o la diffusione. | local · lt:LocalTradition |
+| Testo letterario o di tradizione | Una poesia, un canto, un proverbio, un detto o una leggenda, con area e fonte che li riporta. | ID del testo e fonte; un titolo redazionale non è una chiave e la testata che pubblica non è l’autore. | local · lt:CulturalText |
+| Voce del vocabolario | Una parola del dialetto lametino con significato, forme attestate e fonti. | ID della voce; grafie e varianti locali sono attestazioni della stessa voce, non voci diverse. | local · lt:LexicalEntry |
+| Argomento di grammatica | Una regola o un tratto del dialetto spiegato con esempi attribuiti a una fonte. | ID dell’argomento; l’esempio documenta un uso e non delimita un’area linguistica. | local · lt:GrammarTopic |
+| Appuntamento pubblico | Un evento culturale o cittadino con data, luogo, categoria e fonti controllate. | ID dell’appuntamento; distinto dagli eventi documentati di cronaca e dalle sedute istituzionali. | local · lt:PublicEvent |
+| Periodo storico | Una fase della storia del Lametino, per esempio una dominazione, usata per leggere luoghi e parole. | ID del periodo; gli estremi cronologici sono indicativi e i periodi possono sovrapporsi. | local · lt:HistoricalPeriod |
+| Prodotto del territorio | Un prodotto agricolo o alimentare legato al Lametino, con disciplinare o fonte. | ID del prodotto e denominazione registrata quando esiste; distinto dal piatto o dalla ricetta. | local · lt:LocalProduct |
 
 ## Relazioni e cardinalità
 
 `implemented`: struttura presente per il dominio indicato; `partial`: solo una parte è rappresentata; `target`: collegamento da realizzare. Le cardinalità sono massime, non vincoli di obbligatorietà. Non attestano record popolati. Le FK effettive sono consultabili nell’archivio e nello schema Drizzle.
 
-| Origine | Relazione | Destinazione | Cardinalità | Stato |
-| --- | --- | --- | --- | --- |
-| Fonte | Pubblica versioni informative | Versione informativa | 1:N | partial |
-| Versione informativa | Contiene record originari | Record di fonte | 1:N | implemented |
-| Versione informativa | Conserva i byte acquisiti | Artefatto | N:1 | implemented |
-| Fonte | È verificata da tentativi di acquisizione | Acquisizione | 1:N | implemented |
-| Record di fonte | È riconciliato tramite esiti espliciti; primo perimetro PNRR | Progetto pubblico | N:M | partial |
-| Pubblicazione | Pubblica o richiama atti | Atto amministrativo | N:M | partial |
-| Atto amministrativo | È documentato da risorse e allegati | Documento | N:M | partial |
-| Persona | Assume incarichi nel tempo | Incarico o partecipazione | 1:N | partial |
-| Organizzazione o organo | È il contesto dell'incarico | Incarico o partecipazione | 1:N | partial |
-| Organizzazione o organo | Tiene sedute | Seduta | 1:N | implemented |
-| Seduta | Ha resoconti e documenti | Documento | 1:N | partial |
-| Procedura di affidamento | Contribuisce alla realizzazione di progetti | Progetto pubblico | N:M | target |
-| Indicatore | Definisce valori osservati | Osservazione | 1:N | partial |
-| Versione informativa | Documenta la versione dell'osservazione | Osservazione | 1:N | partial |
-| Evento documentato | È sostenuto da attestazioni | Evidenza di evento | 1:N | implemented |
-| Evento documentato | è localizzato in | Attestazione di localizzazione | N:M | partial |
-| Segnalazione civica | Può alimentare una analisi verificata | Scheda di monitoraggio | N:M | target |
-| Proposta civica | Può richiamare interventi valutati | Valutazione di intervento | N:M | target |
-| Procedura di affidamento | può produrre | Contratto pubblico | 1:N | partial |
-| Indicatore | è misurato da | Serie di osservazioni | 1:N | target |
-| Serie di osservazioni | raccoglie | Osservazione | 1:N | implemented |
-| Luogo | ha rappresentazioni | Rappresentazione geografica | 1:N | partial |
-| Intervento di politica pubblica | è oggetto di | Valutazione di intervento | 1:N | target |
-| Record di fonte | Conserva le asserzioni estratte | Asserzione di fonte | 1:N | implemented |
-| Asserzione di fonte | Documenta le decisioni | Decisione di riconciliazione | 1:N | implemented |
-| Progetto pubblico | È riconosciuto da codici qualificati | Identificatore qualificato | 1:N | implemented |
-| Progetto pubblico | Mantiene scelte e varianti dei campi | Scelta di valore di campo | 1:N | implemented |
-| Procedura di affidamento | Contiene lotti documentati | Lotto di procedura | 1:N | implemented |
-| Lotto di procedura | Può avere contratti documentati | Contratto pubblico | 1:N | implemented |
-| Contratto pubblico | Ha eventi finanziari sostenuti da evidenza | Evento finanziario | 1:N | implemented |
-| Pubblicazione | Conserva versioni acquisite | Versione di pubblicazione | 1:N | implemented |
-| Versione di pubblicazione | Collega atti tramite evidenza della versione | Atto amministrativo | N:M | implemented |
-| Versione di pubblicazione | Collega documenti tramite evidenza della versione | Documento | N:M | implemented |
-| Schema tassonomico | Definisce concetti nella versione dello schema | Classificazione | 1:N | implemented |
-| Record di fonte | Riceve classificazioni o esiti espliciti | Assegnazione di classificazione | 1:N | implemented |
-| Persona | Partecipa a organi per intervalli documentati | Appartenenza istituzionale | 1:N | partial |
-| Organizzazione o organo | Ha partecipazioni storicizzate | Appartenenza istituzionale | 1:N | partial |
-| Fonte | Ha punti di acquisizione qualificati | Endpoint di fonte | 1:N | implemented |
-| Dataset del catalogo | Offre distribuzioni acquisibili | Distribuzione di dataset | 1:N | implemented |
-| Seduta | Ha interventi documentati nei resoconti | Intervento in seduta | 1:N | partial |
-| Persona | Ha espressioni di voto documentate | Voto istituzionale | 1:N | partial |
+| Origine | Relazione | Destinazione | Cardinalità | Stato | Evidenza |
+| --- | --- | --- | --- | --- | --- |
+| Fonte | Pubblica versioni informative | Versione informativa | 1:N | partial | [sourceRegistry.ts](../../lib/db/src/schema/sourceRegistry.ts) |
+| Versione informativa | Contiene record originari | Record di fonte | 1:N | implemented | [sourceRegistry.ts](../../lib/db/src/schema/sourceRegistry.ts) |
+| Versione informativa | Conserva i byte acquisiti | Artefatto | N:1 | implemented | [sourceRegistry.ts](../../lib/db/src/schema/sourceRegistry.ts) |
+| Fonte | È verificata da tentativi di acquisizione | Acquisizione | 1:N | implemented | [sourceRegistry.ts](../../lib/db/src/schema/sourceRegistry.ts) |
+| Record di fonte | È riconciliato tramite esiti espliciti; primo perimetro PNRR | Progetto pubblico | N:M | partial | [assertions.ts](../../lib/db/src/schema/assertions.ts) |
+| Pubblicazione | Pubblica o richiama atti | Atto amministrativo | N:M | partial | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
+| Atto amministrativo | È documentato da risorse e allegati | Documento | N:M | partial | [oversightOpinions.ts](../../lib/db/src/schema/oversightOpinions.ts) |
+| Persona | Assume incarichi nel tempo | Incarico o partecipazione | 1:N | partial | [officials.ts](../../lib/db/src/schema/officials.ts) |
+| Organizzazione o organo | È il contesto dell'incarico | Incarico o partecipazione | 1:N | partial | [organi.ts](../../lib/db/src/schema/organi.ts) |
+| Organizzazione o organo | Tiene sedute | Seduta | 1:N | implemented | [sedute.ts](../../lib/db/src/schema/sedute.ts) |
+| Seduta | Ha resoconti e documenti | Documento | 1:N | partial | [sessionReports.ts](../../lib/db/src/schema/sessionReports.ts) |
+| Procedura di affidamento | Contribuisce alla realizzazione di progetti | Progetto pubblico | N:M | target | — |
+| Opera in programma | Ha lo stesso CUP di un progetto | Progetto pubblico | N:1 | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
+| Opera in programma | È iscritta in uno schema di programma | Documento | N:1 | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
+| Indicatore | Definisce valori osservati | Osservazione | 1:N | partial | [performanceIndicatorValues.ts](../../lib/db/src/schema/performanceIndicatorValues.ts) |
+| Versione informativa | Documenta la versione dell'osservazione | Osservazione | 1:N | partial | [demographics.ts](../../lib/db/src/schema/demographics.ts) |
+| Evento documentato | È sostenuto da attestazioni | Evidenza di evento | 1:N | implemented | [crimeEvents.ts](../../lib/db/src/schema/crimeEvents.ts) |
+| Evento documentato | è localizzato in | Attestazione di localizzazione | N:M | partial | [crimeEvents.ts](../../lib/db/src/schema/crimeEvents.ts) |
+| Segnalazione civica | Può alimentare una analisi verificata | Scheda di monitoraggio | N:M | target | — |
+| Proposta civica | Può richiamare interventi valutati | Valutazione di intervento | N:M | target | — |
+| Procedura di affidamento | può produrre | Contratto pubblico | 1:N | partial | [contracts.ts](../../lib/db/src/schema/contracts.ts) |
+| Indicatore | è misurato da | Serie di osservazioni | 1:N | target | — |
+| Serie di osservazioni | raccoglie | Osservazione | 1:N | implemented | [demographics.ts](../../lib/db/src/schema/demographics.ts) |
+| Luogo | ha rappresentazioni | Rappresentazione geografica | 1:N | partial | [geo-frames.ts](../../lib/civic-atlas/src/geo-frames.ts) |
+| Intervento di politica pubblica | è oggetto di | Valutazione di intervento | 1:N | partial | [evidenceInterventionsArchive.ts](../../artifacts/lamezia-trasparente/src/data/evidenceInterventionsArchive.ts) |
+| Valutazione di intervento | È ordinata per area tematica | Classificazione | N:M | implemented | [evidenceInterventions.ts](../../artifacts/lamezia-trasparente/src/data/evidenceInterventions.ts) |
+| Record di fonte | Conserva le asserzioni estratte | Asserzione di fonte | 1:N | implemented | [assertions.ts](../../lib/db/src/schema/assertions.ts) |
+| Asserzione di fonte | Documenta le decisioni | Decisione di riconciliazione | 1:N | implemented | [assertions.ts](../../lib/db/src/schema/assertions.ts) |
+| Progetto pubblico | È riconosciuto da codici qualificati | Identificatore qualificato | 1:N | implemented | [projects.ts](../../lib/db/src/schema/projects.ts) |
+| Progetto pubblico | Mantiene scelte e varianti dei campi | Scelta di valore di campo | 1:N | implemented | [projects.ts](../../lib/db/src/schema/projects.ts) |
+| Procedura di affidamento | Contiene lotti documentati | Lotto di procedura | 1:N | implemented | [procurementCanonical.ts](../../lib/db/src/schema/procurementCanonical.ts) |
+| Lotto di procedura | Può avere contratti documentati | Contratto pubblico | 1:N | implemented | [procurementCanonical.ts](../../lib/db/src/schema/procurementCanonical.ts) |
+| Contratto pubblico | Ha eventi finanziari sostenuti da evidenza | Evento finanziario | 1:N | implemented | [procurementCanonical.ts](../../lib/db/src/schema/procurementCanonical.ts) |
+| Pubblicazione | Conserva versioni acquisite | Versione di pubblicazione | 1:N | implemented | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
+| Versione di pubblicazione | Collega atti tramite evidenza della versione | Atto amministrativo | N:M | implemented | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
+| Versione di pubblicazione | Collega documenti tramite evidenza della versione | Documento | N:M | implemented | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
+| Schema tassonomico | Definisce concetti nella versione dello schema | Classificazione | 1:N | implemented | [taxonomy.ts](../../lib/db/src/schema/taxonomy.ts) |
+| Record di fonte | Riceve classificazioni o esiti espliciti | Assegnazione di classificazione | 1:N | implemented | [taxonomy.ts](../../lib/db/src/schema/taxonomy.ts) |
+| Persona | Partecipa a organi per intervalli documentati | Appartenenza istituzionale | 1:N | partial | [organi.ts](../../lib/db/src/schema/organi.ts) |
+| Organizzazione o organo | Ha partecipazioni storicizzate | Appartenenza istituzionale | 1:N | partial | [organi.ts](../../lib/db/src/schema/organi.ts) |
+| Fonte | Ha punti di acquisizione qualificati | Endpoint di fonte | 1:N | implemented | [sourceRegistry.ts](../../lib/db/src/schema/sourceRegistry.ts) |
+| Dataset del catalogo | Offre distribuzioni acquisibili | Distribuzione di dataset | 1:N | implemented | [opendataResources.ts](../../lib/db/src/schema/opendataResources.ts) |
+| Seduta | Ha interventi documentati nei resoconti | Intervento in seduta | 1:N | partial | [sessionReports.ts](../../lib/db/src/schema/sessionReports.ts) |
+| Persona | Ha espressioni di voto documentate | Voto istituzionale | 1:N | partial | [officials.ts](../../lib/db/src/schema/officials.ts) |
+| Endpoint di fonte | Restituisce artefatti identificati dai byte | Artefatto | 1:N | implemented | [sourceRegistry.ts](../../lib/db/src/schema/sourceRegistry.ts) |
+| Acquisizione | Può registrare una versione informativa | Versione informativa | N:1 | implemented | [sourceRegistry.ts](../../lib/db/src/schema/sourceRegistry.ts) |
+| Fonte | Ha uno stato operativo osservato | Stato operativo di fonte | 1:N | partial | [feedStatus.ts](../../lib/db/src/schema/feedStatus.ts) |
+| Fonte | Può segnalare cambiamenti da elaborare | Cambiamento rilevato | 1:N | partial | [changeSentinelEvents.ts](../../lib/db/src/schema/changeSentinelEvents.ts) |
+| Fonte | Pubblica dataset nel catalogo | Dataset del catalogo | 1:N | target | — |
+| Distribuzione di dataset | Conserva le versioni acquisite | Versione informativa | 1:N | implemented | [opendataSnapshots.ts](../../lib/db/src/schema/opendataSnapshots.ts) |
+| Serie di osservazioni | È aggiornata da versioni di fonte | Versione informativa | 1:N | implemented | [demographics.ts](../../lib/db/src/schema/demographics.ts) |
+| Decisione di riconciliazione | Indica il soggetto riconosciuto, quando esiste | Identità canonica | N:1 | implemented | [assertions.ts](../../lib/db/src/schema/assertions.ts) |
+| Identità canonica | Conserva i riferimenti ai modelli precedenti | Corrispondenza di identità | 1:N | implemented | [canonicalIdentity.ts](../../lib/db/src/schema/canonicalIdentity.ts) |
+| Identità canonica | Può avere proiezioni pubbliche autorizzate | Proiezione pubblica | 1:N | partial | [civic-snapshot.json](../../data/public/canonical/civic-snapshot.json) |
+| Identificatore qualificato | È attestato da un’asserzione di fonte | Asserzione di fonte | N:1 | implemented | [projects.ts](../../lib/db/src/schema/projects.ts) |
+| Scelta di valore di campo | Sceglie un’asserzione e conserva le alternative | Asserzione di fonte | N:1 | implemented | [projects.ts](../../lib/db/src/schema/projects.ts) |
+| Relazione documentata | Unisce soggetti riconosciuti | Identità canonica | N:M | partial | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
+| Relazione documentata | È sostenuta da un’asserzione di fonte | Asserzione di fonte | N:1 | partial | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
+| Assegnazione di classificazione | Assegna un concetto, quando la classificazione riesce | Classificazione | N:1 | implemented | [taxonomy.ts](../../lib/db/src/schema/taxonomy.ts) |
+| Persona | Riceve mandati nel tempo | Mandato istituzionale | 1:N | partial | [officials.ts](../../lib/db/src/schema/officials.ts) |
+| Organizzazione o organo | È il contesto che conferisce il mandato | Mandato istituzionale | 1:N | target | — |
+| Mandato istituzionale | Riguarda un incarico definito | Incarico o partecipazione | N:1 | partial | [officials.ts](../../lib/db/src/schema/officials.ts) |
+| Mandato istituzionale | È attestato da documenti istituzionali | Documento | N:M | partial | [periodi.ts](../../artifacts/lamezia-trasparente/src/lib/presidi/periodi.ts) |
+| Mandato istituzionale | Porta proposte di programma | Proposta civica | 1:N | partial | [programmaMandato.ts](../../artifacts/lamezia-trasparente/src/data/programmaMandato.ts) |
+| Appartenenza istituzionale | È svolta in un ruolo | Incarico o partecipazione | N:1 | partial | [organi.ts](../../lib/db/src/schema/organi.ts) |
+| Persona | Ha attività istituzionali documentate | Attività istituzionale | 1:N | implemented | [officials.ts](../../lib/db/src/schema/officials.ts) |
+| Seduta | È l’occasione di voti documentati | Voto istituzionale | 1:N | partial | [officials.ts](../../lib/db/src/schema/officials.ts) |
+| Voto istituzionale | Si riferisce a un atto pubblicato | Pubblicazione | N:1 | implemented | [officials.ts](../../lib/db/src/schema/officials.ts) |
+| Seduta | È resa nota da una pubblicazione | Pubblicazione | 1:1 | implemented | [sedute.ts](../../lib/db/src/schema/sedute.ts) |
+| Seduta | Ha atti collegati da convocazioni e documenti | Atto amministrativo | N:M | partial | [civic-sessions.ts](../../artifacts/lamezia-trasparente/scripts/civic-sessions.ts) |
+| Intervento in seduta | È riportato in un resoconto | Documento | N:1 | implemented | [sessionReports.ts](../../lib/db/src/schema/sessionReports.ts) |
+| Organizzazione o organo | Adotta atti | Atto amministrativo | 1:N | partial | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
+| Atto amministrativo | È ordinato per tema civico | Classificazione | N:1 | partial | [acts.ts](../../lib/db/src/schema/acts.ts) |
+| Atto amministrativo | Riguarda progetti identificati dal CUP | Progetto pubblico | N:M | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
+| Atto amministrativo | Riguarda contratti identificati dal CIG | Contratto pubblico | N:M | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
+| Regolamento | Cambia attraverso versioni | Versione di regolamento | 1:N | target | — |
+| Atto amministrativo | Introduce il testo di una versione | Versione di regolamento | 1:N | target | — |
+| Versione di regolamento | È letta da un documento ufficiale | Documento | N:1 | target | — |
+| Organizzazione o organo | Conduce procedure di affidamento | Procedura di affidamento | 1:N | partial | [procurementCanonical.ts](../../lib/db/src/schema/procurementCanonical.ts) |
+| Contratto pubblico | È eseguito da un operatore economico | Operatore economico | N:M | partial | [contracts.ts](../../lib/db/src/schema/contracts.ts) |
+| Contratto pubblico | Riguarda progetti identificati dal CUP | Progetto pubblico | N:M | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
+| Contratto pubblico | È ordinato per tema civico | Classificazione | N:1 | partial | [contracts.ts](../../lib/db/src/schema/contracts.ts) |
+| Record di fonte | Può contenere menzioni di appalto da verificare | Menzione di appalto | 1:N | implemented | [procurementCanonical.ts](../../lib/db/src/schema/procurementCanonical.ts) |
+| Organizzazione o organo | Pubblica bandi e avvisi | Bando o avviso | 1:N | partial | [bandi.ts](../../lib/db/src/schema/bandi.ts) |
+| Bando o avviso | Ha riscontri di partecipazione in progetti | Progetto pubblico | N:M | partial | [bandoMatches.ts](../../lib/db/src/schema/bandoMatches.ts) |
+| Bando o avviso | Ha riscontri di partecipazione in pubblicazioni | Pubblicazione | N:M | partial | [bandoMatches.ts](../../lib/db/src/schema/bandoMatches.ts) |
+| Atto amministrativo | Richiama luoghi, senza provarne l’attuazione | Luogo | N:M | partial | [jsonld.ts](../../lib/civic-atlas/src/jsonld.ts) |
+| Progetto pubblico | Si riferisce a luoghi | Luogo | N:M | partial | [jsonld.ts](../../lib/civic-atlas/src/jsonld.ts) |
+| Opera in programma | Si riferisce a luoghi | Luogo | N:M | partial | [jsonld.ts](../../lib/civic-atlas/src/jsonld.ts) |
+| Contratto pubblico | Si riferisce a luoghi | Luogo | N:M | partial | [jsonld.ts](../../lib/civic-atlas/src/jsonld.ts) |
+| Seduta | Richiama luoghi nei punti all’ordine del giorno | Luogo | N:M | partial | [civic-sessions.ts](../../artifacts/lamezia-trasparente/scripts/civic-sessions.ts) |
+| Proposta civica | Riguarda luoghi o aree | Luogo | N:M | partial | [proposalGeographyCore.ts](../../artifacts/lamezia-trasparente/src/data/proposalGeographyCore.ts) |
+| Proposta civica | Ha riscontri in atti, senza provarne l’attuazione | Atto amministrativo | N:M | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
+| Segnalazione civica | Si riferisce a luoghi | Luogo | N:M | partial | [jsonld.ts](../../lib/civic-atlas/src/jsonld.ts) |
+| Osservazione | È misurata in un territorio | Luogo | N:1 | partial | [population.ts](../../lib/civic-atlas/src/population.ts) |
+| Attestazione di localizzazione | Indica un luogo con precisione dichiarata | Luogo | N:1 | partial | [jsonld.ts](../../lib/civic-atlas/src/jsonld.ts) |
+| Bene | Si trova in un luogo, pubblicato solo se autorizzato | Luogo | N:1 | partial | [confiscatedAssets.ts](../../lib/db/src/schema/confiscatedAssets.ts) |
+| Bene | È destinatario di provvedimenti distinti nel tempo | Atto amministrativo | N:M | partial | [beni_confiscati_lamezia_pilot.json](../../data/curated/territorio/beni_confiscati_lamezia_pilot.json) |
+| Bene | Ha interventi identificati dal CUP | Progetto pubblico | N:M | partial | [beni_confiscati_lamezia_pilot.json](../../data/curated/territorio/beni_confiscati_lamezia_pilot.json) |
+| Raggruppamento documentato | Raggruppa eventi con criterio documentato | Evento documentato | N:M | implemented | [crimeEvents.ts](../../lib/db/src/schema/crimeEvents.ts) |
+| Raggruppamento documentato | È sostenuto da fonti | Evidenza di evento | N:M | implemented | [crimeEvents.ts](../../lib/db/src/schema/crimeEvents.ts) |
+| Evento documentato | È pubblicato solo come proiezione minimizzata | Proiezione pubblica | 1:1 | implemented | [crimeEvents.ts](../../lib/db/src/schema/crimeEvents.ts) |
+| Attestazione di localizzazione | È sostenuta da una fonte | Evidenza di evento | N:1 | implemented | [crimeEvents.ts](../../lib/db/src/schema/crimeEvents.ts) |
+| Evidenza di evento | Proviene da una fonte del registro comune | Fonte | N:1 | target | — |
+| Indicatore | Appartiene a una categoria | Classificazione | N:1 | implemented | [performanceIndicators.ts](../../lib/db/src/schema/performanceIndicators.ts) |
+| Richiesta di accesso | Può riguardare un progetto | Progetto pubblico | N:1 | implemented | [accessoCivico.ts](../../lib/db/src/schema/accessoCivico.ts) |
+| Richiesta di accesso | È ordinata per tema civico | Classificazione | N:1 | implemented | [accessoCivico.ts](../../lib/db/src/schema/accessoCivico.ts) |
+| Richiesta di accesso | È rivolta a un ente | Organizzazione o organo | N:1 | partial | [accessoCivico.ts](../../lib/db/src/schema/accessoCivico.ts) |
+| Scheda di monitoraggio | Può analizzare un contratto | Contratto pubblico | N:1 | implemented | [monitoringReports.ts](../../lib/db/src/schema/monitoringReports.ts) |
+| Scheda di monitoraggio | Può analizzare un progetto | Progetto pubblico | N:1 | implemented | [monitoringReports.ts](../../lib/db/src/schema/monitoringReports.ts) |
+| Scheda di monitoraggio | Si colloca in un mandato solo se la data è certa | Mandato istituzionale | N:1 | partial | [attribuzione.ts](../../artifacts/lamezia-trasparente/src/lib/presidi/attribuzione.ts) |
+| Requisito di controllo | È verificato in schede di monitoraggio | Scheda di monitoraggio | 1:N | partial | [verifiche.ts](../../artifacts/lamezia-trasparente/src/lib/presidi/verifiche.ts) |
+| Requisito di controllo | Appartiene a una funzione comunale | Classificazione | N:1 | implemented | [tipi.ts](../../artifacts/lamezia-trasparente/src/lib/presidi/tipi.ts) |
+| Memoria civica | Ricorda luoghi | Luogo | N:M | partial | [civic-archives.ts](../../artifacts/lamezia-trasparente/scripts/civic-archives.ts) |
+| Memoria civica | È ordinata per tema del calendario | Classificazione | N:1 | implemented | [calendario.json](../../artifacts/lamezia-trasparente/src/data/calendario.json) |
+| Tradizione locale | È ricordata nel calendario civico | Memoria civica | N:M | implemented | [natale.ts](../../artifacts/lamezia-trasparente/src/data/natale.ts) |
+| Tradizione locale | Ha parole nel vocabolario | Voce del vocabolario | N:M | implemented | [natale.ts](../../artifacts/lamezia-trasparente/src/data/natale.ts) |
+| Tradizione locale | È raccontata in versi e canti | Testo letterario o di tradizione | N:M | implemented | [natale.ts](../../artifacts/lamezia-trasparente/src/data/natale.ts) |
+| Tradizione locale | Si ritrova in appuntamenti pubblici | Appuntamento pubblico | N:M | implemented | [natale.ts](../../artifacts/lamezia-trasparente/src/data/natale.ts) |
+| Testo letterario o di tradizione | Usa voci del vocabolario | Voce del vocabolario | N:M | implemented | [vocabolario.ts](../../artifacts/lamezia-trasparente/src/data/vocabolario.ts) |
+| Testo letterario o di tradizione | È attestato in un’area | Luogo | N:1 | partial | [leggende.ts](../../artifacts/lamezia-trasparente/src/data/leggende.ts) |
+| Testo letterario o di tradizione | Può avere una firma da riconciliare | Persona | N:M | target | — |
+| Voce del vocabolario | Ha forme attestate in un’area | Luogo | N:M | partial | [vocabolario.ts](../../artifacts/lamezia-trasparente/src/data/vocabolario.ts) |
+| Voce del vocabolario | Può conservare la traccia di un periodo | Periodo storico | N:M | target | — |
+| Argomento di grammatica | È illustrato da voci del vocabolario | Voce del vocabolario | N:M | target | — |
+| Argomento di grammatica | Ha esempi attribuiti a un’area | Luogo | N:M | partial | [grammatica.json](../../artifacts/lamezia-trasparente/src/data/grammatica.json) |
+| Appuntamento pubblico | Si svolge in un luogo | Luogo | N:1 | partial | [civic-archives.ts](../../artifacts/lamezia-trasparente/scripts/civic-archives.ts) |
+| Appuntamento pubblico | È ordinato per categoria | Classificazione | N:1 | partial | [vivere.json](../../artifacts/lamezia-trasparente/src/data/vivere.json) |
+| Luogo | Conserva tracce di un periodo | Periodo storico | N:M | target | — |
+| Prodotto del territorio | È prodotto in un territorio | Luogo | N:M | target | — |
+| Prodotto del territorio | È descritto da un disciplinare | Documento | N:M | target | — |
+
+## Moduli collegati
+
+Un modulo conserva le proprie definizioni. Il registro indica a quale concetto appartiene ogni classe.
+
+### Luoghi di Lamezia
+
+Fonte unica dei tipi di luogo e dei legami fra luoghi. Il registro li collega ai concetti generali senza ridefinirli. Definizioni: [territory.ttl](../../artifacts/lamezia-trasparente/public/semantic/territory.ttl). Metodo e fonti: [street-neighbourhood-ontology.md](../../docs/geo/street-neighbourhood-ontology.md).
+
+| Classe | Concetto |
+| --- | --- |
+| `lt:Municipality` | Luogo |
+| `lt:Neighbourhood` | Luogo |
+| `lt:StatisticalLocality` | Luogo |
+| `lt:CensusSection` | Luogo |
+| `lt:CadastralSection` | Luogo |
+| `lt:CadastralSheet` | Luogo |
+| `lt:RegisteredOdonym` | Luogo |
+| `lt:Street` | Luogo |
+| `lt:Building` | Luogo |
+| `lt:NamedArea` | Luogo |
+| `lt:PlaceRelation` | Relazione documentata |
+| `lt:StreetAreaAssociation` | Relazione documentata |
+| `lt:ArchiveReference` | Relazione documentata |
 
 ## Modello logico: tabelle per dominio
 
@@ -317,41 +444,41 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | --- | --- | --- | --- | --- | --- | --- |
 | Albo e delibere | Pubblicazione, Atto amministrativo, Documento | `/albo`, `/albo/:id`, `/delibere` | files_with_snapshot_ledger | publications, acts, source_records | local | Le due raccolte sono archiviate nel registro fonte; le tabelle degli atti restano un percorso da riconciliare. |
 | Atti fondamentali e pareri | Atto amministrativo, Documento | `/atti-fondamentali`, `/pareri`, `/pareri/:id` | api_and_files | fundamental_acts, oversight_opinions, oversight_opinion_documents | local | La selezione editoriale non costituisce una nuova identità dell'atto. |
-| Contratti e incarichi | Procedura di affidamento, Contratto pubblico | `/contratti`, `/contratti/:id`, `/incarichimetro` | api_and_files | contracts, source_records | local | La proiezione pubblica da atti non equivale a un contratto canonico o alla copertura completa ANAC. |
-| Progetti PNRR | Progetto pubblico | `/pnrr`, `/pnrr/:cup` | files_with_domain_projection | attuazione_pnrr_projects, italiadomani_projects, source_records, project_projects, project_identifiers, project_field_resolutions, core_assertions, core_resolution_outcomes | local | Persistono i record della fonte comunale; manca l'identità progetto condivisa tra tutte le fonti. |
-| Persone e organi | Persona, Organizzazione o organo, Incarico o partecipazione | `/organi`, `/organi/:slug`, `/amministratori`, `/amministratori/:id` | api_and_files | officials, organi, organi_members | local | I profili statici alimentano il sito anche quando le tabelle sono vuote; cariche e persone vanno riconciliate. |
+| Contratti e incarichi | Procedura di affidamento, Contratto pubblico, Operatore economico | `/contratti`, `/contratti/:id`, `/incarichimetro` | api_and_files | contracts, source_records | local | La proiezione pubblica da atti non equivale a un contratto canonico o alla copertura completa ANAC. |
+| Progetti PNRR | Progetto pubblico, Opera in programma | `/pnrr`, `/pnrr/:cup` | files_with_domain_projection | attuazione_pnrr_projects, italiadomani_projects, source_records, project_projects, project_identifiers, project_field_resolutions, core_assertions, core_resolution_outcomes | local | Persistono i record della fonte comunale; manca l'identità progetto condivisa tra tutte le fonti. |
+| Persone e organi | Persona, Organizzazione o organo, Incarico o partecipazione, Mandato istituzionale | `/organi`, `/organi/:slug`, `/amministratori`, `/amministratori/:id` | api_and_files | officials, organi, organi_members | local | I profili statici alimentano il sito anche quando le tabelle sono vuote; cariche e persone vanno riconciliate. |
 | Sedute | Seduta, Documento, Incarico o partecipazione | `/convocazioni`, `/convocazioni/:id`, `/archivio-sedute` | api_and_files | sedute, session_reports, session_interventions, official_votes | local | La convocazione è distinta dallo svolgimento. Le tabelle storiche di resoconti, interventi e voti restano escluse dalla lettura pubblica. L’archivio riceve solo estratti firmati e a scadenza. Originali e decisioni restano locali. La dimostrazione è sintetica. |
 | Performance | Indicatore, Osservazione, Serie di osservazioni | `/performance`, `/performance/:id`, `/performance/confronta` | api_and_files | performance_categories, performance_indicators, performance_indicator_values | local | Gli obiettivi curati nei file non sono automaticamente valori importati negli indicatori. |
 | Capacità e programma comunale | Scheda di monitoraggio, Proposta civica | `/macchina-comunale`, `/promessometro` | files | — | local | Dati e dimostrazioni richiedono un modello per obiettivi, impegni, evidenze ed esiti; non diventano giudizi individuali. |
 | Catalogo e serie open data | Fonte, Indicatore, Osservazione, Serie di osservazioni | `/opendata`, `/opendata/:id` | api_and_files | opendata_datasets, opendata_resources, opendata_snapshots, demographic_series, demographic_releases, demographic_observations | local | Traffico aereo, clima, demografia, famiglie e residenti stranieri sono distribuiti da file; lo schema DB non prova l'importazione dei valori. |
-| Atlante territoriale | Luogo, Osservazione, Rappresentazione geografica | `/atlante-territoriale` | files | — | local | Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica. |
+| Atlante territoriale | Luogo, Osservazione, Rappresentazione geografica, Relazione documentata, Attestazione di localizzazione | `/atlante-territoriale` | files | — | local | Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica. |
 | Atlante elettorale | Luogo, Osservazione, Rappresentazione geografica | `/atlante-elettorale` | files | — | local | Scrutinio ufficioso per sezione. I 77 ambiti stimati sono distinti dai confini ufficiali e dalle sedi. La sezione ospedaliera 78 ha solo dati di voto. |
-| Vivere Lamezia | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/vivere-lamezia` | files | — | local | Agenda degli eventi locali per giorno, luogo e categoria. Rinvii alle fonti e data di controllo per appuntamento. Copertura parziale. |
-| Natale lametino | Contenuto redazionale, Classificazione, Documento, Fonte | `/natale` | files | — | partial | Feste, cibi e canti di Natale con rinvii alla stampa locale. Raccolta parziale, controllata il 23 dicembre 2026. |
-| Vocabolario lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/vocabolario` | files | — | partial | Parole e testi con attestazioni per area e rinvii alle fonti. Copertura parziale. Le varianti documentate non delimitano aree linguistiche. |
-| Leggende del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/leggende` | files | — | partial | Miti e leggende con fonti e riferimenti territoriali indicativi. |
-| Grammatica del lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/grammatica` | files | — | partial | Corso parziale con esempi dialettali attribuiti alle fonti, esercizi e varianti locali. |
-| Le poesie del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/poesie` | files | — | partial | Antologia dialettale parziale. Le schede distinguono firme, titoli redazionali e fonti dei versi. |
-| Calendario civico lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/calendario-civico` | files | — | local | Memorie datate e tradizioni documentate, con rinvii a fonti, fotografie, temi e località. Copertura storica parziale. |
+| Vivere Lamezia | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Appuntamento pubblico | `/vivere-lamezia` | files | — | local | Agenda degli eventi locali per giorno, luogo e categoria. Rinvii alle fonti e data di controllo per appuntamento. Copertura parziale. |
+| Natale lametino | Contenuto redazionale, Classificazione, Documento, Fonte, Tradizione locale, Voce del vocabolario, Testo letterario o di tradizione | `/natale` | files | — | partial | Feste, cibi e canti di Natale con rinvii alla stampa locale. Raccolta parziale, controllata il 23 dicembre 2026. |
+| Vocabolario lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Voce del vocabolario, Testo letterario o di tradizione | `/vocabolario` | files | — | partial | Parole e testi con attestazioni per area e rinvii alle fonti. Copertura parziale. Le varianti documentate non delimitano aree linguistiche. |
+| Leggende del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Testo letterario o di tradizione | `/leggende` | files | — | partial | Miti e leggende con fonti e riferimenti territoriali indicativi. |
+| Grammatica del lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Argomento di grammatica | `/grammatica` | files | — | partial | Corso parziale con esempi dialettali attribuiti alle fonti, esercizi e varianti locali. |
+| Le poesie del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Testo letterario o di tradizione, Voce del vocabolario | `/poesie` | files | — | partial | Antologia dialettale parziale. Le schede distinguono firme, titoli redazionali e fonti dei versi. |
+| Calendario civico lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Memoria civica | `/calendario-civico` | files | — | local | Memorie datate e tradizioni documentate, con rinvii a fonti, fotografie, temi e località. Copertura storica parziale. |
 | Lamezia di notte | Luogo, Osservazione, Rappresentazione geografica | `/atlante-notturno` | files | — | local | Confronto sperimentale fra radianza VIIRS e traffico stimato. I 30 tratti sono priorità di sopralluogo. Servono conteggi serali e misure sulla carreggiata. |
 | Atlante della mobilità | Luogo, Osservazione, Rappresentazione geografica | `/atlante-mobilita` | files | — | partial | Schema delle 18 linee e isocrone sperimentali a piedi e in autobus. Le posizioni delle fermate sono parziali. La stima riguarda i residenti nelle zone raggiungibili. |
 | Lamezia ciclabile | Luogo, Osservazione, Rappresentazione geografica | `/lamezia-ciclabile` | files | — | local | Piste OSM, proposte e pendenze. Accessibilità stimata su rete verso i servizi e confronto con i chilometri stradali ACI. |
 | Beni confiscati | Bene, Luogo, Rappresentazione geografica | `/beni-confiscati`, `/beni-confiscati/:slug` | api_and_files | confiscated_assets | local | Il bene, il provvedimento e lo stato di riuso vanno separati mantenendo fonti e limiti di localizzazione. |
 | Legalità ed eventi documentati | Evento documentato, Evidenza di evento, Raggruppamento documentato | `/legalita`, `/legalita/timeline` | api_and_files | crime_events, crime_sources, crime_event_sources, crime_public_events, legality_areas, legality_requirements | local | LTCEDS esiste nel backend; il profilo RDF pubblico non ne copre ancora il modello. Eventi registrati non significa eventi approvati per la pubblicazione. |
 | Cronaca di Lamezia | Contenuto redazionale, Evento documentato, Classificazione, Documento, Fonte | `/cronaca` | files | — | partial | Rassegna per episodio con classificazione di ricerca. Fonti giornalistiche, copertura parziale e nessuna geometria pubblica. |
-| Trame Festival | Proposta civica, Persona, Documento | `/legalita/trame-festival` | files | — | local | Programmi, persone, video, trascrizioni e schede curate restano fuori dalle tabelle applicative. |
+| Trame Festival | Proposta civica, Persona, Documento, Appuntamento pubblico | `/legalita/trame-festival` | files | — | local | Programmi, persone, video, trascrizioni e schede curate restano fuori dalle tabelle applicative. |
 | Proposte civiche | Proposta civica | `/proposte-civiche`, `/archivio-proposte` | files | — | local | Esiste una classificazione PA nelle proposte; non va confusa con un'entità proposta persistita o un export RDF di tutte le schede. |
 | Interventi locali valutati | Valutazione di intervento, Intervento di politica pubblica | `/interventi-locali`, `/interventi-locali/:id` | files | — | local | Interventi, studi, risultati e limiti sono nei file TypeScript; modello e importazione DB ancora assenti. |
-| Presìdi comunali | Scheda di monitoraggio, Indicatore, Osservazione, Evidenza di evento, Valutazione di intervento | `/presidi` | files | — | local | La raccolta distingue gli indicatori, le fonti pubbliche e le verifiche di singoli requisiti con riesame redazionale. |
+| Presìdi comunali | Scheda di monitoraggio, Indicatore, Osservazione, Evidenza di evento, Valutazione di intervento, Requisito di controllo | `/presidi` | files | — | local | La raccolta distingue gli indicatori, le fonti pubbliche e le verifiche di singoli requisiti con riesame redazionale. |
 | Segnalazioni e monitoraggio | Segnalazione civica, Scheda di monitoraggio | `/monitoraggio`, `/monitoraggio/nuovo`, `/monitoraggio/:id`, `/criticita-pubbliche`, `/segnalazioni` | api_and_files | reports, monitoring_reports | local | Segnalazione e analisi curata hanno responsabilità distinte; le due route di segnalazione non rappresentano due entità. |
 | Accesso civico | Richiesta di accesso | `/accesso-civico` | api | accesso_civico_requests | local | La richiesta è un procedimento con esiti, non un documento generico o un fatto verificato. |
 | Bandi (percorsi precedenti) | Bando o avviso | `/bandi`, `/bandi/:slug` | redirect | bandi, bando_matches | local | Le route reindirizzano; le tabelle restano nello schema. La presenza della route non prova una raccolta attiva. |
-| Temi e domande | Classificazione, Contenuto redazionale | `/temi`, `/temi/:id`, `/domande` | api_and_files | themes, categories, questions, theme_documents, theme_posts | local | Temi e categorie sono faccette editoriali, non nuove entità per ogni documento classificato. |
+| Temi e domande | Classificazione, Contenuto redazionale, Luogo, Relazione documentata | `/temi`, `/temi/:id`, `/domande` | api_and_files | themes, categories, questions, theme_documents, theme_posts | local | Temi e categorie sono faccette editoriali, non nuove entità per ogni documento classificato. |
 | Fonti e stato operativo | Fonte, Acquisizione | `/fonti-dati`, `/stato-monitoraggio`, `/feeds` | api_and_files | feed_status, source_acquisition_runs | local | Metadati di stato e acquisizioni hanno significati diversi; un workflow riuscito non certifica la copertura della fonte. |
 | Statistiche del servizio | Stato applicativo | `/statistiche` | api | shares, themes, publications | outside | Conteggi e attività del sito appartengono all'uso del servizio, non alle serie statistiche sulla città. |
 | Iscrizioni | Stato applicativo | `/iscrizioni` | api | theme_followers | outside | Preferenze e iscrizioni sono stato applicativo riservato. |
 | Orientamento, metodo e progetto | Contenuto redazionale | `/`, `/metodologia`, `/guida`, `/note-legali`, `/chi-siamo`, `/contatti`, `/roadmap` | editorial | — | outside | Pagine di orientamento e regole di lettura; non richiedono un'entità civica per ogni blocco di testo. |
-| Sviluppatori e profilo semantico | Fonte, Classificazione | `/sviluppatori`, `/semantic/` | editorial | — | local | Profilo RDF 1.3.0: tutti i concetti civici del registro hanno una classe locale. La copertura concettuale non certifica popolamento, export RDF completo o autorizzazione alla pubblicazione. |
+| Sviluppatori e profilo semantico | Fonte, Classificazione | `/sviluppatori`, `/semantic/` | editorial | — | local | Profilo RDF 1.4.0: tutti i concetti civici del registro hanno una classe locale e almeno un legame che li unisce al resto del modello. La copertura concettuale non certifica popolamento, export RDF completo o autorizzazione alla pubblicazione. |
 | Archivio e redazione | Stato applicativo, Contenuto redazionale | `/admin`, `/admin/*`, `/admin/database`, `/redazione`, `/redazione/*` | api | page_blocks, site_strings, helper_overrides | outside | Interfacce riservate; la classificazione del catalogo non amplia i permessi di lettura. |
 
 ## Evidenze di implementazione
