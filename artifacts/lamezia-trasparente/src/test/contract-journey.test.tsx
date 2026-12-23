@@ -278,23 +278,21 @@ describe("Contract observation register", () => {
     expect(new URLSearchParams(location.search).get("src")).toBe("home");
   });
 
-  it("opens a shared chart and restores its metric and range after switching views", () => {
+  it("opens the award routes from an old chart link and keeps the other filters", () => {
     list("grafico=it&fascia=10&soglia=140000&tipo=lavori");
     const views = within(
       screen.getByRole("group", { name: "Vista contratti" }),
     );
     expect(
-      views.getByRole("button", { name: "Importi e soglie" }),
+      views.getByRole("button", { name: "Con o senza gara" }),
     ).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(views.getByRole("button", { name: "Spese e fasi" }));
     expect(screen.getByText("Categorie di spesa")).toBeVisible();
-    fireEvent.click(views.getByRole("button", { name: "Importi e soglie" }));
-    expect(
-      screen.getByRole("button", { name: "Affidamento diretto" }),
-    ).toHaveAttribute("aria-pressed", "true");
-    expect(new URLSearchParams(location.search)).toEqual(
-      new URLSearchParams("grafico=it&fascia=10&soglia=140000&tipo=lavori"),
-    );
+    expect(location.search).toBe("?tipo=lavori&vista=spese");
+    fireEvent.click(views.getByRole("button", { name: "Con o senza gara" }));
+    expect(location.search).toBe("?tipo=lavori&vista=gara");
+    fireEvent.click(views.getByRole("button", { name: "Elenco" }));
+    expect(location.search).toBe("?tipo=lavori");
   });
 
   it("filters the register from a signal card and marks the row in plain words", () => {

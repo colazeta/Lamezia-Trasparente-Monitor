@@ -60,6 +60,7 @@ export function contractEvidence(
       operator: ref?.suppliers?.length === 1 && ref.suppliers[0].solo ? ref.suppliers[0].key : undefined,
       ...timing(j),
       excluded: j.withheld || isCancelled(j),
+      cancelled: ref?.cancelled,
     };
   });
 }

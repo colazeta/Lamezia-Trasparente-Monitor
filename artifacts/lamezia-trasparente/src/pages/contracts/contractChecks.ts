@@ -10,6 +10,7 @@ export type Evidence = {
   bidders?: number;
   issues?: string[];
   excluded?: boolean;
+  cancelled?: boolean;
   procedureOutcome?: string | null;
   tenderId?: string;
   framework?: string;
@@ -65,16 +66,23 @@ export const revocation = (r: Evidence) =>
     ? "Esito della procedura: " + r.procedureOutcome + ". Lo stato del CIG è distinto."
     : undefined;
 
+const distinct = (input: Evidence[]) => [...new Map(input.map(r => [r.cig, r])).values()];
+export const usable = (input: Evidence[]) =>
+  distinct(input).filter(r => !revocation(r) && !r.excluded && !r.issues?.length);
+// La stessa base per il segnale «limite» e per il grafico della vista «Con o senza gara».
+export const ordinaryDirect = (clean: Evidence[]) =>
+  clean.filter(r => direct(r) && !r.framework && r.ordinary && r.type && r.total && r.total > 0 &&
+    (r.day ?? "") >= "2023-07-01");
+
 export function analyseContracts(input: Evidence[], visible: Set<number>) {
-  const all = [...new Map(input.map(r => [r.cig, r])).values()];
-  const clean = all.filter(r => !revocation(r) && !r.excluded && !r.issues?.length);
+  const all = distinct(input);
+  const clean = usable(input);
   const projects = clean.filter(r => direct(r) && !r.framework && r.tenderId &&
     /^[A-Z0-9]{15}$/.test(r.cup || "") && Number.isFinite(day(r)));
   const lots = clean.filter(r => !r.framework && group(r) && r.lot && r.lot > 0 && Number.isFinite(r.lot));
   const competitive = clean.filter(r => /^procedura (?:aperta|ristretta|negoziata)/i.test(r.procedure ?? "") &&
     Number.isInteger(r.bidders) && (r.bidders ?? 0) > 0);
-  const limited = clean.filter(r => direct(r) && !r.framework && r.ordinary && r.type && r.total && r.total > 0 &&
-    (r.day ?? "") >= "2023-07-01");
+  const limited = ordinaryDirect(clean);
   const suppliers = clean.filter(r => direct(r) && !r.framework && r.operator && r.tenderId && division(r) &&
     (r.award ?? 0) >= 5000 && Number.isFinite(awardedOn(r)));
   const tenders = clean.filter(r => /^procedura aperta/i.test(r.procedure ?? "") && offerDays(r) > 0);

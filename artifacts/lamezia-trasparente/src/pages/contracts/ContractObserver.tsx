@@ -1,3 +1,4 @@
+import { isRoute, routes } from "@/lib/contractRoute";
 import { useRef, useState } from "react";
 import {
   BookOpen,
@@ -144,13 +145,19 @@ export function ObservationSelection({
   stage,
   selected,
   signal,
+  route,
   update,
 }: Pick<Props, "category" | "stage" | "selected"> & {
   signal: string;
-  update: (key: "categoria" | "stato" | "fase" | "segnale", value: string) => void;
+  route: string;
+  update: (
+    key: "categoria" | "stato" | "fase" | "segnale" | "modalita",
+    value: string,
+  ) => void;
 }) {
   const chips = [
     { name: "segnale", label: signalFilterLabel(signal) },
+    { name: "modalita", label: isRoute(route) ? routes[route].label : undefined },
     { name: "categoria", label: spendingLabels[category as SpendingKey] },
     { name: "stato", label: stageLabels[stage as Stage] },
     { name: "fase", label: isFilter(selected) ? filters[selected] : undefined },

@@ -8,12 +8,12 @@ import {
 } from "@workspace/api-client-react";
 import {
   ArrowUpRight,
-  ChartColumnIncreasing,
   ChartNoAxesGantt,
   ChevronDown,
   Download,
   List,
   MapPin,
+  Scale,
   Search,
   SlidersHorizontal,
   X,
@@ -31,13 +31,14 @@ import {
   procedureName,
   typeLabels,
 } from "@/lib/contractProcess";
+import { routeOf } from "@/lib/contractRoute";
 import { spendingLabels } from "@/lib/contractSpending";
 import { contractFlags, signalCounts } from "./contractFlags";
 import { ContractPulse } from "./ContractPulse";
 import { SignalPanel } from "./ContractSignals";
 import { contractsCsv, downloadCsv } from "./contractsCsv";
 import { isSignalFilter, matchesSignal } from "./signalGuide";
-import { ContractDistribution } from "./ContractDistribution";
+import { ContractRoutes } from "./ContractRoutes";
 import {
   ContractObserver,
   ObservationSelection,
@@ -87,20 +88,19 @@ const MISSING_EVALUATION_LABEL = "Verifica finale non riscontrata";
 const views = [
   { key: "elenco", label: "Elenco", Icon: List },
   { key: "spese", label: "Spese e fasi", Icon: ChartNoAxesGantt },
-  { key: "distribuzione", label: "Importi e soglie", Icon: ChartColumnIncreasing },
+  { key: "gara", label: "Con o senza gara", Icon: Scale },
 ] as const;
 type RegisterView = (typeof views)[number]["key"];
 
 function useRegisterView() {
   const params = new URLSearchParams(useSearch());
   const explicit = params.get("vista");
-  const metric = params.get("grafico");
-  const hasChart = metric === "eu" || metric === "it" || metric === "award";
+  // I collegamenti al vecchio grafico delle soglie aprono la vista che lo sostituisce.
   const view: RegisterView =
-    explicit === "spese"
-      ? "spese"
-      : hasChart && explicit !== "elenco" && explicit !== "segnali"
-        ? "distribuzione"
+    explicit === "spese" || explicit === "gara"
+      ? explicit
+      : !explicit && params.has("grafico")
+        ? "gara"
         : "elenco";
 
   function choose(next: RegisterView) {
@@ -108,16 +108,10 @@ function useRegisterView() {
     const url = new URL(window.location.href);
     if (explicit === "segnali" && !url.searchParams.has("segnale"))
       url.searchParams.set("segnale", "tutti");
-    // Keep the selected threshold and range when reading the register or
-    // filtering by category. Existing chart URLs work without a view key.
-    if (next === "distribuzione") {
-      url.searchParams.delete("vista");
-      if (!hasChart) url.searchParams.set("grafico", "eu");
-    } else if (next === "elenco" && !hasChart) {
-      url.searchParams.delete("vista");
-    } else {
-      url.searchParams.set("vista", next);
-    }
+    for (const key of ["grafico", "fascia", "soglia"])
+      url.searchParams.delete(key);
+    if (next === "elenco") url.searchParams.delete("vista");
+    else url.searchParams.set("vista", next);
     window.history.replaceState(window.history.state, "", url);
   }
   return { view, choose };
@@ -130,12 +124,15 @@ export function Contracts() {
   const searchInput = useRef<HTMLInputElement>(null);
   const { read, update } = useContractFilters();
   const { view, choose } = useRegisterView();
+  // Chi apre un collegamento a questa vista ci arriva direttamente.
+  const arrived = useRef(view === "gara");
   const category = read("categoria");
   const stage = read("stato");
   const type = read("tipo");
   const search = read("q");
   const phase = read("fase");
   const signal = read("segnale");
+  const route = read("modalita");
   const year = read("anno");
   const procedureType = configuredApiBaseUrl
     ? read("procedureType")
@@ -290,7 +287,7 @@ export function Contracts() {
   ).sort((a, b) =>
     a === "senza-data" ? 1 : b === "senza-data" ? -1 : b.localeCompare(a),
   );
-  const cohort = contracts.filter((contract) => {
+  const beforeRoute = contracts.filter((contract) => {
     if (type !== "all" && processes.get(contract.id)?.type !== type)
       return false;
     if (year !== "all" && eventYear(contract) !== year) return false;
@@ -329,6 +326,10 @@ export function Contracts() {
       },
     );
   });
+  const cohort =
+    route === "all"
+      ? beforeRoute
+      : beforeRoute.filter((c) => routeOf(c, refs, journeys) === route);
   // Each explorer respects every other selection while keeping its own alternatives available.
   const matchesCategory = (c: Contract) =>
     category === "all" || processes.get(c.id)?.category === category;
@@ -339,25 +340,27 @@ export function Contracts() {
     .flatMap((c) => getJourney(c, journeys) ?? []);
   const unavailableFilter =
     !observation &&
-    [phase, year, category, stage, type, signal].some((v) => v !== "all");
-  const beforeSignals =
-    phase === "all"
-      ? cohort
-      : cohort.filter((c) => {
-          const row = getJourney(c, journeys);
-          return row && hasEvidence(row, phase);
-        });
-  const byEvent =
-    signal === "all"
-      ? beforeSignals
-      : beforeSignals.filter(
-          (c) =>
-            isSignalFilter(signal) &&
-            matchesSignal(
-              signals?.flags.get(c.id)?.map(({ code }) => code),
-              signal,
-            ),
-        );
+    [phase, year, category, stage, type, signal, route].some(
+      (v) => v !== "all",
+    );
+  const matchesPhase = (c: Contract) => {
+    if (phase === "all") return true;
+    const row = getJourney(c, journeys);
+    return !!row && hasEvidence(row, phase);
+  };
+  const matchesFlag = (c: Contract) =>
+    signal === "all" ||
+    (isSignalFilter(signal) &&
+      matchesSignal(
+        signals?.flags.get(c.id)?.map(({ code }) => code),
+        signal,
+      ));
+  const beforeSignals = cohort.filter(matchesPhase);
+  const byEvent = beforeSignals.filter(matchesFlag);
+  const routePool = beforeRoute.filter(
+    (c) =>
+      matchesPhase(c) && matchesFlag(c) && matchesCategory(c) && matchesStage(c),
+  );
   const forStages = byEvent.filter(matchesCategory);
   const forCategories = byEvent.filter(matchesStage);
   const visibleContracts = forStages.filter(matchesStage);
@@ -1037,6 +1040,7 @@ export function Contracts() {
                 stage={stage}
                 selected={phase}
                 signal={view === "elenco" ? "all" : signal}
+                route={view === "gara" ? "all" : route}
                 update={update}
               />
             </>
@@ -1056,11 +1060,19 @@ export function Contracts() {
             journeys &&
             !isLoading &&
             !unavailableFilter &&
-            view === "distribuzione" && (
-              <ContractDistribution
-                contracts={visibleContracts}
+            signals &&
+            view === "gara" && (
+              <ContractRoutes
+                key={routePool.map(({ id }) => id).join()}
+                contracts={routePool}
                 refs={refs}
                 journeys={journeys}
+                rows={signals.rows}
+                title={(id) => processes.get(id)?.title}
+                selected={route}
+                onSelect={(value) => update("modalita", value)}
+                onJump={focusList}
+                arrived={arrived}
               />
             )}
           {counts && !isLoading && !unavailableFilter && view === "elenco" && (

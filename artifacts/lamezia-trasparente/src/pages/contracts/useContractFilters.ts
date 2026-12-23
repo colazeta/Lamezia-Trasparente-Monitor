@@ -2,6 +2,7 @@ import { spendingLabels } from "@/lib/contractSpending";
 import { stageLabels, typeLabels } from "@/lib/contractProcess";
 import { isFilter } from "@/lib/contractJourney";
 import { useSearch } from "wouter";
+import { isRoute } from "@/lib/contractRoute";
 import { isSignalFilter } from "./signalGuide";
 
 // Keep a single list entry in browser history. The six main filters follow
@@ -9,6 +10,7 @@ import { isSignalFilter } from "./signalGuide";
 const defaults = {
   q: "",
   segnale: "all",
+  modalita: "all",
   fase: "all",
   categoria: "all",
   stato: "all",
@@ -38,6 +40,8 @@ function valueOf(params: URLSearchParams, name: Filter) {
   switch (name) {
     case "segnale":
       return isSignalFilter(value) ? value : "all";
+    case "modalita":
+      return isRoute(value) ? value : "all";
     case "categoria":
       return Object.hasOwn(spendingLabels, value) ? value : "all";
     case "stato":
