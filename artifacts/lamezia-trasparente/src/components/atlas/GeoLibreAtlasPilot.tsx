@@ -138,11 +138,8 @@ export function GeoLibreAtlasPilot() {
             aria-hidden="true"
           />
           <p>
-            Prima di aprire GeoLibre, il pilot verifica i feed dei layer attivi
-            e inoltra al viewer soltanto quelli disponibili e in formato
-            GeoJSON. La sorgente primaria resta preferita; un fallback statico
-            viene usato solo se è dichiarato, verificato e segnalato. Un errore
-            non viene mai trasformato implicitamente in un insieme vuoto.
+            Prima di aprire la mappa controlliamo che ogni livello risponda. Se
+            usiamo una copia o un livello manca, lo segnaliamo.
           </p>
         </div>
 
@@ -192,9 +189,8 @@ export function GeoLibreAtlasPilot() {
               con geometrie
             </p>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
-              Manifest default-deny con conteggi, licenze e digest SHA-256 delle
-              distribuzioni versionate e con il loro rapporto con la sorgente
-              primaria.
+              Elenco dei livelli pubblicati, con conteggi, licenze e impronta
+              per verificare i file.
             </p>
           </div>
         ) : manifest === false ? (

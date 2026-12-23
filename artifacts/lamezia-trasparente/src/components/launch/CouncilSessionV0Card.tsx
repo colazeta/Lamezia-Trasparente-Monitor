@@ -198,9 +198,8 @@ export function CouncilSessionV0Notice({
               Segnalazione da copertura editoriale
             </p>
             <p>
-              Non è stata acquisita una fonte istituzionale associabile con
-              precisione. Data, ora, ordine del giorno e stato non sono dati
-              ufficialmente verificati.
+              Manca una fonte istituzionale certa. Data, ora, ordine del giorno
+              e stato non sono dati ufficialmente verificati.
             </p>
             {!compact && (
               <p>
@@ -238,8 +237,7 @@ export function CouncilSessionV0Notice({
           </p>
           {!compact && (
             <p className="text-muted-foreground">
-              Ogni campo distingue ciò che è stato verificato, ciò che è
-              parziale e ciò che non è stato rilevato nella fonte consultata.
+              Per ogni campo: verificato, parziale o non trovato nella fonte.
             </p>
           )}
         </div>

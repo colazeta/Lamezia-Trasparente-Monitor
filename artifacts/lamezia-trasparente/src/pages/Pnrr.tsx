@@ -565,7 +565,7 @@ export function Pnrr() {
         <div id="pnrr-elenco" />
         {sourceUnavailable ? (
           <SourceAvailabilityNotice
-            description="Il servizio dati PNRR non risponde con un payload verificabile. Schede, importi e indicatori restano nascosti finché la fonte non viene collegata; questo stato non significa che non esistano progetti."
+            description="Il servizio dati PNRR non risponde: schede e importi sono nascosti. Non significa che non esistano progetti."
             sourceHref={COMUNE_PNRR_URL}
             sourceLabel="Consulta la sezione PNRR del Comune"
           />
@@ -998,9 +998,8 @@ export function Pnrr() {
                   Documenti Albo PNRR non associati al censimento
                 </h2>
                 <p className="mb-4 text-sm text-muted-foreground">
-                  Documenti PNRR rilevati sull'Albo Pretorio il cui CUP non
-                  corrisponde a una scheda del censimento disponibile. Il
-                  collegamento richiede verifica sulla fonte ufficiale.
+                  Documenti dell’Albo il cui CUP non ha una scheda nel
+                  censimento. Da verificare sulla fonte ufficiale.
                 </p>
                 <div className="space-y-2">
                   {uncensored.map((doc) => (
@@ -1129,7 +1128,7 @@ function PnrrProjectPermalinkPage({
           </div>
         ) : sourceUnavailable ? (
           <SourceAvailabilityNotice
-            description="Il servizio dati PNRR non risponde con un payload verificabile e non è disponibile una scheda materializzata per il CUP richiesto. Questo stato non dimostra l'assenza del progetto."
+            description="Il servizio dati PNRR non risponde e non abbiamo una scheda per questo CUP. Il progetto può esistere lo stesso."
             sourceHref={COMUNE_PNRR_URL}
             sourceLabel="Consulta la sezione PNRR del Comune"
           />
@@ -1193,10 +1192,8 @@ function CantieriometroSection({
           <h2 id="cantieriometro-bridge">Opere e interventi</h2>
         </div>
         <p>
-          Qui puoi confrontare località, aggiornamenti e documenti degli stessi
-          progetti. I filtri di questa vista sono indipendenti. Le informazioni
-          mancanti richiedono una verifica e non dimostrano ritardi o
-          responsabilità.
+          Confronta luoghi e documenti degli stessi progetti, con filtri propri.
+          Un dato mancante non dimostra ritardi o responsabilità.
         </p>
       </div>
 
@@ -1420,10 +1417,8 @@ export function OpenCupProjectDetails({
       >
         <p className="font-semibold">OpenCUP in acquisizione automatica</p>
         <p className="mt-1 text-xs">
-          Il CUP è presente nella scheda comunale, ma il corredo OpenCUP non era
-          disponibile quando lo stato è stato registrato il{" "}
-          {formatDate(acquisition.status_observed_at)}. Il flusso lo ritenterà
-          automaticamente al prossimo controllo.
+          Il CUP è nella scheda comunale, ma OpenCUP non lo mostrava il{" "}
+          {formatDate(acquisition.status_observed_at)}. Riproviamo al prossimo controllo.
         </p>
       </div>
     );
@@ -2746,10 +2741,8 @@ function LinkedContractsSection({ project }: { project: PnrrViewProject }) {
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Nessun contratto o affidamento collegato tramite CUP nei dati
-          disponibili. La sezione resta predisposta per mostrare solo relazioni
-          verificabili, senza dedurre collegamenti da CIG, titolo, importo o
-          somiglianza descrittiva.
+          Nessun contratto collegato con lo stesso CUP. Non deduciamo legami da
+          CIG, titolo, importo o somiglianza.
         </p>
       )}
     </section>

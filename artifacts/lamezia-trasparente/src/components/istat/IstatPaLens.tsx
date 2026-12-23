@@ -120,16 +120,13 @@ export function IstatPaLensCard({
       </CardHeader>
       <CardContent className="space-y-4 text-sm leading-6 text-muted-foreground">
         <p>
-          Il censimento ISTAT delle istituzioni pubbliche viene usato come griglia
-          di lettura per orientare verifiche su capacità amministrativa,
-          digitalizzazione, servizi, sostenibilità, sicurezza informatica e uso
-          dell’IA nella PA.
+          Usiamo il censimento ISTAT delle istituzioni pubbliche come guida:
+          dice che cosa vale la pena verificare.
         </p>
         <p>
           Nel contesto <span className="font-medium text-foreground">{context}</span>{" "}
-          questa lente non produce punteggi sul Comune: indica quali documenti
-          locali cercare, quali dati mancano e quali richieste civiche possono
-          essere motivate.
+          non dà punteggi: indica documenti da cercare, dati mancanti e
+          possibili richieste civiche.
         </p>
         <IstatDimensionChips dimensions={dimensions} />
         {isFull ? (

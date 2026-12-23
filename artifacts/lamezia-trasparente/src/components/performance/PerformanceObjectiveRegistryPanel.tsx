@@ -54,9 +54,8 @@ export function PerformanceObjectiveRegistryPanel() {
             Le fonti prima degli obiettivi
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            Le fonti ufficiali entrano prima nel registro documentale. I singoli
-            obiettivi vengono materializzati solo quando titolo, ufficio, fasi e
-            risultati possono essere ricondotti a pagine precise della fonte.
+            Un obiettivo compare solo se la fonte indica la pagina con titolo,
+            ufficio, fasi e risultati.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm">
@@ -83,16 +82,15 @@ export function PerformanceObjectiveRegistryPanel() {
         <div className="border-t border-border p-5 md:p-6">
           <div className="mb-5">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              Primo batch verificato · 2024
+              Primi obiettivi verificati · 2024
             </p>
             <h3 className="mt-1 text-xl font-display font-bold tracking-tight">
               Dal PDF alle fasi dell'obiettivo
             </h3>
             <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-              L'avanzamento mostrato nelle schede sotto è, quando indicato,
-              ricalcolato da Lamezia Trasparente usando esclusivamente pesi e
-              percentuali delle fasi pubblicate. Non è un voto, non sostituisce
-              il valore ufficiale riepilogativo e non costituisce validazione OIV.
+              Avanzamento calcolato da noi sulle fasi pubblicate. Non
+              sostituisce il valore ufficiale, non è un voto né una validazione
+              OIV.
             </p>
           </div>
 
@@ -110,11 +108,8 @@ export function PerformanceObjectiveRegistryPanel() {
           <div>
             <p className="font-semibold text-foreground">Criterio di acquisizione</p>
             <p className="mt-1 text-muted-foreground">
-              Gli snippet di ricerca non diventano record amministrativi. Una
-              lettura testuale del PDF con pagina verificabile è distinta dalla
-              verifica visuale della pagina; se quest'ultima non è disponibile,
-              lo stato resta esplicito. I campi non acquisiti restano null e non
-              vengono interpretati come zero.
+              Citiamo solo documenti letti alla pagina indicata. I campi
+              mancanti restano vuoti: non valgono zero.
             </p>
           </div>
         </div>
@@ -158,7 +153,7 @@ function SourceCard({ source }: { source: PerformanceSourceDocument }) {
         {source.objectiveExtractionStatus === "pending" ? (
           <Badge variant="outline" className="shadow-none text-muted-foreground">
             <Clock3 className="mr-1 h-3 w-3" />
-            Estrazione pending
+            Obiettivi da estrarre
           </Badge>
         ) : (
           <Badge variant="outline" className="shadow-none">

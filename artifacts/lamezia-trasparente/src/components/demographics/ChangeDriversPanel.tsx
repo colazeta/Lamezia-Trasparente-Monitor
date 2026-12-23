@@ -219,10 +219,8 @@ export function ChangeDriversPanel() {
             Perché cambia Lamezia
           </h2>
           <p className="mt-2 max-w-3xl text-muted-foreground">
-            La variazione della popolazione viene scomposta nelle sue poste:
-            saldo naturale, mobilità con gli altri comuni, mobilità con l'estero
-            e, quando pertinente, aggiustamento statistico. Ogni barra conserva
-            il segno: sopra lo zero compensa la perdita, sotto lo zero la amplia.
+            Da che cosa dipende la variazione dei residenti. Sopra lo zero la
+            popolazione cresce, sotto lo zero cala.
           </p>
         </div>
         <div className="flex gap-2" aria-label="Granularità del bilancio demografico">

@@ -703,7 +703,7 @@ describe("PNRR page static feed", () => {
     expect(
       screen.getByText("OpenCUP in acquisizione automatica"),
     ).toBeInTheDocument();
-    expect(screen.getByText(/ritenterà automaticamente/i)).toBeInTheDocument();
+    expect(screen.getByText(/Riproviamo al prossimo controllo/i)).toBeInTheDocument();
 
     rerender(
       <OpenCupProjectDetails

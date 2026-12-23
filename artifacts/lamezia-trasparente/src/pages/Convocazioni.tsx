@@ -340,10 +340,8 @@ export function Convocazioni() {
             </div>
 
             <p className="mt-3 max-w-4xl text-sm leading-6 text-muted-foreground">
-              Nota metodologica: un dato non presente nel portale indica assenza
-              nella base locale o elemento da verificare sulle fonti, non una
-              conclusione sull'ente né sulla completezza della documentazione
-              amministrativa originale.
+              Un dato assente qui va verificato sulle fonti. Non dice nulla
+              sull’ente né sulla completezza dei suoi atti.
             </p>
           </section>
 
