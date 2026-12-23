@@ -66,8 +66,8 @@
     {"name":"legalita","role":"domain_source_and_research_artifacts","authoritative":false,"targetRule":"Register source/evidence ownership; do not maintain a separate ontology from canonical crime/legal domains."}
   ],
   "conceptualCatalog": {
-    "version": "1.1.0",
-    "reviewedAt": "2026-10-04",
+    "version": "1.2.0",
+    "reviewedAt": "2026-12-23",
     "domains": [
       {
         "id": "identity",
@@ -1049,6 +1049,201 @@
         "rdfValidation": {
           "provenanceRequired": true
         }
+      },
+      {
+        "id": "public_work",
+        "label": "Opera in programma",
+        "definition": "Un’opera o un lavoro iscritto nella programmazione comunale, prima e indipendentemente dalla sua realizzazione.",
+        "identityRule": "CUP e programma che la iscrive; non prova l’avvio dei lavori e non coincide con il progetto finanziato, la gara o il contratto.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:PlannedPublicWork"
+        ],
+        "rdfClass": "lt:PlannedPublicWork",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "economic_operator",
+        "label": "Operatore economico",
+        "definition": "Un’impresa o un altro soggetto che partecipa a una procedura o esegue un contratto, nel ruolo riportato dalla fonte.",
+        "identityRule": "Identificativo qualificato, trattato secondo le regole di pubblicazione; il solo nome del fornitore non basta a unire due record.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:EconomicOperator"
+        ],
+        "rdfClass": "lt:EconomicOperator",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "control_requirement",
+        "label": "Requisito di controllo",
+        "definition": "La definizione di un punto da osservare nell’attività comunale, con natura e riferimento normativo.",
+        "identityRule": "Codice del requisito; non è un esito, un rilievo o un’attestazione di conformità.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:ControlRequirement"
+        ],
+        "rdfClass": "lt:ControlRequirement",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "regulation",
+        "label": "Regolamento",
+        "definition": "Un testo normativo comunale che resta lo stesso mentre le sue versioni cambiano.",
+        "identityRule": "Codice stabile del regolamento; distinto dagli atti che lo approvano o modificano e dai singoli testi.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:Regulation"
+        ],
+        "rdfClass": "lt:Regulation",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "regulation_version",
+        "label": "Versione di regolamento",
+        "definition": "Il testo di un regolamento introdotto da un atto, diviso in articoli.",
+        "identityRule": "Regolamento, atto che introduce il testo e hash del documento di origine; le differenze si calcolano fra versioni.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:RegulationVersion"
+        ],
+        "rdfClass": "lt:RegulationVersion",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "civic_memory",
+        "label": "Memoria civica",
+        "definition": "La scheda documentata di un episodio o di una tradizione legata a un giorno e a un luogo.",
+        "identityRule": "ID della scheda; correggere la data non crea una nuova memoria. Distinta dagli atti e dagli eventi LTCEDS.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:CivicMemory"
+        ],
+        "rdfClass": "lt:CivicMemory",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "local_tradition",
+        "label": "Tradizione locale",
+        "definition": "Una festa, un rito, un cibo o un canto d’uso raccontato da una fonte sul Lametino.",
+        "identityRule": "ID della tradizione; una fonte ne attesta il racconto, non l’origine, l’antichità o la diffusione.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:LocalTradition"
+        ],
+        "rdfClass": "lt:LocalTradition",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "cultural_text",
+        "label": "Testo letterario o di tradizione",
+        "definition": "Una poesia, un canto, un proverbio, un detto o una leggenda, con area e fonte che li riporta.",
+        "identityRule": "ID del testo e fonte; un titolo redazionale non è una chiave e la testata che pubblica non è l’autore.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:CulturalText"
+        ],
+        "rdfClass": "lt:CulturalText",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "lexical_entry",
+        "label": "Voce del vocabolario",
+        "definition": "Una parola del dialetto lametino con significato, forme attestate e fonti.",
+        "identityRule": "ID della voce; grafie e varianti locali sono attestazioni della stessa voce, non voci diverse.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:LexicalEntry"
+        ],
+        "rdfClass": "lt:LexicalEntry",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "grammar_topic",
+        "label": "Argomento di grammatica",
+        "definition": "Una regola o un tratto del dialetto spiegato con esempi attribuiti a una fonte.",
+        "identityRule": "ID dell’argomento; l’esempio documenta un uso e non delimita un’area linguistica.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:GrammarTopic"
+        ],
+        "rdfClass": "lt:GrammarTopic",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "public_event",
+        "label": "Appuntamento pubblico",
+        "definition": "Un evento culturale o cittadino con data, luogo, categoria e fonti controllate.",
+        "identityRule": "ID dell’appuntamento; distinto dagli eventi documentati di cronaca e dalle sedute istituzionali.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:PublicEvent"
+        ],
+        "rdfClass": "lt:PublicEvent",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "historical_period",
+        "label": "Periodo storico",
+        "definition": "Una fase della storia del Lametino, per esempio una dominazione, usata per leggere luoghi e parole.",
+        "identityRule": "ID del periodo; gli estremi cronologici sono indicativi e i periodi possono sovrapporsi.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:HistoricalPeriod"
+        ],
+        "rdfClass": "lt:HistoricalPeriod",
+        "rdfValidation": {
+          "provenanceRequired": false
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "local_product",
+        "label": "Prodotto del territorio",
+        "definition": "Un prodotto agricolo o alimentare legato al Lametino, con disciplinare o fonte.",
+        "identityRule": "ID del prodotto e denominazione registrata quando esiste; distinto dal piatto o dalla ricetta.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:LocalProduct"
+        ],
+        "rdfClass": "lt:LocalProduct",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
       }
     ],
     "tables": {
@@ -1683,7 +1878,8 @@
         "cardinality": "1:N",
         "label": "Pubblica versioni informative",
         "status": "partial",
-        "rdfProperty": "lt:hasSourceRelease"
+        "rdfProperty": "lt:hasSourceRelease",
+        "evidence": "lib/db/src/schema/sourceRegistry.ts"
       },
       {
         "source": "release",
@@ -1691,7 +1887,8 @@
         "cardinality": "1:N",
         "label": "Contiene record originari",
         "status": "implemented",
-        "rdfProperty": "lt:containsSourceRecord"
+        "rdfProperty": "lt:containsSourceRecord",
+        "evidence": "lib/db/src/schema/sourceRegistry.ts"
       },
       {
         "source": "release",
@@ -1699,7 +1896,8 @@
         "cardinality": "N:1",
         "label": "Conserva i byte acquisiti",
         "status": "implemented",
-        "rdfProperty": "lt:hasSourceArtifact"
+        "rdfProperty": "lt:hasSourceArtifact",
+        "evidence": "lib/db/src/schema/sourceRegistry.ts"
       },
       {
         "source": "source",
@@ -1707,7 +1905,8 @@
         "cardinality": "1:N",
         "label": "È verificata da tentativi di acquisizione",
         "status": "implemented",
-        "rdfProperty": "lt:hasAcquisitionRun"
+        "rdfProperty": "lt:hasAcquisitionRun",
+        "evidence": "lib/db/src/schema/sourceRegistry.ts"
       },
       {
         "source": "source_record",
@@ -1715,7 +1914,8 @@
         "cardinality": "N:M",
         "label": "È riconciliato tramite esiti espliciti; primo perimetro PNRR",
         "status": "partial",
-        "rdfProperty": "lt:hasProjectResolution"
+        "rdfProperty": "lt:hasProjectResolution",
+        "evidence": "lib/db/src/schema/assertions.ts"
       },
       {
         "source": "publication",
@@ -1723,7 +1923,8 @@
         "cardinality": "N:M",
         "label": "Pubblica o richiama atti",
         "status": "partial",
-        "rdfProperty": "lt:publishesAdministrativeDecision"
+        "rdfProperty": "lt:publishesAdministrativeDecision",
+        "evidence": "lib/db/src/schema/civicDocuments.ts"
       },
       {
         "source": "act",
@@ -1731,7 +1932,8 @@
         "cardinality": "N:M",
         "label": "È documentato da risorse e allegati",
         "status": "partial",
-        "rdfProperty": "lt:hasDocumentResource"
+        "rdfProperty": "lt:hasDocumentResource",
+        "evidence": "lib/db/src/schema/oversightOpinions.ts"
       },
       {
         "source": "person",
@@ -1739,7 +1941,8 @@
         "cardinality": "1:N",
         "label": "Assume incarichi nel tempo",
         "status": "partial",
-        "rdfProperty": "lt:hasInstitutionalRole"
+        "rdfProperty": "lt:hasInstitutionalRole",
+        "evidence": "lib/db/src/schema/officials.ts"
       },
       {
         "source": "organisation",
@@ -1747,7 +1950,8 @@
         "cardinality": "1:N",
         "label": "È il contesto dell'incarico",
         "status": "partial",
-        "rdfProperty": "lt:providesRoleContext"
+        "rdfProperty": "lt:providesRoleContext",
+        "evidence": "lib/db/src/schema/organi.ts"
       },
       {
         "source": "organisation",
@@ -1755,7 +1959,8 @@
         "cardinality": "1:N",
         "label": "Tiene sedute",
         "status": "implemented",
-        "rdfProperty": "lt:holdsSession"
+        "rdfProperty": "lt:holdsSession",
+        "evidence": "lib/db/src/schema/sedute.ts"
       },
       {
         "source": "session",
@@ -1763,7 +1968,8 @@
         "cardinality": "1:N",
         "label": "Ha resoconti e documenti",
         "status": "partial",
-        "rdfProperty": "lt:hasSessionDocument"
+        "rdfProperty": "lt:hasSessionDocument",
+        "evidence": "lib/db/src/schema/sessionReports.ts"
       },
       {
         "source": "procurement",
@@ -1774,12 +1980,31 @@
         "rdfProperty": "lt:contributesToProject"
       },
       {
+        "source": "public_work",
+        "target": "project",
+        "cardinality": "N:1",
+        "label": "Ha lo stesso CUP di un progetto",
+        "status": "partial",
+        "rdfProperty": "lt:plannedForProject",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-acts.ts"
+      },
+      {
+        "source": "public_work",
+        "target": "document",
+        "cardinality": "N:1",
+        "label": "È iscritta in uno schema di programma",
+        "status": "partial",
+        "rdfProperty": "lt:plannedInDocument",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-acts.ts"
+      },
+      {
         "source": "indicator",
         "target": "observation",
         "cardinality": "1:N",
         "label": "Definisce valori osservati",
         "status": "partial",
-        "rdfProperty": "lt:hasIndicatorObservation"
+        "rdfProperty": "lt:hasIndicatorObservation",
+        "evidence": "lib/db/src/schema/performanceIndicatorValues.ts"
       },
       {
         "source": "release",
@@ -1787,7 +2012,8 @@
         "cardinality": "1:N",
         "label": "Documenta la versione dell'osservazione",
         "status": "partial",
-        "rdfProperty": "lt:hasReleaseObservation"
+        "rdfProperty": "lt:hasReleaseObservation",
+        "evidence": "lib/db/src/schema/demographics.ts"
       },
       {
         "source": "event",
@@ -1795,7 +2021,8 @@
         "cardinality": "1:N",
         "label": "È sostenuto da attestazioni",
         "status": "implemented",
-        "rdfProperty": "lt:hasEventEvidence"
+        "rdfProperty": "lt:hasEventEvidence",
+        "evidence": "lib/db/src/schema/crimeEvents.ts"
       },
       {
         "source": "event",
@@ -1803,7 +2030,8 @@
         "cardinality": "N:M",
         "label": "è localizzato in",
         "status": "partial",
-        "rdfProperty": "lt:hasEventLocation"
+        "rdfProperty": "lt:hasEventLocation",
+        "evidence": "lib/db/src/schema/crimeEvents.ts"
       },
       {
         "source": "report",
@@ -1827,7 +2055,8 @@
         "cardinality": "1:N",
         "label": "può produrre",
         "status": "partial",
-        "rdfProperty": "lt:producesContract"
+        "rdfProperty": "lt:producesContract",
+        "evidence": "lib/db/src/schema/contracts.ts"
       },
       {
         "source": "indicator",
@@ -1843,7 +2072,8 @@
         "cardinality": "1:N",
         "label": "raccoglie",
         "status": "implemented",
-        "rdfProperty": "lt:hasSeriesObservation"
+        "rdfProperty": "lt:hasSeriesObservation",
+        "evidence": "lib/db/src/schema/demographics.ts"
       },
       {
         "source": "place",
@@ -1851,15 +2081,26 @@
         "cardinality": "1:N",
         "label": "ha rappresentazioni",
         "status": "partial",
-        "rdfProperty": "lt:hasGeographicRepresentation"
+        "rdfProperty": "lt:hasGeographicRepresentation",
+        "evidence": "lib/civic-atlas/src/geo-frames.ts"
       },
       {
         "source": "intervention",
         "target": "evaluation",
         "cardinality": "1:N",
         "label": "è oggetto di",
-        "status": "target",
-        "rdfProperty": "lt:hasInterventionEvaluation"
+        "status": "partial",
+        "rdfProperty": "lt:hasInterventionEvaluation",
+        "evidence": "artifacts/lamezia-trasparente/src/data/evidenceInterventionsArchive.ts"
+      },
+      {
+        "source": "evaluation",
+        "target": "taxonomy",
+        "cardinality": "N:M",
+        "label": "È ordinata per area tematica",
+        "status": "implemented",
+        "rdfProperty": "lt:hasEvaluationArea",
+        "evidence": "artifacts/lamezia-trasparente/src/data/evidenceInterventions.ts"
       },
       {
         "source": "source_record",
@@ -1867,7 +2108,8 @@
         "cardinality": "1:N",
         "label": "Conserva le asserzioni estratte",
         "status": "implemented",
-        "rdfProperty": "lt:hasSourceAssertion"
+        "rdfProperty": "lt:hasSourceAssertion",
+        "evidence": "lib/db/src/schema/assertions.ts"
       },
       {
         "source": "assertion",
@@ -1875,7 +2117,8 @@
         "cardinality": "1:N",
         "label": "Documenta le decisioni",
         "status": "implemented",
-        "rdfProperty": "lt:hasAssertionResolution"
+        "rdfProperty": "lt:hasAssertionResolution",
+        "evidence": "lib/db/src/schema/assertions.ts"
       },
       {
         "source": "project",
@@ -1883,7 +2126,8 @@
         "cardinality": "1:N",
         "label": "È riconosciuto da codici qualificati",
         "status": "implemented",
-        "rdfProperty": "lt:hasProjectIdentifier"
+        "rdfProperty": "lt:hasProjectIdentifier",
+        "evidence": "lib/db/src/schema/projects.ts"
       },
       {
         "source": "project",
@@ -1891,7 +2135,8 @@
         "cardinality": "1:N",
         "label": "Mantiene scelte e varianti dei campi",
         "status": "implemented",
-        "rdfProperty": "lt:hasProjectFieldResolution"
+        "rdfProperty": "lt:hasProjectFieldResolution",
+        "evidence": "lib/db/src/schema/projects.ts"
       },
       {
         "source": "procurement",
@@ -1899,7 +2144,8 @@
         "rdfProperty": "lt:hasProcurementLot",
         "cardinality": "1:N",
         "status": "implemented",
-        "label": "Contiene lotti documentati"
+        "label": "Contiene lotti documentati",
+        "evidence": "lib/db/src/schema/procurementCanonical.ts"
       },
       {
         "source": "lot",
@@ -1907,7 +2153,8 @@
         "rdfProperty": "lt:hasLotContract",
         "cardinality": "1:N",
         "status": "implemented",
-        "label": "Può avere contratti documentati"
+        "label": "Può avere contratti documentati",
+        "evidence": "lib/db/src/schema/procurementCanonical.ts"
       },
       {
         "source": "contract",
@@ -1915,7 +2162,8 @@
         "rdfProperty": "lt:hasFinancialEvent",
         "cardinality": "1:N",
         "status": "implemented",
-        "label": "Ha eventi finanziari sostenuti da evidenza"
+        "label": "Ha eventi finanziari sostenuti da evidenza",
+        "evidence": "lib/db/src/schema/procurementCanonical.ts"
       },
       {
         "source": "publication",
@@ -1923,7 +2171,8 @@
         "rdfProperty": "lt:hasPublicationVersion",
         "cardinality": "1:N",
         "status": "implemented",
-        "label": "Conserva versioni acquisite"
+        "label": "Conserva versioni acquisite",
+        "evidence": "lib/db/src/schema/civicDocuments.ts"
       },
       {
         "source": "publication_version",
@@ -1931,7 +2180,8 @@
         "rdfProperty": "lt:linksAdministrativeDecision",
         "cardinality": "N:M",
         "status": "implemented",
-        "label": "Collega atti tramite evidenza della versione"
+        "label": "Collega atti tramite evidenza della versione",
+        "evidence": "lib/db/src/schema/civicDocuments.ts"
       },
       {
         "source": "publication_version",
@@ -1939,7 +2189,8 @@
         "rdfProperty": "lt:linksDocumentResource",
         "cardinality": "N:M",
         "status": "implemented",
-        "label": "Collega documenti tramite evidenza della versione"
+        "label": "Collega documenti tramite evidenza della versione",
+        "evidence": "lib/db/src/schema/civicDocuments.ts"
       },
       {
         "source": "taxonomy_scheme",
@@ -1947,7 +2198,8 @@
         "rdfProperty": "lt:hasTaxonomyConcept",
         "cardinality": "1:N",
         "status": "implemented",
-        "label": "Definisce concetti nella versione dello schema"
+        "label": "Definisce concetti nella versione dello schema",
+        "evidence": "lib/db/src/schema/taxonomy.ts"
       },
       {
         "source": "source_record",
@@ -1955,7 +2207,8 @@
         "rdfProperty": "lt:hasClassificationOutcome",
         "cardinality": "1:N",
         "status": "implemented",
-        "label": "Riceve classificazioni o esiti espliciti"
+        "label": "Riceve classificazioni o esiti espliciti",
+        "evidence": "lib/db/src/schema/taxonomy.ts"
       },
       {
         "source": "person",
@@ -1963,7 +2216,8 @@
         "rdfProperty": "lt:hasInstitutionalMembership",
         "cardinality": "1:N",
         "status": "partial",
-        "label": "Partecipa a organi per intervalli documentati"
+        "label": "Partecipa a organi per intervalli documentati",
+        "evidence": "lib/db/src/schema/organi.ts"
       },
       {
         "source": "organisation",
@@ -1971,7 +2225,8 @@
         "rdfProperty": "lt:hasMemberParticipation",
         "cardinality": "1:N",
         "status": "partial",
-        "label": "Ha partecipazioni storicizzate"
+        "label": "Ha partecipazioni storicizzate",
+        "evidence": "lib/db/src/schema/organi.ts"
       },
       {
         "source": "source",
@@ -1979,7 +2234,8 @@
         "rdfProperty": "lt:hasSourceEndpoint",
         "cardinality": "1:N",
         "status": "implemented",
-        "label": "Ha punti di acquisizione qualificati"
+        "label": "Ha punti di acquisizione qualificati",
+        "evidence": "lib/db/src/schema/sourceRegistry.ts"
       },
       {
         "source": "dataset",
@@ -1987,7 +2243,8 @@
         "rdfProperty": "lt:hasDatasetDistribution",
         "cardinality": "1:N",
         "status": "implemented",
-        "label": "Offre distribuzioni acquisibili"
+        "label": "Offre distribuzioni acquisibili",
+        "evidence": "lib/db/src/schema/opendataResources.ts"
       },
       {
         "source": "session",
@@ -1995,7 +2252,8 @@
         "rdfProperty": "lt:hasSessionIntervention",
         "cardinality": "1:N",
         "status": "partial",
-        "label": "Ha interventi documentati nei resoconti"
+        "label": "Ha interventi documentati nei resoconti",
+        "evidence": "lib/db/src/schema/sessionReports.ts"
       },
       {
         "source": "person",
@@ -2003,7 +2261,779 @@
         "rdfProperty": "lt:hasInstitutionalVote",
         "cardinality": "1:N",
         "status": "partial",
-        "label": "Ha espressioni di voto documentate"
+        "label": "Ha espressioni di voto documentate",
+        "evidence": "lib/db/src/schema/officials.ts"
+      },
+      {
+        "source": "source_endpoint",
+        "target": "artifact",
+        "cardinality": "1:N",
+        "label": "Restituisce artefatti identificati dai byte",
+        "status": "implemented",
+        "rdfProperty": "lt:hasEndpointArtifact",
+        "evidence": "lib/db/src/schema/sourceRegistry.ts"
+      },
+      {
+        "source": "acquisition",
+        "target": "release",
+        "cardinality": "N:1",
+        "label": "Può registrare una versione informativa",
+        "status": "implemented",
+        "rdfProperty": "lt:registersSourceRelease",
+        "evidence": "lib/db/src/schema/sourceRegistry.ts"
+      },
+      {
+        "source": "source",
+        "target": "source_status",
+        "cardinality": "1:N",
+        "label": "Ha uno stato operativo osservato",
+        "status": "partial",
+        "rdfProperty": "lt:hasOperationalStatus",
+        "evidence": "lib/db/src/schema/feedStatus.ts"
+      },
+      {
+        "source": "source",
+        "target": "source_change",
+        "cardinality": "1:N",
+        "label": "Può segnalare cambiamenti da elaborare",
+        "status": "partial",
+        "rdfProperty": "lt:hasSourceChange",
+        "evidence": "lib/db/src/schema/changeSentinelEvents.ts"
+      },
+      {
+        "source": "source",
+        "target": "dataset",
+        "cardinality": "1:N",
+        "label": "Pubblica dataset nel catalogo",
+        "status": "target",
+        "rdfProperty": "lt:publishesDataset"
+      },
+      {
+        "source": "dataset_distribution",
+        "target": "release",
+        "cardinality": "1:N",
+        "label": "Conserva le versioni acquisite",
+        "status": "implemented",
+        "rdfProperty": "lt:hasDistributionRelease",
+        "evidence": "lib/db/src/schema/opendataSnapshots.ts"
+      },
+      {
+        "source": "series",
+        "target": "release",
+        "cardinality": "1:N",
+        "label": "È aggiornata da versioni di fonte",
+        "status": "implemented",
+        "rdfProperty": "lt:hasSeriesRelease",
+        "evidence": "lib/db/src/schema/demographics.ts"
+      },
+      {
+        "source": "resolution",
+        "target": "identity",
+        "cardinality": "N:1",
+        "label": "Indica il soggetto riconosciuto, quando esiste",
+        "status": "implemented",
+        "rdfProperty": "lt:resolvedSubject",
+        "evidence": "lib/db/src/schema/assertions.ts"
+      },
+      {
+        "source": "identity",
+        "target": "identity_mapping",
+        "cardinality": "1:N",
+        "label": "Conserva i riferimenti ai modelli precedenti",
+        "status": "implemented",
+        "rdfProperty": "lt:hasLegacyIdentityMapping",
+        "evidence": "lib/db/src/schema/canonicalIdentity.ts"
+      },
+      {
+        "source": "identity",
+        "target": "public_projection",
+        "cardinality": "1:N",
+        "label": "Può avere proiezioni pubbliche autorizzate",
+        "status": "partial",
+        "rdfProperty": "lt:hasPublicProjection",
+        "evidence": "data/public/canonical/civic-snapshot.json"
+      },
+      {
+        "source": "identifier",
+        "target": "assertion",
+        "cardinality": "N:1",
+        "label": "È attestato da un’asserzione di fonte",
+        "status": "implemented",
+        "rdfProperty": "lt:identifierAttestedBy",
+        "evidence": "lib/db/src/schema/projects.ts"
+      },
+      {
+        "source": "field_resolution",
+        "target": "assertion",
+        "cardinality": "N:1",
+        "label": "Sceglie un’asserzione e conserva le alternative",
+        "status": "implemented",
+        "rdfProperty": "lt:selectsAssertion",
+        "evidence": "lib/db/src/schema/projects.ts"
+      },
+      {
+        "source": "relation",
+        "target": "identity",
+        "cardinality": "N:M",
+        "label": "Unisce soggetti riconosciuti",
+        "status": "partial",
+        "rdfProperty": "lt:relatesCanonicalSubject",
+        "evidence": "lib/db/src/schema/civicDocuments.ts"
+      },
+      {
+        "source": "relation",
+        "target": "assertion",
+        "cardinality": "N:1",
+        "label": "È sostenuta da un’asserzione di fonte",
+        "status": "partial",
+        "rdfProperty": "lt:relationSupportedBy",
+        "evidence": "lib/db/src/schema/civicDocuments.ts"
+      },
+      {
+        "source": "classification",
+        "target": "taxonomy",
+        "cardinality": "N:1",
+        "label": "Assegna un concetto, quando la classificazione riesce",
+        "status": "implemented",
+        "rdfProperty": "lt:assignedConcept",
+        "evidence": "lib/db/src/schema/taxonomy.ts"
+      },
+      {
+        "source": "person",
+        "target": "mandate",
+        "cardinality": "1:N",
+        "label": "Riceve mandati nel tempo",
+        "status": "partial",
+        "rdfProperty": "lt:hasMandate",
+        "evidence": "lib/db/src/schema/officials.ts"
+      },
+      {
+        "source": "organisation",
+        "target": "mandate",
+        "cardinality": "1:N",
+        "label": "È il contesto che conferisce il mandato",
+        "status": "target",
+        "rdfProperty": "lt:confersMandate"
+      },
+      {
+        "source": "mandate",
+        "target": "role",
+        "cardinality": "N:1",
+        "label": "Riguarda un incarico definito",
+        "status": "partial",
+        "rdfProperty": "lt:mandateRole",
+        "evidence": "lib/db/src/schema/officials.ts"
+      },
+      {
+        "source": "mandate",
+        "target": "document",
+        "cardinality": "N:M",
+        "label": "È attestato da documenti istituzionali",
+        "status": "partial",
+        "rdfProperty": "lt:mandateAttestedBy",
+        "evidence": "artifacts/lamezia-trasparente/src/lib/presidi/periodi.ts"
+      },
+      {
+        "source": "mandate",
+        "target": "proposal",
+        "cardinality": "1:N",
+        "label": "Porta proposte di programma",
+        "status": "partial",
+        "rdfProperty": "lt:hasProgrammeProposal",
+        "evidence": "artifacts/lamezia-trasparente/src/data/programmaMandato.ts"
+      },
+      {
+        "source": "membership",
+        "target": "role",
+        "cardinality": "N:1",
+        "label": "È svolta in un ruolo",
+        "status": "partial",
+        "rdfProperty": "lt:membershipRole",
+        "evidence": "lib/db/src/schema/organi.ts"
+      },
+      {
+        "source": "person",
+        "target": "institutional_activity",
+        "cardinality": "1:N",
+        "label": "Ha attività istituzionali documentate",
+        "status": "implemented",
+        "rdfProperty": "lt:hasInstitutionalActivity",
+        "evidence": "lib/db/src/schema/officials.ts"
+      },
+      {
+        "source": "session",
+        "target": "institutional_vote",
+        "cardinality": "1:N",
+        "label": "È l’occasione di voti documentati",
+        "status": "partial",
+        "rdfProperty": "lt:hasSessionVote",
+        "evidence": "lib/db/src/schema/officials.ts"
+      },
+      {
+        "source": "institutional_vote",
+        "target": "publication",
+        "cardinality": "N:1",
+        "label": "Si riferisce a un atto pubblicato",
+        "status": "implemented",
+        "rdfProperty": "lt:votesOnPublication",
+        "evidence": "lib/db/src/schema/officials.ts"
+      },
+      {
+        "source": "session",
+        "target": "publication",
+        "cardinality": "1:1",
+        "label": "È resa nota da una pubblicazione",
+        "status": "implemented",
+        "rdfProperty": "lt:isAnnouncedBy",
+        "evidence": "lib/db/src/schema/sedute.ts"
+      },
+      {
+        "source": "session",
+        "target": "act",
+        "cardinality": "N:M",
+        "label": "Ha atti collegati da convocazioni e documenti",
+        "status": "partial",
+        "rdfProperty": "lt:hasSessionDecision",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-sessions.ts"
+      },
+      {
+        "source": "session_intervention",
+        "target": "document",
+        "cardinality": "N:1",
+        "label": "È riportato in un resoconto",
+        "status": "implemented",
+        "rdfProperty": "lt:isRecordedIn",
+        "evidence": "lib/db/src/schema/sessionReports.ts"
+      },
+      {
+        "source": "organisation",
+        "target": "act",
+        "cardinality": "1:N",
+        "label": "Adotta atti",
+        "status": "partial",
+        "rdfProperty": "lt:issuesDecision",
+        "evidence": "lib/db/src/schema/civicDocuments.ts"
+      },
+      {
+        "source": "act",
+        "target": "taxonomy",
+        "cardinality": "N:1",
+        "label": "È ordinato per tema civico",
+        "status": "partial",
+        "rdfProperty": "lt:hasActTheme",
+        "evidence": "lib/db/src/schema/acts.ts"
+      },
+      {
+        "source": "act",
+        "target": "project",
+        "cardinality": "N:M",
+        "label": "Riguarda progetti identificati dal CUP",
+        "status": "partial",
+        "rdfProperty": "lt:actConcernsProject",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-acts.ts"
+      },
+      {
+        "source": "act",
+        "target": "contract",
+        "cardinality": "N:M",
+        "label": "Riguarda contratti identificati dal CIG",
+        "status": "partial",
+        "rdfProperty": "lt:actConcernsContract",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-acts.ts"
+      },
+      {
+        "source": "regulation",
+        "target": "regulation_version",
+        "cardinality": "1:N",
+        "label": "Cambia attraverso versioni",
+        "status": "target",
+        "rdfProperty": "lt:hasRegulationVersion"
+      },
+      {
+        "source": "act",
+        "target": "regulation_version",
+        "cardinality": "1:N",
+        "label": "Introduce il testo di una versione",
+        "status": "target",
+        "rdfProperty": "lt:introducesRegulationVersion"
+      },
+      {
+        "source": "regulation_version",
+        "target": "document",
+        "cardinality": "N:1",
+        "label": "È letta da un documento ufficiale",
+        "status": "target",
+        "rdfProperty": "lt:regulationVersionDocument"
+      },
+      {
+        "source": "organisation",
+        "target": "procurement",
+        "cardinality": "1:N",
+        "label": "Conduce procedure di affidamento",
+        "status": "partial",
+        "rdfProperty": "lt:conductsProcedure",
+        "evidence": "lib/db/src/schema/procurementCanonical.ts"
+      },
+      {
+        "source": "contract",
+        "target": "economic_operator",
+        "cardinality": "N:M",
+        "label": "È eseguito da un operatore economico",
+        "status": "partial",
+        "rdfProperty": "lt:hasContractor",
+        "evidence": "lib/db/src/schema/contracts.ts"
+      },
+      {
+        "source": "contract",
+        "target": "project",
+        "cardinality": "N:M",
+        "label": "Riguarda progetti identificati dal CUP",
+        "status": "partial",
+        "rdfProperty": "lt:contractForProject",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-acts.ts"
+      },
+      {
+        "source": "contract",
+        "target": "taxonomy",
+        "cardinality": "N:1",
+        "label": "È ordinato per tema civico",
+        "status": "partial",
+        "rdfProperty": "lt:hasContractTheme",
+        "evidence": "lib/db/src/schema/contracts.ts"
+      },
+      {
+        "source": "source_record",
+        "target": "procurement_mention",
+        "cardinality": "1:N",
+        "label": "Può contenere menzioni di appalto da verificare",
+        "status": "implemented",
+        "rdfProperty": "lt:hasProcurementMention",
+        "evidence": "lib/db/src/schema/procurementCanonical.ts"
+      },
+      {
+        "source": "organisation",
+        "target": "call",
+        "cardinality": "1:N",
+        "label": "Pubblica bandi e avvisi",
+        "status": "partial",
+        "rdfProperty": "lt:issuesCall",
+        "evidence": "lib/db/src/schema/bandi.ts"
+      },
+      {
+        "source": "call",
+        "target": "project",
+        "cardinality": "N:M",
+        "label": "Ha riscontri di partecipazione in progetti",
+        "status": "partial",
+        "rdfProperty": "lt:callMatchesProject",
+        "evidence": "lib/db/src/schema/bandoMatches.ts"
+      },
+      {
+        "source": "call",
+        "target": "publication",
+        "cardinality": "N:M",
+        "label": "Ha riscontri di partecipazione in pubblicazioni",
+        "status": "partial",
+        "rdfProperty": "lt:callMatchesPublication",
+        "evidence": "lib/db/src/schema/bandoMatches.ts"
+      },
+      {
+        "source": "act",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Richiama luoghi, senza provarne l’attuazione",
+        "status": "partial",
+        "rdfProperty": "lt:actMentionsPlace",
+        "evidence": "lib/civic-atlas/src/jsonld.ts"
+      },
+      {
+        "source": "project",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Si riferisce a luoghi",
+        "status": "partial",
+        "rdfProperty": "lt:projectRefersToPlace",
+        "evidence": "lib/civic-atlas/src/jsonld.ts"
+      },
+      {
+        "source": "public_work",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Si riferisce a luoghi",
+        "status": "partial",
+        "rdfProperty": "lt:workRefersToPlace",
+        "evidence": "lib/civic-atlas/src/jsonld.ts"
+      },
+      {
+        "source": "contract",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Si riferisce a luoghi",
+        "status": "partial",
+        "rdfProperty": "lt:contractRefersToPlace",
+        "evidence": "lib/civic-atlas/src/jsonld.ts"
+      },
+      {
+        "source": "session",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Richiama luoghi nei punti all’ordine del giorno",
+        "status": "partial",
+        "rdfProperty": "lt:sessionMentionsPlace",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-sessions.ts"
+      },
+      {
+        "source": "proposal",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Riguarda luoghi o aree",
+        "status": "partial",
+        "rdfProperty": "lt:proposalConcernsPlace",
+        "evidence": "artifacts/lamezia-trasparente/src/data/proposalGeographyCore.ts"
+      },
+      {
+        "source": "proposal",
+        "target": "act",
+        "cardinality": "N:M",
+        "label": "Ha riscontri in atti, senza provarne l’attuazione",
+        "status": "partial",
+        "rdfProperty": "lt:proposalTracedInAct",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-acts.ts"
+      },
+      {
+        "source": "report",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Si riferisce a luoghi",
+        "status": "partial",
+        "rdfProperty": "lt:reportRefersToPlace",
+        "evidence": "lib/civic-atlas/src/jsonld.ts"
+      },
+      {
+        "source": "observation",
+        "target": "place",
+        "cardinality": "N:1",
+        "label": "È misurata in un territorio",
+        "status": "partial",
+        "rdfProperty": "lt:observedInPlace",
+        "evidence": "lib/civic-atlas/src/population.ts"
+      },
+      {
+        "source": "location_evidence",
+        "target": "place",
+        "cardinality": "N:1",
+        "label": "Indica un luogo con precisione dichiarata",
+        "status": "partial",
+        "rdfProperty": "lt:indicatesPlace",
+        "evidence": "lib/civic-atlas/src/jsonld.ts"
+      },
+      {
+        "source": "asset",
+        "target": "place",
+        "cardinality": "N:1",
+        "label": "Si trova in un luogo, pubblicato solo se autorizzato",
+        "status": "partial",
+        "rdfProperty": "lt:hasAssetPlace",
+        "evidence": "lib/db/src/schema/confiscatedAssets.ts"
+      },
+      {
+        "source": "asset",
+        "target": "act",
+        "cardinality": "N:M",
+        "label": "È destinatario di provvedimenti distinti nel tempo",
+        "status": "partial",
+        "rdfProperty": "lt:isSubjectOfDecision",
+        "evidence": "data/curated/territorio/beni_confiscati_lamezia_pilot.json"
+      },
+      {
+        "source": "asset",
+        "target": "project",
+        "cardinality": "N:M",
+        "label": "Ha interventi identificati dal CUP",
+        "status": "partial",
+        "rdfProperty": "lt:hasAssetProject",
+        "evidence": "data/curated/territorio/beni_confiscati_lamezia_pilot.json"
+      },
+      {
+        "source": "cluster",
+        "target": "event",
+        "cardinality": "N:M",
+        "label": "Raggruppa eventi con criterio documentato",
+        "status": "implemented",
+        "rdfProperty": "lt:groupsDocumentedEvent",
+        "evidence": "lib/db/src/schema/crimeEvents.ts"
+      },
+      {
+        "source": "cluster",
+        "target": "evidence",
+        "cardinality": "N:M",
+        "label": "È sostenuto da fonti",
+        "status": "implemented",
+        "rdfProperty": "lt:hasClusterEvidence",
+        "evidence": "lib/db/src/schema/crimeEvents.ts"
+      },
+      {
+        "source": "event",
+        "target": "public_projection",
+        "cardinality": "1:1",
+        "label": "È pubblicato solo come proiezione minimizzata",
+        "status": "implemented",
+        "rdfProperty": "lt:hasEventPublicProjection",
+        "evidence": "lib/db/src/schema/crimeEvents.ts"
+      },
+      {
+        "source": "location_evidence",
+        "target": "evidence",
+        "cardinality": "N:1",
+        "label": "È sostenuta da una fonte",
+        "status": "implemented",
+        "rdfProperty": "lt:locationSupportedBy",
+        "evidence": "lib/db/src/schema/crimeEvents.ts"
+      },
+      {
+        "source": "evidence",
+        "target": "source",
+        "cardinality": "N:1",
+        "label": "Proviene da una fonte del registro comune",
+        "status": "target",
+        "rdfProperty": "lt:evidenceFromSource"
+      },
+      {
+        "source": "indicator",
+        "target": "taxonomy",
+        "cardinality": "N:1",
+        "label": "Appartiene a una categoria",
+        "status": "implemented",
+        "rdfProperty": "lt:hasIndicatorCategory",
+        "evidence": "lib/db/src/schema/performanceIndicators.ts"
+      },
+      {
+        "source": "request",
+        "target": "project",
+        "cardinality": "N:1",
+        "label": "Può riguardare un progetto",
+        "status": "implemented",
+        "rdfProperty": "lt:requestConcernsProject",
+        "evidence": "lib/db/src/schema/accessoCivico.ts"
+      },
+      {
+        "source": "request",
+        "target": "taxonomy",
+        "cardinality": "N:1",
+        "label": "È ordinata per tema civico",
+        "status": "implemented",
+        "rdfProperty": "lt:hasRequestTheme",
+        "evidence": "lib/db/src/schema/accessoCivico.ts"
+      },
+      {
+        "source": "request",
+        "target": "organisation",
+        "cardinality": "N:1",
+        "label": "È rivolta a un ente",
+        "status": "partial",
+        "rdfProperty": "lt:requestAddressedTo",
+        "evidence": "lib/db/src/schema/accessoCivico.ts"
+      },
+      {
+        "source": "monitoring_case",
+        "target": "contract",
+        "cardinality": "N:1",
+        "label": "Può analizzare un contratto",
+        "status": "implemented",
+        "rdfProperty": "lt:monitorsContract",
+        "evidence": "lib/db/src/schema/monitoringReports.ts"
+      },
+      {
+        "source": "monitoring_case",
+        "target": "project",
+        "cardinality": "N:1",
+        "label": "Può analizzare un progetto",
+        "status": "implemented",
+        "rdfProperty": "lt:monitorsProject",
+        "evidence": "lib/db/src/schema/monitoringReports.ts"
+      },
+      {
+        "source": "monitoring_case",
+        "target": "mandate",
+        "cardinality": "N:1",
+        "label": "Si colloca in un mandato solo se la data è certa",
+        "status": "partial",
+        "rdfProperty": "lt:checkedWithinMandate",
+        "evidence": "artifacts/lamezia-trasparente/src/lib/presidi/attribuzione.ts"
+      },
+      {
+        "source": "control_requirement",
+        "target": "monitoring_case",
+        "cardinality": "1:N",
+        "label": "È verificato in schede di monitoraggio",
+        "status": "partial",
+        "rdfProperty": "lt:requirementCheckedIn",
+        "evidence": "artifacts/lamezia-trasparente/src/lib/presidi/verifiche.ts"
+      },
+      {
+        "source": "control_requirement",
+        "target": "taxonomy",
+        "cardinality": "N:1",
+        "label": "Appartiene a una funzione comunale",
+        "status": "implemented",
+        "rdfProperty": "lt:hasControlFunction",
+        "evidence": "artifacts/lamezia-trasparente/src/lib/presidi/tipi.ts"
+      },
+      {
+        "source": "civic_memory",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Ricorda luoghi",
+        "status": "partial",
+        "rdfProperty": "lt:isMemoryOfPlace",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-archives.ts"
+      },
+      {
+        "source": "civic_memory",
+        "target": "taxonomy",
+        "cardinality": "N:1",
+        "label": "È ordinata per tema del calendario",
+        "status": "implemented",
+        "rdfProperty": "lt:hasMemoryTheme",
+        "evidence": "artifacts/lamezia-trasparente/src/data/calendario.json"
+      },
+      {
+        "source": "local_tradition",
+        "target": "civic_memory",
+        "cardinality": "N:M",
+        "label": "È ricordata nel calendario civico",
+        "status": "implemented",
+        "rdfProperty": "lt:traditionRememberedIn",
+        "evidence": "artifacts/lamezia-trasparente/src/data/natale.ts"
+      },
+      {
+        "source": "local_tradition",
+        "target": "lexical_entry",
+        "cardinality": "N:M",
+        "label": "Ha parole nel vocabolario",
+        "status": "implemented",
+        "rdfProperty": "lt:traditionNamedBy",
+        "evidence": "artifacts/lamezia-trasparente/src/data/natale.ts"
+      },
+      {
+        "source": "local_tradition",
+        "target": "cultural_text",
+        "cardinality": "N:M",
+        "label": "È raccontata in versi e canti",
+        "status": "implemented",
+        "rdfProperty": "lt:traditionToldIn",
+        "evidence": "artifacts/lamezia-trasparente/src/data/natale.ts"
+      },
+      {
+        "source": "local_tradition",
+        "target": "public_event",
+        "cardinality": "N:M",
+        "label": "Si ritrova in appuntamenti pubblici",
+        "status": "implemented",
+        "rdfProperty": "lt:traditionCelebratedAt",
+        "evidence": "artifacts/lamezia-trasparente/src/data/natale.ts"
+      },
+      {
+        "source": "cultural_text",
+        "target": "lexical_entry",
+        "cardinality": "N:M",
+        "label": "Usa voci del vocabolario",
+        "status": "implemented",
+        "rdfProperty": "lt:usesLexicalEntry",
+        "evidence": "artifacts/lamezia-trasparente/src/data/vocabolario.ts"
+      },
+      {
+        "source": "cultural_text",
+        "target": "place",
+        "cardinality": "N:1",
+        "label": "È attestato in un’area",
+        "status": "partial",
+        "rdfProperty": "lt:textAttestedIn",
+        "evidence": "artifacts/lamezia-trasparente/src/data/leggende.ts"
+      },
+      {
+        "source": "cultural_text",
+        "target": "person",
+        "cardinality": "N:M",
+        "label": "Può avere una firma da riconciliare",
+        "status": "target",
+        "rdfProperty": "lt:textSignedBy"
+      },
+      {
+        "source": "lexical_entry",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Ha forme attestate in un’area",
+        "status": "partial",
+        "rdfProperty": "lt:formAttestedIn",
+        "evidence": "artifacts/lamezia-trasparente/src/data/vocabolario.ts"
+      },
+      {
+        "source": "lexical_entry",
+        "target": "historical_period",
+        "cardinality": "N:M",
+        "label": "Può conservare la traccia di un periodo",
+        "status": "target",
+        "rdfProperty": "lt:entryRecallsPeriod"
+      },
+      {
+        "source": "grammar_topic",
+        "target": "lexical_entry",
+        "cardinality": "N:M",
+        "label": "È illustrato da voci del vocabolario",
+        "status": "target",
+        "rdfProperty": "lt:topicIllustratedBy"
+      },
+      {
+        "source": "grammar_topic",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Ha esempi attribuiti a un’area",
+        "status": "partial",
+        "rdfProperty": "lt:topicAttestedIn",
+        "evidence": "artifacts/lamezia-trasparente/src/data/grammatica.json"
+      },
+      {
+        "source": "public_event",
+        "target": "place",
+        "cardinality": "N:1",
+        "label": "Si svolge in un luogo",
+        "status": "partial",
+        "rdfProperty": "lt:takesPlaceIn",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-archives.ts"
+      },
+      {
+        "source": "public_event",
+        "target": "taxonomy",
+        "cardinality": "N:1",
+        "label": "È ordinato per categoria",
+        "status": "partial",
+        "rdfProperty": "lt:hasEventCategory",
+        "evidence": "artifacts/lamezia-trasparente/src/data/vivere.json"
+      },
+      {
+        "source": "place",
+        "target": "historical_period",
+        "cardinality": "N:M",
+        "label": "Conserva tracce di un periodo",
+        "status": "target",
+        "rdfProperty": "lt:hasHistoricalTrace"
+      },
+      {
+        "source": "local_product",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "È prodotto in un territorio",
+        "status": "target",
+        "rdfProperty": "lt:producedIn"
+      },
+      {
+        "source": "local_product",
+        "target": "document",
+        "cardinality": "N:M",
+        "label": "È descritto da un disciplinare",
+        "status": "target",
+        "rdfProperty": "lt:hasProductSpecification"
       }
     ],
     "overlaps": [
@@ -2153,12 +3183,36 @@
         "staticPaths": []
       },
       {
+        "id": "/regolamenti",
+        "label": "Regolamenti",
+        "domain": "documents",
+        "concepts": [
+          "act",
+          "document"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Atti e documenti",
+        "routes": [
+          "/regolamenti",
+          "/regolamenti/:id"
+        ],
+        "tables": [],
+        "evidence": [
+          "data/public/norme/registro.json",
+          "data/public/norme/indice.json"
+        ],
+        "note": "Testi estratti dai PDF ufficiali; il legame fra atto e articoli deriva dal confronto fra versioni consecutive.",
+        "staticPaths": []
+      },
+      {
         "id": "/contratti",
         "label": "Contratti e incarichi",
         "domain": "procurement",
         "concepts": [
           "procurement",
-          "contract"
+          "contract",
+          "economic_operator"
         ],
         "storage": "api_and_files",
         "semanticCoverage": "local",
@@ -2184,7 +3238,8 @@
         "label": "Progetti PNRR",
         "domain": "projects",
         "concepts": [
-          "project"
+          "project",
+          "public_work"
         ],
         "storage": "files_with_domain_projection",
         "semanticCoverage": "local",
@@ -2218,7 +3273,8 @@
         "concepts": [
           "person",
           "organisation",
-          "role"
+          "role",
+          "mandate"
         ],
         "storage": "api_and_files",
         "semanticCoverage": "local",
@@ -2365,7 +3421,9 @@
         "concepts": [
           "place",
           "observation",
-          "geometry"
+          "geometry",
+          "relation",
+          "location_evidence"
         ],
         "storage": "files",
         "semanticCoverage": "local",
@@ -2413,7 +3471,8 @@
           "place",
           "taxonomy",
           "document",
-          "source"
+          "source",
+          "public_event"
         ],
         "storage": "files",
         "semanticCoverage": "local",
@@ -2431,6 +3490,34 @@
         "staticPaths": []
       },
       {
+        "id": "/natale",
+        "label": "Natale lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "taxonomy",
+          "document",
+          "source",
+          "local_tradition",
+          "lexical_entry",
+          "cultural_text"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/natale"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/natale.ts",
+          "artifacts/lamezia-trasparente/src/pages/Natale.tsx",
+          "docs/natale-lametino.md"
+        ],
+        "note": "Feste, cibi e canti di Natale con rinvii alla stampa locale. Raccolta parziale, controllata il 23 dicembre 2026.",
+        "staticPaths": []
+      },
+      {
         "id": "/vocabolario",
         "label": "Vocabolario lametino",
         "domain": "territory",
@@ -2439,7 +3526,9 @@
           "place",
           "taxonomy",
           "document",
-          "source"
+          "source",
+          "lexical_entry",
+          "cultural_text"
         ],
         "storage": "files",
         "semanticCoverage": "partial",
@@ -2465,7 +3554,8 @@
           "place",
           "taxonomy",
           "document",
-          "source"
+          "source",
+          "cultural_text"
         ],
         "storage": "files",
         "semanticCoverage": "partial",
@@ -2483,6 +3573,32 @@
         "staticPaths": []
       },
       {
+        "id": "/sapori",
+        "label": "Sapori del Lametino",
+        "domain": "territory",
+        "concepts": [
+          "editorial_content",
+          "place",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/sapori"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/sapori.ts",
+          "artifacts/lamezia-trasparente/src/pages/Sapori.tsx",
+          "docs/sapori-del-lametino.md"
+        ],
+        "note": "Prodotti e piatti di festa con disciplinari, fonti e voci del Vocabolario. Copertura parziale.",
+        "staticPaths": []
+      },
+      {
         "id": "/grammatica",
         "label": "Grammatica del lametino",
         "domain": "territory",
@@ -2491,7 +3607,8 @@
           "place",
           "taxonomy",
           "document",
-          "source"
+          "source",
+          "grammar_topic"
         ],
         "storage": "files",
         "semanticCoverage": "partial",
@@ -2517,7 +3634,9 @@
           "place",
           "taxonomy",
           "document",
-          "source"
+          "source",
+          "cultural_text",
+          "lexical_entry"
         ],
         "storage": "files",
         "semanticCoverage": "partial",
@@ -2571,7 +3690,8 @@
           "place",
           "taxonomy",
           "document",
-          "source"
+          "source",
+          "civic_memory"
         ],
         "storage": "files",
         "semanticCoverage": "local",
@@ -2750,7 +3870,8 @@
         "concepts": [
           "proposal",
           "person",
-          "document"
+          "document",
+          "public_event"
         ],
         "storage": "files",
         "semanticCoverage": "local",
@@ -2820,7 +3941,8 @@
           "indicator",
           "observation",
           "evidence",
-          "evaluation"
+          "evaluation",
+          "control_requirement"
         ],
         "storage": "files",
         "semanticCoverage": "local",
@@ -2917,7 +4039,9 @@
         "domain": "editorial",
         "concepts": [
           "taxonomy",
-          "editorial_content"
+          "editorial_content",
+          "place",
+          "relation"
         ],
         "storage": "api_and_files",
         "semanticCoverage": "local",
@@ -3061,7 +4185,7 @@
           "artifacts/lamezia-trasparente/public/semantic/index.html",
           "artifacts/lamezia-trasparente/public/semantic/ontology.ttl"
         ],
-        "note": "Profilo RDF 1.3.0: tutti i concetti civici del registro hanno una classe locale. La copertura concettuale non certifica popolamento, export RDF completo o autorizzazione alla pubblicazione.",
+        "note": "Profilo RDF 1.4.0: tutti i concetti civici del registro hanno una classe locale e almeno un legame che li unisce al resto del modello. La copertura concettuale non certifica popolamento, export RDF completo o autorizzazione alla pubblicazione.",
         "staticPaths": [
           "/semantic/"
         ]
@@ -3097,10 +4221,34 @@
       }
     ],
     "semanticProfile": {
-      "version": "1.3.0",
-      "modifiedAt": "2026-10-04",
+      "version": "1.4.0",
+      "modifiedAt": "2026-12-23",
       "namespace": "https://lamezia-trasparente.pages.dev/ontology#",
       "scope": "Concept definitions and minimum RDF validation for the existing model; not record population, RDF export completeness or public-release authorisation. Table bindings describe conceptual ownership, not RDF typing of every legacy row."
-    }
+    },
+    "modules": [
+      {
+        "id": "territory",
+        "label": "Luoghi di Lamezia",
+        "file": "artifacts/lamezia-trasparente/public/semantic/territory.ttl",
+        "documentation": "docs/geo/street-neighbourhood-ontology.md",
+        "note": "Fonte unica dei tipi di luogo e dei legami fra luoghi. Il registro li collega ai concetti generali senza ridefinirli.",
+        "classes": {
+          "lt:Municipality": "place",
+          "lt:Neighbourhood": "place",
+          "lt:StatisticalLocality": "place",
+          "lt:CensusSection": "place",
+          "lt:CadastralSection": "place",
+          "lt:CadastralSheet": "place",
+          "lt:RegisteredOdonym": "place",
+          "lt:Street": "place",
+          "lt:Building": "place",
+          "lt:NamedArea": "place",
+          "lt:PlaceRelation": "relation",
+          "lt:StreetAreaAssociation": "relation",
+          "lt:ArchiveReference": "relation"
+        }
+      }
+    ]
   }
 }

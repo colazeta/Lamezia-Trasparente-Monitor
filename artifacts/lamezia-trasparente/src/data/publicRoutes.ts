@@ -183,6 +183,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Pagina pubblica degli atti fondamentali.",
   },
   {
+    path: "/regolamenti",
+    rationale: "Versioni dei regolamenti comunali e atti che li cambiano.",
+  },
+  {
     path: "/beni-confiscati",
     rationale: "Indice pubblico dei beni confiscati.",
   },
@@ -276,12 +280,20 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Appuntamenti culturali e tempo libero, con luoghi, orari e fonti pubbliche. Copertura parziale.",
   },
   {
+    path: "/natale",
+    rationale: "Tradizioni natalizie lametine con fonti giornalistiche locali. Raccolta parziale.",
+  },
+  {
     path: "/vocabolario",
     rationale: "Vocabolario lametino con fonti, grafie, proposte etimologiche e testi. Raccolta parziale.",
   },
   {
     path: "/leggende",
     rationale: "Mappa parziale delle tradizioni narrative con fonti e riferimenti geografici indicativi.",
+  },
+  {
+    path: "/sapori",
+    rationale: "Selezione parziale di prodotti e piatti di festa con disciplinari, fonti e voci del Vocabolario. Nessuna promozione commerciale.",
   },
   {
     path: "/grammatica",

@@ -37,15 +37,36 @@ export function conceptualProjections(model) {
       "## Relazioni e cardinalità",
       "`implemented`: struttura presente per il dominio indicato; `partial`: solo una parte è rappresentata; `target`: collegamento da realizzare. Le cardinalità sono massime, non vincoli di obbligatorietà. Non attestano record popolati. Le FK effettive sono consultabili nell’archivio e nello schema Drizzle.",
       table(
-        ["Origine", "Relazione", "Destinazione", "Cardinalità", "Stato"],
+        [
+          "Origine",
+          "Relazione",
+          "Destinazione",
+          "Cardinalità",
+          "Stato",
+          "Evidenza",
+        ],
         model.relationships.map((r) => [
           concept(r.source),
           r.label,
           concept(r.target),
           r.cardinality,
           r.status,
+          r.evidence && `[${path.basename(r.evidence)}](../../${r.evidence})`,
         ]),
       ),
+      "## Moduli collegati",
+      "Un modulo conserva le proprie definizioni. Il registro indica a quale concetto appartiene ogni classe.",
+      ...(model.modules ?? []).flatMap((m) => [
+        `### ${m.label}`,
+        `${m.note} Definizioni: [${path.basename(m.file)}](../../${m.file}). Metodo e fonti: [${path.basename(m.documentation)}](../../${m.documentation}).`,
+        table(
+          ["Classe", "Concetto"],
+          Object.entries(m.classes).map(([term, id]) => [
+            `\`${term}\``,
+            concept(id),
+          ]),
+        ),
+      ]),
       "## Modello logico: tabelle per dominio",
       "I domini sono raggruppamenti concettuali; le tabelle restano nello schema PostgreSQL `public`. `entity`: entità/osservazione; `event`: evento; `source`: struttura o record di fonte; `relation`: associazione; `projection`: proiezione; `legacy`: rappresentazione da armonizzare; `editorial`: contenuto redazionale; `operation`: esecuzione; `application`: stato del servizio.",
       ...model.domains.flatMap((d) => [

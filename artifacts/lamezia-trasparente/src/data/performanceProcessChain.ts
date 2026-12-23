@@ -53,7 +53,7 @@ export const performance2024ProcessEvents: PerformanceProcessEvent[] = [
       "Amministrazione Trasparente · sezione PIAO · riga 09/08/2024: «PIAO 2024-2026 DELIBERA DI G.C. N. 240 DEL 09.08.2024 ED ALLEGATI»",
     evidenceStatus: "metadata-indexed",
     note:
-      "Il registro ufficiale documenta atto e data. Gli allegati del PIAO non sono ancora trattati come pagina-verificati perché il file del Portale PIAO oggi non è direttamente servibile.",
+      "Atto e data risultano dal registro ufficiale. Il PDF non si scarica: gli allegati restano da verificare.",
   },
   {
     id: "performance-2024-intermediate-monitoring",
@@ -66,7 +66,7 @@ export const performance2024ProcessEvents: PerformanceProcessEvent[] = [
       "Amministrazione Trasparente · sezione PIAO · riga 29/11/2024: «PIAO 2024-2026 - presa atto monitoraggio al 30-09-2024 e contestuale variazione Allegato 2...»",
     evidenceStatus: "metadata-indexed",
     note:
-      "È verificata l'esistenza della presa d'atto del monitoraggio. Le percentuali visibili soltanto nell'indice del PDF non sono materializzate come record finché l'allegato non torna direttamente acquisibile.",
+      "La presa d’atto esiste. Non riportiamo le percentuali finché l’allegato non torna scaricabile.",
   },
   {
     id: "performance-2024-final-monitoring-selected-objectives",
@@ -79,7 +79,7 @@ export const performance2024ProcessEvents: PerformanceProcessEvent[] = [
       "PDF di 7 pagine · numerazione interna pp. 91–92, 112–114, 162–163",
     evidenceStatus: "indexed-page-verified",
     note:
-      "Sono già materializzati gli obiettivi 13, 54 e 93 con fasi e pesi. È un nucleo documentale parziale, non il censimento completo del monitoraggio finale.",
+      "Abbiamo verificato gli obiettivi 13, 54 e 93, con fasi e pesi. Non è il monitoraggio completo.",
   },
   {
     id: "performance-2024-reporting-consultation",
@@ -91,7 +91,7 @@ export const performance2024ProcessEvents: PerformanceProcessEvent[] = [
     sourceLocator: "pp. 1–2",
     evidenceStatus: "indexed-page-verified",
     note:
-      "L'avviso apre la fase di rendicontazione e precisa che la Relazione 2024, dopo validazione OIV e approvazione della Giunta, sarebbe stata pubblicata permanentemente in Amministrazione Trasparente. Non dimostra che tali passaggi successivi siano già avvenuti.",
+      "L’avviso annuncia validazione OIV, approvazione della Giunta e pubblicazione. Non dimostra che siano già avvenute.",
   },
   {
     id: "performance-2024-oiv-validation",
@@ -127,7 +127,7 @@ export const performance2024ProcessEvents: PerformanceProcessEvent[] = [
     sourceLocator: null,
     evidenceStatus: "pending-document",
     note:
-      "Il percorso previsto dall'avviso 14/10/2025 termina con la pubblicazione in Amministrazione Trasparente; il documento finale non è ancora stato localizzato in forma direttamente verificabile.",
+      "L’avviso prevede la pubblicazione in Amministrazione Trasparente. Il documento finale non è ancora stato trovato.",
   },
 ];
 

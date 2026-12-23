@@ -29,6 +29,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { canonicalDelibereArchiveData } from "@/data/delibereArchive";
 import { ALBO_DELIBERE_URL, delibereRecenti } from "@/data/delibereRecenti";
+import { elencoArticoli, normeCambiateDa } from "@/data/norme";
 import { ALBO_VERIFICATION_LABELS } from "@/data/alboStatus";
 import {
   ALL_DELIBERE_THEMES,
@@ -197,6 +198,16 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
             <p className="mb-3 text-base leading-7">{item.subject}</p>
           </details>
         )}
+        {normeCambiateDa(item).map(({ norma, titolo, versione, articoli }) => (
+          <Link
+            key={norma}
+            href={`/regolamenti/${norma}${versione ? `?a=${versione}` : ""}`}
+            className="decision-norm"
+          >
+            Cambia il {titolo}
+            {articoli.length > 0 && `: ${elencoArticoli(articoli)}`}
+          </Link>
+        ))}
         <div className="decision-dates">
           {!actDay && (
             <span className="font-medium">Data dell’atto non disponibile</span>
@@ -277,9 +288,6 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
             )}
             {item.publicationEnd && (
               <span>Fine pubblicazione {formatDate(item.publicationEnd)}</span>
-            )}
-            {!item.archivedDocumentPath && !item.attachments.length && (
-              <span>Nessuna copia in archivio</span>
             )}
             {item.verificationStatus && (
               <span>

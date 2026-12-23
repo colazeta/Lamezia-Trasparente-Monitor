@@ -163,8 +163,10 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/atlante-elettorale": "Atlante elettorale",
   "/vivere-lamezia": "Vivere Lamezia",
   "/cronaca": "Cronaca di Lamezia",
+  "/natale": "Natale lametino",
   "/vocabolario": "Vocabolario lametino",
   "/leggende": "Leggende del Lametino",
+  "/sapori": "Sapori del Lametino",
   "/grammatica": "Grammatica del lametino",
   "/poesie": "Le poesie del Lametino",
   "/tracce": "Tracce del Lametino",
@@ -174,6 +176,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/atlante-notturno": "Lamezia di notte",
   "/criticita-pubbliche": "Criticita pubbliche",
   "/atti-fondamentali": "Atti fondamentali",
+  "/regolamenti": "Regolamenti",
   "/beni-confiscati": "Beni confiscati",
   "/presidi": "Presìdi comunali",
   "/legalita": "Legalita",
@@ -728,7 +731,7 @@ function groupFor(path: PublicPath) {
   if (path === "/" || ["/domande", "/statistiche"].includes(path)) {
     return GROUPS.orient;
   }
-  if (/^\/(convocazioni|delibere|albo|atti-fondamentali|pareri)/.test(path)) {
+  if (/^\/(convocazioni|delibere|albo|atti-fondamentali|regolamenti|pareri)/.test(path)) {
     return GROUPS.decide;
   }
   if (/^\/(organi|amministratori)/.test(path)) return GROUPS.people;
@@ -738,8 +741,10 @@ function groupFor(path: PublicPath) {
   }
   if (path === "/vivere-lamezia") return GROUPS.places;
   if (path === "/cronaca") return GROUPS.memory;
+  if (path === "/natale") return GROUPS.places;
   if (path === "/vocabolario") return GROUPS.places;
   if (path === "/leggende") return GROUPS.places;
+  if (path === "/sapori") return GROUPS.places;
   if (path === "/grammatica") return GROUPS.places;
   if (path === "/poesie") return GROUPS.places;
   if (path === "/tracce") return GROUPS.places;
@@ -757,7 +762,7 @@ function groupFor(path: PublicPath) {
 }
 
 function sourceTypeFor(path: PublicPath): SectionSourceType {
-  if (/^\/(albo|atti-fondamentali|convocazioni|delibere|organi|amministratori|pareri)/.test(path)) {
+  if (/^\/(albo|atti-fondamentali|regolamenti|convocazioni|delibere|organi|amministratori|pareri)/.test(path)) {
     return "primary";
   }
   if (/^\/(opendata|feeds|sviluppatori|stato-monitoraggio|statistiche|iscrizioni|atlante-territoriale)/.test(path)) {
@@ -793,8 +798,10 @@ function readinessFor(path: PublicPath): SectionLaunchReadiness {
 function filtersFor(group: string, path: PublicPath) {
   if (path === "/vivere-lamezia") return ["Data", "Categoria", "Zona", "Ingresso"];
   if (path === "/cronaca") return ["Periodo", "Famiglia", "Tipologia", "Fonte"];
+  if (path === "/natale") return ["Giorno", "Piatto", "Canto"];
   if (path === "/vocabolario") return ["Parola", "Iniziale", "Area", "Genere"];
   if (path === "/leggende") return ["Parola", "Zona"];
+  if (path === "/sapori") return ["Prodotti", "Vigilia", "Pasqua"];
   if (path === "/grammatica") return ["Lezione"];
   if (path === "/poesie") return ["Titolo o parola", "Firma", "Area"];
   if (path === "/tracce") return ["Epoca", "Luogo"];
@@ -823,9 +830,11 @@ function relatedFor(path: PublicPath) {
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],
     "/presidi": ["/monitoraggio", "/legalita", "/accesso-civico"],
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
+    "/natale": ["/vocabolario", "/poesie", "/vivere-lamezia", "/calendario-civico"],
     "/vivere-lamezia": ["/atlante-territoriale", "/calendario-civico"],
     "/cronaca": ["/legalita", "/metodologia", "/fonti-dati"],
     "/leggende": ["/tracce", "/vocabolario", "/atlante-territoriale", "/calendario-civico"],
+    "/sapori": ["/vocabolario", "/poesie", "/calendario-civico"],
     "/grammatica": ["/vocabolario", "/poesie", "/leggende"],
     "/poesie": ["/vocabolario", "/atlante-territoriale", "/calendario-civico"],
     "/tracce": ["/leggende", "/vocabolario", "/calendario-civico", "/atlante-territoriale"],

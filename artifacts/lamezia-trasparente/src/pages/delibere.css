@@ -159,6 +159,18 @@
   letter-spacing: -0.015em;
   text-wrap: pretty;
 }
+.decision-norm {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: hsl(var(--primary));
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.decision-norm:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 .decision-dates,
 .decision-links,
 .decision-source {
