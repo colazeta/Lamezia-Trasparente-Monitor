@@ -65,7 +65,7 @@ export const sources = {
     url: "https://aci.gov.it/attivita-e-progetti/studi-e-ricerche/open-data/",
     scope:
       "Statistiche ACI–ISTAT · ODS e servizio LIS, 2023–2025 · anno e chilometro, A2, SS 18 e SS 280",
-    reuse: "Statistiche ACI, CC BY 4.0. Elaborazioni di Lamezia Trasparente.",
+    reuse: "Statistiche ACI, CC BY 4.0. Elaborazioni di Lumera.",
     reason:
       "Solo incidenti verbalizzati con lesioni. Esclusi cinque tratti a cavallo del confine e le tratte senza geometria verificabile.",
     status: "mappable",
@@ -112,7 +112,7 @@ export const sources = {
     name: "© contributori OpenStreetMap",
     url: "https://www.openstreetmap.org/copyright",
     scope: "Estratto comunale OSM · PBF, 17 dicembre 2026 · strade e incroci",
-    reuse: "ODbL 1.0, tracciati semplificati da Lamezia Trasparente.",
+    reuse: "ODbL 1.0, tracciati semplificati da Lumera.",
     reason:
       "Riferimento cartografico. Le linee e i nodi non sono posizioni di impatto.",
     status: "mappable",

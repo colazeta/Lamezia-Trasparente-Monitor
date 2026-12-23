@@ -63,7 +63,7 @@ export function buildPublicOpenApi(baseUrl: string): Record<string, unknown> {
   return {
     openapi: "3.1.0",
     info: {
-      title: "rendiamoLameziaTrasparente — API pubblica",
+      title: "a Lumera — API pubblica",
       version: "1.0.0",
       description:
         "API pubblica, documentata e in sola lettura per interrogare i dati " +
