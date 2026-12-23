@@ -50,7 +50,12 @@ La veduta iniziale è composta da livelli WebP mossi via CSS (luci, mezzi, primo
 
 ## Banner nella pagina iniziale
 
-`src/components/home/HomeNatale.tsx` mostra il rimando verso la fine, dopo gli atlanti. Compare da solo dall’8 dicembre al 6 gennaio di ogni anno, con il calendario italiano, e poi sparisce. Le date sono in `src/lib/christmasSeason.ts`. L’immagine è un ritaglio della veduta iniziale.
+`src/components/home/HomeNatale.tsx` mostra il rimando verso la fine, dopo gli atlanti. Compare da solo dall’8 dicembre al 6 gennaio di ogni anno, con il calendario italiano, e poi sparisce. Le date sono in `src/lib/christmasSeason.ts`. È un panorama animato a tutta larghezza con i tre paesi: Sant’Eufemia con il mare, la stazione e il treno, Nicastro con il castello e la cattedrale, Sambiase con le vigne, la fhocara e i cantori della strina.
+
+- Livelli WebP in `src/assets/natale-banner/`, più i tre mezzi già usati nella sezione. Le posizioni nel CSS sono percentuali del panorama, 3000 per 1400.
+- Sotto i 64rem l’inquadratura scorre da un paese all’altro. Sugli schermi larghi si vede tutto.
+- Le immagini si caricano quando il banner si avvicina. L’animazione si ferma fuori dallo schermo, con il pulsante e quando il dispositivo chiede meno movimento.
+- È una composizione di fantasia. Distanze, edifici e ferrovia non corrispondono al vero.
 
 ## Aggiornare la sezione
 

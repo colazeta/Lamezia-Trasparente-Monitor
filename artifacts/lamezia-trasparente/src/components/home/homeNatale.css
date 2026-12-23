@@ -1,79 +1,318 @@
+/* Le misure interne sono percentuali del panorama, largo 3000 e alto 1400. */
 .home-natale {
-  --night: hsl(193 58% 6%);
+  --cream: hsl(42 65% 90%);
+  --gold: hsl(38 82% 66%);
+  --flake: hsl(45 100% 93%);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-height: 11rem;
   margin-block: 2rem;
-  padding: 1.25rem clamp(1.15rem, 3.4vw, 2.75rem);
-  border-radius: 1rem;
-  background: var(--night);
-  color: hsl(42 65% 90%);
+  padding-top: 5.75rem;
+  color: var(--cream);
+  background: linear-gradient(hsl(197 58% 5%), hsl(194 61% 7%) 9rem);
 }
 .home-natale img {
+  display: block;
+  max-width: none;
+  height: auto;
+}
+.hn-stage {
+  container-type: inline-size;
+}
+.hn-camera {
+  position: relative;
+  width: 72rem;
+  animation: hn-pan 40s ease-in-out -20s infinite alternate;
+}
+.hn-camera > img:first-child {
+  width: 100%;
+  mask-image: linear-gradient(transparent, black 9%);
+}
+.hn-camera > :not(:first-child) {
   position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: min(66%, 46rem);
-  height: 100%;
-  object-fit: cover;
-  object-position: 45% 15%;
-  mask-image: linear-gradient(90deg, transparent 4%, black 38%);
+  left: 0;
+  width: 100%;
 }
-.home-natale > span {
-  flex: 1;
+.hn-lights {
+  top: 0;
+  animation: hn-glow 1.7s ease-in-out infinite alternate;
 }
-.home-natale strong {
+.hn-lights.hn-late {
+  animation-delay: -1.7s;
+}
+
+/* Il treno sparisce dietro il primo palazzo di Nicastro. */
+.hn-camera > .hn-rails {
+  top: 36%;
+  width: 31.2%;
+  height: 12%;
+  overflow: hidden;
+}
+.hn-train {
+  position: absolute;
+  bottom: 6.6%;
+  width: 107.9%;
+  animation: hn-train 24s linear -9s infinite;
+}
+.hn-camera > .hn-fire {
+  left: 79%;
+  top: 55.86%;
+  width: 10%;
+  transform-origin: 50% 96%;
+  animation: hn-fire 0.72s ease-in-out infinite alternate;
+}
+.hn-camera > .hn-fire.hn-late {
+  animation: hn-fire-late 0.94s ease-in-out infinite alternate;
+}
+.hn-camera > .hn-car {
+  top: 71.7%;
+  width: 20.67%;
+  animation: hn-leftwards 26s linear infinite;
+}
+.hn-camera > .hn-car.hn-late {
+  top: 72.3%;
+  animation-delay: -14s;
+}
+.hn-camera > .hn-vespa {
+  top: 70.7%;
+  width: 15.33%;
+  animation: hn-rightwards 21s linear -12s infinite;
+}
+.hn-camera > .hn-reed {
+  left: 31.83%;
+  top: 76.44%;
+  width: 9%;
+  transform-origin: 43% 95%;
+  animation: hn-sway 1.5s ease-in-out infinite alternate;
+}
+.hn-camera > .hn-pipes {
+  left: 36.15%;
+  top: 76.13%;
+  width: 10.23%;
+  transform-origin: 45% 94%;
+  animation: hn-sway 1.5s ease-in-out -0.75s infinite alternate;
+}
+.hn-camera > .hn-front {
+  top: 74.29%;
+}
+
+.hn-stage > span {
+  position: absolute;
+  pointer-events: none;
+}
+.hn-stars {
+  inset: 0 0 auto;
+  height: 15rem;
+  background-image:
+    radial-gradient(circle at 14% 22%, var(--flake) 0 1px, transparent 3px),
+    radial-gradient(circle at 71% 11%, var(--gold) 0 1.4px, transparent 4px),
+    radial-gradient(circle at 46% 63%, var(--flake) 0 1.1px, transparent 3px);
+  background-size: 310px 170px;
+  animation: hn-glow 2.6s ease-in-out infinite alternate;
+}
+.hn-stars.hn-late {
+  background-position: 130px 60px;
+  background-size: 370px 210px;
+  animation-delay: -2.6s;
+}
+.hn-comet {
+  top: 1.5rem;
+  right: 0;
+  width: 9rem;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--flake), hsl(38 82% 66% / 60%) 12%, transparent);
+  opacity: 0;
+  animation: hn-comet 15s ease-in 2s infinite;
+}
+.hn-snow {
+  inset: -240px 0 0;
+  background-image:
+    radial-gradient(circle at 12% 18%, var(--flake) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 78% 9%, var(--flake) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 44% 41%, var(--flake) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 91% 57%, var(--flake) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 27% 72%, var(--flake) 0 1.7px, transparent 2.5px),
+    radial-gradient(circle at 63% 88%, var(--flake) 0 1.1px, transparent 1.9px);
+  background-size: 190px 240px;
+  opacity: 0.8;
+  animation: hn-fall 15s linear infinite;
+}
+.hn-snow.hn-near {
+  background-image:
+    radial-gradient(circle at 22% 31%, hsl(45 100% 93% / 80%) 0 1.8px, transparent 5px),
+    radial-gradient(circle at 81% 76%, hsl(45 100% 93% / 70%) 0 2.2px, transparent 6px);
+  background-size: 260px 240px;
+  animation-duration: 8s;
+}
+.home-natale[data-paused="true"] .hn-stage * {
+  animation-play-state: paused;
+}
+
+/* Il collegamento copre tutto il panorama. */
+.hn-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1.5rem 1.25rem;
+  text-shadow: 0 1px 14px hsl(197 58% 5%);
+}
+.hn-link strong {
   display: block;
-  font: 400 clamp(2.05rem, 4.2vw, 3.1rem)/1 Georgia, "Times New Roman", serif;
-  letter-spacing: -0.035em;
+  font: 400 clamp(2.35rem, 11.4vw, 3.6rem)/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.04em;
 }
-.home-natale em {
-  color: hsl(38 82% 66%);
+.hn-link em {
+  color: var(--gold);
 }
-.home-natale span span {
-  display: block;
-  margin-top: 0.7rem;
+.hn-link span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  font-size: clamp(0.95rem, 4vw, 1.1rem);
 }
-.home-natale svg {
+.hn-link svg {
   flex: none;
-  box-sizing: content-box;
-  padding: 0.6rem;
-  border-radius: 50%;
-  background: hsl(193 58% 6% / 82%);
+  transition: transform 0.2s;
 }
-.home-natale:is(:hover, :focus-visible) strong {
+.hn-link:hover svg {
+  transform: translateX(4px);
+}
+.hn-link:is(:hover, :focus-visible) strong {
   text-decoration: underline;
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.16em;
 }
-.home-natale:focus-visible {
-  outline: 3px solid hsl(var(--primary));
-  outline-offset: 3px;
+.hn-link:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -6px;
 }
-@media (max-width: 40rem) {
+.home-natale button {
+  position: absolute;
+  z-index: 2;
+  right: 0.9rem;
+  top: 1.2rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--cream);
+  background: hsl(193 45% 16% / 82%);
+  cursor: pointer;
+}
+.home-natale button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (min-width: 64.01rem) {
   .home-natale {
-    min-height: 8.25rem;
-    margin-block: 1.5rem;
-    align-items: end;
-    padding: 1rem;
+    padding-top: 1.5rem;
   }
-  .home-natale img {
-    width: 60%;
-    object-position: 41% 0;
-    mask-image: linear-gradient(90deg, transparent 6%, black 58%);
+  .hn-camera {
+    width: 100%;
+    animation: none;
   }
-  .home-natale strong em {
+  .hn-link {
+    padding: clamp(1.75rem, 3vw, 3.5rem) clamp(1.5rem, 4vw, 5rem);
+  }
+  .hn-link strong {
+    font-size: clamp(3.6rem, 5.4vw, 6.4rem);
+    line-height: 0.93;
+  }
+  .hn-link em {
     display: block;
   }
-  .home-natale span span {
-    max-width: 10rem;
-    margin-top: 0.5rem;
-    font-size: 0.92rem;
-    line-height: 1.35;
-    text-wrap: balance;
+  .hn-link span {
+    margin-top: 1rem;
+  }
+}
+
+@keyframes hn-pan {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100cqw - 100%));
+  }
+}
+@keyframes hn-glow {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hn-train {
+  from {
+    transform: translateX(-100%);
+  }
+  72%,
+  to {
+    transform: translateX(94%);
+  }
+}
+@keyframes hn-fire {
+  from {
+    transform: scale(1, 0.95) skewX(1.6deg);
+  }
+  to {
+    transform: scale(0.97, 1.05) skewX(-1.6deg);
+  }
+}
+@keyframes hn-fire-late {
+  from {
+    opacity: 0;
+    transform: scale(0.98, 1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02, 0.97);
+  }
+}
+@keyframes hn-leftwards {
+  from {
+    transform: translateX(485%);
+  }
+  to {
+    transform: translateX(-102%);
+  }
+}
+@keyframes hn-rightwards {
+  from {
+    transform: translateX(-102%);
+  }
+  to {
+    transform: translateX(654%);
+  }
+}
+@keyframes hn-sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+@keyframes hn-comet {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) translateX(0);
+  }
+  3% {
+    opacity: 1;
+  }
+  11%,
+  to {
+    opacity: 0;
+    transform: rotate(-16deg) translateX(-34rem);
+  }
+}
+@keyframes hn-fall {
+  to {
+    transform: translateY(240px);
   }
 }
