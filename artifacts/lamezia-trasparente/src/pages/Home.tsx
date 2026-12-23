@@ -272,7 +272,9 @@ export function Home() {
           <AccaddeOggi />
         </Suspense>
         <HomeAtlases />
-        <HomeNatale />
+      </div>
+      <HomeNatale />
+      <div className="civic-wrap">
         <div className="civic-rail">
           <details className="civic-service-disclosure">
             <summary>

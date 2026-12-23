@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { HomeNatale } from "@/components/home/HomeNatale";
 import { isChristmasSeason } from "@/lib/christmasSeason";
 import { Home } from "@/pages/Home";
@@ -25,6 +25,21 @@ it("sparisce fuori stagione", () => {
     <HomeNatale now={new Date("2027-03-01T10:00:00Z")} />,
   );
   expect(container.innerHTML).toBe("");
+});
+
+it("si può fermare e parte fermo se il dispositivo riduce le animazioni", () => {
+  const christmas = new Date("2026-12-25T10:00:00Z");
+  render(<HomeNatale now={christmas} />);
+  const button = screen.getByRole("button", { name: "Ferma l’animazione" });
+  fireEvent.click(button);
+  expect(button.textContent).toBe("Avvia l’animazione");
+  expect(document.querySelector('.home-natale[data-paused="true"]')).toBeTruthy();
+  cleanup();
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: query.includes("prefers-reduced-motion"),
+  }));
+  render(<HomeNatale now={christmas} />);
+  expect(screen.getByRole("button", { name: "Avvia l’animazione" })).toBeTruthy();
 });
 
 it("nella pagina iniziale porta alla sezione Natale dopo gli atlanti", () => {
