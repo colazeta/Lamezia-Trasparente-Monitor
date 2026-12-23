@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { modelProjections, validateSemanticModel } from "./generate-model.mjs";
+import {
+  conceptGroups,
+  modelProjections,
+  validateSemanticModel,
+} from "./generate-model.mjs";
 
 const registry = JSON.parse(
   await readFile(
@@ -71,4 +75,36 @@ test("every runtime table is bound to an explicit concept without an invented RD
   );
   assert.equal(mapping.tables.conversations.rdfClass, null);
   assert.match(mapping.scope, /not record population/);
+});
+test("every civic concept belongs to one connected model", () => {
+  assert.equal(conceptGroups(model).length, 1);
+  const changed = structuredClone(model);
+  changed.relationships = changed.relationships.filter(
+    (r) => r.source !== "asset" && r.target !== "asset",
+  );
+  assert.deepEqual(validateSemanticModel(changed), [
+    "disconnected concepts: asset",
+  ]);
+});
+test("the public atlas export uses only declared lt terms", async () => {
+  const read = (file) =>
+    readFile(new URL(`../../${file}`, import.meta.url), "utf8");
+  const assets = "artifacts/lamezia-trasparente/public/semantic";
+  const declared = new Set(
+    (
+      (await read(`${assets}/ontology.ttl`)) +
+      (await read(`${assets}/territory.ttl`))
+    ).match(/^lt:\w+(?= a )/gm),
+  );
+  const source = await read("lib/civic-atlas/src/jsonld.ts");
+  const kinds = source.match(/const types[^{]*\{([^}]*)\}/)[1];
+  const used = new Set([
+    ...source.match(/(?<=")lt:[A-Za-z]\w*(?=")/g),
+    ...[...kinds.matchAll(/: "(\w+)"/g)].map((m) => `lt:${m[1]}`),
+  ]);
+  assert.ok(used.has("lt:projectFunding") && used.has("lt:CivicProposal"));
+  assert.deepEqual(
+    [...used].filter((term) => !declared.has(term)),
+    [],
+  );
 });

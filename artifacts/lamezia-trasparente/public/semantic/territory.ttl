@@ -5,7 +5,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://lamezia-trasparente.pages.dev/semantic/territory.ttl> a owl:Ontology ;
-  owl:versionInfo "1.4.0" ;
+  owl:versionInfo "1.5.0" ;
   dct:title "Stradario e quartieri di Lamezia Terme"@it .
 
 lt:RegisteredOdonym a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ;
@@ -58,3 +58,15 @@ lt:archiveReference a owl:ObjectProperty ; rdfs:domain lt:PlaceIdentity ;
   rdfs:range lt:ArchiveReference ; rdfs:label "Compare nell’archivio"@it .
 lt:archiveEvidence a owl:ObjectProperty ; rdfs:domain lt:ArchiveReference ;
   rdfs:comment "Il tipo qualifica il richiamo al luogo. Non implica contenimento, localizzazione puntuale o attuazione di un intervento."@it .
+
+lt:censusContext a owl:ObjectProperty ; rdfs:domain lt:PlaceIdentity ;
+  rdfs:label "Contesto censuario"@it ;
+  rdfs:comment "Popolazione delle sezioni di censimento associate al luogo, con copertura e fonte."@it .
+lt:residents2023 a owl:DatatypeProperty ; rdfs:label "Residenti 2023 nelle sezioni coperte"@it .
+lt:coveredSections2023 a owl:DatatypeProperty ; rdfs:label "Sezioni con dato 2023"@it .
+lt:totalSections a owl:DatatypeProperty ; rdfs:label "Sezioni associate al luogo"@it .
+lt:mapSheet a owl:ObjectProperty ; rdfs:domain lt:PlaceIdentity ;
+  rdfs:label "Foglio catastale per intersezione"@it ;
+  rdfs:comment "Foglio in cui cade il punto del luogo. Non prova una particella o una titolarità."@it .
+lt:siteStreet a owl:ObjectProperty ; rdfs:domain lt:PlaceIdentity ;
+  rdfs:label "Strada del luogo"@it .

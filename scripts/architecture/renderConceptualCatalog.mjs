@@ -37,13 +37,21 @@ export function conceptualProjections(model) {
       "## Relazioni e cardinalità",
       "`implemented`: struttura presente per il dominio indicato; `partial`: solo una parte è rappresentata; `target`: collegamento da realizzare. Le cardinalità sono massime, non vincoli di obbligatorietà. Non attestano record popolati. Le FK effettive sono consultabili nell’archivio e nello schema Drizzle.",
       table(
-        ["Origine", "Relazione", "Destinazione", "Cardinalità", "Stato"],
+        [
+          "Origine",
+          "Relazione",
+          "Destinazione",
+          "Cardinalità",
+          "Stato",
+          "Evidenza",
+        ],
         model.relationships.map((r) => [
           concept(r.source),
           r.label,
           concept(r.target),
           r.cardinality,
           r.status,
+          r.evidence && `[${path.basename(r.evidence)}](../../${r.evidence})`,
         ]),
       ),
       "## Modello logico: tabelle per dominio",

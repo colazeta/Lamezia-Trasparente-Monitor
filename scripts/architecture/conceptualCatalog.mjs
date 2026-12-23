@@ -157,6 +157,8 @@ export function validateConceptualCatalog(
       !relation.label
     )
       problems.push("invalid relationship meaning");
+    if (relation.status !== "target" && !relation.evidence)
+      problems.push(`missing relation evidence: ${relation.rdfProperty}`);
   }
   for (const overlap of model.overlaps)
     if (overlap.tables.some((t) => !tables[t]))
@@ -198,7 +200,11 @@ export async function checkConceptualCatalog(root, registry, tableNames) {
     classes,
   );
   problems.push(...validateSemanticModel(model));
-  for (const file of new Set(model.siteSections.flatMap((s) => s.evidence))) {
+  const evidence = [
+    ...model.siteSections.flatMap((s) => s.evidence),
+    ...model.relationships.flatMap((r) => r.evidence ?? []),
+  ];
+  for (const file of new Set(evidence)) {
     if (file.startsWith("/") || file.split("/").includes("..")) {
       problems.push(`unsafe evidence path: ${file}`);
       continue;

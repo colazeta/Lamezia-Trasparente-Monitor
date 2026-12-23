@@ -9,6 +9,41 @@ const UUID7 =
   "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$";
 const local = /^lt:[A-Za-z][A-Za-z0-9]*$/;
 
+/** Groups of civic concepts joined by a relation or an RDF parent, largest first. */
+export function conceptGroups(model) {
+  const civic = model.concepts.filter((c) => c.rdfClass);
+  const neighbours = new Map(civic.map((c) => [c.id, new Set()]));
+  const join = (a, b) => {
+    neighbours.get(a)?.add(b);
+    neighbours.get(b)?.add(a);
+  };
+  for (const r of model.relationships) join(r.source, r.target);
+  for (const c of civic)
+    for (const parent of c.rdfParents ?? []) {
+      const owner = civic.find((p) => p.rdfClass === parent);
+      if (owner) join(c.id, owner.id);
+    }
+  const seen = new Set();
+  const groups = [];
+  for (const { id } of civic) {
+    if (seen.has(id)) continue;
+    const group = [];
+    const queue = [id];
+    seen.add(id);
+    while (queue.length) {
+      const current = queue.pop();
+      group.push(current);
+      for (const next of neighbours.get(current) ?? [])
+        if (neighbours.has(next) && !seen.has(next)) {
+          seen.add(next);
+          queue.push(next);
+        }
+    }
+    groups.push(group);
+  }
+  return groups.sort((a, b) => b.length - a.length);
+}
+
 export function validateSemanticModel(model) {
   const errors = [];
   const classes = new Set();
@@ -56,6 +91,8 @@ export function validateSemanticModel(model) {
       if (!model.concepts.find((c) => c.id === endpoint)?.rdfClass)
         errors.push(`unmapped relation endpoint: ${endpoint}`);
   }
+  for (const group of conceptGroups(model).slice(1))
+    errors.push(`disconnected concepts: ${group.join(", ")}`);
   for (const [name, table] of Object.entries(model.tables))
     if (!ids.has(table.concept)) errors.push(`unmapped table: ${name}`);
   if (
@@ -97,9 +134,7 @@ export function modelProjections(model, ontologyTemplate, shapesTemplate) {
     "lt:domainType a owl:DatatypeProperty ; rdfs:range xsd:string .",
     "lt:publicationVisibility a owl:DatatypeProperty ; rdfs:range xsd:string .",
     "lt:resolutionStatus a owl:DatatypeProperty ; rdfs:range xsd:string .",
-    "lt:resolvedSubject a owl:ObjectProperty ; rdfs:range lt:CanonicalSubject .",
     "lt:classificationStatus a owl:DatatypeProperty ; rdfs:range xsd:string .",
-    "lt:assignedConcept a owl:ObjectProperty ; rdfs:range lt:TaxonomyConcept .",
     "lt:classificationMethod a owl:DatatypeProperty ; rdfs:range xsd:string .",
     "lt:classificationFacet a owl:DatatypeProperty ; rdfs:range xsd:string .",
     "lt:publicationPolicyVersion a owl:DatatypeProperty ; rdfs:range xsd:string .",

@@ -16,8 +16,8 @@
     "Ontologia civica di LameziaTrasparente"@it ;
   dct:description "Local definitions for every civic concept in the versioned model, retaining legacy API vocabulary. Class coverage does not certify populated tables, complete RDF exports or public-release approval. External alignments remain conservative."@en ;
   dct:issued "2026-09-03"^^xsd:date ;
-  dct:modified "2026-10-04"^^xsd:date ;
-  owl:versionInfo "1.3.0" ;
+  dct:modified "2026-12-23"^^xsd:date ;
+  owl:versionInfo "1.4.0" ;
   rdfs:seeAlso <https://www.w3.org/TR/vocab-dcat-3/> ,
     <https://semiceu.github.io/DCAT-AP/releases/3.0.1/> ,
     <https://www.w3.org/TR/prov-o/> ,
@@ -40,12 +40,14 @@ lt:ValidationShapeGraph a owl:Class ;
 lt:AdministrativeAct a owl:Class ;
   rdfs:label "Administrative act"@en , "Atto amministrativo"@it ;
   rdfs:comment "Compatibility class for the legacy public API administrative record. It does not identify a canonical publication event, document resource or administrative decision; those have distinct classes in version 1.3.0."@en ;
+  rdfs:seeAlso lt:AdministrativeDecision , lt:PublicationEvent , lt:DocumentResource ;
   rdfs:subClassOf foaf:Document , prov:Entity .
 
 lt:AdministrativeActTextRepresentation a owl:Class ;
   rdfs:label "Administrative act text representation"@en ,
     "Rappresentazione testuale di atto amministrativo"@it ;
   rdfs:comment "A public-safe textual representation derived from an administrative act, such as extracted Markdown."@en ;
+  rdfs:seeAlso lt:DocumentResource ;
   rdfs:subClassOf prov:Entity .
 
 lt:isTextRepresentationOf a owl:ObjectProperty ;
@@ -56,6 +58,7 @@ lt:isTextRepresentationOf a owl:ObjectProperty ;
 lt:PublicProcurementRecord a owl:Class ;
   rdfs:label "Public procurement record"@en , "Record di contratto pubblico"@it ;
   rdfs:comment "A public-safe record describing a procurement contract or related procurement object. It is not declared equivalent to epo:Contract because the source projection can expose only part of the legal procurement lifecycle."@en ;
+  rdfs:seeAlso lt:ProcurementProcedure , lt:ProcurementLot , lt:ProcurementContract ;
   rdfs:subClassOf prov:Entity .
 
 lt:describesContract a owl:ObjectProperty ;
@@ -66,11 +69,13 @@ lt:describesContract a owl:ObjectProperty ;
 lt:CivicTheme a owl:Class ;
   rdfs:label "Civic monitoring theme"@en , "Tema di monitoraggio civico"@it ;
   rdfs:comment "A governed concept used to classify and organise civic monitoring content. Public theme taxonomies should be published as SKOS concept schemes rather than as free-text labels."@en ;
+  rdfs:seeAlso lt:TaxonomyConcept ;
   rdfs:subClassOf skos:Concept .
 
 lt:PerformanceIndicator a owl:Class ;
   rdfs:label "Performance indicator"@en , "Indicatore di performance"@it ;
   rdfs:comment "A defined municipal performance concept whose time-specific values can be represented as RDF Data Cube observations. OntoPiA Indicator remains an Italian-domain reference until property-level alignment is validated."@en ;
+  rdfs:seeAlso lt:IndicatorDefinition ;
   rdfs:subClassOf skos:Concept .
 
 lt:hasObservation a owl:ObjectProperty ;
@@ -81,6 +86,7 @@ lt:hasObservation a owl:ObjectProperty ;
 lt:PnrrProject a owl:Class ;
   rdfs:label "PNRR project"@en , "Progetto PNRR"@it ;
   rdfs:comment "A project financed or tracked within the Italian National Recovery and Resilience Plan. The DIPE/ISTAT Public Investment ontology, derived from CUP and OpenCUP semantics, is the primary Italian-domain reference. Procurement semantics are attached only when a source-backed procurement relation exists."@en ;
+  rdfs:seeAlso lt:PublicProject ;
   rdfs:subClassOf schema:Project , prov:Entity .
 
 lt:validationShapes a owl:ObjectProperty ;
@@ -123,6 +129,48 @@ lt:italianTransparencyReference a owl:ObjectProperty ;
   rdfs:domain lt:SemanticProfile ;
   rdfs:range rdfs:Resource .
 
+# Properties already used by the public civic atlas export (/data/atlante-civico.jsonld).
+lt:sessionEvidence a owl:DatatypeProperty ;
+  rdfs:label "evidenza della seduta"@it ;
+  rdfs:comment "Tipo di riscontro disponibile sulla seduta: avviso, ordine del giorno, notizia riportata o discussione. Non attesta l'esito."@it ;
+  rdfs:range xsd:string .
+
+lt:proponent a owl:DatatypeProperty ;
+  rdfs:label "proponente riportato"@it ;
+  rdfs:comment "Nome del proponente come compare nella fonte. Non identifica una persona o un'organizzazione canonica."@it ;
+  rdfs:range xsd:string .
+
+lt:firstReported a owl:DatatypeProperty ;
+  rdfs:label "prima emersione pubblica"@it ;
+  rdfs:comment "Data della prima notizia pubblica nota, distinta dalla data del fatto."@it ;
+  rdfs:range xsd:string .
+
+lt:reportStatus a owl:DatatypeProperty ;
+  rdfs:label "stato della segnalazione"@it ;
+  rdfs:comment "Stato di lavorazione della segnalazione, non un accertamento."@it ;
+  rdfs:range xsd:string .
+
+lt:geographicScope a owl:DatatypeProperty ;
+  rdfs:label "ambito geografico"@it ;
+  rdfs:comment "Estensione territoriale attribuita al record: locale, comunale, generale, limitato o da verificare."@it ;
+  rdfs:range xsd:string .
+
+lt:scopeEvidence a owl:DatatypeProperty ;
+  rdfs:label "motivo dell'ambito geografico"@it ;
+  rdfs:range xsd:string .
+
+lt:projectFunding a owl:ObjectProperty ;
+  rdfs:label "finanziamento del progetto"@it ;
+  rdfs:comment "Importi di un progetto a una data, con CUP e fonte."@it ;
+  rdfs:domain lt:PublicProject .
+
+lt:fundedPNRR a owl:DatatypeProperty ;
+  rdfs:label "importo finanziato dal PNRR"@it .
+
+lt:paidPNRR a owl:DatatypeProperty ;
+  rdfs:label "importo pagato dal PNRR"@it ;
+  rdfs:comment "Assente quando la fonte non riporta il pagamento. L'assenza non equivale a zero."@it .
+
 # Generated from architecture/data-domain-registry.v1.json. Run node scripts/semantic/generate-model.mjs --write.
 lt:conceptKey a owl:AnnotationProperty .
 lt:identityRule a owl:AnnotationProperty .
@@ -132,9 +180,7 @@ lt:subjectKind a owl:DatatypeProperty ; rdfs:range xsd:string .
 lt:domainType a owl:DatatypeProperty ; rdfs:range xsd:string .
 lt:publicationVisibility a owl:DatatypeProperty ; rdfs:range xsd:string .
 lt:resolutionStatus a owl:DatatypeProperty ; rdfs:range xsd:string .
-lt:resolvedSubject a owl:ObjectProperty ; rdfs:range lt:CanonicalSubject .
 lt:classificationStatus a owl:DatatypeProperty ; rdfs:range xsd:string .
-lt:assignedConcept a owl:ObjectProperty ; rdfs:range lt:TaxonomyConcept .
 lt:classificationMethod a owl:DatatypeProperty ; rdfs:range xsd:string .
 lt:classificationFacet a owl:DatatypeProperty ; rdfs:range xsd:string .
 lt:publicationPolicyVersion a owl:DatatypeProperty ; rdfs:range xsd:string .
@@ -489,6 +535,78 @@ lt:LocationEvidence a owl:Class ;
   lt:conceptKey "location_evidence" ;
   lt:identityRule "Evento o soggetto, fonte, ruolo e versione; non crea automaticamente un luogo canonico."@it .
 
+lt:EconomicOperator a owl:Class ;
+  rdfs:label "Operatore economico"@it ;
+  rdfs:comment "Un’impresa o un altro soggetto che partecipa a una procedura o esegue un contratto, nel ruolo riportato dalla fonte."@it ;
+  lt:conceptKey "economic_operator" ;
+  lt:identityRule "Identificativo qualificato, trattato secondo le regole di pubblicazione; il solo nome del fornitore non basta a unire due record."@it .
+
+lt:ControlRequirement a owl:Class ;
+  rdfs:label "Requisito di controllo"@it ;
+  rdfs:comment "La definizione di un punto da osservare nell’attività comunale, con natura e riferimento normativo."@it ;
+  lt:conceptKey "control_requirement" ;
+  lt:identityRule "Codice del requisito; non è un esito, un rilievo o un’attestazione di conformità."@it .
+
+lt:Regulation a owl:Class ;
+  rdfs:label "Regolamento"@it ;
+  rdfs:comment "Un testo normativo comunale che resta lo stesso mentre le sue versioni cambiano."@it ;
+  lt:conceptKey "regulation" ;
+  lt:identityRule "Codice stabile del regolamento; distinto dagli atti che lo approvano o modificano e dai singoli testi."@it .
+
+lt:RegulationVersion a owl:Class ;
+  rdfs:label "Versione di regolamento"@it ;
+  rdfs:comment "Il testo di un regolamento introdotto da un atto, diviso in articoli."@it ;
+  lt:conceptKey "regulation_version" ;
+  lt:identityRule "Regolamento, atto che introduce il testo e hash del documento di origine; le differenze si calcolano fra versioni."@it .
+
+lt:CivicMemory a owl:Class ;
+  rdfs:label "Memoria civica"@it ;
+  rdfs:comment "La scheda documentata di un episodio o di una tradizione legata a un giorno e a un luogo."@it ;
+  lt:conceptKey "civic_memory" ;
+  lt:identityRule "ID della scheda; correggere la data non crea una nuova memoria. Distinta dagli atti e dagli eventi LTCEDS."@it .
+
+lt:LocalTradition a owl:Class ;
+  rdfs:label "Tradizione locale"@it ;
+  rdfs:comment "Una festa, un rito, un cibo o un canto d’uso raccontato da una fonte sul Lametino."@it ;
+  lt:conceptKey "local_tradition" ;
+  lt:identityRule "ID della tradizione; una fonte ne attesta il racconto, non l’origine, l’antichità o la diffusione."@it .
+
+lt:CulturalText a owl:Class ;
+  rdfs:label "Testo letterario o di tradizione"@it ;
+  rdfs:comment "Una poesia, un canto, un proverbio, un detto o una leggenda, con area e fonte che li riporta."@it ;
+  lt:conceptKey "cultural_text" ;
+  lt:identityRule "ID del testo e fonte; un titolo redazionale non è una chiave e la testata che pubblica non è l’autore."@it .
+
+lt:LexicalEntry a owl:Class ;
+  rdfs:label "Voce del vocabolario"@it ;
+  rdfs:comment "Una parola del dialetto lametino con significato, forme attestate e fonti."@it ;
+  lt:conceptKey "lexical_entry" ;
+  lt:identityRule "ID della voce; grafie e varianti locali sono attestazioni della stessa voce, non voci diverse."@it .
+
+lt:GrammarTopic a owl:Class ;
+  rdfs:label "Argomento di grammatica"@it ;
+  rdfs:comment "Una regola o un tratto del dialetto spiegato con esempi attribuiti a una fonte."@it ;
+  lt:conceptKey "grammar_topic" ;
+  lt:identityRule "ID dell’argomento; l’esempio documenta un uso e non delimita un’area linguistica."@it .
+
+lt:PublicEvent a owl:Class ;
+  rdfs:label "Appuntamento pubblico"@it ;
+  rdfs:comment "Un evento culturale o cittadino con data, luogo, categoria e fonti controllate."@it ;
+  lt:conceptKey "public_event" ;
+  lt:identityRule "ID dell’appuntamento; distinto dagli eventi documentati di cronaca e dalle sedute istituzionali."@it .
+
+lt:HistoricalPeriod a owl:Class ;
+  rdfs:label "Periodo storico"@it ;
+  rdfs:comment "Una fase della storia del Lametino, per esempio una dominazione, usata per leggere luoghi e parole."@it ;
+  lt:conceptKey "historical_period" ;
+  lt:identityRule "ID del periodo; gli estremi cronologici sono indicativi e i periodi possono sovrapporsi."@it .
+
+lt:LocalProduct a owl:Class ;
+  rdfs:label "Prodotto del territorio"@it ;
+  rdfs:comment "Un prodotto agricolo o alimentare legato al Lametino, con disciplinare o fonte."@it ;
+  lt:conceptKey "local_product" ;
+  lt:identityRule "ID del prodotto e denominazione registrata quando esiste; distinto dal piatto o dalla ricetta."@it .
+
 lt:hasSourceRelease a owl:ObjectProperty ;
   rdfs:label "Pubblica versioni informative"@it ;
   rdfs:domain lt:InformationSource ;
@@ -775,3 +893,556 @@ lt:hasInstitutionalVote a owl:ObjectProperty ;
   rdfs:range lt:InstitutionalVote ;
   lt:modelCardinality "1:N" ;
   lt:implementationStatus "partial" .
+
+lt:hasEndpointArtifact a owl:ObjectProperty ;
+  rdfs:label "Restituisce artefatti identificati dai byte"@it ;
+  rdfs:domain lt:SourceEndpoint ;
+  rdfs:range lt:SourceArtifact ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "implemented" .
+
+lt:registersSourceRelease a owl:ObjectProperty ;
+  rdfs:label "Può registrare una versione informativa"@it ;
+  rdfs:domain lt:AcquisitionRun ;
+  rdfs:range lt:SourceRelease ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasOperationalStatus a owl:ObjectProperty ;
+  rdfs:label "Ha uno stato operativo osservato"@it ;
+  rdfs:domain lt:InformationSource ;
+  rdfs:range lt:SourceOperationalStatus ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "partial" .
+
+lt:hasSourceChange a owl:ObjectProperty ;
+  rdfs:label "Può segnalare cambiamenti da elaborare"@it ;
+  rdfs:domain lt:InformationSource ;
+  rdfs:range lt:SourceChangeNotification ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "partial" .
+
+lt:publishesDataset a owl:ObjectProperty ;
+  rdfs:label "Pubblica dataset nel catalogo"@it ;
+  rdfs:domain lt:InformationSource ;
+  rdfs:range lt:DatasetDefinition ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "target" .
+
+lt:hasDistributionRelease a owl:ObjectProperty ;
+  rdfs:label "Conserva le versioni acquisite"@it ;
+  rdfs:domain lt:DatasetDistribution ;
+  rdfs:range lt:SourceRelease ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasSeriesRelease a owl:ObjectProperty ;
+  rdfs:label "È aggiornata da versioni di fonte"@it ;
+  rdfs:domain lt:ObservationSeries ;
+  rdfs:range lt:SourceRelease ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "implemented" .
+
+lt:resolvedSubject a owl:ObjectProperty ;
+  rdfs:label "Indica il soggetto riconosciuto, quando esiste"@it ;
+  rdfs:domain lt:ResolutionOutcome ;
+  rdfs:range lt:CanonicalSubject ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasLegacyIdentityMapping a owl:ObjectProperty ;
+  rdfs:label "Conserva i riferimenti ai modelli precedenti"@it ;
+  rdfs:domain lt:CanonicalSubject ;
+  rdfs:range lt:LegacyIdentityMapping ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasPublicProjection a owl:ObjectProperty ;
+  rdfs:label "Può avere proiezioni pubbliche autorizzate"@it ;
+  rdfs:domain lt:CanonicalSubject ;
+  rdfs:range lt:PublicProjection ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "partial" .
+
+lt:identifierAttestedBy a owl:ObjectProperty ;
+  rdfs:label "È attestato da un’asserzione di fonte"@it ;
+  rdfs:domain lt:QualifiedIdentifier ;
+  rdfs:range lt:SourceAssertion ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:selectsAssertion a owl:ObjectProperty ;
+  rdfs:label "Sceglie un’asserzione e conserva le alternative"@it ;
+  rdfs:domain lt:FieldValueResolution ;
+  rdfs:range lt:SourceAssertion ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:relatesCanonicalSubject a owl:ObjectProperty ;
+  rdfs:label "Unisce soggetti riconosciuti"@it ;
+  rdfs:domain lt:EvidenceBackedRelation ;
+  rdfs:range lt:CanonicalSubject ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:relationSupportedBy a owl:ObjectProperty ;
+  rdfs:label "È sostenuta da un’asserzione di fonte"@it ;
+  rdfs:domain lt:EvidenceBackedRelation ;
+  rdfs:range lt:SourceAssertion ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:assignedConcept a owl:ObjectProperty ;
+  rdfs:label "Assegna un concetto, quando la classificazione riesce"@it ;
+  rdfs:domain lt:ClassificationAssignment ;
+  rdfs:range lt:TaxonomyConcept ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasMandate a owl:ObjectProperty ;
+  rdfs:label "Riceve mandati nel tempo"@it ;
+  rdfs:domain lt:PersonIdentity ;
+  rdfs:range lt:InstitutionalMandate ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "partial" .
+
+lt:confersMandate a owl:ObjectProperty ;
+  rdfs:label "È il contesto che conferisce il mandato"@it ;
+  rdfs:domain lt:InstitutionalOrganisation ;
+  rdfs:range lt:InstitutionalMandate ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "target" .
+
+lt:mandateRole a owl:ObjectProperty ;
+  rdfs:label "Riguarda un incarico definito"@it ;
+  rdfs:domain lt:InstitutionalMandate ;
+  rdfs:range lt:InstitutionalRole ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "target" .
+
+lt:hasProgrammeProposal a owl:ObjectProperty ;
+  rdfs:label "Porta proposte di programma"@it ;
+  rdfs:domain lt:InstitutionalMandate ;
+  rdfs:range lt:CivicProposal ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "partial" .
+
+lt:membershipRole a owl:ObjectProperty ;
+  rdfs:label "È svolta in un ruolo"@it ;
+  rdfs:domain lt:InstitutionalMembership ;
+  rdfs:range lt:InstitutionalRole ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:hasInstitutionalActivity a owl:ObjectProperty ;
+  rdfs:label "Ha attività istituzionali documentate"@it ;
+  rdfs:domain lt:PersonIdentity ;
+  rdfs:range lt:InstitutionalActivity ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasSessionVote a owl:ObjectProperty ;
+  rdfs:label "È l’occasione di voti documentati"@it ;
+  rdfs:domain lt:InstitutionalSession ;
+  rdfs:range lt:InstitutionalVote ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "partial" .
+
+lt:votesOnPublication a owl:ObjectProperty ;
+  rdfs:label "Si riferisce a un atto pubblicato"@it ;
+  rdfs:domain lt:InstitutionalVote ;
+  rdfs:range lt:PublicationEvent ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:isAnnouncedBy a owl:ObjectProperty ;
+  rdfs:label "È resa nota da una pubblicazione"@it ;
+  rdfs:domain lt:InstitutionalSession ;
+  rdfs:range lt:PublicationEvent ;
+  lt:modelCardinality "1:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:isRecordedIn a owl:ObjectProperty ;
+  rdfs:label "È riportato in un resoconto"@it ;
+  rdfs:domain lt:SessionIntervention ;
+  rdfs:range lt:DocumentResource ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:issuesDecision a owl:ObjectProperty ;
+  rdfs:label "Adotta atti"@it ;
+  rdfs:domain lt:InstitutionalOrganisation ;
+  rdfs:range lt:AdministrativeDecision ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "partial" .
+
+lt:hasActTheme a owl:ObjectProperty ;
+  rdfs:label "È ordinato per tema civico"@it ;
+  rdfs:domain lt:AdministrativeDecision ;
+  rdfs:range lt:TaxonomyConcept ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:actConcernsProject a owl:ObjectProperty ;
+  rdfs:label "Riguarda progetti identificati dal CUP"@it ;
+  rdfs:domain lt:AdministrativeDecision ;
+  rdfs:range lt:PublicProject ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:actConcernsContract a owl:ObjectProperty ;
+  rdfs:label "Riguarda contratti identificati dal CIG"@it ;
+  rdfs:domain lt:AdministrativeDecision ;
+  rdfs:range lt:ProcurementContract ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:hasRegulationVersion a owl:ObjectProperty ;
+  rdfs:label "Cambia attraverso versioni"@it ;
+  rdfs:domain lt:Regulation ;
+  rdfs:range lt:RegulationVersion ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "target" .
+
+lt:introducesRegulationVersion a owl:ObjectProperty ;
+  rdfs:label "Introduce il testo di una versione"@it ;
+  rdfs:domain lt:AdministrativeDecision ;
+  rdfs:range lt:RegulationVersion ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "target" .
+
+lt:regulationVersionDocument a owl:ObjectProperty ;
+  rdfs:label "È letta da un documento ufficiale"@it ;
+  rdfs:domain lt:RegulationVersion ;
+  rdfs:range lt:DocumentResource ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "target" .
+
+lt:conductsProcedure a owl:ObjectProperty ;
+  rdfs:label "Conduce procedure di affidamento"@it ;
+  rdfs:domain lt:InstitutionalOrganisation ;
+  rdfs:range lt:ProcurementProcedure ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "partial" .
+
+lt:hasContractor a owl:ObjectProperty ;
+  rdfs:label "È eseguito da un operatore economico"@it ;
+  rdfs:domain lt:ProcurementContract ;
+  rdfs:range lt:EconomicOperator ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:hasContractTheme a owl:ObjectProperty ;
+  rdfs:label "È ordinato per tema civico"@it ;
+  rdfs:domain lt:ProcurementContract ;
+  rdfs:range lt:TaxonomyConcept ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:hasProcurementMention a owl:ObjectProperty ;
+  rdfs:label "Può contenere menzioni di appalto da verificare"@it ;
+  rdfs:domain lt:SourceRecord ;
+  rdfs:range lt:ProcurementMention ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "implemented" .
+
+lt:issuesCall a owl:ObjectProperty ;
+  rdfs:label "Pubblica bandi e avvisi"@it ;
+  rdfs:domain lt:InstitutionalOrganisation ;
+  rdfs:range lt:PublicCall ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "partial" .
+
+lt:callMatchesProject a owl:ObjectProperty ;
+  rdfs:label "Ha riscontri di partecipazione in progetti"@it ;
+  rdfs:domain lt:PublicCall ;
+  rdfs:range lt:PublicProject ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:callMatchesPublication a owl:ObjectProperty ;
+  rdfs:label "Ha riscontri di partecipazione in pubblicazioni"@it ;
+  rdfs:domain lt:PublicCall ;
+  rdfs:range lt:PublicationEvent ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:actMentionsPlace a owl:ObjectProperty ;
+  rdfs:label "Richiama luoghi"@it ;
+  rdfs:domain lt:AdministrativeDecision ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:projectRefersToPlace a owl:ObjectProperty ;
+  rdfs:label "Si riferisce a luoghi"@it ;
+  rdfs:domain lt:PublicProject ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:contractRefersToPlace a owl:ObjectProperty ;
+  rdfs:label "Si riferisce a luoghi"@it ;
+  rdfs:domain lt:ProcurementContract ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:proposalConcernsPlace a owl:ObjectProperty ;
+  rdfs:label "Riguarda luoghi o aree"@it ;
+  rdfs:domain lt:CivicProposal ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:reportRefersToPlace a owl:ObjectProperty ;
+  rdfs:label "Si riferisce a luoghi"@it ;
+  rdfs:domain lt:CivicReport ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:observedInPlace a owl:ObjectProperty ;
+  rdfs:label "È misurata in un territorio"@it ;
+  rdfs:domain lt:StatisticalObservation ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:indicatesPlace a owl:ObjectProperty ;
+  rdfs:label "Indica un luogo con precisione dichiarata"@it ;
+  rdfs:domain lt:LocationEvidence ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:hasAssetPlace a owl:ObjectProperty ;
+  rdfs:label "Si trova in un luogo"@it ;
+  rdfs:domain lt:AssetIdentity ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:isSubjectOfDecision a owl:ObjectProperty ;
+  rdfs:label "È destinatario di provvedimenti distinti nel tempo"@it ;
+  rdfs:domain lt:AssetIdentity ;
+  rdfs:range lt:AdministrativeDecision ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "target" .
+
+lt:groupsDocumentedEvent a owl:ObjectProperty ;
+  rdfs:label "Raggruppa eventi con criterio documentato"@it ;
+  rdfs:domain lt:DocumentedEventCluster ;
+  rdfs:range lt:DocumentedCrimeEvent ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasClusterEvidence a owl:ObjectProperty ;
+  rdfs:label "È sostenuto da fonti"@it ;
+  rdfs:domain lt:DocumentedEventCluster ;
+  rdfs:range lt:EvidenceRecord ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasEventPublicProjection a owl:ObjectProperty ;
+  rdfs:label "È pubblicato solo come proiezione minimizzata"@it ;
+  rdfs:domain lt:DocumentedCrimeEvent ;
+  rdfs:range lt:PublicProjection ;
+  lt:modelCardinality "1:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:locationSupportedBy a owl:ObjectProperty ;
+  rdfs:label "È sostenuta da una fonte"@it ;
+  rdfs:domain lt:LocationEvidence ;
+  rdfs:range lt:EvidenceRecord ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:evidenceFromSource a owl:ObjectProperty ;
+  rdfs:label "Proviene da una fonte del registro comune"@it ;
+  rdfs:domain lt:EvidenceRecord ;
+  rdfs:range lt:InformationSource ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "target" .
+
+lt:hasIndicatorCategory a owl:ObjectProperty ;
+  rdfs:label "Appartiene a una categoria"@it ;
+  rdfs:domain lt:IndicatorDefinition ;
+  rdfs:range lt:TaxonomyConcept ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:requestConcernsProject a owl:ObjectProperty ;
+  rdfs:label "Può riguardare un progetto"@it ;
+  rdfs:domain lt:CivicAccessRequest ;
+  rdfs:range lt:PublicProject ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasRequestTheme a owl:ObjectProperty ;
+  rdfs:label "È ordinata per tema civico"@it ;
+  rdfs:domain lt:CivicAccessRequest ;
+  rdfs:range lt:TaxonomyConcept ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:requestAddressedTo a owl:ObjectProperty ;
+  rdfs:label "È rivolta a un ente"@it ;
+  rdfs:domain lt:CivicAccessRequest ;
+  rdfs:range lt:InstitutionalOrganisation ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:monitorsContract a owl:ObjectProperty ;
+  rdfs:label "Può analizzare un contratto"@it ;
+  rdfs:domain lt:MonitoringCase ;
+  rdfs:range lt:ProcurementContract ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:monitorsProject a owl:ObjectProperty ;
+  rdfs:label "Può analizzare un progetto"@it ;
+  rdfs:domain lt:MonitoringCase ;
+  rdfs:range lt:PublicProject ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:requirementCheckedIn a owl:ObjectProperty ;
+  rdfs:label "È verificato in schede di monitoraggio"@it ;
+  rdfs:domain lt:ControlRequirement ;
+  rdfs:range lt:MonitoringCase ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "partial" .
+
+lt:hasControlFunction a owl:ObjectProperty ;
+  rdfs:label "Appartiene a una funzione comunale"@it ;
+  rdfs:domain lt:ControlRequirement ;
+  rdfs:range lt:TaxonomyConcept ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:isMemoryOfPlace a owl:ObjectProperty ;
+  rdfs:label "Ricorda luoghi"@it ;
+  rdfs:domain lt:CivicMemory ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:hasMemoryTheme a owl:ObjectProperty ;
+  rdfs:label "È ordinata per tema del calendario"@it ;
+  rdfs:domain lt:CivicMemory ;
+  rdfs:range lt:TaxonomyConcept ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "implemented" .
+
+lt:traditionRememberedIn a owl:ObjectProperty ;
+  rdfs:label "È ricordata nel calendario civico"@it ;
+  rdfs:domain lt:LocalTradition ;
+  rdfs:range lt:CivicMemory ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "implemented" .
+
+lt:traditionNamedBy a owl:ObjectProperty ;
+  rdfs:label "Ha parole nel vocabolario"@it ;
+  rdfs:domain lt:LocalTradition ;
+  rdfs:range lt:LexicalEntry ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "implemented" .
+
+lt:traditionToldIn a owl:ObjectProperty ;
+  rdfs:label "È raccontata in versi e canti"@it ;
+  rdfs:domain lt:LocalTradition ;
+  rdfs:range lt:CulturalText ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "implemented" .
+
+lt:traditionCelebratedAt a owl:ObjectProperty ;
+  rdfs:label "Si ritrova in appuntamenti pubblici"@it ;
+  rdfs:domain lt:LocalTradition ;
+  rdfs:range lt:PublicEvent ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "implemented" .
+
+lt:usesLexicalEntry a owl:ObjectProperty ;
+  rdfs:label "Usa voci del vocabolario"@it ;
+  rdfs:domain lt:CulturalText ;
+  rdfs:range lt:LexicalEntry ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "implemented" .
+
+lt:textAttestedIn a owl:ObjectProperty ;
+  rdfs:label "È attestato in un’area"@it ;
+  rdfs:domain lt:CulturalText ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:textSignedBy a owl:ObjectProperty ;
+  rdfs:label "Può avere una firma da riconciliare"@it ;
+  rdfs:domain lt:CulturalText ;
+  rdfs:range lt:PersonIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "target" .
+
+lt:formAttestedIn a owl:ObjectProperty ;
+  rdfs:label "Ha forme attestate in un’area"@it ;
+  rdfs:domain lt:LexicalEntry ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:entryRecallsPeriod a owl:ObjectProperty ;
+  rdfs:label "Può conservare la traccia di un periodo"@it ;
+  rdfs:domain lt:LexicalEntry ;
+  rdfs:range lt:HistoricalPeriod ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "target" .
+
+lt:topicIllustratedBy a owl:ObjectProperty ;
+  rdfs:label "È illustrato da voci del vocabolario"@it ;
+  rdfs:domain lt:GrammarTopic ;
+  rdfs:range lt:LexicalEntry ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "target" .
+
+lt:topicAttestedIn a owl:ObjectProperty ;
+  rdfs:label "Ha esempi attribuiti a un’area"@it ;
+  rdfs:domain lt:GrammarTopic ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:takesPlaceIn a owl:ObjectProperty ;
+  rdfs:label "Si svolge in un luogo"@it ;
+  rdfs:domain lt:PublicEvent ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:hasEventCategory a owl:ObjectProperty ;
+  rdfs:label "È ordinato per categoria"@it ;
+  rdfs:domain lt:PublicEvent ;
+  rdfs:range lt:TaxonomyConcept ;
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
+
+lt:hasHistoricalTrace a owl:ObjectProperty ;
+  rdfs:label "Conserva tracce di un periodo"@it ;
+  rdfs:domain lt:PlaceIdentity ;
+  rdfs:range lt:HistoricalPeriod ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "target" .
+
+lt:producedIn a owl:ObjectProperty ;
+  rdfs:label "È prodotto in un territorio"@it ;
+  rdfs:domain lt:LocalProduct ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "target" .
+
+lt:hasProductSpecification a owl:ObjectProperty ;
+  rdfs:label "È descritto da un disciplinare"@it ;
+  rdfs:domain lt:LocalProduct ;
+  rdfs:range lt:DocumentResource ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "target" .
