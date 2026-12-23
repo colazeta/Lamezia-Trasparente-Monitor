@@ -121,7 +121,7 @@ export const performanceSourceDocuments: PerformanceSourceDocument[] = [
     acquisitionStatus: "metadata-verified",
     objectiveExtractionStatus: "pending",
     note:
-      "Nel menu comunale è «Piano della performance», ma l’atto è finanziario: gli obiettivi di performance sono nel PIAO.",
+      "Nel menu è «Piano della performance», ma l’atto è finanziario: gli obiettivi sono nel PIAO. Non lo consideriamo un errore.",
   },
   {
     id: "piao-2024-2026-approved",
