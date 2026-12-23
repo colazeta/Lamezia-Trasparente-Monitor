@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import {
   canti,
@@ -6,6 +6,7 @@ import {
   giorni,
   pastorali,
   piatti,
+  versi,
   type Fonte,
   type Rimando,
 } from "@/data/natale";
@@ -16,6 +17,7 @@ const images = import.meta.glob<string>("../assets/natale/*.webp", {
   import: "default",
 });
 const imageOf = (name: string) => images["../assets/natale/" + name + ".webp"];
+const NatalePoeti = lazy(() => import("./NatalePoeti"));
 const checkedLabel = new Intl.DateTimeFormat("it-IT", {
   dateStyle: "long",
   timeZone: "UTC",
@@ -110,13 +112,14 @@ export function Natale() {
             Natale <em>lametino</em>
           </h1>
           <p>
-            Le feste, i cibi e i canti di Nicastro, Sambiase e Sant’Eufemia,
+            Le feste, i cibi, i canti e i versi di Nicastro, Sambiase e Sant’Eufemia,
             dall’Immacolata all’Epifania.
           </p>
           <nav aria-label="In questa pagina">
             <a href="#giorni">I giorni</a>
             <a href="#tavola">La tavola</a>
             <a href="#canti">I canti</a>
+            <a href="#versi">I versi</a>
           </nav>
         </div>
       </header>
@@ -173,14 +176,56 @@ export function Natale() {
           <h3>{pastorali.title}</h3>
           <div>
             <p>{pastorali.text}</p>
-            <References links={[pastorali.poem]} sources={[pastorali.source]} />
+            <References sources={[pastorali.source]} />
           </div>
         </article>
       </section>
 
+      <section id="versi" aria-labelledby="na-versi">
+        <h2 id="na-versi">I versi</h2>
+        <article className="na-poem" aria-labelledby="na-poem">
+          <img
+            src={imageOf(versi.image)}
+            alt={versi.alt}
+            width={1440}
+            height={720}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="na-poem-body">
+            <header>
+              <h3 id="na-poem">{versi.title}</h3>
+              <p>{versi.intro}</p>
+              <p className="na-poem-note">{versi.notice}</p>
+            </header>
+            <div className="na-stanzas">
+              {versi.stanzas.map((lines) => (
+                <p key={lines[0]}>
+                  {lines.map((line) => (
+                    <span key={line}>{line} </span>
+                  ))}
+                </p>
+              ))}
+            </div>
+            <nav aria-labelledby="na-parole">
+              <p id="na-parole">Parole nel Vocabolario</p>
+              {versi.words.map((word) => (
+                <a key={word.href} href={word.href}>
+                  {word.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </article>
+        <h3 className="na-poets-title">Dai poeti lametini</h3>
+        <Suspense fallback={null}>
+          <NatalePoeti />
+        </Suspense>
+      </section>
+
       <footer className="na-foot">
         <details>
-          <summary>Fonti e illustrazioni</summary>
+          <summary>Fonti, versi e illustrazioni</summary>
           <p>
             Raccolta parziale, basata sulla stampa locale e sui testi già
             presenti nel sito. Le usanze cambiano da un rione all’altro e da una
@@ -188,7 +233,8 @@ export function Natale() {
             appartiene la versione. Ultimo controllo delle fonti: {checkedLabel}.
           </p>
           <p>
-            Le illustrazioni sono di fantasia, realizzate con IA. La veduta
+            «{versi.title}» e le illustrazioni sono realizzate con IA. Le immagini
+            sono di fantasia. La veduta
             iniziale accosta luoghi che dal vero non si vedono insieme.
           </p>
         </details>

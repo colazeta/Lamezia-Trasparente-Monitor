@@ -319,6 +319,107 @@
   max-width: 68ch;
 }
 
+.na-poem {
+  background: var(--night);
+  color: var(--cream);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.na-page .na-poem > img {
+  aspect-ratio: 5 / 2;
+  object-position: 50% 78%;
+  border-radius: 0;
+}
+.na-poem-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  gap: 20px clamp(28px, 5vw, 72px);
+  padding: clamp(28px, 4vw, 52px) clamp(20px, 4.4vw, 60px);
+}
+.na-poem h3 {
+  color: var(--gold);
+  font-size: clamp(32px, 3.4vw, 42px);
+  line-height: 1.05;
+}
+.na-poem header p {
+  margin: 16px 0 0;
+  line-height: 1.55;
+}
+.na-poem header .na-poem-note {
+  font-size: 15px;
+  color: hsl(42 30% 74%);
+}
+.na-stanzas {
+  grid-area: 1 / 2 / 3;
+  columns: 2;
+  column-gap: clamp(24px, 3vw, 44px);
+  font: 400 19px/1.62 var(--serif);
+}
+.na-stanzas p {
+  break-inside: avoid;
+  margin: 0;
+  padding-bottom: 26px;
+}
+.na-stanzas span {
+  display: block;
+  padding-left: 1em;
+  text-indent: -1em;
+}
+.na-poem nav {
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.na-poem nav p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 15px;
+  color: hsl(42 30% 74%);
+}
+.na-poem nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: italic 400 19px/1 var(--serif);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 5px;
+}
+.na-poem a:focus-visible {
+  outline-color: var(--gold);
+}
+.na-poets-title {
+  margin-top: 48px !important;
+}
+.na-poets {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(28px, 4vw, 56px);
+}
+.na-poets li {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+}
+.na-poets blockquote {
+  margin: 0;
+  white-space: pre-line;
+  font: italic 400 21px/1.5 var(--serif);
+}
+.na-poets p {
+  margin: 14px 0 0;
+  color: var(--dim);
+}
+.na-poets cite {
+  display: block;
+  color: hsl(var(--foreground));
+  font-style: normal;
+  font-weight: 600;
+}
+
 .na-foot {
   display: flex;
   flex-wrap: wrap;
@@ -369,14 +470,30 @@
   }
   .na-days,
   .na-songs,
-  .na-pastorals {
+  .na-pastorals,
+  .na-poem-body,
+  .na-poets {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .na-page .na-poem > img {
+    aspect-ratio: 2 / 1;
+  }
+  .na-stanzas {
+    grid-area: auto;
   }
   .na-dishes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 560px) {
+  .na-poem {
+    margin-inline: calc(-1 * clamp(16px, 4vw, 48px));
+    border-radius: 0;
+  }
+  .na-stanzas {
+    columns: 1;
+    font-size: 18px;
+  }
   .na-dishes {
     grid-template-columns: minmax(0, 1fr);
   }
