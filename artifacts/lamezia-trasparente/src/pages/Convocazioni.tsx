@@ -20,7 +20,6 @@ import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 
 import { Card } from "@/components/ui/card";
 import { CivicDirectory } from "@/components/layout/CivicDirectory";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyHeader,
@@ -429,18 +428,7 @@ export function Convocazioni() {
         </>
       )}
 
-      {isLoading && !hasSupplementarySessions ? (
-        <div className="space-y-3">
-          {Array(4)
-            .fill(0)
-            .map((_, i) => (
-              <Card key={i} className="p-5">
-                <Skeleton className="h-4 w-40 mb-3" />
-                <Skeleton className="h-5 w-full" />
-              </Card>
-            ))}
-        </div>
-      ) : groups.length > 0 ? (
+      {groups.length > 0 ? (
         <div className="space-y-10">
           {groups.map((g) => (
             <section key={g.slug ?? g.name}>

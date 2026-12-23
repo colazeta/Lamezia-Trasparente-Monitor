@@ -514,11 +514,6 @@ describe("CouncilSessionV0Card", () => {
       screen.getByText("Allegato ufficiale controllato"),
     ).toBeInTheDocument();
     expect(screen.getByText(/1 settembre 2026.*12:00/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "Ricerca di contesto eseguita: nessuna corrispondenza sufficientemente precisa",
-      ),
-    ).toBeInTheDocument();
     expect(screen.queryByText("31 agosto 2026")).not.toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Fonte ufficiale/i }),

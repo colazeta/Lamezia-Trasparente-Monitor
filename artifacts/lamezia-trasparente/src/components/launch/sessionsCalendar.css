@@ -227,7 +227,6 @@ button.sessions-day[aria-pressed="true"] {
   font-weight: 500;
   color: hsl(var(--muted-foreground));
 }
-.sessions-note { font-size: .83rem; line-height: 1.42; color: hsl(var(--muted-foreground)); }
 .sessions-agenda > * { min-width: 0; }
 @media (max-width: 54rem) {
   .sessions-index {

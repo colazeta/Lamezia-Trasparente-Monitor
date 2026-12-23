@@ -316,11 +316,6 @@ export function ReviewedSessionsArchive({
               other.length > 0 &&
               ". Prima le schede del giorno cercato, poi le altre corrispondenze."}
           </p>
-          {matches.length > 0 && (
-            <p className="sessions-note">
-              Una convocazione non prova che la seduta si sia svolta.
-            </p>
-          )}
           <div className="sessions-agenda">
             {matches.slice(0, visibleCount).map(({ record }) => (
               <CouncilSessionV0SummaryCard
