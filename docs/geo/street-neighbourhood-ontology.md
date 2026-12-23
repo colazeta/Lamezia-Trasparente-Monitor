@@ -50,6 +50,12 @@ L’indice `streetAreas` in `/data/atlante-civico.json` mantiene risoluzione per
 
 Per i casi residui servono tratti stradali ufficiali identificati e delimitazioni o raccordi documentati del Comune. Vedere lo [schema di richiesta al SIT](richiesta-raccordo-stradario-quartieri.md).
 
+## Tipi di luogo e modello generale · revisione del 23 dicembre 2026
+
+Ogni luogo pubblicato nel grafo ha almeno un tipo specifico oltre a `lt:PlaceIdentity`. `lt:Building` riguarda edifici, complessi e sedi. `lt:NamedArea` riguarda parchi, corsi d’acqua, cimiteri, piste ciclabili, località e aree di intervento. Nessuno dei due prova proprietà, uso attuale o perimetro.
+
+Questo vocabolario è un modulo del [modello concettuale](../architecture/conceptual-schema.md#luoghi). Una nuova classe in `territory.ttl` va assegnata a un concetto in `modules`, dentro `architecture/data-domain-registry.v1.json`. Senza assegnazione il controllo architetturale si ferma.
+
 ## Identità geografiche e citazioni negli articoli · edizione del 19 dicembre 2026
 
 Il collegamento stabile è l’identificativo del luogo, per esempio `quartiere:timpone`, `anncsu:1245701` o `comune:079160`. Per aprire la scheda si usa `/temi?luogo=` seguito dall’identificativo codificato. A parità di nome si tengono separati i codici di Piazza Stocco, Via Calia e Contrada Annunziata. Il riconoscimento automatico si astiene quando più luoghi hanno la stessa priorità.
