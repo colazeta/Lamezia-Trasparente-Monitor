@@ -24,6 +24,7 @@ import {
 import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatEuro } from "./contracts/contractValues";
+import { HomeNatale } from "@/components/home/HomeNatale";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { withPublicBasePath } from "@/lib/publicBasePath";
@@ -274,6 +275,7 @@ export function Home() {
             </AtlasGroups>
           </div>
         </nav>
+        <HomeNatale />
         <div className="civic-rail">
           <details className="civic-service-disclosure">
             <summary>
