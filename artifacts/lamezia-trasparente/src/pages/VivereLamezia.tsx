@@ -398,7 +398,7 @@ function Entry({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Ticket size={16} aria-hidden /> Prenota
+                  <Ticket size={16} aria-hidden /> Come prenotare
                 </a>
               )}
               <button
