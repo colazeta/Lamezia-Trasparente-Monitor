@@ -2546,24 +2546,27 @@
         "target": "regulation_version",
         "cardinality": "1:N",
         "label": "Cambia attraverso versioni",
-        "status": "target",
-        "rdfProperty": "lt:hasRegulationVersion"
+        "status": "partial",
+        "rdfProperty": "lt:hasRegulationVersion",
+        "evidence": "data/public/norme/registro.json"
       },
       {
         "source": "act",
         "target": "regulation_version",
         "cardinality": "1:N",
         "label": "Introduce il testo di una versione",
-        "status": "target",
-        "rdfProperty": "lt:introducesRegulationVersion"
+        "status": "partial",
+        "rdfProperty": "lt:introducesRegulationVersion",
+        "evidence": "data/public/norme/registro.json"
       },
       {
         "source": "regulation_version",
         "target": "document",
         "cardinality": "N:1",
         "label": "È letta da un documento ufficiale",
-        "status": "target",
-        "rdfProperty": "lt:regulationVersionDocument"
+        "status": "partial",
+        "rdfProperty": "lt:regulationVersionDocument",
+        "evidence": "data/public/norme/registro.json"
       },
       {
         "source": "organisation",
@@ -2973,8 +2976,9 @@
         "target": "historical_period",
         "cardinality": "N:M",
         "label": "Può conservare la traccia di un periodo",
-        "status": "target",
-        "rdfProperty": "lt:entryRecallsPeriod"
+        "status": "partial",
+        "rdfProperty": "lt:entryRecallsPeriod",
+        "evidence": "artifacts/lamezia-trasparente/src/data/tracce.ts"
       },
       {
         "source": "grammar_topic",
@@ -3016,8 +3020,9 @@
         "target": "historical_period",
         "cardinality": "N:M",
         "label": "Conserva tracce di un periodo",
-        "status": "target",
-        "rdfProperty": "lt:hasHistoricalTrace"
+        "status": "partial",
+        "rdfProperty": "lt:hasHistoricalTrace",
+        "evidence": "artifacts/lamezia-trasparente/src/data/tracce.ts"
       },
       {
         "source": "local_product",
@@ -3032,8 +3037,9 @@
         "target": "document",
         "cardinality": "N:M",
         "label": "È descritto da un disciplinare",
-        "status": "target",
-        "rdfProperty": "lt:hasProductSpecification"
+        "status": "partial",
+        "rdfProperty": "lt:hasProductSpecification",
+        "evidence": "artifacts/lamezia-trasparente/src/data/sapori.ts"
       }
     ],
     "overlaps": [
@@ -3188,7 +3194,9 @@
         "domain": "documents",
         "concepts": [
           "act",
-          "document"
+          "document",
+          "regulation",
+          "regulation_version"
         ],
         "storage": "files",
         "semanticCoverage": "local",
@@ -3581,7 +3589,10 @@
           "place",
           "taxonomy",
           "document",
-          "source"
+          "source",
+          "local_product",
+          "local_tradition",
+          "lexical_entry"
         ],
         "storage": "files",
         "semanticCoverage": "partial",
@@ -3663,7 +3674,9 @@
           "place",
           "taxonomy",
           "document",
-          "source"
+          "source",
+          "historical_period",
+          "lexical_entry"
         ],
         "storage": "files",
         "semanticCoverage": "partial",

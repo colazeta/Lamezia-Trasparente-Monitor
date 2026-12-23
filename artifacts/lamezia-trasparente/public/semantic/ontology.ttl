@@ -1144,21 +1144,21 @@ lt:hasRegulationVersion a owl:ObjectProperty ;
   rdfs:domain lt:Regulation ;
   rdfs:range lt:RegulationVersion ;
   lt:modelCardinality "1:N" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
 
 lt:introducesRegulationVersion a owl:ObjectProperty ;
   rdfs:label "Introduce il testo di una versione"@it ;
   rdfs:domain lt:AdministrativeDecision ;
   rdfs:range lt:RegulationVersion ;
   lt:modelCardinality "1:N" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
 
 lt:regulationVersionDocument a owl:ObjectProperty ;
   rdfs:label "È letta da un documento ufficiale"@it ;
   rdfs:domain lt:RegulationVersion ;
   rdfs:range lt:DocumentResource ;
   lt:modelCardinality "N:1" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
 
 lt:conductsProcedure a owl:ObjectProperty ;
   rdfs:label "Conduce procedure di affidamento"@it ;
@@ -1480,7 +1480,7 @@ lt:entryRecallsPeriod a owl:ObjectProperty ;
   rdfs:domain lt:LexicalEntry ;
   rdfs:range lt:HistoricalPeriod ;
   lt:modelCardinality "N:M" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
 
 lt:topicIllustratedBy a owl:ObjectProperty ;
   rdfs:label "È illustrato da voci del vocabolario"@it ;
@@ -1515,7 +1515,7 @@ lt:hasHistoricalTrace a owl:ObjectProperty ;
   rdfs:domain lt:PlaceIdentity ;
   rdfs:range lt:HistoricalPeriod ;
   lt:modelCardinality "N:M" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .
 
 lt:producedIn a owl:ObjectProperty ;
   rdfs:label "È prodotto in un territorio"@it ;
@@ -1529,4 +1529,4 @@ lt:hasProductSpecification a owl:ObjectProperty ;
   rdfs:domain lt:LocalProduct ;
   rdfs:range lt:DocumentResource ;
   lt:modelCardinality "N:M" ;
-  lt:implementationStatus "target" .
+  lt:implementationStatus "partial" .

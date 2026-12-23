@@ -164,9 +164,9 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Atto amministrativo | È ordinato per tema civico | Classificazione | N:1 | partial | [acts.ts](../../lib/db/src/schema/acts.ts) |
 | Atto amministrativo | Riguarda progetti identificati dal CUP | Progetto pubblico | N:M | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
 | Atto amministrativo | Riguarda contratti identificati dal CIG | Contratto pubblico | N:M | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
-| Regolamento | Cambia attraverso versioni | Versione di regolamento | 1:N | target | — |
-| Atto amministrativo | Introduce il testo di una versione | Versione di regolamento | 1:N | target | — |
-| Versione di regolamento | È letta da un documento ufficiale | Documento | N:1 | target | — |
+| Regolamento | Cambia attraverso versioni | Versione di regolamento | 1:N | partial | [registro.json](../../data/public/norme/registro.json) |
+| Atto amministrativo | Introduce il testo di una versione | Versione di regolamento | 1:N | partial | [registro.json](../../data/public/norme/registro.json) |
+| Versione di regolamento | È letta da un documento ufficiale | Documento | N:1 | partial | [registro.json](../../data/public/norme/registro.json) |
 | Organizzazione o organo | Conduce procedure di affidamento | Procedura di affidamento | 1:N | partial | [procurementCanonical.ts](../../lib/db/src/schema/procurementCanonical.ts) |
 | Contratto pubblico | È eseguito da un operatore economico | Operatore economico | N:M | partial | [contracts.ts](../../lib/db/src/schema/contracts.ts) |
 | Contratto pubblico | Riguarda progetti identificati dal CUP | Progetto pubblico | N:M | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
@@ -212,14 +212,14 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Testo letterario o di tradizione | È attestato in un’area | Luogo | N:1 | partial | [leggende.ts](../../artifacts/lamezia-trasparente/src/data/leggende.ts) |
 | Testo letterario o di tradizione | Può avere una firma da riconciliare | Persona | N:M | target | — |
 | Voce del vocabolario | Ha forme attestate in un’area | Luogo | N:M | partial | [vocabolario.ts](../../artifacts/lamezia-trasparente/src/data/vocabolario.ts) |
-| Voce del vocabolario | Può conservare la traccia di un periodo | Periodo storico | N:M | target | — |
+| Voce del vocabolario | Può conservare la traccia di un periodo | Periodo storico | N:M | partial | [tracce.ts](../../artifacts/lamezia-trasparente/src/data/tracce.ts) |
 | Argomento di grammatica | È illustrato da voci del vocabolario | Voce del vocabolario | N:M | target | — |
 | Argomento di grammatica | Ha esempi attribuiti a un’area | Luogo | N:M | partial | [grammatica.json](../../artifacts/lamezia-trasparente/src/data/grammatica.json) |
 | Appuntamento pubblico | Si svolge in un luogo | Luogo | N:1 | partial | [civic-archives.ts](../../artifacts/lamezia-trasparente/scripts/civic-archives.ts) |
 | Appuntamento pubblico | È ordinato per categoria | Classificazione | N:1 | partial | [vivere.json](../../artifacts/lamezia-trasparente/src/data/vivere.json) |
-| Luogo | Conserva tracce di un periodo | Periodo storico | N:M | target | — |
+| Luogo | Conserva tracce di un periodo | Periodo storico | N:M | partial | [tracce.ts](../../artifacts/lamezia-trasparente/src/data/tracce.ts) |
 | Prodotto del territorio | È prodotto in un territorio | Luogo | N:M | target | — |
-| Prodotto del territorio | È descritto da un disciplinare | Documento | N:M | target | — |
+| Prodotto del territorio | È descritto da un disciplinare | Documento | N:M | partial | [sapori.ts](../../artifacts/lamezia-trasparente/src/data/sapori.ts) |
 
 ## Moduli collegati
 
@@ -444,7 +444,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | --- | --- | --- | --- | --- | --- | --- |
 | Albo e delibere | Pubblicazione, Atto amministrativo, Documento | `/albo`, `/albo/:id`, `/delibere` | files_with_snapshot_ledger | publications, acts, source_records | local | Le due raccolte sono archiviate nel registro fonte; le tabelle degli atti restano un percorso da riconciliare. |
 | Atti fondamentali e pareri | Atto amministrativo, Documento | `/atti-fondamentali`, `/pareri`, `/pareri/:id` | api_and_files | fundamental_acts, oversight_opinions, oversight_opinion_documents | local | La selezione editoriale non costituisce una nuova identità dell'atto. |
-| Regolamenti | Atto amministrativo, Documento | `/regolamenti`, `/regolamenti/:id` | files | — | local | Testi estratti dai PDF ufficiali; il legame fra atto e articoli deriva dal confronto fra versioni consecutive. |
+| Regolamenti | Atto amministrativo, Documento, Regolamento, Versione di regolamento | `/regolamenti`, `/regolamenti/:id` | files | — | local | Testi estratti dai PDF ufficiali; il legame fra atto e articoli deriva dal confronto fra versioni consecutive. |
 | Contratti e incarichi | Procedura di affidamento, Contratto pubblico, Operatore economico | `/contratti`, `/contratti/:id`, `/incarichimetro` | api_and_files | contracts, source_records | local | La proiezione pubblica da atti non equivale a un contratto canonico o alla copertura completa ANAC. |
 | Progetti PNRR | Progetto pubblico, Opera in programma | `/pnrr`, `/pnrr/:cup` | files_with_domain_projection | attuazione_pnrr_projects, italiadomani_projects, source_records, project_projects, project_identifiers, project_field_resolutions, core_assertions, core_resolution_outcomes | local | Persistono i record della fonte comunale; manca l'identità progetto condivisa tra tutte le fonti. |
 | Persone e organi | Persona, Organizzazione o organo, Incarico o partecipazione, Mandato istituzionale | `/organi`, `/organi/:slug`, `/amministratori`, `/amministratori/:id` | api_and_files | officials, organi, organi_members | local | I profili statici alimentano il sito anche quando le tabelle sono vuote; cariche e persone vanno riconciliate. |
@@ -458,10 +458,10 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Natale lametino | Contenuto redazionale, Classificazione, Documento, Fonte, Tradizione locale, Voce del vocabolario, Testo letterario o di tradizione | `/natale` | files | — | partial | Feste, cibi e canti di Natale con rinvii alla stampa locale. Raccolta parziale, controllata il 23 dicembre 2026. |
 | Vocabolario lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Voce del vocabolario, Testo letterario o di tradizione | `/vocabolario` | files | — | partial | Parole e testi con attestazioni per area e rinvii alle fonti. Copertura parziale. Le varianti documentate non delimitano aree linguistiche. |
 | Leggende del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Testo letterario o di tradizione | `/leggende` | files | — | partial | Miti e leggende con fonti e riferimenti territoriali indicativi. |
-| Sapori del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/sapori` | files | — | partial | Prodotti e piatti di festa con disciplinari, fonti e voci del Vocabolario. Copertura parziale. |
+| Sapori del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Prodotto del territorio, Tradizione locale, Voce del vocabolario | `/sapori` | files | — | partial | Prodotti e piatti di festa con disciplinari, fonti e voci del Vocabolario. Copertura parziale. |
 | Grammatica del lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Argomento di grammatica | `/grammatica` | files | — | partial | Corso parziale con esempi dialettali attribuiti alle fonti, esercizi e varianti locali. |
 | Le poesie del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Testo letterario o di tradizione, Voce del vocabolario | `/poesie` | files | — | partial | Antologia dialettale parziale. Le schede distinguono firme, titoli redazionali e fonti dei versi. |
-| Tracce del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte | `/tracce` | files | — | partial | Luoghi, toponimi e parole legati alle dominazioni storiche, con fonti, posizioni e collegamenti a leggende, calendario, vocabolario e atti. Copertura parziale. |
+| Tracce del Lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Periodo storico, Voce del vocabolario | `/tracce` | files | — | partial | Luoghi, toponimi e parole legati alle dominazioni storiche, con fonti, posizioni e collegamenti a leggende, calendario, vocabolario e atti. Copertura parziale. |
 | Calendario civico lametino | Contenuto redazionale, Luogo, Classificazione, Documento, Fonte, Memoria civica | `/calendario-civico` | files | — | local | Memorie datate e tradizioni documentate, con rinvii a fonti, fotografie, temi e località. Copertura storica parziale. |
 | Lamezia di notte | Luogo, Osservazione, Rappresentazione geografica | `/atlante-notturno` | files | — | local | Confronto sperimentale fra radianza VIIRS e traffico stimato. I 30 tratti sono priorità di sopralluogo. Servono conteggi serali e misure sulla carreggiata. |
 | Atlante della mobilità | Luogo, Osservazione, Rappresentazione geografica | `/atlante-mobilita` | files | — | partial | Schema delle 18 linee e isocrone sperimentali a piedi e in autobus. Le posizioni delle fermate sono parziali. La stima riguarda i residenti nelle zone raggiungibili. |
