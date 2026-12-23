@@ -27,14 +27,16 @@ it("sparisce fuori stagione", () => {
   expect(container.innerHTML).toBe("");
 });
 
-it("nella pagina iniziale porta alla sezione Natale prima degli altri ingressi", () => {
+it("nella pagina iniziale porta alla sezione Natale dopo gli atlanti", () => {
   vi.setSystemTime(new Date("2026-12-23T12:00:00Z"));
   vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
   render(<Home />);
   const banner = screen.getByRole("link", { name: /Natale lametino/ });
   expect(banner.getAttribute("href")).toBe("/natale");
-  const gateway = screen.getByRole("link", { name: /Sedute e decisioni/ });
+  const atlases = screen.getByRole("navigation", {
+    name: "Gli atlanti di Lamezia",
+  });
   expect(
-    banner.compareDocumentPosition(gateway) & Node.DOCUMENT_POSITION_FOLLOWING,
+    atlases.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
 });

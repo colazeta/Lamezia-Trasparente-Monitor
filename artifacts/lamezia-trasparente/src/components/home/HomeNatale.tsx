@@ -9,7 +9,14 @@ export function HomeNatale({ now = new Date() }: { now?: Date }) {
   if (!isChristmasSeason(now)) return null;
   return (
     <Link className="home-natale" href="/natale">
-      <img src={skyline} width={850} height={430} alt="" decoding="async" />
+      <img
+        src={skyline}
+        width={850}
+        height={430}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
       <span>
         <strong>
           Natale <em>lametino</em>

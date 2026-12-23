@@ -50,7 +50,7 @@ La veduta iniziale è composta da livelli WebP mossi via CSS (luci, mezzi, primo
 
 ## Banner nella pagina iniziale
 
-`src/components/home/HomeNatale.tsx` mostra il rimando subito sotto la ricerca. Compare da solo dall’8 dicembre al 6 gennaio di ogni anno, con il calendario italiano, e poi sparisce. Le date sono in `src/lib/christmasSeason.ts`. L’immagine è un ritaglio della veduta iniziale.
+`src/components/home/HomeNatale.tsx` mostra il rimando verso la fine, dopo gli atlanti. Compare da solo dall’8 dicembre al 6 gennaio di ogni anno, con il calendario italiano, e poi sparisce. Le date sono in `src/lib/christmasSeason.ts`. L’immagine è un ritaglio della veduta iniziale.
 
 ## Aggiornare la sezione
 

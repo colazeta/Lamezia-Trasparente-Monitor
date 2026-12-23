@@ -166,7 +166,6 @@ export function Home() {
       </section>
 
       <div className="civic-wrap">
-        <HomeNatale />
         <section data-tour="home-themes" aria-labelledby="home-choices">
           <h2 id="home-choices" className="sr-only">
             Oppure scegli da dove partire
@@ -276,6 +275,7 @@ export function Home() {
             </AtlasGroups>
           </div>
         </nav>
+        <HomeNatale />
         <div className="civic-rail">
           <details className="civic-service-disclosure">
             <summary>

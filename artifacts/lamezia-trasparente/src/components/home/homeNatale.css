@@ -7,9 +7,9 @@
   align-items: center;
   gap: 1rem;
   min-height: 11rem;
-  margin-top: 1.4rem;
+  margin-block: 2rem;
   padding: 1.25rem clamp(1.15rem, 3.4vw, 2.75rem);
-  border-radius: 0.9rem;
+  border-radius: 1rem;
   background: var(--night);
   color: hsl(42 65% 90%);
 }
@@ -57,7 +57,7 @@
 @media (max-width: 40rem) {
   .home-natale {
     min-height: 8.25rem;
-    margin-top: 1rem;
+    margin-block: 1.5rem;
     align-items: end;
     padding: 1rem;
   }
