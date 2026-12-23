@@ -1,4 +1,4 @@
-# API pubblica — rendiamoLameziaTrasparente
+# API pubblica — a Lumera
 
 API pubblica, documentata e **in sola lettura** per interrogare i dati civici
 della piattaforma di trasparenza di Lamezia Terme: atti dell'Albo Pretorio (con
@@ -213,7 +213,7 @@ ufficiale del profilo.
 
 Il profilo nazionale di riferimento resta l'ontologia DCAT-AP_IT con IRI
 `http://dati.gov.it/onto/dcatapit`. In parallelo, il profilo semantico generale
-di LameziaTrasparente usa **DCAT 3 / DCAT-AP 3.0.1** come target europeo di
+di Lumera usa **DCAT 3 / DCAT-AP 3.0.1** come target europeo di
 hardening futuro. I due livelli non vengono confusi.
 
 ### API CKAN compatibile (Action API)
@@ -247,7 +247,7 @@ curl -H "Accept: application/json" "https://<host>/api/3/action/package_show?id=
 
 ## Profilo semantico civico
 
-LameziaTrasparente pubblica un piccolo profilo semantico locale, progettato per
+Lumera pubblica un piccolo profilo semantico locale, progettato per
 riusare ontologie esterne senza duplicarle o dichiarare equivalenze eccessive:
 
 ```text

@@ -44,7 +44,7 @@ describe("proposte civiche", () => {
     );
     expect(internalSeeds).toHaveLength(4);
     expect(
-      internalSeeds.every((proposal) => proposal.promoter === "Lamezia Trasparente"),
+      internalSeeds.every((proposal) => proposal.promoter === "a Lumera"),
     ).toBe(true);
     expect(
       internalSeeds.every((proposal) => proposal.channel === "iniziativa_popolare"),
@@ -61,11 +61,11 @@ describe("proposte civiche", () => {
 
   it("mantiene il tema di acquisizione disponibile nelle utility pure", () => {
     expect(getProposalThemes()).toContain("Trasparenza e partecipazione democratica");
-    expect(getProposalPromoters()).toContain("Lamezia Trasparente");
+    expect(getProposalPromoters()).toContain("a Lumera");
 
     const filtered = filterPublicProposals(PUBLIC_PROPOSALS, {
       theme: "trasparenza e partecipazione democratica",
-      promoter: "lamezia trasparente",
+      promoter: "a lumera",
       status: "proposta_emersa",
     });
 
@@ -241,7 +241,7 @@ describe("proposte civiche", () => {
     renderProposteCiviche();
 
     fireEvent.change(screen.getByLabelText("Promotore"), {
-      target: { value: "Lamezia Trasparente" },
+      target: { value: "a Lumera" },
     });
     fireEvent.change(screen.getByLabelText("Stato"), {
       target: { value: "con_seguito" },

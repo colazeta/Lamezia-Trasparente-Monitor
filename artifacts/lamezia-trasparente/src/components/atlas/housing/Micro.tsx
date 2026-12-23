@@ -751,8 +751,7 @@ export default function Micro({ back }: Props) {
         </div>
         <p className="hm-note">
           Fonti · ISTAT, ANNCSU, Agenzia delle Entrate – OMI e cartografia
-          catastale via AgID. Raccordi e semplificazioni di Lamezia Trasparente
-          ·{" "}
+          catastale via AgID. Raccordi e semplificazioni di Lumera ·{" "}
           <a
             href="https://creativecommons.org/licenses/by/4.0/"
             className="hm-link"

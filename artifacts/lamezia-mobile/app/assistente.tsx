@@ -24,7 +24,7 @@ type ChatMessage = {
 const WELCOME_MESSAGE: ChatMessage = {
   role: "assistant",
   content:
-    "Ciao! Sono l'assistente di Lamezia Trasparente. Puoi chiedermi come funziona l'app, dove trovare un documento, cosa significano certi dati o come segnalare qualcosa. Come posso aiutarti?",
+    "Ciao! Sono l'assistente di Lumera. Puoi chiedermi come funziona l'app, dove trovare un documento, cosa significano certi dati o come segnalare qualcosa. Come posso aiutarti?",
 };
 
 // ---------------------------------------------------------------------------
@@ -137,7 +137,7 @@ export default function AssistenteScreen() {
           <View>
             <Text style={[styles.headerTitle, { color: colors.foreground }]}>Assistente</Text>
             <Text style={[styles.headerSub, { color: colors.mutedForeground }]}>
-              Lamezia Trasparente
+              a Lumera
             </Text>
           </View>
         </View>

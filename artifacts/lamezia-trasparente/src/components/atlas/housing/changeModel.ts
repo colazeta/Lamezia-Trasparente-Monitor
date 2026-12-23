@@ -349,7 +349,7 @@ export function downloadRows(rows: Row[], v: View) {
           : "zona OMI"
         : "stima a civici costanti",
       r.reason || (r.included != null && r.included < 10 ? "Pochi civici" : ""),
-      "Elaborazione Lamezia Trasparente su Agenzia Entrate - OMI, ANNCSU, ISTAT e AgID",
+      "Elaborazione Lumera su Agenzia Entrate - OMI, ANNCSU, ISTAT e AgID",
     ]),
   ]);
 }

@@ -52,9 +52,9 @@ export function MunicipalSoil() {
           </p>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
             Il consumo netto è la differenza tra nuovo consumo e ripristini. Per
-            confrontare periodi di durata diversa, Lamezia Trasparente divide
-            l’incremento netto per il numero di anni. La media non indica quando
-            siano avvenute le trasformazioni all’interno del periodo.
+            confrontare periodi di durata diversa, Lumera divide l’incremento
+            netto per il numero di anni. La media non indica quando siano
+            avvenute le trasformazioni all’interno del periodo.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 text-xs sm:gap-5">

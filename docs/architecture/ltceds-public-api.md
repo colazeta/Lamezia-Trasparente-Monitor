@@ -112,7 +112,7 @@ It does not estimate unobserved crime or territorial risk.
 
 Every list, GeoJSON and coverage response carries or documents the same statement:
 
-> Il registro rappresenta eventi criminali documentati nelle fonti censite da Lamezia Trasparente. Non rappresenta la totalità dei reati verificatisi, denunciati o perseguiti nel territorio e non deve essere interpretato come misura del rischio criminale di un'area.
+> Il registro rappresenta eventi criminali documentati nelle fonti censite da Lumera. Non rappresenta la totalità dei reati verificatisi, denunciati o perseguiti nel territorio e non deve essere interpretato come misura del rischio criminale di un'area.
 
 No endpoint offers heat-map risk scores, neighbourhood rankings, predictive policing
 or inferred crime incidence.

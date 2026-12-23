@@ -200,7 +200,7 @@ router.get("/demographics/series/:key", async (req, res) => {
       versioning:
         "Le release della fonte sono conservate separatamente: una revisione di uno stesso periodo non sovrascrive il valore acquisito in precedenza.",
       referencePeriod:
-        "Il periodo identifica il momento cui il dato si riferisce; acquiredAt identifica quando Lamezia Trasparente ha acquisito quella release.",
+        "Il periodo identifica il momento cui il dato si riferisce; acquiredAt identifica quando Lumera ha acquisito quella release.",
       currentSelection:
         "La serie corrente usa, per ciascun periodo e combinazione di dimensioni, l'osservazione della release acquisita più recentemente.",
       breaks:
