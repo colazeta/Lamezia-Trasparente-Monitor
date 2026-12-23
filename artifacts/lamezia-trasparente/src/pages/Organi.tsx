@@ -190,11 +190,6 @@ export function Organi() {
               </section>
             )}
 
-            {!hasFeed && (
-              <p className="mt-5 text-sm text-muted-foreground">
-                Il registro locale non riporta i collegamenti alle sedute.
-              </p>
-            )}
             <details className="body-figures">
               <summary>Come leggere i conteggi</summary>
               <dl>

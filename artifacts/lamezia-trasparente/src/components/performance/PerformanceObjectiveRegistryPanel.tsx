@@ -170,10 +170,12 @@ function SourceCard({ source }: { source: PerformanceSourceDocument }) {
         Ciclo {source.cycle} · {source.sourceLocator}
       </p>
 
-      <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-        <SourceField label="Atto" value={source.approvalAct} />
-        <SourceField label="Ufficio" value={source.responsibleOffice} />
-      </dl>
+      {(source.approvalAct || source.responsibleOffice) && (
+        <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+          <SourceField label="Atto" value={source.approvalAct} />
+          <SourceField label="Ufficio" value={source.responsibleOffice} />
+        </dl>
+      )}
 
       {source.note ? (
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
@@ -212,8 +214,7 @@ function ObjectiveCard({ objective }: { objective: PerformanceObjectiveRecord })
         {objective.title}
       </h4>
       <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-        {objective.office ?? "Ufficio non acquisito"}
-        {objective.responsible ? ` · ${objective.responsible}` : ""}
+        {[objective.office, objective.responsible].filter(Boolean).join(" · ")}
       </p>
       {objective.objectiveType ? (
         <p className="mt-1 text-[11px] uppercase tracking-wide text-muted-foreground">
@@ -273,10 +274,11 @@ function ObjectiveCard({ objective }: { objective: PerformanceObjectiveRecord })
 }
 
 function SourceField({ label, value }: { label: string; value: string | null }) {
+  if (!value) return null;
   return (
     <div>
       <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
-      <dd className="mt-0.5 text-sm text-foreground">{value ?? "Non acquisito"}</dd>
+      <dd className="mt-0.5 text-sm text-foreground">{value}</dd>
     </div>
   );
 }

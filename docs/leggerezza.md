@@ -9,12 +9,20 @@ Una didascalia serve solo se cambia ciò che il lettore capisce o fa. Altrimenti
 3. **Un solo limite.** Resta visibile quello che cambia la lettura del numero. Gli altri vanno in «Fonti e metodo», chiuso.
 4. **Niente cucina.** Il lettore non deve sapere come funziona il sito: niente payload, endpoint, pipeline, JSON, batch, locator, record, corpus, null, «materializzato», «versionato».
 5. **Una volta per pagina.** La stessa cautela non si ripete in ogni riquadro.
+6. **Il vuoto non si annuncia.** Se un dato manca, la riga non c'è: niente «Data da verificare», «Non acquisito», «Nessun documento disponibile».
+
+Il vuoto si scrive solo in quattro casi:
+
+- qualcuno ha cercato o filtrato e aspetta una risposta;
+- un servizio è fermo e la pagina resta incompleta;
+- manca un importo, un operatore o un esito: lì il vuoto è l'informazione;
+- senza una parola sembrerebbe uno zero o un'accusa.
 
 ## Che cosa non si tocca
 
 Accorciare non vuol dire togliere una cautela. Restano sempre visibili, vicino al dato:
 
-- stato, fonte e data, anche in una riga sola: «Parziale · ISTAT · 21 dic 2026»;
+- stato, fonte e data quando si conoscono, anche in una riga sola: «Parziale · ISTAT · 21 dic 2026»;
 - la frase che impedisce di leggere un segnale come un'accusa;
 - la differenza tra valore del lotto, importo aggiudicato e spesa pagata;
 - scadenze, requisiti e istruzioni di servizio, con tutte le condizioni.
@@ -29,6 +37,7 @@ Le pagine di lettura (note legali, metodologia, chi siamo, manuale) non hanno il
 |---|---|
 | I campi non acquisiti restano null e non vengono interpretati come zero. | I campi mancanti restano vuoti: non valgono zero. |
 | Il servizio dati PNRR non risponde con un payload verificabile. Schede, importi e indicatori restano nascosti finché la fonte non viene collegata; questo stato non significa che non esistano progetti. | Il servizio dati PNRR non risponde: schede e importi sono nascosti. Non significa che non esistano progetti. |
+| Data da verificare · Stato della seduta non verificato. Solo fonti editoriali. Convocazione ufficiale non acquisita. | Solo fonti editoriali |
 | Se ISTAT rivede un'annualità, la nuova release non cancella quella acquisita in precedenza. | Se ISTAT corregge un anno, conserviamo anche il valore precedente. |
 
 ## Controllo

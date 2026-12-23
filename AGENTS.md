@@ -33,7 +33,7 @@ The repository is a monorepo with a public web app, a mobile app, an API server,
 - Database schema and migrations live under `lib/db` and must remain consistent with API/server changes.
 - Public-facing pages must preserve accessibility, metadata quality and mobile readability.
 - UI changes should preserve the project tone: civic, explanatory, transparent, non-partisan and non-accusatory.
-- Public captions follow `docs/leggerezza.md`: at most 20 visible words, one limit beside the number, no internal jargon. Never drop a safeguard to make a text shorter. Review with `node scripts/check-leggerezza.mjs`.
+- Public captions follow `docs/leggerezza.md`: at most 20 visible words, one limit beside the number, no internal jargon, no label announcing that a field is empty. Never drop a safeguard to make a text shorter. Review with `node scripts/check-leggerezza.mjs`.
 
 ## Pull request requirements
 

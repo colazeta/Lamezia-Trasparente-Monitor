@@ -12,7 +12,7 @@ import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { formatSessionDate } from "@/components/launch/UpcomingSessions";
 import { labelForMonth } from "@/components/launch/SessionsCalendar";
-import { councilSessionV0StatusLabels } from "@/data/councilSessionV0";
+import { knownSessionStatus } from "@/data/councilSessionV0";
 import {
   archiveKinds,
   archiveOrigins,
@@ -515,12 +515,12 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
             className="min-w-0 border-t-2 border-primary pt-4"
           >
             <p className="mb-2 text-sm font-medium text-muted-foreground">
-              {formatSessionDate(selected.record.scheduledAt.value)} ·{" "}
-              {
-                councilSessionV0StatusLabels[
-                  selected.record.sessionStatus.value ?? "non_verificata"
-                ]
-              }
+              {[
+                formatSessionDate(selected.record.scheduledAt.value),
+                knownSessionStatus(selected.record),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             </p>
             <h2
               id="archive-reader"
@@ -572,24 +572,20 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
               </>
             ) : (
               <>
-                <h3 className="mb-2 mt-4 text-lg font-semibold">
-                  Ordine del giorno dell’avviso
-                </h3>
                 {selected.record.agenda.value?.length ? (
-                  <ol className="list-decimal space-y-3 pl-5 leading-6 marker:text-primary">
-                    {selected.record.agenda.value.map((point, index) => (
-                      <li key={index}>{point}</li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p>Ordine del giorno da verificare.</p>
-                )}
+                  <>
+                    <h3 className="mb-2 mt-4 text-lg font-semibold">
+                      Ordine del giorno dell’avviso
+                    </h3>
+                    <ol className="list-decimal space-y-3 pl-5 leading-6 marker:text-primary">
+                      {selected.record.agenda.value.map((point, index) => (
+                        <li key={index}>{point}</li>
+                      ))}
+                    </ol>
+                  </>
+                ) : null}
                 <p className="mt-3 text-sm text-muted-foreground">
                   {selected.record.agenda.limit}
-                </p>
-                <p className="mt-5 border-t border-border py-3 text-sm font-semibold">
-                  Verbale, trascrizione e interventi da documentare
-                  nell’archivio.
                 </p>
               </>
             )}

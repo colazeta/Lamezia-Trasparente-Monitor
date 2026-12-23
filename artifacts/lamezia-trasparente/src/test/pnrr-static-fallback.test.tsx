@@ -574,7 +574,7 @@ describe("PNRR page static feed", () => {
     expect(link.closest("li")).toHaveTextContent(/64.816,16 € IVA inclusa.*SAL 2.*stralcio 3.*SAL 1.*stralcio 4/);
     expect(link.closest("li")).toHaveTextContent(/non prova l’avvenuto pagamento, il collaudo o la fine dell’intervento/);
     expect(link.closest("details:not([open])")).toBeNull();
-    expect(screen.getByText(/Nessun atto nei dati importati per questo CUP/)).toBeVisible();
+    expect(screen.queryByText("Atti dell’Albo nel censimento PNRR")).toBeNull();
     expect(LAMEZIA_PNRR_STATIC_VIEW.projects.filter((project) => project.cup !== cup)
       .some((project) => buildPnrrEvidenceTimeline(project).events.some((event) => event.id === "albo-san-pietro-lametino-2026-4043"))).toBe(false);
   });

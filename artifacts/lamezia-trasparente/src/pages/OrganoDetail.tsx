@@ -297,29 +297,20 @@ export function OrganoDetail() {
                     ))}
                   </ol>
                 </>
-              ) : (
-                <p className="mb-6 text-sm text-muted-foreground">
-                  Il registro non riporta mandati per questo organo.
-                </p>
-              )}
+              ) : null}
             </>
           )}
           <h2 className="people-heading mb-4" id="sedute-organo">
             Sedute
           </h2>
-          {organo.sedute.length > 0 ? (
+          {organo.sedute.length > 0 && (
             <ul className="divide-y divide-border border-y border-border">
               {organo.sedute.map((s) => (
                 <li key={s.id} className="flex items-start gap-4 py-4">
                   <CivicDateStamp value={s.date} compact />
                   <div className="min-w-0">
                     <h3 className="font-semibold">{s.agenda || "Seduta"}</h3>
-                    {!civilDayKey(s.date) && (
-                      <p className="text-sm text-muted-foreground">
-                        Data da verificare
-                      </p>
-                    )}
-                    {s.publicationId != null ? (
+                    {s.publicationId != null && (
                       <Link
                         href={`/convocazioni/${s.publicationId}`}
                         className="people-return"
@@ -327,21 +318,11 @@ export function OrganoDetail() {
                         Vedi seduta{" "}
                         <ChevronRight aria-hidden="true" size={16} />
                       </Link>
-                    ) : (
-                      <p className="text-sm text-muted-foreground">
-                        Nessuna scheda collegata a questa seduta.
-                      </p>
                     )}
                   </div>
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="text-sm leading-6 text-muted-foreground">
-              {hasFeed
-                ? "Nessuna scheda di seduta collegata nell’elenco disponibile."
-                : "Il registro locale non riporta i collegamenti alle sedute. Puoi cercare le convocazioni nell’archivio del portale."}
-            </p>
           )}
           <Link
             className="people-return mt-2"

@@ -1281,12 +1281,11 @@ function CantieriometroSection({
                         CUP da verificare
                       </Badge>
                     )}
-                    <Badge
-                      variant={card.hasLocation ? "outline" : "secondary"}
-                      className="text-xs shadow-none"
-                    >
-                      {locationQualityLabel(card.locationQuality)}
-                    </Badge>
+                    {card.hasLocation && (
+                      <Badge variant="outline" className="text-xs shadow-none">
+                        {locationQualityLabel(card.locationQuality)}
+                      </Badge>
+                    )}
                     {card.needsDataVerification && (
                       <Badge
                         variant="outline"
@@ -1308,7 +1307,6 @@ function CantieriometroSection({
                     <MetaRow
                       label="Localizzazione"
                       value={card.location}
-                      fallback="Localizzazione non disponibile"
                     />
                     <MetaRow
                       label="Stato progetto"
@@ -1334,10 +1332,11 @@ function CantieriometroSection({
                       }
                     />
                   </dl>
-                  <p className="mt-3 text-xs text-muted-foreground">
-                    {card.locationNote ||
-                      "La localizzazione richiede verifica sulla fonte ufficiale."}
-                  </p>
+                  {card.locationNote && (
+                    <p className="mt-3 text-xs text-muted-foreground">
+                      {card.locationNote}
+                    </p>
+                  )}
                 </article>
               ))}
             </div>
@@ -2094,13 +2093,12 @@ const PnrrCard = memo(function PnrrCard({
                   )}
                 </dd>
               </div>
-              <div>
-                <dt>Atti dell’Albo nel censimento PNRR</dt>
-                <dd>
-                  {project.documentsCount ||
-                    "Nessun atto nei dati importati per questo CUP nel censimento PNRR."}
-                </dd>
-              </div>
+              {project.documentsCount > 0 && (
+                <div>
+                  <dt>Atti dell’Albo nel censimento PNRR</dt>
+                  <dd>{project.documentsCount}</dd>
+                </div>
+              )}
               <div>
                 <dt>CIG collegati nel registro</dt>
                 <dd>
@@ -2211,22 +2209,18 @@ const PnrrCard = memo(function PnrrCard({
                     <MetaRow
                       label="Missione"
                       value={project.mission}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Componente"
                       value={project.component}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Misura / investimento"
                       value={project.investment}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Intervento"
                       value={project.intervention}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Importo finanziato"
@@ -2244,12 +2238,10 @@ const PnrrCard = memo(function PnrrCard({
                     <MetaRow
                       label="Soggetto titolare"
                       value={project.holder}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Soggetto attuatore"
                       value={project.attuatore}
-                      fallback="Non disponibile"
                     />
                     <MetaRow
                       label="Soggetto sub-attuatore"
@@ -2258,23 +2250,24 @@ const PnrrCard = memo(function PnrrCard({
                     <MetaRow
                       label="Localizzazione"
                       value={project.location}
-                      fallback="Localizzazione non disponibile"
                     />
                     <MetaRow
                       label="Qualità localizzazione"
-                      value={locationQualityLabel(project.locationQuality)}
+                      value={
+                        project.location
+                          ? locationQualityLabel(project.locationQuality)
+                          : null
+                      }
                     />
                     <MetaRow
                       label="Stato procedurale / lavori"
                       value={project.status}
-                      fallback="Stato non disponibile"
                     />
                     <MetaRow
                       label="Scadenza / milestone"
                       value={
                         project.endDate ? formatDate(project.endDate) : null
                       }
-                      fallback="Scadenza non disponibile"
                     />
                     <MetaRow
                       label="Disponibilità dati"
@@ -2412,7 +2405,7 @@ function ProjectEvidenceTimeline({
       </div>
 
       {timeline &&
-        (visibleEvents.length > 0 ? (
+        visibleEvents.length > 0 && (
           <div className="mt-4">
             <EvidenceTimelineList events={visibleEvents} />
             {remainingEvents.length > 0 && (
@@ -2430,12 +2423,7 @@ function ProjectEvidenceTimeline({
               </details>
             )}
           </div>
-        ) : (
-          <p className="mt-4 rounded-lg bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
-            Nessuna evidenza con una data utilizzabile è disponibile per questa
-            scheda.
-          </p>
-        ))}
+        )}
 
       {timeline && timeline.undatedEvidenceCount > 0 && (
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -2644,17 +2632,14 @@ function SourceTraceability({ project }: { project: PnrrViewProject }) {
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               Scheda Attuazione Misure PNRR del Comune
             </a>
-          ) : (
-            <p className="text-muted-foreground">
-              Link comunale puntuale non rilevato nei dati disponibili.
-            </p>
-          )}
+          ) : null}
         </div>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">
-        {project.locationNote ||
-          "La qualità della localizzazione richiede verifica sulla fonte ufficiale."}
-      </p>
+      {project.locationNote && (
+        <p className="mt-2 text-xs text-muted-foreground">
+          {project.locationNote}
+        </p>
+      )}
     </section>
   );
 }

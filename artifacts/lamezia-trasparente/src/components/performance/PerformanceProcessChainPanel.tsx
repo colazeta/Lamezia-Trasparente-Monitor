@@ -29,8 +29,7 @@ const STATUS_LABEL: Record<PerformanceProcessEvent["evidenceStatus"], string> = 
   "pending-document": "Documento da acquisire",
 };
 
-function formatDate(value: string | null) {
-  if (!value) return "Data da acquisire";
+function formatDate(value: string) {
   const [year, month, day] = value.split("-");
   return `${day}/${month}/${year}`;
 }
@@ -132,18 +131,22 @@ function ProcessEventRow({
           {event.title}
         </h3>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <CalendarCheck2 className="h-3.5 w-3.5" />
-            {formatDate(event.date)}
-          </span>
+          {event.date && (
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarCheck2 className="h-3.5 w-3.5" />
+              {formatDate(event.date)}
+            </span>
+          )}
           <span className="inline-flex items-center gap-1.5">
             <Icon className="h-3.5 w-3.5" />
             {STATUS_LABEL[event.evidenceStatus]}
           </span>
         </div>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          {event.note}
-        </p>
+        {event.evidenceStatus !== "pending-document" && (
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            {event.note}
+          </p>
+        )}
         {event.sourceLocator ? (
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             Dove: {event.sourceLocator}
@@ -161,11 +164,7 @@ function ProcessEventRow({
           Fonte
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
-      ) : (
-        <span className="text-xs font-medium text-muted-foreground">
-          Nessun link verificato
-        </span>
-      )}
+      ) : null}
     </li>
   );
 }
