@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
 
-/** Flat inks of the chiaroscuro sign, the same on light and dark pages. */
+/** Flat inks of the chiaroscuro sign, defined with the other tokens. */
 const TONES = {
-  paper: "#F6F0E3",
-  tone: "#A9C0E0",
-  mid: "#4A78BC",
-  deep: "#1F4A8C",
-  ink: "#132C57",
-  sun: "#FC4F07",
-  warm: "#FFC58A",
+  paper: "hsl(var(--lumera-paper))",
+  tone: "hsl(var(--lumera-tone))",
+  mid: "hsl(var(--lumera-mid))",
+  deep: "hsl(var(--lumera-deep))",
+  ink: "hsl(var(--lumera-ink))",
+  sun: "hsl(var(--lumera-sun))",
+  warm: "hsl(var(--lumera-warm))",
 } as const;
 
 /**

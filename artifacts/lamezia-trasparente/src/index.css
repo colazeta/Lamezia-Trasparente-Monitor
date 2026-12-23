@@ -149,6 +149,15 @@
   --atlas-panel-foreground: 0 0% 100%;
   --atlas-panel-accent: 211 100% 83%;
 
+  /* Inks of the lumera, the same on light and dark pages. */
+  --lumera-paper: 41 51% 93%;
+  --lumera-tone: 215 47% 77%;
+  --lumera-mid: 216 46% 51%;
+  --lumera-deep: 216 64% 34%;
+  --lumera-ink: 218 64% 21%;
+  --lumera-sun: 18 98% 51%;
+  --lumera-warm: 30 100% 77%;
+
   --brand: 14 88% 44%;
   --brand-foreground: 0 0% 100%;
 
