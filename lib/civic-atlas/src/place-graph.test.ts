@@ -184,6 +184,11 @@ test("reviewed headlines are deduplicated and never inherited from a meeting or 
   >[];
   const byId = new Map(nodes.map((n) => [n["@id"], n]));
   const iri = (id: string) => "/temi?luogo=" + encodeURIComponent(id);
+  for (const id of Object.keys(places))
+    assert.ok(
+      (byId.get(iri(id))?.["@type"] as string[]).length > 1,
+      "Place without a specific type " + id,
+    );
   for (const edge of placeLinks) {
     if (!isContainment(edge.type)) continue;
     assert.ok(

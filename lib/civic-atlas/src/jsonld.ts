@@ -151,6 +151,10 @@ export function civicGraph(data: CivicIndex) {
           ...(p.id.startsWith("loc:") ? ["lt:StatisticalLocality"] : []),
           ...(p.id.startsWith("sez:") ? ["lt:CensusSection"] : []),
           ...(p.id.startsWith("catasto:") ? ["lt:CadastralSection"] : []),
+          ...(p.kind === "edificio" ? ["lt:Building"] : []),
+          ...(p.kind === "microarea" && p.id.startsWith("area:")
+            ? ["lt:NamedArea"]
+            : []),
         ],
         "lt:spatialReviewStatus": spatialStatus.get(p.id),
         "lt:areaAssociationStatus": registered.has(p.id)

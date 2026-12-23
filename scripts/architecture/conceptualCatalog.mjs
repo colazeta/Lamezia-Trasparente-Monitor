@@ -58,6 +58,22 @@ export function routerPaths(source) {
   return [...paths];
 }
 
+/** A module keeps its own definitions; the registry must own every class in it. */
+export function validateModule(module, source) {
+  const declared = [...source.matchAll(/^(lt:\w+) a owl:Class/gm)].map(
+    (m) => m[1],
+  );
+  const owned = Object.keys(module.classes);
+  return [
+    ...declared
+      .filter((term) => !owned.includes(term))
+      .map((term) => `unowned module class: ${term}`),
+    ...owned
+      .filter((term) => !declared.includes(term))
+      .map((term) => `undeclared module class: ${term}`),
+  ];
+}
+
 export function validateConceptualCatalog(
   model,
   tableNames,
@@ -203,7 +219,15 @@ export async function checkConceptualCatalog(root, registry, tableNames) {
   const evidence = [
     ...model.siteSections.flatMap((s) => s.evidence),
     ...model.relationships.flatMap((r) => r.evidence ?? []),
+    ...(model.modules ?? []).map((m) => m.documentation),
   ];
+  for (const module of model.modules ?? [])
+    problems.push(
+      ...validateModule(
+        module,
+        await readFile(path.join(root, module.file), "utf8"),
+      ),
+    );
   for (const file of new Set(evidence)) {
     if (file.startsWith("/") || file.split("/").includes("..")) {
       problems.push(`unsafe evidence path: ${file}`);

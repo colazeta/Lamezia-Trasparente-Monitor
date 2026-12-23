@@ -18,7 +18,8 @@
   dct:issued "2026-09-03"^^xsd:date ;
   dct:modified "{{MODIFIED}}"^^xsd:date ;
   owl:versionInfo "{{VERSION}}" ;
-  rdfs:seeAlso <https://www.w3.org/TR/vocab-dcat-3/> ,
+  rdfs:seeAlso <https://lamezia-trasparente.pages.dev/semantic/territory.ttl> ,
+    <https://www.w3.org/TR/vocab-dcat-3/> ,
     <https://semiceu.github.io/DCAT-AP/releases/3.0.1/> ,
     <https://www.w3.org/TR/prov-o/> ,
     <https://www.w3.org/TR/skos-reference/> ,

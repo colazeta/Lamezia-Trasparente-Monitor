@@ -91,6 +91,10 @@ export function validateSemanticModel(model) {
       if (!model.concepts.find((c) => c.id === endpoint)?.rdfClass)
         errors.push(`unmapped relation endpoint: ${endpoint}`);
   }
+  for (const module of model.modules ?? [])
+    for (const [term, owner] of Object.entries(module.classes))
+      if (!model.concepts.find((c) => c.id === owner)?.rdfClass)
+        errors.push(`module class without civic concept: ${term}`);
   for (const group of conceptGroups(model).slice(1))
     errors.push(`disconnected concepts: ${group.join(", ")}`);
   for (const [name, table] of Object.entries(model.tables))
@@ -316,6 +320,7 @@ export function modelProjections(model, ontologyTemplate, shapesTemplate) {
         .map(([name, t]) => [name, { ...t, rdfClass: classFor(t.concept) }]),
     ),
     relationships: model.relationships,
+    modules: model.modules ?? [],
   };
   return new Map([
     [`${assets}/ontology.ttl`, ontology],

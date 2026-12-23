@@ -54,6 +54,19 @@ export function conceptualProjections(model) {
           r.evidence && `[${path.basename(r.evidence)}](../../${r.evidence})`,
         ]),
       ),
+      "## Moduli collegati",
+      "Un modulo conserva le proprie definizioni. Il registro indica a quale concetto appartiene ogni classe.",
+      ...(model.modules ?? []).flatMap((m) => [
+        `### ${m.label}`,
+        `${m.note} Definizioni: [${path.basename(m.file)}](../../${m.file}). Metodo e fonti: [${path.basename(m.documentation)}](../../${m.documentation}).`,
+        table(
+          ["Classe", "Concetto"],
+          Object.entries(m.classes).map(([term, id]) => [
+            `\`${term}\``,
+            concept(id),
+          ]),
+        ),
+      ]),
       "## Modello logico: tabelle per dominio",
       "I domini sono raggruppamenti concettuali; le tabelle restano nello schema PostgreSQL `public`. `entity`: entità/osservazione; `event`: evento; `source`: struttura o record di fonte; `relation`: associazione; `projection`: proiezione; `legacy`: rappresentazione da armonizzare; `editorial`: contenuto redazionale; `operation`: esecuzione; `application`: stato del servizio.",
       ...model.domains.flatMap((d) => [

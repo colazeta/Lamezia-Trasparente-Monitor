@@ -18,7 +18,8 @@
   dct:issued "2026-09-03"^^xsd:date ;
   dct:modified "2026-12-23"^^xsd:date ;
   owl:versionInfo "1.4.0" ;
-  rdfs:seeAlso <https://www.w3.org/TR/vocab-dcat-3/> ,
+  rdfs:seeAlso <https://lamezia-trasparente.pages.dev/semantic/territory.ttl> ,
+    <https://www.w3.org/TR/vocab-dcat-3/> ,
     <https://semiceu.github.io/DCAT-AP/releases/3.0.1/> ,
     <https://www.w3.org/TR/prov-o/> ,
     <https://www.w3.org/TR/skos-reference/> ,
@@ -1062,6 +1063,13 @@ lt:isAnnouncedBy a owl:ObjectProperty ;
   lt:modelCardinality "1:1" ;
   lt:implementationStatus "implemented" .
 
+lt:hasSessionDecision a owl:ObjectProperty ;
+  rdfs:label "Ha atti collegati da convocazioni e documenti"@it ;
+  rdfs:domain lt:InstitutionalSession ;
+  rdfs:range lt:AdministrativeDecision ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
 lt:isRecordedIn a owl:ObjectProperty ;
   rdfs:label "È riportato in un resoconto"@it ;
   rdfs:domain lt:SessionIntervention ;
@@ -1132,6 +1140,13 @@ lt:hasContractor a owl:ObjectProperty ;
   lt:modelCardinality "N:M" ;
   lt:implementationStatus "partial" .
 
+lt:contractForProject a owl:ObjectProperty ;
+  rdfs:label "Riguarda progetti identificati dal CUP"@it ;
+  rdfs:domain lt:ProcurementContract ;
+  rdfs:range lt:PublicProject ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
 lt:hasContractTheme a owl:ObjectProperty ;
   rdfs:label "È ordinato per tema civico"@it ;
   rdfs:domain lt:ProcurementContract ;
@@ -1168,7 +1183,7 @@ lt:callMatchesPublication a owl:ObjectProperty ;
   lt:implementationStatus "partial" .
 
 lt:actMentionsPlace a owl:ObjectProperty ;
-  rdfs:label "Richiama luoghi"@it ;
+  rdfs:label "Richiama luoghi, senza provarne l’attuazione"@it ;
   rdfs:domain lt:AdministrativeDecision ;
   rdfs:range lt:PlaceIdentity ;
   lt:modelCardinality "N:M" ;
@@ -1188,10 +1203,24 @@ lt:contractRefersToPlace a owl:ObjectProperty ;
   lt:modelCardinality "N:M" ;
   lt:implementationStatus "partial" .
 
+lt:sessionMentionsPlace a owl:ObjectProperty ;
+  rdfs:label "Richiama luoghi nei punti all’ordine del giorno"@it ;
+  rdfs:domain lt:InstitutionalSession ;
+  rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
 lt:proposalConcernsPlace a owl:ObjectProperty ;
   rdfs:label "Riguarda luoghi o aree"@it ;
   rdfs:domain lt:CivicProposal ;
   rdfs:range lt:PlaceIdentity ;
+  lt:modelCardinality "N:M" ;
+  lt:implementationStatus "partial" .
+
+lt:proposalTracedInAct a owl:ObjectProperty ;
+  rdfs:label "Ha riscontri in atti, senza provarne l’attuazione"@it ;
+  rdfs:domain lt:CivicProposal ;
+  rdfs:range lt:AdministrativeDecision ;
   lt:modelCardinality "N:M" ;
   lt:implementationStatus "partial" .
 
@@ -1217,7 +1246,7 @@ lt:indicatesPlace a owl:ObjectProperty ;
   lt:implementationStatus "partial" .
 
 lt:hasAssetPlace a owl:ObjectProperty ;
-  rdfs:label "Si trova in un luogo"@it ;
+  rdfs:label "Si trova in un luogo, pubblicato solo se autorizzato"@it ;
   rdfs:domain lt:AssetIdentity ;
   rdfs:range lt:PlaceIdentity ;
   lt:modelCardinality "N:1" ;

@@ -14,13 +14,26 @@ Il profilo RDF 1.4.0 definisce una classe distinta per ciascuno dei 69 concetti 
 
 ## Un solo grafo
 
-Fino al profilo 1.3.0 i 57 concetti formavano 19 gruppi separati e 12 concetti non avevano alcun legame. Beni, bandi, richieste di accesso e mandati avevano una definizione, ma dal modello non si poteva arrivare a un atto, a un luogo o a un progetto. Ora i 69 concetti formano un gruppo solo, con 120 relazioni.
+Fino al profilo 1.3.0 i 57 concetti formavano 19 gruppi separati e 12 concetti non avevano alcun legame. Beni, bandi, richieste di accesso e mandati avevano una definizione, ma dal modello non si poteva arrivare a un atto, a un luogo o a un progetto. Ora i 69 concetti formano un gruppo solo, con 124 relazioni.
 
 Tre concetti fanno da snodo. Il **luogo** unisce atti, contratti, progetti, proposte, beni, memorie e parole. L’**identità canonica** unisce fonti, atti e appalti. L’**atto** unisce organi, progetti, contratti, luoghi e regolamenti.
 
 Ogni relazione `implemented` o `partial` indica in `evidence` il file che la dimostra: una chiave del database, un rinvio nei dati o l’export pubblico. Le relazioni `target` descrivono un legame ancora da costruire e non portano evidenza. Un legame nel modello non afferma che due record specifici siano collegati.
 
-Il controllo architetturale rifiuta un concetto scollegato, una relazione senza evidenza e un termine `lt:` usato nel grafo dell’Atlante civico ma non definito.
+Il controllo architetturale rifiuta un concetto scollegato, una relazione senza evidenza, una classe del modulo dei luoghi senza concetto e un termine `lt:` usato nel grafo dell’Atlante civico ma non definito.
+
+## Luoghi
+
+I tipi di luogo e i legami fra luoghi hanno già una propria ontologia, [`territory.ttl`](../../artifacts/lamezia-trasparente/public/semantic/territory.ttl), con [metodo, fonti e copertura](../geo/street-neighbourhood-ontology.md) (#2257, #2355). Resta la fonte unica. Il registro la collega in `modules` senza ridefinirla.
+
+| Nel modulo dei luoghi | Concetto generale |
+| --- | --- |
+| Comune, quartiere, località ISTAT, sezione di censimento, sezione e foglio catastale, voce ANNCSU, strada, edificio, area nominata | Luogo |
+| Relazione fra luoghi, associazione via–area, riferimento in un archivio | Relazione documentata |
+
+`lt:Building` e `lt:NamedArea` sono nuove. Nell’edizione generata il 23 dicembre 65 edifici e sedi e 36 aree erano gli unici luoghi, su 2.080, senza un tipo specifico.
+
+Le regole del modulo valgono per tutto il modello. Una citazione non è una localizzazione, non si trasmette ai luoghi vicini o sovraordinati e non prova un intervento. Una strada non contiene altri luoghi. Una sezione catastale non equivale a un quartiere. Un nome ambiguo non sceglie un codice.
 
 ## Identità e fonte
 

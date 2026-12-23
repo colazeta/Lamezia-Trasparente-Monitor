@@ -4,7 +4,11 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
-import { validateConceptualCatalog, routerPaths } from "./conceptualCatalog.mjs";
+import {
+  validateConceptualCatalog,
+  validateModule,
+  routerPaths,
+} from "./conceptualCatalog.mjs";
 
 import {
   assertArchitectureCoverage,
@@ -161,4 +165,15 @@ test("operational metrics are separated from structural inventory", async () => 
   assert.ok(inventory.metrics.dataLake.byteCount > 0);
   assert.equal("fileCount" in inventory.structural.dataLake, false);
   assert.equal("byteCount" in inventory.structural.dataLake, false);
+});
+
+test("a module class needs an owning concept and a declaration", () => {
+  const source = "lt:Street a owl:Class ; x .\nlt:Bridge a owl:Class ; x .\n";
+  assert.deepEqual(
+    validateModule(
+      { classes: { "lt:Street": "place", "lt:Square": "place" } },
+      source,
+    ),
+    ["unowned module class: lt:Bridge", "undeclared module class: lt:Square"],
+  );
 });

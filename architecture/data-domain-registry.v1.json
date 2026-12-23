@@ -2435,6 +2435,15 @@
         "evidence": "lib/db/src/schema/sedute.ts"
       },
       {
+        "source": "session",
+        "target": "act",
+        "cardinality": "N:M",
+        "label": "Ha atti collegati da convocazioni e documenti",
+        "status": "partial",
+        "rdfProperty": "lt:hasSessionDecision",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-sessions.ts"
+      },
+      {
         "source": "session_intervention",
         "target": "document",
         "cardinality": "N:1",
@@ -2523,6 +2532,15 @@
       },
       {
         "source": "contract",
+        "target": "project",
+        "cardinality": "N:M",
+        "label": "Riguarda progetti identificati dal CUP",
+        "status": "partial",
+        "rdfProperty": "lt:contractForProject",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-acts.ts"
+      },
+      {
+        "source": "contract",
         "target": "taxonomy",
         "cardinality": "N:1",
         "label": "È ordinato per tema civico",
@@ -2570,7 +2588,7 @@
         "source": "act",
         "target": "place",
         "cardinality": "N:M",
-        "label": "Richiama luoghi",
+        "label": "Richiama luoghi, senza provarne l’attuazione",
         "status": "partial",
         "rdfProperty": "lt:actMentionsPlace",
         "evidence": "lib/civic-atlas/src/jsonld.ts"
@@ -2594,6 +2612,15 @@
         "evidence": "lib/civic-atlas/src/jsonld.ts"
       },
       {
+        "source": "session",
+        "target": "place",
+        "cardinality": "N:M",
+        "label": "Richiama luoghi nei punti all’ordine del giorno",
+        "status": "partial",
+        "rdfProperty": "lt:sessionMentionsPlace",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-sessions.ts"
+      },
+      {
         "source": "proposal",
         "target": "place",
         "cardinality": "N:M",
@@ -2601,6 +2628,15 @@
         "status": "partial",
         "rdfProperty": "lt:proposalConcernsPlace",
         "evidence": "artifacts/lamezia-trasparente/src/data/proposalGeographyCore.ts"
+      },
+      {
+        "source": "proposal",
+        "target": "act",
+        "cardinality": "N:M",
+        "label": "Ha riscontri in atti, senza provarne l’attuazione",
+        "status": "partial",
+        "rdfProperty": "lt:proposalTracedInAct",
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-acts.ts"
       },
       {
         "source": "report",
@@ -2633,7 +2669,7 @@
         "source": "asset",
         "target": "place",
         "cardinality": "N:1",
-        "label": "Si trova in un luogo",
+        "label": "Si trova in un luogo, pubblicato solo se autorizzato",
         "status": "partial",
         "rdfProperty": "lt:hasAssetPlace",
         "evidence": "lib/db/src/schema/confiscatedAssets.ts"
@@ -2769,7 +2805,7 @@
         "label": "Ricorda luoghi",
         "status": "partial",
         "rdfProperty": "lt:isMemoryOfPlace",
-        "evidence": "artifacts/lamezia-trasparente/src/data/calendario.json"
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-archives.ts"
       },
       {
         "source": "civic_memory",
@@ -2883,7 +2919,7 @@
         "label": "Si svolge in un luogo",
         "status": "partial",
         "rdfProperty": "lt:takesPlaceIn",
-        "evidence": "artifacts/lamezia-trasparente/src/data/vivere.json"
+        "evidence": "artifacts/lamezia-trasparente/scripts/civic-archives.ts"
       },
       {
         "source": "public_event",
@@ -3280,7 +3316,9 @@
         "concepts": [
           "place",
           "observation",
-          "geometry"
+          "geometry",
+          "relation",
+          "location_evidence"
         ],
         "storage": "files",
         "semanticCoverage": "local",
@@ -3843,7 +3881,9 @@
         "domain": "editorial",
         "concepts": [
           "taxonomy",
-          "editorial_content"
+          "editorial_content",
+          "place",
+          "relation"
         ],
         "storage": "api_and_files",
         "semanticCoverage": "local",
@@ -4027,6 +4067,30 @@
       "modifiedAt": "2026-12-23",
       "namespace": "https://lamezia-trasparente.pages.dev/ontology#",
       "scope": "Concept definitions and minimum RDF validation for the existing model; not record population, RDF export completeness or public-release authorisation. Table bindings describe conceptual ownership, not RDF typing of every legacy row."
-    }
+    },
+    "modules": [
+      {
+        "id": "territory",
+        "label": "Luoghi di Lamezia",
+        "file": "artifacts/lamezia-trasparente/public/semantic/territory.ttl",
+        "documentation": "docs/geo/street-neighbourhood-ontology.md",
+        "note": "Fonte unica dei tipi di luogo e dei legami fra luoghi. Il registro li collega ai concetti generali senza ridefinirli.",
+        "classes": {
+          "lt:Municipality": "place",
+          "lt:Neighbourhood": "place",
+          "lt:StatisticalLocality": "place",
+          "lt:CensusSection": "place",
+          "lt:CadastralSection": "place",
+          "lt:CadastralSheet": "place",
+          "lt:RegisteredOdonym": "place",
+          "lt:Street": "place",
+          "lt:Building": "place",
+          "lt:NamedArea": "place",
+          "lt:PlaceRelation": "relation",
+          "lt:StreetAreaAssociation": "relation",
+          "lt:ArchiveReference": "relation"
+        }
+      }
+    ]
   }
 }
