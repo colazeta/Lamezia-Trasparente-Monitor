@@ -112,3 +112,20 @@ test("an empty or oversized response leaves the last good record untouched", asy
       good,
     );
 });
+test("the log states why a cycle stopped early, without response content", async (t) => {
+  const cigs = Array.from({ length: 8 }, (_, i) => "C" + String(i).padStart(9, "0"));
+  const lines: string[] = [];
+  t.mock.method(console, "log", (line: string) => lines.push(line));
+  await collectDetails(cigs, undefined, at, async () => new Response("segreto", { status: 403 }));
+  assert.match(lines[0], /verificate in questo ciclo 0 su 8/);
+  assert.match(lines[1], /^::warning::.*accesso rifiutato dalla fonte \(HTTP 403\)/);
+  lines.length = 0;
+  let count = 0;
+  await collectDetails(cigs, undefined, at, async () => {
+    count++;
+    throw new TypeError("segreto", { cause: { code: "ECONNRESET" } });
+  });
+  assert.equal(count, 5);
+  assert.match(lines[1], /cinque errori di fila, ultimo TypeError ECONNRESET/);
+  assert.doesNotMatch(lines.join(), /segreto/);
+});
