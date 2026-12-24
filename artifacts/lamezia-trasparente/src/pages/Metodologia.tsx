@@ -184,11 +184,13 @@ export function Metodologia() {
             documenti cercare per verificare l’attuazione.
           </p>
           <p>
-            La classificazione separa promessa dichiarata, atto di indirizzo,
-            atto attuativo/gestionale e realizzazione osservabile. Una delibera,
-            un comunicato o una scheda di finanziamento non vengono trattati
-            automaticamente come completamento della promessa: indicano solo il
-            livello documentale che la fonte consente di osservare.
+            La luce di ogni proposta cresce con il documento più concreto che
+            abbiamo trovato. Prima c’è il solo programma, poi le linee di
+            mandato approvate dal Consiglio comunale il 9 settembre 2025, le
+            discussioni e i documenti di programmazione, gli atti e i risultati
+            osservati. Nessun passo dimostra gli altri: una delibera, un
+            contratto o un comunicato non bastano per dire che una promessa è
+            stata mantenuta.
           </p>
           <p>
             Gli stati sono descrittivi e non costituiscono giudizi politici,

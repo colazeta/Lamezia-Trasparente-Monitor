@@ -2,7 +2,7 @@ import type { PromiseActLink, EvidenceStage } from "./promessometro";
 
 // Corrispondenze redazionali per singola proposta. Una citazione nel DUP
 // non vale come provvedimento operativo. Nessuna fase implica le altre.
-export const ultimaRicognizione = "2026-12-12";
+export const ultimaRicognizione = "2026-12-24";
 
 export const schemaDup = {
   pubblicazione: "https://comune.lamezia-terme.cz.it/it/news/1962471",
@@ -56,6 +56,45 @@ function albo(
     contributionType: "atto amministrativo",
     internalId: "albo-2026-" + numero,
     title: titolo + " · Albo 2026/" + numero,
+    date,
+    technicalComment,
+  };
+}
+
+// L'affissione è finita e l'atto non è più nell'edizione pubblica dell'Albo.
+// Il contenuto è stato letto sulla copia acquisita (impronte nel metodo). Il
+// collegamento porta al registro ufficiale, mai all'allegato scaduto.
+export const REGISTRO_ALBO = "https://albo.tinnvision.cloud/?ente=00301390795";
+function alboStorico(
+  punto: Punto,
+  numero: number,
+  date: string,
+  titolo: string,
+  technicalComment: string,
+): Riscontro {
+  return {
+    ...albo(punto, numero, date, titolo, technicalComment),
+    fuoriAlbo: true,
+    externalUrl: REGISTRO_ALBO,
+  };
+}
+
+// Dati aperti ANAC. La data è quella di aggiudicazione, o di pubblicazione
+// quando l'esito non c'è. L'importo non è mai una spesa pagata.
+function contratto(
+  punto: Punto,
+  cig: string,
+  date: string,
+  titolo: string,
+  technicalComment: string,
+): Riscontro {
+  return {
+    promiseId: id(punto),
+    evidenceStage: "atto",
+    actType: "contratto",
+    contributionType: "affidamento",
+    internalId: cig,
+    title: titolo + " · CIG " + cig,
     date,
     technicalComment,
   };
@@ -382,7 +421,7 @@ export const riscontriMandato: Riscontro[] = [
     externalUrl:
       "https://comune.lamezia-terme.cz.it/it/news/manifestazione-di-interesse-per-proposte-progettuali-cartellone-unico-integrato-degli-eventi-dicembre-gennaio",
     technicalComment:
-      "Per l’edizione successiva il Comune pubblica l’avviso per gli eventi da dicembre 2026 a gennaio 2027. Il calendario definitivo resta da verificare.",
+      "Pubblicato l’avviso per gli eventi da dicembre 2026 a gennaio 2027. Il calendario definitivo resta da verificare.",
   },
   {
     promiseId: id("19-4"),
@@ -431,4 +470,269 @@ export const riscontriMandato: Riscontro[] = [
     technicalComment:
       "Dal 23 al 25 luglio la Casa della Cultura ha ospitato tre giornate gratuite organizzate dal Terzo settore nel cartellone cittadino. Da verificare la copertura degli altri quartieri.",
   },
+  contratto(
+    "3-3",
+    "BB787D2810",
+    "2026-07-02",
+    "Videosorveglianza urbana 3",
+    "Aggiudicato l’ampliamento delle telecamere per 239.789,90 euro. È l’importo del contratto, non la spesa pagata.",
+  ),
+  albo(
+    "3-3",
+    2734,
+    "2026-08-20",
+    "Ordinanza 209 · Lavori per le telecamere",
+    "Traffico modificato in quattro zone per i lavori di ampliamento. Il collaudo resta da verificare.",
+  ),
+  albo(
+    "4-2",
+    2277,
+    "2026-07-08",
+    "Giunta 193 · Linee guida dell’estate",
+    "La Giunta fissa le regole per un cartellone estivo unico, costruito con gli organizzatori locali.",
+    "delibera",
+  ),
+  contratto(
+    "4-4",
+    "B802FF0323",
+    "2025-08-21",
+    "Progetto per il castello",
+    "Affidata la redazione del progetto per 138.000 euro. Per riaprire servono i lavori e un provvedimento.",
+  ),
+  contratto(
+    "4-7",
+    "BD0E68E7E6",
+    "2026-09-23",
+    "Lametino Digital Land",
+    "Appalto per una piattaforma turistica e culturale di 21 Comuni. Il lotto vale 180.000 euro.",
+  ),
+  albo(
+    "4-9",
+    2501,
+    "2026-07-27",
+    "Giunta 209 · Area camper",
+    "Area di sosta a Capizzaglie, con 300.000 euro del Ministero del Turismo e 100.000 del Comune. Apertura da verificare.",
+    "delibera",
+  ),
+  albo(
+    "4-9",
+    2848,
+    "2026-08-20",
+    "Determina 1373 · Gestione dell’area camper",
+    "Avviata la gara per affidare la gestione. L’effetto sui mesi non estivi resta da verificare.",
+  ),
+  alboStorico(
+    "4-11",
+    2088,
+    "2026-06-16",
+    "Determina 981 · Teatro Grandinetti",
+    "Gestione del solo Grandinetti affidata per sei mesi. L’organismo comune per i tre teatri resta da verificare.",
+  ),
+  alboStorico(
+    "6-2",
+    2366,
+    "2026-07-16",
+    "Determina 1140 · La mia estate",
+    "Avviso per attività estive rivolte a bambini e ragazzi con disabilità, con voucher della misura regionale. Da verificare le attività svolte.",
+  ),
+  alboStorico(
+    "7-1",
+    2241,
+    "2026-07-07",
+    "Ordinanza 35 · Raccolta serale",
+    "Nuovi orari dal 13 luglio per bar e ristoranti nel centro storico di Nicastro. Il provvedimento non riguarda le famiglie.",
+  ),
+  contratto(
+    "7-5",
+    "B7849546F5",
+    "2025-07-03",
+    "Segnaletica stradale",
+    "Affidata la manutenzione della segnaletica comunale per 90.135 euro. Le strade completate restano da verificare.",
+  ),
+  alboStorico(
+    "7-5",
+    2231,
+    "2026-07-03",
+    "Ordinanza 170 · Segnaletica",
+    "Rifacimento della segnaletica in via Conforti e via Ardito, previsto il 9 e 10 luglio.",
+  ),
+  alboStorico(
+    "7-7",
+    2617,
+    "2026-08-04",
+    "Determina 1265 · Piano della viabilità",
+    "Pagata la seconda fase dello studio: eseguita metà del servizio. L’incarico è del febbraio 2025, prima di questo mandato.",
+  ),
+  contratto(
+    "8-1",
+    "B98EE1C2E1",
+    "2025-12-15",
+    "Palazzo di corso Numistrano",
+    "Appalto per recuperare l’ex sede dei Servizi sociali, destinata all’infanzia. Il lotto vale 488.163,63 euro.",
+  ),
+  alboStorico(
+    "8-1",
+    2692,
+    "2026-08-13",
+    "Determina 1315 · Teatro Umberto",
+    "Approvato il primo stato di avanzamento dei lavori di recupero. La conclusione resta da verificare.",
+  ),
+  alboStorico(
+    "8-2",
+    2282,
+    "2026-07-07",
+    "Determina 1065 · Parco di San Pietro Lametino",
+    "Quinto stato di avanzamento dei lavori, con fondi PNRR ottenuti prima di questo mandato.",
+  ),
+  {
+    promiseId: id("8-2"),
+    evidenceStage: "atto",
+    actType: "altro",
+    contributionType: "finanziamento",
+    date: "2026-01-21",
+    title: "Ministero delle Infrastrutture · Convenzione per piazza Mazzini",
+    externalUrl:
+      "https://mit.gov.it/nfsmitgov/files/media/normativa/2026-01/Comune%20di%20Lamezia%20Terme%20-%20Convenzione%20prot.%20n.%203%20del%2021-01-2026.pdf",
+    technicalComment:
+      "Finanziamento di 75.000 euro per l’adeguamento della piazza. I lavori restano da verificare.",
+  },
+  alboStorico(
+    "8-6",
+    2073,
+    "2026-06-09",
+    "Determina 938 · Verde curato dai volontari",
+    "I volontari della Pro Loco curano le aree di Ginepri e Marinella. La convenzione è del 2023, prorogata per il 2026.",
+  ),
+  {
+    promiseId: id("9-1"),
+    evidenceStage: "citazione",
+    actType: "altro",
+    contributionType: "indirizzo politico",
+    date: "2025-12-10",
+    title: "Corriere di Lamezia · Comune e Forum del Terzo settore",
+    externalUrl:
+      "https://www.corrieredilamezia.it/attualita/2025_12_10/lamezia-patto-strategico-tra-comune-e-forum-del-terzo-settore-per-servizi-e-comunita_57209/",
+    technicalComment:
+      "Il giornale riferisce dell’incontro tra il sindaco e il Forum. Da verificare l’atto che istituisce il tavolo.",
+  },
+  {
+    promiseId: id("9-3"),
+    evidenceStage: "atto",
+    actType: "bando",
+    contributionType: "atto amministrativo",
+    date: "2026-07-23",
+    title: "Comune · Avviso Welfare di comunità",
+    externalUrl:
+      "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/promoz-territorio/progetto-welfare-di-comunit/avviso-lam5-4-8-1-b-welfare-di-comunita.pdf",
+    technicalComment:
+      "Coprogettazione con il Terzo settore per inclusione e lavoro. Destinati 750.000 euro. L’esito resta da verificare.",
+  },
+  alboStorico(
+    "9-3",
+    2664,
+    "2026-08-10",
+    "Determina 1292 · Persone senza dimora",
+    "Avviso di coprogettazione con il Terzo settore per casa e accoglienza. L’esito resta da verificare.",
+  ),
+  albo(
+    "9-3",
+    2842,
+    "2026-09-02",
+    "Determina 1387 · Città culturale e digitale",
+    "Avviso di coprogettazione per servizi culturali e digitali. Destinati 650.000 euro. L’esito resta da verificare.",
+  ),
+  albo(
+    "11-4",
+    2132,
+    "2026-06-25",
+    "Giunta 185 · Luce nelle periferie",
+    "Il Comune è partner di Vibo Valentia. Il progetto è ammesso a 2.390.145,87 euro complessivi.",
+    "delibera",
+  ),
+  albo(
+    "11-4",
+    2614,
+    "2026-08-06",
+    "Giunta 212 · Alta quota",
+    "Il Comune aderisce come partner al progetto sulle dipendenze di Comunità Progetto Sud.",
+    "delibera",
+  ),
+  {
+    promiseId: id("14-8"),
+    evidenceStage: "risultato",
+    actType: "altro",
+    contributionType: "avanzamento",
+    date: "2026-06-19",
+    title: "Corriere della Calabria · Food&Tourism Academy",
+    externalUrl:
+      "https://www.corrieredellacalabria.it/2026/06/19/calabria-foodtourism-academy-la-prima-scuola-di-alta-formazione-per-creare-nuove-professionalita/",
+    technicalComment:
+      "Inaugurata il 18 giugno nell’area industriale. Il progetto risale al 2021. Restano da verificare i corsi avviati.",
+  },
+  contratto(
+    "15-4",
+    "BB052183C8",
+    "2026-03-26",
+    "Rete Wi-Fi comunale",
+    "Aggiudicata per 104.522,88 euro la rete per edifici comunali e aree esterne. La copertura dei quartieri resta da verificare.",
+  ),
+  albo(
+    "15-5",
+    2845,
+    "2026-09-02",
+    "Determina 1378 · Avvisi Tari per email",
+    "Affidato l’invio digitale di circa 15.000 avvisi. Il provvedimento non riguarda gli archivi.",
+  ),
+  contratto(
+    "16-1",
+    "B995BAAB29",
+    "2026-01-19",
+    "Efficienza energetica del Municipio",
+    "Aggiudicati i lavori al Palazzo di Città per 989.697,87 euro. Riguardano un solo edificio.",
+  ),
+  albo(
+    "17-12",
+    2561,
+    "2026-08-03",
+    "Giunta 211 · Color Fest",
+    "Contributo al festival in programma dall’11 al 13 agosto sul lungomare Falcone-Borsellino.",
+    "delibera",
+  ),
+  alboStorico(
+    "19-1",
+    2374,
+    "2026-07-01",
+    "Determina 1129 · Stadio Riga",
+    "Approvato lo stato finale dei lavori allo stadio Riga, finanziati dal PNRR.",
+  ),
+  contratto(
+    "19-1",
+    "BDE1CA11BF",
+    "2026-11-19",
+    "Campo minore dello stadio Renda",
+    "Aggiudicati i lavori al campo minore dello stadio Renda per 64.021,31 euro. La conclusione resta da verificare.",
+  ),
+  albo(
+    "19-8",
+    2500,
+    "2026-07-27",
+    "Giunta 208 · Comitato paralimpico",
+    "Accordo di tre anni per aprire gli impianti comunali agli atleti con disabilità. Quello precedente era del 2023.",
+    "delibera",
+  ),
+  albo(
+    "20-5",
+    2560,
+    "2026-08-03",
+    "Giunta 210 · Cure agli animali vaganti",
+    "Accordo con l’Azienda sanitaria per le cure urgenti a cani e gatti. Il piano comunale resta da verificare.",
+    "delibera",
+  ),
+  alboStorico(
+    "21-7",
+    2651,
+    "2026-08-07",
+    "Decreto 8 · Consiglio di amministrazione Sacal",
+    "Il sindaco designa il componente che spetta al Comune secondo lo statuto della società. Il decreto non cambia il ruolo del Comune.",
+  ),
 ];

@@ -250,7 +250,7 @@ export function Router() {
                 path="/promessometro"
                 component={Promessometro}
                 title="Programma del sindaco"
-                description="Le proposte di Mario Murone e delle liste collegate alle elezioni comunali del 2025, con le pagine del programma e gli atti da cercare."
+                description="Le proposte di Mario Murone e delle liste collegate alle elezioni comunali del 2025, con le fonti su linee di mandato, atti e risultati osservati."
               />
               <PublicRouteWithMeta
                 path="/proposte-civiche"

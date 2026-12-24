@@ -111,10 +111,14 @@ function programme(): CivicInput[] {
       body: "Programma elettorale 2025",
       href: "/promessometro?proposta=" + encodeURIComponent(p.id),
       relations: links.flatMap((link) =>
-        link.internalId
+        // Un atto uscito dall'Albo resta una fonte citata, senza nodo proprio.
+        link.internalId && !link.fuoriAlbo
           ? [
-              (link.actType === "delibera" ? "delibera:" : "albo:") +
-                link.internalId,
+              (link.actType === "contratto"
+                ? "contratto:"
+                : link.actType === "delibera"
+                  ? "delibera:"
+                  : "albo:") + link.internalId,
             ]
           : [],
       ),
