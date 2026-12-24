@@ -188,10 +188,8 @@ export function InterventoEvidenceDetail() {
           </Section>
           <Section id="lamezia">
             <p className="evidence-limit">
-              La forza dell’evidenza riguarda il disegno e la leggibilità della
-              valutazione nel contesto osservato. Non misura automaticamente la
-              replicabilità a Lamezia Terme e non sostituisce una diagnosi
-              locale, una verifica giuridica o una valutazione ex ante.
+              L’evidenza riguarda il contesto studiato. Non dice da sola se la misura
+              funzionerebbe a Lamezia Terme, né se è legittima.
             </p>
             <dl>
               <Fact label="Implementabilità">
@@ -211,9 +209,7 @@ export function InterventoEvidenceDetail() {
               <nav aria-label="Temi collegati a Lamezia Terme">
                 <h3>Lo stesso tema a Lamezia Terme</h3>
                 <p>
-                  Consulta gli atti e le proposte locali. Il collegamento
-                  tematico non indica che il Comune abbia adottato o realizzato
-                  l’intervento studiato.
+                  Stesso tema, non stessa misura: il Comune può non averla adottata.
                 </p>
                 <ul>
                   {relatedTopics.map(({ href, label }) => (

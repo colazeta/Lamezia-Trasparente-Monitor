@@ -47,14 +47,11 @@ export function MunicipalSoil() {
             Nel {soil.year} il suolo consumato copriva{" "}
             <strong>{hectares.format(soil.hectares)} ettari</strong>, il{" "}
             <strong>{soil.percent.toLocaleString("it-IT")}%</strong> del
-            territorio comunale. Questi dati non localizzano le trasformazioni
-            nelle singole sezioni censuarie.
+            territorio comunale. Non dice dove, nelle singole sezioni censuarie.
           </p>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
-            Il consumo netto è la differenza tra nuovo consumo e ripristini. Per
-            confrontare periodi di durata diversa, Lumera divide l’incremento
-            netto per il numero di anni. La media non indica quando siano
-            avvenute le trasformazioni all’interno del periodo.
+            Netto: nuovo consumo meno ripristini, diviso per gli anni del periodo. La
+            media non dice quando è avvenuto.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 text-xs sm:gap-5">

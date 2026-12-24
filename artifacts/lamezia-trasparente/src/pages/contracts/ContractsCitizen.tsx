@@ -50,6 +50,7 @@ import { Link, useLocation, useSearch } from "wouter";
 import { useContractFilters } from "./useContractFilters";
 import { ContractsPublicSnapshot } from "./ContractsPublicSnapshot";
 
+import { ListSkeleton, MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
 import "./contractRegister.css";
 import { Input } from "@/components/ui/input";
@@ -1086,9 +1087,7 @@ export function Contracts() {
             />
           )}
           {unavailableFilter && (!indexSettled || feedLoading) ? (
-            <p className="py-5" role="status">
-              Caricamento dei contratti…
-            </p>
+            <ListSkeleton label="Caricamento dei contratti…" />
           ) : unavailableFilter ? (
             <p className="py-5" role="status">
               I dati sulle fasi non sono ancora disponibili. Puoi{" "}
@@ -1254,7 +1253,7 @@ export function Contracts() {
                         quindi una vista completa dell’archivio.
                       </p>
                       <Suspense
-                        fallback={<p role="status">Caricamento della mappa…</p>}
+                        fallback={<MapSkeleton className="h-[420px]" />}
                       >
                         <InterventionsMap
                           contracts={locatedContracts}

@@ -14,8 +14,10 @@ export function Regolamenti() {
     >
       <ul className="norma-elenco">
         {elencoNorme().map(({ id, titolo, testi, primo, ultimo }) => (
-          <li key={id}>
-            <Link href={`/regolamenti/${id}`}>{titolo}</Link>
+          <li key={id} className="row-target">
+            <Link className="row-open" href={`/regolamenti/${id}`}>
+              {titolo}
+            </Link>
             <p>
               {testi} testi dal {primo.data.slice(0, 4)}. Ultima modifica:{" "}
               {nomeAtto(ultimo)}, {dataEstesa(ultimo.data)}.

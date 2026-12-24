@@ -20,6 +20,7 @@ import { CivicPracticeCard } from "@/components/civic-practices/CivicPracticeCar
 import { ProposalArchiveTimeline } from "@/components/ProposalArchiveTimeline";
 import { ProposalDossierCard } from "@/components/ProposalDossierCard";
 import { ScordovilloProgrammeContext } from "@/components/ScordovilloProgrammeContext";
+import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { PageMeta } from "@/components/seo/PageMeta";
@@ -509,7 +510,7 @@ export function PropostePubbliche() {
                     risultati.
                   </p>
                   <Suspense
-                    fallback={<p role="status">Caricamento della mappa…</p>}
+                    fallback={<MapSkeleton className="h-[430px] rounded-2xl" />}
                   >
                     <ProposalMap proposals={filteredGeoreferenced} />
                   </Suspense>
@@ -687,10 +688,10 @@ export function PropostePubbliche() {
               </button>
               <div className="mt-5 space-y-2 border-t border-border pt-4 text-sm leading-6 text-muted-foreground">
                 <p>
-                  Su {PUBLIC_PROPOSALS.length} proposte di {promoterCount}{" "}
-                  promotori, {externalProposals.length} hanno fonti esterne. Per{" "}
-                  {georeferencedCount} è disponibile una localizzazione, le
-                  altre {citywideCount} riguardano l’intera città.
+                  {PUBLIC_PROPOSALS.length} proposte di {promoterCount}{" "}
+                  promotori: {externalProposals.length} con fonti esterne,{" "}
+                  {georeferencedCount} sulla mappa, {citywideCount} per l’intera
+                  città.
                 </p>
               </div>
             </div>

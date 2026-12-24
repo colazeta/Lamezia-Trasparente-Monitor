@@ -88,7 +88,7 @@ export function ThemeCard({ theme }: ThemeCardProps) {
     <Card className="group flex flex-col h-full overflow-hidden transition-all hover:shadow-lg hover:-translate-y-0.5 hover:border-brand/40">
       <Link href={`/temi/${theme.id}`} className="flex-1 flex flex-col p-5 gap-4">
         <div className="flex justify-between items-start gap-4">
-          <Badge variant="outline" className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground bg-muted/40">
+          <Badge variant="outline">
             {theme.categoryName}
           </Badge>
           <Badge variant={statusInfo.variant as any} className="gap-1 shadow-none">

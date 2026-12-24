@@ -204,14 +204,10 @@ export function AlboDetail() {
                   {publication.tipologia}
                 </Badge>
                 {publication.isNew && (
-                  <Badge variant="brand" className="text-xs">
-                    NUOVO
-                  </Badge>
+                  <Badge variant="brand">Nuovo</Badge>
                 )}
                 {publication.isPnrr && (
-                  <Badge variant="warning" className="text-xs">
-                    PNRR
-                  </Badge>
+                  <Badge variant="outline">PNRR</Badge>
                 )}
               </div>
 

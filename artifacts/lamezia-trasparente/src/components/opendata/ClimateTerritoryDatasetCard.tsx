@@ -217,8 +217,8 @@ export function ClimateTerritoryDatasetCard() {
         />
 
         <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          In alto lo scarto dalla normale: sopra lo zero più caldo, sotto più
-          fresco. In basso media, normale e intervallo p10–p90 del 1991–2020.
+          In alto lo scarto dalla normale, in basso la media con l’intervallo
+          p10–p90 del 1991–2020.
         </p>
 
         <PrecipitationSeries key={selectedYear} records={LAMEZIA_CLIMATE_DATA.daily} year={selectedYear} />

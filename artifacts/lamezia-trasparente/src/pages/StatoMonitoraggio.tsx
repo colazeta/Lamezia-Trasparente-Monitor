@@ -357,10 +357,8 @@ export function StatoMonitoraggio() {
         <h2>Nota metodologica</h2>
         <p>{SOURCE_HEALTH.methodologyNote}</p>
         <p>
-          I segnali tecnici di ritardo, avviso o errore richiedono controlli
-          sulla raccolta o sull’arricchimento dei dati. Non indicano omissioni,
-          irregolarità o responsabilità individuali e non consentono valutazioni
-          sostanziali sulle fonti esterne.
+          Ritardi ed errori riguardano la nostra raccolta. Non indicano omissioni,
+          irregolarità o responsabilità individuali.
         </p>
       </aside>
     </div>

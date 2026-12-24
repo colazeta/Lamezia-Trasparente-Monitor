@@ -176,10 +176,9 @@ export function AttentionContracts({
         Contratti da approfondire
       </h2>
       <p className="my-3 max-w-3xl text-sm leading-6 text-muted-foreground">
-        La selezione evidenzia gli operatori che ricorrono più volte, gli
-        affidamenti diretti dichiarati e gli importi nella fascia più alta tra
-        quelli rilevati. Questi elementi aiutano a scegliere le schede da
-        leggere. Non misurano il rischio e non indicano irregolarità.
+        Operatori ricorrenti, affidamenti diretti dichiarati e importi più alti
+        tra quelli rilevati. Non misurano il rischio e non indicano
+        irregolarità.
       </p>
       {items.map(({ contract, signals }) => (
         <button

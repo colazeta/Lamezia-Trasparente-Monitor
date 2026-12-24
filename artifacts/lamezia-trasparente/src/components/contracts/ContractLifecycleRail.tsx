@@ -1,7 +1,6 @@
 import {
   AlertTriangle,
   CheckCircle2,
-  Circle,
   ClipboardList,
   ClipboardCheck,
   DraftingCompass,
@@ -121,17 +120,12 @@ export function ContractLifecycleRail({
     <section className="rounded-2xl border border-card-border bg-card p-5 shadow-sm md:p-6">
       <div className="grid gap-5 lg:grid-cols-[1fr_18rem]">
         <div>
-          <span className="eyebrow text-primary">
-            <Circle className="h-3.5 w-3.5" />
-            Quadro di supporto
-          </span>
-          <h2 className="mt-2 font-display text-xl font-bold tracking-tight md:text-2xl">
+          <h2 className="font-display text-xl font-bold tracking-tight md:text-2xl">
             Copertura documentale delle fasi
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Questo quadro completa la timeline: segnala quali passaggi del ciclo
-            risultano documentati, parziali o ancora da collegare nelle fonti
-            disponibili. Una fase assente non implica che non sia avvenuta.
+            Quali passaggi sono documentati nelle fonti disponibili. Una fase
+            assente non implica che non sia avvenuta.
           </p>
           <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-foreground">
             {dossier.title}

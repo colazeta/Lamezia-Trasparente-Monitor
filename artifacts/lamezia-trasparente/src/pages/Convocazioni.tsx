@@ -46,6 +46,7 @@ import {
   type SedutaPublication,
 } from "@/lib/convocazioniCoverage";
 import { asApiList } from "@/lib/apiList";
+import { isCurrent } from "@/lib/scadenze";
 
 function MacrotemasRow({ macrotemi }: { macrotemi: string[] }) {
   const unique = Array.from(new Set(macrotemi)).filter((m) => m !== "altro");
@@ -115,7 +116,11 @@ function groupByOrgano(sedute: Seduta[]) {
   return Array.from(groups.values());
 }
 
+// La determina si legge solo durante la pubblicazione all’Albo.
+const TRANSCRIPT_VALIDITY = { from: "2026-12-11", until: "2026-12-26" };
+
 function CouncilTranscriptEvidence() {
+  if (!isCurrent(TRANSCRIPT_VALIDITY)) return null;
   return (
     <details
       id="registrazioni-trascrizioni-consiglio"

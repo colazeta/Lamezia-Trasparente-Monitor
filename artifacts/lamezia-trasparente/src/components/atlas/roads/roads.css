@@ -180,7 +180,7 @@
   flex-wrap: wrap;
   margin-top: 14px;
   padding: 6px 12px;
-  border-left: 4px solid var(--blue);
+  border-radius: 6px;
   background: var(--tint);
 }
 .rs-choice strong {
@@ -315,7 +315,7 @@
   outline-offset: -3px !important;
 }
 .rs-ranking button[aria-pressed="true"] {
-  box-shadow: inset 4px 0 var(--blue);
+  background: var(--tint);
 }
 .rs-ranking b {
   font-size: 1.22rem;

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { ExternalLink, ArrowUpRight } from "lucide-react";
+import { SourceLink } from "@/components/civic/SourceLink";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 export const data = (giorno: string) =>
   giorno
@@ -30,8 +31,8 @@ export function Fonte({ url, children }: { url: string; children: ReactNode }) {
     );
   if (!/^https:\/\//.test(url)) return <span>{children}</span>;
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer">
+    <SourceLink href={url} target="_blank" rel="noopener noreferrer">
       {children} <ExternalLink size={13} />
-    </a>
+    </SourceLink>
   );
 }

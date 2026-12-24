@@ -18,6 +18,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { officialSessionDate } from "./UpcomingSessions";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
+import { SourceLink } from "@/components/civic/SourceLink";
+import { isClosedAlboAct } from "@/lib/scadenze";
 import "./sessionProgramme.css";
 import {
   councilSessionV0DemoFixture,
@@ -126,7 +128,7 @@ function FieldValue({ field }: { field: CouncilSessionV0Field<unknown> }) {
 
   if (field.key === "sourceLink" && field.sourceUrl && field.value) {
     return (
-      <a
+      <SourceLink
         href={field.sourceUrl}
         target="_blank"
         rel="noreferrer"
@@ -134,7 +136,7 @@ function FieldValue({ field }: { field: CouncilSessionV0Field<unknown> }) {
       >
         {String(field.value)}
         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-      </a>
+      </SourceLink>
     );
   }
 
@@ -168,10 +170,10 @@ export function CouncilSessionV0Notice({
             aria-hidden="true"
           />
           <div className="space-y-1 text-sm leading-relaxed">
-            <p className="font-semibold">Fallback dimostrativo dichiarato</p>
+            <p className="font-semibold">Esempio dimostrativo</p>
             <p>
-              Questa scheda usa una fixture tecnica e non rappresenta una
-              convocazione reale. Non va usata come fonte civica.
+              Questa scheda non rappresenta una convocazione reale. Non va usata
+              come fonte.
             </p>
             {!compact && (
               <p>
@@ -233,7 +235,7 @@ export function CouncilSessionV0Notice({
               : session.provenance.sourceReviewStatus ===
             "reviewed_against_later_official_source"
               ? " Una fonte istituzionale successiva verifica gli elementi dichiarati nella scheda."
-              : " La convocazione documenta una programmazione o un avviso: non prova, da sola, che la seduta si sia svolta."}
+              : " Una convocazione non prova, da sola, che la seduta si sia svolta."}
           </p>
           {!compact && (
             <p className="text-muted-foreground">
@@ -375,7 +377,7 @@ export function CouncilSessionV0SummaryCard({
   const showNote = isDemo || !verifiedDate || review !== "reviewed_against_official_attachment" ||
     !session.provenance?.archivedDocumentUrl;
   return (
-    <article data-testid="council-session-summary" className="session-list-item">
+    <article data-testid="council-session-summary" className="session-list-item row-target">
       <SessionMark session={session} />
       <div className="session-list-title">
         <div className="session-meta">
@@ -389,7 +391,7 @@ export function CouncilSessionV0SummaryCard({
             <span className="sr-only">{session.title.value.slice(headline.length)}</span>
           )}</h3>
           <Link
-            className="session-open"
+            className="session-open row-open"
             href={`/convocazioni/${session.id}`}
             aria-describedby={titleId}
             state={archiveState}
@@ -408,7 +410,7 @@ export function CouncilSessionV0SummaryCard({
         )}
         {showNote && (
           <p className="session-source">
-            {(isDemo || !verifiedDate) && <strong>{isDemo ? "Fixture dimostrativa" : reviewedSourceLabel}</strong>}
+            {(isDemo || !verifiedDate) && <strong>{isDemo ? "Esempio dimostrativo" : reviewedSourceLabel}</strong>}
             {note && <span>{note}</span>}
           </p>
         )}
@@ -435,10 +437,17 @@ export function CouncilSessionV0SummaryCard({
             </Link>
           )}
           {session.sourceLink.sourceUrl ? (
-            <a href={session.sourceLink.sourceUrl} target="_blank" rel="noreferrer">
-              Fonte ufficiale
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
+            isClosedAlboAct(session.sourceLink.sourceUrl) && session.provenance?.archivedDocumentUrl ? (
+              <a href={session.provenance.archivedDocumentUrl} target="_blank" rel="noreferrer">
+                Copia archiviata
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            ) : (
+              <SourceLink href={session.sourceLink.sourceUrl} target="_blank" rel="noreferrer">
+                Fonte ufficiale
+                <ExternalLink size={14} aria-hidden="true" />
+              </SourceLink>
+            )
           ) : (
             <Link href="/fonti-dati">Fonti e limiti</Link>
           )}
@@ -569,7 +578,7 @@ export function CouncilSessionV0Detail({
             {decisionSources.map((evidence) => (
               <li key={evidence.publicationNumber} className="py-1">
                 {evidence.sourceUrl && (
-                  <a
+                  <SourceLink
                     href={evidence.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
@@ -577,7 +586,7 @@ export function CouncilSessionV0Detail({
                   >
                     {evidence.verificationNote ?? evidence.sourceLabel}
                     <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
+                  </SourceLink>
                 )}
                 {evidence.archivedDocumentUrl && evidence.publicationNumber !== decisionProvenance?.publicationNumber && (
                   <a
@@ -847,7 +856,7 @@ export function CouncilSessionV0Detail({
                       key={evidence.publicationNumber}
                       className="rounded-xl border border-border p-3"
                     >
-                      <a
+                      <SourceLink
                         href={evidence.sourceUrl}
                         target="_blank"
                         rel="noreferrer"
@@ -858,7 +867,7 @@ export function CouncilSessionV0Detail({
                           className="h-3.5 w-3.5"
                           aria-hidden="true"
                         />
-                      </a>
+                      </SourceLink>
                       {evidence.archivedDocumentUrl && (
                         <a
                           href={evidence.archivedDocumentUrl}

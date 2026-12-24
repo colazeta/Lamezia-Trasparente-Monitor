@@ -132,13 +132,13 @@ export function PerformanceDetail() {
                 Performance del Comune
               </span>
               {categoryName ? (
-                <Badge variant="brand" className="text-[11px] shadow-none">
+                <Badge variant="outline">
                   <Layers className="mr-1 h-3 w-3" />
                   {categoryName}
                 </Badge>
               ) : null}
               {indicator.updateMode === "automatic" ? (
-                <Badge variant="outline" className="text-[11px] shadow-none">
+                <Badge variant="outline">
                   Aggiornamento automatico
                 </Badge>
               ) : null}

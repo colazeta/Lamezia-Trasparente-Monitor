@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Opendata } from "../pages/Opendata";
 
@@ -18,6 +18,10 @@ vi.mock("@workspace/api-client-react", () => ({
 }));
 
 describe("OpenData generic canonical distributions", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   beforeEach(() => {
     localStorage.clear();
     window.history.replaceState({}, "", "/opendata");
@@ -93,6 +97,8 @@ describe("OpenData generic canonical distributions", () => {
   });
 
   it("shows one source-linked terminal contract, not a payment, start or opening", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     window.history.replaceState({}, "", "/opendata/?tema=mobility-connections");
     render(<Opendata />);
     const card = await screen.findByRole("region", { name: "Aeroporto di Lamezia: aerostazione e impianti" });

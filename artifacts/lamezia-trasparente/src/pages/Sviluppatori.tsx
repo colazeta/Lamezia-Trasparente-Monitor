@@ -219,7 +219,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
         aria-expanded={open}
       >
         <Badge
-          variant="outline"
+          variant="status"
           className={cn(
             "shrink-0 font-mono text-[11px] shadow-none",
             METHOD_STYLES[method] ?? "",
@@ -314,7 +314,7 @@ function EndpointCard({ endpoint }: { endpoint: Endpoint }) {
             </Button>
             {status !== null && (
               <Badge
-                variant="outline"
+                variant="status"
                 className={cn(
                   "font-mono text-[11px] shadow-none",
                   status >= 200 && status < 300
@@ -360,7 +360,7 @@ function CoverageBadge({
           : "border-muted-foreground/20 bg-muted/60 text-muted-foreground";
 
   return (
-    <Badge variant="outline" className={cn("w-fit shadow-none", style)}>
+    <Badge variant="status" className={cn("w-fit shadow-none", style)}>
       {value}
     </Badge>
   );

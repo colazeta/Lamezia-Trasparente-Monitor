@@ -121,8 +121,8 @@
   line-height: 1.35;
 }
 .civic-index > [role="group"] a:is([aria-current], :focus-visible) {
-  box-shadow: inset 3px 0 currentColor;
-  padding-left: .85rem;
+  background: hsl(var(--primary) / .08);
+  font-weight: 650;
 }
 .civic-atlas-links {
   grid-column: 1/-1;

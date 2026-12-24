@@ -108,6 +108,19 @@ describe("CommandPalette civic search", () => {
     expect(screen.getByRole("combobox")).toHaveFocus();
   });
 
+  it("never opens on top of another window", () => {
+    render(
+      <>
+        <SearchHarness />
+        <div role="dialog" data-state="open" aria-label="Scheda dell’atto" />
+      </>,
+    );
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    fireEvent.keyDown(document, { key: "/" });
+    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+  });
+
   it("loads real civic records on demand after two query characters", async () => {
     render(<CommandPalette onOpenChange={vi.fn()} open />);
 

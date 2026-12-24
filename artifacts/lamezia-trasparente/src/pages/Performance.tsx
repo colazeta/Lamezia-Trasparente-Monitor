@@ -94,18 +94,14 @@ export function Performance() {
   return (
     <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
       <header className="mb-8">
-        <span className="eyebrow text-primary">
-          <Gauge className="h-3.5 w-3.5" />
-          Performance amministrativa
-        </span>
-        <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
           <div>
             <h1 className="text-3xl font-display font-bold tracking-tight md:text-4xl">
-              Dai dati pubblicati ai risultati verificabili
+              Performance del Comune
             </h1>
             <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
-              Che cosa si può verificare oggi su obiettivi e risultati. Questa
-              sezione non assegna un voto al Comune.
+              Che cosa si può verificare su obiettivi e risultati. Non assegna
+              un voto al Comune.
             </p>
           </div>
           <div className="rounded-xl border border-card-border bg-muted/30 p-4 text-sm">
@@ -123,14 +119,11 @@ export function Performance() {
       <section aria-labelledby="performance-observable-heading" className="mb-10">
         <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              Cosa sappiamo oggi
-            </p>
             <h2
               id="performance-observable-heading"
-              className="mt-1 text-2xl font-display font-bold tracking-tight"
+              className="text-2xl font-display font-bold tracking-tight"
             >
-              Copertura osservabile
+              Quanti dati ci sono
             </h2>
           </div>
           <p className="max-w-2xl text-sm text-muted-foreground">
@@ -153,7 +146,6 @@ export function Performance() {
               icon={Database}
               value={coverage.total}
               label="Indicatori censiti"
-              note="Indicatori in elenco"
             />
             <MetricCard
               icon={CheckCircle2}
@@ -187,18 +179,14 @@ export function Performance() {
               <ArrowRight className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-                Dal piano al risultato
-              </p>
               <h2
                 id="performance-chain-heading"
-                className="mt-1 text-2xl font-display font-bold tracking-tight"
+                className="text-2xl font-display font-bold tracking-tight"
               >
-                La catena documentale della performance
+                Dal piano al risultato
               </h2>
               <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-                Un passaggio risulta disponibile solo con una prova verificata:
-                avere il documento non basta.
+                Un passaggio conta solo con una prova verificata.
               </p>
             </div>
           </div>
@@ -211,7 +199,7 @@ export function Performance() {
             detail={
               registryStats.objectiveRecords > 0
                 ? `${registryStats.objectiveRecords} obiettivi verificati`
-                : `${registryStats.objectiveDefinitionSources} fonti pertinenti censite · estrazione pending`
+                : `${registryStats.objectiveDefinitionSources} fonti trovate · obiettivi da estrarre`
             }
             state={objectiveState}
           />
@@ -275,8 +263,7 @@ export function Performance() {
           <div>
             <p className="font-display font-bold">Regola di lettura</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Un indicatore di contesto non dimostra da solo un obiettivo
-              raggiunto. La pagina dell’OIV non è una validazione annuale.
+              Un indicatore di contesto non dimostra da solo un obiettivo raggiunto.
             </p>
           </div>
           <Link
@@ -295,19 +282,12 @@ export function Performance() {
       <section aria-labelledby="measurement-coverage-heading" className="mb-10">
         <div className="grid gap-6 rounded-2xl border border-card-border bg-muted/20 p-5 md:grid-cols-[0.8fr_1.2fr] md:p-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              Qualità della misurazione
-            </p>
             <h2
               id="measurement-coverage-heading"
               className="mt-1 text-2xl font-display font-bold tracking-tight"
             >
               Quanto sono completi gli indicatori?
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Solo gli indicatori. Obiettivi e validazioni sono nel registro
-              delle fonti.
-            </p>
           </div>
           <div className="space-y-4">
             <CoverageBar
@@ -351,7 +331,7 @@ function MetricCard({
   icon: typeof Gauge;
   value: number;
   label: string;
-  note: string;
+  note?: string;
 }) {
   return (
     <div className="rounded-xl border border-card-border bg-card p-4 shadow-sm">
@@ -366,7 +346,9 @@ function MetricCard({
           <Icon className="h-4 w-4" />
         </div>
       </div>
-      <div className="mt-3 text-xs text-muted-foreground">{note}</div>
+      {note && (
+        <div className="mt-3 text-xs text-muted-foreground">{note}</div>
+      )}
     </div>
   );
 }

@@ -214,14 +214,13 @@ export function GeoLibreAtlasPilot() {
             />
             <div>
               <p className="font-semibold">
-                Fallback statico di continuità attivo
+                Alcuni livelli usano una copia salvata
               </p>
               <ul className="mt-1 list-disc pl-4 text-muted-foreground">
                 {continuityFallbacks.map((item) => (
                   <li key={item.layer.id}>
-                    {item.layer.title} — {primaryLayerFailureReason(item)};
-                    viene usata la distribuzione statica dichiarata. Il feed API
-                    costruito dal database resta la sorgente primaria.
+                    {item.layer.title} — {primaryLayerFailureReason(item)}.
+                    Mostriamo l’ultima copia pubblicata.
                   </li>
                 ))}
               </ul>

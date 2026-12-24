@@ -45,6 +45,7 @@ vi.mock("@/components/demographics/ChangeDriversPanel", () => ({
 
 describe("OpenData climate territory card", () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
   });
@@ -660,6 +661,8 @@ describe("OpenData climate territory card", () => {
   });
 
   it("separates Maggiore Perri’s two technical incentive advances from reopening", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     window.history.replaceState({}, "", "/opendata/?tema=population-society");
     const { unmount } = render(<Opendata />);
     const school = screen.getByRole("region", { name: /Maggiore Perri/i });
@@ -691,6 +694,8 @@ describe("OpenData climate territory card", () => {
   });
 
   it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
     const { unmount } = render(<Opendata />);
     const section = await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });

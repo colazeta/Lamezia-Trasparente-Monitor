@@ -40,6 +40,17 @@
 }
 .civic-service-shell :where(button, summary) { cursor: pointer; }
 .civic-service-shell button:disabled { cursor: not-allowed; }
+/* Metodo e limiti: sempre raggiungibili, mai davanti al dato. */
+.method > summary {
+  width: fit-content;
+  padding-block: .7rem;
+  font-size: .875rem;
+  line-height: 1.35rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.hm .method > summary { color: var(--blue); }
+.method > p + p { margin-top: .6rem; }
 .civic-skip {
   position: fixed;
   inset: .5rem auto auto 1rem;
