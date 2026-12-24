@@ -284,6 +284,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Tradizioni natalizie lametine con fonti giornalistiche locali. Raccolta parziale.",
   },
   {
+    path: "/stagioni",
+    rationale: "Medie climatiche settimanali da reanalisi e giorni di neve osservati all’aeroporto. Nessuna previsione né allerta.",
+  },
+  {
     path: "/vocabolario",
     rationale: "Vocabolario lametino con fonti, grafie, proposte etimologiche e testi. Raccolta parziale.",
   },

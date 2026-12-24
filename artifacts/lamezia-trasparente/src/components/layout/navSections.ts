@@ -12,6 +12,7 @@ import {
   CalendarDays,
   CircleDotDashed,
   ClipboardList,
+  CloudSnow,
   Code2,
   Database,
   Feather,
@@ -370,6 +371,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "natale tradizioni vigilia immacolata santa lucia epifania capodanno grispelle grispelli crocette pignolata turdilli strina zampogna focara presepe pacchiana ricette dolci novena",
+      },
+      {
+        href: "/stagioni",
+        label: "Che tempo fa di solito",
+        description: "Neve, freddo, pioggia o caldo, settimana per settimana.",
+        icon: CloudSnow,
+        state: "available",
+        visibility: "primary",
+        keywords: "neve nevicata nevica pioggia freddo caldo clima meteo stagioni temperatura temperature minima massima reventino inverno estate",
       },
       {
         href: "/vocabolario",
