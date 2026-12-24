@@ -2,6 +2,8 @@
 
 Il movimento sta in `artifacts/lamezia-trasparente/src/components/home/` e in `src/pages/homeMotion.css`.
 
+La pagina «Oggi» si apre con il paesaggio inciso e, dall’Immacolata all’Epifania, con il Natale lametino (`HomeNatale.tsx`). Gli atlanti, le sedute, i contratti e il vocabolario animati stanno nelle raccolte di Esplora (`src/pages/Esplora.tsx`): vedi [`homepage-navigation-architecture.md`](homepage-navigation-architecture.md).
+
 ## Regole
 
 - **La pagina ferma è già completa.** Ogni animazione CSS sta sotto `[data-motion]`. Senza JavaScript, senza WebGL o con un file che non arriva restano le immagini statiche e l'elenco degli atlanti.
