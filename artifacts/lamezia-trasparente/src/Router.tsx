@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ComponentType } from "react";
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { MainLayout } from "./components/layout/MainLayout";
+import { PageSkeleton } from "./components/layout/LoadingSkeleton";
 
 function lazyNamed<
   TName extends string,
@@ -34,6 +35,8 @@ const OpendataDetail = lazyNamed(() => import("./pages/OpendataDetail"), "Openda
 const Feeds = lazyNamed(() => import("./pages/Feeds"), "Feeds");
 const Sviluppatori = lazyNamed(() => import("./pages/Sviluppatori"), "Sviluppatori");
 const AttiFondamentali = lazyNamed(() => import("./pages/AttiFondamentali"), "AttiFondamentali");
+const Regolamenti = lazyNamed(() => import("./pages/Regolamenti"), "Regolamenti");
+const Regolamento = lazyNamed(() => import("./pages/Regolamento"), "Regolamento");
 const BeniConfiscati = lazyNamed(() => import("./pages/BeniConfiscati"), "BeniConfiscati");
 const BeneConfiscatoDetail = lazyNamed(() => import("./pages/BeneConfiscatoDetail"), "BeneConfiscatoDetail");
 const AccessoCivico = lazyNamed(() => import("./pages/AccessoCivico"), "AccessoCivico");
@@ -60,10 +63,14 @@ const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
+const Natale = lazyNamed(() => import("./pages/Natale"), "Natale");
+const Stagioni = lazyNamed(() => import("./pages/Stagioni"), "Stagioni");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
 const Leggende = lazyNamed(() => import("./pages/Leggende"), "Leggende");
+const Sapori = lazyNamed(() => import("./pages/Sapori"), "Sapori");
 const Grammatica = lazyNamed(() => import("./pages/Grammatica"), "Grammatica");
 const Poesie = lazyNamed(() => import("./pages/Poesie"), "Poesie");
+const Tracce = lazyNamed(() => import("./pages/Tracce"), "Tracce");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
 const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "LameziaCiclabile");
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
@@ -86,21 +93,8 @@ import { PageMeta } from "./components/seo/PageMeta";
 import { PublicErrorBoundary } from "./components/PublicErrorBoundary";
 
 function RouteLoading() {
-  return (
-    <div
-      className="flex min-h-[calc(100svh-5rem)] items-center justify-center px-4 py-16"
-      role="status"
-      aria-live="polite"
-    >
-      <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-muted-foreground shadow-sm">
-        <span
-          className="h-4 w-4 animate-spin rounded-full border-2 border-primary/25 border-t-primary"
-          aria-hidden="true"
-        />
-        Caricamento sezione…
-      </div>
-    </div>
-  );
+  const [location] = useLocation();
+  return <PageSkeleton path={location} />;
 }
 
 function RedazioneRoute() {
@@ -203,6 +197,13 @@ export function Router() {
                 title="Atti fondamentali"
                 description="Documenti di programmazione e atti fondamentali raccolti per agevolare la consultazione pubblica."
               />
+              <PublicRouteWithMeta
+                path="/regolamenti"
+                component={Regolamenti}
+                title="Regolamenti"
+                description="I regolamenti del Comune di Lamezia Terme, versione dopo versione: che cosa è cambiato, quando e con quale atto."
+              />
+              <Route path="/regolamenti/:id" component={Regolamento} />
               <Route path="/bandi" component={BandiRedirect} />
               <Route path="/bandi/:slug" component={BandiRedirect} />
               <PublicRouteWithMeta
@@ -417,6 +418,18 @@ export function Router() {
                 description="Scopri gli eventi a Lamezia Terme. Teatro, film, concerti, libri, mostre ed escursioni con orari, mappa, costi e fonti."
               />
               <PublicRouteWithMeta
+                path="/natale"
+                component={Natale}
+                title="Natale lametino · Feste, cibi e canti"
+                description="Le tradizioni di Natale a Lamezia Terme, dall’Immacolata all’Epifania. Le grispelle, la cena della Vigilia, la strina, la fhocara, il presepe vivente e una poesia, con le fonti."
+              />
+              <PublicRouteWithMeta
+                path="/stagioni"
+                component={Stagioni}
+                title="Che tempo fa di solito · Neve, pioggia, freddo e caldo"
+                description="Che tempo fa di solito a Lamezia Terme, settimana per settimana. Neve d’inverno, poi freddo, pioggia o caldo, con le medie dal 1996 al 2025 e le fonti."
+              />
+              <PublicRouteWithMeta
                 path="/vocabolario"
                 component={Vocabolario}
                 title="Vocabolario lametino · Parole e testi"
@@ -429,6 +442,12 @@ export function Router() {
                 description="Esplora la mappa dei miti e delle leggende di Lamezia Terme, dal castello di Nicastro alle rive del golfo di Sant’Eufemia."
               />
               <PublicRouteWithMeta
+                path="/sapori"
+                component={Sapori}
+                title="Sapori del Lametino · Olio, vino e piatti di festa"
+                description="Olio Lametia DOP, vino Lamezia DOC, clementine e piatti della Vigilia e di Pasqua, con le parole in dialetto e le fonti da verificare."
+              />
+              <PublicRouteWithMeta
                 path="/grammatica"
                 component={Grammatica}
                 title="Grammatica del lametino · Manuale e corso"
@@ -439,6 +458,12 @@ export function Router() {
                 component={Poesie}
                 title="Le poesie del Lametino"
                 description="Sfoglia le poesie in dialetto dei poeti lametini. Cerca per autore, titolo o parola, leggi i versi nelle fonti e scopri le voci del Vocabolario."
+              />
+              <PublicRouteWithMeta
+                path="/tracce"
+                component={Tracce}
+                title="Tracce del Lametino · Monumenti, nomi e parole"
+                description="Monumenti, nomi e parole che greci, romani, bizantini, normanni, svevi, spagnoli e Borbone hanno lasciato a Lamezia Terme e dintorni, con mappa e fonti."
               />
               <PublicRouteWithMeta
                 path="/calendario-civico"

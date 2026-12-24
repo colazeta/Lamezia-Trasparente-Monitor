@@ -40,6 +40,17 @@
 }
 .civic-service-shell :where(button, summary) { cursor: pointer; }
 .civic-service-shell button:disabled { cursor: not-allowed; }
+/* Metodo e limiti: sempre raggiungibili, mai davanti al dato. */
+.method > summary {
+  width: fit-content;
+  padding-block: .7rem;
+  font-size: .875rem;
+  line-height: 1.35rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.hm .method > summary { color: var(--blue); }
+.method > p + p { margin-top: .6rem; }
 .civic-skip {
   position: fixed;
   inset: .5rem auto auto 1rem;
@@ -55,7 +66,7 @@
   .civic-service-shell { --civic-header: 4rem; }
 }
 .civic-service-shell footer a:focus-visible { outline-color: hsl(var(--primary)); }
-.civic-service-shell footer .civic-identity { font-size: 1.125rem; }
+.civic-service-shell footer .civic-identity { font-size: 1.35rem; }
 
 .civic-title {
   font: 650 clamp(2.15rem, 3.8vw, 3.375rem)/1.07 var(--app-font-sans);

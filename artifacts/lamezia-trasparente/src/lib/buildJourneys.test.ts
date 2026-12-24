@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildJourneys } from "./buildJourneys";
+import { buildJourneys, repeatedTenderAwards } from "./buildJourneys";
 import { eventInPhase, hasEvidence, hasStep } from "./contractJourney";
 import type { StaticContractsDataset } from "./staticContractsDataset";
 
@@ -242,5 +242,38 @@ describe("contract evidence by CIG", () => {
         awards: [{ ...award, sourceArchiveUrl: "https://example.org/a.zip" }],
       }),
     ).toThrow();
+  });
+});
+
+describe("Importi ripetuti sui lotti di una gara", () => {
+  const lots = [
+    { cig: "A", tenderId: "G1", lotCount: 2, tender: 20000.1 },
+    { cig: "B", tenderId: "G1", lotCount: 2, tender: 40000.2 },
+  ];
+  const awards = (a: number | null, b: number | null) =>
+    new Map([
+      ["A", { awardAmount: a }],
+      ["B", { awardAmount: b }],
+    ]);
+
+  it("riconosce il totale di gara riportato su ogni lotto", () => {
+    const total = { total: 60000.3, lots: 2 };
+    expect([...repeatedTenderAwards(awards(60000.3, 60000.3), lots)]).toEqual([
+      ["A", total],
+      ["B", total],
+    ]);
+  });
+
+  it("lascia intatti gli importi propri dei lotti e le gare incomplete", () => {
+    expect(repeatedTenderAwards(awards(20000.1, 40000.2), lots).size).toBe(0);
+    expect(repeatedTenderAwards(awards(50000, 50000), lots).size).toBe(0);
+    expect(repeatedTenderAwards(awards(60000.3, null), lots).size).toBe(0);
+    expect(repeatedTenderAwards(awards(60000.3, 60000.3), lots.slice(1)).size).toBe(0);
+    expect(
+      repeatedTenderAwards(
+        awards(60000.3, 60000.3),
+        lots.map((lot) => ({ ...lot, lotCount: 3 })),
+      ).size,
+    ).toBe(0);
   });
 });

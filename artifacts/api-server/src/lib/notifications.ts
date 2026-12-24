@@ -51,7 +51,7 @@ export async function sendFollowConfirmationEmail(params: {
       <p>Riceverai un'email ogni volta che <strong>${escapeHtml(
         params.themeTitle,
       )}</strong> avrà aggiornamenti (nuovi documenti, atti o corrispondenza).</p>
-      <p><a href="${link}" style="color: #0b5fff;">Apri il tema su Lamezia Trasparente</a></p>
+      <p><a href="${link}" style="color: #0b5fff;">Apri il tema su Lumera</a></p>
       <hr style="border:none;border-top:1px solid #e5e5e5;margin:24px 0;" />
       <p style="font-size:12px;color:#666;">Gestisci tutte le tue iscrizioni dal <a href="${manage}" style="color:#666;">centro iscrizioni</a> oppure <a href="${unsub}" style="color:#666;">annulla l'iscrizione</a> a questo tema.</p>
     </div>`;
@@ -81,23 +81,23 @@ export async function sendSubscriptionsLinkEmail(params: {
     const html = `
       <div style="font-family: Arial, sans-serif; color: #1a1a1a; line-height: 1.6;">
         <h2 style="margin-bottom: 8px;">Il tuo centro iscrizioni</h2>
-        <p>Hai richiesto di gestire le tue iscrizioni ai temi di Lamezia Trasparente.</p>
+        <p>Hai richiesto di gestire le tue iscrizioni ai temi di Lumera.</p>
         <p><a href="${manage}" style="color: #0b5fff;">Apri il centro iscrizioni</a></p>
         <hr style="border:none;border-top:1px solid #e5e5e5;margin:24px 0;" />
         <p style="font-size:12px;color:#666;">Se non hai richiesto tu questo messaggio, puoi ignorarlo.</p>
       </div>`;
     await sendEmail({
       to: params.email,
-      subject: "Le tue iscrizioni su Lamezia Trasparente",
+      subject: "Le tue iscrizioni su Lumera",
       html,
-      text: `Hai richiesto di gestire le tue iscrizioni ai temi di Lamezia Trasparente.\n\nApri il centro iscrizioni: ${manage}\n\nSe non hai richiesto tu questo messaggio, puoi ignorarlo.`,
+      text: `Hai richiesto di gestire le tue iscrizioni ai temi di Lumera.\n\nApri il centro iscrizioni: ${manage}\n\nSe non hai richiesto tu questo messaggio, puoi ignorarlo.`,
     });
     return;
   }
 
   const home = getBaseUrl();
   const homeLine = home
-    ? `<p><a href="${home}" style="color: #0b5fff;">Scopri i temi su Lamezia Trasparente</a></p>`
+    ? `<p><a href="${home}" style="color: #0b5fff;">Scopri i temi su Lumera</a></p>`
     : "";
   const homeText = home ? `\n\nScopri i temi: ${home}` : "";
   const html = `
@@ -111,7 +111,7 @@ export async function sendSubscriptionsLinkEmail(params: {
     </div>`;
   await sendEmail({
     to: params.email,
-    subject: "Le tue iscrizioni su Lamezia Trasparente",
+    subject: "Le tue iscrizioni su Lumera",
     html,
     text: `Hai richiesto di gestire le tue iscrizioni, ma questo indirizzo non segue al momento nessun tema. Puoi iscriverti ai temi che ti interessano direttamente dalle loro pagine.${homeText}\n\nSe non hai richiesto tu questo messaggio, puoi ignorarlo.`,
   });
@@ -164,7 +164,7 @@ export async function notifyThemeFollowers(params: {
             <p style="padding:12px 16px;background:#f5f5f5;border-radius:8px;">${escapeHtml(
               params.contentTitle,
             )}</p>
-            <p><a href="${link}" style="color: #0b5fff;">Vedi l'aggiornamento su Lamezia Trasparente</a></p>
+            <p><a href="${link}" style="color: #0b5fff;">Vedi l'aggiornamento su Lumera</a></p>
             <hr style="border:none;border-top:1px solid #e5e5e5;margin:24px 0;" />
             <p style="font-size:12px;color:#666;">Gestisci tutte le tue iscrizioni dal <a href="${manage}" style="color:#666;">centro iscrizioni</a> oppure <a href="${unsub}" style="color:#666;">annulla l'iscrizione</a> a questo tema.</p>
           </div>`;

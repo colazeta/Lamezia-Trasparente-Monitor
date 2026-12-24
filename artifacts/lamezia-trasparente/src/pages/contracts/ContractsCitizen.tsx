@@ -8,12 +8,12 @@ import {
 } from "@workspace/api-client-react";
 import {
   ArrowUpRight,
-  ChartColumnIncreasing,
-  ScanSearch,
   ChartNoAxesGantt,
   ChevronDown,
+  Download,
   List,
   MapPin,
+  Scale,
   Search,
   SlidersHorizontal,
   X,
@@ -31,8 +31,14 @@ import {
   procedureName,
   typeLabels,
 } from "@/lib/contractProcess";
-import { ContractChecks, ContractPulse } from "./ContractChecksPanel";
-import { ContractDistribution } from "./ContractDistribution";
+import { routeOf } from "@/lib/contractRoute";
+import { spendingLabels } from "@/lib/contractSpending";
+import { contractFlags, signalCounts } from "./contractFlags";
+import { ContractPulse } from "./ContractPulse";
+import { SignalPanel } from "./ContractSignals";
+import { contractsCsv, downloadCsv } from "./contractsCsv";
+import { isSignalFilter, matchesSignal } from "./signalGuide";
+import { ContractRoutes } from "./ContractRoutes";
 import {
   ContractObserver,
   ObservationSelection,
@@ -44,6 +50,7 @@ import { Link, useLocation, useSearch } from "wouter";
 import { useContractFilters } from "./useContractFilters";
 import { ContractsPublicSnapshot } from "./ContractsPublicSnapshot";
 
+import { ListSkeleton, MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
 import "./contractRegister.css";
 import { Input } from "@/components/ui/input";
@@ -80,38 +87,32 @@ const InterventionsMap = lazy(() =>
 const MISSING_EVALUATION_LABEL = "Verifica finale non riscontrata";
 
 const views = [
-  { key: "spese", label: "Spese e fasi", Icon: ChartNoAxesGantt },
-  { key: "distribuzione", label: "Distribuzione", Icon: ChartColumnIncreasing },
-  { key: "segnali", label: "Segnali", Icon: ScanSearch },
   { key: "elenco", label: "Elenco", Icon: List },
+  { key: "spese", label: "Spese e fasi", Icon: ChartNoAxesGantt },
+  { key: "gara", label: "Con o senza gara", Icon: Scale },
 ] as const;
 type RegisterView = (typeof views)[number]["key"];
 
 function useRegisterView() {
   const params = new URLSearchParams(useSearch());
   const explicit = params.get("vista");
-  const metric = params.get("grafico");
-  const hasChart = metric === "eu" || metric === "it" || metric === "award";
+  // I collegamenti al vecchio grafico delle soglie aprono la vista che lo sostituisce.
   const view: RegisterView =
-    explicit === "segnali" || explicit === "elenco" || explicit === "spese"
+    explicit === "spese" || explicit === "gara"
       ? explicit
-      : hasChart
-        ? "distribuzione"
-        : "spese";
+      : !explicit && params.has("grafico")
+        ? "gara"
+        : "elenco";
 
   function choose(next: RegisterView) {
     if (view === next) return;
     const url = new URL(window.location.href);
-    // Keep the selected threshold and range when reading the register or
-    // filtering by category. Existing chart URLs work without a view key.
-    if (next === "distribuzione") {
-      url.searchParams.delete("vista");
-      if (!hasChart) url.searchParams.set("grafico", "eu");
-    } else if (next === "spese" && !hasChart) {
-      url.searchParams.delete("vista");
-    } else {
-      url.searchParams.set("vista", next);
-    }
+    if (explicit === "segnali" && !url.searchParams.has("segnale"))
+      url.searchParams.set("segnale", "tutti");
+    for (const key of ["grafico", "fascia", "soglia"])
+      url.searchParams.delete(key);
+    if (next === "elenco") url.searchParams.delete("vista");
+    else url.searchParams.set("vista", next);
     window.history.replaceState(window.history.state, "", url);
   }
   return { view, choose };
@@ -119,15 +120,20 @@ function useRegisterView() {
 
 export function Contracts() {
   const listStart = useRef<HTMLDivElement>(null);
-  const index = useContractIndex("register");
+  const [indexSettled, setIndexSettled] = useState(false);
+  const index = useContractIndex("register", () => setIndexSettled(true));
   const searchInput = useRef<HTMLInputElement>(null);
   const { read, update } = useContractFilters();
   const { view, choose } = useRegisterView();
+  // Chi apre un collegamento a questa vista ci arriva direttamente.
+  const arrived = useRef(view === "gara");
   const category = read("categoria");
   const stage = read("stato");
   const type = read("tipo");
   const search = read("q");
   const phase = read("fase");
+  const signal = read("segnale");
+  const route = read("modalita");
   const year = read("anno");
   const procedureType = configuredApiBaseUrl
     ? read("procedureType")
@@ -177,7 +183,8 @@ export function Contracts() {
   } = useListContracts(filters);
   const contractsUnavailable =
     contractsError || (!isLoading && !Array.isArray(contractsData));
-  const { data: feedStatus } = useGetContractsFeedStatus();
+  const { data: feedStatus, isLoading: feedLoading } =
+    useGetContractsFeedStatus();
   const register =
     index?.generatedAt === feedStatus?.lastUpdatedAt ? index : undefined;
   const refs = register?.refs;
@@ -196,6 +203,10 @@ export function Contracts() {
         ]),
       ),
     [contractsData, journeys, refs],
+  );
+  const signals = useMemo(
+    () => (journeys && refs ? contractFlags(journeys, refs) : undefined),
+    [journeys, refs],
   );
   // Static searches also cover verified short titles and CUPs added by the index.
   // An external API remains responsible for its own search and pagination.
@@ -216,6 +227,7 @@ export function Contracts() {
             processes.get(contract.id)?.typeLabel,
             processes.get(contract.id)?.title,
             contract.supplier,
+            ref?.suppliers?.map(({ name }) => name).join(" "),
             contract.cig,
             contract.cup,
             ref?.cpvCode,
@@ -276,7 +288,7 @@ export function Contracts() {
   ).sort((a, b) =>
     a === "senza-data" ? 1 : b === "senza-data" ? -1 : b.localeCompare(a),
   );
-  const cohort = contracts.filter((contract) => {
+  const beforeRoute = contracts.filter((contract) => {
     if (type !== "all" && processes.get(contract.id)?.type !== type)
       return false;
     if (year !== "all" && eventYear(contract) !== year) return false;
@@ -315,6 +327,10 @@ export function Contracts() {
       },
     );
   });
+  const cohort =
+    route === "all"
+      ? beforeRoute
+      : beforeRoute.filter((c) => routeOf(c, refs, journeys) === route);
   // Each explorer respects every other selection while keeping its own alternatives available.
   const matchesCategory = (c: Contract) =>
     category === "all" || processes.get(c.id)?.category === category;
@@ -325,17 +341,36 @@ export function Contracts() {
     .flatMap((c) => getJourney(c, journeys) ?? []);
   const unavailableFilter =
     !observation &&
-    [phase, year, category, stage, type].some((v) => v !== "all");
-  const byEvent =
-    phase === "all"
-      ? cohort
-      : cohort.filter((c) => {
-          const row = getJourney(c, journeys);
-          return row && hasEvidence(row, phase);
-        });
+    [phase, year, category, stage, type, signal, route].some(
+      (v) => v !== "all",
+    );
+  const matchesPhase = (c: Contract) => {
+    if (phase === "all") return true;
+    const row = getJourney(c, journeys);
+    return !!row && hasEvidence(row, phase);
+  };
+  const matchesFlag = (c: Contract) =>
+    signal === "all" ||
+    (isSignalFilter(signal) &&
+      matchesSignal(
+        signals?.flags.get(c.id)?.map(({ code }) => code),
+        signal,
+      ));
+  const beforeSignals = cohort.filter(matchesPhase);
+  const byEvent = beforeSignals.filter(matchesFlag);
+  const routePool = beforeRoute.filter(
+    (c) =>
+      matchesPhase(c) && matchesFlag(c) && matchesCategory(c) && matchesStage(c),
+  );
   const forStages = byEvent.filter(matchesCategory);
   const forCategories = byEvent.filter(matchesStage);
   const visibleContracts = forStages.filter(matchesStage);
+  const signalPool = beforeSignals.filter(
+    (c) => matchesCategory(c) && matchesStage(c),
+  );
+  const counts =
+    signals &&
+    signalCounts(signals.rows, new Set(signalPool.map(({ id }) => id)));
   const sortableAmounts = visibleContracts.some((c) =>
     journeys ? !!getJourney(c, journeys)?.awardAmount : c.amount > 0,
   );
@@ -364,7 +399,10 @@ export function Contracts() {
       );
     }
     const direction = order === "meno-recenti" ? 1 : -1;
+    const weight = (c: Contract) => signals?.flags.get(c.id)?.length ?? 0;
     return rows.sort((a, b) => {
+      if (order === "segnali" && weight(a) !== weight(b))
+        return weight(b) - weight(a);
       const first = Date.parse(processes.get(a.id)?.lastDay ?? "");
       const second = Date.parse(processes.get(b.id)?.lastDay ?? "");
       if (!Number.isFinite(first) || !Number.isFinite(second))
@@ -378,7 +416,7 @@ export function Contracts() {
       }
       return direction * (first - second);
     });
-  }, [order, refs, journeys, visibleContracts, processes]);
+  }, [order, refs, journeys, visibleContracts, processes, signals]);
 
   const pageSize = 20;
   const pages = Math.ceil(orderedContracts.length / pageSize);
@@ -450,6 +488,7 @@ export function Contracts() {
   );
 
   const advancedFilterCount = [
+    type,
     procedureType,
     minAmount,
     maxAmount,
@@ -469,7 +508,7 @@ export function Contracts() {
     requestedOrder !== "recenti" ||
     category !== "all" ||
     stage !== "all" ||
-    type !== "all",
+    signal !== "all",
   );
 
   const resetFilters = () => {
@@ -490,6 +529,11 @@ export function Contracts() {
               <span aria-hidden="true">?</span>
             </h2>
           )}
+          {observation && (
+            <p className="civic-intro-text">
+              Che cosa compra il Comune, a quanto e a che punto è, secondo gli atti pubblici.
+            </p>
+          )}
         </div>
         <div className="contract-heading-links">
           <Link
@@ -504,15 +548,20 @@ export function Contracts() {
         </div>
       </header>
 
-      {journeys && register?.albo && !isLoading && (
-        <ContractPulse journeys={journeys} observed={register.albo.observedAt} count={register.albo.currentItems} />
-      )}
       <div className="contract-notes">
         {register ? (
           <details className="contract-sources">
             <summary>
-              Copertura parziale · Fonti e metodo{" "}
-              <ChevronDown size={16} aria-hidden="true" />
+              <span className="contract-coverage">
+                Parziale
+                {register.albo && (
+                  <> · Albo {formatDate(register.albo.observedAt, "short")}</>
+                )}
+                {observation && (
+                  <> · ANAC {formatDate(observation.awardsAt, "short")}</>
+                )}
+              </span>{" "}
+              Fonti e metodo <ChevronDown size={16} aria-hidden="true" />
             </summary>
             <p>
               Ogni CIG compare una volta, nella fase più avanzata documentata.
@@ -528,8 +577,17 @@ export function Contracts() {
             <p>
               Sommiamo solo gli importi di aggiudicazione disponibili. Il valore
               del lotto può essere diverso. Aggiudicazioni e liquidazioni non
-              dimostrano l’effettivo pagamento.
+              dimostrano l’effettivo pagamento. I CIG annullati restano fuori
+              dalle somme. Se ANAC ripete su ogni lotto il totale della gara,
+              ogni lotto conta per il proprio valore.
             </p>
+            {!!register.named && (
+              <p>
+                Il nome dell’impresa viene dagli archivi ANAC degli
+                aggiudicatari e copre {register.named} contratti. Professionisti
+                e ditte individuali non sono riportati.
+              </p>
+            )}
             <p>
               L’Albo pretorio documenta {register.local} CIG, di cui{" "}
               {register.overlap} con riscontri ANAC. Ultimo atto del{" "}
@@ -558,6 +616,12 @@ export function Contracts() {
                 {register.cpvCount} con CPV principale. I lotti di una gara
                 hanno ciascuno la propria cronologia.
               </p>
+            )}
+            {journeys && register.albo && (
+              <ContractPulse
+                journeys={journeys}
+                observed={register.albo.observedAt}
+              />
             )}
             {observation && (
               <SourceCredit
@@ -634,14 +698,14 @@ export function Contracts() {
               {observation && (
                 <>
                   <select
-                    aria-label="Tipo di acquisto"
-                    value={type}
-                    onChange={(e) => update("tipo", e.target.value)}
+                    aria-label="Settore di spesa"
+                    value={category}
+                    onChange={(e) => update("categoria", e.target.value)}
                   >
-                    <option value="all">Tutti i tipi</option>
-                    {Object.entries(typeLabels).map(([k, label]) => (
-                      <option key={k} value={k}>
-                        {k === "altro" ? "Da determinare" : label}
+                    <option value="all">Tutti i settori</option>
+                    {Object.entries(spendingLabels).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
                       </option>
                     ))}
                   </select>
@@ -779,6 +843,20 @@ export function Contracts() {
               </div>
 
               <div className="mt-4 grid gap-3 md:grid-cols-3">
+                {observation && (
+                  <select
+                    aria-label="Tipo di acquisto"
+                    value={type}
+                    onChange={(e) => update("tipo", e.target.value)}
+                  >
+                    <option value="all">Lavori, servizi e forniture</option>
+                    {Object.entries(typeLabels).map(([k, label]) => (
+                      <option key={k} value={k}>
+                        {k === "altro" ? "Da determinare" : label}
+                      </option>
+                    ))}
+                  </select>
+                )}
                 <Select
                   value={themeId}
                   onValueChange={(value) => update("themeId", value)}
@@ -962,6 +1040,8 @@ export function Contracts() {
                 category={category}
                 stage={stage}
                 selected={phase}
+                signal={view === "elenco" ? "all" : signal}
+                route={view === "gara" ? "all" : route}
                 update={update}
               />
             </>
@@ -981,17 +1061,34 @@ export function Contracts() {
             journeys &&
             !isLoading &&
             !unavailableFilter &&
-            view === "distribuzione" && (
-              <ContractDistribution
-                contracts={visibleContracts}
+            signals &&
+            view === "gara" && (
+              <ContractRoutes
+                key={routePool.map(({ id }) => id).join()}
+                contracts={routePool}
                 refs={refs}
                 journeys={journeys}
+                rows={signals.rows}
+                title={(id) => processes.get(id)?.title}
+                selected={route}
+                onSelect={(value) => update("modalita", value)}
+                onJump={focusList}
+                arrived={arrived}
               />
             )}
-          {refs && journeys && !isLoading && !unavailableFilter && view === "segnali" && (
-            <ContractChecks journeys={journeys} refs={refs} visible={visibleContracts} />
+          {counts && !isLoading && !unavailableFilter && view === "elenco" && (
+            <SignalPanel
+              items={counts.items}
+              flagged={counts.flagged}
+              multiple={counts.multiple}
+              total={signalPool.length}
+              selected={signal}
+              onSelect={(value) => update("segnale", value)}
+            />
           )}
-          {unavailableFilter ? (
+          {unavailableFilter && (!indexSettled || feedLoading) ? (
+            <ListSkeleton label="Caricamento dei contratti…" />
+          ) : unavailableFilter ? (
             <p className="py-5" role="status">
               I dati sulle fasi non sono ancora disponibili. Puoi{" "}
               <button
@@ -1029,6 +1126,26 @@ export function Contracts() {
                       ? "Ricerca in corso…"
                       : `${visibleContracts.length} ${visibleContracts.length === 1 ? "risultato" : "risultati"}`}
                   </p>
+                  {visibleContracts.length > 0 && observation && (
+                    <button
+                      type="button"
+                      className="contract-export"
+                      onClick={() =>
+                        downloadCsv(
+                          `contratti-lamezia-${register?.generatedAt.slice(0, 10)}.csv`,
+                          contractsCsv(orderedContracts, {
+                            processes,
+                            journeys,
+                            refs,
+                            flags: signals?.flags,
+                            origin: window.location.origin,
+                          }),
+                        )
+                      }
+                    >
+                      <Download size={17} aria-hidden="true" /> Scarica CSV
+                    </button>
+                  )}
                   {visibleContracts.length > 1 && (
                     <select
                       aria-label="Ordina i contratti"
@@ -1037,6 +1154,7 @@ export function Contracts() {
                     >
                       <option value="recenti">Più recenti</option>
                       <option value="meno-recenti">Meno recenti</option>
+                      {signals && <option value="segnali">Più segnali</option>}
                       {sortableLots && (
                         <option value="lotto">Valore del lotto più alto</option>
                       )}
@@ -1077,6 +1195,8 @@ export function Contracts() {
                 showLots={order === "lotto"}
                 journeys={journeys}
                 signalsByContractId={signalsByContractId}
+                flags={signals?.flags}
+                signal={signal}
                 loading={isLoading}
                 onOpen={openContract}
               />
@@ -1133,7 +1253,7 @@ export function Contracts() {
                         quindi una vista completa dell’archivio.
                       </p>
                       <Suspense
-                        fallback={<p role="status">Caricamento della mappa…</p>}
+                        fallback={<MapSkeleton className="h-[420px]" />}
                       >
                         <InterventionsMap
                           contracts={locatedContracts}

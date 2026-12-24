@@ -89,6 +89,9 @@ export type Journey = {
   buyerOutcome?: true;
   withheld?: boolean;
   awardAmount?: number;
+  awardDate?: string;
+  // Present when ANAC repeats the total of the tender on each of its lots.
+  tenderAward?: { total: number; lots: number };
   criterion?: string;
   tenderers?: number;
   deadline?: string;

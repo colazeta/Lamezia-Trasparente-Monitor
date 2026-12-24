@@ -331,8 +331,8 @@ function Mapped({ local }: { local: boolean }) {
       </div>
       <p className="rs-explain">
         {local
-          ? "Le linee indicano la via citata, i cerchi un incrocio. Un tratto lungo può raccogliere eventi distanti. I casi senza un riferimento univoco restano nell’elenco."
-          : "I tratti sono indicativi e seguono la rete OpenStreetMap. Lo zero riguarda soltanto la rilevazione selezionata. Con il filtro esito i feriti sono indicati come n.d. perché il dato per tratto include anche i feriti negli incidenti mortali."}{" "}
+          ? "Linee: la via citata. Cerchi: un incrocio. I casi senza un riferimento univoco restano nell’elenco."
+          : "Tratti indicativi su rete OpenStreetMap. Lo zero vale solo per la rilevazione scelta. Con il filtro esito i feriti sono n.d.: comprendono quelli degli incidenti mortali."}{" "}
         {caution}
       </p>
       <section id="inventario" aria-label="Inventario filtrato">
@@ -557,12 +557,9 @@ function HourView() {
         </table>
       </div>
       <p className="rs-explain">
-        Su tutte le fasce per il periodo e le strade scelti, sono disponibili{" "}
-        {n} schede su {count} incidenti attribuiti al comune. In {far} schede la
-        coordinata dista oltre 100 metri dal tratto indicato. Sono inclusi anche
-        i tratti di confine. Le fasce riprendono le etichette della fonte. Un
-        valore zero indica che fra le schede disponibili nessuna rientra nella
-        fascia.
+        {n} schede su {count} incidenti nel comune, tratti di confine compresi. In{" "}
+        {far} la coordinata dista oltre 100 metri dal tratto. Zero: nessuna scheda
+        in quella fascia.
       </p>
     </>
   );
@@ -638,10 +635,8 @@ function Municipality() {
         </table>
       </div>
       <p className="rs-explain">
-        Un incidente con più feriti o deceduti si conta una sola volta. I
-        deceduti sono persone morte entro 30 giorni. Gli incidenti con soli
-        danni materiali restano fuori dalla rilevazione. I dati comunali
-        comprendono gli eventi rilevati sulle strade della rete primaria.
+        Ogni incidente conta una volta. Deceduti entro 30 giorni. Esclusi i soli
+        danni materiali.
       </p>
     </>
   );
@@ -657,8 +652,7 @@ export default function Explorer() {
   const [mode, setMode] = useState<Mode>("news");
   useEffect(() => {
     const old = document.title;
-    document.title =
-      "Sicurezza stradale · Atlante territoriale | Lamezia Trasparente";
+    document.title = "Sicurezza stradale · Atlante territoriale — a Lumera";
     return () => {
       document.title = old;
     };

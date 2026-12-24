@@ -29,6 +29,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { canonicalDelibereArchiveData } from "@/data/delibereArchive";
 import { ALBO_DELIBERE_URL, delibereRecenti } from "@/data/delibereRecenti";
+import { elencoArticoli, normeCambiateDa } from "@/data/norme";
 import { ALBO_VERIFICATION_LABELS } from "@/data/alboStatus";
 import {
   ALL_DELIBERE_THEMES,
@@ -197,6 +198,16 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
             <p className="mb-3 text-base leading-7">{item.subject}</p>
           </details>
         )}
+        {normeCambiateDa(item).map(({ norma, titolo, versione, articoli }) => (
+          <Link
+            key={norma}
+            href={`/regolamenti/${norma}${versione ? `?a=${versione}` : ""}`}
+            className="decision-norm"
+          >
+            Cambia il {titolo}
+            {articoli.length > 0 && `: ${elencoArticoli(articoli)}`}
+          </Link>
+        ))}
         <div className="decision-dates">
           {!actDay && (
             <span className="font-medium">Data dell’atto non disponibile</span>
@@ -213,18 +224,10 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
         </div>
       </div>
       <div className="decision-links">
-        {citation ? (
+        {citation && (
           <span className="font-semibold text-primary">
             Citata in un altro atto
           </span>
-        ) : (
-          item.publicVisibility !== "publishable" && (
-            <span className="font-semibold text-foreground">
-              {item.publicVisibility === "metadata_only"
-                ? "Solo metadati"
-                : "Dati minimizzati"}
-            </span>
-          )
         )}
         {item.internalHref && (
           <Link href={item.internalHref}>
@@ -258,11 +261,20 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
           <AlboLink attachments={item.attachments} />
         )}
       </div>
-      {(item.verificationStatus || item.lastObservedAt) && (
+      {(item.verificationStatus ||
+        item.lastObservedAt ||
+        item.publicVisibility !== "publishable") && (
         <details className="decision-source">
           <summary>Origine dei dati</summary>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <span>ID · {item.publicId}</span>
+            {!citation && item.publicVisibility !== "publishable" && (
+              <span>
+                {item.publicVisibility === "metadata_only"
+                  ? "Scheda con i soli dati essenziali"
+                  : "Scheda con dati personali ridotti"}
+              </span>
+            )}
             {actDay && (
               <span>
                 Data dell’atto{" "}
@@ -277,9 +289,6 @@ function DeliberaCard({ item }: { item: DeliberaListItem }) {
             )}
             {item.publicationEnd && (
               <span>Fine pubblicazione {formatDate(item.publicationEnd)}</span>
-            )}
-            {!item.archivedDocumentPath && !item.attachments.length && (
-              <span>Nessuna copia in archivio</span>
             )}
             {item.verificationStatus && (
               <span>
@@ -580,7 +589,7 @@ export function Delibere() {
         {isError && (
           <div
             role="status"
-            className="my-3 border-l-2 border-warning pl-3 text-sm text-foreground"
+            className="my-3 rounded-lg bg-warning/10 px-4 py-3 text-sm text-foreground"
           >
             Aggiornamento online non disponibile. Puoi cercare negli atti
             salvati.
@@ -918,8 +927,7 @@ export function Delibere() {
                     Archivio temporaneamente non disponibile
                   </EmptyTitle>
                   <EmptyDescription>
-                    Non risultano record consultabili. Verifica la fonte
-                    ufficiale e riprova più tardi.
+                    Consulta l’Albo del Comune o riprova più tardi.
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>

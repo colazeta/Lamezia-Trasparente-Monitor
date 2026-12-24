@@ -56,6 +56,7 @@ import {
   type Item,
 } from "@/lib/vocabolario";
 import { poems } from "@/data/poesie";
+import { periodOfWord } from "@/data/tracce";
 import panorama from "@/assets/vocabolario.webp";
 import "./vocabolario.css";
 
@@ -144,6 +145,7 @@ function ReadingShelf({ open }: { open: Open }) {
 
 function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const texts = textsFor(entry.id);
+  const layer = periodOfWord(entry.id);
   const relatedPoems = poems.filter((poem) =>
     (poem.dictionary ? poem.comparisons : poem.words)?.includes(entry.id),
   );
@@ -261,6 +263,11 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
             Etimo da documentare. Le fonti citate riguardano la forma o il
             significato.
           </p>
+        )}
+        {layer && (
+          <a className="voc-cite" href={"/tracce/#" + layer.id}>
+            Tracce del Lametino · {layer.name} →
+          </a>
         )}
       </section>
       {texts.length > 0 && (
@@ -564,12 +571,12 @@ function Proposal({ proverbs, eufemia, dialogRef, onOpen }: {
             <Download size={16} aria-hidden="true" /> Scarica la scheda
           </button>
           <p>
-            Il modulo crea un file sul tuo dispositivo. Per proporre la voce,
-            copia il contenuto nel messaggio ai{" "}
+            Il file resta sul tuo dispositivo. Per proporre la voce, copialo nel
+            messaggio ai{" "}
             <a href="/contatti" target="_blank" rel="noopener noreferrer">
               contatti del progetto
             </a>
-            . La proposta resta da verificare.
+            .
           </p>
         </form>
       </dialog>
@@ -1037,14 +1044,11 @@ export function Vocabolario() {
                 <h2>Le voci di Sant’Eufemia</h2>
                 <p role="status">
                   La raccolta non contiene ancora {texts ? "testi" : "parole"}{" "}
-                  di cui si possa documentare l’uso specifico a Sant’Eufemia. Il
-                  nome del luogo compare nelle fonti, ma da solo non identifica
-                  la parlata.
+                  di cui si possa documentare l’uso specifico a Sant’Eufemia.
                 </p>
                 <p>
-                  Nodari segnala un tratto di pronuncia locale per la doppia l
-                  latina. Per attribuire una singola parola cerchiamo esempi con
-                  il luogo d’uso, il periodo e una fonte.
+                  Nodari segnala una pronuncia locale della doppia l latina. Cerchiamo
+                  esempi con luogo, periodo e fonte.
                 </p>
                 <Citation
                   cite={{

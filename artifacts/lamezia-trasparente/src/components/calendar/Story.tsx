@@ -6,6 +6,7 @@ import {
   BookOpen,
   ChevronDown,
   Copy,
+  Layers,
   MapPin,
   Check,
 } from "lucide-react";
@@ -21,6 +22,7 @@ import {
   type MemoryPlace,
 } from "@/lib/civicCalendar";
 import { samePlace } from "@/lib/calendarGraph";
+import { traceHref, tracesLinkedTo } from "@/data/tracce";
 import { Photograph } from "./Photograph";
 
 const otherSections: Record<string, [string, string]> = {
@@ -136,6 +138,18 @@ export function Story({
           <ArrowUpRight size={15} aria-hidden />
         </Link>
         <p className="memory-story">{event.story}</p>
+        {tracesLinkedTo("/calendario-civico/?storia=" + event.id).map(
+          ({ sight }) => (
+            <Link
+              key={sight.id}
+              href={traceHref(sight.id)}
+              className="memory-map"
+            >
+              <Layers size={16} aria-hidden />
+              Traccia storica · {sight.title}
+            </Link>
+          ),
+        )}
         <div className="memory-actions">
           <details className="memory-evidence">
             <summary>
@@ -182,9 +196,7 @@ export function Story({
                   <Link href={profile}>Memoria amministrativa del luogo ↗</Link>
                 </p>
               )}
-              {other && (
-                <Link href={other[1]}>{other[0]} su Lamezia Trasparente ↗</Link>
-              )}
+              {other && <Link href={other[1]}>{other[0]} su Lumera ↗</Link>}
             </div>
           </details>
           <Share event={event} />

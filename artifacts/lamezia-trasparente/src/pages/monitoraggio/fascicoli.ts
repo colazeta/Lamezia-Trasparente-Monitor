@@ -1,6 +1,7 @@
 import { bdncpUrlForCig } from "../../lib/bdncp";
 import { stati, type ProvaFattuale } from "../../lib/presidi/fatto";
 import type { Signals } from "../contracts/contractEvidence";
+import { azioni, limiti } from "../contracts/signalGuide";
 
 export const esiti = {
   da_verificare: stati.da_verificare,
@@ -103,22 +104,6 @@ export function controlli(prove: ProvaFattuale[]) {
     }),
   );
 }
-
-const azioni = {
-  fonti: "Confronta la scheda ANAC con l’atto del Comune e cerca eventuali rettifiche.",
-  ravvicinati:
-    "Confronta le determine a contrarre, il progetto e il quadro economico. Verifica se le prestazioni erano previste insieme e se sono utilizzabili separatamente.",
-  valore: "Confronta capitolato, quantità, durata e prezzi unitari con quelli dei lotti comparabili.",
-  offerte: "Controlla bando, tempi per presentare l’offerta, requisiti e verbale di gara.",
-};
-const limiti = {
-  fonti:
-    "Un annullamento può essere motivato. Gli aggiornamenti delle fonti possono avere tempi diversi.",
-  ravvicinati:
-    "Stesso progetto, date vicine e codici merceologici simili non provano un frazionamento artificioso. Gli importi sono valori dei lotti, non pagamenti.",
-  valore: "La soglia è statistica. Oggetti e durate possono essere diversi.",
-  offerte: "Un solo offerente non dimostra restrizioni alla concorrenza.",
-};
 
 // Ciascuna coppia è contata una volta. A–B e B–C non implicano A–C.
 export function confronti(lotti: Lotto[]) {
@@ -312,6 +297,14 @@ export function bozza(f: Fascicolo, v: Verifica) {
       " e il quadro economico del progetto, per confrontare oggetto, importo e programmazione delle prestazioni",
     offerte:
       "il disciplinare e il verbale di gara nella parte relativa al numero di offerte pervenute e ammesse",
+    limite:
+      "la decisione di contrarre, la stima del valore e gli eventuali preventivi acquisiti prima dell’affidamento",
+    impresa:
+      "la decisione di contrarre nella parte che motiva la scelta dell’impresa e l’eventuale deroga alla rotazione",
+    termine:
+      "il bando, le eventuali proroghe del termine per le offerte e la motivazione dei termini ridotti",
+    modifiche: "la perizia o la determina che approva la modifica, con motivazione, importo e scadenza",
+    avvio: "il verbale di consegna o di avvio, con la motivazione dell’urgenza, e la data di stipula",
     "pnrr-rendiconti": "il rendiconto allegato alla determina e l’eventuale rettifica del CUP",
     "anac-gara": "il verbale con la proposta di aggiudicazione e il provvedimento di aggiudicazione",
     "seguito-accessi":
@@ -339,7 +332,7 @@ export function bozza(f: Fascicolo, v: Verifica) {
 
 export function schedaTesto(f: Fascicolo, edizione: string, assoluto: (s: string) => string) {
   return [
-    "Monitor civico · Lamezia Trasparente",
+    "Monitor civico · a Lumera",
     f.titolo,
     f.contesto ?? "",
     edizione,

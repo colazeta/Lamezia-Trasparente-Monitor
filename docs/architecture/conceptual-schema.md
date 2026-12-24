@@ -1,6 +1,6 @@
 # Disegno concettuale del database
 
-Revisione del 4 ottobre 2026 (#1651, #1653), dopo la [migrazione canonica PNRR](pnrr-canonical-model.md) e la [riconciliazione Albo](albo-canonical-model.md). Questo documento è il punto di ingresso corrente. Il [catalogo completo](conceptual-catalog.md) deriva dallo stesso registro usato dall’Archivio interno; la [verifica corrente](model-verification-2026-10-04.md) distingue definizioni, strutture, dati effettivi e lavoro residuo. L’assessment del 7 settembre rimane una rilevazione storica.
+Revisione del 4 ottobre 2026 (#1651, #1653), dopo la [migrazione canonica PNRR](pnrr-canonical-model.md) e la [riconciliazione Albo](albo-canonical-model.md). Questo documento è il punto di ingresso corrente. Il [catalogo completo](conceptual-catalog.md) deriva dallo stesso registro usato dall’Archivio interno; la [verifica corrente](model-verification-2026-10-04.md) distingue definizioni, strutture, dati effettivi e lavoro residuo. L’assessment del 7 settembre rimane una rilevazione storica. La revisione del 23 dicembre (#2254) unisce tutti i concetti in un solo grafo e aggiunge norme, memoria e lingua.
 
 ## I tre livelli
 
@@ -10,7 +10,30 @@ Revisione del 4 ottobre 2026 (#1651, #1653), dopo la [migrazione canonica PNRR](
 | Logico | Quale tabella conserva entità, record di fonte, associazione o proiezione? | Mappa delle 89 tabelle nel medesimo registro, con granularità esplicita |
 | Fisico | Quali colonne, tipi, PK, FK, vincoli e indici esistono? | `lib/db/src/schema`, migrazioni versionate e catalogo PostgreSQL effettivo nell’Archivio interno |
 
-Il profilo RDF 1.3.0 definisce una classe distinta per ciascuno dei 57 concetti civici censiti; contenuti redazionali e stato applicativo hanno esclusione esplicita. `model-mapping.json` collega le 89 tabelle ai concetti e conserva granularità e ruolo. Il collegamento è responsabilità concettuale: non afferma che tutte le righe legacy siano istanze RDF della classe o che tutti i record siano importati ed esportati. I domini del catalogo sono raggruppamenti, non nuovi schemi SQL.
+Il profilo RDF 1.4.0 definisce una classe distinta per ciascuno dei 70 concetti civici censiti; contenuti redazionali e stato applicativo hanno esclusione esplicita. `model-mapping.json` collega le 89 tabelle ai concetti e conserva granularità e ruolo. Il collegamento è responsabilità concettuale: non afferma che tutte le righe legacy siano istanze RDF della classe o che tutti i record siano importati ed esportati. I domini del catalogo sono raggruppamenti, non nuovi schemi SQL.
+
+## Un solo grafo
+
+Fino al profilo 1.3.0 i 57 concetti formavano 19 gruppi separati e 12 concetti non avevano alcun legame. Beni, bandi, richieste di accesso e mandati avevano una definizione, ma dal modello non si poteva arrivare a un atto, a un luogo o a un progetto. Ora i 70 concetti formano un gruppo solo, con 131 relazioni.
+
+Tre concetti fanno da snodo. Il **luogo** unisce atti, contratti, progetti, proposte, beni, memorie e parole. L’**identità canonica** unisce fonti, atti e appalti. L’**atto** unisce organi, progetti, contratti, luoghi e regolamenti.
+
+Ogni relazione `implemented` o `partial` indica in `evidence` il file che la dimostra: una chiave del database, un rinvio nei dati o l’export pubblico. Le relazioni `target` descrivono un legame ancora da costruire e non portano evidenza. Un legame nel modello non afferma che due record specifici siano collegati.
+
+Il controllo architetturale rifiuta un concetto scollegato, una relazione senza evidenza, una classe del modulo dei luoghi senza concetto e un termine `lt:` usato nel grafo dell’Atlante civico ma non definito.
+
+## Luoghi
+
+I tipi di luogo e i legami fra luoghi hanno già una propria ontologia, [`territory.ttl`](../../artifacts/lamezia-trasparente/public/semantic/territory.ttl), con [metodo, fonti e copertura](../geo/street-neighbourhood-ontology.md) (#2257, #2355). Resta la fonte unica. Il registro la collega in `modules` senza ridefinirla.
+
+| Nel modulo dei luoghi | Concetto generale |
+| --- | --- |
+| Comune, quartiere, località ISTAT, sezione di censimento, sezione e foglio catastale, voce ANNCSU, strada, edificio, area nominata | Luogo |
+| Relazione fra luoghi, associazione via–area, riferimento in un archivio | Relazione documentata |
+
+`lt:Building` e `lt:NamedArea` sono nuove. Nell’edizione generata il 23 dicembre 65 edifici e sedi e 36 aree erano gli unici luoghi, su 2.080, senza un tipo specifico.
+
+Le regole del modulo valgono per tutto il modello. Una citazione non è una localizzazione, non si trasmette ai luoghi vicini o sovraordinati e non prova un intervento. Una strada non contiene altri luoghi. Una sezione catastale non equivale a un quartiere. Un nome ambiguo non sceglie un codice.
 
 ## Identità e fonte
 
@@ -67,6 +90,33 @@ flowchart TD
 `attuazione_pnrr_projects` e `italiadomani_projects` sono rappresentazioni per fonte del medesimo tipo di oggetto. La prima è identificata da `source_id`; la seconda dal CUP nel suo schema attuale. Il progetto canonico in `project_projects` usa un UUIDv7, identificatori qualificati in `project_identifiers` e scelte dei valori sostenute da asserzioni; mantiene versioni e divergenze di fonte. La mancanza di CUP non deve eliminare il record sorgente.
 
 Procedura, lotto, aggiudicazione, contratto e pagamento hanno granularità diverse. Il CIG collega informazioni della procedura o del lotto, ma non identifica indistintamente ogni contratto, pagamento e menzione. `procurement_procedures`, `procurement_lots`, `procurement_contracts` e `procurement_financial_events` hanno identità, vincoli e evidenze distinti; il loro popolamento da fonti strutturate è ancora da riconciliare. I 41 candidati in `procurement_mentions` non generano contratti sintetici. `contracts` rimane una rappresentazione legacy; parti e attraversamento tra domini restano nel piano di migrazione.
+
+`public_work` è un’opera iscritta nel programma triennale. Condivide il CUP con il progetto, ma può esistere prima del finanziamento, della gara e dei lavori. L’export dell’Atlante la classificava come intervento di politica pubblica, concetto riservato agli strumenti studiati in Interventi locali.
+
+`economic_operator` separa l’impresa dal contratto e dall’organo che affida. Oggi il fornitore è un testo in `contracts.supplier`: il nome da solo non unisce due record.
+
+## Regolamenti
+
+Il **regolamento** resta lo stesso mentre le sue **versioni** cambiano. Un atto introduce una versione e la versione rinvia al documento ufficiale da cui è stata letta. Così si può andare dalla norma all’atto e dall’atto alla norma. La sezione `/regolamenti` applica queste relazioni al solo regolamento TARI. Restano `partial`: gli altri regolamenti mancano e di un atto non risulta pubblicato il testo.
+
+## Memoria, lingua e tradizioni
+
+```mermaid
+flowchart TD
+  T["Tradizione"] --> V["Voce del vocabolario"]
+  T --> X["Testo o canto"]
+  T --> M["Memoria civica"]
+  T --> E["Appuntamento"]
+  X --> V
+  X --> L["Luogo"]
+  V --> L
+  M --> L
+  E --> L
+```
+
+Natale, Vocabolario, Poesie, Leggende, Grammatica, Calendario, Vivere Lamezia, Tracce e Sapori erano classificati con concetti generici. I loro dati contengono già rinvii reciproci e ora il modello li descrive. Dal luogo si passa agli atti e ai progetti, quindi una leggenda e una determina possono riguardare lo stesso quartiere senza confondersi.
+
+Una fonte attesta un racconto o una forma, non l’origine o la diffusione di un’usanza. La testata che pubblica non è l’autore. `public_event` non è un evento di cronaca. In `/tracce` un `historical_period` si lega ai luoghi e alle parole; in `/sapori` un `local_product` rinvia al documento che lo descrive. Il territorio di produzione resta `target`: nei dati non è ancora un luogo identificato.
 
 ## Misure, luoghi e contenuti civici
 

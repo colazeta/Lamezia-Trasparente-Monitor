@@ -1,3 +1,4 @@
+import { isRoute, routes } from "@/lib/contractRoute";
 import { useRef, useState } from "react";
 import {
   BookOpen,
@@ -31,6 +32,7 @@ import {
   type Stage,
 } from "@/lib/contractProcess";
 import { formatDate, formatEuro } from "./contractValues";
+import { signalFilterLabel } from "./signalGuide";
 import "./contractJourney.css";
 
 const icons: Record<SpendingKey, LucideIcon> = {
@@ -107,14 +109,12 @@ export function SourceCredit({
   return (
     <p className="journey-credit">
       Elaborazione di dati{" "}
-      <a href="https://dati.anticorruzione.it/opendata">ANAC</a> per CIG, con
-      date e importi selezionati. Aggiudicazioni acquisite il{" "}
-      {formatDate(awardsAt)}, esecuzione il {formatDate(executionAt)}. Estratti
-      ANAC distribuiti con licenza{" "}
+      <a href="https://dati.anticorruzione.it/opendata">ANAC</a> ·
+      aggiudicazioni al {formatDate(awardsAt)}, esecuzione al{" "}
+      {formatDate(executionAt)} ·{" "}
       <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">
         CC BY-SA 4.0
       </a>
-      .
     </p>
   );
 }
@@ -142,9 +142,20 @@ export function ObservationSelection({
   category,
   stage,
   selected,
+  signal,
+  route,
   update,
-}: Pick<Props, "category" | "stage" | "selected" | "update">) {
+}: Pick<Props, "category" | "stage" | "selected"> & {
+  signal: string;
+  route: string;
+  update: (
+    key: "categoria" | "stato" | "fase" | "segnale" | "modalita",
+    value: string,
+  ) => void;
+}) {
   const chips = [
+    { name: "segnale", label: signalFilterLabel(signal) },
+    { name: "modalita", label: isRoute(route) ? routes[route].label : undefined },
     { name: "categoria", label: spendingLabels[category as SpendingKey] },
     { name: "stato", label: stageLabels[stage as Stage] },
     { name: "fase", label: isFilter(selected) ? filters[selected] : undefined },
@@ -416,18 +427,19 @@ export function ContractObserver({
           ))}
         </div>
         <div className="observation-method">
+          <details className="method">
+            <summary>Come contiamo le fasi</summary>
+            <p>
+              La programmazione include gli investimenti collegati tramite CUP. Il
+              confronto sugli affidamenti diretti include adesioni e affidamenti
+              in house tra le procedure note. Per calcolare quante gare aperte
+              hanno avuto un solo offerente consideriamo quelle con un numero di
+              partecipanti noto.
+            </p>
+          </details>
           <p>
-            La programmazione include gli investimenti collegati tramite CUP. Il
-            confronto sugli affidamenti diretti include adesioni e affidamenti
-            in house tra le procedure note. Per calcolare quante gare aperte
-            hanno avuto un solo offerente consideriamo quelle con un numero di
-            partecipanti noto.
-          </p>
-          <p>
-            Una proroga prevista come opzione non prova che sia stata
-            esercitata. Zero significa che non abbiamo trovato riscontri nei
-            dati consultati. Non misura la regolarità o il rendimento del
-            Comune.
+            Zero: nessun riscontro nei dati consultati. Una proroga prevista può non
+            essere stata usata. Non misura la regolarità del Comune.
           </p>
         </div>
       </div>

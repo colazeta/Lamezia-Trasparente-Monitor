@@ -164,7 +164,6 @@
   margin-top: 0.22rem;
 }
 .po-index button[aria-current] {
-  box-shadow: inset 3px 0 var(--rust);
   background: color-mix(in srgb, var(--rust) 7%, var(--sheet));
 }
 .po-index button[aria-current] strong {

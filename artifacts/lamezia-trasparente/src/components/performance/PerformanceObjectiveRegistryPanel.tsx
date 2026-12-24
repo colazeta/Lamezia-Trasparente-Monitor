@@ -44,9 +44,6 @@ export function PerformanceObjectiveRegistryPanel() {
     >
       <div className="grid gap-5 border-b border-border p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-            Registro documentale
-          </p>
           <h2
             id="performance-source-registry-heading"
             className="mt-1 text-2xl font-display font-bold tracking-tight"
@@ -54,9 +51,7 @@ export function PerformanceObjectiveRegistryPanel() {
             Le fonti prima degli obiettivi
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            Le fonti ufficiali entrano prima nel registro documentale. I singoli
-            obiettivi vengono materializzati solo quando titolo, ufficio, fasi e
-            risultati possono essere ricondotti a pagine precise della fonte.
+            Un obiettivo compare solo se la fonte ne indica la pagina.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm">
@@ -82,17 +77,12 @@ export function PerformanceObjectiveRegistryPanel() {
       {performanceObjectiveRecords.length ? (
         <div className="border-t border-border p-5 md:p-6">
           <div className="mb-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              Primo batch verificato · 2024
-            </p>
             <h3 className="mt-1 text-xl font-display font-bold tracking-tight">
-              Dal PDF alle fasi dell'obiettivo
+              Primi obiettivi verificati · 2024
             </h3>
             <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-              L'avanzamento mostrato nelle schede sotto è, quando indicato,
-              ricalcolato da Lamezia Trasparente usando esclusivamente pesi e
-              percentuali delle fasi pubblicate. Non è un voto, non sostituisce
-              il valore ufficiale riepilogativo e non costituisce validazione OIV.
+              Avanzamento calcolato da noi: non è il valore ufficiale, un voto o una
+              validazione OIV.
             </p>
           </div>
 
@@ -104,21 +94,9 @@ export function PerformanceObjectiveRegistryPanel() {
         </div>
       ) : null}
 
-      <div className="border-t border-border bg-muted/20 p-5 text-sm md:p-6">
-        <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-          <div>
-            <p className="font-semibold text-foreground">Criterio di acquisizione</p>
-            <p className="mt-1 text-muted-foreground">
-              Gli snippet di ricerca non diventano record amministrativi. Una
-              lettura testuale del PDF con pagina verificabile è distinta dalla
-              verifica visuale della pagina; se quest'ultima non è disponibile,
-              lo stato resta esplicito. I campi non acquisiti restano null e non
-              vengono interpretati come zero.
-            </p>
-          </div>
-        </div>
-      </div>
+      <p className="border-t border-border bg-muted/20 p-5 text-sm text-muted-foreground md:px-6">
+        I campi mancanti restano vuoti: non valgono zero.
+      </p>
     </section>
   );
 }
@@ -158,7 +136,7 @@ function SourceCard({ source }: { source: PerformanceSourceDocument }) {
         {source.objectiveExtractionStatus === "pending" ? (
           <Badge variant="outline" className="shadow-none text-muted-foreground">
             <Clock3 className="mr-1 h-3 w-3" />
-            Estrazione pending
+            Obiettivi da estrarre
           </Badge>
         ) : (
           <Badge variant="outline" className="shadow-none">
@@ -175,10 +153,12 @@ function SourceCard({ source }: { source: PerformanceSourceDocument }) {
         Ciclo {source.cycle} · {source.sourceLocator}
       </p>
 
-      <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-        <SourceField label="Atto" value={source.approvalAct} />
-        <SourceField label="Ufficio" value={source.responsibleOffice} />
-      </dl>
+      {(source.approvalAct || source.responsibleOffice) && (
+        <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+          <SourceField label="Atto" value={source.approvalAct} />
+          <SourceField label="Ufficio" value={source.responsibleOffice} />
+        </dl>
+      )}
 
       {source.note ? (
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
@@ -217,8 +197,7 @@ function ObjectiveCard({ objective }: { objective: PerformanceObjectiveRecord })
         {objective.title}
       </h4>
       <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-        {objective.office ?? "Ufficio non acquisito"}
-        {objective.responsible ? ` · ${objective.responsible}` : ""}
+        {[objective.office, objective.responsible].filter(Boolean).join(" · ")}
       </p>
       {objective.objectiveType ? (
         <p className="mt-1 text-[11px] uppercase tracking-wide text-muted-foreground">
@@ -278,10 +257,11 @@ function ObjectiveCard({ objective }: { objective: PerformanceObjectiveRecord })
 }
 
 function SourceField({ label, value }: { label: string; value: string | null }) {
+  if (!value) return null;
   return (
     <div>
       <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
-      <dd className="mt-0.5 text-sm text-foreground">{value ?? "Non acquisito"}</dd>
+      <dd className="mt-0.5 text-sm text-foreground">{value}</dd>
     </div>
   );
 }

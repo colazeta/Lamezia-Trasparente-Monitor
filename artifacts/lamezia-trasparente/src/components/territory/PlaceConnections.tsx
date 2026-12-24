@@ -5,6 +5,26 @@ import type { CivicIndex, GeoMatch } from "@/lib/civicAtlas";
 import { countLabel, profileUrl, dateLabel } from "./display";
 type Edge = NonNullable<CivicIndex["placeLinks"]>[number];
 const labels: Record<Edge["type"], [string, string]> = {
+  districtContext: [
+    "Nucleo citato dalla fonte",
+    "Quartieri associati dalle fonti",
+  ],
+  parkAccess: [
+    "Parco interessato dal progetto di collegamento",
+    "Quartiere interessato dal progetto",
+  ],
+  districtService: [
+    "Zona di servizio storica",
+    "Rioni inclusi nel servizio storico",
+  ],
+  disputedDistrict: [
+    "Associazione da verificare",
+    "Rioni con attribuzione incerta",
+  ],
+  streetGroup: [
+    "Zona possibile · gruppo senza numerazione",
+    "Vicoli e traverse da verificare",
+  ],
   directory: [
     "Repertorio comunale · nucleo storico da verificare",
     "Altri quartieri e rioni del repertorio, senza nucleo storico assegnato",
@@ -41,6 +61,14 @@ const labels: Record<Edge["type"], [string, string]> = {
   cadastralName: [
     "Riferimento storico del nome",
     "Sezione catastale con nome corrispondente",
+  ],
+  register: [
+    "Stradario comunale · area da documentare",
+    "Voci dello stradario con area da documentare",
+  ],
+  gazetteer: [
+    "Repertorio dell’Atlante · area da documentare",
+    "Altri luoghi con area da documentare",
   ],
 };
 function Group({
@@ -181,38 +209,44 @@ export function PlaceConnections({
             {countLabel(articles.length, "articolo", "articoli")}
           </summary>
           <p>
-            Il titolo cita questo luogo. La citazione può riguardare anche la
-            sede della riunione. Gli articoli restano separati dai conteggi
-            amministrativi e dai filtri sugli atti.
+            Il luogo compare nel titolo o nel testo. La citazione può riguardare
+            anche la sede della riunione. Gli articoli restano separati dai
+            conteggi amministrativi e dai filtri sugli atti.
           </p>
-          {articles.map((a) => (
-            <div key={a.url}>
-              <small>
-                {a.publisher}
-                {a.publishedAt && " · " + dateLabel(a.publishedAt)} · certezza
-                del riconoscimento{" "}
-                {a.mentions.find((m) => m.id === place.id)?.confidence}
-              </small>
-              <a href={a.url} target="_blank" rel="noreferrer">
-                {a.title} ↗
-              </a>
-              <small>
-                {a.sessions.map((id, i) => (
-                  <Link
-                    key={id}
-                    href={
-                      "/convocazioni/" +
-                      encodeURIComponent(id) +
-                      "#contenuti-collegati"
-                    }
-                  >
-                    Rassegna della seduta
-                    {a.sessions.length > 1 ? " " + (i + 1) : ""} ↗{" "}
-                  </Link>
-                ))}
-              </small>
-            </div>
-          ))}
+          {articles.map((a) => {
+            const m = a.mentions.find((m) => m.id === place.id)!;
+            return (
+              <div key={a.url}>
+                <small>
+                  {a.publisher}
+                  {a.publishedAt && " · " + dateLabel(a.publishedAt)} ·{" "}
+                  {m.bodyReviewedAt
+                    ? (m.headline ? "Titolo e testo" : "Testo") +
+                      " · verifica del " +
+                      dateLabel(m.bodyReviewedAt)
+                    : "Titolo · certezza " + m.confidence}
+                </small>
+                <a href={a.url} target="_blank" rel="noreferrer">
+                  {a.title} ↗
+                </a>
+                <small>
+                  {a.sessions.map((id, i) => (
+                    <Link
+                      key={id}
+                      href={
+                        "/convocazioni/" +
+                        encodeURIComponent(id) +
+                        "#contenuti-collegati"
+                      }
+                    >
+                      Rassegna della seduta
+                      {a.sessions.length > 1 ? " " + (i + 1) : ""} ↗{" "}
+                    </Link>
+                  ))}
+                </small>
+              </div>
+            );
+          })}
         </details>
       )}
     </>

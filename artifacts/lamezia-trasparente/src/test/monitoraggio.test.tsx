@@ -211,7 +211,11 @@ describe("Monitoraggio (public list)", () => {
   it("distinguishes an unavailable service from an empty list", () => {
     mockState.publicError = true;
     renderWithProviders(<Monitoraggio />);
-    expect(screen.getByRole("status")).toHaveTextContent("Report temporaneamente non disponibili");
+    expect(
+      screen
+        .getAllByRole("status")
+        .filter((node) => node.textContent?.includes("Report temporaneamente non disponibili")),
+    ).toHaveLength(1);
     expect(screen.queryByText("Ancora nessun report pubblicato")).not.toBeInTheDocument();
   });
 

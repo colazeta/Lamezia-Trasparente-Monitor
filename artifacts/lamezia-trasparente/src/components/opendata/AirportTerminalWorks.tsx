@@ -1,7 +1,13 @@
 import { useEffect, useRef } from "react";
 import { ExternalLink } from "lucide-react";
 
-export function AirportTerminalWorks() {
+import { isCurrent } from "@/lib/scadenze";
+
+// «Fine dicembre» è una previsione: passata la data non dice più nulla.
+const START_FORECAST_VALIDITY = { until: "2026-12-31" };
+
+export function AirportTerminalWorks({ now = new Date() }: { now?: Date } = {}) {
+  const showForecast = isCurrent(START_FORECAST_VALIDITY, now);
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -39,8 +45,10 @@ export function AirportTerminalWorks() {
         esclusi IVA ed eventuali oneri di legge. Non è un importo già pagato.
       </p>
       <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
-        Il <time dateTime="2026-12-10">10 dicembre 2026</time> il presidente della Regione
-        ha indicato fine dicembre per l’avvio del cantiere: è una previsione, non un avvio verificato.
+        {showForecast && <>
+          Il <time dateTime="2026-12-10">10 dicembre 2026</time> il presidente della Regione
+          ha indicato fine dicembre per l’avvio del cantiere: è una previsione, non un avvio verificato.{" "}
+        </>}
         La consegna dei lavori non è verificata. Nessuna apertura al pubblico è confermata.
         Accessi e parcheggi sono un appalto separato.
       </p>
@@ -59,10 +67,10 @@ export function AirportTerminalWorks() {
           Importo nel contratto (PDF)
           <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
         </a>
-        <a className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        {showForecast && <a className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           href="https://www.ansa.it/amp/calabria/notizie/2026/12/10/al-via-a-fine-dicembre-il-cantiere-per-il-nuovo-aeroporto-di-lamezia-terme_2e555f2c-a9db-402d-ba2a-b4a4058ea76e.html">
           Annuncio riportato da ANSA
-        </a>
+        </a>}
       </div>
     </section>
   );

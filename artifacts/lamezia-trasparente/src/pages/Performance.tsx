@@ -94,20 +94,14 @@ export function Performance() {
   return (
     <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
       <header className="mb-8">
-        <span className="eyebrow text-primary">
-          <Gauge className="h-3.5 w-3.5" />
-          Performance amministrativa
-        </span>
-        <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
           <div>
             <h1 className="text-3xl font-display font-bold tracking-tight md:text-4xl">
-              Dai dati pubblicati ai risultati verificabili
+              Performance del Comune
             </h1>
             <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
-              Questa sezione non assegna un voto al Comune. Organizza gli
-              indicatori disponibili e rende esplicito quanto è possibile
-              verificare, distinguendo i dati di contesto dalla catena
-              documentale tra obiettivi, target, risultati ed evidenze.
+              Che cosa si può verificare su obiettivi e risultati. Non assegna
+              un voto al Comune.
             </p>
           </div>
           <div className="rounded-xl border border-card-border bg-muted/30 p-4 text-sm">
@@ -125,20 +119,16 @@ export function Performance() {
       <section aria-labelledby="performance-observable-heading" className="mb-10">
         <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              Cosa sappiamo oggi
-            </p>
             <h2
               id="performance-observable-heading"
-              className="mt-1 text-2xl font-display font-bold tracking-tight"
+              className="text-2xl font-display font-bold tracking-tight"
             >
-              Copertura osservabile
+              Quanti dati ci sono
             </h2>
           </div>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            I conteggi sono calcolati sul corpus effettivamente restituito dalla
-            sezione. Non rappresentano una valutazione della qualità
-            amministrativa.
+            Contiamo gli indicatori pubblicati qui. Non valutano la qualità
+            dell’amministrazione.
           </p>
         </div>
 
@@ -156,25 +146,24 @@ export function Performance() {
               icon={Database}
               value={coverage.total}
               label="Indicatori censiti"
-              note="Corpus disponibile"
             />
             <MetricCard
               icon={CheckCircle2}
               value={coverage.withLatestValue}
               label="Con valore pubblicato"
-              note={`${coveragePercentage(coverage.withLatestValue, coverage.total)}% del corpus`}
+              note={`${coveragePercentage(coverage.withLatestValue, coverage.total)}% degli indicatori`}
             />
             <MetricCard
               icon={TrendingUp}
               value={coverage.withRecentSeries}
               label="Con serie recente"
-              note={`${coveragePercentage(coverage.withRecentSeries, coverage.total)}% del corpus`}
+              note={`${coveragePercentage(coverage.withRecentSeries, coverage.total)}% degli indicatori`}
             />
             <MetricCard
               icon={FileText}
               value={coverage.withSource}
               label="Con fonte dichiarata"
-              note={`${coveragePercentage(coverage.withSource, coverage.total)}% del corpus`}
+              note={`${coveragePercentage(coverage.withSource, coverage.total)}% degli indicatori`}
             />
           </div>
         )}
@@ -190,21 +179,14 @@ export function Performance() {
               <ArrowRight className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-                Dal piano al risultato
-              </p>
               <h2
                 id="performance-chain-heading"
-                className="mt-1 text-2xl font-display font-bold tracking-tight"
+                className="text-2xl font-display font-bold tracking-tight"
               >
-                La catena documentale della performance
+                Dal piano al risultato
               </h2>
               <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-                La catena combina due corpus distinti: gli indicatori già
-                pubblicati e il nuovo registro delle fonti amministrative. Un
-                passaggio è disponibile solo quando esiste evidenza verificata
-                per quel livello; la sola esistenza del documento non completa
-                automaticamente obiettivi o target.
+                Un passaggio conta solo con una prova verificata.
               </p>
             </div>
           </div>
@@ -217,7 +199,7 @@ export function Performance() {
             detail={
               registryStats.objectiveRecords > 0
                 ? `${registryStats.objectiveRecords} obiettivi verificati`
-                : `${registryStats.objectiveDefinitionSources} fonti pertinenti censite · estrazione pending`
+                : `${registryStats.objectiveDefinitionSources} fonti trovate · obiettivi da estrarre`
             }
             state={objectiveState}
           />
@@ -281,10 +263,7 @@ export function Performance() {
           <div>
             <p className="font-display font-bold">Regola di lettura</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Un indicatore territoriale o di contesto può essere informativo,
-              ma non dimostra da solo il raggiungimento di un obiettivo del
-              Comune. Allo stesso modo, una pagina istituzionale OIV documenta
-              il presidio di valutazione, non una specifica validazione annuale.
+              Un indicatore di contesto non dimostra da solo un obiettivo raggiunto.
             </p>
           </div>
           <Link
@@ -303,20 +282,12 @@ export function Performance() {
       <section aria-labelledby="measurement-coverage-heading" className="mb-10">
         <div className="grid gap-6 rounded-2xl border border-card-border bg-muted/20 p-5 md:grid-cols-[0.8fr_1.2fr] md:p-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              Qualità della misurazione
-            </p>
             <h2
               id="measurement-coverage-heading"
               className="mt-1 text-2xl font-display font-bold tracking-tight"
             >
-              Quanto è leggibile il corpus degli indicatori?
+              Quanto sono completi gli indicatori?
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Queste barre riguardano esclusivamente il corpus degli indicatori.
-              La copertura documentale di obiettivi e validazioni è mostrata
-              separatamente nel registro delle fonti.
-            </p>
           </div>
           <div className="space-y-4">
             <CoverageBar
@@ -360,7 +331,7 @@ function MetricCard({
   icon: typeof Gauge;
   value: number;
   label: string;
-  note: string;
+  note?: string;
 }) {
   return (
     <div className="rounded-xl border border-card-border bg-card p-4 shadow-sm">
@@ -375,7 +346,9 @@ function MetricCard({
           <Icon className="h-4 w-4" />
         </div>
       </div>
-      <div className="mt-3 text-xs text-muted-foreground">{note}</div>
+      {note && (
+        <div className="mt-3 text-xs text-muted-foreground">{note}</div>
+      )}
     </div>
   );
 }

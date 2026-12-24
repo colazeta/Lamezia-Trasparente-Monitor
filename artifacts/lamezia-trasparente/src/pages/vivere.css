@@ -77,183 +77,260 @@
 .vl-head > div > div {
   font-size: clamp(0.94rem, 1.35vw, 1.15rem);
 }
-.vl-tools,
-.vl-period,
-.vl-view,
-.vl-filters,
-.vl-filters label,
-.vl-count,
 .vl button,
-.vl-time,
+.vl-tools label,
+.vl-count,
 .vl-tags,
 .vl-category,
 .vl-location,
 .vl-sources,
-.vl-body a,
 .vl-links,
+.vl-body a,
 .vl-notes a,
-.vl-month-head,
-.vl-notes h2,
-.vl-month p {
+.vl-month-head {
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
-.vl-tools,
-.vl-count,
-.vl-month-head {
-  justify-content: space-between;
+
+/* One colour per kind, used only for the rail and the icon. */
+.vl [data-kind] {
+  --kind: var(--link);
 }
+.vl :is([data-kind="Musica"], [data-kind="Teatro"], [data-kind="Cinema"]) {
+  --kind: var(--show);
+}
+.vl :is([data-kind="Libri"], [data-kind="Tradizioni"], [data-kind="Incontri"]) {
+  --kind: var(--coverage-gap);
+}
+.vl :is([data-kind="Natura"], [data-kind="Laboratori"], [data-kind="Sport"]) {
+  --kind: var(--mint);
+}
+
+/* Controls */
 .vl-tools {
-  margin: 1.5rem 0 1rem;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
 }
 .vl-period,
-.vl-view,
-.vl-tags,
-.vl-sources,
-.vl-links,
-.vl-filters {
-  flex-wrap: wrap;
+.vl-kinds,
+.vl-strip {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Room for the focus ring inside the scrolling row. */
+  padding: 4px;
+  margin: -4px;
 }
-.vl-tools button,
+.vl :is(.vl-period, .vl-kinds, .vl-strip)::-webkit-scrollbar {
+  display: none;
+}
+.vl-period button,
+.vl-kinds button,
+.vl-map-toggle,
 .vl-more,
-.vl-empty button,
 .vl-back,
-.vl-venues button {
-  font-weight: 620;
-  font-size: 0.88rem;
+.vl-venue,
+.vl-dates button,
+.vl-links :is(a, button),
+.vl-empty button {
+  flex: none;
+  min-height: 2.6rem;
+  padding: 0.4rem 0.95rem;
+  justify-content: center;
   border: 1px solid var(--line);
   border-radius: 1.6rem;
-  min-height: 2.7rem;
-  padding: 0.45rem 1rem;
-  justify-content: center;
+  background: hsl(var(--background));
+  font-weight: 600;
+  font-size: 0.88rem;
 }
 .vl button:hover,
+.vl-links a:hover,
 .vl-entry summary:hover {
   background: var(--pale);
 }
-.vl-period button[aria-pressed="true"],
-.vl-empty button {
+.vl :is(.vl-period, .vl-map-toggle) button[aria-pressed="true"],
+.vl .vl-map-toggle[aria-pressed="true"],
+.vl .vl-empty button {
   color: hsl(var(--background));
   background: var(--ink);
   border-color: var(--ink);
 }
-.vl-view {
-  padding: 0.24rem;
-  border-radius: 0.9rem;
-  gap: 0;
-  background: var(--pale);
+.vl-kinds button {
+  min-height: 2.35rem;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.84rem;
 }
-.vl-view button {
-  border: 0;
-  min-height: 2.2rem;
-  border-radius: 0.7rem;
-  padding-inline: 0.83rem;
+.vl-kinds svg {
+  color: var(--kind);
+}
+.vl-kinds small {
   color: var(--dim);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
 }
-.vl-view button[aria-pressed="true"] {
-  background: hsl(var(--background));
-  box-shadow: 0 1px 5px hsl(var(--foreground) / 0.11);
-  color: var(--mint);
+.vl .vl-kinds button[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
-.vl-filters {
-  gap: 0.7rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.9rem;
-}
-.vl-filters input[type="search"] {
-  background: none;
-  min-width: 0;
-  flex: 1;
+.vl-find {
+  display: flex;
+  gap: 0.55rem;
 }
 .vl-search,
-.vl-filters select,
-.vl-date {
-  height: 2.8rem;
-  border: 1px solid var(--line);
-  border-radius: 0.7rem;
+.vl-find select {
+  height: 2.75rem;
   min-width: 0;
-  padding: 0 0.8rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
   background: hsl(var(--background));
   color: var(--ink);
 }
-.vl-filters .vl-pick,
-.vl .vl-extra {
-  display: none;
-}
 .vl-search {
   flex: 1;
-  min-width: 11rem;
+}
+.vl-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+}
+.vl .vl-search input:focus-visible {
+  outline: none;
+}
+.vl-search:focus-within {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
 }
 .vl-search svg {
+  flex: none;
   color: var(--dim);
 }
-.vl-filters label {
+
+/* Next three weeks, for small screens. */
+.vl-strip {
+  display: none;
+  scroll-snap-type: x proximity;
+}
+.vl-strip :is(button, label) {
+  position: relative;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  width: 3.55rem;
+  height: 4.35rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  scroll-snap-align: start;
+}
+.vl-strip span {
+  font-size: 0.73rem;
+  color: var(--dim);
+}
+.vl-strip strong {
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.vl-strip label {
+  width: 5rem;
+}
+.vl-strip label input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
   cursor: pointer;
-  min-height: 2.65rem;
-  gap: 0.5rem;
 }
-.vl-filters input[type="checkbox"] {
-  width: 1.05rem;
-  height: 1.05rem;
-  accent-color: var(--mint);
-  margin-left: 0.5rem;
+.vl-strip label:focus-within {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
 }
-.vl-back,
-.vl-more {
-  margin-top: 1.25rem;
-  color: var(--link);
+.vl .vl-strip button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
 }
+.vl-strip button[aria-pressed="true"] :is(span, strong) {
+  color: hsl(var(--background));
+}
+/* One to three marks: how full the day is. */
+.vl-strip i,
+.vl-days button::after {
+  height: 0.24rem;
+  border-radius: 1rem;
+  background: var(--mint);
+}
+.vl-strip i {
+  width: 0;
+  margin-top: 0.15rem;
+}
+.vl-strip [data-busy="1"] i {
+  width: 0.24rem;
+}
+.vl-strip [data-busy="2"] i {
+  width: 0.8rem;
+}
+.vl-strip [data-busy="3"] i {
+  width: 1.6rem;
+}
+.vl .vl-strip button[aria-pressed="true"] i {
+  background: hsl(var(--background));
+}
+
+/* Programme */
 .vl-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(18rem, 27vw, 21rem);
   gap: clamp(2rem, 4vw, 4rem);
-  margin-top: 1.5rem;
+  margin-top: 1.1rem;
+}
+.vl-grid[data-map] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
 }
 .vl-count,
 .vl-notes,
-.vl-sources,
 .vl-map p,
-.vl-month p,
+.vl-vague,
 .vl-warning {
   color: var(--dim);
   font-size: 0.86rem;
 }
 .vl-count {
-  min-height: 1.85rem;
-}
-.vl-count button,
-.vl-links :is(a, button),
-.vl-sources a,
-.vl-notes a {
-  color: var(--link);
-  font-weight: 600;
+  justify-content: space-between;
   min-height: 2rem;
 }
-.vl-count button:hover,
-.vl :where(a, summary, button):hover:is(.vl-body *, .vl-notes *) {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.vl-agenda {
-  outline: none;
+.vl-count button,
+.vl-notes a {
+  min-height: 2rem;
+  color: var(--link);
+  font-weight: 600;
 }
 .vl-group {
-  margin: 1.5rem 0 2.2rem;
+  margin: 0.75rem 0 2rem;
+}
+.vl-group h2 {
+  position: sticky;
+  top: var(--civic-header, 4rem);
+  z-index: 2;
+  padding: 0.6rem 0;
+  background: hsl(var(--background));
+  border-bottom: 1px solid var(--ink);
 }
 .vl-group h2,
 .vl-empty h2 {
-  font-size: clamp(1.15rem, 2vw, 1.48rem);
-  font-weight: 695;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.08rem, 1.6vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.25;
-}
-.vl-group h2 {
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 0.72rem;
 }
 .vl-group h2::first-letter,
 .vl-month-head strong::first-letter {
@@ -264,374 +341,397 @@
 }
 .vl-entry summary {
   display: grid;
-  grid-template-columns: 6.25rem minmax(0, 1fr) 1.5rem;
-  gap: 0.78rem;
-  align-items: start;
-  padding: 1.25rem 0.25rem;
+  grid-template-columns: 5.4rem minmax(0, 1fr) 1.25rem;
+  gap: 0.9rem;
+  padding: 1rem 0.25rem;
   list-style: none;
 }
 .vl-entry summary::-webkit-details-marker {
   display: none;
 }
 .vl-time {
+  display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.1rem;
   font-variant-numeric: tabular-nums;
 }
 .vl-time time {
-  font-weight: 695;
-  font-size: 1.38rem;
+  font-size: 1.28rem;
+  font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 1.14;
+  line-height: 1.2;
+}
+.vl-open .vl-time time {
+  font-size: 1.05rem;
+  line-height: 1.3;
 }
 .vl-time small,
 .vl-location,
-.vl-res {
-  color: var(--dim);
-  font-size: 0.84rem;
-}
 .vl-tags {
-  gap: 0.3rem 0.9rem;
-  font-weight: 600;
-  font-size: 0.78rem;
   color: var(--dim);
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
-.vl-category {
-  color: var(--link);
-  font-weight: 690;
-}
-.vl-category[data-kind="Musica"],
-.vl-category[data-kind="Teatro"] {
-  color: var(--show);
-}
-.vl-category[data-kind="Libri"],
-.vl-category[data-kind="Tradizioni"],
-.vl-tags b,
-.vl-res {
-  color: var(--coverage-gap);
-}
-.vl-category[data-kind="Natura"],
-.vl-category[data-kind="Laboratori"],
-.vl-free {
-  color: var(--mint);
+.vl-info {
+  min-width: 0;
 }
 .vl-info > strong {
   display: block;
-  font-size: clamp(1.07rem, 1.55vw, 1.33rem);
+  font-size: clamp(1.04rem, 1.4vw, 1.18rem);
   font-weight: 660;
-  letter-spacing: -0.032em;
-  line-height: 1.25;
-  margin: 0.28rem 0 0.36rem;
+  letter-spacing: -0.025em;
+  line-height: 1.28;
   overflow-wrap: anywhere;
 }
 .vl-location {
   align-items: flex-start;
   gap: 0.3rem;
+  margin-top: 0.22rem;
+  font-size: 0.87rem;
 }
 .vl-location svg {
-  flex-shrink: 0;
-  margin-top: 0.17rem;
+  flex: none;
+  margin-top: 0.2rem;
 }
-.vl-res {
-  display: block;
-  font-size: 0.79rem;
-  margin-top: 0.25rem;
-  font-weight: 590;
+.vl-tags {
+  flex-wrap: wrap;
+  gap: 0.15rem 0.8rem;
+  margin-top: 0.3rem;
+  font-weight: 560;
+}
+.vl-category {
+  color: var(--kind);
+}
+.vl-free {
+  color: var(--mint);
+}
+.vl-tags b {
+  color: var(--coverage-gap);
+  font-weight: 700;
+}
+.vl-again {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.vl-entry[data-past] .vl-info > strong {
+  color: var(--dim);
 }
 .vl-arrow {
   align-self: center;
   color: var(--dim);
+  transition: transform 0.18s;
 }
 .vl-entry[open] .vl-arrow {
   transform: rotate(180deg);
 }
 .vl-body {
+  margin: 0 0 1.15rem 7.5rem;
   font-size: 0.93rem;
-  margin: 0 0 1.15rem 7.25rem;
   overflow-wrap: anywhere;
 }
 .vl-body p {
   margin-block: 0.35rem;
 }
-.vl-range {
-  margin-top: 1rem;
-  font-weight: 600;
-  color: var(--mint);
+.vl-links,
+.vl-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.7rem 0;
 }
-.vl-links {
-  gap: 0.15rem 1.25rem;
-  margin: 0.5rem 0;
-  font-size: 0.86rem;
+.vl-dates button {
+  min-height: 2.2rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
 }
-.vl-links :is(a, button) {
+.vl .vl-links :is(a, button) {
   min-height: 2.5rem;
+  font-size: 0.85rem;
+}
+.vl-links svg {
+  color: var(--link);
 }
 .vl-sources {
-  border-top: 1px dashed var(--line);
+  flex-wrap: wrap;
   gap: 0.1rem 0.85rem;
   padding-top: 0.45rem;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
   font-size: 0.8rem;
 }
 .vl-sources a {
-  color: var(--dim);
+  min-height: 2rem;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.vl-sources span {
-  font-size: 0.78rem;
-}
 .vl-more {
-  margin-inline: auto;
+  margin: 1.25rem auto 0;
+  color: var(--link);
 }
+.vl-back,
+.vl-venue {
+  margin-top: 1.1rem;
+}
+.vl .vl-venue {
+  margin-top: 0.35rem;
+  border-color: var(--ink);
+}
+
+/* Side column */
 .vl-month,
 .vl-notes,
 .vl-empty {
-  border-radius: 1rem;
   padding: 1.12rem;
   border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.vl-month {
+  margin-top: 0.35rem;
+}
+.vl-month-head {
+  justify-content: space-between;
 }
 .vl-month-head button {
   padding: 0.55rem;
+  border-radius: 50%;
 }
 .vl-days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  margin: 0.7rem 0;
+  margin-top: 0.7rem;
 }
 .vl-days span {
-  text-align: center;
+  padding-bottom: 0.45rem;
   color: var(--dim);
   font-size: 0.78rem;
-  padding-bottom: 0.45rem;
+  text-align: center;
 }
 .vl-days button {
   position: relative;
-  font-size: 0.87rem;
-  font-weight: 555;
   aspect-ratio: 1;
   justify-content: center;
   border-radius: 50%;
+  font-size: 0.87rem;
+  font-weight: 555;
+  font-variant-numeric: tabular-nums;
+}
+.vl-days button::after {
+  position: absolute;
+  bottom: 0.2rem;
+}
+.vl-days button:not([data-busy="0"])::after {
+  content: "";
+  width: 0.24rem;
+}
+.vl-days button[data-busy="2"]::after {
+  width: 0.6rem;
+}
+.vl-days button[data-busy="3"]::after {
+  width: 1.05rem;
 }
 .vl-days button[aria-current="date"] {
-  box-shadow: inset 0 0 0 1px var(--mint);
   color: var(--mint);
+  box-shadow: inset 0 0 0 1px var(--mint);
 }
-.vl-days button[data-events="true"]::after,
-.vl-month i {
-  content: "";
-  display: inline-block;
-  width: 0.32rem;
-  height: 0.32rem;
-  background: var(--mint);
-  border-radius: 50%;
-}
-.vl-days button[data-events="true"]::after {
-  position: absolute;
-  bottom: 0.22rem;
-}
-.vl-days button[aria-pressed="true"] {
-  background: var(--mint);
+.vl .vl-days button[aria-pressed="true"] {
   color: hsl(var(--background));
+  background: var(--ink);
 }
 .vl-days button[aria-pressed="true"]::after {
   background: currentColor;
 }
-.vl-month p {
-  font-size: 0.77rem;
-  justify-content: center;
-}
 .vl-notes {
   margin-top: 1.2rem;
-  background: var(--pale);
+  padding: 0;
   border: 0;
-  line-height: 1.57;
-}
-.vl-notes h2 {
-  font-weight: 650;
-  color: var(--ink);
-  font-size: 0.97rem;
+  line-height: 1.55;
 }
 .vl-notes p,
 .vl-empty p,
 .vl-map p,
 .vl-warning {
-  margin: 0.65rem 0;
+  margin: 0.6rem 0;
 }
-.vl-notes summary,
-.vl-map summary {
-  padding: 0.45rem 0;
+.vl-notes summary {
+  padding: 0.35rem 0;
   color: var(--link);
   font-weight: 600;
 }
 .vl-empty {
   margin-top: 1rem;
 }
-.vl-map {
-  margin-top: 1rem;
+
+/* Map */
+.vl-grid[data-map] .vl-map-slot {
+  position: sticky;
+  top: calc(var(--civic-header, 4rem) + 1rem);
+  scroll-margin-top: calc(var(--civic-header, 4rem) + 0.5rem);
 }
-.vl-pin {
-  background: var(--poster-accent);
+.vl-map-canvas {
+  width: 100%;
+  height: min(68vh, 38rem);
+  min-height: 19rem;
+  border-radius: 1rem;
+  isolation: isolate;
+}
+.vl-pin b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
   border: 2px solid hsl(var(--coverage-text));
-  color: hsl(var(--coverage-text));
-  text-align: center;
-  line-height: 30px;
-  font-weight: 750;
   border-radius: 50%;
-  box-shadow: 0 2px 6px hsl(var(--foreground) / 0.32);
+  background: var(--poster-ink);
+  color: hsl(var(--coverage-text));
+  font: 700 0.86rem/1 var(--app-font-sans);
+  box-shadow: 0 2px 7px hsl(var(--foreground) / 0.32);
 }
-.vl-venues {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-.vl-venues button {
-  text-align: left;
-  font-size: 0.8rem;
-  padding: 0.35rem 0.7rem;
-}
-.vl-map .leaflet-popup-content button {
+.vl-pin.is-vague b {
+  border: 2px dashed var(--poster-ink);
+  background: hsl(var(--coverage-text));
   color: var(--poster-ink);
 }
+.vl-pin.is-active b {
+  border: 2px solid hsl(var(--coverage-text));
+  background: hsl(var(--brand));
+  color: hsl(var(--coverage-text));
+  transform: scale(1.18);
+}
+.vl-pin:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+.vl-zone {
+  fill: var(--poster-ink);
+  fill-opacity: 0.09;
+  stroke: var(--poster-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+@media (min-width: 981px) {
+  .vl-kinds {
+    flex-wrap: wrap;
+  }
+}
 @media (max-width: 980px) {
-  .vl-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+  .vl-strip {
+    display: flex;
+  }
+  .vl-period [data-near] {
+    display: none;
   }
   .vl-month {
     display: none;
   }
-  .vl-filters .vl-pick {
+  .vl-grid,
+  .vl-grid[data-map] {
     display: flex;
+    flex-direction: column;
+    gap: 0;
   }
-  .vl-filters select {
-    max-width: 11rem;
+  .vl-grid aside {
+    display: contents;
   }
-  .vl-period button,
-  .vl-view button {
-    padding-inline: 0.75rem;
+  .vl-map-slot {
+    order: -1;
+  }
+  .vl-grid[data-map] .vl-map-slot {
+    position: static;
+    min-height: 52vh;
+    margin-bottom: 0.75rem;
+  }
+  .vl-map-canvas {
+    height: 52vh;
   }
 }
 @media (max-width: 710px) {
   .vl {
-    padding-block: 1rem 2rem;
+    padding-block: 0.75rem 2rem;
   }
   .vl-head {
-    padding: 1.2rem;
-    min-height: 11.5rem;
+    padding: 1rem 1.1rem;
+    min-height: 8.6rem;
+    border-radius: 1.1rem;
   }
   .vl-head svg {
-    width: 53%;
-    max-height: 44%;
+    width: 56%;
+    max-height: 62%;
   }
   .vl-head h1 {
-    font-size: clamp(1.85rem, 9.5vw, 2.55rem);
+    margin: 0.25rem 0 0.3rem;
+    font-size: clamp(1.8rem, 9vw, 2.4rem);
+    line-height: 1.15;
     white-space: nowrap;
-    line-height: 1.2;
   }
   .vl-head > div > div {
-    max-width: 52%;
-    font-size: 0.85rem;
+    max-width: 48%;
+    font-size: 0.83rem;
   }
   .vl-head p {
-    font-size: 0.66rem;
-  }
-  .vl-tools {
-    margin: 1rem 0 0.65rem;
-  }
-  .vl-period {
-    display: grid;
-    grid-template-columns: 1.28fr 1.16fr 1fr;
-    width: 100%;
-    gap: 0.32rem;
-  }
-  .vl-period button {
-    border-radius: 0.65rem;
-    font-size: 0.8rem;
-    padding: 0.35rem 0.15rem;
-    line-height: 1.25rem;
-  }
-  .vl .vl-extra {
-    display: flex;
-    flex: 1;
-    padding-inline: 0.35rem;
-  }
-  .vl .vl-extra[aria-expanded="true"] {
-    background: var(--pale);
-  }
-  .vl-view {
-    flex: 1.55;
-  }
-  .vl-filters[data-open="false"] > :not(.vl-search) {
-    display: none;
-  }
-  .vl-filters .vl-pick {
-    grid-column: 1/-1;
-  }
-  .vl-filters .vl-pick input {
-    min-width: 0;
-    flex: 1;
+    font-size: 0.64rem;
   }
   .vl-tools {
     gap: 0.6rem;
+    margin-top: 0.85rem;
+    padding-bottom: 0.85rem;
   }
-  .vl-view button {
-    flex: 1;
+  /* The rows run to the edge, so it shows that they scroll. */
+  .vl-period,
+  .vl-strip,
+  .vl-kinds {
+    margin-inline: calc(var(--civic-gutter, 1.25rem) * -1);
+    padding-inline: var(--civic-gutter, 1.25rem);
+    scroll-padding-inline: var(--civic-gutter, 1.25rem);
   }
-  .vl-filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    padding-bottom: 0.65rem;
+  .vl-period button {
+    padding-inline: 0.85rem;
+    font-size: 0.84rem;
   }
-  .vl-filters select,
-  .vl-date,
-  .vl-search {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    padding: 0 0.45rem;
+  .vl-find select {
+    width: 5.6rem;
+  }
+  /* Below 16px iOS zooms into the field. */
+  .vl-search input,
+  .vl-find select {
     font-size: 16px;
   }
-  .vl-search,
-  .vl-date {
-    grid-column: 1/-1;
-  }
-  .vl-grid {
-    margin-top: 0.8rem;
-  }
-  .vl-group {
-    margin: 1rem 0 1.45rem;
+  .vl-map-toggle {
+    padding-inline: 0.85rem;
   }
   .vl-entry summary {
-    grid-template-columns: 3.85rem minmax(0, 1fr) 1.1rem;
-    gap: 0.5rem;
-    padding: 1rem 0;
-  }
-  .vl-body {
-    margin-left: 0;
-    font-size: 0.9rem;
+    grid-template-columns: 3.65rem minmax(0, 1fr) 1.1rem;
+    gap: 0.6rem;
+    padding: 0.9rem 0;
   }
   .vl-time time {
-    font-size: 1.08rem;
+    font-size: 1.1rem;
+  }
+  .vl-open .vl-time time {
+    font-size: 0.95rem;
   }
   .vl-time small {
     font-size: 0.72rem;
     line-height: 1.3;
   }
-  .vl-tags {
-    font-size: 0.72rem;
-    gap: 0.22rem 0.55rem;
+  .vl-body {
+    margin-left: 0;
   }
-  .vl-location,
-  .vl-res {
-    font-size: 0.78rem;
+  .vl-dates {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(var(--civic-gutter, 1.25rem) * -1);
+    padding: 4px var(--civic-gutter, 1.25rem);
   }
-  .vl-links {
-    gap: 0.15rem 0.8rem;
+  .vl .vl-links :is(a, button) {
+    padding-inline: 0.8rem;
   }
-  .vl-count {
-    font-size: 0.8rem;
-    flex-wrap: wrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-arrow {
+    transition: none;
   }
 }

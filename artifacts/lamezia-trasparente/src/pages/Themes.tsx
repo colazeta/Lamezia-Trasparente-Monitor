@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { CivicDirectory } from "@/components/layout/CivicDirectory";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import {
   atlasUrl,
   civicKinds,
@@ -624,8 +625,8 @@ function Explorer({
         ))}
       </div>
       <p className="ct-note">
-        Seleziona una fase per filtrare. Ogni riferimento conta una volta, anche
-        se cita più luoghi. La fase riguarda il singolo atto o lotto.
+        Ogni riferimento conta una volta. La fase riguarda il singolo atto o
+        lotto.
       </p>
       <div className="ct-overview">
         <Ranking
@@ -826,7 +827,7 @@ function EditorialFallback() {
         </Link>
       </p>
       {isLoading ? (
-        <p role="status">Caricamento dei temi…</p>
+        <ListSkeleton label="Caricamento dei temi…" />
       ) : available && themes.length ? (
         <div
           data-tour="themes-list"
@@ -929,7 +930,7 @@ export function Themes() {
       ) : isError ? (
         <EditorialFallback />
       ) : (
-        <p role="status">Caricamento dei riferimenti…</p>
+        <ListSkeleton label="Caricamento dei riferimenti…" />
       )}
     </CivicDirectory>
   );

@@ -25,9 +25,9 @@ test("complete registered inventory and traceable non-exclusive street-area asse
   assert.equal(index.coverage.roads, 1078);
   assert.equal(index.coverage.otherRoadProfiles, 17);
   assert.ok(!Object.hasOwn(index.resolution, "area:sp-73"));
-  assert.equal(index.coverage.linkedOdonyms, 295);
-  assert.equal(index.coverage.sourceAssertions, 337);
-  assert.equal(index.coverage.linkedRoads, 283);
+  assert.equal(index.coverage.linkedOdonyms, 335);
+  assert.equal(index.coverage.sourceAssertions, 383);
+  assert.equal(index.coverage.linkedRoads, 323);
   assert.equal(
     index.associations.filter((a) => a.method === "anncsu-locality").length,
     20,
@@ -95,7 +95,7 @@ test("homonyms, historical cadastral sources and multiple references stay distin
   assert.ok(links.every((a) => a.extent === "undetermined"));
   assert.equal(places["anncsu:1245818"].parentId, undefined);
   assert.ok(index.coverage.uniquePairs < index.coverage.sourceAssertions);
-  assert.equal(index.coverage.documentedLocalityRoads, 279);
+  assert.equal(index.coverage.documentedLocalityRoads, 319);
   assert.throws(
     () =>
       buildStreetAreaIndex({
@@ -135,13 +135,13 @@ test("the pinned spatial edition reconciles without changing administrative atte
       c.referenceOnlyRoads,
       c.noContextRoads,
     ],
-    [52, 231, 644, 90, 61],
+    [92, 231, 644, 63, 48],
   );
   assert.equal(c.linkedRoads, c.documentedRoads + c.spatialOnlyRoads);
   assert.equal(c.unresolvedRoads + c.linkedRoads, c.roads);
   assert.equal(c.spatialRoads, c.bothRoads + c.spatialOnlyRoads);
-  assert.equal(c.sourceAssertions, 3174);
-  assert.equal(c.uniquePairs, 3144);
+  assert.equal(c.sourceAssertions, 3220);
+  assert.equal(c.uniquePairs, 3187);
   assert.equal(index.spatial?.audit.excludedFlagged, 345);
   assert.equal(index.spatial?.audit.accesses, 22757);
   assert.ok(!("relations" in index.spatial!));

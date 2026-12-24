@@ -87,10 +87,8 @@ export function PareriVigilanza() {
           Pareri degli Organi di Vigilanza
         </h1>
         <p className="mt-3 text-muted-foreground text-lg max-w-3xl">
-          I pareri e gli atti di controllo emessi dagli organi di vigilanza sul
-          Comune di Lamezia Terme — Collegio dei Revisori dei Conti, OIV /
-          Nucleo di Valutazione, Corte dei Conti e ANAC. Un punto unico,
-          consultabile e trasparente.
+          Pareri e atti di controllo sul Comune: Collegio dei Revisori, OIV /
+          Nucleo di Valutazione, Corte dei Conti e ANAC.
         </p>
       </div>
 

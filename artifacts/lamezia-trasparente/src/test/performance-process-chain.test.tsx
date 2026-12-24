@@ -37,7 +37,7 @@ describe("performance 2024 process chain", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "Dove siamo nella catena di rendicontazione",
+        name: "A che punto è il ciclo 2024",
       }),
     ).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Catena Performance 2024" })).toBeInTheDocument();
@@ -46,7 +46,6 @@ describe("performance 2024 process chain", () => {
     expect(screen.getAllByText("PDF · pagina verificata")).toHaveLength(2);
     expect(screen.getAllByText("Registro ufficiale · metadati")).toHaveLength(2);
     expect(screen.getAllByText("Documento da acquisire")).toHaveLength(3);
-    expect(screen.getAllByText("Nessun link verificato")).toHaveLength(3);
     expect(screen.getByText(/pendente non equivale a un esito negativo/i)).toBeInTheDocument();
   });
 

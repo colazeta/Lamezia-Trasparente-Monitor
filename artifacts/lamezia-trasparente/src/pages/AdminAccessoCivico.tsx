@@ -677,7 +677,7 @@ function RequestRow({
     >
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <Badge
-          variant="outline"
+          variant="status"
           className={`gap-1 text-[10px] ${meta.className}`}
         >
           <StatoIcon className="h-3 w-3" />
@@ -689,7 +689,7 @@ function RequestRow({
         {request.origine === "registro-ufficiale" ? (
           <>
             <Badge
-              variant="outline"
+              variant="status"
               className="gap-1 border-brand/40 bg-brand/10 text-[10px] text-brand"
               data-testid={`badge-origine-${request.id}`}
             >

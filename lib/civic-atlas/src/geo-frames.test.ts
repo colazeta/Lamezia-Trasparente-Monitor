@@ -131,6 +131,23 @@ test("public landmarks have traceable generalised frames and retain the document
     );
   }
   assert.equal(objects.size, ids.length);
+  for (const id of [
+    "edificio:abbazia-santa-maria",
+    "edificio:san-domenico",
+    "edificio:chiostro-san-domenico",
+    "edificio:museo-archeologico",
+    "edificio:palazzo-nicotera",
+    "edificio:casa-libro-antico",
+    "edificio:ex-zuccherificio",
+  ]) {
+    const place = get(id);
+    assert.equal(place.precision, "inquadratura", id);
+    assert.match(
+      place.frameSource!,
+      /OpenStreetMap contributors.*ODbL.*lettura 2026-12-22$/,
+    );
+    assert.equal(place.lat, undefined);
+  }
   assert.match(get("anncsu:1245169").frameSource!, /Grandinetti di Nicastro/);
   assert.match(get("anncsu:1246056").frameSource!, /Grandinetti di Sambiase/);
   assert.notDeepEqual(

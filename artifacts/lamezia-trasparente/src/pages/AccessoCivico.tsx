@@ -583,9 +583,8 @@ function GeneratorSection({
           </pre>
         </div>
         <p className="foia-warning">
-          Verifica destinatario, riferimenti normativi, estremi dell'atto,
-          recapiti, dati personali e allegati. La bozza è informativa e non
-          sostituisce una verifica legale o amministrativa sul caso concreto.
+          Controlla destinatario, norme, atto, recapiti e allegati. La bozza non
+          sostituisce una verifica legale o amministrativa.
         </p>
         <button
           type="button"

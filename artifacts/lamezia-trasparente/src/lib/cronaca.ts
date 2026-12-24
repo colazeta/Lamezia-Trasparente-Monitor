@@ -6,10 +6,14 @@ import {
 } from "@workspace/publication-standardisation/ltceds";
 import catalogo from "@/data/cronacaCatalogo.json";
 import edizione from "@/data/cronaca.json";
+import elencoFasi from "@/data/cronacaFasi.json";
 
 export const voci = catalogo.voci;
 export const famiglie = [...new Set(voci.map((v) => v.famiglia))];
 const perCodice = new Map(voci.map((v) => [v.codice, v]));
+// What the press reported afterwards. Never a judgement on the people involved.
+export const fasi = elencoFasi;
+const perFase = new Map(fasi.map((f) => [f.id, f]));
 export const testate: Record<string, string> = {
   "www.ansa.it": "ANSA",
   "calabria7.news": "Calabria7",
@@ -63,6 +67,7 @@ const fonte = z
 const scheda = z
   .object({
     codici: z.array(z.string().refine((c) => perCodice.has(c))).min(1),
+    fase: z.string().refine((f) => perFase.has(f)).optional(),
     evento: z
       .object({
         event_id: z.string().uuid(),
@@ -109,10 +114,11 @@ const scheda = z
       .strict(),
   })
   .strict()
-  .refine(({ evento: e, codici }) => {
+  .refine(({ evento: e, codici, fase }) => {
     const { start, end, precision } = e.temporal;
     const updated = e.updated_at.slice(0, 10);
     return (
+      (!fase || !!e.procedural_summary) &&
       start >= "2025-01-01" &&
       (end ?? start) <= updated &&
       (precision === "exact_date" ? end === undefined : !!end && end > start) &&
@@ -156,8 +162,9 @@ export function leggiArchivio(input: unknown) {
     }
   }
   return result.data.schede
-    .map(({ evento, codici }) => ({
+    .map(({ evento, codici, fase }) => ({
       ...evento,
+      fase: fase ? perFase.get(fase) : undefined,
       luogo: localizza(evento.event_id),
       tipi: codici.map((key) => perCodice.get(key)!),
       sources: evento.sources
@@ -211,11 +218,18 @@ function normalizza(s: string) {
     .replace(/\p{M}/gu, "")
     .replace(/[’']/g, " ");
 }
-export const vuoti = { q: "", mese: "", famiglia: "", tipo: "", fonte: "", luogo: "" };
+export const vuoti = { q: "", mese: "", famiglia: "", tipo: "", fonte: "", luogo: "", sviluppi: "" };
+// "noti" and "nessuno" sit beside the single phases in the same filter.
+function sviluppo(e: Episodio, scelta: string) {
+  if (scelta === "noti") return !!e.procedural_summary;
+  if (scelta === "nessuno") return !e.procedural_summary;
+  return e.fase?.id === scelta;
+}
 export function filtra(items: Episodio[], f: typeof vuoti) {
   const query = normalizza(f.q).trim().split(/\s+/);
   return items.filter((e) => {
     if (f.luogo && f.luogo !== e.luogo.id) return false;
+    if (f.sviluppi && !sviluppo(e, f.sviluppi)) return false;
     if (f.mese && (f.mese.length === 4 ? annoDelFatto(e) : periodo(e)) !== f.mese)
       return false;
     if (f.fonte && !e.sources.some((s) => s.testata === f.fonte)) return false;
@@ -233,6 +247,7 @@ export function filtra(items: Episodio[], f: typeof vuoti) {
         e.luogo.nome,
         e.summary,
         e.procedural_summary,
+        e.fase?.nome,
         ...e.tipi.flatMap((v) => [v.codice, v.tipologia, v.famiglia]),
         ...e.sources.map((s) => s.testata),
       ].join(" "),

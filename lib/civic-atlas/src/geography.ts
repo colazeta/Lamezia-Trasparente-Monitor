@@ -302,6 +302,7 @@ for (const [code, [label, parent, bounds]] of Object.entries(odonyms)) {
   });
   // Identical place names already have a primary località entry.
   if (type === "localita" && byName.has(name.slice(9))) continue;
+  if (type === "vico") alias(id, displayName(id, label), "alta");
   alias(id, name, "alta");
   if (type === "rione") {
     for (const prefix of ["rione di", "quartiere", "quartiere di"])

@@ -195,7 +195,7 @@ export const related = (id: string) =>
 export function exportText(s: Selection) {
   const d = details(s);
   const source =
-    "ISTAT, ANNCSU, Agenzia delle Entrate - OMI, AgID · CC BY 4.0 · Lamezia Trasparente";
+    "ISTAT, ANNCSU, Agenzia delle Entrate - OMI, AgID · CC BY 4.0 · a Lumera";
   return csvFile([
     [
       "livello",
@@ -238,7 +238,7 @@ export function exportGeo(s: Selection) {
   return JSON.stringify({
     type: "FeatureCollection",
     attribution:
-      "ISTAT, ANNCSU, Agenzia delle Entrate - OMI e Catasto via AgID · CC BY 4.0 · Lamezia Trasparente",
+      "ISTAT, ANNCSU, Agenzia delle Entrate - OMI e Catasto via AgID · CC BY 4.0 · a Lumera",
     features: d.ids.map((id) => ({
       type: "Feature",
       geometry: (d.bySheet ? sheets : sections)[id].geometry,

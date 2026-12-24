@@ -1,0 +1,90 @@
+{
+  "schema_version": "norme-indice.v1",
+  "voci": [
+    {
+      "norma": "tari",
+      "titolo": "Regolamento TARI",
+      "atto": "cp-36-2021",
+      "organo": "commissario",
+      "numero": "36",
+      "data": "2021-03-25",
+      "albo_id": null,
+      "versione": "2021",
+      "articoli": []
+    },
+    {
+      "norma": "tari",
+      "titolo": "Regolamento TARI",
+      "atto": "cc-33-2022",
+      "organo": "consiglio",
+      "numero": "33",
+      "data": "2022-05-31",
+      "albo_id": null,
+      "versione": "2022",
+      "articoli": [
+        "7",
+        "24",
+        "25",
+        "35"
+      ]
+    },
+    {
+      "norma": "tari",
+      "titolo": "Regolamento TARI",
+      "atto": "cc-17-2023",
+      "organo": "consiglio",
+      "numero": "17",
+      "data": "2023-06-10",
+      "albo_id": null,
+      "versione": null,
+      "articoli": []
+    },
+    {
+      "norma": "tari",
+      "titolo": "Regolamento TARI",
+      "atto": "cc-16-2024",
+      "organo": "consiglio",
+      "numero": "16",
+      "data": "2024-07-18",
+      "albo_id": null,
+      "versione": "2024",
+      "articoli": [
+        "23",
+        "25",
+        "26",
+        "35",
+        "allegato-1"
+      ]
+    },
+    {
+      "norma": "tari",
+      "titolo": "Regolamento TARI",
+      "atto": "cc-16-2025",
+      "organo": "consiglio",
+      "numero": "16",
+      "data": "2025-04-09",
+      "albo_id": null,
+      "versione": "2025",
+      "articoli": [
+        "23"
+      ]
+    },
+    {
+      "norma": "tari",
+      "titolo": "Regolamento TARI",
+      "atto": "cc-62-2026",
+      "organo": "consiglio",
+      "numero": "62",
+      "data": "2026-07-21",
+      "albo_id": "albo-2026-2503",
+      "versione": "2026",
+      "articoli": [
+        "21",
+        "23",
+        "25",
+        "30",
+        "35"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import { ArrowLeft, Bookmark, ChevronRight, RefreshCw, Search } from "lucide-react";
+import { ListSkeleton } from "../../components/layout/LoadingSkeleton";
 import { withPublicBasePath } from "../../lib/publicBasePath";
 import type { ProvaFattuale } from "../../lib/presidi/fatto";
 import { configuredApiBaseUrl } from "../../lib/apiBaseUrl";
@@ -85,7 +86,7 @@ export function Registro() {
     () => raggruppa([...(edizione?.p?.voci ?? []), ...(edizione?.s?.voci ?? [])]),
     [edizione],
   );
-  if (!edizione) return <p aria-live="polite">Caricamento delle verifiche…</p>;
+  if (!edizione) return <ListSkeleton label="Caricamento delle verifiche…" />;
   const { p, s } = edizione;
   const date =
     p && s && p.data === s.data

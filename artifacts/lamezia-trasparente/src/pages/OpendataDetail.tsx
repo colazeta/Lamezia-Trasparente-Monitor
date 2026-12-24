@@ -112,13 +112,13 @@ export function OpendataDetail() {
           <div className="mb-6">
             <div className="mb-3 flex flex-wrap items-center gap-1.5">
               {dataset.category ? (
-                <Badge variant="brand" className="shadow-none">
+                <Badge variant="outline">
                   <Layers className="mr-1 h-3 w-3" />
                   {dataset.category}
                 </Badge>
               ) : null}
               {dataset.theme ? (
-                <Badge variant="outline" className="shadow-none">
+                <Badge variant="outline">
                   <Tag className="mr-1 h-3 w-3" />
                   {dataset.theme}
                 </Badge>
@@ -245,7 +245,7 @@ function ResourceItem({ resource }: { resource: OpendataResource }) {
               </Badge>
             ) : null}
             {resource.tabular ? (
-              <Badge variant="brand" className="text-[10px] shadow-none">
+              <Badge variant="outline">
                 Anteprima disponibile
               </Badge>
             ) : null}

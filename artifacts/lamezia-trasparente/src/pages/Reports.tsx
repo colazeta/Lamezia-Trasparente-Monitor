@@ -308,9 +308,8 @@ export function Reports() {
                 Una segnalazione non dimostra irregolarità.
               </p>
               <p>
-                Una segnalazione non sostituisce una richiesta di accesso
-                civico. Il progetto non protocolla istanze. Per le comunicazioni
-                formali rivolgiti alle autorità competenti.
+                Non sostituisce l’accesso civico e non viene protocollata. Per le
+                comunicazioni formali rivolgiti alle autorità competenti.
               </p>
               <RelatedLinks />
             </aside>

@@ -56,7 +56,7 @@ const STATUS_BADGE: Record<ConfiscatedAssetStatus, string> = {
 function StatusBadge({ status }: { status: ConfiscatedAssetStatus }) {
   return (
     <Badge
-      variant="outline"
+      variant="status"
       className={`text-[10px] ${STATUS_BADGE[status]}`}
       data-testid={`badge-status-${status}`}
     >
@@ -156,35 +156,25 @@ export function BeniConfiscati() {
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="mb-8 max-w-3xl space-y-3">
-        <div className="flex items-center gap-2 text-brand">
-          <ShieldOff className="h-5 w-5" />
-          <span className="font-mono text-xs uppercase tracking-wider">
-            Legalità e riuso sociale
-          </span>
-        </div>
         <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
           Beni confiscati alle mafie
         </h1>
         <p className="text-muted-foreground">
-          Un censimento progressivo dei beni immobili sequestrati e confiscati
-          alla criminalità organizzata sul territorio di Lamezia Terme. Le
-          schede separano ciò che è documentato, ciò che resta da verificare e
-          ciò che può essere pubblicato come posizione cartografica.
+          Immobili sequestrati e confiscati alla criminalità organizzata. Censimento
+          in corso.
         </p>
-        <CivicMonitorReturn percorso="riuso" context="Le schede sui beni confiscati alimentano la memoria civica del Monitor e possono collegarsi ad atti, requisiti di legalità e fonti pubbliche." />
+        <CivicMonitorReturn percorso="riuso" />
       </div>
 
       <DocumentedConfiscatedAssetsRegistry />
 
       <div className="mb-5 max-w-3xl space-y-2">
         <h2 className="font-display text-2xl font-bold tracking-tight">
-          Layer cartografico verificato
+          Sulla mappa
         </h2>
         <p className="text-sm leading-6 text-muted-foreground">
-          La mappa e i conteggi sottostanti includono soltanto record con una
-          localizzazione puntuale ammessa dalla politica di pubblicazione. Le
-          schede documentali prive di coordinate verificate restano visibili
-          sopra, ma non diventano punti stimati.
+          Solo i beni con una posizione verificata. Gli altri sono nelle schede qui
+          sopra.
         </p>
       </div>
 

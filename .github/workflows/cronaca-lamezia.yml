@@ -35,6 +35,9 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Controlla i feed e conserva solo gli indici di ricerca
         run: python3 scripts/cronaca/registro.py --indice > "$RUNNER_TEMP/indice.json"
+      - name: Riassume quante notizie attendono una lettura
+        if: always()
+        run: python3 scripts/cronaca/redazione.py riepilogo --feed "$RUNNER_TEMP/indice.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Conserva anche gli esiti di copertura parziale
         if: always()
         uses: actions/upload-artifact@v4
@@ -71,6 +74,9 @@ jobs:
             mkdir -p "$RUNNER_TEMP/archivi"
             python3 scripts/cronaca/lametino.py --out "$RUNNER_TEMP/archivi/lametino.json"
           fi
+      - name: Riassume copertura e notizie in attesa
+        if: always()
+        run: python3 scripts/cronaca/redazione.py riepilogo --archivi "$RUNNER_TEMP/archivi" >> "$GITHUB_STEP_SUMMARY"
       - name: Conserva copertura e indice minimizzato anche con fonti parziali
         if: always()
         uses: actions/upload-artifact@v4

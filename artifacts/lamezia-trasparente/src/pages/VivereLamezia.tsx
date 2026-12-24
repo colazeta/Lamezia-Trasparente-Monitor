@@ -1,21 +1,20 @@
 import { ArchivePlaces } from "@/components/ArchivePlaces";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import {
-  ArrowUpRight,
   CalendarDays,
   CalendarPlus,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Clock3,
   ExternalLink,
-  List,
   Map as MapIcon,
   MapPin,
   Navigation,
+  Repeat,
   Search,
-  SlidersHorizontal,
+  Ticket,
   X,
   type LucideIcon,
   Music2,
@@ -31,6 +30,7 @@ import {
 } from "lucide-react";
 import {
   addDays,
+  approximate,
   areas,
   available,
   calendarFile,
@@ -38,11 +38,14 @@ import {
   changes,
   costLabels,
   dateWindow,
+  directionsTo,
   ended,
   endsOn,
   events,
+  foldRepeats,
   inRome,
   initial,
+  lasting,
   lastEdition,
   localDate,
   periods,
@@ -52,6 +55,7 @@ import {
   type Appointment,
   type Filters,
   type Period,
+  type Row,
 } from "@/lib/vivere";
 import "./vivere.css";
 
@@ -151,17 +155,75 @@ function Masthead() {
   );
 }
 
-function Month({
-  today,
-  day,
-  pool,
-  choose,
-}: {
+/** How full a day is, without counting what stays open for weeks. */
+const busy = (pool: Appointment[], date: string) => {
+  const n = pool.filter(
+    (e) => !lasting(e) && e.start.slice(0, 10) === date,
+  ).length;
+  return n > 5 ? 3 : n > 2 ? 2 : n > 0 ? 1 : 0;
+};
+const onDay = (pool: Appointment[], date: string) =>
+  pool.filter((e) => e.start.slice(0, 10) <= date && endsOn(e) >= date).length;
+
+interface DayPicker {
   today: string;
   day: string;
   pool: Appointment[];
   choose: (iso: string) => void;
-}) {
+}
+
+function Days({ today, day, pool, choose }: DayPicker) {
+  return (
+    <div className="vl-strip" role="group" aria-label="Scegli il giorno">
+      {Array.from({ length: 21 }, (_, i) => {
+        const date = addDays(today, i);
+        const name =
+          i === 0
+            ? "Oggi"
+            : i === 1
+              ? "Domani"
+              : localDate(date, { weekday: "short" });
+        return (
+          <button
+            key={date}
+            aria-pressed={day === date}
+            aria-label={
+              localDate(date, {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+              }) +
+              ", " +
+              label(onDay(pool, date))
+            }
+            data-busy={busy(pool, date)}
+            onClick={() => choose(day === date ? "" : date)}
+          >
+            <span>{name}</span>
+            <strong>{Number(date.slice(8))}</strong>
+            <i />
+          </button>
+        );
+      })}
+      <label>
+        <span>Altra data</span>
+        <CalendarDays size={18} aria-hidden />
+        <input
+          aria-label="Scegli una data"
+          type="date"
+          min="1900-01-01"
+          max="2099-12-31"
+          value={day}
+          onChange={(e) => {
+            if (e.target.validity.valid) choose(e.target.value);
+          }}
+        />
+      </label>
+    </div>
+  );
+}
+
+function Month({ today, day, pool, choose }: DayPicker) {
   const [first, setFirst] = useState(() => (day || today).slice(0, 7) + "-01");
   useEffect(() => {
     setFirst((day || today).slice(0, 7) + "-01");
@@ -192,87 +254,112 @@ function Month({
         ))}
         {Array.from({ length: count }, (_, i) => {
           const date = addDays(first, i);
-          const n = pool.filter(
-            (e) => e.start.slice(0, 10) <= date && endsOn(e) >= date,
-          ).length;
           return (
             <button
               aria-pressed={day === date}
               aria-current={date === today ? "date" : undefined}
-              aria-label={localDate(date) + ", " + label(n)}
+              aria-label={localDate(date) + ", " + label(onDay(pool, date))}
               key={date}
-              data-events={n > 0}
-              onClick={() => choose(date)}
+              data-busy={busy(pool, date)}
+              onClick={() => choose(day === date ? "" : date)}
             >
               {i + 1}
             </button>
           );
         })}
       </div>
-      <p>
-        <i /> Date con appuntamenti
-      </p>
     </div>
+  );
+}
+
+function When({ e, now }: { e: Appointment; now: string }) {
+  const start = e.start.slice(0, 10);
+  if (lasting(e)) {
+    const open = start <= now.slice(0, 10);
+    return (
+      <span className="vl-time">
+        <small>{open ? "fino al" : "dal"}</small>
+        <time dateTime={open ? endsOn(e) : start}>
+          {shortDate(open ? endsOn(e) : start)}
+        </time>
+      </span>
+    );
+  }
+  return (
+    <span className="vl-time">
+      {e.start.includes("T") ? (
+        <>
+          <time dateTime={e.start}>{e.start.slice(11)}</time>
+          {e.end && <small>fino alle {e.end.slice(11)}</small>}
+        </>
+      ) : (
+        <small>Ora da confermare</small>
+      )}
+    </span>
   );
 }
 
 function Entry({
   e,
+  others,
   now,
   solo,
+  choose,
+  locate,
 }: {
   e: Appointment;
+  others: Appointment[];
   now: string;
   solo: boolean;
+  choose: (iso: string) => void;
+  locate: (venue: string) => void;
 }) {
   const place = places[e.place];
   const Icon = symbols[e.category] ?? CalendarDays;
   const timed = e.start.includes("T");
   const past = ended(e, now);
-  const directions =
-    place.point?.join(",") ??
-    [place.name, place.address, "Lamezia Terme"].filter(Boolean).join(", ");
   const access = e.status && changes[e.status];
   const live = e.start <= now && timed && e.end && e.end > now && available(e);
   return (
-    <details className="vl-entry" open={solo || undefined}>
+    <details
+      className="vl-entry"
+      data-kind={e.category}
+      data-past={past || undefined}
+      open={solo || undefined}
+    >
       <summary>
-        <span className="vl-time">
-          {timed ? (
-            <>
-              <time dateTime={e.start}>{e.start.slice(11)}</time>
-              {e.end && <small>fino alle {e.end.slice(11)}</small>}
-            </>
-          ) : (
-            <small>Più giorni</small>
-          )}
-        </span>
+        <When e={e} now={now} />
         <span className="vl-info">
-          <span className="vl-tags">
-            <span className="vl-category" data-kind={e.category}>
-              <Icon size={14} aria-hidden />
-              {e.category}
-            </span>
-            {e.cost === "free" && <span className="vl-free">Gratuito</span>}
-            {e.family && <span>Famiglie</span>}
-            {access && <b>{access}</b>}
-            {past ? (
-              <span>Passato</span>
-            ) : live ? (
-              <b>In corso</b>
-            ) : (
-              timed &&
-              e.start < now &&
-              available(e) && <span>Inizio trascorso</span>
-            )}
-          </span>
           <strong>{e.title}</strong>
           <span className="vl-location">
             <MapPin size={14} aria-hidden />
             {place.name}
             {!place.name.includes(place.area) && " · " + place.area}
           </span>
-          {e.reservation && <span className="vl-res">{e.reservation}</span>}
+          <span className="vl-tags">
+            <span className="vl-category">
+              <Icon size={14} aria-hidden />
+              {e.category}
+            </span>
+            {live && <b>In corso</b>}
+            {access && <b>{access}</b>}
+            {past ? (
+              <span>Passato</span>
+            ) : (
+              !live &&
+              timed &&
+              e.start < now &&
+              available(e) && <span>Inizio trascorso</span>
+            )}
+            {e.cost === "free" && <span className="vl-free">Gratuito</span>}
+            {e.family && <span>Famiglie</span>}
+            {e.reservation && <span>{e.reservation}</span>}
+            {others.length > 0 && (
+              <span className="vl-again">
+                <Repeat size={13} aria-hidden /> altre {others.length} date
+              </span>
+            )}
+          </span>
         </span>
         <ChevronDown className="vl-arrow" size={18} aria-hidden />
       </summary>
@@ -283,12 +370,27 @@ function Entry({
           {place.address && place.address + " · "}
           {costLabels[e.cost]}
         </p>
+        {others.length > 0 && (
+          <div className="vl-dates" role="group" aria-label="Altre date">
+            {others.map((o) => (
+              <button key={o.id} onClick={() => choose(o.start.slice(0, 10))}>
+                {localDate(o.start, {
+                  weekday: "short",
+                  day: "numeric",
+                  month: "short",
+                })}
+                {o.start.slice(11) !== e.start.slice(11) &&
+                  " · " + o.start.slice(11)}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="vl-links">
           {available(e) && !past && e.status !== "soldout" && (
             <>
               {e.booking && (
                 <a href={e.booking} target="_blank" rel="noopener noreferrer">
-                  Biglietti <ArrowUpRight size={15} />
+                  <Ticket size={16} aria-hidden /> Biglietti
                 </a>
               )}
               {e.reservation && !e.booking && (
@@ -297,30 +399,37 @@ function Entry({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Info per prenotare <ArrowUpRight size={15} />
+                  <Ticket size={16} aria-hidden /> Come prenotare
                 </a>
               )}
-              <button onClick={() => exportEvent(e)}>
-                <CalendarPlus size={16} /> Aggiungi al calendario
+              <button
+                aria-label="Aggiungi al calendario"
+                onClick={() => exportEvent(e)}
+              >
+                <CalendarPlus size={16} aria-hidden /> Calendario
               </button>
             </>
           )}
           <a
-            href={
-              "https://www.google.com/maps/dir/?api=1&destination=" +
-              encodeURIComponent(directions)
-            }
+            href={directionsTo(place)}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Navigation size={15} /> Come arrivare
+            <Navigation size={16} aria-hidden /> Come arrivare
           </a>
-          {!solo && (
-            <Link href={path + "?evento=" + e.id}>
-              Apri scheda <ArrowUpRight size={15} />
-            </Link>
+          {place.point && (
+            <button onClick={() => locate(e.place)}>
+              <MapIcon size={16} aria-hidden /> Sulla mappa
+            </button>
           )}
         </div>
+        {approximate(place) && (
+          <p className="vl-vague">
+            {place.precision === "zona"
+              ? "Sulla mappa è segnata la zona, non l’ingresso."
+              : "Sulla mappa è segnata la via, non il civico."}
+          </p>
+        )}
         <div className="vl-sources">
           {solo && (
             <ArchivePlaces
@@ -335,6 +444,7 @@ function Entry({
               <ExternalLink size={13} aria-hidden />
             </a>
           ))}
+          {!solo && <Link href={path + "?evento=" + e.id}>Apri scheda</Link>}
           <span>Verifica del {localDate(e.checked)}</span>
         </div>
       </div>
@@ -349,19 +459,31 @@ export function VivereLamezia() {
   const singleId = new URLSearchParams(useSearch()).get("evento");
   const one = events.find((e) => e.id === singleId);
   const [filters, setFilters] = useState(initial);
-  const [more, setMore] = useState(false);
   const [map, setMap] = useState(false);
   const [limit, setLimit] = useState(15);
-  const resultRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const wanted = useRef(false);
   const change = (patch: Partial<Filters>) => {
     setLimit(15);
     setFilters((s) => ({ ...s, ...patch }));
   };
   const reset = () => {
     change(initial);
-    setMap(false);
     if (singleId) navigate(path);
   };
+  const choose = (day: string) => change({ day, period: "next" });
+  const locate = (venue: string) => {
+    wanted.current = true;
+    setMap(true);
+    if (!singleId) change({ venue });
+  };
+  // On a phone the map opens above the list. On a wide screen it is beside it.
+  useEffect(() => {
+    if (!map || !wanted.current) return;
+    wanted.current = false;
+    const wide = window.matchMedia?.("(min-width: 981px)").matches;
+    mapRef.current?.scrollIntoView?.({ block: wide ? "nearest" : "start" });
+  }, [map, filters.venue]);
   const items = singleId
     ? one
       ? [one]
@@ -373,18 +495,30 @@ export function VivereLamezia() {
     now,
     true,
   );
+  // The map and the category counts ignore their own filter.
+  const mapped = useMemo(
+    () =>
+      singleId
+        ? events.filter((e) => e.id === singleId)
+        : selectEvents(events, { ...filters, venue: "" }, now),
+    [filters, now, singleId],
+  );
+  const kinds = selectEvents(events, { ...filters, category: "" }, now);
   const [lo, hi] = dateWindow(filters.period, today, filters.day);
-  const grouped = new Map<string, Appointment[]>();
-  for (const e of items.slice(0, limit)) {
-    const key =
-      e.end && endsOn(e) !== e.start.slice(0, 10)
-        ? "range"
-        : e.start.slice(0, 10);
-    const list = grouped.get(key) ?? [];
-    list.push(e);
-    grouped.set(key, list);
+  const folding =
+    !singleId &&
+    !filters.day &&
+    (filters.period === "next" || filters.period === "month");
+  const rows: Row[] = folding
+    ? foldRepeats(items)
+    : items.map((event) => ({ event, others: [] }));
+  const open = rows.filter((r) => lasting(r.event));
+  const dated = rows.filter((r) => !lasting(r.event));
+  const grouped = new Map<string, Row[]>();
+  for (const r of dated.slice(0, limit)) {
+    const key = r.event.start.slice(0, 10);
+    grouped.set(key, [...(grouped.get(key) ?? []), r]);
   }
-  const choose = (day: string) => change({ day, period: "next" });
   const partial =
     filters.area ||
     filters.query ||
@@ -394,6 +528,24 @@ export function VivereLamezia() {
     filters.free ||
     filters.day ||
     filters.period !== "next";
+  const entry = ({ event, others }: Row) => (
+    <Entry
+      key={event.id}
+      e={event}
+      others={others}
+      now={now}
+      solo={!!singleId}
+      choose={choose}
+      locate={locate}
+    />
+  );
+  const lastingBlock = open.length > 0 && (
+    <section key="range" className="vl-group vl-open">
+      <h2>Aperte più giorni</h2>
+      {open.map(entry)}
+    </section>
+  );
+  const groups = [...grouped];
   return (
     <div className="vl civic-wrap">
       <Masthead />
@@ -405,48 +557,26 @@ export function VivereLamezia() {
       )}
       {singleId ? (
         <button className="vl-back" onClick={reset}>
-          <ChevronLeft size={17} /> Torna all’agenda
+          <ChevronLeft size={17} aria-hidden /> Torna all’agenda
         </button>
       ) : (
-        <>
-          <div className="vl-tools">
-            <div className="vl-period" role="group" aria-label="Quando">
-              {(Object.keys(periods) as Period[]).map((k) => (
-                <button
-                  key={k}
-                  aria-pressed={!filters.day && filters.period === k}
-                  onClick={() => change({ period: k, day: "" })}
-                >
-                  {periods[k]}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className="vl-extra"
-              aria-controls="vl-controls"
-              aria-expanded={more}
-              onClick={() => setMore(!more)}
-            >
-              <SlidersHorizontal size={16} /> Filtri
-              {filters.area ||
-              filters.category ||
-              filters.free ||
-              filters.family ||
-              filters.day
-                ? " · attivi"
-                : ""}
-            </button>
-            <div className="vl-view" role="group" aria-label="Vista">
-              <button aria-pressed={!map} onClick={() => setMap(false)}>
-                <List size={16} /> Lista
+        <div className="vl-tools">
+          <div className="vl-period" role="group" aria-label="Quando">
+            {(Object.keys(periods) as Period[]).map((k) => (
+              <button
+                key={k}
+                data-near={k === "today" || k === "tomorrow" || undefined}
+                aria-pressed={!filters.day && filters.period === k}
+                onClick={() => change({ period: k, day: "" })}
+              >
+                {periods[k]}
               </button>
-              <button aria-pressed={map} onClick={() => setMap(true)}>
-                <MapIcon size={16} /> Mappa
-              </button>
-            </div>
+            ))}
           </div>
-          <div className="vl-filters" id="vl-controls" data-open={more}>
+          {filters.period !== "past" && (
+            <Days today={today} day={filters.day} pool={pool} choose={choose} />
+          )}
+          <div className="vl-find">
             <label className="vl-search">
               <Search size={17} aria-hidden />
               <input
@@ -454,84 +584,70 @@ export function VivereLamezia() {
                 aria-label="Cerca evento o luogo"
                 value={filters.query}
                 onChange={(ev) => change({ query: ev.target.value })}
-                placeholder="Cerca evento o luogo"
+                placeholder="Cerca"
               />
             </label>
-            <select
-              value={filters.category}
-              aria-label="Categoria"
-              onChange={(ev) => change({ category: ev.target.value })}
-            >
-              <option value="">Categorie</option>
-              {categories.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
             <select
               value={filters.area}
               aria-label="Zona"
               onChange={(ev) => change({ area: ev.target.value, venue: "" })}
             >
-              <option value="">Tutte le zone</option>
+              <option value="">Zone</option>
               {areas.map((a) => (
                 <option key={a}>{a}</option>
               ))}
             </select>
-            <label className="vl-pick">
-              Data
-              <input
-                className="vl-date"
-                aria-label="Scegli una data"
-                type="date"
-                min="1900-01-01"
-                max="2099-12-31"
-                value={filters.day}
-                onChange={(e) => {
-                  if (e.target.validity.valid) choose(e.target.value);
-                }}
-              />
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={filters.free}
-                onChange={(ev) => change({ free: ev.target.checked })}
-              />{" "}
-              Gratuiti
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={filters.family}
-                onChange={(ev) => change({ family: ev.target.checked })}
-              />{" "}
-              Per famiglie
-            </label>
-          </div>
-          {filters.venue && (
-            <button className="vl-back" onClick={() => change({ venue: "" })}>
-              {places[filters.venue].name} <X size={15} />
+            <button
+              className="vl-map-toggle"
+              aria-pressed={map}
+              onClick={() => {
+                setMap(!map);
+                if (map) change({ venue: "" });
+              }}
+            >
+              <MapIcon size={17} aria-hidden /> Mappa
             </button>
-          )}
-          {map && items.length > 0 && (
-            <Suspense fallback={<p>Caricamento della mappa…</p>}>
-              <AgendaMap
-                items={items}
-                choose={(venue) => {
-                  change({ venue });
-                  setMap(false);
-                  resultRef.current?.focus();
-                }}
-              />
-            </Suspense>
-          )}
-        </>
+          </div>
+          <div className="vl-kinds" role="group" aria-label="Filtri">
+            <button
+              aria-pressed={filters.free}
+              onClick={() => change({ free: !filters.free })}
+            >
+              Gratuiti
+            </button>
+            <button
+              aria-pressed={filters.family}
+              onClick={() => change({ family: !filters.family })}
+            >
+              Per famiglie
+            </button>
+            {categories.map((c) => {
+              const n = kinds.filter((e) => e.category === c).length;
+              const active = filters.category === c;
+              if (!n && !active) return null;
+              const Icon = symbols[c] ?? CalendarDays;
+              return (
+                <button
+                  key={c}
+                  data-kind={c}
+                  aria-pressed={active}
+                  aria-label={c + ", " + label(n)}
+                  onClick={() => change({ category: active ? "" : c })}
+                >
+                  <Icon size={15} aria-hidden /> {c} <small>{n}</small>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       )}
-      <div className="vl-grid">
-        <div className="vl-agenda" ref={resultRef} tabIndex={-1}>
+      <div className="vl-grid" data-map={map || undefined}>
+        <div className="vl-agenda">
           <div className="vl-count">
             <span role="status">
-              {label(items.length)}
+              {rows.length < items.length
+                ? rows.length + " eventi in " + items.length + " date"
+                : label(items.length)}
               {!singleId &&
                 (filters.day
                   ? " · " + localDate(filters.day)
@@ -544,10 +660,16 @@ export function VivereLamezia() {
             </span>
             {partial && !singleId && (
               <button onClick={reset}>
-                Azzera filtri <X size={14} />
+                Azzera filtri <X size={14} aria-hidden />
               </button>
             )}
           </div>
+          {filters.venue && !singleId && (
+            <button className="vl-venue" onClick={() => change({ venue: "" })}>
+              <MapPin size={15} aria-hidden /> {places[filters.venue].name}{" "}
+              <X size={15} aria-label="Togli il luogo" />
+            </button>
+          )}
           {items.length === 0 && (
             <div className="vl-empty">
               <h2>
@@ -561,50 +683,50 @@ export function VivereLamezia() {
               <button onClick={reset}>Vedi il programma</button>
             </div>
           )}
-          {[...grouped].map(([day, group]) => (
+          {groups.length === 0 && lastingBlock}
+          {groups.flatMap(([day, group], i) => [
             <section key={day} className="vl-group">
               <h2>
-                {day === "range" ? (
-                  "Su più giorni"
-                ) : (
-                  <>
-                    {day === today
-                      ? "Oggi · "
-                      : day === addDays(today, 1)
-                        ? "Domani · "
-                        : ""}
-                    {localDate(day, {
-                      weekday: "long",
-                      day: "numeric",
-                      month: "long",
-                      year:
-                        day.slice(0, 4) !== today.slice(0, 4)
-                          ? "numeric"
-                          : undefined,
-                    })}
-                  </>
-                )}
+                {day === today
+                  ? "Oggi · "
+                  : day === addDays(today, 1)
+                    ? "Domani · "
+                    : ""}
+                {localDate(day, {
+                  weekday: "long",
+                  day: "numeric",
+                  month: "long",
+                  year:
+                    day.slice(0, 4) !== today.slice(0, 4)
+                      ? "numeric"
+                      : undefined,
+                })}
               </h2>
-              {group.map((e) => (
-                <div key={e.id}>
-                  {day === "range" && (
-                    <p className="vl-range">
-                      Dal {shortDate(e.start)} al {localDate(endsOn(e))}
-                    </p>
-                  )}
-                  <Entry e={e} now={now} solo={!!singleId} />
-                </div>
-              ))}
-            </section>
-          ))}
-          {limit < items.length && (
+              {group.map(entry)}
+            </section>,
+            i === 0 && lastingBlock,
+          ])}
+          {limit < dated.length && (
             <button className="vl-more" onClick={() => setLimit((n) => n + 15)}>
-              Mostra altri appuntamenti <ChevronDown size={16} />
+              Mostra altri appuntamenti <ChevronDown size={16} aria-hidden />
             </button>
           )}
         </div>
         <aside>
-          {!singleId && (
+          <div ref={mapRef} className="vl-map-slot">
+            {map && (
+              <Suspense fallback={<MapSkeleton className="vl-map-canvas" />}>
+                <AgendaMap
+                  items={mapped}
+                  venue={singleId && one ? one.place : filters.venue}
+                  choose={(venue) => {
+                    if (!singleId) change({ venue });
+                  }}
+                />
+              </Suspense>
+            )}
+          </div>
+          {!singleId && !map && (
             <Month
               today={today}
               day={filters.day}
@@ -613,20 +735,16 @@ export function VivereLamezia() {
             />
           )}
           <div className="vl-notes">
-            <h2>
-              <Clock3 size={16} /> Aggiornamenti
-            </h2>
-            <p>Ultima edizione del {localDate(lastEdition)}. Orari italiani.</p>
             <p>
-              Prima di partire controlla la fonte per disponibilità,
-              prenotazioni e variazioni.
+              Agenda aggiornata il {localDate(lastEdition)}. Prima di partire
+              controlla la fonte.
             </p>
             <details>
               <summary>Fonti e copertura</summary>
               <p>
-                Consultiamo il Comune, AMA Calabria, il TIP Teatro, biblioteche,
-                associazioni e testate locali. Ogni scheda rimanda ai documenti
-                consultati. La raccolta è parziale.
+                Ogni due giorni controlliamo Comune, AMA Calabria, TIP Teatro,
+                biblioteche, associazioni e testate locali. La raccolta è
+                parziale.
               </p>
               <p>
                 Contiamo separatamente turni e repliche. L’archivio raccoglie
@@ -636,12 +754,16 @@ export function VivereLamezia() {
                 Il file calendario salva la singola data e non riceve le
                 variazioni successive.
               </p>
+              <p>
+                Le posizioni vengono da Comune, OpenStreetMap e Archivio
+                nazionale dei numeri civici.
+              </p>
               <a
                 href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/vivere-lamezia.md"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Metodo e fonti <ExternalLink size={14} />
+                Metodo e fonti <ExternalLink size={14} aria-hidden />
               </a>
             </details>
           </div>

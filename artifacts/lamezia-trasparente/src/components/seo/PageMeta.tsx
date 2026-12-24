@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE_NAME = "rendiamoLameziaTrasparente";
+const SITE_NAME = "a Lumera";
 const DEFAULT_IMAGE = "/opengraph.jpg";
 
 type PageMetaProps = {

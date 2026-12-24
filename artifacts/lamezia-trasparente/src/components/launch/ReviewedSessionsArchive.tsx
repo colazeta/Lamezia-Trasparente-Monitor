@@ -176,7 +176,7 @@ export function ReviewedSessionsArchive({
   const hasSelection = Boolean(selectedMonth || onlyUndated);
   const filtered = hasSelection || !!content || !!type || tokens.length > 0;
   const rangeLabel = onlyUndated
-    ? "Senza data verificata"
+    ? "Senza data"
     : selectedDay
       ? formatDay.format(new Date(selectedDay + "T00:00:00Z"))
       : selectedMonth
@@ -281,7 +281,7 @@ export function ReviewedSessionsArchive({
                 update({ senzaData: onlyUndated ? "" : "1" }, true)
               }
             >
-              <span>Senza data verificata</span>
+              <span>Senza data</span>
               <strong>{undatedCount}</strong>
             </button>
           )}
