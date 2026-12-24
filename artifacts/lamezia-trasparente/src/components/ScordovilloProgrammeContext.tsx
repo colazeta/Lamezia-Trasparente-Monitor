@@ -96,16 +96,12 @@ export function ScordovilloProgrammeContext({
         </h3>
       </div>
       <p className="text-sm leading-relaxed text-foreground">
-        Secondo una nota della Prefettura di Catanzaro riportata da ANSA, il 3
-        dicembre sono state demolite tre unità abitative e ricollocate 15
-        persone. A quella data avevano lasciato l’insediamento 62 dei 97 nuclei
-        censiti, pari a 270 persone su 403. Questi totali comprendono anche
-        l’ultimo intervento.
+        Al 3 dicembre avevano lasciato l’insediamento 62 dei 97 nuclei censiti,
+        pari a 270 persone su 403, secondo la Prefettura di Catanzaro.
       </p>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        È un aggiornamento sul programma, non un esito della seduta del 19
-        novembre né delle singole proposte. Non attesta il completamento della
-        bonifica né l’esito di specifici acquisti o procedure di assegnazione.
+        È un aggiornamento sul programma, non un esito della seduta o delle
+        proposte. Non attesta la fine della bonifica, né acquisti o assegnazioni.
       </p>
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
         <li>
@@ -146,12 +142,10 @@ export function ScordovilloProgrammeContext({
           INTRECCI: orientamento al lavoro e tirocini
         </h4>
         <p className="text-sm leading-relaxed">
-          Nel resoconto del{" "}
-          <time dateTime={employment.date}>{employment.dateLabel}</time>, il
-          progetto INTRECCI riferisce che 22 giovani adulti hanno ricevuto
-          orientamento al lavoro e che sette tirocini sono stati avviati tra
-          giugno e settembre 2026. Il resoconto non indica quanti tirocini
-          siano stati conclusi né eventuali assunzioni.
+          22 giovani adulti orientati al lavoro e sette tirocini avviati tra giugno
+          e settembre 2026. Il resoconto del{" "}
+          <time dateTime={employment.date}>{employment.dateLabel}</time> non dice
+          quanti siano conclusi né se ci siano assunzioni.
         </p>
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
           <li>
@@ -174,14 +168,12 @@ export function ScordovilloProgrammeContext({
           ATERP: ricerca di immobili in vendita a Lamezia
         </h4>
         <p className="text-sm leading-relaxed">
-          L’avviso UIA3 si rivolge a chi offre un immobile in vendita, non a chi
-          cerca un alloggio da ottenere in assegnazione. L’avviso riguarda solo
-          il Comune di Lamezia Terme, anche se i moduli citano l’hinterland.
-          Le offerte devono arrivare entro il{" "}
+          Per chi offre un immobile in vendita, solo nel Comune di Lamezia Terme. Non
+          è per chi cerca un alloggio. Offerte entro il{" "}
           <time dateTime={context.housingDeadline} className="font-semibold">
             18 dicembre 2026 alle 23:59
-          </time>
-          {" "}(ora italiana).
+          </time>{" "}
+          (ora italiana).
         </p>
         <ul aria-label="Moduli ufficiali ATERP" className="flex flex-wrap gap-x-4 gap-y-1">
           {housingForms.map(([label, file]) => (
@@ -196,8 +188,8 @@ export function ScordovilloProgrammeContext({
           ))}
         </ul>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Ai moduli vanno aggiunti la relazione e i documenti tecnici indicati
-          nell’articolo 3. L’articolo 2 spiega l’invio, anche per chi non ha la PEC.
+          Servono anche la relazione e i documenti tecnici dell’articolo 3.
+          L’articolo 2 spiega l’invio, anche senza PEC.
         </p>
         <a className="text-sm font-semibold text-primary underline" href={context.housingNoticeUrl}>
           Leggi l’avviso ufficiale ATERP (PDF)

@@ -233,7 +233,7 @@ export function CouncilSessionV0Notice({
               : session.provenance.sourceReviewStatus ===
             "reviewed_against_later_official_source"
               ? " Una fonte istituzionale successiva verifica gli elementi dichiarati nella scheda."
-              : " La convocazione documenta una programmazione o un avviso: non prova, da sola, che la seduta si sia svolta."}
+              : " Una convocazione non prova, da sola, che la seduta si sia svolta."}
           </p>
           {!compact && (
             <p className="text-muted-foreground">

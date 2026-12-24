@@ -37,7 +37,7 @@ describe("performance 2024 process chain", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "Dove siamo nella catena di rendicontazione",
+        name: "A che punto è il ciclo 2024",
       }),
     ).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Catena Performance 2024" })).toBeInTheDocument();

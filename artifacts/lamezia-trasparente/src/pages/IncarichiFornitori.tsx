@@ -369,9 +369,8 @@ export function Consulenze() {
       <p className="inc-note">
         {incarichiConsulenze.length} incarichi del Comune nel registro PerlaPA.{" "}
         {Array.from(names.values()).filter((n) => n > 1).length} nominativi
-        compaiono più volte negli anni consultati. L’assenza di un
-        identificativo impedisce di escludere omonimie. I compensi dichiarati
-        possono usare unità diverse e non documentano i pagamenti.
+        compaiono più volte: non si possono escludere omonimie. I compensi
+        dichiarati non documentano i pagamenti e possono usare unità diverse.
         {noRecords.length > 0 &&
           " La consultazione non ha restituito schede per " +
             noRecords.join(", ") +

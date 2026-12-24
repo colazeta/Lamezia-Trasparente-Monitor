@@ -333,10 +333,8 @@ function ArchivioIncarichi({
   return (
     <>
       <p className="inc-note">
-        Ricerca per parole chiave negli atti dell’Albo e nei contratti. Più
-        schede possono riguardare lo stesso incarico. Qui i nomi ripetuti sono
-        coincidenze testuali, anche in caso di omonimia. Per le identità
-        verificate consulta la sezione Fornitori.
+        Ricerca per parole chiave: un nome ripetuto può essere un omonimo. Per le
+        identità verificate c’è la sezione Fornitori.
       </p>
       <section aria-labelledby="filtri-incarichimetro">
         <h2 id="filtri-incarichimetro" className="sr-only">
@@ -636,11 +634,6 @@ function ArchivioIncarichi({
           <Link href="/monitoraggio">
             Torna al Monitor civico <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <p>
-            Gli indicatori su incarichi e affidamenti rientrano nel Monitor
-            civico come segnali da collegare a fonti, atti e bisogni di
-            verifica.
-          </p>
         </div>
       </section>
     </>

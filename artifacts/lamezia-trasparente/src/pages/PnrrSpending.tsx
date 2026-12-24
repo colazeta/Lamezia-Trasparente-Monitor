@@ -383,9 +383,8 @@ export function PnrrContracts({
       ) : (
         <>
           <p>
-            Importi di aggiudicazione disponibili per {awards.known} CIG su{" "}
-            {contracts.length}. Gli importi si riferiscono ai singoli contratti
-            e non misurano il totale pagato.
+            Aggiudicazioni di {awards.known} CIG su {contracts.length}. Riguardano i
+            singoli contratti, non il totale pagato.
           </p>
           <ul className="pnrr-contracts">
             {contracts.map((item) => (

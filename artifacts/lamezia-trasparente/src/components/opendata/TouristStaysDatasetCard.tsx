@@ -115,9 +115,8 @@ export function TouristStaysDatasetCard() {
       </dl>
       <TouristStaysChart />
       <p className="rounded-lg bg-muted/40 p-3 text-sm leading-6">
-        Dal 2025 Istat include anche gli alloggi privati in affitto gestiti
-        senza attività d’impresa. I totali non sono direttamente confrontabili
-        con gli anni precedenti.
+        Dal 2025 Istat conta anche gli affitti privati senza impresa: i totali non
+        sono direttamente confrontabili con gli anni precedenti.
       </p>
       <details className="rounded-lg border border-border px-3">
         <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">
@@ -161,9 +160,8 @@ export function TouristStaysDatasetCard() {
       </details>
       <div className="text-sm text-muted-foreground">
         <p>
-          Fonte: Istat, Movimento dei clienti negli esercizi ricettivi. File
-          comunale del 15 luglio 2026, verificato il 9 dicembre 2026.
-          Elaborazione: selezione del comune e conversione in CSV.
+          Istat, Movimento dei clienti negli esercizi ricettivi · file del 15 luglio
+          2026, verificato il 9 dicembre 2026.
         </p>
         <ul className="flex flex-wrap gap-x-4">
           <li>

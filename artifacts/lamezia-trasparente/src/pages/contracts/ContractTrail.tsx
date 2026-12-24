@@ -251,9 +251,8 @@ export function ContractTrail({
       </div>
       {early ? (
         <p className="journey-intro">
-          Qui trovi programmazione, progetto e scelta dell’operatore. Gli atti
-          che riguardano l’intero investimento sono indicati come contesto. La
-          registrazione del CIG da sola non documenta la decisione di contrarre.
+          Programmazione, progetto e scelta dell’operatore. Il CIG da solo non
+          documenta la decisione di contrarre.
         </p>
       ) : guide ? (
         <div className="journey-guidance">
@@ -272,9 +271,8 @@ export function ContractTrail({
         </div>
       ) : (
         <p className="journey-intro">
-          Scegli una fase per capire quali atti cercare. Le fasi non seguono
-          sempre lo stesso ordine. Un riscontro mancante può dipendere dalle
-          fonti disponibili o dal tipo di procedura.
+          Scegli una fase. Un riscontro mancante può dipendere dalle fonti o dal
+          tipo di procedura.
         </p>
       )}
       {journey.withheld && (

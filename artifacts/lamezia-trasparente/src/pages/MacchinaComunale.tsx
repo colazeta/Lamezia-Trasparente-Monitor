@@ -108,18 +108,16 @@ function OrganicoComunale() {
         />
       </div>
       <p>
-        L’allegato {source.annex} confronta i {filledPositions} posti coperti al{" "}
-        {formatLocalDate(observationDate)} con i {revisedEstablishment} posti
-        della dotazione aggiornata dalla delibera del{" "}
-        {formatLocalDate(source.actDate)}. Risultano{" "}
         <strong>
           {vacantPositions} posti vacanti ({vacancyRate})
         </strong>
-        .
+        : {filledPositions} coperti al {formatLocalDate(observationDate)} sui{" "}
+        {revisedEstablishment} della dotazione del{" "}
+        {formatLocalDate(source.actDate)}.
       </p>
       <p>
-        È il totale del Comune. Non indica il personale oggi in servizio, i
-        posti nei singoli uffici o i bandi aperti.
+        Totale del Comune. Non indica il personale oggi in servizio o i posti nei
+        singoli uffici.
       </p>
       <a href={source.url}>
         Consulta l’allegato {source.annex} sull’Albo comunale
@@ -137,9 +135,8 @@ function HiringPlan() {
       </p>
       <h2 id="piano-assunzioni-heading">Assunzioni previste dal Comune</h2>
       <p>
-        Il piano dei fabbisogni 2026–2028 (PIAO, sezione 3.3) prevede{" "}
-        <strong>28 posti a tempo indeterminato nel 2027</strong> (allegato D) e{" "}
-        <strong>9 nel 2028</strong> (allegato F).
+        <strong>28 posti a tempo indeterminato nel 2027</strong> e{" "}
+        <strong>9 nel 2028</strong> (PIAO 2026–2028, sezione 3.3, allegati D e F).
       </p>
       <p>
         Per la <strong>vigilanza</strong>, nei totali sono inclusi{" "}
@@ -148,8 +145,7 @@ function HiringPlan() {
         un funzionario di vigilanza esperto informatico.
       </p>
       <p>
-        Sono posti programmati, non bandi aperti o assunzioni concluse. Non
-        alimentano gli indicatori dimostrativi qui sotto.
+        Sono posti programmati, non bandi aperti o assunzioni concluse.
       </p>
       <div className="work-links">
         <a href={dotazioneComunale.source.url}>
@@ -170,9 +166,8 @@ function AdministrativeSources() {
     <section aria-labelledby="segnali-pubblici" className="work-block">
       <h2 id="segnali-pubblici">Segnali pubblici da verificare</h2>
       <p>
-        {SECONDARY_SOURCES_POLICY.summary} Questi elementi non alimentano i
-        conteggi sull'organico finché non sono confermati da fonti ufficiali o
-        atti pubblici pertinenti.
+        Notizie da verificare. Non entrano nei conteggi finché non le conferma una
+        fonte ufficiale.
       </p>
       {publicAdministrativeSignals.map((signal) => (
         <article className="work-story" key={signal.id}>

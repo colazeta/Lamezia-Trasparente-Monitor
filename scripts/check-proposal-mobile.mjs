@@ -1773,7 +1773,7 @@ try {
   await until("PNRR heading and search", async () =>
     await has(pnrrHeader + " h1") && await has(pnrrHeader + ' a[href="#pnrr-filters"]'));
   const usingOlderOpenCup = await run(`
-    return document.querySelector(arguments[0]).innerText.includes("Il controllo non ha restituito dati più recenti.");
+    return document.querySelector(arguments[0]).innerText.includes("l’ultimo controllo non ha trovato dati più recenti.");
   `, [pnrrHeader]);
   assert.equal(await has(regisLink), usingOlderOpenCup, "Show ReGiS only when OpenCUP uses an earlier acquisition");
   if (usingOlderOpenCup) {

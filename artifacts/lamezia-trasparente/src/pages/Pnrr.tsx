@@ -704,7 +704,7 @@ export function Pnrr() {
                       </>
                     )}
                   </div>
-                  <CivicMonitorReturn percorso="contratto" context="Gli atti, gli affidamenti e le richieste di accesso collegati al progetto vanno verificati nelle fonti." />
+                  <CivicMonitorReturn percorso="contratto" />
                 </div>
               </details>
               <details

@@ -430,9 +430,7 @@ function Explorer({ data, map, streets }: Sources) {
                         />
                       </label>
                       <p className="atlas-fine">
-                        Solo il 25,99% del territorio è entro 150 m dai civici
-                        usati per la stima. Le aree più distanti sono attenuate
-                        per impostazione predefinita.
+                        Le aree attenuate sono a più di 150 m dai civici usati per la stima.
                       </p>
                       <button
                         type="button"
@@ -494,10 +492,8 @@ function Explorer({ data, map, streets }: Sources) {
                         <ChevronRight />
                       </button>
                       <p className="atlas-fine">
-                        I risultati includono tutte le 78 sezioni. I 77
-                        perimetri sulla mappa sono sperimentali e privi di
-                        conferma comunale. La sezione ospedaliera 78 è presente
-                        solo nei dati.
+                        77 perimetri sperimentali, senza conferma comunale. La sezione ospedaliera
+                        78 è solo nei dati.
                       </p>
                       <h3 className="atlas-kicker">Altri atlanti</h3>
                       <Link href="/atlante-territoriale">

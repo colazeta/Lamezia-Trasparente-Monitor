@@ -73,8 +73,8 @@ function Activity({ items, person }: { items: ArchiveItem[]; person: string }) {
             {person || "Attività documentata"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Solo le attestazioni nei risultati. Ogni presenza o assenza si conta
-            una volta per persona e seduta. Il trattino indica un dato mancante.
+            Ogni presenza o assenza conta una volta per persona e seduta. Trattino:
+            dato mancante.
           </p>
         </div>
         <dl className="grid grid-cols-2 gap-3 sm:flex sm:justify-between">
@@ -598,8 +598,7 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
         )}
       </div>
       <p className="mt-6 max-w-prose text-sm leading-6 text-muted-foreground">
-        La ricerca avviene in questa pagina. I testi pubblicati sono copie di
-        consultazione, anche parziali e con omissioni.{" "}
+        Copie di consultazione, anche parziali e con omissioni.{" "}
         <Link
           href="/contatti#privacy-archivio"
           className="text-primary underline"

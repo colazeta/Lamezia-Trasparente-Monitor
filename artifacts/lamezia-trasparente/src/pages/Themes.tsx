@@ -625,8 +625,8 @@ function Explorer({
         ))}
       </div>
       <p className="ct-note">
-        Seleziona una fase per filtrare. Ogni riferimento conta una volta, anche
-        se cita più luoghi. La fase riguarda il singolo atto o lotto.
+        Ogni riferimento conta una volta. La fase riguarda il singolo atto o
+        lotto.
       </p>
       <div className="ct-overview">
         <Ranking

@@ -512,8 +512,8 @@ export function Explorer({ data }: { data: Data }) {
               </div>
               <p className="iso-hint">
                 {s.census
-                  ? "Tocca una sezione per leggerne la stima. Il blu più scuro indica una quota maggiore. Grigio per dato assente, ocra per popolazione non ripartita."
-                  : "Tocca una strada per partire dal nodo più vicino o un punto per sceglierlo come arrivo. I colori indicano il tempo totale sulle strade raggiungibili."}
+                  ? "Blu più scuro: quota maggiore. Grigio: dato assente. Ocra: popolazione non ripartita."
+                  : "Tocca una strada per partire, un punto per arrivare. Il colore è il tempo totale."}
               </p>
               {s.census && (
                 <div className="iso-section">

@@ -186,8 +186,7 @@ export function Performance() {
                 Dal piano al risultato
               </h2>
               <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-                Un passaggio risulta disponibile solo con una prova verificata:
-                avere il documento non basta.
+                Un passaggio conta solo con una prova verificata.
               </p>
             </div>
           </div>
@@ -264,8 +263,7 @@ export function Performance() {
           <div>
             <p className="font-display font-bold">Regola di lettura</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Un indicatore di contesto non dimostra da solo un obiettivo
-              raggiunto. La pagina dell’OIV non è una validazione annuale.
+              Un indicatore di contesto non dimostra da solo un obiettivo raggiunto.
             </p>
           </div>
           <Link
@@ -284,19 +282,12 @@ export function Performance() {
       <section aria-labelledby="measurement-coverage-heading" className="mb-10">
         <div className="grid gap-6 rounded-2xl border border-card-border bg-muted/20 p-5 md:grid-cols-[0.8fr_1.2fr] md:p-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-              Qualità della misurazione
-            </p>
             <h2
               id="measurement-coverage-heading"
               className="mt-1 text-2xl font-display font-bold tracking-tight"
             >
               Quanto sono completi gli indicatori?
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Solo gli indicatori. Obiettivi e validazioni sono nel registro
-              delle fonti.
-            </p>
           </div>
           <div className="space-y-4">
             <CoverageBar

@@ -596,7 +596,7 @@ export function ChangeMap(p: Props) {
         <p className="hm-note vc-guide">
           {unmapped
             ? "Nessuna cella con almeno 3 civici di questa via. Il contorno indica le sezioni che la comprendono."
-            : "Ogni punto indica una cella di 50 m con almeno 3 civici della stessa via. Il colore indica la variazione della via. Se più vie coincidono, scegli quella che ti interessa."}
+            : "Ogni punto è una cella di 50 m con almeno 3 civici della via. Il colore è la variazione della via."}
         </p>
       )}
     </>

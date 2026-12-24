@@ -67,8 +67,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
             Primi siti di riuso documentati
           </h2>
           <p className="text-sm leading-6 text-muted-foreground">
-            Il contesto di due siti reali. Non sostituisce l’inventario ANBSC e
-            non assegna identificativi o punti sulla mappa.
+            Due siti reali. Non sostituisce l’inventario ANBSC.
           </p>
         </div>
 

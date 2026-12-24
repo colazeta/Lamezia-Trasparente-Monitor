@@ -346,9 +346,8 @@ export function InterventiEvidence() {
         ))}
         <div className="evidence-controls">
           <p>
-            Le schede da verificare sono escluse. Le valutazioni non
-            costituiscono una graduatoria né una raccomandazione automatica per
-            Lamezia Terme.
+            Non è una graduatoria né una raccomandazione per Lamezia Terme. Escluse le
+            schede da verificare.
           </p>
           <Pager page={page} pages={pages} onChange={changePage} />
         </div>

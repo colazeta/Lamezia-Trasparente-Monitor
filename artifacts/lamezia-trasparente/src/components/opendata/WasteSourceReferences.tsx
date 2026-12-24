@@ -135,10 +135,10 @@ export function WasteSourceReferences() {
       <div id="rifiuti-tari-2027" className="mb-4 rounded-lg border border-border bg-muted/40 px-3 pt-3">
         <h3 className="text-sm font-semibold">TARI 2027: tariffe definitive non confermate</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Il 26 novembre la Giunta ha proposto al Consiglio di mantenere provvisoriamente
-          le tariffe 2026, in attesa del nuovo piano dei costi del servizio. Al 12 dicembre
-          2026 nel portale del MEF non risultano delibere sulle tariffe TARI 2027 di Lamezia.
-          Per importo e scadenza, fai riferimento all’avviso di pagamento del Comune.
+          Il 26 novembre la Giunta ha proposto al Consiglio di mantenere per ora le
+          tariffe 2026. Al 12 dicembre sul portale del MEF non risultano delibere
+          TARI 2027 di Lamezia. Per
+          importo e scadenza vale l’avviso di pagamento del Comune.
         </p>
         <div className="flex flex-wrap gap-x-4">
           <a className={LINK_CLASS} href={MUNICIPAL_TARI_PROPOSAL}>Proposta di Giunta n. 287 (Albo)</a>

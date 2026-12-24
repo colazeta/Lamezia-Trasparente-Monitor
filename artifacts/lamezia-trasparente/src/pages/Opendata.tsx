@@ -566,10 +566,10 @@ export function Opendata() {
                 Punto informazioni turistiche negli arrivi
               </h2>
               <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
-                Il <time dateTime={airportTourismDesk.decreeDate}>4 dicembre 2026</time> la Regione Calabria
-                ha approvato un nuovo schema con SACAL: prevede l’uso gratuito di un locale
-                negli arrivi per un punto turistico gestito dalla Regione. Il decreto non
-                conferma l’apertura o gli orari. Non è l’ufficio informazioni passeggeri di SACAL.
+                Schema approvato dalla Regione Calabria con SACAL il{" "}
+                <time dateTime={airportTourismDesk.decreeDate}>4 dicembre 2026</time>. Il
+                decreto non conferma l’apertura o gli orari. Non è l’ufficio informazioni
+                passeggeri di SACAL.
               </p>
               <a
                 className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -596,10 +596,8 @@ export function Opendata() {
                 Frequentazione delle stazioni ferroviarie
               </h2>
               <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-                La mappa RFI permette di consultare le fasce di frequentazione
-                del 2025 per Lamezia Terme Centrale, Nicastro e Sambiase.
-                Sono stime dei viaggiatori medi al giorno, non conteggi puntuali.
-                I dati sono consultabili alla fonte e non sono ripubblicati qui.
+                Viaggiatori medi al giorno nel 2025 a Lamezia Terme Centrale, Nicastro e
+                Sambiase. Stime per fasce, non conteggi puntuali.
               </p>
               <a
                 className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"

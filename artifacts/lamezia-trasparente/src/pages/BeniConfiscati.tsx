@@ -156,31 +156,25 @@ export function BeniConfiscati() {
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="mb-8 max-w-3xl space-y-3">
-        <div className="flex items-center gap-2 text-brand">
-          <ShieldOff className="h-5 w-5" />
-          <span className="font-mono text-xs uppercase tracking-wider">
-            Legalità e riuso sociale
-          </span>
-        </div>
         <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
           Beni confiscati alle mafie
         </h1>
         <p className="text-muted-foreground">
-          Censimento in corso degli immobili sequestrati e confiscati alla
-          criminalità organizzata, con lo stato di verifica di ogni scheda.
+          Immobili sequestrati e confiscati alla criminalità organizzata. Censimento
+          in corso.
         </p>
-        <CivicMonitorReturn percorso="riuso" context="Le schede sui beni confiscati alimentano la memoria civica del Monitor e possono collegarsi ad atti, requisiti di legalità e fonti pubbliche." />
+        <CivicMonitorReturn percorso="riuso" />
       </div>
 
       <DocumentedConfiscatedAssetsRegistry />
 
       <div className="mb-5 max-w-3xl space-y-2">
         <h2 className="font-display text-2xl font-bold tracking-tight">
-          Layer cartografico verificato
+          Sulla mappa
         </h2>
         <p className="text-sm leading-6 text-muted-foreground">
-          Mappa e conteggi includono solo i beni con una posizione verificata.
-          Gli altri sono nelle schede qui sopra.
+          Solo i beni con una posizione verificata. Gli altri sono nelle schede qui
+          sopra.
         </p>
       </div>
 
