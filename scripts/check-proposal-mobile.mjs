@@ -226,15 +226,16 @@ try {
       rect.bottom <= innerHeight && document.activeElement === heading;
   `));
   console.log("Mobile Chrome 390px: cold Scordovillo link opened and focused its heading without manual scrolling.");
-  const utilities = 'nav[aria-label="Atti e dati del Comune"]';
-  const homeAlbo = `${utilities} a[href="/albo"]`;
-  const homeOpenData = `${utilities} a[href="/opendata"]`;
+  const collection = '.explore section[aria-labelledby="raccolta"]';
+  const collectionAlbo = `${collection} a[href="/albo/"]`;
+  const collectionOpenData = '.branch-list a[href="/opendata"]';
   await request(`${session}/url`, "POST", { url: app + "/" });
-  await until("Home links to acts and data without expanding a disclosure", async () =>
-    await has(homeAlbo) && await has(homeOpenData));
-  await checkLayout(homeAlbo);
-  await checkLayout(homeOpenData);
-  await tap(homeAlbo);
+  await until("Bottom bar on the home", () => has(bar));
+  await checkLayout(bar);
+  await tap(bar);
+  await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
+  await checkLayout(collectionAlbo);
+  await tap(collectionAlbo);
   await until("Current Albo and link to municipal source", async () =>
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/albo" &&
       await has("#albo-comune-rilevazione") &&
@@ -246,12 +247,15 @@ try {
   await checkLayout(fallbackAlbo);
   console.log("Mobile Chrome 390px: direct official Albo and separate municipal fallback, both reachable.");
   await request(`${session}/back`, "POST", {});
-  await until("Return to the public home", () => has(homeOpenData));
-  await tap(homeOpenData);
+  await until("Return to the collection", () => has(collectionAlbo));
+  await request(`${session}/url`, "POST", { url: app + "/esplora/dati/" });
+  await until("Page of the data collection", () => has(collectionOpenData));
+  await checkLayout(collectionOpenData);
+  await tap(collectionOpenData);
   await until("Open Data page", async () =>
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/opendata" &&
       await has("main h1"));
-  console.log("Mobile Chrome 390px: the home links directly to the current Albo and to Open Data without opening a disclosure.");
+  console.log("Mobile Chrome 390px: the current Albo is two taps from the home and Open Data one tap from its collection.");
 
   const dataStatus = "#opendata-series-status";
   const dataStatusSummary = `${dataStatus} summary`;
@@ -466,11 +470,11 @@ try {
   console.log("Mobile Chrome 390px: 218 filled, 365 establishment and 147 vacant are scoped to the municipal annex, separate from planned hires and illustrative data.");
   await afterStaffingActs();
 
-  const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
-  await request(`${session}/url`, "POST", { url: app + "/" });
-  await until("Home link to council and commission sessions", () => has(sessionsHome));
-  await checkLayout(sessionsHome);
-  await tap(sessionsHome);
+  const sessionsLink = `${collection} a[href="/convocazioni"]`;
+  await request(`${session}/url`, "POST", { url: app + "/esplora/" });
+  await until("Link to council and commission sessions", () => has(sessionsLink));
+  await checkLayout(sessionsLink);
+  await tap(sessionsLink);
   const sessionsInput = "#archivio-sedute-ricerca";
   await until("Archive search is visible without scrolling or opening a menu", () => run(`
     const input = document.querySelector(arguments[0]);
@@ -859,11 +863,11 @@ try {
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
-    source: 'if (location.pathname === "/") Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
+    source: 'if (location.pathname.startsWith("/esplora/decisioni")) Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
   });
   const sharedMeetingPath = "/convocazioni/albo-2026-289929-commissione-iv-2026-12-09";
   const sharedMeeting = `section[aria-labelledby="home-upcoming-sessions"] a[href="${sharedMeetingPath}"]`;
-  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/esplora/decisioni/" });
   await until("Shared official notice is not presented as a per-date agenda", () => run(`
     const link = document.querySelector(arguments[0]);
     return Boolean(link?.innerText.includes("L’avviso riguarda più date") &&
