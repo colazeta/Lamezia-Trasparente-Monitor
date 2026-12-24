@@ -22,6 +22,7 @@
   flex: none;
 }
 .pl-page :is(h1, h2) {
+  color: inherit;
   font-family: var(--serif);
   font-weight: 400;
   letter-spacing: -0.02em;
