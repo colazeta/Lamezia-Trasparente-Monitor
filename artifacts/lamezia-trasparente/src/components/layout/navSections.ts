@@ -370,7 +370,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         icon: HeartHandshake,
         state: "available",
         visibility: "primary",
-        keywords: "associazioni volontariato onlus odv aps ets runts cooperative sociali fondazioni 5x1000 cinque per mille beneficiari",
+        keywords: "volontariato onlus associazioni 5x1000 cinque per mille",
       },
       {
         href: "/natale",

@@ -103,6 +103,10 @@ describe("pagina del Terzo settore", () => {
   it("si trova dalla ricerca del sito", () => {
     const voce = searchSections.find((s) => s.href === "/terzo-settore")!;
     const testo = `${voce.label} ${voce.keywords ?? ""} ${voce.group}`;
-    expect(defaultFilter(testo, "volontariato")).toBeGreaterThan(0);
+    for (const cercato of ["volontariato", "associazioni", "5x1000"])
+      expect(defaultFilter(testo, cercato)).toBeGreaterThan(0);
+    // Il filtro accetta lettere sparse: la voce non deve scavalcare altri temi.
+    for (const altro of ["Scordovillo", "Aeroporto", "Microforesta"])
+      expect(defaultFilter(testo, altro)).toBe(0);
   });
 });
