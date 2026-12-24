@@ -62,6 +62,7 @@ const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
+const TerzoSettore = lazyNamed(() => import("./pages/TerzoSettore"), "TerzoSettore");
 const Natale = lazyNamed(() => import("./pages/Natale"), "Natale");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
 const Leggende = lazyNamed(() => import("./pages/Leggende"), "Leggende");
@@ -427,6 +428,12 @@ export function Router() {
                 component={VivereLamezia}
                 title="Vivere Lamezia · Cosa fare in città"
                 description="Scopri gli eventi a Lamezia Terme. Teatro, film, concerti, libri, mostre ed escursioni con orari, mappa, costi e fonti."
+              />
+              <PublicRouteWithMeta
+                path="/terzo-settore"
+                component={TerzoSettore}
+                title="Terzo settore a Lamezia · Enti e 5 per mille"
+                description="Associazioni, volontariato e imprese sociali con sede a Lamezia Terme, con gli importi del 5 per mille 2025 e 2024. Ricerca per nome, fonti e dati da scaricare."
               />
               <PublicRouteWithMeta
                 path="/natale"

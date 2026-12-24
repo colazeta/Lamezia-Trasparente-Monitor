@@ -3498,6 +3498,33 @@
         "staticPaths": []
       },
       {
+        "id": "/terzo-settore",
+        "label": "Terzo settore",
+        "domain": "territory",
+        "concepts": [
+          "organisation",
+          "place",
+          "observation",
+          "source",
+          "source_record",
+          "identifier"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/terzo-settore"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/terzoSettore.json",
+          "artifacts/lamezia-trasparente/src/pages/TerzoSettore.tsx",
+          "docs/terzo-settore.md"
+        ],
+        "note": "Enti iscritti al RUNTS con sede a Lamezia e quote del 5 per mille, uniti per codice fiscale. Copertura parziale.",
+        "staticPaths": []
+      },
+      {
         "id": "/natale",
         "label": "Natale lametino",
         "domain": "territory",

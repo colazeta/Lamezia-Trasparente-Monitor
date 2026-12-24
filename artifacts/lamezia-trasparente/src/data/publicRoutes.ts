@@ -280,6 +280,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Appuntamenti culturali e tempo libero, con luoghi, orari e fonti pubbliche. Copertura parziale.",
   },
   {
+    path: "/terzo-settore",
+    rationale: "Enti del Terzo settore con sede a Lamezia dal registro nazionale e importi del 5 per mille. Esclusi gli enti non iscritti.",
+  },
+  {
     path: "/natale",
     rationale: "Tradizioni natalizie lametine con fonti giornalistiche locali. Raccolta parziale.",
   },

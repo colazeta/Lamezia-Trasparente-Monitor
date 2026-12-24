@@ -20,6 +20,7 @@ import {
   FileText,
   Gauge,
   Gavel,
+  HeartHandshake,
   Landmark,
   Layers,
   MapPinned,
@@ -361,6 +362,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "eventi calendario agenda concerti escursioni musica spettacoli cinema teatro mostre weekend bambini libri sport tempo libero",
+      },
+      {
+        href: "/terzo-settore",
+        label: "Terzo settore",
+        description: "Associazioni, volontariato e 5 per mille a Lamezia.",
+        icon: HeartHandshake,
+        state: "available",
+        visibility: "primary",
+        keywords: "associazioni volontariato onlus odv aps ets runts cooperative sociali fondazioni 5x1000 cinque per mille beneficiari",
       },
       {
         href: "/natale",
