@@ -86,6 +86,8 @@ const Contatti = lazyNamed(() => import("./pages/Contatti"), "Contatti");
 const Statistics = lazyNamed(() => import("./pages/Statistics"), "Statistics");
 const Subscriptions = lazyNamed(() => import("./pages/Subscriptions"), "Subscriptions");
 const Guida = lazyNamed(() => import("./pages/Guida"), "Guida");
+const Esplora = lazyNamed(() => import("./pages/Esplora"), "Esplora");
+const Raccolta = lazyNamed(() => import("./pages/Esplora"), "Raccolta");
 const Redazione = lazyNamed(() => import("./pages/Redazione"), "Redazione");
 const AdminDatabase = lazyNamed(() => import("./pages/AdminDatabase"), "AdminDatabase");
 const NotFound = lazy(() => import("./pages/not-found"));
@@ -526,6 +528,13 @@ export function Router() {
                 title="Guida"
                 description="Guida pratica per orientarsi tra sezioni, fonti e strumenti del monitoraggio civico."
               />
+              <PublicRouteWithMeta
+                path="/esplora"
+                component={Esplora}
+                title="Esplora"
+                description="Decisioni, spesa, chi governa, mappe, tradizioni, legalità e dati di Lamezia Terme."
+              />
+              <Route path="/esplora/:ramo" component={Raccolta} />
               <Route component={NotFound} />
               </Switch>
             </Suspense>

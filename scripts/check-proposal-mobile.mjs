@@ -164,12 +164,12 @@ try {
   `, [taxSource]), true, "The dossier must distinguish a proposed date from effective taxation");
   console.log("Mobile Chrome 390px: visitor-tax proposed date, publication condition and reachable M208 source.");
 
-  const menu = 'button[aria-label="Apri menu"]';
+  const bar = 'nav[aria-label="Navigazione principale"] a[href="/esplora"]';
   const trigger = 'header button[aria-label="Cerca nel sito"]';
   const input = '[role="dialog"] input[role="combobox"]';
   const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
-  await until("Mobile header search and closed menu", async () =>
-    await has(trigger) && await has(menu) && !(await has("#mobile-navigation")));
+  await until("Mobile header search and bottom bar", async () =>
+    await has(trigger) && await has(bar));
   await checkLayout(trigger);
   assert.equal(await run(`
     const button = document.querySelector(arguments[0]);
@@ -1452,7 +1452,7 @@ try {
   const searchBox = input;
   const proposalResult = `[role="option"][data-value$="proposta:${proposal}"]`;
   await until("Mobile header search is available on Home", async () =>
-    await has(trigger) && !(await has("#mobile-navigation")));
+    await has(trigger) && await has(bar));
   await checkLayout(trigger);
   await tap(trigger);
   await until("Global search input", () => has(searchBox));

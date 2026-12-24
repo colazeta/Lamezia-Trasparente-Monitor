@@ -71,6 +71,8 @@
   "/": "Metodo e progetto",
   "/metodologia": "Metodo e progetto",
   "/guida": "Metodo e progetto",
+  "/esplora": "Metodo e progetto",
+  "/esplora/:ramo": "Metodo e progetto",
   "/note-legali": "Metodo e progetto",
   "/chi-siamo": "Metodo e progetto",
   "/contatti": "Metodo e progetto",

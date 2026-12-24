@@ -1,6 +1,8 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useLocation } from "wouter";
 import "./civicService.css";
+import { BottomBar } from "./BottomBar";
+import { BranchStrip } from "./BranchStrip";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { MigrationStatusBanner } from "@/components/admin/MigrationStatusBanner";
@@ -41,9 +43,11 @@ export function MainLayout({ children }: { children: ReactNode }) {
         id="contenuto-principale"
         tabIndex={-1}
       >
+        {!isAtlas && <BranchStrip />}
         {children}
       </main>
       <Footer />
+      <BottomBar />
       {!isAtlas && <CivicHelperOverlays />}
     </div>
   );

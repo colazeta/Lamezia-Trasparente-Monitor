@@ -14,75 +14,82 @@ import {
 import { DirectorySymbol } from "@/components/layout/DirectorySymbol";
 import { useCivicHelper } from "@/components/helper/CivicHelperContext";
 import {
-  COMMAND_PALETTE_GROUPS,
-  publicSectionLabel,
-  type NavItem,
-} from "@/components/layout/navSections";
-import { findPrimaryNavGroupBySourceLabel } from "@/components/layout/primaryNavigation";
+  BRANCHES,
+  OFF_MENU,
+  type Branch,
+  type BranchItem,
+} from "@/components/layout/branches";
+import { COMMAND_PALETTE_GROUPS } from "@/components/layout/navSections";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { openCivicSearch } from "@/components/search/searchLauncher";
 import { atlases } from "@/components/atlas/editions";
 import {
   findSections,
   normalise,
-  sectionAliases,
+  searchSections,
 } from "@/components/search/sectionSearch";
 import mapArt from "@/assets/indice.svg";
 import "./siteMap.css";
 
 const Markdown = lazy(() => import("react-markdown"));
 
-const domains = [
-  { title: "Spesa e progetti", preview: "Contratti, PNRR, fornitori" },
-  { title: "Decisioni", preview: "Sedute, delibere, Albo" },
-  { title: "Dati e fonti", preview: "Open Data e metodo" },
-  { title: "Comune e risultati", preview: "Persone e programma" },
-  {
-    title: "Territorio e legalità",
-    preview: "Atlanti, elezioni, beni confiscati",
-  },
-  { title: "Partecipa", preview: "Proposte, richieste, segnalazioni" },
-  { title: "Progetto e supporto", preview: "Informazioni sul sito" },
-];
-
 const labels: Record<string, string> = {
   "/accesso-civico": "Accesso civico e richieste",
   "/organi": "Consiglio, Giunta e commissioni",
   "/legalita": "Legalità e trasparenza",
 };
-const nameOf = (item: NavItem) =>
-  labels[item.href] ?? publicSectionLabel(item.href, item.label);
-// Use the same domains as the menu. Technical and support pages remain
-// discoverable by name, without filling the default index or the A–Z view.
-const directory = COMMAND_PALETTE_GROUPS.flatMap(({ label, items }) => {
-  const domain = findPrimaryNavGroupBySourceLabel(label)?.label ?? label;
-  return items
-    .filter((item) => item.href !== "/guida")
-    .map((item) => ({
-      ...item,
-      domain,
-      // Oversight opinions belong with official acts even outside the short menu.
-      listed: item.visibility !== "search_only" || item.href === "/pareri",
-      title: nameOf(item),
-      terms: normalise(
-        [
-          label,
-          domain,
-          item.label,
-          nameOf(item),
-          item.description,
-          item.keywords,
-          sectionAliases[item.href],
-        ].join(" "),
-      ),
-    }));
-});
+const inventory = new Map(
+  COMMAND_PALETTE_GROUPS.flatMap(({ items }) =>
+    items.map((item) => [item.href, item] as const),
+  ),
+);
+const sections = new Map(searchSections.map((item) => [item.href, item]));
+const housing = atlases.housing.href;
 
-export const SITE_SECTIONS = domains.map((domain) => ({
-  ...domain,
-  items: directory.filter((item) => item.domain === domain.title),
+function entry(branch: Branch, href: string, item?: BranchItem) {
+  const section = sections.get(href);
+  const title = labels[href] ?? section?.label ?? item?.label ?? href;
+  const about = inventory.get(href)?.description ?? "";
+  return {
+    href,
+    title,
+    description: item?.description ?? about,
+    // Pages outside the menu are found by name, without filling the index.
+    listed: Boolean(item),
+    terms: normalise(
+      [
+        branch.label,
+        title,
+        item?.label,
+        item?.description,
+        about,
+        section?.keywords,
+        // Rentals are a filter of the housing atlas.
+        href === housing && sections.get(housing + "&mercato=rent")?.keywords,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    ),
+  };
+}
+
+export const SITE_SECTIONS = BRANCHES.map((branch) => ({
+  slug: branch.slug,
+  title: branch.label,
+  preview: branch.items
+    .slice(0, 3)
+    .map(({ label }) => label)
+    .join(", "),
+  items: [
+    ...branch.items
+      .filter(({ href }) => href !== "/guida")
+      .map((item) => entry(branch, item.href, item)),
+    ...Object.keys(OFF_MENU)
+      .filter((href) => OFF_MENU[href].branch === branch.slug)
+      .map((href) => entry(branch, href)),
+  ],
 }));
-type Entry = (typeof SITE_SECTIONS)[number]["items"][number];
+type Entry = ReturnType<typeof entry>;
 
 function sectionLink(item: Entry, explained: boolean) {
   return (
@@ -128,14 +135,8 @@ export function Guida() {
           : item.listed,
       )
       .map((item) =>
-        item.href === atlases.territory.href &&
-        shortcut?.href.startsWith(atlases.housing.href)
-          ? {
-              ...item,
-              title: shortcut.label,
-              href: shortcut.href,
-              description: atlases.housing.description,
-            }
+        item.href === housing && shortcut?.href.startsWith(housing)
+          ? { ...item, title: shortcut.label, href: shortcut.href }
           : item,
       ),
   })).filter((group) => group.items.length);
@@ -241,13 +242,13 @@ export function Guida() {
           </ul>
         ) : (
           <div className="map-topics">
-            {groups.map(({ title, items, preview }) => (
+            {groups.map(({ slug, title, items, preview }) => (
               <details
                 key={title + String(searching || explained || !compact)}
                 open={searching || explained || !compact}
               >
                 <summary>
-                  <DirectorySymbol label={title} />
+                  <DirectorySymbol branch={slug} />
                   <span>
                     {title}
                     {!searching && <small>{preview}</small>}

@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { HomeNatale } from "@/components/home/HomeNatale";
 import { isChristmasSeason } from "@/lib/christmasSeason";
 import { Home } from "@/pages/Home";
@@ -42,16 +42,16 @@ it("si può fermare e parte fermo se il dispositivo riduce le animazioni", () =>
   expect(screen.getByRole("button", { name: "Avvia l’animazione" })).toBeTruthy();
 });
 
-it("nella pagina iniziale porta alla sezione Natale dopo gli atlanti", () => {
+it("apre la pagina iniziale e porta alla sezione Natale", () => {
   vi.setSystemTime(new Date("2026-12-23T12:00:00Z"));
   vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
   render(<Home />);
-  const banner = screen.getByRole("link", { name: /Natale lametino/ });
-  expect(banner.getAttribute("href")).toBe("/natale");
-  const atlases = screen.getByRole("navigation", {
-    name: "Gli atlanti di Lamezia",
-  });
+  const scene = screen.getByRole("region", { name: /^Oggi a Lamezia/ });
+  expect(within(scene).getByText("mercoledì 23 dicembre")).toBeVisible();
   expect(
-    atlases.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING,
-  ).toBeTruthy();
+    within(scene)
+      .getByRole("link", { name: "Natale lametino" })
+      .getAttribute("href"),
+  ).toBe("/natale");
+  expect(document.querySelector(".civic-panorama")).toBeNull();
 });

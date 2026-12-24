@@ -345,6 +345,7 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Pagina pubblica per iscrizioni agli aggiornamenti.",
   },
   { path: "/guida", rationale: "Guida pubblica alla consultazione." },
+  { path: "/esplora", rationale: "Raccolte con tutte le sezioni pubbliche." },
 ] as const satisfies readonly PublicIndexableRoute[];
 
 export const PUBLIC_INDEXABLE_PATHS = PUBLIC_INDEXABLE_ROUTES.map(

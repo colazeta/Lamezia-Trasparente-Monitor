@@ -2,48 +2,31 @@ import {
   ALL_NAV_GROUPS,
   isSectionActive,
   type NavItem,
-  type NavSection,
 } from "./navSections";
 import {
-  findPrimaryNavGroupBySourceLabel,
-  PARTICIPATION_ACTIONS,
-} from "./primaryNavigation";
+  BRANCHES,
+  findBranch,
+  OFF_MENU,
+  type Branch,
+  type BranchItem,
+} from "./branches";
 
-function normalizePath(path: string): string {
+export function normalizePath(path: string): string {
   const pathname = path.split(/[?#]/, 1)[0] || "/";
   if (pathname === "/") return pathname;
   return pathname.replace(/\/+$/, "") || "/";
 }
 
-function matchingInventoryEntries(location: string): Array<{
-  group: NavSection;
-  item: NavItem;
-}> {
-  const normalizedLocation = normalizePath(location);
-  const matches: Array<{ group: NavSection; item: NavItem }> = [];
+const longestFirst = (left: { href: string }, right: { href: string }) =>
+  normalizePath(right.href).length - normalizePath(left.href).length;
 
-  for (const group of ALL_NAV_GROUPS) {
-    for (const item of group.items) {
-      if (isSectionActive(item.href, normalizedLocation)) {
-        matches.push({ group, item });
-      }
-    }
-  }
-
-  return matches.sort(
-    (left, right) =>
-      normalizePath(right.item.href).length -
-      normalizePath(left.item.href).length,
-  );
+function bestInventoryItem(location: string): NavItem | undefined {
+  return ALL_NAV_GROUPS.flatMap((group) => group.items)
+    .filter((item) => isSectionActive(item.href, location))
+    .sort(longestFirst)[0];
 }
 
-function bestInventoryEntry(location: string): {
-  group: NavSection;
-  item: NavItem;
-} | null {
-  return matchingInventoryEntries(location)[0] ?? null;
-}
-
+/** Follow the old addresses of a section to the page that replaced it. */
 function resolveCanonicalLocation(location: string): string {
   let resolved = normalizePath(location);
   if (resolved === "/archivio-sedute") return "/convocazioni";
@@ -53,13 +36,13 @@ function resolveCanonicalLocation(location: string): string {
     if (visited.has(resolved)) break;
     visited.add(resolved);
 
-    const match = bestInventoryEntry(resolved);
-    if (!match?.item.canonicalHref) break;
+    const match = bestInventoryItem(resolved);
+    if (!match?.canonicalHref) break;
 
-    const matchedHref = normalizePath(match.item.href);
-    const canonicalHref = normalizePath(match.item.canonicalHref);
-    const suffix = resolved.slice(matchedHref.length);
-    const next = normalizePath(`${canonicalHref}${suffix}`);
+    const suffix = resolved.slice(normalizePath(match.href).length);
+    const next = normalizePath(
+      `${normalizePath(match.canonicalHref)}${suffix}`,
+    );
 
     if (next === resolved) break;
     resolved = next;
@@ -68,57 +51,63 @@ function resolveCanonicalLocation(location: string): string {
   return resolved;
 }
 
-function sourceGroupByPath(location: string): NavSection | null {
-  const resolvedLocation = resolveCanonicalLocation(location);
-  return bestInventoryEntry(resolvedLocation)?.group ?? null;
+const theme = (query: string) => new URLSearchParams(query).get("tema") ?? "";
+
+export interface Place {
+  branch: Branch;
+  /** The section of the branch, when the page has one. */
+  item: BranchItem | null;
+  /** True on the page of the section itself, false on its records. */
+  exact: boolean;
 }
 
-function mostSpecificItem(
-  items: NavItem[],
-  location: string,
-): NavItem | null {
-  const resolvedLocation = resolveCanonicalLocation(location);
-  const candidates = items.filter((item) =>
-    isSectionActive(item.href, resolvedLocation),
-  );
+/** Resolve any public address to its only place in the tree. */
+export function findPlace(location: string, search = ""): Place | null {
+  const path = normalizePath(location);
+  const slug = path.match(/^\/esplora\/([^/]+)$/)?.[1];
+  if (slug) {
+    const branch = findBranch(slug);
+    return branch ? { branch, item: null, exact: false } : null;
+  }
 
-  return (
-    [...candidates].sort(
-      (left, right) =>
-        normalizePath(right.href).length - normalizePath(left.href).length,
-    )[0] ?? null
-  );
+  const resolved = resolveCanonicalLocation(path);
+  const hidden = Object.keys(OFF_MENU)
+    .filter((href) => isSectionActive(href, resolved))
+    .sort((left, right) => right.length - left.length)[0];
+
+  const [match] = BRANCHES.flatMap((branch) =>
+    branch.items
+      .filter((item) => isSectionActive(normalizePath(item.href), resolved))
+      .map((item) => ({ branch, item, href: item.href })),
+  )
+    // Three maps share one route: the topic in the address tells them apart.
+    .filter(({ href }, _, all) => {
+      const wanted = theme(search);
+      const known = all.some(
+        (entry) => wanted && theme(entry.href.split("?")[1] ?? "") === wanted,
+      );
+      return theme(href.split("?")[1] ?? "") === (known ? wanted : "");
+    })
+    .sort(longestFirst);
+
+  if (hidden && (!match || hidden.length > normalizePath(match.href).length)) {
+    const branch = findBranch(OFF_MENU[hidden].branch);
+    return branch ? { branch, item: null, exact: false } : null;
+  }
+  if (!match) return null;
+  return {
+    branch: match.branch,
+    item: match.item,
+    exact: normalizePath(match.href) === path,
+  };
 }
 
-/** Resolve any known public route to its current five-domain primary group. */
-export function findPrimaryNavGroupByPath(
-  location: string,
-): NavSection | null {
-  const sourceGroup = sourceGroupByPath(location);
-  if (!sourceGroup || sourceGroup.label === "Partecipa") return null;
-
-  return findPrimaryNavGroupBySourceLabel(sourceGroup.label);
-}
-
-/**
- * Resolve the single visible primary destination that best represents the
- * route. Search-only routes can activate a domain without inventing an active
- * child item.
- */
-export function findPrimaryNavItemByPath(location: string): NavItem | null {
-  const group = findPrimaryNavGroupByPath(location);
-  return group ? mostSpecificItem(group.items, location) : null;
-}
-
-/** Return true for visible, search-only and canonicalized participation routes. */
-export function isParticipationPath(location: string): boolean {
-  return sourceGroupByPath(location)?.label === "Partecipa";
-}
-
-/** Resolve a visible participation action when the route maps to one. */
-export function findParticipationNavItemByPath(
-  location: string,
-): NavItem | null {
-  if (!isParticipationPath(location)) return null;
-  return mostSpecificItem(PARTICIPATION_ACTIONS, location);
+/** Which entry of the bar the page belongs to. */
+export function currentTab(location: string, search = "") {
+  const path = normalizePath(location);
+  if (path === "/") return "oggi";
+  if (path === "/esplora") return "esplora";
+  const slug = findPlace(path, search)?.branch.slug;
+  if (slug === "oggi" || slug === "partecipa") return slug;
+  return slug ? "esplora" : null;
 }

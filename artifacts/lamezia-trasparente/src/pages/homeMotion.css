@@ -112,17 +112,10 @@
 }
 
 /* Icons are traced as if by hand. */
-[data-motion] :is(.civic-service-paths, .civic-quick-links, .civic-journeys)[data-seen] a > svg:first-child > *,
 [data-motion] .home-atlases [data-active] > svg:first-child > * {
   animation: home-trace .95s cubic-bezier(.2,.75,.2,1) backwards;
 }
-@media (hover: hover) {
-  [data-motion] :is(.civic-service-paths, .civic-quick-links, .civic-journeys) a:hover > svg:first-child > * {
-    animation: home-trace-again .95s cubic-bezier(.2,.75,.2,1) backwards;
-  }
-}
 @keyframes home-trace { from { stroke-dasharray: 72; stroke-dashoffset: 72; } to { stroke-dasharray: 72; stroke-dashoffset: 0; } }
-@keyframes home-trace-again { from { stroke-dasharray: 72; stroke-dashoffset: 72; } to { stroke-dasharray: 72; stroke-dashoffset: 0; } }
 
 /* The pages of the calendar before each session. */
 .civic-agenda-date { position: relative; }
