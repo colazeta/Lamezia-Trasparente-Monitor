@@ -9,6 +9,7 @@ import {
   supplementaryFrames,
   nightSegments,
 } from "./geo-frames.generated";
+import { censusSites } from "./geo-census";
 import { civilProtectionPlan } from "./geo-landmarks";
 import type { GeoMatch } from "./geography";
 
@@ -64,6 +65,7 @@ const sites: Record<string, PublicSite> = {
   "area:cimitero-nicastro": ["way/259559431", 38968, 16332],
   "area:cimitero-sambiase": ["way/201248426", 38960, 16262],
   "area:cimitero-sant-eufemia": ["way/151109836", 38924, 16245],
+  ...censusSites,
 };
 
 // Each reference has an explicit source for the link to the public site.
@@ -73,6 +75,11 @@ const siteReferences: Record<string, [id: string, reference: string]> = {
   "edificio:chiostro-san-domenico": [
     "edificio:san-domenico",
     "Chiostro nel complesso di San Domenico",
+  ],
+  // Comune, https://comune.lamezia-terme.cz.it/it/vivere/702719
+  "edificio:casa-libro-antico": [
+    "edificio:palazzo-nicotera",
+    "Casa del Libro Antico in Palazzo Nicotera",
   ],
   // Comune, https://www.comune.lamezia-terme.cz.it/it/vivere/teatro-grandinettit
   "anncsu:1245169": [

@@ -257,6 +257,10 @@ export const periods: Period[] = [
             label: "V. Zaffino",
             url: "https://www.degruyterbrill.com/document/doi/10.1515/9783111560229-011/pdf",
           },
+          {
+            label: "Comune",
+            url: "https://comune.lamezia-terme.cz.it/it/vivere/702719",
+          },
           lamezia,
         ],
       },

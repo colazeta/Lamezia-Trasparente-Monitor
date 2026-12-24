@@ -152,6 +152,10 @@ it("georeferenzia ogni luogo e ne dichiara la precisione", () => {
       expect(geoEntity(place.atlas), place.atlas).toBeTruthy();
       expect(placesOnAtlas(place.atlas)).toContain(id);
     }
+    if (place.within) {
+      expect(geoEntity(place.within), place.within).toBeTruthy();
+      expect(placesOnAtlas(place.within)).toContain(id);
+    }
     expect(tracesIn(id).length, id).toBeGreaterThan(0);
   }
   const objects = placeIds.flatMap(

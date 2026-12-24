@@ -18,6 +18,8 @@ export type HistoricPlace = {
   approximate?: true;
   /** Place id in the Atlante territoriale. */
   atlas?: string;
+  /** Locality card in the Atlante that also lists the place. */
+  within?: string;
   related?: Related[];
 };
 
@@ -52,12 +54,14 @@ export const places = {
     area: "nicastro",
     at: [38.98374, 16.32448],
     osm: "way/1056729375",
+    atlas: "edificio:chiesa-veterana",
   },
   mulino: {
     name: "Mulino delle Fate",
     area: "nicastro",
     at: [38.98374, 16.32645],
     osm: "way/1056729376",
+    atlas: "edificio:mulino-fate",
   },
   timpone: {
     name: "Timpone",
@@ -66,29 +70,35 @@ export const places = {
     osm: "node/9710020837",
     approximate: true,
   },
+  // In Palazzo Nicotera. Position from the municipal record of the building,
+  // https://comune.lamezia-terme.cz.it/it/vivere/751221.
   libro: {
     name: "Casa del Libro Antico",
     area: "nicastro",
-    at: [38.97829, 16.32159],
-    osm: "node/4004532685",
+    at: [38.97453, 16.31954],
+    osm: "way/263849483",
+    atlas: "edificio:casa-libro-antico",
   },
   federico: {
     name: "Statua di Federico II",
     area: "nicastro",
     at: [38.97728, 16.32194],
     osm: "node/9710029495",
+    atlas: "edificio:statua-federico-ii",
   },
   cattedrale: {
     name: "Cattedrale dei Santi Pietro e Paolo",
     area: "nicastro",
     at: [38.97638, 16.3204],
     osm: "way/308263822",
+    atlas: "edificio:cattedrale",
   },
   "santa-caterina": {
     name: "Santa Caterina",
     area: "nicastro",
     at: [38.97602, 16.31978],
     osm: "way/1056729363",
+    atlas: "edificio:chiesa-santa-caterina",
   },
   // The catalogue sheet ICCD14441371 gives this position without a survey.
   "santa-maria-maggiore": {
@@ -96,6 +106,7 @@ export const places = {
     area: "nicastro",
     at: [38.97511, 16.31738],
     approximate: true,
+    atlas: "edificio:chiesa-santa-maria-maggiore",
   },
   "san-domenico": {
     name: "San Domenico e Museo archeologico",
@@ -109,6 +120,7 @@ export const places = {
     area: "nicastro",
     at: [38.97389, 16.32302],
     osm: "way/1373611167",
+    atlas: "edificio:santuario-sant-antonio",
   },
   zangarona: {
     name: "Zangarona",
@@ -131,25 +143,29 @@ export const places = {
     area: "sambiase",
     at: [38.96738, 16.28016],
     osm: "way/596233757",
+    atlas: "edificio:santuario-san-francesco",
   },
   carmine: {
     name: "Chiesa del Carmine",
     area: "sambiase",
     at: [38.96837, 16.285],
     osm: "way/596226686",
+    atlas: "edificio:chiesa-carmine",
   },
   "terme-caronte": {
     name: "Terme di Caronte",
     area: "sambiase",
     at: [38.97493, 16.25949],
     osm: "way/1323629041",
-    atlas: "loc:07916010004",
+    atlas: "edificio:terme-caronte",
+    within: "loc:07916010004",
   },
   quaranta: {
     name: "Abbazia dei Quaranta Martiri",
     area: "sambiase",
     at: [38.98368, 16.25472],
     osm: "node/9051868498",
+    atlas: "edificio:abbazia-quaranta-martiri",
   },
   mitoio: {
     name: "Mitoio",
@@ -186,7 +202,8 @@ export const places = {
     area: "eufemia",
     at: [38.93931, 16.23392],
     osm: "way/274565909",
-    atlas: "loc:07916010012",
+    atlas: "area:terina",
+    within: "loc:07916010012",
   },
   abbazia: {
     name: "Abbazia di Santa Maria",
@@ -200,14 +217,16 @@ export const places = {
     area: "eufemia",
     at: [38.94432, 16.23826],
     osm: "way/1250596349",
-    atlas: "loc:07916010012",
+    atlas: "edificio:chiesa-san-giovanni",
+    within: "loc:07916010012",
   },
   bastione: {
     name: "Bastione di Malta",
     area: "eufemia",
     at: [38.93037, 16.22154],
     osm: "way/274577332",
-    atlas: "loc:07916026603",
+    atlas: "edificio:bastione-malta",
+    within: "loc:07916026603",
   },
   "eufemia-nuova": {
     name: "Sant’Eufemia Lamezia",
@@ -291,4 +310,7 @@ export const isPlace = (id: string | null): id is PlaceId =>
   id !== null && Object.hasOwn(places, id);
 export const placeHref = (id: PlaceId) => "/tracce/?vista=luoghi&luogo=" + id;
 export const placesOnAtlas = (atlas: string | null | undefined) =>
-  placeIds.filter((id) => atlas && (places[id] as HistoricPlace).atlas === atlas);
+  placeIds.filter((id) => {
+    const place: HistoricPlace = places[id];
+    return atlas && (place.atlas === atlas || place.within === atlas);
+  });
