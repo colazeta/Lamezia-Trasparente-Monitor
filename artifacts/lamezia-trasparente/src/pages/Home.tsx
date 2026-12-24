@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import {
   CalendarDays,
@@ -25,6 +25,7 @@ import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import { useContractIndex } from "@/lib/useContractIndex";
 import { formatDate, formatEuro } from "./contracts/contractValues";
 import { HomeNatale } from "@/components/home/HomeNatale";
+import { SpendingPicture, WorksScene } from "@/components/home/HomeScenes";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { HomeAtlases } from "@/components/home/HomeAtlases";
@@ -199,22 +200,25 @@ export function Home() {
             Atlanti <ArrowDown size={15} aria-hidden="true" />
           </a>
         </Reveal>
+      </div>
 
-        <div className="civic-bulletin" ref={bulletin}>
-          <Suspense
-            fallback={
-              <div className="home-agenda-loading" role="status">
-                Carico le sedute…
-              </div>
-            }
-          >
-            <HomeSessions />
-          </Suspense>
-          <div className="home-follow">
-            <HomeContracts />
-            <HomeCivicJourneys />
-          </div>
+      <div className="civic-bulletin" ref={bulletin}>
+        <Suspense
+          fallback={
+            <div className="home-agenda-loading" role="status">
+              Carico le sedute…
+            </div>
+          }
+        >
+          <HomeSessions />
+        </Suspense>
+        <div className="home-follow">
+          <HomeContracts />
+          <HomeCivicJourneys />
         </div>
+      </div>
+
+      <div className="civic-wrap">
         <Link className="home-vivere" href="/vivere-lamezia">
           <CalendarDays size={23} aria-hidden />
           <span>
@@ -338,62 +342,79 @@ export function Home() {
 }
 
 export function HomeContracts() {
-  const news = useContractIndex("news");
-  if (!news?.latest.length) return null;
+  const [settled, setSettled] = useState(false);
+  const news = useContractIndex("news", () => setSettled(true));
+  const latest = news?.latest ?? [];
+  // Without the index the scene still leads to the register.
+  const missing = settled && !latest.length;
   return (
-    <section className="home-contracts" aria-labelledby="latest-contracts">
-      <div className="home-contracts-head">
-        <h2 id="latest-contracts">Contratti recenti</h2>
+    <section
+      className="home-contracts has-scene"
+      aria-labelledby={latest.length ? "latest-contracts" : undefined}
+    >
+      <div className="home-scene-head">
+        <h2 id="latest-contracts">
+          Contratti <em>{missing ? "pubblici" : "recenti"}</em>
+        </h2>
         {!configuredApiBaseUrl && (
           <Link href="/contratti?vista=gara">
             <Scale aria-hidden="true" size={18} /> Con o senza gara
           </Link>
         )}
       </div>
-      <ul>
-        {news.latest.map((row) => (
-          <li key={row.cig}>
-            <Link
-              href={
-                configuredApiBaseUrl
-                  ? `/contratti?q=${encodeURIComponent(row.cig)}`
-                  : `/contratti/${row.id}`
-              }
-            >
-              <span className="home-contract-meta">
-                <time dateTime={row.day}>{formatDate(row.day, "short")}</time>
-                {row.categoryLabel && <span>{row.categoryLabel}</span>}
-              </span>
-              <strong>{row.title}</strong>
-              <small>
-                {row.stageLabel && <span>{row.stageLabel}</span>}
-                {row.awardAmount != null && row.awardAmount > 0 ? (
-                  <span>
-                    Aggiudicazione{" "}
-                    <RollingAmount>{formatEuro(row.awardAmount)}</RollingAmount>
-                  </span>
-                ) : row.tender != null && row.tender > 0 ? (
-                  <span>
-                    Valore del lotto{" "}
-                    <RollingAmount>{formatEuro(row.tender)}</RollingAmount>
-                  </span>
-                ) : null}
-                <span className={row.stageLabel ? "sr-only" : undefined}>
-                  CIG {row.cig}
+      <WorksScene />
+      {latest.length > 0 && (
+        <ul>
+          {latest.map((row) => (
+            <li key={row.cig}>
+              <Link
+                href={
+                  configuredApiBaseUrl
+                    ? `/contratti?q=${encodeURIComponent(row.cig)}`
+                    : `/contratti/${row.id}`
+                }
+              >
+                <SpendingPicture label={row.categoryLabel} />
+                <span className="home-contract-meta">
+                  <time dateTime={row.day}>{formatDate(row.day, "short")}</time>
+                  {row.categoryLabel && <span>{row.categoryLabel}</span>}
                 </span>
-              </small>
-              <ChevronRight aria-hidden="true" size={18} />
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <Link
-        href="/contratti"
-        className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
-      >
-        Tutti i contratti{configuredApiBaseUrl ? "" : ` (${news.count})`}{" "}
-        <ArrowRight aria-hidden="true" size={17} />
-      </Link>
+                <strong>{row.title}</strong>
+                <small>
+                  {row.stageLabel && <span>{row.stageLabel}</span>}
+                  {row.awardAmount != null && row.awardAmount > 0 ? (
+                    <span>
+                      Aggiudicazione{" "}
+                      <RollingAmount>
+                        {formatEuro(row.awardAmount)}
+                      </RollingAmount>
+                    </span>
+                  ) : row.tender != null && row.tender > 0 ? (
+                    <span>
+                      Valore del lotto{" "}
+                      <RollingAmount>{formatEuro(row.tender)}</RollingAmount>
+                    </span>
+                  ) : null}
+                  <span className={row.stageLabel ? "sr-only" : undefined}>
+                    CIG {row.cig}
+                  </span>
+                </small>
+                <ChevronRight aria-hidden="true" size={18} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="home-list-more">
+        <Link
+          href="/contratti"
+          className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline"
+        >
+          Tutti i contratti
+          {news && !configuredApiBaseUrl ? ` (${news.count})` : ""}{" "}
+          <ArrowRight aria-hidden="true" size={17} />
+        </Link>
+      </p>
     </section>
   );
 }
