@@ -2,7 +2,7 @@
 
 Il file `data/curated/programmazione/programmazione-2026-2028.json` riporta i
 lavori pubblici e gli acquisti di beni e servizi che il Comune di Lamezia Terme
-prevede per il 2026-2028. Nessuna pagina del sito lo usa ancora.
+prevede per il 2026-2028. Lo legge la pagina `/programmazione/`.
 
 - **Stato:** verificato sulle fonti indicate, con i limiti descritti sotto.
 - **Ultima verifica:** 24 dicembre 2026.
@@ -84,3 +84,62 @@ sul programma, di solito in Amministrazione trasparente o all'albo pretorio.
 1. Confronta la nuova scheda con il file, codice CUI per codice CUI.
 2. Aggiorna `works` o `purchases`, `officialTotals`, `sources` e `verifiedAt`.
 3. Verifica che le somme per anno coincidano con i totali ufficiali.
+
+## Affidamenti del 2026 e programma
+
+Il file `data/curated/programmazione/affidamenti-2026.json` confronta le gare e
+gli affidamenti del Comune con data 2026 con i programmi dal 2024. Alimenta la
+vista «Fuori programma» di `/programmazione/`.
+
+- **Dati ANAC:** `data/public/contracts/anac-bdncp/latest.json`, letto fino al
+  21 dicembre 2026. Non copre tutti gli affidamenti del Comune.
+- **Programmi letti:** lavori 2024-2026, 2025-2027 e 2026-2028; acquisti
+  2025-2027 e 2026-2028. Il piano acquisti 2024-2026 non è stato letto.
+
+| Esito del confronto | CIG |
+| --- | ---: |
+| Collegati a un programma per CUP, CUI o oggetto | 44 |
+| Senza una voce nel programma | 65 |
+| Con collegamento da verificare, esclusi dalla pagina | 2 |
+| Annullati | 2 |
+| **Totale nei dati letti** | **113** |
+
+Le 65 voci valgono 5.159.432,98 euro:
+
+| Gruppo | Voci | Valore dei lotti |
+| --- | ---: | ---: |
+| Oltre soglia | 2 | 3.123.043,96 |
+| Sotto soglia | 59 | 1.767.290,63 |
+| Somma urgenza | 4 | 269.098,39 |
+
+### Regole usate
+
+- **Soglie:** 150.000 euro per i lavori e 140.000 per servizi e forniture, IVA
+  esclusa (art. 37 e art. 50, comma 1, d.lgs. 36/2023). Sotto queste soglie il
+  programma non è obbligatorio.
+- **Somma urgenza:** un lavoro non programmato è ammesso quando dipende da eventi
+  imprevedibili o calamitosi (allegato I.5, art. 5, comma 11). Il gruppo contiene
+  solo gli affidamenti che la citano nell'oggetto.
+- **In house:** la manutenzione degli immobili comunali (`B9DAB540E8`) risulta
+  collegata al piano acquisti 2025-2027.
+- **Collegamento per oggetto:** usato solo quando mancano CUP e CUI. Riguarda otto
+  CIG, elencati in `coverage.linked` con il codice della voce corrispondente.
+
+### Limiti
+
+- L'assenza dal programma non prova un'irregolarità.
+- Un affidamento piccolo può dipendere da una voce più grande senza dichiararlo.
+- `lotValue` è il valore del lotto o dell'affidamento, non la spesa pagata.
+- `lotValue` è vuoto per piazza Mazzini (`BDE48B3FEE`): ANAC riporta 4,20 euro.
+- `title`, `field` e `group` sono classificazioni redazionali.
+
+### Come aggiornarlo
+
+L'aggiornamento è manuale. I nuovi CIG acquisiti dai dati ANAC non entrano da soli
+nella pagina.
+
+1. Estrai dai dati ANAC i CIG con data 2026 non ancora presenti nel file.
+2. Cerca CUP, CUI e poi l'oggetto nei programmi letti.
+3. Aggiungi ogni CIG a uno solo fra `linked`, `outsideProgramme`, `toVerify` e
+   `cancelled`, poi aggiorna `records` e `readUntil`.
+4. Esegui `programmazione.test.tsx`: controlla totali, gruppi e titoli della pagina.

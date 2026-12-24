@@ -3242,6 +3242,35 @@
         "staticPaths": []
       },
       {
+        "id": "/programmazione",
+        "label": "Che cosa prevede il Comune",
+        "domain": "procurement",
+        "concepts": [
+          "public_work",
+          "procurement",
+          "contract",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Appalti",
+        "routes": [
+          "/programmazione"
+        ],
+        "tables": [],
+        "evidence": [
+          "data/curated/programmazione/programmazione-2026-2028.json",
+          "data/curated/programmazione/affidamenti-2026.json",
+          "artifacts/lamezia-trasparente/src/lib/programmazione.ts",
+          "artifacts/lamezia-trasparente/src/pages/Programmazione.tsx",
+          "docs/data-sources/programmazione-triennale.md"
+        ],
+        "note": "Previsioni 2026-2028 e affidamenti del 2026 senza una voce nel programma. L’assenza dal programma non prova un’irregolarità; gli importi non sono spesa pagata.",
+        "staticPaths": []
+      },
+      {
         "id": "/pnrr",
         "label": "Progetti PNRR",
         "domain": "projects",

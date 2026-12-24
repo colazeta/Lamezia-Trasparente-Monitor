@@ -243,6 +243,11 @@ export const PUBLIC_INDEXABLE_ROUTES = [
       "Pagina pubblica su capacità amministrativa, organico e stato delle fonti.",
   },
   {
+    path: "/programmazione",
+    rationale:
+      "Programma triennale 2026-2028 e affidamenti del 2026 senza una voce nel programma. Previsioni e valori dei lotti, non spesa pagata.",
+  },
+  {
     path: "/pnrr",
     rationale: "Pagina pubblica di monitoraggio PNRR.",
   },

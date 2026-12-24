@@ -10,6 +10,7 @@
   "/contratti": "Appalti",
   "/contratti/:id": "Appalti",
   "/incarichimetro": "Appalti",
+  "/programmazione": "Appalti",
   "/pnrr": "Progetti",
   "/pnrr/:cup": "Progetti",
   "/organi": "Persone e organi",

@@ -62,6 +62,7 @@ const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
+const Programmazione = lazyNamed(() => import("./pages/Programmazione"), "Programmazione");
 const Natale = lazyNamed(() => import("./pages/Natale"), "Natale");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
 const Leggende = lazyNamed(() => import("./pages/Leggende"), "Leggende");
@@ -333,6 +334,12 @@ export function Router() {
               <Route
                 path="/amministratori/:id"
                 component={AmministratoreDetail}
+              />
+              <PublicRouteWithMeta
+                path="/programmazione"
+                component={Programmazione}
+                title="Che cosa prevede il Comune · Programma 2026-2028"
+                description="I lavori e gli acquisti previsti dal Comune di Lamezia Terme per il 2026-2028, con importi, gare collegate e affidamenti del 2026 fuori programma."
               />
               <Route path="/pnrr/:cup" component={Pnrr} />
               <PublicRouteWithMeta

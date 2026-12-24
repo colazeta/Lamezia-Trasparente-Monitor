@@ -151,6 +151,7 @@ const sourceFamilies: Record<SectionSourceType, string> = {
 
 const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/": "a Lumera",
+  "/programmazione": "Che cosa prevede il Comune",
   "/pnrr": "PNRR",
   "/opendata": "Open data",
   "/fonti-dati": "Fonti dati",
@@ -735,7 +736,7 @@ function groupFor(path: PublicPath) {
     return GROUPS.decide;
   }
   if (/^\/(organi|amministratori)/.test(path)) return GROUPS.people;
-  if (/^\/(contratti|incarichimetro)/.test(path)) return GROUPS.money;
+  if (/^\/(contratti|programmazione|incarichimetro)/.test(path)) return GROUPS.money;
   if (/^\/(pnrr|performance|macchina-comunale)/.test(path)) {
     return GROUPS.works;
   }
@@ -798,6 +799,7 @@ function readinessFor(path: PublicPath): SectionLaunchReadiness {
 function filtersFor(group: string, path: PublicPath) {
   if (path === "/vivere-lamezia") return ["Data", "Categoria", "Zona", "Ingresso"];
   if (path === "/cronaca") return ["Periodo", "Famiglia", "Tipologia", "Fonte"];
+  if (path === "/programmazione") return ["Anno", "Ambito", "Stato", "Fuori programma"];
   if (path === "/natale") return ["Giorno", "Piatto", "Canto"];
   if (path === "/vocabolario") return ["Parola", "Iniziale", "Area", "Genere"];
   if (path === "/leggende") return ["Parola", "Zona"];
@@ -824,7 +826,8 @@ function filtersFor(group: string, path: PublicPath) {
 function relatedFor(path: PublicPath) {
   const local: Partial<Record<PublicPath, readonly PublicPath[]>> = {
     "/convocazioni": ["/delibere", "/organi", "/fonti-dati"],
-    "/contratti": ["/incarichimetro", "/pnrr", "/fonti-dati"],
+    "/contratti": ["/programmazione", "/incarichimetro", "/pnrr", "/fonti-dati"],
+    "/programmazione": ["/contratti", "/pnrr", "/fonti-dati"],
     "/beni-confiscati": ["/legalita", "/legalita/trame-festival", "/fonti-dati"],
     "/legalita/trame-festival": ["/legalita", "/beni-confiscati", "/fonti-dati"],
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],

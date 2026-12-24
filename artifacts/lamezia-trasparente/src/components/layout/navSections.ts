@@ -20,6 +20,7 @@ import {
   FileText,
   Gauge,
   Gavel,
+  HardHat,
   Landmark,
   Layers,
   MapPinned,
@@ -269,6 +270,17 @@ const RAW_NAV_GROUPS: NavSection[] = [
         visibility: "primary",
         keywords:
           "contratti appalti gare affidamenti bandi e avvisi fornitori cig cpv categorie di spesa fasi pagamenti",
+      },
+      {
+        href: "/programmazione",
+        label: "Che cosa prevede il Comune",
+        description:
+          "Lavori e acquisti programmati, gare collegate e affidamenti fuori programma.",
+        icon: HardHat,
+        state: "available",
+        visibility: "primary",
+        keywords:
+          "programma triennale opere pubbliche acquisti previsti programmazione somma urgenza soglia",
       },
       {
         href: "/pnrr",

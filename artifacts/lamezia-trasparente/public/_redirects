@@ -58,6 +58,8 @@
 /amministratori/*    /index.html    200
 /macchina-comunale    /macchina-comunale/    301
 /macchina-comunale/*    /index.html    200
+/programmazione    /programmazione/    301
+/programmazione/*    /index.html    200
 /pnrr    /pnrr/    301
 /pnrr/*    /index.html    200
 /opendata    /opendata/    301
