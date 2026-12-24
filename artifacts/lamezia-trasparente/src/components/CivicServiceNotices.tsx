@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ArrowDown, ArrowUp, CalendarClock, ExternalLink } from "lucide-react";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
+import { isCurrent, romeDay } from "@/lib/scadenze";
 
 const CHECKED_DATE = "2026-12-06";
 const DEADLINE_DATE = "2026-12-16";
@@ -58,12 +59,6 @@ const SERVICE_FRAGMENT_IDS = {
 } as const;
 const allowedServiceFragments = new Set<string>(Object.values(SERVICE_FRAGMENT_IDS));
 
-const localDay = new Intl.DateTimeFormat("sv-SE", {
-  timeZone: "Europe/Rome",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
 const sourceClass =
   "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
@@ -426,15 +421,14 @@ const services = [
 ] as const;
 
 function visibleServices(now: Date) {
-  const today = localDay.format(now);
-  return services.filter(({ start, end }) => start <= today && today <= end);
+  return services.filter(({ start, end }) => isCurrent({ from: start, until: end }, now));
 }
 
 export function CivicServiceAgenda({
   now = new Date(),
   compact = false,
 }: { now?: Date; compact?: boolean } = {}) {
-  const today = localDay.format(now);
+  const today = romeDay(now);
   const nextOfficeDay = OFFICE_HOLIDAY_DAYS.find(({ date }) => date >= today);
   const visible = visibleServices(now)
     .map(service => {

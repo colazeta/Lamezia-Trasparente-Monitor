@@ -23,7 +23,10 @@ describe("Convocazioni: citizen entry routes", () => {
     window.history.replaceState(null, "", "/convocazioni");
     useListSedute.mockReturnValue({ data: undefined, isLoading: false, isError: true });
   });
-  afterEach(() => window.history.replaceState(null, "", "/"));
+  afterEach(() => {
+    vi.useRealTimers();
+    window.history.replaceState(null, "", "/");
+  });
   it("places upcoming notices and archive search ahead of the additional list", () => {
     useListSedute.mockReturnValue({ data: [extraSession], isLoading: false, isError: false });
     const clock = vi
@@ -89,6 +92,8 @@ describe("Convocazioni: citizen entry routes", () => {
   });
 
   it("keeps the administrative evidence separate from audio, minutes, and archive results", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     render(<Convocazioni />);
     const summary = screen.getByText("Registrazioni e trascrizioni del Consiglio");
     const note = summary.closest("details")!;

@@ -18,6 +18,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { officialSessionDate } from "./UpcomingSessions";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
+import { SourceLink } from "@/components/civic/SourceLink";
+import { isClosedAlboAct } from "@/lib/scadenze";
 import "./sessionProgramme.css";
 import {
   councilSessionV0DemoFixture,
@@ -126,7 +128,7 @@ function FieldValue({ field }: { field: CouncilSessionV0Field<unknown> }) {
 
   if (field.key === "sourceLink" && field.sourceUrl && field.value) {
     return (
-      <a
+      <SourceLink
         href={field.sourceUrl}
         target="_blank"
         rel="noreferrer"
@@ -134,7 +136,7 @@ function FieldValue({ field }: { field: CouncilSessionV0Field<unknown> }) {
       >
         {String(field.value)}
         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-      </a>
+      </SourceLink>
     );
   }
 
@@ -435,10 +437,17 @@ export function CouncilSessionV0SummaryCard({
             </Link>
           )}
           {session.sourceLink.sourceUrl ? (
-            <a href={session.sourceLink.sourceUrl} target="_blank" rel="noreferrer">
-              Fonte ufficiale
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
+            isClosedAlboAct(session.sourceLink.sourceUrl) && session.provenance?.archivedDocumentUrl ? (
+              <a href={session.provenance.archivedDocumentUrl} target="_blank" rel="noreferrer">
+                Copia archiviata
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            ) : (
+              <SourceLink href={session.sourceLink.sourceUrl} target="_blank" rel="noreferrer">
+                Fonte ufficiale
+                <ExternalLink size={14} aria-hidden="true" />
+              </SourceLink>
+            )
           ) : (
             <Link href="/fonti-dati">Fonti e limiti</Link>
           )}
@@ -569,7 +578,7 @@ export function CouncilSessionV0Detail({
             {decisionSources.map((evidence) => (
               <li key={evidence.publicationNumber} className="py-1">
                 {evidence.sourceUrl && (
-                  <a
+                  <SourceLink
                     href={evidence.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
@@ -577,7 +586,7 @@ export function CouncilSessionV0Detail({
                   >
                     {evidence.verificationNote ?? evidence.sourceLabel}
                     <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
+                  </SourceLink>
                 )}
                 {evidence.archivedDocumentUrl && evidence.publicationNumber !== decisionProvenance?.publicationNumber && (
                   <a
@@ -847,7 +856,7 @@ export function CouncilSessionV0Detail({
                       key={evidence.publicationNumber}
                       className="rounded-xl border border-border p-3"
                     >
-                      <a
+                      <SourceLink
                         href={evidence.sourceUrl}
                         target="_blank"
                         rel="noreferrer"
@@ -858,7 +867,7 @@ export function CouncilSessionV0Detail({
                           className="h-3.5 w-3.5"
                           aria-hidden="true"
                         />
-                      </a>
+                      </SourceLink>
                       {evidence.archivedDocumentUrl && (
                         <a
                           href={evidence.archivedDocumentUrl}

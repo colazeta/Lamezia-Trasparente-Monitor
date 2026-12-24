@@ -18,6 +18,8 @@ import {
   type DataStatus,
 } from "@/data/macchinaComunale";
 import dotazioneComunale from "@/data/macchinaComunaleDotazione.json";
+import { SourceLink } from "@/components/civic/SourceLink";
+import { daysAfter, isCurrent, UNCONFIRMED_SIGNAL_DAYS } from "@/lib/scadenze";
 
 const ALL_AREAS = "__all_areas__";
 const ALL_STATUSES = "__all_statuses__";
@@ -119,10 +121,10 @@ function OrganicoComunale() {
         Totale del Comune. Non indica il personale oggi in servizio o i posti nei
         singoli uffici.
       </p>
-      <a href={source.url}>
-        Consulta l’allegato {source.annex} sull’Albo comunale
+      <SourceLink href={source.url}>
+        Delibera n. 301, allegato {source.annex}
         <ExternalLink aria-hidden="true" size={16} />
-      </a>
+      </SourceLink>
     </section>
   );
 }
@@ -148,10 +150,10 @@ function HiringPlan() {
         Sono posti programmati, non bandi aperti o assunzioni concluse.
       </p>
       <div className="work-links">
-        <a href={dotazioneComunale.source.url}>
-          Delibera n. 301 e allegati sull’Albo{" "}
+        <SourceLink href={dotazioneComunale.source.url}>
+          Delibera n. 301 e allegati{" "}
           <ExternalLink aria-hidden="true" size={16} />
-        </a>
+        </SourceLink>
         <a href="https://www.delibo.it/lamezia-terme-079160/delibere/variazione-al-piao-2026-2028-approvazione-modifica-alla-sottosezione-3-z30tekfSVs3q3Eqb">
           Testo archiviato della delibera{" "}
           <ExternalLink aria-hidden="true" size={16} />
@@ -162,6 +164,10 @@ function HiringPlan() {
 }
 
 function AdministrativeSources() {
+  const signals = publicAdministrativeSignals.filter(({ source }) =>
+    isCurrent({ until: daysAfter(source.publishedAt, UNCONFIRMED_SIGNAL_DAYS) }),
+  );
+  if (!signals.length) return null;
   return (
     <section aria-labelledby="segnali-pubblici" className="work-block">
       <h2 id="segnali-pubblici">Segnali pubblici da verificare</h2>
@@ -169,7 +175,7 @@ function AdministrativeSources() {
         Notizie da verificare. Non entrano nei conteggi finché non le conferma una
         fonte ufficiale.
       </p>
-      {publicAdministrativeSignals.map((signal) => (
+      {signals.map((signal) => (
         <article className="work-story" key={signal.id}>
           <div className="work-byline">
             <time dateTime={signal.source.publishedAt}>

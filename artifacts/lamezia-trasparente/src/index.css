@@ -422,6 +422,26 @@
   }
 }
 
+/* Un atto non più pubblicato all’Albo: resta il riferimento, senza link. */
+.source-closed {
+  display: inline-block;
+  padding-block: 0.375rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.source-closed svg {
+  display: none;
+}
+.source-closed small {
+  font-size: inherit;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.source-closed small::before {
+  content: "· ";
+}
+
 /* Fixed, scoped palette for the private database console and its portal. */
 .db-desktop,
 .db-record-sheet {

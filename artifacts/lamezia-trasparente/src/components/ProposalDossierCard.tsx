@@ -3,6 +3,7 @@ import { useState } from "react";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { Link } from "wouter";
 import { ProposalSessionLinks } from "@/components/ProposalSessionLinks";
+import { SourceLink } from "@/components/civic/SourceLink";
 import { proposalDossierHref } from "@/data/proposalSessionRelations";
 import {
   TOURISM_DISCLOSURE_PROPOSAL_ID,
@@ -601,7 +602,7 @@ export function ProposalDossierCard({
                           {event.summary}
                         </p>
                         {event.sourceUrl ? (
-                          <a
+                          <SourceLink
                             href={event.sourceUrl}
                             target="_blank"
                             rel="noreferrer"
@@ -612,7 +613,7 @@ export function ProposalDossierCard({
                               className="h-3 w-3"
                               aria-hidden="true"
                             />
-                          </a>
+                          </SourceLink>
                         ) : (
                           <p className="mt-1 text-sm text-muted-foreground">
                             {event.sourceLabel}
@@ -634,7 +635,7 @@ export function ProposalDossierCard({
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Fonte principale</span>
                   {proposal.sourceUrl ? (
-                    <a
+                    <SourceLink
                       href={proposal.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
@@ -642,7 +643,7 @@ export function ProposalDossierCard({
                     >
                       {proposal.sourceLabel}
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
+                    </SourceLink>
                   ) : (
                     <span className="font-semibold text-foreground">
                       {proposal.sourceLabel}

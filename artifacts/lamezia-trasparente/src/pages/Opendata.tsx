@@ -48,6 +48,7 @@ import {
   type OpenDataThemeDataset,
 } from "@/data/opendataThemeCategories";
 import { apiUrl } from "@/lib/apiBaseUrl";
+import { isCurrent } from "@/lib/scadenze";
 import { formatPublicTimeField } from "@/lib/time";
 
 const PORTAL_URL = "https://opendata.comune.lamezia-terme.cz.it";
@@ -57,6 +58,8 @@ const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const DATASET_LIST_HEADING_ID = "opendata-datasets-title";
 const WASTE_CALENDARS_ID = "opendata-waste-calendars";
 const MAGGIORE_PERRI_ID = "opendata-maggiore-perri";
+// Pubblicazione all’Albo delle determine 2032 e 2033: poi non sono più leggibili.
+const MAGGIORE_PERRI_VALIDITY = { from: "2026-12-12", until: "2026-12-27" };
 const THEME_LIBRARY_HEADING_ID = "opendata-theme-library-title";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
@@ -626,7 +629,7 @@ export function Opendata() {
 
           {selectedTheme?.id === "population-society" && (
             <>
-              <MaggiorePerriEvidenceNotice />
+              {isCurrent(MAGGIORE_PERRI_VALIDITY) && <MaggiorePerriEvidenceNotice />}
               <Suspense fallback={null}><NurserySourceReferences /></Suspense>
             </>
           )}

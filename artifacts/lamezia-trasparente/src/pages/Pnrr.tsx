@@ -47,6 +47,8 @@ import {
   EmptyDescription,
 } from "@/components/ui/empty";
 import { AlboLink } from "@/components/AlboLink";
+import { SourceLink } from "@/components/civic/SourceLink";
+import { isClosedAlboAct } from "@/lib/scadenze";
 import { MonitoringReportsSection } from "@/components/MonitoringReportsSection";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { CivicMonitorReturn } from "@/components/CivicMonitorReturn";
@@ -1870,16 +1872,13 @@ function NurseryExteriorProject({ cup }: { cup: PnrrViewProject["cup"] }) {
         La delibera non indica quando il nido aprirà né quando inizieranno le
         iscrizioni.
       </p>
-      <a
+      <SourceLink
         href={exterior.sourceUrl}
         className="inline-flex min-h-11 items-center gap-2 rounded font-semibold text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
         Delibera n. {exterior.decisionNumber} del 7 dicembre 2026
-      </a>
-      <p className="text-xs text-muted-foreground">
-        Albo pretorio del Comune: pubblicazione fino al 24 dicembre 2026.
-      </p>
+      </SourceLink>
       <CivicRecordLink
         recordId={`progetto:${exterior.cup}`}
         title={`accessi e spazi esterni · CUP ${exterior.cup}`}
@@ -2477,7 +2476,7 @@ function EvidenceTimelineList({ events }: { events: PnrrEvidenceEvent[] }) {
               )}
             </div>
             <div className="min-w-0">
-              {event.href ? (
+              {event.href && !isClosedAlboAct(event.href) ? (
                 event.href.startsWith("/") ? (
                   <Link
                     href={event.href}
@@ -2502,6 +2501,7 @@ function EvidenceTimelineList({ events }: { events: PnrrEvidenceEvent[] }) {
               )}
               <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 {event.sourceLabel}
+                {isClosedAlboAct(event.href) && " · pubblicazione conclusa"}
               </p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {event.description}

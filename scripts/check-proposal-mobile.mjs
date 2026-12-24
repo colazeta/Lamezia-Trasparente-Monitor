@@ -63,6 +63,21 @@ try {
   const first = `section[aria-label="Sedute collegate"] a[href="${meetingPath}"]`;
   const second = `section[aria-label="Proposte civiche collegate"] a[href="${proposalPath}"]`;
   const has = (selector) => run("return Boolean(document.querySelector(arguments[0]))", [selector]);
+  // Municipal acts are linked only while the Albo publishes them. Look at those
+  // pages on a day when every cited act was open; the caller restores the clock.
+  const onOpenActsDay = async (address) => {
+    const { identifier } = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+      source: `if (location.href.includes(${JSON.stringify(address)})) {
+        const RealDate = Date;
+        const fixed = RealDate.parse("2026-12-12T12:00:00+01:00");
+        window.Date = class extends RealDate {
+          constructor(...args) { super(...(args.length ? args : [fixed])); }
+          static now() { return fixed; }
+        };
+      }`,
+    });
+    return () => cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier });
+  };
   async function checkLayout(selector) {
     const actual = await run(`
       const el = document.querySelector(arguments[0]);
@@ -190,8 +205,7 @@ try {
   console.log("Mobile Chrome 390px: mobile search, session type and caveat, touch fallback to the proposal archive without a dossier.");
   await until("Scordovillo social programme has its own dated source and outcome boundary", () => run(`
     const work = document.querySelector('[aria-labelledby="scordovillo-lavoro"]');
-    const housing = document.querySelector('[aria-labelledby="scordovillo-avviso-aterp"]');
-    if (!work || !housing || work.contains(housing)) return false;
+    if (!work || document.querySelector("#scordovillo-avviso-aterp")) return false;
     const rect = work.getBoundingClientRect();
     return work.querySelector('time')?.dateTime === '2026-12-10' &&
       work.innerText.includes('22 giovani adulti') && work.innerText.includes('sette tirocini') &&
@@ -201,21 +215,6 @@ try {
       rect.left >= 0 && rect.right <= innerWidth + 1;
   `));
   console.log("Mobile Chrome 390px: dated Scordovillo employment update with separate sources.");
-  await request(`${session}/url`, "POST", { url: app + "/proposte-civiche/#scordovillo-avviso-aterp" });
-  await until("Scordovillo housing call shows three direct forms with mobile-sized targets", () => run(`
-    const housing = document.querySelector('[aria-labelledby="scordovillo-avviso-aterp"]');
-    const forms = [...(housing?.querySelectorAll('[aria-label="Moduli ufficiali ATERP"] a') ?? [])];
-    return housing?.querySelector('time')?.dateTime === '2026-12-18T23:59:00+01:00' &&
-      housing.innerText.includes('documenti tecnici') &&
-      forms.length === 3 && forms.every((form, i) => {
-        const rect = form.getBoundingClientRect();
-        return form.innerText.trim().startsWith('A.' + (i + 1)) &&
-          form.href.startsWith('https://www.aterpcalabria.it/wp-content/uploads/') &&
-          form.href.endsWith('.docx') && rect.height >= 44 &&
-          rect.left >= 0 && rect.right <= innerWidth + 1;
-      });
-  `));
-  console.log("Mobile Chrome 390px: three direct official housing forms; deadline and additional documents visible.");
   await request(`${session}/url`, "POST", { url: app + "/" });
   await request(`${session}/url`, "POST", { url: app + "/proposte-civiche/#scordovillo-lavoro" });
   await until("A cold employment link puts the heading below the sticky navigation and gives it focus", () => run(`
@@ -275,6 +274,7 @@ try {
         [dataStatus, airportStatusButton]));
   console.log("Mobile Chrome 390px: Open Data freshness card opens the airport detail and restores the same visible control on return.");
 
+  const afterSchoolActs = await onOpenActsDay("tema=population-society");
   await request(`${session}/url`, "POST", {
     url: app + "/opendata/?tema=population-society#opendata-maggiore-perri",
   });
@@ -298,6 +298,7 @@ try {
   await checkLayout(schoolMain);
   await checkLayout(schoolSupplement);
   console.log("Mobile Chrome 390px: Maggiore Perri separates technical advances and opens the two municipal decisions.");
+  await afterSchoolActs();
 
   await request(`${session}/url`, "POST", {
     url: app + "/opendata/?tema=population-society&dataset=lamezia-household-composition-2023",
@@ -433,6 +434,7 @@ try {
   console.log("Mobile Chrome 390px: the tourism dossier and the independent Istat dataset open each other directly.");
 
 
+  const afterStaffingActs = await onOpenActsDay("/macchina-comunale");
   await request(`${session}/url`, "POST", { url: app + "/macchina-comunale" });
   const planLink = '#piano-assunzioni a[href$="/display/289887"]';
   await until("Official hiring plan is separate from the illustrative staffing table", () => run(`
@@ -462,6 +464,7 @@ try {
   `));
   await checkLayout(staffingLink);
   console.log("Mobile Chrome 390px: 218 filled, 365 establishment and 147 vacant are scoped to the municipal annex, separate from planned hires and illustrative data.");
+  await afterStaffingActs();
 
   const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
   await request(`${session}/url`, "POST", { url: app + "/" });
@@ -487,6 +490,8 @@ try {
       !document.body.innerText.includes("0 sedute visibili");
   `));
   console.log("Mobile Chrome 390px: standalone session archive remains searchable without misleading zero totals or inactive supplemental filters.");
+  const afterTranscriptAct = await onOpenActsDay("/convocazioni");
+  await request(`${session}/url`, "POST", { url: app + "/convocazioni/" });
   const transcriptNote = "#registrazioni-trascrizioni-consiglio";
   const transcriptSummary = `${transcriptNote} summary`;
   await until("Transcript service evidence is a separate disclosure", () => has(transcriptSummary));
@@ -501,6 +506,9 @@ try {
   `, [transcriptNote, transcriptSource]));
   await checkLayout(transcriptSource);
   console.log("Mobile Chrome 390px: the transcript service determination opens by touch and is not presented as the recording or transcript.");
+  await afterTranscriptAct();
+  await request(`${session}/url`, "POST", { url: app + "/convocazioni/" });
+  await until("Archive search after leaving the dated note", () => has(sessionsInput));
 
   const sessionsField = await request(`${session}/element`, "POST", {
     using: "css selector", value: sessionsInput,
@@ -1181,6 +1189,7 @@ try {
   `));
   console.log("Mobile Chrome 390px: the PNRR search opens from the first screen in one tap, with focus at the filter heading.");
 
+  const afterProjectActs = await onOpenActsDay("/pnrr/");
   for (const [building, doc, notice, publicationDate] of [
     ["C86F24000150006", "290771", "2094442", "2026-12-04"],
     ["C86F24000180006", "290774", "2073407", "2026-11-04"],
@@ -1394,6 +1403,7 @@ try {
   `));
   console.log("Mobile Chrome 390px: San Teodoro lot 5 distinguishes urgent handover, signature, completion and publication of the creditor notice.");
 
+  await afterProjectActs();
   await request(`${session}/url`, "POST", { url: app + "/proposte-civiche?proposta=teatro-costabile-cronoprogramma-vescio-2026" });
   await until("Costabile dated source and lack of an official reopening date", () => run(`
     const link = document.querySelector('a[href="https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html"]');
@@ -1522,6 +1532,7 @@ try {
   }
 
   const wasteRegion = 'section[aria-labelledby="opendata-waste-sources"]';
+  const afterTariffAct = await onOpenActsDay("tema=climate-territory");
   await request(session + "/url", "POST", { url: app + "/opendata/?tema=climate-territory" });
   await until("Waste collection calendar is reachable", () => has(wasteRegion + " details summary"));
   const wasteJump = 'a[href="#opendata-waste-calendars"]';
@@ -1590,6 +1601,7 @@ try {
       text.includes("avviso di pagamento del Comune");
   `, [tariTariffs]), true, "TARI 2027 proposal is readable without opening separate benefits");
   console.log("Mobile Chrome 390px: TARI 2027 proposal and official sources are visible.");
+  await afterTariffAct();
 
   // A separate non-emulated session keeps the existing mobile assertions intact.
   // The key climate values must render without opening the methods or panning the chart.

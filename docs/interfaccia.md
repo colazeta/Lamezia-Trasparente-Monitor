@@ -15,6 +15,8 @@ Dieci regole per non avere una pagina che sembra generata. Valgono per ogni sche
 | 9 | **Guarda servizi veri** | Prima di disegnare una schermata, confrontala con due servizi reali che risolvono lo stesso problema e annota nella pull request che cosa ne hai preso. |
 | 10 | **Una sola attesa** | `PageSkeleton`, `ListSkeleton` e `MapSkeleton` in `components/layout/LoadingSkeleton.tsx`. Niente rotelle a tutta pagina. |
 
+Un avviso, una previsione o un link all’Albo ha una scadenza: vedi [`scadenze.md`](scadenze.md).
+
 Le cautele di [`public-copy-safety.md`](public-copy-safety.md) vengono prima di queste regole.
 
 Le regole 1, 6 e 10 sono controllate da `src/test/interfaccia.test.tsx`, la 3 da `src/test/command-palette-civic-search.test.tsx`, la 2 e la 4 da `scripts/check-leggerezza.mjs`.
