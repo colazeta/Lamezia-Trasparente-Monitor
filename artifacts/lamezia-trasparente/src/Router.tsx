@@ -64,6 +64,7 @@ const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
 const Natale = lazyNamed(() => import("./pages/Natale"), "Natale");
+const Stagioni = lazyNamed(() => import("./pages/Stagioni"), "Stagioni");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
 const Leggende = lazyNamed(() => import("./pages/Leggende"), "Leggende");
 const Sapori = lazyNamed(() => import("./pages/Sapori"), "Sapori");
@@ -421,6 +422,12 @@ export function Router() {
                 component={Natale}
                 title="Natale lametino · Feste, cibi e canti"
                 description="Le tradizioni di Natale a Lamezia Terme, dall’Immacolata all’Epifania. Le grispelle, la cena della Vigilia, la strina, la fhocara, il presepe vivente e una poesia, con le fonti."
+              />
+              <PublicRouteWithMeta
+                path="/stagioni"
+                component={Stagioni}
+                title="Che tempo fa di solito · Neve, pioggia, freddo e caldo"
+                description="Che tempo fa di solito a Lamezia Terme, settimana per settimana. Neve d’inverno, poi freddo, pioggia o caldo, con le medie dal 1996 al 2025 e le fonti."
               />
               <PublicRouteWithMeta
                 path="/vocabolario"
