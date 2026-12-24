@@ -37,7 +37,8 @@
 }
 .pr-page :is(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; }
 .pr-page :is(ul, ol) { list-style: none; }
-.pr-page a { color: inherit; }
+/* Il sito colora i titoli: qui seguono il fondo su cui stanno. */
+.pr-page :is(a, h1, h2, h3) { color: inherit; }
 .pr-page :is(a, button, summary):focus-visible {
   outline: 3px solid var(--link);
   outline-offset: 3px;
