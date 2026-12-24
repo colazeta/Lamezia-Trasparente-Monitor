@@ -9,7 +9,7 @@ Edizione del 24 dicembre 2026. Aggiunge all'Atlante 43 luoghi: impianti sportivi
 | Schede dei luoghi del [Comune](https://comune.lamezia-terme.cz.it/it/vivere/702714) | Nome e indirizzo. Lette il 24 dicembre 2026 |
 | [Catalogo generale dei beni culturali](https://catalogo.beniculturali.it) | Chiese e santuari storici |
 | Stampa locale, siti delle sedi, FAI, GCatholic, Wikipedia per la stazione | Luoghi senza una scheda ufficiale |
-| OpenStreetMap (© OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)) | Inquadratura di 14 luoghi, con gli oggetti già usati in Tracce e Vivere Lamezia |
+| OpenStreetMap (© OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)) | Inquadratura di 15 luoghi, con gli oggetti già usati in Tracce e Vivere Lamezia |
 
 ## Regole
 
@@ -44,4 +44,3 @@ Gli identificativi sono indirizzi permanenti e non vanno rinominati.
 
 - L'elenco non è completo. Mancano i campi e le palestre private.
 - Lo stradario colloca via Aspromonte a oltre due chilometri dal TIP Teatro, che perciò usa l'oggetto OpenStreetMap della strada.
-- Per la Casa del Libro Antico la scheda del Comune indica piazza Tommaso Campanella, mentre Tracce usa un punto a oltre 450 metri. L'Atlante segue il Comune. Il punto di Tracce è da ricontrollare.

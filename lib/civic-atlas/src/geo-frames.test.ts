@@ -137,6 +137,7 @@ test("public landmarks have traceable generalised frames and retain the document
     "edificio:chiostro-san-domenico",
     "edificio:museo-archeologico",
     "edificio:palazzo-nicotera",
+    "edificio:casa-libro-antico",
     "edificio:ex-zuccherificio",
   ]) {
     const place = get(id);

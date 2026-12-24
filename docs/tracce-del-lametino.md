@@ -37,7 +37,7 @@ Ogni parola apre la sua voce del Vocabolario, che conserva grafie e citazioni.
 
 ## Posizioni
 
-I luoghi sono in `src/data/tracceLuoghi.ts`. Le coordinate vengono dagli oggetti OpenStreetMap indicati in `osm`, letti il 22 dicembre 2026 (© OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)). Bucolia, Carrà, Caria, Bosco Amatello e Zinnavo usano il centro della località ISTAT 2021. Santa Maria Maggiore usa il punto della scheda di catalogo, ricavato da cartografia senza sopralluogo.
+I luoghi sono in `src/data/tracceLuoghi.ts`. Le coordinate vengono dagli oggetti OpenStreetMap indicati in `osm`, letti il 22 dicembre 2026 (© OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright)). Bucolia, Carrà, Caria, Bosco Amatello e Zinnavo usano il centro della località ISTAT 2021. Santa Maria Maggiore usa il punto della scheda di catalogo, ricavato da cartografia senza sopralluogo. La Casa del Libro Antico usa il punto di [Palazzo Nicotera](https://comune.lamezia-terme.cz.it/it/vivere/751221), che la [ospita](https://comune.lamezia-terme.cz.it/it/vivere/702719): la posizione precedente era a circa 450 metri.
 
 `approximate: true` disegna un cerchio tratteggiato e dice che il punto indica la zona, non un edificio. Vale per rioni, contrade e paesi. Il Timpone orienta sulla Giudecca, di cui le fonti consultate non danno i confini. Un punto non è un confine e non indica che il luogo sia aperto o raggiungibile.
 

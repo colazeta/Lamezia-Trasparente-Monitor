@@ -70,11 +70,13 @@ export const places = {
     osm: "node/9710020837",
     approximate: true,
   },
+  // In Palazzo Nicotera. Position from the municipal record of the building,
+  // https://comune.lamezia-terme.cz.it/it/vivere/751221.
   libro: {
     name: "Casa del Libro Antico",
     area: "nicastro",
-    at: [38.97829, 16.32159],
-    osm: "node/4004532685",
+    at: [38.97453, 16.31954],
+    osm: "way/263849483",
     atlas: "edificio:casa-libro-antico",
   },
   federico: {

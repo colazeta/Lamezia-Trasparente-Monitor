@@ -76,6 +76,11 @@ const siteReferences: Record<string, [id: string, reference: string]> = {
     "edificio:san-domenico",
     "Chiostro nel complesso di San Domenico",
   ],
+  // Comune, https://comune.lamezia-terme.cz.it/it/vivere/702719
+  "edificio:casa-libro-antico": [
+    "edificio:palazzo-nicotera",
+    "Casa del Libro Antico in Palazzo Nicotera",
+  ],
   // Comune, https://www.comune.lamezia-terme.cz.it/it/vivere/teatro-grandinettit
   "anncsu:1245169": [
     "edificio:teatro-grandinetti",
