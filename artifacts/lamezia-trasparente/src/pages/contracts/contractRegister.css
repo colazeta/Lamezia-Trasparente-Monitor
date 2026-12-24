@@ -279,11 +279,10 @@ td.ledger-price { font-size: 1.0625rem; font-weight: 650; }
 }
 .contract-register > section[role=status] {
   margin-block: 1.75rem;
-  padding: .5rem 1rem;
+  padding: .75rem 1rem;
   border: none;
-  border-left: 3px solid hsl(var(--brand));
-  border-radius: 0;
-  background: none;
+  border-radius: .5rem;
+  background: hsl(var(--brand) / .06);
   color: hsl(var(--foreground));
 }
 .contract-register > section[role=status] a {

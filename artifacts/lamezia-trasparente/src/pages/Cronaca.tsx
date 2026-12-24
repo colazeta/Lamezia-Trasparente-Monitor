@@ -29,6 +29,7 @@ import {
 } from "@/lib/cronaca";
 import { finoAl } from "@/lib/cronacaConfronto";
 import { ancora, csv, episodioDa, leggiFiltri, scriviFiltri } from "@/lib/cronacaScambio";
+import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { Cifre, ConfrontoAnnuale } from "./CronacaConfronto";
 import { Statistiche } from "./CronacaStatistiche";
@@ -536,7 +537,7 @@ export function Cronaca() {
         )}
         {vista === "Statistiche" && <Statistiche items={risultati} fino={aggiornato} filtro={f.mese} />}
         {vista === "Mappa" && (
-          <Suspense fallback={<p role="status">Caricamento della mappa…</p>}>
+          <Suspense fallback={<MapSkeleton className="cr-map" />}>
             <Mappa items={filtra(archivio, { ...f, luogo: "" })} selezione={f.luogo}
               scegli={luogo => modifica({ luogo })} />
           </Suspense>

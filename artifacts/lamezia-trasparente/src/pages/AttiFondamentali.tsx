@@ -112,7 +112,6 @@ export function AttiFondamentali() {
                       <Badge
                         key={`${act.slug}-${tag.label}`}
                         variant="outline"
-                        className="border-primary/20 bg-primary/5 text-[10px] text-primary shadow-none"
                       >
                         ISTAT PA · {tag.label}
                       </Badge>

@@ -84,7 +84,7 @@ describe("Performance evidence-first landing", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: /Dai dati pubblicati ai risultati verificabili/i,
+        name: /Performance del Comune/i,
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/non assegna un voto al Comune/i)).toBeInTheDocument();

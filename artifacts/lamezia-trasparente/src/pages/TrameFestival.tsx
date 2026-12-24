@@ -66,7 +66,7 @@ export function TrameFestival() {
         className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Torna a Legalita
+        Torna a Legalità
       </Link>
 
       <header className="mb-8 max-w-4xl space-y-4">
@@ -140,11 +140,12 @@ export function TrameFestival() {
               Idee, proposte e analisi approvate
             </h2>
           </div>
-          <Badge variant="outline" className="w-fit border-border bg-muted text-muted-foreground">
-            {publicCards.length === 0
-              ? "Nessuna scheda approvata"
-              : `${publicCards.length} schede pubbliche`}
-          </Badge>
+          {publicCards.length > 0 && (
+            <Badge variant="outline">
+              {publicCards.length}{" "}
+              {publicCards.length === 1 ? "scheda" : "schede"}
+            </Badge>
+          )}
         </div>
 
         {publicCards.length > 0 ? (
@@ -217,13 +218,13 @@ function MethodItem({
 function TramePublicCardView({ card }: { card: TramePublicCard }) {
   return (
     <Card className="overflow-hidden p-0">
-      <article className="border-l-4 border-brand p-5 md:p-6">
+      <article className="p-5 md:p-6">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Badge variant="secondary">{CONTENT_TYPE_LABELS[card.content_type]}</Badge>
-          <Badge variant="outline" className="border-brand/30 bg-brand/5 text-brand">
+          <Badge variant="outline">
             {card.editorial_priority}
           </Badge>
-          <Badge variant="outline" className="border-border bg-muted text-muted-foreground">
+          <Badge variant="outline">
             {card.verification_status}
           </Badge>
         </div>
@@ -277,7 +278,7 @@ function TramePublicCardView({ card }: { card: TramePublicCard }) {
         </div>
 
         {card.editorial_note.trim() ? (
-          <p className="mt-4 border-l-2 border-border pl-3 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
             {card.editorial_note}
           </p>
         ) : null}

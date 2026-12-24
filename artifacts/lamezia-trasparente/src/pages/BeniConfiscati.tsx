@@ -56,7 +56,7 @@ const STATUS_BADGE: Record<ConfiscatedAssetStatus, string> = {
 function StatusBadge({ status }: { status: ConfiscatedAssetStatus }) {
   return (
     <Badge
-      variant="outline"
+      variant="status"
       className={`text-[10px] ${STATUS_BADGE[status]}`}
       data-testid={`badge-status-${status}`}
     >

@@ -398,8 +398,6 @@
   color: hsl(var(--muted-foreground));
 }
 .cr-codes li {
-  border-inline-start: 2px solid hsl(var(--brand));
-  padding-left: 0.55rem;
   line-height: 1.35;
 }
 .cr-codes b {

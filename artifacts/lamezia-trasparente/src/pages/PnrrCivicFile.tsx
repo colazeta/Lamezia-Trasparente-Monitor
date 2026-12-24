@@ -49,8 +49,7 @@ export function PnrrCivicFile({
     <section aria-labelledby="pnrr-civic-file" className="pnrr-file">
       <h2 id="pnrr-civic-file">Fascicolo civico · le fasi dei contratti</h2>
       <p>
-        Registro del {day(registerDate)}. Apri un CIG per vedere date e fonti.
-        Le fasi indicano quali passaggi sono citati nei documenti disponibili.
+        Registro del {day(registerDate)}, dai documenti disponibili.
         L’ultimazione di un contratto non certifica il collaudo o l’apertura
         dell’opera.
       </p>

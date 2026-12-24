@@ -112,12 +112,7 @@ export function DocumentedConfiscatedAssetsRegistry() {
           >
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge
-                  variant="outline"
-                  className="border-purple-500/40 bg-purple-500/10 text-purple-700 dark:text-purple-300"
-                >
-                  Riuso documentato
-                </Badge>
+                <Badge variant="outline">Riuso documentato</Badge>
                 <Badge variant="secondary">Scheda pilota</Badge>
               </div>
               <h3 className="font-display text-xl font-bold leading-tight">

@@ -523,11 +523,10 @@ export function Pnrr() {
             <p className="funds-verified">
               {openCupStaleCount > 0 ? (
                 <>
-                  OpenCUP: {openCupStaleCount}{" "}
                   {openCupStaleCount === 1
-                    ? "scheda da un’acquisizione precedente"
-                    : "schede da acquisizioni precedenti"}
-                  . Il controllo non ha restituito dati più recenti.
+                    ? "1 scheda OpenCUP potrebbe non essere aggiornata"
+                    : `${openCupStaleCount} schede OpenCUP potrebbero non essere aggiornate`}
+                  : l’ultimo controllo non ha trovato dati più recenti.
                 </>
               ) : verification ? (
                 <>
@@ -546,11 +545,11 @@ export function Pnrr() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Apri l’estratto ReGiS per Lamezia (JSON)
+                  Dati ReGiS su Lamezia (JSON)
                 </a>
                 <span className="block">
-                  Fonte separata, distribuita da AgID (CC BY 4.0). La data di
-                  estrazione è nel file e non aggiorna le schede OpenCUP.
+                  AgID, CC BY 4.0. Fonte separata, con una propria data: non
+                  aggiorna le schede OpenCUP.
                 </span>
               </p>
             )}
@@ -1270,10 +1269,7 @@ function CantieriometroSection({
                 >
                   <div className="mb-2 flex flex-wrap items-center gap-2">
                     {card.cup ? (
-                      <Badge
-                        variant="brand"
-                        className="font-mono text-xs shadow-none"
-                      >
+                      <Badge variant="outline" className="font-mono">
                         CUP · ID progetto {card.cup}
                       </Badge>
                     ) : (
@@ -1288,7 +1284,7 @@ function CantieriometroSection({
                     )}
                     {card.needsDataVerification && (
                       <Badge
-                        variant="outline"
+                        variant="status"
                         className="border-amber-300 text-xs text-amber-700 shadow-none dark:border-amber-500/40 dark:text-amber-300"
                       >
                         Dato da verificare
@@ -1946,7 +1942,7 @@ const PnrrCard = memo(function PnrrCard({
     <article
       id={`pnrr-project-${normaliseCup(project.cup) || project.id}`}
       data-tour="pnrr-detail"
-      className="pnrr-row"
+      className={isPermalink ? "pnrr-row" : "pnrr-row row-target"}
     >
       <div className="pnrr-project-head">
         <div>
@@ -1974,6 +1970,7 @@ const PnrrCard = memo(function PnrrCard({
           <ProjectHeading className="pnrr-title">
             {!isPermalink && projectPermalink ? (
               <Link
+                className="row-open"
                 href={projectPermalink}
                 aria-label={`Apri la scheda stabile del CUP ${project.cup}: ${project.title}`}
               >
@@ -2458,7 +2455,7 @@ function EvidenceTimelineList({ events }: { events: PnrrEvidenceEvent[] }) {
         return (
           <li
             key={event.id}
-            className="grid gap-2 border-l-2 border-brand/20 pb-4 pl-4 last:pb-0 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-4"
+            className="grid gap-2 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-4"
             data-event-date={event.date}
             data-event-precision={event.datePrecision}
           >
@@ -2599,10 +2596,7 @@ function SourceTraceability({ project }: { project: PnrrViewProject }) {
           </p>
         </div>
         <div className="rounded-md bg-card p-2">
-          <Badge
-            variant={project.url ? "brand" : "outline"}
-            className="mb-1 text-xs shadow-none"
-          >
+          <Badge variant="outline" className="mb-1">
             {project.url
               ? "Fonte comunale puntuale"
               : "Fonte comunale non disponibile"}
@@ -2657,10 +2651,7 @@ function LinkedContractsSection({ project }: { project: PnrrViewProject }) {
               className="rounded-lg bg-muted/30 p-3"
             >
               <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                <Badge
-                  variant="brand"
-                  className="font-mono text-xs shadow-none"
-                >
+                <Badge variant="outline" className="font-mono">
                   Collegato per {item.relationKey} {item.relationValue}
                 </Badge>
                 {item.contract.cig && (

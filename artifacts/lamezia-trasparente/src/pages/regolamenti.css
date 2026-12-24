@@ -11,7 +11,7 @@
   font-weight: 620;
   letter-spacing: -0.02em;
 }
-.norma-elenco a:hover {
+.norma-elenco > li:has(a:hover) a {
   color: hsl(var(--primary));
 }
 .norma-elenco p,
@@ -181,8 +181,9 @@
 .norma-avviso {
   max-width: 68ch;
   margin-block: 0.75rem;
-  padding: 0.1rem 0 0.1rem 0.875rem;
-  border-left: 3px solid hsl(var(--warning));
+  padding: 0.65rem 0.875rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--warning) / 0.12);
   font-size: 0.9375rem;
   line-height: 1.5;
 }
@@ -207,7 +208,6 @@
   display: grid;
   grid-template-columns: 2.9rem minmax(0, 1fr);
   padding: 0.45rem 0.5rem 0.45rem 0;
-  border-left: 3px solid transparent;
   line-height: 1.65;
 }
 .norma-comma p {

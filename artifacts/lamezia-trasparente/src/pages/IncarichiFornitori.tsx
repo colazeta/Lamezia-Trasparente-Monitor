@@ -319,7 +319,7 @@ export function IncarichiFornitori({
           nello stesso aggiornamento ANAC. Includiamo mandataria e mandanti dei
           raggruppamenti. Una gara può quindi comparire per più operatori. Il
           totale delle gare conta gli identificativi distinti. I numeri di
-          record partono da 1 dopo l’intestazione del CSV.
+          riga partono da 1 dopo l’intestazione del CSV.
         </p>
         <div className="work-links">
           {["Aggiudicatari", "Aggiudicazioni", "CIG"].map((name) => (

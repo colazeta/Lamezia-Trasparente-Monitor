@@ -30,6 +30,7 @@ import {
   type MonitoredRecord,
 } from "@/lib/incarichimetroFilters";
 
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { asApiList } from "@/lib/apiList";
 
@@ -197,7 +198,7 @@ export function Incarichimetro() {
       )}
       {section === "fornitori" ? (
         contractsLoading ? (
-          <p role="status">Caricamento dei contratti…</p>
+          <ListSkeleton label="Caricamento dei contratti…" />
         ) : (
           <IncarichiFornitori
             awards={awards}
@@ -480,7 +481,7 @@ function ArchivioIncarichi({
         <>
           <section aria-label="Indicatori sintetici">
             <p className="sr-only" role="status">
-              {filteredRecords.length} di {records.length} record
+              {filteredRecords.length} di {records.length} schede
             </p>
             {filteredRecords.length > 0 && (
               <dl className="work-totals">

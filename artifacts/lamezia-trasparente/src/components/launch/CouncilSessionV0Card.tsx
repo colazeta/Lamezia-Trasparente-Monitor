@@ -168,10 +168,10 @@ export function CouncilSessionV0Notice({
             aria-hidden="true"
           />
           <div className="space-y-1 text-sm leading-relaxed">
-            <p className="font-semibold">Fallback dimostrativo dichiarato</p>
+            <p className="font-semibold">Esempio dimostrativo</p>
             <p>
-              Questa scheda usa una fixture tecnica e non rappresenta una
-              convocazione reale. Non va usata come fonte civica.
+              Questa scheda non rappresenta una convocazione reale. Non va usata
+              come fonte.
             </p>
             {!compact && (
               <p>
@@ -375,7 +375,7 @@ export function CouncilSessionV0SummaryCard({
   const showNote = isDemo || !verifiedDate || review !== "reviewed_against_official_attachment" ||
     !session.provenance?.archivedDocumentUrl;
   return (
-    <article data-testid="council-session-summary" className="session-list-item">
+    <article data-testid="council-session-summary" className="session-list-item row-target">
       <SessionMark session={session} />
       <div className="session-list-title">
         <div className="session-meta">
@@ -389,7 +389,7 @@ export function CouncilSessionV0SummaryCard({
             <span className="sr-only">{session.title.value.slice(headline.length)}</span>
           )}</h3>
           <Link
-            className="session-open"
+            className="session-open row-open"
             href={`/convocazioni/${session.id}`}
             aria-describedby={titleId}
             state={archiveState}
@@ -408,7 +408,7 @@ export function CouncilSessionV0SummaryCard({
         )}
         {showNote && (
           <p className="session-source">
-            {(isDemo || !verifiedDate) && <strong>{isDemo ? "Fixture dimostrativa" : reviewedSourceLabel}</strong>}
+            {(isDemo || !verifiedDate) && <strong>{isDemo ? "Esempio dimostrativo" : reviewedSourceLabel}</strong>}
             {note && <span>{note}</span>}
           </p>
         )}

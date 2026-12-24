@@ -30,6 +30,7 @@ import {
 } from "@/components/opendata/OpenDataThemeLibrary";
 import { DatasetVisual } from "@/components/opendata/DatasetVisual";
 import "./opendata.css";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -873,12 +874,7 @@ function DatasetDetailView({
 
       <Suspense
         fallback={
-          <div
-            className="flex min-h-64 items-center justify-center rounded-xl border border-border bg-card p-6 text-sm font-semibold text-muted-foreground"
-            role="status"
-          >
-            Caricamento dataset…
-          </div>
+          <ListSkeleton label="Caricamento dataset…" />
         }
       >
         {item.dataset.detailKind === "climate-daily" ? (

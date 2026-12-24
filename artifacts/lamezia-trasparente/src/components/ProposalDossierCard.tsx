@@ -398,7 +398,7 @@ export function ProposalDossierCard({
     return (
       <article
         id={proposal.id}
-        className="proposal-row"
+        className="proposal-row row-target"
         aria-labelledby={proposal.id + "-title"}
       >
         <CivicDateStamp value={displayDate} compact />
@@ -409,6 +409,7 @@ export function ProposalDossierCard({
           </div>
           <h3 id={proposal.id + "-title"}>
             <Link
+              className="row-open"
               href={proposalDossierHref(proposal.id)}
               aria-label={`Apri scheda: ${canonical.title}`}
             >
@@ -651,7 +652,7 @@ export function ProposalDossierCard({
 
                 <div className="rounded-md border border-border bg-background px-2.5 py-2">
                   <p className="font-semibold text-foreground">
-                    Record di acquisizione
+                    Testo della raccolta
                   </p>
                   <p className="mt-1 font-medium text-foreground">
                     {proposal.title}

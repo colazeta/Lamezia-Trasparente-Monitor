@@ -94,11 +94,7 @@ export function Legalita() {
     <div className="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
       {/* Header */}
       <div className="mb-8">
-        <span className="eyebrow text-primary">
-          <Scale className="h-3.5 w-3.5" />
-          Monitoraggio civico
-        </span>
-        <h1 className="mt-2 text-3xl md:text-4xl font-display font-bold tracking-tight">
+        <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight">
           Legalità e Trasparenza
         </h1>
         <p className="mt-3 text-muted-foreground text-lg max-w-3xl">
@@ -112,22 +108,25 @@ export function Legalita() {
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
           Le valutazioni sono redazionali, non un punteggio automatico.
         </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link href="/cronaca" className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary">
-            Cronaca di Lamezia <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link href="/presidi" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
-            Presìdi comunali <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/legalita/trame-festival"
-            className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/5 px-4 py-2 text-sm font-semibold text-brand transition-colors hover:border-brand/60 hover:bg-brand/10"
-          >
-            <FileText className="h-4 w-4" />
-            Trame - Festival
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+        <nav aria-label="Percorsi collegati" className="mt-6 max-w-3xl">
+          {[
+            ["/presidi", "Presìdi comunali"],
+            ["/cronaca", "Cronaca di Lamezia"],
+            ["/legalita/trame-festival", "Trame - Festival"],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex min-h-12 items-center justify-between gap-4 border-t border-border py-3 font-semibold last:border-b hover:text-primary"
+            >
+              {label}
+              <ArrowRight
+                className="h-4 w-4 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
+        </nav>
       </div>
 
       {isLoading ? (
@@ -216,7 +215,7 @@ function AreaSection({ area }: { area: LegalityAreaWithRequirements }) {
 
   return (
     <section>
-      <div className="mb-4 border-l-2 border-brand pl-3">
+      <div className="mb-4">
         <h2 className="flex items-center gap-2 text-xl font-display font-bold tracking-tight">
           <Scale className="h-5 w-5 text-brand" />
           {area.title}
@@ -270,7 +269,7 @@ function RequirementCard({
           {requirement.title}
         </h3>
         <Badge
-          variant="outline"
+          variant="status"
           className={`shrink-0 gap-1 ${meta.badgeClass}`}
         >
           <StatusIcon className="h-3.5 w-3.5" />
@@ -285,7 +284,7 @@ function RequirementCard({
       ) : null}
 
       {requirement.comment.trim() ? (
-        <p className="mt-3 border-l-2 border-border pl-3 text-sm leading-relaxed text-foreground/90 whitespace-pre-line">
+        <p className="mt-3 text-sm leading-relaxed text-foreground/90 whitespace-pre-line">
           {requirement.comment}
         </p>
       ) : null}

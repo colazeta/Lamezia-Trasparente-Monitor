@@ -310,7 +310,6 @@
   background: hsl(var(--foreground) / 0.04);
 }
 .voc-list button[aria-current="true"] {
-  box-shadow: inset 3px 0 var(--rust);
   background: var(--wash);
 }
 .voc-list button[aria-current="true"] span,
@@ -540,7 +539,7 @@
   margin: 1.8rem 0 1.2rem;
   padding: 1.3rem 1.5rem;
   background: var(--wash);
-  border-left: 3px solid var(--rust);
+  border-radius: 0.5rem;
   font: italic 1.6rem/1.45 var(--serif);
 }
 .voc-empty {
@@ -1055,7 +1054,7 @@
 .voc-example {
   padding: 1rem 1.25rem;
   background: var(--wash);
-  border-left: 3px solid var(--rust);
+  border-radius: 0.5rem;
   margin-top: 1.15rem;
 }
 .voc-example h3 {

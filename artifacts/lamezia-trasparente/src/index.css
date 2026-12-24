@@ -334,6 +334,37 @@
     background-size: 56px 56px;
   }
 
+  /*
+   * Tutta la riga apre la scheda. Il collegamento principale porta `row-open`
+   * e copre `row-target`; gli altri comandi restano sopra e si usano da soli.
+   */
+  .row-target {
+    position: relative;
+    isolation: isolate;
+  }
+  .row-target .row-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.3rem;
+  }
+  .row-target :is(a, button, summary, details[open]):not(.row-open) {
+    position: relative;
+    z-index: 1;
+  }
+  @media (hover: hover) {
+    .row-target:has(.row-open:hover) :is(h2, h3) {
+      color: hsl(var(--primary));
+    }
+  }
+
+  /* Informazioni affiancate, non etichette: un punto le separa. */
+  [data-badge="plain"]:has(+ [data-badge="plain"])::after {
+    content: "·";
+    content: "·" / "";
+    margin-inline-start: 0.5rem;
+  }
+
   details .font-mono.text-xs {
     display: block;
     overflow-wrap: anywhere;

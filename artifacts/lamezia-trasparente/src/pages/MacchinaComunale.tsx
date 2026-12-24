@@ -444,7 +444,7 @@ export function MacchinaComunale() {
             <p>
               La sostituzione dei dati di esempio dovrà documentare fonte, data
               di aggiornamento, metodo di estrazione e limiti d'uso pubblico per
-              ogni record, privilegiando PIAO, dotazione organica, piano dei
+              ogni dato, privilegiando PIAO, dotazione organica, piano dei
               fabbisogni, Amministrazione Trasparente e atti ufficiali
               pubblicati. Fonti giornalistiche o segnalazioni pubbliche possono
               orientare verifiche e richieste di accesso, ma restano escluse dai
