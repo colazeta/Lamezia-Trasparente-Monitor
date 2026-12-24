@@ -82,8 +82,8 @@ test("distinguishes historic, statistical, street, school and cadastral scopes",
     ["disputedDistrict", 4],
     ["parkAccess", 1],
     ["streetGroup", 10],
-    ["address", 42],
-    ["housedIn", 3],
+    ["address", 59],
+    ["housedIn", 5],
     ["formerName", 2],
   ] as const)
     assert.equal(placeLinks.filter((e) => e.type === type).length, count);

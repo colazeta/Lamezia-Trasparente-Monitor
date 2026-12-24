@@ -382,13 +382,15 @@ export function buildPlaceGraph(
       url: dunant,
     });
 
-  for (const [from, to] of [
-    ["biblioteca-comunale", "palazzo-nicotera"],
-    ["museo-archeologico", "san-domenico"],
-    ["chiostro-san-domenico", "san-domenico"],
+  // The third key is the place whose record documents the premises.
+  for (const [from, to, record] of [
+    ["biblioteca-comunale", "palazzo-nicotera", "palazzo-nicotera"],
+    ["museo-archeologico", "san-domenico", "san-domenico"],
+    ["chiostro-san-domenico", "san-domenico", "chiostro-san-domenico"],
+    ["casa-libro-antico", "palazzo-nicotera", "casa-libro-antico"],
+    ["museo-diocesano", "seminario-vescovile", "museo-diocesano"],
   ]) {
-    const site =
-      places["edificio:" + (from === "chiostro-san-domenico" ? from : to)];
+    const site = places["edificio:" + record];
     placeLinks.push({
       from: "edificio:" + from,
       to: "edificio:" + to,
