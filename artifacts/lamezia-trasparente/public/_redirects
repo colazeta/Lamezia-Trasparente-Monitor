@@ -85,6 +85,8 @@
 /vivere-lamezia/*    /index.html    200
 /natale    /natale/    301
 /natale/*    /index.html    200
+/stagioni    /stagioni/    301
+/stagioni/*    /index.html    200
 /vocabolario    /vocabolario/    301
 /vocabolario/*    /index.html    200
 /leggende    /leggende/    301

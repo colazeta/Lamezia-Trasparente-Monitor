@@ -3526,6 +3526,32 @@
         "staticPaths": []
       },
       {
+        "id": "/stagioni",
+        "label": "Che tempo fa di solito",
+        "domain": "territory",
+        "concepts": [
+          "source",
+          "indicator",
+          "observation",
+          "series"
+        ],
+        "storage": "files",
+        "semanticCoverage": "local",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/stagioni"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/generated/lameziaStagioni.json",
+          "artifacts/lamezia-trasparente/src/data/stagioni.ts",
+          "artifacts/lamezia-trasparente/src/pages/Stagioni.tsx",
+          "docs/stagioni.md"
+        ],
+        "note": "Medie settimanali 1996-2025 ricavate dalla serie climatica del sito e giorni di neve della stazione aeroportuale. Valori di modello, senza previsioni.",
+        "staticPaths": []
+      },
+      {
         "id": "/vocabolario",
         "label": "Vocabolario lametino",
         "domain": "territory",
