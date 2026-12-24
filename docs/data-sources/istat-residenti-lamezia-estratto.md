@@ -18,7 +18,7 @@ Riproduzione in un checkout isolato dalla radice del progetto:
 ```sh
 set -eu
 d=$(mktemp -d)
-curl -fsS --proto '=https' --max-time 25 \
+curl -fsS --proto '=https' --connect-timeout 20 --max-time 60 --retry 4 --retry-delay 45 --retry-max-time 420 \
   -H 'Accept: application/vnd.sdmx.data+csv;version=1.0.0' \
   -D "$d/headers" \
   'https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99' -o "$d/istat"
@@ -32,6 +32,8 @@ copertura e mantiene la data originale se i byte e i valori non sono cambiati.
 L'estratto iniziale copre 2019–2026. Il controllo giornaliero Open Data
 verifica questa fonte in un passaggio indipendente. Se la fonte non risponde
 oppure l'estratto non supera i controlli, resta disponibile la versione
-precedente; il risultato delle altre fonti non viene scartato. Se ISTAT
+precedente; il risultato delle altre fonti non viene scartato. Un estratto
+respinto è subito un errore. Una mancata risposta, dopo più tentativi, è un
+avviso: diventa un errore se la fonte non è confermata da sette giorni. Se ISTAT
 modifica i dati, l'estratto deve ancora passare la revisione e le verifiche di
 pubblicazione ordinarie. Il ripristino dell'archivio canonico è separato.
