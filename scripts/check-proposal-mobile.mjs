@@ -195,7 +195,7 @@ try {
     const rect = work.getBoundingClientRect();
     return work.querySelector('time')?.dateTime === '2026-12-10' &&
       work.innerText.includes('22 giovani adulti') && work.innerText.includes('sette tirocini') &&
-      work.innerText.includes('eventuali assunzioni') &&
+      work.innerText.includes('né se ci siano assunzioni') &&
       work.querySelector('a[href^="https://ildispaccio.it/"]') &&
       work.querySelector('a[href^="https://calabriaeuropa.regione.calabria.it/"]') &&
       rect.left >= 0 && rect.right <= innerWidth + 1;
