@@ -3,6 +3,7 @@ import { useState } from "react";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { Link } from "wouter";
 import { ProposalSessionLinks } from "@/components/ProposalSessionLinks";
+import { SourceLink } from "@/components/civic/SourceLink";
 import { proposalDossierHref } from "@/data/proposalSessionRelations";
 import {
   TOURISM_DISCLOSURE_PROPOSAL_ID,
@@ -398,7 +399,7 @@ export function ProposalDossierCard({
     return (
       <article
         id={proposal.id}
-        className="proposal-row"
+        className="proposal-row row-target"
         aria-labelledby={proposal.id + "-title"}
       >
         <CivicDateStamp value={displayDate} compact />
@@ -409,6 +410,7 @@ export function ProposalDossierCard({
           </div>
           <h3 id={proposal.id + "-title"}>
             <Link
+              className="row-open"
               href={proposalDossierHref(proposal.id)}
               aria-label={`Apri scheda: ${canonical.title}`}
             >
@@ -600,7 +602,7 @@ export function ProposalDossierCard({
                           {event.summary}
                         </p>
                         {event.sourceUrl ? (
-                          <a
+                          <SourceLink
                             href={event.sourceUrl}
                             target="_blank"
                             rel="noreferrer"
@@ -611,7 +613,7 @@ export function ProposalDossierCard({
                               className="h-3 w-3"
                               aria-hidden="true"
                             />
-                          </a>
+                          </SourceLink>
                         ) : (
                           <p className="mt-1 text-sm text-muted-foreground">
                             {event.sourceLabel}
@@ -633,7 +635,7 @@ export function ProposalDossierCard({
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Fonte principale</span>
                   {proposal.sourceUrl ? (
-                    <a
+                    <SourceLink
                       href={proposal.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
@@ -641,7 +643,7 @@ export function ProposalDossierCard({
                     >
                       {proposal.sourceLabel}
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
+                    </SourceLink>
                   ) : (
                     <span className="font-semibold text-foreground">
                       {proposal.sourceLabel}
@@ -651,7 +653,7 @@ export function ProposalDossierCard({
 
                 <div className="rounded-md border border-border bg-background px-2.5 py-2">
                   <p className="font-semibold text-foreground">
-                    Record di acquisizione
+                    Testo della raccolta
                   </p>
                   <p className="mt-1 font-medium text-foreground">
                     {proposal.title}

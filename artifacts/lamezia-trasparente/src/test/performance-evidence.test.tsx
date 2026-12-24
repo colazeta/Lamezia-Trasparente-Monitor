@@ -84,7 +84,7 @@ describe("Performance evidence-first landing", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: /Dai dati pubblicati ai risultati verificabili/i,
+        name: /Performance del Comune/i,
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/non assegna un voto al Comune/i)).toBeInTheDocument();
@@ -121,7 +121,7 @@ describe("Performance evidence-first landing", () => {
     expect(screen.getByText("Estrazione verificata")).toBeInTheDocument();
     expect(metricValue("Obiettivi verificati").getByText("3")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Dal PDF alle fasi dell'obiettivo" }),
+      screen.getByRole("heading", { name: "Primi obiettivi verificati · 2024" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {

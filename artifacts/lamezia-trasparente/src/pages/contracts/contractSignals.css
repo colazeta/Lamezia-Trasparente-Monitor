@@ -89,8 +89,6 @@
 }
 .signal-reading {
   margin-top: 1rem;
-  padding-left: 1rem;
-  border-left: 3px solid var(--flag-mark);
 }
 .signal-reading > p { max-width: 68ch; font-size: .9375rem; line-height: 1.55; }
 .signal-reading > p + p { margin-top: .3rem; color: hsl(var(--muted-foreground)); }

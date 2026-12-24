@@ -157,6 +157,9 @@ describe("Calendario delle proposte", () => {
       "Nessuna discussione, approvazione o attuazione accertata",
     );
     expect(rows[3]).toHaveTextContent("Aggiornamento");
-    expect(within(events).getAllByRole("link")).toHaveLength(4);
+    // La convocazione è rimasta all’Albo fino al 30 novembre 2026.
+    expect(rows[2]).toHaveTextContent("pubblicazione conclusa");
+    expect(within(rows[2]).queryByRole("link")).not.toBeInTheDocument();
+    expect(within(events).getAllByRole("link")).toHaveLength(3);
   });
 });

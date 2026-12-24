@@ -292,18 +292,25 @@ function SourceNotes() {
       <div>
         <h2>Come sono stati scelti i tratti</h2>
         <p>
-          Su 155,25 km di rete selezionata, 31 denominazioni offrono almeno 800
-          m continui. Si confrontano 3.836 tratti sovrapposti, in genere a passi
-          di 20 m. Ogni strada ha lo stesso peso totale.
+          Molto traffico stimato e poca luce, su 31 strade con almeno 800 m
+          continui. Le segnalazioni non entrano nel calcolo.
         </p>
-        <p>
-          Un valore di 90 nella barra della luce indica un segnale più debole di
-          circa il 90% del confronto ponderato. Si calcola la radice quadrata
-          del prodotto dei due percentili, contando i pari per metà. Si conserva
-          il tratto con indice più alto per nome e si mostrano i primi 30. Nomi
-          diversi possono appartenere allo stesso asse. Le segnalazioni non
-          entrano nel calcolo.
-        </p>
+        <details className="method">
+          <summary>Il calcolo della graduatoria</summary>
+          <p>
+            Su 155,25 km di rete selezionata, 31 denominazioni offrono almeno 800
+            m continui. Si confrontano 3.836 tratti sovrapposti, in genere a passi
+            di 20 m. Ogni strada ha lo stesso peso totale.
+          </p>
+          <p>
+            Un valore di 90 nella barra della luce indica un segnale più debole di
+            circa il 90% del confronto ponderato. Si calcola la radice quadrata
+            del prodotto dei due percentili, contando i pari per metà. Si conserva
+            il tratto con indice più alto per nome e si mostrano i primi 30. Nomi
+            diversi possono appartenere allo stesso asse. Le segnalazioni non
+            entrano nel calcolo.
+          </p>
+        </details>
         <details>
           <summary>Il riscontro dei sensori ANAS</summary>
           <p>
@@ -428,9 +435,8 @@ function Comparison({
         </label>
       </div>
       <p>
-        Ogni tratto misura 800 metri. La mediana di riferimento è di 1.116
-        veicoli stimati al giorno e 6,23 nW/(cm² sr) di radianza. Cambiando
-        ordine restano visibili i numeri della graduatoria.
+        Tratti di 800 metri. Mediana: 1.116 veicoli stimati al giorno e 6,23
+        nW/(cm² sr) di radianza.
       </p>
       <div
         tabIndex={0}
@@ -720,9 +726,8 @@ export function AtlanteNotturno() {
                   {filters}
                   <Key layer={layer} />
                   <p className="nt-fine">
-                    Le celle includono anche luci private. Il traffico è stimato
-                    sulle 24 ore. Le linee di contesto non indicano traffico
-                    nullo.
+                    Luci private incluse. Traffico stimato sulle 24 ore. Le linee di contesto
+                    non indicano traffico nullo.
                   </p>
                   <button
                     type="button"

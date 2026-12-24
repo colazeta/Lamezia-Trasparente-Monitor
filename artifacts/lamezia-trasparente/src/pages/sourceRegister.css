@@ -123,8 +123,7 @@
 .src-metric { grid-column: 1/-1; max-width: 90ch; margin: 0 0 1.2rem; }
 .src-comparison details { margin-bottom: .75rem; }
 .src-body {
-  padding: .3rem 0 1rem 1.25rem;
-  border-left: 2px solid hsl(var(--primary) / .35);
+  padding: .3rem 0 1rem;
   max-width: 51rem;
   margin-bottom: 1rem;
 }
@@ -138,7 +137,7 @@
 }
 .src-definition dt { color:hsl(var(--foreground)); font-weight: 600; }
 .src-definition dd { max-width: 70ch; }
-.src-body li { padding: .5rem 1rem; border-left: 2px solid hsl(var(--border)); }
+.src-body li { padding: .5rem 0; border-top: 1px solid hsl(var(--border)); }
 .src-body time { display: block; color: hsl(var(--foreground)); }
 .src-climate { font-size: .89rem; max-width: 88ch; margin-bottom: 1rem; }
 .src-section, .src-register [aria-labelledby="albo-comune-rilevazione"] {

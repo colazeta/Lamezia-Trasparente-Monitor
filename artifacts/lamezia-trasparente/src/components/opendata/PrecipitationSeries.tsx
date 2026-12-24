@@ -129,9 +129,8 @@ export function PrecipitationSeries({
         </>
       )}
       <p className="mt-3 text-xs leading-5 text-muted-foreground">
-        Fonte: serie su griglia Open-Meteo (ERA5 e dati recenti Forecast, ove presenti),
-        non misure di un pluviometro locale. Zero mm indica un giorno con dato pari a zero;
-        un dato mancante non viene stimato.
+        Serie su griglia Open-Meteo (ERA5 e Forecast), non misure di un
+        pluviometro locale. Un giorno senza dato non è un giorno senza pioggia.
       </p>
     </section>
   );

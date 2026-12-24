@@ -69,7 +69,6 @@ export function IstatDimensionChips({
           <Badge
             key={dimension.id}
             variant="outline"
-            className="border-primary/20 bg-primary/5 text-primary shadow-none"
           >
             <Icon className="mr-1 h-3 w-3" aria-hidden="true" />
             ISTAT PA · {dimension.shortLabel}

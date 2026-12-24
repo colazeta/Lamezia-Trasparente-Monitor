@@ -393,9 +393,8 @@
   padding: 0;
 }
 .iso-trip ol li {
-  padding-left: 9px;
-  border-left: 3px solid hsl(173.7 55.8% 33.7%);
-  margin: 5px 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--iso-line);
   font-size: 13px;
 }
 .iso-trip p {

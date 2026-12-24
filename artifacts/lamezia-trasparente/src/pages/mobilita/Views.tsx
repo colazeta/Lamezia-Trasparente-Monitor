@@ -2,6 +2,7 @@ import { readJourney } from "@/lib/spatial/atlasJourney";
 import { lazy, Suspense } from "react";
 import { Link, useSearch } from "wouter";
 import { AtlasSwitcher } from "@/components/atlas/AtlasShell";
+import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import "./views.css";
 
 const Schema = lazy(() =>
@@ -34,7 +35,7 @@ export function AtlanteMobilita() {
           <Link state={state} href="/lamezia-ciclabile">Lamezia ciclabile</Link>
         </nav>
       </div>
-      <Suspense fallback={<p role="status">Caricamento della mappa…</p>}>
+      <Suspense fallback={<MapSkeleton className="mt-4 h-[70svh]" />}>
         {schema ? <Schema /> : <Isocrone />}
       </Suspense>
     </div>

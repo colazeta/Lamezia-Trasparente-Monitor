@@ -147,8 +147,8 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
             <strong className="font-semibold text-foreground">
               Dato di riferimento.
             </strong>{" "}
-            Descrive le famiglie nel 2023. Il dato comunale sui figli è separato
-            e non va sommato o confrontato.
+            Famiglie nel 2023. Non si somma né si confronta con il dato comunale sui
+            figli.
           </p>
           <Button asChild className="shrink-0" size="sm" variant="outline">
             <a href={FAMILIES_CHILDREN_DATASET_URL}>

@@ -44,18 +44,14 @@ export function PerformanceProcessChainPanel() {
     >
       <div className="grid gap-5 border-b border-border p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-            Ciclo 2024
-          </p>
           <h2
             id="performance-process-chain-heading"
             className="mt-1 text-2xl font-display font-bold tracking-tight"
           >
-            Dove siamo nella catena di rendicontazione
+            A che punto è il ciclo 2024
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            Che cosa è documentato e che cosa manca. Un passaggio pendente non
-            equivale a un esito negativo.
+            Un passaggio pendente non equivale a un esito negativo.
           </p>
         </div>
         <dl className="grid grid-cols-3 gap-2 text-center text-xs">
@@ -80,9 +76,8 @@ export function PerformanceProcessChainPanel() {
         <div className="flex items-start gap-3">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
           <p className="text-muted-foreground">
-            Sequenza annunciata il 14 ottobre 2025: validazione OIV →
-            approvazione della Giunta → pubblicazione permanente. Non abbiamo
-            ancora trovato i tre documenti.
+            Annunciati il 14 ottobre 2025 e non ancora trovati: validazione OIV →
+            approvazione della Giunta → pubblicazione permanente.
           </p>
         </div>
       </div>

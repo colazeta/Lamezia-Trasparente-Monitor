@@ -302,6 +302,10 @@
   position: sticky;
   top: 6rem;
 }
+.tr-map-wait {
+  height: min(38rem, calc(100svh - 8rem));
+  margin-top: 2.25rem;
+}
 .tr-map .leaflet-container {
   height: min(38rem, calc(100svh - 8rem));
   isolation: isolate;
@@ -481,8 +485,7 @@
   color: hsl(var(--muted-foreground));
 }
 .tr-sheet div li a[aria-current] {
-  box-shadow: inset 4px 0 var(--sun);
-  padding-left: 0.8rem;
+  background: color-mix(in srgb, var(--sun) 16%, transparent);
 }
 .tr-end.tr-wide {
   margin: 2.5rem 0 0;
@@ -520,6 +523,10 @@
   .tr-map {
     position: static;
     margin-inline: calc(var(--side) * -1);
+  }
+  .tr-map-wait {
+    height: 48svh;
+    margin-top: 1.25rem;
   }
   .tr-map .leaflet-container {
     height: 48svh;

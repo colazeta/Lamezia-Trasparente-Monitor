@@ -48,13 +48,9 @@ export function Statistics() {
         <h1 className="mt-2 text-3xl md:text-4xl font-display font-bold tracking-tight">
           Dati & Statistiche
         </h1>
-        <p className="mt-3 text-muted-foreground text-lg max-w-3xl">
-          Quadro riassuntivo dell'attività dell'osservatorio civico e del coinvolgimento della cittadinanza.
-        </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Fonte: documenti e interazioni registrati dall’osservatorio, non tutta
-          l’attività comunale o la partecipazione. I dati mancanti non valgono
-          zero.
+          Attività dell’osservatorio, non di tutto il Comune. I dati mancanti non
+          valgono zero.
         </p>
         {(statsError || themesError || shareError || activityError || timelineError) && (
           <p role="status" className="mt-4 rounded-lg border border-border bg-muted p-4 text-sm">

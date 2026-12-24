@@ -640,8 +640,6 @@
 }
 .hm article {
   font-size: 14px;
-  border-left: 2px solid var(--hair);
-  padding-left: 15px;
 }
 .hm article h3 {
   margin: 3px 0 5px;

@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ComponentType } from "react";
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { MainLayout } from "./components/layout/MainLayout";
+import { PageSkeleton } from "./components/layout/LoadingSkeleton";
 
 function lazyNamed<
   TName extends string,
@@ -91,21 +92,8 @@ import { PageMeta } from "./components/seo/PageMeta";
 import { PublicErrorBoundary } from "./components/PublicErrorBoundary";
 
 function RouteLoading() {
-  return (
-    <div
-      className="flex min-h-[calc(100svh-5rem)] items-center justify-center px-4 py-16"
-      role="status"
-      aria-live="polite"
-    >
-      <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-muted-foreground shadow-sm">
-        <span
-          className="h-4 w-4 animate-spin rounded-full border-2 border-primary/25 border-t-primary"
-          aria-hidden="true"
-        />
-        Caricamento sezione…
-      </div>
-    </div>
-  );
+  const [location] = useLocation();
+  return <PageSkeleton path={location} />;
 }
 
 function RedazioneRoute() {

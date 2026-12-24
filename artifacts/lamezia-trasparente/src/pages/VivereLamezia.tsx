@@ -1,4 +1,5 @@
 import { ArchivePlaces } from "@/components/ArchivePlaces";
+import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import {
@@ -714,7 +715,7 @@ export function VivereLamezia() {
         <aside>
           <div ref={mapRef} className="vl-map-slot">
             {map && (
-              <Suspense fallback={<p>Caricamento della mappa…</p>}>
+              <Suspense fallback={<MapSkeleton className="vl-map-canvas" />}>
                 <AgendaMap
                   items={mapped}
                   venue={singleId && one ? one.place : filters.venue}

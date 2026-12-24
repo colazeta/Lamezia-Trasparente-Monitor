@@ -3,6 +3,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { Link, useSearch } from "wouter";
 import { textures } from "@/assets/tracce";
 import castle from "@/assets/tracce/castello.webp";
+import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { MoreLinks } from "@/components/tracce/MoreLinks";
 import { periods, type Source } from "@/data/tracce";
 import { placeHref } from "@/data/tracceLuoghi";
@@ -159,7 +160,7 @@ export function Tracce() {
       </header>
 
       {onMap ? (
-        <Suspense fallback={<p role="status">Carico la mappa…</p>}>
+        <Suspense fallback={<MapSkeleton className="tr-map-wait" />}>
           <Places />
         </Suspense>
       ) : (

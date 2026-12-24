@@ -15,19 +15,19 @@ const LINK_SCOPE_LABELS = {
 const DATA_TYPE_DESCRIPTIONS = [
   {
     label: "Dati ufficiali",
-    text: "informazioni pubblicate da enti pubblici o piattaforme istituzionali, riportate con link alla fonte quando disponibile.",
+    text: "pubblicati da enti pubblici, con il link quando c’è.",
   },
   {
     label: "Dati estratti",
-    text: "campi ricavati da feed, file o testi ufficiali con regole documentate. Possono richiedere verifica sul documento originale.",
+    text: "ricavati da testi e file ufficiali. Da verificare sul documento originale.",
   },
   {
     label: "Dati arricchiti",
-    text: "normalizzazioni, geocodifiche, categorie o collegamenti aggiunti per rendere i dati più leggibili e navigabili.",
+    text: "con categorie, posizioni e collegamenti aggiunti da noi.",
   },
   {
     label: "Indicatori interpretativi",
-    text: "misure di sintesi che aiutano a individuare ricorrenze, concentrazioni o documentazione mancante, senza attribuire responsabilità o intenzioni.",
+    text: "segnalano ricorrenze o documenti mancanti, non responsabilità.",
   },
 ];
 
@@ -267,18 +267,14 @@ export function FontiDati() {
             ))}
           </dl>
           <p>
-            Il registro è curato manualmente. Le fonti possono essere
-            incomplete, non aggiornate o non ancora collegate. La mappatura dei
-            singoli flussi, la registrazione automatica delle modifiche e le
-            verifiche periodiche dei collegamenti sono parziali.
+            Registro curato a mano: le fonti possono essere incomplete, non aggiornate
+            o non ancora collegate.
           </p>
         </section>
         <aside className="src-section">
           <h2>Uso prudente dei dati</h2>
           <p>
-            Gli indicatori pubblici possono evidenziare concentrazione,
-            ricorrenza, rotazione debole o documentazione mancante. Richiedono
-            ulteriori verifiche. Non sono prova di illegalità, corruzione,
+            Un indicatore chiede una verifica. Non è prova di illegalità, corruzione,
             favoritismo, collusione o infiltrazione criminale.
           </p>
           <div className="src-links">

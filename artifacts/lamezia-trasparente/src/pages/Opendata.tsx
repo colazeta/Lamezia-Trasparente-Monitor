@@ -30,6 +30,7 @@ import {
 } from "@/components/opendata/OpenDataThemeLibrary";
 import { DatasetVisual } from "@/components/opendata/DatasetVisual";
 import "./opendata.css";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -47,6 +48,7 @@ import {
   type OpenDataThemeDataset,
 } from "@/data/opendataThemeCategories";
 import { apiUrl } from "@/lib/apiBaseUrl";
+import { isCurrent } from "@/lib/scadenze";
 import { formatPublicTimeField } from "@/lib/time";
 
 const PORTAL_URL = "https://opendata.comune.lamezia-terme.cz.it";
@@ -56,6 +58,8 @@ const DATASET_DETAIL_FOCUS_ID = "opendata-dataset-navigation";
 const DATASET_LIST_HEADING_ID = "opendata-datasets-title";
 const WASTE_CALENDARS_ID = "opendata-waste-calendars";
 const MAGGIORE_PERRI_ID = "opendata-maggiore-perri";
+// Pubblicazione all’Albo delle determine 2032 e 2033: poi non sono più leggibili.
+const MAGGIORE_PERRI_VALIDITY = { from: "2026-12-12", until: "2026-12-27" };
 const THEME_LIBRARY_HEADING_ID = "opendata-theme-library-title";
 const datasetButtonId = (id: string) => `opendata-open-${id}`;
 
@@ -565,10 +569,10 @@ export function Opendata() {
                 Punto informazioni turistiche negli arrivi
               </h2>
               <p className="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
-                Il <time dateTime={airportTourismDesk.decreeDate}>4 dicembre 2026</time> la Regione Calabria
-                ha approvato un nuovo schema con SACAL: prevede l’uso gratuito di un locale
-                negli arrivi per un punto turistico gestito dalla Regione. Il decreto non
-                conferma l’apertura o gli orari. Non è l’ufficio informazioni passeggeri di SACAL.
+                Schema approvato dalla Regione Calabria con SACAL il{" "}
+                <time dateTime={airportTourismDesk.decreeDate}>4 dicembre 2026</time>. Il
+                decreto non conferma l’apertura o gli orari. Non è l’ufficio informazioni
+                passeggeri di SACAL.
               </p>
               <a
                 className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -595,10 +599,8 @@ export function Opendata() {
                 Frequentazione delle stazioni ferroviarie
               </h2>
               <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-                La mappa RFI permette di consultare le fasce di frequentazione
-                del 2025 per Lamezia Terme Centrale, Nicastro e Sambiase.
-                Sono stime dei viaggiatori medi al giorno, non conteggi puntuali.
-                I dati sono consultabili alla fonte e non sono ripubblicati qui.
+                Viaggiatori medi al giorno nel 2025 a Lamezia Terme Centrale, Nicastro e
+                Sambiase. Stime per fasce, non conteggi puntuali.
               </p>
               <a
                 className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -627,7 +629,7 @@ export function Opendata() {
 
           {selectedTheme?.id === "population-society" && (
             <>
-              <MaggiorePerriEvidenceNotice />
+              {isCurrent(MAGGIORE_PERRI_VALIDITY) && <MaggiorePerriEvidenceNotice />}
               <Suspense fallback={null}><NurserySourceReferences /></Suspense>
             </>
           )}
@@ -873,12 +875,7 @@ function DatasetDetailView({
 
       <Suspense
         fallback={
-          <div
-            className="flex min-h-64 items-center justify-center rounded-xl border border-border bg-card p-6 text-sm font-semibold text-muted-foreground"
-            role="status"
-          >
-            Caricamento dataset…
-          </div>
+          <ListSkeleton label="Caricamento dataset…" />
         }
       >
         {item.dataset.detailKind === "climate-daily" ? (

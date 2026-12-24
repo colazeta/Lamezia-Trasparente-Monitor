@@ -39,13 +39,13 @@ describe("Scordovillo programme links", () => {
     expect(scroll).toHaveBeenCalledWith({ block: "start" });
   });
 
-  it("does not capture other fragments, and handles a later link to ATERP", () => {
+  it("does not capture other fragments, and handles a later link to the programme update", () => {
     window.history.replaceState(null, "", "/proposte-civiche/#archivio-proposte");
     const flush = installAnimationFrame();
     render(<ScordovilloProgrammeContext proposals={proposals} />);
     expect(window.requestAnimationFrame).not.toHaveBeenCalled();
-    const heading = screen.getByRole("heading", { name: "ATERP: ricerca di immobili in vendita a Lamezia" });
-    window.history.replaceState(null, "", "/proposte-civiche/#scordovillo-avviso-aterp");
+    const heading = screen.getByRole("heading", { name: "Scordovillo: tre demolizioni e 15 persone ricollocate" });
+    window.history.replaceState(null, "", "/proposte-civiche/#scordovillo-avanzamento");
     act(() => window.dispatchEvent(new Event("hashchange")));
     flush();
     expect(heading).toHaveFocus();

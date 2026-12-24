@@ -115,13 +115,9 @@ export function ElectoralTable({
         </label>
       </div>
       <p className={note}>
-        Seleziona una sezione per aprirne la scheda.{" "}
         {theme === "first"
-          ? "La quota del candidato più votato è calcolata sui voti validi per il sindaco."
-          : view.note}{" "}
-        <span className="block text-xs sm:hidden">
-          Scorri verso sinistra per leggere le altre colonne.
-        </span>
+          ? "Quota sui voti validi per il sindaco."
+          : view.note}
       </p>
       <div
         key={turn + "-" + theme + "-" + sort}
@@ -238,9 +234,8 @@ export function ElectoralTable({
         </table>
       </div>
       <p className="text-[13px] leading-5 text-muted-foreground">
-        La sezione ospedaliera 78 contribuisce ai totali comunali. Non ha un
-        territorio di riferimento né iscritti propri. Per questo l’affluenza e
-        la sua variazione sono indicate con «n.d.».
+        La sezione ospedaliera 78 conta nei totali. Non ha territorio né iscritti
+        propri: per questo l’affluenza è «n.d.».
       </p>
     </section>
   );
@@ -279,7 +274,6 @@ export function ElectoralSources({ back }: { back: () => void }) {
         <div className="space-y-2">
           <h3 className="text-sm font-bold">Scrutinio ufficioso</h3>
           <p className={note}>
-            Il{" "}
             <a
               className={link}
               href="https://www.comune.lamezia-terme.cz.it/it/page/elezioni-comunali-del-25-e-26-maggio-2025"
@@ -287,69 +281,79 @@ export function ElectoralSources({ back }: { back: () => void }) {
               Comune di Lamezia Terme
               <ArrowUpRight className="inline" size={14} aria-hidden />
             </a>{" "}
-            pubblica i risultati delle 78 sezioni per il primo turno del 25 e 26
-            maggio 2025 e il ballottaggio dell’8 e 9 giugno 2025.
+            · 78 sezioni · primo turno 25–26 maggio 2025, ballottaggio 8–9 giugno
+            2025
           </p>
+          <details className="method">
+            <summary>Come si calcolano le percentuali</summary>
+            <p className={note}>
+              Le percentuali dei candidati si calcolano sui voti validi per il
+              sindaco. Quelle delle 14 liste si calcolano sui voti validi di lista
+              al primo turno. Il voto disgiunto e il voto al solo sindaco
+              impediscono di ricavare i voti al sindaco dalla somma dei voti alle
+              liste.
+            </p>
+          </details>
           <p className={note}>
-            Le percentuali dei candidati si calcolano sui voti validi per il
-            sindaco. Quelle delle 14 liste si calcolano sui voti validi di lista
-            al primo turno. Il voto disgiunto e il voto al solo sindaco
-            impediscono di ricavare i voti al sindaco dalla somma dei voti alle
-            liste.
-          </p>
-          <p className={note}>
-            I risultati riguardano intere sezioni. Non consentono di attribuire
-            il voto a una strada né di ricostruire le scelte individuali fra i
-            due turni.
+            Valgono per intere sezioni: non dicono come ha votato una strada, né come
+            si è spostato il voto fra i due turni.
           </p>
         </div>
         <div className="space-y-2">
           <h3 className="text-sm font-bold">Perimetri sperimentali</h3>
           <p className={note}>
-            Abbiamo associato le vie dello{" "}
-            <a
-              className={link}
-              href="https://lamezia-terme-api.municipiumapp.it/system/attachments/attachment/attachment/1/8/6/7/8/1/Stradario_elettorale.pdf"
-            >
-              stradario di ottobre 2020
-            </a>{" "}
-            a 21.617 civici{" "}
-            <a
-              className={link}
-              href="https://cruscotto-italia.dati.gov.it/comune.html?istat=079160"
-            >
-              ANNCSU del 1° dicembre 2026
-            </a>
-            , corrispondenti a 21.516 posizioni distinte. Entro il confine
-            comunale ISTAT del 1° gennaio 2025, ogni area è attribuita alla
-            sezione del civico più vicino. Le sedi dei seggi non determinano i
-            perimetri.
-          </p>
-          <p className={note}>
-            Il 25,99% del territorio dista al massimo 150 m dai punti usati. Le
-            stime sono particolarmente deboli per le sezioni 45, 52 e 56.
             Nessuno dei 77 perimetri ha conferma comunale.
           </p>
+          <details className="method">
+            <summary>Come sono stimati i confini</summary>
+            <p className={note}>
+              Abbiamo associato le vie dello{" "}
+              <a
+                className={link}
+                href="https://lamezia-terme-api.municipiumapp.it/system/attachments/attachment/attachment/1/8/6/7/8/1/Stradario_elettorale.pdf"
+              >
+                stradario di ottobre 2020
+              </a>{" "}
+              a 21.617 civici{" "}
+              <a
+                className={link}
+                href="https://cruscotto-italia.dati.gov.it/comune.html?istat=079160"
+              >
+                ANNCSU del 1° dicembre 2026
+              </a>
+              , corrispondenti a 21.516 posizioni distinte. Entro il confine
+              comunale ISTAT del 1° gennaio 2025, ogni area è attribuita alla
+              sezione del civico più vicino. Le sedi dei seggi non determinano i
+              perimetri.
+            </p>
+            <p className={note}>
+              Il 25,99% del territorio dista al massimo 150 m dai punti usati. Le
+              stime sono particolarmente deboli per le sezioni 45, 52 e 56.
+            </p>
+          </details>
           <p className={note}>
             La ricerca per via si riferisce al 2020. Per sapere dove votare
             consulta il Comune.
           </p>
         </div>
       </div>
-      <p className={note}>
-        Il fondo cartografico è un’elaborazione di Lumera dalle{" "}
-        <a
-          className={link}
-          href="https://www.istat.it/storage/cartografia/basi_territoriali/2021/R18_21.zip"
-        >
-          basi territoriali ISTAT 2021 della Calabria
-        </a>{" "}
-        (
-        <a className={link} href="https://creativecommons.org/licenses/by/4.0/">
-          CC BY 4.0
-        </a>
-        ). Le sezioni elettorali e quelle censuarie individuano aree diverse.
-      </p>
+      <details className="method">
+        <summary>Base cartografica</summary>
+        <p className={note}>
+          Il fondo cartografico è un’elaborazione di Lumera dalle{" "}
+          <a
+            className={link}
+            href="https://www.istat.it/storage/cartografia/basi_territoriali/2021/R18_21.zip"
+          >
+            basi territoriali ISTAT 2021 della Calabria
+          </a>{" "}
+          (
+          <a className={link} href="https://creativecommons.org/licenses/by/4.0/">
+            CC BY 4.0
+          </a>
+          ). Le sezioni elettorali e quelle censuarie individuano aree diverse.
+        </p>
+      </details>
       <div
         id="download-elettorali"
         tabIndex={-1}
@@ -373,9 +377,8 @@ export function ElectoralSources({ back }: { back: () => void }) {
         </div>
       </div>
       <p className="text-[13px] leading-5 text-muted-foreground">
-        Edizione LT079160-2025-v01 · 11 dicembre 2026. La validità dei confini
-        alle date del voto resta da accertare. Per confronti con altre elezioni
-        occorre verificare le variazioni di sezione.
+        Edizione LT079160-2025-v01 · 11 dicembre 2026. Resta da accertare se i
+        confini valgano alle date del voto e per altre elezioni.
       </p>
     </section>
   );

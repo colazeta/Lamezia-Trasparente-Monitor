@@ -372,8 +372,7 @@
   line-height: 1.4;
 }
 .vl-info {
-  padding-left: 0.9rem;
-  border-left: 3px solid var(--kind);
+  min-width: 0;
 }
 .vl-info > strong {
   display: block;
@@ -706,9 +705,6 @@
     grid-template-columns: 3.65rem minmax(0, 1fr) 1.1rem;
     gap: 0.6rem;
     padding: 0.9rem 0;
-  }
-  .vl-info {
-    padding-left: 0.7rem;
   }
   .vl-time time {
     font-size: 1.1rem;

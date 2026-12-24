@@ -372,7 +372,7 @@ export function AmministratoreDetail() {
                   {official.activities.map((a) => (
                     <li
                       key={a.id}
-                      className="border-l-2 border-primary/30 pl-4 py-0.5"
+                      className="border-t border-border pt-3 first:border-t-0 first:pt-0"
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="font-medium text-foreground">

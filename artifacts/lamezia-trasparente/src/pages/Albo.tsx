@@ -90,6 +90,9 @@ const CIVIC_TIMEZONE = "Europe/Rome";
 const PULSE_LIMIT = 6;
 const PAGE_SIZE = 25;
 
+// Nell’elenco lo dice già il titolo dell’atto. Nella scheda la nota resta.
+const TITLE_ONLY_NOTE = "Record limitato al metadato minimo.";
+
 const PULSE_LABELS: Record<PulseKind, string> = {
   new: "Nuovo",
   changed: "Aggiornato",
@@ -408,7 +411,7 @@ function PulseItemCard({
       className="w-full border-t border-border bg-background py-4 text-left transition-colors hover:border-primary/30 hover:bg-primary/5"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full border border-primary/20 bg-primary/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
+        <span className="text-xs font-semibold text-primary">
           {PULSE_LABELS[pulse.kind]}
         </span>
         <span className="text-xs font-semibold text-muted-foreground">
@@ -457,7 +460,7 @@ function CurrentItemCard({
     : null;
 
   return (
-    <article className="albo-act-body">
+    <article className="albo-act-body row-target">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-bold text-primary">
@@ -481,7 +484,7 @@ function CurrentItemCard({
         >
           {item.presentation.display_title}
         </h3>
-        {item.public_note && (
+        {item.public_note && item.public_note !== TITLE_ONLY_NOTE && (
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
             {item.public_note}
           </p>
@@ -500,17 +503,15 @@ function CurrentItemCard({
             <FileArchive size={16} aria-hidden /> Documento
           </a>
         )}
-        <Button
+        <button
           type="button"
-          variant="ghost"
-          size="sm"
           onClick={(event) => onSelect(item, event.currentTarget)}
           aria-label={`Apri scheda: ${item.presentation.display_title}${item.publication_number ? ` (pubbl. ${item.publication_number})` : ""}`}
-          className="min-h-11 shrink-0"
+          className="row-open shrink-0"
         >
           Apri scheda
-          <FileText className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
-        </Button>
+          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
       </div>
     </article>
   );
