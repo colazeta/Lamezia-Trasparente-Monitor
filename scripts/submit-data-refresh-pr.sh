@@ -200,6 +200,39 @@ while IFS= read -r candidate; do
             ([$old.records[].cig] - [$main.records[].cig] | length == 0)' >/dev/null; then
           continue
         fi
+        # Main may also publish newer point CIG details without a new census
+        # date. Skip an orphan only if its authority, coverage and records match
+        # main apart from observation times, and main covers every CIG detail
+        # with an observation at least as recent. Run diagnostics may differ.
+        if { git show "FETCH_HEAD:$authority"; git show "HEAD:$authority";
+             git show "FETCH_HEAD:$tracked"; git show "HEAD:$tracked"; } |
+          jq -se 'def facts: {taxId: .targetAuthority.taxId, completedPeriods, completedYears,
+              records: [.records[] | del(.acquiredAt)]};
+            def archives: [.consultedArchives[]? |
+              {period, year, url, recordsScanned, matchedRecords}];
+            def details: [.cigDetails.records[]?];
+            (.[0]) as $oldAuthority | (.[1]) as $mainAuthority |
+            (.[2]) as $oldTracked | (.[3]) as $mainTracked |
+            ($oldTracked | details) as $oldDetails |
+            ($mainTracked | details | map({key: .cig, value: .}) | from_entries) as $mainDetails |
+            (length == 4) and (($oldAuthority | facts) == ($mainAuthority | facts)) and
+            (($oldTracked | facts | .records) == ($mainTracked | facts | .records)) and
+            ((($oldAuthority | archives) - ($mainAuthority | archives) | length) == 0) and
+            (($oldTracked | archives) | length > 0) and
+            ((($oldTracked | archives) - ($mainTracked | archives) | length) == 0) and
+            ($oldDetails | length > 0) and
+            all($oldDetails[];
+              . as $old | ($mainDetails[.cig]) as $main |
+              ($main != null) and ($old.acquiredAt != null) and
+              ($main.acquiredAt != null) and ($main.acquiredAt >= $old.acquiredAt) and
+              (($old | del(.acquiredAt, .cig)) as $oldFacts |
+               ($main | del(.acquiredAt, .cig)) as $mainFacts |
+               all($oldFacts | to_entries[];
+                 . as $field | ($mainFacts | has($field.key)) and
+                 ($mainFacts[$field.key] == $field.value))))' >/dev/null; then
+          echo "::notice::Preserving an ANAC orphan already covered by main: $candidate"
+          continue
+        fi
         echo "::error::Different ANAC delivery still pending. No new branch created. Review https://github.com/$GITHUB_REPOSITORY/compare/main...$candidate" >&2
         exit 1
       fi
