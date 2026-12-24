@@ -28,82 +28,82 @@
 
 /* Le tinte della stagione valgono per il disegno, in entrambi i temi. */
 .sg-hero {
-  --sky: #2c5a74;
-  --haze: #6d9fb4;
-  --mt: #4d7081;
-  --h1: #58704f;
-  --h2: #46603f;
-  --sea: #1c4252;
-  --sand: #b9a583;
-  --win: #ffd68a;
-  --text: #fff;
+  --sky: hsl(202 45% 31%);
+  --haze: hsl(198 32% 57%);
+  --mt: hsl(200 25% 40%);
+  --h1: hsl(104 17% 37%);
+  --h2: hsl(107 21% 31%);
+  --sea: hsl(198 49% 22%);
+  --sand: hsl(38 28% 62%);
+  --win: hsl(39 100% 77%);
+  --text: hsl(0 0% 100%);
   border-radius: 20px;
   overflow: hidden;
   background: var(--sea);
   color: var(--text);
 }
 .sg-hero[data-mode="freddo"] {
-  --sky: #2867ab;
-  --haze: #a9d0ee;
-  --mt: #6d8fae;
-  --h1: #6f8a58;
-  --h2: #577347;
-  --sea: #1b5488;
-  --sand: #d3bf96;
-  --win: #5b4a3e;
+  --sky: hsl(211 62% 41%);
+  --haze: hsl(206 67% 80%);
+  --mt: hsl(209 29% 55%);
+  --h1: hsl(92 22% 44%);
+  --h2: hsl(98 24% 36%);
+  --sea: hsl(209 67% 32%);
+  --sand: hsl(40 41% 71%);
+  --win: hsl(25 19% 30%);
 }
 .sg-hero[data-mode="pioggia"] {
-  --sky: #44605f;
-  --haze: #93aaa5;
-  --mt: #5d7a74;
-  --h1: #5c8250;
-  --h2: #477040;
-  --sea: #235653;
-  --sand: #b8a47e;
-  --win: #5b4a3e;
+  --sky: hsl(178 17% 32%);
+  --haze: hsl(167 12% 62%);
+  --mt: hsl(168 13% 42%);
+  --h1: hsl(106 24% 41%);
+  --h2: hsl(111 27% 35%);
+  --sea: hsl(176 42% 24%);
+  --sand: hsl(39 29% 61%);
+  --win: hsl(25 19% 30%);
 }
 .sg-hero[data-mode="caldo"] {
-  --sky: #ffb52e;
-  --haze: #ffdf94;
-  --mt: #c98a4e;
-  --h1: #cfa345;
-  --h2: #a78f3a;
-  --sea: #0b7078;
-  --sand: #f3d8a0;
-  --win: #5b4a3e;
-  --text: #381703;
+  --sky: hsl(39 100% 59%);
+  --haze: hsl(42 100% 79%);
+  --mt: hsl(29 53% 55%);
+  --h1: hsl(41 59% 54%);
+  --h2: hsl(47 48% 44%);
+  --sea: hsl(184 83% 26%);
+  --sand: hsl(40 78% 79%);
+  --win: hsl(25 19% 30%);
+  --text: hsl(23 90% 12%);
 }
 .sg-hero[data-dark] {
-  --sky: #122a3d;
-  --haze: #48707f;
-  --mt: #2f4d5c;
-  --h1: #30483c;
-  --h2: #24382e;
-  --sea: #0e2836;
-  --sand: #7f7464;
-  --win: #ffd68a;
-  --text: #fff;
+  --sky: hsl(207 54% 15%);
+  --haze: hsl(196 28% 39%);
+  --mt: hsl(200 32% 27%);
+  --h1: hsl(150 20% 24%);
+  --h2: hsl(150 22% 18%);
+  --sea: hsl(201 59% 13%);
+  --sand: hsl(36 12% 45%);
+  --win: hsl(39 100% 77%);
+  --text: hsl(0 0% 100%);
 }
 .sg-hero[data-dark][data-mode="freddo"] {
-  --sky: #182c5c;
-  --haze: #6f86b8;
-  --mt: #3e547f;
-  --sea: #122a55;
+  --sky: hsl(222 59% 23%);
+  --haze: hsl(221 34% 58%);
+  --mt: hsl(220 34% 37%);
+  --sea: hsl(219 65% 20%);
 }
 .sg-hero[data-dark][data-mode="pioggia"] {
-  --sky: #1f3434;
-  --haze: #5d7672;
-  --mt: #38504d;
-  --sea: #132f2e;
+  --sky: hsl(180 25% 16%);
+  --haze: hsl(170 12% 41%);
+  --mt: hsl(172 18% 27%);
+  --sea: hsl(178 42% 13%);
 }
 .sg-hero[data-dark][data-mode="caldo"] {
-  --sky: #702c56;
-  --haze: #ff9d62;
-  --mt: #8a4657;
-  --h1: #80603a;
-  --h2: #5d4d2e;
-  --sea: #1f4260;
-  --sand: #c39a78;
+  --sky: hsl(323 44% 31%);
+  --haze: hsl(23 100% 69%);
+  --mt: hsl(345 33% 41%);
+  --h1: hsl(33 38% 36%);
+  --h2: hsl(40 34% 27%);
+  --sea: hsl(208 51% 25%);
+  --sand: hsl(27 38% 62%);
 }
 
 .sg-stage {
@@ -148,9 +148,9 @@
 }
 .sg-scale {
   font: 700 21px var(--app-font-sans);
-  fill: #fff;
+  fill: hsl(0 0% 100%);
   paint-order: stroke;
-  stroke: #0b2029aa;
+  stroke: hsl(198 58% 10% / 67%);
   stroke-width: 5px;
   stroke-linejoin: round;
 }
@@ -261,7 +261,7 @@
   height: 44px;
   border-radius: 50%;
   background: hsl(193 58% 6% / 78%);
-  color: #fff;
+  color: hsl(0 0% 100%);
   cursor: pointer;
 }
 @media (min-width: 52rem) {
@@ -291,12 +291,12 @@
   margin-top: -1px;
   padding: 14px clamp(20px, 5vw, 64px) 22px;
   background: var(--sea);
-  color: #fff;
+  color: hsl(0 0% 100%);
   transition: background 0.8s;
 }
 .sg-controls button:focus-visible,
 .sg-pause:focus-visible {
-  outline-color: #fff;
+  outline-color: hsl(0 0% 100%);
 }
 .sg-modes {
   display: grid;
@@ -310,7 +310,7 @@
   justify-content: center;
   gap: 7px;
   min-height: 46px;
-  border: 1px solid #ffffff66;
+  border: 1px solid hsl(0 0% 100% / 40%);
   border-radius: 12px;
   font-size: 15px;
   font-weight: 600;
@@ -324,20 +324,20 @@
   background: var(--tone);
 }
 .sg-modes button[aria-pressed="true"] {
-  background: #fff;
-  color: #14262e;
+  background: hsl(0 0% 100%);
+  color: hsl(198 39% 13%);
 }
 .sg-controls [data-mode="neve"] {
-  --tone: #7cc4ee;
+  --tone: hsl(202 77% 71%);
 }
 .sg-controls [data-mode="freddo"] {
-  --tone: #a294f0;
+  --tone: hsl(249 75% 76%);
 }
 .sg-controls [data-mode="pioggia"] {
-  --tone: #1fb5a6;
+  --tone: hsl(174 71% 42%);
 }
 .sg-controls [data-mode="caldo"] {
-  --tone: #ffa62b;
+  --tone: hsl(35 100% 58%);
 }
 .sg-year {
   position: relative;
@@ -357,7 +357,7 @@
   background: var(--tone);
 }
 .sg-strip i[data-on] {
-  background: #fff;
+  background: hsl(0 0% 100%);
 }
 .sg-year input {
   position: absolute;
@@ -370,7 +370,7 @@
   cursor: pointer;
 }
 .sg-year input:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid hsl(0 0% 100%);
   outline-offset: 3px;
   border-radius: 9px;
 }
@@ -381,16 +381,16 @@
   appearance: none;
   width: 26px;
   height: 92px;
-  border: 2px solid #fff;
+  border: 2px solid hsl(0 0% 100%);
   border-radius: 9px;
-  background: #ffffff1f;
+  background: hsl(0 0% 100% / 12%);
 }
 .sg-year input::-moz-range-thumb {
   width: 22px;
   height: 88px;
-  border: 2px solid #fff;
+  border: 2px solid hsl(0 0% 100%);
   border-radius: 9px;
-  background: #ffffff1f;
+  background: hsl(0 0% 100% / 12%);
 }
 .sg-months {
   display: flex;

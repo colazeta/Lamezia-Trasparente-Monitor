@@ -63,7 +63,7 @@ export function Weather({
       context.clearRect(0, 0, width, height);
       context.lineCap = "round";
       if (dark && (mode === "freddo" || mode === "caldo")) {
-        context.fillStyle = "#fff";
+        context.fillStyle = "hsl(0 0% 100%)";
         for (const [x, y, size] of stars) {
           context.globalAlpha = (1 - y) * (0.35 + size * 0.5);
           context.beginPath();
@@ -79,14 +79,14 @@ export function Weather({
           // Dietro il testo i fiocchi si vedono appena.
           const strength = y < textEnd ? 0.2 + p.r * 0.2 : 0.6 + p.r * 0.4;
           context.globalAlpha = strength * Math.min(1, (1 - p.y) * 9);
-          context.fillStyle = "#fff";
+          context.fillStyle = "hsl(0 0% 100%)";
           context.arc(x + Math.sin(p.phase + y * 0.02) * 8, y, 1.4 + p.r * 2.4, 0, 7);
           context.fill();
         } else if (mode === "neve" || mode === "pioggia") {
           const y =
             mode === "neve" ? snowLine + p.y * (height - snowLine) : p.y * height;
           context.globalAlpha = y < textEnd ? 0.25 : 0.35 + p.r * 0.35;
-          context.strokeStyle = "#d9f1f5";
+          context.strokeStyle = "hsl(189 58% 91%)";
           context.lineWidth = 1 + p.r * 0.8;
           context.moveTo(x, y);
           context.lineTo(x - 3, y + 11 + p.r * 9);
@@ -95,7 +95,7 @@ export function Weather({
           const length = 40 + p.r * 70;
           const y = textEnd + p.y * (height - textEnd) * 0.8;
           context.globalAlpha = 0.4;
-          context.strokeStyle = "#fff";
+          context.strokeStyle = "hsl(0 0% 100%)";
           context.lineWidth = 2;
           context.moveTo(x - length, y);
           context.bezierCurveTo(
@@ -106,7 +106,7 @@ export function Weather({
           const length = 26 + p.r * 22;
           const y = textEnd + (0.3 + p.y * 0.65) * (height - textEnd);
           context.globalAlpha = 0.5;
-          context.strokeStyle = "#fff3cf";
+          context.strokeStyle = "hsl(45 100% 91%)";
           context.lineWidth = 2.5;
           context.moveTo(x, y);
           context.bezierCurveTo(
