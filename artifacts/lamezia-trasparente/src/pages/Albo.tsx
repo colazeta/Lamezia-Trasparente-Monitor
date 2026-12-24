@@ -1,3 +1,4 @@
+import { PageJump } from "@/components/PageJump";
 import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { Link, useLocation, useSearch } from "wouter";
@@ -745,18 +746,20 @@ function AlboArchive({
 
           {totalPages > 1 && (
             <nav
-              className="mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between"
+              className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
               aria-label="Paginazione archivio Albo"
             >
-              <p className="text-sm text-muted-foreground">
+              <p aria-live="polite" className="text-sm text-muted-foreground">
                 Risultati {firstVisible}–{lastVisible} · Pagina {currentPage} di{" "}
                 {totalPages}
               </p>
-              <div className="flex gap-2">
+              <PageJump current={currentPage} total={totalPages} onPageChange={onPageChange} />
+              <div className="flex flex-wrap gap-2">
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="min-h-11"
                   disabled={currentPage === 1}
                   onClick={() => onPageChange(currentPage - 1)}
                 >
@@ -767,6 +770,7 @@ function AlboArchive({
                   type="button"
                   variant="outline"
                   size="sm"
+                  className="min-h-11"
                   disabled={currentPage === totalPages}
                   onClick={() => onPageChange(currentPage + 1)}
                 >

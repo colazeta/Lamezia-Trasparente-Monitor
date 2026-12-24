@@ -1,3 +1,4 @@
+import { PageJump } from "@/components/PageJump";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   useGetContractsFeedStatus,
@@ -420,7 +421,10 @@ export function Contracts() {
 
   const pageSize = 20;
   const pages = Math.ceil(orderedContracts.length / pageSize);
-  const currentPage = Math.max(1, Math.min(Number(read("pagina")), pages));
+  const requestedPage = Number(read("pagina"));
+  const currentPage = Number.isSafeInteger(requestedPage)
+    ? Math.max(1, Math.min(requestedPage, pages))
+    : 1;
   function goToPage(page: number) {
     update("pagina", String(page));
     focusList();
@@ -1204,7 +1208,7 @@ export function Contracts() {
               {pages > 1 && (
                 <nav
                   aria-label="Pagine dei contratti"
-                  className="contract-paging"
+                  className="contract-paging flex-wrap gap-2"
                 >
                   <button
                     type="button"
@@ -1225,6 +1229,7 @@ export function Contracts() {
                   </button>
                 </nav>
               )}
+              <PageJump current={currentPage} total={pages} onPageChange={goToPage} />
 
               {locatedContracts.length > 0 ? (
                 <div className="mt-6 border-y border-border">

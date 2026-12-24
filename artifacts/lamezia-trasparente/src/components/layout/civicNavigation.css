@@ -243,6 +243,15 @@
     font-size: .875rem;
   }
   #mobile-navigation .civic-atlas-links svg { display: none; }
+  #mobile-navigation .civic-atlas-links a {
+    justify-content: center;
+    text-align: center;
+    background: hsl(var(--background));
+    overflow-wrap: anywhere;
+  }
+  #mobile-navigation .civic-atlas-links a[aria-current] {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
 }
 @media (max-width: 24rem) {
   #mobile-navigation .atlas-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -256,6 +265,11 @@
 .civic-nav-group { border-top: 1px solid hsl(var(--border)); }
 .civic-nav-group > button { width: 100%; text-align: left; padding-block:.4rem; }
 .civic-nav-group > button > svg { margin-left:auto; }
+.civic-nav-group > button[aria-expanded="true"] > svg { transform: rotate(180deg); }
+#mobile-navigation :is(a, button):focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: -2px;
+}
 .civic-nav-group [role="region"] { padding: 0 .5rem .5rem; }
 .civic-nav-group a { font-size: .9375rem; }
 .civic-nav-group a svg { color: hsl(var(--primary)); }

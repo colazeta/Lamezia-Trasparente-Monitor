@@ -14,14 +14,14 @@ import { Home } from "@/pages/Home";
 import { AtlanteMobilita } from "@/pages/mobilita/Views";
 
 const destinations = [
-  ["Atlante dei temi", "/temi"],
-  ["Atlante territoriale", "/atlante-territoriale"],
-  ["Atlante immobiliare", "/atlante-territoriale?tema=casa"],
-  ["Sicurezza stradale", "/atlante-territoriale?tema=incidenti"],
-  ["Atlante elettorale", "/atlante-elettorale"],
-  ["Atlante della mobilità", "/atlante-mobilita"],
-  ["Lamezia ciclabile", "/lamezia-ciclabile"],
-  ["Lamezia di notte", "/atlante-notturno"],
+  ["Atlante dei temi", "/temi", "Temi"],
+  ["Atlante territoriale", "/atlante-territoriale", "Territorio"],
+  ["Atlante immobiliare", "/atlante-territoriale?tema=casa", "Abitare"],
+  ["Sicurezza stradale", "/atlante-territoriale?tema=incidenti", "Incidenti"],
+  ["Atlante elettorale", "/atlante-elettorale", "Elezioni"],
+  ["Atlante della mobilità", "/atlante-mobilita", "Mobilità"],
+  ["Lamezia ciclabile", "/lamezia-ciclabile", "In bici"],
+  ["Lamezia di notte", "/atlante-notturno", "Notte"],
 ];
 
 function expectAtlasGroups(container: HTMLElement) {
@@ -177,9 +177,9 @@ describe("Atlases on the home page and in the public navigation", () => {
         ? screen.getByRole("navigation", { name: "Navigazione mobile" })
         : await screen.findByRole("menu");
       expectAtlasGroups(region);
-      for (const [name, href] of destinations) {
+      for (const [name, href, short] of destinations) {
         const item = within(region).getByRole(phone ? "link" : "menuitem", {
-          name,
+          name: phone ? `${short} — ${name}` : name,
         });
         expect(item).toHaveAttribute("href", href);
         expect(item.getAttribute("aria-current")).toBe(

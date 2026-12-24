@@ -97,7 +97,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
   useEffect(() => {
     setMobile(false);
     setDesktop(false);
-  }, [location, open]);
+  }, [location, search, open]);
 
   useEffect(() => {
     if (!mobile && !desktop) return;
@@ -131,6 +131,21 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
       document.removeEventListener("focusin", dismiss);
     };
   }, [mobile, desktop]);
+
+  // Keep the opened group in view when the previous panel collapses above it.
+  function toggleGroup(label: string, button: HTMLButtonElement) {
+    const opening = expanded !== label;
+    setExpanded(opening ? label : null);
+    if (!opening) return;
+    requestAnimationFrame(() => {
+      const menu = button.closest<HTMLElement>("#mobile-navigation");
+      if (!menu || button.getAttribute("aria-expanded") !== "true") return;
+      const bounds = menu.getBoundingClientRect();
+      const top = button.getBoundingClientRect().top;
+      if (top < bounds.top || top + button.offsetHeight + 92 > bounds.bottom)
+        menu.scrollTop += top - bounds.top;
+    });
+  }
 
   const shortcuts = destinations.map(({ href, label }) => (
     <Link
@@ -317,14 +332,18 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
               </div>
               <div className="civic-atlas-links">
                 <AtlasGroups>
-                  {({ href, title, Icon }) => (
+                  {({ href, title, short, Icon }) => (
                     <Link
                       key={href}
                       href={href}
                       onClick={() => setMobile(false)}
                       aria-current={activeHref === href ? "page" : undefined}
                     >
-                      <Icon size={18} aria-hidden="true" /> {title}
+                      <Icon size={18} aria-hidden="true" />
+                      <span className="sm:hidden">
+                        {short}<span className="sr-only"> — </span>
+                      </span>
+                      <span className="max-sm:sr-only">{title}</span>
                     </Link>
                   )}
                 </AtlasGroups>
@@ -338,7 +357,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                     <button
                       id={buttonId}
                       type="button"
-                      onClick={() => setExpanded(shown ? null : label)}
+                      onClick={(event) => toggleGroup(label, event.currentTarget)}
                       aria-expanded={shown}
                       aria-controls={panelId}
                       data-current={expandedGroup === label}
