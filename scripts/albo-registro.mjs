@@ -62,7 +62,10 @@ export function classify({ type, office, subject }) {
     kind,
     office: withheld ? undefined : first(offices, plain(office)),
     topic: withheld || !subject ? undefined : first(topics, plain(subject)),
-    personal: withheld || PERSONAL.test(plain(subject)),
+    personal:
+      withheld ||
+      kind === "permesso-costruire" ||
+      PERSONAL.test(plain(subject)),
   };
 }
 

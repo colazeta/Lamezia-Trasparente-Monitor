@@ -61,6 +61,8 @@ jobs:
           if [[ -f "$RUNNER_TEMP/coda/registro.json" ]]; then args+=("$RUNNER_TEMP/coda/registro.json"); fi
           node scripts/albo-registro.mjs "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/albo-registro.mjs --validate
+      - name: Mostra le righe nuove a chi rivede
+        run: git --no-pager diff --no-ext-diff --full-index -- data/public/albo/registro.json
       - name: Conserva la raccolta
         uses: actions/upload-artifact@v4
         with:
