@@ -342,6 +342,18 @@
       ],
       "precision": "sede",
       "geoSource": "https://gcatholic.org/churches/italia/70295"
+    },
+    "trame": {
+      "name": "Civico Trame",
+      "area": "Nicastro",
+      "address": "Via degli Oleandri 5",
+      "municipal": "760415",
+      "point": [
+        38.9584163,
+        16.3290296
+      ],
+      "precision": "sede",
+      "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/civico-trame"
     }
   },
   "events": [
@@ -1107,9 +1119,10 @@
       "start": "2026-12-25T15:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
@@ -1122,9 +1135,10 @@
       "start": "2026-12-25T17:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true
     },
@@ -1136,9 +1150,10 @@
       "start": "2026-12-26T10:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "note": "Giochi, passeggiate e dimostrazioni di molitura. Per le visite guidate serve la prenotazione.",
@@ -1152,9 +1167,10 @@
       "start": "2026-12-26T15:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
@@ -1165,12 +1181,12 @@
       "category": "Arte",
       "place": "colma",
       "start": "2026-12-26T17:00",
-      "cost": "unknown",
+      "cost": "free",
       "sources": [
         "https://www.lametino.it/eventi/lamzia-ritorna-colma-2-sul-bordo-che-straripa-26-e-27-dicembre.html",
         "https://www.lameziaterme.it/lamezia-colma-2-entra-nel-vivo-arte-poesia-e-memoria-nel-cuore-di-sambiase/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "note": "Installazioni e video nelle cantine e nei magazzini del centro storico.",
       "end": "2026-12-26T23:00"
     },
@@ -1182,9 +1198,10 @@
       "start": "2026-12-26T17:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "note": "Documentario e riprese dal Bosco delle Fate."
     },
@@ -1199,7 +1216,7 @@
         "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-venite-adoremus",
         "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "family": true,
       "end": "2026-12-26T20:30"
     },
@@ -1225,9 +1242,10 @@
       "start": "2026-12-27T10:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "note": "Giochi, passeggiate e dimostrazioni di molitura. Per le visite guidate serve la prenotazione.",
@@ -1241,9 +1259,10 @@
       "start": "2026-12-27T10:30",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "note": "Canti popolari e incontri sulla natura.",
       "end": "2026-12-27T18:30"
@@ -1256,9 +1275,10 @@
       "start": "2026-12-27T15:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
@@ -1271,9 +1291,10 @@
       "start": "2026-12-27T16:30",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina"
     },
     {
@@ -1297,12 +1318,12 @@
       "category": "Arte",
       "place": "colma",
       "start": "2026-12-27T17:00",
-      "cost": "unknown",
+      "cost": "free",
       "sources": [
         "https://www.lametino.it/eventi/lamzia-ritorna-colma-2-sul-bordo-che-straripa-26-e-27-dicembre.html",
         "https://www.lameziaterme.it/lamezia-colma-2-entra-nel-vivo-arte-poesia-e-memoria-nel-cuore-di-sambiase/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "note": "Installazioni e video nelle cantine e nei magazzini del centro storico.",
       "end": "2026-12-27T23:00"
     },
@@ -1314,9 +1335,10 @@
       "start": "2026-12-27T17:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina"
     },
     {
@@ -1436,9 +1458,10 @@
       "start": "2026-12-28T15:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
@@ -1598,6 +1621,20 @@
       "end": "2026-12-29T19:30"
     },
     {
+      "id": "91c3f0bc9c214122",
+      "title": "Perdutamente",
+      "category": "Teatro",
+      "place": "grandinetti",
+      "start": "2026-12-29T18:45",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/perdutamente-738937"
+      ],
+      "end": "2026-12-29T19:45",
+      "checked": "2026-12-25",
+      "note": "Dal libro di Flavio Pagano sull’Alzheimer. Promuove l’Associazione per la Ricerca Neurogenetica."
+    },
+    {
       "id": "a156a53bde36e169",
       "title": "Ryuichi Sakamoto | Opus",
       "category": "Cinema",
@@ -1679,6 +1716,21 @@
       "checked": "2026-12-23"
     },
     {
+      "id": "spiritual-front-30",
+      "title": "Spiritual Front",
+      "category": "Musica",
+      "place": "santo-bevitore",
+      "start": "2026-12-30T22:00",
+      "cost": "free",
+      "sources": [
+        "https://www.lametino.it/eventi/spiritual-front-a-lamezia-per-lultimo-evento-dellanno-targato-sound-vision.html",
+        "https://www.lameziaterme.it/spiritual-front-lamezia-terme-per-ultimo-grande-evento-anno-targato-sound-vision/"
+      ],
+      "series": "Sound & Vision",
+      "note": "Concerto in versione acustica.",
+      "checked": "2026-12-25"
+    },
+    {
       "id": "capodanno-radio2-31",
       "title": "Capodanno con Tony Effe, Anna Tatangelo e Luigi Strangis",
       "category": "Musica",
@@ -1691,6 +1743,21 @@
       ],
       "checked": "2026-12-23",
       "note": "Dalle 23 collegamento in diretta con Rai Radio2."
+    },
+    {
+      "id": "mulino-racconto31",
+      "title": "La notte del racconto · Gelsomina e il suo regno",
+      "category": "Tradizioni",
+      "place": "mulino",
+      "start": "2026-12-31",
+      "cost": "free",
+      "sources": [
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/",
+        "https://www.lametino.it/ultimora/lamezia-dal-24-dicembre-al-6-gennaio-allantico-mulino-delle-fate-la-quinta-edizione-di-a-decina-da-fhata-gersomina.html"
+      ],
+      "series": "A’ Decina da Fhata Gersomina",
+      "note": "Narrazione nel pomeriggio.",
+      "checked": "2026-12-25"
     },
     {
       "id": "mulino-festa31",
@@ -1816,16 +1883,33 @@
     },
     {
       "id": "concerto-dicembre-3",
-      "title": "Concerto del 3 gennaio",
+      "title": "Cecè Barretta",
       "category": "Musica",
       "place": "dicembre",
       "start": "2027-01-03",
       "cost": "unknown",
       "sources": [
-        "https://www.lametino.it/ultimora/lamezia-il-comune-annuncia-un-altro-concerto-appuntamento-il-3-gennaio-in-piazza-5-dicembre.html"
+        "https://www.lametino.it/ultimora/lamezia-il-comune-annuncia-un-altro-concerto-appuntamento-il-3-gennaio-in-piazza-5-dicembre.html",
+        "https://www.lametino.it/eventi/da-natale-a-capodanno-la-calabria-diventa-un-grande-palcoscenico-tutti-gli-appuntamenti-a-lamezia-e-nelle-altre-citta.html"
       ],
-      "checked": "2026-12-23",
+      "checked": "2026-12-25",
       "note": "Annunciato dal Comune nel programma di Natale."
+    },
+    {
+      "id": "mulino-riconnessione3",
+      "title": "Riconnessione: spazio, tempo, silenzio",
+      "category": "Natura",
+      "place": "mulino",
+      "start": "2027-01-03",
+      "cost": "free",
+      "sources": [
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/",
+        "https://www.lametino.it/ultimora/lamezia-dal-24-dicembre-al-6-gennaio-allantico-mulino-delle-fate-la-quinta-edizione-di-a-decina-da-fhata-gersomina.html"
+      ],
+      "series": "A’ Decina da Fhata Gersomina",
+      "reservation": "Prenotazione consigliata",
+      "note": "Dopo l’escursione delle 10. Per adulti e ragazzi dai 14 anni.",
+      "checked": "2026-12-25"
     },
     {
       "id": "mulino-festa3",
@@ -1900,6 +1984,19 @@
       "reservation": "Prenotazione obbligatoria"
     },
     {
+      "id": "trame-volontari-4",
+      "title": "Trame è un verbo plurale · festa dei volontari",
+      "category": "Incontri",
+      "place": "trame",
+      "start": "2027-01-04T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.tramefestival.it/w/-trame-%C3%A8-un-verbo-plurale-il-4-gennaio-torna-la-festa-delle-volontarie-e-dei-volontari"
+      ],
+      "note": "Per chi ha già collaborato e per chi vuole avvicinarsi al festival.",
+      "checked": "2026-12-25"
+    },
+    {
       "id": "mulino-bosco5",
       "title": "Visita al Bosco delle Fate e all’Antico Mulino",
       "category": "Natura",
@@ -1968,7 +2065,7 @@
         "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-venite-adoremus",
         "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "family": true,
       "end": "2027-01-06T20:30"
     },
