@@ -130,6 +130,9 @@ test("una parola dentro un’altra non decide l’argomento", () => {
   assert.notEqual(topic("Regione Basilicata, presa d'atto"), "asilo");
   assert.equal(topic("Noleggio luminarie per le feste patronali"), "eventi");
   assert.equal(topic("Noleggio luminarie"), "natale");
+  assert.equal(topic("Ricorso c/ Agenzia delle entrate riscossione. Costituzione in giudizio"), "contenzioso");
+  assert.equal(topic("Carta dei servizi del Settore Avvocatura"), "carta-servizi");
+  assert.equal(topic("Ricorso alla procedura di riequilibrio finanziario"), "bilancio");
   assert.equal(topic("Convocazione IV Commissione. Calendario lavori", "Convocazione Commissione Consiliare"), "organi");
 });
 

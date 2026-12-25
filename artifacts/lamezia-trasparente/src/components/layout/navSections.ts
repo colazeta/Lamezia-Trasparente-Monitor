@@ -143,7 +143,7 @@ const RAW_NAV_GROUPS: NavSection[] = [
         icon: Megaphone,
         state: "available",
         visibility: "primary",
-        keywords: "avvisi comune scadenze domanda domande contributo contributi voucher trasporto scolastico affitto casa orari uffici sportello imu",
+        keywords: "avvisi comune scadenze domanda domande contributi voucher trasporto scolastico orari uffici sportello",
       },
       {
         href: "/atti-fondamentali",
