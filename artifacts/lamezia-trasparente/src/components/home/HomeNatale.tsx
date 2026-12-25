@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import autoRossa from "@/assets/natale/auto-rossa.webp";
@@ -18,7 +18,7 @@ import zampogna from "@/assets/natale-banner/zampogna.webp";
 import { isChristmasSeason } from "@/lib/christmasSeason";
 import "./homeNatale.css";
 
-// Sul telefono il panorama è largo 72rem ma basta la versione media.
+// Sul telefono il panorama è largo 46rem e basta la versione media.
 const sizes = "(max-width: 64rem) 42rem, 100vw";
 
 function Layer({ src, className }: { src: string; className: string }) {
@@ -27,13 +27,19 @@ function Layer({ src, className }: { src: string; className: string }) {
   );
 }
 
-/** Rimando stagionale alla sezione Natale, dall’Immacolata all’Epifania. */
-export function HomeNatale({ now = new Date() }: { now?: Date }) {
-  return isChristmasSeason(now) ? <Panorama /> : null;
+/** L’apertura della pagina iniziale, dall’Immacolata all’Epifania. */
+export function HomeNatale({
+  now = new Date(),
+  children,
+}: {
+  now?: Date;
+  children?: ReactNode;
+}) {
+  return isChristmasSeason(now) ? <Panorama>{children}</Panorama> : null;
 }
 
 /** Livelli fermi mossi via CSS. Il sito non pubblica file audio o video. */
-function Panorama() {
+function Panorama({ children }: { children: ReactNode }) {
   const section = useRef<HTMLElement>(null);
   const [playing, setPlaying] = useState(
     () => !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
@@ -54,7 +60,7 @@ function Panorama() {
     <section
       ref={section}
       className="home-natale"
-      aria-labelledby="home-natale"
+      aria-labelledby="home-title"
       data-paused={!playing || !visible}
     >
       <div className="hn-stage" aria-hidden="true">
@@ -66,8 +72,7 @@ function Panorama() {
             width={3000}
             height={1400}
             alt=""
-            loading="lazy"
-            decoding="async"
+            fetchPriority="high"
           />
           <div className="hn-rails">
             <Layer src={treno} className="hn-train" />
@@ -87,7 +92,6 @@ function Panorama() {
             srcSet={`${primoPianoMedio} 2000w, ${primoPiano} 3000w`}
             sizes={sizes}
             alt=""
-            loading="lazy"
             decoding="async"
           />
         </div>
@@ -97,15 +101,13 @@ function Panorama() {
         <span className="hn-snow" />
         <span className="hn-snow hn-near" />
       </div>
-      <Link className="hn-link" href="/natale">
-        <strong id="home-natale">
-          Natale <em>lametino</em>
-        </strong>{" "}
-        <span>
-          Le&nbsp;feste, i&nbsp;cibi, i&nbsp;canti e&nbsp;una&nbsp;poesia
-          <ArrowRight size={20} aria-hidden="true" />
-        </span>
-      </Link>
+      <div className="hn-title civic-wrap">
+        {children}
+        <Link className="hn-link" href="/natale">
+          Natale lametino
+          <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+      </div>
       <button type="button" onClick={() => setPlaying(!playing)}>
         {playing ? (
           <Pause size={18} aria-hidden="true" />

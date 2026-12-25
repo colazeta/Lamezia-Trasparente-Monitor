@@ -17,6 +17,7 @@ import {
 } from "@/data/alboPublicRun";
 import { ALBO_OPERATIONAL_STATUS } from "@/data/alboStatus";
 import { Albo } from "@/pages/Albo";
+import { findBranch } from "@/components/layout/branches";
 import { Home } from "@/pages/Home";
 import { renderPage } from "./pages-harness";
 
@@ -388,17 +389,14 @@ describe("Albo public run surface", () => {
     }
   });
 
-  it("keeps the full Albo reachable from the simpler Home without copying its digest", () => {
+  it("keeps the full Albo reachable from its collection without copying its digest on the home", () => {
     window.history.replaceState({}, "", "/");
     renderPage(Home);
-    const utilities = within(screen.getByRole("navigation", { name: "Atti e dati del Comune" }));
-    const archiveLink = utilities.getByRole("link", { name: "Albo pretorio" });
-    expect(archiveLink).toHaveAttribute("href", "/albo");
-    expect(archiveLink).toBeVisible();
-    expect(archiveLink.closest("details")).toBeNull();
     expect(
       screen.queryByRole("heading", { name: /Cosa è cambiato/ }),
     ).not.toBeInTheDocument();
+    const decisions = findBranch("decisioni");
+    expect(decisions?.items.map(({ href }) => href)).toContain("/albo/");
   });
 
   it("keeps a deterministic compatibility fallback for legacy snapshots", () => {

@@ -7,8 +7,8 @@ import {
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HomeSearch } from "@/components/home/HomeSearch";
-import { Navbar } from "@/components/layout/Navbar";
-import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { HomeAtlases } from "@/components/home/HomeAtlases";
+import { HomeVocabolario } from "@/components/home/HomeVocabolario";
 import { CommandPalette } from "@/components/search/CommandPalette";
 import { Home } from "@/pages/Home";
 import { AtlanteMobilita } from "@/pages/mobilita/Views";
@@ -61,7 +61,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("Atlases on the home page and in the public navigation", () => {
+describe("Atlases in their collection and in the mobility views", () => {
   it("links the bus diagram, travel times and cycling atlas without changing their routes", async () => {
     window.history.replaceState({}, "", "/atlante-mobilita?vista=schema");
     render(<AtlanteMobilita />);
@@ -112,83 +112,36 @@ describe("Atlases on the home page and in the public navigation", () => {
   });
 
   it("offers a direct link to the Vocabolario without loading the dictionary or an API", () => {
-    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
-    render(<Home />);
+    render(<HomeVocabolario />);
     const link = screen.getByRole("link", { name: /Vocabolario lametino/ });
     expect(link).toHaveAttribute("href", "/vocabolario");
-    expect(screen.getByRole("link", { name: "Proverbi e modi di dire" })).toHaveAttribute(
-      "href", "/vocabolario?vista=proverbi",
-    );
-    expect(link.closest("details")).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "Proverbi e modi di dire" }),
+    ).toHaveAttribute("href", "/vocabolario?vista=proverbi");
     expect(link.querySelector("img")).toHaveAttribute("loading", "lazy");
   });
 
   it("keeps all atlas links visible without an API and labels the estimated boundaries", () => {
-    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
-    render(<Home />);
+    render(<HomeAtlases />);
     const nav = screen.getByRole("navigation", {
       name: "Gli atlanti di Lamezia",
     });
     expectAtlasGroups(nav);
-    const target = screen.getByRole("link", { name: "Atlanti" });
-    expect(target.getAttribute("href")).toBe(
-      "#" + nav.getAttribute("aria-labelledby"),
-    );
     for (const [name, href] of destinations) {
       const link = within(nav).getByRole("link", { name: new RegExp(name) });
       expect(link).toHaveAttribute("href", href);
-      expect(link.closest("details")).toBeNull();
     }
     expect(within(nav).getByText(/Confini stimati/)).toBeVisible();
   });
 
-  it("focuses the atlas heading when a shared home link loads before the agenda", async () => {
+  it("sends a shared link to the atlases of the old home to their collection", async () => {
     window.history.replaceState({}, "", "/#atlanti");
     vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
     render(<Home />);
-    const heading = screen.getByRole("heading", {
-      name: "Gli atlanti di Lamezia",
-    });
-    await waitFor(() => expect(heading).toHaveFocus(), { timeout: 5000 });
+    await waitFor(() =>
+      expect(window.location.pathname).toBe("/esplora/mappe"),
+    );
   });
-
-  it.each(["desktop", "mobile"])(
-    "marks only the active atlas in the %s menu",
-    async (view) => {
-      window.history.replaceState(
-        {},
-        "",
-        "/atlante-territoriale?zona=B1&tema=casa",
-      );
-      render(
-        <ThemeProvider>
-          <Navbar />
-        </ThemeProvider>,
-      );
-      const phone = view === "mobile";
-      if (phone)
-        fireEvent.click(screen.getByRole("button", { name: "Apri menu" }));
-      else
-        fireEvent.keyDown(
-          screen.getByRole("button", { name: "Esplora altri argomenti" }),
-          { key: "Enter" },
-        );
-      const region = phone
-        ? screen.getByRole("navigation", { name: "Navigazione mobile" })
-        : await screen.findByRole("menu");
-      expectAtlasGroups(region);
-      for (const [name, href] of destinations) {
-        const item = within(region).getByRole(phone ? "link" : "menuitem", {
-          name,
-        });
-        expect(item).toHaveAttribute("href", href);
-        expect(item.getAttribute("aria-current")).toBe(
-          name === "Atlante immobiliare" ? "page" : null,
-        );
-      }
-      expect(region.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
-    },
-  );
 });
 
 describe("Section shortcuts alongside civic records", () => {

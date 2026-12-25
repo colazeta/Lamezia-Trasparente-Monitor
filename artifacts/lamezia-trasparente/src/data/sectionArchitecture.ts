@@ -729,7 +729,7 @@ function titleFor(path: PublicPath) {
 }
 
 function groupFor(path: PublicPath) {
-  if (path === "/" || ["/domande", "/statistiche"].includes(path)) {
+  if (["/", "/esplora", "/domande", "/statistiche"].includes(path)) {
     return GROUPS.orient;
   }
   if (/^\/(convocazioni|delibere|albo|atti-fondamentali|regolamenti|pareri)/.test(path)) {
@@ -770,7 +770,7 @@ function sourceTypeFor(path: PublicPath): SectionSourceType {
   if (/^\/(opendata|feeds|sviluppatori|stato-monitoraggio|statistiche|iscrizioni|atlante-territoriale)/.test(path)) {
     return "technical";
   }
-  if (/^\/(domande|guida|metodologia|note-legali|chi-siamo|contatti|accesso-civico|roadmap)/.test(path)) {
+  if (/^\/(domande|guida|esplora|metodologia|note-legali|chi-siamo|contatti|accesso-civico|roadmap)/.test(path)) {
     return "manual";
   }
   return "mixed";

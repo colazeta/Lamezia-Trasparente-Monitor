@@ -4191,6 +4191,8 @@
           "/",
           "/metodologia",
           "/guida",
+          "/esplora",
+          "/esplora/:ramo",
           "/note-legali",
           "/chi-siamo",
           "/contatti",

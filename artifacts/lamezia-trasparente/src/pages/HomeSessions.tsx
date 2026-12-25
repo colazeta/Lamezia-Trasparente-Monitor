@@ -9,6 +9,7 @@ import {
 import { CalendarLeaves } from "@/components/home/motion/reveal";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import { knownSessionStatus } from "@/data/councilSessionV0";
+import { shortSessionTitle } from "@/lib/sessionTitle";
 
 export {
   UpcomingSessions as HomeUpcomingSessions,
@@ -76,12 +77,7 @@ export function HomeInstitutionalSessions({ now = Date.now() }: { now?: number }
               </span>
               <div className="min-w-0 flex-1">
                 <h3 className="font-semibold text-pretty group-hover:text-primary">
-                  {session.title.value
-                    ?.replace(/ — segnalazione editoriale$/, "")
-                    .replace(/^Consiglio comunale su /, "")
-                    .replace(/ — seduta del(?:l[’']| )\d{1,2} [a-z]+ \d{4}$/i, "")
-                    .replace(" consiliare permanente", "") ??
-                    "Seduta senza titolo"}
+                  {shortSessionTitle(session.title.value)}
                 </h3>
                 {(date || status) && (
                   <p className="civic-agenda-meta text-sm leading-6 text-muted-foreground">

@@ -1,6 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HomeCivicJourneys } from "@/pages/Home";
 import HomeSessions, {
   HomeInstitutionalSessions,
   HomeUpcomingSessions,
@@ -120,21 +119,6 @@ describe("HomeInstitutionalSessions", () => {
       screen.queryByText(/da verificare|non verificat/i),
     ).not.toBeInTheDocument();
     expect(screen.queryByText(/articoli ·/)).not.toBeInTheDocument();
-  });
-});
-
-describe("Home civic navigation", () => {
-  it("offers direct access to proposals and documented programme commitments", () => {
-    render(<HomeCivicJourneys />);
-    const region = screen.getByRole("region", {
-      name: "Segui le questioni della città",
-    });
-    expect(
-      within(region).getByRole("link", { name: /Proposte civiche/ }),
-    ).toHaveAttribute("href", "/proposte-civiche");
-    expect(
-      within(region).getByRole("link", { name: /Impegni programmatici/ }),
-    ).toHaveAttribute("href", "/promessometro");
   });
 });
 

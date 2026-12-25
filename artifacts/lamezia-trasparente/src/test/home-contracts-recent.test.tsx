@@ -6,7 +6,7 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HomeContracts } from "@/pages/Home";
+import { HomeContracts } from "@/components/home/HomeContracts";
 import { useContractIndex } from "@/lib/useContractIndex";
 
 const config = vi.hoisted(() => ({

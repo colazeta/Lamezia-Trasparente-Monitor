@@ -14,7 +14,7 @@ function CivicHelperOverlayLoading() {
   return (
     <div
       aria-live="polite"
-      className="fixed bottom-20 right-4 z-[150] flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold text-muted-foreground shadow-lg"
+      className="fixed bottom-[max(5rem,calc(var(--civic-bar)+.75rem))] right-4 z-[150] flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold text-muted-foreground shadow-lg"
       role="status"
     >
       <span
