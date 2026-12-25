@@ -337,7 +337,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Dashboard pubblica sullo stato operativo delle fonti censite.",
   },
   { path: "/metodologia", rationale: "Pagina pubblica sulla metodologia." },
-  { path: "/roadmap", rationale: "Pagina pubblica della roadmap." },
+  {
+    path: "/novita",
+    rationale: "Novità principali del sito e proposte in arrivo, senza date promesse.",
+  },
   { path: "/note-legali", rationale: "Pagina pubblica delle note legali." },
   { path: "/chi-siamo", rationale: "Pagina pubblica sul progetto civico." },
   {

@@ -10,7 +10,7 @@ import {
   BusFront,
   CalendarClock,
   CalendarDays,
-  CircleDotDashed,
+  GitBranch,
   ClipboardList,
   CloudSnow,
   Code2,
@@ -798,15 +798,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "mappa sito guida aiuto centro guida indice sezioni navigazione",
       },
       {
-        href: "/roadmap",
-        label: "Roadmap",
+        href: "/novita",
+        label: "Novità",
         description:
-          "Stato pubblico, limiti e priorità prudenti dei moduli civici.",
-        icon: CircleDotDashed,
-        state: "in_progress",
+          "Sezioni nuove e aggiunte al sito, con le proposte in arrivo.",
+        icon: GitBranch,
+        state: "available",
         visibility: "search_only",
-        hasUsefulPage: true,
-        keywords: "roadmap sviluppo moduli priorita",
+        keywords:
+          "novita aggiornamenti sviluppi roadmap changelog release versioni in arrivo",
       },
       {
         href: "/note-legali",
@@ -888,7 +888,6 @@ const sectionLabels: Record<string, string> = {
   "/performance": "Risultati del Comune",
   "/stato-monitoraggio": "Stato delle fonti",
   "/legalita/trame-festival": "Trame Festival",
-  "/roadmap": "Sviluppi del progetto",
 };
 
 export function publicSectionLabel(href: string, label: string) {

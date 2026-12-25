@@ -772,7 +772,7 @@ function sourceTypeFor(path: PublicPath): SectionSourceType {
   if (/^\/(opendata|feeds|sviluppatori|stato-monitoraggio|statistiche|iscrizioni|atlante-territoriale)/.test(path)) {
     return "technical";
   }
-  if (/^\/(domande|guida|esplora|metodologia|note-legali|chi-siamo|contatti|accesso-civico|roadmap)/.test(path)) {
+  if (/^\/(domande|guida|esplora|metodologia|note-legali|chi-siamo|contatti|accesso-civico|novita)/.test(path)) {
     return "manual";
   }
   return "mixed";

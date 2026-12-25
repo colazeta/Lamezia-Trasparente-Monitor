@@ -48,7 +48,7 @@ describe("public navigation taxonomy", () => {
       "/sviluppatori",
       "/feeds",
       "/guida",
-      "/roadmap",
+      "/novita",
       "/note-legali",
       "/chi-siamo",
       "/contatti",

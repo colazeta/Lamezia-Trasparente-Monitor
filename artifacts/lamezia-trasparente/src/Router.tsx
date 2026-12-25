@@ -84,7 +84,7 @@ const AtlanteTerritoriale = lazyNamed(() => import("./pages/AtlanteTerritoriale"
 const AtlanteMobilita = lazyNamed(() => import("./pages/mobilita/Views"), "AtlanteMobilita");
 const StatoMonitoraggio = lazyNamed(() => import("./pages/StatoMonitoraggio"), "StatoMonitoraggio");
 const Metodologia = lazyNamed(() => import("./pages/Metodologia"), "Metodologia");
-const Roadmap = lazyNamed(() => import("./pages/Roadmap"), "Roadmap");
+const Novita = lazyNamed(() => import("./pages/Novita"), "Novita");
 const NoteLegali = lazyNamed(() => import("./pages/NoteLegali"), "NoteLegali");
 const ChiSiamo = lazyNamed(() => import("./pages/ChiSiamo"), "ChiSiamo");
 const Contatti = lazyNamed(() => import("./pages/Contatti"), "Contatti");
@@ -126,6 +126,10 @@ function BandiRedirect() {
 
 function ProposteLegacyRedirect() {
   return <Redirect to="/proposte-civiche" />;
+}
+
+function RoadmapLegacyRedirect() {
+  return <Redirect to="/novita" />;
 }
 
 function LegalitaTimelineRedirect() {
@@ -507,7 +511,10 @@ export function Router() {
                 title="Metodologia"
                 description="Criteri, cautele e limiti per leggere dati, indicatori, ricorrenze e assenze informative come segnali documentali da verificare."
               />
-              <Route path="/roadmap" component={Roadmap} />
+              <Route path="/novita">
+                <Novita />
+              </Route>
+              <Route path="/roadmap" component={RoadmapLegacyRedirect} />
               <PublicRouteWithMeta
                 path="/note-legali"
                 component={NoteLegali}

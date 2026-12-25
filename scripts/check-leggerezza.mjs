@@ -16,7 +16,7 @@ const filtro = args.includes("--file") ? args[args.indexOf("--file") + 1] : "";
 const FUORI = /(^|\/)(test|admin|redazione)\/|Admin|Redazione|ClerkApp|^App\.tsx|^Router\.tsx|\.test\.tsx$/;
 // Pagine di lettura e avvisi di servizio: il limite di parole non vale.
 const LETTURA =
-  /(Metodologia|NoteLegali|ChiSiamo|Manuale|Sviluppatori|Contatti|AccessoCivico|Roadmap|CivicServiceNotices|MobilityTravelInformation|TemporaryRoadNotices)\.tsx$/;
+  /(Metodologia|NoteLegali|ChiSiamo|Manuale|Sviluppatori|Contatti|AccessoCivico|CivicServiceNotices|MobilityTravelInformation|TemporaryRoadNotices)\.tsx$/;
 // Qui il lessico tecnico è il contenuto.
 const TECNICHE = /(Sviluppatori|DatabaseArchitecture)\.tsx$/;
 const CUCINA =
