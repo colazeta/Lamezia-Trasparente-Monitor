@@ -15,6 +15,7 @@ import "leaflet/dist/leaflet.css";
 import { BaseMap } from "@/components/territory/BaseMap";
 import { stories, zones, type Zone } from "@/data/leggende";
 import { traceHref, tracesLinkedTo } from "@/data/tracce";
+import { SaveButton } from "@/components/favorites/SaveButton";
 import "./leggende.css";
 
 const keys = Object.keys(zones) as Zone[];
@@ -135,10 +136,13 @@ export function Leggende() {
     const next = list[(list.indexOf(selected) + 1) % list.length];
     return (
       <div className="lt-tales lt-reader">
-        <Link href={storyLink("")} className="lt-back">
-          <ArrowLeft size={18} />
-          {map ? "Torna alla mappa" : "Torna ai racconti"}
-        </Link>
+        <div className="lt-top">
+          <Link href={storyLink("")} className="lt-back">
+            <ArrowLeft size={18} />
+            {map ? "Torna alla mappa" : "Torna ai racconti"}
+          </Link>
+          <SaveButton item={`l.${selected.id}`} />
+        </div>
         <article>
           <Print id={selected.id} />
           <div>

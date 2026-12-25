@@ -7,6 +7,32 @@
 .branch-head {
   overflow-x: clip;
 }
+.explore-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.explore-top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1.375rem;
+  font-weight: 600;
+}
+.explore-top a:hover {
+  background: hsl(var(--brand) / 0.08);
+}
+.explore-top svg {
+  color: hsl(var(--brand));
+}
+.explore-top span {
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--muted-foreground));
+}
 .explore h2 {
   font: 680 1.375rem/1.25 var(--app-font-sans);
   letter-spacing: -0.035em;

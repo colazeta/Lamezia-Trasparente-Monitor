@@ -394,7 +394,7 @@
   width: 100%;
 }
 .voc-copy button {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
 }
 .voc-copy button svg {
   margin-right: 0.4rem;
@@ -795,6 +795,7 @@
   }
   .voc-step {
     order: -1;
+    margin-right: auto;
   }
 }
 @media (max-width: 46rem) {
@@ -844,6 +845,23 @@
   .voc-tabs svg,
   .voc-long {
     display: none;
+  }
+  /* Salva, copia e avanti stanno su una riga: il collegamento resta icona. */
+  .voc-copy {
+    margin-left: auto;
+  }
+  .voc-copy button {
+    min-width: 2.75rem;
+  }
+  .voc-copy button svg {
+    margin: 0;
+  }
+  .voc-copy button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .voc-propose {
     font-size: 0.85rem;

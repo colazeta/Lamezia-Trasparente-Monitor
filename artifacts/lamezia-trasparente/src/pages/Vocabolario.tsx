@@ -57,6 +57,8 @@ import {
 } from "@/lib/vocabolario";
 import { poems } from "@/data/poesie";
 import { periodOfWord } from "@/data/tracce";
+import { SaveButton } from "@/components/favorites/SaveButton";
+import { favoriteKeyOf } from "@/lib/favoriteItems";
 import panorama from "@/assets/vocabolario.webp";
 import "./vocabolario.css";
 
@@ -613,7 +615,7 @@ function CopyLink({ item, proverbs }: { item: Item; proverbs: boolean }) {
         ) : (
           <Link2 size={15} aria-hidden="true" />
         )}
-        {status === "copied" ? "Link copiato" : "Copia link"}
+        <span>{status === "copied" ? "Link copiato" : "Copia link"}</span>
       </button>
       {status === "manual" && (
         <input
@@ -989,6 +991,7 @@ export function Vocabolario() {
                     ? readingLabel(selected)
                     : selected.category}
                 </p>
+                <SaveButton item={favoriteKeyOf(selected)} />
                 <CopyLink
                   key={selected.id + String(proverbs)}
                   item={selected}

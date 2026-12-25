@@ -308,6 +308,12 @@
   font-size: 14px;
   min-height: 44px;
 }
+.lt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
 @media (max-width: 1000px) {
   .lt-shelf {
     grid-template-columns: repeat(3, minmax(0, 1fr));
