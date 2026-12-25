@@ -129,6 +129,7 @@ import { Albo } from "@/pages/Albo";
 import { AlboDetail } from "@/pages/AlboDetail";
 import { AttiFondamentali } from "@/pages/AttiFondamentali";
 import { Regolamenti } from "@/pages/Regolamenti";
+import { DeliberaDetail } from "@/pages/DeliberaDetail";
 import { Delibere } from "@/pages/Delibere";
 import { Convocazioni } from "@/pages/Convocazioni";
 import { SedutaDetail } from "@/pages/SedutaDetail";
@@ -169,6 +170,7 @@ export const PAGES: Array<[string, PageComponent]> = [
   ["AttiFondamentali", AttiFondamentali],
   ["Regolamenti", Regolamenti],
   ["Delibere", Delibere],
+  ["DeliberaDetail", DeliberaDetail],
   ["Convocazioni", Convocazioni],
   ["SedutaDetail", SedutaDetail],
   ["Organi", Organi],

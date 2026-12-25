@@ -21,6 +21,10 @@ const Avvisi = lazyNamed(() => import("./pages/Avvisi"), "Avvisi");
 const Albo = lazyNamed(() => import("./pages/Albo"), "Albo");
 const AlboDetail = lazyNamed(() => import("./pages/AlboDetail"), "AlboDetail");
 const Delibere = lazyNamed(() => import("./pages/Delibere"), "Delibere");
+const DeliberaDetail = lazyNamed(
+  () => import("./pages/DeliberaDetail"),
+  "DeliberaDetail",
+);
 const Convocazioni = lazyNamed(() => import("./pages/Convocazioni"), "Convocazioni");
 const ArchivioSedute = lazyNamed(() => import("./pages/ArchivioSedute"), "ArchivioSedute");
 const SedutaDetail = lazyNamed(() => import("./pages/SedutaDetail"), "SedutaDetail");
@@ -305,6 +309,7 @@ export function Router() {
                 title="Delibere"
                 description="Consultazione civica delle delibere pubblicate, con ricerca e rinvio alla documentazione disponibile."
               />
+              <Route path="/delibere/:id" component={DeliberaDetail} />
               <PublicRouteWithMeta
                 path="/convocazioni"
                 component={Convocazioni}

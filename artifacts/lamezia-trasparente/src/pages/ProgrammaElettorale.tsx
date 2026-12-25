@@ -76,7 +76,7 @@ function Evidence({ source }: { source: PromiseActLink }) {
   const reader = !source.internalId
     ? undefined
     : source.actType === "delibera"
-      ? "/delibere?q=" + encodeURIComponent(source.internalId)
+      ? "/delibere/" + encodeURIComponent(source.internalId)
       : source.actType === "albo"
         ? "/albo/" + encodeURIComponent(source.internalId)
         : undefined;
