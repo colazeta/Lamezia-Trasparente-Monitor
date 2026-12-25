@@ -19,6 +19,9 @@ export type DeliberaOrigin =
   | "trasparenza"
   | "citation";
 
+/** Titolo di un atto di cui non conosciamo né oggetto né argomento. */
+export const NO_SUBJECT = "Oggetto non riprodotto";
+
 export const ALL_DELIBERE_THEMES = "all";
 export const UNCLASSIFIED_DELIBERE_THEME = "senza-area";
 

@@ -103,8 +103,10 @@ export function Delibere() {
     ? state.theme
     : ALL_DELIBERE_THEMES;
 
-  const narrowed = Boolean(
-    theme !== ALL_DELIBERE_THEMES ||
+  const filtered = Boolean(
+    state.query ||
+      state.organ !== "all" ||
+      theme !== ALL_DELIBERE_THEMES ||
       state.year ||
       state.dateFrom ||
       state.dateTo ||
@@ -112,7 +114,6 @@ export function Delibere() {
       extra.data ||
       extra.pdf,
   );
-  const filtered = narrowed || Boolean(state.query) || state.organ !== "all";
   const [showLatest] = useState(!filtered);
   const latest = showLatest ? items.slice(0, LATEST) : [];
 
@@ -150,6 +151,21 @@ export function Delibere() {
       return state.dateFrom === dateFrom && state.dateTo === dateTo;
     }) ||
     "";
+  const chosen = [
+    themes.find(({ id }) => id === theme)?.label,
+    period.length === 7
+      ? monthName(`${period}-01`)
+      : period ||
+        [
+          state.dateFrom && `dal ${longDate(state.dateFrom)}`,
+          state.dateTo && `al ${longDate(state.dateTo)}`,
+        ]
+          .filter(Boolean)
+          .join(" "),
+    SOURCES[extra.fonte as keyof typeof SOURCES],
+    DATES[extra.data as keyof typeof DATES],
+    extra.pdf && "con il PDF",
+  ].filter(Boolean);
   const days = items.flatMap((item) => deliberaDay(item) ?? []).sort();
   const total = (source: string) =>
     items.filter((item) => sourceOf(item) === source).length;
@@ -217,7 +233,7 @@ export function Delibere() {
             </button>
           ))}
         </div>
-        <details className="acts-filters" open={narrowed || undefined}>
+        <details className="acts-filters">
           <summary>
             <SlidersHorizontal aria-hidden="true" /> Altri filtri
           </summary>
@@ -335,6 +351,7 @@ export function Delibere() {
               : latest.length > 0
                 ? `Altre ${list.length} delibere`
                 : `${items.length} delibere`}
+            {chosen.length > 0 ? `: ${chosen.join(", ")}` : null}
           </p>
           {filtered ? (
             <button

@@ -39,9 +39,12 @@ const dayName = new Intl.DateTimeFormat("it-IT", {
 export function PublicationRow({
   record,
   sameTopic = false,
+  title = publicationTitle(record),
 }: {
   record: AlboRecord;
   sameTopic?: boolean;
+  /** Una sintesi controllata, quando c’è. */
+  title?: string;
 }) {
   return (
     <li className="acts-row">
@@ -51,7 +54,7 @@ export function PublicationRow({
           <strong>
             {sameTopic
               ? kindName(record) + (record.act ? ` n. ${record.act.number}` : "")
-              : publicationTitle(record)}
+              : title}
           </strong>
           <small>
             {sameTopic

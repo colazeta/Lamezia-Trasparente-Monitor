@@ -12,6 +12,7 @@ import {
   ALBO_ARCHIVED_DOCUMENTS_BY_ID,
   ALBO_PUBLIC_RUN_ITEMS,
 } from "@/data/alboPublicRun";
+import { REVIEWED_DECISIONS } from "@/data/delibereRecenti";
 import {
   familyOf,
   isPersonal,
@@ -71,7 +72,7 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
   const pdf = edition?.retained_archival_edition
     ? ALBO_ARCHIVED_DOCUMENTS_BY_ID.get(id)
     : undefined;
-  const title = publicationTitle(record);
+  const title = REVIEWED_DECISIONS.get(id) ?? publicationTitle(record);
   const topic = topicOf(record);
   const theme = themeOf(record);
   const official = officialRecordHref(record);

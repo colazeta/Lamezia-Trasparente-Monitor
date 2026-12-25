@@ -96,7 +96,10 @@
   margin-top: 0.75rem;
   color: hsl(var(--muted-foreground));
 }
-:is(.acts-count p, .acts-count button) {
+.acts-count p {
+  line-height: 1.4;
+}
+.acts-count button {
   flex: none;
   white-space: nowrap;
 }

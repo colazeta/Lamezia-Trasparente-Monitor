@@ -18,6 +18,7 @@ import {
   deliberaDay,
   deliberaHref,
   deliberaName,
+  NO_SUBJECT,
   type DeliberaListItem,
 } from "@/lib/delibereView";
 import { isCurrent } from "@/lib/scadenze";
@@ -88,7 +89,9 @@ function Delibera({
   items: readonly DeliberaListItem[];
 }) {
   const name = deliberaName(item);
+  const known = item.subject !== NO_SUBJECT;
   const long = item.subject.length > LONG_SUBJECT;
+  const title = known && !long ? item.subject : name;
   const record = findPublication(item.publicId);
   const session = useCouncilSession(item);
   const citation = item.origin === "citation";
@@ -155,14 +158,14 @@ function Delibera({
   return (
     <>
       <PageMeta
-        title={long ? name : item.subject}
+        title={title}
         description={`${name}, Comune di Lamezia Terme.`}
         path={deliberaHref(item)}
         noIndex
       />
       <header className="acts-head">
         <ThemeIcon theme={item.themeId} />
-        <h1 className="civic-title">{long ? name : item.subject}</h1>
+        <h1 className="civic-title">{title}</h1>
       </header>
       {long ? <p className="acts-subject">{item.subject}</p> : null}
       {citation ? (
@@ -172,7 +175,9 @@ function Delibera({
         </p>
       ) : item.publicVisibility === "metadata_only" ? (
         <p className="acts-subject">
-          Per ora c’è solo l’argomento. Che cosa decide si legge nell’atto.
+          {known
+            ? "Per ora c’è solo l’argomento. Che cosa decide si legge nell’atto."
+            : "Conosciamo solo numero e data. L’oggetto si legge nell’atto."}
         </p>
       ) : null}
 
