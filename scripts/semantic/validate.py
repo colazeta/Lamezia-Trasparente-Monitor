@@ -370,8 +370,15 @@ def check_albo_register(shapes: Graph) -> int:
     for decision in set(graph.objects(None, LT.publishesAdministrativeDecision)):
         require((decision, RDF.type, LT.AdministrativeDecision) in graph, f"dangling Albo act: {decision}")
     # Types are explicit in the export: no inference is needed to check them.
-    conforms, _, report = validate(data_graph=graph, shacl_graph=shapes, inference="none", advanced=True)
-    require(bool(conforms), f"Albo register failed SHACL:\n{str(report)[:4000]}")
+    # Shapes that target fixed nodes of the profile are checked on the profile.
+    _, results, _ = validate(data_graph=graph, shacl_graph=shapes, inference="none", advanced=True)
+    exported_nodes = set(graph.subjects())
+    broken = sorted({
+        f"{results.value(result, SH.focusNode)}: {results.value(result, SH.resultMessage)}"
+        for result in results.subjects(RDF.type, SH.ValidationResult)
+        if results.value(result, SH.focusNode) in exported_nodes
+    })
+    require(not broken, "Albo register failed SHACL:\n" + "\n".join(broken[:40]))
     return len(publications)
 
 
