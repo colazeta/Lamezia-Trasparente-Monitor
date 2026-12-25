@@ -52,6 +52,9 @@
 }
 
 .na-hero {
+  /* Come nella pagina iniziale: la scena ha già la sua neve. */
+  position: relative;
+  z-index: 41;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;

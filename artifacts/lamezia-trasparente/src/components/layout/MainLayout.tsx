@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import { useLocation } from "wouter";
 import "./civicService.css";
 import { BottomBar } from "./BottomBar";
@@ -8,11 +8,16 @@ import { Footer } from "./Footer";
 import { MigrationStatusBanner } from "@/components/admin/MigrationStatusBanner";
 import { CivicHelperFAB } from "@/components/helper/CivicHelperFAB";
 import { CivicHelperOverlays } from "@/components/helper/CivicHelperOverlays";
+import { snowsOn, useSnow } from "@/lib/snow";
+
+// Fuori stagione, o da fermo, il file non si scarica.
+const Snow = lazy(() => import("@/components/season/Snow"));
 
 export function MainLayout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
   const isAtlas = /^\/(?:atlante-(territoriale|elettorale|notturno|mobilita)|lamezia-ciclabile)\/?$/.test(location);
   const main = useRef<HTMLElement>(null);
+  const snowing = useSnow() && snowsOn(location);
 
   // Wouter emits pushState for new journeys. Leave history restoration,
   // same-page filter changes and links to specific anchors to their owners.
@@ -48,6 +53,11 @@ export function MainLayout({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <BottomBar />
+      {snowing && (
+        <Suspense fallback={null}>
+          <Snow />
+        </Suspense>
+      )}
       {!isAtlas && <CivicHelperOverlays />}
     </div>
   );
