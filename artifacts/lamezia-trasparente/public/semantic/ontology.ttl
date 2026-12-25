@@ -16,8 +16,8 @@
     "Ontologia civica di LameziaTrasparente"@it ;
   dct:description "Local definitions for every civic concept in the versioned model, retaining legacy API vocabulary. Class coverage does not certify populated tables, complete RDF exports or public-release approval. External alignments remain conservative."@en ;
   dct:issued "2026-09-03"^^xsd:date ;
-  dct:modified "2026-12-23"^^xsd:date ;
-  owl:versionInfo "1.4.0" ;
+  dct:modified "2026-12-25"^^xsd:date ;
+  owl:versionInfo "1.5.0" ;
   rdfs:seeAlso <https://lamezia-trasparente.pages.dev/semantic/territory.ttl> ,
     <https://www.w3.org/TR/vocab-dcat-3/> ,
     <https://semiceu.github.io/DCAT-AP/releases/3.0.1/> ,
@@ -843,6 +843,13 @@ lt:hasFinancialEvent a owl:ObjectProperty ;
   rdfs:domain lt:ProcurementContract ;
   rdfs:range lt:ProcurementFinancialEvent ;
   lt:modelCardinality "1:N" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasPublicationType a owl:ObjectProperty ;
+  rdfs:label "È di un tipo previsto dal registro"@it ;
+  rdfs:domain lt:PublicationEvent ;
+  rdfs:range lt:TaxonomyConcept ;
+  lt:modelCardinality "N:1" ;
   lt:implementationStatus "implemented" .
 
 lt:hasPublicationVersion a owl:ObjectProperty ;

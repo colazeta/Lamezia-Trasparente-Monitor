@@ -17,6 +17,7 @@ const ThemeDetail = lazyNamed(() => import("./pages/ThemeDetail"), "ThemeDetail"
 const Contracts = lazyNamed(() => import("./pages/Contracts"), "Contracts");
 const Incarichimetro = lazyNamed(() => import("./pages/Incarichimetro"), "Incarichimetro");
 const ContractStoryline = lazyNamed(() => import("./pages/ContractStoryline"), "ContractStoryline");
+const Avvisi = lazyNamed(() => import("./pages/Avvisi"), "Avvisi");
 const Albo = lazyNamed(() => import("./pages/Albo"), "Albo");
 const AlboDetail = lazyNamed(() => import("./pages/AlboDetail"), "AlboDetail");
 const Delibere = lazyNamed(() => import("./pages/Delibere"), "Delibere");
@@ -193,6 +194,9 @@ export function Router() {
               <Route path="/incarichimetro" component={Incarichimetro} />
               <Route path="/contratti/:id" component={ContractStoryline} />
               <Route path="/albo" component={Albo} />
+              <Route path="/avvisi">
+                <Avvisi />
+              </Route>
               <Route path="/albo/:id" component={AlboDetail} />
               <PublicRouteWithMeta
                 path="/atti-fondamentali"

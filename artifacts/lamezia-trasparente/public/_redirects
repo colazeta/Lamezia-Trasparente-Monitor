@@ -83,6 +83,8 @@
 /cronaca/*    /index.html    200
 /vivere-lamezia    /vivere-lamezia/    301
 /vivere-lamezia/*    /index.html    200
+/avvisi    /avvisi/    301
+/avvisi/*    /index.html    200
 /natale    /natale/    301
 /natale/*    /index.html    200
 /stagioni    /stagioni/    301

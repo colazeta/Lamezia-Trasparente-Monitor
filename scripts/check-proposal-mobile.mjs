@@ -236,16 +236,13 @@ try {
   await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
   await checkLayout(collectionAlbo);
   await tap(collectionAlbo);
-  await until("Current Albo and link to municipal source", async () =>
+  const alboRow = '.acts-row a[href^="/albo/albo-"]';
+  await until("The Albo lists the acts by day", async () =>
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/albo" &&
-      await has("#albo-comune-rilevazione") &&
-      await run(`return Boolean(document.querySelector("#albo-comune-rilevazione")
-        ?.closest("section")?.querySelector("a[href^='https://']"))`));
-  const directAlbo = 'header a[href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"]';
-  const fallbackAlbo = 'section[aria-labelledby="albo-comune-rilevazione"] a[href="https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio"]';
-  await checkLayout(directAlbo);
-  await checkLayout(fallbackAlbo);
-  console.log("Mobile Chrome 390px: direct official Albo and separate municipal fallback, both reachable.");
+      await has(alboRow));
+  await checkLayout('header a[href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"]');
+  await checkLayout(alboRow);
+  console.log("Mobile Chrome 390px: the Albo opens on its latest acts, with the official Albo in the header.");
   await request(`${session}/back`, "POST", {});
   await until("Return to the collection", () => has(collectionAlbo));
   await request(`${session}/url`, "POST", { url: app + "/esplora/dati/" });
@@ -945,31 +942,60 @@ try {
   console.log("Mobile Chrome 390px: copy and reopen the correct official-source-linked commission agenda without sharing the archive search.");
 
   await request(`${session}/url`, "POST", { url: app + "/albo/" });
-  const publishedDecisionsShortcut = 'header a[href="/delibere?fonte=albo"]';
-  await until("Published delibere are reachable from the Albo header", () => has(publishedDecisionsShortcut));
-  await checkLayout(publishedDecisionsShortcut);
-  assert.equal(await run(`
-    const r = document.querySelector(arguments[0]).getBoundingClientRect();
-    return r.top >= 0 && r.bottom <= innerHeight;
-  `, [publishedDecisionsShortcut]), true, "The Delibere shortcut must be in the first viewport");
-  await tap(publishedDecisionsShortcut);
-  await until("Delibere opens with the official Albo document filter", () => run(`
-    const source = document.querySelector('select[aria-label="Filtra per fonte"]');
+  const decisionsFilter = '[aria-label="Tipo di atto"] button:nth-of-type(2)';
+  await until("Kinds of act are one tap away", () => has(decisionsFilter));
+  await checkLayout(decisionsFilter);
+  await tap(decisionsFilter);
+  await until("Only the decisions stay in the list", () => run(`
+    return new URLSearchParams(location.search).get("tipo") === "deliberazioni" &&
+      [...document.querySelectorAll(".acts-row")].slice(0, 5).every(row => row.textContent.includes("Delibera"));
+  `));
+  await tap(alboRow);
+  const decisionLink = '.acts-links a[href^="/delibere?q="]';
+  await until("The act has its own screen, linked to the decision", async () =>
+    /^\/albo\/albo-20\d\d-\d+$/.test(new URL(await request(`${session}/url`)).pathname) &&
+      await has(decisionLink));
+  assert.equal(await run(`return /scadenz/i.test(document.querySelector("main").innerText)`), false, "The Albo shows no deadline");
+  await checkLayout(decisionLink);
+  await tap(decisionLink);
+  await until("Delibere opens on the same act", () => run(`
     return location.pathname.replace(/\\/$/, "") === "/delibere" &&
-      new URLSearchParams(location.search).get("fonte") === "albo" &&
-      source?.value === "albo" &&
+      Boolean(new URLSearchParams(location.search).get("q")) &&
       document.querySelector("main h1")?.textContent.toLowerCase().includes("delibere");
   `));
   await request(`${session}/back`, "POST", {});
-  await until("Back returns to the independent Albo and official source link", () => run(`
-    return location.pathname.replace(/\\/$/, "") === "/albo" &&
-      Boolean(document.querySelector('header a[href*="trasparenza-valutazione-merito.it"]')) &&
+  await until("Back to the act", () => has(decisionLink));
+  await request(`${session}/back`, "POST", {});
+  await until("Back to the filtered Albo", () => run(`
+    return new URLSearchParams(location.search).get("tipo") === "deliberazioni" &&
       Boolean(document.querySelector(arguments[0]));
-  `, [publishedDecisionsShortcut]));
-  console.log("Mobile Chrome 390px: from the Albo header to source-filtered Delibere in one tap, with return to Albo.");
+  `, [alboRow]));
+  console.log("Mobile Chrome 390px: from the Albo to one act, to its decision and back to the same filter.");
+
+  const alboSearch = 'input[aria-label="Cerca atti Albo"]';
+  await request(`${session}/url`, "POST", { url: app + "/albo/" });
+  await until("Albo search", () => has(alboSearch));
+  await checkLayout(alboSearch);
+  const query = (await run(`return document.querySelector(arguments[0]).getAttribute("href")`, [alboRow]))
+    .slice("/albo/albo-".length).replace("-", "/");
+  const alboField = await request(`${session}/element`, "POST", { using: "css selector", value: alboSearch });
+  await request(`${session}/element/${alboField["element-6066-11e4-a52e-4f735466cecf"]}/value`, "POST", { text: query });
+  await until("One act for one publication number", () => run(`
+    return new URLSearchParams(location.search).get("q") === arguments[0] &&
+      document.querySelectorAll(".acts-row").length === 1;
+  `, [query]));
+  await tap(alboRow);
+  await until("The act found opens", () => run(`
+    return document.querySelector("main dl")?.innerText.includes(arguments[0]);
+  `, [query]));
+  await request(`${session}/back`, "POST", {});
+  await until("Back to the same search", () => run(`
+    return document.querySelector(arguments[0])?.value === arguments[1];
+  `, [alboSearch, query]));
+  console.log("Mobile Chrome 390px: search, open and return from an Albo act with the same result.");
 
   const voucherDay = await cdp("Page.addScriptToEvaluateOnNewDocument", {
-    source: `if (location.pathname.replace(/\\/$/, "") === "/albo") {
+    source: `if (/^\\/(albo|avvisi)\\/?$/.test(location.pathname)) {
       const actualDate = Date;
       const verifiedDay = "2026-12-09T12:00:00+01:00";
       globalThis.Date = class extends actualDate {
@@ -980,18 +1006,17 @@ try {
   });
   const voucher = "#voucher-trasporto-scolastico";
   await request(`${session}/url`, "POST", { url: app + "/albo/" + voucher });
-  await until("A direct Albo service link reaches the voucher heading", () => run(`
+  await until("An old Albo service link reaches the voucher on its new page", () => run(`
     const heading = document.querySelector(arguments[0] + " h2")?.getBoundingClientRect();
     const nav = document.querySelector("header")?.getBoundingClientRect();
     return Boolean(location.hash === arguments[0] && heading && nav && innerWidth === 390 &&
       heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
   `, [voucher]));
-  console.log("Mobile Chrome 390px: a direct Albo voucher link lands on the dated notice below the navigation.");
+  console.log("Mobile Chrome 390px: an old Albo voucher link lands on the dated notice of the Avvisi page.");
   await request(`${session}/url`, "POST", { url: app + "/" });
-  await request(`${session}/url`, "POST", { url: app + "/albo/" });
-  await until("Current Albo and school transport voucher deadline", () => run(`
-    return Boolean(document.querySelector("#albo-comune-rilevazione")) &&
-      document.querySelector("${voucher} time")?.dateTime === "2027-01-29" &&
+  await request(`${session}/url`, "POST", { url: app + "/avvisi/" });
+  await until("School transport voucher deadline", () => run(`
+    return document.querySelector("${voucher} time")?.dateTime === "2027-01-29" &&
       document.querySelector("${voucher}")?.textContent.includes("Gli importi possono diminuire") &&
       [...document.querySelectorAll("${voucher} ul[aria-label='Fasce ISEE e importi massimi'] li")]
         .map(row => row.innerText.trim().replace(/\\s+/g, " ")).join("|") ===
@@ -1013,55 +1038,6 @@ try {
   assert.equal(await run(`return document.querySelector('#natale-insieme-proposte a') === document.querySelector('${holidayEvents}')`), true);
   await checkLayout('#natale-insieme-proposte a[href="https://comune.lamezia-terme.cz.it/it/news/2089337"]');
   console.log("Mobile Chrome 390px: Natale Insieme visitor calendar link first, with separate official application link and deadline.");
-  const searchShortcut = 'header a[href="#archivio-corrente-heading"]';
-  await checkLayout(searchShortcut);
-  await tap(searchShortcut);
-  await until("Albo search reached from the page header", () => run(`
-    const heading = document.getElementById("archivio-corrente-heading");
-    const box = document.querySelector('input[aria-label="Cerca atti Albo"]');
-    const headingRect = heading?.getBoundingClientRect();
-    const searchRect = box?.getBoundingClientRect();
-    return location.pathname === "/albo/" && location.hash === "#archivio-corrente-heading" &&
-      document.activeElement === heading && headingRect?.top >= 60 &&
-      searchRect?.top > headingRect.bottom && searchRect.bottom <= innerHeight;
-  `));
-  console.log("Mobile Chrome 390px: header shortcut jumps past service notices to the Albo search and focuses its heading.");
-  const alboSearch = 'input[aria-label="Cerca atti Albo"]';
-  const alboResult = '[aria-label="Risultati Albo"] button[aria-label^="Apri scheda: "]';
-  for (const selector of [alboSearch, '[aria-label="Filtra per settore"]', '[aria-label="Filtra per tipologia"]']) {
-    await checkLayout(selector);
-  }
-  const query = await run(`
-    const results = document.querySelector('[aria-label="Risultati Albo"]');
-    return [...results.querySelectorAll("span")].map(el => el.textContent.trim())
-      .find(line => line.startsWith("Pubbl. "))?.slice(7);
-  `);
-  assert.ok(query, "A public archive result must expose a publication number");
-  const alboField = await request(`${session}/element`, "POST", { using: "css selector", value: alboSearch });
-  await request(`${session}/element/${alboField["element-6066-11e4-a52e-4f735466cecf"]}/value`, "POST", { text: query });
-  await until("Identifiable filtered Albo search result", async () =>
-    new URL(await request(`${session}/url`)).searchParams.get("q") === query &&
-    await has(alboResult));
-  await checkLayout(alboResult);
-  await tap(alboResult);
-  const closeAlboDetails = '[role="dialog"] button';
-  await until("The public Albo details and its 44px return control settle after opening", () => run(`
-    const close = document.querySelector(arguments[0]);
-    const dialog = close?.closest('[role="dialog"]');
-    // Bounding boxes are still scaled while the modal's entrance animation runs.
-    return close?.textContent.trim() === "Torna all’archivio" &&
-      Boolean(new URLSearchParams(location.search).get("atto")) &&
-      dialog.getAnimations().every(animation => animation.playState === "finished");
-  `, [closeAlboDetails]));
-  await checkLayout(closeAlboDetails);
-  await tap(closeAlboDetails);
-  await until("Return to the same filtered Albo result", () => run(`
-    return !document.querySelector('[role="dialog"]') &&
-      document.querySelector(arguments[0])?.value === arguments[1] &&
-      document.activeElement?.matches(arguments[2]);
-  `, [alboSearch, query, alboResult]));
-  console.log("Mobile Chrome 390px: filter, open and return from an Albo act with 44px controls and the same result in focus.");
-
   await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
 
   const officesClock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
@@ -1074,7 +1050,9 @@ try {
   });
   const offices = "#orari-uffici-natale-2026";
   try {
-    await request(session + "/url", "POST", { url: app + "/albo/" + offices });
+    // Only the fragment would change: leave the page so that it reloads.
+    await request(session + "/url", "POST", { url: app + "/" });
+    await request(session + "/url", "POST", { url: app + "/avvisi/" + offices });
     await until("Shared office-hours notice below the mobile header", () => run(`
       const card = document.querySelector(arguments[0]);
       const heading = card?.querySelector("h2")?.getBoundingClientRect();
@@ -1085,10 +1063,10 @@ try {
         card.textContent.includes("Comando di Polizia Locale"));
     `, [offices]));
     await checkLayout(offices + ' a[href*="orari-uffici-comunali"]');
-    console.log("Mobile Chrome 390px: direct Albo holiday-hours notice, official link and exception.");
+    console.log("Mobile Chrome 390px: direct holiday-hours notice, official link and exception.");
 
     const aep = "#contributi-attivita-ottobre-2024";
-    await request(session + "/url", "POST", { url: app + "/albo/" + aep });
+    await request(session + "/url", "POST", { url: app + "/avvisi/" + aep });
     await until("Shared business contribution notice below the mobile header", () => run(`
       const card = document.querySelector(arguments[0]);
       const heading = card?.querySelector("h2")?.getBoundingClientRect();
@@ -1112,7 +1090,7 @@ try {
   } finally {
     await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: officesClock.identifier });
   }
-  console.log("Mobile Chrome 390px: voucher on the Albo with deadline, exact ISEE bands, official notice and form, reachable 44px links and no overflow.");
+  console.log("Mobile Chrome 390px: voucher on the Avvisi page with deadline, exact ISEE bands, official notice and form, reachable 44px links and no overflow.");
 
   const rottamazione = "#rottamazione-quinquies";
   async function checkRottamazioneAt(day, visible) {
@@ -1125,11 +1103,10 @@ try {
         };`,
     });
     try {
-      await request(`${session}/url`, "POST", { url: app + "/albo/" });
-      await until("Current Albo and relevant Rottamazione notice state", () => run(`
+      await request(`${session}/url`, "POST", { url: app + "/avvisi/" });
+      await until("Relevant Rottamazione notice state", () => run(`
         const card = document.querySelector("${rottamazione}");
-        return Boolean(document.querySelector("#albo-comune-rilevazione") &&
-          document.querySelector("#voucher-trasporto-scolastico")) && (${visible}
+        return Boolean(document.querySelector("#voucher-trasporto-scolastico")) && (${visible}
           ? card?.querySelector("time")?.dateTime === "2026-12-15" &&
             card.innerText.includes("72 ore") &&
             card.innerText.includes("presa in carico non è la ricevuta") &&

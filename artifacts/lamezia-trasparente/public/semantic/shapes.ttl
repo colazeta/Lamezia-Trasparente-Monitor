@@ -9,10 +9,10 @@
 
 <https://lamezia-trasparente.pages.dev/semantic/shapes.ttl>
   a lt:ValidationShapeGraph ;
-  dct:identifier "lt-semantic-shapes-1.4.0" ;
+  dct:identifier "lt-semantic-shapes-1.5.0" ;
   dct:title "LameziaTrasparente semantic validation shapes"@en ,
     "Shape di validazione semantica di LameziaTrasparente"@it ;
-  owl:versionInfo "1.4.0" .
+  owl:versionInfo "1.5.0" .
 
 lt:SemanticProfileShape
   a sh:NodeShape ;

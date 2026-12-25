@@ -4,12 +4,12 @@ set -euo pipefail
 kind="$1"
 title="$2"
 shift 2
-case "$kind" in albo|jcitygov|jcitygov-delibere|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsupported refresh kind" >&2; exit 1 ;; esac
+case "$kind" in albo|jcitygov|jcitygov-delibere|jcitygov-registro|pnrr|anac|civic|climate|opendata) ;; *) echo "Unsupported refresh kind" >&2; exit 1 ;; esac
 : "${GH_TOKEN:?GitHub token required}"
 : "${GITHUB_REPOSITORY:?Repository required}"
 : "${GITHUB_RUN_ID:?Workflow run required}"
 exact_recovery=false
-case "$kind" in opendata|climate|pnrr|anac|jcitygov-delibere) exact_recovery=true ;; esac
+case "$kind" in opendata|climate|pnrr|anac|jcitygov-delibere|jcitygov-registro) exact_recovery=true ;; esac
 prefix="data/refresh-${kind}-"
 delivery_note=""
 
@@ -17,6 +17,7 @@ for snapshot_path in "$@"; do
   case "$kind:$snapshot_path" in
     jcitygov:data/public/albo/jcitygov-current.json) ;;
     jcitygov-delibere:data/public/albo/delibere-jcitygov.json) ;;
+    jcitygov-registro:data/public/albo/registro.json) ;;
     opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaDemographicTrend.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaForeignResidentsAgeSex.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaFamiliesChildren.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|opendata:artifacts/lamezia-trasparente/src/data/generated/lameziaIstatResidentsReference.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaClimateDaily.metadata.json|climate:artifacts/lamezia-trasparente/src/data/generated/lameziaOpenDataSeriesStatus.json|albo:data/public/albo|albo:data/public/albo/*|pnrr:artifacts/lamezia-trasparente/src/data/generated/lameziaPnrrProjects.json|anac:data/public/contracts/anac-bdncp/latest.json|anac:data/public/contracts/anac-authority/latest.json|civic:data/public/canonical/civic-snapshot.json|civic:artifacts/lamezia-trasparente/src/data/generated/canonicalAlboSupport.json|civic:architecture/current-data-inventory.json) ;;
     *) echo "Unexpected refresh path: $snapshot_path" >&2; exit 1 ;;
   esac
@@ -41,6 +42,17 @@ if [[ "$kind" == "jcitygov-delibere" ]]; then
       const added = next.records.filter(r => r.observedOn === today);
       if (!isDeepStrictEqual(next, appendObserved(prior, added))) process.exit(1);
     } catch { process.exit(1); }' "$1" || { echo "Invalid delibere increment" >&2; exit 1; }
+fi
+if [[ "$kind" == "jcitygov-registro" ]]; then
+  [[ "$#" == 1 ]] || exit 1
+  node scripts/albo-registro.mjs --validate
+  # Il registro cresce soltanto: nessun numero già pubblicato può sparire.
+  git show "HEAD:$1" | node --input-type=module -e '
+    import { readFileSync } from "node:fs";
+    const numbers = (text) => JSON.parse(text).records.map((r) => r.number);
+    const next = new Set(numbers(readFileSync(process.argv[1], "utf8")));
+    if (numbers(readFileSync(0, "utf8")).some((n) => !next.has(n))) process.exit(1);
+  ' "$1" || { echo "Il registro perderebbe atti già pubblicati" >&2; exit 1; }
 fi
 git add -- "$@"
 if [[ "$kind" == "jcitygov" ]]; then
@@ -122,17 +134,17 @@ if [[ "$kind" == "anac" ]]; then
     --json headRefName,isDraft,url --jq '[.[] | select(.headRefName | startswith("data/refresh-anac-"))
       | select(.isDraft != true or (.headRefName | test("^data/refresh-anac-[0-9]+-[0-9]+$") | not))][0].url // empty')"
 elif [[ "$kind" == "jcitygov" ]]; then
-  # The two JCityGov feeds have independent queues and both need manual review.
+  # The three JCityGov feeds have independent queues and all need manual review.
   pending_url="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
     --json headRefName,url --jq '[.[] | select(.headRefName | startswith("data/refresh-jcitygov-"))
-      | select(.headRefName | startswith("data/refresh-jcitygov-delibere-") | not)][0].url // empty')"
-elif [[ "$kind" == "jcitygov-delibere" ]]; then
+      | select(.headRefName | test("^data/refresh-jcitygov-(delibere|registro)-") | not)][0].url // empty')"
+elif [[ "$kind" == "jcitygov-delibere" || "$kind" == "jcitygov-registro" ]]; then
   # The normal 30-PR page can hide an older proposal in the separate queue.
   open_prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
     --json headRefName,url)"
-  pending_url="$(jq -er '
+  pending_url="$(jq -er --arg prefix "$prefix" '
     if type != "array" then error("invalid open PR listing") else
-      ([.[] | select(.headRefName | startswith("data/refresh-jcitygov-delibere-"))][0].url
+      ([.[] | select(.headRefName | startswith($prefix))][0].url
         // (if length >= 1000 then error("open PR listing may be incomplete") else "" end))
     end' <<< "$open_prs")"
 else
@@ -166,7 +178,7 @@ while IFS= read -r candidate; do
   [[ -n "$candidate" ]] || continue
   candidate="${candidate#refs/heads/}"
   if [[ "$kind" == "jcitygov" ]]; then
-    [[ "$candidate" == data/refresh-jcitygov-delibere-* ]] && continue
+    [[ "$candidate" == data/refresh-jcitygov-delibere-* || "$candidate" == data/refresh-jcitygov-registro-* ]] && continue
     git fetch --no-tags origin "refs/heads/$candidate"
     if ! candidate_paths="$(git diff --name-only HEAD...FETCH_HEAD)"; then
       echo "::error::JCityGov recovery could not verify the candidate's changed paths; no new branch was created." >&2
@@ -297,9 +309,9 @@ pr_number="${pr_url##*/}"
 gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
 gh workflow run hook-guard.yml --repo "$GITHUB_REPOSITORY" --ref "$branch" -f "pr_number=$pr_number"
 gh workflow run v0-static-fallback-smoke.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
-# Keep JCityGov aggregate and delibere proposals in ordinary review. The established paths
+# Keep JCityGov aggregate, delibere and register proposals in ordinary review. The established paths
 # for other sources still rely on GitHub required checks and reviews.
-if [[ "$kind" != "jcitygov" && "$kind" != "jcitygov-delibere" ]] && ! gh pr merge "$pr_number" --repo "$GITHUB_REPOSITORY" --auto --squash; then
+if [[ "$kind" != "jcitygov" && "$kind" != "jcitygov-delibere" && "$kind" != "jcitygov-registro" ]] && ! gh pr merge "$pr_number" --repo "$GITHUB_REPOSITORY" --auto --squash; then
   echo "::warning::Auto-merge could not be armed; proposal remains open for review: $pr_url"
 fi
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then

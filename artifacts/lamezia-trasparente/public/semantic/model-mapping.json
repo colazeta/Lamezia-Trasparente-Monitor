@@ -1,6 +1,6 @@
 {
   "schemaVersion": "lt-semantic-model-mapping.v1",
-  "profileVersion": "1.4.0",
+  "profileVersion": "1.5.0",
   "modelVersion": "1.2.0",
   "scope": "Concept definitions and minimum RDF validation for the existing model; not record population, RDF export completeness or public-release authorisation. Table bindings describe conceptual ownership, not RDF typing of every legacy row.",
   "concepts": [
@@ -1760,6 +1760,15 @@
       "status": "implemented",
       "label": "Ha eventi finanziari sostenuti da evidenza",
       "evidence": "lib/db/src/schema/procurementCanonical.ts"
+    },
+    {
+      "source": "publication",
+      "target": "taxonomy",
+      "rdfProperty": "lt:hasPublicationType",
+      "cardinality": "N:1",
+      "status": "implemented",
+      "label": "È di un tipo previsto dal registro",
+      "evidence": "scripts/albo-registro-grafo.mjs"
     },
     {
       "source": "publication",

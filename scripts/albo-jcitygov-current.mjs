@@ -238,6 +238,13 @@ export async function acquireDelibere(fetcher = fetch, now = () => new Date()) {
   return parseCsv(csv).map(row => projectDelibera(row, today)).filter(Boolean);
 }
 
+// Same transport, identity and live-window checks, one projection per row.
+// The caller must return closed-vocabulary fields only: no subject, name or CSV.
+export async function acquireRows(project, fetcher = fetch, now = () => new Date()) {
+  const { csv, today, snapshot } = await checkedExport(fetcher, now);
+  return { observedAt: snapshot.observedAt, today, records: parseCsv(csv).map((row) => project(row, today)) };
+}
+
 const DAY = 24 * 60 * 60 * 1000;
 const sameAggregate = (a, b) => a.total === b.total &&
   JSON.stringify(a.categoryCounts) === JSON.stringify(b.categoryCounts);
