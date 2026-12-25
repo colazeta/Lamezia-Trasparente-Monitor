@@ -39,6 +39,7 @@ import "./homeMotion.css";
 import "./esplora.css";
 
 const AccaddeOggi = lazy(() => import("@/components/calendar/AccaddeOggi"));
+const BranchScene = lazy(() => import("@/components/home/BranchScene"));
 const HomeSessions = lazy(() => import("./HomeSessions"));
 const HomeContracts = lazy(async () => ({
   default: (await import("@/components/home/HomeContracts")).HomeContracts,
@@ -46,6 +47,9 @@ const HomeContracts = lazy(async () => ({
 const HomeVocabolario = lazy(async () => ({
   default: (await import("@/components/home/HomeVocabolario")).HomeVocabolario,
 }));
+
+/** Le raccolte che si aprono su una scena in movimento. */
+const ANIMATED = new Set(["decisioni", "spesa"]);
 
 const pictures: Record<string, string> = {
   decisioni,
@@ -355,7 +359,13 @@ export function Raccolta() {
             </Link>
             <h1>{label}</h1>
           </div>
-          {picture && <img src={picture} width={640} height={560} alt="" />}
+          {ANIMATED.has(slug) ? (
+            <Suspense fallback={<div className="home-scene" />}>
+              <BranchScene slug={slug} />
+            </Suspense>
+          ) : (
+            picture && <img src={picture} width={640} height={560} alt="" />
+          )}
         </div>
       </header>
       <div className="civic-wrap branch-body">
