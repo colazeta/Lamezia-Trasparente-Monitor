@@ -1,0 +1,203 @@
+/* Il palazzo e il cantiere. Le misure interne sono percentuali della scena,
+   larga 1500 e alta 1064; cqw è la sua larghezza.
+   Ogni movimento sta sotto [data-motion]: la pagina ferma è già completa. */
+/* La scena. Il cielo sfuma nel colore della raccolta. */
+.home-scene {
+  position: relative;
+  overflow: hidden;
+}
+.hs-camera {
+  position: absolute;
+  inset: auto 0 0;
+  mask-image: linear-gradient(transparent 8%, black 34%);
+  container-type: inline-size;
+  line-height: 0;
+}
+.hs-camera img { max-width: none; height: auto; }
+.hs-camera > .hs-base { width: 100%; }
+.dark .hs-camera { filter: brightness(.8); }
+.hs-camera > :not(.hs-base) { position: absolute; }
+.hs-light { inset: 0 auto auto 0; width: 100%; opacity: .55; }
+.hs-frames { overflow: hidden; }
+.hs-strip { display: block; }
+.home-scene .home-pause { inset: auto .75rem .75rem auto; color: hsl(20 32% 12%); background: hsl(42 90% 95% / .9); }
+
+/* Il palazzo. */
+.hs-bell { left: 56.4%; top: 6.955%; width: 2.667%; transform-origin: 50% 9%; }
+.hs-clock { left: 57.733%; top: 22.556%; }
+.hs-clock i {
+  position: absolute;
+  bottom: 0;
+  left: -.16cqw;
+  width: .32cqw;
+  height: 1.45cqw;
+  border-radius: 1cqw;
+  background: hsl(15 15% 7%);
+  transform: rotate(var(--turn));
+  transform-origin: 50% 100%;
+}
+.hs-clock i:first-child { --turn: var(--hour); }
+.hs-clock i:last-child { --turn: var(--minute); left: -.11cqw; width: .22cqw; height: 2.1cqw; }
+.hs-clock::after {
+  content: "";
+  position: absolute;
+  left: -.28cqw;
+  top: -.28cqw;
+  width: .56cqw;
+  height: .56cqw;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.hs-flags { left: 46.733%; top: 48.308%; width: 22%; aspect-ratio: 330 / 130; }
+.hs-flags img { width: 800%; }
+.hs-notice { left: 10.133%; top: 79.699%; width: 2.133%; transform-origin: 50% 5%; }
+.hs-walker {
+  left: 55.333%;
+  top: 74.023%;
+  width: 5.28%;
+  aspect-ratio: 110 / 130;
+  transform-origin: 45.5% 92.3%;
+}
+.hs-walker img { width: 800%; }
+.hs-first { transform: translate(-15cqw, 3.1cqw) scale(1.14); }
+.hs-second { transform: translate(-22cqw, 4.6cqw) scale(1.2); }
+.hs-third { transform: translate(16cqw, 3.9cqw) scale(-1.16, 1.16); }
+.hs-flock { left: 41%; top: 80%; width: 9%; aspect-ratio: 2; opacity: 0; }
+.hs-dove { position: absolute; width: 27%; aspect-ratio: 40 / 60; }
+.hs-dove img { width: 600%; }
+.hs-dove:nth-child(2) { left: 34%; top: -28%; }
+.hs-dove:nth-child(3) { left: 58%; top: 20%; }
+.hs-dove:nth-child(4) { left: 88%; top: -18%; }
+
+/* Il cantiere. */
+.hs-mason { left: 48.48%; top: 30.485%; width: 4.547%; aspect-ratio: 110 / 130; }
+.hs-mason img { width: 600%; }
+.hs-weld {
+  left: 65.2%;
+  top: 46.4%;
+  width: 6cqw;
+  height: 6cqw;
+  margin: -3cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(195 100% 97%) 5%, hsl(190 100% 80% / .75) 14%, hsl(190 90% 70% / .22) 40%, transparent 68%);
+  opacity: 0;
+}
+.hs-hoist { left: 52%; top: 17.1%; width: 7.467%; aspect-ratio: 112 / 760; }
+.hs-trolley { position: absolute; left: 25%; top: -.8%; width: 50%; }
+.hs-rope { position: absolute; inset: 1.2% -30% 0; overflow: hidden; transform-origin: 50% 0; }
+.hs-load { position: absolute; left: 18.75%; top: 0; width: 62.5%; transform: translateY(-81%); }
+.hs-drum { left: 43.467%; top: 78.947%; width: 10.133%; aspect-ratio: 152 / 96; }
+.hs-drum img { width: 800%; }
+.hs-boom { left: 80.267%; top: 74.248%; width: 10.667%; aspect-ratio: 160 / 110; transform-origin: 86.25% 87.3%; }
+.hs-boom .hs-part { position: relative; width: 100%; }
+.hs-stick { position: absolute; left: -10%; top: 10.9%; width: 31.25%; aspect-ratio: 1 / 2; transform-origin: 68% 14%; }
+.hs-bucket { position: absolute; left: -44%; top: 76%; width: 120%; transform-origin: 63.3% 17.6%; }
+.hs-beacon {
+  left: 66.667%;
+  top: 84.492%;
+  width: 7cqw;
+  height: 7cqw;
+  margin: -3.5cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(36 100% 72% / .95) 8%, hsl(30 100% 60% / .4) 24%, transparent 62%);
+}
+.hs-beacon.hs-late { left: 72.533%; opacity: 0; }
+.hs-barrow { left: 67.333%; top: 85.15%; width: 9.6%; aspect-ratio: 160 / 130; transform-origin: 25% 92%; transform: translateX(16cqw); }
+.hs-barrow img { width: 800%; }
+.hs-bus { --away: 34cqw; left: 15.333%; top: 87.6%; width: 16.4%; }
+
+/* Movimento. */
+[data-motion] .hs-light { animation: hs-glow 3.6s ease-in-out infinite alternate; }
+[data-motion] .hs-light.hs-late { animation-delay: -3.6s; }
+[data-motion] .hs-bell { animation: hs-ring 11s ease-in-out infinite; }
+[data-motion] [data-seen] .hs-clock i { animation: hs-hand 2.8s cubic-bezier(.3, .1, .15, 1) backwards; }
+[data-motion] .hs-flags img { animation: hs-strip 1.15s steps(8) infinite; }
+[data-motion] .hs-notice { animation: hs-flutter 5.5s ease-in-out infinite; }
+[data-motion] .hs-walker img { animation: hs-strip .92s steps(8) infinite; }
+[data-motion] .hs-first { animation: hs-from-left 21s linear infinite; }
+[data-motion] .hs-second { animation: hs-from-left 25s linear -13s infinite; }
+[data-motion] .hs-third { animation: hs-from-right 23s linear -5s infinite; }
+[data-motion] .hs-flock { animation: hs-fly 17s linear -3s infinite; }
+[data-motion] .hs-dove img { animation: hs-strip .46s steps(6) infinite; }
+[data-motion] .hs-dove:nth-child(even) img { animation-duration: .53s; }
+[data-motion] .hs-mason img { animation: hs-strip 1.05s steps(6) infinite; }
+[data-motion] .hs-weld { animation: hs-weld 4.6s linear infinite; }
+[data-motion] .hs-hoist { animation: hs-along 28s ease-in-out infinite; }
+[data-motion] .hs-load { animation: hs-hoist 28s ease-in-out infinite; }
+[data-motion] .hs-rope { animation: hs-sway 3.4s ease-in-out infinite alternate; }
+[data-motion] .hs-drum img { animation: hs-strip 1.9s steps(8) infinite; }
+[data-motion] .hs-boom { animation: hs-boom 9s ease-in-out infinite; }
+[data-motion] .hs-stick { animation: hs-stick 9s ease-in-out infinite; }
+[data-motion] .hs-bucket { animation: hs-bucket 9s ease-in-out infinite; }
+[data-motion] .hs-beacon { animation: hs-beacon 1.3s steps(1) infinite; }
+[data-motion] .hs-beacon.hs-late { animation-delay: -.65s; }
+[data-motion] .hs-barrow { animation: hs-barrow 24s linear -4s infinite; }
+[data-motion] .hs-barrow img { animation: hs-strip .92s steps(8) infinite; }
+[data-motion] .hs-bus { animation: hs-bus 30s linear -1s infinite; }
+
+
+[data-motion] [data-still] * { animation-play-state: paused; }
+
+@keyframes hs-strip { to { transform: translateX(-100%); } }
+@keyframes hs-glow { from { opacity: .16; } to { opacity: 1; } }
+@keyframes hs-hand { from { transform: rotate(calc(var(--turn) - 720deg)); } }
+@keyframes hs-ring {
+  0%, 34%, 100% { transform: none; }
+  3%, 11%, 19%, 27% { transform: rotate(19deg); }
+  7%, 15%, 23% { transform: rotate(-19deg); }
+  31% { transform: rotate(-7deg); }
+}
+@keyframes hs-flutter {
+  0%, 46%, 100% { transform: rotate(-2deg); }
+  54% { transform: rotate(9deg) skewX(-7deg); }
+  63% { transform: rotate(-6deg) skewX(4deg); }
+  72% { transform: rotate(6deg) skewX(-4deg); }
+}
+@keyframes hs-from-left {
+  0% { transform: translate(-62cqw, 7cqw) scale(1.32); opacity: 1; }
+  84% { transform: translate(-1cqw, .3cqw) scale(1.02); opacity: 1; }
+  88%, 100% { transform: translate(.4cqw, 0) scale(1); opacity: 0; }
+}
+@keyframes hs-from-right {
+  0% { transform: translate(40cqw, 6.4cqw) scale(-1.28, 1.28); opacity: 0; }
+  2% { opacity: 1; }
+  60% { transform: translate(1cqw, .3cqw) scale(-1.02, 1.02); opacity: 1; }
+  64%, 100% { transform: translate(-.4cqw, 0) scale(-1, 1); opacity: 0; }
+}
+@keyframes hs-fly {
+  0%, 30% { transform: translate(-6cqw, 6cqw) scale(1.1); opacity: 0; }
+  31% { opacity: 1; }
+  44% { transform: translate(-14cqw, -16cqw) scale(1); }
+  58% { transform: translate(-3cqw, -42cqw) scale(.86); }
+  72%, 100% { transform: translate(58cqw, -62cqw) scale(.62); opacity: 1; }
+}
+@keyframes hs-weld {
+  0%, 38%, 100% { opacity: 0; }
+  40%, 46%, 51%, 59%, 66% { opacity: 1; }
+  43%, 49%, 55%, 62% { opacity: .25; }
+  70% { opacity: 0; }
+}
+/* Dal piede della gru alla soletta più alta, e ritorno. */
+@keyframes hs-along { 0%, 24%, 100% { transform: translateX(21.4cqw); } 46%, 70% { transform: translateX(0); } 92% { transform: translateX(21.4cqw); } }
+@keyframes hs-hoist {
+  0%, 5%, 100% { transform: translateY(-10%); }
+  24%, 46% { transform: translateY(-81%); }
+  52%, 60% { transform: translateY(-71.5%); }
+  70%, 88% { transform: translateY(-81%); }
+}
+@keyframes hs-sway { from { transform: rotate(-1.3deg); } to { transform: rotate(1.3deg); } }
+@keyframes hs-boom { 0%, 100% { transform: rotate(3deg); } 32% { transform: rotate(-5deg); } 60% { transform: rotate(9deg); } }
+@keyframes hs-stick { 0%, 100% { transform: rotate(16deg); } 32% { transform: rotate(-20deg); } 60% { transform: rotate(4deg); } }
+@keyframes hs-bucket { 0%, 100% { transform: rotate(24deg); } 32% { transform: rotate(-34deg); } 60% { transform: rotate(-52deg); } }
+@keyframes hs-beacon { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes hs-barrow {
+  0% { transform: translateX(38cqw) scaleX(-1); }
+  40%, 45% { transform: translateX(3cqw) scaleX(-1); }
+  45.1% { transform: translateX(3cqw) scaleX(1); }
+  88%, 100% { transform: translateX(38cqw) scaleX(1); }
+}
+@keyframes hs-bus {
+  0% { transform: translateX(88cqw); animation-timing-function: cubic-bezier(.25, .5, .4, 1); }
+  24%, 42% { transform: translateX(0); animation-timing-function: cubic-bezier(.6, 0, .75, .5); }
+  82%, 100% { transform: translateX(calc(-1 * var(--away))); }
+}
