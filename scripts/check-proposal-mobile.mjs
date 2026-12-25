@@ -1050,6 +1050,8 @@ try {
   });
   const offices = "#orari-uffici-natale-2026";
   try {
+    // Only the fragment would change: leave the page so that it reloads.
+    await request(session + "/url", "POST", { url: app + "/" });
     await request(session + "/url", "POST", { url: app + "/avvisi/" + offices });
     await until("Shared office-hours notice below the mobile header", () => run(`
       const card = document.querySelector(arguments[0]);
