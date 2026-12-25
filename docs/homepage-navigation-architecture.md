@@ -11,7 +11,7 @@ Il sito è un albero: ogni sezione sta in un solo ramo e ogni ramo ha la sua sch
 | Spesa | `/esplora/spesa` | Contratti; PNRR; Fornitori e incarichi |
 | Chi governa | `/esplora/chi-governa` | Organi; Amministratori; Programma del sindaco; Personale e assunzioni; Risultati del Comune |
 | Mappe | `/esplora/mappe` | Territorio; Abitare; Mobilità; In bici; Incidenti; Notte; Temi; Elezioni |
-| Tradizioni | `/esplora/tradizioni` | Natale; Vocabolario; Grammatica; Poesie; Leggende; Sapori; Tracce; Calendario civico |
+| Tradizioni | `/esplora/tradizioni` | Natale; Vocabolario; Grammatica; Poesie; Leggende; Sapori; Tracce; Calendario civico; Preferiti |
 | Legalità | `/esplora/legalita` | Cronaca; Beni confiscati; Presìdi comunali |
 | Dati | `/esplora/dati` | Open data; Fonti; Stato delle fonti; Metodologia; Feed; API |
 | Partecipa | `/esplora/partecipa` | Prepara una segnalazione; Chiedi un documento; Leggi le proposte; Monitor civico; Che cosa funziona altrove |
@@ -22,6 +22,16 @@ L’albero è scritto una volta sola, in `src/components/layout/branches.ts`. Da
 - Sul telefono la barra in basso ha tre voci: Oggi, + (Partecipa) ed Esplora. Sul computer le stesse tre voci stanno in alto.
 - Nella pagina di una sezione la fila sotto la testata riporta al ramo e alle sezioni vicine. Gli atlanti a tutto schermo e le schede di dettaglio non la mostrano.
 - I colori dei rami stanno in `branches.css`, con l’attributo `data-ramo`.
+
+## Preferiti
+
+`/preferiti` raccoglie ciò che chi legge ha salvato con il cuore: parole, proverbi, modi di dire, poesie, testi e leggende. Si apre da Esplora e dalla fila di Tradizioni.
+
+- Nel browser restano solo i codici (`src/lib/favorites.ts`, chiave `lt-preferiti-v1`). Titoli e significati arrivano ogni volta dalle raccolte, quindi seguono le correzioni. Nessun dato arriva al sito.
+- Una poesia ha un solo posto, che sia stata salvata dal Vocabolario o dalle Poesie.
+- «Condividi l’elenco» mette i codici in un link. Chi lo apre vede l’elenco e decide se salvarlo: i suoi preferiti non cambiano da soli. Serve anche a passare da un dispositivo all’altro, perché alcuni browser cancellano questi dati dopo giorni senza visite.
+- La pagina non entra nella mappa per i motori di ricerca (`PERSONAL_PATHS` in `publicRoutes.ts`).
+- Per aggiungere un tipo di contenuto: una lettera in `FavoriteKey`, la sua voce in `src/lib/favoriteItems.ts` e un `SaveButton` nella scheda.
 
 ## Fuori dal menu
 

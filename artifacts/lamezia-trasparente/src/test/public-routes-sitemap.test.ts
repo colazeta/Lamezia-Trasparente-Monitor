@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  PERSONAL_PATHS,
   PUBLIC_INDEXABLE_PATHS,
   PUBLIC_SITE_ORIGIN,
   PUBLIC_V0_ROUTE_CONTRACT,
@@ -44,6 +45,8 @@ describe("public route sitemap inventory", () => {
     const expectedUrls = PUBLIC_INDEXABLE_PATHS.map(toPublicUrl);
 
     expect(readSitemapUrls()).toEqual(expectedUrls);
+    for (const path of PERSONAL_PATHS)
+      expect(readSitemapUrls().join("\n")).not.toContain(path);
   });
 
   it("does not contain duplicate public paths or sitemap URLs", () => {
@@ -58,7 +61,7 @@ describe("public route sitemap inventory", () => {
   it("canonicalizes every directory route without rewriting it to the homepage", () => {
     const rules = readRedirectRules();
 
-    for (const publicPath of PUBLIC_INDEXABLE_PATHS) {
+    for (const publicPath of [...PUBLIC_INDEXABLE_PATHS, ...PERSONAL_PATHS]) {
       const route = publicPath.replace(/\/+$/, "");
       if (!route) continue;
 

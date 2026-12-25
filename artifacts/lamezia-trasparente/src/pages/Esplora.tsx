@@ -9,6 +9,7 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  Heart,
   Info,
   Map as MapIcon,
 } from "lucide-react";
@@ -31,6 +32,7 @@ import {
 } from "@/components/layout/branches";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { useFavorites } from "@/lib/favorites";
 import NotFound from "./not-found";
 import "./home.css";
 import "./homeMotion.css";
@@ -90,6 +92,7 @@ function Sections({ branch }: { branch: Branch }) {
 /** `/esplora`: the seven collections, with the open one kept in the address. */
 export function Esplora() {
   const wide = useWide();
+  const favorites = useFavorites().length;
   const asked = new URLSearchParams(useSearch()).get("raccolta");
   const index = Math.max(
     0,
@@ -109,7 +112,14 @@ export function Esplora() {
           description="Decisioni, spesa, chi governa, mappe, tradizioni, legalità e dati di Lamezia Terme: sette raccolte con tutte le sezioni del sito."
           path="/esplora"
         />
-        <h1 className="civic-title">Esplora</h1>
+        <div className="explore-top">
+          <h1 className="civic-title">Esplora</h1>
+          <Link href="/preferiti">
+            <Heart size={18} aria-hidden="true" />
+            Preferiti
+            {favorites > 0 && <span>{favorites}</span>}
+          </Link>
+        </div>
         {wide ? (
           <Shelf index={index} open={open} />
         ) : (

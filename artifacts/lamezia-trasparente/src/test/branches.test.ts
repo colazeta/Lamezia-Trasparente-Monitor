@@ -10,6 +10,7 @@ import { navigationSubgroups } from "../components/layout/conceptualNavigation";
 import { COMMAND_PALETTE_GROUPS } from "../components/layout/navSections";
 import {
   COUNCIL_SESSION_V0_DEMO_PATH,
+  PERSONAL_PATHS,
   PUBLIC_INDEXABLE_PATHS,
 } from "../data/publicRoutes";
 
@@ -18,7 +19,7 @@ const routeOf = (href: string) => href.split("?")[0];
 
 describe("the tree of the site", () => {
   it("gives every public page one branch, or a reason to stay out of the menu", () => {
-    const routes = PUBLIC_INDEXABLE_PATHS.filter(
+    const routes = [...PUBLIC_INDEXABLE_PATHS, ...PERSONAL_PATHS].filter(
       (path) => !["/", "/esplora", COUNCIL_SESSION_V0_DEMO_PATH].includes(path),
     );
     const placed = [

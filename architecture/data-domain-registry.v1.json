@@ -4193,6 +4193,7 @@
           "/guida",
           "/esplora",
           "/esplora/:ramo",
+          "/preferiti",
           "/note-legali",
           "/chi-siamo",
           "/contatti",
