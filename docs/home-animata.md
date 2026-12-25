@@ -11,6 +11,15 @@ La pagina «Oggi» si apre con il paesaggio inciso e, dall’Immacolata all’Ep
 - **I numeri non cambiano.** Gli importi scorrono e si fermano sul valore esatto; chi usa un lettore di schermo riceve solo il valore finale.
 - **Le mappe dicono che cosa mostrano.** Ogni didascalia riporta fonte, periodo e limiti. Gli autobus in movimento sono illustrativi, non in tempo reale.
 
+## Neve
+
+Dall’Immacolata all’Epifania nevica su tutte le pagine (`src/lib/snow.ts`, `src/components/season/`). Dal 7 gennaio smette da sola, senza un nuovo rilascio.
+
+- Il fiocco nella testata ferma la neve e la fa ripartire. La scelta resta salvata nel browser. Con «riduci movimento» parte spenta.
+- I fiocchi stanno sotto la testata, la barra e le finestre, e non prendono i tocchi. Non si stampano.
+- Non nevica in Mappe, dove un fiocco sembrerebbe un dato, in «Che tempo fa di solito», dove sembrerebbe un’informazione, e in Legalità, che comprende la cronaca.
+- Le scene di Natale hanno già la loro neve e il loro pulsante: restano davanti a quella della pagina.
+
 ## Mappe
 
 `public/data/home/mappe.json` si ricava dai dati già pubblicati negli atlanti, senza fonti nuove. Le geometrie sono semplificate e servono solo al disegno.
