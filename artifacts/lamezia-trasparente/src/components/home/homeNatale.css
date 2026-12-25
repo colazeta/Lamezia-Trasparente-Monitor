@@ -4,7 +4,8 @@
   --gold: hsl(38 82% 66%);
   --flake: hsl(45 100% 93%);
   position: relative;
-  isolation: isolate;
+  /* La scena ha già la sua neve e il suo pulsante: copre quella della pagina. */
+  z-index: 41;
   overflow: hidden;
   padding-top: 4.25rem;
   color: var(--cream);
