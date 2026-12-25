@@ -1,0 +1,79 @@
+name: Registro dell’Albo
+
+# Una riga per ogni pubblicazione, con campi scelti da un vocabolario chiuso.
+# Il registro del Comune tiene gli atti pochi giorni: ogni lettura riparte
+# dall’ultima raccolta riuscita, così nulla si perde mentre una proposta
+# aspetta la revisione.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/albo-registro.yml"
+      - "scripts/albo-registro.mjs"
+      - "scripts/albo-jcitygov-current.mjs"
+      - "data/public/albo/registro-voci.json"
+  workflow_dispatch:
+  schedule:
+    - cron: "41 7,13,19 * * *"
+      timezone: "Europe/Rome"
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: albo-registro-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  registro:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Controlla il lettore e il registro salvato
+        run: |
+          node --test scripts/albo-jcitygov-current.test.mjs scripts/albo-registro.test.mjs
+          node scripts/albo-registro.mjs --validate
+      - name: Recupera l’ultima raccolta riuscita
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          for previous in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/albo-registro.yml/runs?branch=main&status=completed&per_page=30" \
+              --jq '.workflow_runs[] | select(.head_repository.full_name == .repository.full_name) | .id'); do
+            [[ "$previous" =~ ^[0-9]+$ ]] || continue
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous/artifacts" --jq '[.artifacts[] | select(.name == "albo-registro" and (.expired | not))] | length')
+            if [[ "$found" == 0 ]]; then continue; fi
+            gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name albo-registro --dir "$RUNNER_TEMP/coda"
+            break
+          done
+      - name: Legge l’Albo e aggiunge ogni atto
+        shell: bash
+        run: |
+          args=()
+          if [[ -f "$RUNNER_TEMP/coda/registro.json" ]]; then args+=("$RUNNER_TEMP/coda/registro.json"); fi
+          node scripts/albo-registro.mjs "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/albo-registro.mjs --validate
+      - name: Conserva la raccolta
+        uses: actions/upload-artifact@v4
+        with:
+          name: albo-registro
+          overwrite: true
+          path: data/public/albo/registro.json
+          if-no-files-found: error
+          retention-days: 60
+      - name: Propone l’aggiornamento
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          bash scripts/submit-data-refresh-pr.sh jcitygov-registro
+          "Albo Pretorio · nuovi atti nel registro"
+          data/public/albo/registro.json
