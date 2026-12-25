@@ -39,7 +39,7 @@ export function Performance() {
     !isLoading && indicators.length === 0
       ? [
           "Indicatori",
-          isError ? "Non si sono caricati. Riprova più tardi" : "Nessuno pubblicato qui",
+          isError ? "Al momento non disponibili qui" : "Nessuno pubblicato qui",
         ]
       : null,
     stats.withTarget === 0

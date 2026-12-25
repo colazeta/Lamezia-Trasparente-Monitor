@@ -145,7 +145,7 @@ describe("Risultati del Comune", () => {
 
     renderPerformance({ categories: null, isError: true });
     expect(screen.queryByText("Nessuno pubblicato qui")).toBeNull();
-    expect(screen.getByText(/Non si sono caricati/i)).toBeInTheDocument();
+    expect(screen.getByText("Al momento non disponibili qui")).toBeInTheDocument();
   });
 
   it("tiene distinti titolo, testo delle pagine e controllo a vista", () => {
