@@ -5,8 +5,8 @@
     "lt:SemanticProfile",
     "adms:SemanticAsset"
   ],
-  "dct:identifier": "lt-semantic-profile-1.4.0",
-  "owl:versionInfo": "1.4.0",
+  "dct:identifier": "lt-semantic-profile-1.5.0",
+  "owl:versionInfo": "1.5.0",
   "dct:title": [
     {
       "@value": "LameziaTrasparente civic semantic profile",

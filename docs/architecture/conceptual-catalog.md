@@ -122,6 +122,7 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Procedura di affidamento | Contiene lotti documentati | Lotto di procedura | 1:N | implemented | [procurementCanonical.ts](../../lib/db/src/schema/procurementCanonical.ts) |
 | Lotto di procedura | Può avere contratti documentati | Contratto pubblico | 1:N | implemented | [procurementCanonical.ts](../../lib/db/src/schema/procurementCanonical.ts) |
 | Contratto pubblico | Ha eventi finanziari sostenuti da evidenza | Evento finanziario | 1:N | implemented | [procurementCanonical.ts](../../lib/db/src/schema/procurementCanonical.ts) |
+| Pubblicazione | È di un tipo previsto dal registro | Classificazione | N:1 | implemented | [albo-registro-grafo.mjs](../../scripts/albo-registro-grafo.mjs) |
 | Pubblicazione | Conserva versioni acquisite | Versione di pubblicazione | 1:N | implemented | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
 | Versione di pubblicazione | Collega atti tramite evidenza della versione | Atto amministrativo | N:M | implemented | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
 | Versione di pubblicazione | Collega documenti tramite evidenza della versione | Documento | N:M | implemented | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
@@ -442,7 +443,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 
 | Sezione | Concetti | Percorsi | Persistenza | Tabelle | Semantica | Limite |
 | --- | --- | --- | --- | --- | --- | --- |
-| Albo e delibere | Pubblicazione, Atto amministrativo, Documento | `/albo`, `/albo/:id`, `/delibere` | files_with_snapshot_ledger | publications, acts, source_records | local | Le due raccolte sono archiviate nel registro fonte; le tabelle degli atti restano un percorso da riconciliare. |
+| Albo e delibere | Pubblicazione, Atto amministrativo, Documento | `/albo`, `/albo/:id`, `/delibere` | files_with_snapshot_ledger | publications, acts, source_records | local | Ogni pubblicazione vista ha un nodo nel grafo dell’Albo, con tipo, argomento e atto. Le tabelle degli atti restano un percorso da riconciliare. |
 | Atti fondamentali e pareri | Atto amministrativo, Documento | `/atti-fondamentali`, `/pareri`, `/pareri/:id` | api_and_files | fundamental_acts, oversight_opinions, oversight_opinion_documents | local | La selezione editoriale non costituisce una nuova identità dell'atto. |
 | Regolamenti | Atto amministrativo, Documento, Regolamento, Versione di regolamento | `/regolamenti`, `/regolamenti/:id` | files | — | local | Testi estratti dai PDF ufficiali; il legame fra atto e articoli deriva dal confronto fra versioni consecutive. |
 | Contratti e incarichi | Procedura di affidamento, Contratto pubblico, Operatore economico | `/contratti`, `/contratti/:id`, `/incarichimetro` | api_and_files | contracts, source_records | local | La proiezione pubblica da atti non equivale a un contratto canonico o alla copertura completa ANAC. |
@@ -482,12 +483,12 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Statistiche del servizio | Stato applicativo | `/statistiche` | api | shares, themes, publications | outside | Conteggi e attività del sito appartengono all'uso del servizio, non alle serie statistiche sulla città. |
 | Iscrizioni | Stato applicativo | `/iscrizioni` | api | theme_followers | outside | Preferenze e iscrizioni sono stato applicativo riservato. |
 | Orientamento, metodo e progetto | Contenuto redazionale | `/`, `/metodologia`, `/guida`, `/esplora`, `/esplora/:ramo`, `/preferiti`, `/note-legali`, `/chi-siamo`, `/contatti`, `/roadmap` | editorial | — | outside | Pagine di orientamento e regole di lettura; non richiedono un'entità civica per ogni blocco di testo. |
-| Sviluppatori e profilo semantico | Fonte, Classificazione | `/sviluppatori`, `/semantic/` | editorial | — | local | Profilo RDF 1.4.0: tutti i concetti civici del registro hanno una classe locale e almeno un legame che li unisce al resto del modello. La copertura concettuale non certifica popolamento, export RDF completo o autorizzazione alla pubblicazione. |
+| Sviluppatori e profilo semantico | Fonte, Classificazione | `/sviluppatori`, `/semantic/` | editorial | — | local | Profilo RDF 1.5.0: tutti i concetti civici del registro hanno una classe locale e almeno un legame che li unisce al resto del modello. La copertura concettuale non certifica popolamento, export RDF completo o autorizzazione alla pubblicazione. |
 | Archivio e redazione | Stato applicativo, Contenuto redazionale | `/admin`, `/admin/*`, `/admin/database`, `/redazione`, `/redazione/*` | api | page_blocks, site_strings, helper_overrides | outside | Interfacce riservate; la classificazione del catalogo non amplia i permessi di lettura. |
 
 ## Evidenze di implementazione
 
-- **Albo e delibere**: [data/public/albo/latest.json](../../data/public/albo/latest.json), [data/public/albo/delibere-archive.json](../../data/public/albo/delibere-archive.json)
+- **Albo e delibere**: [data/public/albo/registro.json](../../data/public/albo/registro.json), [data/public/albo/latest.json](../../data/public/albo/latest.json), [data/public/albo/delibere-archive.json](../../data/public/albo/delibere-archive.json)
 
 - **Atti fondamentali e pareri**: [artifacts/lamezia-trasparente/src/pages/AttiFondamentali.tsx](../../artifacts/lamezia-trasparente/src/pages/AttiFondamentali.tsx), [artifacts/lamezia-trasparente/src/pages/PareriVigilanza.tsx](../../artifacts/lamezia-trasparente/src/pages/PareriVigilanza.tsx)
 
