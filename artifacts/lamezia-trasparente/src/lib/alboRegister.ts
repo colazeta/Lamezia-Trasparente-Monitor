@@ -1,6 +1,6 @@
 import registerData from "../../../../data/public/albo/registro.json";
 import vocabulary from "../../../../data/public/albo/registro-voci.json";
-import { isCurrent } from "@/lib/scadenze";
+import { isCurrent } from "./scadenze";
 
 /**
  * Il registro dell’Albo: una riga per ogni pubblicazione vista.

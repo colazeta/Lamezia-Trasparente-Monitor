@@ -7,7 +7,7 @@ import {
   publicationId,
   themeName,
   topicOf,
-} from "@/lib/alboRegister";
+} from "../lib/alboRegister";
 import type { DeliberaListItem } from "@/lib/delibereView";
 
 export const ALBO_DELIBERE_URL = index.officialUrl;

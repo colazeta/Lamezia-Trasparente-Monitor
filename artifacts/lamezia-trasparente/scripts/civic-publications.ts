@@ -191,7 +191,7 @@ function publications(snapshot: CivicPublicSnapshot): CivicInput[] {
           : "atto",
       date: clean(row.act_date) || clean(row.publication_start) || null,
       body: (visible && clean(row.office)) || municipality,
-      href: "/albo/?atto=" + encodeURIComponent(id),
+      href: "/albo/" + encodeURIComponent(id),
       geoHints: visible ? contractActGeoHints(row) : [],
       ...description(
         clean(presentation?.display_title),
