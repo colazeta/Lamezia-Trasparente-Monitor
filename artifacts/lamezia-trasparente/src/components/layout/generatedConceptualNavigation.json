@@ -2,6 +2,7 @@
   "/albo": "Atti e documenti",
   "/albo/:id": "Atti e documenti",
   "/delibere": "Atti e documenti",
+  "/delibere/:id": "Atti e documenti",
   "/avvisi": "Atti e documenti",
   "/atti-fondamentali": "Atti e documenti",
   "/pareri": "Atti e documenti",

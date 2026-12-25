@@ -154,7 +154,69 @@
   margin-bottom: 0.65rem;
 }
 
-/* La scheda di un atto */
+.acts-latest li:last-child {
+  border-bottom: 1px solid hsl(var(--border));
+}
+.acts-filters {
+  margin-top: 0.5rem;
+}
+.acts-filters summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+  list-style: none;
+}
+.acts-filters summary::-webkit-details-marker {
+  display: none;
+}
+.acts-filters > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-block: 0.25rem 0.75rem;
+}
+.acts-filters label {
+  min-width: 0;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
+.acts-filters :is(select, input:not([type="checkbox"])) {
+  display: block;
+  width: 100%;
+  min-height: 2.875rem;
+  margin-top: 0.25rem;
+  padding-inline: 0.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  color: hsl(var(--foreground));
+  background: hsl(var(--card));
+}
+.acts-filters .acts-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  color: hsl(var(--foreground));
+}
+.acts-check input {
+  width: 1.25rem;
+  min-height: 1.25rem;
+  accent-color: hsl(var(--primary));
+}
+.acts-method details ul {
+  max-width: 42rem;
+  padding: 0 0 0.75rem 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  list-style: disc;
+}
+
+/* La schermata di un atto */
 .acts-head {
   display: flex;
   align-items: center;
@@ -244,6 +306,9 @@
 }
 
 @media (min-width: 44rem) {
+  .acts-filters > div {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .acts-search {
     max-width: 40rem;
   }

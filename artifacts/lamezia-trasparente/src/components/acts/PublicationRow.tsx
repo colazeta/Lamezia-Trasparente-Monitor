@@ -1,20 +1,4 @@
-import {
-  Building2,
-  CalendarDays,
-  Coins,
-  FileText,
-  GraduationCap,
-  Hammer,
-  HeartHandshake,
-  Landmark,
-  Leaf,
-  Lock,
-  Store,
-  Ticket,
-  TrafficCone,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { CalendarDays, Lock } from "lucide-react";
 import { Link } from "wouter";
 
 import {
@@ -28,32 +12,21 @@ import {
   themeOf,
   type AlboRecord,
 } from "@/lib/alboRegister";
+import { ThemeIcon } from "./ThemeIcon";
 import "./acts.css";
 
-const THEME_ICONS: Record<string, LucideIcon> = {
-  mobilita_sicurezza: TrafficCone,
-  territorio_edilizia: Building2,
-  lavori_infrastrutture: Hammer,
-  scuola_educazione: GraduationCap,
-  welfare_salute: HeartHandshake,
-  ambiente_energia: Leaf,
-  cultura_sport_turismo: Ticket,
-  bilancio_tributi: Coins,
-  amministrazione_personale: Landmark,
-  patrimonio_economia: Store,
-  servizi_civici: Users,
-};
-
 export function PublicationIcon({ record }: { record: AlboRecord }) {
-  const Icon = isPersonal(record)
-    ? Lock
-    : familyOf(record) === "convocazioni_istituzionali"
-      ? CalendarDays
-      : (THEME_ICONS[themeOf(record) ?? ""] ?? FileText);
   return (
-    <span className="acts-icon" aria-hidden="true">
-      <Icon />
-    </span>
+    <ThemeIcon
+      theme={themeOf(record)}
+      icon={
+        isPersonal(record)
+          ? Lock
+          : familyOf(record) === "convocazioni_istituzionali"
+            ? CalendarDays
+            : undefined
+      }
+    />
   );
 }
 

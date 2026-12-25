@@ -3155,7 +3155,8 @@
         "routes": [
           "/albo",
           "/albo/:id",
-          "/delibere"
+          "/delibere",
+          "/delibere/:id"
         ],
         "tables": [
           "publications",
