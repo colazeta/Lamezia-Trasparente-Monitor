@@ -70,7 +70,12 @@ export function DeliberaDetail() {
         <Delibera item={item} items={items} />
       ) : (
         <>
-          <PageMeta title="Delibera non trovata" path="/delibere" noIndex />
+          <PageMeta
+            title="Delibera non trovata"
+            description="Questa delibera non è nell’archivio."
+            path="/delibere"
+            noIndex
+          />
           <h1 className="civic-title">Delibera non trovata</h1>
           <p className="civic-intro-text">
             Non è nel nostro archivio, che è parziale.
