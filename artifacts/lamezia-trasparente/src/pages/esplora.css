@@ -328,6 +328,8 @@
     height: auto;
     aspect-ratio: 1500 / 1000;
     margin: 0;
+  }
+  .branch-head .hs-camera {
     mask-image:
       linear-gradient(transparent, black 26%),
       linear-gradient(to right, transparent, black 16%, black 88%, transparent);

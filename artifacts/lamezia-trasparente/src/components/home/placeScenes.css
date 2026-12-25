@@ -5,11 +5,11 @@
 .home-scene {
   position: relative;
   overflow: hidden;
-  mask-image: linear-gradient(transparent, black 26%);
 }
 .hs-camera {
   position: absolute;
   inset: auto 0 0;
+  mask-image: linear-gradient(transparent, black 30%);
   container-type: inline-size;
   line-height: 0;
 }
