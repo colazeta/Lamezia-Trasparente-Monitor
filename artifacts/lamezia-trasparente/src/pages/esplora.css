@@ -278,12 +278,17 @@
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
-.branch-head img {
+.branch-head > div > img {
   width: 100vw;
   max-width: none;
   height: clamp(11rem, 60vw, 17rem);
   margin-inline: calc(50% - 50vw);
   object-fit: cover;
+}
+.branch-head .home-scene {
+  width: 100vw;
+  height: clamp(13rem, 66vw, 24rem);
+  margin-inline: calc(50% - 50vw);
 }
 .civic-service-shell .branch-head :focus-visible {
   outline: 3px solid;
@@ -313,10 +318,20 @@
     justify-content: space-between;
     padding-bottom: 0.75rem;
   }
-  .branch-head img {
+  .branch-head > div > img {
     width: min(46%, 34rem);
     height: 18rem;
     margin: 0;
+  }
+  .branch-head .home-scene {
+    width: min(50%, 34rem);
+    height: auto;
+    aspect-ratio: 1500 / 1000;
+    margin: 0;
+    mask-image:
+      linear-gradient(transparent, black 26%),
+      linear-gradient(to right, transparent, black 16%, black 88%, transparent);
+    mask-composite: intersect;
   }
   .branch-body {
     padding-top: 1.25rem;
