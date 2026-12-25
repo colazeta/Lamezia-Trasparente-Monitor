@@ -75,7 +75,7 @@ export const SHELF: readonly Branch[] = [
       "Personale e assunzioni",
       "Dipendenti, posti scoperti e concorsi previsti",
     ],
-    ["/performance", "Risultati del Comune", "Obiettivi e indicatori pubblicati"],
+    ["/performance", "Risultati del Comune", "I primi obiettivi verificati e i documenti che mancano"],
   ]),
   branch("mappe", "Mappe", [
     [atlases.territory.href, "Territorio", "Popolazione e sezioni ISTAT"],

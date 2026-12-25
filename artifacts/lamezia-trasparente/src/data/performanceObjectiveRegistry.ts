@@ -79,6 +79,8 @@ export interface PerformanceObjectiveRecord {
   id: string;
   cycle: string;
   title: string;
+  /** Nome breve per l’elenco. Il titolo dell’atto resta nel dettaglio. */
+  shortTitle?: string;
   sourceDocumentId: string;
   sourceLocator: string;
   strategicArea: string | null;
@@ -220,6 +222,7 @@ export const performanceObjectiveRecords: PerformanceObjectiveRecord[] = [
     id: "2024-013",
     cycle: "2024",
     title: "Inclusione ed accessibilità dell'Amministrazione",
+    shortTitle: "Inclusione e accessibilità",
     sourceDocumentId: "performance-2024-monitoraggio-finale-13-54-93",
     sourceLocator: "pp. 91–92 (numerazione interna; PDF pp. 1–2)",
     strategicArea: null,
@@ -277,6 +280,7 @@ export const performanceObjectiveRecords: PerformanceObjectiveRecord[] = [
     cycle: "2024",
     title:
       "Obiettivo inclusione e accessibilità - (PNRR) - M2 C3 I1.1 - Costruzione di nuove scuole mediante sostituzione di edifici",
+    shortTitle: "Costruzione di nuove scuole",
     sourceDocumentId: "performance-2024-monitoraggio-finale-13-54-93",
     sourceLocator: "pp. 112–114 (numerazione interna; PDF pp. 3–5)",
     strategicArea: "PNRR M2 C3 I1.1",
@@ -347,6 +351,7 @@ export const performanceObjectiveRecords: PerformanceObjectiveRecord[] = [
     cycle: "2024",
     title:
       "Inclusione e accessibilità: Misura PNRR 1.4.1. \"Esperienza del cittadino nei servizi pubblici\". Sito Internet e servizi digitali",
+    shortTitle: "Sito internet e servizi digitali",
     sourceDocumentId: "performance-2024-monitoraggio-finale-13-54-93",
     sourceLocator: "pp. 162–163 (numerazione interna; PDF pp. 6–7)",
     strategicArea: "PNRR 1.4.1",
