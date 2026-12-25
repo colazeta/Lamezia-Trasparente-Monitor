@@ -6,6 +6,7 @@ import { PublicationRow } from "@/components/acts/PublicationRow";
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { ALBO_PUBLIC_RUN_ITEMS } from "@/data/alboPublicRun";
+import { REVIEWED_DECISIONS } from "@/data/delibereRecenti";
 import {
   ALBO_FAMILIES,
   ALBO_RECORDS,
@@ -14,6 +15,7 @@ import {
   familyOf,
   findPublication,
   publicationHref,
+  publicationId,
   registerCoverage,
   searchPublications,
   type AlboRecord,
@@ -33,11 +35,12 @@ const dayName = new Intl.DateTimeFormat("it-IT", {
 });
 
 /** Gli oggetti già autorizzati nell’edizione pubblica: servono alla ricerca. */
-const TITLES = new Map(
-  ALBO_PUBLIC_RUN_ITEMS.filter(
+const TITLES = new Map([
+  ...ALBO_PUBLIC_RUN_ITEMS.filter(
     (item) => item.public_visibility === "publishable",
-  ).map((item) => [item.id, item.presentation.display_title]),
-);
+  ).map((item) => [item.id, item.presentation.display_title] as const),
+  ...REVIEWED_DECISIONS,
+]);
 const FAMILY_COUNT = ALBO_RECORDS.reduce(
   (all, record) => all.set(familyOf(record), (all.get(familyOf(record)) ?? 0) + 1),
   new Map<string, number>(),
@@ -186,7 +189,11 @@ export function Albo() {
           </h2>
           <ul>
             {records.map((record) => (
-              <PublicationRow key={record.number} record={record} />
+              <PublicationRow
+                key={record.number}
+                record={record}
+                title={REVIEWED_DECISIONS.get(publicationId(record.number))}
+              />
             ))}
           </ul>
         </section>

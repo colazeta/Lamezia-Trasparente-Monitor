@@ -98,7 +98,7 @@ describe("the Albo register", () => {
       ({ kind, act }) => kind === "delibera-giunta" && act,
     )!;
     expect(publicationLinks(decision)[0].href).toBe(
-      `/delibere?q=${decision.act!.number}&organo=giunta&anno=${decision.act!.date.slice(0, 4)}`,
+      `/delibere/${publicationId(decision.number)}`,
     );
     expect(
       sessionsOf(record("2026/2840"), [
