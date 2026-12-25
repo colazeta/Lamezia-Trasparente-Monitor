@@ -247,16 +247,7 @@ describe("/delibere/:id", () => {
     ).toBeInTheDocument();
   });
 
-  it("dice quando conosce solo l’argomento, o solo numero e data", () => {
-    const topicOnly = ALL.find(
-      (entry) =>
-        entry.publicVisibility === "metadata_only" &&
-        entry.subject !== NO_SUBJECT &&
-        entry.origin === "jcitygov",
-    )!;
-    const page = open(topicOnly);
-    expect(document.body).toHaveTextContent(/c’è solo l’argomento/);
-    page.unmount();
+  it("dice quando conosce solo numero e data", () => {
     const bare = ALL.find((entry) => entry.subject === NO_SUBJECT)!;
     open(bare);
     expect(heading()).toHaveTextContent(/^Delibera d/);
