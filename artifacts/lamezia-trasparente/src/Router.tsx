@@ -86,6 +86,7 @@ const Contatti = lazyNamed(() => import("./pages/Contatti"), "Contatti");
 const Statistics = lazyNamed(() => import("./pages/Statistics"), "Statistics");
 const Subscriptions = lazyNamed(() => import("./pages/Subscriptions"), "Subscriptions");
 const Guida = lazyNamed(() => import("./pages/Guida"), "Guida");
+const Preferiti = lazyNamed(() => import("./pages/Preferiti"), "Preferiti");
 const Esplora = lazyNamed(() => import("./pages/Esplora"), "Esplora");
 const Raccolta = lazyNamed(() => import("./pages/Esplora"), "Raccolta");
 const Redazione = lazyNamed(() => import("./pages/Redazione"), "Redazione");
@@ -535,6 +536,7 @@ export function Router() {
                 description="Decisioni, spesa, chi governa, mappe, tradizioni, legalità e dati di Lamezia Terme."
               />
               <Route path="/esplora/:ramo" component={Raccolta} />
+              <Route path="/preferiti" component={Preferiti} />
               <Route component={NotFound} />
               </Switch>
             </Suspense>

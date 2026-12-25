@@ -216,6 +216,9 @@
 .po-sign {
   font: italic 1.3rem var(--serif);
 }
+.po-page .save-button {
+  margin-top: 0.9rem;
+}
 .po-page blockquote {
   white-space: pre-line;
   margin: 1.65rem auto 1.5rem;

@@ -8,6 +8,8 @@ La ricerca parte da una domanda familiare. Come si diceva a casa tua e in quale 
 
 La home introduce il confronto tra *atu* e *autu*. Nella pagina del Vocabolario si può scegliere una voce o un testo a caso fra i risultati filtrati. I nomi dei centri aprono le rispettive schede nell’Atlante. Il pulsante «Fonti» porta ai criteri di lettura e alla bibliografia senza perdere la ricerca.
 
+Il cuore nella scheda salva una parola, un proverbio o un testo nei [Preferiti](homepage-navigation-architecture.md#preferiti), solo nel browser di chi legge.
+
 Le letture illustrate sono scelte dalla redazione tramite gli identificativi `rosa-costabile`, `vendemmia` e `trottole`. Titoli, autori, luoghi e conteggi vengono dal registro. Il panorama ispirato a Nicastro e le tre vignette sono illustrazioni decorative generate per questa pagina. Non hanno valore di ricostruzione storica o di fonte linguistica.
 
 ## Proverbi e modi di dire

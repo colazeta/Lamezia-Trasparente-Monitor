@@ -96,6 +96,7 @@ export const SHELF: readonly Branch[] = [
     ["/sapori", "Sapori", "Olio, vino e piatti di festa"],
     ["/tracce", "Tracce", "Che cosa hanno lasciato greci, normanni e gli altri"],
     ["/calendario-civico", "Calendario civico", "Le date che hanno segnato la città"],
+    ["/preferiti", "Preferiti", "Le parole, i proverbi e i testi che hai salvato"],
   ]),
   branch("legalita", "Legalità", [
     ["/cronaca", "Cronaca", "Le notizie dal 2025, episodio per episodio"],

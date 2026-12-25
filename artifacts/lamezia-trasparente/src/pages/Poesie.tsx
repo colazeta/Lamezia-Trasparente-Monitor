@@ -20,6 +20,7 @@ import {
   type Poem,
 } from "@/data/poesie";
 import { nameOf, wordById } from "@/lib/vocabolario";
+import { SaveButton } from "@/components/favorites/SaveButton";
 import "./poesie.css";
 
 const unsigned = "Firma non indicata";
@@ -42,6 +43,7 @@ function Reading({ poem }: { poem: Poem }) {
       )}
       <h2>{poem.title}</h2>
       <p className="po-sign">{poem.author ?? unsigned}</p>
+      <SaveButton item={`p.${poem.id}`} />
       {poem.excerpt && (
         <blockquote cite={poem.url} aria-label="Estratto" lang="it-x-lametino">
           {poem.excerpt}

@@ -348,6 +348,12 @@ export const PUBLIC_INDEXABLE_ROUTES = [
   { path: "/esplora", rationale: "Raccolte con tutte le sezioni pubbliche." },
 ] as const satisfies readonly PublicIndexableRoute[];
 
+/**
+ * Pagine pubbliche con una voce nel menu ma fuori dai motori di ricerca:
+ * mostrano solo ciò che chi legge ha nel suo browser.
+ */
+export const PERSONAL_PATHS = ["/preferiti"] as const;
+
 export const PUBLIC_INDEXABLE_PATHS = PUBLIC_INDEXABLE_ROUTES.map(
   (route) => route.path,
 );
