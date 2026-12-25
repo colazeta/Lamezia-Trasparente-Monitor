@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { Button } from "@/components/ui/button";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { BDNCP_APPALTI_URL } from "@/lib/bdncp";
@@ -66,7 +67,7 @@ export function ContractsPublicSnapshot() {
   }, [href]);
 
   if (failed) return null;
-  if (!snapshot) return <p role="status">Cerco l’ultima copia pubblicata…</p>;
+  if (!snapshot) return <ListSkeleton label="Cerco l’ultima copia pubblicata…" />;
   const needle = query.trim().toLocaleLowerCase("it");
   const results = snapshot.rows.filter(({ cig, title }) =>
     `${cig} ${title}`.toLocaleLowerCase("it").includes(needle),
@@ -75,7 +76,7 @@ export function ContractsPublicSnapshot() {
   return (
     <section aria-labelledby="contratti-copia-titolo" className="space-y-4 rounded-lg border p-4">
       <h2 id="contratti-copia-titolo" className="text-xl font-semibold">Cerca nell’ultima copia pubblicata</h2>
-      <p>Il registro non è disponibile. Questa copia del {formatDateTime(snapshot.generatedAt)} include {snapshot.rows.length} CIG delle fonti pubbliche integrate. Non è un elenco completo di tutti i contratti.</p>
+      <p>Questa copia del {formatDateTime(snapshot.generatedAt)} include {snapshot.rows.length} CIG da fonti pubbliche. Non è un elenco completo.</p>
       <div>
         <label htmlFor="contratti-copia-query">Cerca per CIG o oggetto</label>
         <Input id="contratti-copia-query" className="min-h-11" type="search" value={query} onChange={(event) => {
@@ -87,7 +88,7 @@ export function ContractsPublicSnapshot() {
       <ul className="divide-y">
         {results.slice(0, limit).map(({ cig, title }) => (
           <li key={cig} className="py-2">
-            <code className="text-sm">{cig}</code><br />{title}
+            <strong>{title}</strong><br />CIG <code className="text-sm text-muted-foreground">{cig}</code>
           </li>
         ))}
       </ul>

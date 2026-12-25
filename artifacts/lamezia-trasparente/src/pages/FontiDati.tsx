@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
@@ -86,20 +87,15 @@ export function FontiDati() {
         path="/fonti-dati"
       />
       <div className="civic-wrap src-register">
-        <header className="src-heading">
-          <div>
-            <h1 className="civic-title" id="v0-section-title">
-              Fonti e limiti dei dati
-            </h1>
-            <p className="civic-intro-text">
-              Trova la fonte originale e verifica cosa copre, come si aggiorna e
-              quali dati possono mancare.
-            </p>
-          </div>
+        <SectionCover section="dati" title="Fonti e limiti dei dati" titleId="v0-section-title">
+          <p>
+            Trova la fonte originale e verifica cosa copre, come si aggiorna e
+            quali dati possono mancare.
+          </p>
           <Link href="/stato-monitoraggio">
             Stato del monitoraggio <ArrowRight size={17} aria-hidden="true" />
           </Link>
-        </header>
+        </SectionCover>
 
         <section aria-labelledby="elenco-fonti">
           <h2 id="elenco-fonti" className="sr-only">

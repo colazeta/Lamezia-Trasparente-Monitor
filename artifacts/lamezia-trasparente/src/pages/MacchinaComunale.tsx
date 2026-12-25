@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, ExternalLink } from "lucide-react";
@@ -402,18 +403,15 @@ function SampleStaffing() {
 export function MacchinaComunale() {
   return (
     <div className="civic-wrap civic-workforce">
-      <header className="work-top">
-        <div>
-          <h1 className="civic-title">Macchina comunale</h1>
-          <p className="civic-intro-text">
-            Quanti posti sono coperti e quali assunzioni ha programmato il
-            Comune?
-          </p>
-        </div>
+      <SectionCover section="chi-governa" title="Macchina comunale">
+        <p>
+          Quanti posti sono coperti e quali assunzioni ha programmato il
+          Comune?
+        </p>
         <Link href="/incarichimetro">
           Incarichi e consulenze <ArrowRight size={17} aria-hidden="true" />
         </Link>
-      </header>
+      </SectionCover>
       <div className="work-split work-official">
         <OrganicoComunale />
         <HiringPlan />

@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo } from "react";
 import { Registro } from "./monitoraggio/Registro";
 import { Link } from "wouter";
@@ -150,15 +151,12 @@ export function Monitoraggio() {
 
   return (
     <div className="container mx-auto max-w-6xl px-4 py-5 md:py-8">
-      <header data-tour="monitoring-intro" className="mb-3">
-        <h1 className="civic-title font-display text-3xl font-bold tracking-tight md:text-4xl">
-          Monitor civico
-        </h1>
+      <SectionCover section="partecipa" title="Monitor civico" data-tour="monitoring-intro">
         <p className="mt-2 max-w-3xl text-muted-foreground">
           Segui atti e risposte del Comune. Verifica le segnalazioni sulle fonti
           ufficiali. Da sole non dimostrano responsabilità individuali.
         </p>
-        <div className="mt-1 flex flex-wrap gap-x-4 text-sm font-semibold text-primary">
+        <div className="mt-1 flex flex-wrap gap-x-4 text-sm font-semibold">
           <a
             href="#monitor-civico-moduli"
             className="inline-flex min-h-11 items-center gap-2 hover:underline"
@@ -175,7 +173,7 @@ export function Monitoraggio() {
             Fonti e cautele
           </Link>
         </div>
-      </header>
+      </SectionCover>
 
       <Registro />
 

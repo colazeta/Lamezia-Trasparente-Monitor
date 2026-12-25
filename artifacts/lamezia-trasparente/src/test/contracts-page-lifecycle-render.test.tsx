@@ -131,6 +131,18 @@ describe("Contracts page public rendering", () => {
     expect(window.location.search).toContain("from=2026-03-03");
   });
 
+  it("keeps the caution visible when the final check filter is shared or collapsed", () => {
+    window.history.replaceState(null, "", "/contratti?lifecycleFilter=missing-evaluation");
+    renderContractsPage();
+    const note = screen.getByText(/Questo non dimostra un inadempimento/);
+    expect(note).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: /Filtri avanzati/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Chiudi filtri" }));
+    expect(note).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(note).not.toBeInTheDocument();
+  });
+
   it("renders a single register, sorted by date or reported amount with missing values last", () => {
     contractQueryState.data = [12.35, 40, 0].map((amount, index) => ({
       id: index + 1,
@@ -168,6 +180,12 @@ describe("Contracts page public rendering", () => {
     }));
     renderContractsPage();
     expect(screen.getAllByRole("row")).toHaveLength(21);
+    const select = screen.getByRole("combobox", { name: "Vai alla pagina" });
+    fireEvent.change(select, { target: { value: "2" } });
+    expect(window.location.search).toContain("pagina=2");
+    expect(screen.getAllByRole("row")).toHaveLength(2);
+    fireEvent.change(select, { target: { value: "1" } });
+    expect(window.location.search).not.toContain("pagina");
     fireEvent.click(screen.getByRole("button", { name: "Avanti" }));
     expect(window.location.search).toContain("pagina=2");
     expect(screen.getAllByRole("row")).toHaveLength(2);

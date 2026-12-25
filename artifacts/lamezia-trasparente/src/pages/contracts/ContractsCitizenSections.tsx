@@ -14,6 +14,7 @@ import { civilDayKey } from "@/components/civic/CivicDateStamp";
 import { formatDate, formatEuro } from "./contractValues";
 import { useMemo, type ReactNode } from "react";
 import type { Contract } from "@workspace/api-client-react";
+import { Link } from "wouter";
 import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supplierKey, type AttentionSignal } from "./contractCitizenSignals";
@@ -227,7 +228,9 @@ function StageSteps({ stage }: { stage: Stage }) {
 function purchaseNote(process: ContractProcess) {
   const { cpvLabel, title } = process;
   if (!cpvLabel) return null;
-  return title.toLocaleLowerCase("it").includes(cpvLabel.toLocaleLowerCase("it"))
+  return title
+    .toLocaleLowerCase("it")
+    .includes(cpvLabel.toLocaleLowerCase("it"))
     ? null
     : cpvLabel;
 }
@@ -343,15 +346,27 @@ export function ContractsList({
             <tr
               key={contract.id}
               data-flagged={warnings?.length ? true : undefined}
-              onClick={() => onOpen(contract)}
+              onClick={(event) => {
+                if ((event.target as Element).closest("a")) return;
+                const selection = window.getSelection();
+                if (
+                  selection?.toString() &&
+                  event.currentTarget.contains(selection.anchorNode)
+                )
+                  return;
+                onOpen(contract);
+              }}
             >
               <td className="ledger-title">
+                <Link
+                  href={`/contratti/${contract.id}`}
+                  state={{ contractsSearch: window.location.search }}
+                >
+                  {process?.title || row?.headline || contract.title}
+                </Link>
                 {scope.length > 0 && (
                   <span className="ledger-category">{scope.join(" · ")}</span>
                 )}
-                <button type="button">
-                  {process?.title || row?.headline || contract.title}
-                </button>
                 {note && <span>{note}</span>}
                 {supplier ? (
                   <span className="ledger-supplier">{supplier}</span>

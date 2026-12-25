@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { useListThemes } from "@workspace/api-client-react";
@@ -5,7 +6,6 @@ import {
   Rss,
   Check,
   Copy,
-  Info,
   ShieldAlert,
   Gavel,
   FileText,
@@ -135,29 +135,14 @@ export function Feeds() {
 
   return (
     <div className="container mx-auto max-w-5xl px-4 py-8 md:py-12">
-      {/* Header */}
-      <div className="mb-6">
-        <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
-          Feed e abbonamenti
-        </h1>
-        <p className="mt-3 max-w-3xl text-lg text-muted-foreground">
-          Atti, delibere, contratti e temi nel tuo lettore RSS, appena escono.
-        </p>
-      </div>
+      <SectionCover section="dati" title="Feed e abbonamenti">
+        <p>Atti, delibere, contratti e temi nel tuo lettore RSS, appena escono.</p>
+      </SectionCover>
+      <details className="method mb-4">
+        <summary>Cos'è un feed RSS?</summary>
+        <p>Un indirizzo che segnala le novità. Copialo in un lettore RSS oppure usa «Abbonati al feed».</p>
+      </details>
 
-      {/* RSS explainer */}
-      <div className="mb-8 flex gap-3 rounded-xl border border-card-border bg-muted/30 p-4">
-        <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-        <div className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">
-            Cos'è un feed RSS?
-          </span>{" "}
-          Un indirizzo che segnala le novità. Copialo in un lettore RSS, come
-          Feedly, NetNewsWire o Thunderbird, oppure usa «Abbonati al feed».
-        </div>
-      </div>
-
-      {/* Feed principali */}
       <section className="mb-10">
         <h2 className="mb-4 font-display text-xl font-bold tracking-tight">
           Feed principali

@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { Link } from "wouter";
 import {
   ArrowDown,
@@ -253,18 +254,15 @@ export function StatoMonitoraggio() {
   );
   return (
     <div className="civic-wrap src-register">
-      <header className="src-heading">
-        <div>
-          <h1 className="civic-title">Stato del monitoraggio</h1>
-          <p className="civic-intro-text">
-            Gli stati descrivono i controlli sulla raccolta dei dati e non
-            valutano l’operato dell’ente.
-          </p>
-        </div>
+      <SectionCover section="dati" title="Stato del monitoraggio">
+        <p>
+          Gli stati descrivono i controlli sulla raccolta dei dati e non
+          valutano l’operato dell’ente.
+        </p>
         <Link href="/fonti-dati">
           Fonti e limiti dei dati <ArrowRight size={17} aria-hidden="true" />
         </Link>
-      </header>
+      </SectionCover>
 
       <section aria-labelledby="riepilogo-monitoraggio">
         <h2 id="riepilogo-monitoraggio" className="sr-only">

@@ -172,6 +172,48 @@ describe("/albo", () => {
     expect(window.location.search).toBe("");
   });
 
+  it("filters by publication day and counts each kind within that day", () => {
+    visit("/albo/?mostra=2");
+    renderPage(Albo);
+    const date = ALBO_RECORDS[0].start;
+    const published = ALBO_RECORDS.filter((item) => item.start === date);
+    const day = screen.getByRole("combobox", {
+      name: "Giorno di pubblicazione",
+    });
+    fireEvent.change(day, { target: { value: date } });
+    expect(window.location.search).toBe(`?giorno=${date}`);
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(1);
+    expect(document.querySelector(".acts-day time")).toHaveAttribute(
+      "datetime",
+      date,
+    );
+    const decisions = screen.getByRole("button", { name: "Delibere" });
+    const matching = published.filter(
+      (item) => familyOf(item) === "deliberazioni",
+    );
+    expect(decisions).toHaveTextContent(String(matching.length));
+    fireEvent.click(decisions);
+    expect(new URLSearchParams(location.search).get("giorno")).toBe(date);
+    expect(document.querySelectorAll(".acts-row")).toHaveLength(
+      Math.min(40, matching.length),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Azzera" }));
+    expect(day).toHaveValue("");
+    expect(window.location.search).toBe("");
+  });
+
+  it("returns to the same selection from the link in the act", () => {
+    const item = record("2026/4282");
+    const list = "/albo/?giorno=" + item.start + "&tipo=" + familyOf(item);
+    visit(list);
+    const { unmount } = renderPage(Albo);
+    const link = document.querySelector<HTMLAnchorElement>('.acts-row a[href="/albo/albo-2026-4282"]')!;
+    fireEvent.click(link);
+    unmount();
+    render(<AlboPublication record={item} />);
+    expect(screen.getByRole("link", { name: "Albo Pretorio" })).toHaveAttribute("href", list);
+  });
+
   it("suggests what to try when nothing matches", () => {
     visit("/albo/?q=zzzzzz");
     renderPage(Albo);
@@ -227,6 +269,8 @@ describe("/albo/:id", () => {
     );
     expect(page).toHaveTextContent(`Determina n. ${item.act!.number}`);
     expect(page).toHaveTextContent("2026/4282");
+    expect(screen.getByRole("link", { name: /^Pubblicazioni del / }))
+      .toHaveAttribute("href", `/albo/?giorno=${item.start}`);
     expect(screen.getByRole("link", { name: /Il contratto/ })).toHaveAttribute(
       "href",
       `/contratti?q=${item.cig}`,

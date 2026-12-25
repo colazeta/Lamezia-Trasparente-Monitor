@@ -7,14 +7,42 @@
   --flag-bg: var(--coverage-gap-bg);
   --flag-mark: hsl(var(--warning));
 }
-.signal-panel { padding-block: 1.35rem 1.5rem; }
+.signal-panel { padding-block: .25rem; border-bottom: 1px solid hsl(var(--border)); }
 .signal-panel h2,
 .signal-notes h2 {
   font-size: clamp(1.25rem, 2vw, 1.55rem);
   font-weight: 650;
   letter-spacing: -.035em;
 }
-.signal-panel > p { margin-top: .2rem; color: hsl(var(--muted-foreground)); font-size: .9375rem; }
+/* Il riepilogo resta visibile anche quando si richiudono i filtri. */
+.signal-overview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.signal-overview h2 { font-size: 1rem; letter-spacing: -.015em; }
+.signal-overview button, .signal-results {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .45rem;
+  color: hsl(var(--primary));
+  font-weight: 600;
+}
+.signal-overview button[aria-expanded=true] svg { transform: rotate(180deg); }
+.signal-overview p {
+  margin-block: .35rem;
+  color: hsl(var(--muted-foreground));
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.signal-overview strong { color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; }
+.signal-overview button:hover, .signal-results:hover { text-decoration: underline; text-underline-offset: .2em; }
+.signal-results { margin-block: .5rem; }
+@media (max-width: 46rem) {
+  .signal-overview p { margin-block: -.15rem .4rem; font-size: .875rem; }
+}
 .signal-head { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
 .signal-head button {
   display: inline-flex;
