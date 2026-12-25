@@ -287,7 +287,7 @@
 }
 .branch-head .home-scene {
   width: 100vw;
-  height: clamp(13rem, 66vw, 24rem);
+  height: 66vw;
   margin-inline: calc(50% - 50vw);
 }
 .civic-service-shell .branch-head :focus-visible {
@@ -331,7 +331,7 @@
   }
   .branch-head .hs-camera {
     mask-image:
-      linear-gradient(transparent, black 26%),
+      linear-gradient(transparent 6%, black 30%),
       linear-gradient(to right, transparent, black 16%, black 88%, transparent);
     mask-composite: intersect;
   }
