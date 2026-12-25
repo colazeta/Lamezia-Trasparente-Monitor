@@ -123,6 +123,16 @@ test("il vocabolario è chiuso: identificativi unici, temi noti, regole valide",
   assert.equal(classify({ type: "Delibera di Giunta" }).kind, "delibera-giunta");
 });
 
+test("una parola dentro un’altra non decide l’argomento", () => {
+  const topic = (subject, type = "DETERMINAZIONE") => classify({ type, subject }).topic;
+  assert.equal(topic("Approvazione piano attuativo denominato P.A.U. Esempio, via San Basilio"), "urbanistica");
+  assert.notEqual(topic("Procedura di selezione pubblica"), "elezioni");
+  assert.notEqual(topic("Regione Basilicata, presa d'atto"), "asilo");
+  assert.equal(topic("Noleggio luminarie per le feste patronali"), "eventi");
+  assert.equal(topic("Noleggio luminarie"), "natale");
+  assert.equal(topic("Convocazione IV Commissione. Calendario lavori", "Convocazione Commissione Consiliare"), "organi");
+});
+
 test("il riepilogo per il vocabolario non riporta oggetti né nomi isolati", () => {
   const rows = [row({ 2: "Qwertyuiop Rossi", 19: "DETERMINAZIONE" }), row()];
   const report = vocabularyGaps(rows);

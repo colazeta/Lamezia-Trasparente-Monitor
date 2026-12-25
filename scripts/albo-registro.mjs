@@ -58,10 +58,16 @@ const first = (list, text) => list.find((entry) => entry.test.test(text))?.id;
 export function classify({ type, office, subject }) {
   const kind = first(kinds, plain(type)) ?? "altro";
   const withheld = reserved.has(kind);
+  // «Calendario lavori» in una convocazione non parla di lavori pubblici.
+  const topic = kind.startsWith("convocazione-")
+    ? "organi"
+    : withheld || !subject
+      ? undefined
+      : first(topics, plain(subject));
   return {
     kind,
     office: withheld ? undefined : first(offices, plain(office)),
-    topic: withheld || !subject ? undefined : first(topics, plain(subject)),
+    topic,
     personal:
       withheld ||
       kind === "permesso-costruire" ||
