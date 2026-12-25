@@ -84,9 +84,7 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
       label: "La seduta",
       detail: longDate(/\d{4}-\d\d-\d\d$/.exec(session)?.[0] ?? record.start),
     })),
-    ...publicationLinks(record).filter(
-      (link) => link.href !== "/convocazioni" || sessions.length === 0,
-    ),
+    ...publicationLinks(record),
   ];
   const act = record.act
     ? `${kindName(record)} n. ${record.act.number} del ${longDate(record.act.date)}`

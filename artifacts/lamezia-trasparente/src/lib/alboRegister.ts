@@ -199,6 +199,12 @@ export function publicationLinks(record: AlboRecord) {
       label: "Nell’archivio delle delibere",
       detail: `${kindName(record)} n. ${record.act.number}`,
     });
+  if (familyOf(record) === "convocazioni_istituzionali")
+    links.push({
+      href: "/convocazioni",
+      label: "Tutte le sedute",
+      detail: "Consiglio e commissioni",
+    });
   return links;
 }
 
