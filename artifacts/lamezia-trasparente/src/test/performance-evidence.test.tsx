@@ -51,10 +51,17 @@ const { CATEGORIES } = vi.hoisted(() => ({
   ],
 }));
 
+const state = vi.hoisted(() => ({
+  categories: undefined as unknown,
+  isLoading: false,
+  isError: false,
+}));
+
 vi.mock("@workspace/api-client-react", () => ({
   useListPerformanceCategories: () => ({
-    data: CATEGORIES,
-    isLoading: false,
+    data: state.categories,
+    isLoading: state.isLoading,
+    isError: state.isError,
   }),
   useListPerformanceFeedStatus: () => ({
     data: [{ lastUpdatedAt: "2026-09-02T12:00:00.000Z" }],
@@ -63,7 +70,12 @@ vi.mock("@workspace/api-client-react", () => ({
 
 import { Performance } from "@/pages/Performance";
 
-function renderPerformance() {
+function renderPerformance({
+  categories = CATEGORIES as unknown,
+  isLoading = false,
+  isError = false,
+} = {}) {
+  Object.assign(state, { categories, isLoading, isError });
   return render(
     <WouterRouter>
       <Performance />
@@ -71,95 +83,102 @@ function renderPerformance() {
   );
 }
 
-function metricValue(label: string) {
-  const labelNode = screen.getByText(label);
-  const card = labelNode.closest("div.rounded-xl");
-  if (!card) throw new Error(`Card non trovata per ${label}`);
-  return within(card as HTMLElement);
+function row(heading: string) {
+  const item = screen
+    .getByRole("heading", { name: heading })
+    .closest("li") as HTMLElement | null;
+  if (!item) throw new Error(`Riga non trovata per ${heading}`);
+  return within(item);
 }
 
-describe("Performance evidence-first landing", () => {
-  it("derives observable coverage from the indicators without inventing a score", () => {
-    renderPerformance();
+describe("Risultati del Comune", () => {
+  it("apre con gli obiettivi verificati e non assegna un voto", () => {
+    renderPerformance({ categories: [] });
 
     expect(
-      screen.getByRole("heading", {
-        name: /Performance del Comune/i,
-      }),
+      screen.getByRole("heading", { level: 1, name: "Risultati del Comune" }),
     ).toBeInTheDocument();
     expect(screen.getByText(/non assegna un voto al Comune/i)).toBeInTheDocument();
-
-    expect(metricValue("Indicatori censiti").getByText("3")).toBeInTheDocument();
-    expect(metricValue("Con valore pubblicato").getByText("2")).toBeInTheDocument();
-    expect(metricValue("Con serie recente").getByText("1")).toBeInTheDocument();
-    expect(metricValue("Con fonte dichiarata").getByText("2")).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 2 })[0]).toHaveTextContent(
+      "Primi 3 obiettivi verificati",
+    );
+    expect(
+      screen.getByText(/non è il valore ufficiale, un voto o una validazione OIV/i),
+    ).toBeInTheDocument();
   });
 
-  it("shows verified objectives and results while keeping target and OIV separate", () => {
+  it("dice quale fase manca e tiene il titolo dell’atto nel dettaglio", () => {
+    renderPerformance({ categories: [] });
+
+    const inclusion = row("Inclusione e accessibilità");
+    expect(inclusion.getByText("90%")).toBeInTheDocument();
+    expect(
+      inclusion.getByText(/2 fasi su 3 concluse. Non conclusa: conferimento incarico/i),
+    ).toBeInTheDocument();
+    expect(
+      inclusion.getByText("Inclusione ed accessibilità dell'Amministrazione"),
+    ).toBeInTheDocument();
+    expect(inclusion.getByText(/finale 0%/i)).toBeInTheDocument();
+    expect(inclusion.getByRole("link", { name: /Apri il PDF/i })).toHaveAttribute(
+      "href",
+      expect.stringContaining("municipiumapp.it"),
+    );
+
+    expect(row("Costruzione di nuove scuole").getByText("4 fasi su 4 concluse")).toBeInTheDocument();
+  });
+
+  it("senza indicatori lo dice una volta, senza zeri e senza grafici vuoti", () => {
+    renderPerformance({ categories: [] });
+
+    expect(screen.getByRole("heading", { name: "Che cosa manca" })).toBeInTheDocument();
+    expect(screen.getByText("Nessuno pubblicato qui")).toBeInTheDocument();
+    expect(screen.getByText(/non valgono zero/i)).toBeInTheDocument();
+    expect(screen.queryByRole("progressbar")).toBeNull();
+    expect(screen.queryByText("0")).toBeNull();
+    expect(screen.queryByText("0%")).toBeNull();
+  });
+
+  it("non chiama assenti gli indicatori in attesa o non caricati", () => {
+    const { unmount } = renderPerformance({ categories: null, isLoading: true });
+    expect(screen.queryByText("Nessuno pubblicato qui")).toBeNull();
+    unmount();
+
+    renderPerformance({ categories: null, isError: true });
+    expect(screen.queryByText("Nessuno pubblicato qui")).toBeNull();
+    expect(screen.getByText("Al momento non disponibili qui")).toBeInTheDocument();
+  });
+
+  it("tiene distinti titolo, testo delle pagine e controllo a vista", () => {
+    renderPerformance({ categories: [] });
+
+    expect(
+      screen.getByRole("heading", { name: "6 documenti consultati" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/Controllati titolo e atto · obiettivi da estrarre/i),
+    ).toHaveLength(5);
+    expect(
+      screen.getByText(/Controllato il testo delle pagine · obiettivi estratti/i),
+    ).toBeInTheDocument();
+  });
+
+  it("mostra gli indicatori e la loro copertura quando ci sono", () => {
     renderPerformance();
 
-    expect(screen.getByText("Obiettivo")).toBeInTheDocument();
-    expect(screen.getByText("Target")).toBeInTheDocument();
-    expect(screen.getAllByText("Validazione OIV").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByText("3 obiettivi verificati")).toBeInTheDocument();
-    expect(screen.getByText("3 risultati collegati")).toBeInTheDocument();
-    expect(screen.getAllByText("Da acquisire").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByRole("heading", { name: "3 indicatori" })).toBeInTheDocument();
+    expect(screen.queryByText("Nessuno pubblicato qui")).toBeNull();
+    expect(screen.getByText("Valori da raggiungere")).toBeInTheDocument();
     expect(
       screen.getByText(/non dimostra da solo un obiettivo raggiunto/i),
-    ).toBeInTheDocument();
-  });
-
-  it("keeps metadata, indexed PDF verification and visual verification distinct", () => {
-    renderPerformance();
-
+    ).toHaveTextContent("Aggiornati il 2 settembre 2026");
     expect(
-      screen.getByRole("heading", { name: "Le fonti prima degli obiettivi" }),
-    ).toBeInTheDocument();
-    expect(screen.getAllByText("Metadati verificati")).toHaveLength(5);
-    expect(screen.getAllByText("Obiettivi da estrarre")).toHaveLength(5);
-    expect(screen.getByText("PDF indicizzato · pagine verificate")).toBeInTheDocument();
-    expect(screen.getByText("Estrazione verificata")).toBeInTheDocument();
-    expect(metricValue("Obiettivi verificati").getByText("3")).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "Primi obiettivi verificati · 2024" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", {
-        name: "Inclusione ed accessibilità dell'Amministrazione",
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/I campi mancanti restano vuoti/i)).toBeInTheDocument();
-  });
-
-  it("renders the derived phase progress without presenting it as OIV validation", () => {
-    renderPerformance();
-
-    const objective13 = screen
-      .getByRole("heading", {
-        name: "Inclusione ed accessibilità dell'Amministrazione",
-      })
-      .closest("article");
-    expect(objective13).not.toBeNull();
-    expect(within(objective13 as HTMLElement).getByText("90%")).toBeInTheDocument();
-    expect(
-      within(objective13 as HTMLElement).getByText(/Calcolo LT sui pesi di fase/i),
-    ).toBeInTheDocument();
-    expect(
-      within(objective13 as HTMLElement).getByText(/finale 0%/i),
-    ).toBeInTheDocument();
-  });
-
-  it("exposes coverage bars as accessible progress indicators", () => {
-    renderPerformance();
-
-    expect(
-      screen.getByRole("progressbar", { name: "Valore più recente" }),
+      screen.getByRole("progressbar", { name: "Con un valore" }),
     ).toHaveAttribute("aria-valuenow", "67");
     expect(
-      screen.getByRole("progressbar", { name: "Serie recente" }),
+      screen.getByRole("progressbar", { name: "Con più anni" }),
     ).toHaveAttribute("aria-valuenow", "33");
     expect(
-      screen.getByRole("progressbar", { name: "Fonte dichiarata" }),
+      screen.getByRole("progressbar", { name: "Con la fonte" }),
     ).toHaveAttribute("aria-valuenow", "67");
   });
 });
