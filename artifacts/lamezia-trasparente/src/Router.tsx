@@ -355,8 +355,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/performance"
                 component={Performance}
-                title="Performance amministrativa"
-                description="Indicatori e confronti di performance da leggere come segnali di monitoraggio, non come conclusioni automatiche."
+                title="Risultati del Comune"
+                description="I primi obiettivi del Comune verificati sulle fonti, i passaggi svolti e i documenti che mancano."
               />
               <PublicRouteWithMeta
                 path="/performance/confronta"

@@ -32,36 +32,32 @@ describe("performance 2024 process chain", () => {
     }
   });
 
-  it("renders the seven-stage chain without presenting pending stages as failures", () => {
+  it("mostra i sette passaggi senza chiamare negativo ciò che manca", () => {
     render(<PerformanceProcessChainPanel />);
 
     expect(
-      screen.getByRole("heading", {
-        name: "A che punto è il ciclo 2024",
-      }),
+      screen.getByRole("heading", { name: "A che punto è il ciclo 2024" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("list", { name: "Catena Performance 2024" })).toBeInTheDocument();
-    expect(screen.getAllByRole("listitem")).toHaveLength(7);
+    const list = screen.getByRole("list", { name: "Passaggi del ciclo 2024" });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(7);
 
-    expect(screen.getAllByText("PDF · pagina verificata")).toHaveLength(2);
-    expect(screen.getAllByText("Registro ufficiale · metadati")).toHaveLength(2);
-    expect(screen.getAllByText("Documento da acquisire")).toHaveLength(3);
-    expect(screen.getByText(/pendente non equivale a un esito negativo/i)).toBeInTheDocument();
+    expect(within(list).getAllByText(/Pagine controllate/)).toHaveLength(2);
+    expect(within(list).getAllByText(/Solo nel registro ufficiale/)).toHaveLength(2);
+    expect(within(list).getAllByText("Documento non ancora trovato")).toHaveLength(3);
+    expect(screen.getByText(/non equivale a un esito negativo/i)).toBeInTheDocument();
   });
 
-  it("shows OIV, Giunta and permanent publication as separate future documentary gates", () => {
+  it("tiene separati OIV, Giunta e pubblicazione, senza una fonte che non c’è", () => {
     render(<PerformanceProcessChainPanel />);
 
-    const list = screen.getByRole("list", { name: "Catena Performance 2024" });
-    expect(within(list).getByText("Validazione OIV della Relazione 2024")).toBeInTheDocument();
-    expect(
-      within(list).getByText("Approvazione della Relazione 2024 da parte della Giunta"),
-    ).toBeInTheDocument();
-    expect(
-      within(list).getByText("Pubblicazione permanente della Relazione 2024"),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/validazione OIV → approvazione della Giunta → pubblicazione permanente/i),
-    ).toBeInTheDocument();
+    for (const name of [
+      "Validazione OIV",
+      "Approvazione della Giunta",
+      "Pubblicazione permanente",
+    ]) {
+      const item = screen.getByRole("heading", { name }).closest("li");
+      expect(within(item as HTMLElement).queryByRole("link")).toBeNull();
+    }
+    expect(screen.getByText(/ultimi tre passaggi il 14 ottobre 2025/i)).toBeInTheDocument();
   });
 });

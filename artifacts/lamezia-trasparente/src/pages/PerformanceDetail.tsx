@@ -129,7 +129,7 @@ export function PerformanceDetail() {
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className="eyebrow text-primary">
                 <Gauge className="h-3.5 w-3.5" />
-                Performance del Comune
+                Risultati del Comune
               </span>
               {categoryName ? (
                 <Badge variant="outline">
