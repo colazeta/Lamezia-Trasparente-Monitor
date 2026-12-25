@@ -2,7 +2,7 @@ import { ArrowRight, ExternalLink, Search, X } from "lucide-react";
 import { useMemo } from "react";
 import { Redirect, useLocation, useSearch } from "wouter";
 
-import { PublicationRow } from "@/components/albo/PublicationRow";
+import { PublicationRow } from "@/components/acts/PublicationRow";
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { ALBO_PUBLIC_RUN_ITEMS } from "@/data/alboPublicRun";
@@ -21,7 +21,7 @@ import {
 import { romeDay } from "@/lib/scadenze";
 import { isServiceFragment } from "@/lib/serviceFragments";
 import "@/components/layout/civicDirectory.css";
-import "./albo.css";
+import "@/components/acts/acts.css";
 
 const STEP = 40;
 const count = new Intl.NumberFormat("it-IT");
@@ -99,7 +99,7 @@ export function Albo() {
   const filtered = Boolean(q || family || theme);
 
   return (
-    <div className="civic-wrap civic-directory albo-page">
+    <div className="civic-wrap civic-directory acts-page">
       <PageMeta
         title="Albo Pretorio di Lamezia Terme"
         description="Tutti gli atti che il Comune di Lamezia Terme pubblica all’Albo, divisi per tipo e argomento."
@@ -111,7 +111,7 @@ export function Albo() {
           Che cosa pubblica il Comune, giorno per giorno. Fa fede l’Albo
           ufficiale.
         </p>
-        <a className="albo-official" href={alboRegister.officialUrl}>
+        <a className="acts-official" href={alboRegister.officialUrl}>
           Albo ufficiale <ExternalLink aria-hidden="true" />
         </a>
       </header>
@@ -119,7 +119,7 @@ export function Albo() {
       <form
         role="search"
         aria-label="Cerca nell’Albo"
-        className="albo-search"
+        className="acts-search"
         onSubmit={(event) => event.preventDefault()}
       >
         <label>
@@ -134,7 +134,7 @@ export function Albo() {
         </label>
       </form>
 
-      <div role="group" aria-label="Tipo di atto" className="albo-kinds">
+      <div role="group" aria-label="Tipo di atto" className="acts-kinds">
         <button
           type="button"
           aria-pressed={!family}
@@ -156,7 +156,7 @@ export function Albo() {
         )}
       </div>
 
-      <div className="albo-count">
+      <div className="acts-count">
         <p role="status">
           {found.length === 1 ? "1 atto" : `${count.format(found.length)} atti`}
         </p>
@@ -181,7 +181,7 @@ export function Albo() {
 
       {days.map(([day, records]) => (
         <section key={day} aria-labelledby={`giorno-${day}`}>
-          <h2 id={`giorno-${day}`} className="albo-day">
+          <h2 id={`giorno-${day}`} className="acts-day">
             <time dateTime={day}>{dayLabel(day)}</time>
           </h2>
           <ul>
@@ -193,21 +193,21 @@ export function Albo() {
       ))}
 
       {found.length === 0 ? (
-        <p className="albo-empty">
+        <p className="acts-empty">
           Nessun atto con queste parole. Prova con un argomento, come «scuole».
         </p>
       ) : null}
       {found.length > steps * STEP ? (
         <button
           type="button"
-          className="albo-more"
+          className="acts-more"
           onClick={() => update({ mostra: String(steps + 1) }, true)}
         >
           Mostra altri atti
         </button>
       ) : null}
 
-      <details className="albo-method">
+      <details className="acts-method">
         <summary>Che cosa c’è e che cosa manca</summary>
         <p>
           Il Comune tiene gli atti in rete pochi giorni. Qui restano, anche dopo.

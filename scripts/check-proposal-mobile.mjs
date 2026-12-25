@@ -236,7 +236,7 @@ try {
   await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
   await checkLayout(collectionAlbo);
   await tap(collectionAlbo);
-  const alboRow = '.pub-row a[href^="/albo/albo-"]';
+  const alboRow = '.acts-row a[href^="/albo/albo-"]';
   await until("The Albo lists the acts by day", async () =>
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/albo" &&
       await has(alboRow));
@@ -948,10 +948,10 @@ try {
   await tap(decisionsFilter);
   await until("Only the decisions stay in the list", () => run(`
     return new URLSearchParams(location.search).get("tipo") === "deliberazioni" &&
-      [...document.querySelectorAll(".pub-row")].slice(0, 5).every(row => row.textContent.includes("Delibera"));
+      [...document.querySelectorAll(".acts-row")].slice(0, 5).every(row => row.textContent.includes("Delibera"));
   `));
   await tap(alboRow);
-  const decisionLink = '.albo-links a[href^="/delibere?q="]';
+  const decisionLink = '.acts-links a[href^="/delibere?q="]';
   await until("The act has its own screen, linked to the decision", async () =>
     /^\/albo\/albo-20\d\d-\d+$/.test(new URL(await request(`${session}/url`)).pathname) &&
       await has(decisionLink));
@@ -982,7 +982,7 @@ try {
   await request(`${session}/element/${alboField["element-6066-11e4-a52e-4f735466cecf"]}/value`, "POST", { text: query });
   await until("One act for one publication number", () => run(`
     return new URLSearchParams(location.search).get("q") === arguments[0] &&
-      document.querySelectorAll(".pub-row").length === 1;
+      document.querySelectorAll(".acts-row").length === 1;
   `, [query]));
   await tap(alboRow);
   await until("The act found opens", () => run(`

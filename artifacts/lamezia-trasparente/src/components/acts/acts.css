@@ -1,24 +1,24 @@
-/* Albo Pretorio: la lista per giorno e la scheda di un atto. */
-.albo-page {
+/* Gli atti del Comune: la lista per giorno e la schermata di un atto. */
+.acts-page {
   max-width: 62rem;
 }
-.albo-page h2 {
+.acts-page h2 {
   font: 680 1.25rem/1.25 var(--app-font-sans);
   letter-spacing: -0.03em;
 }
-.albo-page > section {
+.acts-page > section {
   margin-top: 2rem;
 }
-.albo-page :is(a, button, select, summary, input):focus-visible {
+.acts-page :is(a, button, select, summary, input):focus-visible {
   outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
 }
-.albo-page svg {
+.acts-page svg {
   flex: none;
   width: 1.125rem;
   height: 1.125rem;
 }
-:is(.albo-official, .albo-back, .albo-read a, .albo-method a) {
+:is(.acts-official, .acts-back, .acts-read a, .acts-method a) {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -26,27 +26,27 @@
   font-weight: 600;
   color: hsl(var(--primary));
 }
-:is(.albo-official, .albo-back, .albo-read a, .albo-facts a):hover {
+:is(.acts-official, .acts-back, .acts-read a, .acts-facts a):hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 /* Ricerca, tema e tipo */
-.albo-search {
+.acts-search {
   margin-top: 0.75rem;
 }
-.albo-search label {
+.acts-search label {
   position: relative;
   display: block;
 }
-.albo-search label > svg {
+.acts-search label > svg {
   position: absolute;
   top: 50%;
   left: 1rem;
   translate: 0 -50%;
   color: hsl(var(--muted-foreground));
 }
-.albo-search input {
+.acts-search input {
   width: 100%;
   min-height: 3rem;
   padding: 0 1rem 0 2.75rem;
@@ -55,7 +55,7 @@
   font-size: 1rem;
   background: hsl(var(--card));
 }
-.albo-count select {
+.acts-count select {
   min-width: 0;
   max-width: min(14rem, 42vw);
   min-height: 2.75rem;
@@ -65,7 +65,7 @@
   color: hsl(var(--foreground));
   background: hsl(var(--background));
 }
-.albo-kinds {
+.acts-kinds {
   display: flex;
   gap: 0.5rem;
   margin: 0.75rem calc(var(--civic-gutter) * -1) 0;
@@ -73,10 +73,10 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
-.albo-kinds::-webkit-scrollbar {
+.acts-kinds::-webkit-scrollbar {
   display: none;
 }
-.albo-kinds button {
+.acts-kinds button {
   flex: none;
   min-height: 2.75rem;
   padding-inline: 1.05rem;
@@ -84,11 +84,11 @@
   font-weight: 600;
   background: hsl(var(--muted));
 }
-.albo-kinds [aria-pressed="true"] {
+.acts-kinds [aria-pressed="true"] {
   color: hsl(var(--primary-foreground));
   background: hsl(var(--primary));
 }
-.albo-count {
+.acts-count {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -96,11 +96,11 @@
   margin-top: 0.75rem;
   color: hsl(var(--muted-foreground));
 }
-:is(.albo-count p, .albo-count button) {
+:is(.acts-count p, .acts-count button) {
   flex: none;
   white-space: nowrap;
 }
-.albo-count button {
+.acts-count button {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -108,22 +108,22 @@
   font-weight: 600;
   color: hsl(var(--primary));
 }
-.albo-count + section {
+.acts-count + section {
   margin-top: 0.75rem;
 }
-.albo-day {
+.acts-day {
   padding-bottom: 0.65rem;
 }
-.albo-day time {
+.acts-day time {
   display: inline-block;
 }
-.albo-day time::first-letter {
+.acts-day time::first-letter {
   text-transform: uppercase;
 }
-.albo-empty {
+.acts-empty {
   margin-top: 0.75rem;
 }
-.albo-more {
+.acts-more {
   display: block;
   width: 100%;
   min-height: 3rem;
@@ -132,21 +132,21 @@
   font-weight: 600;
   background: hsl(var(--muted));
 }
-.albo-method {
+.acts-method {
   margin-top: 2.5rem;
   border-block: 1px solid hsl(var(--border));
 }
-.albo-method summary {
+.acts-method summary {
   padding-block: 0.9rem;
   font-weight: 600;
   cursor: pointer;
 }
-.albo-method p {
+.acts-method p {
   max-width: 38rem;
   margin-bottom: 0.65rem;
   line-height: 1.5;
 }
-.albo-method div {
+.acts-method div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -155,35 +155,35 @@
 }
 
 /* La scheda di un atto */
-.albo-act {
+.acts-head {
   display: flex;
   align-items: center;
   gap: 0.9rem;
   margin-top: 0.35rem;
 }
-.albo-act .civic-title {
+.acts-head .civic-title {
   font-size: clamp(1.75rem, 3.4vw, 2.75rem);
   line-height: 1.1;
 }
-.albo-act .pub-icon {
+.acts-head .acts-icon {
   align-self: start;
   width: 3rem;
   height: 3rem;
 }
-.albo-act .pub-icon svg {
+.acts-head .acts-icon svg {
   width: 1.5rem;
   height: 1.5rem;
 }
-.albo-subject {
+.acts-subject {
   max-width: 44rem;
   margin-top: 1rem;
   font-size: 1.0625rem;
   line-height: 1.5;
 }
-.albo-facts {
+.acts-facts {
   margin-top: 1.25rem;
 }
-.albo-facts > div {
+.acts-facts > div {
   display: grid;
   grid-template-columns: 8.25rem minmax(0, 1fr);
   gap: 1rem;
@@ -191,17 +191,17 @@
   padding-block: 0.7rem;
   border-top: 1px solid hsl(var(--border));
 }
-.albo-facts dt {
+.acts-facts dt {
   color: hsl(var(--muted-foreground));
 }
-.albo-facts dd {
+.acts-facts dd {
   font-weight: 560;
   line-height: 1.4;
 }
-.albo-facts a {
+.acts-facts a {
   color: hsl(var(--primary));
 }
-.albo-read {
+.acts-read {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -209,14 +209,14 @@
   padding-block: 0.5rem;
   border-block: 1px solid hsl(var(--border));
 }
-.albo-read p {
+.acts-read p {
   padding-block: 0.5rem;
   color: hsl(var(--muted-foreground));
 }
-.albo-links {
+.acts-links {
   margin-top: 0.65rem;
 }
-.albo-links a {
+.acts-links a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -225,31 +225,82 @@
   padding-block: 0.625rem;
   border-top: 1px solid hsl(var(--border));
 }
-.albo-links :is(strong, small) {
+.acts-links :is(strong, small) {
   display: block;
   line-height: 1.4;
 }
-.albo-links small {
+.acts-links small {
   font-size: 0.875rem;
   color: hsl(var(--muted-foreground));
 }
-.albo-links a > svg {
+.acts-links a > svg {
   color: hsl(var(--primary));
 }
-.albo-page h2 + ul:not(.albo-links) {
+.acts-page h2 + ul:not(.acts-links) {
   margin-top: 0.65rem;
 }
-.albo-page .albo-day + ul {
+.acts-page .acts-day + ul {
   margin-top: 0;
 }
 
 @media (min-width: 44rem) {
-  .albo-search {
+  .acts-search {
     max-width: 40rem;
   }
-  .albo-kinds {
+  .acts-kinds {
     flex-wrap: wrap;
     margin-inline: 0;
     padding-inline: 0;
+  }
+}
+/* Una pubblicazione dell’Albo: icona del tema, argomento, atto e ufficio. */
+.acts-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+.acts-icon > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.acts-row {
+  border-top: 1px solid hsl(var(--border));
+}
+.acts-row > a {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 4rem;
+  padding-block: 0.625rem;
+}
+.acts-row > a:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.acts-row > a > span:last-child {
+  min-width: 0;
+}
+.acts-row strong,
+.acts-row small {
+  display: block;
+  line-height: 1.4;
+}
+.acts-row strong {
+  font-size: 1.0625rem;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+.acts-row small {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+}
+@media (hover: hover) {
+  .acts-row > a:hover strong {
+    color: hsl(var(--primary));
   }
 }

@@ -181,7 +181,7 @@ describe("/albo", () => {
 
   it("shows more acts on request", () => {
     renderPage(Albo);
-    const rows = () => document.querySelectorAll(".pub-row").length;
+    const rows = () => document.querySelectorAll(".acts-row").length;
     const before = rows();
     fireEvent.click(screen.getByRole("button", { name: "Mostra altri atti" }));
     expect(rows()).toBe(before * 2);
@@ -233,7 +233,7 @@ describe("/albo/:id", () => {
     );
     expect(page).not.toHaveTextContent(/scadenz|fino al/i);
     expect(
-      document.querySelectorAll(".pub-row"),
+      document.querySelectorAll(".acts-row"),
     ).toHaveLength(relatedPublications(item).length);
   });
 
@@ -258,6 +258,6 @@ describe("/albo/:id", () => {
     const item = ALBO_RECORDS.find(isPersonal)!;
     render(<AlboPublication record={item} />);
     expect(document.body).toHaveTextContent(/riguardare una persona/);
-    expect(document.querySelectorAll(".pub-row")).toHaveLength(0);
+    expect(document.querySelectorAll(".acts-row")).toHaveLength(0);
   });
 });

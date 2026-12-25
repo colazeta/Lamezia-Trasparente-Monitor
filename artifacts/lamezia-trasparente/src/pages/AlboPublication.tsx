@@ -5,7 +5,7 @@ import { Link } from "wouter";
 import {
   PublicationIcon,
   PublicationRow,
-} from "@/components/albo/PublicationRow";
+} from "@/components/acts/PublicationRow";
 import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { PageMeta } from "@/components/seo/PageMeta";
 import {
@@ -30,7 +30,7 @@ import {
   type AlboRecord,
 } from "@/lib/alboRegister";
 import "@/components/layout/civicDirectory.css";
-import "./albo.css";
+import "@/components/acts/acts.css";
 
 const longDate = (day: string) =>
   new Intl.DateTimeFormat("it-IT", {
@@ -104,29 +104,29 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
   ];
 
   return (
-    <div className="civic-wrap civic-directory albo-page">
+    <div className="civic-wrap civic-directory acts-page">
       <PageMeta
         title={`${title} · Albo ${record.number}`}
         description={`${kindName(record)} pubblicata all’Albo Pretorio di Lamezia Terme il ${longDate(record.start)}.`}
         path={publicationHref(record)}
         noIndex
       />
-      <Link className="albo-back" href="/albo/">
+      <Link className="acts-back" href="/albo/">
         <ArrowLeft aria-hidden="true" /> Albo Pretorio
       </Link>
-      <header className="albo-act">
+      <header className="acts-head">
         <PublicationIcon record={record} />
         <h1 className="civic-title">{title}</h1>
       </header>
 
-      {subject ? <p className="albo-subject">{subject}</p> : null}
+      {subject ? <p className="acts-subject">{subject}</p> : null}
       {isPersonal(record) ? (
-        <p className="albo-subject">
+        <p className="acts-subject">
           Può riguardare una persona: qui restano solo il tipo e la data.
         </p>
       ) : null}
 
-      <dl className="albo-facts">
+      <dl className="acts-facts">
         {facts.map(([label, value]) =>
           value ? (
             <div key={label}>
@@ -138,7 +138,7 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
       </dl>
 
       {isPersonal(record) ? null : (
-        <div className="albo-read">
+        <div className="acts-read">
           {official ? (
             <a href={official} target="_blank" rel="noreferrer noopener">
               Leggi l’atto sul sito del Comune{" "}
@@ -167,7 +167,7 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
       {links.length > 0 ? (
         <section aria-labelledby="albo-collegati">
           <h2 id="albo-collegati">Collegato a</h2>
-          <ul className="albo-links">
+          <ul className="acts-links">
             {links.map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>
@@ -192,7 +192,7 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
             ))}
           </ul>
           <Link
-            className="albo-back"
+            className="acts-back"
             href={`/albo/?q=${encodeURIComponent(topic.nome)}`}
           >
             Vedi tutti <ArrowRight aria-hidden="true" />

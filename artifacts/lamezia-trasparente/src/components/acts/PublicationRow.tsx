@@ -28,7 +28,7 @@ import {
   themeOf,
   type AlboRecord,
 } from "@/lib/alboRegister";
-import "./publication.css";
+import "./acts.css";
 
 const THEME_ICONS: Record<string, LucideIcon> = {
   mobilita_sicurezza: TrafficCone,
@@ -51,7 +51,7 @@ export function PublicationIcon({ record }: { record: AlboRecord }) {
       ? CalendarDays
       : (THEME_ICONS[themeOf(record) ?? ""] ?? FileText);
   return (
-    <span className="pub-icon" aria-hidden="true">
+    <span className="acts-icon" aria-hidden="true">
       <Icon />
     </span>
   );
@@ -71,7 +71,7 @@ export function PublicationRow({
   sameTopic?: boolean;
 }) {
   return (
-    <li className="pub-row">
+    <li className="acts-row">
       <Link href={publicationHref(record)}>
         <PublicationIcon record={record} />
         <span>
