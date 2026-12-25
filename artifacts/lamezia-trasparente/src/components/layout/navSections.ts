@@ -21,6 +21,7 @@ import {
   FileText,
   Gauge,
   Gavel,
+  Heart,
   Landmark,
   Layers,
   MapPinned,
@@ -443,6 +444,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "accadde oggi memoria storia ricorrenze fotografie nicastro sambiase sant’eufemia",
+      },
+      {
+        href: "/preferiti",
+        label: "Preferiti",
+        description: "Le parole, i proverbi, le poesie e le leggende che hai salvato.",
+        icon: Heart,
+        state: "available",
+        visibility: "primary",
+        keywords: "preferito salvati salvate salvare cuore segnalibri elenco personale",
       },
       {
         href: "/atlante-mobilita",

@@ -128,5 +128,7 @@
 /guida/*    /index.html    200
 /esplora    /esplora/    301
 /esplora/*    /index.html    200
+/preferiti    /preferiti/    301
+/preferiti/*    /index.html    200
 /archivio-sedute    /index.html    200
 /archivio-sedute/*    /index.html    200

@@ -6,6 +6,7 @@ import { CivicHelperProvider } from "@/components/helper/CivicHelperContext";
 import { BRANCHES, OFF_MENU } from "@/components/layout/branches";
 import {
   COUNCIL_SESSION_V0_DEMO_PATH,
+  PERSONAL_PATHS,
   PUBLIC_INDEXABLE_PATHS,
 } from "@/data/publicRoutes";
 import { Guida, SITE_SECTIONS } from "./Guida";
@@ -36,7 +37,7 @@ describe("Mappa del sito", () => {
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
     const { container, nav, links } = visit();
-    const routes = PUBLIC_INDEXABLE_PATHS.filter(
+    const routes = [...PUBLIC_INDEXABLE_PATHS, ...PERSONAL_PATHS].filter(
       (path) =>
         !["/", "/esplora", "/guida", COUNCIL_SESSION_V0_DEMO_PATH].includes(path),
     );
