@@ -210,8 +210,14 @@ describe("/albo", () => {
     const link = document.querySelector<HTMLAnchorElement>('.acts-row a[href="/albo/albo-2026-4282"]')!;
     fireEvent.click(link);
     unmount();
-    render(<AlboPublication record={item} />);
-    expect(screen.getByRole("link", { name: "Albo Pretorio" })).toHaveAttribute("href", list);
+    const detail = render(<AlboPublication record={item} />);
+    const backLink = () => screen.getByRole("link", { name: "Albo Pretorio" });
+    expect(backLink()).toHaveAttribute("href", list);
+    const related = relatedPublications(item)[0];
+    const next = detail.container.querySelector<HTMLAnchorElement>(".acts-row a")!;
+    fireEvent.click(next);
+    detail.rerender(<AlboPublication record={related} />);
+    expect(backLink()).toHaveAttribute("href", list);
   });
 
   it("suggests what to try when nothing matches", () => {

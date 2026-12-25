@@ -79,6 +79,12 @@
   transform: rotate(45deg);
   color: hsl(var(--primary));
 }
+@media (max-width: 43.99rem) {
+  .albo-register .acts-count:has(button) > span {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
 @media (min-width: 44rem) {
   .albo-search.acts-search {
     grid-template-columns: minmax(0, 1fr) 10rem minmax(12rem, 27%);

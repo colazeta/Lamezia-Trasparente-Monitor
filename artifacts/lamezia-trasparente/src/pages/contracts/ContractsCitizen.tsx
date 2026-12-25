@@ -524,6 +524,21 @@ export function Contracts() {
     searchInput.current?.focus();
   };
 
+  const unavailableNotice = (
+    <>
+      <SourceAvailabilityNotice
+        description="Al momento non possiamo verificare i dati dei contratti. La pagina non mostra valori sostitutivi. Consulta la fonte ufficiale ANAC."
+        sourceHref={BDNCP_APPALTI_URL}
+        sourceLabel="Verifica su BDNCP ANAC"
+      />
+      {hasActiveFilters && (
+        <Button variant="outline" type="button" className="min-h-11" onClick={resetFilters}>
+          Azzera filtri
+        </Button>
+      )}
+    </>
+  );
+
   return (
     <div className="civic-wrap contract-register">
       <SectionCover section="contratti" title="Contratti pubblici">
@@ -641,19 +656,13 @@ export function Contracts() {
         )}
       </div>
       {contractsUnavailable ? (
-        <>
-          <SourceAvailabilityNotice
-            description="Al momento non possiamo verificare i dati dei contratti. La pagina non mostra valori sostitutivi. Puoi consultare la fonte ufficiale di ANAC."
-            sourceHref={BDNCP_APPALTI_URL}
-            sourceLabel="Verifica su BDNCP ANAC"
+        configuredApiBaseUrl ? unavailableNotice : (
+          <ContractsPublicSnapshot
+            fallback={unavailableNotice}
+            inputRef={searchInput}
+            onReset={hasActiveFilters ? resetFilters : undefined}
           />
-          {!configuredApiBaseUrl && <ContractsPublicSnapshot />}
-          {hasActiveFilters && (
-            <Button variant="outline" type="button" onClick={resetFilters}>
-              Azzera filtri
-            </Button>
-          )}
-        </>
+        )
       ) : (
         <section
           id="contratti-elenco"

@@ -199,7 +199,12 @@ export function AlboPublication({ record }: { record: AlboRecord }) {
           <h2 id="albo-argomento">Altri atti: {topic.nome.toLowerCase()}</h2>
           <ul>
             {related.map((other) => (
-              <PublicationRow key={other.number} record={other} sameTopic />
+              <PublicationRow
+                key={other.number}
+                record={other}
+                sameTopic
+                returnSearch={search}
+              />
             ))}
           </ul>
           <Link
