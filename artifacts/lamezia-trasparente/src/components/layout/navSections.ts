@@ -130,11 +130,20 @@ const RAW_NAV_GROUPS: NavSection[] = [
         href: "/albo/",
         label: "Albo Pretorio",
         description:
-          "Archivio navigabile degli atti pubblicati dal Comune e dei relativi documenti.",
+          "Tutti gli atti pubblicati dal Comune, giorno per giorno.",
         icon: ShieldAlert,
         state: "available",
         visibility: "primary",
-        keywords: "albo pretorio pubblicazioni atti ufficiali",
+        keywords: "albo pretorio pubblicazioni atti ufficiali determine ordinanze",
+      },
+      {
+        href: "/avvisi",
+        label: "Avvisi",
+        description: "Domande, contributi e orari degli uffici comunali.",
+        icon: Megaphone,
+        state: "available",
+        visibility: "primary",
+        keywords: "avvisi comune scadenze domanda domande contributo contributi voucher trasporto scolastico affitto casa orari uffici sportello imu",
       },
       {
         href: "/atti-fondamentali",

@@ -444,6 +444,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Sezione | Concetti | Percorsi | Persistenza | Tabelle | Semantica | Limite |
 | --- | --- | --- | --- | --- | --- | --- |
 | Albo e delibere | Pubblicazione, Atto amministrativo, Documento | `/albo`, `/albo/:id`, `/delibere` | files_with_snapshot_ledger | publications, acts, source_records | local | Ogni pubblicazione vista ha un nodo nel grafo dell’Albo, con tipo, argomento e atto. Le tabelle degli atti restano un percorso da riconciliare. |
+| Avvisi | Contenuto redazionale, Fonte | `/avvisi` | editorial | — | local | Avvisi di servizio scelti dalla redazione, con date e fonti. Escono da soli quando scadono. Copertura parziale. |
 | Atti fondamentali e pareri | Atto amministrativo, Documento | `/atti-fondamentali`, `/pareri`, `/pareri/:id` | api_and_files | fundamental_acts, oversight_opinions, oversight_opinion_documents | local | La selezione editoriale non costituisce una nuova identità dell'atto. |
 | Regolamenti | Atto amministrativo, Documento, Regolamento, Versione di regolamento | `/regolamenti`, `/regolamenti/:id` | files | — | local | Testi estratti dai PDF ufficiali; il legame fra atto e articoli deriva dal confronto fra versioni consecutive. |
 | Contratti e incarichi | Procedura di affidamento, Contratto pubblico, Operatore economico | `/contratti`, `/contratti/:id`, `/incarichimetro` | api_and_files | contracts, source_records | local | La proiezione pubblica da atti non equivale a un contratto canonico o alla copertura completa ANAC. |
@@ -489,6 +490,8 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 ## Evidenze di implementazione
 
 - **Albo e delibere**: [data/public/albo/registro.json](../../data/public/albo/registro.json), [data/public/albo/latest.json](../../data/public/albo/latest.json), [data/public/albo/delibere-archive.json](../../data/public/albo/delibere-archive.json)
+
+- **Avvisi**: [artifacts/lamezia-trasparente/src/components/CivicServiceNotices.tsx](../../artifacts/lamezia-trasparente/src/components/CivicServiceNotices.tsx), [artifacts/lamezia-trasparente/src/pages/Avvisi.tsx](../../artifacts/lamezia-trasparente/src/pages/Avvisi.tsx), [docs/scadenze.md](../../docs/scadenze.md)
 
 - **Atti fondamentali e pareri**: [artifacts/lamezia-trasparente/src/pages/AttiFondamentali.tsx](../../artifacts/lamezia-trasparente/src/pages/AttiFondamentali.tsx), [artifacts/lamezia-trasparente/src/pages/PareriVigilanza.tsx](../../artifacts/lamezia-trasparente/src/pages/PareriVigilanza.tsx)
 

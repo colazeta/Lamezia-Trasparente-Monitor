@@ -3171,6 +3171,29 @@
         "staticPaths": []
       },
       {
+        "id": "/avvisi",
+        "label": "Avvisi",
+        "domain": "documents",
+        "concepts": [
+          "editorial_content",
+          "source"
+        ],
+        "storage": "editorial",
+        "semanticCoverage": "local",
+        "navigationGroup": "Atti e documenti",
+        "routes": [
+          "/avvisi"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/components/CivicServiceNotices.tsx",
+          "artifacts/lamezia-trasparente/src/pages/Avvisi.tsx",
+          "docs/scadenze.md"
+        ],
+        "note": "Avvisi di servizio scelti dalla redazione, con date e fonti. Escono da soli quando scadono. Copertura parziale.",
+        "staticPaths": []
+      },
+      {
         "id": "/atti-fondamentali",
         "label": "Atti fondamentali e pareri",
         "domain": "documents",
