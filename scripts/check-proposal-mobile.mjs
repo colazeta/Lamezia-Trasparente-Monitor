@@ -951,17 +951,16 @@ try {
       [...document.querySelectorAll(".acts-row")].slice(0, 5).every(row => row.textContent.includes("Delibera"));
   `));
   await tap(alboRow);
-  const decisionLink = '.acts-links a[href^="/delibere?q="]';
+  const decisionLink = '.acts-links a[href^="/delibere/albo-"]';
   await until("The act has its own screen, linked to the decision", async () =>
     /^\/albo\/albo-20\d\d-\d+$/.test(new URL(await request(`${session}/url`)).pathname) &&
       await has(decisionLink));
   assert.equal(await run(`return /scadenz/i.test(document.querySelector("main").innerText)`), false, "The Albo shows no deadline");
   await checkLayout(decisionLink);
   await tap(decisionLink);
-  await until("Delibere opens on the same act", () => run(`
-    return location.pathname.replace(/\\/$/, "") === "/delibere" &&
-      Boolean(new URLSearchParams(location.search).get("q")) &&
-      document.querySelector("main h1")?.textContent.toLowerCase().includes("delibere");
+  await until("The decision has its own screen, linked back to the Albo", () => run(`
+    return location.pathname.startsWith("/delibere/albo-") &&
+      Boolean(document.querySelector('.acts-links a[href^="/albo/albo-"]'));
   `));
   await request(`${session}/back`, "POST", {});
   await until("Back to the act", () => has(decisionLink));
@@ -971,6 +970,16 @@ try {
       Boolean(document.querySelector(arguments[0]));
   `, [alboRow]));
   console.log("Mobile Chrome 390px: from the Albo to one act, to its decision and back to the same filter.");
+
+  await request(`${session}/url`, "POST", { url: app + "/delibere" });
+  const latestDecision = '.acts-latest a[href^="/delibere/"]';
+  await until("Delibere opens on the latest decisions", () => run(`
+    const row = document.querySelector(arguments[0])?.getBoundingClientRect();
+    const search = document.querySelector('main input[type="search"]')?.getBoundingClientRect();
+    return Boolean(row && search) && row.bottom <= innerHeight && search.top > row.bottom;
+  `, [latestDecision]));
+  await checkLayout(latestDecision);
+  console.log("Mobile Chrome 390px: the latest decision is in the first screen of Delibere, the search comes after.");
 
   const alboSearch = 'input[aria-label="Cerca atti Albo"]';
   await request(`${session}/url`, "POST", { url: app + "/albo/" });

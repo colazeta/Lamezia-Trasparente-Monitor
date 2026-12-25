@@ -192,12 +192,11 @@ export function publicationLinks(record: AlboRecord) {
       label: "Il contratto",
       detail: `CIG ${record.cig}`,
     });
-  const organ = /^delibera-(giunta|consiglio)$/.exec(record.kind)?.[1];
-  if (organ && record.act)
+  if (familyOf(record) === "deliberazioni")
     links.push({
-      href: `/delibere?q=${record.act.number}&organo=${organ}&anno=${record.act.date.slice(0, 4)}`,
-      label: "Nell’archivio delle delibere",
-      detail: `${kindName(record)} n. ${record.act.number}`,
+      href: `/delibere/${publicationId(record.number)}`,
+      label: "La delibera",
+      detail: "Norme, seduta e decisioni sullo stesso tema",
     });
   if (familyOf(record) === "convocazioni_istituzionali")
     links.push({
