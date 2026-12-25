@@ -112,7 +112,7 @@ describe("Programma del sindaco", () => {
     const page = visit("?proposta=murone-2025-19-04");
     expect(page.getByRole("link", { name: /Giunta 176/ })).toHaveAttribute(
       "href",
-      "/delibere?q=albo-2026-2038",
+      "/delibere/albo-2026-2038",
     );
     expect(
       page.getByText(/Resta da verificare la piena operatività/),

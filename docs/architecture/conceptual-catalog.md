@@ -443,7 +443,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 
 | Sezione | Concetti | Percorsi | Persistenza | Tabelle | Semantica | Limite |
 | --- | --- | --- | --- | --- | --- | --- |
-| Albo e delibere | Pubblicazione, Atto amministrativo, Documento | `/albo`, `/albo/:id`, `/delibere` | files_with_snapshot_ledger | publications, acts, source_records | local | Ogni pubblicazione vista ha un nodo nel grafo dell’Albo, con tipo, argomento e atto. Le tabelle degli atti restano un percorso da riconciliare. |
+| Albo e delibere | Pubblicazione, Atto amministrativo, Documento | `/albo`, `/albo/:id`, `/delibere`, `/delibere/:id` | files_with_snapshot_ledger | publications, acts, source_records | local | Ogni pubblicazione vista ha un nodo nel grafo dell’Albo, con tipo, argomento e atto. Le tabelle degli atti restano un percorso da riconciliare. |
 | Avvisi | Contenuto redazionale, Fonte | `/avvisi` | editorial | — | local | Avvisi di servizio scelti dalla redazione, con date e fonti. Escono da soli quando scadono. Copertura parziale. |
 | Atti fondamentali e pareri | Atto amministrativo, Documento | `/atti-fondamentali`, `/pareri`, `/pareri/:id` | api_and_files | fundamental_acts, oversight_opinions, oversight_opinion_documents | local | La selezione editoriale non costituisce una nuova identità dell'atto. |
 | Regolamenti | Atto amministrativo, Documento, Regolamento, Versione di regolamento | `/regolamenti`, `/regolamenti/:id` | files | — | local | Testi estratti dai PDF ufficiali; il legame fra atto e articoli deriva dal confronto fra versioni consecutive. |

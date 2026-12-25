@@ -149,7 +149,7 @@ function publications(snapshot: CivicPublicSnapshot): CivicInput[] {
       kind: "delibera",
       body,
       date: item.actDate ?? item.publicationStart,
-      href: "/delibere?q=" + encodeURIComponent(item.publicId),
+      href: "/delibere/" + encodeURIComponent(item.publicId),
       ...description(item.subject, "Delibera " + number, visible, item.themeId),
       // Only the reader can check the current publication window at click time.
       sources: [
