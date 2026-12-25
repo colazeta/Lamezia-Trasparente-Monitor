@@ -2,6 +2,11 @@
 .explore {
   padding-block: 1.25rem 1.5rem;
 }
+/* 100vw comprende la barra di scorrimento del computer. */
+.explore,
+.branch-head {
+  overflow-x: clip;
+}
 .explore h2 {
   font: 680 1.375rem/1.25 var(--app-font-sans);
   letter-spacing: -0.035em;

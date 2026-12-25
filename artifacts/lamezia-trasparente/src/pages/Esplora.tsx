@@ -102,28 +102,30 @@ export function Esplora() {
     window.history.replaceState(window.history.state, "", url);
   }
   return (
-    <div className="civic-wrap explore">
-      <PageMeta
-        title="Esplora — a Lumera"
-        description="Decisioni, spesa, chi governa, mappe, tradizioni, legalità e dati di Lamezia Terme: sette raccolte con tutte le sezioni del sito."
-        path="/esplora"
-      />
-      <h1 className="civic-title">Esplora</h1>
-      {wide ? (
-        <Shelf index={index} open={open} />
-      ) : (
-        <Carousel index={index} open={open} />
-      )}
-      <nav className="explore-more" aria-label="Tutto il sito">
-        <Link href="/guida">
-          <MapIcon size={19} aria-hidden="true" />
-          Mappa del sito
-        </Link>
-        <Link href={PROJECT.href}>
-          <Info size={19} aria-hidden="true" />
-          {PROJECT.label}
-        </Link>
-      </nav>
+    <div className="explore">
+      <div className="civic-wrap">
+        <PageMeta
+          title="Esplora — a Lumera"
+          description="Decisioni, spesa, chi governa, mappe, tradizioni, legalità e dati di Lamezia Terme: sette raccolte con tutte le sezioni del sito."
+          path="/esplora"
+        />
+        <h1 className="civic-title">Esplora</h1>
+        {wide ? (
+          <Shelf index={index} open={open} />
+        ) : (
+          <Carousel index={index} open={open} />
+        )}
+        <nav className="explore-more" aria-label="Tutto il sito">
+          <Link href="/guida">
+            <MapIcon size={19} aria-hidden="true" />
+            Mappa del sito
+          </Link>
+          <Link href={PROJECT.href}>
+            <Info size={19} aria-hidden="true" />
+            {PROJECT.label}
+          </Link>
+        </nav>
+      </div>
     </div>
   );
 }
