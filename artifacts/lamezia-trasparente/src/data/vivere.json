@@ -1598,6 +1598,19 @@
       "end": "2026-12-29T19:30"
     },
     {
+      "id": "91c3f0bc9c214122",
+      "title": "Perdutamente",
+      "category": "Teatro",
+      "place": "grandinetti",
+      "start": "2026-12-29T18:45",
+      "cost": "unknown",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/perdutamente-738937"
+      ],
+      "end": "2026-12-29T19:45",
+      "checked": "2026-12-25"
+    },
+    {
       "id": "a156a53bde36e169",
       "title": "Ryuichi Sakamoto | Opus",
       "category": "Cinema",
