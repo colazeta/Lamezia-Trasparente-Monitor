@@ -27,6 +27,7 @@ vi.mock("@/hooks/useCanonicalCivicSnapshot", async () => {
   };
 });
 
+import { ALBO_RECORDS } from "@/lib/alboRegister";
 import { delibereRecenti } from "@/data/delibereRecenti";
 import {
   DELIBERE_ARCHIVE_ITEMS,
@@ -701,6 +702,26 @@ describe("archivio pubblico delle delibere", () => {
       publicId: "citation-copy",
     };
     expect(mergeDelibere([], [], [duplicate, ...initial])).toEqual(initial);
+  });
+
+  it("ha ogni delibera vista all’Albo, con l’argomento quando manca una sintesi", () => {
+    const all = mergeDelibere(DELIBERE_ARCHIVE_ITEMS, [], delibereRecenti);
+    const known = new Set(
+      all.map((r) => [r.organ, r.actNumber, r.actDate?.slice(0, 4)].join("/")),
+    );
+    const albo = ALBO_RECORDS.filter((r) => r.act && /^delibera-/.test(r.kind));
+    expect(albo.length).toBeGreaterThan(100);
+    for (const { kind, act } of albo)
+      expect(known).toContain(
+        [kind.slice(9), act!.number, act!.date.slice(0, 4)].join("/"),
+      );
+    const added = all.find((r) => r.publicId === "albo-2026-4290");
+    expect(added).toMatchObject({
+      actNumber: "330",
+      subject: "Eventi e manifestazioni",
+      themeId: "cultura_sport_turismo",
+      publicVisibility: "metadata_only",
+    });
   });
 
   it("distingue il registro dei provvedimenti dall’Albo e dalle citazioni", () => {

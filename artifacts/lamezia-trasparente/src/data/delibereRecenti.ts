@@ -1,4 +1,13 @@
 import index from "../../../../data/public/albo/delibere-jcitygov.json";
+import {
+  ALBO_RECORDS,
+  alboRegister,
+  findPublication,
+  officialRecordHref,
+  publicationId,
+  themeName,
+  topicOf,
+} from "../lib/alboRegister";
 import type { DeliberaListItem } from "@/lib/delibereView";
 
 export const ALBO_DELIBERE_URL = index.officialUrl;
@@ -298,7 +307,46 @@ function base(
   };
 }
 
+/** Senza una sintesi controllata resta l’argomento del registro dell’Albo. */
+function fromRegister(id: string): readonly [string, Theme | null] {
+  const record = findPublication(id);
+  const topic = record && topicOf(record);
+  const theme = themeName(topic?.tema);
+  return [
+    topic?.nome ?? "Oggetto non riprodotto",
+    topic && theme ? [topic.tema, theme] : null,
+  ];
+}
+
+/** Ogni delibera vista all’Albo, anche se nessuno l’ha ancora riassunta. */
+const indexed = new Set(index.records.map((r) => r.registration));
+const fromAlbo = ALBO_RECORDS.flatMap((r): DeliberaListItem[] => {
+  const organ = /^delibera-(giunta|consiglio)$/.exec(r.kind)?.[1] as
+    | "giunta"
+    | "consiglio"
+    | undefined;
+  if (!organ || !r.act || indexed.has(r.number)) return [];
+  const id = publicationId(r.number);
+  return [
+    {
+      ...base(id, organ, ...fromRegister(id)),
+      origin: "jcitygov",
+      actNumber: r.act.number,
+      actDate: r.act.date,
+      publicationNumber: r.number,
+      publicationStart: r.start,
+      publicationEnd: r.end,
+      sourceUrl: officialRecordHref(r),
+      verificationStatus: "official_source_acquired",
+      lastObservedAt:
+        r.source === "jcitygov" ? alboRegister.observedAt.slice(0, 10) : null,
+      publicVisibility: "metadata_only",
+    },
+  ];
+});
+
 export const delibereRecenti: DeliberaListItem[] = [
+  ...fromAlbo,
   ...index.records.map((r): DeliberaListItem => {
     if (r.organ !== "giunta" && r.organ !== "consiglio")
       throw new Error("Organo sconosciuto");
@@ -307,12 +355,9 @@ export const delibereRecenti: DeliberaListItem[] = [
     const copy =
       r.organ === "giunta" && entry?.number === r.number ? entry : null;
     return {
-      ...base(
-        id,
-        r.organ,
-        copy?.title ?? "Oggetto non riprodotto",
-        copy?.theme,
-      ),
+      ...(copy
+        ? base(id, r.organ, copy.title, copy.theme)
+        : base(id, r.organ, ...fromRegister(id))),
       origin: "jcitygov",
       actNumber: r.number,
       actDate: r.actDate,

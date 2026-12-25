@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { ArrowDown, ArrowUp, CalendarClock, ExternalLink } from "lucide-react";
 import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { isCurrent, romeDay } from "@/lib/scadenze";
+import { isServiceFragment, SERVICE_FRAGMENT_IDS } from "@/lib/serviceFragments";
+import "./civicServiceNotices.css";
 
 const CHECKED_DATE = "2026-12-06";
 const DEADLINE_DATE = "2026-12-16";
@@ -46,25 +48,12 @@ const HOUSING_UPDATE_DATE = "2026-12-15";
 // Editorial visibility only: the Comune does not announce a deadline here.
 const HOUSING_FEATURE_END = "2027-01-31";
 const HOUSING_NOTICE = "https://www.comune.lamezia-terme.cz.it/it/news/avviso-pubblico-una-casa-per-tutti-2097235?type=3";
-const SERVICE_FRAGMENT_IDS = {
-  housing: "una-casa-per-tutti",
-  card: "civic-service-notice",
-  voucher: "voucher-trasporto-scolastico",
-  tax: "rottamazione-quinquies",
-  imu: "saldo-imu-2026",
-  salvatore: "viabilita-via-ss-salvatore",
-  holiday: "natale-insieme-proposte",
-  offices: "orari-uffici-natale-2026",
-  aep: "contributi-attivita-ottobre-2024",
-} as const;
-const allowedServiceFragments = new Set<string>(Object.values(SERVICE_FRAGMENT_IDS));
-
 const sourceClass =
   "inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 function CartaDedicataNotice() {
   return (
-    <section aria-labelledby="civic-service-notice" className="albo-notice">
+    <section aria-labelledby="civic-service-notice" className="service-notice">
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
       <h2 id={SERVICE_FRAGMENT_IDS.card} className="mt-2 text-lg font-bold text-foreground">
         Carta Dedicata a te: primo acquisto entro il 16 dicembre
@@ -97,7 +86,7 @@ function SchoolTransportVoucherNotice() {
     <section
       id={SERVICE_FRAGMENT_IDS.voucher}
       aria-labelledby="voucher-trasporto-scolastico-title"
-      className="albo-notice"
+      className="service-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
       <h2 id="voucher-trasporto-scolastico-title" className="mt-2 text-lg font-bold text-foreground">
@@ -137,7 +126,7 @@ function SchoolTransportVoucherNotice() {
 
 function ImuBalanceNotice() {
   return (
-    <section id={SERVICE_FRAGMENT_IDS.imu} aria-labelledby="saldo-imu-2026-title" className="albo-notice">
+    <section id={SERVICE_FRAGMENT_IDS.imu} aria-labelledby="saldo-imu-2026-title" className="service-notice">
       <p className="eyebrow text-primary">Scadenza tributaria</p>
       <h2 id="saldo-imu-2026-title" className="mt-2 text-lg font-bold text-foreground">
         Saldo IMU 2026: 16 dicembre
@@ -158,7 +147,7 @@ function ImuBalanceNotice() {
 
 function StreetTrafficNotice() {
   return (
-    <section id={SERVICE_FRAGMENT_IDS.salvatore} aria-labelledby="viabilita-via-ss-salvatore-title" className="albo-notice">
+    <section id={SERVICE_FRAGMENT_IDS.salvatore} aria-labelledby="viabilita-via-ss-salvatore-title" className="service-notice">
       <p className="eyebrow text-primary">Viabilità temporanea · ordinanza comunale</p>
       <h2 id="viabilita-via-ss-salvatore-title" className="mt-2 text-lg font-bold text-foreground">
         Via SS. Salvatore e via Trento: divieti del 15 e 16 dicembre
@@ -194,7 +183,7 @@ function RottamazioneNotice() {
     <section
       id={SERVICE_FRAGMENT_IDS.tax}
       aria-labelledby="rottamazione-quinquies-title"
-      className="albo-notice"
+      className="service-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
       <h2 id="rottamazione-quinquies-title" className="mt-2 text-lg font-bold text-foreground">
@@ -228,7 +217,7 @@ function HolidayProposalsNotice() {
     <section
       id={SERVICE_FRAGMENT_IDS.holiday}
       aria-labelledby="natale-insieme-proposte-title"
-      className="albo-notice"
+      className="service-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
       <h2 id="natale-insieme-proposte-title" className="mt-2 text-lg font-bold text-foreground">
@@ -256,7 +245,7 @@ function HolidayOfficeHoursNotice() {
     <section
       id={SERVICE_FRAGMENT_IDS.offices}
       aria-labelledby="orari-uffici-natale-2026-title"
-      className="albo-notice"
+      className="service-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · sito del Comune</p>
       <h2 id="orari-uffici-natale-2026-title" className="mt-2 text-lg font-bold text-foreground">
@@ -288,7 +277,7 @@ function BusinessDamageContributionNotice() {
     <section
       id={SERVICE_FRAGMENT_IDS.aep}
       aria-labelledby="contributi-attivita-ottobre-2024-title"
-      className="albo-notice"
+      className="service-notice"
     >
       <p className="eyebrow text-primary">Avviso di servizio · Comune e Regione</p>
       <h2 id="contributi-attivita-ottobre-2024-title" className="mt-2 text-lg font-bold text-foreground">
@@ -324,7 +313,7 @@ function BusinessDamageContributionNotice() {
 // window. The end of an office-hours notice is not an application deadline.
 function HousingRentUpdate() {
   return (
-    <section id={SERVICE_FRAGMENT_IDS.housing} aria-labelledby="housing-rent-title" className="albo-notice">
+    <section id={SERVICE_FRAGMENT_IDS.housing} aria-labelledby="housing-rent-title" className="service-notice">
       <p className="eyebrow text-primary">Aggiornamento del Comune · <time dateTime={HOUSING_UPDATE_DATE}>15 dicembre 2026</time></p>
       <h2 id="housing-rent-title" className="mt-2 text-lg font-bold text-foreground">
         Una Casa per Tutti: prime mensilità del contributo affitto
@@ -420,14 +409,11 @@ const services = [
   },
 ] as const;
 
-function visibleServices(now: Date) {
+export function visibleServices(now: Date) {
   return services.filter(({ start, end }) => isCurrent({ from: start, until: end }, now));
 }
 
-export function CivicServiceAgenda({
-  now = new Date(),
-  compact = false,
-}: { now?: Date; compact?: boolean } = {}) {
+export function CivicServiceAgenda({ now = new Date() }: { now?: Date } = {}) {
   const today = romeDay(now);
   const nextOfficeDay = OFFICE_HOLIDAY_DAYS.find(({ date }) => date >= today);
   const visible = visibleServices(now)
@@ -443,46 +429,31 @@ export function CivicServiceAgenda({
     })
     .sort((a, b) => (a.agendaDate ?? "9999").localeCompare(b.agendaDate ?? "9999"));
   if (!visible.length) return null;
-  function entries(items: typeof visible) {
-    return (
+  return (
+    <nav className="service-agenda" aria-labelledby="service-agenda-title">
+      <h2 id="service-agenda-title" tabIndex={-1}>
+        Date utili
+      </h2>
       <ul>
-        {items.map(({ key, title, action, end }) => (
+        {visible.map(({ key, title, action, end }) => (
           <li key={key}>
             <a href={`#${SERVICE_FRAGMENT_IDS[key]}`}>
               {key === "offices" || key === "salvatore" || key === "housing" ? (
-                <span className="albo-agenda-hours">
+                <span className="service-agenda-hours">
                   <CalendarClock aria-hidden="true" size={27} />
                 </span>
               ) : (
                 <CivicDateStamp value={end} tone="brand" compact />
               )}
               <span>
-                <span className="albo-agenda-name">{title}</span>
-                <span className="albo-agenda-action">{action}</span>
+                <span className="service-agenda-name">{title}</span>
+                <span className="service-agenda-action">{action}</span>
               </span>
               <ArrowDown size={16} aria-hidden="true" />
             </a>
           </li>
         ))}
       </ul>
-    );
-  }
-  return (
-    <nav className="albo-agenda" aria-labelledby="albo-agenda-title">
-      <h2 id="albo-agenda-title" tabIndex={-1}>
-        Scadenze e avvisi di servizio
-      </h2>
-      {compact && visible.length > 1 ? (
-        <>
-          {entries(visible.slice(0, 1))}
-          <details className="albo-context">
-            <summary>Tutti gli avvisi ({visible.length})</summary>
-            {entries(visible.slice(1))}
-          </details>
-        </>
-      ) : (
-        entries(visible)
-      )}
     </nav>
   );
 }
@@ -491,10 +462,10 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
   const visible = visibleServices(now);
 
   useEffect(() => {
-    // A cold /albo link can resolve its fragment before this lazy route mounts.
+    // A cold /avvisi link can resolve its fragment before this lazy route mounts.
     // Only reapply service fragments whose dated card is actually present.
     const id = window.location.hash.slice(1);
-    if (!allowedServiceFragments.has(id)) return;
+    if (!isServiceFragment(id)) return;
     const frame = window.requestAnimationFrame(() => {
       if (window.location.hash === `#${id}`) {
         document.getElementById(id)?.scrollIntoView({ block: "start" });
@@ -505,14 +476,14 @@ export function CivicServiceNotices({ now = new Date() }: { now?: Date } = {}) {
 
   if (!visible.length) return null;
   return (
-    <div className="albo-notices">
-      <div className="albo-notice-nav">
-        <p>Avvisi di servizio</p>
-        <a href="#albo-agenda-title">
+    <div className="service-notices">
+      <div className="service-nav">
+        <p>Nel dettaglio</p>
+        <a href="#service-agenda-title">
           <ArrowUp size={16} aria-hidden="true" /> Torna alle date
         </a>
       </div>
-      <div className="albo-notices-list">
+      <div className="service-list">
         {visible.map(({ key, Content }) => <Content key={key} />)}
       </div>
     </div>

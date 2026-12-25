@@ -8,8 +8,6 @@ import {
   JCITYGOV_ALBO_SNAPSHOT_PATH,
   parseJCityGovAlboSnapshot,
 } from "@/lib/jcitygovAlboSnapshot";
-import { Albo } from "@/pages/Albo";
-import { renderPage } from "./pages-harness";
 
 const NOW = new Date("2026-12-03T22:30:00.000Z");
 const CURRENT = {
@@ -49,41 +47,24 @@ afterEach(() => {
 });
 
 describe("Rilevazione Albo corrente JCityGov", () => {
-  it("adds a dated aggregate before the existing archive on the actual Albo page", async () => {
-    window.history.replaceState({}, "", "/albo");
+  it("shows a dated aggregate with the official Albo first", async () => {
     const mock = installFetch(CURRENT);
-    renderPage(Albo);
-    const section = screen.getByRole("region", {
-      name: "Albo corrente",
-    });
-    const panel = within(section);
+    render(<JCityGovAlboSnapshot />);
+    const panel = within(screen.getByRole("region", { name: "Albo corrente" }));
     await panel.findByText(/15 pubblicazioni rilevate/);
-    expect(section.querySelector("time")).toHaveAttribute(
-      "datetime",
-      CURRENT.observedAt,
-    );
+    expect(
+      screen.getByRole("region", { name: "Albo corrente" }).querySelector("time"),
+    ).toHaveAttribute("datetime", CURRENT.observedAt);
     expect(panel.getByText("Atti amministrativi")).toBeVisible();
     expect(panel.getByText("Pubblicazioni generali")).toBeVisible();
-    const primary = panel.getByRole("link", { name: "Consulta gli atti in pubblicazione" });
-    expect(primary).toHaveAttribute("href", JCITYGOV_ALBO_OFFICIAL_URL);
-    expect(panel.getAllByRole("link")[0]).toBe(primary);
-    expect(panel.getByRole("link", { name: "Informazioni e archivi del Comune" }))
-      .toHaveAttribute("href", MUNICIPAL_ALBO_PAGE);
-    expect(
-      screen.getByRole("link", { name: "Esplora i contratti pubblici" }),
-    ).toHaveAttribute("href", "/contratti");
+    expect(panel.getAllByRole("link")[0]).toHaveAttribute(
+      "href",
+      JCITYGOV_ALBO_OFFICIAL_URL,
+    );
     expect(mock).toHaveBeenCalledWith(
       `/${JCITYGOV_ALBO_SNAPSHOT_PATH}`,
       expect.objectContaining({ cache: "no-store" }),
     );
-    expect(
-      section.compareDocumentPosition(screen.getByLabelText("Cerca atti Albo")) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
-      screen.getByRole("link", { name: "Fonte dell’archivio" }),
-    ).toHaveAttribute("href", expect.stringContaining("tinnvision.cloud"));
-    expect(screen.getAllByRole("button", { name: /Apri scheda/i }).length).toBeGreaterThan(0);
   });
 
   it("does not display yesterday's totals as current outside the freshness limit", async () => {

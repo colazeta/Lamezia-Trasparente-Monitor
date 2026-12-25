@@ -280,6 +280,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Appuntamenti culturali e tempo libero, con luoghi, orari e fonti pubbliche. Copertura parziale.",
   },
   {
+    path: "/avvisi",
+    rationale: "Avvisi di servizio del Comune con date, moduli e fonti. Selezione parziale, visibile finché vale.",
+  },
+  {
     path: "/natale",
     rationale: "Tradizioni natalizie lametine con fonti giornalistiche locali. Raccolta parziale.",
   },

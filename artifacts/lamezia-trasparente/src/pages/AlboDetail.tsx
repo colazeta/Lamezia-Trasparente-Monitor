@@ -51,6 +51,8 @@ import {
   EmptyDescription,
 } from "@/components/ui/empty";
 import { AlboLink } from "@/components/AlboLink";
+import { findPublication } from "@/lib/alboRegister";
+import { AlboPublication } from "@/pages/AlboPublication";
 import { MacrotemaBadge } from "@/lib/macrotema";
 import {
   alboExtractionText,
@@ -133,9 +135,19 @@ function ProfileField({
   );
 }
 
+/** Gli atti del registro hanno la loro scheda; gli altri passano dall’API. */
 export function AlboDetail() {
   const [, params] = useRoute("/albo/:id");
   const routeId = params?.id?.trim() ?? "";
+  const record = findPublication(routeId);
+  return record ? (
+    <AlboPublication record={record} />
+  ) : (
+    <ApiPublication routeId={routeId} />
+  );
+}
+
+function ApiPublication({ routeId }: { routeId: string }) {
   const id: number | string = /^\d+$/u.test(routeId)
     ? Number(routeId)
     : routeId;

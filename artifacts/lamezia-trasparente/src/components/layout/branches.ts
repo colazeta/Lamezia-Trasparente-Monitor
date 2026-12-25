@@ -38,6 +38,7 @@ function branch(slug: string, label: string, entries: readonly Entry[]): Branch 
 
 export const TODAY = branch("oggi", "Oggi", [
   ["/vivere-lamezia", "Vivere Lamezia", "Eventi, mostre e spettacoli in città"],
+  ["/avvisi", "Avvisi", "Domande, contributi e orari degli uffici comunali"],
   [
     "/stagioni",
     "Che tempo fa di solito",

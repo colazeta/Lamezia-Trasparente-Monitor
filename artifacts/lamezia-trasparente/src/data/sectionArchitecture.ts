@@ -162,6 +162,7 @@ const titleOverrides: Partial<Record<PublicPath, string>> = {
   "/atlante-territoriale": "Atlante territoriale",
   "/atlante-elettorale": "Atlante elettorale",
   "/vivere-lamezia": "Vivere Lamezia",
+  "/avvisi": "Avvisi",
   "/cronaca": "Cronaca di Lamezia",
   "/natale": "Natale lametino",
   "/stagioni": "Che tempo fa di solito",
@@ -741,6 +742,7 @@ function groupFor(path: PublicPath) {
     return GROUPS.works;
   }
   if (path === "/vivere-lamezia") return GROUPS.places;
+  if (path === "/avvisi") return GROUPS.decide;
   if (path === "/cronaca") return GROUPS.memory;
   if (path === "/natale") return GROUPS.places;
   if (path === "/stagioni") return GROUPS.places;
@@ -799,6 +801,7 @@ function readinessFor(path: PublicPath): SectionLaunchReadiness {
 
 function filtersFor(group: string, path: PublicPath) {
   if (path === "/vivere-lamezia") return ["Data", "Categoria", "Zona", "Ingresso"];
+  if (path === "/avvisi") return ["Data", "Servizio"];
   if (path === "/cronaca") return ["Periodo", "Famiglia", "Tipologia", "Fonte"];
   if (path === "/natale") return ["Giorno", "Piatto", "Canto"];
   if (path === "/stagioni") return ["Settimana", "Stagione", "Anno"];
@@ -833,6 +836,7 @@ function relatedFor(path: PublicPath) {
     "/proposte-civiche": ["/segnalazioni", "/accesso-civico", "/metodologia"],
     "/presidi": ["/monitoraggio", "/legalita", "/accesso-civico"],
     "/monitoraggio": ["/segnalazioni", "/accesso-civico", "/criticita-pubbliche"],
+    "/avvisi": ["/albo/", "/accesso-civico", "/fonti-dati"],
     "/natale": ["/vocabolario", "/poesie", "/vivere-lamezia", "/calendario-civico"],
     "/stagioni": ["/opendata", "/calendario-civico", "/natale"],
     "/vivere-lamezia": ["/atlante-territoriale", "/calendario-civico"],
