@@ -11,6 +11,7 @@
 Restano disponibili le [analisi per zona OMI](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&modo=0) e i collegamenti già condivisi come [corso Giovanni Nicotera](https://lamezia-trasparente.pages.dev/atlante-territoriale/?tema=casa&scala=vie&via=CORSO+GIOVANNI+NICOTERA). La scelta delle diverse geografie non compare più nel percorso principale.
 
 - [Strade e sezioni, criteri di abbinamento e verifiche](MICRO.md) e [fogli catastali](FOGLI.md).
+- [Annunci e servizi, campione e metodo](ANNUNCI.md).
 - [Dove trovare gli annunci per via](STRADE.md), [canone concordato](ACCORDO.md) e [limiti della precisione geografica](PRECISIONE.md).
 
 ## Come leggere la prima edizione
