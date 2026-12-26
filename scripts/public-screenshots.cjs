@@ -58,14 +58,27 @@ async function capture(browser,path,pattern) {
     } finally { await page.close(); }
   }
   console.log(path,JSON.stringify(item.results));
+  if(!homeOnly) fs.writeFileSync('captures/report.json',JSON.stringify(report,null,2));
 }
 async function run(){
-  const browser = await require('playwright').chromium.launch();
+  const browser = await require('playwright').chromium.launch({channel:'chrome'});
   try {
     await capture(browser,'/','/');
     if (!homeOnly) {
-      for (const path of fixed) if (path !== '/') await capture(browser,path,path);
+      const queue = fixed.filter(path=>path!=='/');
+      async function worker(){
+        while(queue.length) {
+          const path = queue.shift();
+          await capture(browser,path,path);
+        }
+      }
+      await Promise.all([worker(),worker()]);
       for (const pattern of templates) {
+        // The retired /bandi/:slug alias redirects to /contratti even without a live listing.
+        if(pattern==='/bandi/:slug' && ![...links].some(p=>matches(pattern,p))) {
+          await capture(browser,'/bandi/archivio',pattern);
+          continue;
+        }
         const sample = [...links].filter(p=>matches(pattern,p)).sort();
         if (!sample.length) report.missing.push(pattern);
         for (const path of pattern==='/esplora/:ramo'?sample:sample.slice(0,1))
