@@ -1113,7 +1113,14 @@ describe("councilSessionV0", () => {
       publicationNumber: "2026/4276",
       documentSha256: "7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2",
     });
-    expect(last?.contextResearch.articles).toHaveLength(2);
+    expect(last?.contextResearch.articles).toHaveLength(3);
+    expect(last?.agenda.value?.[2]).toMatch(/81741.*via delle Nazioni/);
+    expect(last?.contextResearch.articles.find((article) => article.url.endsWith("/71092/"))).toMatchObject({
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-25T18:55:00+01:00",
+      relationship: "agenda_item",
+    });
+    expect(first?.contextResearch.articles.some((article) => article.url.endsWith("/71092/"))).toBe(false);
 
     for (const session of [first, last]) {
       expect(session?.kind).toBe("council");
