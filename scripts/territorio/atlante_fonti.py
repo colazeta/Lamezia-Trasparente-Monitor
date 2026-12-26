@@ -400,12 +400,15 @@ def refresh(key, cache=None):
     old = json.loads(path.read_text()) if path.exists() else {}
     data = json.loads(json.dumps(BUILD[key](get), allow_nan=False))
     validate(key, data, old.get("data"))
-    if old.get("data") == data:
+    metadata = edifici_mim.provenance() if key == "barriere" else None
+    if old.get("data") == data and (metadata is None or old.get("method") == metadata):
         print(key, "invariato")
         return
     snapshot = dict(
         code=CODE, acquired=date.today().isoformat(), sources=sources, data=data
     )
+    if metadata is not None:
+        snapshot["method"] = metadata
     with tempfile.NamedTemporaryFile("w", dir=OUT, delete=False) as t:
         json.dump(
             snapshot, t, ensure_ascii=False, separators=(",", ":"), allow_nan=False

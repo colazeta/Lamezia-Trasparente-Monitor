@@ -28,6 +28,18 @@ DIGEST = {
 }
 
 
+def provenance():
+    return {
+        "publisher": "Ministero dell’Istruzione e del Merito",
+        "edition": "2025-08-06",
+        "unit": "Edificio scolastico statale distinto per CODICEEDIFICIO",
+        "municipalityField": "CODICECOMUNE (ISTAT)",
+        "responseField": FIELD,
+        "crossCheck": "https://huggingface.co/datasets/diatribe00/italian-schools-opendata/tree/41af6cccbffb7531216d4bcd862d06df8558cfbf/data/edifici",
+        "limit": "Gli accorgimenti dichiarati non certificano la piena accessibilità. Non definito non equivale ad assente.",
+    }
+
+
 def fetch(key):
     return fonti_atlante.verified(
         "MIM " + key, URL[key], COPIES[key], DIGEST[key], csv=True
