@@ -363,6 +363,9 @@ export function Raccolta() {
               Archivio
             </Link>
             <h1>{label}</h1>
+            {slug === OBSERVATORY.slug && (
+              <p>Ricerche e verifiche su Lamezia Terme, con dati, fonti e metodi.</p>
+            )}
           </div>
           {ANIMATED.has(slug) ? (
             <Suspense fallback={<div className="home-scene" />}>

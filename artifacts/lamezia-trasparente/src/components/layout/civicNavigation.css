@@ -100,6 +100,7 @@
   .civic-nav-tools { gap: 0; }
   .civic-nav-tools button:first-child { font-size: .875rem; gap: .28rem; border: none; margin: 0; padding: 0; }
   .civic-nav-tools button:last-child { display: inline-flex; }
+  .civic-nav-tools .civic-participate { margin-left: .4rem; }
 }
 @media (max-width: 22.49rem) {
   .civic-topbar { width: calc(100% - 1rem); }

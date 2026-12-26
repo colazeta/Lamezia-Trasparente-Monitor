@@ -225,7 +225,7 @@ export const OPEN_DATA_DATASET_REGISTRY: readonly OpenDataThemeDataset[] = [
     familyId: "resident-population",
     familyLabel: "Popolazione residente",
     sourceId: "istat",
-    formats: ["JSON", "API"],
+    formats: ["JSON", "CSV", "API"],
     geographicCoverage: "Comune di Lamezia Terme",
     temporalCoverage: {
       from: "2002",

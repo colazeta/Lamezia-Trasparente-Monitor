@@ -107,6 +107,10 @@ describe("Open Data catalogue and files", () => {
       screen.queryByRole("button", { name: /Apri scheda dataset Sezioni/ }),
     ).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "CSV" }));
+    expect(screen.getByText("1 su 11")).toBeVisible();
+    expect(screen.getByRole("link", { name: /Scarica CSV · Osservatorio demografico/ }))
+      .toHaveAttribute("href", "/ricerca/lamezia-demographic-trend/lamezia-demographic-trend.csv");
+    fireEvent.change(search, { target: { value: "GeoJSON" } });
     fireEvent.click(
       screen.getByRole("button", { name: "Azzera ricerca e formato" }),
     );

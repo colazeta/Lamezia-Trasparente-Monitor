@@ -63,6 +63,10 @@ export function resolveOpenDataDistributionUrl(url: string) {
     : url;
 }
 
+export function researchFile(id: string, format: "csv" | "zip") {
+  return withPublicBasePath(`/ricerca/${id}/${id}.${format}`);
+}
+
 export function getOpenDataDownloads(
   dataset: OpenDataThemeDataset,
 ): OpenDataPrimaryDownload[] {
@@ -79,6 +83,14 @@ export function getOpenDataDownloads(
   }
 
   const download = SPECIALIST_DOWNLOADS[dataset.id];
+  if (download && dataset.id === "lamezia-demographic-trend") {
+    return [download, {
+      url: researchFile(dataset.id, "csv"),
+      downloadName: dataset.id + ".csv",
+      format: "CSV",
+      scope: download.scope,
+    }];
+  }
   return download ? [download] : [];
 }
 

@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { Download, MapPinned } from "lucide-react";
 import tourism from "@/data/lameziaTouristStays2025.json";
 import population from "@/data/generated/lameziaIstatResidentsReference.json";
-import { withPublicBasePath } from "@/lib/publicBasePath";
+import { researchFile } from "@/data/openDataPrimaryDownload";
 
 // Same IDs as the catalogue. Links work without a live API or a second request.
 const stays = "lamezia-tourist-stays-2025";
@@ -19,15 +19,11 @@ const summerShare = new Intl.NumberFormat("it-IT", {
   style: "percent", maximumFractionDigits: 1,
 }).format(summer / tourism.totals.nights);
 
-function file(id: string, format: "csv" | "zip") {
-  return withPublicBasePath(`/ricerca/${id}/${id}.${format}`);
-}
-
 export function ResearchPackage({ id }: { id: string }) {
   const item = series.find((row) => row.id === id);
   if (!item) return null;
   return (
-    <a className="od-inline-link" href={file(id, "zip")} download
+    <a className="od-inline-link" href={researchFile(id, "zip")} download
       aria-label={`Pacchetto di ricerca ZIP · ${item.title} · ${item.period}`}>
       <Download size={16} aria-hidden="true" /> ZIP ricerca
     </a>
@@ -54,10 +50,10 @@ export function ResearchDownloads() {
         {series.map(({ id, title, period, coverage }) => (
           <article key={id} className="border-t border-border pt-3">
             <h3 className="font-semibold">
-              <Link className="hover:underline" href={`/opendata?dataset=${id}`}>{title} · {period}</Link>
+              <Link className="underline decoration-border underline-offset-4 hover:decoration-current" href={`/opendata?dataset=${id}`}>{title} · {period}</Link>
             </h3>
             <div className="od-links">
-              <a href={file(id, "csv")} download aria-label={`CSV · ${title} · ${period}`}>
+              <a href={researchFile(id, "csv")} download aria-label={`CSV · ${title} · ${period}`}>
                 <Download size={16} aria-hidden="true" />CSV · {coverage}
               </a>
               <ResearchPackage id={id} />
