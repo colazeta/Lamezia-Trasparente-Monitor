@@ -4,12 +4,20 @@ on:
     - cron: "15 5 * * 1"
   push:
     branches: [main]
-    paths: [".github/workflows/atlante-fonti.yml", "scripts/territorio/edifici_mim.py"]
+    paths:
+      - ".github/workflows/atlante-fonti.yml"
+      - "scripts/territorio/edifici_mim.py"
+      - "scripts/territorio/fonti_atlante.py"
+      - "scripts/territorio/suolo_snpa.py"
+      - "scripts/territorio/atlante_fonti.py"
+      - "scripts/territorio/proponi-atlante.sh"
   workflow_dispatch:
   pull_request:
     paths:
       - ".github/workflows/atlante-fonti.yml"
       - "scripts/territorio/atlante_fonti*.py"
+      - "scripts/territorio/fonti_atlante.py"
+      - "scripts/territorio/suolo_snpa*.py"
       - "scripts/territorio/edifici_mim.py"
       - "scripts/territorio/proponi-atlante*.sh"
       - "artifacts/lamezia-trasparente/src/components/atlas/changes/**"
@@ -37,10 +45,12 @@ jobs:
           python -m unittest discover -s scripts/territorio -p 'suolo_snpa_test.py'
           bash -n scripts/territorio/proponi-atlante.sh
           bash scripts/territorio/proponi-atlante.test.sh
-      - name: Controlla la disponibilità degli edifici MIM senza pubblicare
+      - name: Verifica dal vivo gli edifici MIM e il suolo SNPA senza pubblicare
         if: github.event_name == 'pull_request'
         run: |
-          python scripts/territorio/atlante_fonti.py --source barriere || echo "::warning::MIM non verificato, nessun dato pubblicato"
+          python scripts/territorio/atlante_fonti.py --source barriere
+          python scripts/territorio/suolo_snpa.py --check
+          python -m unittest discover -s scripts/territorio -p 'atlante_fonti_test.py'
   refresh:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: verify

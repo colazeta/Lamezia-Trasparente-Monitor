@@ -9,7 +9,8 @@ cat > gh <<'MOCK'
 #!/usr/bin/env bash
 echo "$*" >> "$LOG"
 case "$1 $2" in
-  'pr list') echo "${PENDING:-0}" ;;
+  'pr list') if [[ "$*" == *"--state all"* ]]; then echo 0; else echo "${PENDING:-}"; fi ;;
+  'pr view') echo "${ELIGIBLE:-}" ;;
   'pr create') [[ "${OFFLINE:-no}" == no ]] || exit 1; echo https://github.com/test/atlas/pull/42 ;;
 esac
 MOCK
@@ -42,5 +43,18 @@ bash "$script"
 [[ $(git ls-remote --heads origin 'refs/heads/data/*' | wc -l) == 1 ]]
 [[ "$(git ls-remote --heads origin main | cut -f1)" == "$base" ]]
 [[ "$(git diff --name-only HEAD FETCH_HEAD)" == "$dir/scuole.json" ]]
+[[ $(grep -c '^workflow run ' "$LOG") == 3 ]]
+grep -q 'pr merge 42 .*--match-head-commit .*--auto --squash' "$LOG"
+
+# Recupero di una PR del bot, senza duplicare la proposta né forzare il merge.
+branch=$(git ls-remote --heads origin 'refs/heads/data/*' | cut -f2 | sed 's|^refs/heads/||')
+git reset -q HEAD
+: > "$LOG"
+PENDING="$branch" bash "$script"
+! grep -q '^workflow run ' "$LOG"
+git reset -q HEAD
+: > "$LOG"
+PENDING="$branch" ELIGIBLE=42 bash "$script"
+! grep -q '^pr create ' "$LOG"
 [[ $(grep -c '^workflow run ' "$LOG") == 3 ]]
 grep -q 'pr merge 42 .*--match-head-commit .*--auto --squash' "$LOG"

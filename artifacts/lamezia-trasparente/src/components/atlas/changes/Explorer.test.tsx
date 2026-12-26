@@ -8,6 +8,7 @@ import olives from "./oliveti.json";
 import coast from "./costa.json";
 import archaeology from "./archeologia.json";
 import schools from "./scuole.json";
+import buildings from "./barriere.json";
 import waste from "./rifiuti.json";
 
 vi.mock("react-leaflet", () => ({
@@ -39,15 +40,38 @@ describe("Come cambia Lamezia", () => {
     expect(select.querySelectorAll("option")).toHaveLength(9);
     for (const option of select.querySelectorAll("option")) {
       fireEvent.change(select, { target: { value: option.value } });
-      const file = document
-        .querySelector("a[download]")
-        ?.getAttribute("download");
-      expect(file).toBe(
+      const file =
         option.value === "suolo"
           ? "consumo-suolo-079160.csv"
-          : "lamezia-" + option.value + ".json",
-      );
+          : "lamezia-" + option.value + ".json";
+      expect(document.querySelector('a[download="' + file + '"]')).toBeTruthy();
     }
+  });
+  it("distinguishes an unknown response from missing measures and school addresses", () => {
+    show("scuole");
+    const link = document.querySelector('a[download="lamezia-edifici.json"]');
+    if (!buildings.data) {
+      expect(link).toBeNull();
+      expect(screen.getByText(/schede ministeriali/)).toBeTruthy();
+      return;
+    }
+    expect(screen.getByText("48 edifici su 60")).toBeTruthy();
+    expect(screen.getByText("Non definiti").closest("tr")?.textContent).toBe(
+      "Non definiti12",
+    );
+    expect(screen.getByText("Assenti").closest("tr")?.textContent).toBe(
+      "Assenti0",
+    );
+    expect(
+      screen.getByText(/non certifica la piena accessibilità/),
+    ).toBeTruthy();
+    expect(
+      JSON.parse(decodeURIComponent(link!.getAttribute("href")!.split(",")[1])),
+    ).toEqual(buildings);
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "xxxx" },
+    });
+    expect(screen.getByText("48 edifici su 60")).toBeTruthy();
   });
   it("keeps local commuters out of both external totals and searches towns", () => {
     show("pendolari");

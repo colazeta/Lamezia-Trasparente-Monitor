@@ -300,7 +300,8 @@ function Olives() {
           Da oliveto · {total(true)} ha
         </span>
         <span>
-          <i style={{ background: "hsl(var(--success))" }} />A oliveto · {total(false)} ha
+          <i style={{ background: "hsl(var(--success))" }} />A oliveto ·{" "}
+          {total(false)} ha
         </span>
       </div>
       <p>
@@ -319,7 +320,10 @@ function Olives() {
             key={r.period + r.ha}
             data={r.geometry as ComponentProps<typeof GeoJSON>["data"]}
             style={{
-              color: r.before === "223" ? "hsl(var(--chart-2))" : "hsl(var(--success))",
+              color:
+                r.before === "223"
+                  ? "hsl(var(--chart-2))"
+                  : "hsl(var(--success))",
               weight: 2,
               fillOpacity: 0.65,
             }}
@@ -452,8 +456,15 @@ function FacilitiesPanel({ data }: { data: Facilities | null }) {
   return (
     <>
       <p>
-        {data.year.slice(0, 4)}/{data.year.slice(4)} · {data.buildings} edifici.
-        Gli accorgimenti dichiarati non certificano la piena accessibilità.
+        {data.year.slice(0, 4)}/{data.year.slice(4)} · In{" "}
+        <strong>
+          {data.yes} edifici su {data.buildings}
+        </strong>{" "}
+        sono dichiarati accorgimenti per superare le barriere.
+      </p>
+      <p>
+        La dichiarazione non certifica la piena accessibilità. «Non definito»
+        non significa «assente».
       </p>
       <Chart
         labels={["Accorgimenti per le barriere", "Edifici"]}
@@ -489,6 +500,9 @@ function Schools() {
   return (
     <>
       <h2>Le scuole statali</h2>
+      <h3>Barriere architettoniche</h3>
+      <FacilitiesPanel data={barriers.data} />
+      <h3>Indirizzi delle scuole</h3>
       <p>
         {schools.data.year} · {schools.data.rows.length} codici scolastici. Più
         scuole possono condividere un edificio.
@@ -514,25 +528,27 @@ function Schools() {
       ) : (
         <p>Nessuna corrispondenza.</p>
       )}
-      <h3>Accessibilità degli edifici</h3>
-      <FacilitiesPanel data={barriers.data} />
       <Sources
         snapshot={schools}
         links={[
           ["Anagrafe", schools.sources[0].url],
           [
             "Edifici",
-            "https://www.dati.gov.it/node/view-dataset/dataset?id=4c1a95a8-404a-48a1-98cd-eaca8b173140",
+            "https://dati.istruzione.it/opendata/opendata/catalog/EDIANAGRAFESTA2021",
           ],
           [
             "Barriere",
-            "https://www.dati.gov.it/node/view-dataset/dataset?id=0d9e9cff-def7-47ef-8c45-3d77bfd66d18",
+            "https://dati.istruzione.it/opendata/opendata/catalog/EDISUPBARARCSTA2021",
+          ],
+          [
+            "Copie CSV · Italienation",
+            "https://github.com/Eugenix94/Italienation/tree/47b9fed5f9f92cb0f24b1943f0f66af3aa92f110/local_data/MinIstruzione/Edifici",
           ],
           ["Attribuzione", "https://cruscotto-italia.dati.gov.it/LICENSE.txt"],
         ]}
       >
-        Elaborazione su dati Cruscotto Italia · Fonte originaria MIUR, anagrafe
-        scuole · CC BY 4.0.
+        Indirizzi da Cruscotto Italia su dati MIUR · CC BY 4.0. Edifici da due
+        archivi MIM del 6 agosto 2025.
       </Sources>
     </>
   );

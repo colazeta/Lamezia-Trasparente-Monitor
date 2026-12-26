@@ -50,8 +50,8 @@ export function MunicipalSoil() {
             territorio comunale. Non dice dove, nelle singole sezioni censuarie.
           </p>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
-            Netto: nuovo consumo meno ripristini, diviso per gli anni del periodo. La
-            media non dice quando è avvenuto.
+            Netto: nuovo consumo meno ripristini, diviso per gli anni del
+            periodo. La media non dice quando è avvenuto.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 text-xs sm:gap-5">
@@ -137,6 +137,16 @@ export function MunicipalSoil() {
         </a>
         <a className="underline" href={soil.downloadUrl}>
           Dati originali in Excel
+        </a>
+        <a
+          className="underline"
+          href={
+            "https://view.dati.gov.it/files/" +
+            encodeURIComponent(soil.downloadUrl) +
+            "/stream"
+          }
+        >
+          Copia su dati.gov.it
         </a>
         <a className="underline" href={soil.licenseUrl}>
           {soil.license}
