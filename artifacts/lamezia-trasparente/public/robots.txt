@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Static sitemap for the public civic routes served by the web app.
-Sitemap: https://lamezia-trasparente.pages.dev/sitemap.xml

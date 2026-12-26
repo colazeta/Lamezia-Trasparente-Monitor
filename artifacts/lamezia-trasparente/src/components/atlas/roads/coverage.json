@@ -1,8 +1,0 @@
-[
-{"year":2024,"road":"A2","expected":13,"available":12,"far":10},
-{"year":2025,"road":"A2","expected":11,"available":11,"far":0},
-{"year":2024,"road":"SS 18","expected":12,"available":10,"far":2},
-{"year":2025,"road":"SS 18","expected":4,"available":4,"far":1},
-{"year":2024,"road":"SS 280","expected":6,"available":6,"far":1},
-{"year":2025,"road":"SS 280","expected":6,"available":6,"far":2}
-]
