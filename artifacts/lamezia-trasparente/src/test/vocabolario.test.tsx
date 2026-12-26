@@ -109,7 +109,7 @@ describe("Vocabolario lametino", () => {
   });
 
   it("distingue le due soste di Saveru e la forma del detto su Pasquale", () => {
-    expect(wordById.get("fhirmava")?.forms.map((f) => f.locator)).toEqual([
+    expect(wordById.get("fhirmava")?.forms.filter((f) => f.readingId === "saveru-borelli").map((f) => f.locator)).toEqual([
       "v. 11",
       "v. 32",
     ]);
@@ -406,9 +406,12 @@ describe("Vocabolario lametino", () => {
     expect(view("area=nicastro&q=autu").results).toHaveLength(0);
     expect(view("area=sambiase&q=alto").results[0].label).toBe("autu");
     expect(view("area=sambiase&q=ninnu").results).toHaveLength(0);
-    expect(
-      view("area=sambiase").results.some((r) => r.item.id === "sambiasi"),
-    ).toBe(false);
+    const place = wordById.get("sambiasi")!;
+    expect(view("area=sambiase&voce=sambiasi").selected).toBe(place);
+    expect(place.forms.filter((f) => f.area === "sambiase").map((f) => f.readingId).sort())
+      .toEqual(["misteru", "tre-paesi"]);
+    expect(place.forms.find((f) => f.readingId === "patrono-davoli")?.area)
+      .toBe("lametino");
     expect(
       view("area=eufemia").results.some((r) => r.item.id === "santafhemia"),
     ).toBe(false);
@@ -478,7 +481,9 @@ describe("Vocabolario lametino", () => {
   });
   it("indexes the new authored texts without widening their geographical scope", () => {
     const mamma = readings.find((text) => text.id === "mamma-muraca")!;
-    expect(view("vista=testi&q=mamma&area=lametino").selected).toBe(mamma);
+    const matches = view("vista=testi&q=mamma&area=lametino");
+    expect(matches.selected).toBe(mamma);
+    expect(matches.results.map((r) => r.item.id)).toContain("ligea");
     expect(
       formsIn(mamma, wordById.get("mamma")!).map((form) => form.spelling),
     ).toEqual(["Mammà"]);
