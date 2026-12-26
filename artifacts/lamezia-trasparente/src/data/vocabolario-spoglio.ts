@@ -2569,7 +2569,7 @@ export const spoglio: Entry[] = [
     italian: "piatto",
     definition: "Il recipiente da cui si è mangiato.",
     forms: [
-      { spelling: "piattu", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 33", page: 2, kind: "Testo" },
+      { spelling: "piattu", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 33", page: 2, kind: "Testo", readingId: "piatto-ingratitudine" },
     ],
   },
   {
@@ -2577,9 +2577,10 @@ export const spoglio: Entry[] = [
     lemma: "sputari",
     category: "verbo",
     italian: "sputare",
-    definition: "Gettare saliva nel piatto, immagine di ingratitudine.",
+    definition: "Espellere saliva dalla bocca. In due proverbi si sputa nel piatto in cui si è mangiato oppure verso il cielo.",
     forms: [
-      { spelling: "sputari", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 33", page: 2, kind: "Testo" },
+      { spelling: "sputari", area: "sambiase", source: "scene", locator: "Consigli, p. 2, detto 33", page: 2, kind: "Testo", readingId: "piatto-ingratitudine" },
+      { spelling: "sputa", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 41 contando dall’alto", page: 3, kind: "Testo", readingId: "sputo-cielo", detail: "Presente" },
     ],
   },
   {
@@ -6366,9 +6367,10 @@ export const spoglio: Entry[] = [
     lemma: "discipuli",
     category: "nome plurale",
     italian: "garzoni, apprendisti",
-    definition: "I giovani che imparavano il mestiere in cantiere e curavano il rivestimento della facciata sotto la guida del mastro.",
+    definition: "I giovani che imparavano un mestiere. In cantiere rivestivano le facciate, nella bottega del fabbro montavano le punte sulle trottole.",
     forms: [
       { spelling: "discipuli", area: "lametino", source: "edilizia", locator: "Chi eseguiva la civatura", kind: "Testo", readingId: "muro-garzoni" },
+      { spelling: "discipuli", area: "sambiase", source: "giocoVescio", locator: "Gli apprendisti del fabbro", kind: "Testo", readingId: "fiera-trottole" },
     ],
   },
   {
@@ -6442,6 +6444,278 @@ export const spoglio: Entry[] = [
       { spelling: "musca", area: "lametino", source: "mosca", locator: "Seconda espressione · la permalosità", kind: "Testo", readingId: "mosca-cavallo", detail: "Grafia senza accento" },
       { spelling: "mùsca", area: "lametino", source: "mosca", locator: "Terza espressione · la mitezza", kind: "Testo", readingId: "mosca-mite" },
       { spelling: "Musca", area: "lametino", source: "einaudi", locator: "Scuola e territorio, diapositiva 23, formula 2 nella trascrizione", kind: "Testo", readingId: "mosca-vespa", detail: "Maiuscole della fonte" },
+    ],
+  },
+  {
+    id: "juacu",
+    lemma: "juacu",
+    category: "nome",
+    italian: "gioco",
+    definition: "L’attività dei ragazzi che si sfidano con le trottole e concordano in anticipo il numero dei colpi.",
+    forms: [
+      { spelling: "juacu", area: "sambiase", source: "giocoVescio", locator: "Titolo e apertura", kind: "Testo", readingId: "fiera-trottole" },
+    ],
+  },
+  {
+    id: "fhera",
+    lemma: "fhera",
+    category: "nome",
+    italian: "fiera",
+    definition: "Il mercato di San Biagio dove i ragazzi compravano le trottole dai tornitori delle Serre.",
+    forms: [
+      { spelling: "fhera", area: "sambiase", source: "giocoVescio", locator: "Fiera di San Biagio", kind: "Testo", readingId: "fiera-trottole" },
+      { spelling: "Fhera", area: "lametino", source: "trottola", locator: "Il regalo, nel primo dialogo", kind: "Testo", readingId: "trottole", detail: "Maiuscole della fonte" },
+    ],
+  },
+  {
+    id: "mazza-punta",
+    lemma: "mazza",
+    category: "nome",
+    italian: "punta di ferro",
+    definition: "Il ferro su cui gira la trottola. Con la stessa punta si poteva colpire quella dell’avversario.",
+    forms: [
+      { spelling: "mazza", area: "sambiase", source: "giocoVescio", locator: "Acquisto e montaggio della punta", kind: "Testo", readingId: "fiera-trottole" },
+      { spelling: "mazza", area: "lametino", source: "trottola", locator: "Il fabbro al lavoro", kind: "Testo", readingId: "trottole" },
+      { spelling: "mazzi", area: "lametino", source: "trottola", locator: "Le due punte richieste al fabbro", kind: "Testo", readingId: "trottole", detail: "Plurale" },
+    ],
+  },
+  {
+    id: "posta-chiodo",
+    lemma: "posta",
+    category: "nome",
+    italian: "chiodo da ferratura",
+    definition: "Un chiodo da maniscalco poteva servire da punta per chi non si faceva forgiare un ferro apposta.",
+    forms: [
+      { spelling: "posta", area: "sambiase", source: "giocoVescio", locator: "Alternativa alla punta fatta su misura", kind: "Testo", readingId: "fiera-trottole" },
+    ],
+  },
+  {
+    id: "fhurgiaru",
+    lemma: "fhurgiaru",
+    category: "nome di mestiere",
+    italian: "fabbro ferraio",
+    definition: "L’artigiano a cui si portava la trottola perché la dotasse di una punta.",
+    forms: [
+      { spelling: "fhurgiaru", area: "sambiase", source: "giocoVescio", locator: "Lavoro degli apprendisti", kind: "Testo", readingId: "fiera-trottole" },
+    ],
+  },
+  {
+    id: "fhorgia",
+    lemma: "fhorgia",
+    category: "nome",
+    italian: "fucina",
+    definition: "La bottega dove il fabbro lavorava il ferro. Nel racconto di La Scala, i bambini aspettano che finisca di ferrare un asino.",
+    forms: [
+      { spelling: "fhorgia", area: "sambiase", source: "giocoVescio", locator: "Bottega di Felice Orlando", kind: "Testo", readingId: "fiera-trottole" },
+      { spelling: "fhorgia", area: "lametino", source: "trottola", locator: "Dalla pescheria al fabbro", kind: "Testo", readingId: "trottole" },
+    ],
+  },
+  {
+    id: "tira-lazzu",
+    lemma: "a tira lazzu",
+    category: "locuzione",
+    italian: "lancio semplice della trottola",
+    definition: "Il lancio con il laccio preferito dai principianti. Nel racconto di La Scala, al narratore non riusciva neppure questo.",
+    forms: [
+      { spelling: "a tira lazzu", area: "sambiase", source: "giocoVescio", locator: "Tre tecniche di lancio", kind: "Testo", readingId: "fiera-trottole" },
+      { spelling: "a tiralazzu", area: "lametino", source: "trottola", locator: "Il narratore si confronta con Fhilici", kind: "Testo", readingId: "trottole", detail: "Altra grafia" },
+    ],
+  },
+  {
+    id: "supra-manu",
+    lemma: "supra manu",
+    category: "locuzione",
+    italian: "lancio della trottola dall’alto",
+    definition: "Un tiro difficile e potente. Nel racconto della Miraglia poteva persino spaccare in due la trottola avversaria.",
+    forms: [
+      { spelling: "supra manu", area: "sambiase", source: "giocoVescio", locator: "Tre tecniche di lancio", kind: "Testo", readingId: "fiera-trottole" },
+      { spelling: "supramanu", area: "lametino", source: "trottola", locator: "Il tiro di Fhilici", kind: "Testo", readingId: "trottole", detail: "Altra grafia" },
+    ],
+  },
+  {
+    id: "picone",
+    lemma: "picone",
+    category: "nome plurale",
+    italian: "colpi di punta",
+    definition: "I colpi inferti sulla parte convessa della trottola sconfitta. I giocatori ne decidevano il numero prima della gara.",
+    forms: [
+      { spelling: "picone", area: "sambiase", source: "giocoVescio", locator: "Colpi dopo il traguardo", kind: "Testo", readingId: "fiera-trottole" },
+      { spelling: "piconate", area: "sambiase", source: "giocoVescio", locator: "Scopo dei colpi", kind: "Testo", readingId: "fiera-trottole", detail: "Altra forma al plurale" },
+    ],
+  },
+  {
+    id: "sarvu-piconi",
+    lemma: "sarvu di piconi",
+    category: "locuzione nominale",
+    italian: "trottola di riserva, chi paga per tutti",
+    definition: "La trottola sacrificata per salvare quella buona. Vescio registra anche l’uso figurato. La Scala usa una forma diversa per il giocattolo.",
+    forms: [
+      { spelling: "sarvu di piconi", area: "sambiase", source: "giocoVescio", locator: "Ultimo capoverso · la trottola di riserva", kind: "Testo", readingId: "fiera-trottole" },
+      { spelling: "sarvu di piconi", area: "sambiase", source: "giocoVescio", locator: "Ultimo capoverso · dal gioco alla persona", kind: "Testo", readingId: "pagare-per-tutti" },
+      { spelling: "servu d’i piconi", area: "lametino", source: "trottola", locator: "Seconda trottola di Fhilici", kind: "Testo", readingId: "trottole", detail: "Altra grafia" },
+    ],
+  },
+  {
+    id: "strumbi",
+    lemma: "strumbi",
+    category: "nome plurale",
+    italian: "sgombri",
+    definition: "Nella pescheria il venditore chiama così i pesci. I ragazzi sentono quasi il nome delle trottole che portano in tasca.",
+    forms: [
+      { spelling: "Strumbi", area: "lametino", source: "trottola", locator: "Richiamo del pescivendolo", kind: "Testo", readingId: "trottole", detail: "Maiuscole della fonte" },
+      { spelling: "strumbuli", area: "lametino", source: "trottola", locator: "Secondo nome nel richiamo del pescivendolo", kind: "Testo", readingId: "trottole", detail: "Altra forma al plurale" },
+    ],
+  },
+  {
+    id: "carruacciu",
+    lemma: "carruacciu",
+    category: "nome",
+    italian: "carretto da corsa",
+    definition: "Il veicolo di legno a tre ruote che i ragazzi costruivano per sfidarsi sulle discese di Sambiase.",
+    forms: [
+      { spelling: "carruacciu", area: "sambiase", source: "carrioli", locator: "Risalita dopo la corsa", kind: "Testo", readingId: "corsa-carruacci" },
+      { spelling: "Carruacci", area: "sambiase", source: "carrioli", locator: "Titolo del racconto", kind: "Testo", readingId: "corsa-carruacci", detail: "Plurale" },
+    ],
+  },
+  {
+    id: "coppe",
+    lemma: "coppe",
+    category: "nome plurale",
+    italian: "tappi a corona",
+    definition: "Nel racconto sono i tappi metallici delle bibite usati come ornamento dello sterzo.",
+    forms: [
+      { spelling: "coppe", area: "sambiase", source: "carrioli", locator: "Decorazione dello sterzo", kind: "Testo", readingId: "corsa-carruacci" },
+    ],
+  },
+  {
+    id: "sputazza",
+    lemma: "sputazza",
+    category: "nome",
+    italian: "saliva",
+    definition: "La Scala ricorda con ironia come i bambini si arrangiassero dopo una sbucciatura.",
+    forms: [
+      { spelling: "sputazza", area: "sambiase", source: "carrioli", locator: "Le cadute durante le prove", kind: "Testo", readingId: "corsa-carruacci" },
+    ],
+  },
+  {
+    id: "mulingiane-lividi",
+    lemma: "mulingiane",
+    category: "nome plurale",
+    italian: "lividi",
+    definition: "Nel ricordo delle corse sono i segni violacei dei pizzicotti, chiamati come le melanzane.",
+    forms: [
+      { spelling: "mulingiane", area: "sambiase", source: "carrioli", locator: "I segni sulla pelle dei piloti", kind: "Testo", readingId: "corsa-carruacci" },
+    ],
+  },
+  {
+    id: "pizzulati",
+    lemma: "pizzulati",
+    category: "nome plurale",
+    italian: "pizzicotti",
+    definition: "I pizzicotti che, nel racconto, lasciavano sulla pelle dei piccoli piloti segni ben visibili.",
+    forms: [
+      { spelling: "pizzulati", area: "sambiase", source: "carrioli", locator: "I segni sulla pelle dei piloti", kind: "Testo", readingId: "corsa-carruacci" },
+    ],
+  },
+  {
+    id: "papanella-coppia",
+    lemma: "papanella e cucinella",
+    category: "locuzione",
+    italian: "coppia di complici",
+    definition: "Detto di due persone che fanno tutto insieme, a volte con l’intenzione di giocarci un brutto tiro.",
+    forms: [
+      { spelling: "Papanella e cucinella", area: "lametino", source: "papanella", locator: "Titolo e primo capoverso", kind: "Testo", readingId: "papanella-cucinella", detail: "Maiuscole della fonte" },
+    ],
+  },
+  {
+    id: "ammucciatella",
+    lemma: "ammucciatella",
+    category: "nome",
+    italian: "nascondino",
+    definition: "Il gioco in cui si corre alla tana prima di chi è venuto a cercarci.",
+    forms: [
+      { spelling: "Ammucciatella", area: "lametino", source: "nascondino", locator: "Titolo della rubrica", kind: "Testo", readingId: "tana-libera", detail: "Maiuscole della fonte" },
+    ],
+  },
+  {
+    id: "vulari",
+    lemma: "vulari",
+    category: "verbo",
+    italian: "volare",
+    definition: "Sollevarsi e muoversi in aria. Nel gioco l’abilità sta nel riconoscere chi può farlo davvero.",
+    forms: [
+      { spelling: "vulari", area: "lametino", source: "vola", locator: "Chiusura · la frase sull’asino", kind: "Testo", readingId: "asino-vola" },
+    ],
+  },
+  {
+    id: "santu-miceli",
+    lemma: "Santu Miceli",
+    category: "nome di luogo",
+    italian: "San Michele",
+    definition: "Nome storico di una zona tra Nicastro e Sambiase, ricondotto al culto di san Michele. La forma qui registrata riguarda la contrada.",
+    forms: [
+      { spelling: "Santu Miceli", area: "lametino", source: "viaMiceli", locator: "Passo di Giovanna De Sensi riportato da Coscarelli", kind: "Testo", readingId: "iniziale-miceli" },
+      { spelling: "San Miceli", area: "lametino", source: "viaMiceli", locator: "Seconda forma del nome nella stessa citazione", kind: "Testo", readingId: "iniziale-miceli", detail: "Altra grafia" },
+    ],
+  },
+  {
+    id: "metinu",
+    lemma: "metinu",
+    category: "verbo",
+    italian: "mietono",
+    definition: "Tagliano il grano maturo al momento del raccolto.",
+    forms: [
+      { spelling: "metinu", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 13 contando dall’alto", page: 1, kind: "Testo", readingId: "cicale-grano" },
+    ],
+  },
+  {
+    id: "granu",
+    lemma: "granu",
+    category: "nome",
+    italian: "grano",
+    definition: "Il cereale da mietere, nel proverbio sulle cicale.",
+    forms: [
+      { spelling: "granu", area: "sambiase", source: "scene", locator: "Scene di vita, p. 1, detto 13 contando dall’alto", page: 1, kind: "Testo", readingId: "cicale-grano" },
+    ],
+  },
+  {
+    id: "assicundu",
+    lemma: "assicundu",
+    category: "preposizione",
+    italian: "secondo, in base a",
+    definition: "Introduce ciò di cui tenere conto prima di rispondere.",
+    forms: [
+      { spelling: "Assicundu", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 6 contando dall’alto", page: 3, kind: "Testo", readingId: "proposta-risposta", detail: "Maiuscole della fonte" },
+    ],
+  },
+  {
+    id: "risposta",
+    lemma: "risposta",
+    category: "nome",
+    italian: "risposta",
+    definition: "Le parole con cui si replica alla proposta di qualcuno.",
+    forms: [
+      { spelling: "risposta", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 6 contando dall’alto", page: 3, kind: "Testo", readingId: "proposta-risposta" },
+    ],
+  },
+  {
+    id: "nfaccia",
+    lemma: "'nfaccia",
+    category: "locuzione",
+    italian: "in faccia",
+    definition: "Indica dove ricade lo sputo lanciato verso il cielo.",
+    forms: [
+      { spelling: "'nfaccia", area: "sambiase", source: "scene", locator: "Filosofia, p. 3, detto 41 contando dall’alto", page: 3, kind: "Testo", readingId: "sputo-cielo" },
+    ],
+  },
+  {
+    id: "difhiattu",
+    lemma: "difhiattu",
+    category: "nome",
+    italian: "difetto",
+    definition: "Il tratto che si fa fatica ad accettare anche in un amico.",
+    forms: [
+      { spelling: "difhiattu", area: "sambiase", source: "scene", locator: "Amicizia, p. 4, detto 5 contando dall’alto", page: 4, kind: "Testo", readingId: "amico-difetto" },
     ],
   },
 ];

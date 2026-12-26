@@ -14,9 +14,9 @@ Le letture illustrate sono scelte dalla redazione tramite gli identificativi `ro
 
 ## Proverbi e modi di dire
 
-Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 157 proverbi, 4 detti e 15 modi di dire hanno tutti la frase dialettale in apertura. Le 176 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 161 proverbi, 4 detti e 17 modi di dire hanno tutti la frase dialettale in apertura. Le 182 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
 
-Al 26 dicembre 2026 la raccolta comprende 18 schede di Nicastro, 115 di Sambiase e 36 riferite al Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
+Al 26 dicembre 2026 la raccolta comprende 18 schede di Nicastro, 124 di Sambiase e 40 riferite al Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
 
 | Fonte | Passi controllati |
 | --- | --- |
@@ -199,3 +199,15 @@ Secondo spoglio della giornata, 24 nuove voci, 5 memorie e 7 espressioni. Il reg
 - Per *papararo* fa fede il racconto familiare in italiano sulla tenuta di Trigna. Non prova un uso specifico di Sant’Eufemia Vetere o del centro ferroviario. I rimandi storici sono in [Tracce](tracce-del-lametino.md).
 
 Le nuove letture sono sintesi redazionali. Ogni aggiornamento deve conservare i rinvii alla fonte e al punto del testo, verificare gli omografi e provare entrambe le direzioni del filtro geografico.
+
+## 26 dicembre 2026 · La trottola di riserva e le corse dei ragazzi
+
+Terzo spoglio della giornata. Aggiunte 26 accezioni, cinque memorie, quattro proverbi e due modi di dire. Le 182 espressioni rientrano nelle 227 letture. In totale 1.094 voci e 64 fonti. I collegamenti sono nel registro delle fonti, con indicazione del punto per ciascuna forma.
+
+- Vescio, *Storicittà* 22, gennaio 1994, p. 27, trascrizione di Sambiase.com. La trottola di riserva e la persona che paga per tutti condividono la scheda. Solo Vescio attesta qui il senso figurato. La Scala scrive *servu d’i piconi* per il giocattolo. Si conserva il filtro Lametino del racconto della Miraglia. Il richiamo degli sgombri non è una variante del nome della trottola.
+- La Scala, *Gran Premio Carruacci Formula Uno*, in una rubrica di Polopoli. Toponimi e premio provengono dal ricordo dell’autore. I tappi decorano lo sterzo. Il nome delle melanzane indica anche i lividi. Non si ricostruisce un itinerario stradale attuale.
+- Polopoli sul nascondino, la cantilena del volo e *Papanella e cucinella*. Nessuna assegnazione a un singolo centro. Non si importano il componimento italiano sul nascondino o i confronti con altre parlate.
+- Sesto, *Scene di vita* 13, *Filosofia* 6 e 41, *Amicizia* 5. Numerazione dal primo elemento della sezione. La traduzione scioglie le immagini quando necessario. Gli esempi sono redazionali.
+- Per *Santu Miceli* si rinvia anche a [Tracce](tracce-del-lametino.md). Nessuna modifica allo stradario. Il racconto di una possibile lettura errata dell’iniziale rimane un’ipotesi.
+
+Per i prossimi spogli verificare le grafie contro il passo indicato e ricontrollare le forme presenti in più letture della stessa fonte. Solo sintesi originali, brevi formule e rinvii pubblici. Non si riproducono immagini né pagine delle opere.
