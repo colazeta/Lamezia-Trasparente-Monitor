@@ -354,6 +354,100 @@ function projectEvidence(
   return { cards, documented };
 }
 
+// An Albo publication is not an act. Preserve both public IRIs and connect
+// the descriptions only when the municipality, kind, date and source agree.
+function linkDecisions({ nodes, get }: GraphWriter, data: CivicIndex) {
+  const register = new Map<
+    string,
+    { node: Node; key: string; kind: string; number: string; date: string }
+  >();
+  const groups = new Map<string, Set<string>>();
+  const repeated: { identifier: string; publications: string[] }[] = [];
+  for (const pub of nodes.values()) {
+    if (!has(pub, "lt:PublicationEvent")) continue;
+    const ids = targets(pub, "lt:publishesAdministrativeDecision");
+    if (ids.length !== 1) continue;
+    const act = get(ids[0]);
+    const key = String(act["dct:identifier"]);
+    const match =
+      /^comune-lamezia-terme:([^:]+):([^:]+):(\d+):(\d{4}-\d{2}-\d{2})$/.exec(
+        key,
+      );
+    if (!match || !has(act, "lt:AdministrativeDecision")) continue;
+    const [, kind, office, number, date] = match;
+    if (
+      !targets(pub, "lt:hasPublicationType").includes(
+        "/data/albo-registro.jsonld#tipo-" + kind,
+      ) ||
+      (act["dct:date"] as EntryDate)?.["@value"] !== date
+    )
+      continue;
+    register.set(pub["@id"], { node: act, key, kind, number, date });
+    // Without an office, identical numbers in two publications are insufficient.
+    if (
+      office === "ufficio-non-indicato" ||
+      !targets(act, "dct:creator").includes(
+        "/data/albo-registro.jsonld#ufficio-" + office,
+      )
+    )
+      continue;
+    const publications = groups.get(key) ?? new Set<string>();
+    publications.add(pub["@id"]);
+    groups.set(key, publications);
+  }
+  for (const [identifier, group] of groups) {
+    if (group.size < 2) continue;
+    const publications = [...group].sort();
+    repeated.push({ identifier, publications });
+    for (const p of publications) {
+      const current = register.get(p)!.node;
+      for (const q of publications)
+        if (q !== p)
+          append(current, "dct:relation", register.get(q)!.node["@id"]);
+    }
+  }
+  let decisions = 0,
+    descriptions = 0;
+  for (const row of data.records) {
+    if (!["delibera", "determina", "atto"].includes(row.kind)) continue;
+    const record = get(reference(row.id));
+    const matches = targets(record, "dct:source").flatMap(
+      (id) => register.get(id) ?? [],
+    );
+    if (matches.length !== 1) continue;
+    const { node, kind, number, date, key } = matches[0];
+    if (row.date !== date) continue;
+    if (row.kind === "delibera") {
+      const organ = /^delibera-(giunta|consiglio)$/.exec(kind)?.[1];
+      if (
+        !organ ||
+        ![row.id, ...(row.aliases ?? [])].includes(
+          ["delibera", organ, date.slice(0, 4), number].join(":"),
+        )
+      )
+        continue;
+      append(record, "dct:relation", node["@id"]);
+      append(node, "dct:relation", record["@id"]);
+      record["schema:identifier"] = [
+        ...new Set([...values(record["schema:identifier"]), key]),
+      ];
+      decisions++;
+    } else {
+      if (
+        row.kind === "determina"
+          ? kind !== "determina"
+          : !["decreto", "ordinanza"].includes(kind)
+      )
+        continue;
+      append(record, "schema:about", node["@id"]);
+      append(node, "dct:isReferencedBy", record["@id"]);
+      descriptions++;
+    }
+  }
+  return { decisions, descriptions, repeated };
+}
+type EntryDate = { "@value"?: string };
+
 // Resolve references from the edition in memory. The public search index,
 // territorial weights and original archive records are never mutated.
 export function connectAtlas(base: Graph, data: CivicIndex, inputs: Sources) {
@@ -562,6 +656,7 @@ export function connectAtlas(base: Graph, data: CivicIndex, inputs: Sources) {
       append(get(concept), "dct:isReferencedBy", from);
   }
 
+  const actLinks = linkDecisions(writer, data);
   connectArchives(writer, data, canonical, inputs.events);
   for (const node of nodes.values()) {
     if (
@@ -608,6 +703,7 @@ export function connectAtlas(base: Graph, data: CivicIndex, inputs: Sources) {
     notices: notices.size,
     threads: threads.size,
     publications,
+    actLinks,
     references: {
       total: resolved + pending.length,
       local,

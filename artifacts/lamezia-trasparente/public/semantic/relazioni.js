@@ -16,7 +16,7 @@
       if (!response.ok) throw Error("HTTP " + response.status);
       return response.json();
     })
-    .then(({ model, references }) => {
+    .then(({ model, references, actLinks }) => {
       const types = new Map(
         model.classes
           .sort((a, b) => a.label.localeCompare(b.label, "it"))
@@ -54,6 +54,15 @@
             : " relazioni documentate su ") +
           adjacent.length +
           (adjacent.length === 1 ? " prevista" : " previste");
+        if (c.id === "act" && actLinks) {
+          byId("entity-summary").append(
+            item("br", ""),
+            document.createTextNode(
+              number(actLinks.decisions) +
+                " delibere compaiono sia nell’Atlante sia nell’Albo. Le voci contano le schede, comprese le ripubblicazioni.",
+            ),
+          );
+        }
         rows.replaceChildren();
         for (const r of include.checked ? adjacent : populated) {
           const incoming = r.target === c.id;

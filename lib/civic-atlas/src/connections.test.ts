@@ -362,3 +362,73 @@ test("an event retains its category without turning an area into its venue", () 
   sources.events = [{ ...event, status: "cancelled" }];
   assert.throws(make, /Inconsistent appointment/);
 });
+
+test("links two notices with a fully qualified decision without merging their source IRIs", () => {
+  const date = "2026-07-14";
+  const { make, sources } = fixture([
+    row("delibera:a", "delibera", [], {
+      date,
+      aliases: ["albo:albo-2026-3", "delibera:giunta:2026:177"],
+    }),
+    row("albo:albo-2026-4", "atto", [], { date }),
+  ]);
+  const path = (n: number) => "/albo/albo-2026-" + n;
+  const office = "/data/albo-registro.jsonld#ufficio-urbanistica";
+  sources.register["@graph"].push({
+    "@id": office,
+    "@type": "lt:TaxonomyConcept",
+  });
+  for (const kind of ["ordinanza", "delibera-giunta"]) {
+    const type = "/data/albo-registro.jsonld#tipo-" + kind;
+    sources.register["@graph"].push({
+      "@id": type,
+      "@type": "lt:TaxonomyConcept",
+    });
+    for (const n of kind === "ordinanza" ? [1, 2, 4] : [3]) {
+      const key = n === 4 ? "ufficio-non-indicato" : "urbanistica";
+      sources.register["@graph"].push(
+        {
+          "@id": path(n),
+          "@type": "lt:PublicationEvent",
+          "lt:hasPublicationType": { "@id": type },
+          "lt:publishesAdministrativeDecision": { "@id": path(n) + "#atto" },
+        },
+        {
+          "@id": path(n) + "#atto",
+          "@type": "lt:AdministrativeDecision",
+          "dct:date": date,
+          "dct:identifier": [
+            "comune-lamezia-terme",
+            kind,
+            key,
+            "177",
+            date,
+          ].join(":"),
+          ...(n === 4 ? {} : { "dct:creator": { "@id": office } }),
+        },
+      );
+    }
+  }
+  const { graph, audit } = make();
+  assert.equal(audit.actLinks.decisions, 1);
+  assert.equal(audit.actLinks.descriptions, 1);
+  assert.deepEqual(
+    audit.actLinks.repeated.map((g) => g.publications),
+    [[path(1), path(2)]],
+  );
+  assert.deepEqual(byId(graph["@graph"], path(1) + "#atto")["dct:relation"], [
+    { "@id": path(2) + "#atto" },
+  ]);
+  assert.deepEqual(byId(graph["@graph"], path(3) + "#atto")["dct:relation"], [
+    ref("delibera:a"),
+  ]);
+  assert.equal(
+    byId(graph["@graph"], path(4) + "#atto")["dct:relation"],
+    undefined,
+  );
+  byId(sources.register["@graph"], path(3) + "#atto")["dct:date"] =
+    "2026-07-15";
+  assert.equal(make().audit.actLinks.decisions, 0);
+  delete byId(sources.register["@graph"], path(1) + "#atto")["dct:creator"];
+  assert.equal(make().audit.actLinks.repeated.length, 0);
+});

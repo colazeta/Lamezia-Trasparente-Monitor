@@ -32,11 +32,13 @@ Con `pnpm --filter @workspace/lamezia-trasparente run atlante` si rigenerano ins
 | --- | --- |
 | `references` | Una chiave citata per scheda, deduplicata prima di risolvere gli alias. `local` considera il solo indice, `resolved` anche gli archivi collegati. |
 | `pending` | Citazioni prive di destinazione verificata, con fonti discordanti o formato da rivedere. Restano leggibili come valori senza creare entità. |
+| `actLinks` | Corrispondenze tra rappresentazioni di delibere, schede riferite ad atti e pubblicazioni ripetute con la stessa chiave completa. Le voci RDF non sono un conteggio di atti unici. |
 | `types` e `properties` | Nodi principali per tipo e riferimenti diretti tra questi nodi. Un nodo può avere più tipi. |
 | `model` | Classi e relazioni esplicite del catalogo, comprese le classificazioni e le evidenze annidate. Nessuna deduzione automatica da nomi simili. |
 
 ### Criteri di collegamento
 
+- Le pubblicazioni mantengono identità separate. Si collegano le descrizioni di un atto con la stessa autorità, ufficio, tipo, numero e data. Per le delibere si verifica anche la chiave di organo, anno e numero nella scheda della stessa pubblicazione.
 - Una seduta può avere più documenti e una convocazione può riguardare più sedute. L’export verifica numero di pubblicazione e organo separatamente dall’ID del dettaglio. Il vincolo di unicità della tabella `sedute` resta invariato. Un resoconto o una delibera successiva non costituiscono una convocazione.
 - L’ID del filone riunisce le proposte anche se il titolo cambia. Due schede che citano lo stesso protocollo restano distinte.
 - Per unire gara e progetto si verifica il CIG nella scheda ANAC e il CUP. Se la scheda non contiene il CUP si ammette una determina verificata con pagina e coppia univoca. Un’aggiudicazione non documenta da sola la stipula o l’esecuzione.
