@@ -55,6 +55,7 @@ export const SHELF: readonly Branch[] = [
     ["/regolamenti", "Regolamenti", "Le regole del Comune, versione dopo versione"],
   ]),
   branch("spesa", "Spesa", [
+    ["/programmazione", "Programmazione", "Lavori e acquisti previsti per il triennio 2026–2028"],
     ["/contratti", "Contratti", "Gare, affidamenti e importi"],
     ["/pnrr", "PNRR", "Progetti, finanziamenti e pagamenti"],
     [
@@ -84,6 +85,7 @@ export const SHELF: readonly Branch[] = [
     [atlases.mobility.href, "Mobilità", "Le 18 linee urbane e i tempi di viaggio"],
     [atlases.bike.href, "In bici", "Piste, pendenze e servizi vicini"],
     [atlases.roads.href, "Incidenti", "Sicurezza stradale. Copertura parziale"],
+    [atlases.environment.href, "Ambiente", "Segnali termici e qualità dell’aria. Copertura parziale"],
     [atlases.night.href, "Notte", "Luce e traffico. 30 tratti da verificare"],
     [atlases.themes.href, "Temi", "Atti e proposte, quartiere per quartiere"],
     [atlases.elections.href, "Elezioni", "Comunali 2025 per sezione. Confini stimati"],
@@ -100,12 +102,14 @@ export const SHELF: readonly Branch[] = [
     ["/preferiti", "Preferiti", "Le parole, i proverbi e i testi che hai salvato"],
   ]),
   branch("legalita", "Legalità", [
+    ["/legalita", "Guida alle verifiche", "Dalle domande sui controlli ai documenti del Comune"],
     ["/cronaca", "Cronaca", "Le notizie dal 2025, episodio per episodio"],
     [
       "/beni-confiscati",
       "Beni confiscati",
       "Dove sono e come vengono riutilizzati",
     ],
+    ["/piao", "PIAO", "Misure anticorruzione e presìdi antiriciclaggio del Comune"],
     ["/presidi", "Presìdi comunali", "I controlli che spettano al Comune"],
   ]),
   branch("dati", "Dati", [
@@ -126,6 +130,7 @@ export const PARTICIPATION = branch("partecipa", "Partecipa", [
   ],
   ["/accesso-civico", "Chiedi un documento", "Prepara una richiesta di accesso civico"],
   ["/proposte-civiche", "Leggi le proposte", "Le idee dei cittadini e a che punto sono"],
+  ["/terzo-settore", "Terzo settore", "Enti iscritti al RUNTS e beneficiari del 5 per mille"],
   ["/monitoraggio", "Monitor civico", "Le verifiche in corso"],
   [
     "/interventi-locali",
@@ -158,7 +163,6 @@ export const OFF_MENU: Readonly<
 > = {
   "/atti-fondamentali": { branch: "decisioni", reason: "vuota" },
   "/pareri": { branch: "decisioni", reason: "vuota" },
-  "/legalita": { branch: "legalita", reason: "vuota" },
   "/legalita/trame-festival": { branch: "legalita", reason: "vuota" },
   "/statistiche": { branch: "dati", reason: "vuota" },
   "/criticita-pubbliche": { branch: "partecipa", reason: "vuota" },

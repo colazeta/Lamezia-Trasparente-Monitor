@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import {
@@ -98,6 +99,9 @@ const NurserySourceReferences = lazy(async () => ({
 const AirTrafficDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/AirTrafficDatasetCard"))
     .AirTrafficDatasetCard,
+}));
+const BoneMarrowDonationDatasetCard = lazy(async () => ({
+  default: (await import("@/components/opendata/BoneMarrowDonationDatasetCard")).BoneMarrowDonationDatasetCard,
 }));
 const ClimateTerritoryDatasetCard = lazy(async () => ({
   default: (await import("@/components/opendata/ClimateTerritoryDatasetCard"))
@@ -420,8 +424,8 @@ export function Opendata() {
 
   return (
     <div className="civic-wrap od-page">
-      <header className={selectedArchiveItem ? "sr-only" : "od-head"}>
-        <h1 className="civic-title">Open Data</h1>
+      {selectedArchiveItem ? <h1 className="sr-only">Open Data</h1> : (
+      <SectionCover section="dati" title="Open Data">
         {selectedTheme && !selectedArchiveItem && (
           <div className="od-links">
             <button
@@ -465,7 +469,8 @@ export function Opendata() {
             </a>
           </nav>
         )}
-      </header>
+      </SectionCover>
+      )}
 
       {selectedArchiveItem ? (
         <DatasetDetailView
@@ -890,6 +895,8 @@ function DatasetDetailView({
           <ForeignResidentsDatasetCard />
         ) : item.dataset.detailKind === "families-children" ? (
           <FamiliesChildrenDatasetCard />
+        ) : item.dataset.detailKind === "bone-marrow-donation" ? (
+          <BoneMarrowDonationDatasetCard />
         ) : item.dataset.detailKind === "household-composition-2023" ? (
           <HouseholdCompositionDatasetCard title={item.dataset.label} />
         ) : (

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usaSchedeLocali } from "./SchedaLocale";
 import { Link } from "wouter";
 import {
   ArrowDownToLine,
@@ -15,6 +16,8 @@ import {
   bozza,
   confronti,
   esiti,
+  descriviEsito,
+  revisioni,
   fasi,
   giorno,
   schedaTesto,
@@ -88,8 +91,16 @@ function Lotti({ lotti }: { lotti: NonNullable<Verifica["lotti"]> }) {
             <b>
               {c.a} / {c.b}
             </b>{" "}
-            · {c.giorni === 0 ? "stesso giorno" : c.giorni === 1 ? "1 giorno" : c.giorni + " giorni"} ·{" "}
-            {c.stesso === null ? "CPV n.d." : c.stesso ? <strong>stesso CPV</strong> : "CPV diversi"}
+            ·{" "}
+            {c.giorni === 0 ? "stesso giorno" : c.giorni === 1 ? "1 giorno" : c.giorni + " giorni"}{" "}
+            ·{" "}
+            {c.stesso === null ? (
+              "CPV n.d."
+            ) : c.stesso ? (
+              <strong>stesso CPV</strong>
+            ) : (
+              "CPV diversi"
+            )}
           </p>
         ))}
       </details>
@@ -99,6 +110,7 @@ function Lotti({ lotti }: { lotti: NonNullable<Verifica["lotti"]> }) {
 
 function Passaggio({ f, v, aperto }: { f: Fascicolo; v: Verifica; aperto: boolean }) {
   const testo = bozza(f, v);
+  const storia = revisioni(f.id, v);
   const traccia = v.traccia && v.esito !== "riscontrato" && richiestaPresidio(v.traccia);
   const fonti = [...v.riferimenti].sort((a, b) => (a.data ?? "z").localeCompare(b.data ?? "z"));
   return (
@@ -118,7 +130,9 @@ function Passaggio({ f, v, aperto }: { f: Fascicolo; v: Verifica; aperto: boolea
         {fonti.map((a, i) => (
           <li key={i}>
             <small>
-              {a.data ? (a.dataOsservazione ? "Consultato il " : "") + giorno(a.data) : "Riferimento"}
+              {a.data
+                ? (a.dataOsservazione ? "Consultato il " : "") + giorno(a.data)
+                : "Riferimento"}
             </small>
             {url(a.url) ? (
               <a href={url(a.url)} target="_blank" rel="noopener noreferrer">
@@ -134,8 +148,60 @@ function Passaggio({ f, v, aperto }: { f: Fascicolo; v: Verifica; aperto: boolea
         <summary>Criterio e perimetro</summary>
         <p>{v.metodo}</p>
       </details>
+      {storia.length > 0 && (
+        <details className="mc-method">
+          <summary>
+            Storico degli esiti ·{" "}
+            {storia.length === 1 ? "prima lettura" : storia.length + " revisioni"}
+          </summary>
+          {[...storia].reverse().map(({ data, scheda }, i) => (
+            <div key={storia.length - i}>
+              <p>
+                <b>
+                  {giorno(data)} · {descriviEsito(scheda.esito)}
+                </b>
+                {" · "}
+                {i === 0 ? "Scheda attuale" : "Revisione " + (storia.length - i)}
+              </p>
+              {i > 0 && (
+                <>
+                  <p>
+                    {scheda.domanda} {scheda.fatto}
+                  </p>
+                  <p>{scheda.metodo}</p>
+                  <p>
+                    {scheda.limite} {scheda.prossimo}
+                  </p>
+                  <details>
+                    <summary>Fonti della revisione {storia.length - i}</summary>
+                    <ul>
+                      {scheda.riferimenti.map((a, j) => (
+                        <li key={j}>
+                          {giorno(a.data)} ·{" "}
+                          {url(a.url) ? (
+                            <a href={url(a.url)} target="_blank" rel="noopener noreferrer">
+                              {a.titolo}
+                            </a>
+                          ) : (
+                            a.titolo
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </>
+              )}
+            </div>
+          ))}
+        </details>
+      )}
       <Link className="mc-more" href={v.link}>
-        {v.esito === "segnale" ? "Vedi nei contratti" : "Apri la verifica nei Presìdi"} ↗
+        {v.codice === "cronologie"
+          ? "Tutte le cronologie"
+          : v.esito === "segnale"
+            ? "Vedi nei contratti"
+            : "Apri la verifica nei Presìdi"}{" "}
+        ↗
       </Link>
       {traccia && (
         <div className="mc-draft">
@@ -192,17 +258,39 @@ export function Dettaglio({
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
-  const elenco = preferita ? [preferita, ...f.verifiche.filter((v) => v !== preferita)] : f.verifiche;
+  const elenco = preferita
+    ? [preferita, ...f.verifiche.filter((v) => v !== preferita)]
+    : f.verifiche;
   return (
     <article className="mc-detail" aria-label={f.titolo}>
       <h3>{f.titolo}</h3>
       {f.contesto && <p className="mc-context">{f.contesto}</p>}
       <div className="mc-tools">
-        <button type="button" aria-pressed={!!fase} onClick={() => salva(fase ? undefined : fasi[0])}>
+        <button
+          type="button"
+          aria-pressed={!!fase}
+          onClick={() => salva(fase ? undefined : fasi[0])}
+        >
           <Icon size={16} aria-hidden />
           {fase ? "Seguito" : "Segui"}
         </button>
+        {/^(?:cup:[A-Z]\d{2}[A-Z]\d{11}|cig:[A-Z0-9]{10})$/.test(f.id) && (
+          <Link
+            className="mc-more"
+            href={"/monitoraggio?incrocio=" + encodeURIComponent(f.id.slice(4))}
+          >
+            Cerca atti collegati
+          </Link>
+        )}
         <Copia link testo={() => assoluto("/monitoraggio?fascicolo=" + encodeURIComponent(f.id))} />
+        {usaSchedeLocali() && f.verifiche.some((v) => v.codice === "cronologie") && (
+          <Link
+            className="mc-more"
+            href={"/monitoraggio/nuovo?fascicolo=" + encodeURIComponent(f.id)}
+          >
+            Aggiungi appunti
+          </Link>
+        )}
         <button type="button" onClick={scarica}>
           <ArrowDownToLine size={16} aria-hidden />
           Scarica

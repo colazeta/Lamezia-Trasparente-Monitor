@@ -76,7 +76,7 @@ describe("Open Data catalogue and files", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     render(<Opendata />);
     fireEvent.click(screen.getByRole("button", { name: "GeoJSON" }));
-    expect(screen.getByText("1 su 10")).toBeVisible();
+    expect(screen.getByText("1 su 11")).toBeVisible();
     expect(
       screen.queryByRole("link", { name: /Scarica GeoJSON · Beni/ }),
     ).toBeNull();
@@ -102,7 +102,7 @@ describe("Open Data catalogue and files", () => {
     render(<Opendata />);
     const search = screen.getByRole("searchbox", { name: /tra i dataset/ });
     fireEvent.change(search, { target: { value: "JSON" } });
-    expect(screen.getByText("8 su 10")).toBeVisible();
+    expect(screen.getByText("9 su 11")).toBeVisible();
     expect(
       screen.queryByRole("button", { name: /Apri scheda dataset Sezioni/ }),
     ).toBeNull();
@@ -114,7 +114,7 @@ describe("Open Data catalogue and files", () => {
     expect(search).toHaveValue("");
     expect(
       screen.getAllByRole("button", { name: /Apri scheda dataset/ }),
-    ).toHaveLength(10);
+    ).toHaveLength(11);
   });
 
   it("uses the deployment base path for repository files without rewriting remote URLs", () => {

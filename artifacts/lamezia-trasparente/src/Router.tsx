@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType } from "react";
-import { Switch, Route, useLocation } from "wouter";
+import { Switch, Route, useLocation, useSearch } from "wouter";
 import { MainLayout } from "./components/layout/MainLayout";
 import { PageSkeleton } from "./components/layout/LoadingSkeleton";
 
@@ -45,6 +45,7 @@ const Regolamento = lazyNamed(() => import("./pages/Regolamento"), "Regolamento"
 const BeniConfiscati = lazyNamed(() => import("./pages/BeniConfiscati"), "BeniConfiscati");
 const BeneConfiscatoDetail = lazyNamed(() => import("./pages/BeneConfiscatoDetail"), "BeneConfiscatoDetail");
 const AccessoCivico = lazyNamed(() => import("./pages/AccessoCivico"), "AccessoCivico");
+const Piao = lazyNamed(() => import("./pages/Piao"), "Piao");
 const Presidi = lazyNamed(() => import("./pages/Presidi"), "Presidi");
 const Monitoraggio = lazyNamed(() => import("./pages/Monitoraggio"), "Monitoraggio");
 const MonitoraggioDetail = lazyNamed(() => import("./pages/MonitoraggioDetail"), "MonitoraggioDetail");
@@ -68,6 +69,8 @@ const PerformanceDetail = lazyNamed(() => import("./pages/PerformanceDetail"), "
 const Reports = lazyNamed(() => import("./pages/Reports"), "Reports");
 const FontiDati = lazyNamed(() => import("./pages/FontiDati"), "FontiDati");
 const VivereLamezia = lazyNamed(() => import("./pages/VivereLamezia"), "VivereLamezia");
+const TerzoSettore = lazyNamed(() => import("./pages/TerzoSettore"), "TerzoSettore");
+const Programmazione = lazyNamed(() => import("./pages/Programmazione"), "Programmazione");
 const Natale = lazyNamed(() => import("./pages/Natale"), "Natale");
 const Stagioni = lazyNamed(() => import("./pages/Stagioni"), "Stagioni");
 const Vocabolario = lazyNamed(() => import("./pages/Vocabolario"), "Vocabolario");
@@ -84,6 +87,7 @@ const AtlanteTerritoriale = lazyNamed(() => import("./pages/AtlanteTerritoriale"
 const AtlanteMobilita = lazyNamed(() => import("./pages/mobilita/Views"), "AtlanteMobilita");
 const StatoMonitoraggio = lazyNamed(() => import("./pages/StatoMonitoraggio"), "StatoMonitoraggio");
 const Metodologia = lazyNamed(() => import("./pages/Metodologia"), "Metodologia");
+const Roadmap = lazyNamed(() => import("./pages/Roadmap"), "Roadmap");
 const Novita = lazyNamed(() => import("./pages/Novita"), "Novita");
 const NoteLegali = lazyNamed(() => import("./pages/NoteLegali"), "NoteLegali");
 const ChiSiamo = lazyNamed(() => import("./pages/ChiSiamo"), "ChiSiamo");
@@ -129,7 +133,13 @@ function ProposteLegacyRedirect() {
 }
 
 function RoadmapLegacyRedirect() {
-  return <Redirect to="/novita" />;
+  const search = useSearch();
+  return <Redirect to={search ? "/novita?" + search : "/novita"} />;
+}
+
+function NewsRoute() {
+  const params = new URLSearchParams(useSearch());
+  return params.get("vista") === "sezioni" || params.has("stato") ? <Roadmap /> : <Novita />;
 }
 
 function LegalitaTimelineRedirect() {
@@ -239,6 +249,12 @@ export function Router() {
                 description="I controlli del Comune di Lamezia Terme, gli atti disponibili e le domande ancora aperte su appalti, territorio, servizi e organizzazione."
               />
               <PublicRouteWithMeta
+                path="/piao"
+                component={Piao}
+                title="PIAO 2026–2028 · Presìdi e controlli"
+                description="Le misure anticorruzione e i presìdi antiriciclaggio del Comune di Lamezia Terme, con responsabilità, scadenze, obiettivi e riferimenti agli allegati."
+              />
+              <PublicRouteWithMeta
                 path="/monitoraggio"
                 component={Monitoraggio}
                 title="Monitor civico"
@@ -254,7 +270,7 @@ export function Router() {
                 path="/promessometro"
                 component={Promessometro}
                 title="Programma del sindaco"
-                description="Le proposte di Mario Murone e delle liste collegate alle elezioni comunali del 2025, con le pagine del programma e gli atti da cercare."
+                description="Le proposte di Mario Murone e delle liste collegate alle elezioni comunali del 2025, con le fonti su linee di mandato, atti e risultati osservati."
               />
               <PublicRouteWithMeta
                 path="/proposte-civiche"
@@ -304,8 +320,8 @@ export function Router() {
               <PublicRouteWithMeta
                 path="/legalita"
                 component={Legalita}
-                title="Legalità e beni confiscati"
-                description="Percorsi informativi su legalità, riuso civico e fonti pubbliche, con linguaggio prudente e non accusatorio."
+                title="Guida alle verifiche"
+                description="Controlli comunali a Lamezia Terme. Esplora i passaggi documentati, le fonti pubbliche e le verifiche ancora aperte."
               />
               <PublicRouteWithMeta
                 path="/delibere"
@@ -338,6 +354,12 @@ export function Router() {
               <Route
                 path="/amministratori/:id"
                 component={AmministratoreDetail}
+              />
+              <PublicRouteWithMeta
+                path="/programmazione"
+                component={Programmazione}
+                title="Che cosa prevede il Comune · Programma 2026-2028"
+                description="I lavori e gli acquisti previsti dal Comune di Lamezia Terme per il 2026-2028, con importi, gare collegate e affidamenti del 2026 fuori programma."
               />
               <Route path="/pnrr/:cup" component={Pnrr} />
               <PublicRouteWithMeta
@@ -434,6 +456,12 @@ export function Router() {
                 description="Scopri gli eventi a Lamezia Terme. Teatro, film, concerti, libri, mostre ed escursioni con orari, mappa, costi e fonti."
               />
               <PublicRouteWithMeta
+                path="/terzo-settore"
+                component={TerzoSettore}
+                title="Terzo settore a Lamezia · Enti e 5 per mille"
+                description="Associazioni, volontariato e imprese sociali con sede a Lamezia Terme, con gli importi del 5 per mille 2025 e 2024. Ricerca per nome, fonti e dati da scaricare."
+              />
+              <PublicRouteWithMeta
                 path="/natale"
                 component={Natale}
                 title="Natale lametino · Feste, cibi e canti"
@@ -512,7 +540,7 @@ export function Router() {
                 description="Criteri, cautele e limiti per leggere dati, indicatori, ricorrenze e assenze informative come segnali documentali da verificare."
               />
               <Route path="/novita">
-                <Novita />
+                <NewsRoute />
               </Route>
               <Route path="/roadmap" component={RoadmapLegacyRedirect} />
               <PublicRouteWithMeta

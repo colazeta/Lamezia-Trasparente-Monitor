@@ -136,7 +136,7 @@ export function Novita({ now }: { now?: Date }) {
       ),
     [now],
   );
-  const { upcoming, hidden, released, continues, hasOlder } = useMemo(() => {
+  const { count, upcoming, hidden, released, continues, hasOlder } = useMemo(() => {
     const wanted = (item: NewsItem) =>
       (!branch || item.branch === branch) &&
       (!onlySections || item.kind === "section");
@@ -145,6 +145,7 @@ export function Novita({ now }: { now?: Date }) {
     const out = RELEASES.filter(wanted);
     const recent = out.filter(({ on }) => on >= DAILY_FROM);
     return {
+      count: next.length,
       upcoming: shown,
       hidden: next.length - shown.length,
       released: older ? out : recent,
@@ -170,16 +171,16 @@ export function Novita({ now }: { now?: Date }) {
       />
       <header className="news-head">
         <h1 className="civic-title">Novità</h1>
-        {waiting.length > 0 && (
+        {count > 0 && (
           <p>
-            {[...new Set(waiting.map((item) => item.branch))].map((slug) => (
+            {[...new Set(upcoming.map((item) => item.branch))].map((slug) => (
               <i
                 key={slug}
                 style={{ background: `var(--news-${slug})` }}
                 aria-hidden="true"
               />
             ))}
-            {waiting.length} in arrivo
+            {count} in arrivo
           </p>
         )}
       </header>
@@ -277,7 +278,8 @@ export function Novita({ now }: { now?: Date }) {
         <a href={`${REPOSITORY}/pulls`} target="_blank" rel="noreferrer">
           GitHub
         </a>
-        .
+        .{" "}
+        <Link href="/novita?vista=sezioni">Schede della Roadmap</Link>
       </p>
     </div>
   );

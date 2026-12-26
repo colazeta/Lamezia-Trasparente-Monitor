@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(102);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(104);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -1000,7 +1000,7 @@ describe("councilSessionV0", () => {
     expect(commissionI?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-21T17:31:42+01:00",
+        checkedAt: "2026-12-26T05:34:00+01:00",
         articles: [
           expect.objectContaining({
             publisher: "Prefettura di Catanzaro",
@@ -1067,6 +1067,8 @@ describe("councilSessionV0", () => {
             publishedAt: "2026-12-21T16:46:00+01:00",
             relationship: "same_session",
           }),
+          expect.objectContaining({ publisher: "il Lametino", publishedAt: "2026-12-22", relationship: "agenda_item" }),
+          expect.objectContaining({ publisher: "Calabria News 24", relationship: "agenda_item" }),
         ],
         media: [],
       }),
@@ -1074,7 +1076,7 @@ describe("councilSessionV0", () => {
     expect(commissionI?.contextResearch.searchNote).toMatch(
       /Parallel Search.*pubblicazione Albo 2026\/4187.*LameziaTerme\.it.*il Lametino.*same_session.*stessa dichiarazione di Bernadette Serratore.*non costituiscono conferme indipendenti.*agenda_item.*stessa comunicazione della Prefettura.*medesima nota sindacale/is,
     );
-    expect(commissionI?.contextResearch.articles).toHaveLength(13);
+    expect(commissionI?.contextResearch.articles).toHaveLength(15);
     expect(commissionV?.contextResearch).toEqual(
       expect.objectContaining({
         status: "checked_no_match",
@@ -1086,6 +1088,49 @@ describe("councilSessionV0", () => {
     expect(commissionV?.contextResearch.searchNote).toMatch(
       /Parallel Search.*pubblicazione Albo 2026\/4186.*non esclude pubblicazioni successive/is,
     );
+  });
+
+  it("keeps the end-of-year Council calls traceable without duplicating the conditional call", () => {
+    const first = findCouncilSessionV0ReviewedRecord("albo-2026-297027-consiglio-comunale-2026-12-28");
+    const last = findCouncilSessionV0ReviewedRecord("albo-2026-297640-consiglio-comunale-2026-12-30");
+
+    expect(first?.scheduledAt.value).toBe("2026-12-28T10:00:00+01:00");
+    expect(first?.secondConvocationAt).toBe("2026-12-29T11:30:00+01:00");
+    expect(first?.agenda.value).toHaveLength(28);
+    expect(first?.agenda.value?.[9]).toMatch(/2807.*sanzioni/);
+    expect(first?.provenance).toMatchObject({
+      publicationNumber: "2026/4260",
+      documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1",
+    });
+    expect(first?.contextResearch.articles).toHaveLength(4);
+    expect(councilSessionV0ReviewedRecords.filter((item) => item.provenance?.publicationNumber === "2026/4260")).toEqual([first]);
+
+    expect(last?.scheduledAt.value).toBe("2026-12-30T10:00:00+01:00");
+    expect(last?.secondConvocationAt).toBeUndefined();
+    expect(last?.agenda.value).toHaveLength(16);
+    expect(last?.agenda.value?.[0]).toMatch(/86534.*Raul Morelli/);
+    expect(last?.provenance).toMatchObject({
+      publicationNumber: "2026/4276",
+      documentSha256: "7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2",
+    });
+    expect(last?.contextResearch.articles).toHaveLength(3);
+    expect(last?.agenda.value?.[2]).toMatch(/81741.*via delle Nazioni/);
+    expect(last?.contextResearch.articles.find((article) => article.url.endsWith("/71092/"))).toMatchObject({
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-25T18:55:00+01:00",
+      relationship: "agenda_item",
+    });
+    expect(first?.contextResearch.articles.some((article) => article.url.endsWith("/71092/"))).toBe(false);
+
+    for (const session of [first, last]) {
+      expect(session?.kind).toBe("council");
+      expect(session?.venue).toMatch(/Renato Luisi.*Perugini/);
+      expect(session?.agenda.sourceStatus).toBe("verificato");
+      expect(session?.sessionStatus.value).toBe("non_verificata");
+      expect(session?.recording.value).toBeNull();
+      expect(session?.liveStreaming.value).toBeNull();
+      expect(session?.contextResearch.media).toEqual([]);
+    }
   });
 
   it("materializes the V Commission session from publication 2026/4223", () => {
@@ -1109,14 +1154,17 @@ describe("councilSessionV0", () => {
     expect(commissionV?.sessionStatus.value).toBe("non_verificata");
     expect(commissionV?.contextResearch).toEqual(
       expect.objectContaining({
-        status: "checked_no_match",
-        checkedAt: "2026-12-21T17:31:42+01:00",
-        articles: [],
+        status: "reviewed_matches",
+        checkedAt: "2026-12-26T05:34:00+01:00",
+        articles: [
+          expect.objectContaining({ publisher: "Comune di Lamezia Terme", relationship: "agenda_item" }),
+          expect.objectContaining({ publisher: "il Lametino", relationship: "agenda_item" }),
+        ],
         media: [],
       }),
     );
     expect(commissionV?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*2026\/4223.*circa sedici ore.*sede della seduta non è indicata.*non esclude pubblicazioni successive/is,
+      /Parallel Search.*2026\/4260.*soltanto per il tema.*Nessuna fonte specifica/is,
     );
     expect(commissionV?.dataLimits.value?.join(" ")).toMatch(
       /sede non è indicata.*non viene inferita/is,
@@ -1146,13 +1194,15 @@ describe("councilSessionV0", () => {
     expect(commissionII?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-20T11:31:42+01:00",
+        checkedAt: "2026-12-26T05:34:00+01:00",
         articles: [
           expect.objectContaining({
             publisher: "LameziaInforma",
             publishedAt: "2026-12-19T10:03:00+01:00",
             relationship: "same_session",
           }),
+          expect.objectContaining({ publisher: "Comune di Lamezia Terme", relationship: "agenda_item" }),
+          expect.objectContaining({ publisher: "il Lametino", relationship: "agenda_item" }),
         ],
         media: [],
       }),

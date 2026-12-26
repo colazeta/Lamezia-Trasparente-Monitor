@@ -6,10 +6,7 @@ import {
   selectUpcomingHomeSessions,
 } from "@/components/launch/UpcomingSessions";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
-import {
-  knownSessionStatus,
-  type CouncilSessionV0,
-} from "@/data/councilSessionV0";
+import type { CouncilSessionV0 } from "@/data/councilSessionV0";
 import { councilSessionV0ReviewedRecords } from "@/data/councilSessionV0Reviewed";
 import { configuredApiBaseUrl } from "@/lib/apiBaseUrl";
 import { shortSessionTitle } from "@/lib/sessionTitle";
@@ -20,10 +17,6 @@ const day = new Intl.DateTimeFormat("it-IT", {
   timeZone: "Europe/Rome",
   day: "numeric",
   month: "short",
-});
-const hour = new Intl.DateTimeFormat("it-IT", {
-  timeZone: "Europe/Rome",
-  timeStyle: "short",
 });
 
 /** The next two checked meetings or, when there is none, the latest one. */
@@ -52,9 +45,12 @@ export default function HomeComune({ now }: { now: Date }) {
       <ul>
         {sessions.map((session) => {
           const date = session.scheduledAt.value!;
-          const at = date.includes("T")
-            ? `Convocata alle ${hour.format(new Date(date))}`
-            : "";
+          const { status, articles, media } = session.contextResearch;
+          const researchLabel = status === "not_run"
+            ? "Ricerca da avviare"
+            : status === "checked_no_match"
+              ? "Nessun riscontro nel controllo"
+              : "Fonti collegate";
           return (
             <li key={session.id}>
               <Link
@@ -65,7 +61,7 @@ export default function HomeComune({ now }: { now: Date }) {
                 <span>
                   <strong>{shortSessionTitle(session.title.value)}</strong>
                   <small>
-                    {[at, knownSessionStatus(session)].filter(Boolean).join(" · ")}
+                    {researchLabel} · {articles.length} {articles.length === 1 ? "articolo" : "articoli"} · {media.length} video
                   </small>
                 </span>
                 <ChevronRight size={19} aria-hidden="true" />

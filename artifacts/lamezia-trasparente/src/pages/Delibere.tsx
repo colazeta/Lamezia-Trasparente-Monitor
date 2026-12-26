@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { ExternalLink, Search, SlidersHorizontal, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useLocation, useSearch } from "wouter";
@@ -177,12 +178,11 @@ export function Delibere() {
         description="Le delibere di Giunta e Consiglio di Lamezia Terme, dalla più recente. Cerca per parola, numero, tema o periodo."
         path="/delibere"
       />
-      <header>
-        <h1 className="civic-title">Delibere</h1>
-        <p className="civic-intro-text">
+      <SectionCover section="decisioni" title="Delibere">
+        <p>
           Le decisioni di Giunta e Consiglio. L’archivio è parziale.
         </p>
-      </header>
+      </SectionCover>
 
       {latest.length > 0 ? (
         <section aria-labelledby="ultime-delibere" className="acts-latest">

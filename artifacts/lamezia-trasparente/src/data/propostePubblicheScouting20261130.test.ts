@@ -335,7 +335,7 @@ describe("Scouting 4 dicembre — via Cerasolo", () => {
   const subjects=getAllPaPublicServiceSubjects(); expect(subjects).toHaveLength(15); expect(new Set(subjects.map(s=>s.code)).size).toBe(15); subjects.forEach(s=>expect(s.label && s.uri && s.schemeUri && s.authority).toBeTruthy());
   const primary=getProposalPrimaryPaSubject(p); expect(primary.code).toBe("11"); expect(primary.source).toBe("schema.gov.it / AgID"); expect(getProposalSecondaryPaSubjects(p)).toEqual([]);
   const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("not_assessed"); expect(competence.primaryAuthority).toBeUndefined(); expect(competence.involvedAuthorities).toEqual([]);
-  expect(p.firstSeen).toBe("2026-12-03"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events.map(e=>e.date)).toEqual(["2026-12-03"]); expect(p.linkedActs).toHaveLength(0);
+  expect(p.firstSeen).toBe("2026-12-03"); expect(p.lastUpdated).toBe("2026-12-17"); expect(p.events.map(e=>e.type)).toEqual(["emersione","aggiornamento"]); expect(p.events.map(e=>e.date)).toEqual(["2026-12-03","2026-12-17"]); expect(p.events[1]?.sourceUrl).toBe("https://www.lameziaterme.it/lamezia-cristiano-villella-perdita-dacqua-da-tre-mesi-in-via-cesarolo/"); expect(p.events[1]?.summary).toContain("Cristiano e Villella"); expect(p.promoterId).toBe("residenti-via-cerasolo"); expect(p.linkedActs).toHaveLength(0);
   const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none");
   expect(getProposalInstitutionalState({...p,events:[...p.events,{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false); expect(getProposalInstitutionalState({...p,status:"recepita_parzialmente"}).implementation).toBe("none");
   const geo=getProposalGeography(id)!; expect(geo.scope).toBe("area"); expect(geo.areas).toEqual(["sambiase"]); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(id)).toBe(false);
@@ -689,9 +689,14 @@ describe("Scouting 12 dicembre — servizi, sport e Polizia Locale", () => {
       expect(p.promoterId).toBe(c.promoterId);
       expect(p.institutionalRecipient).toBe(c.recipient);
       expect(p.firstSeen).toBe("2026-12-11");
-      expect(p.lastUpdated).toBe("2026-12-11");
+      const policeUpdate = c.id === "polizia-locale-turni-organico-cristiano-villella-2026";
+      expect(p.lastUpdated).toBe(policeUpdate ? "2026-12-18" : "2026-12-11");
       expect(p.status).toBe("proposta_emersa");
-      expect(p.events.map(e => e.type)).toEqual(["emersione"]);
+      expect(p.events.map(e => e.type)).toEqual(policeUpdate ? ["emersione","aggiornamento"] : ["emersione"]);
+      if (policeUpdate) {
+        expect(p.events[1]).toMatchObject({date:"2026-12-18",type:"aggiornamento",sourceUrl:"https://prefettura.interno.gov.it/it/prefetture/catanzaro/notizie/sicurezza-urbana",evidenceLevel:"fonte_ufficiale"});
+        expect(getProposalInstitutionalState(p).hasInstitutionalFollowUp).toBe(false);
+      }
       expect(p.events[0]?.sourceUrl).toBe(c.url);
       expect(getCanonicalProposalPresentationIds()).toContain(c.id);
       const presentation = getCanonicalProposalPresentation(p);
@@ -859,9 +864,10 @@ describe("Scouting 17 dicembre — casa, bilancio, strade e fauna", () => {
       expect(p.sourceUrl).toBe(c.source);
       expect(p.institutionalRecipient).toBe(c.recipient);
       expect(p.firstSeen).toBe("2026-12-16");
-      expect(p.lastUpdated).toBe("2026-12-16");
+      const hasHouseResponse = c.id === "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026";
+      expect(p.lastUpdated).toBe(hasHouseResponse ? "2026-12-17" : "2026-12-16");
       expect(p.status).toBe("proposta_emersa");
-      expect(p.events.map(e=>e.type)).toEqual(["emersione"]);
+      expect(p.events.map(e=>e.type)).toEqual(hasHouseResponse ? ["emersione","risposta_istituzionale"] : ["emersione"]);
       expect(p.events[0]?.sourceUrl).toBe(c.source);
       expect(p.linkedActs).toHaveLength(0);
       expect(getCanonicalProposalPresentationIds()).toContain(c.id);
@@ -880,7 +886,7 @@ describe("Scouting 17 dicembre — casa, bilancio, strade e fauna", () => {
       else expect(competence.primaryAuthority?.sourceUrl).toBeTruthy();
       expect(getProposalInstitutionalCompetence({id:"unrelated-17-dec",institutionalRecipient:c.recipient}).assessmentStatus).toBe("not_assessed");
       const state=getProposalInstitutionalState(p);
-      expect(state.publicState).toBe("segnalata");
+      expect(state.publicState).toBe(hasHouseResponse ? "con_seguito" : "segnalata");
       expect(state.hasFormalization).toBe(false);
       expect(state.implementation).toBe("none");
       expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
@@ -892,4 +898,116 @@ describe("Scouting 17 dicembre — casa, bilancio, strade e fauna", () => {
       expect(isProposalGeoreferenced(c.id)).toBe(false);
     });
   }
+});
+
+
+describe("Scouting 18 dicembre — sanità e continuità del dossier Cerasolo", () => {
+  it("verifica il nuovo ID e mantiene distinte competenza, destinatario, stato e geografia", () => {
+    const id="sanita-organici-specialistica-fdi-lamezia-2026"; const matches=PUBLIC_PROPOSALS.filter(p=>p.id===id); expect(matches).toHaveLength(1); const p=matches[0]!;
+    expect(p.promoterId).toBe("fdi-gruppo-consiliare-lamezia"); expect(p.threadId).toBe("ospedale-organici-continuita-chirurgica"); expect(p.sourceUrl).toBe("https://www.lameziaterme.it/sanita-lametina-fdi-piu-personale-servizi-per-ospedale-territorio/"); expect(p.institutionalRecipient).toBe("Vertici dell’ASP di Catanzaro");
+    const catalogue=getAllPaPublicServiceSubjects(); expect(catalogue).toHaveLength(15); expect(new Set(catalogue.map(x=>x.code)).size).toBe(15); catalogue.forEach(x=>expect(x.label && x.uri && x.schemeUri && x.authority).toBeTruthy()); expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+    expect(getCanonicalProposalPresentationIds()).toContain(id); const c=getCanonicalProposalPresentation(p); expect(c.proposalId).toBe(id); expect(c.request).toBeTruthy(); expect(c.measures).toHaveLength(4);
+    expect(getProposalPrimaryPaSubject(p).code).toBe("2"); expect(getProposalPrimaryPaSubject(p).source).toBe("schema.gov.it / AgID"); expect(getProposalSecondaryPaSubjects(p).map(s=>s.code)).toEqual(["3"]);
+    const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(p.institutionalRecipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe("partially_verified"); expect(competence.primaryAuthority?.sourceUrl).toBe("https://www.asp.cz.it/distretti-sanitari/distretto-socio-sanitario-di-lamezia-terme/assistenza-specialistica/"); expect(getProposalInstitutionalCompetence({id:"unrelated-18-dec",institutionalRecipient:p.institutionalRecipient}).assessmentStatus).toBe("not_assessed");
+    expect(p.firstSeen).toBe("2026-12-17"); expect(p.lastUpdated).toBe(p.firstSeen); expect(p.status).toBe("proposta_emersa"); expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events[0]?.sourceUrl).toBe(p.sourceUrl); expect(p.linkedActs).toHaveLength(0);
+    const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false); expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none"); expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false); expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+    const g=getProposalGeography(id)!; expect(g.scope).toBe("citywide"); expect(g.areas).toEqual(["intera_citta"]); expect(g.points).toHaveLength(0); expect(isProposalGeoreferenced(id)).toBe(false);
+  });
+  it("non duplica la richiesta originaria dei residenti e non attribuisce al nuovo evento valore istituzionale", () => {
+    const p=PUBLIC_PROPOSALS.find(p=>p.id==="via-cerasolo-ripristino-idrico-residenti-2026")!; expect(PUBLIC_PROPOSALS.filter(p=>p.threadId==="via-cerasolo-servizio-idrico")).toHaveLength(1); expect(p.events[1]?.type).toBe("aggiornamento"); expect(p.events[1]?.sourceUrl).toBe("https://www.lameziaterme.it/lamezia-cristiano-villella-perdita-dacqua-da-tre-mesi-in-via-cesarolo/"); expect(getCanonicalProposalPresentation(p).editorialNote).toContain("Cristiano e Villella"); expect(getProposalInstitutionalState(p).publicState).toBe("segnalata"); expect(getProposalInstitutionalState(p).implementation).toBe("none"); expect(getProposalInstitutionalCompetence(p).assessmentStatus).toBe("not_assessed");
+  });
+});
+
+
+describe("Scouting 19 dicembre — sviluppi sui due ID esistenti", () => {
+  const cases = [
+    { id: "una-casa-per-tutti-rifinanziamento-sunia-cgil-2026", promoter: "sunia-cgil-area-vasta-calabria", recipient: "Regione Calabria, Comune di Lamezia Terme e Ambito Territoriale Sociale di Lamezia Terme", primary: "2", secondary: ["5","9"], count: 5, stage: "risposta_ricevuta", status: "proposta_emersa", dates: ["2026-12-16","2026-12-17"], events: ["emersione","risposta_istituzionale"], sources: ["https://www.lametino.it/ultime/lamezia-assessore-gianturco-su-avviso-una-casa-per-tutti-nessuna-famiglia-idonea-restera-esclusa.html"], scope: "citywide", areas: ["intera_citta"], competence: "partially_verified" },
+    { id: "viabilita-manutenzione-vie-vescio-2026", promoter: "lidia-vescio", recipient: "Comune di Lamezia Terme — Amministrazione comunale e Consiglio comunale", primary: "4", secondary: ["8"], count: 8, stage: "discussa", status: "discussa", dates: ["2026-10-12","2026-11-03","2026-12-18"], events: ["emersione","discussione","aggiornamento"], sources: ["https://www.lametino.it/ultime/lamezia-il-consiglio-comunale-approva-il-piano-di-riequilibrio-10-anni-per-risanare-lente.html","https://www.lameziaterme.it/lamezia-strade-sicurezza-lidia-vescio-incalza-comune/"], scope: "area", areas: ["sambiase","nicastro"], competence: "not_assessed" },
+  ];
+  it("preserva l'intero catalogo e l'unicità degli ID", () => {
+    const catalogue=getAllPaPublicServiceSubjects(); expect(catalogue).toHaveLength(15);
+    expect(new Set(catalogue.map(x=>x.code)).size).toBe(15);
+    catalogue.forEach(x=>expect(x.label && x.uri && x.schemeUri && x.authority).toBeTruthy());
+    expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+  });
+  for (const c of cases) it("verifica l'intero percorso di "+c.id, () => {
+    const matches=PUBLIC_PROPOSALS.filter(p=>p.id===c.id); expect(matches).toHaveLength(1); const p=matches[0]!;
+    expect(p.promoterId).toBe(c.promoter); expect(p.institutionalRecipient).toBe(c.recipient);
+    expect(p.firstSeen).toBe(c.dates[0]); expect(p.lastUpdated).toBe(c.dates[c.dates.length-1]);
+    expect(p.status).toBe(c.status); expect(p.events.map(e=>e.date)).toEqual(c.dates); expect(p.events.map(e=>e.type)).toEqual(c.events); expect(p.events.slice(1).map(e=>e.sourceUrl)).toEqual(c.sources);
+    expect(p.linkedActs).toHaveLength(0);
+    expect(getCanonicalProposalPresentationIds()).toContain(c.id); const canonical=getCanonicalProposalPresentation(p); expect(canonical.proposalId).toBe(c.id); expect(canonical.request).toBeTruthy(); expect(canonical.measures).toHaveLength(c.count);
+    expect(getProposalPrimaryPaSubject(p).code).toBe(c.primary); expect(getProposalPrimaryPaSubject(p).source).toBe("schema.gov.it / AgID"); expect(getProposalSecondaryPaSubjects(p).map(s=>s.code)).toEqual(c.secondary);
+    const competence=getProposalInstitutionalCompetence(p); expect(competence.sourceAddressee).toBe(c.recipient); expect(competence.publicAddressee).toBeTruthy(); expect(competence.assessmentStatus).toBe(c.competence);
+    expect(getProposalInstitutionalCompetence({id:"unrelated-19-dec",institutionalRecipient:c.recipient}).assessmentStatus).toBe("not_assessed");
+    const state=getProposalInstitutionalState(p); expect(state.progressStage).toBe(c.stage); expect(state.publicState).toBe("con_seguito"); expect(state.hasFormalization).toBe(false); expect(state.implementation).toBe("none");
+    expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+    expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+    const geo=getProposalGeography(c.id)!; expect(geo.scope).toBe(c.scope); expect(geo.areas).toEqual(c.areas); expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(c.id)).toBe(false);
+  });
+});
+
+
+describe("Scouting 20 dicembre — tavoli urbanistici e ampliamento cimiteri", () => {
+  const cases = [
+  {
+    "id": "urbanistica-tavoli-tecnici-partecipazione-masi-2026",
+    "promoter": "gennarino-masi",
+    "recipient": "Sindaco e assessora all’Urbanistica; per conoscenza Presidente del Consiglio comunale",
+    "source": "https://www.lameziaterme.it/lamezia-urbanistica-psc-masi-interroga-amministrazione-sui-tavoli-tecnici/",
+    "scope": "citywide",
+    "areas": [
+      "intera_citta"
+    ],
+    "secondary": [
+      "GOVE"
+    ],
+    "count": 5,
+    "assessment": "not_assessed"
+  },
+  {
+    "id": "cimiteri-ampliamento-riqualificazione-lamezia-domani-2026",
+    "promoter": "lamezia-domani",
+    "recipient": "Presidente del Consiglio comunale, Sindaco e Giunta di Lamezia Terme",
+    "source": "https://www.lameziaterme.it/lamezia-emergenza-cimiteri-1600-richieste-inevase-per-nuovi-suoli/",
+    "scope": "area",
+    "areas": [
+      "nicastro",
+      "sambiase",
+      "sant_eufemia"
+    ],
+    "secondary": [
+      "2"
+    ],
+    "count": 4,
+    "assessment": "partially_verified"
+  }
+];
+  it("preserva il catalogo ufficiale integrale e l'unicità degli ID", () => {
+    const catalogue=getAllPaPublicServiceSubjects(); expect(catalogue).toHaveLength(15);
+    expect(new Set(catalogue.map(x=>x.code)).size).toBe(15);
+    catalogue.forEach(x=>expect(x.label && x.uri && x.schemeUri && x.authority).toBeTruthy());
+    expect(new Set(PUBLIC_PROPOSALS.map(p=>p.id)).size).toBe(PUBLIC_PROPOSALS.length);
+  });
+  for (const c of cases) it("verifica tutti i livelli per "+c.id, () => {
+    const matches=PUBLIC_PROPOSALS.filter(p=>p.id===c.id); expect(matches).toHaveLength(1); const p=matches[0]!;
+    expect(p.promoterId).toBe(c.promoter); expect(p.institutionalRecipient).toBe(c.recipient); expect(p.sourceUrl).toBe(c.source);
+    expect(p.status).toBe("proposta_emersa"); expect(p.firstSeen).toBe("2026-12-19"); expect(p.lastUpdated).toBe(p.firstSeen);
+    expect(p.events.map(e=>e.type)).toEqual(["emersione"]); expect(p.events[0]?.sourceUrl).toBe(c.source); expect(p.linkedActs).toHaveLength(0);
+    expect(getCanonicalProposalPresentationIds()).toContain(c.id); const canonical=getCanonicalProposalPresentation(p);
+    expect(canonical.proposalId).toBe(c.id); expect(canonical.request).toBeTruthy(); expect(canonical.measures).toHaveLength(c.count);
+    expect(getProposalPrimaryPaSubject(p).code).toBe("5"); expect(getProposalPrimaryPaSubject(p).source).toBe("schema.gov.it / AgID");
+    expect(getProposalSecondaryPaSubjects(p).map(s=>s.code)).toEqual(c.secondary); expect(c.secondary).not.toContain("5");
+    const assessment=getProposalInstitutionalCompetence(p); expect(assessment.sourceAddressee).toBe(c.recipient);
+    expect(assessment.publicAddressee).toBeTruthy(); expect(assessment.assessmentStatus).toBe(c.assessment);
+    if(c.assessment==="partially_verified") expect(assessment.primaryAuthority?.sourceUrl).toBe("https://www.comune.lamezia-terme.cz.it/it/unita_organizzative/settore-servizi-manutentivi");
+    else expect(assessment.primaryAuthority).toBeUndefined();
+    expect(getProposalInstitutionalCompetence({id:"unrelated-20-dec",institutionalRecipient:c.recipient}).assessmentStatus).toBe("not_assessed");
+    const state=getProposalInstitutionalState(p); expect(state.publicState).toBe("segnalata"); expect(state.hasFormalization).toBe(false);
+    expect(state.hasInstitutionalFollowUp).toBe(false); expect(state.implementation).toBe("none");
+    expect(getProposalInstitutionalState({...p,events:[{...p.events[0]!,type:"petizione"}]}).hasFormalization).toBe(false);
+    expect(getProposalInstitutionalState({...p,status:"recepita_integralmente"}).implementation).toBe("none");
+    const geo=getProposalGeography(c.id)!; expect(geo.scope).toBe(c.scope); expect(geo.areas).toEqual(c.areas);
+    expect(geo.points).toHaveLength(0); expect(isProposalGeoreferenced(c.id)).toBe(false);
+  });
 });

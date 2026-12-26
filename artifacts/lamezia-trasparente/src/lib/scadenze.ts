@@ -81,6 +81,9 @@ export const ALBO_PUBLICATION_ENDS: Readonly<Record<string, string>> = {
   "294864": "2026-12-20",
   "295333": "2026-12-21",
   "296164": "2026-12-24",
+  "296233": "2027-01-05",
+  "297027": "2026-12-28",
+  "297640": "2026-12-30",
 };
 
 const alboAct = /\/papca-ap\/-\/papca\/display\/(\d+)/;

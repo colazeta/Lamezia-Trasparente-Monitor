@@ -559,5 +559,60 @@
     "osservata": "2026-12-21",
     "tipo": "documento",
     "livello": "richiamo"
+  },
+  {
+    "scheda": "AML-01",
+    "titolo": "PIAO 2026–2028 · All. 2, pp. 10–11",
+    "url": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2FAnno_2026-2028%2F9065%2F9065_0e60b2d86060e8_e68472a029af9579c659b9fcb8a19e3d_02._Soggetti_interni_ed_esterni.pdf#page=10",
+    "data": "2026-09-30",
+    "fatto": "Il Comune descrive le funzioni del responsabile antiriciclaggio e il raccordo con la UIF.",
+    "limite": "Il profilo della funzione non identifica l’atto di designazione oggi vigente.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "piano"
+  },
+  {
+    "scheda": "AML-02",
+    "titolo": "PIAO 2026–2028 · All. 8, p. 14",
+    "url": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2FAnno_2026-2028%2F9065%2F9065_0e60b2d86060e8_c5fa0896de5e2f9c928f38cb9bd71297_08_2026_2028_Misure_generali.pdf#page=14",
+    "data": "2026-09-30",
+    "fatto": "La misura formativa prevede approfondimenti antiriciclaggio nel programma dei corsi obbligatori.",
+    "limite": "Il target complessivo non documenta la partecipazione ai singoli corsi.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "piano"
+  },
+  {
+    "scheda": "AML-03",
+    "titolo": "PIAO 2026–2028 · All. 2, p. 10",
+    "url": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2FAnno_2026-2028%2F9065%2F9065_0e60b2d86060e8_e68472a029af9579c659b9fcb8a19e3d_02._Soggetti_interni_ed_esterni.pdf#page=10",
+    "data": "2026-09-30",
+    "fatto": "Il piano descrive la valutazione delle anomalie, l’invio telematico alla UIF e la riservatezza.",
+    "limite": "Non attesta l’abilitazione a Infostat-UIF. Sono esclusi i dati relativi alle comunicazioni.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "piano"
+  },
+  {
+    "scheda": "APP-05",
+    "titolo": "PIAO 2026–2028 · All. 4, p. 3",
+    "url": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2FAnno_2026-2028%2F9065%2F9065_0e60b2d86060e8_0595d9d49e6ca1752e244c4fb3fa702c_04._2026_2028_Aree_di_rischio_generali_e_specifiche_(1).pdf#page=3",
+    "data": "2026-09-30",
+    "fatto": "Il piano considera fra i rischi il possibile frazionamento artificioso e la ricorrenza degli affidamenti per lo stesso codice CPV.",
+    "limite": "Una categoria di rischio non è un accertamento sulle procedure del Comune.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "piano"
+  },
+  {
+    "scheda": "GOV-02",
+    "titolo": "PIAO 2026–2028 · All. 9, misura 3",
+    "url": "https://piao.dfp.gov.it/opencms/system/modules/it.portale.components.filters.piao/elements/s3-download-piao.jsp?key=backup%2Fpiao%2Ffiles%2Fpiaos-prod%2FAnno_2026-2028%2F9065%2F9065_0e60b2d86060e8_57d00d9b80e1ade80b1bb4b5a55627ed_09._2026_2028_Tabella_di_Assessment_misure_specifiche.xlsx",
+    "data": "2026-09-30",
+    "fatto": "Il gruppo di lavoro PIAO e anticorruzione deve elaborare, applicare e validare uno standard unico entro il 31 dicembre 2026.",
+    "limite": "Il traguardo riguarda il modello. Il completamento della mappatura è previsto nel 2027.",
+    "osservata": "2026-12-21",
+    "tipo": "documento",
+    "livello": "piano"
   }
 ]

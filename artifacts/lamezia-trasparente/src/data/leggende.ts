@@ -32,6 +32,7 @@ export const stories: {
   place: string;
   title: string;
   genre: string;
+  word?: { id: string; label: string };
   story: [string, string, ...string[]];
   onward: { id: string; lead: string };
   context: {
@@ -45,6 +46,7 @@ export const stories: {
 }[] = [
   {
     id: "anello",
+    word: { id: "jestima", label: "jestima" },
     zone: "zangarona",
     place: "Cave di marmo nero",
     title: "L’anello delle Fate delle Grutte",
@@ -85,8 +87,8 @@ export const stories: {
       "Ma la strada delle fate fa un giro. Le riporta giù, lungo il Canne. Ed è sulle rive, nel buio, che si fermano a raccogliere quello per cui sono uscite di casa. Fiori, bacche e miele.",
     ],
     onward: {
-      id: "ingrid",
-      lead: "Restiamo sotto il castello. Se ascolti bene, al rumore del Canne si mescola un altro suono.",
+      id: "veterana",
+      lead: "Dal Canne alza gli occhi al castello. Poi voltati verso il colle di fronte.",
     },
     context: {
       heading: "Le altre notti di San Teodoro",
@@ -99,6 +101,35 @@ export const stories: {
     },
     credit: "Museo digitale dell’olio · La strada dell’olio, tappa 2",
     url: "https://museodigitaleolio.it/it/wp-content/uploads/sites/2/2023/11/LASTRA1.pdf",
+  },
+  {
+    id: "veterana",
+    zone: "nicastro",
+    place: "Chiesa della Veterana",
+    title: "Il colle di fronte al castello",
+    genre: "Leggenda di fondazione",
+    word: { id: "cucchiarelle", label: "cucchiarelle" },
+    story: [
+      "Per raccontare come nacque la Veterana, a Nicastro si comincia dall’altra parte della valle. Si entra nel castello.",
+      "Qui, secondo la leggenda, abitava una figlia di Federico II. Una notte le apparve in sogno la Madonna delle Grazie. Voleva una chiesa e aveva già scelto dove farla costruire.",
+      "Alla ragazza, una volta sveglia, sarebbe bastato affacciarsi. Il punto che la Madonna le aveva indicato era sul colle di fronte.",
+      "Oggi puoi fare il percorso al contrario. Mettiti davanti alla Veterana e cerca con lo sguardo il castello. È da lassù che, nel racconto, qualcuno vide per la prima volta una chiesa dove ancora non c’era.",
+    ],
+    onward: {
+      id: "ingrid",
+      lead: "Torniamo al castello. Stavolta, nel buio, si sente il passo di un cavallo.",
+    },
+    context: {
+      heading: "Perché la chiamano anche chiesa delle Cucchiarelle?",
+      paragraphs: [
+        "Il sogno è il racconto che spiega la scelta del colle. La data del 1240 appartiene alla versione raccolta dal FAI. Da sola, la leggenda non permette di datare la costruzione.",
+        "L’altro nome della chiesa viene da un gesto di Pasqua. Prima di entrare, i fedeli toccano le piccole lamine appese alla porta. La loro forma ricorda i cucchiai di legno della cucina. La tradizione le lega a una concessione di indulgenze di Paolo III del 1542.",
+      ],
+      credit: "Meraviglie di Calabria · Il Museo diocesano e le Cucchiarelle",
+      url: "https://www.meravigliedicalabria.it/museo-diocesano-di-lamezia-terme-storie-di-memoria-e-bellezza/",
+    },
+    credit: "FAI · I Luoghi del Cuore, Chiesa della Veterana",
+    url: "https://fondoambiente.it/luoghi/chiesa-della-veterana/1000?ldc=",
   },
   {
     id: "ingrid",
@@ -199,8 +230,8 @@ export const stories: {
       "E l’anno dopo? L’anno dopo la palude è ancora lì. Anche la paura che qualcuno si ammali e muoia ritorna. A quella paura, nella piana, la leggenda ha dato un nome e una pelle di lupo.",
     ],
     onward: {
-      id: "portosalvo",
-      lead: "Ora guardiamo la piana dal mare, con gli occhi di un uomo che non riesce a raggiungerla.",
+      id: "nube",
+      lead: "Nella stessa piana un viaggiatore del Seicento racconta di aver visto sparire un paese.",
     },
     context: {
       heading: "La piana prima della bonifica",
@@ -213,6 +244,34 @@ export const stories: {
     },
     credit: "Vincenzo Villella · Lamo",
     url: storico + "lamo.html",
+  },
+  {
+    id: "nube",
+    zone: "eufemia",
+    place: "Piana di Sant’Eufemia e abbazia di Santa Maria",
+    title: "La nube sopra Sant’Eufemia",
+    genre: "Racconto di viaggio",
+    story: [
+      "Quando la terra smise di tremare, Athanasius Kircher e i suoi compagni lasciarono la presa sugli arbusti. Durante la scossa, racconta il gesuita, si erano aggrappati a quel che avevano trovato per restare in piedi.",
+      "Era la domenica delle Palme del 1638. Il gruppo si preparava a riprendere il viaggio. Sant’Eufemia era già in vista.",
+      "Kircher tornò a guardare in quella direzione. Il cielo era sereno, eppure una nube scura copriva proprio l’abitato. I viaggiatori aspettarono che si diradasse.",
+      "Quando la nube passò, Kircher scrive di aver visto un lago dove prima distingueva le case. Cercò qualcuno a cui chiedere cosa fosse accaduto. Non vide nessuno a cui rivolgere la domanda.",
+    ],
+    onward: {
+      id: "portosalvo",
+      lead: "Ora guardiamo la piana dal mare, con gli occhi di un uomo che non riesce a raggiungerla.",
+    },
+    context: {
+      heading: "Che cosa resta dell’abbazia",
+      paragraphs: [
+        "Galli, Muto e Peronace riportano il passo del Mundus Subterraneus e collocano la scena il 28 marzo, dopo le scosse del sabato. Il lago è ciò che Kircher riferisce di aver visto a distanza. Il racconto non basta a tracciarne i confini o a stabilire quali edifici fossero sommersi.",
+        "Per ritrovare la chiesa dell’abbazia si può partire dal pavimento. Gli scavi nel presbiterio hanno messo in luce un mosaico normanno. Il Museo archeologico lametino conserva frammenti di pavimentazione, marmi e intonaci dipinti provenienti dal complesso.",
+      ],
+      credit: "Comune di Lamezia Terme · Museo archeologico lametino, sezione medievale",
+      url: "https://www.comune.lamezia-terme.cz.it/it/page/museo-archeologico-lametino",
+    },
+    credit: "Athanasius Kircher · Mundus Subterraneus, citato da Galli, Muto e Peronace, p. 4",
+    url: "https://bgo.ogs.it/sites/default/files/pdf/bgo00500_Galli.pdf#page=4",
   },
   {
     id: "portosalvo",

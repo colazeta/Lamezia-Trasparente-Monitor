@@ -127,6 +127,18 @@ describe("la pagina Novità", () => {
     );
   });
 
+  it("conta solo le proposte del ramo selezionato e conserva la vecchia Roadmap", () => {
+    window.history.replaceState(null, "", "/novita?ramo=mappe");
+    render(<Novita now={today} />);
+    const count = UPCOMING.filter(({ branch }) => branch === "mappe").length;
+    const header = screen.getByRole("heading", { level: 1 }).closest("header")!;
+    if (count) expect(header).toHaveTextContent(`${count} in arrivo`);
+    else expect(header).not.toHaveTextContent("in arrivo");
+    expect(screen.getByRole("link", { name: "Schede della Roadmap" })).toHaveAttribute(
+      "href", "/novita?vista=sezioni",
+    );
+  });
+
   it("ricorda il ramo scelto nell’indirizzo", () => {
     render(<Novita now={today} />);
     const filters = within(

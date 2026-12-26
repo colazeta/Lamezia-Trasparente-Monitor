@@ -4,6 +4,7 @@ import { Redirect, useLocation, useSearch } from "wouter";
 
 import { PublicationRow } from "@/components/acts/PublicationRow";
 import { FeedSubscribeButton } from "@/components/FeedSubscribeButton";
+import { SectionCover } from "@/components/layout/SectionCover";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { ALBO_PUBLIC_RUN_ITEMS } from "@/data/alboPublicRun";
 import { REVIEWED_DECISIONS } from "@/data/delibereRecenti";
@@ -24,9 +25,18 @@ import { romeDay } from "@/lib/scadenze";
 import { isServiceFragment } from "@/lib/serviceFragments";
 import "@/components/layout/civicDirectory.css";
 import "@/components/acts/acts.css";
+import "./alboRegistro.css";
 
 const STEP = 40;
 const count = new Intl.NumberFormat("it-IT");
+const actCount = (n: number) =>
+  n === 1 ? "1 atto" : `${count.format(n)} atti`;
+const shortDay = new Intl.DateTimeFormat("it-IT", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Europe/Rome",
+});
 const dayName = new Intl.DateTimeFormat("it-IT", {
   weekday: "long",
   day: "numeric",
@@ -41,16 +51,26 @@ const TITLES = new Map([
   ).map((item) => [item.id, item.presentation.display_title] as const),
   ...REVIEWED_DECISIONS,
 ]);
-const FAMILY_COUNT = ALBO_RECORDS.reduce(
-  (all, record) => all.set(familyOf(record), (all.get(familyOf(record)) ?? 0) + 1),
-  new Map<string, number>(),
-);
+const families = new Set(ALBO_RECORDS.map(familyOf));
+const dates = [...new Set(ALBO_RECORDS.map((record) => record.start))]
+  .sort()
+  .reverse()
+  .map((day) => ({ day, label: shortDay.format(new Date(day)) }));
 
-function byDay(records: readonly AlboRecord[]) {
-  const days = new Map<string, AlboRecord[]>();
-  for (const record of records)
-    days.set(record.start, [...(days.get(record.start) ?? []), record]);
-  return [...days].sort(([a], [b]) => b.localeCompare(a));
+/** Conta tutto il giorno anche quando il pulsante «Mostra altri» lo divide. */
+function byDay(records: readonly AlboRecord[], limit: number) {
+  const days = new Map<string, { rows: AlboRecord[]; total: number }>();
+  for (const [index, record] of records.entries()) {
+    let group = days.get(record.start);
+    if (!group && index >= limit) continue;
+    if (!group) {
+      group = { rows: [], total: 0 };
+      days.set(record.start, group);
+    }
+    group.total += 1;
+    if (index < limit) group.rows.push(record);
+  }
+  return [...days];
 }
 
 function dayLabel(day: string) {
@@ -66,21 +86,41 @@ function dayLabel(day: string) {
  * stessa lista dopo aver aperto un atto.
  */
 export function Albo() {
-  const params = new URLSearchParams(useSearch());
+  const search = useSearch();
+  const params = new URLSearchParams(search);
   const [, navigate] = useLocation();
   const q = params.get("q") ?? "";
   const family = params.get("tipo") ?? "";
   const theme = params.get("tema") ?? "";
-  const steps = Math.max(1, Math.min(100, Number(params.get("mostra")) || 1));
+  const date = dates.find(({ day }) => day === params.get("giorno"))?.day ?? "";
+  const steps = Math.max(
+    1,
+    Math.min(
+      Math.ceil(ALBO_RECORDS.length / STEP),
+      Math.floor(Number(params.get("mostra")) || 1),
+    ),
+  );
 
+  const matches = useMemo(() => {
+    const records = searchPublications({ q, theme }, TITLES);
+    if (date) return records.filter((r) => r.start === date);
+    // L’ordine dei numeri non coincide sempre con il giorno di pubblicazione.
+    // Ordinare prima di paginare mantiene ogni giorno in un solo gruppo.
+    return [...records].sort((a, b) => b.start.localeCompare(a.start));
+  }, [q, theme, date]);
+  const familyCounts = useMemo(() => {
+    const totals = new Map<string, number>();
+    for (const record of matches) {
+      const key = familyOf(record);
+      totals.set(key, (totals.get(key) ?? 0) + 1);
+    }
+    return totals;
+  }, [matches]);
   const found = useMemo(
-    () => searchPublications({ q, family, theme }, TITLES),
-    [q, family, theme],
+    () => (family ? matches.filter((r) => familyOf(r) === family) : matches),
+    [matches, family],
   );
-  const days = useMemo(
-    () => byDay(found.slice(0, steps * STEP)),
-    [found, steps],
-  );
+  const days = useMemo(() => byDay(found, steps * STEP), [found, steps]);
 
   // I vecchi indirizzi aprivano una finestra: ora ogni atto ha la sua pagina.
   const linked = findPublication(params.get("atto"));
@@ -91,7 +131,14 @@ export function Albo() {
 
   function update(patch: Record<string, string>, replace = false) {
     const next = new URLSearchParams();
-    const values = { q, tipo: family, tema: theme, mostra: "", ...patch };
+    const values = {
+      q,
+      tipo: family,
+      tema: theme,
+      giorno: date,
+      mostra: "",
+      ...patch,
+    };
     for (const [key, value] of Object.entries(values))
       if (value) next.set(key, value);
     navigate(`/albo/${next.size ? `?${next}` : ""}`, { replace });
@@ -99,30 +146,37 @@ export function Albo() {
 
   const year = ALBO_RECORDS[0].number.slice(0, 4);
   const coverage = registerCoverage(year);
-  const filtered = Boolean(q || family || theme);
+  const filtered = Boolean(q || family || theme || date);
+  const observed = (
+    <span>
+      Ultima lettura{" "}
+      <time dateTime={alboRegister.observedAt}>
+        {shortDay.format(new Date(alboRegister.observedAt))}
+      </time>
+    </span>
+  );
 
   return (
-    <div className="civic-wrap civic-directory acts-page">
+    <div className="civic-wrap civic-directory acts-page albo-register">
       <PageMeta
         title="Albo Pretorio di Lamezia Terme"
-        description="Tutti gli atti che il Comune di Lamezia Terme pubblica all’Albo, divisi per tipo e argomento."
+        description="Le pubblicazioni raccolte dall’Albo del Comune di Lamezia Terme. Cerca per giorno, tipo, tema o CIG."
         path="/albo"
       />
-      <header>
-        <h1 className="civic-title">Albo Pretorio</h1>
-        <p className="civic-intro-text">
-          Che cosa pubblica il Comune, giorno per giorno. Fa fede l’Albo
-          ufficiale.
+      <SectionCover section="albo" title="Albo Pretorio">
+        <p>
+          Archivio parziale. Fa fede l’
+          <a className="acts-official" href={alboRegister.officialUrl}>
+            Albo ufficiale <ExternalLink aria-hidden="true" />
+          </a>
+          .
         </p>
-        <a className="acts-official" href={alboRegister.officialUrl}>
-          Albo ufficiale <ExternalLink aria-hidden="true" />
-        </a>
-      </header>
+      </SectionCover>
 
       <form
         role="search"
         aria-label="Cerca nell’Albo"
-        className="acts-search"
+        className="acts-search albo-search"
         onSubmit={(event) => event.preventDefault()}
       >
         <label>
@@ -131,43 +185,22 @@ export function Albo() {
             type="search"
             value={q}
             aria-label="Cerca atti Albo"
-            placeholder="Asilo, Natale, un numero, un CIG…"
+            placeholder="Parola, numero o CIG"
             onChange={(event) => update({ q: event.target.value }, true)}
           />
         </label>
-      </form>
-
-      <div role="group" aria-label="Tipo di atto" className="acts-kinds">
-        <button
-          type="button"
-          aria-pressed={!family}
-          onClick={() => update({ tipo: "" })}
+        <select
+          aria-label="Giorno di pubblicazione"
+          value={date}
+          onChange={(event) => update({ giorno: event.target.value })}
         >
-          Tutti
-        </button>
-        {ALBO_FAMILIES.filter(({ id }) => FAMILY_COUNT.has(id)).map(
-          ({ id, label }) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={family === id}
-              onClick={() => update({ tipo: family === id ? "" : id })}
-            >
+          <option value="">Tutti i giorni</option>
+          {dates.map(({ day, label }) => (
+            <option key={day} value={day}>
               {label}
-            </button>
-          ),
-        )}
-      </div>
-
-      <div className="acts-count">
-        <p role="status">
-          {found.length === 1 ? "1 atto" : `${count.format(found.length)} atti`}
-        </p>
-        {filtered ? (
-          <button type="button" onClick={() => navigate("/albo/")}>
-            <X aria-hidden="true" /> Azzera
-          </button>
-        ) : null}
+            </option>
+          ))}
+        </select>
         <select
           aria-label="Tema"
           value={theme}
@@ -180,18 +213,71 @@ export function Albo() {
             </option>
           ))}
         </select>
+      </form>
+
+      <div
+        role="group"
+        aria-label="Tipo di atto"
+        className="acts-kinds albo-kinds"
+      >
+        <button
+          type="button"
+          aria-describedby="albo-total"
+          aria-pressed={!family}
+          onClick={() => update({ tipo: "" })}
+        >
+          Tutti
+          <span id="albo-total" aria-hidden="true">
+            {count.format(matches.length)}
+          </span>
+        </button>
+        {ALBO_FAMILIES.filter(({ id }) => families.has(id)).map(
+          ({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              aria-describedby={`albo-total-${id}`}
+              aria-pressed={family === id}
+              onClick={() => update({ tipo: family === id ? "" : id })}
+            >
+              {label}
+              <span id={`albo-total-${id}`} aria-hidden="true">
+                {count.format(familyCounts.get(id) ?? 0)}
+              </span>
+            </button>
+          ),
+        )}
       </div>
 
-      {days.map(([day, records]) => (
+      <div className="acts-count">
+        <p role="status">
+          {actCount(found.length)}
+          {family &&
+            ` · ${ALBO_FAMILIES.find(({ id }) => id === family)?.label ?? "Tipo sconosciuto"}`}
+        </p>
+        {observed}
+        {filtered && (
+          <button type="button" onClick={() => navigate("/albo/")}>
+            <X aria-hidden="true" /> Azzera
+          </button>
+        )}
+      </div>
+
+      {days.map(([day, { rows, total }]) => (
         <section key={day} aria-labelledby={`giorno-${day}`}>
           <h2 id={`giorno-${day}`} className="acts-day">
             <time dateTime={day}>{dayLabel(day)}</time>
+            <span>
+              {rows.length < total ? `${count.format(rows.length)} di ` : ""}
+              {actCount(total)}
+            </span>
           </h2>
           <ul>
-            {records.map((record) => (
+            {rows.map((record) => (
               <PublicationRow
                 key={record.number}
                 record={record}
+                returnSearch={search}
                 title={REVIEWED_DECISIONS.get(publicationId(record.number))}
               />
             ))}
@@ -201,7 +287,9 @@ export function Albo() {
 
       {found.length === 0 ? (
         <p className="acts-empty">
-          Nessun atto con queste parole. Prova con un argomento, come «scuole».
+          {q
+            ? "Nessun atto con queste parole. Prova con un argomento, come «scuole»."
+            : "Nessun atto con questi filtri. Prova un altro giorno o un altro tipo."}
         </p>
       ) : null}
       {found.length > steps * STEP ? (
@@ -217,7 +305,8 @@ export function Albo() {
       <details className="acts-method">
         <summary>Che cosa c’è e che cosa manca</summary>
         <p>
-          Il Comune tiene gli atti in rete pochi giorni. Qui restano, anche dopo.
+          Il Comune tiene gli atti in rete pochi giorni. Qui restano, anche
+          dopo.
         </p>
         <p>
           Nel {year} ne ha numerati {count.format(coverage.last)}: ne abbiamo
@@ -237,16 +326,6 @@ export function Albo() {
         <p>
           Di notifiche, matrimoni e cambi di nome resta solo il tipo: riguardano
           persone.
-        </p>
-        <p>
-          Ultima lettura:{" "}
-          <time dateTime={alboRegister.observedAt}>
-            {new Intl.DateTimeFormat("it-IT", {
-              dateStyle: "long",
-              timeZone: "Europe/Rome",
-            }).format(new Date(alboRegister.observedAt))}
-          </time>
-          .
         </p>
         <div>
           <a href="/data/albo-registro.jsonld" download>

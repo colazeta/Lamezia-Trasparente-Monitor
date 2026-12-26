@@ -91,6 +91,16 @@ try {
     assert.ok(actual.horizontalOverflow <= 1, "The page must not spill horizontally at 390px");
     assert.ok(actual.targetHeight >= 44 && actual.withinHorizontalViewport, "Control must be a reachable 44px touch target");
   }
+  async function checkSectionCover(section) {
+    await until("Illustrated section at 390px: " + section, () => run(`
+      const cover = document.querySelector('.lumera-cover[data-section="' + arguments[0] + '"]');
+      const art = cover?.querySelector('img[alt=""]');
+      const title = cover?.querySelector("h1");
+      return Boolean(art?.complete && art.naturalWidth && title?.textContent.trim() &&
+        title.getBoundingClientRect().right <= innerWidth &&
+        document.documentElement.scrollWidth <= innerWidth + 1);
+    `, [section]));
+  }
   async function tap(selector) {
     const point = await run(`
       const el = document.querySelector(arguments[0]);
@@ -241,6 +251,8 @@ try {
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/albo" &&
       await has(alboRow));
   await checkLayout('header a[href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"]');
+  await checkSectionCover("albo");
+  await checkLayout('select[aria-label="Giorno di pubblicazione"]');
   await checkLayout(alboRow);
   console.log("Mobile Chrome 390px: the Albo opens on its latest acts, with the official Albo in the header.");
   await request(`${session}/back`, "POST", {});
@@ -1728,6 +1740,7 @@ try {
   const chronicle = ".cr-entry .cr-sources summary";
   await request(session + "/url", "POST", { url: app + "/cronaca/" });
   await until("Chronicle on mobile", () => has(chronicle));
+  await checkSectionCover("cronaca");
   await checkLayout(".cr-toggle");
   await checkLayout(".cr-query input");
   await tap(".cr-toggle");
@@ -1743,10 +1756,25 @@ try {
   `));
   console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
 
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  const guide = '.home-registers a[href="/legalita"]';
+  await until("Legalità from the home", () => has(guide));
+  await checkLayout(guide);
+  await tap(guide);
+  await checkSectionCover("legalita");
+  const checks = 'nav[aria-label="Percorsi di verifica"] a[href="/legalita?percorso=riuso"]';
+  await checkLayout(checks);
+  await tap(checks);
+  const step = 'section[aria-labelledby="guide-title"] ol a[href*="percorso=riuso&scheda="]';
+  await until("Legalità opens the reuse checks", () => has(step));
+  await checkLayout(step);
+  console.log("Mobile Chrome 390px: Oggi opens Legalità and a topic leads to the relevant municipal controls.");
+
   await request(`${session}/url`, "POST", { url: app + "/contratti/" });
   const contractSearch = "#contratti-copia-query";
   const contractCopy = 'section[aria-labelledby="contratti-copia-titolo"]';
   await until("Public contract snapshot in the static build", () => has(contractSearch));
+  await checkSectionCover("contratti");
   await checkLayout(contractSearch);
   assert.equal(await run(`
     const copy = document.querySelector(arguments[0]);

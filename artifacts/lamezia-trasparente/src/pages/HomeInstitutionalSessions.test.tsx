@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import HomeComune from "@/components/home/HomeComune";
 import HomeSessions, {
   HomeInstitutionalSessions,
   HomeUpcomingSessions,
@@ -120,6 +121,17 @@ describe("HomeInstitutionalSessions", () => {
     ).not.toBeInTheDocument();
     expect(screen.queryByText(/articoli ·/)).not.toBeInTheDocument();
   });
+});
+
+it("shows the two documented Council notices on the homepage with separate context counts", () => {
+  render(<HomeComune now={new Date("2026-12-26T05:31:41+01:00")} />);
+  expect(screen.getByText("Fonti collegate · 4 articoli · 0 video").closest("a")).toHaveAttribute(
+    "href", "/convocazioni/albo-2026-297027-consiglio-comunale-2026-12-28",
+  );
+  expect(screen.getByText("Fonti collegate · 3 articoli · 0 video").closest("a")).toHaveAttribute(
+    "href", "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
+  );
+  expect(screen.queryByText(/aliquot|trasporto scolastico/i)).not.toBeInTheDocument();
 });
 
 describe("HomeUpcomingSessions", () => {

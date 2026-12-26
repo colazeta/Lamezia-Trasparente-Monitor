@@ -65,7 +65,7 @@ describe("OpenData climate territory card", () => {
     const search = screen.getByRole("searchbox", { name: "Cerca tra i dataset del portale" });
     fireEvent.change(search, { target: { value: "MOBILITÀ aeroporto JSON" } });
     expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(1);
-    expect(screen.getByText("1 su 10")).toBeVisible();
+    expect(screen.getByText("1 su 11")).toBeVisible();
     fireEvent.keyDown(search, { key: "Enter" });
     expect(screen.getByRole("heading", { name: "Dati disponibili" })).toHaveFocus();
     const airport = /Apri scheda dataset Traffico aeroportuale mensile/;
@@ -95,7 +95,7 @@ describe("OpenData climate territory card", () => {
     fireEvent.click(screen.getByRole("button", { name: "Cancella ricerca" }));
     expect(search).toHaveFocus();
     expect(search).toHaveValue("");
-    expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(10);
+    expect(screen.getAllByRole("button", { name: /Apri scheda dataset/ })).toHaveLength(11);
   });
 
   it("opens a dataset from its update card and returns to the same status control and theme", () => {
@@ -168,7 +168,7 @@ describe("OpenData climate territory card", () => {
     window.history.back();
     await waitFor(() => {
       expect(screen.queryByRole("button", { name: "Torna ai dataset" })).not.toBeInTheDocument();
-      expect(screen.getByRole("button", { name: /Tutti i dataset: 10 dataset/i })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("button", { name: /Tutti i dataset: 11 dataset/i })).toHaveAttribute("aria-pressed", "true");
     });
   });
 

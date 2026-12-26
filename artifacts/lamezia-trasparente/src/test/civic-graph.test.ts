@@ -222,6 +222,95 @@ describe("buildCivicGraph", () => {
     ]);
   });
 
+  it.each([false, true])(
+    "excludes conflicting edge identifiers regardless of input order (reverse=%s)",
+    (reverse) => {
+      const first: CivicGraph["edges"][number] = {
+        id: "shared-edge",
+        type: "participates_in",
+        sourceId: "Persona Demo",
+        targetId: "Seduta Demo",
+        verificationStatus: "partial",
+      };
+      const second: CivicGraph["edges"][number] = {
+        id: "Shared Edge",
+        type: "vote_cast_by",
+        sourceId: "Votazione Demo",
+        targetId: "Persona Demo",
+        verificationStatus: "to_verify",
+      };
+      const candidates = reverse ? [second, first] : [first, second];
+      const result = buildCivicGraph({
+        nodes: baseNodes,
+        edges: [
+          ...candidates,
+          first,
+          {
+            type: "topic_relates_to_act",
+            sourceId: "Tema Demo",
+            targetId: "Atto Demo",
+          },
+        ],
+      });
+
+      expect(result.ok).toBe(false);
+      expect(result.issues).toEqual([
+        expect.objectContaining({
+          code: "duplicate_edge_id",
+          edgeId: "shared-edge",
+        }),
+      ]);
+      expect(result.graph.edges).toEqual([
+        expect.objectContaining({ type: "topic_relates_to_act" }),
+      ]);
+      expect(getBidirectionalRelations(result.graph, "Persona Demo")).toEqual([]);
+    },
+  );
+
+  it.each([false, true])(
+    "excludes duplicate node identifiers and incident relations (reverse=%s)",
+    (reverse) => {
+      const first = baseNodes[0]!;
+      const second: CivicGraph["nodes"][number] = {
+        ...first,
+        id: "persona-demo",
+        title: "Another synthetic person",
+        verificationStatus: "verified",
+      };
+      const candidates = reverse ? [second, first] : [first, second];
+      const result = buildCivicGraph({
+        nodes: [...candidates, first, ...baseNodes.slice(1)],
+        edges: [
+          {
+            type: "participates_in",
+            sourceId: "Persona Demo",
+            targetId: "Seduta Demo",
+          },
+          {
+            type: "vote_cast_by",
+            sourceId: "Votazione Demo",
+            targetId: "Persona Demo",
+          },
+          {
+            type: "topic_relates_to_act",
+            sourceId: "Tema Demo",
+            targetId: "Atto Demo",
+          },
+        ],
+      });
+
+      expect(result.ok).toBe(false);
+      expect(result.issues).toContainEqual(
+        expect.objectContaining({ code: "duplicate_node_id", nodeId: "persona-demo" }),
+      );
+      expect(result.issues.filter((issue) => issue.code === "missing_edge_endpoint")).toHaveLength(2);
+      expect(result.graph.nodes.map((node) => node.id)).not.toContain("persona-demo");
+      expect(result.graph.edges).toEqual([
+        expect.objectContaining({ type: "topic_relates_to_act" }),
+      ]);
+    },
+  );
+
   it("does not mutate caller-provided input", () => {
     const input: CivicGraph = {
       nodes: [

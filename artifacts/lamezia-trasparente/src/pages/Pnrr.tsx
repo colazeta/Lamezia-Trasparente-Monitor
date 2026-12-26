@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { PnrrCivicFile } from "./PnrrCivicFile";
 import type { ContractIndex } from "@/lib/contractIndex";
 import { CivicRecordLink } from "@/components/CivicRecordLink";
@@ -518,10 +519,7 @@ export function Pnrr() {
       />
       <div className="pnrr-page civic-wrap">
         <section className="pnrr-heading" aria-labelledby="v0-section-title">
-          <div>
-            <h1 className="civic-title" id="v0-section-title">
-              PNRR e progetti finanziati
-            </h1>
+          <SectionCover section="spesa" title="PNRR e progetti finanziati" titleId="v0-section-title">
             <p className="funds-verified">
               {openCupStaleCount > 0 ? (
                 <>
@@ -555,12 +553,12 @@ export function Pnrr() {
                 </span>
               </p>
             )}
-          </div>
-          {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
-            <a className="pnrr-go" href="#pnrr-filters">
-              Cerca un progetto <ArrowDown size={18} aria-hidden="true" />
-            </a>
-          )}
+            {projects.length > 0 && !sourceUnavailable && !sourceLoading && (
+              <a className="pnrr-go" href="#pnrr-filters">
+                Cerca un progetto <ArrowDown size={18} aria-hidden="true" />
+              </a>
+            )}
+          </SectionCover>
         </section>
 
         <div id="pnrr-elenco" />

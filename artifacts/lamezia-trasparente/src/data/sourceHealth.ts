@@ -1,3 +1,4 @@
+import donor from "./donazioneMidollo2025.json";
 import touristStays from "./lameziaTouristStays2025.json";
 import { ALBO_OPERATIONAL_STATUS } from "./alboStatus";
 import atlanteMetadata from "../../../../data/processed/territorio/istat_sezioni_censimento_lamezia.metadata.json";
@@ -299,6 +300,20 @@ function buildOpenDataHealthItem({
 }
 
 const openDataItems: SourceHealthItem[] = [
+  buildOpenDataHealthItem({
+    id: "opendata-ibmdr-2025",
+    datasetId: "ibmdr-donazione-midollo-2025",
+    name: "Open Data IBMDR — donazione di midollo osseo 2025",
+    checkedAt: donor.verified_on,
+    updatedAt: null,
+    sourceUrl: donor.source.url,
+    expectedRefresh: donor.update_policy,
+    expectedDays: 365,
+    metricLabel: `${donor.regions.length} aree statistiche; due indici`,
+    evidenceLabel: "Valori aggregati trascritti dal rapporto IBMDR 2025, pp. 3 e 8.",
+    cautionNote: "Il numero di iscritti residenti a Lamezia non è pubblicato nelle fonti consultate; i valori regionali non sono comunali.",
+    evidenceValues: [donor.source.url, donor.verified_on, donor.year, donor.source.pages, donor.units, donor.regions],
+  }),
   buildOpenDataHealthItem({
     id: "opendata-turismo-istat-2025",
     datasetId: "lamezia-tourist-stays-2025",

@@ -558,3 +558,17 @@ Poiché l'ordine del giorno ufficiale non è stato acquisito, la scheda espone i
 - La ricerca contestuale richiede revisione editoriale: articoli e video vengono materializzati soltanto in una PR revisionabile, con relazione, tipo, stato del collegamento e limiti espliciti.
 - La convocazione non dimostra svolgimento, presenze, votazioni o esiti; una fonte istituzionale successiva può verificare solo gli elementi che dichiara esplicitamente.
 - Streaming, registrazioni, verbali e resoconti richiedono monitoraggi distinti.
+
+### Consiglio comunale di fine dicembre 2026
+
+- [Albo 2026/4260, prot. 99627](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/297027?p_p_state=pop_up), allegato 764150, tre pagine: 28 dicembre alle 10:00, eventuale seconda convocazione il 29 alle 11:30; 28 punti. SHA-256 `92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1`.
+- [Albo 2026/4276, prot. 99960](https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/297640?p_p_state=pop_up), allegato 765231, due pagine: 30 dicembre alle 10:00; 16 punti. SHA-256 `7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2`.
+- In entrambi gli avvisi la sede è la sala consiliare Renato Luisi, in via Sen. Arturo Perugini. Copie ufficiali acquisite e verificate il 26 dicembre: l’ordine del giorno sintetizza ogni punto, senza attribuire esiti. Nessuna diretta o registrazione specifica rilevata nel controllo.
+
+**Human Decision Ledger.** La prima pubblicazione è indicizzata come «Commissione consiliare», ma il PDF identifica chiaramente il Consiglio; la seconda convocazione non è una scheda separata. Le pagine editoriali verificate tramite la fonte originale dopo la scoperta con Parallel Search restano contesto. Gli incroci tra l’avviso 2026/4260, la II Commissione e la V Commissione sono soltanto tematici. Le due notizie sul Diccap-Sulpm riprendono la stessa nota e non documentano la seduta della I Commissione. Nessun contenuto editoriale modifica i campi ufficiali.
+
+### Human Decision Ledger — via delle Nazioni, Consiglio del 30 dicembre
+
+- Ricerca del 26 dicembre 2026 con Parallel Search, affiancata dal controllo diretto dell’Albo, della pagina comunale e delle testate locali. Verificata la [pagina originale di LameziaInforma](https://www.lameziainforma.it/politica/2026/12/25/ce-anche-un-po-di-lametino-allinterno-delle-800-misure-dirette-richieste-dalla-maggioranza-in-parlamento-per-finanziare-progetti-minori/71092/), pubblicata il 25 dicembre alle 18:55, entro la finestra del Consiglio del 30 dicembre (23 dicembre 2026–6 gennaio 2027). Si conserva il collegamento, non una copia del contenuto editoriale.
+- Il terzo punto dell’avviso Albo 2026/4276 (interrogazione prot. n. 81741) riguarda sicurezza, manutenzione, agibilità e gestione del campetto polivalente di via delle Nazioni a Sant’Eufemia. L’articolo identifica lo stesso impianto e riferisce una proposta parlamentare di finanziamento: è `agenda_item`, non copertura della seduta né prova di assegnazione, erogazione, lavori, agibilità o esiti. Le riprese del precedente annuncio del 22 dicembre sono fuori finestra; il plauso del 23 dicembre non aggiunge elementi verificabili rispetto al pezzo del 25 e non è stato collegato.
+- Nessun dato ufficiale aggiornato e nessun video specifico verificato per questa seduta. La finestra resta aperta; data, ora, agenda e stato conservano la provenienza già documentata nell’avviso.

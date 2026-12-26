@@ -1,6 +1,6 @@
 # Novità
 
-La pagina `/novita` tiene il conto delle funzioni principali del sito: che cosa è uscito e che cosa è in arrivo. Ha preso il posto della Roadmap. `/roadmap` porta lì.
+La pagina `/novita` tiene il conto delle funzioni principali del sito: che cosa è uscito e che cosa è in arrivo. Ha preso il posto della Roadmap. `/roadmap` porta lì. Le schede della vecchia Roadmap restano consultabili da `/novita?vista=sezioni`, anche con i precedenti filtri `?stato=`.
 
 ## Aggiungere una novità
 

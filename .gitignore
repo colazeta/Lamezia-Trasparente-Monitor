@@ -83,10 +83,12 @@ data/.albo-publication-transaction/
 # Aggregate generated at build and dev startup from the checked public sources.
 /artifacts/lamezia-trasparente/public/data/presidi.json
 /artifacts/lamezia-trasparente/public/data/atlante-civico.json
+/artifacts/lamezia-trasparente/public/data/atlante-civico.relazioni.json
 /artifacts/lamezia-trasparente/public/data/atlante-civico.articoli.json
 /artifacts/lamezia-trasparente/public/data/atlante-civico.rimandi.json
 /artifacts/lamezia-trasparente/public/data/atlante-civico.jsonld
 /artifacts/lamezia-trasparente/public/data/albo-registro.jsonld
+/artifacts/lamezia-trasparente/public/data/incroci-archivi.json
 
 # Archivio sedute. Work only on a separate, encrypted local volume.
 __pycache__/
@@ -102,3 +104,6 @@ archivio-riservato/
 **/archivio_sedute/inbox/
 **/archivio_sedute/outbox/
 **/archivio_sedute/vault/
+
+# Generated semantic coverage projection.
+/artifacts/lamezia-trasparente/public/data/knowledge-coverage.json

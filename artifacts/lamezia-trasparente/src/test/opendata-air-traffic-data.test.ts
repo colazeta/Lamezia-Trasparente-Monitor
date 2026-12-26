@@ -76,13 +76,14 @@ describe("Lamezia air traffic monthly OpenData dataset", () => {
 
   it("exports the same attributed dataset and the verified August to October figures", () => {
     const { metadata, monthly } = LAMEZIA_AIR_TRAFFIC_DATA;
-    const rows = monthly.filter(({ month }) => /^2026-(08|09|10)$/.test(month));
+    const rows = monthly.filter(({ month }) => /^2026-(08|09|10|11)$/.test(month));
     expect(rows.map(({ passengers, movements, cargo_tons }) => [
       passengers.total, movements.total, cargo_tons.total, passengers.direct_transits,
     ])).toEqual([
       [433341, 3377, 93.136, 1017],
       [393280, 2886, 112.621, 1213],
       [316447, 2362, 141.576, 521],
+      [236384, 1886, 134.772, 136],
     ]);
     const exportData = JSON.parse(JSON.stringify(LAMEZIA_AIR_TRAFFIC_DOWNLOAD));
     expect(exportData.metadata).toEqual(metadata);
@@ -122,17 +123,17 @@ describe("Lamezia air traffic monthly OpenData dataset", () => {
     expect(getLameziaAirTrafficYearComparison(2026)).toMatchObject({
       year: 2026,
       previous_year: 2025,
-      months: 10,
-      latest_month: "2026-10",
-      passengers_total: 3104252,
-      previous_passengers_total: 2655466,
-      passengers_yoy_pct: 0.169,
-      movements_total: 24037,
-      previous_movements_total: 22891,
-      movements_yoy_pct: 0.0501,
-      cargo_tons_total: 1002.6,
-      previous_cargo_tons_total: 1337.8,
-      cargo_tons_yoy_pct: -0.2506,
+      months: 11,
+      latest_month: "2026-11",
+      passengers_total: 3340636,
+      previous_passengers_total: 2844014,
+      passengers_yoy_pct: 0.1746,
+      movements_total: 25923,
+      previous_movements_total: 24456,
+      movements_yoy_pct: 0.06,
+      cargo_tons_total: 1137.3,
+      previous_cargo_tons_total: 1441.5,
+      cargo_tons_yoy_pct: -0.211,
     });
   });
 

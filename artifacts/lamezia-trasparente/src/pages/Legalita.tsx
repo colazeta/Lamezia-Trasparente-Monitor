@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import {
   useGetLegalitySection,
   type LegalityRequirement,
@@ -17,21 +17,15 @@ import {
   Quote,
   RefreshCw,
   ArrowRight,
+  ChevronRight,
 } from "lucide-react";
 import { format } from "date-fns";
 import { it } from "date-fns/locale";
 
-import { CivicMonitorReturn } from "@/components/CivicMonitorReturn";
+import { SectionCover } from "@/components/layout/SectionCover";
+import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
+import { percorsi, type Percorso } from "@/lib/presidi/osservatorio";
 import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/components/ui/empty";
-
 type StatusMeta = {
   label: string;
   icon: typeof CheckCircle2;
@@ -81,9 +75,104 @@ function formatDateTime(value: string | null | undefined) {
     : format(d, "dd MMM yyyy, HH:mm", { locale: it });
 }
 
-export function Legalita() {
-  const { data, isLoading } = useGetLegalitySection();
+const topics: Record<Percorso["id"], string> = {
+  contratto: "Appalti",
+  riuso: "Beni confiscati",
+  territorio: "Urbanistica",
+  contributo: "Contributi",
+  servizio: "Servizi pubblici",
+  prevenzione: "Prevenzione",
+};
 
+const references = [
+  ["/contratti?vista=segnali", "Segnali nei contratti", "Un segnale indica cosa verificare. Da solo non prova un’irregolarità."],
+  ["/beni-confiscati", "Beni confiscati e riuso", "Le sedi documentate e le fonti su chi le gestisce."],
+  ["/presidi?vista=schede&funzione=AML", "Antiriciclaggio", "Responsabilità e formazione negli uffici comunali."],
+  ["/presidi?vista=schede&funzione=AMF", "Verifiche antimafia", "Le schede sui controlli e sulle white list."],
+  ["/cronaca?sviluppi=noti", "Sviluppi nella cronaca", "Rassegna parziale. Le notizie non provano responsabilità."],
+  ["/accesso-civico", "Manca un documento?", "Prepara una richiesta di accesso civico."],
+] as const;
+
+function Guide() {
+  const selected = new URLSearchParams(useSearch()).get("percorso");
+  const route = percorsi.find((item) => item.id === selected) ?? percorsi[0];
+  const destination = "/presidi?vista=schede&percorso=" + route.id;
+  return (
+    <>
+      <nav aria-label="Percorsi di verifica" className="flex flex-wrap gap-1 border-b pb-3">
+        {percorsi.map(({ id }) => (
+          <Link
+            key={id}
+            className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold hover:bg-accent aria-[current=page]:bg-foreground aria-[current=page]:text-background sm:px-4 sm:text-base"
+            aria-current={route.id === id ? "page" : undefined}
+            href={"/legalita?percorso=" + id}
+          >
+            {topics[id]}
+          </Link>
+        ))}
+      </nav>
+      <div className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
+        <section aria-labelledby="guide-title">
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="guide-title" className="text-2xl font-bold tracking-tight">{route.titolo}</h2>
+            <p className="mt-1 text-muted-foreground">{route.intro}</p>
+          </div>
+          <ol className="mt-4 grid gap-x-6 lg:grid-cols-2">
+            {route.passi.map(([code, title], index) => (
+              <li key={code}>
+                <Link
+                  className="flex min-h-14 items-center gap-3 border-b py-3 hover:text-primary"
+                  href={destination + "&scheda=" + code}
+                >
+                  <span className="text-lg font-bold tabular-nums text-brand" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0 flex-1 font-semibold">{title}</span>
+                  <ChevronRight className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <Link className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline" href={destination}>
+            Tutte le schede del percorso <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+          <p className="text-sm text-muted-foreground">
+            La mancanza di un documento pubblico non dimostra che un controllo sia stato omesso.
+          </p>
+        </section>
+        <section aria-labelledby="guide-references">
+          <h2 id="guide-references" className="text-2xl font-bold tracking-tight">Dove cercare</h2>
+          <ul className="mt-2">
+            {references.map(([href, title, caption]) => (
+              <li key={href}>
+                <Link href={href} className="civic-row">
+                  <span><strong>{title}</strong><small>{caption}</small></span>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+      <nav aria-label="Fonti e approfondimenti" className="flex flex-wrap gap-x-6 border-y py-2 text-sm font-semibold text-primary">
+        {[
+          ["/presidi", "Presìdi comunali"],
+          ["/presidi?vista=fonti", "Fonti e aggiornamenti"],
+          ["/monitoraggio", "Monitor civico"],
+          ["/cronaca", "Cronaca di Lamezia"],
+          ["/legalita/trame-festival", "Trame - Festival"],
+        ].map(([href, label]) => (
+          <Link key={href} href={href} className="inline-flex min-h-11 items-center hover:underline">
+            {label}
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}
+
+export function Legalita() {
+  const { data, isLoading, isError } = useGetLegalitySection();
   const areas = Array.isArray(data?.areas) ? data.areas : [];
   const overallJudgment =
     typeof data?.overallJudgment === "string" ? data.overallJudgment : "";
@@ -91,90 +180,30 @@ export function Legalita() {
   const updatedAt = formatDateTime(data?.updatedAt);
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight">
-          Legalità e Trasparenza
-        </h1>
-        <p className="mt-3 text-muted-foreground text-lg max-w-3xl">
-          L’impegno del{" "}
-          <span className="font-medium text-foreground">
-            Comune di Lamezia Terme
-          </span>{" "}
-          su trasparenza, partecipazione, antiriciclaggio e contrasto alla
-          criminalità organizzata.
-        </p>
-        <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
-          Le valutazioni sono redazionali, non un punteggio automatico.
-        </p>
-        <nav aria-label="Percorsi collegati" className="mt-6 max-w-3xl">
-          {[
-            ["/presidi", "Presìdi comunali"],
-            ["/cronaca", "Cronaca di Lamezia"],
-            ["/legalita/trame-festival", "Trame - Festival"],
-          ].map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              className="flex min-h-12 items-center justify-between gap-4 border-t border-border py-3 font-semibold last:border-b hover:text-primary"
-            >
-              {label}
-              <ArrowRight
-                className="h-4 w-4 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-            </Link>
-          ))}
-        </nav>
-      </div>
-
+    <div className="civic-wrap space-y-6 pt-4 pb-14 md:space-y-8">
+      <SectionCover section="legalita" title="Guida alle verifiche">
+        <p>Scegli un tema e apri un passaggio per leggere le verifiche e le fonti.</p>
+      </SectionCover>
+      <Guide />
       {isLoading ? (
-        <div className="space-y-10">
-          <Skeleton className="h-32 w-full rounded-2xl" />
-          {Array(2)
-            .fill(0)
-            .map((_, s) => (
-              <div key={s}>
-                <Skeleton className="mb-4 h-7 w-56" />
-                <div className="grid gap-4 md:grid-cols-2">
-                  {Array(2)
-                    .fill(0)
-                    .map((_, i) => (
-                      <Skeleton key={i} className="h-48 w-full rounded-xl" />
-                    ))}
-                </div>
-              </div>
-            ))}
-        </div>
-      ) : !hasContent ? (
-        <Empty className="border border-dashed border-border bg-muted/20">
-          <EmptyHeader>
-            <EmptyMedia variant="icon" className="bg-brand/10 text-brand">
-              <Scale className="h-6 w-6" />
-            </EmptyMedia>
-            <EmptyTitle className="font-display">
-              Valutazioni redazionali in preparazione
-            </EmptyTitle>
-            <EmptyDescription>
-              Consulta le fonti e le verifiche disponibili nei <Link className="underline" href="/presidi">presìdi comunali</Link>.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      ) : (
-        <div data-tour="legality-areas" className="space-y-12">
+        <ListSkeleton label="Carico le valutazioni redazionali…" rows={2} />
+      ) : hasContent ? (
+        <div data-tour="legality-areas" className="space-y-8">
+          <p className="text-sm text-muted-foreground">
+            Le valutazioni sono redazionali, non un punteggio automatico.
+          </p>
           {overallJudgment.trim() ? (
-            <OverallJudgment
-              text={overallJudgment}
-              updatedAt={updatedAt}
-            />
+            <OverallJudgment text={overallJudgment} updatedAt={updatedAt} />
           ) : null}
-
           {areas.map((area) => (
             <AreaSection key={area.id} area={area} />
           ))}
         </div>
-      )}
+      ) : isError ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          Le valutazioni redazionali sono temporaneamente indisponibili.
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -264,7 +293,7 @@ function RequirementCard({
 
   return (
     <div className="flex flex-col rounded-xl border border-card-border bg-card p-5 shadow-sm">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <h3 className="font-display font-bold leading-snug text-foreground">
           {requirement.title}
         </h3>

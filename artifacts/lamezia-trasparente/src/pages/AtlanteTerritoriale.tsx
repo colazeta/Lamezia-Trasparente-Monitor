@@ -6,6 +6,8 @@ import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { isGeoLibrePilotEnabled } from "@/lib/spatial/geoLibrePilot";
 import { AtlanteTerritoriale as LeafletAtlanteTerritoriale } from "./AtlanteTerritorialeExplorer";
 
+const Environment = lazy(() => import("@/components/atlas/environment/Explorer"));
+const Changes = lazy(() => import("@/components/atlas/changes/Explorer"));
 const Roads = lazy(() => import("@/components/atlas/roads/Explorer"));
 const Housing = lazy(() => import("@/components/atlas/housing/Explorer"));
 
@@ -15,6 +17,20 @@ const pilot = isGeoLibrePilotEnabled(
 
 export function AtlanteTerritoriale() {
   const params = new URLSearchParams(useSearch());
+  if (params.get("tema") === "ambiente") {
+    return (
+      <Suspense fallback={<p role="status" className="p-6">Caricamento delle osservazioni ambientali…</p>}>
+        <Environment />
+      </Suspense>
+    );
+  }
+  if (params.get("tema") === "territorio") {
+    return (
+      <Suspense fallback={<MapSkeleton className="h-[calc(100svh-4rem)] rounded-none" />}>
+        <Changes />
+      </Suspense>
+    );
+  }
   if (params.get("tema") === "incidenti") {
     return (
       <Suspense

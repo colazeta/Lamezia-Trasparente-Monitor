@@ -22,6 +22,8 @@ import {
   Gauge,
   Gavel,
   Heart,
+  HeartHandshake,
+  HardHat,
   Landmark,
   Layers,
   MapPinned,
@@ -282,6 +284,17 @@ const RAW_NAV_GROUPS: NavSection[] = [
           "contratti appalti gare affidamenti bandi e avvisi fornitori cig cpv categorie di spesa fasi pagamenti",
       },
       {
+        href: "/programmazione",
+        label: "Che cosa prevede il Comune",
+        description:
+          "Lavori e acquisti programmati, gare collegate e affidamenti fuori programma.",
+        icon: HardHat,
+        state: "available",
+        visibility: "primary",
+        keywords:
+          "programma triennale opere pubbliche acquisti previsti programmazione somma urgenza soglia",
+      },
+      {
         href: "/pnrr",
         label: "PNRR",
         description:
@@ -372,6 +385,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         state: "available",
         visibility: "primary",
         keywords: "eventi calendario agenda concerti escursioni musica spettacoli cinema teatro mostre weekend bambini libri sport tempo libero",
+      },
+      {
+        href: "/terzo-settore",
+        label: "Terzo settore",
+        description: "Associazioni, volontariato e 5 per mille a Lamezia.",
+        icon: HeartHandshake,
+        state: "available",
+        visibility: "primary",
+        keywords: "volontariato onlus associazioni 5x1000 cinque per mille",
       },
       {
         href: "/natale",
@@ -511,6 +533,15 @@ const RAW_NAV_GROUPS: NavSection[] = [
         keywords: "controlli obblighi facoltà prevenzione monitoraggio",
       },
       {
+        href: "/piao",
+        label: "PIAO e presìdi",
+        description: "Misure anticorruzione e antiriciclaggio, obiettivi e scadenze.",
+        icon: FileSearch,
+        state: "available",
+        visibility: "secondary",
+        keywords: "piano integrato attività organizzazione PIAO rischi corruttivi antiriciclaggio UIF trasparenza RPCT",
+      },
+      {
         href: "/monitoraggio",
         label: "Monitor civico",
         description:
@@ -541,14 +572,14 @@ const RAW_NAV_GROUPS: NavSection[] = [
     items: [
       {
         href: "/legalita",
-        label: "Legalità e memoria",
+        label: "Guida alle verifiche",
         description:
-          "Percorsi documentati su legalità, prevenzione, memoria e fonti pubbliche.",
+          "Dalle domande sui controlli ai documenti del Comune.",
         icon: Scale,
         state: "in_progress",
         visibility: "primary",
         hasUsefulPage: true,
-        keywords: "legalita memoria antimafia trasparenza storia timeline",
+        keywords: "legalita legalità memoria antimafia trasparenza storia timeline controlli presìdi verifiche",
       },
       {
         href: "/beni-confiscati",

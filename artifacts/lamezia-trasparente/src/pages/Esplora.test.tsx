@@ -87,14 +87,16 @@ describe("Esplora", () => {
 describe("pages of the collections", () => {
   it.each(BRANCHES.filter(({ slug }) => slug !== "oggi").map((b) => [b.slug, b] as const))(
     "/esplora/%s lists all its sections",
-    (_, { href, label, items }) => {
+    (slug, branch) => {
+      const { href, label, items } = branch;
       visit(href);
       expect(
         screen.getByRole("heading", { level: 1, name: label }),
       ).toBeVisible();
       const links = hrefs(document.body);
       for (const item of items) expect(links).toContain(item.href);
-      expect(links).toContain("/esplora");
+      const back = SHELF.includes(branch) ? "/esplora?raccolta=" + slug : "/esplora";
+      expect(screen.getByRole("link", { name: "Esplora" })).toHaveAttribute("href", back);
     },
   );
 

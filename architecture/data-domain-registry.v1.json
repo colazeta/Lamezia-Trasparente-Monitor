@@ -66,8 +66,8 @@
     {"name":"legalita","role":"domain_source_and_research_artifacts","authoritative":false,"targetRule":"Register source/evidence ownership; do not maintain a separate ontology from canonical crime/legal domains."}
   ],
   "conceptualCatalog": {
-    "version": "1.2.0",
-    "reviewedAt": "2026-12-23",
+    "version": "1.3.0",
+    "reviewedAt": "2026-12-26",
     "domains": [
       {
         "id": "identity",
@@ -346,6 +346,21 @@
         "rdfParents": []
       },
       {
+        "id": "session_item",
+        "label": "Punto o richiamo di seduta",
+        "definition": "Una voce di convocazione, di ordine del giorno o di resoconto, con la natura della fonte esplicita.",
+        "identityRule": "ID della voce nella seduta e tipo di fonte. Un resoconto non prova da solo la discussione o il voto.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:SessionItem"
+        ],
+        "rdfClass": "lt:SessionItem",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
         "id": "procurement",
         "label": "Procedura di affidamento",
         "definition": "Procedimento con cui un’amministrazione seleziona un contraente. Può produrre uno o più contratti.",
@@ -563,6 +578,21 @@
           "SKOS (classificazione)"
         ],
         "rdfClass": "lt:CivicProposal",
+        "rdfValidation": {
+          "provenanceRequired": true
+        },
+        "rdfParents": []
+      },
+      {
+        "id": "proposal_thread",
+        "label": "Filone di proposte",
+        "definition": "Un insieme editoriale di proposte collegate nel tempo da un identificativo esplicito.",
+        "identityRule": "ID del filone nell’archivio delle proposte. Variazioni del titolo non creano un nuovo filone.",
+        "semanticCoverage": "local",
+        "terms": [
+          "lt:ProposalThread"
+        ],
+        "rdfClass": "lt:ProposalThread",
         "rdfValidation": {
           "provenanceRequired": true
         },
@@ -1965,11 +1995,11 @@
       {
         "source": "session",
         "target": "document",
-        "cardinality": "1:N",
+        "cardinality": "N:M",
         "label": "Ha resoconti e documenti",
         "status": "partial",
         "rdfProperty": "lt:hasSessionDocument",
-        "evidence": "lib/db/src/schema/sessionReports.ts"
+        "evidence": "lib/civic-atlas/src/connections.ts"
       },
       {
         "source": "procurement",
@@ -2490,11 +2520,11 @@
       {
         "source": "session",
         "target": "publication",
-        "cardinality": "1:1",
+        "cardinality": "N:1",
         "label": "È resa nota da una pubblicazione",
-        "status": "implemented",
+        "status": "partial",
         "rdfProperty": "lt:isAnnouncedBy",
-        "evidence": "lib/db/src/schema/sedute.ts"
+        "evidence": "lib/civic-atlas/src/connections.ts"
       },
       {
         "source": "session",
@@ -3049,6 +3079,24 @@
         "status": "partial",
         "rdfProperty": "lt:hasProductSpecification",
         "evidence": "artifacts/lamezia-trasparente/src/data/sapori.ts"
+      },
+      {
+        "source": "session",
+        "target": "session_item",
+        "cardinality": "1:N",
+        "label": "Include un punto documentato all’ordine del giorno",
+        "status": "implemented",
+        "rdfProperty": "lt:hasAgendaItem",
+        "evidence": "lib/civic-atlas/src/connections.ts"
+      },
+      {
+        "source": "proposal_thread",
+        "target": "proposal",
+        "cardinality": "1:N",
+        "label": "Raccoglie una proposta del filone",
+        "status": "implemented",
+        "rdfProperty": "lt:hasThreadProposal",
+        "evidence": "lib/civic-atlas/src/connections.ts"
       }
     ],
     "overlaps": [
@@ -3276,6 +3324,35 @@
         "staticPaths": []
       },
       {
+        "id": "/programmazione",
+        "label": "Che cosa prevede il Comune",
+        "domain": "procurement",
+        "concepts": [
+          "public_work",
+          "procurement",
+          "contract",
+          "taxonomy",
+          "document",
+          "source"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Appalti",
+        "routes": [
+          "/programmazione"
+        ],
+        "tables": [],
+        "evidence": [
+          "data/curated/programmazione/programmazione-2026-2028.json",
+          "data/curated/programmazione/affidamenti-2026.json",
+          "artifacts/lamezia-trasparente/src/lib/programmazione.ts",
+          "artifacts/lamezia-trasparente/src/pages/Programmazione.tsx",
+          "docs/data-sources/programmazione-triennale.md"
+        ],
+        "note": "Previsioni 2026-2028 e affidamenti del 2026 senza una voce nel programma. L’assenza dal programma non prova un’irregolarità; gli importi non sono spesa pagata.",
+        "staticPaths": []
+      },
+      {
         "id": "/pnrr",
         "label": "Progetti PNRR",
         "domain": "projects",
@@ -3344,6 +3421,7 @@
         "label": "Sedute",
         "domain": "institutions",
         "concepts": [
+          "session_item",
           "session",
           "document",
           "role"
@@ -3476,7 +3554,9 @@
         "tables": [],
         "evidence": [
           "data/processed/territorio",
-          "artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx"
+          "artifacts/lamezia-trasparente/src/pages/AtlanteTerritoriale.tsx",
+          "artifacts/lamezia-trasparente/src/components/atlas/environment",
+          "docs/geo/osservatorio-ambientale.md"
         ],
         "note": "Geometrie e indicatori territoriali restano artefatti esterni: occorrono registro, release e precisione geografica.",
         "staticPaths": []
@@ -3529,6 +3609,33 @@
           "docs/vivere-lamezia.md"
         ],
         "note": "Agenda degli eventi locali per giorno, luogo e categoria. Rinvii alle fonti e data di controllo per appuntamento. Copertura parziale.",
+        "staticPaths": []
+      },
+      {
+        "id": "/terzo-settore",
+        "label": "Terzo settore",
+        "domain": "territory",
+        "concepts": [
+          "organisation",
+          "place",
+          "observation",
+          "source",
+          "source_record",
+          "identifier"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Mappe e beni",
+        "routes": [
+          "/terzo-settore"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/data/terzoSettore.json",
+          "artifacts/lamezia-trasparente/src/pages/TerzoSettore.tsx",
+          "docs/terzo-settore.md"
+        ],
+        "note": "Enti iscritti al RUNTS con sede a Lamezia e quote del 5 per mille, uniti per codice fiscale. Copertura parziale.",
         "staticPaths": []
       },
       {
@@ -3966,6 +4073,7 @@
         "label": "Proposte civiche",
         "domain": "monitoring",
         "concepts": [
+          "proposal_thread",
           "proposal"
         ],
         "storage": "files",
@@ -4029,6 +4137,30 @@
           "scripts/presidi/rileva.py"
         ],
         "note": "La raccolta distingue gli indicatori, le fonti pubbliche e le verifiche di singoli requisiti con riesame redazionale.",
+        "staticPaths": []
+      },
+      {
+        "id": "/piao",
+        "label": "PIAO e presìdi",
+        "domain": "monitoring",
+        "concepts": [
+          "indicator",
+          "evidence",
+          "evaluation"
+        ],
+        "storage": "files",
+        "semanticCoverage": "partial",
+        "navigationGroup": "Verifiche civiche",
+        "routes": [
+          "/piao"
+        ],
+        "tables": [],
+        "evidence": [
+          "artifacts/lamezia-trasparente/src/lib/piao/registro.ts",
+          "artifacts/lamezia-trasparente/src/lib/piao/fonti.ts",
+          "artifacts/lamezia-trasparente/src/pages/Piao.tsx"
+        ],
+        "note": "La lettura editoriale distingue le misure previste dal piano, i riscontri storici e le verifiche di attuazione ancora aperte.",
         "staticPaths": []
       },
       {
@@ -4298,8 +4430,8 @@
       }
     ],
     "semanticProfile": {
-      "version": "1.5.0",
-      "modifiedAt": "2026-12-25",
+      "version": "1.6.0",
+      "modifiedAt": "2026-12-26",
       "namespace": "https://lamezia-trasparente.pages.dev/ontology#",
       "scope": "Concept definitions and minimum RDF validation for the existing model; not record population, RDF export completeness or public-release authorisation. Table bindings describe conceptual ownership, not RDF typing of every legacy row."
     },

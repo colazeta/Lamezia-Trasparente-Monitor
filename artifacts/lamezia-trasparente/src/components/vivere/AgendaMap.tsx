@@ -43,6 +43,9 @@ function spotsOf(items: Appointment[]) {
 const names = (venues: string[]) =>
   [...new Set(venues.map((v) => places[v].name))].join(", ");
 
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
+
 function Pins({
   spots,
   venue,
@@ -83,7 +86,7 @@ function Pins({
             key={"zona-" + s.id}
             center={s.point}
             radius={places[s.venues[0]].precision === "zona" ? 260 : 110}
-            pathOptions={{ className: "vl-zone" }}
+            className="vl-zone"
             interactive={false}
           />
         ))}
@@ -92,12 +95,13 @@ function Pins({
         const count = all.reduce((sum, s) => sum + s.count, 0);
         const venues = all.flatMap((s) => s.venues);
         const active = venues.includes(venue);
-        const name = names(venues);
+        const label =
+          names(venues) + " · " + count + (count === 1 ? " data" : " date");
         return (
           <Marker
             key={all.map((s) => s.id).join(" ") + active + count}
             position={all[0].point}
-            title={name + " · " + count + (count === 1 ? " data" : " date")}
+            title={label}
             zIndexOffset={active ? 1000 : 0}
             icon={
               divIcon({
@@ -105,7 +109,12 @@ function Pins({
                   "vl-pin" +
                   (active ? " is-active" : "") +
                   (all.every((s) => s.vague) ? " is-vague" : ""),
-                html: "<b>" + count + "</b>",
+                html:
+                  '<b aria-hidden="true">' +
+                  count +
+                  '</b><span class="sr-only">' +
+                  escapeHtml(label) +
+                  "</span>",
                 iconSize: [36, 36],
                 iconAnchor: [18, 18],
               }) as unknown as MarkerProps["icon"]

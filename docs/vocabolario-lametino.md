@@ -14,9 +14,9 @@ Le letture illustrate sono scelte dalla redazione tramite gli identificativi `ro
 
 ## Proverbi e modi di dire
 
-Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 150 proverbi, 4 detti e 9 modi di dire hanno tutti la frase dialettale in apertura. Le 163 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 157 proverbi, 4 detti e 15 modi di dire hanno tutti la frase dialettale in apertura. Le 176 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
 
-Sono localizzati un proverbio a Nicastro e 39 schede a Sambiase. Le altre venti hanno come ambito il Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
+Al 26 dicembre 2026 la raccolta comprende 18 schede di Nicastro, 115 di Sambiase e 36 riferite al Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
 
 | Fonte | Passi controllati |
 | --- | --- |
@@ -155,6 +155,18 @@ Le nuove voci sono in [vocabolario-spoglio.ts](../artifacts/lamezia-trasparente/
 
 Le glosse sono redazionali e riguardano il passo indicato. Non rappresentano un censimento del parlato odierno. Si pubblicano forme isolate con rimando ai testi, senza riprodurre le opere. Nessun nuovo etimo o uso specifico di Sant’Eufemia è stato inferito.
 
+## Nuovi riscontri del 26 dicembre 2026
+
+Il registro passa da 1.026 a 1.044 voci e da 196 a 204 letture. Le 52 fonti comprendono sei aggiunte. La data della prima raccolta resta distinta da questo controllo delle sole integrazioni.
+
+- Il [ricordo di Ettore Benforte](https://www.lametino.it/ultimora/il-ricordo-di-giuseppe-la-gamba-l-ultimo-portabagagli-della-stazione-di-lamezia.html) e la [cronaca del riconoscimento del 2016](https://www.lametino.it/cultura/stazione-centrale-di-lamezia-celebra-i-50-anni-di-servizio-di-zzu-peppi-la-gamba.html) riportano sullo stesso giornale l’appellativo di Giuseppe La Gamba. Per zzu si aggiunge un’attestazione scritta legata alla comunità ferroviaria di Sant’Eufemia Lamezia, circoscritta a quell’appellativo. Non dimostra una pronuncia esclusiva, un uso a Vetere o un proverbio. La grafia è nell’introduzione della redazione, il racconto degli incontri è di Benforte.
+- [Borrello](https://www.sambiase.com/index.php?Itemid=16&catid=75&id=154:la-vendemmia-a-sambiase&option=com_content&view=article) descrive il reclutamento in piazza Fiorentino, la pigiatura e il ritorno alla stazione. La sintesi riguarda la memoria pubblicata nel 1988, consultata in trascrizione. Le due grafie per gli addetti al palmento compaiono nello stesso paragrafo. Non si può stabilire dal testo se la differenza sia fonetica.
+- [Sesto, p. 4](https://www.sambiase.com/documenti/proverbi.pdf#page=4), Tempo, righe 8, 15 e 22 contando le formule. Il singolare di cicali e il mese del detto sulla pioggia riusano le voci o i testi pertinenti. La voce ficàra rinvia anche a ficu. Le scene d’uso e le letture del calendario agricolo sono redazionali.
+- Le rubriche di Polopoli sul [passo incerto](https://www.lameziaterme.it/parica-ciampa-ova/) e sulle [due metafore di cucina](https://www.lameziaterme.it/non-valere-una-cicca-come-dirlo-in-dialetto/) restano al livello del Lametino. Le traduzioni tengono conto del contesto, le due espressioni offensive sono segnalate nelle spiegazioni. Il plurale ova affianca uavu senza estendere il plurale a Sambiase.
+- [Villella](https://www.lameziaterme.it/grotta-fate-leggenda-zangarona/) spiega jestima nella chiusa della leggenda. Il riferimento a Zangarona resta esplicito, senza attribuzione automatica a Nicastro. Le [cucchiarelle](https://www.meravigliedicalabria.it/museo-diocesano-di-lamezia-terme-storie-di-memoria-e-bellezza/) sono un appellativo popolare documentato a Nicastro. La grafia pubblicata non è una trascrizione fonetica.
+
+Rivedere i passi a ogni modifica. Si usano brevi forme commentate, sintesi originali e collegamenti alle fonti pubbliche. Nessuna importazione di testi integrali, immagini o dati di parlanti.
+
 ## Ampliare il censimento
 
 1. Raccogliere una forma per volta. Chiedere il significato, un esempio spontaneo, il rione o la frazione dove la si è sentita, in quale periodo e in quale situazione. A Sant’Eufemia distinguere, quando documentabile, il centro sorto intorno alla stazione e Sant’Eufemia Vetere. Evitare di suggerire ai parlanti la risposta attesa.
@@ -175,3 +187,15 @@ pnpm run build
 ```
 
 Dopo una modifica ai percorsi, rigenerare il catalogo con `node scripts/architecture/renderConceptualCatalog.mjs --write`. Verificare in browser la ricerca, i collegamenti di ritorno, il filtro per area, la tastiera e lo scaricamento della scheda.
+
+## 26 dicembre 2026 · Cortili, cantieri e risaie
+
+Secondo spoglio della giornata, 24 nuove voci, 5 memorie e 7 espressioni. Il registro arriva a 1.068 voci, 216 letture e 58 fonti. Le schede contano le accezioni separatamente. Una variante geografica o un plurale non fanno aumentare il numero di voci.
+
+- Polopoli documenta *a barriquerta* a Sambiase e *a barriquestra* a Nicastro. Una sola locuzione nel confronto tra centri. Le proposte sull’origine latina restano aperte. Le tre espressioni sulla mosca sono invece attestate per il Lametino. Si ritrovano sotto *mùsca*, insieme alla rima scolastica già in raccolta.
+- Sesto, *Scene di vita*, Consigli 24 e Filosofia 12, 28 e 47. Numerazione redazionale dal primo punto di ciascuna sezione. Grafie della raccolta, esempi d’uso e traduzioni della redazione.
+- A Sambiase Vescio descrive il passaggio ad arco e distingue due locuzioni di luogo. Si conserva la glossa «cortile» del repertorio, con rinvio alla discussione di Vescio. Accento del lemma dal repertorio, grafia di Vescio nelle forme. Eliminato un trattino facoltativo di sillabazione in *vagliu*. Il ricordo di Lascala documenta *zullu* e tre voci collegate. Le sue etimologie greche non sono assunte come dati.
+- Proto e Cicione studiano Nicastro e Sambiase insieme. Si usa il filtro Lametino. *Vriesto* e *vriesti* si legano al mattone. *Trona* come pietre resta distinto dai tuoni. Il confronto fra la posa dei frammenti e il gesto di alimentare i pulcini è degli autori.
+- Per *papararo* fa fede il racconto familiare in italiano sulla tenuta di Trigna. Non prova un uso specifico di Sant’Eufemia Vetere o del centro ferroviario. I rimandi storici sono in [Tracce](tracce-del-lametino.md).
+
+Le nuove letture sono sintesi redazionali. Ogni aggiornamento deve conservare i rinvii alla fonte e al punto del testo, verificare gli omografi e provare entrambe le direzioni del filtro geografico.

@@ -265,7 +265,7 @@ export function ContractTrail({
             {stopped && downstream
               ? "Per questo esito non ci aspettiamo gli atti di un contratto in esecuzione."
               : selected === "procedura" && isDirect(journey)
-                ? "Per un affidamento diretto cerca la decisione, le ragioni della scelta, il prezzo e le verifiche sull’operatore. Non presupporre una gara con più offerte."
+                ? "Affidamento diretto? Cerca decisione, motivazioni, prezzo e verifiche sull’operatore. Non dare per scontata una gara con più offerte."
                 : guide.guide}
           </p>
         </div>

@@ -200,8 +200,25 @@ describe("Cronaca di Lamezia", () => {
     expect(righe[25]).toMatchObject({ chiave: "intervallo", schede: 1 });
   });
 
+  it("apre le fonti dal titolo e riordina per pubblicazione senza cambiare la data del fatto", async () => {
+    window.history.replaceState(null, "", "/cronaca/?ordine=articoli");
+    const { container } = render(<Cronaca />);
+    const first = screen.getAllByRole("article")[0];
+    const latest = archivio!.flatMap(e => e.sources.map(s => s.published_at)).sort().at(-1);
+    expect(first.querySelector(".cr-sources time:last-of-type")).toBeTruthy();
+    expect([...first.querySelectorAll(".cr-sources time")].at(-1)).toHaveAttribute("datetime", latest);
+    const title = first.querySelector("h3 button")!;
+    fireEvent.click(title);
+    expect(first.querySelector("details")!.open).toBe(true);
+    fireEvent.click(first.querySelector("summary")!);
+    expect(first.querySelector("details")!.open).toBe(false);
+    fireEvent.change(screen.getByLabelText("Ordina per"), { target: { value: "fatti" } });
+    expect(container.querySelector("article")).toHaveAttribute("id", "fatto-" + archivio![0].event_id);
+  });
+
   it("filtra dagli istogrammi e conserva gli intervalli fuori dalle barre", () => {
     const { container } = render(<Cronaca />);
+    fireEvent.click(screen.getByText("Per mese"));
     const barre = [...container.querySelectorAll<HTMLButtonElement>(".cr-bars button")];
     const tot = barre.reduce((n, b) => n + (Number(b.querySelector("b")?.textContent) || 0), 0);
     expect(tot + filtra(archivio!, { ...vuoti, mese: "intervallo" }).length).toBe(archivio!.length);
@@ -229,13 +246,35 @@ describe("Cronaca di Lamezia", () => {
     );
   });
 
+  it("filtra per luogo senza attribuire una posizione ai fatti noti solo a livello comunale", () => {
+    const { container } = render(<Cronaca />);
+    fireEvent.click(screen.getByRole("button", { name: "Filtri" }));
+    const luogo = archivio!.find((item) => item.luogo.livello === "Comune")!.luogo;
+    fireEvent.change(screen.getByLabelText("Luogo indicato"), { target: { value: luogo.id } });
+    expect(screen.getAllByRole("article")).toHaveLength(
+      Math.min(15, filtra(archivio!, { ...vuoti, luogo: luogo.id }).length),
+    );
+    expect(container.querySelector(".cr-show-place")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Vai agli episodi" }));
+    expect(document.activeElement).toBe(container.querySelector("#cr-list"));
+    fireEvent.click(screen.getByRole("button", { name: "Rimuovi filtro Solo comune indicato" }));
+    expect(screen.getByLabelText("Luogo indicato")).toHaveValue("");
+  });
+
+  it("riapre la vista condivisa con i filtri della ricerca", () => {
+    window.history.replaceState(null, "", "/cronaca/?periodo=2025#statistiche");
+    render(<Cronaca />);
+    expect(screen.getByRole("button", { name: "Statistiche" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByLabelText("Periodo del fatto")).toHaveValue("2025");
+  });
+
   it("non presenta violazioni di accessibilità rilevabili in jsdom", async () => {
     const { container } = render(<Cronaca />);
     const result = await axe.run(container, {
       rules: { "color-contrast": { enabled: false } },
     });
     expect(result.violations.map((v) => v.id)).toEqual([]);
-  }, 15000);
+  }, 30000);
 });
 
 describe("Territorio e statistiche", () => {

@@ -16,12 +16,14 @@ const upcoming = refs(before);
 const released = new Set(refs(after));
 
 const base = process.argv[2] ?? "origin/main";
-const merged = execFileSync("git", ["log", "--format=%as %s", base], {
+const merged = execFileSync("git", ["log", "--first-parent", "--format=%cs %s", base], {
   encoding: "utf8",
   maxBuffer: 64 * 1024 * 1024,
 })
   .split("\n")
   .flatMap((line) => {
+    const merge = line.match(/^(\S+) Merge pull request #(\d+) from (.+)$/);
+    if (merge) return [{ on: merge[1], title: merge[3], ref: Number(merge[2]) }];
     const match = line.match(/^(\S+) (.+) \(#(\d+)\)$/);
     return match
       ? [{ on: match[1], title: match[2], ref: Number(match[3]) }]

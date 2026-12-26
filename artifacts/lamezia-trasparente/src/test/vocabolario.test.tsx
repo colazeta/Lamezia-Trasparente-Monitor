@@ -39,6 +39,24 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("riconduce le due grafie dei lavoratori alla memoria di Borrello", () => {
+    for (const q of ["palmentari", "palmintari"]) {
+      expect(view("area=sambiase&q=" + q).selected?.id).toBe("palmintari");
+      expect(view("vista=testi&genere=Memoria&q=" + q).selected?.id).toBe(
+        "piazza-vendemmia",
+      );
+    }
+    expect(view("area=nicastro&q=palarchio").results).toHaveLength(0);
+    expect(view("vista=proverbi&q=ciampa+ova").selected?.id).toBe("passo-uova");
+    expect(view("vista=proverbi&area=sambiase&q=ciampa+ova").results).toHaveLength(0);
+  });
+
+  it("torna dalla parola di Zangarona alla leggenda dell’anello", () => {
+    show("voce=jestima");
+    expect(screen.getByRole("link", { name: /anello delle Fate/ })
+      .getAttribute("href")).toBe("/leggende/?storia=anello");
+  });
+
   it("sfoglia l’indice in entrambe le direzioni mantenendo l’area", () => {
     const rows = view("area=nicastro").results;
     const { container } = show("area=nicastro");
@@ -498,9 +516,44 @@ describe("Vocabolario lametino", () => {
     expect(place).toHaveTextContent("Sant’Eufemia Lamezia · centro ferroviario");
     expect(form.querySelector('select[name="Tipo di testimonianza"]')).toBeRequired();
   });
-  it("offers a route out of missing coverage rather than assigning a toponym to a dialect", () => {
-    show("area=eufemia");
-    expect(screen.getByRole("status")).toHaveTextContent("uso specifico");
+  it("confronta le forme di una locuzione senza scambiare le aree", () => {
+    expect(view("area=confronti&q=barriquestra").selected?.id).toBe("barriquerta");
+    expect(view("area=nicastro&q=barriquestra").selected?.id).toBe("barriquerta");
+    expect(view("area=sambiase&q=barriquerta").selected?.id).toBe("barriquerta");
+    expect(view("area=nicastro&q=barriquerta").results).toHaveLength(0);
+    expect(view("area=sambiase&q=barriquestra").results).toHaveLength(0);
+  });
+
+  it("distingue cortile e arco, tuoni e pietre, mattone e impasto", () => {
+    expect(view("q=vagliu").results.map((r) => r.item.id)).toEqual(
+      expect.arrayContaining(["vagliu", "vagliu-arco"]),
+    );
+    expect(textsFor("trona").map((r) => r.id)).toContain("tuoni-marzo");
+    expect(textsFor("trona-pietre").map((r) => r.id)).toEqual(["muro-garzoni"]);
+    expect(view("q=vriesti").selected?.id).toBe("vriastu");
+  });
+
+  it("collega il mestiere alla piana senza assegnarlo al centro ferroviario", () => {
+    expect(view("vista=testi&q=papararo").selected?.id).toBe("scuola-trigna");
+    expect(view("area=eufemia&q=papararo").results).toHaveLength(0);
+    show("voce=papararo");
+    expect(screen.getByRole("link", { name: /Da Trigna/ })).toHaveAttribute(
+      "href",
+      "/tracce/#trigna-riso",
+    );
+  });
+
+  it("distingue l’appellativo della stazione da un proverbio di Sant’Eufemia", () => {
+    expect(view("area=eufemia&q=zzu").selected?.id).toBe("zzu");
+    expect(view("area=eufemia&vista=testi&q=Peppi").selected?.id).toBe("valigie");
+    expect(view("area=eufemia&vista=proverbi&q=Peppi").results).toHaveLength(0);
+    show("area=eufemia&voce=zzu");
+    expect(screen.getByRole("link", { name: /carrello di/ }).getAttribute("href"))
+      .toBe("/tracce/#portabagagli");
+  });
+  it("mantiene il toponimo separato dalle attestazioni locali", () => {
+    show("area=eufemia&q=santafhemia");
+    expect(screen.getByRole("status")).toHaveTextContent("Nessun risultato");
     fireEvent.click(screen.getByRole("button", { name: /Il toponimo/ }));
     expect(screen.getByRole("article")).toHaveTextContent("Da verificare");
   });
@@ -558,7 +611,7 @@ describe("Vocabolario lametino", () => {
     expect(window.location.search).toBe("?voce=atu");
   });
   it("opens all illustrated readings from their catalogue entries even when the previous search is empty", () => {
-    show("area=eufemia");
+    show("area=eufemia&q=nessunrisultato");
     const shelf = within(
       screen.getByRole("region", { name: "Dalle parole ai testi" }),
     );

@@ -10,7 +10,7 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261013 = [
     promoterId: "lidia-vescio",
     promoter: "Lidia Vescio (PD)",
     promoterType: "consigliere",
-    periodLabel: "12 ottobre 2026",
+    periodLabel: "12 ottobre – 18 dicembre 2026",
     year: "2026",
     theme: "Mobilità ciclopedonale e sicurezza stradale",
     threadId: "manutenzione-viabilita-diffusa-programmazione-2026",
@@ -21,13 +21,13 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261013 = [
     sourceLabel: "City One, comunicato attribuito alla consigliera Lidia Vescio, 12 ottobre 2026",
     sourceUrl:
       "https://cityonelamezia.it/2026/10/12/strade-e-sicurezza-a-lamezia-vescio-presenta-una-mozione-per-chiedere-interventi-e-scadenze-certe/",
-    status: "proposta_emersa",
+    status: "discussa",
     linkedActs: [],
     verificationNote:
-      "City One pubblica la nota attribuita espressamente alla consigliera Lidia Vescio e ne riporta le misure concrete. La consigliera afferma di aver presentato una mozione, ma non è stato acquisito il suo testo protocollato: il deposito formale e la calendarizzazione non sono verificati. Le criticità territoriali riferite restano dichiarazioni del promotore e non accertamenti tecnici autonomi.",
+      "City One pubblica la nota attribuita espressamente alla consigliera Lidia Vescio e ne riporta le misure concrete. La consigliera afferma di aver presentato una mozione, ma non è stato acquisito il suo testo protocollato: il deposito formale e la calendarizzazione non sono verificati. Il resoconto del Consiglio del 3 novembre documenta la discussione e riferisce l’approvazione unanime della mozione; il comunicato firmato da Vescio del 18 dicembre conferma il voto e riferisce il deposito di un’interrogazione sul seguito. Non sono acquisiti il verbale o la deliberazione originale né il protocollo dell’interrogazione: la discussione è riscontrata, l’approvazione è riferita e il nuovo deposito non è verificato. Le criticità territoriali riferite restano dichiarazioni del promotore e non accertamenti tecnici autonomi; nessun intervento è verificato come attuato.",
     evidenceLevel: "fonte_stampa",
     firstSeen: "2026-10-12",
-    lastUpdated: "2026-10-12",
+    lastUpdated: "2026-12-18",
     events: [
       {
         id: "vescio-viabilita-richiesta-sopralluoghi-cronoprogramma-2026-10-12",
@@ -39,6 +39,26 @@ export const SCOUTED_PUBLIC_PROPOSALS_20261013 = [
         sourceLabel: "City One — comunicato Lidia Vescio",
         sourceUrl:
           "https://cityonelamezia.it/2026/10/12/strade-e-sicurezza-a-lamezia-vescio-presenta-una-mozione-per-chiedere-interventi-e-scadenze-certe/",
+        evidenceLevel: "fonte_stampa",
+      },
+      {
+        id: "vescio-viabilita-discussione-2026-11-03",
+        date: "2026-11-03",
+        type: "discussione",
+        title: "Discussione consiliare sulla manutenzione e sicurezza delle infrastrutture",
+        summary: "Il resoconto della seduta riferisce la discussione della mozione Vescio, la risposta del sindaco sulle criticità e il voto unanime favorevole. Non è stato acquisito il verbale o l’atto originale; il voto riferito non dimostra l’esecuzione degli interventi.",
+        sourceLabel: "Il Lametino — resoconto della seduta consiliare del 3 novembre 2026",
+        sourceUrl: "https://www.lametino.it/ultime/lamezia-il-consiglio-comunale-approva-il-piano-di-riequilibrio-10-anni-per-risanare-lente.html",
+        evidenceLevel: "fonte_stampa",
+      },
+      {
+        id: "vescio-viabilita-interrogazione-riferita-2026-12-18",
+        date: "2026-12-18",
+        type: "aggiornamento",
+        title: "Richiesta di rendicontazione degli interventi e dei tempi",
+        summary: "Vescio riferisce di aver depositato un’interrogazione per conoscere gli interventi realizzati, il calendario dettagliato, le risorse individuate e le ragioni di eventuali ritardi. Ribadisce le segnalazioni di Sambiase, Nicastro, Zangarona, Gabella, Casturi e Calia, comprese le verifiche di stabilità e del possibile nesso con gli allagamenti. Protocollo e testo dell’interrogazione non acquisiti.",
+        sourceLabel: "LameziaTerme.it — comunicato firmato Lidia Vescio, 18 dicembre 2026",
+        sourceUrl: "https://www.lameziaterme.it/lamezia-strade-sicurezza-lidia-vescio-incalza-comune/",
         evidenceLevel: "fonte_stampa",
       },
     ],
