@@ -91,7 +91,7 @@ export function buildArchiveLinks(albo, anac, pnrr, manifest) {
   for (const { number, cig } of records) {
     const proof = proofs.get(number);
     const known = byNumber.get(number);
-    if (proof && cards.get(cig)?.cups.length && !cards.get(cig).cups.includes(proof.cup)) disputed.add(cig);
+    if (proof?.cup && cards.get(cig)?.cups.length && !cards.get(cig).cups.includes(proof.cup)) disputed.add(cig);
     const cups = cards.get(cig)?.cups;
     if (known && cups?.length &&
         (known.size !== cups.length || cups.some((cup) => !known.has(cup)))) disputed.add(cig);
@@ -112,7 +112,7 @@ export function buildArchiveLinks(albo, anac, pnrr, manifest) {
     for (const cup of cups) add(byCup, cup, cig);
     rows.push({
       number, start, end, topic: topic ?? null,
-      ...(proofs.has(number) && { document: { sha256: proofs.get(number).sha256, page: proofs.get(number).page } }),
+      ...(proofs.has(number) && { document: { sha256: proofs.get(number).sha256, page: proofs.get(number).page, determination: proofs.get(number).determination } }),
       act: act ? { number: act.number, date: act.date } : null,
       cig, cups, status, acquiredAt: card?.acquiredAt ?? null,
     });

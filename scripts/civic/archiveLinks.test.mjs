@@ -153,7 +153,7 @@ test("una lettura verificata integra il CIG solo per l'atto e la copia ammessi",
   assert.equal(albo.records[0].cig, undefined);
   assert.equal(result.rows[0].cig, detail.cig);
   assert.equal(result.rows[0].status, "linked");
-  assert.deepEqual(result.rows[0].document, { sha256, page: 1 });
+  assert.deepEqual(result.rows[0].document, { sha256, page: 1, determination: "343" });
   const graph = registerGraph(albo, result)["@graph"];
   const node = graph.find(n => n["@id"] === "/albo/albo-2026-2746#atto");
   assert.equal(node["prov:wasDerivedFrom"][1]["@id"], "/" + doc.storage_path + "#page=1");
@@ -163,4 +163,47 @@ test("una lettura verificata integra il CIG solo per l'atto e la copia ammessi",
   assert.equal(build([doc, doc]).rows.length, 0);
   assert.equal(build([doc], register({ ...entry, act: { ...act, number: "1300" } })).rows.length, 0);
   assert.equal(build([doc], albo, { ...detail, cups: [other] }).rows[0].status, "conflict");
+});
+
+test("i documenti distinti conservano le proprie date anche quando il CIG coincide", () => {
+  const papers = [
+    [2731, "1343", "08-19", "a2f5603b696f", "A0187A63A4", "141"],
+    [2849, "1383", "09-01", "822da6fbc8a6", "A0187A63A4", "149"],
+    [2732, "1344", "08-19", "76b73980df65", "A01D5289C5", "142"],
+    [2783, "1354", "08-17", "f9b4fc7f1ac8", "BCB680D8DC", "84"],
+    [2797, "1367", "01-28", "fce4ffa05c5f", "BA17F7B9CE", "37"],
+  ];
+  const entries = papers.map(([n, number, mmdd]) => ({
+    ...row(n, null), source: "tinnvision", act: { number, date: "2026-" + mmdd },
+  }));
+  const hashes = [
+    "a2f5603b696f49f7759153582c4728633acac968c437fdf5a3c1a5b6e5ab3c07",
+    "822da6fbc8a64277ca900127733da2cea352cf8cbb976b253f502254cb6c0063",
+    "76b73980df65098c7c6b8a9b23b46b57e460900817bf17f454aad25a4988e49c",
+    "f9b4fc7f1ac8968b6de337f2f002fc6eef884da52de3e3420e8a31de0332d5b0",
+    "fce4ffa05c5fd1c050b23281a9c659cd6ed6007f431839f3c232955cbd09f42c",
+  ];
+  const docs = entries.map(({ number }, i) => ({
+    id: "albo-" + number.replace("/", "-"), publication_number: number,
+    public_visibility: "publishable", privacy_risk: "low", preservation_status: "archived",
+    content_type: "application/pdf", sha256: hashes[i], storage_path: "data/public/albo/documents/2026/" + hashes[i] + ".pdf",
+  }));
+  const index = buildArchiveLinks(register(...entries), anac(
+    { cig: "A0187A63A4", acquiredAt: first, cups: ["C81B21003520001"] },
+    { cig: "A01D5289C5", acquiredAt: first, cups: ["C84E21000290001"] },
+    { cig: "BCB680D8DC", acquiredAt: first, cancelled: true, cups: [cup] },
+    { cig: "BA17F7B9CE", acquiredAt: first },
+  ), pnrr, { documents: docs, decisions: docs });
+  assert.deepEqual(index.byCig.A0187A63A4, ["2026/2731", "2026/2849"]);
+  assert.equal(index.byCig["9181061337"], undefined);
+  for (const [n, , mmdd, prefix, id, determination] of papers) {
+    const item = index.rows.find(r => r.number === "2026/" + n);
+    assert.equal(item.cig, id);
+    assert.equal(item.act.date, "2026-" + mmdd);
+    assert.equal(item.document.determination, determination);
+    assert.ok(item.document.sha256.startsWith(prefix));
+  }
+  assert.equal(index.coverage.conflicts, 1);
+  assert.equal(index.coverage.withoutCup, 1);
+  assert.equal(index.byCup[cup], undefined);
 });
