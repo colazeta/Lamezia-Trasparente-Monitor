@@ -119,7 +119,8 @@ export function Poesie() {
   const query = params.get("q") ?? "";
   const author = params.get("firma") ?? "";
   const area = params.get("area") ?? "";
-  const requested = params.get("testo");
+  const requestedId = params.get("testo");
+  const requested = requestedId === "passata" ? "vita-passata" : requestedId;
   const results = searchPoems(query, author, area);
   const position = requested ? results.findIndex((p) => p.id === requested) : 0;
   const active = results[position];
