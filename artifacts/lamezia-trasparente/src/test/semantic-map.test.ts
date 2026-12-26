@@ -34,9 +34,17 @@ test("la mappa naviga nei due sensi e distingue dati esportati e sole definizion
   try {
     const doc = w.document;
     const select = doc.querySelector("#entity") as HTMLSelectElement;
+    const panel = doc.querySelector(".explorer");
+    expect(panel.hidden).toBe(false);
+    expect(panel.getAttribute("aria-busy")).toBe("true");
+    expect(doc.querySelector("#graph-placeholder").hidden).toBe(false);
+    expect(doc.querySelector("#graph-data").hidden).toBe(true);
     await vi.waitFor(() =>
-      expect(doc.querySelector(".explorer")?.hidden).toBe(false),
+      expect(panel.getAttribute("aria-busy")).toBe("false"),
     );
+    expect(doc.querySelector("#graph-placeholder").hidden).toBe(true);
+    expect(doc.querySelector("#graph-data").hidden).toBe(false);
+    expect(doc.querySelector(".explorer")).toBe(panel);
     expect(w.fetch).toHaveBeenCalledWith("/data/atlante-civico.relazioni.json");
     expect(doc.querySelector("#graph-summary")?.textContent).toContain(
       "9 rimandi risolti su 10",
@@ -73,7 +81,9 @@ test("la pagina conserva il catalogo quando il resoconto manca", async () => {
         "non disponibile",
       ),
     );
-    expect(w.document.querySelector(".explorer").hidden).toBe(true);
+    expect(w.document.querySelector(".explorer").hidden).toBe(false);
+    expect(w.document.querySelector("#graph-placeholder").hidden).toBe(true);
+    expect(w.document.querySelector("#graph-data").hidden).toBe(true);
     expect(
       w.document.querySelector('a[href$="conceptual-catalog.md"]'),
     ).not.toBeNull();

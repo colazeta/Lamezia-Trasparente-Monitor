@@ -64,6 +64,7 @@
           );
         }
         rows.replaceChildren();
+        rows.scrollTop = 0;
         for (const r of include.checked ? adjacent : populated) {
           const incoming = r.target === c.id;
           const other = incoming ? r.source : r.target;
@@ -113,10 +114,16 @@
       select.addEventListener("change", draw);
       include.addEventListener("change", draw);
       draw();
-      document.querySelector("#relazioni .explorer").hidden = false;
+      byId("graph-data").hidden = false;
     })
     .catch(() => {
       summary.textContent =
         "Mappa temporaneamente non disponibile. Puoi consultare il catalogo dei concetti.";
+    })
+    .finally(() => {
+      byId("graph-placeholder").hidden = true;
+      document
+        .querySelector("#relazioni .explorer")
+        .setAttribute("aria-busy", "false");
     });
 })();

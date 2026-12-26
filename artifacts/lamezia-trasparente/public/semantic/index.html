@@ -378,7 +378,20 @@
         background: var(--panel);
         padding: clamp(14px, 3vw, 28px);
         border-radius: 20px;
-        min-height: 17rem;
+        display: flex;
+        flex-direction: column;
+        height: clamp(26rem, 67vh, 37rem);
+        overflow: auto;
+      }
+      #graph-summary { margin: 0 0 16px; }
+      #graph-data:not([hidden]) { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+      #entity-links { flex: 1; overflow: auto; min-height: 7rem; scrollbar-gutter: stable; }
+      #graph-placeholder {
+        flex: 1;
+        border-radius: 10px;
+        background:
+          linear-gradient(var(--line), var(--line)) 0 0 / 46% 40px no-repeat,
+          repeating-linear-gradient(transparent 0 44px, var(--line) 44px 58px, transparent 58px 68px);
       }
       .graph-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
       .graph-controls label { display: flex; align-items: center; gap: 8px; font-size: 15px; }
@@ -423,6 +436,7 @@
         .graph-controls select { width: 100%; }
       }
     </style>
+    <noscript><style>.explorer { display: none; }</style></noscript>
     <script defer src="/semantic/relazioni.js"></script>
   </head>
   <body>
@@ -461,16 +475,19 @@
         <div class="section-head">
           <p class="eyebrow">Atlante civico</p>
           <h2 id="graph-title">Esplora i collegamenti</h2>
-          <p id="graph-summary" role="status">Caricamento dei collegamenti…</p>
         </div>
-        <div class="explorer" hidden>
-          <div class="graph-controls">
-            <label for="entity">Entità</label>
-            <select id="entity"></select>
-            <label><input id="include-model" type="checkbox" /> Includi relazioni senza riscontri nell’Atlante</label>
+        <div class="explorer" aria-busy="true">
+          <p id="graph-summary" role="status">Caricamento dei collegamenti…</p>
+          <div id="graph-placeholder" aria-hidden="true"></div>
+          <div id="graph-data" hidden>
+            <div class="graph-controls">
+              <label for="entity">Entità</label>
+              <select id="entity"></select>
+              <label><input id="include-model" type="checkbox" /> Includi relazioni senza riscontri nell’Atlante</label>
+            </div>
+            <p id="entity-summary" aria-live="polite"></p>
+            <div id="entity-links"></div>
           </div>
-          <p id="entity-summary" aria-live="polite"></p>
-          <div id="entity-links"></div>
         </div>
         <p><a href="/data/atlante-civico.relazioni.json">Scarica la mappa e i riferimenti da verificare</a> · JSON</p>
       </section>
