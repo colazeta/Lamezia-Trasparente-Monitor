@@ -128,6 +128,271 @@ type EvidenceGroup = {
 };
 export const streetContextGroups: EvidenceGroup[] = [
   {
+    sourceId: "bosco-amatello-2018",
+    areaId: "loc:07916010011",
+    method: "historical-service-context",
+    source: {
+      label:
+        "Il Lametino · Lamezia Multiservizi, lavori sulla rete idrica di Bosco Amatello",
+      url: "https://www.lametino.it/ultimora/lamezia-multiservizi-riparazioni-su-rete-idrica-bosco-amatello-intera-zona-a-secco.html",
+      date: "2018-12-27",
+    },
+    entries: [[1245330, "VIALE SAN BRUNO"]],
+  },
+  {
+    sourceId: "verde-3-14",
+    areaId: "loc:07916010014",
+    method: "historical-service-context",
+    source: {
+      label: "Comune · Strade con presenza di verde, pagina 3 (consultazione)",
+      url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+      date: "2026-12-19",
+    },
+    entries: [
+      [1245332, "VIA FONTANA SAN NICOLA", "VIA E VICHI FONTANA S. NICOLA"],
+      [1245591, "VIA FILIPPA", "VIA E C.DA FILIPPA"],
+    ],
+  },
+  {
+    sourceId: "verde-3-5",
+    areaId: "loc:07916010005",
+    method: "historical-service-context",
+    source: {
+      label: "Comune · Strade con presenza di verde, pagina 3 (consultazione)",
+      url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=3",
+      date: "2026-12-19",
+    },
+    entries: [[1246096, "VIA MONTE GARIGLIONE"]],
+  },
+  {
+    sourceId: "verde-4-5",
+    areaId: "loc:07916010005",
+    method: "historical-service-context",
+    source: {
+      label: "Comune · Strade con presenza di verde, pagina 4 (consultazione)",
+      url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=4",
+      date: "2026-12-19",
+    },
+    entries: [
+      [1245448, "VIA GRANDINETTI", "VIA E RIONE GRANDINETTI"],
+      [1245663, "VIA MONTE COCUZZO"],
+      [1245665, "VIA MONTE CRISTO"],
+      [1245667, "VIA MONTE PIZZUTO"],
+      [1246092, "VIA MONTE GIOVE"],
+      [1246152, "VIA MONTE MANCUSO"],
+      [1246239, "VIA MONTE SPINA"],
+    ],
+  },
+  {
+    sourceId: "verde-5-2",
+    areaId: "loc:07916010002",
+    method: "historical-service-context",
+    source: {
+      label: "Comune · Strade con presenza di verde, pagina 5 (consultazione)",
+      url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=5",
+      date: "2026-12-19",
+    },
+    entries: [
+      [1244979, "VIA ACQUAFREDDA", "C.DA E VIA ACQUAFREDDA"],
+      [1246240, "VIA MAESTRALE"],
+    ],
+  },
+  {
+    sourceId: "verde-6-2",
+    areaId: "loc:07916010002",
+    method: "historical-service-context",
+    source: {
+      label: "Comune · Strade con presenza di verde, pagina 6 (consultazione)",
+      url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=6",
+      date: "2026-12-19",
+    },
+    entries: [[1246141, "VIA FAVONIO"]],
+  },
+  {
+    sourceId: "verde-6-4",
+    areaId: "loc:07916010004",
+    method: "historical-service-context",
+    source: {
+      label: "Comune · Strade con presenza di verde, pagina 6 (consultazione)",
+      url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=6",
+      date: "2026-12-19",
+    },
+    entries: [
+      [1244984, "VIA ANTONIO DE MEDICI", "VIA DE MEDICI ANTONIO (tratti)"],
+      [1246246, "VIALE SAN FRANCESCO DI PAOLA"],
+    ],
+  },
+  {
+    sourceId: "verde-8-10",
+    areaId: "loc:07916010010",
+    method: "historical-service-context",
+    source: {
+      label: "Comune · Strade con presenza di verde, pagina 8 (consultazione)",
+      url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=8",
+      date: "2026-12-19",
+    },
+    entries: [
+      [1245144, "VIA CAVALIERE NICOLA AZZARITO", "VIA CAV. AZZARITO NICOLA"],
+    ],
+  },
+  {
+    sourceId: "verde-8-12",
+    areaId: "loc:07916010012",
+    method: "historical-service-context",
+    source: {
+      label: "Comune · Strade con presenza di verde, pagina 8 (consultazione)",
+      url: "https://www.lametino.it/images/1-_Stradario_Verde_Pubblico_3_VER1.pdf#page=8",
+      date: "2026-12-19",
+    },
+    entries: [[1245444, "PIAZZA GOFFREDO MAMELI", "PIAZZA G. MAMELI"]],
+  },
+  {
+    sourceId: "seggio-fronti",
+    areaId: "loc:07916010005",
+    method: "municipal-document-context",
+    source: {
+      label: "Comune · sezione elettorale 30, Fronti",
+      url: "https://lamezia-terme-api.municipiumapp.it/s3/3458/allegati/elettorale/2025-comunali/prospetto-sezioni-elettorali-lamezia-terme_con_variazioni-e-seggi-disabili.pdf#page=1",
+      date: "2025",
+    },
+    entries: [[1245448, "VIA GRANDINETTI"]],
+  },
+  {
+    sourceId: "sambiase-nord-2011",
+    areaId: "quartiere:sambiase",
+    method: "historical-service-context",
+    source: {
+      label: "Lamezia Multiservizi · raccolta a Sambiase nord",
+      url: "https://www.lameziamultiservizi.it/ambiente/raccolta-domiciliarecompletato-sambiase-nord/",
+      date: "2011-10-09",
+    },
+    entries: [
+      [1245046, "VIA VINCENZO BELLINI"],
+      [1245402, "VIA GIOBERTI"],
+      [1245403, "VIA GIORDANO BRUNO", "Via Bruno Giordano"],
+      [1245208, "VIA GABRIELE D'ANNUNZIO", "Via D’Annunzio"],
+      [1245596, "VIA MAGGIORE TOSELLI"],
+      [1244994, "VIA ALESSANDRO MANZONI", "Via Manzoni"],
+    ],
+  },
+  {
+    sourceId: "camminata-natale-2021",
+    areaId: "quartiere:sambiase",
+    method: "reported-document-context",
+    source: {
+      label: "Il Lametino · Camminata di Natale",
+      url: "https://www.lametino.it/ultimora/lamezia-il-26-dicembre-al-via-la-camminata-di-natale-partenza-da-piazza-5-dicembre.html",
+      date: "2021-12-21",
+    },
+    entries: [
+      [1245155, "VIA CESARE BATTISTI"],
+      [1245519, "VICO TERZO DI VIA CAVOUR", "Vico III Cavour"],
+      [1245278, "VIA DOMENICO PORCHIO"],
+      [1245347, "VIA FRANCESCO FIORENTINO"],
+      [1244991, "VIA ALCIDE DE GASPERI", "Via De Gasperi"],
+    ],
+  },
+  {
+    sourceId: "carmelo-2018",
+    areaId: "quartiere:sambiase",
+    method: "reported-document-context",
+    source: {
+      label: "Il Lametino · processione del Carmelo",
+      url: "https://www.lametino.it/eventi/lamezia-tutto-pronto-per-i-festeggiamenti-in-onore-della-madonna-del-carmelo-le-modifiche-al-traffico.html",
+      date: "2018-07-16",
+    },
+    entries: [
+      [1245120, "PIAZZA CARMINE"],
+      [
+        1245640,
+        "VIA PADRE MICHELE DA SAMBIASE",
+        "Via Padre Michele di Sambiase",
+      ],
+      [1244994, "VIA ALESSANDRO MANZONI", "Via A. Manzoni"],
+      [1244991, "VIA ALCIDE DE GASPERI", "Via A. De Gasperi"],
+    ],
+  },
+  {
+    sourceId: "marcialonga-2022",
+    areaId: "quartiere:sambiase",
+    method: "reported-document-context",
+    source: {
+      label: "Il Lametino · Marcialonga, percorso e viabilità",
+      url: "https://www.lametino.it/ultimora/lamezia-domani-37edizione-della-marcialonga-per-san-francesco-di-paola-ecco-percorso-e-modifiche-al-traffico.html",
+      date: "2022-05-28",
+    },
+    entries: [
+      [
+        1245243,
+        "VIA DEI PATRIOTI SAMBIASINI 1848",
+        "Via dei Patrioti Sambiasini",
+      ],
+      [1245010, "VIA ANTONIO GRAMSCI"],
+      [1245429, "VIA GIUSEPPE E PASQUALE PORCHIA", "Via G. e P. Porchia"],
+      [1245773, "VIALE SALVEMINI", "Viale G. Salvemini"],
+      [1246246, "VIALE SAN FRANCESCO DI PAOLA"],
+      [1244984, "VIA ANTONIO DE MEDICI", "Via A. De Medici"],
+    ],
+  },
+  {
+    sourceId: "presepe-2025",
+    areaId: "quartiere:sambiase",
+    method: "reported-document-context",
+    source: {
+      label: "LameziaTerme.it · presepe vivente nel centro di Sambiase",
+      url: "https://www.lameziaterme.it/lamezia-centro-storico-sambiase-si-anima-presepe-vivente/",
+      date: "2025",
+    },
+    entries: [[1244982, "VIA ADDOLORATA"]],
+  },
+  {
+    sourceId: "cafaldo-2026",
+    areaId: "quartiere:cafaldo",
+    method: "reported-document-context",
+    source: {
+      label: "Corriere di Lamezia · strade del rione Cafaldo",
+      url: "https://www.corrieredilamezia.it/politica/2026_10_28/lamezia-strade-dissestate-nel-rione-cafaldo-cristiano-e-villella-chiedono-il-rifacimento-del-manto-stradale_67907/",
+      date: "2026-10-28",
+    },
+    entries: [[1245596, "VIA MAGGIORE TOSELLI"]],
+  },
+  {
+    sourceId: "capizzaglie-2023",
+    areaId: "quartiere:capizzaglie",
+    method: "reported-document-context",
+    source: {
+      label: "Il Lametino · strade del quartiere Capizzaglie",
+      url: "https://www.lametino.it/ultimora/lamezia-cristiano-al-via-petizione-popolare-per-chiedere-bitumazione-strade-quartiere-capizzaglie.html",
+      date: "2023-12-06",
+    },
+    entries: [
+      [1245224, "VIA DEI BRUTII"],
+      [1245221, "VIA DEGLI SVEVI", "Via Svevi"],
+    ],
+  },
+  {
+    sourceId: "marinella-2025",
+    areaId: "loc:07916010007",
+    method: "reported-document-context",
+    source: {
+      label: "CatanzaroOk · viabilità a Marinella",
+      url: "https://www.catanzarook.it/lamezia-terme-incidente-stradale-in-localita-marinella",
+      date: "2025-07-14",
+    },
+    entries: [[1246161, "VIA ALIDA NUCIFERO"]],
+  },
+  {
+    sourceId: "stazione-2022",
+    areaId: "loc:07916010011",
+    method: "reported-document-context",
+    source: {
+      label: "Rete Ferroviaria Italiana · conferenza di servizi sulla stazione",
+      url: "https://www.rfi.it/it/news-e-media/comunicati-stampa-e-news/2022/9/28/avviso-di-convocazione-conferenza-di-servizi-in-forma-semplifica.html",
+      date: "2022-09-28",
+    },
+    entries: [[1245566, "PIAZZA LAMEZIA"]],
+  },
+  {
     sourceId: "nido-sant-eufemia",
     areaId: "loc:07916010011",
     method: "municipal-service-context",

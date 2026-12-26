@@ -108,6 +108,10 @@ const COMMISSION_I_DECEMBER_21_GAZZETTA_COISP_URL =
   "https://catanzaro.gazzettadelsud.it/articoli/cronaca/2026/12/19/sicurezza-nel-catanzarese-il-coisp-ora-servono-piu-agenti-per-la-polizia-e-presidi-sul-territorio-7ac0d2c4-668f-420b-b818-4eaf71f59e0b/";
 const COMMISSION_I_DECEMBER_21_LAMETINO_COISP_URL =
   "https://www.lametino.it/ultimora/coisp-incontra-prefetto-di-nuzzo-bene-risorse-per-polizia-locale-ora-piu-agenti-anche-a-polizia-di-stato.html";
+const COMMISSION_I_DECEMBER_21_LAMEZIATERME_SESSION_URL =
+  "https://www.lameziaterme.it/polizia-locale-serratore-maggioranza-assente-minoranza-alloscuro/";
+const COMMISSION_I_DECEMBER_21_LAMETINO_SESSION_URL =
+  "https://www.lametino.it/ultime/lamezia-consigliera-serratore-minoranza-tenuta-alloscuro-sulla-situazione-della-polizia-locale.html";
 const COMMISSION_II_DECEMBER_21_LAMEZIAINFORMA_BUDGET_URL =
   "https://www.lameziainforma.it/politica/2026/12/19/anche-per-il-2026-niente-nuovo-bilancio-di-previsione-entro-fine-anno-da-approvare-le-variazioni-anche-natalizie/70959/";
 const SERRA_ANNUNZIATA_LAMETINO_URL =
@@ -613,6 +617,105 @@ const DECEMBER_20_LATE_MORNING_COMMISSION_CHECKED_AT =
   "2026-12-20T11:31:42+01:00";
 const DECEMBER_20_LATE_EVENING_COMMISSION_CHECKED_AT =
   "2026-12-20T23:31:41+01:00";
+const DECEMBER_21_EVENING_COMMISSION_CHECKED_AT =
+  "2026-12-21T17:31:42+01:00";
+const DECEMBER_26_SESSION_CHECKED_AT = "2026-12-26T05:34:00+01:00";
+const december28CouncilContext: CouncilSessionV0ContextResearch = {
+  status: "reviewed_matches",
+  checkedAt: "2026-12-26T05:34:00+01:00",
+  searchNote: "Parallel Search per discovery, poi verifica diretta di Albo, allegati e pagine originali. Ricerca sulle testate locali, Comune e pagine indicizzate YouTube/Facebook: nessun video preciso identificato in questo controllo. Le anticipazioni di stampa non attestano svolgimento o esiti.",
+  articles: [
+    {
+      title: "LameziaEuropa, atteso il Cda con la probabile nomina di Angelo Ferraro alla presidenza",
+      url: "https://www.lametino.it/ultimora/lameziaeuropa-atteso-il-cda-con-la-probabile-nomina-di-angelo-ferraro-alla-presidenza.html",
+      publisher: "il Lametino",
+      publishedAt: "2026-12-21",
+      relationship: "same_session",
+      relevanceNote: "L’apertura anticipa esplicitamente il Consiglio del 28 dicembre e le variazioni di bilancio; non attesta svolgimento o risultati.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    },
+    {
+      title: "Lamezia, Consiglio comunale il 28 dicembre: in aula variazioni di bilancio e aliquote Irpef, Imu e Tari",
+      url: "https://www.lametino.it/ultime/lamezia-consiglio-comunale-il-28-dicembre-in-aula-variazioni-di-bilancio-e-aliquote-irpef-imu-e-tari.html",
+      publisher: "il Lametino",
+      publishedAt: "2026-12-22",
+      relationship: "same_session",
+      relevanceNote: "Identifica l’organo, il 28 dicembre, l’eventuale seconda convocazione del 29 e i temi fiscali e di bilancio. È un annuncio e non attesta svolgimento o risultati.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    },
+    {
+      title: "Lamezia: doppio Consiglio di fine anno tra conti, debiti e nodo stadi",
+      url: "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/24/lamezia-foppio-consiglio-di-fine-anno-tra-conti-debiti-e-nodo-stadi-0a95a12c-3d74-4462-8eb1-3fb44cad691a",
+      publisher: "Gazzetta del Sud",
+      publishedAt: "2026-12-24T03:30:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "L’anteprima pubblica identifica il Consiglio del 28 dicembre, i due orari e i temi fiscali; è stata verificata solo la parte pubblicamente accessibile.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    },
+    {
+      title: "Doppio consiglio di fine anno a Lamezia su debiti e stadi",
+      url: "https://www.ntacalabria.it/politica/doppio-consiglio-di-fine-anno-a-lamezia-su-debiti-e-stadi.html",
+      publisher: "NtaCalabria",
+      publishedAt: "2026-12-24T09:41:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "Il testo identifica il Consiglio del 28 dicembre tramite data, seconda convocazione eventuale e variazioni di bilancio. Non documenta lo svolgimento.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    }
+  ],
+  media: []
+};
+const december30CouncilContext: CouncilSessionV0ContextResearch = {
+  status: "reviewed_matches",
+  checkedAt: "2026-12-26T05:34:00+01:00",
+  searchNote: "Parallel Search per discovery, poi verifica diretta di Albo, allegati e pagine originali. Ricerca sulle testate locali, Comune e pagine indicizzate YouTube/Facebook: nessun video preciso identificato in questo controllo. Le anticipazioni di stampa non attestano svolgimento o esiti.",
+  articles: [
+    {
+      title: "Lamezia, ultimo Consiglio comunale dell'anno il 30 dicembre su mozioni e interrogazioni",
+      url: "https://www.lametino.it/ultime/lamezia-ultimo-consiglio-comunale-dellanno-il-30-dicembre-su-mozioni-e-interrogazioni.html",
+      publisher: "il Lametino",
+      publishedAt: "2026-12-23",
+      relationship: "same_session",
+      relevanceNote: "Identifica il Consiglio del 30 dicembre e i punti su via Raul Morelli, portualità turistica e impianti sportivi. È un annuncio, non un verbale.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    },
+    {
+      title: "Lamezia: doppio Consiglio di fine anno tra conti, debiti e nodo stadi",
+      url: "https://catanzaro.gazzettadelsud.it/articoli/politica/2026/12/24/lamezia-foppio-consiglio-di-fine-anno-tra-conti-debiti-e-nodo-stadi-0a95a12c-3d74-4462-8eb1-3fb44cad691a",
+      publisher: "Gazzetta del Sud",
+      publishedAt: "2026-12-24T03:30:00+01:00",
+      relationship: "same_session",
+      relevanceNote: "Il sommario pubblico identifica il Consiglio del 30 dicembre e richiama le interrogazioni su degrado e viabilità. Non è stato consultato il testo riservato e non è una prova di svolgimento.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    }
+  ],
+  media: []
+};
+const december22VCommissionContextResearch: CouncilSessionV0ContextResearch = {
+  status: "reviewed_matches",
+  checkedAt: "2026-12-26T05:34:00+01:00",
+  searchNote: "Parallel Search per discovery, poi verifica diretta di Albo, allegati e pagine originali. Ricerca sulle testate locali, Comune e pagine indicizzate YouTube/Facebook: nessun video preciso identificato in questo controllo. Le anticipazioni di stampa non attestano svolgimento o esiti. L’avviso consiliare 2026/4260 e il Lametino sono collegati soltanto per il tema delle sanzioni edilizie. Nessuna fonte specifica sulla seduta della V Commissione.",
+  articles: [
+    {
+      title: "Avviso del Consiglio comunale del 28 dicembre — Albo 2026/4260",
+      url: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/297027?p_p_state=pop_up",
+      publisher: "Comune di Lamezia Terme",
+      publishedAt: "2026-12-22",
+      relationship: "agenda_item",
+      relevanceNote: "Il Consiglio del 28 dicembre ha in agenda la stessa proposta n. 2807 sulle sanzioni edilizie e paesaggistiche. È un collegamento tematico, non un atto della V Commissione né una prova di trattazione o di esito.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    },
+    {
+      title: "Lamezia, Consiglio comunale il 28 dicembre: in aula variazioni di bilancio e aliquote Irpef, Imu e Tari",
+      url: "https://www.lametino.it/ultime/lamezia-consiglio-comunale-il-28-dicembre-in-aula-variazioni-di-bilancio-e-aliquote-irpef-imu-e-tari.html",
+      publisher: "il Lametino",
+      publishedAt: "2026-12-22",
+      relationship: "agenda_item",
+      relevanceNote: "L’articolo anticipa il regolamento sulle sanzioni edilizie e paesaggistiche per il Consiglio del 28, non la V Commissione del 22.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    }
+  ],
+  media: []
+};
 const december14VCommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "checked_no_match",
   checkedAt: DECEMBER_15_V_COMMISSION_CHECKED_AT,
@@ -729,9 +832,9 @@ const december18VCommissionContextResearch: CouncilSessionV0ContextResearch = {
 };
 const december21ICommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: DECEMBER_20_LATE_EVENING_COMMISSION_CHECKED_AT,
+  checkedAt: DECEMBER_26_SESSION_CHECKED_AT,
   searchNote:
-    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4187 e del PDF originale, della pagina istituzionale della Prefettura di Catanzaro e delle pagine originali di City One, LameziaTerme.it, Gazzetta del Sud, il Lametino, Calabria7, CatanzaroOk, CalabriaUno e NtaCalabria, oltre ai controlli su Comune, LameziaInforma, LameziaTermeNews e pagine YouTube e Facebook indicizzate. La Prefettura documenta il 18 dicembre un finanziamento di 55.411,91 euro e due assunzioni a tempo determinato per rafforzare la Polizia Locale di Lamezia; dieci articoli editoriali trattano lo stesso finanziamento o il connesso tema della carenza di organico. Tutti gli undici collegamenti riguardano il punto ufficiale sulla carenza di organico e sono classificati `agenda_item`, ma nessuno identifica la I Commissione o la seduta del 21 dicembre. City One, LameziaTerme.it, Gazzetta del Sud, il Lametino, Calabria7, CatanzaroOk, CalabriaUno e NtaCalabria dipendono dalla stessa comunicazione della Prefettura; i due articoli del 19 dicembre sulla posizione del COISP dipendono dalla medesima nota sindacale e non costituiscono conferme indipendenti tra loro. Le fonti non certificano programmazione, costituzione, completezza, presenze, trattazione, decisioni o risultati e non modificano i campi istituzionali. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione.",
+    "Parallel Search è stato usato per discovery ed espansione, affiancato dalla verifica diretta della pubblicazione Albo 2026/4187 e del PDF originale, della pagina istituzionale della Prefettura di Catanzaro e delle pagine originali di City One, LameziaTerme.it, Gazzetta del Sud, il Lametino, Calabria7, CatanzaroOk, CalabriaUno e NtaCalabria, oltre ai controlli su Comune, LameziaInforma, LameziaTermeNews e pagine YouTube e Facebook indicizzate. Due nuovi articoli del 21 dicembre identificano direttamente la I Commissione e il punto sulla Polizia Locale, riferendo che l'assenza dei consiglieri di maggioranza ha impedito la trattazione: sono classificati `same_session`. I due articoli riprendono la stessa dichiarazione di Bernadette Serratore e non costituiscono conferme indipendenti. Gli undici collegamenti precedenti restano `agenda_item`: riguardano il finanziamento, le due assunzioni o la carenza di organico, ma non identificano la seduta; le pagine sul finanziamento dipendono dalla stessa comunicazione della Prefettura e quelle sul COISP dalla medesima nota sindacale. Le fonti editoriali non certificano programmazione ufficiale, costituzione, completezza delle presenze, trattazione, votazioni, decisioni o risultati e non modificano i campi istituzionali. Non sono emersi contenuti audiovisivi associabili con sufficiente precisione. Nella verifica successiva, le due riprese della stessa nota Diccap-Sulpm sono state aggiunte come `agenda_item`, senza attribuire al sindacato informazioni sulla seduta.",
   articles: [
     {
       title:
@@ -853,14 +956,54 @@ const december21ICommissionContextResearch: CouncilSessionV0ContextResearch = {
         "L'articolo riporta la stessa nota del COISP sulla carenza di personale della Polizia Locale di Lamezia e sul finanziamento ai Comuni. È pertinente al punto ufficiale, ma non identifica la I Commissione o il 21 dicembre, non certifica la seduta e non costituisce una conferma indipendente rispetto alla ripresa di Gazzetta del Sud.",
       reviewedAt: DECEMBER_19_LATE_EVENING_COMMISSION_CHECKED_AT,
     },
+    {
+      title:
+        "Polizia Locale, Serratore: «Maggioranza assente, minoranza all’oscuro»",
+      url: COMMISSION_I_DECEMBER_21_LAMEZIATERME_SESSION_URL,
+      publisher: "LameziaTerme.it",
+      publishedAt: "2026-12-21T11:53:00+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        "La pagina identifica direttamente la I Commissione e il punto sulla Polizia Locale, riferendo che l'assenza dei consiglieri di maggioranza ha impedito la trattazione. È una fonte editoriale, riprende la stessa dichiarazione di Bernadette Serratore pubblicata dal Lametino e non costituisce una conferma indipendente; non certifica programmazione ufficiale, costituzione, completezza delle presenze, votazioni, decisioni o risultati.",
+      reviewedAt: DECEMBER_21_EVENING_COMMISSION_CHECKED_AT,
+    },
+    {
+      title:
+        "Lamezia, consigliera Serratore: \"Minoranza tenuta all’oscuro sulla situazione della Polizia Locale\"",
+      url: COMMISSION_I_DECEMBER_21_LAMETINO_SESSION_URL,
+      publisher: "il Lametino",
+      publishedAt: "2026-12-21T16:46:00+01:00",
+      relationship: "same_session",
+      relevanceNote:
+        "La pagina identifica direttamente la I Commissione e il punto sulla Polizia Locale, riferendo che l'assenza dei consiglieri di maggioranza ha impedito la trattazione. È una fonte editoriale, riprende la stessa dichiarazione di Bernadette Serratore pubblicata da LameziaTerme.it e non costituisce una conferma indipendente; non certifica programmazione ufficiale, costituzione, completezza delle presenze, votazioni, decisioni o risultati.",
+      reviewedAt: DECEMBER_21_EVENING_COMMISSION_CHECKED_AT,
+    },
+
+    {
+      title: "Lamezia, il Diccap-Sulpm boccia piano rinforzi Polizia locale: «Insufficiente, non tiene conto dell’emergenza»",
+      url: "https://www.lametino.it/ultimora/lamezia-il-diccap-sulpm-boccia-piano-rinforzi-polizia-locale-insufficiente-non-tiene-conto-dellemergenza.html",
+      publisher: "il Lametino",
+      publishedAt: "2026-12-22",
+      relationship: "agenda_item",
+      relevanceNote: "Riporta la stessa nota del Diccap-Sulpm sulla carenza di organico e sui rinforzi temporanei. Non identifica la seduta della I Commissione, non conferma la trattazione e non è una fonte indipendente dall’altra ripresa della nota.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    },    {
+      title: "Lamezia, polizia locale sotto organico: il Diccap-Sulpm boccia il piano rinforzi",
+      url: "https://www.calabrianews24.com/news/340280643078/lamezia-il-diccap-sulpm-boccia-il-piano-rinforzi-della-polizia-locale",
+      publisher: "Calabria News 24",
+      publishedAt: "2026-12-22T09:30:00+01:00",
+      relationship: "agenda_item",
+      relevanceNote: "Riporta la stessa nota del Diccap-Sulpm sulla carenza di organico e sui rinforzi temporanei. Non identifica la seduta della I Commissione, non conferma la trattazione e non è una fonte indipendente dall’altra ripresa della nota.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    },
   ],
   media: [],
 };
 const december21IICommissionContextResearch: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: DECEMBER_20_LATE_MORNING_COMMISSION_CHECKED_AT,
+  checkedAt: DECEMBER_26_SESSION_CHECKED_AT,
   searchNote:
-    "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta della pubblicazione Albo 2026/4203, del PDF originale e dell'articolo originale di LameziaInforma. L'articolo del 19 dicembre identifica la II Commissione, la discussione di lunedì e le variazioni di bilancio, compresi gli stanziamenti per le manifestazioni natalizie: organo, giorno e tema coincidono con la seduta ufficialmente programmata il 21 dicembre e il collegamento è classificato `same_session`. La fonte editoriale non certifica programmazione ufficiale, costituzione o svolgimento della seduta, partecipanti, completezza, decisioni, votazioni o risultati. Il controllo ha incluso Comune, City One, LameziaTermeNews, il Lametino, le altre testate locali e le pagine YouTube e Facebook indicizzate; non sono emersi contenuti audiovisivi associabili con sufficiente precisione e la finestra resta aperta.",
+    "Parallel Search è stato usato per discovery ed espansione, seguito dalla verifica diretta della pubblicazione Albo 2026/4203, del PDF originale e dell'articolo originale di LameziaInforma. L'articolo del 19 dicembre identifica la II Commissione, la discussione di lunedì e le variazioni di bilancio, compresi gli stanziamenti per le manifestazioni natalizie: organo, giorno e tema coincidono con la seduta ufficialmente programmata il 21 dicembre e il collegamento è classificato `same_session`. La fonte editoriale non certifica programmazione ufficiale, costituzione o svolgimento della seduta, partecipanti, completezza, decisioni, votazioni o risultati. Il controllo ha incluso Comune, City One, LameziaTermeNews, il Lametino, le altre testate locali e le pagine YouTube e Facebook indicizzate; non sono emersi contenuti audiovisivi associabili con sufficiente precisione e la finestra resta aperta. Nella verifica successiva, la convocazione del Consiglio 2026/4260 e il corrispondente articolo del Lametino documentano temi in comune e sono `agenda_item`, non prove di una seduta della II Commissione.",
   articles: [
     {
       title:
@@ -872,6 +1015,24 @@ const december21IICommissionContextResearch: CouncilSessionV0ContextResearch = {
       relevanceNote:
         "L'articolo identifica la II Commissione, la discussione di lunedì e le variazioni di bilancio, comprese quelle relative agli stanziamenti per le manifestazioni natalizie; questi elementi coincidono con l'organo, il giorno e i punti ufficiali della seduta del 21 dicembre. La pagina è una fonte editoriale e non prova programmazione ufficiale, costituzione, svolgimento, completezza, presenze, decisioni, votazioni o risultati.",
       reviewedAt: DECEMBER_20_LATE_MORNING_COMMISSION_CHECKED_AT,
+    },
+
+    {
+      title: "Avviso del Consiglio comunale del 28 dicembre — Albo 2026/4260",
+      url: "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/297027?p_p_state=pop_up",
+      publisher: "Comune di Lamezia Terme",
+      publishedAt: "2026-12-22",
+      relationship: "agenda_item",
+      relevanceNote: "I punti 6–9 dell’avviso consiliare richiamano le proposte n. 2795, 2802, 2808 e 2803 presenti anche nell’avviso della II Commissione. Il documento non dice se la Commissione si sia svolta o quali esiti abbia avuto.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
+    },    {
+      title: "Lamezia, Consiglio comunale il 28 dicembre: in aula variazioni di bilancio e aliquote Irpef, Imu e Tari",
+      url: "https://www.lametino.it/ultime/lamezia-consiglio-comunale-il-28-dicembre-in-aula-variazioni-di-bilancio-e-aliquote-irpef-imu-e-tari.html",
+      publisher: "il Lametino",
+      publishedAt: "2026-12-22",
+      relationship: "agenda_item",
+      relevanceNote: "Richiama le variazioni di bilancio e la revisione delle partecipazioni all’ordine del giorno del Consiglio del 28, non la II Commissione del 21.",
+      reviewedAt: "2026-12-26T05:34:00+01:00"
     },
   ],
   media: [],
@@ -2266,6 +2427,7 @@ function currentAlboNotice({
 }
 
 interface DirectAlboNoticeInput {
+  council?: boolean;
   officialLinkOnly?: boolean;
   recordId: number;
   attachmentId: number;
@@ -2279,6 +2441,7 @@ interface DirectAlboNoticeInput {
 
 function directAlboNotice({
   officialLinkOnly = false,
+  council = false,
   recordId,
   attachmentId,
   publicationNumber,
@@ -2294,14 +2457,20 @@ function directAlboNotice({
   const candidate = requireCandidate({
     id: `albo-2026-${recordId}`,
     source: "Albo Pretorio Comune di Lamezia Terme",
-    source_url: CURRENT_ALBO_RECORD_URL(recordId),
+    source_url: council
+      ? CURRENT_ALBO_RECORD_URL(recordId).replace("p_p_state=exclusive&", "")
+      : CURRENT_ALBO_RECORD_URL(recordId),
     retrieved_at: reviewedAt,
     publication_number: publicationNumber,
     publication_start: publicationStart,
     publication_end: publicationEnd,
-    act_type: "CONVOCAZIONI COMMISSIONI CONSILIARI",
+    act_type: council
+      ? "CONVOCAZIONE CONSIGLIO COMUNALE"
+      : "CONVOCAZIONI COMMISSIONI CONSILIARI",
     subject,
-    document_url: CURRENT_ALBO_ATTACHMENT_URL(attachmentId),
+    document_url: council
+      ? CURRENT_ALBO_ATTACHMENT_URL(attachmentId).replace("p_p_state=exclusive", "p_p_state=pop_up")
+      : CURRENT_ALBO_ATTACHMENT_URL(attachmentId),
     content_hash: documentSha256,
     verification_status: "official_source_acquired",
     privacy_risk: "low",
@@ -2499,6 +2668,42 @@ const commissionIIDecember21Notice = directAlboNotice({
   subject: "Convocazione 2° Commissione Consiliare Permanente.",
   documentSha256:
     "ca9be95d1d1b33bfc06742e2a35614a279dbdcce1f9a455e08c78a6641025b5b",
+});
+
+const councilDecember28Notice = directAlboNotice({
+  council: true,
+  recordId: 297027,
+  attachmentId: 764150,
+  publicationNumber: "2026/4260",
+  publicationStart: "2026-12-22",
+  publicationEnd: "2026-12-28",
+  reviewedAt: DECEMBER_26_SESSION_CHECKED_AT,
+  subject: "Avviso seduta del Consiglio comunale.",
+  documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1"
+});
+
+const councilDecember30Notice = directAlboNotice({
+  council: true,
+  recordId: 297640,
+  attachmentId: 765231,
+  publicationNumber: "2026/4276",
+  publicationStart: "2026-12-23",
+  publicationEnd: "2026-12-30",
+  reviewedAt: DECEMBER_26_SESSION_CHECKED_AT,
+  subject: "Avviso seduta di Consiglio comunale.",
+  documentSha256: "7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2"
+});
+
+const commissionVDecember22Notice = directAlboNotice({
+  recordId: 296164,
+  attachmentId: 762223,
+  publicationNumber: "2026/4223",
+  publicationStart: "2026-12-21",
+  publicationEnd: "2026-12-24",
+  reviewedAt: DECEMBER_21_EVENING_COMMISSION_CHECKED_AT,
+  subject: "Convocazione 5° Commissione Consiliare Permanente.",
+  documentSha256:
+    "79d89e53489db84e003d0d48b744ee36f0a577c5eae6c4996ae68543a59e1b22",
 });
 
 const commissionVIDecember17And18Notice = directAlboNotice({
@@ -3519,6 +3724,8 @@ interface SeptemberCommissionSessionInput {
   contextResearch: CouncilSessionV0ContextResearch;
   sourceLinkLabel: string;
   calendarSummary: string;
+  venue?: string;
+  secondConvocationAt?: string;
 }
 
 function septemberCommissionSession({
@@ -3531,6 +3738,8 @@ function septemberCommissionSession({
   contextResearch,
   sourceLinkLabel,
   calendarSummary,
+  venue,
+  secondConvocationAt,
 }: SeptemberCommissionSessionInput): CouncilSessionV0 {
   const documentUrl = candidate.source.documentUrl ?? undefined;
   const hasContextMatches =
@@ -3538,7 +3747,9 @@ function septemberCommissionSession({
 
   return {
     id,
-    kind: "commission",
+    kind: candidate.kind,
+    ...(venue ? { venue } : {}),
+    ...(secondConvocationAt ? { secondConvocationAt } : {}),
     isDemoFixture: false,
     provenance,
     contextResearch,
@@ -3576,7 +3787,9 @@ function septemberCommissionSession({
       sourceStatus: "verificato",
       sourceUrl: documentUrl,
       limit:
-        "Trascrizione fedele dei punti riportati nell'allegato ufficiale; non documenta discussione, votazioni o esiti.",
+        candidate.kind === "council"
+          ? "Sintesi per punto dell’ordine del giorno ufficiale; il PDF conserva la formulazione integrale. I punti non documentano discussione, votazioni o esiti."
+          : "Trascrizione fedele dei punti riportati nell'allegato ufficiale; non documenta discussione, votazioni o esiti.",
     },
     sourceLink: {
       key: "sourceLink",
@@ -3630,7 +3843,9 @@ function septemberCommissionSession({
       label: "Limiti del dato",
       value: [
         calendarSummary,
-        "La sede non è indicata nell'allegato ufficiale e non viene inferita.",
+        venue
+          ? `Sede indicata nella convocazione ufficiale: ${venue}.`
+          : "La sede non è indicata nell'allegato ufficiale e non viene inferita.",
         "La scheda non certifica svolgimento, presenze, esiti o completezza storica.",
         "Streaming, registrazione e verbale sono indicati come non rilevati, non come inesistenti.",
         hasContextMatches
@@ -6114,6 +6329,91 @@ const commissionIVDecember14To18Sessions = (
 );
 
 export const councilSessionV0ReviewedRecords: readonly CouncilSessionV0[] = [
+  septemberCommissionSession({
+    id: "albo-2026-297640-consiglio-comunale-2026-12-30",
+    title: "Consiglio comunale — seduta del 30 dicembre 2026",
+    scheduledAt: "2026-12-30T10:00:00+01:00",
+    venue: "Sala consiliare Renato Luisi, via Sen. Arturo Perugini",
+    agenda: [
+      "Mozione prot. n. 86534: messa in sicurezza di via Raul Morelli, prevenzione degli allagamenti e raccolta delle acque meteoriche.",
+      "Mozione prot. n. 91829: partecipazione all’avviso regionale DGR 605/2026 sulla portualità turistica per un approdo leggero e un punto di alaggio e varo sul litorale lametino.",
+      "Interrogazione prot. n. 81741: sicurezza, manutenzione, agibilità e gestione del campetto polivalente di Sant’Eufemia in via delle Nazioni.",
+      "Interrogazione prot. n. 81872: sicurezza stradale, manutenzione, deflusso delle acque, igiene urbana e pulizia dei terreni privati in via della Vittoria.",
+      "Interrogazione prot. n. 81873: viabilità, rischio franoso e sicurezza ad Acquadauzano, Gabella, Filicioni, Cubiti e Caria.",
+      "Interrogazione prot. n. 81908: sicurezza stradale, igiene urbana e manutenzione del verde pubblico in via Tommaso Frontera.",
+      "Interrogazione prot. n. 81921: igiene urbana, manutenzione del verde e delle strade della frazione di Zangarona.",
+      "Interrogazione prot. n. 81932: messa in sicurezza e ripristino delle aree esterne del plesso Borrello-Fiorentino di Sant’Eufemia.",
+      "Interrogazione prot. n. 83433: gestione degli stadi comunali Gianni Renda e Rocco Riga, trasmissione degli atti, SCIA antincendio e gare a porte chiuse.",
+      "Interrogazione prot. n. 89722: condizioni del manto stradale di via degli Enotri e interventi urgenti per la sicurezza.",
+      "Interrogazione prot. n. 89724: illuminazione pubblica e manutenzione delle alberature in via Montello, Sant’Eufemia.",
+      "Interrogazione prot. n. 90707: illuminazione nella zona industriale e nell’area PIP di contrada Rotoli; procedure e tempi.",
+      "Interrogazione prot. n. 90711: dissesto della viabilità nel quartiere Bella, in particolare via Lazio, e riscontro alla diffida di settembre.",
+      "Interrogazione prot. n. 91174: illuminazione dell’area PIP di contrada Rotoli e attuazione della mozione del 19 maggio 2026.",
+      "Interrogazione prot. n. 92144: sicurezza e ripristino del manto stradale in via Guido Dorso.",
+      "Interpellanza prot. n. 93030: mancato completamento del collegamento tra via Gramsci e via Palermo, a Sambiase.",
+    ],
+    candidate: councilDecember30Notice.candidate,
+    provenance: councilDecember30Notice.provenance,
+    contextResearch: december30CouncilContext,
+    sourceLinkLabel: "Apri la convocazione ufficiale del Consiglio comunale",
+    calendarSummary: "L’avviso del 23 dicembre indica il 30 dicembre alle 10:00. La finestra di pubblicazione non indica la durata della seduta.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-297027-consiglio-comunale-2026-12-28",
+    title: "Consiglio comunale — seduta del 28 dicembre 2026",
+    scheduledAt: "2026-12-28T10:00:00+01:00",
+    secondConvocationAt: "2026-12-29T11:30:00+01:00",
+    venue: "Sala consiliare Renato Luisi, via Sen. Arturo Perugini",
+    agenda: [
+      "Comunicazioni del Presidente del Consiglio, comprese quelle sull’intervenuta approvazione dei verbali del 9 e 12 ottobre e del 3 e 19 novembre 2026.",
+      "Consulta comunale giovanile: comunicazione e presa d’atto delle designazioni dei gruppi consiliari.",
+      "Proposta n. 2791: conferma per il 2027 dell’aliquota 2026 dell’addizionale comunale all’IRPEF.",
+      "Proposta n. 2792: conferma per il 2027 delle aliquote IMU 2026.",
+      "Proposta n. 2793: determinazione provvisoria delle tariffe TARI 2027 in attesa del PEF 2027–2029 e delle tariffe definitive.",
+      "Proposta n. 2795: ratifica della deliberazione di Giunta n. 292 del 26 novembre 2026, variazione d’urgenza al Bilancio 2026–2028.",
+      "Proposta n. 2802: ratifica delle deliberazioni di Giunta n. 304 del 9 dicembre e n. 305 del 10 dicembre 2026.",
+      "Proposta n. 2808: ratifica della deliberazione di Giunta n. 308 del 12 dicembre 2026, variazione urgente al Bilancio 2026–2028, annualità 2026.",
+      "Proposta n. 2803: razionalizzazione periodica delle partecipazioni, esercizio 2025.",
+      "Proposta n. 2807: regolamento delle sanzioni pecuniarie amministrative in materia edilizia e paesaggistica (D.P.R. 380/2001).",
+      "Proposta n. 2811: variazione del programma triennale dei lavori pubblici 2026–2028 e dell’elenco annuale 2026.",
+      "Proposta n. 2779: riconoscimento del debito fuori bilancio — sentenza n. 1350/2025 della Corte di giustizia tributaria di primo grado di Catanzaro.",
+      "Proposta n. 2780: riconoscimento del debito fuori bilancio — sentenza n. 2372/2025 della Corte di giustizia tributaria di primo grado di Catanzaro.",
+      "Proposta n. 2781: riconoscimento del debito fuori bilancio — sentenza n. 2268/2025 della Corte di giustizia tributaria di primo grado di Catanzaro.",
+      "Proposta n. 2783: riconoscimento del debito fuori bilancio — sentenza n. 1085/2025 della Corte di giustizia tributaria di primo grado di Catanzaro.",
+      "Proposta n. 2786: riconoscimento del debito fuori bilancio — sentenza n. 413/26 del Giudice di pace di Lamezia Terme.",
+      "Proposta n. 2787: riconoscimento del debito fuori bilancio — sentenza n. 440/26 del Giudice di pace di Lamezia Terme.",
+      "Proposta n. 2788: riconoscimento del debito fuori bilancio — sentenza n. 23/20 del Giudice di pace di Lamezia Terme.",
+      "Proposta n. 2801: riconoscimento del debito fuori bilancio — sentenza n. 766/2023 del Giudice di pace di Lamezia Terme.",
+      "Proposta n. 1050: riconoscimento del debito fuori bilancio — lavori di somma urgenza dopo l’evento meteorologico del 16 e 17 marzo 2026.",
+      "Proposta n. 2523: riconoscimento del debito fuori bilancio — sentenza n. 1975/26 della Corte di giustizia tributaria di primo grado di Catanzaro.",
+      "Proposta n. 2567: riconoscimento del debito fuori bilancio — decreto ingiuntivo n. 57/2018 del Tribunale di Lamezia Terme.",
+      "Proposta n. 2593: riconoscimento del debito fuori bilancio — sentenza n. 158/25 della Corte di giustizia tributaria di primo grado di Catanzaro.",
+      "Proposta n. 2678: riconoscimento del debito fuori bilancio — sentenza n. 382/26 del Giudice di pace di Lamezia Terme.",
+      "Proposta n. 2700: riconoscimento del debito fuori bilancio — sentenza n. 408/26 del Giudice di pace di Lamezia Terme.",
+      "Proposta n. 2730: riconoscimento del debito fuori bilancio — sentenza n. 411/26 del Giudice di pace di Lamezia Terme.",
+      "Proposta n. 2209: affidamento in house a Lamezia Multiservizi del trasporto scolastico e dei servizi complementari, anni scolastici 2026/27–2030/31; approvazione delle relazioni ai sensi del D.Lgs. 201/2022.",
+      "Ordine del giorno prot. n. 75645: verifica e aggiornamento del Regolamento edilizio urbanistico (REU).",
+    ],
+    candidate: councilDecember28Notice.candidate,
+    provenance: councilDecember28Notice.provenance,
+    contextResearch: december28CouncilContext,
+    sourceLinkLabel: "Apri la convocazione ufficiale del Consiglio comunale",
+    calendarSummary: "Il 28 dicembre alle 10:00 è la prima convocazione; il 29 alle 11:30 è la seconda eventuale dello stesso avviso, non una seduta già svolta né una seconda scheda.",
+  }),
+  septemberCommissionSession({
+    id: "albo-2026-296164-commissione-v-2026-12-22",
+    title: "V Commissione consiliare permanente — seduta del 22 dicembre 2026",
+    scheduledAt: "2026-12-22T09:30:00+01:00",
+    agenda: [
+      "Esame della proposta di deliberazione di Consiglio comunale n. 2807 del 14 dicembre 2026: approvazione del Regolamento delle sanzioni pecuniarie amministrative in materia edilizia e paesaggistica previste dal D.P.R. n. 380/2001 e ss.mm.ii.",
+    ],
+    candidate: commissionVDecember22Notice.candidate,
+    provenance: commissionVDecember22Notice.provenance,
+    contextResearch: december22VCommissionContextResearch,
+    sourceLinkLabel: "Apri la convocazione ufficiale della V Commissione",
+    calendarSummary:
+      "La convocazione firmata il 21 dicembre programma la seduta della V Commissione il 22 dicembre 2026 alle 09:30. La pubblicazione all'Albo dal 21 al 24 dicembre è una finestra di esposizione, non una durata della seduta.",
+  }),
   septemberCommissionSession({
     id: "albo-2026-295333-commissione-ii-2026-12-21",
     title: "II Commissione consiliare permanente — seduta del 21 dicembre 2026",

@@ -1,9 +1,8 @@
 import { ExternalLink } from "lucide-react";
+import { isCurrent, romeDay } from "@/lib/scadenze";
 
 const alboRoot = "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca";
 const alboIndex = `${alboRoot}/igrid/4531/3713`;
-const romeDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome",
-  year: "numeric", month: "2-digit", day: "2-digit" });
 
 const notices = [
   {
@@ -55,8 +54,8 @@ function MarketScheduleNotice() {
 }
 
 export function TemporaryRoadNotices({ now = new Date() }: { now?: Date } = {}) {
-  const today = romeDay.format(now);
-  const items = notices.filter((item) => item.checked <= today && today <= item.ends);
+  const today = romeDay(now);
+  const items = notices.filter((item) => isCurrent({ from: item.checked, until: item.ends }, now));
   const showMarket = today === "2026-12-07";
   if (!items.length && !showMarket) return null;
   return (

@@ -5,12 +5,14 @@ import { getSpatialLayer } from "./src/lib/spatial/layerRegistry";
 import { openDataPreviews } from "./open-data-previews";
 import { municipalContractEvents } from "./src/lib/municipalContractEvents";
 import { buildJourneys } from "./src/lib/buildJourneys";
+import { contractSignals } from "./src/pages/contracts/contractEvidence";
 import { buildContractIndex, CONTRACT_INDEX_PATH, CONTRACT_NEWS_PATH } from "./src/lib/contractIndex";
 import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
+import supplierSnapshot from "./src/data/generated/incarichimetroAwards.json";
 import canonicalSnapshot from "../../data/public/canonical/civic-snapshot.json";
 import { publicStudies, index as studyIndex } from "./src/lib/evidenceSource";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
@@ -50,6 +52,12 @@ const port = Number(rawPort);
 
 if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
+}
+
+const signalsPath = "data/processed/contracts/segnali.json";
+function monitorSignals({ register }: ReturnType<typeof readContractIndex>) {
+  if (!register.observation) throw Error("Indice delle procedure mancante");
+  return JSON.stringify(contractSignals(register.observation.journeys, register.refs, register.generatedAt));
 }
 
 const basePath = process.env.BASE_PATH ?? "/";
@@ -167,11 +175,11 @@ function repoPublicDataPlugin(): Plugin {
           return;
         }
 
-        if (requestPath === `/${CONTRACT_INDEX_PATH}` || requestPath === `/${CONTRACT_NEWS_PATH}`) {
+        if (requestPath === `/${signalsPath}` || requestPath === `/${CONTRACT_INDEX_PATH}` || requestPath === `/${CONTRACT_NEWS_PATH}`) {
           const index = readContractIndex(readStaticContractsDataset());
           response.statusCode = 200;
           response.setHeader("Content-Type", "application/json; charset=utf-8");
-          response.end(JSON.stringify(requestPath === `/${CONTRACT_NEWS_PATH}` ? index.news : index.register));
+          response.end(requestPath === `/${signalsPath}` ? monitorSignals(index) : JSON.stringify(requestPath === `/${CONTRACT_NEWS_PATH}` ? index.news : index.register));
           return;
         }
 
@@ -268,6 +276,7 @@ function repoPublicDataPlugin(): Plugin {
 
       const contracts = readStaticContractsDataset();
       const index = readContractIndex(contracts);
+      this.emitFile({ type: "asset", fileName: signalsPath, source: monitorSignals(index) });
       this.emitFile({ type: "asset", fileName: CONTRACT_INDEX_PATH, source: JSON.stringify(index.register) });
       this.emitFile({ type: "asset", fileName: CONTRACT_NEWS_PATH, source: JSON.stringify(index.news) });
       this.emitFile({
@@ -310,7 +319,7 @@ function readContractIndex(contracts: ReturnType<typeof readStaticContractsDatas
   const snapshot = (name:string) => JSON.parse(readFileSync(path.join(repoRoot,"data/public/contracts",name,"latest.json"),"utf8"));
   const details = validateAnacBdncpSyncSnapshot(snapshot("anac-bdncp")).cigDetails;
   const observation = buildJourneys(contracts, snapshot("anac-awards"), snapshot("anac-execution"), details);
-  return buildContractIndex(contracts, observation, details);
+  return buildContractIndex(contracts, observation, details, supplierSnapshot.records);
 }
 
 function readStaticContractsDataset() {

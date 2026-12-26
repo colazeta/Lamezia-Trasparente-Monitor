@@ -1,0 +1,41 @@
+/* Un colore per ramo. Il testo sopra è bianco, con contrasto oltre 5:1. */
+[data-ramo] {
+  color: hsl(0 0% 100%);
+  background: var(--ramo);
+}
+[data-ramo] :is(h1, h2) {
+  color: inherit;
+}
+[data-ramo="decisioni"] {
+  --ramo: hsl(8 56% 31%);
+}
+[data-ramo="spesa"] {
+  --ramo: hsl(191 65% 19%);
+}
+[data-ramo="chi-governa"] {
+  --ramo: hsl(220 76% 37%);
+}
+[data-ramo="mappe"] {
+  --ramo: hsl(31 87% 32%);
+}
+[data-ramo="tradizioni"] {
+  --ramo: hsl(275 40% 28%);
+}
+[data-ramo="legalita"] {
+  --ramo: hsl(22 43% 16%);
+}
+[data-ramo="dati"] {
+  --ramo: hsl(156 52% 24%);
+}
+[data-ramo="partecipa"] {
+  --ramo: hsl(15 75% 31%);
+}
+[data-ramo="oggi"] {
+  --ramo: hsl(197 66% 13%);
+}
+[data-ramo="progetto"] {
+  --ramo: hsl(222 45% 15%);
+}
+[data-ramo] :focus-visible {
+  outline-color: currentColor;
+}

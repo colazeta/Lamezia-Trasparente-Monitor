@@ -20,6 +20,8 @@ on:
       - "scripts/build-lamezia-demographic-trend-data.mjs"
       - "scripts/build-lamezia-istat-resident-reference.mjs"
       - "scripts/build-lamezia-istat-resident-reference.test.mjs"
+      - "scripts/istat-reference-tolerance.mjs"
+      - "scripts/istat-reference-tolerance.test.mjs"
       - "scripts/build-lamezia-foreign-residents-data.mjs"
       - "scripts/build-lamezia-families-children-data.mjs"
       - "artifacts/api-server/src/data/lameziaHouseholdComposition2023.json"
@@ -56,7 +58,7 @@ jobs:
           node --check scripts/refresh-lamezia-air-traffic-data.mjs
           node --check scripts/refresh-lamezia-opendata-series.mjs
           node --check scripts/build-lamezia-opendata-series-status.mjs
-          node --test scripts/refresh-lamezia-opendata-series.test.mjs scripts/build-lamezia-istat-resident-reference.test.mjs
+          node --test scripts/refresh-lamezia-opendata-series.test.mjs scripts/build-lamezia-istat-resident-reference.test.mjs scripts/istat-reference-tolerance.test.mjs
 
       - name: Check the independent ISTAT population reference
         id: istat_reference
@@ -66,14 +68,22 @@ jobs:
           set -euo pipefail
           temp="$(mktemp -d)"
           trap 'rm -rf "$temp"' EXIT
-          status="$(curl --disable -fsS --proto '=https' --max-time 25 --max-filesize 128000 \
+          status="$(curl --disable -fsS --proto '=https' --connect-timeout 20 --max-time 60 --max-filesize 128000 \
+            --retry 4 --retry-delay 45 --retry-max-time 420 \
             -H 'Accept: application/vnd.sdmx.data+csv;version=1.0.0' \
             -D "$temp/headers" \
             'https://esploradati.istat.it/SDMXWS/rest/data/IT1,22_289,1.0/A.079160.JAN.9.TOTAL.99' \
             -o "$temp/istat" -w '%{http_code}')"
+          # A refused extract is a real failure; only silence is tolerated below.
+          echo "answered=true" >> "$GITHUB_OUTPUT"
           test "$status" = 200
           grep -Eiq '^content-type: application/vnd.sdmx.data[+]csv([;[:space:]]|$)' "$temp/headers"
           node scripts/build-lamezia-istat-resident-reference.mjs "$temp/istat" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+      # Later runs read this step: an unanswered check is tolerated for a few days only.
+      - name: Confirm the ISTAT population reference
+        if: steps.istat_reference.outcome == 'success'
+        run: echo "ISTAT population reference confirmed."
 
       # Build the public manifest from the newly verified ISTAT reference, if available.
       - name: Check official sources and refresh changed series
@@ -172,6 +182,13 @@ jobs:
             steps.istat_reference.outcome == 'failure' ||
             (steps.source_refresh.outcome == 'success' && steps.source_refresh.outputs.failed_sources != '0')
           )
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MUNICIPAL_CHECKS_FAILED: ${{ steps.source_refresh.outcome == 'success' && steps.source_refresh.outputs.failed_sources != '0' }}
+          ISTAT_EXTRACT_REFUSED: ${{ steps.istat_reference.outcome == 'failure' && steps.istat_reference.outputs.answered == 'true' }}
         run: |
-          echo "::error::At least one independent source check failed; its prior published data were retained."
-          exit 1
+          if [[ "$MUNICIPAL_CHECKS_FAILED" == "true" || "$ISTAT_EXTRACT_REFUSED" == "true" ]]; then
+            echo "::error::At least one independent source check failed; its prior published data were retained."
+            exit 1
+          fi
+          node scripts/istat-reference-tolerance.mjs

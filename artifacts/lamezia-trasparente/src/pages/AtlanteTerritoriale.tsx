@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { useSearch } from "wouter";
 import { ArrowLeft } from "lucide-react";
 import { GeoLibreAtlasPilot } from "@/components/atlas/GeoLibreAtlasPilot";
+import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { isGeoLibrePilotEnabled } from "@/lib/spatial/geoLibrePilot";
 import { AtlanteTerritoriale as LeafletAtlanteTerritoriale } from "./AtlanteTerritorialeExplorer";
 
@@ -18,9 +19,7 @@ export function AtlanteTerritoriale() {
     return (
       <Suspense
         fallback={
-          <p role="status" className="p-6">
-            Caricamento della mappa degli incidenti…
-          </p>
+          <MapSkeleton className="h-[calc(100svh-4rem)] rounded-none" />
         }
       >
         <Roads />
@@ -31,9 +30,7 @@ export function AtlanteTerritoriale() {
     return (
       <Suspense
         fallback={
-          <p role="status" className="p-6">
-            Caricamento delle zone immobiliari…
-          </p>
+          <MapSkeleton className="h-[calc(100svh-4rem)] rounded-none" />
         }
       >
         {/* The map reads the initial market at mount. Search can switch

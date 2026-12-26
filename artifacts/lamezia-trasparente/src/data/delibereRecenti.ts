@@ -1,5 +1,14 @@
 import index from "../../../../data/public/albo/delibere-jcitygov.json";
-import type { DeliberaListItem } from "@/lib/delibereView";
+import {
+  ALBO_RECORDS,
+  alboRegister,
+  findPublication,
+  officialRecordHref,
+  publicationId,
+  themeName,
+  topicOf,
+} from "../lib/alboRegister";
+import { NO_SUBJECT, type DeliberaListItem } from "../lib/delibereView";
 
 export const ALBO_DELIBERE_URL = index.officialUrl;
 const bilancio = [
@@ -15,7 +24,8 @@ const servizi = ["servizi_civici", "Servizi civici e cimiteriali"] as const;
 type Theme = readonly [string, string];
 type Reviewed = {
   number: string;
-  detail: string;
+  /** La scheda comunale. Manca quando l’oggetto può riguardare una persona. */
+  detail?: string;
   title: string;
   theme?: Theme;
 };
@@ -23,6 +33,104 @@ type Reviewed = {
 // Editorial summaries, checked individually against the municipal register.
 // Never fall back to the raw subject, a person’s name or a document URL.
 const reviewed: Record<string, Reviewed> = {
+  "2026/4290": {
+    number: "330",
+    title:
+      "Riconosciuta la proposta di sponsorizzazione o collaborazione della Lamezia Multiservizi",
+  },
+  "2026/4289": {
+    number: "329",
+    title: "Contratto integrativo 2026 dei dirigenti: autorizzata la firma",
+  },
+  "2026/4288": {
+    number: "328",
+    title: "Approvata la Carta dei servizi del Settore Economico-Finanziario",
+  },
+  "2026/4287": {
+    number: "327",
+    title:
+      "Canile comunale: scelta la gestione in house della Lamezia Multiservizi",
+  },
+  "2026/4286": {
+    number: "326",
+    title:
+      "Appello contro una sentenza del Tribunale: incarico di rappresentanza",
+  },
+  "2026/4285": {
+    number: "325",
+    title:
+      "Ricorsi al Giudice di Pace: il Comune si costituisce in giudizio",
+  },
+  "2026/4284": {
+    number: "324",
+    title: "Causa al Tribunale: il Comune si costituisce in giudizio",
+  },
+  "2026/4283": {
+    number: "323",
+    title:
+      "Proventi di permessi e sanzioni edilizie: la destinazione per il 2027",
+  },
+  "2026/4259": {
+    number: "322",
+    title:
+      "Calabria Community Hub: adesione alla rete regionale di spazi culturali",
+  },
+  "2026/4235": {
+    number: "321",
+    title: "Approvata la Carta dei servizi del Settore Avvocatura",
+  },
+  "2026/4234": {
+    number: "320",
+    title: "Indirizzi per il piano operativo temporale della città",
+  },
+  "2026/4233": {
+    number: "319",
+    title:
+      "Sicurezza urbana: progetto per assumere a termine due istruttori di vigilanza",
+  },
+  "2026/4232": {
+    number: "318",
+    title:
+      "Regolamento sui rapporti con il Terzo settore: proposta al Consiglio",
+  },
+  "2026/4231": {
+    number: "317",
+    title: "Ricorso al Giudice di Pace: il Comune si costituisce in giudizio",
+  },
+  "2026/4230": {
+    number: "315",
+    title: "Prelievo dal fondo di riserva e dal fondo passività potenziali",
+  },
+  "2026/4229": {
+    number: "314",
+    title: "IMU 2027: confermati i valori delle aree fabbricabili",
+  },
+  "2026/4228": {
+    number: "313",
+    title: "Anticipazione di tesoreria per il 2027",
+  },
+  "2026/4227": {
+    number: "316",
+    title:
+      "Programma triennale dei lavori pubblici 2026–2028: adottata una variazione",
+  },
+  "2026/4226": {
+    number: "311",
+    title:
+      "Diritti di segreteria per edilizia e attività produttive: importi aggiornati",
+  },
+  "2026/4225": {
+    number: "312",
+    title: "Somme non pignorabili nel primo semestre 2027",
+  },
+  "2026/4109": {
+    number: "309",
+    title: "Natale e Capodanno 2027: programma di eventi e allestimenti",
+  },
+  "2026/4108": {
+    number: "308",
+    title: "Variazione urgente al bilancio 2026–2028",
+  },
   "2026/4201": {
     number: "310",
     detail: "295297",
@@ -298,36 +406,81 @@ function base(
   };
 }
 
+/**
+ * Titolo e tema: la sintesi controllata o, senza, l’argomento del registro
+ * dell’Albo. Una sintesi vale solo per il numero di delibera controllato.
+ */
+function described(registration: string, number: string) {
+  const id = "albo-" + registration.replace("/", "-");
+  const record = findPublication(id);
+  const topic = record && topicOf(record);
+  const label = themeName(topic?.tema);
+  const entry = reviewed[registration];
+  const copy = entry?.number === number ? entry : undefined;
+  return {
+    id,
+    record,
+    title: copy?.title ?? topic?.nome ?? NO_SUBJECT,
+    theme: copy?.theme ?? (topic && label ? ([topic.tema, label] as const) : null),
+    visibility: copy
+      ? ("publishable_with_minimisation" as const)
+      : ("metadata_only" as const),
+  };
+}
+
+/** Ogni delibera vista all’Albo che l’elenco `delibere-jcitygov` non ha. */
+const indexed = new Set(index.records.map((r) => r.registration));
+const fromAlbo = ALBO_RECORDS.flatMap((r): DeliberaListItem[] => {
+  const organ = /^delibera-(giunta|consiglio)$/.exec(r.kind)?.[1] as
+    | "giunta"
+    | "consiglio"
+    | undefined;
+  if (!organ || !r.act || indexed.has(r.number)) return [];
+  const { id, title, theme, visibility } = described(r.number, r.act.number);
+  return [
+    {
+      ...base(id, organ, title, theme),
+      origin: "jcitygov",
+      actNumber: r.act.number,
+      actDate: r.act.date,
+      publicationNumber: r.number,
+      publicationStart: r.start,
+      publicationEnd: r.end,
+      sourceUrl: officialRecordHref(r),
+      verificationStatus: "official_source_acquired",
+      lastObservedAt:
+        r.source === "jcitygov" ? alboRegister.observedAt.slice(0, 10) : null,
+      publicVisibility: visibility,
+    },
+  ];
+});
+
 export const delibereRecenti: DeliberaListItem[] = [
+  ...fromAlbo,
   ...index.records.map((r): DeliberaListItem => {
     if (r.organ !== "giunta" && r.organ !== "consiglio")
       throw new Error("Organo sconosciuto");
-    const id = "albo-" + r.registration.replace("/", "-");
-    const entry = reviewed[r.registration];
-    const copy =
-      r.organ === "giunta" && entry?.number === r.number ? entry : null;
+    const { id, title, theme, visibility } = described(
+      r.registration,
+      r.organ === "giunta" ? r.number : "",
+    );
+    const detail = reviewed[r.registration]?.detail;
     return {
-      ...base(
-        id,
-        r.organ,
-        copy?.title ?? "Oggetto non riprodotto",
-        copy?.theme,
-      ),
+      ...base(id, r.organ, title, theme),
       origin: "jcitygov",
       actNumber: r.number,
       actDate: r.actDate,
       publicationNumber: r.registration,
       publicationStart: r.start,
       publicationEnd: r.end,
-      sourceUrl: copy
-        ? "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/" +
-          copy.detail
-        : null,
+      sourceUrl:
+        detail && visibility !== "metadata_only"
+          ? "https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/display/" +
+            detail
+          : null,
       verificationStatus: "official_source_acquired",
       lastObservedAt: r.observedOn,
-      publicVisibility: copy
-        ? "publishable_with_minimisation"
-        : "metadata_only",
+      publicVisibility: visibility,
     };
   }),
   ...provisions.map(
@@ -335,7 +488,7 @@ export const delibereRecenti: DeliberaListItem[] = [
       ...base(
         ["trasparenza", organ, date.slice(0, 4), number].join("-"),
         organ,
-        title ?? "Oggetto non riprodotto",
+        title ?? NO_SUBJECT,
         title ? bilancio : null,
       ),
       origin: "trasparenza",
@@ -372,3 +525,12 @@ export const delibereRecenti: DeliberaListItem[] = [
     }),
   ),
 ];
+
+/** Le sintesi controllate, per la pagina dell’Albo: `albo-2026-4290` → titolo. */
+export const REVIEWED_DECISIONS: ReadonlyMap<string, string> = new Map(
+  delibereRecenti.flatMap(({ origin, publicId, publicVisibility, subject }) =>
+    origin === "jcitygov" && publicVisibility !== "metadata_only"
+      ? [[publicId, subject] as const]
+      : [],
+  ),
+);

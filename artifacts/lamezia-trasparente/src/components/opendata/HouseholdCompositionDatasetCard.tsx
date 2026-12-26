@@ -117,9 +117,8 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
             <strong className="font-semibold text-foreground">
               {formatInteger(municipalHouseholds.households)} famiglie.
             </strong>{" "}
-            È un totale distinto dalla distribuzione ISTAT del 2023: il CSV comunale contiene
-            solo l’anno {municipalHouseholds.referenceYear} e non ripartisce le famiglie per
-            numero di componenti. Non è una misura della variazione dal 2023.
+            Riguarda solo il {municipalHouseholds.referenceYear} e non divide le
+            famiglie per componenti. Non è una misura della variazione dal 2023.
           </p>
           <a
             className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -134,9 +133,8 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
 
         <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_auto] lg:items-center">
           <p className="text-sm leading-6 text-muted-foreground">
-            Le quote sono arrotondate a un decimale e sommano visivamente a
-            100,1%. Il controllo di pubblicazione usa invece i conteggi interi:
-            PF3 + PF4 + PF5 + PF6 + PF7 + PF8 = PF1, con residuo zero.
+            Per l’arrotondamento le quote sommano a 100,1%. I conteggi interi
+            tornano.
           </p>
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary">
             <CheckCircle2 className="h-3.5 w-3.5" />
@@ -147,11 +145,10 @@ export function HouseholdCompositionDatasetCard({ title = "Distribuzione 2023 pe
         <div className="mt-5 flex flex-col gap-3 rounded-lg border border-border bg-muted/20 p-4 text-sm leading-6 md:flex-row md:items-center md:justify-between">
           <p className="max-w-3xl text-muted-foreground">
             <strong className="font-semibold text-foreground">
-              Uso come benchmark.
+              Dato di riferimento.
             </strong>{" "}
-            Questo profilo definisce il perimetro strutturale 2023 delle
-            famiglie. La fonte comunale sul numero di figli resta un
-            approfondimento separato e non viene quadrata su questo totale.
+            Famiglie nel 2023. Non si somma né si confronta con il dato comunale sui
+            figli.
           </p>
           <Button asChild className="shrink-0" size="sm" variant="outline">
             <a href={FAMILIES_CHILDREN_DATASET_URL}>

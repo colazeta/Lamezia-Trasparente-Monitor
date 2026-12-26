@@ -27,6 +27,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import istatReference from "@/data/generated/lameziaIstatResidentsReference.json";
+import censusReference from "@/data/lameziaIstatCensusReconciliation.json";
 
 const SERIES_KEY = "population-resident-jan1";
 
@@ -126,9 +127,19 @@ function statusLabel(status: PopulationPoint["sourceStatus"]) {
   }
 }
 
-function referenceStatus(flag: string | null) {
-  if (flag === "e") return "Stima ISTAT";
-  if (flag === "p") return "Provvisorio";
+type ReferencePoint = (typeof istatReference.observations)[number];
+
+function matchesCensus(point: ReferencePoint) {
+  return point.observationStatus === null &&
+    istatReference.geography.code === censusReference.municipalityCode &&
+    point.year === censusReference.publicationYear &&
+    point.residents === censusReference.residents;
+}
+
+function referenceStatus(point: ReferencePoint) {
+  if (point.observationStatus === "e") return "Stima ISTAT";
+  if (point.observationStatus === "p") return "Provvisorio";
+  if (matchesCensus(point)) return "Definitivo (Istat Demo)";
   return "Stato non indicato nella fonte";
 }
 
@@ -150,7 +161,7 @@ function IstatPopulationReference({ archiveState }: { archiveState: ArchiveState
             : archiveState === "unavailable"
               ? "L’archivio delle revisioni non è raggiungibile."
               : "L’archivio delle revisioni non contiene ancora osservazioni per questa serie."}{" "}
-          Qui è disponibile un estratto della fonte ISTAT; non include la cronologia delle revisioni.
+          L’estratto ISTAT non include la cronologia delle revisioni.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -158,10 +169,10 @@ function IstatPopulationReference({ archiveState }: { archiveState: ArchiveState
           <strong className="text-xl tabular-nums text-foreground">
             {formatPopulation(latest.residents)}
           </strong>{" "}
-          residenti al 1° gennaio {latest.year} · {referenceStatus(latest.observationStatus)}.
+          residenti al 1° gennaio {latest.year} · {referenceStatus(latest)}.
         </p>
-        <details className="text-sm">
-          <summary className="cursor-pointer font-medium">
+        <details id="istat-resident-years" className="text-sm">
+          <summary className="cursor-pointer py-3 font-medium">
             Mostra gli anni {observations[0]!.year}–{latest.year}
           </summary>
           <table className="mt-2 w-full table-fixed text-left">
@@ -178,7 +189,7 @@ function IstatPopulationReference({ archiveState }: { archiveState: ArchiveState
                 <tr key={point.year} className="border-b">
                   <th scope="row" className="py-2 pr-2">{point.year}</th>
                   <td className="py-2 pr-2 tabular-nums">{formatPopulation(point.residents)}</td>
-                  <td className="py-2">{referenceStatus(point.observationStatus)}</td>
+                  <td className="py-2">{referenceStatus(point)}</td>
                 </tr>
               ))}
             </tbody>
@@ -190,6 +201,13 @@ function IstatPopulationReference({ archiveState }: { archiveState: ArchiveState
           {istatReference.transformation}.{" "}
           <a className="underline" href={istatReference.licenceUrl}>{istatReference.licence}</a>.
         </p>
+        {observations.some(matchesCensus) && (
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            <a className="underline" href={censusReference.sourceUrl}>Conferma Istat Demo</a>: il valore iniziale
+            di gennaio {censusReference.publicationYear} è definitivo e corrisponde al censimento
+            al 31 dicembre {censusReference.censusYear}.
+          </p>
+        )}
       </CardContent>
     </Card>
   );
@@ -230,9 +248,7 @@ export function PopulationHistoryPanel() {
           Lamezia nel tempo
         </h2>
         <p className="mt-2 max-w-3xl text-muted-foreground">
-          La serie corrente e la storia delle pubblicazioni della fonte sono
-          tenute separate. Se ISTAT rivede un'annualità, la nuova release non
-          cancella quella acquisita in precedenza.
+          Se ISTAT corregge un anno, conserviamo anche il valore precedente.
         </p>
       </div>
 

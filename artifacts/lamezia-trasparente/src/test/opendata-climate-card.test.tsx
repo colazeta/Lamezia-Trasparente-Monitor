@@ -45,6 +45,7 @@ vi.mock("@/components/demographics/ChangeDriversPanel", () => ({
 
 describe("OpenData climate territory card", () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
   });
@@ -660,6 +661,8 @@ describe("OpenData climate territory card", () => {
   });
 
   it("separates Maggiore Perri’s two technical incentive advances from reopening", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     window.history.replaceState({}, "", "/opendata/?tema=population-society");
     const { unmount } = render(<Opendata />);
     const school = screen.getByRole("region", { name: /Maggiore Perri/i });
@@ -691,6 +694,8 @@ describe("OpenData climate territory card", () => {
   });
 
   it("keeps the municipal waste series and operator report separate in climate and territory", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-12T12:00:00Z"));
     window.history.replaceState({}, "", "/opendata/?tema=climate-territory");
     const { unmount } = render(<Opendata />);
     const section = await screen.findByRole("region", { name: "Rifiuti e raccolta differenziata" });
@@ -942,7 +947,7 @@ describe("OpenData climate territory card", () => {
     expect(screen.getByTestId("population-history-panel")).toBeInTheDocument();
     expect(screen.getByTestId("change-drivers-panel")).toBeInTheDocument();
     expect(
-      screen.getByText(/il relativo pannello mostra un estratto ISTAT datato/i),
+      screen.getByText(/vedi un estratto ISTAT con la sua data/i),
     ).toBeInTheDocument();
     expect(screen.getByText("Fonte canonica: ISTAT")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Vai ai dati per età" })).toHaveAttribute("href", "#chi-vive");
@@ -965,7 +970,7 @@ describe("OpenData climate territory card", () => {
     );
     expect(
       screen.getByText(
-        /precedente serie generata dal CSV del Portale OpenData comunale/i,
+        /Il file comunale sui figli resta a parte/i,
       ),
     ).toBeInTheDocument();
   });
@@ -1051,10 +1056,10 @@ describe("OpenData climate territory card", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("27.591 famiglie totali")).toBeInTheDocument();
     expect(
-      screen.getByText(/non possono essere trattate come un sottoinsieme/i),
+      screen.getByText(/I due totali non si confrontano/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /Apri il benchmark ISTAT/i }),
+      screen.getByRole("link", { name: /Apri il dato ISTAT/i }),
     ).toHaveAttribute(
       "href",
       "/opendata?tema=population-society&dataset=lamezia-household-composition-2023",

@@ -136,7 +136,7 @@ export function AdminDatabase() {
   const queryClient = useQueryClient();
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Database — Lamezia Trasparente";
+    document.title = "Database — a Lumera";
     const existing = document.head.querySelector<HTMLMetaElement>(
       'meta[name="robots"]',
     );
@@ -210,7 +210,7 @@ function DatabaseSession({ userId }: { userId: string }) {
     <section className="db-window" aria-label="Gestione database">
       <header className="db-titlebar">
         <Database size={20} aria-hidden="true" />
-        <h1>Lamezia Trasparente · Archivio interno</h1>
+        <h1>a Lumera · Archivio interno</h1>
         <span>Consultazione</span>
       </header>
       <div className="db-toolbar">

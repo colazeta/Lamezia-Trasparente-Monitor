@@ -80,7 +80,7 @@
 }
 
 /* =========================================================================
-   rendiamoLameziaTrasparente — "Sentinella" activist brand identity
+   a Lumera — civic brand identity, the oil lamp shaped like the Bastione di Malta
    Civic Trust Blue base + Activist Vermilion accent.
    Display: Space Grotesk · Body: Inter
    ========================================================================= */
@@ -100,6 +100,13 @@
   --coverage-gap-bg: #fff2d6;
   --coverage-internal: #4b5a77;
   --coverage-internal-bg: #e9eef6;
+  /* Modalità di affidamento: tinte distinguibili anche con daltonismo. */
+  --route-accordo: 257 70% 70%;
+  --route-inviti: 174 79% 33%;
+  --route-gara: 155 81% 22%;
+  --route-altro: 219 14% 60%;
+  --route-on-dark: 0 0% 100%;
+  --route-on-light: 220 45% 8%;
   --button-outline: rgba(2, 12, 27, .12);
   --badge-outline: rgba(2, 12, 27, .06);
 
@@ -149,6 +156,15 @@
   --atlas-panel-foreground: 0 0% 100%;
   --atlas-panel-accent: 211 100% 83%;
 
+  /* Inks of the lumera, the same on light and dark pages. */
+  --lumera-paper: 41 51% 93%;
+  --lumera-tone: 215 47% 77%;
+  --lumera-mid: 216 46% 51%;
+  --lumera-deep: 216 64% 34%;
+  --lumera-ink: 218 64% 21%;
+  --lumera-sun: 18 98% 51%;
+  --lumera-warm: 30 100% 77%;
+
   --brand: 14 88% 44%;
   --brand-foreground: 0 0% 100%;
 
@@ -196,6 +212,10 @@
   --coverage-gap-bg: #3a2e24;
   --coverage-internal: #c8d6ed;
   --coverage-internal-bg: #26354b;
+  --route-accordo: 287 59% 63%;
+  --route-inviti: 171 59% 44%;
+  --route-gara: 145 62% 32%;
+  --route-altro: 219 12% 49%;
   --button-outline: rgba(255, 255, 255, .12);
   --badge-outline: rgba(255, 255, 255, .07);
 
@@ -314,6 +334,37 @@
     background-size: 56px 56px;
   }
 
+  /*
+   * Tutta la riga apre la scheda. Il collegamento principale porta `row-open`
+   * e copre `row-target`; gli altri comandi restano sopra e si usano da soli.
+   */
+  .row-target {
+    position: relative;
+    isolation: isolate;
+  }
+  .row-target .row-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.3rem;
+  }
+  .row-target :is(a, button, summary, details[open]):not(.row-open) {
+    position: relative;
+    z-index: 1;
+  }
+  @media (hover: hover) {
+    .row-target:has(.row-open:hover) :is(h2, h3) {
+      color: hsl(var(--primary));
+    }
+  }
+
+  /* Informazioni affiancate, non etichette: un punto le separa. */
+  [data-badge="plain"]:has(+ [data-badge="plain"])::after {
+    content: "·";
+    content: "·" / "";
+    margin-inline-start: 0.5rem;
+  }
+
   details .font-mono.text-xs {
     display: block;
     overflow-wrap: anywhere;
@@ -369,6 +420,26 @@
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
   }
+}
+
+/* Un atto non più pubblicato all’Albo: resta il riferimento, senza link. */
+.source-closed {
+  display: inline-block;
+  padding-block: 0.375rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.source-closed svg {
+  display: none;
+}
+.source-closed small {
+  font-size: inherit;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.source-closed small::before {
+  content: "· ";
 }
 
 /* Fixed, scoped palette for the private database console and its portal. */

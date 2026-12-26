@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, useSearch } from "wouter";
@@ -677,11 +678,8 @@ export function Quaderno({ d: archivio }: { d: Edizione }) {
         </>
       ) : (
         <>
-          <div className="po-header">
-            <div>
-              <h1 className="civic-title">Presìdi comunali</h1>
-            </div>
-            <div className="po-head-right">
+          <SectionCover section="presidi" title="Presìdi comunali">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
               <div className="po-meta">
                 {elenco.length} schede · {Object.keys(funzioni).length} funzioni
               </div>
@@ -698,7 +696,7 @@ export function Quaderno({ d: archivio }: { d: Edizione }) {
                 <BookOpen /> Metodo e dati
               </button>
             </div>
-          </div>
+          </SectionCover>
           <nav className="po-nav" aria-label="Presìdi comunali">
             {viste.map(([id, nome, Icon]) => (
               <button

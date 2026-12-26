@@ -95,11 +95,9 @@ export function Cost({ s, z, end, start }: Panel) {
         </dl>
         <p className="hm-note">
           {f == null
-            ? "Per calcolare il rendimento occorrono entrambe le quotazioni sulla stessa superficie e sulle stesse porzioni di territorio."
-            : "Canone centrale × 12 diviso per la quotazione centrale di acquisto."}{" "}
-          In caso di superfici diverse, i due esempi descrivono abitazioni di
-          dimensioni differenti. Sono esclusi imposte, spese, manutenzione,
-          sfitti e interessi.
+            ? "Servono vendita e affitto sulla stessa superficie e sulle stesse aree."
+            : "Canone centrale × 12 diviso per il prezzo centrale."}{" "}
+          Sono esclusi imposte, spese, manutenzione, sfitti e interessi.
         </p>
       </section>
       <section>
@@ -122,10 +120,9 @@ export function Cost({ s, z, end, start }: Panel) {
           start={start}
         />
         <p className="hm-note">
-          Punto medio nominale di acquisto per {size} m² diviso per il reddito
-          imponibile medio per dichiarante con imponibile a Lamezia nello stesso
-          anno (MEF). Un reddito personale lordo non misura il risparmio
-          disponibile di una famiglia.
+          Prezzo centrale per {size} m² diviso per il reddito imponibile medio a
+          Lamezia nello stesso anno (MEF). Non misura quanto una famiglia può
+          risparmiare.
         </p>
         {loan != null && (
           <p>
@@ -261,17 +258,24 @@ export function Locality({ s, z, end, start }: Panel) {
               </dd>
             </dl>
             <p className="hm-note">
-              Stime su sezioni ISTAT ripartite per civici o superficie.
-              Copertura territoriale {fmt(i.areaCoveragePct, 1)}%. Dai confini
-              tagliati proviene il {fmt(i.splitPct, 1)}% dei residenti. Usando
-              solo l’area la differenza relativa è {fmt(i.sensitivityPct, 1)}%.
-              Confronto 2021–23 limitato alle sezioni comuni.
+              Stime, con distanze in linea d’aria. Un trattino non indica
+              assenza.
             </p>
-            <p className="hm-note">
-              Distanze mediane in linea d’aria dai civici. Nel 2026 risultano
-              localizzabili nel comune solo 36 codici scuola su 74 e 15 farmacie
-              su 21. Un trattino non indica assenza.
-            </p>
+            <details className="method hm-note">
+              <summary>Come sono stimati questi dati</summary>
+              <p className="hm-note">
+                Stime su sezioni ISTAT ripartite per civici o superficie.
+                Copertura territoriale {fmt(i.areaCoveragePct, 1)}%. Dai confini
+                tagliati proviene il {fmt(i.splitPct, 1)}% dei residenti. Usando
+                solo l’area la differenza relativa è {fmt(i.sensitivityPct, 1)}%.
+                Confronto 2021–23 limitato alle sezioni comuni.
+              </p>
+              <p className="hm-note">
+                Distanze mediane in linea d’aria dai civici. Nel 2026 risultano
+                localizzabili nel comune solo 36 codici scuola su 74 e 15 farmacie
+                su 21. Un trattino non indica assenza.
+              </p>
+            </details>
             {!!checks.length && (
               <details>
                 <summary>
@@ -305,9 +309,7 @@ export function Locality({ s, z, end, start }: Panel) {
           </>
         ) : (
           <p>
-            Le stime censuarie sono disponibili per le zone attuali con dati
-            sufficienti. Per consultarle seleziona i confini costanti e una zona
-            abitata.
+            Per le stime censuarie scegli i confini costanti e una zona abitata.
           </p>
         )}
       </section>
@@ -376,15 +378,22 @@ export function Cities({ s, start, end, z }: Panel) {
             </p>
           )}
           <p className="hm-note">
-            Superficie {basis(b)}. Mediana dei punti medi delle zone originali
-            per comune, quindi mediana dei comuni senza pesi demografici.
-            Campione variabile. Le revisioni del 2014 e 2024 possono spostare la
-            mediana anche senza variazioni di prezzo. La mappa a confini
-            costanti calcola prima la variazione di ogni zona e poi la mediana.
-            Qui si confrontano le mediane di due insiemi di zone diversi. Nel
-            2021 cambia il confine di Trapani. Il 2006–08 riguarda solo i codici
-            lametini reperiti.
+            Le revisioni del 2014 e 2024 possono spostare la mediana anche senza
+            variazioni di prezzo.
           </p>
+          <details className="method hm-note">
+            <summary>Come è calcolata la mediana</summary>
+            <p className="hm-note">
+              Superficie {basis(b)}. Mediana dei punti medi delle zone originali
+              per comune, quindi mediana dei comuni senza pesi demografici.
+              Campione variabile. Le revisioni del 2014 e 2024 possono spostare la
+              mediana anche senza variazioni di prezzo. La mappa a confini
+              costanti calcola prima la variazione di ogni zona e poi la mediana.
+              Qui si confrontano le mediane di due insiemi di zone diversi. Nel
+              2021 cambia il confine di Trapani. Il 2006–08 riguarda solo i codici
+              lametini reperiti.
+            </p>
+          </details>
         </div>
         <div className="hm-overflow">
           <table>
@@ -414,9 +423,7 @@ export function Cities({ s, start, end, z }: Panel) {
             </tbody>
           </table>
           <p className="hm-note">
-            n indica le zone, oppure i comuni per le tre aggregazioni. Brindisi,
-            Trapani e Vittoria sono centri meridionali di dimensione simile con
-            territorio costiero. Il confronto è descrittivo.
+            n: zone, o comuni nelle tre aggregazioni. Confronto solo descrittivo.
           </p>
         </div>
       </div>
@@ -464,10 +471,9 @@ export function Sales() {
           </select>
         </label>
         <p className="hm-note">
-          Il trasferimento di mezza proprietà conta 0,5 NTN. L’intensità (IMI) è
-          la quota dello stock residenziale compravenduta secondo OMI. A Lamezia
-          è disponibile per {Object.keys(V.imi.M208).join(", ")}. Le serie sono
-          comunali. Italia esclusi territori tavolari.
+          Mezza proprietà conta 0,5 NTN. IMI: quota di case vendute secondo OMI, a
+          Lamezia per {Object.keys(V.imi.M208).join(", ")}. Italia senza territori
+          tavolari.
         </p>
         <h3>Prezzi delle compravendite · ISTAT</h3>
         <Lines
@@ -483,9 +489,8 @@ export function Sales() {
           compact
         />
         <p className="hm-note">
-          IPAB annuo delle abitazioni acquistate dalle famiglie, 2025 = 100. Il
-          secondo trimestre 2026 è provvisorio e disponibile nell’archivio
-          semestrale. L’indice ha una metodologia diversa dalle quotazioni OMI.
+          IPAB annuo, 2025 = 100. Metodo diverso dalle quotazioni OMI. Secondo
+          trimestre 2026 provvisorio, nell’archivio semestrale.
         </p>
       </section>
       <div className="hm-overflow">
@@ -513,11 +518,14 @@ export function Sales() {
             })}
           </tbody>
         </table>
-        <p className="hm-note">
-          Per il 2015–16 i totali sono ricostruiti dalle cinque classi di
-          superficie. Le revisioni successive possono divergere dai rapporti
-          usati per l’IMI. Dal 2021 Trapani esclude Misiliscemi.
-        </p>
+        <details className="method hm-note">
+          <summary>Note sulle serie</summary>
+          <p className="hm-note">
+            Per il 2015–16 i totali sono ricostruiti dalle cinque classi di
+            superficie. Le revisioni successive possono divergere dai rapporti
+            usati per l’IMI. Dal 2021 Trapani esclude Misiliscemi.
+          </p>
+        </details>
       </div>
     </div>
   );
@@ -536,13 +544,11 @@ export function Listings() {
           €/m².
         </p>
         <p>
-          Fonte{" "}
           <a className="hm-link" href={a.url}>
             MORYA Research ↗
-          </a>
-          . Rilevazione comunale riferita al mese indicato. Gli annunci
-          descrivono richieste, con una composizione diversa da quella delle
-          quotazioni zonali. La differenza fra i due dati non misura uno sconto.
+          </a>{" "}
+          · Sono richieste, non prezzi di vendita: la differenza dalle quotazioni non
+          misura uno sconto.
         </p>
         <h3>Canoni dichiarati · Lamezia</h3>
         <Lines
@@ -556,12 +562,15 @@ export function Listings() {
           labels={Object.keys(a.declaredRent)}
           end={Object.keys(a.declaredRent).length - 1}
         />
-        <p className="hm-note">
-          Serie secondaria OMI riportata da MORYA Research, perimetro dei
-          contratti non dettagliato. Per le vendite non sono disponibili
-          corrispettivi di atti ripubblicabili. Nessun importo relativo a più
-          immobili è diviso per la superficie di uno solo.
-        </p>
+        <details className="method hm-note">
+          <summary>Limiti della serie</summary>
+          <p className="hm-note">
+            Serie secondaria OMI riportata da MORYA Research, perimetro dei
+            contratti non dettagliato. Per le vendite non sono disponibili
+            corrispettivi di atti ripubblicabili. Nessun importo relativo a più
+            immobili è diviso per la superficie di uno solo.
+          </p>
+        </details>
       </div>
       <div className="hm-overflow">
         <table>
@@ -612,11 +621,9 @@ export function Timeline({ s, end, start, z }: Panel) {
           netta nell’ultimo anno è di {fmt(soil.periods.at(-1)?.net, 2)} ettari.
         </p>
         <p>
-          Il comune è in zona sismica {m.seismicZone}. Il{" "}
-          {fmt(+m.floodP3AreaPct, 2)}% del territorio ricade in aree a
-          pericolosità idraulica elevata e il {fmt(+m.landslideP3P4AreaPct, 2)}%
-          in aree a pericolosità da frana elevata o molto elevata (ISPRA). Sono
-          dati comunali.
+          Zona sismica {m.seismicZone}. Pericolosità idraulica elevata sul{" "}
+          {fmt(+m.floodP3AreaPct, 2)}% del territorio, da frana elevata o molto
+          elevata sul {fmt(+m.landslideP3P4AreaPct, 2)}% (ISPRA, dati comunali).
         </p>
         <table>
           <caption>Patrimonio abitativo · censimenti ISTAT</caption>
@@ -640,10 +647,8 @@ export function Timeline({ s, end, start, z }: Panel) {
           </tbody>
         </table>
         <p className="hm-note">
-          Le definizioni censuarie variano nel tempo. La categoria senza
-          residenti abituali comprende le seconde case. Le opere elencate
-          riguardano il comune o le aree indicate. Non implicano effetti sulla
-          zona selezionata.
+          Le definizioni cambiano fra i censimenti. «Senza residenti» comprende le
+          seconde case.
         </p>
         <a href={soil.url} className="hm-link">
           Rapporto sul consumo di suolo ↗
@@ -652,9 +657,8 @@ export function Timeline({ s, end, start, z }: Panel) {
       <div>
         <h2>Atti e interventi nel tempo</h2>
         <p className="hm-note">
-          Accanto a ogni atto è riportato, quando disponibile, il punto medio
-          nella zona {z} nello stesso semestre, con i filtri di vendita o
-          affitto correnti. Una coincidenza temporale non prova un effetto.
+          Accanto a ogni atto, il punto medio della zona {z} nello stesso semestre.
+          La coincidenza di date non prova un effetto.
         </p>
         {V.events.map((e) => {
           const i = times.indexOf(

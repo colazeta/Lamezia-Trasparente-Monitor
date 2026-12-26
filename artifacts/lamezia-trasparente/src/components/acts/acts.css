@@ -1,0 +1,374 @@
+/* Gli atti del Comune: la lista per giorno e la schermata di un atto. */
+.acts-page {
+  max-width: 62rem;
+}
+.acts-page h2 {
+  font: 680 1.25rem/1.25 var(--app-font-sans);
+  letter-spacing: -0.03em;
+}
+.acts-page > section {
+  margin-top: 2rem;
+}
+.acts-page :is(a, button, select, summary, input):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.acts-page svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+:is(.acts-official, .acts-back, .acts-read a, .acts-method a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+:is(.acts-official, .acts-back, .acts-read a, .acts-facts a):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Ricerca, tema e tipo */
+.acts-search {
+  margin-top: 0.75rem;
+}
+.acts-search label {
+  position: relative;
+  display: block;
+}
+.acts-search label > svg {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  translate: 0 -50%;
+  color: hsl(var(--muted-foreground));
+}
+.acts-search input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem 0 2.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1.5rem;
+  font-size: 1rem;
+  background: hsl(var(--card));
+}
+.acts-count select {
+  min-width: 0;
+  max-width: min(14rem, 42vw);
+  min-height: 2.75rem;
+  margin-left: auto;
+  font-size: 1rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+}
+.acts-kinds {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.75rem calc(var(--civic-gutter) * -1) 0;
+  padding: 0.25rem var(--civic-gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.acts-kinds::-webkit-scrollbar {
+  display: none;
+}
+.acts-kinds button {
+  flex: none;
+  min-height: 2.75rem;
+  padding-inline: 1.05rem;
+  border-radius: 1.375rem;
+  font-weight: 600;
+  background: hsl(var(--muted));
+}
+.acts-kinds [aria-pressed="true"] {
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+}
+.acts-count {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+.acts-count p {
+  line-height: 1.4;
+}
+.acts-count button {
+  flex: none;
+  white-space: nowrap;
+}
+.acts-count button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.acts-count + section {
+  margin-top: 0.75rem;
+}
+.acts-day {
+  padding-bottom: 0.65rem;
+}
+.acts-day time {
+  display: inline-block;
+}
+.acts-day time::first-letter {
+  text-transform: uppercase;
+}
+.acts-empty {
+  margin-top: 0.75rem;
+}
+.acts-more {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 1.5rem;
+  border-radius: 1.5rem;
+  font-weight: 600;
+  background: hsl(var(--muted));
+}
+.acts-method {
+  margin-top: 2.5rem;
+  border-block: 1px solid hsl(var(--border));
+}
+.acts-method summary {
+  padding-block: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.acts-method p {
+  max-width: 38rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.5;
+}
+.acts-method div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.acts-latest li:last-child {
+  border-bottom: 1px solid hsl(var(--border));
+}
+.acts-filters {
+  margin-top: 0.5rem;
+}
+.acts-filters summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+  list-style: none;
+}
+.acts-filters summary::-webkit-details-marker {
+  display: none;
+}
+.acts-filters > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-block: 0.25rem 0.75rem;
+}
+.acts-filters label {
+  min-width: 0;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
+.acts-filters :is(select, input:not([type="checkbox"])) {
+  display: block;
+  width: 100%;
+  min-height: 2.875rem;
+  margin-top: 0.25rem;
+  padding-inline: 0.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  color: hsl(var(--foreground));
+  background: hsl(var(--card));
+}
+.acts-filters .acts-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  color: hsl(var(--foreground));
+}
+.acts-check input {
+  width: 1.25rem;
+  min-height: 1.25rem;
+  accent-color: hsl(var(--primary));
+}
+.acts-method details ul {
+  max-width: 42rem;
+  padding: 0 0 0.75rem 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  list-style: disc;
+}
+
+/* La schermata di un atto */
+.acts-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.35rem;
+}
+.acts-head .civic-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+}
+.acts-head .acts-icon {
+  align-self: start;
+  width: 3rem;
+  height: 3rem;
+}
+.acts-head .acts-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.acts-subject {
+  max-width: 44rem;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.acts-facts {
+  margin-top: 1.25rem;
+}
+.acts-facts > div {
+  display: grid;
+  grid-template-columns: 8.25rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 0.7rem;
+  border-top: 1px solid hsl(var(--border));
+}
+.acts-facts dt {
+  color: hsl(var(--muted-foreground));
+}
+.acts-facts dd {
+  font-weight: 560;
+  line-height: 1.4;
+}
+.acts-facts a {
+  color: hsl(var(--primary));
+}
+.acts-read {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding-block: 0.5rem;
+  border-block: 1px solid hsl(var(--border));
+}
+.acts-read p {
+  padding-block: 0.5rem;
+  color: hsl(var(--muted-foreground));
+}
+.acts-links {
+  margin-top: 0.65rem;
+}
+.acts-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  padding-block: 0.625rem;
+  border-top: 1px solid hsl(var(--border));
+}
+.acts-links :is(strong, small) {
+  display: block;
+  line-height: 1.4;
+}
+.acts-links small {
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
+.acts-links a > svg {
+  color: hsl(var(--primary));
+}
+.acts-page h2 + ul:not(.acts-links) {
+  margin-top: 0.65rem;
+}
+.acts-page .acts-day + ul {
+  margin-top: 0;
+}
+
+@media (min-width: 44rem) {
+  .acts-filters > div {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .acts-search {
+    max-width: 40rem;
+  }
+  .acts-kinds {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+/* Una pubblicazione dell’Albo: icona del tema, argomento, atto e ufficio. */
+.acts-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+.acts-icon > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.acts-row {
+  border-top: 1px solid hsl(var(--border));
+}
+.acts-row > a {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 4rem;
+  padding-block: 0.625rem;
+}
+.acts-row > a:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.acts-row > a > span:last-child {
+  min-width: 0;
+}
+.acts-row strong,
+.acts-row small {
+  display: block;
+  line-height: 1.4;
+}
+.acts-row strong {
+  font-size: 1.0625rem;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+.acts-row small {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+}
+@media (hover: hover) {
+  .acts-row > a:hover strong {
+    color: hsl(var(--primary));
+  }
+}

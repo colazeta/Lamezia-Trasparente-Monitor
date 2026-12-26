@@ -79,7 +79,7 @@ export function CivicWelcome() {
             <Bot className="h-6 w-6" aria-hidden="true" />
           </div>
           <h2 className="font-display text-lg font-bold leading-tight">
-            Benvenuto/a su rendiamoLameziaTrasparente
+            Benvenuto/a su Lumera
           </h2>
           <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
             Osservatorio civico indipendente sui dati pubblici del Comune di

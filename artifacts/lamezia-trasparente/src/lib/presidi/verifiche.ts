@@ -1,3 +1,4 @@
+import { fattiRinvii } from "./fattiRinvii";
 // La validazione è eseguita durante la generazione. Nessuna valutazione di conformità.
 import { z } from "zod";
 import { colloca } from "./attribuzione";
@@ -124,6 +125,7 @@ export function verifiche(serie: Serie, codici: Set<string>, oggi: string) {
         ...fattiInventario(serie, oggi),
         ...fattiPnrr(),
         ...fattiGoverno(),
+        fattiRinvii(serie, oggi),
         ...fattiSeguiti(serie),
       ],
       oggi,

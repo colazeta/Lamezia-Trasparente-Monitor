@@ -1,4 +1,6 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo } from "react";
+import { Registro } from "./monitoraggio/Registro";
 import { Link } from "wouter";
 import {
   useListMonitoringReports,
@@ -148,32 +150,35 @@ export function Monitoraggio() {
   const reports = useMemo(() => asApiList<MonitoringReport>(data), [data]);
 
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-8 md:py-12">
-      <header data-tour="monitoring-intro" className="mb-6">
-        <h1 className="civic-title">Monitor civico</h1>
+    <div className="container mx-auto max-w-6xl px-4 py-5 md:py-8">
+      <SectionCover section="partecipa" title="Monitor civico" data-tour="monitoring-intro">
         <p className="mt-2 max-w-3xl text-muted-foreground">
-          Scegli una domanda e confronta gli atti del Comune. Le segnalazioni
-          vanno verificate sulle fonti ufficiali e non dimostrano responsabilità
-          individuali.
+          Segui atti e risposte del Comune. Verifica le segnalazioni sulle fonti
+          ufficiali. Da sole non dimostrano responsabilità individuali.
         </p>
-        <div className="mt-2 flex flex-wrap gap-x-6 text-sm font-semibold text-primary">
+        <div className="mt-1 flex flex-wrap gap-x-4 text-sm font-semibold">
+          <a
+            href="#monitor-civico-moduli"
+            className="inline-flex min-h-11 items-center gap-2 hover:underline"
+          >
+            Percorsi <ArrowRight size={16} aria-hidden />
+          </a>
           <a
             href="#monitor-civico-report"
             className="inline-flex min-h-11 items-center gap-2 hover:underline"
           >
             Report civici <ArrowRight size={16} aria-hidden />
           </a>
-          <Link
-            href="/metodologia"
-            className="inline-flex min-h-11 items-center hover:underline"
-          >
+          <Link href="/metodologia" className="inline-flex min-h-11 items-center hover:underline">
             Fonti e cautele
           </Link>
         </div>
-      </header>
+      </SectionCover>
 
-      <nav aria-labelledby="monitor-civico-moduli">
-        <h2 id="monitor-civico-moduli" className="sr-only">
+      <Registro />
+
+      <nav aria-labelledby="monitor-civico-moduli" className="mt-10">
+        <h2 id="monitor-civico-moduli" className="mb-4 scroll-mt-24 font-display text-2xl font-bold">
           Scegli una domanda
         </h2>
         <ul className="divide-y divide-border border-y border-border">

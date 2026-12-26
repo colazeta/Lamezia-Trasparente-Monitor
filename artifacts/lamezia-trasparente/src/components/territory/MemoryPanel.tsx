@@ -663,9 +663,8 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
       <section className="tm-profile" aria-label="Territorio comunale">
         <h2>Territorio comunale</h2>
         <p>
-          Il repertorio collega le diverse suddivisioni di Lamezia Terme. Gli
-          atti di portata comunale si consultano a parte, senza attribuirli a
-          ogni quartiere.
+          Gli atti che valgono per tutto il Comune stanno a parte, senza attribuirli
+          a ogni quartiere.
         </p>
         <Link href="/temi?ambito=comunale">
           Consulta i riferimenti di ambito comunale{" "}
@@ -697,12 +696,10 @@ export function MemoryPanel({ index, place, query, open }: PanelProps) {
       <StreetAreas key={place.id} index={index} place={place} query={query} />
       {p.level === "fogli" && (
         <p>
-          Il foglio può includere punti di osservazione e sedi pubbliche
-          individuati sulla mappa. Il collegamento è indicativo e non identifica
-          particelle.{" "}
+          Collegamento indicativo: non identifica particelle.{" "}
           <a href={place.sourceUrl}>Agenzia delle Entrate tramite AgID</a> ·{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
-          intersezioni e semplificazione di Lamezia Trasparente.
+          intersezioni e semplificazione di Lumera.
         </p>
       )}
       {p.records.length === 0 && (

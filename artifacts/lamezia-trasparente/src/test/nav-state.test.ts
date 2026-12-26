@@ -1,81 +1,77 @@
 import { describe, expect, it } from "vitest";
+import { currentTab, findPlace } from "../components/layout/navState";
 
-import {
-  findParticipationNavItemByPath,
-  findPrimaryNavGroupByPath,
-  findPrimaryNavItemByPath,
-  isParticipationPath,
-} from "../components/layout/navState";
-
-function primaryState(path: string) {
-  return {
-    group: findPrimaryNavGroupByPath(path)?.label ?? null,
-    item: findPrimaryNavItemByPath(path)?.href ?? null,
-  };
+function place(path: string, search = "") {
+  const found = findPlace(path, search);
+  return found && [found.branch.slug, found.item?.href ?? null, found.exact];
 }
 
 describe("navigation state resolution", () => {
-  it("prefers the most-specific visible destination on nested routes", () => {
-    expect(primaryState("/legalita/trame-festival")).toEqual({
-      group: "Territorio e legalità",
-      item: "/legalita/trame-festival",
-    });
+  it("marks the section and tells its page from its records", () => {
+    expect(place("/contratti")).toEqual(["spesa", "/contratti", true]);
+    expect(place("/contratti/42")).toEqual(["spesa", "/contratti", false]);
+    expect(place("/organi")).toEqual(["chi-governa", "/organi", true]);
   });
 
   it("normalizes trailing slashes", () => {
-    expect(primaryState("/albo")).toEqual({
-      group: "Decisioni",
-      item: "/albo/",
-    });
-    expect(primaryState("/albo/")).toEqual({
-      group: "Decisioni",
-      item: "/albo/",
-    });
+    expect(place("/albo")).toEqual(["decisioni", "/albo/", true]);
+    expect(place("/albo/")).toEqual(["decisioni", "/albo/", true]);
   });
 
-  it("resolves hidden legacy aliases through their canonical destinations", () => {
-    expect(primaryState("/bandi")).toEqual({
-      group: "Spesa e progetti",
-      item: "/contratti",
-    });
-    expect(primaryState("/performance/confronta")).toEqual({
-      group: "Comune e risultati",
-      item: "/performance",
-    });
-    expect(primaryState("/legalita/timeline")).toEqual({
-      group: "Territorio e legalità",
-      item: "/legalita",
-    });
+  it("ignores query strings and fragments in a full address", () => {
+    expect(place("/contratti/42?tab=fonti#documenti")).toEqual([
+      "spesa",
+      "/contratti",
+      false,
+    ]);
   });
 
-  it("activates a five-domain context for search-only routes without inventing a child highlight", () => {
-    expect(primaryState("/sviluppatori")).toEqual({
-      group: "Dati e fonti",
-      item: null,
-    });
-    expect(primaryState("/pareri")).toEqual({
-      group: "Decisioni",
-      item: null,
-    });
+  it("tells apart the maps that share one route", () => {
+    const path = "/atlante-territoriale";
+    expect(place(path)?.[1]).toBe(path);
+    expect(place(path, "zona=B1&tema=casa")?.[1]).toBe(`${path}?tema=casa`);
+    expect(place(path, "tema=incidenti")?.[1]).toBe(`${path}?tema=incidenti`);
+    expect(place(path, "tema=altro")?.[1]).toBe(path);
   });
 
-  it("resolves participation aliases separately from the five information domains", () => {
-    expect(isParticipationPath("/monitoraggio/nuovo")).toBe(true);
-    expect(findPrimaryNavGroupByPath("/monitoraggio/nuovo")).toBeNull();
-    expect(findParticipationNavItemByPath("/monitoraggio/nuovo")?.href).toBe(
+  it("follows old addresses to the section that replaced them", () => {
+    expect(place("/bandi")).toEqual(["spesa", "/contratti", false]);
+    expect(place("/performance/confronta")).toEqual([
+      "chi-governa",
+      "/performance",
+      false,
+    ]);
+    expect(place("/monitoraggio/nuovo")).toEqual([
+      "partecipa",
       "/segnalazioni",
-    );
+      false,
+    ]);
   });
 
-  it("keeps search-only participation routes active without selecting a visible action", () => {
-    expect(isParticipationPath("/iscrizioni")).toBe(true);
-    expect(findParticipationNavItemByPath("/iscrizioni")).toBeNull();
+  it("keeps the branch of the pages outside the menu without marking a section", () => {
+    expect(place("/iscrizioni")).toEqual(["partecipa", null, false]);
+    expect(place("/pareri")).toEqual(["decisioni", null, false]);
+    expect(place("/legalita/trame-festival")).toEqual(["legalita", null, false]);
   });
 
-  it("ignores query strings and fragments when resolving navigation state", () => {
-    expect(primaryState("/contratti/42?tab=fonti#documenti")).toEqual({
-      group: "Spesa e progetti",
-      item: "/contratti",
-    });
+  it("apre la guida e mantiene il vecchio collegamento alla timeline", () => {
+    expect(place("/legalita")).toEqual(["legalita", "/legalita", true]);
+    expect(place("/legalita/timeline")).toEqual(["legalita", "/legalita", false]);
+  });
+
+  it("knows the page of a collection and refuses an invented one", () => {
+    expect(place("/esplora/mappe")).toEqual(["mappe", null, false]);
+    expect(place("/esplora/inventata")).toBeNull();
+  });
+
+  it("lights one entry of the bar", () => {
+    expect(currentTab("/")).toBe("oggi");
+    expect(currentTab("/vivere-lamezia")).toBe("oggi");
+    expect(currentTab("/esplora")).toBe("esplora");
+    expect(currentTab("/esplora/dati")).toBe("esplora");
+    expect(currentTab("/convocazioni/una-seduta")).toBe("esplora");
+    expect(currentTab("/accesso-civico")).toBe("partecipa");
+    expect(currentTab("/esplora/partecipa")).toBe("partecipa");
+    expect(currentTab("/pagina-che-non-esiste")).toBeNull();
   });
 });

@@ -89,6 +89,7 @@ function searchFields(item: Item) {
           item.genre,
           item.excerpt ?? "",
           item.meaning,
+          item.saying?.translation ?? "",
           item.saying?.topic ?? "",
           item.saying?.example ?? "",
           ...readingKeys(item).flatMap((id) => {
@@ -114,6 +115,14 @@ function searchFields(item: Item) {
 const fields = new Map<Item, string[]>(
   [...entries, ...readings].map((item) => [item, searchFields(item)]),
 );
+// Static entries are searched on each keystroke. Normalise these strings once.
+const definitions = new Map(entries.map((e) => [e, normalise(e.definition)]));
+const labels = new Map<Item, string[]>(
+  [...entries, ...readings].map((item) => [item, indexLabel(item)]),
+);
+const sortKeys = new Map(
+  [...labels].map(([item, pair]) => [item, pair.map(normalise)]),
+);
 function rank(item: Item, q: string, area?: Area) {
   if (!q) return 0;
   // Once an area is selected, mentions in glosses and forms from other
@@ -128,8 +137,7 @@ function rank(item: Item, q: string, area?: Area) {
   if (values.includes(q)) return 0;
   if (values.some((v) => v.startsWith(q))) return 1;
   if (values.some((v) => v.includes(q))) return 2;
-  const notes = scoped || isText(item) ? "" : item.definition;
-  return normalise(notes).includes(q) ? 3 : -1;
+  return !scoped && !isText(item) && definitions.get(item)!.includes(q) ? 3 : -1;
 }
 
 export function dictionaryView(params: URLSearchParams) {
@@ -158,22 +166,27 @@ export function dictionaryView(params: URLSearchParams) {
           ? coversSeveralPlaces(item)
           : !area || item.forms.some((f) => f.area === area),
     )
-    .map((item) => {
+    .map((item) => ({ item, score: rank(item, q, area) }))
+    .filter(({ score }) => score >= 0)
+    .map(({ item, score }) => {
       const [label, sub] =
         proverbs && isText(item) && item.excerpt
           ? [item.excerpt, item.title]
-          : indexLabel(item, italian, area);
-      const sortKey = normalise(label);
+          : area || italian
+            ? indexLabel(item, italian, area)
+            : labels.get(item)!;
+      const sortKey = area || proverbs
+        ? normalise(label)
+        : sortKeys.get(item)![italian ? 1 : 0];
       return {
         item,
         label,
         sub,
         sortKey,
         initial: sortKey[0].toUpperCase(),
-        score: rank(item, q, area),
+        score,
       };
     })
-    .filter((r) => r.score >= 0)
     .sort(
       (a, b) => a.score - b.score || a.sortKey.localeCompare(b.sortKey, "it"),
     );

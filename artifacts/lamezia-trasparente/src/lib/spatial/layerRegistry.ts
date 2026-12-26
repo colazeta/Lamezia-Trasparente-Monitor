@@ -218,7 +218,7 @@ export const SPATIAL_LAYER_REGISTRY: SpatialLayerDefinition[] = [
     geometryTypes: ["Polygon", "MultiPolygon"],
     allowedGeometryRoles: ["approximate_area"],
     entityTypes: ["electoral_section"],
-    sourceLabel: "Comune di Lamezia Terme, ANNCSU e ISTAT · elaborazione Lamezia Trasparente",
+    sourceLabel: "Comune di Lamezia Terme, ANNCSU e ISTAT · elaborazione Lumera",
     dataPath: "/data/elezioni/2025/v01/sezioni_2025.geojson",
     defaultVisible: false,
     minimumVerification: "needs_review",

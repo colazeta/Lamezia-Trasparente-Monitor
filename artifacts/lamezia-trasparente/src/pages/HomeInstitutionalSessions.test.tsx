@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HomeCivicJourneys } from "@/pages/Home";
+import HomeComune from "@/components/home/HomeComune";
 import HomeSessions, {
   HomeInstitutionalSessions,
   HomeUpcomingSessions,
@@ -28,7 +28,12 @@ describe("HomeInstitutionalSessions", () => {
         'a[href="/convocazioni/albo-2026-295333-commissione-ii-2026-12-21"]',
       ),
     ).toBeVisible();
-    expect(within(upcoming).getByText("09:30")).toBeVisible();
+    expect(
+      upcoming.querySelector(
+        'a[href="/convocazioni/albo-2026-296164-commissione-v-2026-12-22"]',
+      ),
+    ).toBeVisible();
+    expect(within(upcoming).getAllByText("09:30")).toHaveLength(2);
     expect(within(upcoming).getByText("10:30")).toBeVisible();
     expect(document.querySelectorAll('a[href="/convocazioni"]')).toHaveLength(
       1,
@@ -36,8 +41,11 @@ describe("HomeInstitutionalSessions", () => {
     expect(
       document.querySelectorAll(".civic-archive .civic-date-stamp"),
     ).toHaveLength(2);
+    const archive = screen.getByRole("region", {
+      name: "Dall’archivio delle sedute",
+    });
     expect(
-      screen.getByRole("heading", { name: "V Commissione" }),
+      within(archive).getByRole("heading", { name: "V Commissione" }),
     ).toBeVisible();
   });
 
@@ -103,33 +111,27 @@ describe("HomeInstitutionalSessions", () => {
   });
   it("keeps uncertainty beside the record without operational counts", () => {
     render(<HomeInstitutionalSessions now={afterLastNotice} />);
-    expect(screen.getByText(/Data da verificare/)).toBeInTheDocument();
     expect(screen.getByText(/Seduta sospesa/)).toBeInTheDocument();
+    expect(screen.getByText("Solo fonti editoriali")).toBeInTheDocument();
     expect(
-      screen.getByText(
-        /Solo fonti editoriali\. Convocazione ufficiale non acquisita/,
-      ),
+      screen.getByText(/non prova che la seduta si sia svolta/),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/non calendario delle prossime sedute/),
-    ).toBeInTheDocument();
+      screen.queryByText(/da verificare|non verificat/i),
+    ).not.toBeInTheDocument();
     expect(screen.queryByText(/articoli ·/)).not.toBeInTheDocument();
   });
 });
 
-describe("Home civic navigation", () => {
-  it("offers direct access to proposals and documented programme commitments", () => {
-    render(<HomeCivicJourneys />);
-    const region = screen.getByRole("region", {
-      name: "Segui le questioni della città",
-    });
-    expect(
-      within(region).getByRole("link", { name: /Proposte civiche/ }),
-    ).toHaveAttribute("href", "/proposte-civiche");
-    expect(
-      within(region).getByRole("link", { name: /Impegni programmatici/ }),
-    ).toHaveAttribute("href", "/promessometro");
-  });
+it("shows the two documented Council notices on the homepage with separate context counts", () => {
+  render(<HomeComune now={new Date("2026-12-26T05:31:41+01:00")} />);
+  expect(screen.getByText("Fonti collegate · 4 articoli · 0 video").closest("a")).toHaveAttribute(
+    "href", "/convocazioni/albo-2026-297027-consiglio-comunale-2026-12-28",
+  );
+  expect(screen.getByText("Fonti collegate · 2 articoli · 0 video").closest("a")).toHaveAttribute(
+    "href", "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
+  );
+  expect(screen.queryByText(/aliquot|trasporto scolastico/i)).not.toBeInTheDocument();
 });
 
 describe("HomeUpcomingSessions", () => {
@@ -218,7 +220,7 @@ describe("HomeUpcomingSessions", () => {
         .closest("a"),
     ).toHaveAttribute("href", `/convocazioni/${firstId}`);
     expect(
-      within(region).getByText(/La convocazione non prova lo svolgimento/),
+      within(region).getByText("Possono mancare altre date o variazioni."),
     ).toBeInTheDocument();
   });
 
@@ -265,16 +267,9 @@ describe("HomeUpcomingSessions", () => {
   });
 
   it("does not turn an empty source result into a claim of no scheduled meetings", () => {
-    render(<HomeUpcomingSessions records={[]} now={now} />);
-    expect(
-      screen.getByText(
-        /Questo non significa che non siano previste altre sedute/,
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", {
-        name: "Consulta l’archivio delle convocazioni",
-      }),
-    ).toHaveAttribute("href", "/convocazioni");
+    const { container } = render(
+      <HomeUpcomingSessions records={[]} now={now} />,
+    );
+    expect(container).toBeEmptyDOMElement();
   });
 });

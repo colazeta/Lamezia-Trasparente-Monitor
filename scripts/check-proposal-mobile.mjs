@@ -63,6 +63,21 @@ try {
   const first = `section[aria-label="Sedute collegate"] a[href="${meetingPath}"]`;
   const second = `section[aria-label="Proposte civiche collegate"] a[href="${proposalPath}"]`;
   const has = (selector) => run("return Boolean(document.querySelector(arguments[0]))", [selector]);
+  // Municipal acts are linked only while the Albo publishes them. Look at those
+  // pages on a day when every cited act was open; the caller restores the clock.
+  const onOpenActsDay = async (address) => {
+    const { identifier } = await cdp("Page.addScriptToEvaluateOnNewDocument", {
+      source: `if (location.href.includes(${JSON.stringify(address)})) {
+        const RealDate = Date;
+        const fixed = RealDate.parse("2026-12-12T12:00:00+01:00");
+        window.Date = class extends RealDate {
+          constructor(...args) { super(...(args.length ? args : [fixed])); }
+          static now() { return fixed; }
+        };
+      }`,
+    });
+    return () => cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier });
+  };
   async function checkLayout(selector) {
     const actual = await run(`
       const el = document.querySelector(arguments[0]);
@@ -75,6 +90,16 @@ try {
     assert.ok(actual.touches > 0, "Must emulate a touch device");
     assert.ok(actual.horizontalOverflow <= 1, "The page must not spill horizontally at 390px");
     assert.ok(actual.targetHeight >= 44 && actual.withinHorizontalViewport, "Control must be a reachable 44px touch target");
+  }
+  async function checkSectionCover(section) {
+    await until("Illustrated section at 390px: " + section, () => run(`
+      const cover = document.querySelector('.lumera-cover[data-section="' + arguments[0] + '"]');
+      const art = cover?.querySelector('img[alt=""]');
+      const title = cover?.querySelector("h1");
+      return Boolean(art?.complete && art.naturalWidth && title?.textContent.trim() &&
+        title.getBoundingClientRect().right <= innerWidth &&
+        document.documentElement.scrollWidth <= innerWidth + 1);
+    `, [section]));
   }
   async function tap(selector) {
     const point = await run(`
@@ -96,6 +121,26 @@ try {
         [...region.querySelectorAll("a")].some(a => a.textContent.includes("Convocazione ufficiale"));
     `, [section]), true, "Source link and limitation must stay visible");
   }
+
+  // Verify the canonical Open Data deep link on a real 390px touch viewport.
+  const censusPath = "/opendata?tema=population-society&dataset=lamezia-demographic-trend";
+  const censusDetails = "#istat-resident-years";
+  const censusSummary = censusDetails + " > summary";
+  await request(session + "/url", "POST", { url: app + censusPath });
+  await until("Census archive fallback and disclosure on mobile", () => has(censusSummary));
+  await checkLayout(censusSummary);
+  await tap(censusSummary);
+  await until("Definitive census row after one mobile tap", () => run(`
+    const details = document.querySelector(arguments[0]);
+    const records = [...details.querySelectorAll("tbody tr")];
+    const row = records.find(r => r.querySelector("th")?.textContent.trim() === "2026");
+    const cells = [...(row?.querySelectorAll("td") ?? [])];
+    const link = details.parentElement.querySelector('a[href="https://demo.istat.it/app/?i=D7B&a=2026&l=it"]');
+    return details.open && cells[0]?.textContent.trim() === "67.020" &&
+      cells[1]?.textContent.trim() === "Definitivo (Istat Demo)" && link?.getClientRects().length > 0 &&
+      details.scrollWidth <= details.clientWidth + 1;
+  `, [censusDetails]));
+  console.log("Mobile Chrome 390px: definitive Istat series, touch disclosure and visible proof link.");
 
   await request(`${session}/url`, "POST", { url: app + proposalPath });
   await until("Shared dossier URL", () => has(first));
@@ -129,12 +174,12 @@ try {
   `, [taxSource]), true, "The dossier must distinguish a proposed date from effective taxation");
   console.log("Mobile Chrome 390px: visitor-tax proposed date, publication condition and reachable M208 source.");
 
-  const menu = 'button[aria-label="Apri menu"]';
+  const bar = 'nav[aria-label="Navigazione principale"] a[href="/esplora"]';
   const trigger = 'header button[aria-label="Cerca nel sito"]';
   const input = '[role="dialog"] input[role="combobox"]';
   const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
-  await until("Mobile header search and closed menu", async () =>
-    await has(trigger) && await has(menu) && !(await has("#mobile-navigation")));
+  await until("Mobile header search and bottom bar", async () =>
+    await has(trigger) && await has(bar));
   await checkLayout(trigger);
   assert.equal(await run(`
     const button = document.querySelector(arguments[0]);
@@ -170,32 +215,16 @@ try {
   console.log("Mobile Chrome 390px: mobile search, session type and caveat, touch fallback to the proposal archive without a dossier.");
   await until("Scordovillo social programme has its own dated source and outcome boundary", () => run(`
     const work = document.querySelector('[aria-labelledby="scordovillo-lavoro"]');
-    const housing = document.querySelector('[aria-labelledby="scordovillo-avviso-aterp"]');
-    if (!work || !housing || work.contains(housing)) return false;
+    if (!work || document.querySelector("#scordovillo-avviso-aterp")) return false;
     const rect = work.getBoundingClientRect();
     return work.querySelector('time')?.dateTime === '2026-12-10' &&
       work.innerText.includes('22 giovani adulti') && work.innerText.includes('sette tirocini') &&
-      work.innerText.includes('eventuali assunzioni') &&
+      work.innerText.includes('né se ci siano assunzioni') &&
       work.querySelector('a[href^="https://ildispaccio.it/"]') &&
       work.querySelector('a[href^="https://calabriaeuropa.regione.calabria.it/"]') &&
       rect.left >= 0 && rect.right <= innerWidth + 1;
   `));
   console.log("Mobile Chrome 390px: dated Scordovillo employment update with separate sources.");
-  await request(`${session}/url`, "POST", { url: app + "/proposte-civiche/#scordovillo-avviso-aterp" });
-  await until("Scordovillo housing call shows three direct forms with mobile-sized targets", () => run(`
-    const housing = document.querySelector('[aria-labelledby="scordovillo-avviso-aterp"]');
-    const forms = [...(housing?.querySelectorAll('[aria-label="Moduli ufficiali ATERP"] a') ?? [])];
-    return housing?.querySelector('time')?.dateTime === '2026-12-18T23:59:00+01:00' &&
-      housing.innerText.includes('documenti tecnici') &&
-      forms.length === 3 && forms.every((form, i) => {
-        const rect = form.getBoundingClientRect();
-        return form.innerText.trim().startsWith('A.' + (i + 1)) &&
-          form.href.startsWith('https://www.aterpcalabria.it/wp-content/uploads/') &&
-          form.href.endsWith('.docx') && rect.height >= 44 &&
-          rect.left >= 0 && rect.right <= innerWidth + 1;
-      });
-  `));
-  console.log("Mobile Chrome 390px: three direct official housing forms; deadline and additional documents visible.");
   await request(`${session}/url`, "POST", { url: app + "/" });
   await request(`${session}/url`, "POST", { url: app + "/proposte-civiche/#scordovillo-lavoro" });
   await until("A cold employment link puts the heading below the sticky navigation and gives it focus", () => run(`
@@ -207,32 +236,35 @@ try {
       rect.bottom <= innerHeight && document.activeElement === heading;
   `));
   console.log("Mobile Chrome 390px: cold Scordovillo link opened and focused its heading without manual scrolling.");
-  const utilities = 'nav[aria-label="Atti e dati del Comune"]';
-  const homeAlbo = `${utilities} a[href="/albo"]`;
-  const homeOpenData = `${utilities} a[href="/opendata"]`;
+  const collection = '.explore section[aria-labelledby="raccolta"]';
+  const collectionAlbo = `${collection} a[href="/albo/"]`;
+  const collectionOpenData = '.branch-list a[href="/opendata"]';
   await request(`${session}/url`, "POST", { url: app + "/" });
-  await until("Home links to acts and data without expanding a disclosure", async () =>
-    await has(homeAlbo) && await has(homeOpenData));
-  await checkLayout(homeAlbo);
-  await checkLayout(homeOpenData);
-  await tap(homeAlbo);
-  await until("Current Albo and link to municipal source", async () =>
+  await until("Bottom bar on the home", () => has(bar));
+  await checkLayout(bar);
+  await tap(bar);
+  await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
+  await checkLayout(collectionAlbo);
+  await tap(collectionAlbo);
+  const alboRow = '.acts-row a[href^="/albo/albo-"]';
+  await until("The Albo lists the acts by day", async () =>
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/albo" &&
-      await has("#albo-comune-rilevazione") &&
-      await run(`return Boolean(document.querySelector("#albo-comune-rilevazione")
-        ?.closest("section")?.querySelector("a[href^='https://']"))`));
-  const directAlbo = 'header a[href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"]';
-  const fallbackAlbo = 'section[aria-labelledby="albo-comune-rilevazione"] a[href="https://www.comune.lamezia-terme.cz.it/it/documenti_pubblici/atti-di-albo-pretorio"]';
-  await checkLayout(directAlbo);
-  await checkLayout(fallbackAlbo);
-  console.log("Mobile Chrome 390px: direct official Albo and separate municipal fallback, both reachable.");
+      await has(alboRow));
+  await checkLayout('header a[href="https://lameziaterme.trasparenza-valutazione-merito.it/web/trasparenza/papca-ap/-/papca/igrid/4531/3713"]');
+  await checkSectionCover("albo");
+  await checkLayout('select[aria-label="Giorno di pubblicazione"]');
+  await checkLayout(alboRow);
+  console.log("Mobile Chrome 390px: the Albo opens on its latest acts, with the official Albo in the header.");
   await request(`${session}/back`, "POST", {});
-  await until("Return to the public home", () => has(homeOpenData));
-  await tap(homeOpenData);
+  await until("Return to the collection", () => has(collectionAlbo));
+  await request(`${session}/url`, "POST", { url: app + "/esplora/dati/" });
+  await until("Page of the data collection", () => has(collectionOpenData));
+  await checkLayout(collectionOpenData);
+  await tap(collectionOpenData);
   await until("Open Data page", async () =>
     new URL(await request(`${session}/url`)).pathname.replace(/\/$/, "") === "/opendata" &&
       await has("main h1"));
-  console.log("Mobile Chrome 390px: the home links directly to the current Albo and to Open Data without opening a disclosure.");
+  console.log("Mobile Chrome 390px: the current Albo is two taps from the home and Open Data one tap from its collection.");
 
   const dataStatus = "#opendata-series-status";
   const dataStatusSummary = `${dataStatus} summary`;
@@ -255,6 +287,7 @@ try {
         [dataStatus, airportStatusButton]));
   console.log("Mobile Chrome 390px: Open Data freshness card opens the airport detail and restores the same visible control on return.");
 
+  const afterSchoolActs = await onOpenActsDay("tema=population-society");
   await request(`${session}/url`, "POST", {
     url: app + "/opendata/?tema=population-society#opendata-maggiore-perri",
   });
@@ -278,6 +311,7 @@ try {
   await checkLayout(schoolMain);
   await checkLayout(schoolSupplement);
   console.log("Mobile Chrome 390px: Maggiore Perri separates technical advances and opens the two municipal decisions.");
+  await afterSchoolActs();
 
   await request(`${session}/url`, "POST", {
     url: app + "/opendata/?tema=population-society&dataset=lamezia-household-composition-2023",
@@ -413,6 +447,7 @@ try {
   console.log("Mobile Chrome 390px: the tourism dossier and the independent Istat dataset open each other directly.");
 
 
+  const afterStaffingActs = await onOpenActsDay("/macchina-comunale");
   await request(`${session}/url`, "POST", { url: app + "/macchina-comunale" });
   const planLink = '#piano-assunzioni a[href$="/display/289887"]';
   await until("Official hiring plan is separate from the illustrative staffing table", () => run(`
@@ -442,30 +477,34 @@ try {
   `));
   await checkLayout(staffingLink);
   console.log("Mobile Chrome 390px: 218 filled, 365 establishment and 147 vacant are scoped to the municipal annex, separate from planned hires and illustrative data.");
+  await afterStaffingActs();
 
-  const sessionsHome = '[data-tour="home-themes"] a[href="/convocazioni"]';
-  await request(`${session}/url`, "POST", { url: app + "/" });
-  await until("Home link to council and commission sessions", () => has(sessionsHome));
-  await checkLayout(sessionsHome);
-  await tap(sessionsHome);
+  const sessionsLink = `${collection} a[href="/convocazioni"]`;
+  await request(`${session}/url`, "POST", { url: app + "/esplora/" });
+  await until("Link to council and commission sessions", () => has(sessionsLink));
+  await checkLayout(sessionsLink);
+  await tap(sessionsLink);
   const sessionsInput = "#archivio-sedute-ricerca";
   await until("Archive search is visible without scrolling or opening a menu", () => run(`
     const input = document.querySelector(arguments[0]);
     const box = input?.getBoundingClientRect();
+    // The section exists only while there are upcoming meetings to show.
+    const upcoming = document.querySelector('#prossime-convocazioni');
     return Boolean(box && box.top >= 0 && box.bottom <= innerHeight &&
-      document.querySelector('#prossime-convocazioni') &&
-      input.compareDocumentPosition(document.querySelector('#prossime-convocazioni')) &
-        Node.DOCUMENT_POSITION_FOLLOWING);
+      (!upcoming || input.compareDocumentPosition(upcoming) &
+        Node.DOCUMENT_POSITION_FOLLOWING));
   `, [sessionsInput]));
   await checkLayout(sessionsInput);
   await until("The independent archive stays searchable without presenting dead supplemental filters", () => run(`
-    const fallback = document.querySelector("#convocazioni-elenco");
-    return fallback?.innerText.includes("Puoi continuare a cercare nelle schede dell’archivio qui sopra") &&
+    return document.querySelector("#archivio-sedute .session-list-item") &&
+      !document.querySelector("#convocazioni-elenco") &&
       !document.querySelector('[aria-label="Filtri convocazioni"]') &&
       !document.querySelector('#archivio-sedute a[href="#convocazioni-elenco"]') &&
       !document.body.innerText.includes("0 sedute visibili");
   `));
   console.log("Mobile Chrome 390px: standalone session archive remains searchable without misleading zero totals or inactive supplemental filters.");
+  const afterTranscriptAct = await onOpenActsDay("/convocazioni");
+  await request(`${session}/url`, "POST", { url: app + "/convocazioni/" });
   const transcriptNote = "#registrazioni-trascrizioni-consiglio";
   const transcriptSummary = `${transcriptNote} summary`;
   await until("Transcript service evidence is a separate disclosure", () => has(transcriptSummary));
@@ -480,6 +519,9 @@ try {
   `, [transcriptNote, transcriptSource]));
   await checkLayout(transcriptSource);
   console.log("Mobile Chrome 390px: the transcript service determination opens by touch and is not presented as the recording or transcript.");
+  await afterTranscriptAct();
+  await request(`${session}/url`, "POST", { url: app + "/convocazioni/" });
+  await until("Archive search after leaving the dated note", () => has(sessionsInput));
 
   const sessionsField = await request(`${session}/element`, "POST", {
     using: "css selector", value: sessionsInput,
@@ -830,11 +872,11 @@ try {
 
   // Keep the published Dec 9–11 example reproducible after those dates.
   const clock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
-    source: 'if (location.pathname === "/") Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
+    source: 'if (location.pathname.startsWith("/esplora/decisioni")) Date.now = () => Date.parse("2026-12-07T12:00:00+01:00");',
   });
   const sharedMeetingPath = "/convocazioni/albo-2026-289929-commissione-iv-2026-12-09";
   const sharedMeeting = `section[aria-labelledby="home-upcoming-sessions"] a[href="${sharedMeetingPath}"]`;
-  await request(`${session}/url`, "POST", { url: app + "/" });
+  await request(`${session}/url`, "POST", { url: app + "/esplora/decisioni/" });
   await until("Shared official notice is not presented as a per-date agenda", () => run(`
     const link = document.querySelector(arguments[0]);
     return Boolean(link?.innerText.includes("L’avviso riguarda più date") &&
@@ -912,31 +954,69 @@ try {
   console.log("Mobile Chrome 390px: copy and reopen the correct official-source-linked commission agenda without sharing the archive search.");
 
   await request(`${session}/url`, "POST", { url: app + "/albo/" });
-  const publishedDecisionsShortcut = 'header a[href="/delibere?fonte=albo"]';
-  await until("Published delibere are reachable from the Albo header", () => has(publishedDecisionsShortcut));
-  await checkLayout(publishedDecisionsShortcut);
-  assert.equal(await run(`
-    const r = document.querySelector(arguments[0]).getBoundingClientRect();
-    return r.top >= 0 && r.bottom <= innerHeight;
-  `, [publishedDecisionsShortcut]), true, "The Delibere shortcut must be in the first viewport");
-  await tap(publishedDecisionsShortcut);
-  await until("Delibere opens with the official Albo document filter", () => run(`
-    const source = document.querySelector('select[aria-label="Filtra per fonte"]');
-    return location.pathname.replace(/\\/$/, "") === "/delibere" &&
-      new URLSearchParams(location.search).get("fonte") === "albo" &&
-      source?.value === "albo" &&
-      document.querySelector("main h1")?.textContent.toLowerCase().includes("delibere");
+  const decisionsFilter = '[aria-label="Tipo di atto"] button:nth-of-type(2)';
+  await until("Kinds of act are one tap away", () => has(decisionsFilter));
+  await checkLayout(decisionsFilter);
+  await tap(decisionsFilter);
+  await until("Only the decisions stay in the list", () => run(`
+    return new URLSearchParams(location.search).get("tipo") === "deliberazioni" &&
+      [...document.querySelectorAll(".acts-row")].slice(0, 5).every(row => row.textContent.includes("Delibera"));
+  `));
+  await tap(alboRow);
+  const decisionLink = '.acts-links a[href^="/delibere/albo-"]';
+  await until("The act has its own screen, linked to the decision", async () =>
+    /^\/albo\/albo-20\d\d-\d+$/.test(new URL(await request(`${session}/url`)).pathname) &&
+      await has(decisionLink));
+  assert.equal(await run(`return /scadenz/i.test(document.querySelector("main").innerText)`), false, "The Albo shows no deadline");
+  await checkLayout(decisionLink);
+  await tap(decisionLink);
+  await until("The decision has its own screen, linked back to the Albo", () => run(`
+    return location.pathname.startsWith("/delibere/albo-") &&
+      Boolean(document.querySelector('.acts-links a[href^="/albo/albo-"]'));
   `));
   await request(`${session}/back`, "POST", {});
-  await until("Back returns to the independent Albo and official source link", () => run(`
-    return location.pathname.replace(/\\/$/, "") === "/albo" &&
-      Boolean(document.querySelector('header a[href*="trasparenza-valutazione-merito.it"]')) &&
+  await until("Back to the act", () => has(decisionLink));
+  await request(`${session}/back`, "POST", {});
+  await until("Back to the filtered Albo", () => run(`
+    return new URLSearchParams(location.search).get("tipo") === "deliberazioni" &&
       Boolean(document.querySelector(arguments[0]));
-  `, [publishedDecisionsShortcut]));
-  console.log("Mobile Chrome 390px: from the Albo header to source-filtered Delibere in one tap, with return to Albo.");
+  `, [alboRow]));
+  console.log("Mobile Chrome 390px: from the Albo to one act, to its decision and back to the same filter.");
+
+  await request(`${session}/url`, "POST", { url: app + "/delibere" });
+  const latestDecision = '.acts-latest a[href^="/delibere/"]';
+  await until("Delibere opens on the latest decisions", () => run(`
+    const row = document.querySelector(arguments[0])?.getBoundingClientRect();
+    const search = document.querySelector('main input[type="search"]')?.getBoundingClientRect();
+    return Boolean(row && search) && row.bottom <= innerHeight && search.top > row.bottom;
+  `, [latestDecision]));
+  await checkLayout(latestDecision);
+  console.log("Mobile Chrome 390px: the latest decision is in the first screen of Delibere, the search comes after.");
+
+  const alboSearch = 'input[aria-label="Cerca atti Albo"]';
+  await request(`${session}/url`, "POST", { url: app + "/albo/" });
+  await until("Albo search", () => has(alboSearch));
+  await checkLayout(alboSearch);
+  const query = (await run(`return document.querySelector(arguments[0]).getAttribute("href")`, [alboRow]))
+    .slice("/albo/albo-".length).replace("-", "/");
+  const alboField = await request(`${session}/element`, "POST", { using: "css selector", value: alboSearch });
+  await request(`${session}/element/${alboField["element-6066-11e4-a52e-4f735466cecf"]}/value`, "POST", { text: query });
+  await until("One act for one publication number", () => run(`
+    return new URLSearchParams(location.search).get("q") === arguments[0] &&
+      document.querySelectorAll(".acts-row").length === 1;
+  `, [query]));
+  await tap(alboRow);
+  await until("The act found opens", () => run(`
+    return document.querySelector("main dl")?.innerText.includes(arguments[0]);
+  `, [query]));
+  await request(`${session}/back`, "POST", {});
+  await until("Back to the same search", () => run(`
+    return document.querySelector(arguments[0])?.value === arguments[1];
+  `, [alboSearch, query]));
+  console.log("Mobile Chrome 390px: search, open and return from an Albo act with the same result.");
 
   const voucherDay = await cdp("Page.addScriptToEvaluateOnNewDocument", {
-    source: `if (location.pathname.replace(/\\/$/, "") === "/albo") {
+    source: `if (/^\\/(albo|avvisi)\\/?$/.test(location.pathname)) {
       const actualDate = Date;
       const verifiedDay = "2026-12-09T12:00:00+01:00";
       globalThis.Date = class extends actualDate {
@@ -947,18 +1027,17 @@ try {
   });
   const voucher = "#voucher-trasporto-scolastico";
   await request(`${session}/url`, "POST", { url: app + "/albo/" + voucher });
-  await until("A direct Albo service link reaches the voucher heading", () => run(`
+  await until("An old Albo service link reaches the voucher on its new page", () => run(`
     const heading = document.querySelector(arguments[0] + " h2")?.getBoundingClientRect();
     const nav = document.querySelector("header")?.getBoundingClientRect();
     return Boolean(location.hash === arguments[0] && heading && nav && innerWidth === 390 &&
       heading.top >= nav.bottom && heading.bottom < innerHeight / 2 && scrollY > 0);
   `, [voucher]));
-  console.log("Mobile Chrome 390px: a direct Albo voucher link lands on the dated notice below the navigation.");
+  console.log("Mobile Chrome 390px: an old Albo voucher link lands on the dated notice of the Avvisi page.");
   await request(`${session}/url`, "POST", { url: app + "/" });
-  await request(`${session}/url`, "POST", { url: app + "/albo/" });
-  await until("Current Albo and school transport voucher deadline", () => run(`
-    return Boolean(document.querySelector("#albo-comune-rilevazione")) &&
-      document.querySelector("${voucher} time")?.dateTime === "2027-01-29" &&
+  await request(`${session}/url`, "POST", { url: app + "/avvisi/" });
+  await until("School transport voucher deadline", () => run(`
+    return document.querySelector("${voucher} time")?.dateTime === "2027-01-29" &&
       document.querySelector("${voucher}")?.textContent.includes("Gli importi possono diminuire") &&
       [...document.querySelectorAll("${voucher} ul[aria-label='Fasce ISEE e importi massimi'] li")]
         .map(row => row.innerText.trim().replace(/\\s+/g, " ")).join("|") ===
@@ -980,55 +1059,6 @@ try {
   assert.equal(await run(`return document.querySelector('#natale-insieme-proposte a') === document.querySelector('${holidayEvents}')`), true);
   await checkLayout('#natale-insieme-proposte a[href="https://comune.lamezia-terme.cz.it/it/news/2089337"]');
   console.log("Mobile Chrome 390px: Natale Insieme visitor calendar link first, with separate official application link and deadline.");
-  const searchShortcut = 'header a[href="#archivio-corrente-heading"]';
-  await checkLayout(searchShortcut);
-  await tap(searchShortcut);
-  await until("Albo search reached from the page header", () => run(`
-    const heading = document.getElementById("archivio-corrente-heading");
-    const box = document.querySelector('input[aria-label="Cerca atti Albo"]');
-    const headingRect = heading?.getBoundingClientRect();
-    const searchRect = box?.getBoundingClientRect();
-    return location.pathname === "/albo/" && location.hash === "#archivio-corrente-heading" &&
-      document.activeElement === heading && headingRect?.top >= 60 &&
-      searchRect?.top > headingRect.bottom && searchRect.bottom <= innerHeight;
-  `));
-  console.log("Mobile Chrome 390px: header shortcut jumps past service notices to the Albo search and focuses its heading.");
-  const alboSearch = 'input[aria-label="Cerca atti Albo"]';
-  const alboResult = '[aria-label="Risultati Albo"] button[aria-label^="Apri scheda: "]';
-  for (const selector of [alboSearch, '[aria-label="Filtra per settore"]', '[aria-label="Filtra per tipologia"]']) {
-    await checkLayout(selector);
-  }
-  const query = await run(`
-    const results = document.querySelector('[aria-label="Risultati Albo"]');
-    return [...results.querySelectorAll("span")].map(el => el.textContent.trim())
-      .find(line => line.startsWith("Pubbl. "))?.slice(7);
-  `);
-  assert.ok(query, "A public archive result must expose a publication number");
-  const alboField = await request(`${session}/element`, "POST", { using: "css selector", value: alboSearch });
-  await request(`${session}/element/${alboField["element-6066-11e4-a52e-4f735466cecf"]}/value`, "POST", { text: query });
-  await until("Identifiable filtered Albo search result", async () =>
-    new URL(await request(`${session}/url`)).searchParams.get("q") === query &&
-    await has(alboResult));
-  await checkLayout(alboResult);
-  await tap(alboResult);
-  const closeAlboDetails = '[role="dialog"] button';
-  await until("The public Albo details and its 44px return control settle after opening", () => run(`
-    const close = document.querySelector(arguments[0]);
-    const dialog = close?.closest('[role="dialog"]');
-    // Bounding boxes are still scaled while the modal's entrance animation runs.
-    return close?.textContent.trim() === "Torna all’archivio" &&
-      Boolean(new URLSearchParams(location.search).get("atto")) &&
-      dialog.getAnimations().every(animation => animation.playState === "finished");
-  `, [closeAlboDetails]));
-  await checkLayout(closeAlboDetails);
-  await tap(closeAlboDetails);
-  await until("Return to the same filtered Albo result", () => run(`
-    return !document.querySelector('[role="dialog"]') &&
-      document.querySelector(arguments[0])?.value === arguments[1] &&
-      document.activeElement?.matches(arguments[2]);
-  `, [alboSearch, query, alboResult]));
-  console.log("Mobile Chrome 390px: filter, open and return from an Albo act with 44px controls and the same result in focus.");
-
   await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: voucherDay.identifier });
 
   const officesClock = await cdp("Page.addScriptToEvaluateOnNewDocument", {
@@ -1041,7 +1071,9 @@ try {
   });
   const offices = "#orari-uffici-natale-2026";
   try {
-    await request(session + "/url", "POST", { url: app + "/albo/" + offices });
+    // Only the fragment would change: leave the page so that it reloads.
+    await request(session + "/url", "POST", { url: app + "/" });
+    await request(session + "/url", "POST", { url: app + "/avvisi/" + offices });
     await until("Shared office-hours notice below the mobile header", () => run(`
       const card = document.querySelector(arguments[0]);
       const heading = card?.querySelector("h2")?.getBoundingClientRect();
@@ -1052,10 +1084,10 @@ try {
         card.textContent.includes("Comando di Polizia Locale"));
     `, [offices]));
     await checkLayout(offices + ' a[href*="orari-uffici-comunali"]');
-    console.log("Mobile Chrome 390px: direct Albo holiday-hours notice, official link and exception.");
+    console.log("Mobile Chrome 390px: direct holiday-hours notice, official link and exception.");
 
     const aep = "#contributi-attivita-ottobre-2024";
-    await request(session + "/url", "POST", { url: app + "/albo/" + aep });
+    await request(session + "/url", "POST", { url: app + "/avvisi/" + aep });
     await until("Shared business contribution notice below the mobile header", () => run(`
       const card = document.querySelector(arguments[0]);
       const heading = card?.querySelector("h2")?.getBoundingClientRect();
@@ -1079,7 +1111,7 @@ try {
   } finally {
     await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: officesClock.identifier });
   }
-  console.log("Mobile Chrome 390px: voucher on the Albo with deadline, exact ISEE bands, official notice and form, reachable 44px links and no overflow.");
+  console.log("Mobile Chrome 390px: voucher on the Avvisi page with deadline, exact ISEE bands, official notice and form, reachable 44px links and no overflow.");
 
   const rottamazione = "#rottamazione-quinquies";
   async function checkRottamazioneAt(day, visible) {
@@ -1092,11 +1124,10 @@ try {
         };`,
     });
     try {
-      await request(`${session}/url`, "POST", { url: app + "/albo/" });
-      await until("Current Albo and relevant Rottamazione notice state", () => run(`
+      await request(`${session}/url`, "POST", { url: app + "/avvisi/" });
+      await until("Relevant Rottamazione notice state", () => run(`
         const card = document.querySelector("${rottamazione}");
-        return Boolean(document.querySelector("#albo-comune-rilevazione") &&
-          document.querySelector("#voucher-trasporto-scolastico")) && (${visible}
+        return Boolean(document.querySelector("#voucher-trasporto-scolastico")) && (${visible}
           ? card?.querySelector("time")?.dateTime === "2026-12-15" &&
             card.innerText.includes("72 ore") &&
             card.innerText.includes("presa in carico non è la ricevuta") &&
@@ -1160,6 +1191,7 @@ try {
   `));
   console.log("Mobile Chrome 390px: the PNRR search opens from the first screen in one tap, with focus at the filter heading.");
 
+  const afterProjectActs = await onOpenActsDay("/pnrr/");
   for (const [building, doc, notice, publicationDate] of [
     ["C86F24000150006", "290771", "2094442", "2026-12-04"],
     ["C86F24000180006", "290774", "2073407", "2026-11-04"],
@@ -1373,6 +1405,7 @@ try {
   `));
   console.log("Mobile Chrome 390px: San Teodoro lot 5 distinguishes urgent handover, signature, completion and publication of the creditor notice.");
 
+  await afterProjectActs();
   await request(`${session}/url`, "POST", { url: app + "/proposte-civiche?proposta=teatro-costabile-cronoprogramma-vescio-2026" });
   await until("Costabile dated source and lack of an official reopening date", () => run(`
     const link = document.querySelector('a[href="https://trasparenza.cultura.gov.it/archivio96_atti-a-rilevanza-esterna-o-provvedimenti-di-tutela-e-valorizzazione_0_339851_950_1.html"]');
@@ -1421,7 +1454,7 @@ try {
   const searchBox = input;
   const proposalResult = `[role="option"][data-value$="proposta:${proposal}"]`;
   await until("Mobile header search is available on Home", async () =>
-    await has(trigger) && !(await has("#mobile-navigation")));
+    await has(trigger) && await has(bar));
   await checkLayout(trigger);
   await tap(trigger);
   await until("Global search input", () => has(searchBox));
@@ -1501,6 +1534,7 @@ try {
   }
 
   const wasteRegion = 'section[aria-labelledby="opendata-waste-sources"]';
+  const afterTariffAct = await onOpenActsDay("tema=climate-territory");
   await request(session + "/url", "POST", { url: app + "/opendata/?tema=climate-territory" });
   await until("Waste collection calendar is reachable", () => has(wasteRegion + " details summary"));
   const wasteJump = 'a[href="#opendata-waste-calendars"]';
@@ -1569,6 +1603,7 @@ try {
       text.includes("avviso di pagamento del Comune");
   `, [tariTariffs]), true, "TARI 2027 proposal is readable without opening separate benefits");
   console.log("Mobile Chrome 390px: TARI 2027 proposal and official sources are visible.");
+  await afterTariffAct();
 
   // A separate non-emulated session keeps the existing mobile assertions intact.
   // The key climate values must render without opening the methods or panning the chart.
@@ -1720,10 +1755,25 @@ try {
   `));
   console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
 
+  await request(`${session}/url`, "POST", { url: app + "/" });
+  const guide = '.home-registers a[href="/legalita"]';
+  await until("Legalità from the home", () => has(guide));
+  await checkLayout(guide);
+  await tap(guide);
+  await checkSectionCover("legalita");
+  const checks = 'nav[aria-label="Percorsi di verifica"] a[href="/legalita?percorso=riuso"]';
+  await checkLayout(checks);
+  await tap(checks);
+  const step = 'section[aria-labelledby="guide-title"] ol a[href*="percorso=riuso&scheda="]';
+  await until("Legalità opens the reuse checks", () => has(step));
+  await checkLayout(step);
+  console.log("Mobile Chrome 390px: Oggi opens Legalità and a topic leads to the relevant municipal controls.");
+
   await request(`${session}/url`, "POST", { url: app + "/contratti/" });
   const contractSearch = "#contratti-copia-query";
   const contractCopy = 'section[aria-labelledby="contratti-copia-titolo"]';
   await until("Public contract snapshot in the static build", () => has(contractSearch));
+  await checkSectionCover("contratti");
   await checkLayout(contractSearch);
   assert.equal(await run(`
     const copy = document.querySelector(arguments[0]);
@@ -1752,7 +1802,7 @@ try {
   await until("PNRR heading and search", async () =>
     await has(pnrrHeader + " h1") && await has(pnrrHeader + ' a[href="#pnrr-filters"]'));
   const usingOlderOpenCup = await run(`
-    return document.querySelector(arguments[0]).innerText.includes("Il controllo non ha restituito dati più recenti.");
+    return document.querySelector(arguments[0]).innerText.includes("l’ultimo controllo non ha trovato dati più recenti.");
   `, [pnrrHeader]);
   assert.equal(await has(regisLink), usingOlderOpenCup, "Show ReGiS only when OpenCUP uses an earlier acquisition");
   if (usingOlderOpenCup) {

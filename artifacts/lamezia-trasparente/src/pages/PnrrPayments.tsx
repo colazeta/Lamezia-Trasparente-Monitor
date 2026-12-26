@@ -235,9 +235,8 @@ export function PaymentList({
         <PaymentSources />
       </div>
       <p className="funds-caption">
-        Solo schede abbinate a ReGiS · Pagamenti cumulati, inclusi eventuali
-        anticipi. Importi soggetti a verifica. Per la Regione manca il riparto
-        locale.
+        Pagamenti cumulati, anticipi compresi. Importi soggetti a verifica. Per la
+        Regione manca il riparto locale.
       </p>
       {rows.length ? (
         <ul>

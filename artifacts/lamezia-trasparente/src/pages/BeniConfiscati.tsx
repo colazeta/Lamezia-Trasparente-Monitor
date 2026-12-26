@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import {
@@ -56,7 +57,7 @@ const STATUS_BADGE: Record<ConfiscatedAssetStatus, string> = {
 function StatusBadge({ status }: { status: ConfiscatedAssetStatus }) {
   return (
     <Badge
-      variant="outline"
+      variant="status"
       className={`text-[10px] ${STATUS_BADGE[status]}`}
       data-testid={`badge-status-${status}`}
     >
@@ -77,7 +78,7 @@ function SummaryCards() {
       </div>
     );
   }
-  if (!summary) return null;
+  if (!summary || !summary.totale) return null;
 
   const cards = [
     {
@@ -146,45 +147,30 @@ export function BeniConfiscati() {
     return p;
   }, [status, tipologia]);
 
-  const { data: assets, isLoading } = useListConfiscatedAssets(params);
+  const { data: assets, isLoading, isError } = useListConfiscatedAssets(params);
 
+  const filtered = status !== "all" || tipologia !== "all";
   const tipologie = useMemo(
     () => summary?.perTipologia.map((t) => t.tipologia) ?? [],
     [summary],
   );
 
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12">
-      <div className="mb-8 max-w-3xl space-y-3">
-        <div className="flex items-center gap-2 text-brand">
-          <ShieldOff className="h-5 w-5" />
-          <span className="font-mono text-xs uppercase tracking-wider">
-            Legalità e riuso sociale
-          </span>
-        </div>
-        <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
-          Beni confiscati alle mafie
-        </h1>
-        <p className="text-muted-foreground">
-          Un censimento progressivo dei beni immobili sequestrati e confiscati
-          alla criminalità organizzata sul territorio di Lamezia Terme. Le
-          schede separano ciò che è documentato, ciò che resta da verificare e
-          ciò che può essere pubblicato come posizione cartografica.
-        </p>
-        <CivicMonitorReturn percorso="riuso" context="Le schede sui beni confiscati alimentano la memoria civica del Monitor e possono collegarsi ad atti, requisiti di legalità e fonti pubbliche." />
-      </div>
+    <div className="civic-wrap pb-12">
+      <SectionCover section="beni" title="Beni confiscati alle mafie">
+        <p>Immobili sequestrati e confiscati alla criminalità organizzata. Censimento in corso.</p>
+      </SectionCover>
+      <CivicMonitorReturn percorso="riuso" />
 
       <DocumentedConfiscatedAssetsRegistry />
 
       <div className="mb-5 max-w-3xl space-y-2">
         <h2 className="font-display text-2xl font-bold tracking-tight">
-          Layer cartografico verificato
+          Sulla mappa
         </h2>
         <p className="text-sm leading-6 text-muted-foreground">
-          La mappa e i conteggi sottostanti includono soltanto record con una
-          localizzazione puntuale ammessa dalla politica di pubblicazione. Le
-          schede documentali prive di coordinate verificate restano visibili
-          sopra, ma non diventano punti stimati.
+          Solo i beni con una posizione verificata. Gli altri sono nelle schede qui
+          sopra.
         </p>
       </div>
 
@@ -211,9 +197,10 @@ export function BeniConfiscati() {
         </Card>
       ) : null}
 
-      <div className="mb-6 flex flex-wrap gap-3">
+      {(filtered || !!summary?.totale || !!assets?.length) && (
+      <div className="mb-6 flex flex-wrap items-center gap-3">
         <Select value={status} onValueChange={setStatus}>
-          <SelectTrigger className="w-[200px]" data-testid="filter-status">
+          <SelectTrigger aria-label="Stato" className="w-[200px]" data-testid="filter-status">
             <SelectValue placeholder="Stato" />
           </SelectTrigger>
           <SelectContent>
@@ -226,7 +213,7 @@ export function BeniConfiscati() {
         </Select>
 
         <Select value={tipologia} onValueChange={setTipologia}>
-          <SelectTrigger className="w-[220px]" data-testid="filter-tipologia">
+          <SelectTrigger aria-label="Tipologia" className="w-[220px]" data-testid="filter-tipologia">
             <SelectValue placeholder="Tipologia" />
           </SelectTrigger>
           <SelectContent>
@@ -238,9 +225,21 @@ export function BeniConfiscati() {
             ))}
           </SelectContent>
         </Select>
+        {filtered && (
+          <button
+            type="button"
+            className="min-h-11 text-sm font-semibold text-primary hover:underline"
+            onClick={() => { setStatus("all"); setTipologia("all"); }}
+          >
+            Azzera filtri
+          </button>
+        )}
       </div>
+      )}
 
-      {isLoading ? (
+      {isError ? (
+        <p role="status">Mappa temporaneamente indisponibile. Le schede documentate restano consultabili.</p>
+      ) : isLoading ? (
         <div className="grid gap-4 md:grid-cols-2">
           {Array.from({ length: 4 }).map((_, i) => (
             <Skeleton key={i} className="h-44 w-full" />
@@ -252,6 +251,8 @@ export function BeniConfiscati() {
             <AssetCard key={a.id} asset={a} />
           ))}
         </div>
+      ) : !filtered ? (
+        <p role="status">Nessuna posizione puntuale supera ancora i criteri di pubblicazione.</p>
       ) : (
         <Empty>
           <EmptyHeader>
@@ -260,9 +261,7 @@ export function BeniConfiscati() {
             </EmptyMedia>
             <EmptyTitle>Nessun bene trovato</EmptyTitle>
             <EmptyDescription>
-              {status === "all" && tipologia === "all"
-                ? "Nessuna posizione puntuale supera ancora i criteri di pubblicazione. Le schede documentali restano consultabili nella sezione precedente."
-                : "Non ci sono beni confiscati che corrispondono ai filtri selezionati."}
+              Non ci sono beni confiscati che corrispondono ai filtri selezionati.
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

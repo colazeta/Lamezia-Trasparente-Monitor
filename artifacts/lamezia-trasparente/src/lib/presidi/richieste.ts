@@ -95,6 +95,18 @@ const tracce = new Map<string, Traccia>([
     },
   ],
   [
+    "URB-03",
+    {
+      titolo: "Convenzione e cessione delle aree",
+      documento:
+        "Convenzione eventualmente stipulata in attuazione della delibera di Giunta n. 216 del 24 agosto 2026, planimetria definitiva e atto di cessione se esistente",
+      periodo: "Dal 24 agosto 2026 alla data della richiesta",
+      ufficio: "Settore Governo del territorio",
+      dettagli:
+        "Limitatamente alle superfici e agli obblighi di cessione al Comune, con esclusione dei dati personali e delle parti riservate.",
+    },
+  ],
+  [
     "CONF-01",
     {
       titolo: "Elenco dei beni confiscati trasferiti",
@@ -140,6 +152,18 @@ const tracce = new Map<string, Traccia>([
       ufficio: "Ufficio partecipate",
       dettagli:
         "Si richiede il documento di attuazione nelle parti accessibili, escludendo dati personali e informazioni societarie riservate.",
+    },
+  ],
+  [
+    "SPL-03",
+    {
+      titolo: "Seguito della ricognizione sui servizi cimiteriali",
+      documento:
+        "Eventuali atti di indirizzo, piani di intervento e verifiche sugli esiti relativi alle carenze indicate nella ricognizione allegata alla delibera consiliare n. 169 del 31 dicembre 2024",
+      periodo: "Dal 1° gennaio 2025 alla data della richiesta",
+      ufficio: "Ufficio competente per i servizi cimiteriali",
+      dettagli:
+        "Limitatamente agli atti già formati su obiettivi, tempi e risultati, escluse informazioni individuali, dati personali e parti riservate.",
     },
   ],
   [

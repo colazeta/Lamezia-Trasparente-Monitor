@@ -15,7 +15,7 @@
     "dataset_title": "Comune di Lamezia Terme - Famiglie per Numero Figli",
     "resource_id": "c29d86df-a1ad-48f7-a702-1c74abcf2946",
     "resource_name": "Comune di Lamezia Terme - Famiglie per Numero Figli csv",
-    "resource_hash": "82e5fe5b5701c1ab722073ca6f6e66ac",
+    "resource_hash": "a970ee86d061143f9bc4f8d456bb337a",
     "holder_name": "Comune di Lamezia Terme",
     "holder_identifier": "c_m208",
     "publisher_name": "Comune di Lamezia Terme",
@@ -25,14 +25,14 @@
     "license_type": "https://w3id.org/italia/controlled-vocabulary/licences/A21_CCBY40",
     "frequency": "WEEKLY",
     "metadata_created": "2025-03-05T07:40:17.538Z",
-    "metadata_modified": "2026-12-14T10:46:30.720Z",
-    "resource_last_modified": "2026-12-13T17:08:31.000Z",
-    "generated_at": "2026-12-15T01:23:23.305Z",
+    "metadata_modified": "2026-12-22T10:38:00.575Z",
+    "resource_last_modified": "2026-12-21T17:11:33.000Z",
+    "generated_at": "2026-12-22T13:52:23.719Z",
     "rows": 6,
-    "total_families_with_children": 13326,
-    "one_child_families": 6747,
-    "two_children_families": 5218,
-    "three_or_more_children_families": 1361,
+    "total_families_with_children": 13318,
+    "one_child_families": 6746,
+    "two_children_families": 5215,
+    "three_or_more_children_families": 1357,
     "update_policy": "Aggiornamento settimanale dal Portale OpenData del Comune di Lamezia Terme quando la risorsa CSV pubblica cambia.",
     "caveat": "Distribuzione aggregata pubblicata dal portale comunale. Il CSV non espone l'anno di riferimento e non include esplicitamente le famiglie senza figli; la scheda rappresenta la risorsa corrente acquisita."
   },
@@ -43,5 +43,5 @@
     "share_of_total",
     "cumulative_families"
   ],
-  "family_children_rows": "1|1|6747|0.5063|6747\n2|2|5218|0.3916|11965\n3|3|1146|0.086|13111\n4|4|173|0.013|13284\n5|5|27|0.002|13311\n6 o piu|6|15|0.0011|13326"
+  "family_children_rows": "1|1|6746|0.5065|6746\n2|2|5215|0.3916|11961\n3|3|1142|0.0857|13103\n4|4|173|0.013|13276\n5|5|27|0.002|13303\n6 o piu|6|15|0.0011|13318"
 }

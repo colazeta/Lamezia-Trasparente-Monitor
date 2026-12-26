@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type Ref } from "react";
 import { useLocation, useSearch } from "wouter";
 import {
   ArrowRight,
@@ -56,6 +56,9 @@ import {
   type Item,
 } from "@/lib/vocabolario";
 import { poems } from "@/data/poesie";
+import { periodOfWord } from "@/data/tracce";
+import { SaveButton } from "@/components/favorites/SaveButton";
+import { favoriteKeyOf } from "@/lib/favoriteItems";
 import panorama from "@/assets/vocabolario.webp";
 import "./vocabolario.css";
 
@@ -144,7 +147,10 @@ function ReadingShelf({ open }: { open: Open }) {
 
 function WordCard({ entry, open }: { entry: Entry; open: Open }) {
   const texts = textsFor(entry.id);
-  const relatedPoems = poems.filter((poem) => !poem.dictionary && poem.words.includes(entry.id));
+  const layer = periodOfWord(entry.id);
+  const relatedPoems = poems.filter((poem) =>
+    (poem.dictionary ? poem.comparisons : poem.words)?.includes(entry.id),
+  );
   const parallels = parallelsFor(entry.id);
   const related = entry.compare ? wordById.get(entry.compare) : undefined;
   const senses = entries.filter(
@@ -260,6 +266,11 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
             significato.
           </p>
         )}
+        {layer && (
+          <a className="voc-cite" href={"/tracce/#" + layer.id}>
+            Tracce del Lametino · {layer.name} →
+          </a>
+        )}
       </section>
       {texts.length > 0 && (
         <section>
@@ -269,7 +280,8 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
               <button className="voc-cross" onClick={() => open(t)}>
                 <span>
                   <small>{readingLabel(t)}</small>
-                  <b>{t.title}</b>
+                  <b>{t.saying ? t.excerpt : t.title}</b>
+                  {t.saying && <small>{t.title}</small>}
                 </span>
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
@@ -347,30 +359,16 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
 function TextCard({
   reading,
   open,
-  proverbs,
 }: {
   reading: Reading;
   open: Open;
-  proverbs: boolean;
 }) {
   return (
     <>
-      {proverbs ? (
+      {reading.saying ? (
         <div className="voc-saying">
-          <h2>{reading.excerpt ? <>«{reading.excerpt}»</> : reading.title}</h2>
-          {reading.excerpt ? (
-            <p>{reading.title}</p>
-          ) : (
-            <a
-              className="voc-cite"
-              href={sourceUrl(reading)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Sintesi · Leggi il dialetto nella fonte{" "}
-              <ArrowUpRight size={15} aria-hidden />
-            </a>
-          )}
+          <h2>«{reading.excerpt}»</h2>
+          <p lang="it">{reading.saying.translation}</p>
         </div>
       ) : (
         <div className="voc-reading-heading">
@@ -395,12 +393,12 @@ function TextCard({
           Le poesie del Lametino <ArrowRight size={16} aria-hidden />
         </a>
       )}
-      {!proverbs && reading.excerpt && (
+      {!reading.saying && reading.excerpt && (
         <blockquote>«{reading.excerpt}»</blockquote>
       )}
 
       <p className="voc-prose">{reading.meaning}</p>
-      {proverbs && reading.saying && (
+      {reading.saying && (
         <div className="voc-example">
           <h3>
             Quando si dice? <small>Esempio</small>
@@ -445,7 +443,7 @@ function TextCard({
       </section>
       <section>
         <h3>Leggi nella fonte</h3>
-        {proverbs && <p className="voc-byline">{reading.byline}</p>}
+        {reading.saying && <p className="voc-byline">{reading.byline}</p>}
         <Citation cite={reading} full />
       </section>
     </>
@@ -474,14 +472,19 @@ function saveProposal(event: FormEvent<HTMLFormElement>) {
   window.setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-function Proposal({ proverbs }: { proverbs: boolean }) {
+function Proposal({ proverbs, eufemia, dialogRef, onOpen }: {
+  proverbs: boolean;
+  eufemia: boolean;
+  dialogRef: Ref<HTMLDialogElement>;
+  onOpen: () => void;
+}) {
   const title = proverbs ? "Proponi un detto" : "Proponi una voce";
-  const ref = useRef<HTMLDialogElement>(null);
+
   return (
     <>
       <button
         className="voc-propose"
-        onClick={() => ref.current?.showModal()}
+        onClick={onOpen}
         aria-label={title}
         title={title}
       >
@@ -493,10 +496,10 @@ function Proposal({ proverbs }: { proverbs: boolean }) {
           </span>
         </span>
       </button>
-      <dialog ref={ref} aria-labelledby="voc-propose">
+      <dialog ref={dialogRef} aria-labelledby="voc-propose">
         <div className="voc-bar">
           <h2 id="voc-propose">{title}</h2>
-          <button aria-label="Chiudi" onClick={() => ref.current?.close()}>
+          <button aria-label="Chiudi" onClick={(e) => e.currentTarget.closest("dialog")?.close()}>
             <X size={20} aria-hidden="true" />
           </button>
         </div>
@@ -504,24 +507,47 @@ function Proposal({ proverbs }: { proverbs: boolean }) {
           Prepara una scheda da conservare o inviare alla redazione. Evita nomi
           di privati e testi integrali.
         </p>
-        <form onSubmit={saveProposal}>
+        <form key={proverbs ? "detto" : "voce"} onSubmit={saveProposal}>
           <label>
             {proverbs ? "Come si dice a casa tua?" : "Parola o espressione"}
-            <input required name="Forma dialettale" maxLength={140} />
+            <input required name="Forma dialettale" maxLength={proverbs ? 320 : 140} />
           </label>
           <label>
             Altre grafie, se le conosci
             <input name="Varianti grafiche" maxLength={180} />
           </label>
-          <label>
-            Luogo d’uso
-            <input
-              required
-              name="Luogo"
-              placeholder="Centro, rione o frazione"
-              maxLength={120}
-            />
-          </label>
+          {eufemia ? (
+            <label>
+              Dove hai sentito il detto?
+              <select name="Luogo" required defaultValue="">
+                <option value="" disabled>Scegli il luogo d’uso</option>
+                <option>Sant’Eufemia Vetere</option>
+                <option>Sant’Eufemia Lamezia · centro ferroviario</option>
+                <option>Sant’Eufemia · zona da precisare</option>
+              </select>
+            </label>
+          ) : (
+            <label>
+              Luogo d’uso
+              <input
+                required
+                name="Luogo"
+                placeholder="Centro, rione o frazione"
+                maxLength={120}
+              />
+            </label>
+          )}
+          {proverbs && (
+            <label>
+              Come hai recuperato la frase?
+              <select name="Tipo di testimonianza" required defaultValue="">
+                <option value="" disabled>Scegli una modalità</option>
+                <option>Ricordo spontaneo</option>
+                <option>Ricordo dopo un suggerimento</option>
+                <option>Testo scritto o registrazione</option>
+              </select>
+            </label>
+          )}
           <label>
             Significato in italiano
             <input required name="Significato" maxLength={220} />
@@ -540,19 +566,19 @@ function Proposal({ proverbs }: { proverbs: boolean }) {
             />
           </label>
           <label>
-            Etimo, solo se hai una fonte
-            <input name="Origine proposta e riferimento" maxLength={250} />
+            {proverbs ? "Parole incerte o particolari della pronuncia" : "Etimo, solo se hai una fonte"}
+            <input name={proverbs ? "Dubbi e pronuncia" : "Origine proposta e riferimento"} maxLength={250} />
           </label>
           <button className="voc-outline" type="submit">
             <Download size={16} aria-hidden="true" /> Scarica la scheda
           </button>
           <p>
-            Il modulo crea un file sul tuo dispositivo. Per proporre la voce,
-            copia il contenuto nel messaggio ai{" "}
+            Il file resta sul tuo dispositivo. Per proporre la voce, copialo nel
+            messaggio ai{" "}
             <a href="/contatti" target="_blank" rel="noopener noreferrer">
               contatti del progetto
             </a>
-            . La proposta resta da verificare.
+            .
           </p>
         </form>
       </dialog>
@@ -589,7 +615,7 @@ function CopyLink({ item, proverbs }: { item: Item; proverbs: boolean }) {
         ) : (
           <Link2 size={15} aria-hidden="true" />
         )}
-        {status === "copied" ? "Link copiato" : "Copia link"}
+        <span>{status === "copied" ? "Link copiato" : "Copia link"}</span>
       </button>
       {status === "manual" && (
         <input
@@ -623,7 +649,12 @@ export function Vocabolario() {
     unavailable,
   } = dictionaryView(params);
   const position = results.findIndex((r) => r.item === selected);
+  const pageSize = 40;
+  const pageStart = Math.floor(Math.max(0, position) / pageSize) * pageSize;
+  const pageEnd = Math.min(pageStart + pageSize, results.length);
   const [showIndex, setShowIndex] = useState(false);
+  const proposal = useRef<HTMLDialogElement>(null);
+  const openProposal = () => proposal.current?.showModal();
   const method = useRef<HTMLDetailsElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const card = useRef<HTMLElement>(null);
@@ -672,6 +703,17 @@ export function Vocabolario() {
         card.current?.scrollIntoView?.({ block: "start" });
     });
   }
+  function jumpTo(start: number) {
+    const item = results[start]?.item;
+    if (!item) return;
+    const next = new URLSearchParams(params);
+    next.set(itemKey(item), item.id);
+    go(next);
+    if (index.current) index.current.scrollTop = 0;
+    requestAnimationFrame(() =>
+      index.current?.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus(),
+    );
+  }
   function surprise() {
     // Draw from the current results, excluding the open page.
     const offset = 1 + Math.floor(Math.random() * (results.length - 1));
@@ -718,6 +760,9 @@ export function Vocabolario() {
                 </p>
               </>
             )}
+            <a className="voc-cite" href="/grammatica/">
+              Manuale di grammatica <ArrowRight size={16} aria-hidden />
+            </a>
           </div>
           <img
             src={panorama}
@@ -749,7 +794,12 @@ export function Vocabolario() {
               <span>{Object.keys(sources).length}</span>
             </button>
           </div>
-          <Proposal proverbs={proverbs} />
+          <Proposal
+            proverbs={proverbs}
+            eufemia={proverbs && area === "eufemia"}
+            dialogRef={proposal}
+            onOpen={openProposal}
+          />
         </div>
         <div className="voc-tools">
           <label className="voc-search">
@@ -904,7 +954,13 @@ export function Vocabolario() {
                 data-open={showIndex}
                 ref={index}
               >
-                {results.map(({ item, label, sub }) => (
+                {pageStart > 0 && (
+                  <button type="button" onClick={() => jumpTo(pageStart - pageSize)}>
+                    <span>← Precedenti</span>
+                    <small>{pageStart - pageSize + 1}–{pageStart}</small>
+                  </button>
+                )}
+                {results.slice(pageStart, pageEnd).map(({ item, label, sub }) => (
                   <button
                     key={item.id}
                     aria-current={item === selected}
@@ -915,6 +971,12 @@ export function Vocabolario() {
                     {item === selected && <ArrowRight size={17} aria-hidden />}
                   </button>
                 ))}
+                {pageEnd < results.length && (
+                  <button type="button" onClick={() => jumpTo(pageEnd)}>
+                    <span>Successivi →</span>
+                    <small>{pageEnd + 1}–{Math.min(pageEnd + pageSize, results.length)}</small>
+                  </button>
+                )}
               </div>
             </div>
             <article
@@ -929,6 +991,7 @@ export function Vocabolario() {
                     ? readingLabel(selected)
                     : selected.category}
                 </p>
+                <SaveButton item={favoriteKeyOf(selected)} />
                 <CopyLink
                   key={selected.id + String(proverbs)}
                   item={selected}
@@ -955,7 +1018,7 @@ export function Vocabolario() {
                 </div>
               </div>
               {"genre" in selected ? (
-                <TextCard reading={selected} open={open} proverbs={proverbs} />
+                <TextCard reading={selected} open={open} />
               ) : (
                 <WordCard entry={selected} open={open} />
               )}
@@ -963,19 +1026,32 @@ export function Vocabolario() {
           </div>
         ) : (
           <div className="voc-empty">
-            {area === "eufemia" ? (
+            {area === "eufemia" && proverbs && !query && !topic && !sayings.some((t) => t.area === "eufemia") ? (
+              <>
+                <h2>Ti ricordi un proverbio di Sant’Eufemia?</h2>
+                <p role="status">
+                  Cerchiamo la prima testimonianza in dialetto. A Vetere, cosa si
+                  diceva durante la raccolta? In zona stazione, quale frase si
+                  ripeteva fra un turno e l’altro?
+                </p>
+                <p>
+                  Scrivila come l’hai sentita e racconta in quale occasione.
+                  Anche una parola incerta si può segnalare.
+                </p>
+                <button className="voc-outline" onClick={openProposal}>
+                  <PenLine size={16} aria-hidden="true" /> Ricorda un detto
+                </button>
+              </>
+            ) : area === "eufemia" && !proverbs ? (
               <>
                 <h2>Le voci di Sant’Eufemia</h2>
                 <p role="status">
                   La raccolta non contiene ancora {texts ? "testi" : "parole"}{" "}
-                  di cui si possa documentare l’uso specifico a Sant’Eufemia. Il
-                  nome del luogo compare nelle fonti, ma da solo non identifica
-                  la parlata.
+                  di cui si possa documentare l’uso specifico a Sant’Eufemia.
                 </p>
                 <p>
-                  Nodari segnala un tratto di pronuncia locale per la doppia l
-                  latina. Per attribuire una singola parola cerchiamo esempi con
-                  il luogo d’uso, il periodo e una fonte.
+                  Nodari segnala una pronuncia locale della doppia l latina. Cerchiamo
+                  esempi con luogo, periodo e fonte.
                 </p>
                 <Citation
                   cite={{
@@ -1042,8 +1118,8 @@ export function Vocabolario() {
           </p>
           <p>
             Nei proverbi e nei modi di dire le frasi tra caporali seguono la
-            grafia della fonte. Le schede con la sola sintesi rimandano al testo
-            originale. Gli esempi d’uso sono scritti dalla redazione.
+            grafia della fonte. Traduzioni, spiegazioni ed esempi d’uso sono
+            della redazione.
           </p>
           <ul className="voc-biblio">
             {Object.entries(sources).map(([id, s]) => (

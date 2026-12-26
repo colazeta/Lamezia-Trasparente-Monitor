@@ -1,32 +1,8 @@
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-  within,
-} from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { Publication } from "@workspace/api-client-react";
 
-const apiState = vi.hoisted(() => ({
-  data: [] as Publication[],
-  isLoading: false,
-  isError: false,
-}));
-
-vi.mock("@/hooks/useCanonicalCivicSnapshot", async () => {
-  const retained = (
-    await import("../../../../data/public/canonical/civic-snapshot.json")
-  ).default;
-  return {
-    useCanonicalCivicSnapshot: () => ({
-      snapshot: retained,
-      unavailable: apiState.isError,
-    }),
-  };
-});
-
+import vocabulary from "../../../../data/public/albo/registro-voci.json";
+import { ALBO_RECORDS } from "@/lib/alboRegister";
 import { delibereRecenti } from "@/data/delibereRecenti";
 import {
   DELIBERE_ARCHIVE_ITEMS,
@@ -35,19 +11,16 @@ import {
 } from "@/data/delibereArchive";
 import {
   ALL_DELIBERE_THEMES,
+  NO_SUBJECT,
   DEFAULT_DELIBERA_FILTERS,
   UNCLASSIFIED_DELIBERE_THEME,
   apiDeliberaNumber,
-  deliberaDocumentSummary,
-  deliberaOrganCounts,
   deliberaThemeOptions,
   filterDelibere,
   mergeDelibere,
-  paginateDelibere,
   parseDeliberaReaderState,
   updateDeliberaReaderSearch,
 } from "@/lib/delibereView";
-import { Delibere } from "@/pages/Delibere";
 
 it("adds verified Costabile Futuro context to the existing Giunta 307 without duplicating its act", () => {
   const matching = delibereRecenti.filter((item) => item.publicationNumber === "2026/4107");
@@ -236,13 +209,6 @@ function archiveItem(
   };
 }
 
-beforeEach(() => {
-  apiState.data = [];
-  apiState.isLoading = false;
-  apiState.isError = false;
-  window.history.replaceState({}, "", "/delibere");
-});
-
 describe("archivio pubblico delle delibere", () => {
   it("mantiene coerente l'archivio cumulativo, standardizzato e public-safe", () => {
     expect(DELIBERE_ARCHIVE_SUMMARY.counts).toMatchObject({
@@ -392,10 +358,7 @@ describe("archivio pubblico delle delibere", () => {
       attachments: [],
       publicVisibility: "publishable_with_minimisation",
     });
-    expect(deliberaDocumentSummary(item!)).toMatchObject({
-      status: "not_archived",
-      count: 0,
-    });
+    expect(item!.archivedDocumentPath).toBeNull();
   });
 
   it("espone soltanto allegati API attestati con destinazioni sicure", () => {
@@ -437,10 +400,6 @@ describe("archivio pubblico delle delibere", () => {
     expect(item.attachments.map((attachment) => attachment.name)).toEqual([
       "atto-attestato.pdf",
     ]);
-    expect(deliberaDocumentSummary(item)).toMatchObject({
-      status: "available",
-      count: 1,
-    });
   });
 
   it("filtra per organo, testo, tema, anno e intervallo con conteggi coerenti", () => {
@@ -506,12 +465,6 @@ describe("archivio pubblico delle delibere", () => {
         dateTo: "2025-12-31",
       }),
     ).toHaveLength(1);
-    expect(
-      deliberaOrganCounts(merged, {
-        ...DEFAULT_DELIBERA_FILTERS,
-        theme: "ambiente_energia",
-      }),
-    ).toEqual({ all: 1, giunta: 0, consiglio: 1, altro: 0 });
     expect(deliberaThemeOptions(merged)).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ id: "ambiente_energia", count: 1 }),
@@ -560,7 +513,6 @@ describe("archivio pubblico delle delibere", () => {
       year: "",
       dateFrom: "2026-01-01",
       dateTo: "2026-06-30",
-      page: 3,
     });
 
     expect(parseDeliberaReaderState(encoded)).toEqual({
@@ -570,97 +522,20 @@ describe("archivio pubblico delle delibere", () => {
       year: "",
       dateFrom: "2026-01-01",
       dateTo: "2026-06-30",
-      page: 3,
     });
     expect(
       parseDeliberaReaderState(
-        "?organo=sconosciuto&tema=%3Cscript%3E&dal=2026-02-31&pagina=-2",
+        "?organo=sconosciuto&tema=%3Cscript%3E&dal=2026-02-31",
       ),
     ).toMatchObject({
       organ: "all",
       theme: ALL_DELIBERE_THEMES,
       dateFrom: "",
-      page: 1,
     });
     expect(parseDeliberaReaderState("?anno=2026").year).toBe("2026");
     expect(
       parseDeliberaReaderState("?dal=2026-06-30&al=2026-01-01"),
     ).toMatchObject({ dateFrom: "", dateTo: "" });
-  });
-
-  it("pagina in blocchi stabili senza perdere o duplicare risultati", () => {
-    const items = Array.from(
-      { length: 45 },
-      (_, index) =>
-        mergeDelibere(
-          [
-            archiveItem({
-              id: `albo-2026-${index + 1}`,
-              publication_number: `2026/${index + 1}`,
-            }),
-          ],
-          [],
-        )[0]!,
-    );
-    const first = paginateDelibere(items, 1, 20);
-    const second = paginateDelibere(items, 2, 20);
-    const third = paginateDelibere(items, 3, 20);
-
-    expect([
-      first.items.length,
-      second.items.length,
-      third.items.length,
-    ]).toEqual([20, 20, 5]);
-    expect(
-      new Set(
-        [...first.items, ...second.items, ...third.items].map(
-          (item) => item.publicId,
-        ),
-      ).size,
-    ).toBe(45);
-    expect(paginateDelibere(items, 99, 20).currentPage).toBe(3);
-  });
-
-  it("rimanda all’avviso comunale sui due portali senza nascondere l’Albo ufficiale", () => {
-    render(<Delibere />);
-
-    const coverage = screen.getByRole("region", { name: "Copertura dell'archivio" });
-    expect(within(coverage).getByRole("link", { name: "Albo ufficiale" })).toBeVisible();
-    expect(within(coverage).getByRole("link", { name: "Dove cercare sui portali del Comune" }))
-      .toHaveAttribute("href", "https://www.comune.lamezia-terme.cz.it/it/page/amministrazione-trasparente");
-    expect(within(coverage).getByText(/Comune rimanda alla piattaforma precedente/)).toBeVisible();
-  });
-
-  it("mostra subito il fallback statico e sposta il focus dopo la paginazione", async () => {
-    render(<Delibere />);
-
-    expect(
-      screen.getByRole("heading", { name: "Archivio delle delibere" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        `${mergeDelibere(DELIBERE_ARCHIVE_ITEMS, [], delibereRecenti).length} delibere`,
-      ),
-    ).toBeInTheDocument();
-    expect(screen.getAllByTestId("delibera-card")).toHaveLength(
-      Math.min(PAGE_SIZE_FOR_TEST, DELIBERE_ARCHIVE_ITEMS.length),
-    );
-
-    if (DELIBERE_ARCHIVE_ITEMS.length > PAGE_SIZE_FOR_TEST) {
-      fireEvent.click(screen.getByRole("button", { name: /Successiva/i }));
-      await waitFor(() =>
-        expect(new URLSearchParams(window.location.search).get("pagina")).toBe(
-          "2",
-        ),
-      );
-      expect(screen.getAllByTestId("delibera-card")).toHaveLength(
-        Math.min(
-          PAGE_SIZE_FOR_TEST,
-          DELIBERE_ARCHIVE_ITEMS.length - PAGE_SIZE_FOR_TEST,
-        ),
-      );
-      expect(screen.getByRole("heading", { name: "Risultati" })).toHaveFocus();
-    }
   });
 
   it("integra il nuovo Albo, distingue i richiami e protegge le copie storiche", () => {
@@ -703,284 +578,29 @@ describe("archivio pubblico delle delibere", () => {
     expect(mergeDelibere([], [], [duplicate, ...initial])).toEqual(initial);
   });
 
-  it("distingue il registro dei provvedimenti dall’Albo e dalle citazioni", () => {
-    window.history.replaceState(
-      {},
-      "",
-      "/delibere?fonte=trasparenza&organo=consiglio&dal=2026-11-03&al=2026-11-03",
+  it("ha ogni delibera vista all’Albo, con l’argomento quando manca una sintesi", () => {
+    const all = mergeDelibere(DELIBERE_ARCHIVE_ITEMS, [], delibereRecenti);
+    const known = new Set(
+      all.map((r) => [r.organ, r.actNumber, r.actDate?.slice(0, 4)].join("/")),
     );
-    render(<Delibere />);
-    const rows = screen.getAllByTestId("delibera-card");
-    expect(rows).toHaveLength(5);
-    expect(
-      screen.getByText(
-        "Approvazione del piano di riequilibrio finanziario pluriennale",
-      ),
-    ).toBeInTheDocument();
-    for (const row of rows) {
-      expect(row).toHaveTextContent("Nel registro dal 27 nov 2026");
-      expect(row).toHaveTextContent("Registro ufficiale");
-      expect(row).not.toHaveTextContent(/Pubbl\.|Citata in un altro atto/);
-    }
-  });
-
-  it("filtra le citazioni del Consiglio per fonte e data, senza inventare pubblicazioni", () => {
-    window.history.replaceState(
-      {},
-      "",
-      "/delibere?fonte=citazioni&organo=consiglio",
-    );
-    render(<Delibere />);
-    expect(
-      screen.getByRole("combobox", { name: "Filtra per fonte" }),
-    ).toHaveValue("citazioni");
-    expect(
-      screen.getByText("Approvazione del bilancio consolidato 2025"),
-    ).toBeInTheDocument();
-    for (const row of screen.getAllByTestId("delibera-card")) {
-      expect(row).toHaveTextContent("Citata in un altro atto");
-      expect(row).toHaveTextContent("Documento che la cita");
-      expect(row).not.toHaveTextContent(
-        /Pubbl\.|Inizio pubblicazione|PDF archiviato/,
+    const albo = ALBO_RECORDS.filter((r) => r.act && /^delibera-/.test(r.kind));
+    expect(albo.length).toBeGreaterThan(100);
+    for (const { kind, act } of albo)
+      expect(known).toContain(
+        [kind.slice(9), act!.number, act!.date.slice(0, 4)].join("/"),
       );
-    }
-    fireEvent.change(screen.getByRole("combobox", { name: "Mese" }), {
-      target: { value: "2026-11" },
+    expect(all.find((r) => r.publicId === "albo-2026-4287")).toMatchObject({
+      actNumber: "327",
+      subject:
+        "Canile comunale: scelta la gestione in house della Lamezia Multiservizi",
+      themeId: "ambiente_energia",
+      publicVisibility: "publishable_with_minimisation",
     });
-    expect(new URLSearchParams(location.search).get("fonte")).toBe("citazioni");
-    fireEvent.click(screen.getByRole("button", { name: /Azzera filtri/ }));
-    expect(location.search).toBe("");
+    // Senza una sintesi controllata resta l’argomento, mai l’oggetto ufficiale.
+    const topics = new Set(vocabulary.argomenti.map(({ nome }) => nome));
+    for (const r of delibereRecenti)
+      if (r.origin === "jcitygov" && r.publicVisibility === "metadata_only")
+        expect(r.subject === NO_SUBJECT || topics.has(r.subject)).toBe(true);
   });
 
-  it("mostra l’atto e la data di pubblicazione separati e disattiva il link scaduto", () => {
-    window.history.replaceState({}, "", "/delibere?fonte=albo&q=2026%2F4059");
-    vi.useFakeTimers({ toFake: ["Date"] });
-    try {
-      vi.setSystemTime(new Date("2026-12-26T22:59:00Z"));
-      const page = render(<Delibere />);
-      const card = screen.getByTestId("delibera-card");
-      expect(card).toHaveTextContent("Delibera n. 306");
-      expect(card).toHaveTextContent("Inizio pubblicazione 11 dic 2026");
-      const atlas = "/temi?rif=delibera%3Aalbo-2026-4059";
-      expect(card.querySelector('a[href^="https:"]')).toHaveAttribute(
-        "href",
-        expect.stringMatching(/display\/292298$/),
-      );
-      expect(card.querySelector('a[href^="/temi?"]')).toHaveAttribute("href", atlas);
-      vi.setSystemTime(new Date("2026-12-26T23:00:00Z"));
-      page.rerender(<Delibere />);
-      expect(card).toHaveTextContent("Pubblicazione conclusa");
-      // The public reference remains available. The expired official link does not.
-      expect(card.querySelectorAll("a")).toHaveLength(1);
-      expect(card.querySelector("a")).toHaveAttribute("href", atlas);
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
-  it("sincronizza ricerca, reset e navigazione indietro/avanti con l'URL", async () => {
-    const publicationNumber = DELIBERE_ARCHIVE_ITEMS.find(
-      (item) => item.publication_number,
-    )?.publication_number;
-    if (!publicationNumber)
-      throw new Error("Fixture senza numero pubblicazione");
-    render(<Delibere />);
-
-    fireEvent.change(
-      screen.getByPlaceholderText("Titolo, numero o parola chiave…"),
-      { target: { value: publicationNumber } },
-    );
-    await waitFor(() =>
-      expect(new URLSearchParams(window.location.search).get("q")).toBe(
-        publicationNumber,
-      ),
-    );
-    expect(
-      screen.getByRole("group", { name: "Filtri attivi" }),
-    ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: /Azzera filtri/i }));
-    expect(new URLSearchParams(window.location.search).get("q")).toBeNull();
-    expect(
-      screen.getByPlaceholderText("Titolo, numero o parola chiave…"),
-    ).toHaveFocus();
-
-    fireEvent.click(screen.getByRole("button", { name: /Giunta \(/i }));
-    await waitFor(() =>
-      expect(new URLSearchParams(window.location.search).get("organo")).toBe(
-        "giunta",
-      ),
-    );
-    fireEvent.click(screen.getByRole("button", { name: /Consiglio \(/i }));
-    await waitFor(() =>
-      expect(new URLSearchParams(window.location.search).get("organo")).toBe(
-        "consiglio",
-      ),
-    );
-
-    await act(async () => window.history.back());
-    await waitFor(() =>
-      expect(new URLSearchParams(window.location.search).get("organo")).toBe(
-        "giunta",
-      ),
-    );
-    expect(screen.getByRole("button", { name: /Giunta \(/i })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-
-    await act(async () => window.history.forward());
-    await waitFor(() =>
-      expect(new URLSearchParams(window.location.search).get("organo")).toBe(
-        "consiglio",
-      ),
-    );
-  });
-
-  it("distingue la data dell’atto dalla sola pubblicazione anche nei link filtrati", () => {
-    const onlyPublication = DELIBERE_ARCHIVE_ITEMS.filter(
-      (item) => !item.act_date && item.publication_start,
-    );
-    expect(onlyPublication.length).toBeGreaterThan(0);
-    const page = render(<Delibere />);
-    fireEvent.change(screen.getByRole("combobox", { name: "Tipo di data" }), {
-      target: { value: "pubblicazione" },
-    });
-    expect(new URLSearchParams(window.location.search).get("data")).toBe(
-      "pubblicazione",
-    );
-    for (const article of screen.getAllByTestId("delibera-card")) {
-      expect(article).toHaveTextContent("Data dell’atto non disponibile");
-      expect(article).toHaveTextContent("Inizio pubblicazione");
-    }
-    const month = onlyPublication[0]!.publication_start!.slice(0, 7);
-    fireEvent.change(screen.getByRole("combobox", { name: "Mese" }), {
-      target: { value: month },
-    });
-    const params = new URLSearchParams(window.location.search);
-    expect(params.get("data")).toBe("pubblicazione");
-    expect(params.get("dal")).toBe(month + "-01");
-    const rows = onlyPublication.filter((item) =>
-      item.publication_start!.startsWith(month),
-    );
-    page.unmount();
-    render(<Delibere />);
-    expect(screen.getAllByTestId("delibera-card")).toHaveLength(
-      Math.min(PAGE_SIZE_FOR_TEST, rows.length),
-    );
-    expect(screen.getByRole("combobox", { name: "Mese" })).toHaveValue(month);
-    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
-    expect(window.location.search).toBe("");
-    fireEvent.change(screen.getByRole("combobox", { name: "Tipo di data" }), {
-      target: { value: "atto" },
-    });
-    expect(screen.queryByText("Data dell’atto non disponibile")).toBeNull();
-    expect(screen.getAllByTestId("delibera-card").length).toBeGreaterThan(0);
-  });
-
-  it("mostra solo le copie PDF pubbliche e conserva il filtro in URL", () => {
-    render(<Delibere />);
-    const button = screen.getByRole("button", { name: "Solo con PDF" });
-    fireEvent.click(button);
-    expect(button).toHaveAttribute("aria-pressed", "true");
-    expect(new URLSearchParams(location.search).get("pdf")).toBe("1");
-    const count = Math.min(
-      PAGE_SIZE_FOR_TEST,
-      DELIBERE_ARCHIVE_SUMMARY.counts.archived_documents,
-    );
-    expect(screen.queryAllByTestId("delibera-card")).toHaveLength(count);
-    expect(
-      screen.queryAllByRole("link", { name: /PDF archiviato/ }),
-    ).toHaveLength(count);
-    fireEvent.click(screen.getByRole("button", { name: /Giunta \(/i }));
-    expect(new URLSearchParams(location.search).get("pdf")).toBe("1");
-    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
-    expect(location.search).toBe("");
-  });
-
-  it("preserva lo spazio fra due parole durante la digitazione", () => {
-    render(<Delibere />);
-    const search = screen.getByPlaceholderText(
-      "Titolo, numero o parola chiave…",
-    );
-    fireEvent.change(search, { target: { value: "piano " } });
-    expect(search).toHaveValue("piano ");
-  });
-
-  it("ignora righe legacy esterne alla proiezione canonica", () => {
-    apiState.data = [
-      apiPublication({
-        id: 9200,
-        publicId: "albo-2026-9200",
-        progressivo: "2026/9200",
-      }),
-    ];
-    render(<Delibere />);
-    expect(
-      screen.queryByText("OGGETTO RAW API DA NON PUBBLICARE COME TITOLO"),
-    ).not.toBeInTheDocument();
-    expect(screen.getAllByTestId("delibera-card").length).toBeGreaterThan(0);
-  });
-
-  it("distingue l'errore API dall'assenza di risultati", () => {
-    apiState.isError = true;
-    const firstRender = render(<Delibere />);
-
-    expect(screen.getByRole("status", { name: "" })).toHaveTextContent(
-      "Aggiornamento online non disponibile",
-    );
-    expect(screen.getAllByTestId("delibera-card").length).toBeGreaterThan(0);
-    expect(
-      screen.queryByText("Nessun risultato con questi filtri"),
-    ).not.toBeInTheDocument();
-
-    firstRender.unmount();
-    apiState.isError = false;
-    window.history.replaceState(
-      {},
-      "",
-      "/delibere?q=nessun-risultato-possibile",
-    );
-    render(<Delibere />);
-    expect(
-      screen.getByText("Nessun risultato con questi filtri"),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText("Aggiornamento online non disponibile"),
-    ).not.toBeInTheDocument();
-  });
-
-  it("rende espandibili i titoli lunghi senza mostrare l'oggetto raw API", () => {
-    const longItem = DELIBERE_ARCHIVE_ITEMS.find(
-      (item) =>
-        item.presentation.display_title.length > 150 && item.publication_number,
-    );
-    if (!longItem?.publication_number) {
-      throw new Error("Fixture senza titolo lungo standardizzato");
-    }
-    window.history.replaceState(
-      {},
-      "",
-      `/delibere?q=${encodeURIComponent(longItem.publication_number)}`,
-    );
-    apiState.data = [
-      apiPublication({
-        id: 9998,
-        publicId: "albo-2026-9998",
-        progressivo: "2026/9998",
-      }),
-    ];
-    render(<Delibere />);
-
-    expect(screen.getByText("Leggi il titolo completo")).toBeInTheDocument();
-    expect(
-      screen.getAllByText(longItem.presentation.display_title, { exact: true })
-        .length,
-    ).toBeGreaterThanOrEqual(2);
-    expect(
-      screen.queryByText("OGGETTO RAW API DA NON PUBBLICARE COME TITOLO"),
-    ).not.toBeInTheDocument();
-  });
 });
-
-const PAGE_SIZE_FOR_TEST = 20;

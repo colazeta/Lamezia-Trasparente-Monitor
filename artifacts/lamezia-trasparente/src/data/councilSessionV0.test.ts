@@ -228,7 +228,7 @@ describe("councilSessionV0", () => {
   });
 
   it("publishes source-traceable records for both council and commission notices", () => {
-    expect(councilSessionV0ReviewedRecords).toHaveLength(101);
+    expect(councilSessionV0ReviewedRecords).toHaveLength(104);
     expect(
       new Set(councilSessionV0ReviewedRecords.map((item) => item.kind)),
     ).toEqual(new Set(["council", "commission"]));
@@ -1000,7 +1000,7 @@ describe("councilSessionV0", () => {
     expect(commissionI?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-20T23:31:41+01:00",
+        checkedAt: "2026-12-26T05:34:00+01:00",
         articles: [
           expect.objectContaining({
             publisher: "Prefettura di Catanzaro",
@@ -1057,14 +1057,26 @@ describe("councilSessionV0", () => {
             publishedAt: "2026-12-19",
             relationship: "agenda_item",
           }),
+          expect.objectContaining({
+            publisher: "LameziaTerme.it",
+            publishedAt: "2026-12-21T11:53:00+01:00",
+            relationship: "same_session",
+          }),
+          expect.objectContaining({
+            publisher: "il Lametino",
+            publishedAt: "2026-12-21T16:46:00+01:00",
+            relationship: "same_session",
+          }),
+          expect.objectContaining({ publisher: "il Lametino", publishedAt: "2026-12-22", relationship: "agenda_item" }),
+          expect.objectContaining({ publisher: "Calabria News 24", relationship: "agenda_item" }),
         ],
         media: [],
       }),
     );
     expect(commissionI?.contextResearch.searchNote).toMatch(
-      /Parallel Search.*pubblicazione Albo 2026\/4187.*Prefettura di Catanzaro.*City One.*LameziaTerme\.it.*Gazzetta del Sud.*il Lametino.*Calabria7.*CatanzaroOk.*CalabriaUno.*NtaCalabria.*agenda_item.*stessa comunicazione della Prefettura.*medesima nota sindacale.*non costituiscono conferme indipendenti/is,
+      /Parallel Search.*pubblicazione Albo 2026\/4187.*LameziaTerme\.it.*il Lametino.*same_session.*stessa dichiarazione di Bernadette Serratore.*non costituiscono conferme indipendenti.*agenda_item.*stessa comunicazione della Prefettura.*medesima nota sindacale/is,
     );
-    expect(commissionI?.contextResearch.articles).toHaveLength(11);
+    expect(commissionI?.contextResearch.articles).toHaveLength(15);
     expect(commissionV?.contextResearch).toEqual(
       expect.objectContaining({
         status: "checked_no_match",
@@ -1075,6 +1087,80 @@ describe("councilSessionV0", () => {
     );
     expect(commissionV?.contextResearch.searchNote).toMatch(
       /Parallel Search.*pubblicazione Albo 2026\/4186.*non esclude pubblicazioni successive/is,
+    );
+  });
+
+  it("keeps the end-of-year Council calls traceable without duplicating the conditional call", () => {
+    const first = findCouncilSessionV0ReviewedRecord("albo-2026-297027-consiglio-comunale-2026-12-28");
+    const last = findCouncilSessionV0ReviewedRecord("albo-2026-297640-consiglio-comunale-2026-12-30");
+
+    expect(first?.scheduledAt.value).toBe("2026-12-28T10:00:00+01:00");
+    expect(first?.secondConvocationAt).toBe("2026-12-29T11:30:00+01:00");
+    expect(first?.agenda.value).toHaveLength(28);
+    expect(first?.agenda.value?.[9]).toMatch(/2807.*sanzioni/);
+    expect(first?.provenance).toMatchObject({
+      publicationNumber: "2026/4260",
+      documentSha256: "92e2514539afaa4ff2cd50e8c42f1a46286f8cd9ebde85ca8742228d11429bd1",
+    });
+    expect(first?.contextResearch.articles).toHaveLength(4);
+    expect(councilSessionV0ReviewedRecords.filter((item) => item.provenance?.publicationNumber === "2026/4260")).toEqual([first]);
+
+    expect(last?.scheduledAt.value).toBe("2026-12-30T10:00:00+01:00");
+    expect(last?.secondConvocationAt).toBeUndefined();
+    expect(last?.agenda.value).toHaveLength(16);
+    expect(last?.agenda.value?.[0]).toMatch(/86534.*Raul Morelli/);
+    expect(last?.provenance).toMatchObject({
+      publicationNumber: "2026/4276",
+      documentSha256: "7009d226e0f6bb93193bedafed2cb9f3def611a1176e56ac8e2c4f70103c88c2",
+    });
+    expect(last?.contextResearch.articles).toHaveLength(2);
+
+    for (const session of [first, last]) {
+      expect(session?.kind).toBe("council");
+      expect(session?.venue).toMatch(/Renato Luisi.*Perugini/);
+      expect(session?.agenda.sourceStatus).toBe("verificato");
+      expect(session?.sessionStatus.value).toBe("non_verificata");
+      expect(session?.recording.value).toBeNull();
+      expect(session?.liveStreaming.value).toBeNull();
+      expect(session?.contextResearch.media).toEqual([]);
+    }
+  });
+
+  it("materializes the V Commission session from publication 2026/4223", () => {
+    const commissionV = findCouncilSessionV0ReviewedRecord(
+      "albo-2026-296164-commissione-v-2026-12-22",
+    );
+
+    expect(commissionV?.scheduledAt.value).toBe("2026-12-22T09:30:00+01:00");
+    expect(commissionV?.agenda.value?.join(" ")).toMatch(
+      /2807.*Regolamento.*sanzioni pecuniarie amministrative.*edilizia.*paesaggistica.*380\/2001/is,
+    );
+    expect(commissionV?.provenance).toMatchObject({
+      publicationNumber: "2026/4223",
+      documentSha256:
+        "79d89e53489db84e003d0d48b744ee36f0a577c5eae6c4996ae68543a59e1b22",
+      archivedDocumentUrl:
+        "/data/public/albo/documents/2026/79d89e53489db84e003d0d48b744ee36f0a577c5eae6c4996ae68543a59e1b22.pdf",
+    });
+    expect(commissionV?.provenance?.sourceUrl).toContain("/display/296164");
+    expect(commissionV?.provenance?.documentUrl).toContain("id=762223");
+    expect(commissionV?.sessionStatus.value).toBe("non_verificata");
+    expect(commissionV?.contextResearch).toEqual(
+      expect.objectContaining({
+        status: "reviewed_matches",
+        checkedAt: "2026-12-26T05:34:00+01:00",
+        articles: [
+          expect.objectContaining({ publisher: "Comune di Lamezia Terme", relationship: "agenda_item" }),
+          expect.objectContaining({ publisher: "il Lametino", relationship: "agenda_item" }),
+        ],
+        media: [],
+      }),
+    );
+    expect(commissionV?.contextResearch.searchNote).toMatch(
+      /Parallel Search.*2026\/4260.*soltanto per il tema.*Nessuna fonte specifica/is,
+    );
+    expect(commissionV?.dataLimits.value?.join(" ")).toMatch(
+      /sede non è indicata.*non viene inferita/is,
     );
   });
 
@@ -1101,13 +1187,15 @@ describe("councilSessionV0", () => {
     expect(commissionII?.contextResearch).toEqual(
       expect.objectContaining({
         status: "reviewed_matches",
-        checkedAt: "2026-12-20T11:31:42+01:00",
+        checkedAt: "2026-12-26T05:34:00+01:00",
         articles: [
           expect.objectContaining({
             publisher: "LameziaInforma",
             publishedAt: "2026-12-19T10:03:00+01:00",
             relationship: "same_session",
           }),
+          expect.objectContaining({ publisher: "Comune di Lamezia Terme", relationship: "agenda_item" }),
+          expect.objectContaining({ publisher: "il Lametino", relationship: "agenda_item" }),
         ],
         media: [],
       }),

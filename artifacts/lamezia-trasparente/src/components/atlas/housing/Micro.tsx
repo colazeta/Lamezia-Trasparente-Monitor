@@ -266,9 +266,8 @@ function StreetTable({
           : "Chi abita nella sezione?"}
       </h2>
       <p>
-        I conteggi ISTAT riguardano <b>l’intera sezione</b>. Le case senza
-        residenti abituali includono seconde case e alloggi usati da persone
-        residenti altrove.
+        Conteggi ISTAT su <b>tutta la sezione</b>. «Senza residenti» comprende le
+        seconde case.
       </p>
       <div
         className="hm-overflow"
@@ -327,11 +326,11 @@ function StreetTable({
         </table>
       </div>
       <p className="hm-note">
-        Le percentuali sono mostrate da 30 abitazioni in su. Un trattino segnala
-        dati mancanti o una base ridotta.{" "}
+        Percentuali da 30 abitazioni in su. Trattino: dati mancanti o base
+        ridotta.{" "}
         {d.road
           ? "Per approfondire, seleziona il numero di sezione."
-          : "Le quote territoriali possono non sommare al 100% a causa di scarti, sovrapposizioni e intersezioni minime escluse."}
+          : "Le quote possono non dare 100%."}
       </p>
       {!d.road && (
         <>
@@ -698,35 +697,41 @@ export default function Micro({ back }: Props) {
       <section className="hm-bottom md-table">
         <h2>Dati e limiti della mappa</h2>
         <p>
-          Abbiamo collegato {fmt(audit.civicsJoined)} civici a{" "}
-          {fmt(audit.roads)} strade o località, {audit.sections} sezioni ISTAT e{" "}
-          {audit.zones} zone OMI. Per {audit.roadsMultipleZones} nomi di strada
-          compaiono più zone. Il conteggio degli accessi non corrisponde al
-          numero di alloggi o di vendite.
+          Nessuna quotazione è calcolata per singolo foglio, sezione o civico.
         </p>
-        <p className="hm-note">
-          I pallini sono centri di celle, senza numeri civici. Le sezioni sono
-          quelle del 2021. Mostriamo le zone che coprono almeno l’1% di una
-          sezione o contengono almeno un suo civico abbinato. I{" "}
-          {sheetAudit.count} fogli catastali coprono il{" "}
-          {fmt(Number(sheetAudit.omiCoveredPct), 2)}% della superficie OMI e
-          possono sovrapporsi. Nessuna quotazione è calcolata per singolo
-          foglio, sezione o civico.
-        </p>
-        <p className="hm-note">
-          Le richieste per via si consultano nelle{" "}
-          {Object.keys(marketLinks).length} schede esterne individuate. Data e
-          campione dipendono dal portale. Per i corrispettivi dichiarati negli
-          atti, l’Agenzia consente la ricerca su mappa nell’area riservata.{" "}
-          <a
-            className="hm-link"
-            href="https://servizionline.agenziaentrate.gov.it/pdf/OMI_ConsultazioneValoriImmobiliariDichiarati_GUIDA_AL_SERVIZIO.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Guida alla consultazione ↗
-          </a>
-        </p>
+        <details className="method">
+          <summary>Come sono collegati i dati</summary>
+          <p>
+            Abbiamo collegato {fmt(audit.civicsJoined)} civici a{" "}
+            {fmt(audit.roads)} strade o località, {audit.sections} sezioni ISTAT e{" "}
+            {audit.zones} zone OMI. Per {audit.roadsMultipleZones} nomi di strada
+            compaiono più zone. Il conteggio degli accessi non corrisponde al
+            numero di alloggi o di vendite.
+          </p>
+          <p className="hm-note">
+            I pallini sono centri di celle, senza numeri civici. Le sezioni sono
+            quelle del 2021. Mostriamo le zone che coprono almeno l’1% di una
+            sezione o contengono almeno un suo civico abbinato. I{" "}
+            {sheetAudit.count} fogli catastali coprono il{" "}
+            {fmt(Number(sheetAudit.omiCoveredPct), 2)}% della superficie OMI e
+            possono sovrapporsi. Nessuna quotazione è calcolata per singolo
+            foglio, sezione o civico.
+          </p>
+          <p className="hm-note">
+            Le richieste per via si consultano nelle{" "}
+            {Object.keys(marketLinks).length} schede esterne individuate. Data e
+            campione dipendono dal portale. Per i corrispettivi dichiarati negli
+            atti, l’Agenzia consente la ricerca su mappa nell’area riservata.{" "}
+            <a
+              className="hm-link"
+              href="https://servizionline.agenziaentrate.gov.it/pdf/OMI_ConsultazioneValoriImmobiliariDichiarati_GUIDA_AL_SERVIZIO.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Guida alla consultazione ↗
+            </a>
+          </p>
+        </details>
         <div className="hm-pills">
           <button
             onClick={() =>
@@ -751,8 +756,7 @@ export default function Micro({ back }: Props) {
         </div>
         <p className="hm-note">
           Fonti · ISTAT, ANNCSU, Agenzia delle Entrate – OMI e cartografia
-          catastale via AgID. Raccordi e semplificazioni di Lamezia Trasparente
-          ·{" "}
+          catastale via AgID. Raccordi e semplificazioni di Lumera ·{" "}
           <a
             href="https://creativecommons.org/licenses/by/4.0/"
             className="hm-link"

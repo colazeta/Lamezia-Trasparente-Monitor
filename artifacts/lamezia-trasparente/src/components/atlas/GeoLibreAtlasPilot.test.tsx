@@ -110,7 +110,7 @@ describe("GeoLibre Atlas pilot", () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Fallback statico di continuità attivo/),
+      screen.getByText(/Alcuni livelli usano una copia salvata/),
     ).toBeInTheDocument();
     expect(screen.getByText(/feed primario HTTP 503/)).toBeInTheDocument();
     expect(

@@ -49,7 +49,7 @@ export const DATA_SOURCES = [
     linkLabel: "Apri gli archivi degli aggiudicatari",
     linkScope: "specifico",
     linkNote:
-      "L’Incarichimetro riporta l’archivio e la riga per ciascun operatore e CIG. Rielaborazione dei dati ANAC, CC BY-SA 4.0.",
+      "L’Incarichimetro riporta l’archivio e la riga per ciascun operatore e CIG. Gli stessi nomi compaiono nei Contratti. Rielaborazione dei dati ANAC, CC BY-SA 4.0.",
     dataType: "Estratto",
     updateFrequency:
       "Rielaborazione su richiesta degli archivi dopo l’aggiornamento delle gare e delle aggiudicazioni.",

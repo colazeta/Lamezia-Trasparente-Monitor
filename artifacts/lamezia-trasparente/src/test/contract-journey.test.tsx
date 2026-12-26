@@ -126,8 +126,8 @@ function list(query: string) {
 }
 function results() {
   return within(screen.getByRole("table", { name: "Contratti pubblici" }))
-    .getAllByRole("button")
-    .map((button) => button.textContent);
+    .getAllByRole("link")
+    .map((link) => link.textContent);
 }
 
 describe("Unified register", () => {
@@ -195,7 +195,7 @@ describe("Unified register", () => {
     (query) => {
       selectedRegister = local;
       try {
-        list(query);
+        list("vista=spese&" + query);
         expect(results()).toEqual(["Palestra", "Scuola", "Giardino"]);
         expect(
           screen.queryByRole("group", { name: "Fonti dei contratti" }),
@@ -209,10 +209,12 @@ describe("Unified register", () => {
         fireEvent.click(
           screen.getByRole("button", { name: /^Scuola e infanzia/ }),
         );
-        expect(location.search).toBe("?categoria=scuola");
+        expect(location.search).toBe("?vista=spese&categoria=scuola");
         expect(results()).toEqual(["Scuola"]);
         fireEvent.click(screen.getByRole("button", { name: /^Chiusura/ }));
-        expect(location.search).toBe("?categoria=scuola&stato=chiusura");
+        expect(location.search).toBe(
+          "?vista=spese&categoria=scuola&stato=chiusura",
+        );
         fireEvent.click(
           screen.getByRole("button", {
             name: "Rimuovi filtro Scuola e infanzia",
@@ -253,17 +255,25 @@ describe("Contract observation register", () => {
     const views = within(
       screen.getByRole("group", { name: "Vista contratti" }),
     );
-    expect(views.getByRole("button", { name: "Spese e fasi" })).toHaveAttribute(
+    expect(views.getByRole("button", { name: "Elenco" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
-    expect(screen.queryByText("Distribuzione degli importi")).toBeNull();
-    fireEvent.click(views.getByRole("button", { name: "Distribuzione" }));
-    expect(screen.getByText("Distribuzione degli importi")).toBeVisible();
+    expect(
+      screen.queryByRole("region", { name: "Con o senza gara" }),
+    ).toBeNull();
+    fireEvent.click(views.getByRole("button", { name: "Spese e fasi" }));
+    expect(screen.getByText("Categorie di spesa")).toBeVisible();
+    fireEvent.click(views.getByRole("button", { name: "Con o senza gara" }));
+    expect(
+      screen.getByRole("region", { name: "Con o senza gara" }),
+    ).toBeVisible();
     expect(screen.queryByText("Categorie di spesa")).toBeNull();
     expect(results()).toEqual(["Scuola"]);
     fireEvent.click(views.getByRole("button", { name: "Elenco" }));
-    expect(screen.queryByText("Distribuzione degli importi")).toBeNull();
+    expect(
+      screen.queryByRole("region", { name: "Con o senza gara" }),
+    ).toBeNull();
     expect(results()).toEqual(["Scuola"]);
     fireEvent.click(
       screen.getByRole("button", {
@@ -274,23 +284,112 @@ describe("Contract observation register", () => {
     expect(new URLSearchParams(location.search).get("src")).toBe("home");
   });
 
-  it("opens a shared chart and restores its metric and range after switching views", () => {
+  it("opens the award routes from an old chart link and keeps the other filters", () => {
     list("grafico=it&fascia=10&soglia=140000&tipo=lavori");
     const views = within(
       screen.getByRole("group", { name: "Vista contratti" }),
     );
     expect(
-      views.getByRole("button", { name: "Distribuzione" }),
+      views.getByRole("button", { name: "Con o senza gara" }),
     ).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(views.getByRole("button", { name: "Spese e fasi" }));
     expect(screen.getByText("Categorie di spesa")).toBeVisible();
-    fireEvent.click(views.getByRole("button", { name: "Distribuzione" }));
-    expect(
-      screen.getByRole("button", { name: "Affidamento diretto" }),
-    ).toHaveAttribute("aria-pressed", "true");
-    expect(new URLSearchParams(location.search)).toEqual(
-      new URLSearchParams("grafico=it&fascia=10&soglia=140000&tipo=lavori"),
+    expect(location.search).toBe("?tipo=lavori&vista=spese");
+    fireEvent.click(views.getByRole("button", { name: "Con o senza gara" }));
+    expect(location.search).toBe("?tipo=lavori&vista=gara");
+    fireEvent.click(views.getByRole("button", { name: "Elenco" }));
+    expect(location.search).toBe("?tipo=lavori");
+  });
+
+  it("keeps the active year removable when the filter panel is closed", () => {
+    list("src=home");
+    const filters = screen.getByRole("button", { name: "Filtri avanzati" });
+    fireEvent.click(filters);
+    const year = screen.getByRole("combobox", { name: "Anno dell’ultimo passaggio" });
+    fireEvent.change(year, { target: { value: "2026" } });
+    fireEvent.click(screen.getByRole("button", { name: "Chiudi filtri" }));
+    expect(year).not.toBeVisible();
+    expect(filters).toHaveFocus();
+    expect(filters).toHaveAccessibleName("Filtri avanzati (1)");
+    fireEvent.click(screen.getByRole("button", { name: "Rimuovi filtro 2026" }));
+    expect(location.search).toBe("?src=home");
+  });
+
+  it("filters the register from a signal card and marks the row in plain words", () => {
+    list("src=home");
+    const panel = within(
+      screen.getByRole("region", { name: "Segnali da verificare" }),
     );
+    expect(
+      panel.getByText(/Un segnale non dimostra irregolarità/),
+    ).toBeVisible();
+    const toggle = panel.getByRole("button", { name: "Segnali da verificare" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("link", { name: "Scuola" })).toHaveAttribute(
+      "href",
+      "/contratti/1",
+    );
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const card = panel.getByRole("button", {
+      name: /^Dati discordanti o annullati/,
+    });
+    expect(card).toHaveTextContent(/1\s*su 3 contratti/);
+    fireEvent.click(card);
+    expect(location.search).toBe("?src=home&segnale=fonti");
+    expect(card).toHaveAttribute("aria-pressed", "true");
+    expect(results()).toEqual(["Giardino"]);
+    expect(screen.getByRole("row", { name: /Giardino/ })).toHaveTextContent(
+      "Da verificare: Procedura annullata o revocata",
+    );
+    expect(
+      panel.getByText(/Un annullamento può essere motivato/),
+    ).toBeVisible();
+    fireEvent.click(card);
+    expect(location.search).toBe("?src=home");
+    expect(results()).toHaveLength(3);
+  });
+
+  it("finds a contract by the company named in the national archive", () => {
+    selectedRegister = {
+      ...register,
+      refs: {
+        ...register.refs,
+        B123456780: {
+          ...register.refs.B123456780,
+          suppliers: [{ name: "ALFA SERVIZI S.R.L.", key: "abc", solo: true }],
+        },
+      },
+    };
+    try {
+      list("q=alfa");
+      expect(results()).toEqual(["Scuola"]);
+      expect(screen.getByRole("row", { name: /Scuola/ })).toHaveTextContent(
+        "Alfa Servizi S.r.l.",
+      );
+      expect(screen.getByRole("button", { name: "Scarica CSV" })).toBeVisible();
+    } finally {
+      selectedRegister = register;
+    }
+  });
+
+  it("keeps shared links to the former signals view working", () => {
+    list("vista=segnali");
+    expect(
+      screen.getByRole("button", { name: "Segnali da verificare" }),
+    ).toHaveAttribute("aria-expanded", "true");
+    expect(results()).toEqual(["Giardino"]);
+    fireEvent.change(screen.getByLabelText("Settore di spesa"), {
+      target: { value: "scuola" },
+    });
+    expect(location.search).toBe("?segnale=tutti&categoria=scuola");
+    expect(screen.getByText("Nessun contratto trovato")).toBeVisible();
+    expect(
+      screen.getByText(/Non equivale a un controllo di regolarità/),
+    ).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
+    expect(location.search).toBe("");
+    expect(results()).toHaveLength(3);
   });
 
   it.each(["scuola", "PLESSO", "C83I22000170006", "B123456780"])(
@@ -341,7 +440,7 @@ describe("Contract observation register", () => {
       },
     };
     try {
-      list("tipo=lavori&fase=sal&stato=chiusura&categoria=scuola");
+      list("vista=spese&tipo=lavori&fase=sal&stato=chiusura&categoria=scuola");
       expect(results()).toEqual(["Scuola"]);
       expect(screen.getByLabelText("Tipo di acquisto")).toHaveValue("lavori");
       expect(screen.getByRole("row", { name: /Scuola/ })).toHaveTextContent(
@@ -366,7 +465,7 @@ describe("Contract observation register", () => {
   });
 
   it("uses the latest event year, preserves other parameters and restores the selected step", () => {
-    const page = list("pagina=2&src=home");
+    const page = list("pagina=2&src=home&vista=spese");
     fireEvent.change(screen.getByLabelText("Anno dell’ultimo passaggio"), {
       target: { value: "2026" },
     });
@@ -378,7 +477,7 @@ describe("Contract observation register", () => {
       screen.getByRole("button", { name: /^Stati di avanzamento/ }),
     );
     expect(new URLSearchParams(location.search)).toEqual(
-      new URLSearchParams("src=home&anno=2026&fase=sal"),
+      new URLSearchParams("src=home&vista=spese&anno=2026&fase=sal"),
     );
     expect(results()).toEqual(["Scuola"]);
     page.unmount();
@@ -391,9 +490,9 @@ describe("Contract observation register", () => {
         name: "Rimuovi filtro Stati di avanzamento",
       }),
     );
-    expect(location.search).toBe("?src=home&anno=2026");
+    expect(location.search).toBe("?src=home&vista=spese&anno=2026");
     fireEvent.click(screen.getByRole("button", { name: "Azzera filtri" }));
-    expect(location.search).toBe("?src=home");
+    expect(location.search).toBe("?src=home&vista=spese");
     expect(results()).toHaveLength(3);
   });
 

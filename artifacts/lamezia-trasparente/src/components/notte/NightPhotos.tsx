@@ -139,10 +139,8 @@ function Comparison({ road, src }: { road: PhotoRoad; src: string }) {
         Più luce
       </div>
       <p className="nt-photo-note">
-        Sposta il cursore per confrontare lo stesso tratto da A a B. Di giorno,
-        Sentinel-2C del 17 luglio 2026. Di notte, radianza mediana VIIRS
-        2023–25. Ogni cella copre circa 360 × 460 m e include anche luci
-        private. Il grigio indica dati filtrati.
+        Giorno: Sentinel-2C, 17 luglio 2026. Notte: mediana VIIRS 2023–25, celle
+        di circa 360 × 460 m con luci private. Grigio: dati filtrati.
       </p>
     </>
   );
@@ -193,8 +191,8 @@ export default function NightPhotos({ road }: { road: PhotoRoad }) {
           <span className="nt-photo-label">AgEA 2024 · N ↑</span>
         </div>
         <p className="nt-photo-note">
-          La linea gialla segue gli 800 m selezionati. Scegli un numero per
-          vedere cosa verificare sul posto. La data locale del volo è incerta.
+          La linea gialla segue gli 800 m. I numeri aprono i punti da verificare.
+          La data locale del volo è incerta.
         </p>
       </Tabs.Content>
       {road.cuts.map((point, i) => (
@@ -221,8 +219,7 @@ export default function NightPhotos({ road }: { road: PhotoRoad }) {
             </a>
           </div>
           <p className="nt-photo-note">
-            Il cerchio indica il punto da verificare. Street View cerca il
-            panorama più vicino, se presente. Controlla la data e la
+            Il cerchio è il punto da verificare. In Street View controlla data e
             carreggiata.
           </p>
         </Tabs.Content>

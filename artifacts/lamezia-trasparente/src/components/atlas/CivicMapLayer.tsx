@@ -3,6 +3,7 @@ import { divIcon } from "leaflet";
 import { Marker, type MarkerProps, Tooltip, useMap } from "react-leaflet";
 import { ArrowUpRight, MapPin, X } from "lucide-react";
 import { Link } from "wouter";
+import { placeHref, places, placesOnAtlas } from "@/data/tracceLuoghi";
 import { territoryProfile } from "@/lib/territoryMemory";
 import {
   comparisonUrl,
@@ -669,6 +670,12 @@ export function CivicProfile({
   close: () => void;
 }) {
   const place = model.selected;
+  const legendArea = new Map([
+    ["quartiere:nicastro", "nicastro"], ["quartiere:sambiase", "sambiase"],
+    ["loc:07916010004", "sambiase"], ["loc:07916010014", "zangarona"],
+    ["loc:07916010011", "eufemia"], ["loc:07916010012", "eufemia"],
+  ]).get(model.selectedId ?? "");
+  const historicPlaces = placesOnAtlas(model.selectedId);
   const poetryArea = model.selectedId === "quartiere:nicastro"
     ? "nicastro"
     : model.selectedId === "quartiere:sambiase" ? "sambiase" : null;
@@ -733,6 +740,18 @@ export function CivicProfile({
                 </>
               )}
             </details>
+            {legendArea && (
+              <Link href={"/leggende/?area=" + legendArea}
+                className="mb-2 flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline">
+                Miti e leggende della zona →
+              </Link>
+            )}
+            {historicPlaces.map((id) => (
+              <Link key={id} href={placeHref(id)}
+                className="mb-2 flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline">
+                Tracce storiche · {places[id].name} →
+              </Link>
+            ))}
             {poetryArea && (
               <Link
                 href={"/poesie/?area=" + poetryArea}

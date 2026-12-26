@@ -6,20 +6,22 @@
       "address": "Via Colonnello Cassoli",
       "municipal": "702715",
       "point": [
-        38.97353,
-        16.31813
+        38.973025,
+        16.318154
       ],
-      "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/702715"
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/node/3774855966"
     },
     "foyer": {
       "name": "Foyer del Teatro Grandinetti",
       "area": "Nicastro",
       "address": "Via Colonnello Cassoli",
       "point": [
-        38.97353,
-        16.31813
+        38.973025,
+        16.318154
       ],
-      "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/702715"
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/node/3774855966"
     },
     "museo": {
       "name": "Museo archeologico lametino",
@@ -30,6 +32,7 @@
         38.97472,
         16.31893
       ],
+      "precision": "sede",
       "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/702726"
     },
     "chiostro": {
@@ -41,6 +44,7 @@
         38.9747781,
         16.3188871
       ],
+      "precision": "sede",
       "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/752237"
     },
     "complesso": {
@@ -51,11 +55,18 @@
         38.97472,
         16.31893
       ],
+      "precision": "sede",
       "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/702726"
     },
     "piazzetta": {
       "name": "Piazzetta San Domenico",
-      "area": "Nicastro"
+      "area": "Nicastro",
+      "point": [
+        38.974781,
+        16.319041
+      ],
+      "precision": "piazza",
+      "geoSource": "https://www.openstreetmap.org/way/263859776"
     },
     "palazzo": {
       "name": "Palazzo Nicotera Severisio",
@@ -66,6 +77,7 @@
         38.9745298,
         16.3195415
       ],
+      "precision": "sede",
       "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/751221"
     },
     "biblioteca": {
@@ -77,6 +89,7 @@
         38.97437,
         16.31965
       ],
+      "precision": "sede",
       "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/702718"
     },
     "hub": {
@@ -88,6 +101,7 @@
         38.9643912,
         16.3236841
       ],
+      "precision": "sede",
       "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/760958"
     },
     "dicembre": {
@@ -95,10 +109,11 @@
       "area": "Sambiase",
       "municipal": "753640",
       "point": [
-        38.9666531,
-        16.2786018
+        38.966606,
+        16.279691
       ],
-      "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/753640"
+      "precision": "piazza",
+      "geoSource": "https://www.openstreetmap.org/way/1004158896"
     },
     "abbazia": {
       "name": "Abbazia benedettina di Santa Maria",
@@ -108,16 +123,29 @@
         38.93406,
         16.23504
       ],
+      "precision": "sede",
       "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/702724"
     },
     "tip": {
       "name": "TIP Teatro",
       "area": "Nicastro",
-      "address": "Via Aspromonte"
+      "address": "Via Aspromonte",
+      "point": [
+        38.975996,
+        16.317986
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/262132888"
     },
     "italia": {
       "name": "Piazza Italia",
-      "area": "Sant’Eufemia"
+      "area": "Sant’Eufemia",
+      "point": [
+        38.920235,
+        16.252489
+      ],
+      "precision": "piazza",
+      "geoSource": "https://www.openstreetmap.org/way/202554438"
     },
     "bus": {
       "name": "Campetto polivalente",
@@ -126,85 +154,217 @@
     "sav": {
       "name": "Anfiteatro di Savutano",
       "area": "Savutano",
-      "address": "Via Andrea Mantegna 11"
+      "address": "Via Andrea Mantegna 11",
+      "point": [
+        38.955223,
+        16.282539
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/"
     },
     "mascagni": {
       "name": "Fermata di Savutano",
       "area": "Savutano",
-      "address": "Via Pietro Mascagni"
+      "address": "Via Pietro Mascagni",
+      "point": [
+        38.956077,
+        16.283037
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/263826372"
     },
     "sambiase": {
       "name": "Centro storico di Sambiase",
-      "area": "Sambiase"
+      "area": "Sambiase",
+      "point": [
+        38.968624,
+        16.281586
+      ],
+      "precision": "zona",
+      "geoSource": "https://www.openstreetmap.org/way/374143417"
     },
     "colma": {
       "name": "Centro storico di Sambiase",
       "area": "Sambiase",
-      "address": "Via Galliano, via Paolino Cerra e corso della Repubblica"
+      "address": "Via Galliano, via Paolino Cerra e corso della Repubblica",
+      "point": [
+        38.968624,
+        16.281586
+      ],
+      "precision": "zona",
+      "geoSource": "https://www.openstreetmap.org/way/374143417"
     },
     "mulino": {
       "name": "Antico Mulino delle Fate",
       "area": "Nicastro",
       "address": "Valle del torrente Canne",
       "point": [
-        38.9838964,
-        16.3271038
+        38.983745,
+        16.32645
       ],
-      "geoSource": "https://www.calabriadigital.it/places/antico-mulino-delle-fate-di-lamezia-terme"
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/way/1056729376"
     },
     "zangarona": {
       "name": "Borgo di Zangarona",
-      "area": "Zangarona"
+      "area": "Zangarona",
+      "point": [
+        38.97038,
+        16.343209
+      ],
+      "precision": "zona",
+      "geoSource": "https://www.openstreetmap.org/node/2649977671"
     },
     "stocco": {
       "name": "Kubic",
       "area": "Nicastro",
-      "address": "Piazza Stocco 8/10"
+      "address": "Piazza Stocco 8/10",
+      "point": [
+        38.97627,
+        16.321075
+      ],
+      "precision": "piazza",
+      "geoSource": "https://www.openstreetmap.org/way/1319708407"
     },
     "cerra": {
       "name": "Laboratorio d’arte Cerra",
-      "area": "Lamezia Terme",
-      "address": "Via Pirandello 9"
+      "area": "Sambiase",
+      "address": "Via Pirandello 9",
+      "point": [
+        38.963342,
+        16.287007
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/"
     },
     "piccolo": {
       "name": "Il Piccolo",
       "area": "Nicastro",
-      "address": "Piazza Mazzini"
+      "address": "Piazza Mazzini",
+      "point": [
+        38.973175,
+        16.316536
+      ],
+      "precision": "piazza",
+      "geoSource": "https://www.openstreetmap.org/way/262540462"
     },
     "pan-quotidiano": {
       "name": "Pan&Quotidiano",
       "area": "Nicastro",
-      "address": "Piazza Mazzini"
+      "address": "Piazza Mazzini",
+      "point": [
+        38.973175,
+        16.316536
+      ],
+      "precision": "piazza",
+      "geoSource": "https://www.openstreetmap.org/way/262540462"
     },
     "goretti": {
       "name": "Chiesa di Santa Maria Goretti",
-      "area": "Lamezia Terme"
+      "area": "Savutano",
+      "address": "Via Beato Angelico",
+      "point": [
+        38.954123,
+        16.281333
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/way/337616989"
     },
     "redentore": {
       "name": "Oratorio della chiesa del Redentore",
-      "area": "Lamezia Terme"
+      "area": "Carrà Cosentino",
+      "point": [
+        38.935049,
+        16.289204
+      ],
+      "precision": "zona",
+      "geoSource": "https://www.openstreetmap.org/node/12906344479"
     },
     "villetta": {
       "name": "Villetta di via Razionale",
-      "area": "Lamezia Terme"
+      "area": "Nicastro",
+      "point": [
+        38.965785,
+        16.312282
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/262421008"
     },
     "palazzo-greco-stella": {
       "name": "Palazzo Greco Stella",
       "area": "Nicastro",
-      "address": "Piazza Salvo d’Acquisto 16"
+      "address": "Piazza Salvo d’Acquisto 16",
+      "point": [
+        38.976451,
+        16.31978
+      ],
+      "precision": "piazza",
+      "geoSource": "https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/"
     },
     "santo-bevitore": {
       "name": "Il Santo Bevitore",
       "area": "Nicastro",
-      "address": "Salita Fratelli Maruca 28"
+      "address": "Salita Fratelli Maruca 28",
+      "point": [
+        38.975105,
+        16.318467
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/node/9705991886"
     },
     "via-trento": {
       "name": "Via Trento",
-      "area": "Nicastro"
+      "area": "Nicastro",
+      "point": [
+        38.971606,
+        16.315351
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/262215493"
     },
     "numistrano": {
       "name": "Corso Numistrano",
-      "area": "Nicastro"
+      "area": "Nicastro",
+      "point": [
+        38.975525,
+        16.319707
+      ],
+      "precision": "strada",
+      "geoSource": "https://www.openstreetmap.org/way/263121975"
+    },
+    "raffaele": {
+      "name": "Parrocchia San Raffaele Arcangelo",
+      "area": "Nicastro",
+      "address": "Via del Progresso",
+      "point": [
+        38.956438,
+        16.327813
+      ],
+      "precision": "sede",
+      "geoSource": "https://gcatholic.org/churches/italia/70295"
+    },
+    "trame": {
+      "name": "Civico Trame",
+      "area": "Nicastro",
+      "address": "Via degli Oleandri 5",
+      "municipal": "760415",
+      "point": [
+        38.9584163,
+        16.3290296
+      ],
+      "precision": "sede",
+      "geoSource": "https://comune.lamezia-terme.cz.it/it/vivere/civico-trame"
+    },
+    "palagatti": {
+      "name": "PalaGatti",
+      "area": "Nicastro",
+      "address": "Via dei Bizantini",
+      "point": [
+        38.957587,
+        16.309858
+      ],
+      "precision": "sede",
+      "geoSource": "https://www.openstreetmap.org/way/338143717"
     }
   },
   "events": [
@@ -970,9 +1130,10 @@
       "start": "2026-12-25T15:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
@@ -985,9 +1146,10 @@
       "start": "2026-12-25T17:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true
     },
@@ -999,9 +1161,10 @@
       "start": "2026-12-26T10:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "note": "Giochi, passeggiate e dimostrazioni di molitura. Per le visite guidate serve la prenotazione.",
@@ -1015,9 +1178,10 @@
       "start": "2026-12-26T15:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
@@ -1028,12 +1192,12 @@
       "category": "Arte",
       "place": "colma",
       "start": "2026-12-26T17:00",
-      "cost": "unknown",
+      "cost": "free",
       "sources": [
         "https://www.lametino.it/eventi/lamzia-ritorna-colma-2-sul-bordo-che-straripa-26-e-27-dicembre.html",
         "https://www.lameziaterme.it/lamezia-colma-2-entra-nel-vivo-arte-poesia-e-memoria-nel-cuore-di-sambiase/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "note": "Installazioni e video nelle cantine e nei magazzini del centro storico.",
       "end": "2026-12-26T23:00"
     },
@@ -1045,9 +1209,10 @@
       "start": "2026-12-26T17:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "note": "Documentario e riprese dal Bosco delle Fate."
     },
@@ -1062,9 +1227,23 @@
         "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-venite-adoremus",
         "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "family": true,
       "end": "2026-12-26T20:30"
+    },
+    {
+      "id": "gara-natale-27",
+      "title": "La gara di Natale",
+      "category": "Sport",
+      "place": "numistrano",
+      "start": "2026-12-27",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/eventi/lamezia-su-corso-numistrano-la-terza-edizione-de-la-gara-di-natale-il-27-dicembre.html",
+        "https://www.lameziainforma.it/istituzione/2026/12/11/stanzati-5-000-euro-in-contributi-a-valere-sul-bilancio-comunale-per-le-tre-giornate-natalizie-di-sport/70790/"
+      ],
+      "checked": "2026-12-23",
+      "note": "Terza edizione, organizzata dal Violetta Club."
     },
     {
       "id": "mulino-festa27",
@@ -1074,9 +1253,10 @@
       "start": "2026-12-27T10:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "note": "Giochi, passeggiate e dimostrazioni di molitura. Per le visite guidate serve la prenotazione.",
@@ -1090,9 +1270,10 @@
       "start": "2026-12-27T10:30",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "note": "Canti popolari e incontri sulla natura.",
       "end": "2026-12-27T18:30"
@@ -1105,9 +1286,10 @@
       "start": "2026-12-27T15:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
@@ -1120,9 +1302,10 @@
       "start": "2026-12-27T16:30",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina"
     },
     {
@@ -1146,12 +1329,12 @@
       "category": "Arte",
       "place": "colma",
       "start": "2026-12-27T17:00",
-      "cost": "unknown",
+      "cost": "free",
       "sources": [
         "https://www.lametino.it/eventi/lamzia-ritorna-colma-2-sul-bordo-che-straripa-26-e-27-dicembre.html",
         "https://www.lameziaterme.it/lamezia-colma-2-entra-nel-vivo-arte-poesia-e-memoria-nel-cuore-di-sambiase/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "note": "Installazioni e video nelle cantine e nei magazzini del centro storico.",
       "end": "2026-12-27T23:00"
     },
@@ -1163,9 +1346,10 @@
       "start": "2026-12-27T17:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina"
     },
     {
@@ -1196,6 +1380,23 @@
       "note": "Incontro con produttori e degustazioni; musica e intrattenimento dalle 22:00."
     },
     {
+      "id": "supernova-finale-lamezia",
+      "title": "Supernova · finale di Lamezia Terme",
+      "category": "Musica",
+      "place": "santo-bevitore",
+      "start": "2026-12-27T18:30",
+      "cost": "free",
+      "sources": [
+        "https://colorfest.it/supernova-finale-lamezia-terme-27-dicembre/",
+        "https://colorfest.it/supernova/",
+        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/18/lamezia-terme-natale-insieme-2026-2027-altre-5-proposte-entrano-in-calendario/70950/"
+      ],
+      "checked": "2026-12-26",
+      "series": "Color Fest",
+      "status": "changed",
+      "note": "Il programma del Color Fest indica l’inizio alle 18:30."
+    },
+    {
       "id": "sav-dj",
       "title": "Festa di Natale con DJ set",
       "category": "Musica",
@@ -1209,18 +1410,29 @@
       "series": "Insieme per Savutano"
     },
     {
-      "id": "supernova-finale-lamezia",
-      "title": "Supernova · finale di Lamezia Terme",
-      "category": "Musica",
-      "place": "santo-bevitore",
+      "id": "tip-bi-u-2026-12-27",
+      "title": "BI-U",
+      "category": "Teatro",
+      "place": "tip",
       "start": "2026-12-27T19:00",
-      "cost": "free",
+      "cost": "paid",
       "sources": [
-        "https://colorfest.it/supernova/",
-        "https://www.lameziainforma.it/musica-e-spettacolo/2026/12/18/lamezia-terme-natale-insieme-2026-2027-altre-5-proposte-entrano-in-calendario/70950/"
+        "https://www.diyticket.it/events/teatro/36238/bi-u"
       ],
-      "checked": "2026-12-19",
-      "series": "Color Fest"
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "50cbd4a24cf320e1",
+      "title": "L’anno nuovo che non arriva",
+      "category": "Cinema",
+      "place": "chiostro",
+      "start": "2026-12-27T21:00",
+      "cost": "paid",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/l-anno-nuovo-che-non-arriva"
+      ],
+      "checked": "2026-12-26",
+      "note": "Per la rassegna serve una tessera associativa da 10 euro."
     },
     {
       "id": "f61df5e50b41477b",
@@ -1273,9 +1485,10 @@
       "start": "2026-12-28T15:00",
       "cost": "free",
       "sources": [
-        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/"
+        "https://www.corrieredilamezia.it/cultura/2026_12_18/lamezia-a-decina-da-fhata-gersomina-dal-24-dicembre-al-6-gennaio-dieci-giorni-di-eventi-gratuiti-allantico-mulino-delle-fate_69351/",
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
@@ -1435,6 +1648,20 @@
       "end": "2026-12-29T19:30"
     },
     {
+      "id": "91c3f0bc9c214122",
+      "title": "Perdutamente",
+      "category": "Teatro",
+      "place": "grandinetti",
+      "start": "2026-12-29T18:45",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/perdutamente-738937"
+      ],
+      "end": "2026-12-29T19:45",
+      "checked": "2026-12-25",
+      "note": "Dal libro di Flavio Pagano sull’Alzheimer. Promuove l’Associazione per la Ricerca Neurogenetica."
+    },
+    {
       "id": "a156a53bde36e169",
       "title": "Ryuichi Sakamoto | Opus",
       "category": "Cinema",
@@ -1502,6 +1729,63 @@
       ],
       "checked": "2026-12-18",
       "note": "Con il personale del museo. Verifica la tariffa d’ingresso."
+    },
+    {
+      "id": "50aab594540b2b62",
+      "title": "Era meglio domani",
+      "category": "Cinema",
+      "place": "chiostro",
+      "start": "2026-12-30T21:00",
+      "cost": "paid",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/era-meglio-domani"
+      ],
+      "checked": "2026-12-26",
+      "note": "Per la rassegna serve una tessera associativa da 10 euro."
+    },
+    {
+      "id": "spiritual-front-30",
+      "title": "Spiritual Front",
+      "category": "Musica",
+      "place": "santo-bevitore",
+      "start": "2026-12-30T22:00",
+      "cost": "free",
+      "sources": [
+        "https://www.lametino.it/eventi/spiritual-front-a-lamezia-per-lultimo-evento-dellanno-targato-sound-vision.html",
+        "https://www.lameziaterme.it/spiritual-front-lamezia-terme-per-ultimo-grande-evento-anno-targato-sound-vision/"
+      ],
+      "series": "Sound & Vision",
+      "note": "Concerto in versione acustica.",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "capodanno-radio2-31",
+      "title": "Capodanno con Tony Effe, Anna Tatangelo e Luigi Strangis",
+      "category": "Musica",
+      "place": "numistrano",
+      "start": "2026-12-31",
+      "cost": "unknown",
+      "sources": [
+        "https://calabriastraordinaria.it/en/events/new-years-eve-minute-by-minute",
+        "https://www.lametino.it/ultimora/lamezia-il-29-dicembre-samurai-jay-e-il-30-dicembre-bresh-confermata-presenza-di-tony-effe.html"
+      ],
+      "checked": "2026-12-23",
+      "note": "Dalle 23 collegamento in diretta con Rai Radio2."
+    },
+    {
+      "id": "mulino-racconto31",
+      "title": "La notte del racconto · Gelsomina e il suo regno",
+      "category": "Tradizioni",
+      "place": "mulino",
+      "start": "2026-12-31",
+      "cost": "free",
+      "sources": [
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/",
+        "https://www.lametino.it/ultimora/lamezia-dal-24-dicembre-al-6-gennaio-allantico-mulino-delle-fate-la-quinta-edizione-di-a-decina-da-fhata-gersomina.html"
+      ],
+      "series": "A’ Decina da Fhata Gersomina",
+      "note": "Narrazione nel pomeriggio.",
+      "checked": "2026-12-25"
     },
     {
       "id": "mulino-festa31",
@@ -1626,6 +1910,36 @@
       "reservation": "Prenotazione obbligatoria"
     },
     {
+      "id": "concerto-dicembre-3",
+      "title": "Cecè Barretta",
+      "category": "Musica",
+      "place": "dicembre",
+      "start": "2027-01-03",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/ultimora/lamezia-il-comune-annuncia-un-altro-concerto-appuntamento-il-3-gennaio-in-piazza-5-dicembre.html",
+        "https://www.lametino.it/eventi/da-natale-a-capodanno-la-calabria-diventa-un-grande-palcoscenico-tutti-gli-appuntamenti-a-lamezia-e-nelle-altre-citta.html"
+      ],
+      "checked": "2026-12-25",
+      "note": "Annunciato dal Comune nel programma di Natale."
+    },
+    {
+      "id": "mulino-riconnessione3",
+      "title": "Riconnessione: spazio, tempo, silenzio",
+      "category": "Natura",
+      "place": "mulino",
+      "start": "2027-01-03",
+      "cost": "free",
+      "sources": [
+        "https://www.lameziainforma.it/arte-e-cultura/2026/12/23/tornano-le-festivita-natalizie-celebrate-anche-allantico-mulino-delle-fate-di-lamezia-terme/70946/",
+        "https://www.lametino.it/ultimora/lamezia-dal-24-dicembre-al-6-gennaio-allantico-mulino-delle-fate-la-quinta-edizione-di-a-decina-da-fhata-gersomina.html"
+      ],
+      "series": "A’ Decina da Fhata Gersomina",
+      "reservation": "Prenotazione consigliata",
+      "note": "Dopo l’escursione delle 10. Per adulti e ragazzi dai 14 anni.",
+      "checked": "2026-12-25"
+    },
+    {
       "id": "mulino-festa3",
       "title": "Mulino in festa",
       "category": "Tradizioni",
@@ -1671,6 +1985,19 @@
       "reservation": "Prenotazione obbligatoria"
     },
     {
+      "id": "690ff90173bf34d5",
+      "title": "Bugonia",
+      "category": "Cinema",
+      "place": "chiostro",
+      "start": "2027-01-03T21:00",
+      "cost": "paid",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/bugonia"
+      ],
+      "checked": "2026-12-26",
+      "note": "Per la rassegna serve una tessera associativa da 10 euro."
+    },
+    {
       "id": "mulino-bosco4",
       "title": "Visita al Bosco delle Fate e all’Antico Mulino",
       "category": "Natura",
@@ -1684,6 +2011,19 @@
       "series": "A’ Decina da Fhata Gersomina",
       "family": true,
       "reservation": "Prenotazione obbligatoria"
+    },
+    {
+      "id": "trame-volontari-4",
+      "title": "Trame è un verbo plurale · festa dei volontari",
+      "category": "Incontri",
+      "place": "trame",
+      "start": "2027-01-04T17:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.tramefestival.it/w/-trame-%C3%A8-un-verbo-plurale-il-4-gennaio-torna-la-festa-delle-volontarie-e-dei-volontari"
+      ],
+      "note": "Per chi ha già collaborato e per chi vuole avvicinarsi al festival.",
+      "checked": "2026-12-25"
     },
     {
       "id": "mulino-bosco5",
@@ -1702,7 +2042,7 @@
     },
     {
       "id": "sav-befana",
-      "title": "Laboratorio creativo, Befana e magia",
+      "title": "Laboratorio creativo di Savutano",
       "category": "Laboratori",
       "place": "sav",
       "start": "2027-01-05T16:30",
@@ -1710,10 +2050,37 @@
       "sources": [
         "https://comune.lamezia-terme.cz.it/it/eventi/programma-eventi-natalizi-insieme-per-savutano-736959-736961-736963-736964-736965-736966"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-26",
       "family": true,
-      "series": "Insieme per Savutano",
-      "end": "2027-01-05T18:30"
+      "series": "Insieme per Savutano"
+    },
+    {
+      "id": "sav-incontro-befana",
+      "title": "Incontro con la Befana",
+      "category": "Tradizioni",
+      "place": "sav",
+      "start": "2027-01-05T17:00",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/programma-eventi-natalizi-insieme-per-savutano-736959-736961-736963-736964-736965-736966"
+      ],
+      "checked": "2026-12-26",
+      "family": true,
+      "series": "Insieme per Savutano"
+    },
+    {
+      "id": "sav-spettacolo-magia",
+      "title": "Spettacolo di magia e bolle",
+      "category": "Teatro",
+      "place": "sav",
+      "start": "2027-01-05T17:30",
+      "cost": "free",
+      "sources": [
+        "https://comune.lamezia-terme.cz.it/it/eventi/programma-eventi-natalizi-insieme-per-savutano-736959-736961-736963-736964-736965-736966"
+      ],
+      "checked": "2026-12-26",
+      "family": true,
+      "series": "Insieme per Savutano"
     },
     {
       "id": "borgo-6",
@@ -1731,6 +2098,19 @@
       "end": "2027-01-06T20:30"
     },
     {
+      "id": "presepe-raffaele-6",
+      "title": "Presepe vivente · Un Natale che scomoda",
+      "category": "Tradizioni",
+      "place": "raffaele",
+      "start": "2027-01-06T18:00",
+      "end": "2027-01-06T20:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lameziainforma.it/religione/2026/12/23/terza-edizione-del-presepe-vivente-nella-parrocchia-san-raffaele-arcangelo/71057/"
+      ],
+      "checked": "2026-12-23"
+    },
+    {
       "id": "adoremus-6",
       "title": "Presepe vivente · Venite Adoremus",
       "category": "Tradizioni",
@@ -1741,7 +2121,7 @@
         "https://comune.lamezia-terme.cz.it/it/eventi/presepe-vivente-venite-adoremus",
         "https://www.corrieredilamezia.it/cultura/2026_12_14/lamezia-torna-il-presepe-vivente-nel-centro-storico-di-sambiase-edizione-2026-2027_69180/"
       ],
-      "checked": "2026-12-18",
+      "checked": "2026-12-25",
       "family": true,
       "end": "2027-01-06T20:30"
     },
@@ -1757,6 +2137,20 @@
       ],
       "end": "2027-01-08T22:30",
       "checked": "2026-12-18"
+    },
+    {
+      "id": "basket-cestistica-sideco-2027-01-10",
+      "title": "Cestistica Lamezia – Sideco Basketball Lamezia",
+      "category": "Sport",
+      "place": "palagatti",
+      "start": "2027-01-10T11:00",
+      "cost": "unknown",
+      "sources": [
+        "https://www.lametino.it/sport/basket-la-sideco-lamezia-chiude-il-girone-dandata-con-una-sconfitta.html",
+        "https://www.ilreggino.it/sport/la-sideco-basketball-lamezia-sconfitta-a-bagnara-75-50-f379efwo"
+      ],
+      "checked": "2026-12-26",
+      "series": "Divisione regionale 1"
     },
     {
       "id": "8fbfac3c3420ae66",

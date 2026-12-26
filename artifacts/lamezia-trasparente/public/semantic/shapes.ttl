@@ -9,10 +9,10 @@
 
 <https://lamezia-trasparente.pages.dev/semantic/shapes.ttl>
   a lt:ValidationShapeGraph ;
-  dct:identifier "lt-semantic-shapes-1.3.0" ;
+  dct:identifier "lt-semantic-shapes-1.5.0" ;
   dct:title "LameziaTrasparente semantic validation shapes"@en ,
     "Shape di validazione semantica di LameziaTrasparente"@it ;
-  owl:versionInfo "1.3.0" .
+  owl:versionInfo "1.5.0" .
 
 lt:SemanticProfileShape
   a sh:NodeShape ;
@@ -579,5 +579,69 @@ lt:FieldValueResolutionModelShape a sh:NodeShape ;
 
 lt:LocationEvidenceModelShape a sh:NodeShape ;
   sh:targetClass lt:LocationEvidence ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:PlannedPublicWorkModelShape a sh:NodeShape ;
+  sh:targetClass lt:PlannedPublicWork ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:EconomicOperatorModelShape a sh:NodeShape ;
+  sh:targetClass lt:EconomicOperator ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:ControlRequirementModelShape a sh:NodeShape ;
+  sh:targetClass lt:ControlRequirement ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:RegulationModelShape a sh:NodeShape ;
+  sh:targetClass lt:Regulation ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:RegulationVersionModelShape a sh:NodeShape ;
+  sh:targetClass lt:RegulationVersion ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:CivicMemoryModelShape a sh:NodeShape ;
+  sh:targetClass lt:CivicMemory ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:LocalTraditionModelShape a sh:NodeShape ;
+  sh:targetClass lt:LocalTradition ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:CulturalTextModelShape a sh:NodeShape ;
+  sh:targetClass lt:CulturalText ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:LexicalEntryModelShape a sh:NodeShape ;
+  sh:targetClass lt:LexicalEntry ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:GrammarTopicModelShape a sh:NodeShape ;
+  sh:targetClass lt:GrammarTopic ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:PublicEventModelShape a sh:NodeShape ;
+  sh:targetClass lt:PublicEvent ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:HistoricalPeriodModelShape a sh:NodeShape ;
+  sh:targetClass lt:HistoricalPeriod ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+
+lt:LocalProductModelShape a sh:NodeShape ;
+  sh:targetClass lt:LocalProduct ;
   sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
   sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .

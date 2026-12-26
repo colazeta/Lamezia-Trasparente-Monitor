@@ -401,7 +401,7 @@
   font-size: 14px;
 }
 .vote-loader {
-  min-height: calc(100svh - var(--civic-header, 4rem));
+  min-height: calc(100svh - var(--civic-header, 4rem) - var(--civic-bar, 0rem));
 }
 .vote-unavailable {
   position: absolute;

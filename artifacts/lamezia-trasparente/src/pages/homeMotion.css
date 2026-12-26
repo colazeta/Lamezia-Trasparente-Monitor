@@ -1,0 +1,267 @@
+/* Movement on the home. Every animation is under [data-motion], which is
+   missing when it is paused, with reduced motion and without JavaScript:
+   the page underneath is always the finished one. */
+.civic-panorama { overflow-x: clip; }
+.home-sky[data-covered] { visibility: hidden; }
+.home-motion, .home-controls { position: absolute; inset: auto 0 0; }
+.home-motion { z-index: -1; }
+.home-motion canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.home-motion[data-ready] canvas { opacity: 1; }
+/* The full stop arrives from the sun. */
+.home-motion:not([data-landed]) ~ .civic-wrap #home-title em { opacity: 0; }
+.home-controls { z-index: 1; pointer-events: none; }
+.home-controls button { pointer-events: auto; }
+.home-spark {
+  position: absolute;
+  top: -.5rem;
+  left: -.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--sun);
+  opacity: 0;
+}
+.home-sun {
+  position: absolute;
+  top: -2.5rem;
+  left: -2.5rem;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+}
+.home-pause {
+  position: absolute;
+  bottom: .75rem;
+  right: .75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background) / .86);
+  box-shadow: 0 2px 10px hsl(219 60% 12% / .22);
+}
+.home-pause:hover { background: hsl(var(--background)); }
+.home-controls button:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 3px; }
+
+@media (max-width: 52rem) {
+  .home-motion, .home-controls { height: var(--gulf); }
+  .home-motion canvas { transition: opacity .35s; }
+  .home-gulf-scroller {
+    position: absolute;
+    inset: 0;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    cursor: grab;
+  }
+  .home-gulf-scroller::-webkit-scrollbar { display: none; }
+  .home-gulf-scroller:active { cursor: grabbing; }
+  .home-gulf-scroller > div { height: 1px; }
+}
+@media (min-width: 52.01rem) {
+  .home-motion, .home-controls {
+    inset: 0 max(0px, (100% - 110rem) / 2) 0 auto;
+    width: min(65%, 69rem);
+  }
+  .home-motion {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent 2%, black 39%);
+  }
+  .home-sprites {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1961px;
+    height: 802px;
+    transform-origin: 0 0;
+    opacity: 0;
+    transition: opacity .8s;
+  }
+  .home-motion[data-ready] .home-sprites { opacity: 1; }
+  .home-sprites > * { position: absolute; }
+  .home-sprites img { max-width: none; }
+  .dark .home-sprites img { filter: invert(1) brightness(1.4); }
+  [data-motion] .home-cloud {
+    animation: home-cloud var(--pace) var(--delay) ease-in-out infinite alternate;
+  }
+  [data-motion] .home-swallow {
+    animation: home-flight var(--pace) var(--delay) ease-in-out infinite;
+  }
+  [data-motion] .home-swallow img { animation: home-wing 3.4s var(--delay) ease-in-out infinite; }
+}
+@media (min-width: 110rem) {
+  .home-motion { mask-image: linear-gradient(90deg, transparent 5%, black 47% 85%, transparent); }
+}
+@keyframes home-cloud { from { transform: translateX(-46px); } to { transform: translateX(58px); } }
+@keyframes home-flight {
+  22% { transform: translate(74px,-30px) rotate(-10deg); }
+  48% { transform: translate(150px,12px) rotate(9deg); }
+  74% { transform: translate(58px,44px) rotate(-5deg); }
+}
+@keyframes home-wing {
+  0%, 34%, 100% { transform: none; }
+  6%, 18%, 28% { transform: scaleY(.52); }
+  12%, 23% { transform: scaleY(1.06); }
+}
+
+/* Icons are traced as if by hand. */
+[data-motion] .home-atlases [data-active] > svg:first-child > * {
+  animation: home-trace .95s cubic-bezier(.2,.75,.2,1) backwards;
+}
+@keyframes home-trace { from { stroke-dasharray: 72; stroke-dashoffset: 72; } to { stroke-dasharray: 72; stroke-dashoffset: 0; } }
+
+/* The pages of the calendar before each session. */
+.civic-agenda-date { position: relative; }
+.home-leaves { position: absolute; inset: 0; perspective: 260px; pointer-events: none; }
+.home-leaf {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: .8rem;
+  background: color-mix(in srgb, hsl(var(--primary)) 7%, hsl(var(--background)));
+  box-shadow: 0 6px 14px hsl(219 60% 20% / .14);
+  font-size: .69rem;
+  font-weight: 550;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+  transform-origin: 50% 0;
+  opacity: 0;
+}
+.home-leaf > span:first-child {
+  padding-block: .23rem;
+  font-weight: 650;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.home-leaf > strong { font-size: 1.5rem; font-weight: 650; letter-spacing: -.05em; line-height: 1.1; color: hsl(var(--foreground)); }
+[data-motion] .home-leaf {
+  animation: home-leaf .62s calc(var(--n) * 150ms) cubic-bezier(.5,.05,.7,.4) both;
+}
+@keyframes home-leaf {
+  from { opacity: 1; }
+  60% { opacity: 1; }
+  to { transform: rotateX(108deg) translateY(-4px); opacity: 0; }
+}
+
+/* Amounts: each digit rolls and stops on the exact value. */
+.home-digits { display: inline-flex; line-height: 1.3; white-space: pre; }
+.home-digits > span { height: 1.3em; overflow: hidden; overflow: clip; }
+.home-digits i {
+  display: block;
+  width: min-content;
+  font-style: normal;
+  white-space: normal;
+  word-break: break-all;
+  transform: translateY(calc(var(--digit) * -1.3em));
+}
+[data-motion] .home-digits i { animation: home-roll 1.25s calc(var(--n) * 55ms) cubic-bezier(.16,.84,.24,1) backwards; }
+@keyframes home-roll { from { transform: none; } }
+
+/* From "atu" to "autu": the vowel of Sambiase drops in. */
+.home-dictionary .home-words { display: flex; gap: 1.6rem; margin-top: .8rem; }
+.home-words > span { display: block; }
+.home-words small { display: block; font-size: .86rem; color: hsl(var(--muted-foreground)); }
+.home-words b { font: 400 2.9rem/1 Georgia, "Times New Roman", serif; letter-spacing: -.03em; }
+.home-words i { display: inline-block; font-style: normal; }
+.home-words i:first-of-type { color: hsl(var(--brand)); }
+[data-motion] .home-voc[data-seen] .home-words i { animation: home-aside 1.1s .5s cubic-bezier(.2,.9,.25,1.12) backwards; }
+[data-motion] .home-voc[data-seen] .home-words i:first-of-type { animation-name: home-drop; }
+@keyframes home-drop { from { transform: translateY(-.9em) rotate(-14deg); opacity: 0; } }
+@keyframes home-aside { from { transform: translateX(-.52em); } }
+@media (max-width: 40rem) { .home-dictionary .home-words { justify-content: center; } }
+
+/* Atlases: a map beside the list, or above it on a phone. */
+.home-atlases[data-stage] {
+  --pad: clamp(1.5rem, 2.6vw, 2.75rem);
+  overflow: hidden;
+  overflow: clip;
+}
+.home-atlas-stage { background: hsl(var(--atlas-panel)); }
+.home-atlas-stage canvas { display: block; width: 100%; height: 100%; }
+.home-atlas-stage p {
+  display: flex;
+  align-items: center;
+  min-height: 2.9rem;
+  font-size: .84rem;
+  line-height: 1.35;
+  color: hsl(var(--atlas-panel-foreground) / .86);
+}
+.home-atlases[data-stage] > .home-atlas-list { grid-template-columns: minmax(0,1fr); row-gap: .9rem; }
+.home-atlases[data-stage] .atlas-group-title { padding-bottom: .35rem; }
+.home-atlases[data-stage] a {
+  position: relative;
+  gap: .8rem;
+  margin-inline: -.5rem;
+  padding: .6rem .5rem;
+  border: 0;
+  border-radius: .7rem;
+  transition: background-color .3s;
+}
+.home-atlases[data-stage] a > svg:first-child { display: block; }
+.home-atlases[data-stage] a[data-active] { background: hsl(var(--atlas-panel-accent) / .16); }
+.home-atlases[data-stage] a > svg:last-child { display: block; opacity: 0; }
+.home-atlases[data-stage] a:is([data-active], :hover, :focus-visible) > svg:last-child { opacity: 1; }
+.home-atlases[data-stage] a:focus-visible { outline-offset: -2px; }
+@media (max-width: 63.99rem) {
+  .home-atlases[data-stage] { --stage: min(37vh, 20rem); --stage: min(37svh, 20rem); }
+  .home-atlas-stage {
+    position: sticky;
+    top: calc(var(--civic-header, 4rem) - 1px);
+    z-index: 2;
+    height: calc(var(--stage) + 2.9rem);
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+  }
+  .home-atlas-stage canvas {
+    height: var(--stage);
+    width: calc(100% + 2 * var(--pad));
+    margin-inline: calc(var(--pad) * -1);
+  }
+  .home-atlas-stage::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1.1rem;
+    background: linear-gradient(hsl(var(--atlas-panel)), hsl(var(--atlas-panel) / 0));
+    pointer-events: none;
+  }
+  .home-atlases[data-stage] a { scroll-margin-top: calc(var(--civic-header, 4rem) + var(--stage) + 4.5rem); }
+}
+@media (max-width: 40rem) { .home-atlases[data-stage] { --pad: 1.2rem; } }
+@media (min-width: 64rem) {
+  .home-atlases[data-stage] {
+    display: grid;
+    grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+    column-gap: 2rem;
+  }
+  .home-atlases[data-stage] h2 { grid-column: 1 / -1; }
+  .home-atlas-stage { height: 40rem; margin-left: calc(var(--pad) * -1); }
+  .home-atlas-stage canvas {
+    height: calc(100% - 2.9rem);
+    mask-image: linear-gradient(90deg, black 94%, transparent);
+  }
+  .home-atlas-stage p { padding-left: var(--pad); }
+}
+
+/* The flame of the logo breathes and leans with the page. */
+[data-flame] .civic-identity .lumera-flame {
+  transform-origin: 18.700px 17.100px;
+  rotate: var(--flame-lean, 0deg);
+  transition: rotate .5s cubic-bezier(.2,.75,.2,1);
+  animation: home-flame 2.8s ease-in-out infinite;
+}
+@keyframes home-flame {
+  0%, 100% { scale: 1 1; }
+  30% { scale: .95 1.06; }
+  55% { scale: 1.03 .97; }
+  80% { scale: .97 1.03; }
+}

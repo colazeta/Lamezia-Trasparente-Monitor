@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { Link } from "wouter";
 import {
   ArrowDown,
@@ -253,18 +254,15 @@ export function StatoMonitoraggio() {
   );
   return (
     <div className="civic-wrap src-register">
-      <header className="src-heading">
-        <div>
-          <h1 className="civic-title">Stato del monitoraggio</h1>
-          <p className="civic-intro-text">
-            Gli stati descrivono i controlli sulla raccolta dei dati e non
-            valutano l’operato dell’ente.
-          </p>
-        </div>
+      <SectionCover section="dati" title="Stato del monitoraggio">
+        <p>
+          Gli stati descrivono i controlli sulla raccolta dei dati e non
+          valutano l’operato dell’ente.
+        </p>
         <Link href="/fonti-dati">
           Fonti e limiti dei dati <ArrowRight size={17} aria-hidden="true" />
         </Link>
-      </header>
+      </SectionCover>
 
       <section aria-labelledby="riepilogo-monitoraggio">
         <h2 id="riepilogo-monitoraggio" className="sr-only">
@@ -357,10 +355,8 @@ export function StatoMonitoraggio() {
         <h2>Nota metodologica</h2>
         <p>{SOURCE_HEALTH.methodologyNote}</p>
         <p>
-          I segnali tecnici di ritardo, avviso o errore richiedono controlli
-          sulla raccolta o sull’arricchimento dei dati. Non indicano omissioni,
-          irregolarità o responsabilità individuali e non consentono valutazioni
-          sostanziali sulle fonti esterne.
+          Ritardi ed errori riguardano la nostra raccolta. Non indicano omissioni,
+          irregolarità o responsabilità individuali.
         </p>
       </aside>
     </div>

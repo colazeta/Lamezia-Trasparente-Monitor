@@ -200,7 +200,7 @@ export function Metodologia() {
         <Chapter id="registro-metodologico" title="Registro metodologico">
           <p>
             Le modifiche rilevanti al metodo sono annotate in un registro
-            versionato. Il registro serve a ricostruire quando cambia una regola
+            che conserva le versioni precedenti. Il registro serve a ricostruire quando cambia una regola
             di lettura, una fonte o una classificazione, distinguendo questi
             casi dalla manutenzione ordinaria del sito. Non introduce
             valutazioni sull'operato di enti, persone o soggetti citati negli
@@ -316,10 +316,10 @@ export function Metodologia() {
             .
           </p>
           <p className="reader-note">
-            rendiamoLameziaTrasparente è un progetto civico indipendente gestito
-            da cittadini. Non è un sito istituzionale e non ha alcun legame con
-            il Comune di Lamezia Terme. Tutti i dati sono raccolti da fonti
-            pubbliche o dichiarati come estratti, arricchiti o da verificare.
+            Lumera è un progetto civico indipendente gestito da cittadini. Non è
+            un sito istituzionale e non ha alcun legame con il Comune di Lamezia
+            Terme. Tutti i dati sono raccolti da fonti pubbliche o dichiarati
+            come estratti, arricchiti o da verificare.
           </p>
         </Chapter>
       </CivicReader>

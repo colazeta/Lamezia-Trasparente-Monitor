@@ -3,8 +3,10 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
 import { CivicHelperProvider } from "@/components/helper/CivicHelperContext";
+import { BRANCHES, OFF_MENU } from "@/components/layout/branches";
 import {
   COUNCIL_SESSION_V0_DEMO_PATH,
+  PERSONAL_PATHS,
   PUBLIC_INDEXABLE_PATHS,
 } from "@/data/publicRoutes";
 import { Guida, SITE_SECTIONS } from "./Guida";
@@ -31,40 +33,33 @@ afterEach(() => {
   window.history.replaceState(null, "", "/");
 });
 describe("Mappa del sito", () => {
-  it("shows six topics and keeps the full public directory searchable without fetching", async () => {
+  it("shows every branch and keeps the pages outside the menu searchable without fetching", async () => {
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
     const { container, nav, links } = visit();
-    const routes = PUBLIC_INDEXABLE_PATHS.filter(
-      (path) => !["/", "/guida", COUNCIL_SESSION_V0_DEMO_PATH].includes(path),
+    const routes = [...PUBLIC_INDEXABLE_PATHS, ...PERSONAL_PATHS].filter(
+      (path) =>
+        !["/", "/esplora", "/guida", COUNCIL_SESSION_V0_DEMO_PATH].includes(path),
     );
-    expect(
-      SITE_SECTIONS.flatMap(({ items }) =>
-        items.map(({ href }) => href),
-      ).sort(),
-    ).toEqual([...routes].sort());
-    const secondary = [
-      "/stato-monitoraggio",
-      "/statistiche",
-      "/sviluppatori",
-      "/feeds",
-      "/iscrizioni",
-      "/domande",
-      "/roadmap",
-      "/note-legali",
-      "/chi-siamo",
-      "/contatti",
-    ];
-    expect(nav.querySelectorAll("details")).toHaveLength(6);
+    const known = SITE_SECTIONS.flatMap(({ items }) =>
+      items.map(({ href }) => href),
+    );
+    expect(new Set(known).size).toBe(known.length);
+    expect([...new Set(known.map((href) => href.split("?")[0]))].sort()).toEqual(
+      [...routes].sort(),
+    );
+    expect(nav.querySelectorAll("details")).toHaveLength(BRANCHES.length);
     expect(
       links()
         .map((a) => a.getAttribute("href"))
         .sort(),
-    ).toEqual(routes.filter((route) => !secondary.includes(route)).sort());
+    ).toEqual(known.filter((href) => !(href in OFF_MENU)).sort());
     expect(
       within(nav).getByRole("link", { name: "Programma del sindaco" }),
     ).toHaveAttribute("href", "/promessometro");
-    expect(within(nav).getByRole("link", { name: "Atlante dei temi" })).toHaveAttribute("href", "/temi");
+    expect(
+      within(nav).getByRole("link", { name: "Atlante dei temi" }),
+    ).toHaveAttribute("href", "/temi");
     expect(fetch).not.toHaveBeenCalled();
     expect(
       (
@@ -77,7 +72,8 @@ describe("Mappa del sito", () => {
   it("finds historical names, technical resources and suppliers in the relevant sections", () => {
     const { search, links } = visit("?ordine=az");
     const paths = () => links().map((link) => link.getAttribute("href"));
-    expect(paths()).not.toContain("/sviluppatori");
+    expect(paths()).toContain("/legalita");
+    expect(paths()).not.toContain("/legalita/trame-festival");
     for (const [query, href] of [
       ["Promessometro", "/promessometro"],
       ["white list", "/incarichimetro"],
@@ -94,6 +90,7 @@ describe("Mappa del sito", () => {
       ["cpv", "/contratti"],
       ["bandi e avvisi", "/contratti"],
       ["timeline", "/legalita"],
+      ["guida alle verifiche", "/legalita"],
       ["confronto performance", "/performance"],
     ]) {
       fireEvent.change(search, { target: { value: query } });

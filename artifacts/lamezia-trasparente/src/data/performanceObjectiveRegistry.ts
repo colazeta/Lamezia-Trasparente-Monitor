@@ -79,6 +79,8 @@ export interface PerformanceObjectiveRecord {
   id: string;
   cycle: string;
   title: string;
+  /** Nome breve per l’elenco. Il titolo dell’atto resta nel dettaglio. */
+  shortTitle?: string;
   sourceDocumentId: string;
   sourceLocator: string;
   strategicArea: string | null;
@@ -121,7 +123,7 @@ export const performanceSourceDocuments: PerformanceSourceDocument[] = [
     acquisitionStatus: "metadata-verified",
     objectiveExtractionStatus: "pending",
     note:
-      "La pagina di navigazione comunale etichetta il PEG 2024–2026 come «Piano della performance». L'atto primario di approvazione chiarisce invece che il PEG è finanziario e che gli obiettivi di performance rientrano nelle apposite sezioni del PIAO. Il registro segue il contenuto dell'atto senza qualificare il disallineamento di etichetta come errore amministrativo.",
+      "Nel menu è «Piano della performance», ma l’atto è finanziario: gli obiettivi di performance sono nel PIAO. Non lo consideriamo un errore.",
   },
   {
     id: "piao-2024-2026-approved",
@@ -139,7 +141,7 @@ export const performanceSourceDocuments: PerformanceSourceDocument[] = [
     acquisitionStatus: "metadata-verified",
     objectiveExtractionStatus: "pending",
     note:
-      "Fonte primaria per la definizione degli obiettivi di performance del ciclo 2024. Il registro comunale ne attesta pubblicazione e atto di approvazione; il Portale PIAO indicizza il PDF, ma al controllo del 3 settembre 2026 il download diretto non era nuovamente servibile. Indicatori, baseline e target restano quindi da estrarre solo dopo verifica documentale con locator puntuale.",
+      "Definisce gli obiettivi 2024. Il 3 settembre 2026 il PDF non si scaricava: indicatori e target restano da estrarre.",
   },
   {
     id: "dup-2025-2027-schema",
@@ -156,7 +158,7 @@ export const performanceSourceDocuments: PerformanceSourceDocument[] = [
     acquisitionStatus: "metadata-verified",
     objectiveExtractionStatus: "pending",
     note:
-      "Il registro descrive la pagina ufficiale dello schema pubblicato dal Comune; non la presenta come se fosse già il documento consiliare definitivo.",
+      "È lo schema pubblicato dal Comune, non il documento definitivo del Consiglio.",
   },
   {
     id: "piao-2025-2027-performance-consultation",
@@ -173,7 +175,7 @@ export const performanceSourceDocuments: PerformanceSourceDocument[] = [
     acquisitionStatus: "metadata-verified",
     objectiveExtractionStatus: "pending",
     note:
-      "La pagina attesta il processo di aggiornamento degli obiettivi programmatici e strategici della sottosezione Performance. Non equivale al PIAO approvato e non viene usata per ricostruire singoli obiettivi.",
+      "Avviso per aggiornare gli obiettivi di performance. Non è il PIAO approvato e non lo usiamo per ricostruire obiettivi.",
   },
   {
     id: "performance-2024-monitoraggio-finale-13-54-93",
@@ -191,7 +193,7 @@ export const performanceSourceDocuments: PerformanceSourceDocument[] = [
     acquisitionStatus: "indexed-page-verified",
     objectiveExtractionStatus: "verified",
     note:
-      "Il testo del PDF è stato verificato pagina per pagina con locator riproducibili il 3 settembre 2026. La verifica visuale delle pagine resta separatamente pendente perché il renderer screenshot della fonte ha restituito cache miss; nessun contenuto è stato ricostruito da snippet di ricerca.",
+      "Testo controllato pagina per pagina il 3 settembre 2026. Manca ancora il controllo a vista delle pagine.",
   },
   {
     id: "oiv-office-performance-validation",
@@ -208,7 +210,7 @@ export const performanceSourceDocuments: PerformanceSourceDocument[] = [
     acquisitionStatus: "metadata-verified",
     objectiveExtractionStatus: "pending",
     note:
-      "La pagina istituzionale documenta il ruolo dell'OIV nella validazione della Relazione sulla performance e nella pubblicazione dei verbali; non documenta una specifica validazione annuale.",
+      "Spiega il ruolo dell’OIV nel validare la Relazione. Non documenta la validazione di un anno specifico.",
   },
 ];
 
@@ -220,6 +222,7 @@ export const performanceObjectiveRecords: PerformanceObjectiveRecord[] = [
     id: "2024-013",
     cycle: "2024",
     title: "Inclusione ed accessibilità dell'Amministrazione",
+    shortTitle: "Inclusione e accessibilità",
     sourceDocumentId: "performance-2024-monitoraggio-finale-13-54-93",
     sourceLocator: "pp. 91–92 (numerazione interna; PDF pp. 1–2)",
     strategicArea: null,
@@ -277,6 +280,7 @@ export const performanceObjectiveRecords: PerformanceObjectiveRecord[] = [
     cycle: "2024",
     title:
       "Obiettivo inclusione e accessibilità - (PNRR) - M2 C3 I1.1 - Costruzione di nuove scuole mediante sostituzione di edifici",
+    shortTitle: "Costruzione di nuove scuole",
     sourceDocumentId: "performance-2024-monitoraggio-finale-13-54-93",
     sourceLocator: "pp. 112–114 (numerazione interna; PDF pp. 3–5)",
     strategicArea: "PNRR M2 C3 I1.1",
@@ -347,6 +351,7 @@ export const performanceObjectiveRecords: PerformanceObjectiveRecord[] = [
     cycle: "2024",
     title:
       "Inclusione e accessibilità: Misura PNRR 1.4.1. \"Esperienza del cittadino nei servizi pubblici\". Sito Internet e servizi digitali",
+    shortTitle: "Sito internet e servizi digitali",
     sourceDocumentId: "performance-2024-monitoraggio-finale-13-54-93",
     sourceLocator: "pp. 162–163 (numerazione interna; PDF pp. 6–7)",
     strategicArea: "PNRR 1.4.1",

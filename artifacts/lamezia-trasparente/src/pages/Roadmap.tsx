@@ -1,247 +1,87 @@
-import { Link } from "wouter";
-import {
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  CircleDotDashed,
-} from "lucide-react";
+import { Link, useSearch } from "wouter";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { SectionCover } from "@/components/layout/SectionCover";
 import { PageMeta } from "@/components/seo/PageMeta";
+import { ROADMAP_MODULES, ROADMAP_STATUS_SUMMARY } from "@/data/roadmap";
 
-import {
-  ROADMAP_LIMIT_NOTES,
-  ROADMAP_MODULES,
-  ROADMAP_MODULES_NOTE,
-  ROADMAP_READING_CRITERIA,
-  ROADMAP_STATUS_SUMMARY,
-  type RoadmapStatus,
-} from "@/data/roadmap";
-
-const STATUS_STYLES = {
-  pianificato:
-    "border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-900/60 dark:bg-violet-950/40 dark:text-violet-200",
-  "in sviluppo":
-    "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200",
-  "Disponibile":
-    "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-200",
-  sperimentale:
-    "border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-900/60 dark:bg-sky-950/40 dark:text-sky-200",
-  "da validare":
-    "border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-200",
-} satisfies Record<RoadmapStatus, string>;
-
-function StatusBadge({ status }: { status: RoadmapStatus }) {
-  return (
-    <span
-      className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors ${STATUS_STYLES[status]}`}
-    >
-      {status}
-    </span>
-  );
-}
+const statuses = ROADMAP_STATUS_SUMMARY.map((entry) => ({
+  ...entry,
+  count: ROADMAP_MODULES.filter((item) => item.status === entry.status).length,
+})).filter(({ count }) => count > 0);
 
 export function Roadmap() {
+  const filter = new URLSearchParams(useSearch()).get("stato");
+  const current = statuses.find(({ status }) => status === filter);
+  const modules = current
+    ? ROADMAP_MODULES.filter(({ status }) => status === current.status)
+    : ROADMAP_MODULES;
+
   return (
-    <>
+    <div className="civic-wrap pb-16">
       <PageMeta
-        title="Roadmap pubblica"
-        description="Stato prudente dei moduli di Lamezia Trasparente Monitor, con fonti, limiti e priorità senza promesse non verificate."
+        title="Sviluppi del progetto"
+        description="Le sezioni di a Lumera, le fonti utilizzate, i limiti e le verifiche ancora da fare."
         path="/roadmap"
       />
-      <div className="container mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
-        <header className="space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-3 py-1 text-xs font-medium text-muted-foreground">
-            <CircleDotDashed className="h-3.5 w-3.5" aria-hidden="true" />
-            Roadmap pubblica · issue #42
-          </div>
-          <div className="max-w-3xl space-y-4">
-            <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">
-              Roadmap pubblica del monitor civico
-            </h1>
-            <p className="text-lg leading-8 text-muted-foreground">
-              Questa pagina descrive lo stato dei moduli di Lamezia Trasparente
-              Monitor con linguaggio prudente. Serve a distinguere ciò che è già
-              consultabile, ciò che è sperimentale e ciò che richiede ulteriori
-              verifiche, senza promettere date o copertura completa.
-            </p>
-          </div>
-          <aside
-            className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100"
-            aria-labelledby="criteri-lettura-roadmap"
+      <SectionCover section="progetto" title="Sviluppi del progetto">
+        <p>Quali sezioni sono disponibili, quali sono in prova e cosa resta da verificare.</p>
+        <Link href="/metodologia">Come leggere i dati <ArrowRight size={17} aria-hidden="true" /></Link>
+      </SectionCover>
+      <nav className="flex flex-wrap gap-1 border-b pb-3" aria-label="Filtra le sezioni per stato">
+        {[{ status: "", count: ROADMAP_MODULES.length }, ...statuses].map(({ status, count }) => (
+          <Link
+            key={status}
+            href={status ? "/roadmap?stato=" + encodeURIComponent(status) : "/roadmap"}
+            aria-current={(current?.status ?? "") === status ? "page" : undefined}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold hover:bg-accent aria-[current=page]:bg-foreground aria-[current=page]:text-background"
           >
-            <div className="flex gap-3">
-              <AlertTriangle
-                className="mt-0.5 h-5 w-5 shrink-0"
-                aria-hidden="true"
-              />
-              <div className="space-y-2">
-                <h2 id="criteri-lettura-roadmap" className="font-semibold">
-                  {ROADMAP_READING_CRITERIA.title}
-                </h2>
-                <p className="leading-6">
-                  {ROADMAP_READING_CRITERIA.description}
-                </p>
-              </div>
-            </div>
-          </aside>
-        </header>
-
-        <section className="mt-10" aria-labelledby="stati-roadmap">
-          <h2
-            id="stati-roadmap"
-            className="font-display text-2xl font-semibold tracking-tight"
-          >
-            Stati usati nella roadmap
-          </h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {ROADMAP_STATUS_SUMMARY.map((item, index) => {
-              const statusHeadingId = `stato-roadmap-${index}`;
-
+            {status ? status.charAt(0).toUpperCase() + status.slice(1) : "Tutte"}
+            <span className="tabular-nums">{count}</span>
+          </Link>
+        ))}
+      </nav>
+      <p role="status" className="my-4 text-sm text-muted-foreground">
+        {current?.description ?? "La selezione è parziale. Le priorità possono cambiare e le date di pubblicazione restano aperte."}
+      </p>
+      <p className="mb-5 text-sm">
+        Lo stato riguarda la sezione, senza garantire la completezza dei dati. I segnali non provano illeciti.
+      </p>
+      <h2 className="sr-only">Sezioni del progetto</h2>
+      {modules.map((item) => (
+        <details key={item.name} className="group border-t last:border-b">
+          <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 py-4">
+            <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <strong className="text-lg tracking-tight">{item.name}</strong>
+              <span className="text-sm text-muted-foreground">{item.status}</span>
+            </span>
+            <ChevronDown size={20} aria-hidden="true" className="shrink-0 group-open:rotate-180" />
+          </summary>
+          <div className="max-w-3xl pb-5">
+            <p>{item.description}</p>
+            <dl className="my-4 grid gap-2 text-sm sm:grid-cols-[8rem_1fr]">
+              <dt className="font-semibold">Limiti</dt>
+              <dd>{item.limits}</dd>
+              <dt className="font-semibold">Fonti</dt>
+              <dd>{item.sources}</dd>
+              <dt className="font-semibold">Prossimi passi</dt>
+              <dd>{item.priority}</dd>
+            </dl>
+            {item.hrefs.map(({ href, label }) => {
+              const Destination = href.startsWith("https://") ? "a" : Link;
               return (
-                <article
-                  key={item.status}
-                  className="rounded-2xl border border-border bg-card p-4 shadow-sm"
-                  aria-labelledby={statusHeadingId}
+                <Destination
+                  key={href}
+                  href={href}
+                  className="civic-row font-semibold text-primary"
                 >
-                  <h3
-                    id={statusHeadingId}
-                    className="flex items-center gap-2 text-base font-semibold"
-                  >
-                    <span className="sr-only">Stato: </span>
-                    <StatusBadge status={item.status} />
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                    {item.description}
-                  </p>
-                </article>
+                  <span>{label}</span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Destination>
               );
             })}
           </div>
-        </section>
-
-        <section className="mt-12" aria-labelledby="moduli-monitor">
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h2
-                id="moduli-monitor"
-                className="font-display text-2xl font-semibold tracking-tight"
-              >
-                Moduli inclusi in questa versione
-              </h2>
-              <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-                {ROADMAP_MODULES_NOTE}
-              </p>
-            </div>
-            <Link
-              href="/metodologia"
-              className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
-            >
-              Leggi la metodologia
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-6 grid gap-5 lg:grid-cols-2">
-            {ROADMAP_MODULES.map((module, index) => {
-              const moduleHeadingId = `modulo-roadmap-${index}`;
-
-              return (
-                <article
-                  key={module.name}
-                  className="flex h-full flex-col rounded-3xl border border-border bg-card p-5 shadow-sm"
-                  aria-labelledby={moduleHeadingId}
-                >
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <h3
-                      id={moduleHeadingId}
-                      className="font-display text-xl font-semibold tracking-tight"
-                    >
-                      {module.name}
-                    </h3>
-                    <StatusBadge status={module.status} />
-                  </div>
-
-                  <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                    {module.description}
-                  </p>
-
-                  <dl className="mt-5 grid gap-4 text-sm">
-                    <div>
-                      <dt className="font-semibold text-foreground">
-                        Fonti dati previste o usate
-                      </dt>
-                      <dd className="mt-1 leading-6 text-muted-foreground">
-                        {module.sources}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-foreground">
-                        Limiti noti
-                      </dt>
-                      <dd className="mt-1 leading-6 text-muted-foreground">
-                        {module.limits}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-foreground">
-                        Priorità prudente
-                      </dt>
-                      <dd className="mt-1 leading-6 text-muted-foreground">
-                        {module.priority}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <div className="mt-5 flex flex-wrap gap-2 pt-1">
-                    {module.hrefs.map((link) => {
-                      const RouteLink = link.href.startsWith("https://") ? "a" : Link;
-                      return <RouteLink
-                        key={`${module.name}-${link.href}`}
-                        href={link.href}
-                        className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-                      >
-                        <CheckCircle2
-                          className="h-3.5 w-3.5"
-                          aria-hidden="true"
-                        />
-                        {link.label}
-                      </RouteLink>;
-                    })}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        <section
-          className="mt-12 rounded-3xl border border-border bg-muted/30 p-5 md:p-6"
-          aria-labelledby="limiti-roadmap"
-        >
-          <h2
-            id="limiti-roadmap"
-            className="font-display text-2xl font-semibold tracking-tight"
-          >
-            Limiti e moduli esclusi dalla roadmap pubblica
-          </h2>
-          <div className="mt-4 grid gap-4 text-sm leading-6 text-muted-foreground md:grid-cols-3">
-            {ROADMAP_LIMIT_NOTES.map((note, index) => {
-              const noteHeadingId = `limite-roadmap-${index}`;
-
-              return (
-                <div key={note.title} aria-labelledby={noteHeadingId}>
-                  <h3
-                    id={noteHeadingId}
-                    className="font-semibold text-foreground"
-                  >
-                    {note.title}
-                  </h3>
-                  <p className="mt-1">{note.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      </div>
-    </>
+        </details>
+      ))}
+    </div>
   );
 }

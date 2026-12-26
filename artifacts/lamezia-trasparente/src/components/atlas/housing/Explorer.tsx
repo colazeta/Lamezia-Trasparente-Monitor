@@ -74,8 +74,7 @@ export default function Explorer() {
   const url = useMemo(read, []);
   useEffect(() => {
     const old = document.title;
-    document.title =
-      "Atlante immobiliare di Lamezia Terme · Lamezia Trasparente";
+    document.title = "Atlante immobiliare di Lamezia Terme — a Lumera";
     return () => {
       document.title = old;
     };
@@ -299,7 +298,7 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
         dal: times[first],
         var_pct: first < end ? q.change : null,
         fonte:
-          "Agenzia delle Entrate - OMI · CC BY 4.0 · Lamezia Trasparente · geometrie semplificate",
+          "Agenzia delle Entrate - OMI · CC BY 4.0 · a Lumera · geometrie semplificate",
       };
     }
     saveFile(
@@ -835,10 +834,10 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
           <p className="hm-note">
             {index ? "Base 100 al " + short(first) + ". " : ""}
             {s.fixed
-              ? "Prima del 2024 S2 cambiano i confini. Le interruzioni indicano dati mancanti o non omogenei."
+              ? "Prima del 2024 S2 i confini cambiano. Le interruzioni sono dati mancanti o non omogenei."
               : "La curva collega solo perimetri e codici invariati."}{" "}
             {s.metric === "rent"
-              ? "La mappa separa le superfici nette dalle lorde. Scegli una zona nella lista per cambiare base."
+              ? "Superfici nette e lorde sono separate."
               : ""}
           </p>
           <div className="hm-pills">
@@ -1001,68 +1000,70 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
               <section>
                 <h2>Da dove vengono i numeri?</h2>
                 <p>
-                  Le quotazioni dell’
+                  L’
                   <a
                     className="hm-link"
                     href="https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/index.htm"
                   >
                     Agenzia delle Entrate – OMI
                   </a>{" "}
-                  descrivono intervalli di zona per tipologia e stato. Il punto
-                  medio è la semisomma degli estremi. Non è il prezzo pagato né
-                  una perizia del singolo immobile.
+                  pubblica intervalli per zona, non prezzi pagati né perizie. Il punto medio
+                  è la semisomma degli estremi.
                 </p>
-                <p>
-                  Serie 2009–{short(last)} da{" "}
-                  <a
-                    className="hm-link"
-                    href="https://github.com/addisfederico-web/omi-portale"
-                  >
-                    Federico Addis
-                  </a>
-                  , controllo finale con{" "}
-                  <a
-                    className="hm-link"
-                    href="https://cruscotto-italia.dati.gov.it/"
-                  >
-                    Cruscotto Italia
-                  </a>
-                  . Appendice 2006–08 su 24 codici del 2009. Nessuna mappa prima
-                  del 2012 o per il primo semestre 2014. I confini storici
-                  derivano da GeoPOI, riparati e semplificati per il web. Omessi
-                  E6 dal 2014 S2 al 2016 S1 e R1 nel 2018 S2 per anomalie
-                  geometriche.
-                </p>
-                <p>
-                  Per confrontare zone costanti si ponderano minimo e massimo
-                  per superficie intersecata con i confini di {short(last)},
-                  escludendo sovrapposizioni e coperture inferiori al{" "}
-                  {s.tolerance * 100}%. I pesi descrivono terreno, non
-                  abitazioni. I valori sono stime, particolarmente fragili nelle
-                  aree rurali. Nessun riempimento dei semestri mancanti. La
-                  scala percentuale ha una fascia centrale fra −1% e +1%.
-                </p>
-                <p>
-                  Annotazioni e dati ISTAT, FOI senza tabacchi (media
-                  semestrale, euro 2025), MEF, Banca d’Italia, ANNCSU e ISPRA
-                  sono descritti nel{" "}
-                  <a
-                    className="hm-link"
-                    href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/tree/main/docs/geo/casa"
-                  >
-                    metodo e audit ↗
-                  </a>
-                  . Rielaborazioni di Lamezia Trasparente. Licenza OMI secondo
-                  AgID e fondo ISTAT{" "}
-                  <a
-                    className="hm-link"
-                    href="https://creativecommons.org/licenses/by/4.0/"
-                  >
-                    CC BY 4.0
-                  </a>
-                  . La licenza non è stata verificata separatamente per ogni
-                  edizione storica.
-                </p>
+                <details className="method">
+                  <summary>Serie, confini e licenze</summary>
+                  <p>
+                    Serie 2009–{short(last)} da{" "}
+                    <a
+                      className="hm-link"
+                      href="https://github.com/addisfederico-web/omi-portale"
+                    >
+                      Federico Addis
+                    </a>
+                    , controllo finale con{" "}
+                    <a
+                      className="hm-link"
+                      href="https://cruscotto-italia.dati.gov.it/"
+                    >
+                      Cruscotto Italia
+                    </a>
+                    . Appendice 2006–08 su 24 codici del 2009. Nessuna mappa prima
+                    del 2012 o per il primo semestre 2014. I confini storici
+                    derivano da GeoPOI, riparati e semplificati per il web. Omessi
+                    E6 dal 2014 S2 al 2016 S1 e R1 nel 2018 S2 per anomalie
+                    geometriche.
+                  </p>
+                  <p>
+                    Per confrontare zone costanti si ponderano minimo e massimo
+                    per superficie intersecata con i confini di {short(last)},
+                    escludendo sovrapposizioni e coperture inferiori al{" "}
+                    {s.tolerance * 100}%. I pesi descrivono terreno, non
+                    abitazioni. I valori sono stime, particolarmente fragili nelle
+                    aree rurali. Nessun riempimento dei semestri mancanti. La
+                    scala percentuale ha una fascia centrale fra −1% e +1%.
+                  </p>
+                  <p>
+                    Annotazioni e dati ISTAT, FOI senza tabacchi (media
+                    semestrale, euro 2025), MEF, Banca d’Italia, ANNCSU e ISPRA
+                    sono descritti nel{" "}
+                    <a
+                      className="hm-link"
+                      href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/tree/main/docs/geo/casa"
+                    >
+                      metodo e audit ↗
+                    </a>
+                    . Rielaborazioni di Lumera. Licenza OMI secondo AgID e fondo
+                    ISTAT{" "}
+                    <a
+                      className="hm-link"
+                      href="https://creativecommons.org/licenses/by/4.0/"
+                    >
+                      CC BY 4.0
+                    </a>
+                    . La licenza non è stata verificata separatamente per ogni
+                    edizione storica.
+                  </p>
+                </details>
               </section>
               <div>
                 <h2>Scarica i dati</h2>
@@ -1083,14 +1084,18 @@ function ZoneExplorer({ url }: { url: URLSearchParams }) {
                     GeoPackage · ZIP 4,7 MB ↓
                   </a>
                 </div>
-                <p>
-                  Il CSV conserva gli intervalli nominali di Lamezia per
-                  tipologia e stato. Il GeoJSON usa i filtri della mappa e i
-                  confini semplificati. Il GeoPackage include i perimetri
-                  integrali con gli indicatori di qualità e tutte le dieci città
-                  nella tabella delle quotazioni. Le righe assenti non sono
-                  zeri.
-                </p>
+                <p>Le righe assenti non sono zeri.</p>
+                <details className="method">
+                  <summary>Che cosa contengono i file</summary>
+                  <p>
+                    Il CSV conserva gli intervalli nominali di Lamezia per
+                    tipologia e stato. Il GeoJSON usa i filtri della mappa e i
+                    confini semplificati. Il GeoPackage include i perimetri
+                    integrali con gli indicatori di qualità e tutte le dieci città
+                    nella tabella delle quotazioni. Le righe assenti non sono
+                    zeri.
+                  </p>
+                </details>
                 <h3>Volumi e approfondimenti</h3>
                 {V.sources.map((v, i) => (
                   <p key={i}>

@@ -51,6 +51,8 @@ import {
   EmptyDescription,
 } from "@/components/ui/empty";
 import { AlboLink } from "@/components/AlboLink";
+import { findPublication } from "@/lib/alboRegister";
+import { AlboPublication } from "@/pages/AlboPublication";
 import { MacrotemaBadge } from "@/lib/macrotema";
 import {
   alboExtractionText,
@@ -133,9 +135,19 @@ function ProfileField({
   );
 }
 
+/** Gli atti del registro hanno la loro scheda; gli altri passano dall’API. */
 export function AlboDetail() {
   const [, params] = useRoute("/albo/:id");
   const routeId = params?.id?.trim() ?? "";
+  const record = findPublication(routeId);
+  return record ? (
+    <AlboPublication record={record} />
+  ) : (
+    <ApiPublication routeId={routeId} />
+  );
+}
+
+function ApiPublication({ routeId }: { routeId: string }) {
   const id: number | string = /^\d+$/u.test(routeId)
     ? Number(routeId)
     : routeId;
@@ -204,14 +216,10 @@ export function AlboDetail() {
                   {publication.tipologia}
                 </Badge>
                 {publication.isNew && (
-                  <Badge variant="brand" className="text-xs">
-                    NUOVO
-                  </Badge>
+                  <Badge variant="brand">Nuovo</Badge>
                 )}
                 {publication.isPnrr && (
-                  <Badge variant="warning" className="text-xs">
-                    PNRR
-                  </Badge>
+                  <Badge variant="outline">PNRR</Badge>
                 )}
               </div>
 
@@ -298,10 +306,8 @@ export function AlboDetail() {
               </h2>
             </div>
             <p className="mb-4 text-sm text-muted-foreground">
-              Atti collegati quando esistono dati che permettono un collegamento
-              documentale dichiarabile: via CUP, via CIG, via seduta o via
-              categoria quando disponibile. Non vengono inventate relazioni non
-              presenti nei dati.
+              Atti collegati per CUP, CIG, seduta o categoria. Mostriamo solo i
+              legami presenti nei dati.
             </p>
 
             {storiaLoading ? (

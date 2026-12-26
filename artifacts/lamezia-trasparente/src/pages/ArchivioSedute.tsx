@@ -12,7 +12,7 @@ import { CivicDateStamp } from "@/components/civic/CivicDateStamp";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { formatSessionDate } from "@/components/launch/UpcomingSessions";
 import { labelForMonth } from "@/components/launch/SessionsCalendar";
-import { councilSessionV0StatusLabels } from "@/data/councilSessionV0";
+import { knownSessionStatus } from "@/data/councilSessionV0";
 import {
   archiveKinds,
   archiveOrigins,
@@ -73,8 +73,8 @@ function Activity({ items, person }: { items: ArchiveItem[]; person: string }) {
             {person || "Attività documentata"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Solo le attestazioni nei risultati. Ogni presenza o assenza si conta
-            una volta per persona e seduta. Il trattino indica un dato mancante.
+            Ogni presenza o assenza conta una volta per persona e seduta. Trattino:
+            dato mancante.
           </p>
         </div>
         <dl className="grid grid-cols-2 gap-3 sm:flex sm:justify-between">
@@ -515,12 +515,12 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
             className="min-w-0 border-t-2 border-primary pt-4"
           >
             <p className="mb-2 text-sm font-medium text-muted-foreground">
-              {formatSessionDate(selected.record.scheduledAt.value)} ·{" "}
-              {
-                councilSessionV0StatusLabels[
-                  selected.record.sessionStatus.value ?? "non_verificata"
-                ]
-              }
+              {[
+                formatSessionDate(selected.record.scheduledAt.value),
+                knownSessionStatus(selected.record),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             </p>
             <h2
               id="archive-reader"
@@ -572,24 +572,20 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
               </>
             ) : (
               <>
-                <h3 className="mb-2 mt-4 text-lg font-semibold">
-                  Ordine del giorno dell’avviso
-                </h3>
                 {selected.record.agenda.value?.length ? (
-                  <ol className="list-decimal space-y-3 pl-5 leading-6 marker:text-primary">
-                    {selected.record.agenda.value.map((point, index) => (
-                      <li key={index}>{point}</li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p>Ordine del giorno da verificare.</p>
-                )}
+                  <>
+                    <h3 className="mb-2 mt-4 text-lg font-semibold">
+                      Ordine del giorno dell’avviso
+                    </h3>
+                    <ol className="list-decimal space-y-3 pl-5 leading-6 marker:text-primary">
+                      {selected.record.agenda.value.map((point, index) => (
+                        <li key={index}>{point}</li>
+                      ))}
+                    </ol>
+                  </>
+                ) : null}
                 <p className="mt-3 text-sm text-muted-foreground">
                   {selected.record.agenda.limit}
-                </p>
-                <p className="mt-5 border-t border-border py-3 text-sm font-semibold">
-                  Verbale, trascrizione e interventi da documentare
-                  nell’archivio.
                 </p>
               </>
             )}
@@ -602,8 +598,7 @@ function Archive({ items, status }: ReturnType<typeof useSessionArchive>) {
         )}
       </div>
       <p className="mt-6 max-w-prose text-sm leading-6 text-muted-foreground">
-        La ricerca avviene in questa pagina. I testi pubblicati sono copie di
-        consultazione, anche parziali e con omissioni.{" "}
+        Copie di consultazione, anche parziali e con omissioni.{" "}
         <Link
           href="/contatti#privacy-archivio"
           className="text-primary underline"

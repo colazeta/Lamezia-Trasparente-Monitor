@@ -1,4 +1,5 @@
 import { ArchivePlaces } from "@/components/ArchivePlaces";
+import { SourceLink } from "@/components/civic/SourceLink";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -233,11 +234,19 @@ function PressDigest({
 }: {
   articles: readonly CouncilSessionV0ContextArticle[];
 }) {
-  type HeadlineLinks = Record<
+  type ArticleLinks = Record<
     string,
-    { title: string; places: { id: string; label: string }[] }
+    {
+      title: string;
+      places: {
+        id: string;
+        label: string;
+        headline: boolean;
+        bodyReviewedAt?: string;
+      }[];
+    }
   >;
-  const [links, setLinks] = useState<HeadlineLinks>({});
+  const [links, setLinks] = useState<ArticleLinks>({});
   useEffect(() => {
     const request = new AbortController();
     fetch(withPublicBasePath("/data/atlante-civico.articoli.json"), {
@@ -309,29 +318,37 @@ function PressDigest({
                   {relationship[item.relationship]}
                 </span>
               </div>
-              <a
+              <SourceLink
                 className="press-headline"
                 href={item.url}
                 target="_blank"
                 rel="noreferrer"
               >
                 {item.title} <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+              </SourceLink>
               {links[item.url]?.title === item.title &&
                 Array.isArray(links[item.url]?.places) && (
                   <small className="block mt-1">
-                    Luoghi citati nel titolo ·{" "}
-                    {links[item.url].places.map(({ id, label }) => (
-                      <a
-                        key={id}
-                        className="mr-2 underline"
-                        href={withPublicBasePath(
-                          `/temi?luogo=${encodeURIComponent(id)}`,
-                        )}
-                      >
-                        {label}
-                      </a>
-                    ))}
+                    Luoghi citati ·{" "}
+                    {links[item.url].places.map(
+                      ({ id, label, headline, bodyReviewedAt }) => (
+                        <a
+                          key={id}
+                          className="mr-2 underline"
+                          href={withPublicBasePath(
+                            `/temi?luogo=${encodeURIComponent(id)}`,
+                          )}
+                        >
+                          {label} (
+                          {bodyReviewedAt
+                            ? headline
+                              ? "titolo e testo"
+                              : "testo"
+                            : "titolo"}
+                          )
+                        </a>
+                      ),
+                    )}
                   </small>
                 )}
             </div>
@@ -357,7 +374,7 @@ function PressDigest({
 }
 
 export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
-  const { articles, media, status, editorialAgenda, searchNote, checkedAt } =
+  const { articles, media, editorialAgenda, searchNote, checkedAt } =
     session.contextResearch;
   const count = articles.length + media.length;
   const section = useRef<HTMLElement>(null);
@@ -368,6 +385,7 @@ export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
     }
   }, [session.id]);
 
+  if (!count && !editorialAgenda?.length) return null;
   return (
     <section
       ref={section}
@@ -382,13 +400,11 @@ export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
         >
           Copertura della seduta
         </h2>
-        <span className="press-count">
-          {count
-            ? count + (count === 1 ? " collegamento" : " collegamenti")
-            : status === "not_run"
-              ? "Da controllare"
-              : "Nessun risultato"}
-        </span>
+        {count > 0 && (
+          <span className="press-count">
+            {count + (count === 1 ? " collegamento" : " collegamenti")}
+          </span>
+        )}
       </div>
       {count > 0 && (
         <p className="press-caption">
@@ -401,8 +417,7 @@ export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
         <div className="press-block">
           <h3>Temi emersi dalla copertura</h3>
           <p className="press-caption">
-            Ricostruzione editoriale distinta dall'ordine del giorno ufficiale.
-            Trattazione, votazioni ed esiti da verificare.
+            Ricostruzione dagli articoli, non dall’ordine del giorno ufficiale.
           </p>
           <ul className="press-topics">
             {editorialAgenda.map((item) => (
@@ -445,19 +460,6 @@ export function SessionCoverage({ session }: { session: CouncilSessionV0 }) {
       )}
       <details className="press-method">
         <summary>Dettagli della ricerca</summary>
-        {count === 0 && (
-          <p>
-            {status === "not_run"
-              ? "Nessun contenuto ancora revisionato."
-              : "Nessun articolo o video pertinente trovato."}
-          </p>
-        )}
-        {count > 0 && !media.length && (
-          <p>Nessun video verificabile trovato.</p>
-        )}
-        {count > 0 && !articles.length && (
-          <p>Nessun articolo pertinente trovato.</p>
-        )}
         <p>{searchNote}</p>
         {checkedAt && <p>Controllata il {reviewed(checkedAt)}.</p>}
       </details>

@@ -1,7 +1,6 @@
 import { CivicRecordLink } from "@/components/CivicRecordLink";
 import { useRef, useState } from "react";
 import { Link, useSearchParams } from "wouter";
-import { updateAlboReaderSearch } from "@/lib/alboReaderState";
 import {
   ArrowUpRight,
   Check,
@@ -73,15 +72,13 @@ function matches(acts: PromiseActLink[], stage: EvidenceStage | "nessuno") {
 
 function Evidence({ source }: { source: PromiseActLink }) {
   const stage = stages.find((s) => s.key === source.evidenceStage);
-  // Static readers use two separate public collections. Never send these
-  // identifiers to the database-only /albo/:id page.
+  // Static readers use two separate public collections.
   const reader = !source.internalId
     ? undefined
     : source.actType === "delibera"
-      ? "/delibere?q=" + encodeURIComponent(source.internalId)
+      ? "/delibere/" + encodeURIComponent(source.internalId)
       : source.actType === "albo"
-        ? "/albo/?" +
-          updateAlboReaderSearch("", { selectedActId: source.internalId })
+        ? "/albo/" + encodeURIComponent(source.internalId)
         : undefined;
   return (
     <li data-stage={stage?.key}>

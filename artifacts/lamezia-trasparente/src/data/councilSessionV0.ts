@@ -106,6 +106,16 @@ export const councilSessionV0StatusLabels: Record<
   non_verificata: "Stato della seduta non verificato",
 };
 
+/** The status to show beside a session: an unverified one is not announced. */
+export function knownSessionStatus(session: {
+  sessionStatus: { value: CouncilSessionV0Status | null };
+}) {
+  const { value } = session.sessionStatus;
+  return value && value !== "non_verificata"
+    ? councilSessionV0StatusLabels[value]
+    : null;
+}
+
 export const councilSessionV0FieldStatusLabels: Record<
   CouncilSessionV0FieldStatus,
   string
@@ -219,6 +229,10 @@ export interface CouncilSessionV0 {
   id: string;
   kind: CouncilSessionV0Kind;
   isDemoFixture: boolean;
+  /** Populated only from a reviewed institutional notice. */
+  venue?: string;
+  /** An alternative call within the same notice, not a separate sitting. */
+  secondConvocationAt?: string;
   provenance?: CouncilSessionV0Provenance;
   contextResearch: CouncilSessionV0ContextResearch;
   title: CouncilSessionV0Field<string>;

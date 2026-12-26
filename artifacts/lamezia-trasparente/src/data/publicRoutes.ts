@@ -183,6 +183,10 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Pagina pubblica degli atti fondamentali.",
   },
   {
+    path: "/regolamenti",
+    rationale: "Versioni dei regolamenti comunali e atti che li cambiano.",
+  },
+  {
     path: "/beni-confiscati",
     rationale: "Indice pubblico dei beni confiscati.",
   },
@@ -276,12 +280,40 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Appuntamenti culturali e tempo libero, con luoghi, orari e fonti pubbliche. Copertura parziale.",
   },
   {
+    path: "/avvisi",
+    rationale: "Avvisi di servizio del Comune con date, moduli e fonti. Selezione parziale, visibile finché vale.",
+  },
+  {
+    path: "/natale",
+    rationale: "Tradizioni natalizie lametine con fonti giornalistiche locali. Raccolta parziale.",
+  },
+  {
+    path: "/stagioni",
+    rationale: "Medie climatiche settimanali da reanalisi e giorni di neve osservati all’aeroporto. Nessuna previsione né allerta.",
+  },
+  {
     path: "/vocabolario",
     rationale: "Vocabolario lametino con fonti, grafie, proposte etimologiche e testi. Raccolta parziale.",
   },
   {
+    path: "/leggende",
+    rationale: "Mappa parziale delle tradizioni narrative con fonti e riferimenti geografici indicativi.",
+  },
+  {
+    path: "/sapori",
+    rationale: "Selezione parziale di prodotti e piatti di festa con disciplinari, fonti e voci del Vocabolario. Nessuna promozione commerciale.",
+  },
+  {
+    path: "/grammatica",
+    rationale: "Corso introduttivo con esercizi, fonti e varianti locali. Copertura parziale.",
+  },
+  {
     path: "/poesie",
     rationale: "Antologia parziale della poesia dialettale lametina con estratti, note e fonti.",
+  },
+  {
+    path: "/tracce",
+    rationale: "Selezione parziale di luoghi, toponimi e parole legati alle dominazioni storiche, con fonti e origini da verificare.",
   },
   {
     path: "/calendario-civico",
@@ -317,7 +349,14 @@ export const PUBLIC_INDEXABLE_ROUTES = [
     rationale: "Pagina pubblica per iscrizioni agli aggiornamenti.",
   },
   { path: "/guida", rationale: "Guida pubblica alla consultazione." },
+  { path: "/esplora", rationale: "Raccolte con tutte le sezioni pubbliche." },
 ] as const satisfies readonly PublicIndexableRoute[];
+
+/**
+ * Pagine pubbliche con una voce nel menu ma fuori dai motori di ricerca:
+ * mostrano solo ciò che chi legge ha nel suo browser.
+ */
+export const PERSONAL_PATHS = ["/preferiti"] as const;
 
 export const PUBLIC_INDEXABLE_PATHS = PUBLIC_INDEXABLE_ROUTES.map(
   (route) => route.path,

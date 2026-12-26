@@ -232,6 +232,7 @@ export function edizione(oggi: string) {
         seguito: z.string().optional(),
         livello: z.string().refine((s) => Object.hasOwn(livelliDocumento, s)),
         passaggio: z.string().min(1).optional(),
+        copia: link.optional(),
       })
       .strict(),
   ).parse(documenti);

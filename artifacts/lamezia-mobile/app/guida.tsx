@@ -69,7 +69,7 @@ export default function GuidaScreen() {
               <Feather name="eye" size={22} color={colors.background} style={{ opacity: 0.8 }} />
             </View>
             <Text style={[styles.storyTitle, { color: colors.background }]}>
-              rendiamoLameziaTrasparente
+              a Lumera
             </Text>
             {storyChapters.slice(0, 2).map((ch) => (
               <Text key={ch.id} style={[styles.storyBody, { color: colors.background }]}>
