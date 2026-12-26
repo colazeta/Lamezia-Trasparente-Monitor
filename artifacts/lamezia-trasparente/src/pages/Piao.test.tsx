@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Piao } from "./Piao";
 
-beforeEach(() => window.history.replaceState(null, "", "/piao"));
+beforeEach(() => window.history.replaceState(null, "", "/piao?vista=presidi"));
 afterEach(() => {
   cleanup();
   window.history.replaceState(null, "", "/");
@@ -96,4 +96,39 @@ it("collega calendario e tabelle alle misure, senza perdere la fonte", () => {
       .getByRole("link", { name: /All. 1 · Performance · pp. 6–7/ })
       .getAttribute("href"),
   ).toMatch(/#page=6$/);
+});
+
+it("apre la lettura critica e mantiene separato il registro", () => {
+  window.history.replaceState(null, "", "/piao");
+  render(<Piao />);
+  expect(screen.getAllByRole("article")).toHaveLength(12);
+  expect(screen.getByText("Somma dei subtotali")).toBeTruthy();
+  fireEvent.click(
+    screen.getByRole("button", { name: /Limiti degli indicatori/ }),
+  );
+  expect(screen.getAllByRole("article")).toHaveLength(5);
+  fireEvent.click(
+    screen.getByRole("button", { name: /Che cosa copre il 100%/ }),
+  );
+  expect(window.location.search).toContain("rilievo=antiriciclaggio");
+  fireEvent.click(screen.getByRole("link", { name: "Apri la scheda MS10" }));
+  expect(window.location.search).toBe("?scheda=MS10");
+  expect(document.getElementById("testo-MS10")).toBeTruthy();
+  fireEvent.click(screen.getByRole("link", { name: "Lettura critica" }));
+  expect(screen.getAllByRole("article")).toHaveLength(12);
+});
+
+it("apre direttamente la discordanza anche con un filtro incompatibile", () => {
+  window.history.replaceState(
+    null,
+    "",
+    "/piao?tipo=indicatori&rilievo=revisori",
+  );
+  render(<Piao />);
+  expect(document.activeElement?.id).toBe("titolo-revisori");
+  expect(
+    screen
+      .getByRole("link", { name: /PIAO aggiornato · p. 97/ })
+      .getAttribute("href"),
+  ).toMatch(/#page=97$/);
 });

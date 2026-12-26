@@ -37,6 +37,8 @@ import {
   schemaDUP,
 } from "../lib/piao/confronto";
 import "./piao.css";
+import { LetturaPiao } from "./LetturaPiao";
+import { rilievi, revisione, categorie } from "../lib/piao/rilievi";
 
 const inEvidenza = specifiche.find((v) => v.id === "MS10")!;
 const gruppi = { AML: dimensioni, MS: specifiche, MG: generali };
@@ -64,6 +66,15 @@ function scarica() {
     consultazione,
     nota: "Analisi civica. Domande AML e misure si sovrappongono. Gli obiettivi non attestano l’attuazione. I numeri di pagina si riferiscono ai file PDF.",
     edizioni,
+    letturaCritica: {
+      revisione,
+      categorie,
+      nota: "Selezione redazionale. Le proposte non sono obblighi e i rilievi non attestano irregolarità.",
+      rilievi: rilievi.map((r) => ({
+        ...r,
+        fonti: r.fonti.map((f) => ({ ...f, ...fonte(f) })),
+      })),
+    },
     confronto,
     schemaDUP,
     scadenzeAllegato9: scadenze,
@@ -184,6 +195,20 @@ function Metodo() {
         <ChevronDown size={18} aria-hidden />
       </summary>
       <div className="pi-prose">
+        <h2>Come leggiamo i rilievi</h2>
+        <p>
+          Il 26 dicembre 2026 abbiamo confrontato il piano aggiornato, gli
+          allegati e le delibere. Distinguiamo le incongruenze interne dai
+          limiti degli indicatori e dai dubbi che richiedono altre fonti. Le
+          correzioni sono proposte editoriali. La selezione non è esaustiva e
+          non attribuisce un voto al Comune.
+        </p>
+        <p>
+          Per le 135 fasi dell’allegato 1 abbiamo confrontato ogni data presunta
+          di fine con il 30 settembre. Le 21 fasi precedenti sono alle pagine
+          PDF 24, 31, 33, 44, 56, 70, 79–81, 104, 105 e 108. Ogni fase conta una
+          volta, indipendentemente dal peso assegnato all’obiettivo.
+        </p>
         <h2>Quale versione stai leggendo?</h2>
         <p>
           La Giunta ha approvato il Piano integrato di attività e organizzazione
@@ -266,6 +291,9 @@ function Metodo() {
 export function Piao() {
   const params = new URLSearchParams(useSearch());
   const [, navigate] = useLocation();
+  const presidi =
+    params.get("vista") === "presidi" ||
+    ["scheda", "gruppo", "stato", "q"].some((k) => params.has(k));
   const id = params.get("scheda");
   const aperta = voci.find((v) => v.id === id);
   const sezione =
@@ -290,6 +318,7 @@ export function Piao() {
       : gruppi[sezione];
   const [salta, setSalta] = useState(Boolean(aperta));
   const registro = useRef<HTMLDivElement>(null);
+  const vistaPrecedente = useRef(presidi);
 
   function vai(
     gruppo: Sezione,
@@ -303,7 +332,7 @@ export function Piao() {
     if (scheda) filtri.set("scheda", scheda);
     if (q) filtri.set("q", q);
     if (filtro) filtri.set("stato", filtro);
-    navigate("/piao" + (filtri.size ? "?" + filtri : ""), {
+    navigate("/piao" + (filtri.size ? "?" + filtri : "?vista=presidi"), {
       replace: sostituisci,
     });
   }
@@ -312,13 +341,15 @@ export function Piao() {
     vai(v.sezione, v.id);
   }
   useEffect(() => {
-    if (!salta) return;
+    const entraDaRilievo = presidi && !vistaPrecedente.current && id;
+    vistaPrecedente.current = presidi;
+    if (!salta && !entraDaRilievo) return;
     const destinazione =
       document.getElementById("voce-" + id) ?? registro.current;
     destinazione?.focus({ preventScroll: true });
     destinazione?.scrollIntoView?.({ block: "start" });
     setSalta(false);
-  }, [id, salta]);
+  }, [id, salta, presidi]);
   function apriFonti() {
     const target = document.querySelector<HTMLDetailsElement>("#piao-fonti");
     if (target) {
@@ -348,194 +379,224 @@ export function Piao() {
             </button>
           </div>
         </div>
-        <div className="pi-feature">
-          <div className="pi-head">
-            <p className="pi-eyebrow">
-              Lamezia Terme <span aria-hidden="true">/</span> 2026–2028
-            </p>
-            <h1>I presìdi del PIAO</h1>
-            <p>
-              Quali controlli prevede il Comune?
-              <br />
-              Cosa possiamo verificare?
-            </p>
-          </div>
-          <GraficoPiao
-            apri={evidenzia}
-            filtro={stato?.[0]}
-            attiva={id ?? undefined}
-          />
-          <div
-            className="pi-key"
-            role="group"
-            aria-label="Filtra gli ambiti antiriciclaggio"
+        <nav className="pi-views" aria-label="Viste del PIAO">
+          <Link href="/piao" aria-current={!presidi ? "page" : undefined}>
+            Lettura critica
+          </Link>
+          <Link
+            href="/piao?vista=presidi"
+            aria-current={presidi ? "page" : undefined}
           >
-            <h2>Antiriciclaggio</h2>
-            <div>
-              {legenda.map(([valore, label, slug]) => {
-                const numero = dimensioni.filter(
-                  (v) => v.stato === valore,
-                ).length;
-                return (
-                  <button
-                    key={slug}
-                    data-stato={valore}
-                    aria-pressed={stato?.[0] === valore}
-                    onClick={() => {
-                      setSalta(true);
-                      vai(
-                        "AML",
-                        undefined,
-                        "",
-                        false,
-                        stato?.[0] === valore ? undefined : slug,
-                      );
-                    }}
-                  >
-                    <strong>
-                      <i />
-                      {numero}
-                    </strong>
-                    <span>
-                      {label}
-                      <ChevronDown size={14} aria-hidden />
-                    </span>
-                  </button>
-                );
-              })}
+            Presìdi e misure
+          </Link>
+        </nav>
+      </header>
+      {!presidi ? (
+        <LetturaPiao />
+      ) : (
+        <>
+          <div className="pi-feature">
+            <div className="pi-head">
+              <p className="pi-eyebrow">
+                Lamezia Terme <span aria-hidden="true">/</span> 2026–2028
+              </p>
+              <h1>I presìdi del PIAO</h1>
+              <p>
+                Quali controlli prevede il Comune?
+                <br />
+                Cosa possiamo verificare?
+              </p>
+            </div>
+            <GraficoPiao
+              apri={evidenzia}
+              filtro={stato?.[0]}
+              attiva={id ?? undefined}
+            />
+            <div
+              className="pi-key"
+              role="group"
+              aria-label="Filtra gli ambiti antiriciclaggio"
+            >
+              <h2>Antiriciclaggio</h2>
+              <div>
+                {legenda.map(([valore, label, slug]) => {
+                  const numero = dimensioni.filter(
+                    (v) => v.stato === valore,
+                  ).length;
+                  return (
+                    <button
+                      key={slug}
+                      data-stato={valore}
+                      aria-pressed={stato?.[0] === valore}
+                      onClick={() => {
+                        setSalta(true);
+                        vai(
+                          "AML",
+                          undefined,
+                          "",
+                          false,
+                          stato?.[0] === valore ? undefined : slug,
+                        );
+                      }}
+                    >
+                      <strong>
+                        <i />
+                        {numero}
+                      </strong>
+                      <span>
+                        {label}
+                        <ChevronDown size={14} aria-hidden />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
-      </header>
-      <section className="pi-lead" aria-label="In evidenza">
-        <span className="pi-eyebrow">Misura 10</span>
-        <div>
-          <h2>Almeno un controllo entro l’anno</h2>
-          <p>
-            Il piano fissa un obiettivo del 100% per il 2026–2027. Su quale base
-            si calcola?
-          </p>
-        </div>
-        <button onClick={() => evidenzia(inEvidenza)}>
-          Leggi la misura <ArrowRight size={17} aria-hidden />
-        </button>
-      </section>
-      <ConfrontoPiao apri={evidenzia} />
-      <div className="pi-reg" id="registro-piao" tabIndex={-1} ref={registro}>
-        <div className="pi-controls">
-          <div className="pi-switch" role="group" aria-label="Ambito del piano">
-            {(Object.keys(sezioni) as Sezione[]).map((k) => (
-              <button
-                key={k}
-                aria-label={sezioni[k] + " " + gruppi[k].length}
-                aria-pressed={!testo.trim() && sezione === k}
-                onClick={() => vai(k)}
-              >
-                {k === "AML" ? (
-                  sezioni[k]
-                ) : (
-                  <>
-                    <b className="pi-wide" aria-hidden="true">
-                      {sezioni[k]}
-                    </b>
-                    <b className="pi-compact" aria-hidden="true">
-                      {k === "MS" ? "Specifiche" : "Generali"}
-                    </b>
-                  </>
-                )}{" "}
-                <span>{gruppi[k].length}</span>
-              </button>
-            ))}
-          </div>
-          <label className="pi-query">
-            <Search size={18} aria-hidden />
-            <input
-              type="search"
-              aria-label="Cerca in tutto il PIAO analizzato"
-              placeholder={`Cerca nelle ${voci.length} schede`}
-              value={testo}
-              onChange={(e) => vai(sezione, undefined, e.target.value, true)}
-            />
-          </label>
-        </div>
-        {stato && (
-          <button
-            className="pi-filter"
-            onClick={() => vai("AML")}
-            aria-label="Rimuovi filtro e mostra tutti gli ambiti"
+          <section className="pi-lead" aria-label="In evidenza">
+            <span className="pi-eyebrow">Misura 10</span>
+            <div>
+              <h2>Almeno un controllo entro l’anno</h2>
+              <p>
+                Il piano fissa un obiettivo del 100% per il 2026–2027. Su quale
+                base si calcola?
+              </p>
+            </div>
+            <button onClick={() => evidenzia(inEvidenza)}>
+              Leggi la misura <ArrowRight size={17} aria-hidden />
+            </button>
+          </section>
+          <ConfrontoPiao apri={evidenzia} />
+          <div
+            className="pi-reg"
+            id="registro-piao"
+            tabIndex={-1}
+            ref={registro}
           >
-            {risultati.length} {stato[1]} <X size={15} aria-hidden />
-          </button>
-        )}
-        <p className="pi-note" role="status">
-          {testo.trim()
-            ? risultati.length + " risultati in tutti i gruppi"
-            : stato
-              ? "Mostrati " +
-                risultati.length +
-                " di " +
-                dimensioni.length +
-                " ambiti antiriciclaggio."
-              : descrizione[sezione]}
-        </p>
-        {id && (!aperta || !risultati.includes(aperta)) && (
-          <p role="alert">Scheda non trovata. Scegli una voce dall’elenco.</p>
-        )}
-        {!risultati.length && (
-          <button className="pi-reset" onClick={() => vai(sezione)}>
-            <X size={17} aria-hidden /> Cancella la ricerca
-          </button>
-        )}
-        {risultati.map((v) => {
-          const open = aperta === v;
-          return (
-            <article className="pi-item" key={v.id}>
-              <h2>
-                <button
-                  className="pi-row"
-                  id={"voce-" + v.id}
-                  aria-expanded={open}
-                  aria-controls={open ? "testo-" + v.id : undefined}
-                  onClick={() => {
-                    if (!open && aperta) setSalta(true);
-                    vai(
-                      v.sezione,
-                      open ? undefined : v.id,
-                      testo,
-                      false,
-                      stato?.[2],
-                    );
-                  }}
-                >
-                  <span className="pi-code">{v.id}</span>
-                  <span>{v.titolo}</span>
-                  <span
-                    className="pi-state"
-                    data-stato={v.sezione === "AML" ? v.stato : undefined}
+            <div className="pi-controls">
+              <div
+                className="pi-switch"
+                role="group"
+                aria-label="Ambito del piano"
+              >
+                {(Object.keys(sezioni) as Sezione[]).map((k) => (
+                  <button
+                    key={k}
+                    aria-label={sezioni[k] + " " + gruppi[k].length}
+                    aria-pressed={!testo.trim() && sezione === k}
+                    onClick={() => vai(k)}
                   >
-                    {v.sezione === "AML" ? (
-                      <>
-                        <i />
-                        {v.stato}
-                      </>
-                    ) : v.sezione === "MS" ? (
-                      v.tempi?.match(/\d{4}(?:–\d{4})?/g)?.join(" · ")
+                    {k === "AML" ? (
+                      sezioni[k]
                     ) : (
-                      v.rimandi[0].punto
-                    )}
-                  </span>
-                  <ChevronDown aria-hidden size={20} />
-                </button>
-              </h2>
-              {open && <Scheda voce={v} />}
-            </article>
-          );
-        })}
-      </div>
-      <p className="pi-foot">
-        Le misure previste non dimostrano l’attuazione. Una verifica aperta non
-        significa che il presidio sia assente.
-      </p>
+                      <>
+                        <b className="pi-wide" aria-hidden="true">
+                          {sezioni[k]}
+                        </b>
+                        <b className="pi-compact" aria-hidden="true">
+                          {k === "MS" ? "Specifiche" : "Generali"}
+                        </b>
+                      </>
+                    )}{" "}
+                    <span>{gruppi[k].length}</span>
+                  </button>
+                ))}
+              </div>
+              <label className="pi-query">
+                <Search size={18} aria-hidden />
+                <input
+                  type="search"
+                  aria-label="Cerca in tutto il PIAO analizzato"
+                  placeholder={`Cerca nelle ${voci.length} schede`}
+                  value={testo}
+                  onChange={(e) =>
+                    vai(sezione, undefined, e.target.value, true)
+                  }
+                />
+              </label>
+            </div>
+            {stato && (
+              <button
+                className="pi-filter"
+                onClick={() => vai("AML")}
+                aria-label="Rimuovi filtro e mostra tutti gli ambiti"
+              >
+                {risultati.length} {stato[1]} <X size={15} aria-hidden />
+              </button>
+            )}
+            <p className="pi-note" role="status">
+              {testo.trim()
+                ? risultati.length + " risultati in tutti i gruppi"
+                : stato
+                  ? "Mostrati " +
+                    risultati.length +
+                    " di " +
+                    dimensioni.length +
+                    " ambiti antiriciclaggio."
+                  : descrizione[sezione]}
+            </p>
+            {id && (!aperta || !risultati.includes(aperta)) && (
+              <p role="alert">
+                Scheda non trovata. Scegli una voce dall’elenco.
+              </p>
+            )}
+            {!risultati.length && (
+              <button className="pi-reset" onClick={() => vai(sezione)}>
+                <X size={17} aria-hidden /> Cancella la ricerca
+              </button>
+            )}
+            {risultati.map((v) => {
+              const open = aperta === v;
+              return (
+                <article className="pi-item" key={v.id}>
+                  <h2>
+                    <button
+                      className="pi-row"
+                      id={"voce-" + v.id}
+                      aria-expanded={open}
+                      aria-controls={open ? "testo-" + v.id : undefined}
+                      onClick={() => {
+                        if (!open && aperta) setSalta(true);
+                        vai(
+                          v.sezione,
+                          open ? undefined : v.id,
+                          testo,
+                          false,
+                          stato?.[2],
+                        );
+                      }}
+                    >
+                      <span className="pi-code">{v.id}</span>
+                      <span>{v.titolo}</span>
+                      <span
+                        className="pi-state"
+                        data-stato={v.sezione === "AML" ? v.stato : undefined}
+                      >
+                        {v.sezione === "AML" ? (
+                          <>
+                            <i />
+                            {v.stato}
+                          </>
+                        ) : v.sezione === "MS" ? (
+                          v.tempi?.match(/\d{4}(?:–\d{4})?/g)?.join(" · ")
+                        ) : (
+                          v.rimandi[0].punto
+                        )}
+                      </span>
+                      <ChevronDown aria-hidden size={20} />
+                    </button>
+                  </h2>
+                  {open && <Scheda voce={v} />}
+                </article>
+              );
+            })}
+          </div>
+          <p className="pi-foot">
+            Le misure previste non dimostrano l’attuazione. Una verifica aperta
+            non significa che il presidio sia assente.
+          </p>
+        </>
+      )}
       <Metodo />
       <nav className="pi-out" aria-label="Percorsi collegati">
         <Link href="/monitoraggio">
