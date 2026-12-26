@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   BarChart3, MapPin, List,
-  ArrowLeft,
+  ArrowDown,
   ArrowUpRight,
   BookOpen,
   CalendarDays,
@@ -175,7 +175,7 @@ function Scheda({ item, aperta, mostra }: { item: Episodio; aperta: boolean; mos
       <details className="cr-sources" open={aperta}>
         <summary>
           <Newspaper size={17} aria-hidden="true" />
-          Dettagli · {item.sources.length} fonti
+          Dettagli · {item.sources.length} {item.sources.length === 1 ? "fonte" : "fonti"}
           <span className="sr-only"> per {item.title}</span>
           <ChevronDown size={16} aria-hidden="true" />
         </summary>
@@ -261,9 +261,23 @@ function Cronologia({ righe, items, scelta, fino, scegli }: {
   );
 }
 
+const placeLabel = (place: Episodio["luogo"]) =>
+  place.livello === "Comune" ? "Solo comune indicato" : place.nome;
+const places = [...new Map((archivio ?? []).map(({ luogo }) => [luogo.id, luogo])).values()]
+  .sort((a, b) => placeLabel(a).localeCompare(placeLabel(b), "it"));
+
+function initialView() {
+  const hash = typeof window !== "undefined" ? window.location.hash : "";
+  if (hash === "#statistiche") return "Statistiche";
+  if (hash === "#mappa") return "Mappa";
+  return "Episodi";
+}
+
 export function Cronaca() {
   const [f, setFiltri] = useState(vuoti);
-  const [vista, setVista] = useState(() => typeof window !== "undefined" && window.location.hash === "#statistiche" ? "Statistiche" : "Episodi");
+  const [vista, setVista] = useState<string>(initialView);
+  const resultTitle = useRef<HTMLHeadingElement>(null);
+  const share = scriviFiltri(f) + (vista === "Episodi" ? "" : "#" + vista.toLowerCase());
   const viste = useRef<HTMLDivElement>(null);
   const [aperti, setAperti] = useState(false);
   const quadro = useRef<HTMLDetailsElement>(null);
@@ -275,7 +289,13 @@ export function Cronaca() {
     setFiltri(leggiFiltri(window.location.search));
     function apri() {
       const episodio = episodioDa(window.location.hash);
-      if (!archivio || !episodio) return;
+      if (!archivio || !episodio) {
+        if (["#statistiche", "#mappa"].includes(window.location.hash)) {
+          setVista(initialView());
+          viste.current?.scrollIntoView?.({ block: "start" });
+        }
+        return;
+      }
       const pagine = Math.ceil((archivio.indexOf(episodio) + 1) / vociPerPagina);
       setVista("Episodi");
       setFiltri(vuoti);
@@ -320,6 +340,7 @@ export function Cronaca() {
   const copertura = coperturaMensile(archivio, aggiornato);
   const conIntervallo = archivio.filter((e) => e.temporal.end).length;
   const discordanti = archivio.filter((e) => e.quality.has_source_conflict).length;
+  const place = places.find((item) => item.id === f.luogo);
   const attivi = [
     {
       key: "mese",
@@ -331,7 +352,7 @@ export function Cronaca() {
     { key: "famiglia", label: f.famiglia },
     { key: "tipo", label: voci.find((v) => v.codice === f.tipo)?.tipologia },
     { key: "fonte", label: f.fonte },
-    { key: "luogo", label: archivio.find(e => e.luogo.id === f.luogo)?.luogo.nome },
+    { key: "luogo", label: place ? placeLabel(place) : "" },
     {
       key: "sviluppi",
       label: f.sviluppi === "noti" ? "Con sviluppi" : f.sviluppi === "nessuno" ? "Senza sviluppi raccolti"
@@ -351,9 +372,6 @@ export function Cronaca() {
           alt=""
         />
         <div className="civic-wrap">
-          <Link className="cr-back" href="/legalita">
-            <ArrowLeft size={16} aria-hidden="true" /> Legalità e memoria
-          </Link>
           <h1 className="civic-title">Cronaca di Lamezia</h1>
           <dl className="cr-numbers" aria-label="Intero archivio">
             <div><dt>Episodi</dt><dd>{archivio.length}</dd></div>
@@ -364,10 +382,22 @@ export function Cronaca() {
             <CalendarDays size={15} aria-hidden="true" /> Aggiornato il{" "}
             <time dateTime={aggiornato}>{data(aggiornato)}</time>
           </p>
+          <p className="cr-note">
+            <Info size={17} aria-hidden="true" />
+            <span>
+              Rassegna parziale. Le notizie non misurano la criminalità né accertano responsabilità.
+            </span>
+          </p>
+          <button type="button" className="cr-jump" onClick={() => {
+            resultTitle.current?.focus({ preventScroll: true });
+            resultTitle.current?.scrollIntoView?.({ block: "start" });
+          }}>
+            Vai agli episodi <ArrowDown size={16} aria-hidden="true" />
+          </button>
         </div>
       </header>
       <div className="civic-wrap">
-        <div id="statistiche" ref={viste} role="group" aria-label="Esplora la rassegna" className="cr-views">
+        <div id={vista === "Mappa" ? "mappa" : "statistiche"} ref={viste} role="group" aria-label="Esplora la rassegna" className="cr-views">
           {([["Episodi", List], ["Statistiche", BarChart3], ["Mappa", MapPin]] as const).map(([label, Icon]) => (
             <button type="button" key={label} aria-pressed={vista === label}
               onClick={() => setVista(label)}>
@@ -383,12 +413,6 @@ export function Cronaca() {
           }} />
         )}
         <div className="cr-intro">
-          <p className="cr-note">
-            <Info size={17} aria-hidden="true" />
-            <span>
-              Rassegna parziale. Le notizie non misurano la criminalità né accertano responsabilità.
-            </span>
-          </p>
           <Catalogo
             fino={aggiornato}
             scegli={(tipo) => {
@@ -410,6 +434,7 @@ export function Cronaca() {
               <Search size={18} aria-hidden="true" />
               <input
                 type="search"
+                maxLength={120}
                 value={f.q}
                 placeholder="Parola, luogo o codice"
                 onChange={(e) => modifica({ q: e.target.value })}
@@ -486,6 +511,15 @@ export function Cronaca() {
               </select>
             </label>
             <label>
+              Luogo indicato
+              <select value={f.luogo} onChange={(e) => modifica({ luogo: e.target.value })}>
+                <option value="">Tutti i luoghi</option>
+                {places.map((place) => (
+                  <option value={place.id} key={place.id}>{placeLabel(place)}</option>
+                ))}
+              </select>
+            </label>
+            <label>
               Testata
               <select
                 value={f.fonte}
@@ -544,7 +578,7 @@ export function Cronaca() {
         )}
         <section aria-labelledby="cr-list">
           <div className="cr-result">
-            <h2 id="cr-list" aria-live="polite" aria-atomic="true">
+            <h2 id="cr-list" ref={resultTitle} tabIndex={-1} aria-live="polite" aria-atomic="true">
               {risultati.length}{" "}
               {risultati.length === 1 ? "episodio" : "episodi"}
               <span>
@@ -571,7 +605,7 @@ export function Cronaca() {
           </div>
           {risultati.length > 0 && (
             <div className="cr-actions">
-              <CopiaLink key={scriviFiltri(f)} indirizzo={() => pagina() + scriviFiltri(f)}>
+              <CopiaLink key={share} indirizzo={() => pagina() + share}>
                 {attivi.length || f.q ? "Copia link alla ricerca" : "Copia link"}
               </CopiaLink>
               <button type="button" onClick={() => scarica(risultati)}>

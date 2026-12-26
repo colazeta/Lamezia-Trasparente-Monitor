@@ -49,10 +49,14 @@ describe("navigation state resolution", () => {
   });
 
   it("keeps the branch of the pages outside the menu without marking a section", () => {
+    expect(place("/iscrizioni")).toEqual(["partecipa", null, false]);
     expect(place("/pareri")).toEqual(["decisioni", null, false]);
     expect(place("/legalita/trame-festival")).toEqual(["legalita", null, false]);
-    expect(place("/legalita/timeline")).toEqual(["legalita", null, false]);
-    expect(place("/iscrizioni")).toEqual(["partecipa", null, false]);
+  });
+
+  it("apre la guida e mantiene il vecchio collegamento alla timeline", () => {
+    expect(place("/legalita")).toEqual(["legalita", "/legalita", true]);
+    expect(place("/legalita/timeline")).toEqual(["legalita", "/legalita", false]);
   });
 
   it("knows the page of a collection and refuses an invented one", () => {

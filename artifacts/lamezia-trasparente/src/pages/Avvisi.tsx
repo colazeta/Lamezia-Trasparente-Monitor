@@ -1,3 +1,4 @@
+import { SectionCover } from "@/components/layout/SectionCover";
 import { ExternalLink } from "lucide-react";
 
 import {
@@ -18,13 +19,12 @@ export function Avvisi({ now }: { now?: Date } = {}) {
         description="Domande, contributi e orari degli uffici comunali di Lamezia Terme, con le date e i moduli."
         path="/avvisi"
       />
-      <header>
-        <h1 className="civic-title">Avvisi</h1>
-        <p className="civic-intro-text">
+      <SectionCover section="oggi" title="Avvisi">
+        <p>
           Domande, contributi e orari degli uffici comunali. Ne riportiamo
           alcuni.
         </p>
-      </header>
+      </SectionCover>
       {visibleServices(at).length > 0 ? (
         <>
           <CivicServiceAgenda now={at} />

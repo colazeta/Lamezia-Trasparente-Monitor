@@ -15,8 +15,23 @@ export function BranchStrip() {
     const row = list.current;
     const active = row?.querySelector<HTMLElement>('[aria-current="page"]');
     if (!row || !active) return;
-    row.scrollLeft =
-      active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+    const updateEdges = () => {
+      row.toggleAttribute("data-before", row.scrollLeft > 1);
+      row.toggleAttribute("data-after", row.scrollWidth - row.clientWidth - row.scrollLeft > 1);
+    };
+    const center = () => {
+      row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+      updateEdges();
+    };
+    center();
+    row.addEventListener("scroll", updateEdges, { passive: true });
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(center);
+    observer?.observe(row);
+    observer?.observe(active);
+    return () => {
+      observer?.disconnect();
+      row.removeEventListener("scroll", updateEdges);
+    };
   }, [current]);
 
   if (!place || !current) return null;

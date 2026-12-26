@@ -72,7 +72,8 @@ describe("Mappa del sito", () => {
   it("finds historical names, technical resources and suppliers in the relevant sections", () => {
     const { search, links } = visit("?ordine=az");
     const paths = () => links().map((link) => link.getAttribute("href"));
-    expect(paths()).not.toContain("/legalita");
+    expect(paths()).toContain("/legalita");
+    expect(paths()).not.toContain("/legalita/trame-festival");
     for (const [query, href] of [
       ["Promessometro", "/promessometro"],
       ["white list", "/incarichimetro"],
@@ -89,6 +90,7 @@ describe("Mappa del sito", () => {
       ["cpv", "/contratti"],
       ["bandi e avvisi", "/contratti"],
       ["timeline", "/legalita"],
+      ["guida alle verifiche", "/legalita"],
       ["confronto performance", "/performance"],
     ]) {
       fireEvent.change(search, { target: { value: query } });

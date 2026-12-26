@@ -100,6 +100,7 @@ export const SHELF: readonly Branch[] = [
     ["/preferiti", "Preferiti", "Le parole, i proverbi e i testi che hai salvato"],
   ]),
   branch("legalita", "Legalità", [
+    ["/legalita", "Guida alle verifiche", "Dalle domande sui controlli ai documenti del Comune"],
     ["/cronaca", "Cronaca", "Le notizie dal 2025, episodio per episodio"],
     [
       "/beni-confiscati",
@@ -158,7 +159,6 @@ export const OFF_MENU: Readonly<
 > = {
   "/atti-fondamentali": { branch: "decisioni", reason: "vuota" },
   "/pareri": { branch: "decisioni", reason: "vuota" },
-  "/legalita": { branch: "legalita", reason: "vuota" },
   "/legalita/trame-festival": { branch: "legalita", reason: "vuota" },
   "/statistiche": { branch: "dati", reason: "vuota" },
   "/criticita-pubbliche": { branch: "partecipa", reason: "vuota" },
