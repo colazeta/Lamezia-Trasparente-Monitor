@@ -1,3 +1,4 @@
+import { ReportLocali, usaSchedeLocali } from "./monitoraggio/SchedaLocale";
 import { SectionCover } from "@/components/layout/SectionCover";
 import { useMemo } from "react";
 import { Registro } from "./monitoraggio/Registro";
@@ -143,12 +144,6 @@ function formatDate(value: string | null | undefined) {
 }
 
 export function Monitoraggio() {
-  const { data, isLoading, isError } = useListMonitoringReports(undefined, {
-    query: { queryKey: getListMonitoringReportsQueryKey() },
-  });
-
-  const reports = useMemo(() => asApiList<MonitoringReport>(data), [data]);
-
   return (
     <div className="container mx-auto max-w-6xl px-4 py-5 md:py-8">
       <SectionCover section="partecipa" title="Monitor civico" data-tour="monitoring-intro">
@@ -212,6 +207,19 @@ export function Monitoraggio() {
         </ul>
       </nav>
 
+      {usaSchedeLocali() ? <ReportLocali /> : <ReportConnessi />}
+    </div>
+  );
+}
+
+function ReportConnessi() {
+  const { data, isLoading, isError } = useListMonitoringReports(undefined, {
+    query: { queryKey: getListMonitoringReportsQueryKey() },
+  });
+
+  const reports = useMemo(() => asApiList<MonitoringReport>(data), [data]);
+
+  return (
       <section
         aria-labelledby="monitor-civico-report"
         className="mt-10"
@@ -269,7 +277,6 @@ export function Monitoraggio() {
           </div>
         )}
       </section>
-    </div>
   );
 }
 
