@@ -9,6 +9,7 @@ import { periods, type Source } from "@/data/tracce";
 import { placeHref } from "@/data/tracceLuoghi";
 import "./tracce.css";
 
+const History = lazy(() => import("./LameziaNelTempo").then(m => ({ default: m.LameziaNelTempo })));
 const Places = lazy(() => import("@/components/tracce/Places"));
 
 function SourceLink({ source }: { source: Source }) {
@@ -115,7 +116,11 @@ function Timeline() {
 }
 
 export function Tracce() {
-  const onMap = new URLSearchParams(useSearch()).get("vista") === "luoghi";
+  const view = new URLSearchParams(useSearch()).get("vista");
+  const onMap = view === "luoghi";
+  if (view === "tempo") {
+    return <Suspense fallback={<MapSkeleton className="tr-map-wait" />}><History /></Suspense>;
+  }
   return (
     <div className="tr-page">
       <header>
@@ -135,7 +140,7 @@ export function Tracce() {
               Per luogo
             </Link>
           </nav>
-          <Link className="inline-block py-3 underline" href="/lamezia-nel-tempo">Atlante storico · Lamezia nel tempo →</Link>
+          <Link className="inline-block py-3 underline" href="/tracce/?vista=tempo">Atlante storico · Lamezia nel tempo →</Link>
           <p>
             {onMap
               ? "Scegli un luogo e leggi gli strati che conserva."
