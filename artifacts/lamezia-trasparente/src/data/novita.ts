@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-26",
+    branch: "sito",
+    kind: "revision",
+    title: "Cinque percorsi e dati per la ricerca",
+    text: "Dal nuovo menu apri l’Osservatorio e scarica i dati su turismo e residenti con fonti, metodo e citazione.",
+    href: "/opendata",
+    ref: 2525,
+  },
+  {
+    on: "2026-12-26",
     branch: "tradizioni",
     kind: "addition",
     title: "Giochi di strada e le due Sant’Eufemia",
