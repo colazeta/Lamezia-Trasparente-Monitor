@@ -124,6 +124,7 @@ vi.mock("sonner", () => ({
 
 import { toast } from "sonner";
 import { Monitoraggio } from "@/pages/Monitoraggio";
+import * as locale from "@/pages/monitoraggio/SchedaLocale";
 import { MonitoraggioDetail } from "@/pages/MonitoraggioDetail";
 import { MonitoraggioNuovo } from "@/pages/MonitoraggioNuovo";
 import { AdminMonitoraggio } from "@/pages/AdminMonitoraggio";
@@ -197,6 +198,18 @@ afterEach(() => {
 });
 
 describe("Monitoraggio (public list)", () => {
+  it("does not request the unavailable reports endpoint on the static publication", () => {
+    const mode = vi.spyOn(locale, "usaSchedeLocali").mockReturnValue(true);
+    try {
+      renderWithProviders(<Monitoraggio />);
+      expect(screen.getByRole("link", { name: "Prepara una scheda" }).getAttribute("href")).toBe("/monitoraggio/nuovo");
+      expect(listPublicSpy).not.toHaveBeenCalled();
+      expect(listAdminSpy).not.toHaveBeenCalled();
+      expect(screen.queryByText("Ancora nessun report pubblicato")).toBeNull();
+    } finally {
+      mode.mockRestore();
+    }
+  });
   it("keeps all seven paths and the twelve destinations reachable without expanding panels", () => {
     renderWithProviders(<Monitoraggio />);
     const paths = within(screen.getByRole("navigation", { name: "Scegli una domanda" }));
