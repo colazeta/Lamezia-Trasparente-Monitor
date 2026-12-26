@@ -21,15 +21,6 @@
   margin-bottom: .35rem;
 }
 .cr-mast .lumera-art img { object-position: 55% 55%; }
-.cr-context {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0 1rem;
-}
-.cr-context .cr-note { margin-block: .45rem; }
-.cr-mast .cr-revision { color: inherit; margin-top: .75rem; }
 .cr-mast .lumera-cover .civic-title {
   font: 700 clamp(2.35rem, 5vw, 3.65rem)/1.04 Georgia, "Times New Roman", serif;
   letter-spacing: -.04em;
@@ -49,7 +40,7 @@
   min-height: 0;
   overflow: hidden;
 }
-.cr-mast .cr-views { scroll-margin-top: calc(var(--civic-header, 4rem) + 3.25rem); margin: 0 0 .85rem; gap: clamp(.25rem, 2vw, 1.5rem); }
+.cr-mast .cr-views { scroll-margin-top: 0; margin: 0 0 .85rem; gap: clamp(.25rem, 2vw, 1.5rem); }
 .cr-mast .cr-views button {
   background: transparent;
   padding-inline: .25rem;
@@ -74,12 +65,12 @@
   font-size: 0.88rem;
 }
 .cr-revision {
-  margin-top: 1.15rem;
-  gap: 0.32rem;
+  gap: 0 .3rem;
   color: hsl(var(--muted-foreground));
   flex-wrap: wrap;
   font-size: 0.84rem;
 }
+.cr-mast .lumera-cover .lumera-caption .cr-revision { font-size: .78rem; opacity: .95; margin-top: .18rem; }
 .cr-revision time {
   font-weight: 600;
 }
@@ -120,8 +111,9 @@
 .cr-page .cr-show-place { min-height: 44px; margin-block: 0; }
 .cr-note {
   color: hsl(var(--muted-foreground));
-  font-size: 0.91rem;
-  line-height: 1.55;
+  margin: .55rem 0 .25rem;
+  font-size: .83rem;
+  line-height: 1.4;
   align-items: flex-start;
   max-width: 91ch;
 }
@@ -779,6 +771,8 @@
   .cr-mast .lumera-caption { grid-column: 1 / -1; margin-top: .42rem; }
   .cr-mast .lumera-caption p { width: fit-content; max-width: 61%; }
   .cr-mast .lumera-cover .lumera-caption p { font-size: .76rem; text-shadow: 0 1px 3px #00232e; }
+  .cr-mast .lumera-cover .lumera-caption .cr-revision { font-size: .72rem; }
+  .cr-mast .cr-note { font-size: .785rem; }
   .cr-mast .cr-views { font-size: .9rem; justify-content: space-between; margin-bottom: .6rem; }
   .cr-mast .cr-views button { gap: .32rem; padding-inline: .1rem; }
   .cr-page .cr-jump { margin-left: auto; }
@@ -787,7 +781,7 @@
   .cr-entry { padding-block: .55rem .32rem; }
   .cr-mast .cr-filters { gap: .45rem; }
   .cr-mast .cr-catalogue > summary { padding-inline: .55rem; font-size: .81rem; }
-  .cr-mast .cr-query input { font-size: .95rem; }
+  .cr-mast .cr-query input { font-size: 1rem; }
   .cr-topics button { font-size: .78rem; min-height: 1.7rem; }
   .cr-lead { font-size: .9rem; }
   .cr-entry:not(:has(.cr-sources[open])) .cr-lead {

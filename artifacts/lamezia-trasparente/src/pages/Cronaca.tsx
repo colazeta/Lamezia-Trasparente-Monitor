@@ -377,8 +377,13 @@ export function Cronaca() {
     <div className="cr-page" data-view={vista}>
       <div className="civic-wrap cr-mast">
         <SectionCover section="cronaca" title="Cronaca">
-          <p>Archivio · {archivio.length} episodi · {numeroArticoli(archivio)} articoli</p>
+          <p>{archivio.length} episodi · {numeroArticoli(archivio)} articoli</p>
+          <p className="cr-revision">Aggiornato il <time dateTime={aggiornato}>{data(aggiornato)}</time></p>
         </SectionCover>
+        <p className="cr-note">
+          <Info size={16} aria-hidden="true" />
+          Rassegna parziale. Le notizie non misurano la criminalità né accertano responsabilità.
+        </p>
         <button type="button" className="cr-jump" onClick={vaiAiRisultati}>
           Vai agli episodi <ArrowDown size={16} aria-hidden="true" />
         </button>
@@ -636,13 +641,6 @@ export function Cronaca() {
             )}
           </div>
         </section>
-        <div className="cr-context">
-          <p className="cr-note">
-            <Info size={17} aria-hidden="true" /> Rassegna parziale. Le notizie non misurano la criminalità né accertano responsabilità.
-          </p>
-          <p className="cr-revision"><CalendarDays size={15} aria-hidden="true" /> Aggiornato il{" "}
-            <time dateTime={aggiornato}>{data(aggiornato)}</time></p>
-        </div>
         <div className="cr-intro">
           {vista === "Episodi" && (
             <details className="cr-calendar">

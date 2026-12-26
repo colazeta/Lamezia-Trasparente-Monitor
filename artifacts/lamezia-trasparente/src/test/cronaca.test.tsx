@@ -219,6 +219,9 @@ describe("Cronaca di Lamezia", () => {
 
   it("mantiene data e famiglia passando dalle notizie alle statistiche", () => {
     const { container } = render(<Cronaca />);
+    const nota = container.querySelector(".cr-note")!;
+    expect(nota.textContent).toContain("non misurano la criminalità");
+    expect(nota.compareDocumentPosition(container.querySelector(".cr-views")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const episodio = archivio!.find(e => !e.temporal.end)!;
     const riga = container.querySelector("#fatto-" + episodio.event_id)!;
     expect(riga.textContent).not.toContain("Ultimo articolo");
@@ -477,6 +480,8 @@ describe("Confronto con l’anno precedente", () => {
       const c = allaStessaData(filtra(archivio!, { ...vuoti, ...filtro }), fino);
       return [String(c.prima), String(c.ora), variazione(c).differenza];
     };
+    fireEvent.click(container.querySelector(".cr-catalogue > summary")!);
+    fireEvent.click(screen.getByText("Confronta anni"));
     const righe = [...container.querySelectorAll(".cr-families summary")];
     expect(righe.map(cifre)).toEqual(famiglie.map((famiglia) => attese({ famiglia })));
     const tipi = [...container.querySelectorAll(".cr-families button[data-tipo]")];

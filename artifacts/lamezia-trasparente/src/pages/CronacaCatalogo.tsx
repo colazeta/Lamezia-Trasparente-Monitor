@@ -40,6 +40,7 @@ export function Catalogo({ fino, scegli, scegliFamiglia, items }: {
 }) {
   const pannello = useRef<HTMLDetailsElement>(null);
   const finestra = useRef<HTMLDialogElement>(null);
+  const [aperto, setAperto] = useState(false);
   const [query, setQuery] = useState("");
   const [confronto, setConfronto] = useState(false);
   const termini = normalizza(query).trim().split(/\s+/).filter(Boolean);
@@ -56,6 +57,7 @@ export function Catalogo({ fino, scegli, scegliFamiglia, items }: {
     if (dialog?.close) dialog.close();
     else if (dialog) dialog.open = false;
     if (pannello.current) pannello.current.open = false;
+    setAperto(false);
     setQuery("");
     setConfronto(false);
   }
@@ -64,6 +66,7 @@ export function Catalogo({ fino, scegli, scegliFamiglia, items }: {
     <details className="cr-catalogue" ref={pannello}>
       <summary aria-haspopup="dialog" onClick={event => {
         event.preventDefault();
+        setAperto(true);
         if (pannello.current) pannello.current.open = true;
         const dialog = finestra.current;
         if (dialog?.showModal) dialog.showModal();
@@ -78,7 +81,7 @@ export function Catalogo({ fino, scegli, scegliFamiglia, items }: {
           <h2 id="cr-category-title">Categorie</h2>
           <button type="button" onClick={chiudi} aria-label="Chiudi categorie"><X size={21} aria-hidden="true" /></button>
         </div>
-        <div className="cr-category-body">
+        {aperto && <div className="cr-category-body">
           <div role="status">
             {visibili.length} {visibili.length === 1 ? "famiglia" : "famiglie"} ·{" "}
             {numeroTipi} {numeroTipi === 1 ? "tipologia" : "tipologie"}
@@ -104,7 +107,7 @@ export function Catalogo({ fino, scegli, scegliFamiglia, items }: {
                 <summary>
                   <span className="cr-family-name" style={{ color: coloreFamiglia(g.nome) }}>{g.nome}</span>
                   <span className="cr-family-count">{conta(g.schede)}</span>
-                  <Cifre items={g.schede} fino={fino} />
+                  {confronto && <Cifre items={g.schede} fino={fino} />}
                   <ChevronDown size={16} aria-hidden="true" />
                 </summary>
                 <button type="button" data-famiglia={g.nome} onClick={() => { chiudi(); scegliFamiglia(g.nome); }}>
@@ -116,13 +119,13 @@ export function Catalogo({ fino, scegli, scegliFamiglia, items }: {
                     <b>{t.codice}</b>
                     <span>{t.tipologia}</span>
                     <span className="cr-family-count">{conta(t.schede)}</span>
-                    <Cifre items={t.schede} fino={fino} />
+                    {confronto && <Cifre items={t.schede} fino={fino} />}
                   </button>
                 ))}
               </details>
             ))}
           </div>
-        </div>
+        </div>}
       </dialog>
     </details>
   );
