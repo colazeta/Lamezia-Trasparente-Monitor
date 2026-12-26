@@ -14,6 +14,8 @@ const strada =
   "https://www.comune.lamezia-terme.cz.it/s3/3458/allegati/avviso-ad-opponendum_signed.pdf#page=1";
 const servizi =
   "/data/public/albo/documents/2026/7e72675ef147e077273c5c510ba42acd1b57e8b0d908f1cc88af6ad7ddd9ec0c.pdf";
+const determina84 =
+  "/data/public/albo/documents/2026/f9b4fc7f1ac8968b6de337f2f002fc6eef884da52de3e3420e8a31de0332d5b0.pdf";
 const percorsi: Percorso[] = [
   {
     id: "cup:C86F25000170004",
@@ -220,6 +222,41 @@ const percorsi: Percorso[] = [
       ["2026-08-20", "Servizi tecnici · capitolo 4604/0, pp. 6–7", servizi + "#page=6"],
       ["2026-08-21", "Visto · impegno 648, progressivo 1, p. 8", servizi + "#page=8"],
       ["2026-08-21", "Albo · pubblicazione 2026/2746", "/albo/albo-2026-2746"],
+    ],
+  },
+  {
+    id: "cig:BCB680D8DC",
+    titolo: "Determina 84 · CIG BCB680D8DC",
+    contesto: "Registro generale 1354 · Albo 2026/2783",
+    ambito: "Contratti",
+    domanda: "Qual è la sequenza degli stati di questo affidamento?",
+    fatto:
+      "Il Comune impegna 312,17 euro. L’estratto ANAC del 12 dicembre riporta insieme l’aggiudicazione e il contrassegno di cancellazione.",
+    esito: "da_verificare",
+    metodo:
+      "Stesso CIG. Imponibile di 300,16 euro nell’atto e nella scheda ANAC. Il documento aggiunge 12,01 euro di IVA.",
+    limite:
+      "La scheda non ricostruisce la successione degli stati. L’impegno non prova il pagamento.",
+    prossimo:
+      "Verificare eventuali rettifiche, un CIG sostitutivo e gli atti successivi sull’impegno 654.",
+    passi: [
+      ["2026-08-17", "Determina 84 · codice della procedura, p. 1", determina84 + "#page=1"],
+      ["2026-08-17", "Imponibile e IVA · p. 4", determina84 + "#page=4"],
+      [
+        "2026-08-25",
+        "Registro generale 1354 · impegno 654, progressivo 1, p. 5",
+        determina84 + "#page=5",
+      ],
+      [
+        "2026-12-12",
+        "Acquisizione della scheda ANAC · verifica lo stato aggiornato",
+        "https://dati.anticorruzione.it/superset/dashboard/dettaglio_cig/?cig=BCB680D8DC",
+      ],
+      [
+        "2026-12-12",
+        "Estratto ANAC del progetto · cerca BCB680D8DC",
+        "https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/7ec94b3eeebbd83599b1fa4176bb6d706f075890/data/public/contracts/anac-bdncp/latest.json",
+      ],
     ],
   },
 ];

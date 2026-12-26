@@ -46,7 +46,14 @@ const edition = z.object({
       cups: z.array(cup),
       acquiredAt: instant.nullable(),
       document: z
-        .object({ sha256: z.string().regex(/^[a-f0-9]{64}$/), page: z.number().int().positive() })
+        .object({
+          sha256: z.string().regex(/^[a-f0-9]{64}$/),
+          page: z.number().int().positive(),
+          determination: z
+            .string()
+            .regex(/^[1-9]\d{0,6}$/)
+            .optional(),
+        })
         .optional(),
       status: z.enum(["linked", "no-cup", "missing", "conflict"]),
     }),
@@ -98,6 +105,7 @@ const options = {
   repeated: "Più pubblicazioni con lo stesso CIG",
   multiple: "Più CIG sullo stesso progetto",
   pnrr: "Progetti nel registro PNRR",
+  document: "CIG verificati nel PDF",
 };
 
 function topic(r: Row) {
@@ -109,12 +117,24 @@ function result(data: Edition, row: Row, text: string, filter: string) {
     .trim()
     .toUpperCase()
     .replace(/^(?:CIG|CUP|ALBO)[:\s]+/, "");
-  const terms = [row.number, row.act?.number, topic(row), row.cig, ...row.cups];
-  if (/^\d{4}\/\d+$/.test(q)) {
+  const terms = [
+    row.number,
+    row.act?.number,
+    row.document?.determination,
+    topic(row),
+    row.cig,
+    ...row.cups,
+  ];
+  const act = /^(DETERMINA|RG|R\.G\.)\s+(?:N\.?\s*)?(\d+)$/.exec(q);
+  if (act) {
+    if (act[2] !== (act[1] === "DETERMINA" ? row.document?.determination : row.act?.number))
+      return false;
+  } else if (/^\d{4}\/\d+$/.test(q)) {
     if (q !== row.number) return false;
   } else if (/^[A-Z0-9]{10}$/.test(q) && /\d/.test(q)) {
     if (q !== row.cig) return false;
   } else if (q && !terms.some((part) => part?.toUpperCase().includes(q))) return false;
+  if (filter === "document") return !!row.document;
   if (filter === "repeated") return data.byCig[row.cig].length > 1;
   if (filter === "multiple") return row.cups.some((id) => data.byCup[id].length > 1);
   if (filter === "pnrr") return row.cups.some((id) => data.pnrrCups.includes(id));
@@ -145,7 +165,14 @@ function Publication({ row, data, ids }: { row: Row; data: Edition; ids: Set<str
         <div>
           {act && (
             <span>
-              Atto n. {act.number} del {giorno(act.date)}
+              {row.document?.determination
+                ? "Determina " +
+                  row.document.determination +
+                  " del " +
+                  giorno(act.date) +
+                  " · Registro generale " +
+                  act.number
+                : "Atto n. " + act.number + " del " + giorno(act.date)}
             </span>
           )}
           <Link href={"/albo/albo-" + number.replace("/", "-")}>Apri pubblicazione {number}</Link>

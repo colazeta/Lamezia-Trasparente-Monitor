@@ -73,3 +73,10 @@ it("distingue la ripartizione motivata da un capitolo ancora da chiarire", () =>
   );
   expect(archivio.find((f) => corrisponde(f, "33233/1"))?.verifiche[0].esito).toBe("da_verificare");
 });
+
+it("una scheda con più stati apre una verifica sul CIG, senza attribuirla a un progetto", () => {
+  const f = raggruppa(cronologie).find((f) => corrisponde(f, "2026/2783"))!;
+  expect(f.id).toBe("cig:BCB680D8DC");
+  expect(f.verifiche[0].esito).toBe("da_verificare");
+  expect(f.verifiche[0].riferimenti.some((a) => a.url.endsWith(".pdf#page=5"))).toBe(true);
+});

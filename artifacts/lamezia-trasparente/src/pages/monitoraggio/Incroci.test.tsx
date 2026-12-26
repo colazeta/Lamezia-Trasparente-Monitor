@@ -146,7 +146,9 @@ it("mostra solo i rinvii ai fascicoli esistenti, anche con due progetti", async 
 
 it("lega il rinvio alla pagina verificata senza accettare un indirizzo arbitrario", async () => {
   const hash = "1".repeat(64);
-  const rows = example.rows.map((r, n) => (n ? r : { ...r, document: { sha256: hash, page: 2 } }));
+  const rows = example.rows.map((r, n) =>
+    n ? r : { ...r, document: { sha256: hash, page: 2, determination: "42" } },
+  );
   open("?incrocio=2026%2F6", { ...example, rows });
   const row = (await screen.findByText("Albo 2026/6")).closest("details")!;
   fireEvent.click(row.querySelector("summary")!);
@@ -155,4 +157,18 @@ it("lega il rinvio alla pagina verificata senza accettare un indirizzo arbitrari
       .getByText(/CIG verificato nell’atto/)
       .getAttribute("href"),
   ).toBe("/data/public/albo/documents/2026/" + hash + ".pdf#page=2");
+  expect(within(row).getByText("Determina 42 del 02/04/2026 · Registro generale 101")).toBeTruthy();
+});
+
+it("distingue i numeri della determina e del registro generale nei CIG letti sul documento", async () => {
+  const rows = example.rows.map((r, n) =>
+    n ? r : { ...r, document: { sha256: "1".repeat(64), page: 1, determination: "42" } },
+  );
+  open("?incrocio=Determina+42&statoIncrocio=document", { ...example, rows });
+  expect(await screen.findByText("1 pubblicazione")).toBeTruthy();
+  const search = screen.getByRole("searchbox");
+  fireEvent.change(search, { target: { value: "RG 42" } });
+  expect(await screen.findByText("0 pubblicazioni")).toBeTruthy();
+  fireEvent.change(search, { target: { value: "RG 101" } });
+  expect(await screen.findByText("1 pubblicazione")).toBeTruthy();
 });
