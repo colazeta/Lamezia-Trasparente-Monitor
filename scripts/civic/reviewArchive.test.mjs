@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { mkdtemp, mkdir, writeFile, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -82,4 +83,47 @@ test('only approved, verified local bytes reach the reader. A shared file counts
   assert.equal(report.coverage.unreadableDocuments, 1);
   assert.equal(report.documents[0].id, hash);
   assert.doesNotMatch(JSON.stringify(report), /private-mock|storage_path|albo-2026|\.pdf|2026\/1/);
+});
+
+// Synthetic PDF only: no official or restricted document used by the test.
+function pageCoverageFixture(full) {
+  const stream = 'BT /F1 12 Tf 36 700 Td (capitolo 3233/1 syntheticText) Tj ET';
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 /MediaBox [0 0 612 792] >>',
+    full ? '<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >>' : '<< /Type /Page /Parent 2 0 R >>',
+    '<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 5 0 R >> >> /Contents 6 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream',
+  ];
+  let pdf = '%PDF-1.4\n';
+  let xref = 'xref\n0 7\n0000000000 65535 f \n';
+  objects.forEach((s, i) => {
+    xref += String(pdf.length).padStart(10, '0') + ' 00000 n \n';
+    pdf += (i + 1) + ' 0 obj\n' + s + '\nendobj\n';
+  });
+  return pdf + xref + 'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n' + pdf.length + '\n%%EOF\n';
+}
+
+test('page coverage is incomplete when a readable PDF has an unreadable page', async t => {
+  if (spawnSync('pdftotext', ['-v']).error?.code === 'ENOENT') {
+    t.skip('Poppler not installed');
+    return;
+  }
+  for (const full of [false, true]) {
+    const pdf = pageCoverageFixture(full);
+    const sha256 = createHash('sha256').update(pdf).digest('hex');
+    const row = { ...current, sha256, size_bytes: Buffer.byteLength(pdf),
+      storage_path: 'data/public/albo/documents/2026/' + sha256 + '.pdf' };
+    const root = await setup(t, [row], [row]);
+    await writeFile(join(root, row.storage_path), pdf);
+    const report = await reviewArchive(root);
+    assert.equal(report.status, full ? 'complete' : 'incomplete');
+    assert.equal(report.coverage.readDocuments, 1);
+    assert.equal(report.coverage.totalPages, 2);
+    assert.equal(report.coverage.pagesWithText, full ? 2 : 1);
+    assert.equal(report.coverage.partiallyReadable, full ? 0 : 1);
+    assert.equal(report.coverage.unreadableDocuments, 0);
+    assert.doesNotMatch(JSON.stringify(report), /syntheticText/);
+  }
 });

@@ -27,6 +27,7 @@ import {
 } from "@/data/tracceLuoghi";
 import { entries } from "@/data/vocabolario";
 import { Leggende } from "@/pages/Leggende";
+import { buildHistoryGraph } from "@/lib/historyGraph";
 import { Tracce } from "@/pages/Tracce";
 import { geoEntity } from "../../../../lib/civic-atlas/src/geography";
 
@@ -251,4 +252,14 @@ it("non compare nelle ricerche civiche per coincidenze di lettere", () => {
     expect(defaultFilter(value, query)).toBe(0);
   for (const query of ["normanni", "monumenti"])
     expect(defaultFilter(value, query)).toBeGreaterThan(0);
+});
+
+it("il grafo scaricabile di Tracce comprende tutte le epoche anche dopo gli aggiornamenti", () => {
+  const result = buildHistoryGraph();
+  expect(result.ok).toBe(true);
+  if (!result.ok) return;
+  expect(result.graph.nodes.filter((node) => node.type === "topic")).toHaveLength(periods.length);
+  for (const type of ["memory_on_topic", "memory_at_place", "memory_from_source"]) {
+    expect(result.graph.edges.some((edge) => edge.type === type)).toBe(true);
+  }
 });

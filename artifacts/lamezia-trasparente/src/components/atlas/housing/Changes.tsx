@@ -860,6 +860,12 @@ export default function Changes() {
             </p>
           </div>
           <div className="vr-controls">
+            <a
+              className="hm-icon vr-atlas"
+              href={"?tema=casa&scala=annunci&mercato=" + metric}
+            >
+              Annunci e servizi
+            </a>
             <Finder rows={rows} v={v} choose={choose} key={layer + id} />
             <button
               type="button"

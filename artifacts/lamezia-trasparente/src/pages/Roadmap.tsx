@@ -21,17 +21,18 @@ export function Roadmap() {
       <PageMeta
         title="Sviluppi del progetto"
         description="Le sezioni di a Lumera, le fonti utilizzate, i limiti e le verifiche ancora da fare."
-        path="/roadmap"
+        path="/novita"
       />
       <SectionCover section="progetto" title="Sviluppi del progetto">
-        <p>Quali sezioni sono disponibili, quali sono in prova e cosa resta da verificare.</p>
+        <p>Le schede della vecchia Roadmap. Per gli aggiornamenti più recenti consulta la cronologia.</p>
+        <Link href="/novita">Vai alle novità <ArrowRight size={17} aria-hidden="true" /></Link>
         <Link href="/metodologia">Come leggere i dati <ArrowRight size={17} aria-hidden="true" /></Link>
       </SectionCover>
       <nav className="flex flex-wrap gap-1 border-b pb-3" aria-label="Filtra le sezioni per stato">
         {[{ status: "", count: ROADMAP_MODULES.length }, ...statuses].map(({ status, count }) => (
           <Link
             key={status}
-            href={status ? "/roadmap?stato=" + encodeURIComponent(status) : "/roadmap"}
+            href={status ? "/novita?vista=sezioni&stato=" + encodeURIComponent(status) : "/novita?vista=sezioni"}
             aria-current={(current?.status ?? "") === status ? "page" : undefined}
             className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold hover:bg-accent aria-[current=page]:bg-foreground aria-[current=page]:text-background"
           >

@@ -14,9 +14,12 @@ async function read<T>(file: string, signal: AbortSignal): Promise<T> {
       : new Response(blob);
   return (await source.json()) as T;
 }
+export const readNetwork = (signal: AbortSignal) =>
+  read<Network>("rete.json.gz", signal);
+
 export async function load(signal: AbortSignal) {
   const [network, sections, trips] = await Promise.all([
-    read<Network>("rete.json.gz", signal),
+    readNetwork(signal),
     read<Section[]>("sezioni.json.gz", signal),
     read<Trip[]>("orari.json", signal),
   ]);

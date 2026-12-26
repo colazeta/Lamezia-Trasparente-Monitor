@@ -1,0 +1,36 @@
+import { periods, traceHref, type Source } from "@/data/tracce";
+import { places, placeHref, type PlaceId, type HistoricPlace } from "@/data/tracceLuoghi";
+import { buildCivicGraph, makeCivicNodeId, makeInverseEdge, type CivicGraph, type CivicNode, type CivicEdgeType } from "./civicGraph";
+
+export function buildHistoryGraph() {
+  const nodes = new Map<string, CivicNode>();
+  const edges: CivicGraph["edges"] = [];
+  function node(type: CivicNode["type"], key: string, title: string, metadata: Record<string, unknown>) {
+    const id = makeCivicNodeId(type, key);
+    nodes.set(id, {id, type, title, metadata, verificationStatus: "partial"});
+    return id;
+  }
+  for (const p of periods) {
+    const topic = node("topic", "tracce-"+p.id, p.name, {years:p.years, note:p.note, href:traceHref(p.id)});
+    function add(key:string, title:string, anchor:string, sources:Source[], place?:PlaceId) {
+      const sourceId = node("memory", "tracce-"+key, title, {href:traceHref(anchor)});
+      function relate(type:CivicEdgeType, targetId:string) {
+        const edge = {type,sourceId,targetId};
+        edges.push(edge, makeInverseEdge(edge));
+      }
+      relate("memory_on_topic",topic);
+      if (place) {
+        const site:HistoricPlace = places[place];
+        const id = site.atlas?.startsWith("loc:") ? "istat-2021-"+site.atlas.slice(4) : site.atlas ?? "tracce-"+place;
+        relate("memory_at_place",node("place",id,site.name,{atlasId:site.atlas,within:site.within,href:placeHref(place),place}));
+      }
+      for (const source of sources) {
+        const key = Array.from(source.url,c=>c.codePointAt(0)?.toString(16)).join("-");
+        relate("memory_from_source",node("source_document","tracce-"+key,source.label,{url:source.url}));
+      }
+    }
+    for (const s of p.sights) add(s.id,s.title,s.id,s.sources,s.place);
+    if (p.names) for (const n of p.names.items) add("nome-"+p.id+"-"+n.place,n.name,p.id,[p.names.source],n.place);
+  }
+  return buildCivicGraph({nodes:[...nodes.values()],edges});
+}
