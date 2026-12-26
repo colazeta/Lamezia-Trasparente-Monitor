@@ -79,6 +79,7 @@ const Sapori = lazyNamed(() => import("./pages/Sapori"), "Sapori");
 const Grammatica = lazyNamed(() => import("./pages/Grammatica"), "Grammatica");
 const Poesie = lazyNamed(() => import("./pages/Poesie"), "Poesie");
 const Tracce = lazyNamed(() => import("./pages/Tracce"), "Tracce");
+const LameziaNelTempo = lazyNamed(() => import("./pages/LameziaNelTempo"), "LameziaNelTempo");
 const CalendarioCivico = lazyNamed(() => import("./pages/CalendarioCivico"), "CalendarioCivico");
 const LameziaCiclabile = lazyNamed(() => import("./pages/LameziaCiclabile"), "LameziaCiclabile");
 const AtlanteNotturno = lazyNamed(() => import("./pages/AtlanteNotturno"), "AtlanteNotturno");
@@ -497,6 +498,12 @@ export function Router() {
                 component={Tracce}
                 title="Tracce del Lametino · Monumenti, nomi e parole"
                 description="Monumenti, nomi e parole che greci, romani, bizantini, normanni, svevi, spagnoli e Borbone hanno lasciato a Lamezia Terme e dintorni, con mappa e fonti."
+              />
+              <PublicRouteWithMeta
+                path="/lamezia-nel-tempo"
+                component={LameziaNelTempo}
+                title="Lamezia nel tempo"
+                description="Segui la storia della piana lametina dalle comunità neolitiche alla nascita del Comune, attraverso scavi, monumenti e villaggi."
               />
               <PublicRouteWithMeta
                 path="/calendario-civico"
