@@ -1,8 +1,13 @@
 import { expect, it } from "vitest";
-import { historyCsv, historyRows, selectHistory } from "@/lib/historyInventory";
+import {
+  historyGeoJson,
+  historyCsv,
+  historyRows,
+  selectHistory,
+} from "@/lib/historyInventory";
 import { buildHistoryGraph } from "@/lib/historyGraph";
 import { places } from "@/data/tracceLuoghi";
-import { traces } from "@/data/tracce";
+import { plainThemes, traces } from "@/data/tracce";
 
 it("non raddoppia i siti e mantiene distinte le località omonime", () => {
   expect(new Set(historyRows.map((r) => r.sight.id)).size).toBe(
@@ -99,4 +104,97 @@ it("mantiene ogni citazione e il suo numero di scheda anche a URL condiviso", ()
   }
   expect(sheets.has("scheda-32")).toBe(true);
   expect(sheets.has("scheda-38")).toBe(true);
+});
+
+it("raccoglie le tre epoche della piana senza duplicare le schede", () => {
+  const all = selectHistory("", false, "", "Tutti");
+  const themes = plainThemes.flatMap((t) => selectHistory("", false, "", t));
+  const ids = (rows: typeof all) => rows.map((r) => r.sight.id).sort();
+  expect(ids(themes)).toEqual(ids(all));
+  expect(ids(all)).toEqual(
+    ids(
+      historyRows.filter((r) =>
+        ["greci", "brettii", "romani"].includes(r.period.id),
+      ),
+    ),
+  );
+  expect(
+    all.every((r) => r.sight.site?.confidence && r.sight.sources.length),
+  ).toBe(true);
+  expect(
+    selectHistory("romani", false, "Scolacium", "Vie e approdi").map(
+      (r) => r.sight.id,
+    ),
+  ).toContain("ad-turres");
+  expect(
+    selectHistory("greci", true, "Zuppello", "Campagne").map((r) => r.sight.id),
+  ).toEqual(["zuppello-fattoria"]);
+  expect(
+    selectHistory("brettii", true, "Terina", "Città")[0].sight.site?.confidence,
+  ).toBe("discusso");
+  expect(
+    selectHistory("romani", false, "", "Città").some(
+      (row) => row.sight.id === "villa-palazzo",
+    ),
+  ).toBe(false);
+});
+
+it("conserva le ipotesi senza disegnare strade, stazioni, approdi o coste", () => {
+  const selected = selectHistory("", false, "", "Vie e approdi");
+  const geo = historyGeoJson(selected);
+  expect(geo.type).toBe("FeatureCollection");
+  expect(geo.features).toHaveLength(selected.length);
+  for (const id of [
+    "via-cona-bagni",
+    "via-amatello",
+    "ad-turres",
+    "aquae-angae",
+    "ormeggi-terina",
+    "piana-costa",
+  ]) {
+    const feature = geo.features.find((f) => f.id === id);
+    expect(feature?.geometry, id).toBeNull();
+    expect(feature?.properties.id_atlante, id).toBeNull();
+    expect(feature?.properties.interpretazione, id).toMatch(
+      /ipotizzato|discusso/,
+    );
+  }
+  expect(historyGeoJson([]).features).toEqual([]);
+});
+
+it("esporta le coordinate in ordine longitudine, latitudine e i collegamenti della sola selezione", () => {
+  const rows = selectHistory("greci", false, "Anthropiskos", "Città");
+  const { features } = historyGeoJson(rows);
+  expect(features).toHaveLength(1);
+  expect(features[0].geometry).toEqual({
+    type: "Point",
+    coordinates: [...places.terina.at].reverse(),
+  });
+  expect(features[0].properties).toMatchObject({
+    id_atlante: places.terina.atlas,
+    tema_piana: "Città",
+    percorso: "/tracce/#terina-anthropiskos",
+    url_fonti: rows[0].sight.sources[0].url,
+  });
+  const memories = buildHistoryGraph().graph.nodes.filter(
+    (n) => n.type === "memory",
+  );
+  expect(
+    memories.find((m) => m.metadata?.href === rows[0].href)?.metadata?.plain,
+  ).toBe("Città");
+  expect(historyCsv(rows)).toContain("tema_piana");
+});
+
+it("distingue la città emittente dall'ipotesi sui rapporti fra popolazioni", () => {
+  const results = selectHistory("greci", false, "Lametinoi", "Città");
+  expect(results).toHaveLength(1);
+  expect(results[0].sight.site).toMatchObject({
+    id: "terina",
+    confidence: "ipotizzato",
+    settlement: false,
+  });
+  expect(selectHistory("greci", true, "Lametinoi", "Città")).toHaveLength(0);
+  expect(
+    selectHistory("greci", false, "damiurgo", "Città")[0].sight.sources.length,
+  ).toBeGreaterThan(1);
 });
