@@ -28,15 +28,27 @@ def mesi(oggi):
             for m in range(1, 13) if date(anno, m, 1) <= oggi]
 
 
-def endpoint(host, mese, pagina, *, fino=None):
+def endpoint(host, mese, pagina, *, fino=None, progressivo=False):
     primo = date.fromisoformat(mese + "-01")
     dopo = primo - timedelta(days=1)
     prima = (primo + timedelta(days=32)).replace(day=1)
     if fino is not None:
         prima = min(prima, fino + timedelta(days=1))
+    ordine = "&orderby=id&order=asc" if progressivo else ""
     ricerca = "&search=lamezia" if host == "www.corrieredellacalabria.it" else ""
     return (f"https://{host}/wp-json/wp/v2/posts?after={dopo}T23:59:59&before={prima}T00:00:00"
-            f"&per_page=100&_fields=id,date,link,title,excerpt&page={pagina}{ricerca}")
+            f"&per_page=100&_fields=id,date,link,title,excerpt&page={pagina}{ricerca}{ordine}")
+
+
+def pagina_archivio(host, mese, pagina, oggi, *, osserva=None, fino=None):
+    # City One ha restituito pagine di età diversa nel mese ancora aperto.
+    # Leggiamo dal primo ID: i nuovi post in coda non spostano i precedenti.
+    # Il limite giornaliero mantiene una sola finestra per tutte le pagine.
+    # Lo spoglio privato deve mantenere il proprio ordine di campionamento.
+    progressivo = (host == "cityonelamezia.it" and osserva is None and fino is None
+                   and mese == oggi.strftime("%Y-%m"))
+    return endpoint(host, mese, pagina, fino=oggi if progressivo else fino,
+                   progressivo=progressivo)
 
 
 def pulisci(testo):
@@ -166,7 +178,7 @@ def acquisisci(host, periodi, oggi, *, osserva=None, fino=None):
         stop = "robots_" + type(exc).__name__
 
     def leggi(host, mese, pagina):
-        url = endpoint(host, mese, pagina, fino=fino)
+        url = pagina_archivio(host, mese, pagina, oggi, osserva=osserva, fino=fino)
         if not robots.can_fetch(AGENTE, url):
             raise PermissionError("robots")
         pausa = max(1.05, robots.crawl_delay(AGENTE) or 0)
