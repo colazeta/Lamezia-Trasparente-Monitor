@@ -60,7 +60,10 @@ export async function reviewArchive(directory = root) {
   const report = inputs.size ? await readActs([...inputs.values()], { directory: base })
     : { mode: 'review', documents: [], checks: [] };
   const read = report.documents.filter(row => row.status === 'read');
-  const incomplete = missing + rejected + inputs.size - read.length;
+  // A readable document can still contain pages without extractable text.
+  // Preserve the document-level count, but never report complete page coverage.
+  const partiallyReadable = read.filter(d => d.textPages < d.pageCount).length;
+  const incomplete = missing + rejected + inputs.size - read.length + partiallyReadable;
   return {
     ...report,
     status: !allowed.length ? 'empty' : incomplete ? 'incomplete' : 'complete',
@@ -76,7 +79,7 @@ export async function reviewArchive(directory = root) {
       unreadableDocuments: inputs.size - read.length,
       totalPages: report.documents.reduce((n, d) => n + d.pageCount, 0),
       pagesWithText: read.reduce((n, d) => n + d.textPages, 0),
-      partiallyReadable: read.filter(d => d.textPages < d.pageCount).length,
+      partiallyReadable,
       needsOcr: report.documents.filter(d => d.status === 'needs-ocr').length,
       withReferences: read.filter(row => row.references.length).length,
       withCupAndCig: read.filter(row => row.cup && row.cig).length,

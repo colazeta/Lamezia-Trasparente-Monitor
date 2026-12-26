@@ -1754,6 +1754,30 @@ try {
     return document.querySelectorAll('.cr-sources[open] a[href^="https://"]').length >= 2 &&
       document.documentElement.scrollWidth <= innerWidth + 1;
   `));
+  await tap('.cr-views [data-mode="Mappa"]');
+  await until("Cronaca heat layer loaded", () => run(`
+    const layer = document.querySelector(".cr-map img.cr-density");
+    return layer?.complete && layer.naturalWidth > 0;
+  `));
+  await checkLayout(".cr-map-expand");
+  await tap(".cr-places-mode");
+  await until("Street view without density", () => run(`
+    return !!document.querySelector('.cr-places-mode[aria-pressed="true"]') &&
+      !document.querySelector(".cr-map img.cr-density");
+  `));
+  await tap(".cr-heat-mode");
+  await tap(".cr-map-expand");
+  await until("Expanded heatmap", () => has(".cr-map-dialog[open] .cr-density"));
+  await checkLayout(".cr-map-close");
+  assert.ok(await run(`
+    const note = document.querySelector(".cr-map-dialog[open] .cr-map-note");
+    return note?.getBoundingClientRect().height > 0 && note.textContent.includes("Non misura il rischio");
+  `), "The coverage caveat must remain in the fullscreen map");
+  await tap(".cr-map-close");
+  await until("Back to map", () => has(".cr-map-expand"));
+  await tap('.cr-views [data-mode="Statistiche"]');
+  await until("Monthly charts", () => has(".cr-month-grid button[data-month]"));
+  await checkLayout(".cr-rank button");
   console.log("Mobile Chrome 390px: Cronaca filters, article links and touch targets without horizontal overflow.");
 
   await request(`${session}/url`, "POST", { url: app + "/" });
@@ -1965,7 +1989,7 @@ try {
   await until("Full chronicle catalogue and desktop filters", () => run(`
     const mast = document.querySelector(".cr-mast img");
     return mast?.naturalWidth > 0 && innerWidth >= 1200 &&
-      document.querySelectorAll(".cr-catalogue[open] button").length === 69 &&
+      document.querySelectorAll(".cr-catalogue[open] button[data-tipo]").length === 69 &&
       document.querySelector("#cr-options select").getBoundingClientRect().width > 0 &&
       document.documentElement.scrollWidth <= innerWidth + 1;
   `));

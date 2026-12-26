@@ -15,7 +15,7 @@ Il sito è un albero: ogni sezione sta in un solo ramo e ogni ramo ha la sua sch
 | Legalità | `/esplora/legalita` | Guida alle verifiche; Cronaca; Beni confiscati; Presìdi comunali |
 | Dati | `/esplora/dati` | Open data; Fonti; Stato delle fonti; Metodologia; Feed; API |
 | Partecipa | `/esplora/partecipa` | Prepara una segnalazione; Chiedi un documento; Leggi le proposte; Monitor civico; Che cosa funziona altrove |
-| Il progetto | `/esplora/progetto` | Mappa del sito; Chi siamo; Contatti; Note legali; Sviluppi del progetto |
+| Il progetto | `/esplora/progetto` | Mappa del sito; Chi siamo; Contatti; Note legali; Novità |
 
 L’albero è scritto una volta sola, in `src/components/layout/branches.ts`. Da lì leggono la barra, Esplora, le pagine dei rami, la fila delle sezioni vicine e la mappa del sito.
 

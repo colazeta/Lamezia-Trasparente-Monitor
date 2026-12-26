@@ -144,7 +144,7 @@ export const PROJECT = branch("progetto", "Il progetto", [
   ["/chi-siamo", "Chi siamo", "Un progetto civico, indipendente dal Comune"],
   ["/contatti", "Contatti", "Scrivi alla redazione"],
   ["/note-legali", "Note legali", "Limiti e riuso dei dati"],
-  ["/roadmap", "Sviluppi del progetto", "Che cosa c’è e che cosa arriva"],
+  ["/novita", "Novità", "Che cosa è uscito e che cosa è in arrivo"],
 ]);
 
 export const BRANCHES: readonly Branch[] = [

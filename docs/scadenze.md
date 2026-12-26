@@ -10,6 +10,7 @@ Ogni contenuto a tempo dichiara fino a quando vale, e la data segue ciò che il 
 | Nota su un atto che si legge solo all’Albo | La fine della pubblicazione | La nota sparisce |
 | Previsione («a fine dicembre») | La data prevista | Sparisce la previsione, restano i fatti |
 | Controllo datato («al 12 dicembre non risulta») | 30 giorni dal controllo | Si rifà o sparisce |
+| Proposta «In arrivo» nelle Novità | 30 giorni dall’apertura | Si aggiorna o sparisce |
 | Notizia mai confermata da una fonte ufficiale | 180 giorni dalla pubblicazione | Si conferma o sparisce |
 
 Non scadono atti, importi, serie storiche, sedute e proposte: portano la loro data e restano in archivio.
