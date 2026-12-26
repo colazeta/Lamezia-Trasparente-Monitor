@@ -16,8 +16,8 @@
     "Ontologia civica di LameziaTrasparente"@it ;
   dct:description "Local definitions for every civic concept in the versioned model, retaining legacy API vocabulary. Class coverage does not certify populated tables, complete RDF exports or public-release approval. External alignments remain conservative."@en ;
   dct:issued "2026-09-03"^^xsd:date ;
-  dct:modified "2026-12-25"^^xsd:date ;
-  owl:versionInfo "1.5.0" ;
+  dct:modified "2026-12-26"^^xsd:date ;
+  owl:versionInfo "1.6.0" ;
   rdfs:seeAlso <https://lamezia-trasparente.pages.dev/semantic/territory.ttl> ,
     <https://www.w3.org/TR/vocab-dcat-3/> ,
     <https://semiceu.github.io/DCAT-AP/releases/3.0.1/> ,
@@ -267,6 +267,12 @@ lt:InstitutionalSession a owl:Class ;
   lt:conceptKey "session" ;
   lt:identityRule "Organo, data e identificativo della fonte; non il singolo verbale."@it .
 
+lt:SessionItem a owl:Class ;
+  rdfs:label "Punto o richiamo di seduta"@it ;
+  rdfs:comment "Una voce di convocazione, di ordine del giorno o di resoconto, con la natura della fonte esplicita."@it ;
+  lt:conceptKey "session_item" ;
+  lt:identityRule "ID della voce nella seduta e tipo di fonte. Un resoconto non prova da solo la discussione o il voto."@it .
+
 lt:ProcurementProcedure a owl:Class ;
   rdfs:label "Procedura di affidamento"@it ;
   rdfs:comment "Procedimento con cui un’amministrazione seleziona un contraente. Può produrre uno o più contratti."@it ;
@@ -352,6 +358,12 @@ lt:CivicProposal a owl:Class ;
   rdfs:comment "Una proposta attribuita, con oggetto e stato istituzionale."@it ;
   lt:conceptKey "proposal" ;
   lt:identityRule "ID della proposta, fonti e revisioni; categoria tematica distinta dall'entità proposta."@it .
+
+lt:ProposalThread a owl:Class ;
+  rdfs:label "Filone di proposte"@it ;
+  rdfs:comment "Un insieme editoriale di proposte collegate nel tempo da un identificativo esplicito."@it ;
+  lt:conceptKey "proposal_thread" ;
+  lt:identityRule "ID del filone nell’archivio delle proposte. Variazioni del titolo non creano un nuovo filone."@it .
 
 lt:InterventionEvaluation a owl:Class ;
   rdfs:label "Valutazione di intervento"@it ;
@@ -688,7 +700,7 @@ lt:hasSessionDocument a owl:ObjectProperty ;
   rdfs:label "Ha resoconti e documenti"@it ;
   rdfs:domain lt:InstitutionalSession ;
   rdfs:range lt:DocumentResource ;
-  lt:modelCardinality "1:N" ;
+  lt:modelCardinality "N:M" ;
   lt:implementationStatus "partial" .
 
 lt:contributesToProject a owl:ObjectProperty ;
@@ -1101,8 +1113,8 @@ lt:isAnnouncedBy a owl:ObjectProperty ;
   rdfs:label "È resa nota da una pubblicazione"@it ;
   rdfs:domain lt:InstitutionalSession ;
   rdfs:range lt:PublicationEvent ;
-  lt:modelCardinality "1:1" ;
-  lt:implementationStatus "implemented" .
+  lt:modelCardinality "N:1" ;
+  lt:implementationStatus "partial" .
 
 lt:hasSessionDecision a owl:ObjectProperty ;
   rdfs:label "Ha atti collegati da convocazioni e documenti"@it ;
@@ -1537,3 +1549,17 @@ lt:hasProductSpecification a owl:ObjectProperty ;
   rdfs:range lt:DocumentResource ;
   lt:modelCardinality "N:M" ;
   lt:implementationStatus "partial" .
+
+lt:hasAgendaItem a owl:ObjectProperty ;
+  rdfs:label "Include un punto documentato all’ordine del giorno"@it ;
+  rdfs:domain lt:InstitutionalSession ;
+  rdfs:range lt:SessionItem ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "implemented" .
+
+lt:hasThreadProposal a owl:ObjectProperty ;
+  rdfs:label "Raccoglie una proposta del filone"@it ;
+  rdfs:domain lt:ProposalThread ;
+  rdfs:range lt:CivicProposal ;
+  lt:modelCardinality "1:N" ;
+  lt:implementationStatus "implemented" .

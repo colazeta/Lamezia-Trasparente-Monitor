@@ -5,8 +5,8 @@
 //   node scripts/albo-registro-grafo.mjs --stdout   lo stampa, per i controlli
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { readArchiveLinks } from "./civic/archiveLinks.mjs";
-import { entityNodes, readEntities } from "./civic/entities.mjs";
+import { atlasCards, readArchiveLinks } from "./civic/archiveLinks.mjs";
+import { atlasAwardNodes, buildEntities, entityNodes, readEntitySources } from "./civic/entities.mjs";
 import { requireSafeRegister, voci } from "./albo-registro.mjs";
 
 const output = new URL(
@@ -200,7 +200,7 @@ export function registerGraph(register, links) {
   };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+export function registerEdition(withAtlas = false) {
   const register = JSON.parse(
     readFileSync(
       new URL("../data/public/albo/registro.json", import.meta.url),
@@ -208,12 +208,24 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     ),
   );
   const links = readArchiveLinks(register);
-  links.entities = readEntities(links);
-  const text = `${JSON.stringify(registerGraph(register, links))}\n`;
-  if (process.argv.includes("--stdout")) process.stdout.write(text);
-  else {
-    writeFileSync(output, text);
-    writeFileSync(new URL("incroci-archivi.json", output), JSON.stringify(links) + "\n");
-    console.log("Registro dell’Albo", { pubblicazioni: register.records.length });
-  }
+  const sources = readEntitySources();
+  links.entities = buildEntities(links, sources);
+  return {
+    graph: registerGraph(register, links),
+    links,
+    cards: withAtlas ? atlasCards(sources.anac, links) : [],
+    awards: withAtlas ? atlasAwardNodes(links, sources) : [],
+  };
+}
+
+export function writeRegister({ graph, links }) {
+  writeFileSync(output, JSON.stringify(graph) + "\n");
+  writeFileSync(new URL("incroci-archivi.json", output), JSON.stringify(links) + "\n");
+  console.log("Registro dell’Albo", { pubblicazioni: links.coverage.publications });
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const edition = registerEdition();
+  if (process.argv.includes("--stdout")) process.stdout.write(JSON.stringify(edition.graph) + "\n");
+  else writeRegister(edition);
 }
