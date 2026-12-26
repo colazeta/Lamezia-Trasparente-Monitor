@@ -1601,7 +1601,7 @@ export const spoglio: Entry[] = [
     definition: "Il volto su cui il poeta legge la stanchezza.",
     forms: [
       {"spelling": "facci", "area": "nicastro", "source": "festa", "locator": "Materazzo, p. 71 · Offerta del cero", "page": 71, "kind": "Testo", "readingId": "cerio"},
-      {"spelling": "fhacci", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · Sambiase.com, poesia di apertura · ‘A vita è ‘na passata", "kind": "Testo", "readingId": "passata"},
+      {"spelling": "fhacci", "area": "sambiase", "source": "ippolito", "locator": "‘A vita è ‘na passata · Sambiase.com, poesia di apertura · ‘A vita è ‘na passata", "kind": "Testo", "readingId": "vita-passata"},
     ],
   },
   {
