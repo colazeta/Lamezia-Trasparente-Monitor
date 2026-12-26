@@ -311,3 +311,20 @@
 .of-compare h3 {
   margin-bottom: 5px;
 }
+.hm .of-switch {
+  margin-bottom: 14px;
+  max-width: 100%;
+}
+.hm .of-switch button {
+  min-height: 40px;
+  white-space: normal;
+}
+.of-filters.of-index {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  max-width: 750px;
+}
+@media (max-width: 540px) {
+  .of-filters.of-index {
+    grid-template-columns: 1fr 1fr;
+  }
+}

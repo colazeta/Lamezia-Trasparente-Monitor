@@ -22,6 +22,7 @@ import {
   type Service,
 } from "./offerModel";
 import { OfferMap } from "./OfferMap";
+import { OfferIndex, linkCount } from "./OfferIndex";
 import "./offers.css";
 
 const categories = Object.keys(services) as Service[];
@@ -259,6 +260,7 @@ function Details({
 }
 
 export default function Offers({ url }: { url: URLSearchParams }) {
+  const [indexMode, setIndexMode] = useState(url.get("indice") === "1");
   const [market, setMarket] = useState<Measure>(
     url.get("mercato") === "rent" ? "rent" : "sale",
   );
@@ -332,12 +334,18 @@ export default function Offers({ url }: { url: URLSearchParams }) {
       mercato: market,
       mese: month,
     });
+    if (indexMode) {
+      query.delete("mese");
+      query.set("indice", "1");
+      history.replaceState(history.state, "", "?" + query);
+      return;
+    }
     if (zone) query.set("zona", zone);
     if (area) query.set("taglio", area);
     if (near) query.set("vicino", near);
     if (selected) query.set("annuncio", selected.id);
     history.replaceState(history.state, "", "?" + query);
-  }, [market, month, zone, area, near, selected]);
+  }, [market, month, zone, area, near, selected, indexMode]);
   return (
     <div className="atlas-explorer hm of-root">
       <header className="hm-head">
@@ -351,8 +359,9 @@ export default function Offers({ url }: { url: URLSearchParams }) {
           <div>
             <h1>Annunci e servizi</h1>
             <p>
-              Appartamenti a Lamezia Terme · Prezzi richiesti · Campione
-              parziale, disponibilità da verificare.
+              {indexMode
+                ? "Lamezia Terme · Risultati indicizzati, disponibilità da verificare. Esclusi dai calcoli dei prezzi."
+                : "Appartamenti a Lamezia Terme · Prezzi richiesti · Campione parziale, disponibilità da verificare."}
             </p>
           </div>
           <div className="hm-group" role="group" aria-label="Contratto">
@@ -372,211 +381,237 @@ export default function Offers({ url }: { url: URLSearchParams }) {
             ))}
           </div>
         </div>
-        <div className="of-filters">
-          <label>
-            Mese
-            <select
-              value={month}
-              onChange={(e) => {
-                setMonth(e.target.value);
-                reset();
-              }}
-            >
-              {months.map((m) => (
-                <option key={m} value={m}>
-                  {monthName(m)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Zona
-            <select value={zone} onChange={(e) => setZone(e.target.value)}>
-              <option value="">Tutta Lamezia</option>
-              {zones.map((z) => (
-                <option key={z} value={z}>
-                  {z === "other" ? "Zona non univoca" : title(z)} ·{" "}
-                  {all.filter((r) => zoneOf(r) === z).length}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Superficie indicata
-            <select value={area} onChange={(e) => setArea(e.target.value)}>
-              <option value="">Ogni superficie</option>
-              <option value="small">Meno di 80 m²</option>
-              <option value="mid">80–129 m²</option>
-              <option value="large">Da 130 m²</option>
-            </select>
-          </label>
-          <label>
-            Entro 500 m in linea d’aria
-            <select
-              value={near}
-              onChange={(e) => {
-                const key = e.target.value as Service | "";
-                setNear(key);
-                setService(key || "bus");
-              }}
-            >
-              <option value="">Qualsiasi distanza</option>
-              {categories.map((k) => (
-                <option key={k} value={k}>
-                  {services[k]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button className="hm-link" onClick={reset}>
-            Azzera filtri
+        <div className="hm-group of-switch" role="group" aria-label="Archivio">
+          <button aria-pressed={!indexMode} onClick={() => setIndexMode(false)}>
+            Prezzi osservati
+          </button>
+          <button aria-pressed={indexMode} onClick={() => setIndexMode(true)}>
+            Indice annunci · {linkCount}
           </button>
         </div>
-        {near && (
-          <p className="hm-note">
-            Filtro applicato a tutti i tratti rappresentati della via. La
-            copertura dei servizi è parziale.
-          </p>
-        )}
-        <div className="of-between of-total">
-          <span role="status">
-            <b>
-              {rows.length} {rows.length === 1 ? "annuncio" : "annunci"}
-            </b>{" "}
-            · {rows.filter(mapped).length} in mappa
-          </span>
-          <button
-            className="hm-link"
-            onClick={() =>
-              saveFile(
-                "lamezia-annunci.json",
-                JSON.stringify({
-                  ...archive,
-                  observations: rows,
-                  streets: Object.fromEntries(
-                    rows.map((r) => [r.street, archive.streets[r.street]]),
-                  ),
-                  note: "Prezzi richiesti. Distanze in metri dai centri di celle ANNCSU ai servizi censiti. © OpenStreetMap contributors ODbL, Ministero della Salute via AgID. Vedi docs/geo/casa/ANNUNCI.md.",
-                }),
-                "application/json",
-              )
-            }
-            disabled={!rows.length}
-          >
-            <Download size={15} /> Dati e distanze
-          </button>
-        </div>
-        {selected ? (
-          <div className="of-body">
-            <div
-              ref={listRef}
-              className="of-list"
-              aria-label="Annunci osservati"
-              role="group"
-            >
-              {rows.map((r) => (
-                <button
-                  key={r.id}
-                  aria-pressed={selected.id === r.id}
-                  onClick={() => {
-                    select(r.id);
-                    setFocus(false);
+        {indexMode ? (
+          <OfferIndex key={market} market={market} />
+        ) : (
+          <>
+            <div className="of-filters">
+              <label>
+                Mese
+                <select
+                  value={month}
+                  onChange={(e) => {
+                    setMonth(e.target.value);
+                    reset();
                   }}
                 >
-                  <span>
-                    {r.street}
-                    <small>
-                      {label(r)} · {r.area} m²
-                      {r.basis === "calpestabile" && " calp."}
-                    </small>
-                  </span>
-                  <b>
-                    {money(r)}
-                    <small>
-                      {r.priceReview
-                        ? "Prezzo da verificare"
-                        : r.commercial
-                          ? rate(r)
-                          : "Base da verificare"}
-                    </small>
-                  </b>
-                </button>
-              ))}
-            </div>
-            <div className="of-geography">
-              <div className="of-between">
-                <span>
-                  <i /> Vie · <i /> Selezione · <i /> {services[service]}
-                </span>
-                <button
-                  className="hm-link"
-                  disabled={!mapped(selected)}
-                  aria-pressed={focus}
-                  onClick={() => setFocus(!focus)}
+                  {months.map((m) => (
+                    <option key={m} value={m}>
+                      {monthName(m)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Zona
+                <select value={zone} onChange={(e) => setZone(e.target.value)}>
+                  <option value="">Tutta Lamezia</option>
+                  {zones.map((z) => (
+                    <option key={z} value={z}>
+                      {z === "other" ? "Zona non univoca" : title(z)} ·{" "}
+                      {all.filter((r) => zoneOf(r) === z).length}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Superficie indicata
+                <select value={area} onChange={(e) => setArea(e.target.value)}>
+                  <option value="">Ogni superficie</option>
+                  <option value="small">Meno di 80 m²</option>
+                  <option value="mid">80–129 m²</option>
+                  <option value="large">Da 130 m²</option>
+                </select>
+              </label>
+              <label>
+                Entro 500 m in linea d’aria
+                <select
+                  value={near}
+                  onChange={(e) => {
+                    const key = e.target.value as Service | "";
+                    setNear(key);
+                    setService(key || "bus");
+                  }}
                 >
-                  <MapPin size={14} />
-                  {focus ? "Tutte le vie" : "Inquadra via"}
-                </button>
-              </div>
-              <OfferMap
-                rows={rows}
-                selected={selected}
-                select={select}
-                service={service}
-                focus={focus}
-              />
-              <p className="hm-note">
-                I punti rappresentano gruppi di civici della via. Nessun
-                edificio è identificato.
-              </p>
+                  <option value="">Qualsiasi distanza</option>
+                  {categories.map((k) => (
+                    <option key={k} value={k}>
+                      {services[k]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button className="hm-link" onClick={reset}>
+                Azzera filtri
+              </button>
             </div>
-            <Details
-              row={selected}
-              service={service}
-              choose={(key) => {
-                setService(key);
-                setFocus(true);
-              }}
-            />
-          </div>
-        ) : (
-          <p className="of-empty">
-            Nessun annuncio nel campione con questi filtri.{" "}
-            <button className="hm-link" onClick={reset}>
-              Mostra tutti
-            </button>
-          </p>
-        )}
-        {rows.length > 0 && (
-          <Dynamics rows={rows} prior={prior} month={month} market={market} />
-        )}
-        {selected && mapped(selected) && (
-          <section className="of-compare">
-            <h3>
-              {services[service]} entro 500 m · Quanto cambia la richiesta?
-            </h3>
-            {comparison ? (
-              <>
-                <p>
-                  Entro 500 m · {fmt(comparison.near, 2)} {unit(market)} su{" "}
-                  {comparison.nNear} annunci. Oltre · {fmt(comparison.far, 2)}{" "}
-                  {unit(market)} su {comparison.nFar} annunci.
-                </p>
-                <small>
-                  Stessa zona, mese, stato e pertinenze. Superficie simile. La
-                  differenza non dimostra un effetto del servizio.
-                </small>
-              </>
-            ) : (
+            {near && (
               <p className="hm-note">
-                Il campione non consente ancora di confrontare abitazioni simili
-                nella stessa zona sui due lati della soglia.
+                Filtro applicato a tutti i tratti rappresentati della via. La
+                copertura dei servizi è parziale.
               </p>
             )}
-          </section>
+            <div className="of-between of-total">
+              <span role="status">
+                <b>
+                  {rows.length} {rows.length === 1 ? "annuncio" : "annunci"}
+                </b>{" "}
+                · {rows.filter(mapped).length} in mappa
+              </span>
+              <button
+                className="hm-link"
+                onClick={() =>
+                  saveFile(
+                    "lamezia-annunci.json",
+                    JSON.stringify({
+                      ...archive,
+                      observations: rows,
+                      streets: Object.fromEntries(
+                        rows.map((r) => [r.street, archive.streets[r.street]]),
+                      ),
+                      note: "Prezzi richiesti. Distanze in metri dai centri di celle ANNCSU ai servizi censiti. © OpenStreetMap contributors ODbL, Ministero della Salute via AgID. Vedi docs/geo/casa/ANNUNCI.md.",
+                    }),
+                    "application/json",
+                  )
+                }
+                disabled={!rows.length}
+              >
+                <Download size={15} /> Dati e distanze
+              </button>
+            </div>
+            {selected ? (
+              <div className="of-body">
+                <div
+                  ref={listRef}
+                  className="of-list"
+                  aria-label="Annunci osservati"
+                  role="group"
+                >
+                  {rows.map((r) => (
+                    <button
+                      key={r.id}
+                      aria-pressed={selected.id === r.id}
+                      onClick={() => {
+                        select(r.id);
+                        setFocus(false);
+                      }}
+                    >
+                      <span>
+                        {r.street}
+                        <small>
+                          {label(r)} · {r.area} m²
+                          {r.basis === "calpestabile" && " calp."}
+                        </small>
+                      </span>
+                      <b>
+                        {money(r)}
+                        <small>
+                          {r.priceReview
+                            ? "Prezzo da verificare"
+                            : r.commercial
+                              ? rate(r)
+                              : "Base da verificare"}
+                        </small>
+                      </b>
+                    </button>
+                  ))}
+                </div>
+                <div className="of-geography">
+                  <div className="of-between">
+                    <span>
+                      <i /> Vie · <i /> Selezione · <i /> {services[service]}
+                    </span>
+                    <button
+                      className="hm-link"
+                      disabled={!mapped(selected)}
+                      aria-pressed={focus}
+                      onClick={() => setFocus(!focus)}
+                    >
+                      <MapPin size={14} />
+                      {focus ? "Tutte le vie" : "Inquadra via"}
+                    </button>
+                  </div>
+                  <OfferMap
+                    rows={rows}
+                    selected={selected}
+                    select={select}
+                    service={service}
+                    focus={focus}
+                  />
+                  <p className="hm-note">
+                    I punti rappresentano gruppi di civici della via. Nessun
+                    edificio è identificato.
+                  </p>
+                </div>
+                <Details
+                  row={selected}
+                  service={service}
+                  choose={(key) => {
+                    setService(key);
+                    setFocus(true);
+                  }}
+                />
+              </div>
+            ) : (
+              <p className="of-empty">
+                Nessun annuncio nel campione con questi filtri.{" "}
+                <button className="hm-link" onClick={reset}>
+                  Mostra tutti
+                </button>
+              </p>
+            )}
+            {rows.length > 0 && (
+              <Dynamics
+                rows={rows}
+                prior={prior}
+                month={month}
+                market={market}
+              />
+            )}
+            {selected && mapped(selected) && (
+              <section className="of-compare">
+                <h3>
+                  {services[service]} entro 500 m · Quanto cambia la richiesta?
+                </h3>
+                {comparison ? (
+                  <>
+                    <p>
+                      Entro 500 m · {fmt(comparison.near, 2)} {unit(market)} su{" "}
+                      {comparison.nNear} annunci. Oltre ·{" "}
+                      {fmt(comparison.far, 2)} {unit(market)} su{" "}
+                      {comparison.nFar} annunci.
+                    </p>
+                    <small>
+                      Stessa zona, mese, stato e pertinenze. Superficie simile.
+                      La differenza non dimostra un effetto del servizio.
+                    </small>
+                  </>
+                ) : (
+                  <p className="hm-note">
+                    Il campione non consente ancora di confrontare abitazioni
+                    simili nella stessa zona sui due lati della soglia.
+                  </p>
+                )}
+              </section>
+            )}
+          </>
         )}
         <details className="of-method">
           <summary>Fonti, copertura e metodo</summary>
+          <p>
+            L’indice riunisce i collegamenti trovati sul web e filtrati per
+            possibili duplicati. La data indica il riscontro nella ricerca. Un
+            annuncio può essere scaduto o riguardare un alloggio già presente. I
+            prezzi provengono solo dalle schede del campione editoriale.
+          </p>
           <p>
             Rilevazioni editoriali delle schede collegate. Una richiesta per
             annuncio e mese, l’ultima osservata. Un ritiro non prova una

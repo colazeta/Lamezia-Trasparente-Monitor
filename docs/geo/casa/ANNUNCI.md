@@ -13,9 +13,30 @@ Il [registro](../../../scripts/territorio/casa/annunci/osservazioni.jsonl) compr
 
 Nelle 13 vendite confrontabili la mediana delle richieste è **987 €/m²**. Sulle stesse schede, dividendo invece per la sola superficie dell'abitazione, si otterrebbero **1.062 €/m²**. Cambia la base del calcolo, le richieste restano identiche. Il secondo valore serve solo a mostrare la sensibilità del risultato. La copertura dipende da una sola fonte. Per gli affitti manca il quinto caso confrontabile. Non c'è ancora una serie di mesi.
 
-L'obiettivo di raccolta è di almeno 200 offerte distinte. Mancano almeno 171 schede. Aumentare in particolare la copertura di Sant’Eufemia, delle frazioni e delle locazioni. Due schede di via Ginepri e due di contrada Caronte non bastano a descrivere il litorale o le frazioni. Non sono state attribuite offerte al centro di Sant’Eufemia per la sola vicinanza geografica.
+L’indice separato supera i 200 riferimenti dopo il confronto dei doppioni. Per raggiungere 200 schede con prezzo documentato servono ancora 171 osservazioni distinte. Aumentare in particolare la copertura di Sant’Eufemia, delle frazioni e delle locazioni. Due schede di via Ginepri e due di contrada Caronte non bastano a descrivere il litorale o le frazioni. Non sono state attribuite offerte al centro di Sant’Eufemia per la sola vicinanza geografica.
 
 Due schede illustrano il problema del denominatore. In [via Fabio Filzi](https://crm.frimm.com/it-IT/web/listings/12/93486/2816452/11f13725-6942-228b-8ccc-42010a840013?viewerID=2816452) e [via Scaramuzzino](https://crm.frimm.com/it-IT/web/listings/12/93486/2816452/11f1fafd-dce0-6448-9c91-42010a840019?viewerID=2816452) la richiesta è 125.000 euro per 115 m² di abitazione. Il totale indicato con le pertinenze è rispettivamente di 175 e 128 m². La divisione produce 714 e 977 €/m². Questo scarto dipende aritmeticamente dalle superfici dichiarate. Lo stato dei due alloggi è diverso e la ponderazione degli accessori può cambiare fra agenzie.
+
+## Indice degli annunci
+
+Aprire [l’indice nell’Atlante](/atlante-territoriale/?tema=casa&scala=annunci&indice=1). La ricerca del 26 dicembre 2026 ha confrontato gli URL canonici con risultati pubblici indicizzati per Lamezia Terme. La data registra la ricerca. Il risultato può essere precedente, il link può essere scaduto. L’unicità di un edificio o la permanenza dell’offerta non sono verificabili in questo modo.
+
+| Gruppo | URL riscontrati | Selezionati | Possibile doppione interno | Possibile riscontro nel registro | Esclusi o da chiarire |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Iniziale | 222 | 123 | 18 | 28 | 53 |
+| Estensione | 385 | 80 | 144 | 39 | 122 |
+| Totale | 607 | 203 | 162 | 67 | 175 |
+
+Il [repertorio](../../../scripts/territorio/casa/annunci/rimandi.jsonl) conserva i rimandi a Immobiliare.it, Casa.it, Oikia, Wikicasa e Trovacasa. 179 vendite e 24 locazioni, rispettivamente 139 e 18 in mappa. 163 corrispondenze con lo stradario, di cui 157 su 91 vie con celle localizzabili. 637 intervalli salvati, sette per via. Nessun prezzo dei portali nel repertorio o nel campione. Una vendita e un affitto dello stesso alloggio sono due annunci distinti.
+
+Confrontare separatamente per contratto i riferimenti di agenzia, gli indizi testuali distintivi, via, metratura, piano e importo, compresi quelli del registro. Nel primo ciclo sono stati accantonati anche casi con la stessa via, superficie entro il 7,5% e prezzo entro il 9%, o coincidenze più strette su uno dei due dati. Le somiglianze sono segnali di revisione. Per ogni gruppo di possibili repliche collegate anche indirettamente, preferire una scheda del registro, poi un link iniziale e, nello stesso gruppo di provenienza, una via riconosciuta. Gruppi ampi possono escludere alloggi diversi. Possibili repliche residue se i riferimenti cambiano. Sospendere le schede discordanti, senza prezzo o superficie leggibile, con riscontro vecchio di almeno quattro mesi o aggiornamento esplicito anteriore al 2026, oltre ai casi fuori ambito.
+
+### Aggiornamento
+
+1. Eseguire `python3 scripts/territorio/casa/annunci/scouting.py --plan`. Le dodici ricerche coprono due contratti in sei aree. La coda dà priorità alle incertezze e alle verifiche più vecchie di quattro settimane. Cercare fonti primarie e indici pubblici, senza automatizzare il prelievo dai portali. Ricontrollare località, coerenza e possibili duplicati prima di accettare un nuovo riferimento.
+2. Provare le righe con `scouting.py --preview file.jsonl`. Il programma verifica la forma e la sequenza, non stabilisce l’identità fisica. Aggiungere solo le verifiche effettive a `rimandi.jsonl` in ordine di data per URL. Usare `indexed` per il riscontro, `uncertain` per i dubbi, `withdrawn` solo per una rimozione esplicita, `duplicate` per repliche e `promoted` al passaggio nel registro. Gli ultimi quattro stati escludono il link dalla vista. Un risultato mancante non implica ritiro. Per rettifiche documentare la modifica. Usare la denominazione ANNCSU o lasciare la stringa vuota.
+3. Rigenerare con `python3 scripts/territorio/casa/annunci/scouting.py` e verificare con `--check`. Confrontare copertura e motivi degli scarti. Aggiornare separatamente la rilevazione di prezzo, conservando le osservazioni precedenti.
+4. Per modifiche verificate usare una PR su `codex/2203-atlante-annunci-AAAAMMGG`, Refs #2203 e #2199, con merge automatico dopo i controlli sull’ultima revisione. Nessuna PR vuota. Non estendere i diritti di riuso in automatico.
 
 ## Scouting e fonti
 
@@ -29,7 +50,7 @@ Due schede illustrano il problema del denominatore. In [via Fabio Filzi](https:/
 | [Rete e fermate](../../data-sources/mobilita-isocrone.md) e [destinazioni](../ciclabilita.md) | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), estratto del 17 dicembre 2026. Rete e derivati OSM sotto ODbL 1.0, come i livelli di origine. 32 fermate con punto, 23 scuole, 3 stazioni, 10 impianti sportivi, municipio e ospedale. Esclusi i semplici riferimenti stradali. |
 | [Ministero della Salute](https://www.dati.salute.gov.it/it/dataset/farmacie) tramite [AgID](https://cruscotto-italia.dati.gov.it/data/dashboard/079160.json) | IODL 2.0 e coordinate anche da ANNCSU, CC BY 4.0. Al 25 dicembre 2026 sono presenti coordinate per 13 farmacie su 21. Si conservano solo punti e provenienza. Il conteggio differisce dagli abbinamenti zonali in [Incroci](INCROCI.md). |
 
-Le cinque fonti del registro costituiscono un campione editoriale in revisione. Non è accertata una licenza generale per la raccolta e diffusione sistematiche. Verificare il riuso prima del rilascio, mantenere fuori dalla pubblicazione le schede non autorizzate. La presenza di una fonte nell'elenco degli indirizzi ammessi serve solo a validare i collegamenti. Le ricerche bibliografiche restano separate dal registro, senza prezzi, distanze o conteggi nella pagina.
+Il registro conserva un campione editoriale circoscritto di fatti essenziali, datati e attribuiti. Non è accertata una licenza generale per la raccolta e diffusione sistematiche. Nessuna abilitazione all’importazione periodica deriva da questo campione. Per i portali si rinvia alla fonte tramite link bibliografici classificati per contratto e toponimo locale. Le distanze sono calcolate indipendentemente sui dati dell’Atlante.
 
 ### Decisioni sulla rilevazione
 
@@ -40,7 +61,7 @@ Le cinque fonti del registro costituiscono un campione editoriale in revisione. 
 
 Per ogni rilevazione cercare separatamente vendita e locazione residenziale a Nicastro, Sambiase, Sant’Eufemia e nelle frazioni. Verificare la scheda originale, il comune 079160, l’appartamento singolo, l’importo complessivo o mensile e la superficie. Escludere aste, quote, più unità insieme, uffici, stanze, affitti turistici, schede offline e dati discordanti. Una discordanza emersa dopo l'inserimento va segnalata e sospesa dai calcoli. Nessuna foto, descrizione integrale, contatto, nominativo o civico. Annotare in revisione la copertura e i casi scartati. Non estendere il campione a fonti con condizioni incompatibili.
 
-I flussi locali XML (RSS, Atom, sitemap) e JSONL si elaborano soltanto se forniti per questo utilizzo. I primi producono link nuovi o da ricontrollare, ancora privi di verifica geografica o di destinazione d’uso. I secondi forniscono righe già normalizzate. Il comando non cambia il registro. Non è stato attivato alcun abbonamento, processo periodico o accesso ai portali.
+I flussi locali XML (RSS, Atom, sitemap) e JSONL si elaborano soltanto se forniti per questo utilizzo. I primi producono link nuovi o da ricontrollare, ancora privi di verifica geografica o di destinazione d’uso. I secondi forniscono righe già normalizzate. Il comando non cambia il registro. Lo scouting periodico lavora su ricerche e verifiche editoriali. Nessun abbonamento o accesso automatico ai portali.
 
 ```sh
 cd scripts/territorio/casa/annunci

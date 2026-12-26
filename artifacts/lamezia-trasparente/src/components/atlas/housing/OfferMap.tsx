@@ -13,9 +13,12 @@ import {
   type Service,
 } from "./offerModel";
 
+type Pin = Pick<Observation, "id" | "street" | "market"> &
+  Partial<Pick<Observation, "price" | "priceReview">>;
 type Props = {
-  rows: Observation[];
-  selected: Observation;
+  streets?: typeof archive.streets;
+  rows: Pin[];
+  selected: Pin;
   select: (id: string) => void;
   service: Service;
   focus: boolean;
@@ -27,7 +30,14 @@ const places: [string, Point][] = [
   ["Sant’Eufemia", [38.925, 16.254]],
 ];
 
-export function OfferMap({ rows, selected, select, service, focus }: Props) {
+export function OfferMap({
+  rows,
+  selected,
+  select,
+  service,
+  focus,
+  streets = archive.streets,
+}: Props) {
   const box = useRef<HTMLDivElement>(null);
   const instance = useRef<L.Map | null>(null);
   useEffect(() => {
@@ -99,15 +109,15 @@ export function OfferMap({ rows, selected, select, service, focus }: Props) {
     const layer = L.layerGroup().addTo(map);
     const bounds = L.latLngBounds([]);
     const tags: { pin: L.Marker; current: boolean }[] = [];
-    const byStreet = new Map<string, Observation[]>();
+    const byStreet = new Map<string, Pin[]>();
     for (const row of rows) {
       if (!byStreet.has(row.street)) byStreet.set(row.street, []);
       byStreet.get(row.street)!.push(row);
     }
-    const local = focus && archive.streets[selected.street].cells.length > 0;
+    const local = focus && streets[selected.street].cells.length > 0;
     for (const [street, items] of byStreet) {
       const on = street === selected.street;
-      const { cells, nearby } = archive.streets[street];
+      const { cells, nearby } = streets[street];
       if (!cells.length || (local && !on)) continue;
       const target = on ? selected : items[0];
       // A repeated tap on a grouped marker cycles through the offers on the street.
@@ -132,11 +142,13 @@ export function OfferMap({ rows, selected, select, service, focus }: Props) {
       const label =
         items.length > 1
           ? items.length + " annunci"
-          : target.priceReview
-            ? "Da verificare"
-            : target.price.toLocaleString("it-IT") +
-              " €" +
-              (target.market === "rent" ? "/mese" : "");
+          : target.price === undefined
+            ? "1 annuncio"
+            : target.priceReview
+              ? "Da verificare"
+              : target.price.toLocaleString("it-IT") +
+                " €" +
+                (target.market === "rent" ? "/mese" : "");
       if (!local) {
         const pin = L.marker(middle, {
           title:
@@ -208,7 +220,7 @@ export function OfferMap({ rows, selected, select, service, focus }: Props) {
       map.off("zoomend", arrange);
       layer.remove();
     };
-  }, [rows, selected, select, service, focus]);
+  }, [rows, selected, select, service, focus, streets]);
   return (
     <div
       ref={box}
