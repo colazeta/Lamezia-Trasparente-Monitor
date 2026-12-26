@@ -171,7 +171,7 @@ export function dictionaryView(params: URLSearchParams) {
     .map(({ item, score }) => {
       const [label, sub] =
         proverbs && isText(item) && item.excerpt
-          ? [item.excerpt, item.title]
+          ? [item.excerpt, item.saying?.translation ?? ""]
           : area || italian
             ? indexLabel(item, italian, area)
             : labels.get(item)!;
