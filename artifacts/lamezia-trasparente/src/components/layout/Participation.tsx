@@ -16,7 +16,7 @@ import { PARTICIPATION } from "./branches";
 
 const ACTIONS = PARTICIPATION.items.slice(0, 3);
 
-/** The round button of the bar, with the three things a citizen can start. */
+/** The participation button in the header, with the three things a citizen can start. */
 export function Participation({ current }: { current: boolean }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -25,11 +25,12 @@ export function Participation({ current }: { current: boolean }) {
       <SheetTrigger asChild>
         <button
           type="button"
-          className="civic-bar-plus"
+          className="civic-participate"
           aria-label="Partecipa"
           data-current={current || undefined}
         >
-          <Plus size={27} strokeWidth={2.3} aria-hidden="true" />
+          <Plus size={21} strokeWidth={2.3} aria-hidden="true" />
+          <span className="hidden min-[1120px]:inline">Partecipa</span>
         </button>
       </SheetTrigger>
       <SheetPortal>

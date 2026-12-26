@@ -29,6 +29,7 @@ import {
   OpenDataTopicMark,
   statusDatasetButtonId,
 } from "@/components/opendata/OpenDataThemeLibrary";
+import { ResearchDownloads, ResearchPackage } from "@/components/opendata/ResearchDownloads";
 import { DatasetVisual } from "@/components/opendata/DatasetVisual";
 import "./opendata.css";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
@@ -244,7 +245,7 @@ function writeOpenDataArchiveSelection(
   if (typeof window === "undefined") return;
 
   const url = new URL(window.location.href);
-  if ([LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
+  if (["#ricerca", LEGACY_AIR_TRAFFIC_HASH, "#ricarica-domestica", "#opendata-travel-information", "#opendata-airport-terminal-works", `#${DATASET_LIST_HEADING_ID}`, `#${WASTE_CALENDARS_ID}`, `#${MAGGIORE_PERRI_ID}`].includes(url.hash)) {
     url.hash = "";
   }
   if (themeId) url.searchParams.set("tema", themeId);
@@ -457,6 +458,7 @@ export function Opendata() {
               <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
               Vai ai dataset<span className="sr-only"> raccolti qui</span>
             </a>
+            {!searching && <a href="#ricerca"><Download size={16} aria-hidden="true" />Pacchetti di ricerca</a>}
             <a
               id="opendata-official-catalog"
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -523,6 +525,7 @@ export function Opendata() {
             </div>
           </div>
 
+          {!resultsFirst && <ResearchDownloads />}
           <div className="od-browser">
             {resultsFirst && (
               <div className="od-list">
@@ -836,6 +839,7 @@ function DatasetDetailView({
           <ArrowLeft className="h-4 w-4" />
           Torna ai dataset
         </Button>
+        <ResearchPackage id={item.dataset.id} />
         <DatasetShareLink item={item} key={item.dataset.id} />
       </div>
 

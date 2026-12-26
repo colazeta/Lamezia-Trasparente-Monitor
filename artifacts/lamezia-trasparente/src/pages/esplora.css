@@ -4,6 +4,12 @@
 }
 /* 100vw comprende la barra di scorrimento del computer. */
 .explore,
+.branch-head[data-ramo="osservatorio"] {
+  --ramo: hsl(196 57% 19%);
+}
+.branch-head[data-ramo="osservatorio"] h1 {
+  font-size: clamp(2rem, 9.5vw, 4.5rem);
+}
 .branch-head {
   overflow-x: clip;
 }

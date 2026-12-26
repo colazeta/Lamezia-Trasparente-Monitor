@@ -521,6 +521,7 @@ export function AtlanteTerritoriale({
             <a href="https://github.com/colazeta/Lamezia-Trasparente-Monitor/blob/main/docs/geo/atlante-territoriale.md">
               Metodo e prossimi interventi ↗
             </a>
+            <Link href="/opendata#ricerca">Serie comunali · popolazione e turismo</Link>
             <Link href="/temi">Atlante dei temi</Link>
             <Link href="/contratti">Contratti pubblici</Link>
             <Link href="/pnrr">Progetti PNRR</Link>

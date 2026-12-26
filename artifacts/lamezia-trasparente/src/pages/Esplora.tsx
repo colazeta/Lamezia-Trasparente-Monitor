@@ -30,6 +30,7 @@ import {
   SHELF,
   type Branch,
 } from "@/components/layout/branches";
+import { OBSERVATORY } from "@/components/layout/navState";
 import { ListSkeleton } from "@/components/layout/LoadingSkeleton";
 import { PageMeta } from "@/components/seo/PageMeta";
 import { useFavorites } from "@/lib/favorites";
@@ -112,12 +113,12 @@ export function Esplora() {
     <div className="explore">
       <div className="civic-wrap">
         <PageMeta
-          title="Esplora — a Lumera"
+          title="Archivio — a Lumera"
           description="Decisioni, spesa, chi governa, mappe, tradizioni, legalità e dati di Lamezia Terme: sette raccolte con tutte le sezioni del sito."
           path="/esplora"
         />
         <div className="explore-top">
-          <h1 className="civic-title">Esplora</h1>
+          <h1 className="civic-title">Archivio</h1>
           <Link href="/preferiti">
             <Heart size={18} aria-hidden="true" />
             Preferiti
@@ -337,10 +338,11 @@ function Extra({ slug }: { slug: string }) {
 /** `/esplora/:ramo`: the page of one collection. */
 export function Raccolta() {
   const { ramo = "" } = useParams<{ ramo: string }>();
-  const branch = findBranch(ramo);
+  const branch = ramo === OBSERVATORY.slug ? OBSERVATORY : findBranch(ramo);
   const moving = !usePaused();
   if (!branch || branch.href === "/") return <NotFound />;
-  const { slug, label, href, items } = branch;
+  const { slug, href, items } = branch;
+  const label = slug === "mappe" ? "Atlante" : branch.label;
   const picture = pictures[slug];
   const names = items.map((item) => item.label).join(", ");
   return (
@@ -358,7 +360,7 @@ export function Raccolta() {
               className="branch-back"
             >
               <ChevronLeft size={19} aria-hidden="true" />
-              Esplora
+              Archivio
             </Link>
             <h1>{label}</h1>
           </div>

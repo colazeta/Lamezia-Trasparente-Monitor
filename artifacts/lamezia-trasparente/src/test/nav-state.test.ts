@@ -67,9 +67,15 @@ describe("navigation state resolution", () => {
   it("lights one entry of the bar", () => {
     expect(currentTab("/")).toBe("oggi");
     expect(currentTab("/vivere-lamezia")).toBe("oggi");
-    expect(currentTab("/esplora")).toBe("esplora");
-    expect(currentTab("/esplora/dati")).toBe("esplora");
-    expect(currentTab("/convocazioni/una-seduta")).toBe("esplora");
+    expect(currentTab("/esplora")).toBe("archivio");
+    expect(currentTab("/esplora/dati")).toBe("dati");
+    expect(currentTab("/convocazioni/una-seduta")).toBe("archivio");
+    expect(currentTab("/opendata/123")).toBe("dati");
+    expect(currentTab("/esplora/mappe")).toBe("atlante");
+    expect(currentTab("/atlante-territoriale", "tema=casa")).toBe("atlante");
+    expect(currentTab("/esplora/osservatorio")).toBe("osservatorio");
+    expect(currentTab("/monitoraggio/42")).toBe("osservatorio");
+    expect(currentTab("/performance/confronta")).toBe("osservatorio");
     expect(currentTab("/accesso-civico")).toBe("partecipa");
     expect(currentTab("/esplora/partecipa")).toBe("partecipa");
     expect(currentTab("/pagina-che-non-esiste")).toBeNull();

@@ -23,7 +23,7 @@
 }
 .civic-main-nav {
   align-self: stretch;
-  gap: clamp(1.25rem, 2.6vw, 2.5rem);
+  gap: clamp(.875rem, 1.8vw, 1.8rem);
 }
 .civic-main-nav > a,
 .civic-nav-tools > button {
@@ -42,17 +42,6 @@
   color: hsl(var(--primary));
   border-bottom-color: hsl(var(--primary));
 }
-.civic-main-nav > a[href="/esplora/partecipa"] {
-  align-self: center;
-  min-height: 2.75rem;
-  padding-inline: 1.15rem;
-  border: 0;
-  border-radius: 1.375rem;
-  color: hsl(var(--brand-foreground));
-  background: hsl(var(--brand));
-}
-.civic-main-nav > a[href="/esplora/partecipa"]:hover { filter: brightness(1.1); }
-.civic-main-nav > a[href="/esplora/partecipa"][aria-current] { box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--brand)); }
 .civic-nav-tools { display: flex; align-items: center; gap: .25rem; }
 .civic-nav-tools > button {
   min-width: 2.75rem;
@@ -80,6 +69,22 @@
   border-radius: .32rem;
 }
 .civic-nav-tools button:hover { background: hsl(var(--muted)); }
+.civic-nav-tools .civic-participate {
+  display: inline-flex;
+  border-radius: 1.375rem;
+  color: hsl(var(--brand-foreground));
+  background: hsl(var(--brand));
+}
+.civic-nav-tools .civic-participate:hover { background: hsl(var(--brand)); filter: brightness(1.1); }
+.civic-nav-tools .civic-participate[data-current] {
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--brand));
+}
+@media (min-width: 64rem) {
+  .civic-nav-tools .civic-participate { padding-inline: .75rem; }
+}
+@media (min-width: 22.5rem) and (max-width: 26.49rem) {
+  .civic-topbar .civic-identity > svg { display: none; }
+}
 .directory-symbol {
   flex: none;
   display: inline-grid;
@@ -98,7 +103,7 @@
 }
 @media (max-width: 22.49rem) {
   .civic-topbar { width: calc(100% - 1rem); }
-  .civic-topbar .civic-identity { font-size: 1.25rem; }
+  .civic-topbar .civic-identity > span { display: none; }
 }
 
 
