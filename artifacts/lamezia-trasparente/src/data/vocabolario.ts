@@ -12,6 +12,12 @@ export type Area = Locality | "lametino";
 
 const newspaper = "https://www.lameziaterme.it/";
 export const sources = {
+  portabagagli: {
+    author: "Ettore Benforte · presentazione della redazione",
+    title: "Il ricordo di Giuseppe La Gamba, l’ultimo portabagagli della stazione di Lamezia",
+    publication: "il Lametino, 5 maggio 2022",
+    url: "https://www.lametino.it/ultimora/il-ricordo-di-giuseppe-la-gamba-l-ultimo-portabagagli-della-stazione-di-lamezia.html",
+  },
   vendemmiaBorrello: {
     author: "Enrico Borrello",
     title: "La vendemmia a Sambiase",
@@ -11067,5 +11073,17 @@ export const readings: Reading[] = [
     page: 4,
     locator: "Tempo, p. 4, detto 22 contando dall’alto",
     words: ["trona", "marzu", "risbiglianu", "serpi"],
+  },
+  {
+    id: "valigie",
+    genre: "Memoria",
+    title: "Quando le valigie misero le ruote",
+    area: "eufemia",
+    byline: "Ettore Benforte · Stazione di Sant’Eufemia Lamezia",
+    excerpt: "’U zzu Peppi",
+    meaning: "Dal finestrino, durante la breve fermata a Sant’Eufemia, Ettore Benforte aveva visto più volte Giuseppe La Gamba in attesa di clienti. Sul cappello portava scritto il mestiere, portabagagli. Una volta spingeva il carrello carico delle valigie di chi rientrava a casa. Al terzo incontro spiegò al viaggiatore perché adesso aspettava tanto. Con il trolley ciascuno si portava da sé il bagaglio.",
+    source: "portabagagli",
+    locator: "Appellativo nella presentazione redazionale. Il carrello e il terzo incontro nel ricordo di Benforte",
+    words: ["zzu"],
   },
 ];

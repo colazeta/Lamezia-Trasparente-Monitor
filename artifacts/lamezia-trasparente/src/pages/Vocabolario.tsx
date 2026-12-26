@@ -57,7 +57,7 @@ import {
   type Item,
 } from "@/lib/vocabolario";
 import { poems } from "@/data/poesie";
-import { periodOfWord } from "@/data/tracce";
+import { periodOfWord, traceHref, tracesLinkedTo } from "@/data/tracce";
 import { SaveButton } from "@/components/favorites/SaveButton";
 import { favoriteKeyOf } from "@/lib/favoriteItems";
 import panorama from "@/assets/vocabolario.webp";
@@ -273,6 +273,11 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
           </a>
         )}
       </section>
+      {tracesLinkedTo("/vocabolario/?voce=" + entry.id).map(({ sight }) => (
+        <a key={sight.id} className="voc-cite" href={traceHref(sight.id)}>
+          Traccia storica · {sight.title} →
+        </a>
+      ))}
       {stories.filter((s) => s.word?.id === entry.id).map((s) => (
         <a key={s.id} className="voc-cross" href={"/leggende/?storia=" + s.id}>
           <span>
@@ -1040,7 +1045,7 @@ export function Vocabolario() {
               <>
                 <h2>Ti ricordi un proverbio di Sant’Eufemia?</h2>
                 <p role="status">
-                  Cerchiamo la prima testimonianza in dialetto. A Vetere, cosa si
+                  Cerchiamo il primo proverbio in dialetto. A Vetere, cosa si
                   diceva durante la raccolta? In zona stazione, quale frase si
                   ripeteva fra un turno e l’altro?
                 </p>
@@ -1056,8 +1061,8 @@ export function Vocabolario() {
               <>
                 <h2>Le voci di Sant’Eufemia</h2>
                 <p role="status">
-                  La raccolta non contiene ancora {texts ? "testi" : "parole"}{" "}
-                  di cui si possa documentare l’uso specifico a Sant’Eufemia.
+                  Nessun risultato con questi filtri. Alla stazione è documentato
+                  l’appellativo ’U zzu Peppi.
                 </p>
                 <p>
                   Nodari segnala una pronuncia locale della doppia l latina. Cerchiamo

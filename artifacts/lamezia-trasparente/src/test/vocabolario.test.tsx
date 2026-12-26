@@ -516,9 +516,17 @@ describe("Vocabolario lametino", () => {
     expect(place).toHaveTextContent("Sant’Eufemia Lamezia · centro ferroviario");
     expect(form.querySelector('select[name="Tipo di testimonianza"]')).toBeRequired();
   });
-  it("offers a route out of missing coverage rather than assigning a toponym to a dialect", () => {
-    show("area=eufemia");
-    expect(screen.getByRole("status")).toHaveTextContent("uso specifico");
+  it("distingue l’appellativo della stazione da un proverbio di Sant’Eufemia", () => {
+    expect(view("area=eufemia&q=zzu").selected?.id).toBe("zzu");
+    expect(view("area=eufemia&vista=testi&q=Peppi").selected?.id).toBe("valigie");
+    expect(view("area=eufemia&vista=proverbi&q=Peppi").results).toHaveLength(0);
+    show("area=eufemia&voce=zzu");
+    expect(screen.getByRole("link", { name: /carrello di/ }).getAttribute("href"))
+      .toBe("/tracce/#portabagagli");
+  });
+  it("mantiene il toponimo separato dalle attestazioni locali", () => {
+    show("area=eufemia&q=santafhemia");
+    expect(screen.getByRole("status")).toHaveTextContent("Nessun risultato");
     fireEvent.click(screen.getByRole("button", { name: /Il toponimo/ }));
     expect(screen.getByRole("article")).toHaveTextContent("Da verificare");
   });
@@ -576,7 +584,7 @@ describe("Vocabolario lametino", () => {
     expect(window.location.search).toBe("?voce=atu");
   });
   it("opens all illustrated readings from their catalogue entries even when the previous search is empty", () => {
-    show("area=eufemia");
+    show("area=eufemia&q=nessunrisultato");
     const shelf = within(
       screen.getByRole("region", { name: "Dalle parole ai testi" }),
     );

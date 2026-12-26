@@ -85,7 +85,7 @@ export const periods: Period[] = [
   {
     id: "novecento",
     name: "Novecento",
-    years: "La bonifica della piana, dal 1928",
+    years: "La bonifica e la ferrovia nella piana",
     sights: [
       {
         id: "otto-strade",
@@ -107,6 +107,41 @@ export const periods: Period[] = [
         text: "Nell’autunno del 1931 arrivano nove famiglie, sessanta persone. La terra promessa non viene assegnata. Nel 1935 un gruppo riparte per l’agro pontino.",
         place: "eufemia-nuova",
         sources: [reclamation],
+      },
+      {
+        id: "vaporiera",
+        title: "La locomotiva di via Calleri",
+        text: "Dal 1988 la vaporiera 740 287 ricorda il lavoro dei ferrovieri. Al restauro hanno partecipato i volontari del Dopolavoro Ferroviario.",
+        place: "eufemia-nuova",
+        sources: [
+          {
+            label: "Ferrovie in Calabria",
+            url: "https://www.ferrovieincalabria.it/lamezia-terme-ristrutturazione-740-287/",
+          },
+        ],
+      },
+      {
+        id: "portabagagli",
+        title: "Il carrello di ’U zzu Peppi",
+        text: "Per cinquant’anni Giuseppe La Gamba ha portato le valigie dai binari all’uscita. Poi le valigie hanno messo le ruote.",
+        place: "eufemia-nuova",
+        related: [
+          {
+            kind: "vocabolario",
+            label: "zzu",
+            href: "/vocabolario/?voce=zzu",
+          },
+        ],
+        sources: [
+          {
+            label: "il Lametino · La targa del 2016",
+            url: "https://www.lametino.it/cultura/stazione-centrale-di-lamezia-celebra-i-50-anni-di-servizio-di-zzu-peppi-la-gamba.html",
+          },
+          {
+            label: "Ettore Benforte · Il ricordo",
+            url: "https://www.lametino.it/ultimora/il-ricordo-di-giuseppe-la-gamba-l-ultimo-portabagagli-della-stazione-di-lamezia.html",
+          },
+        ],
       },
       {
         id: "zuccherificio",

@@ -3655,8 +3655,9 @@ export const spoglio: Entry[] = [
     lemma: "zzu",
     category: "nome",
     italian: "zio",
-    definition: "Appellativo familiare usato prima del nome maschile.",
+    definition: "Appellativo familiare davanti a un nome maschile. A Sant’Eufemia è attestato nel nome con cui era conosciuto il portabagagli della stazione. Non implica parentela.",
     forms: [
+      { spelling: "zzu", area: "eufemia", source: "portabagagli", locator: "Sant’Eufemia Lamezia, stazione · presentazione del ricordo, primo capoverso", kind: "Testo", readingId: "valigie" },
       { spelling: "zzu", area: "lametino", source: "vindigna", locator: "Riga 10", kind: "Testo", readingId: "vendemmia" },
     ],
   },
