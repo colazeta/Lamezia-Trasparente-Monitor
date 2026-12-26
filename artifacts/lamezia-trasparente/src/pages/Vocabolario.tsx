@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type Ref } from "react";
 import { useLocation, useSearch } from "wouter";
+import { stories } from "@/data/leggende";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -272,6 +273,15 @@ function WordCard({ entry, open }: { entry: Entry; open: Open }) {
           </a>
         )}
       </section>
+      {stories.filter((s) => s.word?.id === entry.id).map((s) => (
+        <a key={s.id} className="voc-cross" href={"/leggende/?storia=" + s.id}>
+          <span>
+            <small>{s.genre} · {s.place}</small>
+            <b>{s.title}</b>
+          </span>
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      ))}
       {texts.length > 0 && (
         <section>
           <h3>Nei testi</h3>

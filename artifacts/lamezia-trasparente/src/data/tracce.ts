@@ -490,6 +490,13 @@ export const periods: Period[] = [
         title: "La Veterana",
         text: "La leggenda la lega a una figlia di Federico II, che sognò la Madonna. Dopo il 1638 era la chiesa più antica di Nicastro. Restano la facciata e un muro.",
         place: "veterana",
+        related: [
+          {
+            kind: "leggenda",
+            label: "Il colle di fronte al castello",
+            href: "/leggende/?storia=veterana",
+          },
+        ],
         sources: [
           {
             label: "Beni culturali",
@@ -520,6 +527,11 @@ export const periods: Period[] = [
             kind: "calendario",
             label: "27 marzo 1638",
             href: "/calendario-civico/?storia=abbazia",
+          },
+          {
+            kind: "leggenda",
+            label: "La nube sopra Sant’Eufemia",
+            href: "/leggende/?storia=nube",
           },
         ],
         sources: [

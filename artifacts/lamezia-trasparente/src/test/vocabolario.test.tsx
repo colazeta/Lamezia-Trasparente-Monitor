@@ -39,6 +39,24 @@ afterEach(() => {
 });
 
 describe("Vocabolario lametino", () => {
+  it("riconduce le due grafie dei lavoratori alla memoria di Borrello", () => {
+    for (const q of ["palmentari", "palmintari"]) {
+      expect(view("area=sambiase&q=" + q).selected?.id).toBe("palmintari");
+      expect(view("vista=testi&genere=Memoria&q=" + q).selected?.id).toBe(
+        "piazza-vendemmia",
+      );
+    }
+    expect(view("area=nicastro&q=palarchio").results).toHaveLength(0);
+    expect(view("vista=proverbi&q=ciampa+ova").selected?.id).toBe("passo-uova");
+    expect(view("vista=proverbi&area=sambiase&q=ciampa+ova").results).toHaveLength(0);
+  });
+
+  it("torna dalla parola di Zangarona alla leggenda dell’anello", () => {
+    show("voce=jestima");
+    expect(screen.getByRole("link", { name: /anello delle Fate/ })
+      .getAttribute("href")).toBe("/leggende/?storia=anello");
+  });
+
   it("sfoglia l’indice in entrambe le direzioni mantenendo l’area", () => {
     const rows = view("area=nicastro").results;
     const { container } = show("area=nicastro");

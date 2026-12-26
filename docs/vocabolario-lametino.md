@@ -14,9 +14,9 @@ Le letture illustrate sono scelte dalla redazione tramite gli identificativi `ro
 
 ## Proverbi e modi di dire
 
-Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 150 proverbi, 4 detti e 9 modi di dire hanno tutti la frase dialettale in apertura. Le 163 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
+Dalla home o dalla scheda «Proverbi» si apre la raccolta al percorso interno `/vocabolario?vista=proverbi`. I 153 proverbi, 4 detti e 12 modi di dire hanno tutti la frase dialettale in apertura. Le 169 schede si cercano in dialetto, anche senza accenti, e in italiano. Le traduzioni sono redazionali e distinte dalle spiegazioni. I sei temi e le scene sotto «Quando si dice?» sono proposte della redazione. Gli esempi non documentano un uso orale, una data o un luogo.
 
-Sono localizzati un proverbio a Nicastro e 39 schede a Sambiase. Le altre venti hanno come ambito il Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
+Al 26 dicembre 2026 la raccolta comprende 18 schede di Nicastro, 115 di Sambiase e 36 riferite al Lametino. Tre rubriche di Francesco Polopoli documentano i nove modi di dire aggiunti il 20 dicembre. La firma è quella in calce. I titoli delle singole schede sono redazionali.
 
 | Fonte | Passi controllati |
 | --- | --- |
@@ -154,6 +154,17 @@ Le nuove voci sono in [vocabolario-spoglio.ts](../artifacts/lamezia-trasparente/
 - Per Galli, Muraca, Borelli, La Scala e le favole di Polopoli si contano righe di testo non vuote a partire dalla prima sotto il titolo o sotto l’indicazione della riscrittura, esclusi i ritorni a capo dovuti alla larghezza dello schermo. Nel racconto della spiaggia si parte dal capoverso sugli anni Cinquanta e Sessanta. Per i PDF vale la pagina del file.
 
 Le glosse sono redazionali e riguardano il passo indicato. Non rappresentano un censimento del parlato odierno. Si pubblicano forme isolate con rimando ai testi, senza riprodurre le opere. Nessun nuovo etimo o uso specifico di Sant’Eufemia è stato inferito.
+
+## Nuovi riscontri del 26 dicembre 2026
+
+Il registro passa da 1.026 a 1.044 voci e da 196 a 203 letture. Le 51 fonti comprendono cinque aggiunte. La data della prima raccolta resta distinta da questo controllo delle sole integrazioni.
+
+- [Borrello](https://www.sambiase.com/index.php?Itemid=16&catid=75&id=154:la-vendemmia-a-sambiase&option=com_content&view=article) descrive il reclutamento in piazza Fiorentino, la pigiatura e il ritorno alla stazione. La sintesi riguarda la memoria pubblicata nel 1988, consultata in trascrizione. Le due grafie per gli addetti al palmento compaiono nello stesso paragrafo. Non si può stabilire dal testo se la differenza sia fonetica.
+- [Sesto, p. 4](https://www.sambiase.com/documenti/proverbi.pdf#page=4), Tempo, righe 8, 15 e 22 contando le formule. Il singolare di cicali e il mese del detto sulla pioggia riusano le voci o i testi pertinenti. La voce ficàra rinvia anche a ficu. Le scene d’uso e le letture del calendario agricolo sono redazionali.
+- Le rubriche di Polopoli sul [passo incerto](https://www.lameziaterme.it/parica-ciampa-ova/) e sulle [due metafore di cucina](https://www.lameziaterme.it/non-valere-una-cicca-come-dirlo-in-dialetto/) restano al livello del Lametino. Le traduzioni tengono conto del contesto, le due espressioni offensive sono segnalate nelle spiegazioni. Il plurale ova affianca uavu senza estendere il plurale a Sambiase.
+- [Villella](https://www.lameziaterme.it/grotta-fate-leggenda-zangarona/) spiega jestima nella chiusa della leggenda. Il riferimento a Zangarona resta esplicito, senza attribuzione automatica a Nicastro. Le [cucchiarelle](https://www.meravigliedicalabria.it/museo-diocesano-di-lamezia-terme-storie-di-memoria-e-bellezza/) sono un appellativo popolare documentato a Nicastro. La grafia pubblicata non è una trascrizione fonetica.
+
+Rivedere i passi a ogni modifica. Si usano brevi forme commentate, sintesi originali e collegamenti alle fonti pubbliche. Nessuna importazione di testi integrali, immagini o dati di parlanti.
 
 ## Ampliare il censimento
 
