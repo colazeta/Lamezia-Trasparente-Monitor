@@ -351,7 +351,47 @@ function projectEvidence(
     }
   }
 
-  return { cards, documented };
+  // Apply the same decision to existing register edges and new references.
+  // A publication can still cite a CIG even if its CUP was withdrawn.
+  function accepts(cigKey: string, cupKey: string) {
+    const card = cards.get(cigKey.slice("contratto:".length));
+    return (
+      documented.get(cigKey) === cupKey ||
+      (card?.status === "linked" &&
+        card.cups.includes(cupKey.slice("progetto:".length)))
+    );
+  }
+  const cigPrefix = reference("contratto:"),
+    cupPrefix = reference("progetto:");
+  for (const [id, node] of nodes) {
+    const project = id.startsWith(cupPrefix);
+    if (!project && !id.startsWith(cigPrefix)) continue;
+    const prefix = project ? cigPrefix : cupPrefix;
+    const rejected = (target: string) => {
+      if (!target.startsWith(prefix)) return false;
+      const cig = (project ? target : id).slice(cigPrefix.length);
+      const cup = (project ? id : target).slice(cupPrefix.length);
+      return !accepts("contratto:" + cig, "progetto:" + cup);
+    };
+    for (const property of [
+      "dct:relation",
+      "dct:references",
+      "dct:isReferencedBy",
+      "prov:wasDerivedFrom",
+    ]) {
+      const refs = targets(node, property);
+      if (!refs.some(rejected)) continue;
+      const keep = refs.filter((target) => !rejected(target));
+      if (keep.length)
+        node[property] = keep.map((target) => ({ "@id": target }));
+      else delete node[property];
+      // The register can introduce a project solely on the strength of the
+      // suspended edge. Do not retain it without any independent evidence.
+      if (project && property === "prov:wasDerivedFrom" && !keep.length)
+        nodes.delete(id);
+    }
+  }
+  return accepts;
 }
 
 // An Albo publication is not an act. Preserve both public IRIs and connect
@@ -503,12 +543,7 @@ export function connectAtlas(base: Graph, data: CivicIndex, inputs: Sources) {
     inputs,
     canonical,
   );
-  const { cards, documented } = projectEvidence(
-    writer,
-    data,
-    inputs,
-    canonical,
-  );
+  const acceptsProject = projectEvidence(writer, data, inputs, canonical);
 
   const pending: { from: string; key: string; reason: string }[] = [];
   const counts: Record<string, { total: number; resolved: number }> =
@@ -542,19 +577,13 @@ export function connectAtlas(base: Graph, data: CivicIndex, inputs: Sources) {
       const other = nodes.get(target);
       const cig = row.kind === "contratto" ? row.id : key;
       const cup = row.kind === "progetto" ? row.id : key;
-      const card = cig.startsWith("contratto:")
-        ? cards.get(cig.slice(10))
-        : undefined;
       const badCup =
         /^progetto:[A-Z0-9]{15}$/.test(key) &&
         !/^progetto:[A-Z]\d{2}[A-Z]\d{11}$/.test(key);
       const conflict =
         cig.startsWith("contratto:") &&
         cup.startsWith("progetto:") &&
-        documented.get(cig) !== cup &&
-        (!card ||
-          card.status !== "linked" ||
-          !card.cups.includes(cup.slice(9)));
+        !acceptsProject(cig, cup);
       if (from === target) throw Error("Self-reference " + row.id);
       if (!other || !other["@type"] || conflict || badCup) {
         pending.push({

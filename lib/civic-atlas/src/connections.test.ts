@@ -432,3 +432,45 @@ test("links two notices with a fully qualified decision without merging their so
   delete byId(sources.register["@graph"], path(1) + "#atto")["dct:creator"];
   assert.equal(make().audit.actLinks.repeated.length, 0);
 });
+
+test("conflicting determination removes both imported directions and only the rejected provenance", () => {
+  const otherCig = "B987654321",
+    other = "contratto:" + otherCig,
+    act = "albo:albo-2026-7";
+  const { make, sources } = fixture(
+    [row(contract, "contratto", [project, act]), row(act, "determina")],
+    {
+      cards: [card, { ...card, cig: otherCig }],
+      acts: [{ id: act, cig, cup: "C11D12345678901", page: 1 }],
+    },
+  );
+  const imported = (key: string, code: string) => ({
+    ...ref(key),
+    "@type": "lt:PublicProcurementRecord",
+    "dct:identifier": code,
+    "dct:relation": [ref(project)],
+  });
+  const register = sources.register["@graph"];
+  register.push(imported(contract, cig), imported(other, otherCig), {
+    ...ref(project),
+    "@type": "lt:PublicProject",
+    "dct:identifier": cup,
+    "dct:relation": [ref(contract), ref(other)],
+    "prov:wasDerivedFrom": [ref(contract), ref(other)],
+  });
+  const before = JSON.stringify(sources);
+  const { graph, audit } = make();
+  assert.equal(audit.pending[0].reason, "conflict");
+  assert.deepEqual(byId(graph["@graph"], record(contract))["dct:relation"], [
+    ref(act),
+  ]);
+  const p = byId(graph["@graph"], record(project));
+  assert.deepEqual(p["dct:relation"], [ref(other)]);
+  assert.deepEqual(p["prov:wasDerivedFrom"], [ref(other)]);
+  assert.deepEqual(byId(graph["@graph"], record(other))["dct:relation"], [
+    ref(project),
+  ]);
+  assert.equal(JSON.stringify(sources), before);
+  sources.cards[1].status = "conflict";
+  assert.equal(byId(make().graph["@graph"], record(project)), undefined);
+});
