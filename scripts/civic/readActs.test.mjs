@@ -72,12 +72,64 @@ test('Gas: the cited construction contract must not replace the two different pr
   assert.doesNotMatch(JSON.stringify(result), /privato|example|3\.432/);
 });
 
+const voucherCig = 'CIG BCB680D8DC';
+const vouchers = 'n. 56 buoni pasto del valore nominale di € 7,00;\n• – il valore del buono pasto al netto dell’IVA è di € 6,125';
+const estimate = 'pertanto la spesa presuntiva ammonta a € 300,16 oltre IVA';
+
+test('Determina 84: confronta i valori netti della stessa pagina anche con il solo CIG', async () => {
+  const report = await readActs([doc('d84', voucherCig, vouchers + ' ' + estimate, '', 'privato@example.test € 312,17')]);
+  assert.equal(report.documents[0].textPages, 3);
+  assert.deepEqual(report.checks, [{
+    kind: 'meal-voucher-total', status: 'review', cup: null, cig: 'BCB680D8DC',
+    quantity: 56, unitMillis: 6125, statedCents: 30016, expectedCents: 34300, differenceCents: 4284,
+    evidence: [
+      { id: 'd84', page: 2, kind: 'voucherQuantity', value: '56' },
+      { id: 'd84', page: 2, kind: 'voucherUnitMillis', value: '6125' },
+      { id: 'd84', page: 2, kind: 'voucherNetCents', value: '30016' },
+    ],
+  }]);
+  assert.doesNotMatch(JSON.stringify(report), /privato|example|312,17|7,00/);
+});
+
+test('Buoni pasto: arrotonda al centesimo solo dopo il prodotto e conserva il segno dello scarto', async () => {
+  const page = (count, unit, total) => 'n. ' + count + ' buoni pasto, prezzo unitario netto IVA pari a euro ' + unit
+    + ', spesa presuntiva di euro ' + total + ' IVA esclusa';
+  const report = await readActs([doc('v', demo, page(56, '6,125', '343,00'), page(3, '6,125', '18,38'),
+    page(2, '6,122', '12,24'), page(200, '6,50', '1.300,00'), page(2, '6,125', '12,26'))]);
+  assert.equal(report.documents[0].references.filter(r => r.kind === 'voucherQuantity').length, 5);
+  assert.equal(report.checks.length, 1);
+  const [check] = report.checks;
+  assert.equal(check.expectedCents, 1225);
+  assert.equal(check.differenceCents, -1);
+  assert.equal(check.cup, 'C86F25000170004');
+  assert.equal(check.evidence.length, 3);
+  assert.ok(check.evidence.every(r => r.page === 6));
+});
+
+test('Buoni pasto: ignora terne ambigue, incomplete, lorde o distribuite tra pagine e atti', async () => {
+  const text = vouchers + ' ' + estimate;
+  const report = await readActs([
+    doc('a', voucherCig, vouchers, estimate),
+    doc('b', voucherCig, vouchers),
+    doc('c', voucherCig, estimate),
+    doc('d', voucherCig, text.replace('oltre IVA', 'IVA inclusa')),
+    doc('e', voucherCig, text.replace('al netto', 'al lordo')),
+    doc('f', voucherCig, text + ' e n. 12 buoni pasto'),
+    doc('g', voucherCig, text + ' ' + estimate.replace('300,16', '343,00')),
+    doc('h', voucherCig, text.replace('6,125', '6,1259')),
+    doc('i', voucherCig, text.replace('pertanto', 'più spese di gestione, pertanto')),
+    doc('ambiguous', voucherCig + ' CIG B111111111', text),
+  ]);
+  assert.deepEqual(report.checks, []);
+});
+
 test('Reject unsafe or ambiguous manifests. Keep unavailable or scanned documents separate from readable ones', async () => {
   for (const rows of [[minutes, minutes], [doc('../file', demo)], [], [{ ...minutes, path: 'file.pdf' }], [{ ...minutes, sha256: 'bad' }]]) {
     await assert.rejects(readActs(rows), TypeError);
   }
   const r = await readActs([doc('scan', '', '1'), { id: 'missing', path: 'missing-sensitive-name.pdf' }, notice]);
   assert.deepEqual(r.documents.map(d => d.status), ['needs-ocr', 'unavailable', 'read']);
+  assert.deepEqual(r.documents.map(d => d.textPages), [0, 0, 1]);
   assert.doesNotMatch(JSON.stringify(r), /sensitive/);
 });
 
@@ -123,6 +175,7 @@ test('CLI resolves relative inputs, rejects checksum drift and archive escapes, 
   } else {
     assert.equal(pdf.status, 'read');
     assert.equal(pdf.pageCount, 2);
+    assert.equal(pdf.textPages, 1);
     assert.deepEqual(pdf.references, [{ kind: 'chapter', value: '3233/1', page: 2 }]);
   }
 });

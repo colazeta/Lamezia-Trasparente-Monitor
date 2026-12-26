@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { readArchiveLinks } from "./civic/archiveLinks.mjs";
+import { entityNodes, readEntities } from "./civic/entities.mjs";
 import { requireSafeRegister, voci } from "./albo-registro.mjs";
 
 const output = new URL(
@@ -144,6 +145,7 @@ export function registerGraph(register, links) {
       },
       ...vocabulary(),
       ...(links ? archiveNodes(links) : []),
+      ...entityNodes(links?.entities),
       ...records.flatMap((r) => {
         const path = publicationPath(r.number);
         const row = indexed.get(r.number);
@@ -206,6 +208,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     ),
   );
   const links = readArchiveLinks(register);
+  links.entities = readEntities(links);
   const text = `${JSON.stringify(registerGraph(register, links))}\n`;
   if (process.argv.includes("--stdout")) process.stdout.write(text);
   else {

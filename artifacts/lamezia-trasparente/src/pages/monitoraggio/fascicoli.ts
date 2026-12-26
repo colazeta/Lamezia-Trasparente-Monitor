@@ -1,3 +1,4 @@
+import storico from "./storico.json";
 import { bdncpUrlForCig } from "../../lib/bdncp";
 import { stati, type ProvaFattuale } from "../../lib/presidi/fatto";
 import type { Signals } from "../contracts/contractEvidence";
@@ -35,6 +36,13 @@ export type Verifica = {
   lotti?: Lotto[];
 };
 export type Fascicolo = { contesto?: string; id: string; titolo: string; verifiche: Verifica[] };
+const versioni: Record<string, (typeof storico)[keyof typeof storico]> = storico;
+export function revisioni(id: string, v: Verifica) {
+  return v.codice === "cronologie" && Object.hasOwn(versioni, id) ? (versioni[id] ?? []) : [];
+}
+export function descriviEsito(value: string) {
+  return Object.hasOwn(esiti, value) ? esiti[value as Esito] : value;
+}
 export const giorno = (d?: string | null) =>
   d ? d.slice(0, 10).split("-").reverse().join("/") : "Data non disponibile";
 const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
@@ -394,6 +402,21 @@ export function schedaTesto(f: Fascicolo, edizione: string, assoluto: (s: string
           .filter(Boolean)
           .join(" · "),
       ),
+      ...revisioni(f.id, v).flatMap(({ data, scheda }, i, all) => [
+        "Revisione " + (i + 1) + " del " + giorno(data) + " · " + descriviEsito(scheda.esito),
+        ...(i === all.length - 1
+          ? []
+          : [
+              scheda.domanda,
+              scheda.fatto,
+              scheda.metodo,
+              scheda.limite,
+              scheda.prossimo,
+              ...scheda.riferimenti.map((a) =>
+                [giorno(a.data), a.titolo, assoluto(a.url)].join(" · "),
+              ),
+            ]),
+      ]),
       assoluto(v.link),
     ]),
     "ANAC · elaborazione su dati CC BY-SA 4.0",

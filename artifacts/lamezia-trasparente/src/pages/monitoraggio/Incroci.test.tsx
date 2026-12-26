@@ -172,3 +172,47 @@ it("distingue i numeri della determina e del registro generale nei CIG letti sul
   fireEvent.change(search, { target: { value: "RG 101" } });
   expect(await screen.findByText("1 pubblicazione")).toBeTruthy();
 });
+
+const key = "a".repeat(32);
+const entities = {
+  schemaVersion: "civic-entities.v1",
+  observedOn: "2026-04-04",
+  atlas: true,
+  coverage: { operators: 1, cigsWithOperator: 1, places: 1, works: 1 },
+  operatorsByCig: {
+    B000000001: [
+      { key, role: "OPERATORE ECONOMICO MONOSOGGETTIVO", solo: true, date: "2026-02-01" },
+    ],
+  },
+  placesByCig: { B000000001: [{ id: "area:bella", label: "Bella", method: "documento" }] },
+  placesByCup: {},
+  worksByCup: { [cup]: { id: "intervento:piano:" + cup, title: "Marciapiedi" } },
+};
+
+it("ricerca le menzioni dirette senza trasferirle ad altre gare dello stesso CUP", async () => {
+  open("?incrocio=Bella&statoIncrocio=place", { ...example, entities });
+  expect(await screen.findByText("2 pubblicazioni")).toBeTruthy();
+  const summary = screen.getByText("Albo 2026/6");
+  fireEvent.click(summary);
+  const links = within(summary.closest("details")!);
+  expect(links.getByRole("link", { name: /Aggiudicatario/ }).getAttribute("href")).toBe(
+    "/incarichimetro?fornitore=" + key,
+  );
+  expect(links.getByRole("link", { name: /Bella/ }).getAttribute("href")).toBe(
+    "/temi?luogo=area%3Abella",
+  );
+  expect(links.getByRole("link", { name: /Intervento proposto/ }).getAttribute("href")).toBe(
+    "/temi?rif=intervento%3Apiano%3A" + cup,
+  );
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: "work" } });
+  expect(await screen.findByText("3 pubblicazioni")).toBeTruthy();
+});
+
+it("sospende un indice che assegna un operatore a una gara in conflitto", async () => {
+  open("?incrocio=", {
+    ...example,
+    entities: { ...entities, operatorsByCig: { B000000005: entities.operatorsByCig.B000000001 } },
+  });
+  expect(await screen.findByText(/Collegamenti tra Albo e ANAC non disponibili/)).toBeTruthy();
+});
