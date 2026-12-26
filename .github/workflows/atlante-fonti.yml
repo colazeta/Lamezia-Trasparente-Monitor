@@ -11,6 +11,7 @@ on:
       - ".github/workflows/atlante-fonti.yml"
       - "scripts/territorio/atlante_fonti*.py"
       - "scripts/territorio/edifici_mim.py"
+      - "scripts/territorio/proponi-atlante*.sh"
       - "artifacts/lamezia-trasparente/src/components/atlas/changes/**"
 
 permissions:
@@ -34,7 +35,8 @@ jobs:
       - run: |
           python -m unittest discover -s scripts/territorio -p 'atlante_fonti_test.py'
           python -m unittest discover -s scripts/territorio -p 'suolo_snpa_test.py'
-          bash -n scripts/submit-data-refresh-pr.sh
+          bash -n scripts/territorio/proponi-atlante.sh
+          bash scripts/territorio/proponi-atlante.test.sh
       - name: Controlla la disponibilità degli edifici MIM senza pubblicare
         if: github.event_name == 'pull_request'
         run: |
@@ -71,10 +73,7 @@ jobs:
       - name: Proponi solo variazioni verificate delle serie aggiornabili
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          dir=artifacts/lamezia-trasparente/src/components/atlas/changes
-          bash scripts/submit-data-refresh-pr.sh atlante "Atlante · aggiorna gli estratti territoriali (#2507)" \
-            "$dir/rifiuti.json" "$dir/scuole.json" "$dir/barriere.json" "$dir/archeologia.json"
+        run: bash scripts/territorio/proponi-atlante.sh
       - name: Segnala le fonti da riesaminare
         if: steps.extract.outputs.failed == '1'
         run: |
