@@ -8,6 +8,8 @@ La vista «Per luogo» (`/tracce/?vista=luoghi`) mostra le stesse tracce sulla m
 
 | Tracce | Fonte | Nota |
 | --- | --- | --- |
+| Riso da seme e mondine, Trigna | [Vincenzo Villella](https://www.lameziastorica.it/risicoltura.html) e [famiglia La Ferla](https://www.agriturismotrigna.it/la-storia/) | Controllo del 26 dicembre 2026. Le due narrazioni condividono alcuni passaggi. Non sono riscontri indipendenti. Nessun punto assegnato alla stazione. |
+| Vasai di Nicastro | [Felicia Villella](https://www.lameziaterme.it/usi-e-costumi-locali-larte-dei-pignatari-di-nicastro/) | Controllo del 26 dicembre 2026. Conteggio riportato dall’autrice, senza verifica diretta del catasto. La voce *vozza* illustra la produzione. Il mercato novecentesco non localizza le botteghe del 1746. |
 | Castello, fasi normanna, sveva, angioina e vicereale | [FAI](https://fondoambiente.it/luoghi/castello-svevo-normanno) | La scheda lo dà come non visitabile al momento della consultazione |
 | Prigionia di Enrico, nome bizantino di Nicastro, etnico «lamentini» | [Catalogo generale dei beni culturali](https://sigecweb.beniculturali.it/sigec/item/print/ICCD15391860) | |
 | Terina, damiurgo, monete, San Sidero, sarcofago, mosaico, Aquae Angae, colonne dell’abbazia | D. Mastroianni, [Layers 4, 2019](https://ojs.unica.it/index.php/layers/article/download/3473/3446), pp. 39–57 | Lo studio riporta per Aquae Angae anche Nicastro e Terravecchia. La mappa apre Caronte |
