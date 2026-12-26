@@ -37,3 +37,24 @@ class Bibliography(unittest.TestCase):
         first = list(s.plan([self.row], date(2026, 10, 28)))
         self.assertEqual(len(first), 12)
         self.assertIn("review", next(s.plan([self.row], date(2026, 10, 29))))
+
+    def test_compare_without_republishing_or_merging(self):
+        def proposal(number, **update):
+            return dict(dict(url=f"https://www.casa.it/immobili/{number}/", market="sale",
+                             street="VIA ADDA", area=97, price=134567), **update)
+        proposals = [proposal(1), proposal(2, price=136800), proposal(3, market="rent"),
+                     proposal(4, street="VIA PO"), proposal(5, street="")]
+        log = [self.row, {**self.row, "url": proposals[0]["url"]}]
+        obs = [{**proposal(99, area=120), "commercial": 97, "source": "agency", "street": "Via Adda"}]
+        data = list(s.compare(proposals, log, obs, ["VIA ADDA", "VIA PO"]))
+        self.assertEqual(data[0]["previous"], "indexed")
+        self.assertIn(obs[0]["url"], data[0]["review"])
+        self.assertEqual(data[1]["review"]["lotto:1"], "via e valori simili")
+        self.assertEqual(data[1]["sameStreet"], [self.row["url"]])
+        self.assertEqual(data[2]["review"], {})
+        self.assertEqual(data[3]["review"], {})
+        self.assertEqual(data[4]["review"]["lotto:1"], "importo e taglio")
+        self.assertNotIn("134567", s.dump(data))
+        for batch in ([proposal(1), proposal(1)], [proposal(2, area=0)], [proposal(3, name="X")]):
+            with self.assertRaises(ValueError):
+                list(s.compare(batch, log, obs, ["VIA ADDA"]))

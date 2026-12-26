@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from rileva import DATA, HERE, check, dump, locate, read_rows, services
+from rileva import ARCHIVE, DATA, HERE, check, dump, locate, read_rows, services
 
 LOG = HERE / 'rimandi.jsonl'
 PUBLIC = DATA / 'rimandi.json'
@@ -60,15 +60,73 @@ def plan(rows, today):
             yield {'search': f'appartamento in {market} "Lamezia Terme" "{zone}" -asta'}
 
 
+def compare(batch, history, observations, roads):
+    """Private, offline triage. Export row numbers and reasons, never matching values."""
+    prior = {r['url']: r for r in latest(history, roads)}
+    keys = {'url', 'market', 'street', 'area', 'price'}
+    present = set()
+    for r in batch:
+        check(keys <= r.keys() <= keys | {'ref', 'floor'}, "Campi di confronto non validi")
+        check(isinstance(r['url'], str) and URL.fullmatch(r['url']) and r['url'] not in present,
+              "Normalizzare e deduplicare gli URL del lotto")
+        present.add(r['url'])
+        check(r['market'] in ('sale', 'rent') and (r['street'] == '' or r['street'] in roads),
+              "Verificare contratto e via")
+        check(all(type(r[k]) in (int, float) and 0 < r[k] < float('inf') for k in ('price', 'area')),
+              "Importi e superfici devono essere positivi")
+        check(isinstance(r.get('ref', ''), str) and
+              (r.get('floor') is None or type(r['floor']) is int), "Riferimento o piano da rivedere")
+
+    def ref(r):
+        return re.sub('[^A-Z0-9]', '', r.get('ref', '').upper())
+
+    def signal(a, b):
+        if a['market'] != b['market']:
+            return None
+        same = bool(a['street']) and a['street'] == b['street'].upper()
+        if ref(a) == ref(b) and not ref(a).startswith('EK') and (len(ref(a)) >= 6 or (same and ref(a))):
+            return 'riferimento'
+        price = abs(a['price'] / b['price'] - 1)
+        size = min(abs(a['area'] / s - 1) for s in (b['area'], b.get('commercial') or b['area']))
+        if same and ((size == 0 and price < .21) or (price == 0 and size <= .15) or
+                     (price <= .09 and size <= .075) or (b.get('source') and price <= .13 and size <= .16)):
+            return 'via e valori simili'
+        if not (a['street'] and b['street']) and price == 0 and (size == 0 or
+                (size <= .03 and a.get('floor') is not None and a['floor'] == b.get('floor'))):
+            return 'importo e taglio'
+        return None
+
+    for i, a in enumerate(batch, 1):
+        matches = {}
+        for j, b in enumerate(batch[:i-1], 1):
+            reason = signal(a, b)
+            if reason:
+                matches[f'lotto:{j}'] = reason
+        for b in observations:
+            reason = signal(a, b)
+            if reason:
+                matches[b['url']] = reason
+        # Existing links have no stored price or size. Return same-street candidates for review.
+        context = [u for u, b in prior.items() if u not in present and b['status'] == 'indexed'
+                   and a['street'] and a['street'] == b['street'] and a['market'] == b['market']]
+        yield {'row': i, 'previous': prior.get(a['url'], {}).get('status'),
+               'review': matches, 'sameStreet': context}
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--check', action='store_true')
     group.add_argument('--plan', action='store_true')
     group.add_argument('--preview', type=Path, help='Prova aggiornamento JSONL senza scrivere')
+    group.add_argument('--compare', type=Path, help='Confronta un lotto privato senza salvare i valori')
     args = parser.parse_args()
     rows = read_rows(LOG)
-    if args.plan:
+    if args.compare:
+        roads = json.loads((DATA / "micro.json").read_bytes())['roads']
+        for result in compare(read_rows(args.compare), rows, read_rows(ARCHIVE), roads):
+            print(dump(result))
+    elif args.plan:
         roads = json.loads((DATA / "micro.json").read_bytes())['roads']
         for item in plan(latest(rows, roads), date.today()):
             print(dump(item))

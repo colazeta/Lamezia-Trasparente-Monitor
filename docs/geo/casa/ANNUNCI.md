@@ -52,6 +52,12 @@ Confrontare separatamente per contratto i riferimenti di agenzia, gli indizi tes
 
 Il registro conserva un campione editoriale circoscritto di fatti essenziali, datati e attribuiti. Non è accertata una licenza generale per la raccolta e diffusione sistematiche. Nessuna abilitazione all’importazione periodica deriva da questo campione. Per i portali si rinvia alla fonte tramite link bibliografici classificati per contratto e toponimo locale. Le distanze sono calcolate indipendentemente sui dati dell’Atlante.
 
+### Confronto preventivo dei nuovi collegamenti
+
+Eseguire `python3 scripts/territorio/casa/annunci/scouting.py --compare /percorso/privato/lotto.jsonl` su un lotto temporaneo normalizzato, solo con dati utilizzabili a questo scopo. Il lotto resta fuori dal repository. Sono previsti `url`, `market`, `street` come nel repertorio, `area` in m² e `price` come importo totale o mensile. Facoltativi `ref` dell’agenzia e `floor` intero. Usare una sola riga per URL, con i riferimenti preesistenti di confronto prima delle nuove proposte.
+
+Il comando confronta il lotto con le osservazioni, segnala gli URL già noti e collega le coppie sospette al numero di riga precedente o alla scheda del registro. Riporta a parte i link della stessa via per i quali l’indice non conserva metrature o importi. Le corrispondenze non attivano fusioni automatiche. Verificare anche possibili cambi di indirizzo, testo, denominazione e ripubblicazioni senza via. Il confronto non modifica gli archivi. Non versionare il lotto o il rapporto interno.
+
 ### Decisioni sulla rilevazione
 
 - Per [via Perugini](https://crm.frimm.com/it-IT/web/listings/12/93486/9233366/11f1cca3-fe44-1e7d-bd67-42010a840017?viewerID=2351173) il catalogo presenta un importo diverso dal dettaglio. Il campo `priceReview` conserva la richiesta della scheda e la esclude da tutti i calcoli. Sospesa la seconda offerta con lo stesso piano, locali e canone, ma metratura diversa.
