@@ -16,6 +16,8 @@ const CommandPalette = lazy(() =>
   })),
 );
 
+const data = destinations[4];
+
 export function Navbar({ helper }: { helper?: ReactNode }) {
   const [location] = useLocation();
   const tab = currentTab(location, useSearch());
@@ -84,6 +86,14 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                 Ctrl K
               </kbd>
             </button>
+            <Link
+              className="civic-mobile-data"
+              href={data.href}
+              aria-current={tab === data.tab ? "page" : undefined}
+            >
+              <data.Icon size={18} aria-hidden="true" />
+              {data.label}
+            </Link>
             <Participation current={tab === "partecipa"} />
             {snowsOn(location) && <SnowToggle />}
             <ThemeToggle />

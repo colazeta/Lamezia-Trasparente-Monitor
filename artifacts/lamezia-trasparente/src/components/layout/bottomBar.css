@@ -4,7 +4,8 @@
   z-index: 140;
   inset: auto 0.375rem calc(0.625rem + env(safe-area-inset-bottom));
   display: grid;
-  grid-template-columns: minmax(2.75rem, 0.8fr) 1fr 1.15fr 1.65fr minmax(2.75rem, 0.8fr);
+  /* Two equal halves keep the action centred even with the longer label. */
+  grid-template-columns: 1fr 1fr 3.5rem .82fr 1.18fr;
   align-items: center;
   max-width: 32rem;
   height: 4.25rem;
@@ -22,12 +23,37 @@
   justify-content: center;
   flex-direction: column;
   gap: 0.16rem;
-  font-size: clamp(0.6875rem, 3.12vw, 0.8125rem);
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  font-size: clamp(.6875rem, 3.12vw, .8125rem);
   line-height: 1.2;
   height: 3.375rem;
   border-radius: 1.6875rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+}
+.civic-bar .civic-participate {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 50%;
+  color: hsl(var(--brand-foreground));
+  background: hsl(var(--brand));
+  touch-action: manipulation;
+}
+.civic-bar .civic-participate svg {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+.civic-bar .civic-participate:active { transform: scale(.95); }
+.civic-bar .civic-participate[data-current],
+.civic-bar .civic-participate:focus-visible {
+  outline: 2px solid hsl(var(--foreground));
+  outline-offset: 2px;
 }
 .civic-bar > a[aria-current] {
   color: hsl(var(--primary));

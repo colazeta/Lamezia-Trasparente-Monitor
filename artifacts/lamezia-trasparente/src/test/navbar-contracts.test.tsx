@@ -31,9 +31,13 @@ afterEach(() => window.history.replaceState({}, "", "/"));
 describe("public navigation", () => {
   it("offers the same five destinations on a wide screen and on a phone", () => {
     visit("/");
-    for (const nav of [header(), bar()]) {
+    const data = screen.getByRole("banner").querySelector(".civic-mobile-data")!;
+    expect(bar().getByRole("button", { name: "Partecipa" })).toBe(
+      screen.getByRole("navigation", { name: "Navigazione principale" }).children[2],
+    );
+    for (const links of [header().getAllByRole("link"), [...bar().getAllByRole("link"), data]]) {
       expect(
-        nav.getAllByRole("link").map((link) => [
+        links.map((link) => [
           link.textContent,
           link.getAttribute("href"),
         ]),
@@ -45,7 +49,7 @@ describe("public navigation", () => {
         ["Dati", "/opendata"],
       ]);
     }
-    expect(screen.getByRole("button", { name: "Partecipa" })).toBeVisible();
+    expect(within(screen.getByRole("banner")).getByRole("button", { name: "Partecipa" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Cerca nel sito" })).toHaveAttribute(
       "aria-haspopup",
       "dialog",
@@ -62,12 +66,14 @@ describe("public navigation", () => {
     ["/opendata", "Dati"],
   ])("marks one entry at %s", (path, name) => {
     visit(path);
-    for (const nav of [header(), bar()])
-      expect(
-        nav
-          .getAllByRole("link", { current: "page" })
-          .map((link) => link.textContent),
-      ).toEqual([name]);
+    expect(header().getByRole("link", { current: "page" })).toHaveTextContent(name);
+    if (name === "Dati") {
+      expect(screen.getByRole("banner").querySelector(".civic-mobile-data"))
+        .toHaveAttribute("aria-current", "page");
+      expect(bar().queryByRole("link", { current: "page" })).toBeNull();
+    } else {
+      expect(bar().getByRole("link", { current: "page" })).toHaveTextContent(name);
+    }
   });
 
   it("finds the observatory without hiding the environmental atlas", () => {
@@ -92,9 +98,9 @@ describe("public navigation", () => {
       ]));
   });
 
-  it("opens the three actions from the header button and closes on a choice", async () => {
+  it("opens the three actions from the central button and closes on a choice", async () => {
     visit("/accesso-civico");
-    const plus = screen.getByRole("button", { name: "Partecipa" });
+    const plus = bar().getByRole("button", { name: "Partecipa" });
     expect(plus).toHaveAttribute("data-current", "true");
     fireEvent.click(plus);
     const sheet = within(await screen.findByRole("dialog", { name: "Partecipa" }));
