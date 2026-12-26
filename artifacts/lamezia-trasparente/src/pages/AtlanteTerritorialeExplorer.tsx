@@ -499,6 +499,13 @@ export function AtlanteTerritoriale({
           </div>
         )}
         <div className="mx-auto my-4 max-w-6xl space-y-4 px-3">
+          <Link className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-5 hover:bg-muted" href="/atlante-territoriale?tema=territorio">
+            <span>
+              <strong className="block font-display text-xl">Come cambia Lamezia</strong>
+              <span className="text-sm text-muted-foreground">Dalla costa agli oliveti · Nove percorsi tra mappe e dati</span>
+            </span>
+            <ArrowUpRight aria-hidden className="shrink-0" />
+          </Link>
           <MunicipalHistory />
           <MunicipalSoil />
           <button
@@ -1263,6 +1270,9 @@ function MapExplorer({
             {tab === "Dati" && (
               <div className="atlas-resources">
                 <h3 className="atlas-kicker">Consulta i dati</h3>
+                <Link href="/atlante-territoriale?tema=territorio">
+                  <Layers /> Come cambia Lamezia <ArrowUpRight />
+                </Link>
                 {showCensusSections && (
                   <button
                     type="button"
