@@ -6,7 +6,7 @@ import { ROADMAP_MODULES } from "@/data/roadmap";
 import { Roadmap } from "@/pages/Roadmap";
 
 it("filters the sections by status while keeping limits and sources beside each link", () => {
-  const { hook } = memoryLocation({ path: "/roadmap" });
+  const { hook } = memoryLocation({ path: "/novita?vista=sezioni" });
   const { container } = render(<Router hook={hook}><Roadmap /></Router>);
   const rows = () => container.querySelectorAll("details");
   expect(rows()).toHaveLength(ROADMAP_MODULES.length);

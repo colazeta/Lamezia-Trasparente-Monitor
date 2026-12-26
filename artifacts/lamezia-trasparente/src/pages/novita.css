@@ -1,0 +1,294 @@
+/* I colori dei rami in branches.css sono fondi scuri: una linea sottile li
+   vuole più chiari. Stessa tinta, due temi. */
+.news {
+  --news-sito: hsl(var(--foreground));
+  --news-oggi: hsl(199 90% 34%);
+  --news-decisioni: hsl(4 68% 46%);
+  --news-spesa: hsl(180 85% 25%);
+  --news-chi-governa: hsl(222 80% 52%);
+  --news-mappe: hsl(33 95% 34%);
+  --news-tradizioni: hsl(278 52% 48%);
+  --news-legalita: hsl(22 48% 32%);
+  --news-dati: hsl(150 65% 29%);
+  --news-partecipa: hsl(334 72% 44%);
+  max-width: 54rem;
+  padding-block: 1.25rem 2rem;
+}
+.dark .news {
+  --news-oggi: hsl(199 85% 62%);
+  --news-decisioni: hsl(4 85% 70%);
+  --news-spesa: hsl(176 55% 52%);
+  --news-chi-governa: hsl(220 95% 74%);
+  --news-mappe: hsl(37 92% 60%);
+  --news-tradizioni: hsl(278 80% 78%);
+  --news-legalita: hsl(24 48% 66%);
+  --news-dati: hsl(150 55% 55%);
+  --news-partecipa: hsl(334 85% 74%);
+}
+.news-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+.news-head p {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9375rem;
+  color: hsl(var(--muted-foreground));
+}
+.news-head i,
+.news-filters i {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+.news-head i:last-of-type {
+  margin-inline-end: 0.25rem;
+}
+
+.news-filters {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--civic-gutter, 1rem));
+  margin-top: 1rem;
+  padding: 0.2rem var(--civic-gutter, 1rem) 0.6rem;
+  scrollbar-width: none;
+}
+.news-filters button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding-inline: 0.85rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 99px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.news-filters button:first-child {
+  margin-inline-end: 0.5rem;
+}
+.news-filters button[aria-pressed="true"] {
+  border-color: hsl(var(--foreground));
+  color: hsl(var(--background));
+  background: hsl(var(--foreground));
+}
+
+.news-map {
+  --rail: 7.5rem;
+  position: relative;
+  margin-top: 0.75rem;
+}
+.news-graph {
+  position: absolute;
+  inset: 0 auto 0 0;
+  pointer-events: none;
+}
+.news-ahead {
+  stroke: hsl(var(--muted-foreground) / 0.5);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+.news-today {
+  stroke: hsl(var(--primary) / 0.35);
+  stroke-width: 1.5;
+}
+/* La luce sale tre volte e si ferma: non serve un pulsante di pausa. */
+.news-rise {
+  stroke-dasharray: 4 5;
+  animation: news-rise 1.5s linear 3;
+}
+@keyframes news-rise {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+.news-lamp {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: hsl(var(--background));
+  translate: -50% -58%;
+}
+
+.news-title,
+.news-now,
+.news-row,
+.news-map h3,
+.news-none {
+  padding-inline-start: var(--rail);
+}
+.news-title {
+  padding-bottom: 0.5rem;
+}
+.news-title h2 {
+  font: 680 1.25rem/1.25 var(--app-font-sans);
+  letter-spacing: -0.03em;
+}
+.news-title p {
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
+.news-now {
+  padding-block: 1.1rem 0.6rem;
+}
+.news-now h2 {
+  width: max-content;
+  margin-inline-start: 0.3rem;
+  padding: 0 0.7rem;
+  border-radius: 0.55rem;
+  outline: 0.3rem solid hsl(var(--accent));
+  outline-offset: -1px;
+  font: 600 0.9375rem/1.25rem var(--app-font-sans);
+  color: hsl(var(--accent-foreground));
+  background: hsl(var(--accent));
+}
+.news-map h3 {
+  padding-block: 1.25rem 0.2rem;
+  font: 500 0.875rem/1.35 var(--app-font-sans);
+  color: hsl(var(--muted-foreground));
+}
+.news-map h3::first-letter {
+  text-transform: uppercase;
+}
+.news-row {
+  padding-block: 0.65rem;
+}
+.news-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.news-line > div {
+  flex: 1;
+  min-width: 0;
+}
+.news-row .row-open {
+  display: block;
+  width: 100%;
+  font: 600 1rem/1.25rem var(--app-font-sans);
+  text-align: start;
+  text-wrap: pretty;
+}
+.news-line p {
+  margin-top: 0.1rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: hsl(var(--muted-foreground));
+}
+.news-line p > span:first-child {
+  font-weight: 500;
+}
+.news-kind {
+  display: none;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  width: 8.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  color: hsl(var(--muted-foreground));
+}
+.news-wide {
+  display: none;
+}
+.news-more {
+  max-width: 34rem;
+  padding-top: 0.45rem;
+  line-height: 1.45;
+}
+.news-more nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+.news-more a,
+.news-source a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.news-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 500;
+  color: hsl(var(--primary));
+}
+@media (hover: hover) {
+  .news-row:hover .row-open {
+    color: hsl(var(--primary));
+  }
+}
+.news-others,
+.news-older button {
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+}
+.news-others {
+  margin-inline-start: var(--rail);
+}
+.news-none {
+  padding-block: 1rem;
+  color: hsl(var(--muted-foreground));
+}
+.news-older {
+  position: relative;
+  padding-top: 0.75rem;
+  text-align: center;
+}
+.news-older[data-fade="true"]::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 7rem;
+  background: linear-gradient(transparent, hsl(var(--background)));
+  pointer-events: none;
+}
+.news-older button {
+  padding-inline: 1.25rem;
+  border-radius: 99px;
+  color: hsl(var(--accent-foreground));
+  background: hsl(var(--accent));
+}
+.news-source {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
+
+@media (min-width: 40rem) {
+  .news-kind {
+    display: flex;
+  }
+  .news-wide {
+    display: inline;
+  }
+  .news-narrow {
+    display: none;
+  }
+}
+@media (min-width: 60rem) {
+  .news-filters {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-rise {
+    animation: none;
+  }
+}

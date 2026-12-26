@@ -27,6 +27,7 @@ import {
 } from "@/data/tracceLuoghi";
 import { entries } from "@/data/vocabolario";
 import { Leggende } from "@/pages/Leggende";
+import { buildHistoryGraph } from "@/lib/historyGraph";
 import { Tracce } from "@/pages/Tracce";
 import { geoEntity } from "../../../../lib/civic-atlas/src/geography";
 
@@ -138,6 +139,17 @@ it("torna dal racconto alla traccia", () => {
   ).toBe(traceHref(sight.id));
 });
 
+it("distingue Vetere dal centro ferroviario e lascia aperta la sede della chiesa di San Michele", () => {
+  const ids = (place: "san-giovanni" | "eufemia-nuova") =>
+    tracesIn(place).map((t) => t.id);
+  expect(ids("san-giovanni")).toContain("pastelli-malta");
+  expect(ids("san-giovanni")).not.toContain("lapide-eufemia");
+  expect(ids("eufemia-nuova")).toContain("lapide-eufemia");
+  const [miceli] = tracesLinkedTo("/vocabolario/?voce=santu-miceli");
+  expect(miceli.sight.id).toBe("contrada-miceli");
+  expect(miceli.sight.place).toBeUndefined();
+});
+
 it("georeferenzia ogni luogo e ne dichiara la precisione", () => {
   for (const id of placeIds) {
     const place: HistoricPlace = places[id];
@@ -240,4 +252,14 @@ it("non compare nelle ricerche civiche per coincidenze di lettere", () => {
     expect(defaultFilter(value, query)).toBe(0);
   for (const query of ["normanni", "monumenti"])
     expect(defaultFilter(value, query)).toBeGreaterThan(0);
+});
+
+it("il grafo scaricabile di Tracce comprende tutte le epoche anche dopo gli aggiornamenti", () => {
+  const result = buildHistoryGraph();
+  expect(result.ok).toBe(true);
+  if (!result.ok) return;
+  expect(result.graph.nodes.filter((node) => node.type === "topic")).toHaveLength(periods.length);
+  for (const type of ["memory_on_topic", "memory_at_place", "memory_from_source"]) {
+    expect(result.graph.edges.some((edge) => edge.type === type)).toBe(true);
+  }
 });
