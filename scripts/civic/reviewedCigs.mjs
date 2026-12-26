@@ -133,7 +133,9 @@ export function reviewedCigs(register, manifest) {
   for (const proof of verified) {
     const { number, act, date, sha256, cig } = proof;
     const record = register.records.find(row => row.number === number);
-    if (!record || record.cig || record.kind !== "determina" ||
+    // A later register refresh may supply the same CIG; retain the independently
+    // reviewed CUP and page so that the archive conflict guard still applies.
+    if (!record || (record.cig && record.cig !== cig) || record.kind !== "determina" ||
         record.act?.number !== act || record.act.date !== date) continue;
     const year = number.split("/")[0];
     const path = "data/public/albo/documents/" + year + "/" + sha256 + ".pdf";

@@ -163,6 +163,17 @@ test("una lettura verificata integra il CIG solo per l'atto e la copia ammessi",
   assert.equal(build([doc, doc]).rows.length, 0);
   assert.equal(build([doc], register({ ...entry, act: { ...act, number: "1300" } })).rows.length, 0);
   assert.equal(build([doc], albo, { ...detail, cups: [other] }).rows[0].status, "conflict");
+  // A refresh adding the same CIG must not erase the reviewed CUP evidence.
+  const refreshed = register({ ...entry, cig: detail.cig });
+  const retained = build([doc], refreshed);
+  assert.deepEqual(retained.rows[0].document, result.rows[0].document);
+  assert.equal(retained.rows[0].status, "linked");
+  const conflicting = build([doc], refreshed, { ...detail, cups: [other] });
+  assert.equal(conflicting.rows[0].status, "conflict");
+  assert.deepEqual(conflicting.byCup, {});
+  assert.deepEqual(conflicting.pnrrCups, []);
+  // A revoked or changed copy never retains this proof after refresh.
+  assert.equal(build([{ ...doc, public_visibility: "excluded" }], refreshed).rows[0].document, undefined);
 });
 
 test("i documenti distinti conservano le proprie date anche quando il CIG coincide", () => {
