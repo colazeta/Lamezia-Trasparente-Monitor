@@ -7148,7 +7148,7 @@ export const entries: Entry[] = [
     ]
   },
   {
-    "id": "ritrattu",
+    "id": "ritrattu-foto",
     "lemma": "ritrattu",
     "category": "nome",
     "italian": "ritratto, fotografia",
@@ -7321,7 +7321,7 @@ export const entries: Entry[] = [
         "source": "ippolito",
         "locator": "‘A vita è ‘na passata · Sambiase.com, poesia di apertura · ‘A vita è ‘na passata",
         "kind": "Testo",
-        "readingId": "passata"
+        "readingId": "vita-passata"
       }
     ]
   },
@@ -8609,7 +8609,7 @@ export const readings: Reading[] = [
     ]
   },
   {
-    "id": "passata",
+    "id": "vita-passata",
     "genre": "Poesia",
     "title": "‘A vita è ‘na passata",
     "area": "sambiase",
@@ -8635,7 +8635,7 @@ export const readings: Reading[] = [
     "locator": "‘A vita è ‘na passata · Sambiase.com, poesia della foto di classe · U tiampu passa e puru a vanità",
     "words": [
       "amicu",
-      "ritrattu"
+      "ritrattu-foto"
     ]
   },
   {
