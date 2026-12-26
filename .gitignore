@@ -107,3 +107,6 @@ archivio-riservato/
 
 # Generated semantic coverage projection.
 /artifacts/lamezia-trasparente/public/data/knowledge-coverage.json
+
+# Research extracts generated during frontend dev and build.
+/artifacts/lamezia-trasparente/public/ricerca/

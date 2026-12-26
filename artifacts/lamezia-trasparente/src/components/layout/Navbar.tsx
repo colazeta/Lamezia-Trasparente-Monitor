@@ -6,8 +6,8 @@ import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useCommandPalette } from "@/components/search/searchLauncher";
 import { SnowToggle } from "@/components/season/SnowToggle";
 import { snowsOn } from "@/lib/snow";
-import { PARTICIPATION } from "./branches";
-import { currentTab } from "./navState";
+import { Participation } from "./Participation";
+import { currentTab, destinations } from "./navState";
 import "./civicNavigation.css";
 
 const CommandPalette = lazy(() =>
@@ -15,13 +15,6 @@ const CommandPalette = lazy(() =>
     default: module.CommandPalette,
   })),
 );
-
-/** The same three entries of the bar on the phone. */
-const destinations = [
-  { tab: "oggi", href: "/", label: "Oggi" },
-  { tab: "esplora", href: "/esplora", label: "Esplora" },
-  { tab: "partecipa", href: PARTICIPATION.href, label: PARTICIPATION.label },
-];
 
 export function Navbar({ helper }: { helper?: ReactNode }) {
   const [location] = useLocation();
@@ -91,6 +84,7 @@ export function Navbar({ helper }: { helper?: ReactNode }) {
                 Ctrl K
               </kbd>
             </button>
+            <Participation current={tab === "partecipa"} />
             {snowsOn(location) && <SnowToggle />}
             <ThemeToggle />
             {helper}

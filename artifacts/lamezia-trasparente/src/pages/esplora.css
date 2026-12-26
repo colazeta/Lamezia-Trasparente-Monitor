@@ -3,6 +3,16 @@
   padding-block: 1.25rem 1.5rem;
 }
 /* 100vw comprende la barra di scorrimento del computer. */
+.branch-head[data-ramo="osservatorio"] {
+  --ramo: hsl(196 57% 19%);
+}
+.branch-head[data-ramo="osservatorio"] h1 {
+  font-size: clamp(2rem, 9.5vw, 4.5rem);
+}
+.branch-head[data-ramo="osservatorio"] > div {
+  min-height: 0;
+  padding-bottom: 1rem;
+}
 .explore,
 .branch-head {
   overflow-x: clip;

@@ -1,3 +1,4 @@
+import { CalendarDays, Database, LibraryBig, MapPinned, Telescope } from "lucide-react";
 import {
   ALL_NAV_GROUPS,
   isSectionActive,
@@ -61,12 +62,45 @@ export interface Place {
   exact: boolean;
 }
 
+// A selection from the existing collections. Each section retains its own
+// canonical branch, breadcrumbs, limits and URL in the site inventory.
+const studies = new Set([
+  "/monitoraggio",
+  "/performance",
+  "/promessometro",
+  "/incarichimetro",
+  "/piao",
+]);
+export const OBSERVATORY: Branch = {
+  slug: "osservatorio",
+  label: "Osservatorio",
+  href: "/esplora/osservatorio",
+  items: [
+    {
+      href: "/opendata#ricerca",
+      label: "Turismo a Lamezia",
+      description: "Arrivi e pernottamenti mese per mese, con i dati da scaricare",
+    },
+    ...BRANCHES.flatMap((branch) => branch.items).filter(({ href }) =>
+      studies.has(href),
+    ),
+  ],
+};
+
+export const destinations = [
+  { tab: "oggi", href: "/", label: "Oggi", Icon: CalendarDays },
+  { tab: "atlante", href: "/esplora/mappe", label: "Atlante", Icon: MapPinned },
+  { tab: "archivio", href: "/esplora", label: "Archivio", Icon: LibraryBig },
+  { tab: OBSERVATORY.slug, href: OBSERVATORY.href, label: OBSERVATORY.label, Icon: Telescope },
+  { tab: "dati", href: "/opendata", label: "Dati", Icon: Database },
+] as const;
+
 /** Resolve any public address to its only place in the tree. */
 export function findPlace(location: string, search = ""): Place | null {
   const path = normalizePath(location);
   const slug = path.match(/^\/esplora\/([^/]+)$/)?.[1];
   if (slug) {
-    const branch = findBranch(slug);
+    const branch = slug === OBSERVATORY.slug ? OBSERVATORY : findBranch(slug);
     return branch ? { branch, item: null, exact: false } : null;
   }
 
@@ -106,8 +140,13 @@ export function findPlace(location: string, search = ""): Place | null {
 export function currentTab(location: string, search = "") {
   const path = normalizePath(location);
   if (path === "/") return "oggi";
-  if (path === "/esplora") return "esplora";
-  const slug = findPlace(path, search)?.branch.slug;
-  if (slug === "oggi" || slug === "partecipa") return slug;
-  return slug ? "esplora" : null;
+  if (path === "/esplora") return "archivio";
+  const place = findPlace(path, search);
+  if (!place) return null;
+  const { branch, item } = place;
+  if (branch === OBSERVATORY || (item && studies.has(item.href)))
+    return OBSERVATORY.slug;
+  if (branch.slug === "mappe") return "atlante";
+  if (["oggi", "partecipa", "dati"].includes(branch.slug)) return branch.slug;
+  return "archivio";
 }
