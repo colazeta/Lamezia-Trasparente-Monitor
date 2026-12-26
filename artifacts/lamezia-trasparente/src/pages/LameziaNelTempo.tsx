@@ -11,7 +11,7 @@ const tappe = [
   ["Fine VI – inizi V secolo a.C.", "Sant’Eufemia", "Una polis sul Tirreno", "I Greci di Crotone fondano Terina. Come riconoscere il legame con la città madre? Su una lastra di bronzo della metà del V secolo a.C. compare una carica pubblica attestata anche a Crotone.", museo],
   ["Età greca", "Sant’Eufemia", "Tra le case di Terina", "A Iardini di Renda, presso Sant’Eufemia Vetere, gli archeologi hanno individuato strade e isolati. I muri dividono gli spazi delle abitazioni da quelli interpretati come officine. È una finestra su un quartiere della polis.", "https://www.calabriaterrabuona.it/luoghi/scavi-archeologici-di-terina-lamezia-terme"],
   ["380–370 a.C.", "Piana", "Una scena di nozze a Gizzeria", "Da una necropoli attribuita a Terina proviene un vaso per l’acqua decorato a figure rosse. Vi è dipinta la preparazione di una sposa. Per seguire la storia della polis occorre spingersi fino all’odierna Gizzeria.", museo],
-  ["Età romana", "Piana", "Le tracce sparse", "Il Museo archeologico lametino conserva reperti romani da più siti. La scheda non ne indica le singole provenienze. Resta aperta la ricostruzione della rete di abitati nella piana.", museo],
+  ["Età romana", "Piana", "Il pavimento sospeso di Palazzo", "A Palazzo, vicino alla sorgente Candiano, i sostegni sotto il pavimento lasciavano spazio alla circolazione dell’aria calda. Le tessere di mosaico e i laterizi sono fra le tracce delle terme e della villa rurale.", "https://www.academia.edu/41009625/Indagini_preliminari_di_aerofotointepretazione_archeologica_nella_piana_settentrionale_di_Lamezia_Terme_CZ_Terina_e_il_suo_territorio_pp_39_57"],
   ["Età normanna", "Sant’Eufemia", "Il pavimento dell’abbazia", "Nel presbiterio della chiesa benedettina gli scavi hanno rivelato un mosaico normanno. Frammenti di intonaco dipinto documentano anche interventi tra il Trecento e il Seicento.", museo],
   ["Età sveva", "Nicastro", "La piana vista da San Teodoro", "Fra due corsi d’acqua, la rupe del castello permetteva di sorvegliare la piana fino al mare. Federico II ampliò la fortezza con una cinta muraria e un mastio a cinque lati. In età angioina e viceregnale le difese cambiarono ancora.", "https://fondoambiente.it/luoghi/castello-svevo-normanno"],
   ["1638", "Sant’Eufemia", "Abitare tra le rovine", "Il terremoto distrusse l’abbazia. Attorno ai ruderi si formò un piccolo nucleo rurale. È da qui che la storia di Sant’Eufemia riparte, molto prima dei villaggi della bonifica.", eufemia],
@@ -31,7 +31,7 @@ export function LameziaNelTempo() {
         <p className="my-4">Dove abitavano le persone prima che esistesse Lamezia Terme?</p>
         <Link className="underline" href="/tracce/">Tracce del Lametino · Periodi e fonti</Link>
         <p className="my-3 text-sm text-muted-foreground">
-          Selezione parziale · Controllo tecnico del <time dateTime="2026-12-26">26 dicembre 2026</time>. Le fonti documentano singole testimonianze, non la continuità degli insediamenti.
+          Censimento parziale · Verifica documentale in corso · Aggiornamento del <time dateTime="2026-12-26">26 dicembre 2026</time>.
         </p>
         <AtlanteStorico />
         <h2 className="my-4 font-serif text-3xl">Undici tappe nella piana</h2>
@@ -54,7 +54,7 @@ export function LameziaNelTempo() {
                 </summary>
                 <p className="max-w-prose leading-7">{testo}</p>
                 <a className="inline-block py-4 text-sm underline underline-offset-4" href={fonte}>
-                  Fonte · {fonte.includes("fondoambiente") ? "FAI" : fonte.includes("terrabuona") ? "Calabria Terra Buona" : fonte === museo ? "Museo archeologico lametino · Comune" : "Comune di Lamezia Terme"}
+                  Fonte · {fonte.includes("academia.edu") ? "D. Mastroianni · Layers 4, p. 44" : fonte.includes("fondoambiente") ? "FAI" : fonte.includes("terrabuona") ? "Calabria Terra Buona" : fonte === museo ? "Museo archeologico lametino · Comune" : "Comune di Lamezia Terme"}
                 </a>
               </details>
             </li>

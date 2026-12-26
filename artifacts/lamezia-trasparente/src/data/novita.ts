@@ -49,6 +49,15 @@ export const RELEASES: readonly NewsItem[] = [
   },
   {
     on: "2026-12-26",
+    branch: "tradizioni",
+    kind: "addition",
+    title: "Gli insediamenti nel tempo",
+    text: "Cerca un luogo, scegli un’epoca e scarica le testimonianze con le fonti, anche quando manca una posizione certa.",
+    href: "/tracce?vista=tempo",
+    ref: 2529,
+  },
+  {
+    on: "2026-12-26",
     branch: "sito",
     kind: "revision",
     title: "Cinque percorsi e dati per la ricerca",
