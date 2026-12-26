@@ -237,6 +237,22 @@ function link(run?: Run) {
 
 // Dates belong to different publication contracts. A stable dataset may be
 // rechecked without rewriting it, so do not equate its age with a failed job.
+export function openCupCoverage(coverage: unknown): string {
+  if (!coverage || typeof coverage !== "object") return "OpenCUP: copertura non verificabile";
+  const c = coverage as Record<string, unknown>;
+  const parsed = [
+    c.projects_with_cup,
+    c.projects_with_opencup_fresh,
+    c.projects_with_opencup_stale,
+    c.projects_pending_opencup,
+  ];
+  if (!parsed.every((n) => typeof n === "number" && Number.isSafeInteger(n) && n >= 0))
+    return "OpenCUP: copertura non verificabile";
+  const [total, fresh, stale, pending] = parsed as number[];
+  if (fresh + stale + pending !== total) return "OpenCUP: copertura non verificabile";
+  return `OpenCUP nella copia: ${fresh}/${total} aggiornate, ${stale} non aggiornate, ${pending} in attesa`;
+}
+
 async function snapshot(id: Feed[0]) {
   const generated = "artifacts/lamezia-trasparente/src/data/generated/";
   const load = async (path: string) =>
@@ -273,11 +289,15 @@ async function snapshot(id: Feed[0]) {
           .retrievedAt;
         label = "Residenti ISTAT";
         break;
-      case "lamezia-pnrr-static-data":
-        value = (await load(generated + "lameziaPnrrProjects.json")).metadata
-          .materialized_at;
+      case "lamezia-pnrr-static-data": {
+        const pnrr = await load(generated + "lameziaPnrrProjects.json");
+        value = pnrr.metadata?.materialized_at;
         label = "Copia PNRR";
-        break;
+        const date = typeof value === "string" && validTime(value)
+          ? label + " · " + new Date(value).toISOString().slice(0, 10)
+          : "Data assente";
+        return date === "Data assente" ? date : date + " · " + openCupCoverage(pnrr.coverage);
+      }
       default:
         return "—";
     }
