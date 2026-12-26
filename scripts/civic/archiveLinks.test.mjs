@@ -1,0 +1,137 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { mergeRegister } from "../albo-registro.mjs";
+import { buildArchiveLinks, readArchiveLinks } from "./archiveLinks.mjs";
+
+const date = "2026-12-24T11:00:00.000Z";
+const first = "2026-12-12T03:12:34.000Z";
+const cig = "BE307C22A7";
+const cup = "C85H22003140002";
+const other = "C86G24000130001";
+const row = (n, id = cig) => ({
+  number: "2026/" + n, start: "2026-12-20", end: "2027-01-04",
+  kind: "determina", source: "jcitygov", detail: 297951,
+  ...(id && { cig: id }),
+});
+const register = (...rows) => mergeRegister(date, rows);
+const card = { cig, acquiredAt: first, cups: [cup] };
+const anac = (...records) => ({
+  schemaVersion: "anac-bdncp-sync.v1",
+  generatedAt: "2026-11-30T00:00:00.000Z",
+  cigDetails: { source: "https://api.anticorruzione.it/apicig/1.0.0/getSmartCig/", records },
+});
+const project = { cup, verification_status: "official_municipal_project_page" };
+const pnrr = {
+  schema_version: 4, metadata: { materialized_at: date }, projects: [project],
+};
+
+test("una pubblicazione è distinta da CIG, CUP e singole schede, anche a più CUP", () => {
+  const albo = register(row(1), row(2), row(3, "B774CF96E0"), row(4, "B766B8494C"), row(5, null));
+  const cards = anac(
+    { ...card, cups: [other, cup, cup], note: "dato riservato" },
+    { cig: "B774CF96E0", acquiredAt: date },
+  );
+  const index = buildArchiveLinks(albo, cards, pnrr);
+  assert.deepEqual(index.coverage, {
+    publications: 5, withCig: 4, withCard: 3, withCup: 2, withoutCup: 1,
+    missingCard: 1, conflicts: 0, cigs: 3, cups: 2, cards: 2, pnrrCups: 1,
+  });
+  assert.deepEqual(index.rows.map((r) => r.status), ["missing", "no-cup", "linked", "linked"]);
+  assert.deepEqual(index.byCig[cig], ["2026/1", "2026/2"]);
+  assert.deepEqual(index.byCup, { [cup]: [cig], [other]: [cig] });
+  assert.deepEqual(index.pnrrCups, [cup]);
+  assert.equal(index.sources.anac.from, first);
+  assert.equal(index.sources.anac.observedAt, date);
+  assert.doesNotMatch(JSON.stringify(index), /riservato|297951/);
+  albo.records.reverse();
+  cards.cigDetails.records.reverse();
+  assert.equal(JSON.stringify(buildArchiveLinks(albo, cards, pnrr)), JSON.stringify(index));
+});
+
+test("due schede, CIG annullato o CUP malformato non costruiscono archi di progetto", () => {
+  for (const dataset of [
+    anac(card, { ...card, cups: [other] }),
+    anac({ ...card, cancelled: true }),
+    anac({ ...card, cups: [cup, "non valido"] }),
+  ]) {
+    const index = buildArchiveLinks(register(row(1)), dataset, pnrr);
+    assert.equal(index.coverage.conflicts, 1);
+    assert.deepEqual(index.rows[0].cups, []);
+    assert.deepEqual(index.byCup, {});
+    assert.deepEqual(index.pnrrCups, []);
+    assert.deepEqual(index.byCig[cig], ["2026/1"]);
+  }
+});
+
+test("un atto discordante sospende la relazione CIG–CUP anche nella direzione inversa", () => {
+  const evidence = {
+    public_visibility: "publishable", privacy_risk: "low",
+    publication_number: "2026/1", cups: [other],
+  };
+  const source = { ...pnrr, albo_evidence: [evidence] };
+  const albo = register(row(1), row(2));
+  const index = buildArchiveLinks(albo, anac(card), source);
+  assert.equal(index.coverage.conflicts, 2);
+  assert.deepEqual(index.byCup, {});
+  assert.equal(buildArchiveLinks(albo, anac(), source).coverage.missingCard, 2);
+  const noCup = anac({ cig, acquiredAt: date });
+  assert.equal(buildArchiveLinks(albo, noCup, source).coverage.withoutCup, 2);
+});
+
+test("la sola presenza nel catalogo o una discordanza OpenCUP non confermano un rinvio PNRR", () => {
+  for (const projects of [
+    [project, project],
+    [{ ...project, opencup: { cup: other } }],
+    [{ ...project, verification_status: "unknown" }],
+  ]) {
+    const index = buildArchiveLinks(register(row(1)), anac(card), { ...pnrr, projects });
+    assert.deepEqual(index.byCup[cup], [cig]);
+    assert.deepEqual(index.pnrrCups, []);
+  }
+});
+
+test("un registro non sicuro o una fonte non verificabile interrompono la generazione", () => {
+  const albo = register(row(1));
+  assert.throws(() => buildArchiveLinks({ ...albo, records: [{ ...row(1), subject: "testo" }] }, anac()));
+  assert.throws(() => buildArchiveLinks(albo, { ...anac(), cigDetails: { records: [] } }));
+  assert.throws(() => buildArchiveLinks(albo, anac({ ...card, acquiredAt: "ieri" })));
+});
+
+test("gli archivi in uso producono collegamenti reversibili senza conteggiare due volte le pubblicazioni", () => {
+  const { rows, coverage, byCig, byCup, pnrrCups } = readArchiveLinks();
+  assert.equal(coverage.withCig, rows.length);
+  assert.equal(coverage.withCard + coverage.missingCard + coverage.conflicts, rows.length);
+  assert.equal(coverage.withCup + coverage.withoutCup, coverage.withCard);
+  assert.equal(new Set(rows.map((r) => r.number)).size, rows.length);
+  assert.equal(Object.values(byCig).flat().length, rows.length);
+  for (const row of rows) {
+    assert.ok(byCig[row.cig].includes(row.number));
+    assert.equal(row.cups.length > 0, row.status === "linked");
+    for (const code of row.cups) assert.ok(byCup[code].includes(row.cig));
+  }
+  for (const [code, cigs] of Object.entries(byCup)) {
+    for (const id of cigs) assert.ok(rows.some((r) => r.cig === id && r.cups.includes(code)));
+  }
+  for (const code of pnrrCups) assert.ok(byCup[code]?.length);
+});
+
+test("il grafo JSON-LD condivide gli identificativi dell’Atlante e conserva le menzioni senza inventare contratti", async () => {
+  const { registerGraph } = await import("../albo-registro-grafo.mjs");
+  const albo = register(row(1), row(2), row(3, "B774CF96E0"));
+  const links = buildArchiveLinks(albo, anac(card), pnrr);
+  const nodes = registerGraph(albo, links)["@graph"];
+  const graph = new Map(nodes.map(n => [n["@id"], n]));
+  assert.equal(graph.size, nodes.length);
+  const actId = "/albo/albo-2026-1";
+  const contractId = "/temi?rif=contratto%3A" + cig;
+  const projectId = "/temi?rif=progetto%3A" + cup;
+  assert.equal(graph.get(actId)["dct:references"]["@id"], contractId);
+  assert.equal(graph.get(contractId)["dct:isReferencedBy"].length, 2);
+  assert.deepEqual(graph.get(contractId)["dct:relation"], [{ "@id": projectId }]);
+  assert.deepEqual(graph.get(projectId)["dct:relation"], [{ "@id": contractId }]);
+  assert.ok(graph.get(projectId)["dct:isPartOf"]);
+  const missing = graph.get("/temi?rif=contratto%3AB774CF96E0");
+  assert.equal(missing["@type"], undefined);
+  assert.equal(missing["dct:relation"], undefined);
+  assert.deepEqual(missing["prov:wasDerivedFrom"], [{ "@id": "/albo/albo-2026-3" }]);
+});

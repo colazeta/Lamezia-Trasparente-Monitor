@@ -5,6 +5,7 @@
 //   node scripts/albo-registro-grafo.mjs --stdout   lo stampa, per i controlli
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { readArchiveLinks } from "./civic/archiveLinks.mjs";
 import { requireSafeRegister, voci } from "./albo-registro.mjs";
 
 const output = new URL(
@@ -75,7 +76,42 @@ const sessionsOf = ({ number, detail }) => {
 
 const theme = new Map(voci.argomenti.map((a) => [a.id, a.tema]));
 
-export function registerGraph(register) {
+// Le URI coincidono con l'Atlante. Un CIG citato senza riscontro rimane una
+// menzione. Solo i CUP verificati nel catalogo comunale ricevono il rinvio PNRR.
+const contractRef = (cig) => ({ "@id": "/temi?rif=contratto%3A" + cig });
+const projectRef = (cup) => ({ "@id": "/temi?rif=progetto%3A" + cup });
+const reference = (number) => ({ "@id": publicationPath(number) });
+function archiveNodes(links) {
+  const cards = new Map(links.rows.map((row) => [row.cig, row]));
+  const pnrr = new Set(links.pnrrCups);
+  return [
+    ...Object.entries(links.byCig).map(([cig, numbers]) => {
+      const row = cards.get(cig);
+      const confirmed = row.status === "linked" || row.status === "no-cup";
+      return {
+        ...contractRef(cig),
+        ...(confirmed && { "@type": "lt:PublicProcurementRecord" }),
+        "dct:identifier": cig,
+        "dct:isReferencedBy": numbers.map(reference),
+        ...(row.cups.length && { "dct:relation": row.cups.map(projectRef) }),
+        "prov:wasDerivedFrom": [
+          ...numbers.map(reference),
+          ...(confirmed ? [{ "@id": "https://api.anticorruzione.it/apicig/1.0.0/getSmartCig/" + cig }] : []),
+        ],
+      };
+    }),
+    ...Object.entries(links.byCup).map(([cup, cigs]) => ({
+      ...projectRef(cup),
+      "@type": "lt:PublicProject",
+      "dct:identifier": cup,
+      "dct:relation": cigs.map(contractRef),
+      "prov:wasDerivedFrom": cigs.map(contractRef),
+      ...(pnrr.has(cup) && { "dct:isPartOf": { "@id": "/data/public/canonical/civic-snapshot.json#/pnrr" } }),
+    })),
+  ];
+}
+
+export function registerGraph(register, links) {
   const { records, officialUrl, observedAt } = requireSafeRegister(register);
   const source = (r) => ({
     "@id": r.source === "tinnvision" ? TINNVISION : officialUrl,
@@ -104,6 +140,7 @@ export function registerGraph(register) {
         "schema:size": records.length,
       },
       ...vocabulary(),
+      ...(links ? archiveNodes(links) : []),
       ...records.flatMap((r) => {
         const path = publicationPath(r.number);
         const act = r.act && {
@@ -139,6 +176,7 @@ export function registerGraph(register) {
             "lt:domainType": "document.publication",
             "dct:isPartOf": { "@id": "/albo/" },
             "dct:issued": r.start,
+            ...(r.cig && { "dct:references": contractRef(r.cig) }),
             "lt:hasPublicationType": concept("tipo", r.kind),
             ...(r.topic && { "dct:subject": concept("argomento", r.topic) }),
             ...(act && {
@@ -161,10 +199,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       "utf8",
     ),
   );
-  const text = `${JSON.stringify(registerGraph(register))}\n`;
+  const links = readArchiveLinks(register);
+  const text = `${JSON.stringify(registerGraph(register, links))}\n`;
   if (process.argv.includes("--stdout")) process.stdout.write(text);
   else {
     writeFileSync(output, text);
+    writeFileSync(new URL("incroci-archivi.json", output), JSON.stringify(links) + "\n");
     console.log("Registro dell’Albo", { pubblicazioni: register.records.length });
   }
 }
