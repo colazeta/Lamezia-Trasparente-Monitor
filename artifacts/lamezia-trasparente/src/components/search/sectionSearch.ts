@@ -1,3 +1,5 @@
+import { Telescope } from "lucide-react";
+import { OBSERVATORY } from "@/components/layout/branches";
 import { atlases } from "@/components/atlas/editions";
 import {
   COMMAND_PALETTE_GROUPS,
@@ -54,7 +56,7 @@ function section(item: NavItem, group: string) {
 // Housing is a view of the territorial atlas, not a separate public route.
 const housing = atlases.housing;
 const rentalsHref = housing.href + "&mercato=rent";
-export const searchSections = COMMAND_PALETTE_GROUPS.flatMap((group) =>
+const catalogue = COMMAND_PALETTE_GROUPS.flatMap((group) =>
   group.items.flatMap((item) => {
     const entry = section(item, group.label);
     if (item.href !== atlases.territory.href) return [entry];
@@ -91,6 +93,18 @@ export const searchSections = COMMAND_PALETTE_GROUPS.flatMap((group) =>
     ];
   }),
 );
+
+export const searchSections = [
+  ...catalogue,
+  {
+    label: OBSERVATORY.label,
+    href: OBSERVATORY.href,
+    group: "Navigazione",
+    icon: Telescope,
+    keywords: "osservatorio civico ricerche analisi verifiche",
+    statusLabel: undefined,
+  },
+];
 
 const fillerWords = new Set(
   "di in da del della delle degli alla il le la lo ai per con sul su una un".split(

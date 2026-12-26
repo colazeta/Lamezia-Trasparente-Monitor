@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { atlases } from "../components/atlas/editions";
 import {
+  ARCHIVE,
   BRANCHES,
+  OBSERVATORY,
   OFF_MENU,
   PARTICIPATION,
   SHELF,
@@ -48,16 +50,20 @@ describe("the tree of the site", () => {
       expect(slugs).toContain(branch);
   });
 
-  it("puts seven collections on the shelf", () => {
-    expect(SHELF.map(({ label }) => label)).toEqual([
+  it("keeps the archive and the observatory disjoint", () => {
+    expect(ARCHIVE.map(({ label }) => label)).toEqual([
       "Decisioni",
       "Spesa",
       "Chi governa",
-      "Mappe",
       "Tradizioni",
       "Legalità",
-      "Dati",
     ]);
+    const archived = ARCHIVE.flatMap(({ items }) => items.map(({ href }) => href));
+    expect(OBSERVATORY.items.map(({ href }) => href)).toEqual([
+      "/monitoraggio", "/promessometro", "/performance", "/incarichimetro", "/piao",
+    ]);
+    for (const { href } of OBSERVATORY.items) expect(archived).not.toContain(href);
+    expect(archived).not.toContain("/opendata");
   });
 
   it("starts participation from the three things a citizen can do", () => {
