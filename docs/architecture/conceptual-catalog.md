@@ -2,7 +2,7 @@
 
 > Generato da `architecture/data-domain-registry.v1.json`. Modificare il registro e rieseguire `node scripts/architecture/renderConceptualCatalog.mjs --write`.
 
-Versione 1.2.0; revisione del 2026-12-23. La classificazione non certifica popolamento o completezza.
+Versione 1.3.0; revisione del 2026-12-26. La classificazione non certifica popolamento o completezza.
 
 Leggere prima [il disegno concettuale e le regole di identità](conceptual-schema.md). Per i conteggi effettivi e i limiti: [assessment](conceptual-assessment-2026-09-07.md).
 
@@ -23,6 +23,7 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Organizzazione o organo | Un ente o organo istituzionale, con natura e contesto espliciti. | Ente, unità e periodo; un organo non è la persona che lo presiede. | local · lt:InstitutionalOrganisation, COV-AP_IT |
 | Incarico o partecipazione | La definizione di una funzione svolta in un contesto istituzionale, distinta dalla sua attribuzione a una persona. | Codice del ruolo e contesto; persona, mandato e appartenenza mantengono identità e intervalli separati. | local · lt:InstitutionalRole, RO-AP_IT |
 | Seduta | Una riunione di un organo con documenti, interventi e voti. | Organo, data e identificativo della fonte; non il singolo verbale. | local · lt:InstitutionalSession |
+| Punto o richiamo di seduta | Una voce di convocazione, di ordine del giorno o di resoconto, con la natura della fonte esplicita. | ID della voce nella seduta e tipo di fonte. Un resoconto non prova da solo la discussione o il voto. | local · lt:SessionItem |
 | Procedura di affidamento | Procedimento con cui un’amministrazione seleziona un contraente. Può produrre uno o più contratti. | Identificativo qualificato della procedura o del lotto, compreso il CIG dove applicabile; non coincide con il contratto stipulato. | local · lt:ProcurementProcedure |
 | Progetto pubblico | Un investimento che può essere descritto da più amministrazioni e fonti. | UUIDv7 indipendente dalla fonte. CUP qualificato con fonte, emittente e controllo di formato; record senza identità sufficiente conservano un esito esplicito. | local · lt:PublicProject |
 | Indicatore | Definizione di ciò che si misura, con unità, metodo e significato. Le serie fissano le dimensioni della misura. | Definizione, unità e metodo; non il valore di un anno o una serie territoriale. | local · lt:IndicatorDefinition |
@@ -37,6 +38,7 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Richiesta di accesso | Un procedimento di accesso civico con istanza, riscontri ed esito. | Identificativo della richiesta e storia del procedimento. | local · lt:CivicAccessRequest |
 | Bando o avviso | Un avviso che stabilisce requisiti, scadenze e risorse disponibili. | Ente emittente e identificativo del bando; distinto dalla domanda di partecipazione. | local · lt:PublicCall |
 | Proposta civica | Una proposta attribuita, con oggetto e stato istituzionale. | ID della proposta, fonti e revisioni; categoria tematica distinta dall'entità proposta. | local · lt:CivicProposal, CPSV-AP_IT, SKOS (classificazione) |
+| Filone di proposte | Un insieme editoriale di proposte collegate nel tempo da un identificativo esplicito. | ID del filone nell’archivio delle proposte. Variazioni del titolo non creano un nuovo filone. | local · lt:ProposalThread |
 | Valutazione di intervento | Valutazione documentata di un intervento, con studio, risultati, limiti e contesto di applicabilità. | Studio e versione della valutazione; più valutazioni possono riguardare lo stesso intervento. | local · lt:InterventionEvaluation |
 | Contenuto redazionale | Testi, sintesi, pagine e contributi curati per la presentazione. | ID editoriale e revisione; non crea da solo un soggetto canonico. | outside |
 | Classificazione | Una categoria o tema usato per organizzare i contenuti. | Schema e codice stabile; temi civici e categorie di performance sono faccette diverse. | local · lt:TaxonomyConcept |
@@ -99,7 +101,7 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Persona | Assume incarichi nel tempo | Incarico o partecipazione | 1:N | partial | [officials.ts](../../lib/db/src/schema/officials.ts) |
 | Organizzazione o organo | È il contesto dell'incarico | Incarico o partecipazione | 1:N | partial | [organi.ts](../../lib/db/src/schema/organi.ts) |
 | Organizzazione o organo | Tiene sedute | Seduta | 1:N | implemented | [sedute.ts](../../lib/db/src/schema/sedute.ts) |
-| Seduta | Ha resoconti e documenti | Documento | 1:N | partial | [sessionReports.ts](../../lib/db/src/schema/sessionReports.ts) |
+| Seduta | Ha resoconti e documenti | Documento | N:M | partial | [connections.ts](../../lib/civic-atlas/src/connections.ts) |
 | Procedura di affidamento | Contribuisce alla realizzazione di progetti | Progetto pubblico | N:M | target | — |
 | Opera in programma | Ha lo stesso CUP di un progetto | Progetto pubblico | N:1 | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
 | Opera in programma | È iscritta in uno schema di programma | Documento | N:1 | partial | [civic-acts.ts](../../artifacts/lamezia-trasparente/scripts/civic-acts.ts) |
@@ -158,7 +160,7 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Persona | Ha attività istituzionali documentate | Attività istituzionale | 1:N | implemented | [officials.ts](../../lib/db/src/schema/officials.ts) |
 | Seduta | È l’occasione di voti documentati | Voto istituzionale | 1:N | partial | [officials.ts](../../lib/db/src/schema/officials.ts) |
 | Voto istituzionale | Si riferisce a un atto pubblicato | Pubblicazione | N:1 | implemented | [officials.ts](../../lib/db/src/schema/officials.ts) |
-| Seduta | È resa nota da una pubblicazione | Pubblicazione | 1:1 | implemented | [sedute.ts](../../lib/db/src/schema/sedute.ts) |
+| Seduta | È resa nota da una pubblicazione | Pubblicazione | N:1 | partial | [connections.ts](../../lib/civic-atlas/src/connections.ts) |
 | Seduta | Ha atti collegati da convocazioni e documenti | Atto amministrativo | N:M | partial | [civic-sessions.ts](../../artifacts/lamezia-trasparente/scripts/civic-sessions.ts) |
 | Intervento in seduta | È riportato in un resoconto | Documento | N:1 | implemented | [sessionReports.ts](../../lib/db/src/schema/sessionReports.ts) |
 | Organizzazione o organo | Adotta atti | Atto amministrativo | 1:N | partial | [civicDocuments.ts](../../lib/db/src/schema/civicDocuments.ts) |
@@ -221,6 +223,8 @@ Leggere prima [il disegno concettuale e le regole di identità](conceptual-schem
 | Luogo | Conserva tracce di un periodo | Periodo storico | N:M | partial | [tracce.ts](../../artifacts/lamezia-trasparente/src/data/tracce.ts) |
 | Prodotto del territorio | È prodotto in un territorio | Luogo | N:M | target | — |
 | Prodotto del territorio | È descritto da un disciplinare | Documento | N:M | partial | [sapori.ts](../../artifacts/lamezia-trasparente/src/data/sapori.ts) |
+| Seduta | Include un punto documentato all’ordine del giorno | Punto o richiamo di seduta | 1:N | implemented | [connections.ts](../../lib/civic-atlas/src/connections.ts) |
+| Filone di proposte | Raccoglie una proposta del filone | Proposta civica | 1:N | implemented | [connections.ts](../../lib/civic-atlas/src/connections.ts) |
 
 ## Moduli collegati
 
@@ -451,7 +455,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Che cosa prevede il Comune | Opera in programma, Procedura di affidamento, Contratto pubblico, Classificazione, Documento, Fonte | `/programmazione` | files | — | partial | Previsioni 2026-2028 e affidamenti del 2026 senza una voce nel programma. L’assenza dal programma non prova un’irregolarità; gli importi non sono spesa pagata. |
 | Progetti PNRR | Progetto pubblico, Opera in programma | `/pnrr`, `/pnrr/:cup` | files_with_domain_projection | attuazione_pnrr_projects, italiadomani_projects, source_records, project_projects, project_identifiers, project_field_resolutions, core_assertions, core_resolution_outcomes | local | Persistono i record della fonte comunale; manca l'identità progetto condivisa tra tutte le fonti. |
 | Persone e organi | Persona, Organizzazione o organo, Incarico o partecipazione, Mandato istituzionale | `/organi`, `/organi/:slug`, `/amministratori`, `/amministratori/:id` | api_and_files | officials, organi, organi_members | local | I profili statici alimentano il sito anche quando le tabelle sono vuote; cariche e persone vanno riconciliate. |
-| Sedute | Seduta, Documento, Incarico o partecipazione | `/convocazioni`, `/convocazioni/:id`, `/archivio-sedute` | api_and_files | sedute, session_reports, session_interventions, official_votes | local | La convocazione è distinta dallo svolgimento. Le tabelle storiche di resoconti, interventi e voti restano escluse dalla lettura pubblica. L’archivio riceve solo estratti firmati e a scadenza. Originali e decisioni restano locali. La dimostrazione è sintetica. |
+| Sedute | Punto o richiamo di seduta, Seduta, Documento, Incarico o partecipazione | `/convocazioni`, `/convocazioni/:id`, `/archivio-sedute` | api_and_files | sedute, session_reports, session_interventions, official_votes | local | La convocazione è distinta dallo svolgimento. Le tabelle storiche di resoconti, interventi e voti restano escluse dalla lettura pubblica. L’archivio riceve solo estratti firmati e a scadenza. Originali e decisioni restano locali. La dimostrazione è sintetica. |
 | Performance | Indicatore, Osservazione, Serie di osservazioni | `/performance`, `/performance/:id`, `/performance/confronta` | api_and_files | performance_categories, performance_indicators, performance_indicator_values | local | Gli obiettivi curati nei file non sono automaticamente valori importati negli indicatori. |
 | Capacità e programma comunale | Scheda di monitoraggio, Proposta civica | `/macchina-comunale`, `/promessometro` | files | — | local | Dati e dimostrazioni richiedono un modello per obiettivi, impegni, evidenze ed esiti; non diventano giudizi individuali. |
 | Catalogo e serie open data | Fonte, Indicatore, Osservazione, Serie di osservazioni | `/opendata`, `/opendata/:id` | api_and_files | opendata_datasets, opendata_resources, opendata_snapshots, demographic_series, demographic_releases, demographic_observations | local | Traffico aereo, clima, demografia, famiglie e residenti stranieri sono distribuiti da file; lo schema DB non prova l'importazione dei valori. |
@@ -475,7 +479,7 @@ Semantica: `local` = classe locale dichiarata; `partial` = copertura parziale; `
 | Legalità ed eventi documentati | Evento documentato, Evidenza di evento, Raggruppamento documentato | `/legalita`, `/legalita/timeline` | api_and_files | crime_events, crime_sources, crime_event_sources, crime_public_events, legality_areas, legality_requirements | local | LTCEDS esiste nel backend; il profilo RDF pubblico non ne copre ancora il modello. Eventi registrati non significa eventi approvati per la pubblicazione. |
 | Cronaca di Lamezia | Contenuto redazionale, Evento documentato, Classificazione, Documento, Fonte | `/cronaca` | files | — | partial | Rassegna per episodio con classificazione di ricerca. Fonti giornalistiche, copertura parziale e nessuna geometria pubblica. |
 | Trame Festival | Proposta civica, Persona, Documento, Appuntamento pubblico | `/legalita/trame-festival` | files | — | local | Programmi, persone, video, trascrizioni e schede curate restano fuori dalle tabelle applicative. |
-| Proposte civiche | Proposta civica | `/proposte-civiche`, `/archivio-proposte` | files | — | local | Esiste una classificazione PA nelle proposte; non va confusa con un'entità proposta persistita o un export RDF di tutte le schede. |
+| Proposte civiche | Filone di proposte, Proposta civica | `/proposte-civiche`, `/archivio-proposte` | files | — | local | Esiste una classificazione PA nelle proposte; non va confusa con un'entità proposta persistita o un export RDF di tutte le schede. |
 | Interventi locali valutati | Valutazione di intervento, Intervento di politica pubblica | `/interventi-locali`, `/interventi-locali/:id` | files | — | local | Interventi, studi, risultati e limiti sono nei file TypeScript; modello e importazione DB ancora assenti. |
 | Presìdi comunali | Scheda di monitoraggio, Indicatore, Osservazione, Evidenza di evento, Valutazione di intervento, Requisito di controllo | `/presidi` | files | — | local | La raccolta distingue gli indicatori, le fonti pubbliche e le verifiche di singoli requisiti con riesame redazionale. |
 | PIAO e presìdi | Indicatore, Evidenza di evento, Valutazione di intervento | `/piao` | files | — | partial | La lettura editoriale distingue le misure previste dal piano, i riscontri storici e le verifiche di attuazione ancora aperte. |

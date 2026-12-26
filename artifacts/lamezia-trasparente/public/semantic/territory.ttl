@@ -6,7 +6,7 @@
 
 <https://lamezia-trasparente.pages.dev/semantic/territory.ttl> a owl:Ontology ;
   owl:imports <https://lamezia-trasparente.pages.dev/ontology> ;
-  owl:versionInfo "1.5.0" ;
+  owl:versionInfo "1.6.0" ;
   dct:title "Stradario e quartieri di Lamezia Terme"@it .
 
 lt:RegisteredOdonym a owl:Class ; rdfs:subClassOf lt:PlaceIdentity ;

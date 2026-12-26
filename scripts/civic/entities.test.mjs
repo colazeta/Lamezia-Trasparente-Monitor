@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { registerGraph } from "../albo-registro-grafo.mjs";
 import { readArchiveLinks } from "./archiveLinks.mjs";
-import { buildEntities, entityNodes, readEntities } from "./entities.mjs";
+import { atlasAwardNodes, buildEntities, entityNodes, readEntities } from "./entities.mjs";
 
 const cig = "BE307C22A7",
   cup = "C85H22003140002";
@@ -169,5 +169,25 @@ test("l'indice effettivo non crea contratti o progetti fuori dal perimetro del r
   for (const row of links.rows) {
     if (row.status === "conflict" || row.status === "missing")
       assert.equal(index.operatorsByCig[row.cig], undefined);
+  }
+});
+
+test("estende le aggiudicazioni solo fuori dal registro e nei limiti della stessa edizione", () => {
+  const sources = inputs();
+  const outside = { byCig: {} };
+  const nodes = atlasAwardNodes(outside, sources);
+  assert.equal(nodes.filter(n => n["@type"] === "schema:Role").length, 1);
+  assert.doesNotMatch(JSON.stringify(nodes), /riservato|731\.2/);
+  assert.deepEqual(atlasAwardNodes(links, sources), []);
+  for (const change of [
+    s => { s.snapshotHash = "altra"; },
+    s => { s.atlas.records[0].geoScope = "limitato"; },
+    s => { s.atlas.records.push(s.atlas.records[0]); },
+    s => { s.execution.withheldCigs.push(cig); },
+    s => { s.anac.cigDetails.records[0].cancelled = true; },
+  ]) {
+    const changed = inputs();
+    change(changed);
+    assert.deepEqual(atlasAwardNodes(outside, changed), []);
   }
 });

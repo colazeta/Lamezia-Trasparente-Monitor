@@ -172,7 +172,7 @@ export function buildEntities(links, sources) {
   };
 }
 
-export function readEntities(links) {
+export function readEntitySources() {
   const read = (path) =>
     JSON.parse(readFileSync(new URL("../../" + path, import.meta.url), "utf8"));
   const app = "artifacts/lamezia-trasparente/";
@@ -184,7 +184,7 @@ export function readEntities(links) {
     // Il controllo semantico può precedere la generazione dell'Atlante.
     if (error.code !== "ENOENT") throw error;
   }
-  return buildEntities(links, {
+  return {
     suppliers: read(app + "src/data/generated/incarichimetroAwards.json"),
     awards: contracts("awards"),
     authority: contracts("authority"),
@@ -192,7 +192,27 @@ export function readEntities(links) {
     execution: contracts("execution"),
     atlas,
     snapshotHash: atlas && read("data/public/canonical/civic-snapshot.json").body_hash,
-  });
+  };
+}
+
+export function readEntities(links) {
+  return buildEntities(links, readEntitySources());
+}
+
+// Apply the same award and revocation checks outside the Albo subset.
+// Never silently reinstate an excluded or disputed CIG from that subset.
+export function atlasAwardNodes(links, sources) {
+  const { atlas, snapshotHash } = sources;
+  if (!snapshotHash || atlas?.sourceHash !== snapshotHash) return [];
+  const cigs = [...unique(atlas.records, "id").values()]
+    .filter((r) => r?.kind === "contratto" && r.geoScope !== "limitato" &&
+      /^contratto:[A-Z0-9]{10}$/.test(r.id))
+    .map((r) => r.id.slice("contratto:".length))
+    .filter((cig) => !Object.hasOwn(links.byCig, cig))
+    .sort();
+  const awards = suppliersFor(cigs, sources);
+  return entityNodes({ ...awards, placesByCig: {}, placesByCup: {}, worksByCup: {} },
+    "/data/atlante-civico.jsonld");
 }
 
 const ref = (id) => ({ "@id": id });
@@ -205,7 +225,7 @@ function entity(iri, type, id, source) {
 
 // L'atto, il contratto e il progetto sono già definiti nel grafo del registro.
 // Per ciascun identificativo stabile emettere un solo nodo più le evidenze.
-export function entityNodes(entities) {
+export function entityNodes(entities, resource = "/data/albo-registro.jsonld") {
   if (!entities) return [];
   const nodes = new Map();
   const add = (node) => nodes.set(node["@id"], node);
@@ -218,7 +238,7 @@ export function entityNodes(entities) {
       });
       add({
         ...entity(
-          ref("/data/albo-registro.jsonld#aggiudicatario-" + cig + "-" + key),
+          ref(resource + "#aggiudicatario-" + cig + "-" + key),
           "schema:Role",
           "aggiudicatario:" + cig + ":" + key,
           operatorsSource,
