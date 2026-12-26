@@ -3107,7 +3107,7 @@
         "record_status": "published",
         "event_form": "discrete",
         "title": "Incendio di pneumatici nell’area ex SIR",
-        "summary": "Il rogo è iniziato nel pomeriggio nella zona industriale. Lo spegnimento si è protratto nella notte. Le successive notizie sui controlli ambientali di Arpacal sono collegate allo stesso episodio.",
+        "summary": "Il rogo è iniziato nel pomeriggio e lo spegnimento si è protratto nella notte. Il 15 luglio due testate hanno riportato gli esiti delle analisi di Arpacal: i contaminanti della combustione erano più concentrati nelle prime ore. I campioni straordinari non sono confrontabili con le medie annuali usate per i limiti di legge.",
         "temporal": {
           "start": "2026-06-28",
           "precision": "exact_date"
@@ -3184,15 +3184,27 @@
             "source_type": "press_secondary",
             "url": "https://www.corrieredilamezia.it/attualita/2026_07_04/incendio-nellex-sir-di-lamezia-terme-arpacal-diffonde-i-primi-risultati-sul-monitoraggio-dellaria_64466/",
             "published_at": "2026-07-04"
+          },
+          {
+            "source_id": "01a2b2b2-7a3a-793f-b81c-efb2934a8974",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/ultimora/incendio-in-area-ex-sir-a-lamezia-arpacal-dopo-iniziale-picco-di-inquinanti-valori-in-calo-monitaraggio-prosegue.html",
+            "published_at": "2026-07-15"
+          },
+          {
+            "source_id": "01a2b2b2-7a3a-7a5a-bbf6-f1c7860a0777",
+            "source_type": "press_secondary",
+            "url": "https://www.lacnews24.it/cronaca/maxi-incendio-ex-sir-di-lamezia-arpacal-picchi-di-sostanze-tossiche-ecco-cosa-cera-nellaria-jsfbtjdi",
+            "published_at": "2026-07-15"
           }
         ],
         "quality": {
-          "source_count": 9,
+          "source_count": 11,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T19:37:03+00:00"
+        "updated_at": "2026-12-26T15:10:27+01:00"
       }
     },
     {
@@ -4798,7 +4810,7 @@
         "record_status": "published",
         "event_form": "discrete",
         "title": "Incendio sul tetto di una palazzina",
-        "summary": "Le fiamme hanno interessato la copertura di un edificio residenziale. Il solaio ha protetto l’appartamento sottostante, raggiunto dal fumo. I vigili del fuoco hanno riferito che non è stato necessario evacuare lo stabile. L’origine resta da accertare.",
+        "summary": "Le fiamme hanno interessato il tetto di un edificio residenziale. Il solaio ha protetto l’alloggio sottostante. Non è stato necessario evacuare lo stabile. Le testate indicano vie diverse, quindi la mappa riporta solo il comune. L’origine resta da accertare.",
         "temporal": {
           "start": "2026-06-18",
           "precision": "exact_date"
@@ -4833,15 +4845,21 @@
             "source_type": "press_secondary",
             "url": "https://www.lameziaterme.it/lamezia-incendio-in-una-palazzina-salva-struttura-abitativa/",
             "published_at": "2026-06-18"
+          },
+          {
+            "source_id": "01a2b2b2-7a3a-7b67-9ed2-9661c7d0ff1e",
+            "source_type": "press_secondary",
+            "url": "https://www.lametino.it/cronaca/lamezia-fiamme-sul-tetto-di-una-mansarda-in-via-sebastiano-guzzi.html",
+            "published_at": "2026-06-18"
           }
         ],
         "quality": {
-          "source_count": 2,
-          "has_source_conflict": false,
+          "source_count": 3,
+          "has_source_conflict": true,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-21T10:11:39+01:00"
+        "updated_at": "2026-12-26T15:10:27+01:00"
       }
     },
     {
