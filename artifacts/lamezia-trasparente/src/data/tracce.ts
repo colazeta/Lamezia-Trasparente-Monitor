@@ -10,8 +10,18 @@ export type Related = {
   href: string;
 };
 
+export const plainThemes = [
+  "Città",
+  "Sepolture e scambi",
+  "Vie e approdi",
+  "Campagne",
+] as const;
+export type PlainTheme = (typeof plainThemes)[number];
+
 /** A place or an object to look at, or a name to listen to when `heard`. */
 export type Sight = {
+  /** Editorial grouping across overlapping periods, not a geographical boundary. */
+  plain?: PlainTheme;
   /** Classification of this evidence only. A site may be known without coordinates. */
   site?: {
     id: string;
@@ -55,6 +65,18 @@ const repertorio = (number: number): Source => ({
 const mastroianni: Source = {
   label: "D. Mastroianni · Layers 4, pp. 39–57",
   url: "https://www.academia.edu/41009625/Indagini_preliminari_di_aerofotointepretazione_archeologica_nella_piana_settentrionale_di_Lamezia_Terme_CZ_Terina_e_il_suo_territorio_pp_39_57",
+};
+const scavoTerina: Source = {
+  label: "Soprintendenza · Iardini di Renda, relazione di scavo",
+  url: "https://www.beniculturalicalabria.it/echoweb/echofiles/allegati/25_10_relazionedecrittiva_scavo_B.pdf#page=2",
+};
+const quartiere: Source = {
+  label: "Comune · Area archeologica di Terina",
+  url: "https://comune.lamezia-terme.cz.it/it/vivere/area-archeologica-di-terina",
+};
+const viabilita: Source = {
+  label: "F. Ansioso e altri · GEOmedia 2 (2017), p. 17",
+  url: "https://mediageo.it/ojs/index.php/GEOmedia/article/download/1435/1308/6138#page=4",
 };
 const orsi: Source = {
   label: "P. Orsi · Alla ricerca di Terina, trascrizione",
@@ -1096,6 +1118,7 @@ export const periods: Period[] = [
     sights: [
       {
         id: "villa-palazzo",
+        plain: "Campagne",
         title: "Una villa con ambienti termali a Palazzo",
         text: "Pavimenti rialzati, laterizi e tessere di mosaico indicano un edificio termale. A sud di Carrà sono emerse anche tracce di una fattoria ellenistica. Non sappiamo se l’occupazione fu continua.",
         site: {
@@ -1110,6 +1133,7 @@ export const periods: Period[] = [
       },
       {
         id: "palazzi",
+        plain: "Campagne",
         title: "Palazzi, vicino a San Sidero",
         text: "Paolo Orsi raccolse segnalazioni di ruderi in questa contrada. La scheda archeologica avverte che non erano più visibili. La villa di Palazzo si trova in un’altra contrada, a sud di Carrà.",
         site: {
@@ -1124,6 +1148,7 @@ export const periods: Period[] = [
       },
       {
         id: "paracocchio",
+        plain: "Campagne",
         title: "Muri e ceramiche a Paracocchio",
         text: "Vicino a Palazzi si segnalano murature e ceramiche. La datazione attraversa due epoche. I materiali da soli non precisano a cosa servissero gli edifici.",
         site: {
@@ -1138,6 +1163,7 @@ export const periods: Period[] = [
       },
       {
         id: "zuppello",
+        plain: "Campagne",
         title: "Zuppello, i pavimenti lungo il Cantagalli",
         text: "Orsi scrive «Zupello» e ricorda di aver visto una colonna. Gli studi riportano pavimenti a spina di pesce e in cocciopesto. L’ipotesi di una villa successiva a una fattoria ellenistica resta aperta.",
         site: {
@@ -1152,6 +1178,7 @@ export const periods: Period[] = [
       },
       {
         id: "carra-bollo",
+        plain: "Campagne",
         title: "Una tegola con il bollo",
         text: "Una tegola di Carrà porta il bollo Q-LAR-COS-IMP-ITER. La scheda la data al I secolo a.C. Per localizzare la fornace che lo produsse servirebbero altre prove.",
         place: "carra",
@@ -1167,6 +1194,7 @@ export const periods: Period[] = [
       },
       {
         id: "sidero-laterizi",
+        plain: "Campagne",
         title: "San Sidero, villa o fornaci?",
         text: "Una delle strutture in mattoni aveva pianta circolare. La scheda di Stefania Mancuso propone una villa. Davide Mastroianni suggerisce invece delle fornaci. La funzione resta discussa.",
         place: "san-sidero",
@@ -1182,6 +1210,15 @@ export const periods: Period[] = [
       },
       {
         id: "sarcofago",
+        site: {
+          id: "san-giovanni",
+          name: "San Giovanni Battista",
+          kind: "Sarcofago riutilizzato",
+          dating: "III sec. d.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        plain: "Sepolture e scambi",
         title: "Un sarcofago per fonte battesimale",
         text: "È nella chiesa di San Giovanni Battista, a Sant’Eufemia Vetere, e risale al III secolo. Sulla fronte un putto regge due festoni con due Meduse.",
         place: "san-giovanni",
@@ -1189,6 +1226,7 @@ export const periods: Period[] = [
       },
       {
         id: "mosaico-carmine",
+        plain: "Città",
         site: {
           id: "carmine",
           name: "Carmine, Sambiase",
@@ -1204,8 +1242,9 @@ export const periods: Period[] = [
       },
       {
         id: "aquae-angae",
+        plain: "Vie e approdi",
         title: "Aquae Angae, una stazione da localizzare",
-        text: "Una stazione sulla strada per Reggio, segnata in un’antica carta. C’è chi la riconosce nelle terme di Caronte e chi la cerca più a valle, tra Bosco Amatello e Angillito.",
+        text: "La Tabula Peutingeriana indica una sosta sulla strada per Reggio. Fra le localizzazioni proposte per Aquae Ange ci sono le terme di Caronte e Terravecchia. Mastroianni la cerca più a valle, fra Bosco Amatello e Angillito.",
         site: {
           id: "aquae-angae",
           name: "Aquae Angae",
@@ -1214,10 +1253,11 @@ export const periods: Period[] = [
           confidence: "discusso",
           settlement: false,
         },
-        sources: [mastroianni],
+        sources: [mastroianni, viabilita],
       },
       {
         id: "terme-acconia",
+        plain: "Campagne",
         site: {
           id: "acconia",
           name: "Acconia di Curinga",
@@ -1230,6 +1270,114 @@ export const periods: Period[] = [
         text: "Facevano parte di una grande villa, nel territorio di Curinga. I muri sono ancora in piedi quasi per intero.",
         place: "acconia",
         sources: [curinga],
+      },
+      {
+        id: "via-cona-bagni",
+        plain: "Vie e approdi",
+        title: "Dalla Cona di San Mazzeo alla piana",
+        text: "Nella ricostruzione di Mastroianni la via da Capua a Reggio, detta Annia o Popilia, scendeva dal valico della Cona lungo il Bagni. Nella piana incontrava la via costiera e quella che attraversava l’istmo da Scolacium.",
+        site: {
+          id: "cona-bagni",
+          name: "Cona di San Mazzeo e valle del Bagni",
+          kind: "Tracciato viario",
+          dating: "Età romana",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [mastroianni],
+      },
+      {
+        id: "via-amatello",
+        plain: "Vie e approdi",
+        title: "Un indizio nelle foto aeree del 1975",
+        text: "Sulla destra del Bagni, Mastroianni riconosce nelle fotografie dell’Istituto Geografico Militare un possibile tratto della via Annia. Da Bosco Amatello la traccia piega verso Il Feudo e si perde a Montesanto.",
+        site: {
+          id: "amatello-montesanto",
+          name: "Bosco Amatello, Il Feudo e Montesanto",
+          kind: "Tracciato viario",
+          dating: "Età romana",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [mastroianni],
+      },
+      {
+        id: "ad-turres",
+        plain: "Vie e approdi",
+        title: "Ad Turres e la strada dello Ionio",
+        text: "Francesca Ansioso e colleghi propongono di cercare la stazione presso Turrazzo, sulla sinistra dell’Amato. Qui sarebbe arrivata la strada che attraversava l’istmo da Scolacium.",
+        site: {
+          id: "ad-turres",
+          name: "Ad Turres",
+          kind: "Stazione viaria",
+          dating: "Età romana",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [viabilita],
+      },
+      {
+        id: "piana-costa",
+        plain: "Vie e approdi",
+        title: "Una costa che avanzava",
+        text: "Il modello di Russo Ermolli e colleghi stima che in età greco-romana la costa sia avanzata verso il mare di circa 500 metri rispetto alla fase precedente. A sud della piana, un lago costiero si trasformò in palude. La misura non indica la distanza dalla spiaggia di oggi.",
+        site: {
+          id: "costa-piana",
+          name: "Litorale della piana di Sant’Eufemia",
+          kind: "Ricostruzione del paesaggio",
+          dating: "Età greca e romana",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [
+          {
+            label:
+              "E. Russo Ermolli e altri · Quaternary International 483, § 5.3, fig. 8",
+            url: "https://www.researchgate.net/publication/328929254_An_8300-yr_record_of_environmental_and_cultural_changes_in_the_Sant%27Eufemia_Plain_Calabria_Italy",
+          },
+        ],
+      },
+      {
+        id: "acconia-frigidarium",
+        plain: "Campagne",
+        title: "Il bagno freddo della villa",
+        text: "Il frigidarium era l’ambiente più grande delle terme di Acconia. Due absidi semicircolari chiudevano l’aula di circa ottanta metri quadrati. A nord, una porta stretta conduceva in un locale di servizio.",
+        place: "acconia",
+        site: {
+          id: "acconia",
+          name: "Acconia di Curinga",
+          kind: "Ambiente termale · dintorni",
+          dating: "Età romana",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [
+          {
+            label:
+              "C. Raimondo · Terme di Curinga, relazione archeologica, § 1.2",
+            url: "https://www.beniculturalicalabria.it/echoweb/echofiles/allegati/25_Curinga_relazioneArcheologica.pdf",
+          },
+        ],
+      },
+      {
+        id: "pian-delle-vigne",
+        plain: "Campagne",
+        title: "Il magazzino e i torchi di Falerna",
+        text: "A Pian delle Vigne gli archeologi hanno scavato parte del settore produttivo di una villa. Accanto a un grande magazzino quadrangolare c’era l’area dei torchi per la produzione di vino e olio.",
+        site: {
+          id: "pian-delle-vigne",
+          name: "Pian delle Vigne, Falerna",
+          kind: "Villa rurale · dintorni",
+          dating: "Età romana",
+          confidence: "attestato",
+          settlement: true,
+        },
+        sources: [
+          {
+            label: "ArcheoBand · Villa romana di Pian delle Vigne",
+            url: "https://www.archeoband.it/i-luoghi-2/",
+          },
+        ],
       },
     ],
     words: [
@@ -1255,19 +1403,25 @@ export const periods: Period[] = [
     sights: [
       {
         id: "terina-brettii",
+        plain: "Città",
         site: {
           id: "terina",
           name: "Terina",
           kind: "Polis",
-          dating: "Intorno al 356 a.C.",
-          confidence: "attestato",
+          dating: "IV sec. a.C., data discussa",
+          confidence: "discusso",
           settlement: true,
         },
-        title: "La prima città a cadere",
-        text: "Secondo Diodoro, Terina fu la prima città greca conquistata dai Brettii, intorno al 356 a.C.",
+        title: "Quando i Brettii conquistarono Terina",
+        text: "William Smith colloca la conquista poco dopo il 356 a.C. Giovanna De Sensi Sestito distingue la formazione dei Brettii dalla presa delle città greche e propone per Terina una data successiva al 347/346 a.C.",
         heard: true,
         place: "terina",
         sources: [
+          {
+            label:
+              "G. De Sensi Sestito · Caulonia e Terina, pp. 181–182, nota 276",
+            url: "https://www.academia.edu/127852425/Caulonia_e_Terina_problemi_storici_fra_analogie_e_differenze_in_Gli_altri_Achei_Kaulonia_e_Terina_contesti_e_nuovi_apporti",
+          },
           {
             label: "W. Smith",
             url: "https://www.gtp.gr/destinations/terina",
@@ -1276,6 +1430,7 @@ export const periods: Period[] = [
       },
       {
         id: "tombe-san-sidero",
+        plain: "Sepolture e scambi",
         site: {
           id: "san-sidero",
           name: "San Sidero",
@@ -1285,9 +1440,25 @@ export const periods: Period[] = [
           settlement: false,
         },
         title: "Le tombe di San Sidero",
-        text: "Scavate nel 2010, hanno riti funebri diversi l’uno accanto all’altro. Per gli archeologi è il segno di greci e brettii che vivevano insieme.",
+        text: "Nella stessa area si incontrano riti funerari diversi. Mastroianni vi legge un indizio di integrazione fra Greci e Brettii. Il rito da solo non rivela l’origine di chi fu sepolto.",
         place: "san-sidero",
         sources: [survey],
+      },
+      {
+        id: "sidero-lipari",
+        plain: "Sepolture e scambi",
+        title: "Da Lipari a San Sidero",
+        text: "Nel 2010, durante i lavori per il metanodotto, è emersa una tomba con copertura a doppio spiovente e lettere greche. Le analisi della pietra hanno ricondotto le lastre a Lipari. Il tragitto del carico resta ignoto.",
+        place: "san-sidero",
+        site: {
+          id: "san-sidero",
+          name: "San Sidero",
+          kind: "Sepoltura a cassa di pietra",
+          dating: "III sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [mastroianni],
       },
     ],
     words: [],
@@ -1295,10 +1466,12 @@ export const periods: Period[] = [
   {
     id: "greci",
     name: "Greci",
+    note: "L’età ellenistica si sovrappone alla presenza brettia. La datazione di una fattoria non rivela l’origine dei suoi abitanti.",
     years: "VI–III sec. a.C.",
     sights: [
       {
         id: "moscarello",
+        plain: "Sepolture e scambi",
         title: "I due vasi di Moscarello",
         text: "In una tomba coperta da tegole a doppio spiovente si trovavano un vaso attico a figure nere, in frammenti, e un secondo vaso a vernice nera. Da sola, la tomba non definisce una necropoli.",
         site: {
@@ -1313,6 +1486,7 @@ export const periods: Period[] = [
       },
       {
         id: "elemosina-necropoli",
+        plain: "Sepolture e scambi",
         title: "Dove finiva l’abitato di Terina?",
         text: "Nella ricostruzione di Davide Mastroianni, Elemosina è una delle possibili aree funerarie intorno a Terina. La proposta aiuta a leggere il rapporto fra case e tombe. Il perimetro resta da verificare.",
         site: {
@@ -1327,6 +1501,7 @@ export const periods: Period[] = [
       },
       {
         id: "terina-greca",
+        plain: "Città",
         site: {
           id: "terina",
           name: "Terina",
@@ -1345,17 +1520,35 @@ export const periods: Period[] = [
             href: "/leggende/?storia=ligea",
           },
         ],
-        sources: [survey],
+        sources: [survey, quartiere],
       },
       {
         id: "damiurgo",
-        title: "La firma del damiurgo",
-        text: "Un frammento di bronzo trovato nel 2002 porta la firma del magistrato della città. È dell’inizio del V secolo a.C.",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Iscrizione su bronzo",
+          dating: "Inizio V sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        plain: "Città",
+        title: "Il damiurgo sulla tavoletta",
+        text: "Una tavoletta di bronzo trovata nel 2002 menziona il damiurgo, una carica pubblica presente anche a Crotone. Il frammento risale all’inizio del V secolo a.C.",
         place: "terina",
-        sources: [survey],
+        sources: [survey, quartiere],
       },
       {
         id: "monete-amatello",
+        site: {
+          id: "amatello",
+          name: "Bosco Amatello",
+          kind: "Ripostiglio monetale",
+          dating: "Intorno al 400 a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        plain: "Sepolture e scambi",
         title: "Le monete di Bosco Amatello",
         text: "Un gruzzolo di 147 monete d’argento, messo insieme intorno al 400 a.C. e ritrovato nel 1949. Ventisette erano di Terina.",
         place: "amatello",
@@ -1363,6 +1556,15 @@ export const periods: Period[] = [
       },
       {
         id: "tesoro",
+        site: {
+          id: "terravecchia",
+          name: "Terravecchia",
+          kind: "Oreficeria",
+          dating: "330–300 a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        plain: "Sepolture e scambi",
         title: "Il tesoro di Sant’Eufemia",
         text: "Un diadema, collane e un anello realizzati fra il 330 e il 300 a.C. Ritrovati nel 1865, oggi sono al British Museum.",
         sources: [
@@ -1370,15 +1572,221 @@ export const periods: Period[] = [
             label: "Ministero della Cultura",
             url: "https://cultura.gov.it/evento/tutte-le-cose-si-compiono-al-museo-archeologico-lametino",
           },
+          repertorio(51),
         ],
       },
       {
         id: "ocinaro",
-        title: "Zinnavo",
+        site: {
+          id: "zinnavo",
+          name: "Zinnavo",
+          kind: "Identificazione del corso d’acqua",
+          dating: "Età greca",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        plain: "Vie e approdi",
+        title: "Zinnavo e l’antico Ocinaro",
         text: "Nel nome del torrente c’è chi riconosce l’Ocinaro, il fiume legato a Terina e alla sirena Ligea.",
         heard: true,
         place: "zinnavo",
         sources: [repertoire],
+      },
+      {
+        id: "terina-vicoli",
+        plain: "Città",
+        title: "Fra una casa e l’altra, poco più di un metro",
+        text: "Due strade larghe 6,30 metri delimitano il settore scavato a Iardini di Renda. Fra le case restano passaggi di circa 1,10 metri. Nelle fondamenta si alternano ciottoli scuri di fiume e blocchetti chiari.",
+        place: "terina",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Quartiere abitativo",
+          dating: "IV–III sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [scavoTerina, quartiere],
+      },
+      {
+        id: "terina-canalette",
+        plain: "Città",
+        title: "Dove finiva l’acqua dei tetti?",
+        text: "Nel 2016 gli archeologi hanno individuato quattro nuclei di abitazioni. In uno le stanze si disponevano intorno a un cortile. Due canalette in pietra raccoglievano la pioggia dalle gronde.",
+        place: "terina",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Drenaggio delle case",
+          dating: "IV–III sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [mastroianni, quartiere],
+      },
+      {
+        id: "terina-piene",
+        plain: "Città",
+        title: "Le piene sopra le strade",
+        text: "Le alluvioni del Piscirò e dello Spilinga hanno lasciato tracce soprattutto nello strato che si formò quando le strade caddero in disuso. Questo deposito da solo non spiega perché gli abitanti se ne andarono.",
+        place: "terina",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Depositi alluvionali",
+          dating: "Abbandono delle strade del quartiere, data incerta",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [scavoTerina],
+      },
+      {
+        id: "terina-anthropiskos",
+        plain: "Città",
+        title: "Il nome di Anthropiskos",
+        text: "Una sferetta di bronzo di appena 14 millimetri, trovata a Terina nel 2016, conserva il nome di Anthropiskos e quello del padre. De Sensi Sestito la interpreta come una tessera per partecipare alla scelta di chi avrebbe ricoperto una carica pubblica.",
+        place: "terina",
+        site: {
+          id: "terina",
+          name: "Terina",
+          kind: "Iscrizione su bronzo",
+          dating: "V sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [
+          {
+            label:
+              "G. De Sensi Sestito · La tessera di Anthropiskos, pp. 33–36 e 41–43",
+            url: "https://www.editricesapienza.it/sites/default/files/5555_Munus_Laetitiae_Part_1_0.pdf#page=43",
+          },
+        ],
+      },
+      {
+        id: "cerzeto-tombe",
+        plain: "Sepolture e scambi",
+        title: "Un vaso campano sulle alture di Gizzeria",
+        text: "Dal terrazzo di Celsito, detto anche Cerzeto, si guarda verso Iardini di Renda. Una tomba coperta di tegole conteneva un’idria a figure rosse, un vaso per l’acqua di produzione campana. In altre sepolture si trovarono statuette di terracotta.",
+        site: {
+          id: "cerzeto",
+          name: "Celsito o Cerzeto, Gizzeria",
+          kind: "Sepolture · dintorni",
+          dating: "Primo quarto del IV sec. a.C. per l’idria",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(27)],
+      },
+      {
+        id: "cerzeto-monete",
+        plain: "Sepolture e scambi",
+        title: "Sessanta monete in un vasetto",
+        text: "A Cerzeto un vasetto d’argilla custodiva due monete d’argento e 58 di bronzo. Vi sono emissioni di Crotone, Messana e Reggio. Il repertorio descrive il deposito separatamente dalle tombe.",
+        site: {
+          id: "cerzeto",
+          name: "Celsito o Cerzeto, Gizzeria",
+          kind: "Ripostiglio monetale · dintorni",
+          dating: "Inizio del IV sec. a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(27)],
+      },
+      {
+        id: "serrone-monete",
+        plain: "Sepolture e scambi",
+        title: "A Serrone le monete di cinque città",
+        text: "Vicino alla stazione di Curinga si rinvenne un deposito di circa trecento monete. Fra gli esemplari conservati si riconoscono le emissioni di Sibari, Crotone, Metaponto, Caulonia e Taranto.",
+        site: {
+          id: "serrone",
+          name: "Serrone, Curinga",
+          kind: "Ripostiglio monetale · dintorni",
+          dating: "Circa 480 a.C.",
+          confidence: "attestato",
+          settlement: false,
+        },
+        sources: [repertorio(22)],
+      },
+      {
+        id: "ormeggi-terina",
+        plain: "Vie e approdi",
+        title: "Dove poteva approdare una nave?",
+        text: "Per De Sensi Sestito, le lagune della piana e le foci dell’Amato, del Bagni e dello Zinnavo offrivano più possibilità di ormeggio. Restano da localizzare gli approdi usati da Terina e da verificare eventuali strutture portuali.",
+        site: {
+          id: "lagune-terina",
+          name: "Lagune e foci della piana di Sant’Eufemia",
+          kind: "Possibili approdi",
+          dating: "Età greca",
+          confidence: "ipotizzato",
+          settlement: false,
+        },
+        sources: [
+          {
+            label: "G. De Sensi Sestito · Introduzione storica, p. 29",
+            url: "https://www.costajonicaweb.it/wp-content/uploads/2024/04/allegato-alla-Lettera-a-Tito-n.-532-BENI-CULTURALI-IDENTITARI-CZ-KR-VV.pdf#page=20",
+          },
+        ],
+      },
+      {
+        id: "palazzo-fattoria",
+        plain: "Campagne",
+        title: "La campagna a sud di Carrà",
+        text: "A Palazzo sono segnalate tracce di una fattoria ellenistica. Nella stessa contrada si trovano resti di una villa romana. La sequenza lascia aperta la questione di quanto tempo separi le due occupazioni.",
+        site: {
+          id: "palazzo",
+          name: "Palazzo",
+          kind: "Fattoria",
+          dating: "Età ellenistica",
+          confidence: "attestato",
+          settlement: true,
+        },
+        sources: [repertorio(38)],
+      },
+      {
+        id: "zuppello-fattoria",
+        plain: "Campagne",
+        title: "Una fattoria fra il Cantagalli e il Bagni",
+        text: "A Zuppello il repertorio distingue tracce di una fattoria e di tombe ellenistiche. L’ipotesi che una villa romana sia sorta proprio sopra la fattoria richiede altre verifiche.",
+        site: {
+          id: "zuppello",
+          name: "Zuppello",
+          kind: "Fattoria",
+          dating: "Età ellenistica",
+          confidence: "attestato",
+          settlement: true,
+        },
+        sources: [repertorio(52)],
+      },
+      {
+        id: "sidero-fattoria",
+        plain: "Campagne",
+        title: "Ceramiche sulle pendici di San Sidero",
+        text: "Sopra Sant’Eufemia Vetere i frammenti di ceramica e i resti di strutture suggeriscono la presenza di una fattoria. È una lettura distinta da quella delle costruzioni in mattoni di epoca romana.",
+        place: "san-sidero",
+        site: {
+          id: "san-sidero",
+          name: "San Sidero",
+          kind: "Possibile fattoria",
+          dating: "Età ellenistica",
+          confidence: "ipotizzato",
+          settlement: true,
+        },
+        sources: [repertorio(47)],
+      },
+      {
+        id: "balzano-fattoria",
+        plain: "Campagne",
+        title: "Fra il Pesipe e il Cottola",
+        text: "Su un terrazzo di Balzano, a Maida, gli studiosi hanno raccolto frammenti di ceramica che potrebbero provenire da una fattoria ellenistica. L’area ha restituito anche materiali funerari romani.",
+        site: {
+          id: "balzano",
+          name: "Balzano, Maida",
+          kind: "Possibile fattoria · dintorni",
+          dating: "Età ellenistica",
+          confidence: "ipotizzato",
+          settlement: true,
+        },
+        sources: [repertorio(53)],
       },
     ],
     words: [],
