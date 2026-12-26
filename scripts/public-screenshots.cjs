@@ -22,7 +22,7 @@ assert(!matches('/contratti/:id','/contratti/123/x'));
 console.log({fixed: fixed.length, templates: templates.length});
 
 
-const errorTitle = /^(404(?:$|\s*[-–·:])|pagina non trovata|qualcosa è andato storto)/i;
+const errorTitle = /^(404(?:$|\s*[-–—·:])|pagina non trovata|qualcosa è andato storto)/i;
 assert(!errorTitle.test('404 ASD APS'));
 assert(errorTitle.test('404 — Pagina non trovata'));
 if (process.argv.includes('--test')) process.exit(0);
