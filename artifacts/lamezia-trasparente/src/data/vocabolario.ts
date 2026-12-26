@@ -7216,7 +7216,7 @@ export const readings: Reading[] = [
     id: "vicino-prospero",
     excerpt: "quandu 'u vicìnu teni 'addùru ti ndi veni",
     saying: {
-      translation: "Quando il vicino ha da mangiare, te ne arriva il profumo.",
+      translation: "Quando il vicino sta bene, te ne arriva il profumo.",
       topic: "Relazioni",
       example:
         "Il vicino ha raccolto più fichi del solito. La sera ne trovi un cestino sulla soglia.",
@@ -10662,7 +10662,7 @@ export const readings: Reading[] = [
       translation: "Quando uno cade e si rialza, la caduta non conta.",
       example: "Una ragazza torna a sostenere un esame andato male.",
     },
-    meaning: "Riprendere il cammino ridimensiona lo smacco subito.",
+    meaning: "Riprendere il cammino ridimensiona lo smacco subito. La raccolta passa da «unu cadi» a «t’auzi» (ti rialzi). La traduzione mantiene la terza persona per rendere il senso in italiano.",
     area: "sambiase",
     byline: "Raccolta di Santo Sesto",
     source: "scene",
