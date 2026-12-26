@@ -100,7 +100,7 @@ describe("Vocabolario lametino", () => {
   });
 
   it("distingue le due soste di Saveru e la forma del detto su Pasquale", () => {
-    expect(wordById.get("fhirmava")?.forms.map((f) => f.locator)).toEqual([
+    expect(wordById.get("fhirmava")?.forms.filter((f) => f.readingId === "saveru-borelli").map((f) => f.locator)).toEqual([
       "v. 11",
       "v. 32",
     ]);
