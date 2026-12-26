@@ -40,6 +40,15 @@ export const UPCOMING: readonly NewsItem[] = [];
 export const RELEASES: readonly NewsItem[] = [
   {
     on: "2026-12-26",
+    branch: "dati",
+    kind: "addition",
+    title: "Famiglie e sezioni di censimento",
+    text: "L’Archivio raccoglie cinque collezioni. In Dati puoi filtrare le tabelle e scaricare i nuovi file Excel.",
+    href: "/opendata?dataset=istat-census-sections-lamezia-2023",
+    ref: 2531,
+  },
+  {
+    on: "2026-12-26",
     branch: "sito",
     kind: "revision",
     title: "Cinque percorsi e dati per la ricerca",
