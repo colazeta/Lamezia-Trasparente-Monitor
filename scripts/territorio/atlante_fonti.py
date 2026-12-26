@@ -374,13 +374,26 @@ def refresh(key, cache=None):
     sources = []
 
     def get(name):
+        url = URL[name]
         if cache:
             raw = (cache / name).read_bytes()
+            if name in edifici_mim.URL:
+                url = edifici_mim.COPIES[name]
+                if (
+                    hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+                    != edifici_mim.DIGEST[name]
+                ):
+                    raise ValueError("Cache MIM non verificata")
+        elif name in edifici_mim.URL:
+            raw, url = edifici_mim.fetch(name)
         else:
             with urlopen(URL[name], timeout=60) as response:
                 raw = response.read(40_000_001)
             require(len(raw) <= 40_000_000, "fonte troppo grande")
-        sources.append(dict(url=URL[name], sha256=hashlib.sha256(raw).hexdigest()))
+        source = dict(url=url, sha256=hashlib.sha256(raw).hexdigest())
+        if name in edifici_mim.URL:
+            source["originalUrl"] = URL[name]
+        sources.append(source)
         return raw
 
     path = OUT / (key + ".json")

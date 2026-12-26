@@ -138,6 +138,17 @@ it("torna dal racconto alla traccia", () => {
   ).toBe(traceHref(sight.id));
 });
 
+it("distingue Vetere dal centro ferroviario e lascia aperta la sede della chiesa di San Michele", () => {
+  const ids = (place: "san-giovanni" | "eufemia-nuova") =>
+    tracesIn(place).map((t) => t.id);
+  expect(ids("san-giovanni")).toContain("pastelli-malta");
+  expect(ids("san-giovanni")).not.toContain("lapide-eufemia");
+  expect(ids("eufemia-nuova")).toContain("lapide-eufemia");
+  const [miceli] = tracesLinkedTo("/vocabolario/?voce=santu-miceli");
+  expect(miceli.sight.id).toBe("contrada-miceli");
+  expect(miceli.sight.place).toBeUndefined();
+});
+
 it("georeferenzia ogni luogo e ne dichiara la precisione", () => {
   for (const id of placeIds) {
     const place: HistoricPlace = places[id];
