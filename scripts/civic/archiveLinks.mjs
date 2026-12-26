@@ -60,14 +60,10 @@ function projectsOf(pnrr) {
   return { projects, byNumber };
 }
 
-export function buildArchiveLinks(albo, anac, pnrr, manifest) {
-  const { observedAt } = requireSafeRegister(albo);
-  const proofs = reviewedCigs(albo, manifest);
-  const records = albo.records.map(r => proofs.has(r.number) ? { ...r, cig: proofs.get(r.number).cig } : r);
+function validatedCards(anac) {
   const details = anac?.cigDetails;
   if (anac?.schemaVersion !== "anac-bdncp-sync.v1" || details?.source !== endpoint ||
       !Array.isArray(details.records)) throw Error("Schede CIG non riconosciute");
-  const { projects, byNumber } = projectsOf(pnrr);
   const cards = new Map();
   const dates = [];
   for (const card of details.records) {
@@ -85,6 +81,32 @@ export function buildArchiveLinks(albo, anac, pnrr, manifest) {
     }
   }
   dates.sort();
+  return { cards, dates, details };
+}
+
+// The wider atlas also contains procedures without a publication in the
+// current register. Reuse its card checks, including invalidated identities.
+export function atlasCards(anac, links) {
+  const { cards } = validatedCards(anac);
+  const disputed = new Set(links.rows.filter(r => r.status === "conflict").map(r => r.cig));
+  return [...cards].map(([cig, card]) => {
+    const blocked = !card || disputed.has(cig);
+    return {
+      cig,
+      status: blocked ? "conflict" : card.cups.length ? "linked" : "no-cup",
+      cups: blocked ? [] : card.cups,
+      acquiredAt: card?.acquiredAt,
+      source: endpoint + cig,
+    };
+  });
+}
+
+export function buildArchiveLinks(albo, anac, pnrr, manifest) {
+  const { observedAt } = requireSafeRegister(albo);
+  const proofs = reviewedCigs(albo, manifest);
+  const records = albo.records.map(r => proofs.has(r.number) ? { ...r, cig: proofs.get(r.number).cig } : r);
+  const { projects, byNumber } = projectsOf(pnrr);
+  const { cards, dates, details } = validatedCards(anac);
   // Se due pubblicazioni dello stesso CIG riportano indicazioni discordanti,
   // sospendere l'intero arco CIG → CUP, anche nella navigazione inversa.
   const disputed = new Set();

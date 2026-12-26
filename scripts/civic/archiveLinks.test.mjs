@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { mergeRegister } from "../albo-registro.mjs";
-import { buildArchiveLinks, readArchiveLinks } from "./archiveLinks.mjs";
+import { atlasCards, buildArchiveLinks, readArchiveLinks } from "./archiveLinks.mjs";
 
 const date = "2026-12-24T11:00:00.000Z";
 const first = "2026-12-12T03:12:34.000Z";
@@ -217,4 +217,21 @@ test("i documenti distinti conservano le proprie date anche quando il CIG coinci
   assert.equal(index.coverage.conflicts, 1);
   assert.equal(index.coverage.withoutCup, 1);
   assert.equal(index.byCup[cup], undefined);
+});
+
+test("il grafo esteso sospende schede discordanti, annullate, duplicate o con CUP malformato", () => {
+  const links = { rows: [] };
+  assert.deepEqual(atlasCards(anac(card), links)[0].cups, [cup]);
+  assert.equal(atlasCards(anac({ cig, acquiredAt: first }), links)[0].status, "no-cup");
+  for (const cards of [
+    anac(card, card),
+    anac({ ...card, cancelled: true }),
+    anac({ ...card, cups: [cup, "C89124000710004"] }),
+  ]) {
+    const rejected = atlasCards(cards, links)[0];
+    assert.equal(rejected.status, "conflict");
+    assert.deepEqual(rejected.cups, []);
+  }
+  links.rows.push({ cig, status: "conflict" });
+  assert.equal(atlasCards(anac(card), links)[0].status, "conflict");
 });

@@ -9,10 +9,10 @@
 
 <https://lamezia-trasparente.pages.dev/semantic/shapes.ttl>
   a lt:ValidationShapeGraph ;
-  dct:identifier "lt-semantic-shapes-1.5.0" ;
+  dct:identifier "lt-semantic-shapes-1.6.0" ;
   dct:title "LameziaTrasparente semantic validation shapes"@en ,
     "Shape di validazione semantica di LameziaTrasparente"@it ;
-  owl:versionInfo "1.5.0" .
+  owl:versionInfo "1.6.0" .
 
 lt:SemanticProfileShape
   a sh:NodeShape ;
@@ -325,6 +325,11 @@ lt:InstitutionalSessionModelShape a sh:NodeShape ;
   sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
   sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
 
+lt:SessionItemModelShape a sh:NodeShape ;
+  sh:targetClass lt:SessionItem ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
 lt:ProcurementProcedureModelShape a sh:NodeShape ;
   sh:targetClass lt:ProcurementProcedure ;
   sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
@@ -399,6 +404,11 @@ lt:PublicCallModelShape a sh:NodeShape ;
 
 lt:CivicProposalModelShape a sh:NodeShape ;
   sh:targetClass lt:CivicProposal ;
+  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+lt:ProposalThreadModelShape a sh:NodeShape ;
+  sh:targetClass lt:ProposalThread ;
   sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
   sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
 

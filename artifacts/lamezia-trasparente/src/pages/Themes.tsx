@@ -27,6 +27,7 @@ import {
   geoMode,
   identity,
   linkedRecords,
+  recordLinks,
   placeIdsForRecord,
   useCivicAtlas,
   type CivicIndex,
@@ -193,11 +194,13 @@ function Entry({
   row,
   change,
   focus,
+  connection,
 }: {
   index: CivicIndex;
   row: CivicRecord;
   change: Change;
   focus: boolean;
+  connection?: string;
 }) {
   const connected = linkedRecords(index.records, row.id).length - 1;
   return (
@@ -211,6 +214,7 @@ function Entry({
           )}
         </span>
         <span>{civicKinds[row.kind]}</span>
+        {connection && <strong>{connection}</strong>}
         <span className="ct-phase" data-phase={row.phase}>
           {civicPhases[row.phase]}
         </span>
@@ -399,6 +403,10 @@ function Explorer({
   const type = query.get("tipo") ?? "";
   const q = query.get("q") ?? "";
   const selected = index.records.find((r) => identity(r).includes(ref));
+  const links = useMemo(
+    () => (ref ? recordLinks(index.records, ref) : null),
+    [index.records, ref],
+  );
   const change: Change = (key, value) => {
     const params = new URLSearchParams(query);
     params.delete("pagina");
@@ -579,7 +587,9 @@ function Explorer({
               <X size={15} aria-label="Rimuovi periodo" />
             </button>
           )}
-          <Link href="/temi" state={{ ltAtlas: readJourney() }}>Azzera filtri</Link>
+          <Link href="/temi" state={{ ltAtlas: readJourney() }}>
+            Azzera filtri
+          </Link>
         </div>
       )}
       <div className="ct-summary">
@@ -719,6 +729,10 @@ function Explorer({
         <a href={atlasUrl + "ld"} download>
           <Download size={15} aria-hidden /> Grafo JSON-LD
         </a>
+        <a href="/semantic/#relazioni">Esplora i collegamenti</a>
+        <a href={atlasUrl.replace(/\.json$/, ".relazioni.json")} download>
+          <Download size={15} aria-hidden /> Copertura dei collegamenti
+        </a>
       </details>
       <div id="riferimenti" tabIndex={-1} className="ct-head">
         <h2>{selectedGroup ? memoryGroups[selectedGroup] : "Riferimenti"}</h2>
@@ -756,6 +770,7 @@ function Explorer({
           row={r}
           change={change}
           focus={r === selected}
+          connection={links?.get(r)}
         />
       ))}
       {pages > 1 && (
