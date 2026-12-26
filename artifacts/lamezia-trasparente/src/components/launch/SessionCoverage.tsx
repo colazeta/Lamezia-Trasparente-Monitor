@@ -1,4 +1,5 @@
 import { ArchivePlaces } from "@/components/ArchivePlaces";
+import { SourceLink } from "@/components/civic/SourceLink";
 import { withPublicBasePath } from "@/lib/publicBasePath";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -317,14 +318,14 @@ function PressDigest({
                   {relationship[item.relationship]}
                 </span>
               </div>
-              <a
+              <SourceLink
                 className="press-headline"
                 href={item.url}
                 target="_blank"
                 rel="noreferrer"
               >
                 {item.title} <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+              </SourceLink>
               {links[item.url]?.title === item.title &&
                 Array.isArray(links[item.url]?.places) && (
                   <small className="block mt-1">
