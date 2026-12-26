@@ -666,8 +666,8 @@ const december28CouncilContext: CouncilSessionV0ContextResearch = {
 };
 const december30CouncilContext: CouncilSessionV0ContextResearch = {
   status: "reviewed_matches",
-  checkedAt: "2026-12-26T05:34:00+01:00",
-  searchNote: "Parallel Search per discovery, poi verifica diretta di Albo, allegati e pagine originali. Ricerca sulle testate locali, Comune e pagine indicizzate YouTube/Facebook: nessun video preciso identificato in questo controllo. Le anticipazioni di stampa non attestano svolgimento o esiti.",
+  checkedAt: "2026-12-26T11:36:00+01:00",
+  searchNote: "Parallel Search per discovery, poi verifica diretta di Albo, allegati e pagine originali. Ricerca sulle testate locali, Comune e pagine indicizzate YouTube/Facebook: nessun video preciso identificato in questo controllo. Le anticipazioni di stampa non attestano svolgimento o esiti. L’articolo di LameziaInforma del 25 dicembre riguarda il campetto di via delle Nazioni, non la seduta.",
   articles: [
     {
       title: "Lamezia, ultimo Consiglio comunale dell'anno il 30 dicembre su mozioni e interrogazioni",
@@ -686,6 +686,15 @@ const december30CouncilContext: CouncilSessionV0ContextResearch = {
       relationship: "same_session",
       relevanceNote: "Il sommario pubblico identifica il Consiglio del 30 dicembre e richiama le interrogazioni su degrado e viabilità. Non è stato consultato il testo riservato e non è una prova di svolgimento.",
       reviewedAt: "2026-12-26T05:34:00+01:00"
+    },
+    {
+      title: "C’è anche un po’ di lametino all’interno delle 800 misure dirette richieste dalla maggioranza in parlamento per finanziare progetti minori",
+      url: "https://www.lameziainforma.it/politica/2026/12/25/ce-anche-un-po-di-lametino-allinterno-delle-800-misure-dirette-richieste-dalla-maggioranza-in-parlamento-per-finanziare-progetti-minori/71092/",
+      publisher: "LameziaInforma",
+      publishedAt: "2026-12-25T18:55:00+01:00",
+      relationship: "agenda_item",
+      relevanceNote: "L’articolo riguarda una proposta parlamentare di finanziamento che include il campo polivalente di via delle Nazioni, oggetto dell’interrogazione prot. n. 81741. Non riguarda la seduta e non conferma l’assegnazione o l’erogazione di fondi.",
+      reviewedAt: "2026-12-26T11:36:00+01:00"
     }
   ],
   media: []

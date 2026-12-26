@@ -770,7 +770,7 @@
   .cr-mast .lumera-art { width: 51%; mask-image: linear-gradient(90deg, transparent, black 34%); }
   .cr-mast .lumera-caption { grid-column: 1 / -1; margin-top: .42rem; }
   .cr-mast .lumera-caption p { width: fit-content; max-width: 61%; }
-  .cr-mast .lumera-cover .lumera-caption p { font-size: .76rem; text-shadow: 0 1px 3px #00232e; }
+  .cr-mast .lumera-cover .lumera-caption p { font-size: .76rem; text-shadow: 0 1px 3px var(--ramo); }
   .cr-mast .lumera-cover .lumera-caption .cr-revision { font-size: .72rem; }
   .cr-mast .cr-note { font-size: .785rem; }
   .cr-mast .cr-views { font-size: .9rem; justify-content: space-between; margin-bottom: .6rem; }

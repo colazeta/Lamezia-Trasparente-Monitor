@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from archivi import FONTI, analizza, collega, endpoint, esporta, mesi
+from archivi import FONTI, analizza, collega, endpoint, esporta, mesi, pagina_archivio
 
 OGGI = date(2026, 12, 20)
 
@@ -26,6 +26,24 @@ class Archivi(unittest.TestCase):
         self.assertIn("after=2024-12-31T23:59:59", endpoint(FONTI[0], "2025-01", 1))
         self.assertIn("before=2026-01-01T00:00:00", endpoint(FONTI[0], "2025-12", 1))
         self.assertIn("search=lamezia", endpoint(FONTI[2], "2026-02", 1))
+
+    def test_mese_aperto_city_one(self):
+        host = "cityonelamezia.it"
+        for pagina in (1, 2, 5):
+            url = pagina_archivio(host, "2026-12", pagina, OGGI)
+            self.assertIn("before=2026-12-21T00:00:00", url)
+            self.assertIn(f"page={pagina}&orderby=id&order=asc", url)
+        for h, mese in [(host, "2026-11"), (FONTI[2], "2026-12")]:
+            self.assertEqual(pagina_archivio(h, mese, 1, OGGI), endpoint(h, mese, 1))
+        self.assertEqual(pagina_archivio(host, "2026-12", 1, OGGI, osserva=print, fino=OGGI),
+                         endpoint(host, "2026-12", 1, fino=OGGI))
+
+    def test_totali_variabili_restano_parziali_anche_con_id_univoci(self):
+        def leggi(host, mese, pagina):
+            ids = range(100) if pagina == 1 else [100, 101]
+            return dict(total=100 + pagina, pages=2, rows=[esempio(host, i) for i in ids])
+        info, righe = analizza("cityonelamezia.it", "2026-12", OGGI, leggi)
+        self.assertEqual((info["stato"], info["errori"], len(righe)), ("parziale", ["totali"], 102))
 
     def test_duplicati_fuori_periodo_e_indice_vuoto(self):
         h = FONTI[0]

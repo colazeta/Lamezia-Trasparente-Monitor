@@ -6,18 +6,18 @@ import { Cifre } from "./CronacaConfronto";
 import "./cronacaCatalogo.css";
 
 const toni: Record<string, string> = {
-  "Frodi, economia e informatica": "#216076",
-  "Rapine": "#95511c",
-  "Furti e ricettazione": "#17665b",
-  "Violenza e minacce": "#924166",
-  "Danni e incendi": "#914934",
-  "Armi, spari ed esplosioni": "#4e547e",
+  "Frodi, economia e informatica": "chart-3",
+  "Rapine": "chart-5",
+  "Furti e ricettazione": "success",
+  "Violenza e minacce": "destructive",
+  "Danni e incendi": "chart-2",
+  "Armi, spari ed esplosioni": "chart-4",
 };
+const palette = ["chart-1", "chart-4", "success", "brand"];
 
 export function coloreFamiglia(famiglia: string) {
-  const palette = ["#3c655b", "#714878", "#516126", "#376183"];
-  const tono = toni[famiglia] ?? palette[famiglie.indexOf(famiglia) % palette.length] ?? "#216076";
-  return `color-mix(in srgb, ${tono} var(--cr-tone, 82%), hsl(var(--foreground)))`;
+  const tono = toni[famiglia] ?? palette[famiglie.indexOf(famiglia) % palette.length] ?? "primary";
+  return `color-mix(in srgb, hsl(var(--${tono})) var(--cr-tone, 60%), hsl(var(--foreground)))`;
 }
 
 const normalizza = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[’']/g, " ");
