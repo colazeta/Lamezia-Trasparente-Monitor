@@ -210,12 +210,12 @@ describe("Monitoraggio (public list)", () => {
       mode.mockRestore();
     }
   });
-  it("keeps all seven paths and the twelve destinations reachable without expanding panels", () => {
+  it("keeps all seven paths and the thirteen destinations reachable without expanding panels", () => {
     renderWithProviders(<Monitoraggio />);
     const paths = within(screen.getByRole("navigation", { name: "Scegli una domanda" }));
     expect(paths.getAllByRole("listitem")).toHaveLength(7);
     expect(paths.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      "/presidi", "/presidi?vista=casi&stato=da_verificare", "/criticita-pubbliche",
+      "/presidi", "/piao", "/presidi?vista=casi&stato=da_verificare", "/criticita-pubbliche",
       "/promessometro", "/delibere", "/albo/", "/contratti", "/incarichimetro",
       "/pnrr", "/legalita", "/beni-confiscati", "/accesso-civico",
     ]);

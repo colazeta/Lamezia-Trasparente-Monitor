@@ -57,6 +57,7 @@ test("refresh proposes a branch and dispatches checks without changing protected
 });
 
 for (const [kind, basename] of [
+  ["atlante", "rifiuti.json"],
   ["climate", "lameziaClimateDaily.json"],
   ["pnrr", "lameziaPnrrProjects.json"],
 ]) {
@@ -67,7 +68,7 @@ test(`${kind} recovers only an exact orphan and preserves a fresh snapshot`, () 
     const git=(...args)=>execFileSync("git",args,{cwd,encoding:"utf8",stdio:"pipe"}).trim();
     git("init","--bare",path.join(root,"remote.git"));git("init","-b","main");
     git("config","user.name","Test");git("config","user.email","test@example.invalid");
-    const snapshot=`artifacts/lamezia-trasparente/src/data/generated/${basename}`;
+    const snapshot=kind==="atlante" ? `artifacts/lamezia-trasparente/src/components/atlas/changes/${basename}` : `artifacts/lamezia-trasparente/src/data/generated/${basename}`;
     mkdirSync(path.dirname(path.join(cwd,snapshot)),{recursive:true});writeFileSync(path.join(cwd,snapshot),"{}\n");
     git("add",".");git("commit","-m","baseline");git("remote","add","origin",path.join(root,"remote.git"));git("push","origin","main");
     const base=git("rev-parse","HEAD"),summary=path.join(root,"summary");

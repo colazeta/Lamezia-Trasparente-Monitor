@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, render, screen, fireEvent } from "@testing-library/react";
+import { cronologie } from "./cronologie";
 import {
   ReportLocali,
   SchedaLocale,
@@ -99,4 +100,12 @@ it("ignora codici interni ambigui e riferimenti esterni arbitrari", () => {
   render(<SchedaLocale />);
   expect(screen.getByDisplayValue("Nuova osservazione")).toBeTruthy();
   expect((screen.getByLabelText(/Luogo, servizio/) as HTMLInputElement).value).toBe("");
+});
+
+it("conserva il metodo di ogni cronologia nel testo scaricato", () => {
+  expect(cronologie.length).toBeGreaterThan(0);
+  for (const { id, verifica } of cronologie) {
+    const testo = testoLocale(id, "", "", "", "");
+    expect(testo.split("Appunti personali da verificare")[0]).toContain(verifica.metodo);
+  }
 });

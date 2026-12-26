@@ -402,9 +402,7 @@ export function AtlanteTerritoriale({
                       (f) => getSectionId(f) === id,
                     );
                     setFocusRequest(requested ? { ...requested } : null);
-                    document
-                      .getElementById("atlante-mappa")
-                      ?.scrollIntoView?.({ block: "start" });
+                    jumpToAtlasPart("atlante-mappa");
                   }}
                 />
                 <CoverageStrip
@@ -1292,6 +1290,9 @@ function MapExplorer({
                 </Link>
                 <Link href="/atlante-territoriale?tema=casa">
                   <House /> Abitazioni e affitti <ArrowUpRight />
+                </Link>
+                <Link href="/atlante-territoriale?tema=ambiente">
+                  <Trees /> Osservatorio ambientale <ArrowUpRight />
                 </Link>
                 <Link href="/atlante-territoriale?tema=incidenti">
                   <CarFront /> Sicurezza stradale <ArrowUpRight />

@@ -39,7 +39,7 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
         `barre ${LAMEZIA_AIR_TRAFFIC_LATEST_YEAR} · linea ${previousYear}`,
       ),
     ).toBeInTheDocument();
-    expect(chart.querySelectorAll("circle")).toHaveLength(10);
+    expect(chart.querySelectorAll("circle")).toHaveLength(11);
     expect(
       within(chart).getByRole("group", {
         name: /ottobre 2026: 316\.447 passeggeri; 268\.676 nello stesso mese dell'anno precedente; variazione \+17,8%/i,
@@ -52,7 +52,7 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
     );
     fireEvent.click(screen.getByText("Dettagli del dataset"));
     expect(
-      screen.getByText(/ottobre 2026 · \+17,8% sullo stesso mese del 2025/i),
+      screen.getByText(/novembre 2026 · \+25,4% sullo stesso mese del 2025/i),
     ).toBeInTheDocument();
     expect(screen.getAllByText(/sullo stesso periodo del 2025/i)).toHaveLength(
       3,
@@ -75,11 +75,11 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
       screen.queryByRole("img", { name: /Grafico del traffico/i }),
     ).not.toBeInTheDocument();
     const rows = within(table).getAllByRole("row");
-    expect(rows).toHaveLength(11);
-    expect(rows[1]).toHaveTextContent(/ott.*316\.447.*\+17,8%/i);
+    expect(rows).toHaveLength(12);
+    expect(rows[1]).toHaveTextContent(/nov.*236\.384.*\+25,4%/i);
     expect(rows[1].querySelector("time")).toHaveAttribute(
       "datetime",
-      "2026-10",
+      "2026-11",
     );
     const period = screen.getByRole("region", {
       name: "Ultimo mese dell’anno selezionato",
@@ -87,11 +87,11 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
     expect(period).toHaveAccessibleDescription("Dati mensili Assaeroporti");
     expect(within(period).getByText("Dati mensili Assaeroporti")).toBeVisible();
     const passengers = within(period).getByText("Passeggeri totali");
-    expect(passengers.nextElementSibling).toHaveTextContent("316.447");
+    expect(passengers.nextElementSibling).toHaveTextContent("236.384");
     const movements = within(period).getByText("Movimenti totali");
-    expect(movements.nextElementSibling).toHaveTextContent(/^2[.]?362$/);
+    expect(movements.nextElementSibling).toHaveTextContent(/^1[.]?886$/);
     expect(within(period).queryByText("316.397")).not.toBeInTheDocument();
-    expect(within(period).getByText("141,576")).toBeInTheDocument();
+    expect(within(period).getByText("134,772")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Grafico" }));
     expect(screen.getByRole("button", { name: "Grafico" })).toHaveAttribute(
@@ -108,7 +108,7 @@ describe("AirTrafficDatasetCard year-over-year comparison", () => {
     expect(
       screen.getByRole("img", { name: /Grafico del traffico/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Dati fino a")).toHaveTextContent("ottobre 2026");
+    expect(screen.getByText("Dati fino a")).toHaveTextContent("novembre 2026");
     expect(period).toHaveAccessibleDescription("Dati mensili Assaeroporti");
     expect(within(period).getByText("Dati mensili Assaeroporti")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Tabella" }));

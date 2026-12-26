@@ -15,7 +15,7 @@ delivery_note=""
 
 for snapshot_path in "$@"; do
   case "$kind:$snapshot_path" in
-    atlante:artifacts/lamezia-trasparente/src/components/atlas/changes/rifiuti.json|atlante:artifacts/lamezia-trasparente/src/components/atlas/changes/scuole.json|atlante:artifacts/lamezia-trasparente/src/components/atlas/changes/archeologia.json) ;;
+    atlante:artifacts/lamezia-trasparente/src/components/atlas/changes/barriere.json|atlante:artifacts/lamezia-trasparente/src/components/atlas/changes/rifiuti.json|atlante:artifacts/lamezia-trasparente/src/components/atlas/changes/scuole.json|atlante:artifacts/lamezia-trasparente/src/components/atlas/changes/archeologia.json) ;;
     jcitygov:data/public/albo/jcitygov-current.json) ;;
     jcitygov-delibere:data/public/albo/delibere-jcitygov.json) ;;
     jcitygov-registro:data/public/albo/registro.json) ;;

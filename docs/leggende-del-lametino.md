@@ -32,3 +32,12 @@ Conservare nel testo l’attribuzione delle ipotesi e distinguere i riscontri st
 Il pulsante «Inizia il viaggio» apre la prima voce della raccolta. In story scrivere il racconto in paragrafi, lasciando tempo alla scena iniziale, alle azioni e al finale. Far emergere il luogo attraverso elementi riconoscibili. Tenere distinti messa in scena redazionale, tradizione riferita e ricostruzioni degli studiosi. Evitare di inventare testimonianze, citazioni, toponimi, riti o varianti. Le immagini sensoriali sono scelte di scrittura. Il contesto offre invece un approfondimento documentato.
 
 In onward registrare l’ID della voce successiva e una breve frase di passaggio. Per inserire un racconto nel percorso aggiornare anche il raccordo precedente. L’ultima voce riporta alla prima. La ricerca comprende il racconto e il contesto, escludendo il raccordo che anticipa un’altra storia. Con una selezione per zona o parola, il lettore resta nella selezione e il raccordo compare solo se la destinazione coincide.
+
+## Il percorso del 26 dicembre 2026
+
+Dieci tappe. La Veterana entra fra il Canne e Ingrid, la testimonianza di Kircher fra Lamo e Porto Salvo. I due racconti riusano le aree della carta e l’illustrazione panoramica. I rimandi a Tracce partono dalle schede della chiesa e dell’abbazia. Il campo facoltativo word collega una storia alla grafia riportata nel Vocabolario. La pagina della parola ricava il ritorno dalla stessa relazione.
+
+- [FAI, I Luoghi del Cuore](https://fondoambiente.it/luoghi/chiesa-della-veterana/1000?ldc=) riporta il sogno. La data è interna alla leggenda. Per l’uso pasquale si segue [Meraviglie di Calabria](https://www.meravigliedicalabria.it/museo-diocesano-di-lamezia-terme-storie-di-memoria-e-bellezza/). Non si identificano le lamine esposte con i sigilli originari.
+- Il [passo di Kircher](https://bgo.ogs.it/sites/default/files/pdf/bgo00500_Galli.pdf#page=4) è letto nella traduzione inglese riportata da Galli, Muto e Peronace. La distinzione fra le scosse del 27 e del 28 marzo segue gli autori. Il racconto di viaggio non autorizza a disegnare un lago sulla carta. Il [Museo archeologico](https://www.comune.lamezia-terme.cz.it/it/page/museo-archeologico-lametino) documenta i reperti dell’abbazia.
+
+Fonti pubbliche ricontrollate per questa revisione. Aggiornamento editoriale con riscritture originali secondo i criteri sopra indicati.

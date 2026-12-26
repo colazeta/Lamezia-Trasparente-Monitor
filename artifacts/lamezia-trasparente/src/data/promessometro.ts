@@ -85,7 +85,10 @@ export interface PromiseActLink {
   evidenceStage?: EvidenceStage;
   promiseId: string;
   actType: ActType;
+  /** Albo, oppure CIG quando `actType` è "contratto". */
   internalId?: string;
+  /** Atto verificato e poi uscito dall’Albo: resta il numero del registro. */
+  fuoriAlbo?: boolean;
   externalUrl?: string;
   title: string;
   date: string;

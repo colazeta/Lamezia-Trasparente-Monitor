@@ -17,6 +17,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 from bs4 import BeautifulSoup
+import edifici_mim
 from pyproj import Transformer
 from shapely import make_valid, set_precision, transform
 from shapely.geometry import shape, mapping
@@ -32,6 +33,7 @@ QUERY = "/query?geometry=16.20,38.84,16.38,39.04&geometryType=esriGeometryEnvelo
 WFS = "https://gna.cultura.gov.it/ogc/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=ms:MOSI_"
 TYPES = ["multipoint", "multilinea", "multipolygon"]
 URL = {
+    **edifici_mim.URL,
     "ru": "https://www.catasto-rifiuti.isprambiente.it/index.php?aa=2024&nomecom=Lamezia+Terme&nomeprov=Catanzaro&nomereg=Calabria&pg=detComune&providb=079&regid=18079160&regidb=18",
     "cg": "https://www.catasto-rifiuti.isprambiente.it/index.php?aa=2025&comune=18079160&comuned=Lamezia+Terme&nomeprov=Catanzaro&p=1&pg=detcosticomuneproc&prov=079&reg1=Calabria&regid=18&regid2=18",
     "quake": "https://emidius.mi.ingv.it/CPTI15-DBMI15/query_eq/eq_info/16380327_1505_000_info.htm",
@@ -281,6 +283,7 @@ BUILD = {
     "rifiuti": waste,
     "pendolari": jobs,
     "scuole": schools,
+    "barriere": edifici_mim.build,
     "sisma": quakes,
     "archeologia": archaeology,
     "balneazione": bathing,
@@ -324,6 +327,8 @@ def validate(key, data, previous=None):
             not previous or len(data["rows"]) >= len(previous["rows"]),
             "calo di copertura da verificare",
         )
+    elif key == "barriere":
+        edifici_mim.validate(data)
     elif key == "sisma":
         require(len(data) == len({r["id"] for r in data}) == 4, "località")
     elif key == "archeologia":

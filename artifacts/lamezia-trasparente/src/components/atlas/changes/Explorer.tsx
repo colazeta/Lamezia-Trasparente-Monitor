@@ -18,6 +18,7 @@ import olives from "./oliveti.json";
 import earthquake from "./sisma.json";
 import commuting from "./pendolari.json";
 import schools from "./scuole.json";
+import barriers from "./barriere.json";
 import waste from "./rifiuti.json";
 import bathing from "./balneazione.json";
 import archaeology from "./archeologia.json";
@@ -431,6 +432,52 @@ function Work() {
     </>
   );
 }
+type Facilities = {
+  year: string;
+  buildings: number;
+  yes: number;
+  no: number;
+  unknown: number;
+  missing: number;
+  conflicting: number;
+};
+function FacilitiesPanel({ data }: { data: Facilities | null }) {
+  if (!data)
+    return (
+      <p>
+        Le schede ministeriali sulle barriere sono da verificare. L’indirizzo da
+        solo non certifica l’accessibilità.
+      </p>
+    );
+  return (
+    <>
+      <p>
+        {data.year.slice(0, 4)}/{data.year.slice(4)} · {data.buildings} edifici.
+        Gli accorgimenti dichiarati non certificano la piena accessibilità.
+      </p>
+      <Chart
+        labels={["Accorgimenti per le barriere", "Edifici"]}
+        rows={[
+          ["Presenti", data.yes],
+          ["Assenti", data.no],
+          ["Non definiti", data.unknown],
+          ["Scheda mancante", data.missing],
+          ["Risposte discordanti", data.conflicting],
+        ]}
+      />
+      <a
+        className="text-sm underline"
+        download="lamezia-edifici.json"
+        href={
+          "data:application/json;charset=utf-8," +
+          encodeURIComponent(JSON.stringify(barriers))
+        }
+      >
+        MIM · Dati e fonti degli edifici · JSON
+      </a>
+    </>
+  );
+}
 function Schools() {
   const [q, set] = useState("");
   const rows = schools.data.rows.filter((r) =>
@@ -468,10 +515,7 @@ function Schools() {
         <p>Nessuna corrispondenza.</p>
       )}
       <h3>Accessibilità degli edifici</h3>
-      <p>
-        Il collegamento alle schede ministeriali sulle barriere è da verificare.
-        L’indirizzo da solo non certifica l’accessibilità.
-      </p>
+      <FacilitiesPanel data={barriers.data} />
       <Sources
         snapshot={schools}
         links={[

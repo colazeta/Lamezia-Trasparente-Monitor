@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import atlante_fonti as atlas
+import edifici_mim as mim
 
 
 class AtlasTest(unittest.TestCase):
@@ -15,6 +16,11 @@ class AtlasTest(unittest.TestCase):
         for key in atlas.BUILD:
             document = self.read(key)
             self.assertEqual(document["code"], "079160")
+            if key == "barriere" and document["data"] is None:
+                self.assertEqual(document["sources"], [])
+                self.assertIsNone(document["acquired"])
+                continue
+            self.assertTrue(document["sources"])
             for source in document["sources"]:
                 self.assertIn(source["url"], atlas.URL.values())
                 self.assertRegex(source["sha256"], "^[a-f0-9]{64}$")
@@ -56,3 +62,46 @@ class AtlasTest(unittest.TestCase):
     def test_archive_has_no_site_geometry(self):
         for r in self.read("archeologia")["data"]:
             self.assertEqual(set(r), {"category", "count"})
+
+    def test_building_not_school(self):
+        buildings = (
+            "AnnoScolastico;CodiceEdificio;CodiceComune;DescrizioneComune\n"
+            + "".join(
+                f"202425;{key};M208;Lamezia Terme\n"
+                for key in ["01", "01", "02", "03", "04", "05"]
+            )
+        )
+        access = (
+            "AnnoScolastico;CodiceEdificio;"
+            + mim.FIELD
+            + "\n"
+            + "".join(
+                f"202425;{key};{value}\n"
+                for key, value in [
+                    ("01", "SI"),
+                    ("01", "SI"),
+                    ("02", "NO"),
+                    ("03", "NON DEFINITO"),
+                    ("04", "SI"),
+                    ("04", "NO"),
+                    ("07", "SI"),
+                ]
+            )
+        )
+        data = mim.join(buildings.encode(), access.encode())
+        self.assertEqual(
+            data,
+            dict(
+                year="202425",
+                buildings=5,
+                yes=1,
+                no=1,
+                unknown=1,
+                missing=1,
+                conflicting=1,
+            ),
+        )
+        with self.assertRaises(ValueError):
+            mim.join(buildings.encode(), access.replace("202425", "202324").encode())
+        with self.assertRaises(ValueError):
+            mim.validate(data)
