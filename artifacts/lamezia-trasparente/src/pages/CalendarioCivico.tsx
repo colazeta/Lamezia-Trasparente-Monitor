@@ -140,6 +140,7 @@ export function CalendarioCivico() {
             Calendario civico <em>lametino</em>
           </h1>
           <div className="memory-links">
+            <Link href="/lamezia-nel-tempo">Lamezia nel tempo →</Link>
             <button
               className="memory-today-button"
               type="button"
