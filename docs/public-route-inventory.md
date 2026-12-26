@@ -24,50 +24,7 @@ Restano escluse:
 
 ## Route incluse nella sitemap statica
 
-Le route incluse sono mantenute in `PUBLIC_INDEXABLE_ROUTES` e verificate dal test `public-routes-sitemap.test.ts`:
-
-- `/`
-- `/domande`
-- `/temi`
-- `/contratti`
-- `/incarichimetro`
-- `/albo`
-- `/avvisi`
-- `/atti-fondamentali`
-- `/regolamenti`
-- `/beni-confiscati`
-- `/accesso-civico`
-- `/monitoraggio`
-- `/promessometro`
-- `/proposte-civiche`
-- `/legalita/trame-festival`
-- `/legalita`
-- `/delibere`
-- `/convocazioni`
-- `/convocazioni/demo-consiglio-comunale-v0`
-- `/organi`
-- `/amministratori`
-- `/macchina-comunale`
-- `/pnrr`
-- `/opendata`
-- `/feeds`
-- `/sviluppatori`
-- `/performance`
-- `/pareri`
-- `/criticita-pubbliche`
-- `/segnalazioni`
-- `/statistiche`
-- `/atlante-territoriale`
-- `/atlante-elettorale`
-- `/fonti-dati`
-- `/stato-monitoraggio`
-- `/metodologia`
-- `/novita`
-- `/note-legali`
-- `/chi-siamo`
-- `/contatti`
-- `/iscrizioni`
-- `/guida`
+L’elenco aggiornato è in [PUBLIC_INDEXABLE_ROUTES](../artifacts/lamezia-trasparente/src/data/publicRoutes.ts) e nella [sitemap](../artifacts/lamezia-trasparente/public/sitemap.xml). Il test `public-routes-sitemap.test.ts` ne verifica ordine e corrispondenza. Il [controllo della navigazione pubblica](navigation-audit-2523.md) include anche le pagine personali e contestuali e distingue le raccolte dalle singole schede dinamiche.
 
 La route `/convocazioni/demo-consiglio-comunale-v0` resta una fixture dimostrativa per QA e lancio v0: non rappresenta una convocazione reale e non va presentata come dato civico verificato.
 

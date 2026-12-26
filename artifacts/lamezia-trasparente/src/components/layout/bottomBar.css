@@ -165,7 +165,8 @@
   align-items: center;
   gap: 0.25rem;
 }
-.civic-strip a {
+.civic-strip a,
+.civic-strip-list > span {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -196,11 +197,11 @@
 .civic-strip-list[data-after] {
   --fade-right: 1.45rem;
 }
-.civic-strip-list a {
+.civic-strip-list > :is(a, span) {
   color: hsl(var(--muted-foreground));
   border-block: 2px solid transparent;
 }
-.civic-strip-list a[aria-current] {
+.civic-strip-list > [aria-current] {
   color: hsl(var(--primary));
   font-weight: 600;
   border-bottom-color: hsl(var(--primary));

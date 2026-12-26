@@ -1,25 +1,19 @@
 # Homepage e navigazione civica
 
-Il sito è un albero: ogni sezione sta in un solo ramo e ogni ramo ha la sua schermata.
+Le cinque destinazioni primarie sono le stesse sul telefono e sul computer. Partecipa e la ricerca restano nella testata.
 
-## I rami
-
-| Ramo | Schermata | Sezioni |
+| Destinazione | Indirizzo | Contenuto |
 | --- | --- | --- |
-| Oggi | `/` | Vivere Lamezia; Avvisi; Che tempo fa di solito |
-| Decisioni | `/esplora/decisioni` | Sedute; Delibere; Albo Pretorio; Regolamenti |
-| Spesa | `/esplora/spesa` | Contratti; PNRR; Fornitori e incarichi |
-| Chi governa | `/esplora/chi-governa` | Organi; Amministratori; Programma del sindaco; Personale e assunzioni; Risultati del Comune |
-| Mappe | `/esplora/mappe` | Territorio; Abitare; Mobilità; In bici; Incidenti; Notte; Temi; Elezioni |
-| Tradizioni | `/esplora/tradizioni` | Natale; Vocabolario; Grammatica; Poesie; Leggende; Sapori; Tracce; Calendario civico; Preferiti |
-| Legalità | `/esplora/legalita` | Guida alle verifiche; Cronaca; Beni confiscati; Presìdi comunali |
-| Dati | `/esplora/dati` | Open data; Fonti; Stato delle fonti; Metodologia; Feed; API |
-| Partecipa | `/esplora/partecipa` | Prepara una segnalazione; Chiedi un documento; Leggi le proposte; Monitor civico; Che cosa funziona altrove |
-| Il progetto | `/esplora/progetto` | Mappa del sito; Chi siamo; Contatti; Note legali; Novità |
+| Oggi | `/` | Vita cittadina, avvisi e stagioni |
+| Atlante | `/esplora/mappe` | Mappe e percorsi tematici |
+| Archivio | `/esplora` | Decisioni, Spesa, Chi governa, Tradizioni e Legalità |
+| Osservatorio | `/esplora/osservatorio` | Ricerche, Monitor civico, programma del sindaco, risultati, incarichi e PIAO |
+| Dati | `/opendata` | Catalogo e pacchetti di ricerca. La guida in `/esplora/dati` raccoglie fonti, metodi, feed e API |
 
-L’albero è scritto una volta sola, in `src/components/layout/branches.ts`. Da lì leggono la barra, Esplora, le pagine dei rami, la fila delle sezioni vicine e la mappa del sito.
+Le sezioni sono definite in [branches.ts](../artifacts/lamezia-trasparente/src/components/layout/branches.ts). La barra, le raccolte, le pagine vicine e la mappa del sito leggono quel registro. La selezione delle cinque destinazioni è in [navState.ts](../artifacts/lamezia-trasparente/src/components/layout/navState.ts).
 
-- Sul telefono la barra in basso ha tre voci: Oggi, + (Partecipa) ed Esplora. Sul computer le stesse tre voci stanno in alto.
+- I segnalibri dell’Archivio con `?raccolta=mappe`, `?raccolta=dati` e `?raccolta=osservatorio` aprono la rispettiva destinazione, mantenendo gli altri parametri e l’ancora.
+- Il [controllo dei percorsi](navigation-audit-2523.md) verifica la copertura del menu, della ricerca e degli accessi contestuali.
 - Nella pagina di una sezione la fila sotto la testata riporta al ramo e alle sezioni vicine. Gli atlanti a tutto schermo e le schede di dettaglio non la mostrano.
 - I colori dei rami stanno in `branches.css`, con l’attributo `data-ramo`.
 

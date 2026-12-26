@@ -120,7 +120,7 @@ export function GenericDatasetDetail({
               {distributions.length === 1
                 ? "File utilizzato per la visualizzazione."
                 : hasMap
-                  ? "Scegli il registro o il file geografico per le mappe."
+                  ? "Usa il GeoJSON per le mappe oppure scarica le tabelle e il pacchetto di ricerca."
                   : "Il registro JSON contiene le schede disponibili. Il file geografico documenta i limiti della localizzazione."}
             </p>
           </div>
