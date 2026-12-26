@@ -44,7 +44,9 @@ class Gate(unittest.TestCase):
             i = int(path.split("/")[-2])
             self.approved.append(i)
             run = self.runs[i]
-            run["conclusion"] = "success" if run["path"] in checks.EXTRA else None
+            run["conclusion"] = "success"
+        elif "/compare/" in path:
+            return {"behind_by": 0}
         elif path.endswith("/files"):
             return self.files
         elif "/actions/" in path:
@@ -108,3 +110,40 @@ class Gate(unittest.TestCase):
         self.runs[0]["conclusion"] = "failure"
         with self.assertRaises(RuntimeError):
             self.execute()
+
+    def test_primary_checks_are_awaited(self):
+        for run in self.runs:
+            if run["path"] not in checks.EXTRA:
+                run["conclusion"] = None
+        with (
+            self.assertRaises(TimeoutError),
+            patch.object(checks.subprocess, "run") as call,
+            patch.object(checks, "api", self.fixture),
+            patch.object(checks.time, "sleep"),
+        ):
+            checks.gate(self.repo, "20", self.sha)
+        call.assert_not_called()
+
+    def test_unannounced_main_advance_restarts_checks_on_new_head(self):
+        fresh = "b" * 40
+        old = {**self.pr, "auto_merge": {"enabled_by": {"login": checks.BOT}}}
+        new = {**self.pr, "head": {**self.pr["head"], "sha": fresh}}
+        with (
+            patch.object(checks, "api", side_effect=[{"behind_by": 1}, old, old, new]),
+            patch.object(checks.time, "sleep"),
+            patch.object(checks.subprocess, "run") as call,
+        ):
+            self.assertTrue(checks.resync(self.repo, "20", self.sha))
+        commands = [c.args[0] for c in call.call_args_list]
+        self.assertIn("--disable-auto", commands[0])
+        self.assertIn("expected_head_sha=" + self.sha, commands[1])
+        self.assertIn("pr_head=" + fresh, commands[2])
+        self.assertNotIn("--auto", sum(commands, []))
+
+    def test_concurrent_update_does_not_modify_a_different_head(self):
+        with (
+            patch.object(checks, "api", side_effect=[{"behind_by": 1}, self.pr]),
+            patch.object(checks.subprocess, "run") as call,
+        ):
+            self.assertTrue(checks.resync(self.repo, "20", "b" * 40))
+        call.assert_not_called()
