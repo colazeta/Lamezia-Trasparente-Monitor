@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { generate } from "./generate-research-exports.mjs";
+import { checkBuild, generate } from "./generate-research-exports.mjs";
 
 const app = fileURLToPath(new URL("../", import.meta.url));
 const input = "src/data/lamezia-arrivi-pernottamenti-2025.csv";
@@ -84,4 +84,18 @@ test("Reject a duplicate month, wrong licence or missing values before publicati
   writeFileSync(join(dir, reference), JSON.stringify(data));
   assert.throws(() => generate(dir), /Conteggio/);
   assert.throws(() => read(join(dir, "public/ricerca/manifest.json")), { code: "ENOENT" });
+});
+
+test("Reject a missing or substituted distribution in the static build", (t) => {
+  const dir = fixture(t);
+  generate(dir);
+  const output = join(dir, "dist/public");
+  cpSync(join(dir, "public"), output, { recursive: true });
+  checkBuild(dir);
+  const { datasets } = JSON.parse(read(join(output, "ricerca/manifest.json")));
+  const zip = join(output, datasets[0].zip);
+  writeFileSync(zip, "<html>Fallback</html>");
+  assert.throws(() => checkBuild(dir), assert.AssertionError);
+  rmSync(zip);
+  assert.throws(() => checkBuild(dir), { code: "ENOENT" });
 });

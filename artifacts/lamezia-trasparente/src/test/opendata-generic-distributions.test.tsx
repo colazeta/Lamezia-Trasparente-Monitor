@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Opendata } from "../pages/Opendata";
 
@@ -18,6 +18,16 @@ vi.mock("@workspace/api-client-react", () => ({
 }));
 
 describe("OpenData generic canonical distributions", () => {
+  // Compile the actual lazy panels outside the DOM assertion polling window.
+  // Keep the same Suspense boundary, user actions and visibility assertions.
+  beforeAll(async () => {
+    await Promise.all([
+      import("@/components/opendata/MobilityTravelInformation"),
+      import("@/components/opendata/DomesticChargingGrantNotice"),
+      import("@/components/opendata/AirportTerminalWorks"),
+    ]);
+  });
+
   afterEach(() => {
     vi.useRealTimers();
   });

@@ -9,7 +9,7 @@
     "presidi": "pnpm --filter @workspace/scripts exec node --import tsx ../artifacts/lamezia-trasparente/scripts/generate-presidi.ts",
     "ricerca": "node scripts/generate-research-exports.mjs",
     "dev": "pnpm run presidi && pnpm run atlante && pnpm run ricerca && vite --config vite.config.ts --host 0.0.0.0",
-    "build": "pnpm --filter @workspace/scripts exec node --import tsx ./check-civic-public-snapshot.mjs && pnpm run presidi && pnpm run atlante && pnpm run ricerca && vite build --config vite.config.ts --configLoader runner && node scripts/generate-public-seo-assets.mjs && pnpm --filter @workspace/scripts run audit:albo-pdfs --build && python3 ../../scripts/archivio_sedute/guard.py --build dist/public",
+    "build": "pnpm --filter @workspace/scripts exec node --import tsx ./check-civic-public-snapshot.mjs && pnpm run presidi && pnpm run atlante && pnpm run ricerca && vite build --config vite.config.ts --configLoader runner && node scripts/generate-research-exports.mjs --verify-build && node scripts/generate-public-seo-assets.mjs && pnpm --filter @workspace/scripts run audit:albo-pdfs --build && python3 ../../scripts/archivio_sedute/guard.py --build dist/public",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test scripts/check-research-exports.mjs && vitest run --configLoader runner",

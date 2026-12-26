@@ -132,6 +132,7 @@ describe("Open Data catalogue and files", () => {
   });
 
   it("computes coverage and shows zero separately from missing values in the census preview", async () => {
+    await import("@/components/opendata/GenericDatasetDetail");
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({

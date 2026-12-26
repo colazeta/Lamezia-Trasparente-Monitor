@@ -167,4 +167,22 @@ export function generate(directory = app, output = join(directory, "public/ricer
   writeFileSync(join(output, "manifest.json"), json({ schemaVersion: 1, datasets: releases.map(({ entry }) => entry) }));
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === here) generate();
+// Fail the production build on absent, truncated or substituted downloads.
+export function checkBuild(directory = app) {
+  const relative = "ricerca/manifest.json";
+  const source = join(directory, "public");
+  const dest = join(directory, "dist/public");
+  const manifest = readFileSync(join(source, relative));
+  assert.deepEqual(readFileSync(join(dest, relative)), manifest);
+  for (const dataset of JSON.parse(manifest).datasets) {
+    for (const name of ["csv", "zip", "dictionary", "quality", "metadata"]) {
+      const file = dataset[name];
+      assert.equal(hash(readFileSync(join(dest, file))), hash(readFileSync(join(source, file))), file);
+    }
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === here) {
+  if (process.argv.includes("--verify-build")) checkBuild();
+  else generate();
+}
