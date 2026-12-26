@@ -45,7 +45,9 @@ function Fondo() {
         data={confine as unknown as ComponentProps<typeof GeoJSON>["data"]}
         interactive={false}
         style={{ color: "var(--cr-map-line)", fill: false, weight: 1.6 }}
-        attribution={confine.metadata.attribution}
+        attribution={confine.metadata.attribution === "© OpenStreetMap contributors"
+          ? undefined
+          : confine.metadata.attribution}
       />}
       {confine === null && <div className="cr-map-warning">Confine temporaneamente non disponibile</div>}
     </>
