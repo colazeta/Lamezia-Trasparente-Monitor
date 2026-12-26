@@ -1,3 +1,4 @@
+import { SchedaLocale, usaSchedeLocali } from "./monitoraggio/SchedaLocale";
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
@@ -146,6 +147,10 @@ const ASSESSMENT_OPTIONS: {
 type PhaseKey = (typeof PHASES)[number]["key"];
 
 export function MonitoraggioNuovo() {
+  return usaSchedeLocali() ? <SchedaLocale /> : <MonitoraggioNuovoConnesso />;
+}
+
+function MonitoraggioNuovoConnesso() {
   const search = useSearch();
   const params = new URLSearchParams(search);
   const contractIdRaw = params.get("contractId");

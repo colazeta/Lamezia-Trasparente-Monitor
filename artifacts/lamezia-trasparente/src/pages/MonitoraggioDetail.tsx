@@ -1,3 +1,4 @@
+import { DettaglioLocale, usaSchedeLocali } from "./monitoraggio/SchedaLocale";
 import { useRoute, Link } from "wouter";
 import {
   useGetMonitoringReport,
@@ -65,6 +66,10 @@ function formatDate(value: string | null | undefined) {
 }
 
 export function MonitoraggioDetail() {
+  return usaSchedeLocali() ? <DettaglioLocale /> : <MonitoraggioDetailConnesso />;
+}
+
+function MonitoraggioDetailConnesso() {
   const [, params] = useRoute("/monitoraggio/:id");
   const id = params?.id ? Number(params.id) : NaN;
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { usaSchedeLocali } from "./SchedaLocale";
 import { Link } from "wouter";
 import {
   ArrowDownToLine,
@@ -282,6 +283,14 @@ export function Dettaglio({
           </Link>
         )}
         <Copia link testo={() => assoluto("/monitoraggio?fascicolo=" + encodeURIComponent(f.id))} />
+        {usaSchedeLocali() && f.verifiche.some((v) => v.codice === "cronologie") && (
+          <Link
+            className="mc-more"
+            href={"/monitoraggio/nuovo?fascicolo=" + encodeURIComponent(f.id)}
+          >
+            Aggiungi appunti
+          </Link>
+        )}
         <button type="button" onClick={scarica}>
           <ArrowDownToLine size={16} aria-hidden />
           Scarica
