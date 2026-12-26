@@ -90,7 +90,22 @@ function Reading({ poem }: { poem: Poem }) {
             </a>
           )}
         </div>
-        <a className="po-credit inline-flex min-h-11 items-center underline" href="/vocabolario/?vista=testi&genere=Proverbio">
+        {!!poem.comparisons?.length && (
+          <details>
+            <summary className="po-label cursor-pointer">Per confronto</summary>
+            <div className="po-words">
+              {poem.comparisons.map((id) => {
+                const word = wordById.get(id)!;
+                return (
+                  <a key={id} href={"/vocabolario/?voce=" + encodeURIComponent(id)}>
+                    <b>{word.lemma}</b> {word.italian}
+                  </a>
+                );
+              })}
+            </div>
+          </details>
+        )}
+        <a className="po-credit inline-flex min-h-11 items-center underline" href="/vocabolario/?vista=proverbi">
           Proverbi del Lametino
         </a>
       </section>
