@@ -128,7 +128,7 @@ it("shows the two documented Council notices on the homepage with separate conte
   expect(screen.getByText("Fonti collegate · 4 articoli · 0 video").closest("a")).toHaveAttribute(
     "href", "/convocazioni/albo-2026-297027-consiglio-comunale-2026-12-28",
   );
-  expect(screen.getByText("Fonti collegate · 2 articoli · 0 video").closest("a")).toHaveAttribute(
+  expect(screen.getByText("Fonti collegate · 3 articoli · 0 video").closest("a")).toHaveAttribute(
     "href", "/convocazioni/albo-2026-297640-consiglio-comunale-2026-12-30",
   );
   expect(screen.queryByText(/aliquot|trasporto scolastico/i)).not.toBeInTheDocument();
