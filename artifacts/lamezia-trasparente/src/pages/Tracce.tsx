@@ -57,6 +57,12 @@ function Timeline() {
                 key={s.id}
               >
                 <h3>{s.title}</h3>
+                {s.site && (
+                  <p className="text-sm text-muted-foreground">
+                    {s.site.kind} · {s.site.dating} · {s.site.confidence}
+                    {!s.place && " · senza punto verificato"}
+                  </p>
+                )}
                 <p>{s.text}</p>
                 <p className="tr-links">
                   {s.related && <MoreLinks items={s.related} />}
