@@ -234,7 +234,13 @@ it("rende raggiungibile almeno una fonte per ogni traccia", () => {
     const card = document.getElementById(sight.id)!;
     for (const source of sight.sources) {
       expect(new URL(source.url).protocol).toBe("https:");
-      expect(card.querySelector(`a[href="${source.url}"]`)).toBeTruthy();
+      // Compare literal hrefs. Interpolating percent-encoded URLs into a CSS
+      // selector in jsdom misses valid links such as the Brébion study.
+      const matches = Array.from(card.querySelectorAll("a[href]")).filter(
+        (link) => link.getAttribute("href") === source.url,
+      );
+      expect(matches, sight.id).toHaveLength(1);
+      expect(matches[0].textContent, sight.id).toContain(source.label);
     }
   }
 });
