@@ -6,6 +6,7 @@ import castle from "@/assets/tracce/castello.webp";
 import { MapSkeleton } from "@/components/layout/LoadingSkeleton";
 import { MoreLinks } from "@/components/tracce/MoreLinks";
 import { periods, type Source } from "@/data/tracce";
+import { comparisons } from "@/lib/historyInventory";
 import { placeHref } from "@/data/tracceLuoghi";
 import "./tracce.css";
 
@@ -78,6 +79,15 @@ function Timeline() {
                     <SourceLink key={source.url} source={source} />
                   ))}
                 </p>
+                {comparisons(s.id).map(({ sight, period }) => (
+                  <a
+                    className="block border-t py-3 text-sm underline"
+                    href={"#" + sight.id}
+                    key={sight.id}
+                  >
+                    Confronta · {period.name} · {sight.title} →
+                  </a>
+                ))}
               </article>
             ))}
             {p.note && <p className="tr-note">{p.note}</p>}
