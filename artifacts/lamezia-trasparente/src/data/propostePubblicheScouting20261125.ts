@@ -92,7 +92,19 @@ const CORSI_ACQUA_EVENT = {
   "sourceUrl": "https://www.lametino.it/ultimora/lamezia-presentato-accordo-di-programma-comune-calabria-verde-per-pulizia-fiumi-e-sicurezza.html",
   "evidenceLevel": "fonte_stampa"
 } as const;
+const CORSI_ACQUA_DEC_EVENT = {
+  "id": "corsi-acqua-fella-bagni-sopralluogo-2026-12-19",
+  "date": "2026-12-19",
+  "type": "aggiornamento",
+  "title": "Lavori riferiti sui torrenti Fella e Bagni",
+  "summary": "Il gruppo consiliare Bevilacqua riferisce un sopralluogo del 19 dicembre e lavori di manutenzione sui due torrenti avviati circa due settimane prima nell'ambito del programma Comune–Calabria Verde. È una dichiarazione attribuita, senza verbali di consegna o attestazioni di completamento acquisiti; non dimostra l'attuazione complessiva della proposta o un nesso causale.",
+  "sourceLabel": "LameziaTerme.it — comunicato del gruppo consiliare Bevilacqua, 19 dicembre 2026",
+  "sourceUrl": "https://www.lameziaterme.it/lamezia-dopo-quasi-30-anni-via-manutenzione-dei-torrenti-fella-bagni/",
+  "evidenceLevel": "fonte_stampa"
+} as const;
 export function applyScoutingUpdates20261125CorsiAcqua(proposal: PublicProposal): PublicProposal {
-  if (proposal.id !== "corsi-acqua-manutenzione-cristiano-villella-2026" || proposal.events.some(event => event.id === CORSI_ACQUA_EVENT.id)) return proposal;
-  return { ...proposal, lastUpdated: proposal.lastUpdated > "2026-11-24" ? proposal.lastUpdated : "2026-11-24", periodLabel: "10 ottobre–24 novembre 2026", verificationNote: proposal.verificationNote + " Il 24 novembre la stampa documenta la conferenza di presentazione del programma Comune–Calabria Verde; il direttore riferisce lavori iniziati, senza verbali di consegna o riscontro dei singoli tratti. LameziaInforma (https://www.lameziainforma.it/politica/2026/11/24/vetrina-politica-per-il-rinnovo-dellaccordo-tra-calabria-verde-e-comune-di-lamezia-terme/70430/) riferisce fasi preliminari e durata stimata; nessuna prova di attuazione o di accoglimento causale della richiesta. Il programma non prova la copertura dell'intera rete richiesta.", events: [...proposal.events, CORSI_ACQUA_EVENT].sort((a,b) => a.date.localeCompare(b.date)) };
+  if (proposal.id !== "corsi-acqua-manutenzione-cristiano-villella-2026") return proposal;
+  const withNov: PublicProposal = proposal.events.some(event => event.id === CORSI_ACQUA_EVENT.id) ? proposal : { ...proposal, lastUpdated: proposal.lastUpdated > "2026-11-24" ? proposal.lastUpdated : "2026-11-24", periodLabel: "10 ottobre–24 novembre 2026", verificationNote: proposal.verificationNote + " Il 24 novembre la stampa documenta la conferenza di presentazione del programma Comune–Calabria Verde; il direttore riferisce lavori iniziati, senza verbali di consegna o riscontro dei singoli tratti. LameziaInforma (https://www.lameziainforma.it/politica/2026/11/24/vetrina-politica-per-il-rinnovo-dellaccordo-tra-calabria-verde-e-comune-di-lamezia-terme/70430/) riferisce fasi preliminari e durata stimata; nessuna prova di attuazione o di accoglimento causale della richiesta. Il programma non prova la copertura dell'intera rete richiesta.", events: [...proposal.events, CORSI_ACQUA_EVENT].sort((a,b) => a.date.localeCompare(b.date)) };
+  if (withNov.events.some(event => event.id === CORSI_ACQUA_DEC_EVENT.id)) return withNov;
+  return { ...withNov, lastUpdated: withNov.lastUpdated > "2026-12-19" ? withNov.lastUpdated : "2026-12-19", periodLabel: "10 ottobre–19 dicembre 2026", verificationNote: withNov.verificationNote + " Il 19 dicembre il gruppo Bevilacqua riferisce sopralluogo e lavori sui torrenti Fella e Bagni. Non acquisiti atti di consegna o completamento né prove di attuazione complessiva o di accoglimento della proposta.", events: [...withNov.events, CORSI_ACQUA_DEC_EVENT].sort((a,b) => a.date.localeCompare(b.date)) };
 }

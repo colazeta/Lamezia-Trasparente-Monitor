@@ -3565,13 +3565,15 @@
       "codici": [
         "I01"
       ],
+      "fase": "indagini",
       "evento": {
         "event_id": "01a29570-1e49-765b-9e49-1731b9865780",
         "schema_version": "1.0-draft.1",
         "record_status": "published",
         "event_form": "discrete",
         "title": "Rotto il vetro del triage al pronto soccorso",
-        "summary": "Le testate riportano che una persona ha colpito con la testa il vetro della postazione di accettazione, danneggiandolo.",
+        "summary": "Secondo le testate il vetro della postazione di accettazione è stato danneggiato. Il personale tecnico dell’ASP ha rimosso le parti danneggiate per mettere in sicurezza l’area.",
+        "procedural_summary": "La polizia ha identificato la persona coinvolta. Le fonti consultate riferiscono accertamenti.",
         "temporal": {
           "start": "2025-06-29",
           "precision": "exact_date"
@@ -3612,15 +3614,21 @@
             "source_type": "press_secondary",
             "url": "https://cityonelamezia.it/2025/06/30/lamezia-rompe-vetro-al-pronto-soccorso-identificato-e-denunciato/",
             "published_at": "2025-06-30"
+          },
+          {
+            "source_id": "01a2b0f9-f391-71bc-b931-a3f02762164e",
+            "source_type": "news_agency",
+            "url": "https://www.ansa.it/amp/calabria/notizie/2025/06/30/danneggia-a-testate-vetro-triage-pronto-soccorso-identificato_5db19374-142d-447d-abc8-759e58bde246.html",
+            "published_at": "2025-06-30"
           }
         ],
         "quality": {
-          "source_count": 3,
+          "source_count": 4,
           "has_source_conflict": false,
           "classification_pending": true,
           "privacy_review": "passed"
         },
-        "updated_at": "2026-12-20T21:51:22+00:00"
+        "updated_at": "2026-12-26T06:11:40+00:00"
       }
     },
     {

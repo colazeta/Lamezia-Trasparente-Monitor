@@ -42,6 +42,10 @@ const dayParts = new Intl.DateTimeFormat("it-IT", {
 
 const dayKey = (text: string) => text.replace(/\b0(\d)\b/g, "$1");
 
+// Only a complete date paired with a topic constrains the sitting’s date.
+// Do not let an hour or a date mentioned in an agenda stand in for that date.
+const civilDateInQuery = /\b(?:\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre) \d{4}|\d{4} \d{1,2} \d{1,2}|\d{1,2} \d{1,2} \d{4})\b/;
+
 function sessionDayKeys(value: string | null) {
   if (!value) return [];
   const date = new Date(value);
@@ -143,8 +147,11 @@ export function ReviewedSessionsArchive({
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const searchInput = useRef<HTMLInputElement>(null);
   const normalized = normalize(query);
-  const tokens = normalized.split(" ").filter(Boolean);
-  const requestedDay = dayKey(normalized);
+  const queryDate = normalized.match(civilDateInQuery)?.[0];
+  const dateWithTopic = queryDate && queryDate !== normalized ? queryDate : null;
+  const tokens = (dateWithTopic ? normalized.replace(dateWithTopic, " ") : normalized)
+    .split(" ").filter(Boolean);
+  const requestedDay = dayKey(dateWithTopic ?? normalized);
   const exact: typeof searchableRecords = [];
   const other: typeof searchableRecords = [];
   for (const entry of searchableRecords) {
@@ -156,9 +163,16 @@ export function ReviewedSessionsArchive({
     const { articles, media } = entry.record.contextResearch;
     if (content === "articoli" && !articles.length) continue;
     if (content === "video" && !media.some((item) => item.availability !== "unavailable")) continue;
-    if (entry.days.includes(requestedDay)) exact.push(entry);
-    else if (tokens.every((term) => entry.text.includes(term)))
+    const sameDay = entry.days.includes(requestedDay);
+    if (dateWithTopic) {
+      if (entry.day && sameDay && tokens.every((term) => entry.text.includes(term))) {
+        exact.push(entry);
+      }
+    } else if (sameDay) {
+      exact.push(entry);
+    } else if (tokens.every((term) => entry.text.includes(term))) {
       other.push(entry);
+    }
   }
   const allMatches = [...exact.sort(bySchedule), ...other.sort(bySchedule)];
   const undatedCount = allMatches.filter(({ day }) => !day).length;
