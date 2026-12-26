@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useListOpendataDatasets } from "@workspace/api-client-react";
 import { OPEN_DATA_DATASET_REGISTRY } from "@/data/openDataDatasetRegistry";
@@ -50,8 +50,10 @@ describe("Open Data catalogue and files", () => {
 
   it("keeps theme filters above the packages and provides a direct shortcut", async () => {
     render(<Opendata />);
+    // Wait for the actual lazy bundle before querying the entire catalogue in jsdom.
+    await act(async () => { await vi.dynamicImportSettled(); });
     const tourism = screen.getByRole("button", { name: /Turismo: 1 dataset/i });
-    const section = await screen.findByRole("region", { name: "Dati per la ricerca" }, { timeout: 5000 });
+    const section = screen.getByRole("region", { name: "Dati per la ricerca" });
     expect(screen.getByRole("link", { name: "Pacchetti di ricerca" })).toHaveAttribute("href", "#" + section.id);
     expect(tourism.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
