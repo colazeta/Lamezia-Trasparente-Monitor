@@ -23,6 +23,8 @@ import {
   type Verifica,
 } from "./fascicoli";
 import { Dettaglio } from "./Fascicolo";
+import { Incroci } from "./Incroci";
+import { cronologie } from "./cronologie";
 import "./monitor.css";
 
 type Parte = { data: string; voci: ReturnType<typeof controlli>; regole?: Signals["rules"] };
@@ -37,7 +39,8 @@ async function carica(tipo: "presidi" | "contratti", signal: AbortSignal): Promi
       !d.prove?.length ||
       !d.generata ||
       d.prove.some(
-        (p) => !p.casi.length || p.casi.some((c) => !c.atti.length || !Object.hasOwn(esiti, c.stato)),
+        (p) =>
+          !p.casi.length || p.casi.some((c) => !c.atti.length || !Object.hasOwn(esiti, c.stato)),
       )
     )
       throw Error();
@@ -53,7 +56,16 @@ async function carica(tipo: "presidi" | "contratti", signal: AbortSignal): Promi
     throw Error();
   return { data: giorno(d.generatedAt), voci: segnali(d), regole: d.rules };
 }
-const ambiti = ["Contratti", "PNRR", "Beni confiscati", "Delibere", "Seguiti del Comune"];
+const ambiti = [
+  ...new Set([
+    "Contratti",
+    "PNRR",
+    "Beni confiscati",
+    "Delibere",
+    "Seguiti del Comune",
+    ...cronologie.map((c) => c.verifica.ambito),
+  ]),
+];
 const iniziale = () => {
   try {
     return leggiSeguiti();
@@ -69,13 +81,15 @@ export function Registro() {
     const abort = new AbortController();
     const timeout = window.setTimeout(() => abort.abort(), 20000);
     let aperto = true;
-    const prendi = (tipo: "presidi" | "contratti") => carica(tipo, abort.signal).catch(() => undefined);
-    void Promise.all([prendi("presidi"), configuredApiBaseUrl ? undefined : prendi("contratti")]).then(
-      ([p, s]) => {
-        window.clearTimeout(timeout);
-        if (aperto) setEdizione({ p, s });
-      },
-    );
+    const prendi = (tipo: "presidi" | "contratti") =>
+      carica(tipo, abort.signal).catch(() => undefined);
+    void Promise.all([
+      prendi("presidi"),
+      configuredApiBaseUrl ? undefined : prendi("contratti"),
+    ]).then(([p, s]) => {
+      window.clearTimeout(timeout);
+      if (aperto) setEdizione({ p, s });
+    });
     return () => {
       aperto = false;
       window.clearTimeout(timeout);
@@ -83,10 +97,16 @@ export function Registro() {
     };
   }, [numero]);
   const archivio = useMemo(
-    () => raggruppa([...(edizione?.p?.voci ?? []), ...(edizione?.s?.voci ?? [])]),
+    () => raggruppa([...(edizione?.p?.voci ?? []), ...(edizione?.s?.voci ?? []), ...cronologie]),
     [edizione],
   );
-  if (!edizione) return <ListSkeleton label="Caricamento delle verifiche…" />;
+  if (!edizione)
+    return (
+      <>
+        <Incroci />
+        <ListSkeleton label="Caricamento delle verifiche…" />
+      </>
+    );
   const { p, s } = edizione;
   const date =
     p && s && p.data === s.data
@@ -96,36 +116,39 @@ export function Registro() {
           .join(" · ");
   const parziale = !p || (!configuredApiBaseUrl && !s);
   return (
-    <section className="mc" aria-label="Fascicoli di verifica">
-      {parziale && (
-        <div role="status" className="mc-alert">
-          {!p && "Verifiche dei Presìdi non disponibili. "}
-          {!s && !configuredApiBaseUrl && "Segnali sui contratti non disponibili. "}
-          {archivio.length > 0 && "Conteggi parziali. "}
-          <button
-            type="button"
-            onClick={() => {
-              setEdizione(undefined);
-              riprova(numero + 1);
-            }}
-          >
-            <RefreshCw size={15} aria-hidden /> Riprova
-          </button>
-        </div>
-      )}
-      {configuredApiBaseUrl && (
-        <p>I segnali dell’indice statico dei contratti sono esclusi con l’API esterna.</p>
-      )}
-      {!!archivio.length && (
-        <Elenco
-          archivio={archivio}
-          data={date}
-          presidi={!!p}
-          regole={s?.regole}
-          completo={!!p && !!s}
-        />
-      )}
-    </section>
+    <>
+      <Incroci archivio={archivio} />
+      <section className="mc" aria-label="Fascicoli di verifica">
+        {parziale && (
+          <div role="status" className="mc-alert">
+            {!p && "Verifiche dei Presìdi non disponibili. "}
+            {!s && !configuredApiBaseUrl && "Segnali sui contratti non disponibili. "}
+            {archivio.length > 0 && "Conteggi parziali. "}
+            <button
+              type="button"
+              onClick={() => {
+                setEdizione(undefined);
+                riprova(numero + 1);
+              }}
+            >
+              <RefreshCw size={15} aria-hidden /> Riprova
+            </button>
+          </div>
+        )}
+        {configuredApiBaseUrl && (
+          <p>I segnali dell’indice statico dei contratti sono esclusi con l’API esterna.</p>
+        )}
+        {!!archivio.length && (
+          <Elenco
+            archivio={archivio}
+            data={date}
+            presidi={!!p}
+            regole={s?.regole}
+            completo={!!p && !!s}
+          />
+        )}
+      </section>
+    </>
   );
 }
 
@@ -203,7 +226,9 @@ function Elenco({
   const attivo = selezione ? risultati.find((f) => f.id === selezione) : risultati[0];
   const regola = regole?.find((r) => r.code === filtro);
   const totali = Object.entries(esiti)
-    .filter(([id]) => (id === "segnale" ? !!regole : presidi))
+    .filter(([id]) =>
+      id === "segnale" ? !!regole : presidi || cronologie.some((c) => c.verifica.esito === id),
+    )
     .map(([id, label]) => ({
       id,
       label,
@@ -213,6 +238,7 @@ function Elenco({
   const opzioni = [
     ["", "Tutti i fascicoli"],
     ["multipli", "Più verifiche aperte"],
+    ["cronologie", "Cronologie sul territorio"],
     ["seguiti", "Seguiti da me"],
     ["novita", "Novità tra i seguiti"],
     ...Object.entries(esiti),
@@ -301,6 +327,7 @@ function Elenco({
       <div className="mc-quick">
         {[
           ["multipli", "Più verifiche aperte · " + multipli],
+          ["cronologie", "Cronologie sul territorio · " + cronologie.length],
           ...(regole ? [["ravvicinati", "Affidamenti ravvicinati"]] : []),
           ["Seguiti del Comune", "Risposte del Comune"],
           ["seguiti", "Seguiti · " + seguiti.length],
@@ -319,14 +346,14 @@ function Elenco({
       </div>
       {filtro === "Seguiti del Comune" && (
         <p>
-          Controlla quali risposte o documenti successivi risultano reperibili. Gli atti mancanti nel
-          Monitor potrebbero essere pubblicati altrove.
+          Controlla quali risposte o documenti successivi risultano reperibili. Gli atti mancanti
+          nel Monitor potrebbero essere pubblicati altrove.
         </p>
       )}
       {filtro === "multipli" && (
         <p>
-          Almeno due segnali o passaggi da chiarire sullo stesso fascicolo. Le verifiche possono essere
-          correlate.
+          Almeno due segnali o passaggi da chiarire sullo stesso fascicolo. Le verifiche possono
+          essere correlate.
         </p>
       )}
       {regola && (
@@ -336,8 +363,8 @@ function Elenco({
       )}
       {filtro === "seguiti" && (
         <p>
-          Gli stati sono personali e restano su questo browser. Le novità si vedono alla riapertura del
-          Monitor.
+          Gli stati sono personali e restano su questo browser. Le novità si vedono alla riapertura
+          del Monitor.
         </p>
       )}
       {!completo && <p>Confronto con i fascicoli salvati sospeso finché mancano dati.</p>}
@@ -355,7 +382,9 @@ function Elenco({
         </div>
       )}
       <div className="mc-line mc-results">
-        <b role="status">{risultati.length === 1 ? "1 fascicolo" : risultati.length + " fascicoli"}</b>
+        <b role="status">
+          {risultati.length === 1 ? "1 fascicolo" : risultati.length + " fascicoli"}
+        </b>
         {(!!q || !!filtro || !!selezione) && (
           <button
             type="button"
@@ -374,7 +403,9 @@ function Elenco({
           conclusa.
         </p>
       )}
-      {!risultati.length && <p>Nessun fascicolo corrispondente. Prova a cambiare ricerca o filtro.</p>}
+      {!risultati.length && (
+        <p>Nessun fascicolo corrispondente. Prova a cambiare ricerca o filtro.</p>
+      )}
       <div className={selezione && attivo ? "mc-grid mc-selected" : "mc-grid"}>
         <div ref={lista} tabIndex={-1} className="mc-list">
           {risultati.slice(0, visibili).map((f) => {
@@ -453,18 +484,23 @@ function Elenco({
         <summary>Come leggere i conteggi</summary>
         <p>
           Copertura parziale. Raggruppiamo le verifiche per CIG, progetto con lo stesso CUP, sito o
-          delibera. I rinvii contano per pubblicazione. Le altre unità restano distinte per controllo.
-          La data di consultazione può essere diversa dalla data dell’atto.
+          delibera. I rinvii contano per pubblicazione. Le altre unità restano distinte per
+          controllo. La data di consultazione può essere diversa dalla data dell’atto.
         </p>
         <p>
           In alto ogni fascicolo conta una volta per esito, prima dei filtri. L’elenco parte dai
-          passaggi da chiarire, poi dai segnali contrattuali, dalle lacune e dai riscontri. A parità di
-          gruppo vengono prima più verifiche aperte, poi gli eventi più recenti. È un ordine di lettura,
-          senza punteggi di rischio.
+          passaggi da chiarire, poi dai segnali contrattuali, dalle lacune e dai riscontri. A parità
+          di gruppo vengono prima più verifiche aperte, poi gli eventi più recenti. È un ordine di
+          lettura, senza punteggi di rischio.
         </p>
         <p>
-          Un riscontro vale per il singolo passaggio. Dati insufficienti non indicano che l’atto manchi.
-          I cambiamenti nelle evidenze dei fascicoli seguiti diventano visibili alla visita successiva.
+          Un riscontro vale per il singolo passaggio. Dati insufficienti non indicano che l’atto
+          manchi. I cambiamenti nelle evidenze dei fascicoli seguiti diventano visibili alla visita
+          successiva.
+        </p>
+        <p>
+          Le cronologie sono letture di casi selezionati. Le date dei passaggi si riferiscono agli
+          eventi o alle pubblicazioni indicate.
         </p>
         {regole?.map((r) => (
           <p key={r.code}>

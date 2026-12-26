@@ -1,0 +1,65 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { cronologie } from "./cronologie";
+import { corrisponde, firma, raggruppa, schedaTesto } from "./fascicoli";
+import { Registro } from "./Registro";
+vi.mock("../../lib/apiBaseUrl", () => ({ configuredApiBaseUrl: null }));
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  window.history.replaceState(null, "", "/monitoraggio");
+});
+
+it("mantiene riferimenti ordinati e distingue i cinque servizi, i due progetti e il limite delle verifiche", () => {
+  const archivio = raggruppa(cronologie);
+  expect(new Set(cronologie.map((c) => c.verifica.ambito)).size).toBeGreaterThanOrEqual(5);
+  expect(archivio.length).toBe(cronologie.length);
+  for (const { verifica: v } of cronologie) {
+    const dates = v.riferimenti.map((r) => r.data);
+    expect(dates).toEqual([...dates].sort());
+    expect(v.data).toBe(dates.at(-1));
+    expect(dates.length).toBeGreaterThan(1);
+    expect(v.riferimenti.every((r) => /^(?:https:\/\/|\/data\/)/.test(r.url))).toBe(true);
+    expect(v.limite && v.prossimo).toBeTruthy();
+  }
+  expect(archivio.filter((f) => corrisponde(f, "Nike B9D855CBB2")).map((f) => f.id)).toEqual([
+    "cup:C86F25000170004",
+  ]);
+  expect(archivio.find((f) => corrisponde(f, "B63A87D3EA"))?.id).toBe("cup:C86F24000150006");
+});
+
+it("un nuovo passaggio sullo stesso CUP cambia il fascicolo seguito senza duplicarlo", () => {
+  const caso = cronologie[0];
+  const [iniziale] = raggruppa([caso]);
+  const aggiornato = structuredClone(caso);
+  aggiornato.verifica.riferimenti[0].titolo += " · rettifica";
+  const [nuovo] = raggruppa([aggiornato]);
+  expect(firma(nuovo)).not.toBe(firma(iniziale));
+  const presidi = { ...caso, verifica: { ...caso.verifica, codice: "pnrr-rendiconti" } };
+  const elenco = raggruppa([presidi, caso]);
+  expect(elenco).toHaveLength(1);
+  expect(elenco[0].verifiche).toHaveLength(2);
+  expect(schedaTesto(nuovo, "Edizione", (s) => s)).toContain("rettifica");
+});
+
+it("apre il caso e il documento alla pagina indicata anche se gli indici dinamici mancano", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => ({ ok: false })),
+  );
+  window.history.replaceState(
+    null,
+    "",
+    "/monitoraggio?verifica=cronologie&fascicolo=cup%3AC86F25000170004",
+  );
+  render(<Registro />);
+  const scheda = within(await screen.findByRole("article"));
+  expect(scheda.getByRole("link", { name: /Stesso atto · 33233/ }).getAttribute("href")).toMatch(
+    /#page=3$/,
+  );
+  expect(scheda.getByRole("link", { name: /Cerca atti/ }).getAttribute("href")).toBe(
+    "/monitoraggio?incrocio=C86F25000170004",
+  );
+  expect(screen.getByText(/Conteggi parziali/)).toBeTruthy();
+});

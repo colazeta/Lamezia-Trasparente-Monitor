@@ -88,8 +88,16 @@ function Lotti({ lotti }: { lotti: NonNullable<Verifica["lotti"]> }) {
             <b>
               {c.a} / {c.b}
             </b>{" "}
-            · {c.giorni === 0 ? "stesso giorno" : c.giorni === 1 ? "1 giorno" : c.giorni + " giorni"} ·{" "}
-            {c.stesso === null ? "CPV n.d." : c.stesso ? <strong>stesso CPV</strong> : "CPV diversi"}
+            ·{" "}
+            {c.giorni === 0 ? "stesso giorno" : c.giorni === 1 ? "1 giorno" : c.giorni + " giorni"}{" "}
+            ·{" "}
+            {c.stesso === null ? (
+              "CPV n.d."
+            ) : c.stesso ? (
+              <strong>stesso CPV</strong>
+            ) : (
+              "CPV diversi"
+            )}
           </p>
         ))}
       </details>
@@ -118,7 +126,9 @@ function Passaggio({ f, v, aperto }: { f: Fascicolo; v: Verifica; aperto: boolea
         {fonti.map((a, i) => (
           <li key={i}>
             <small>
-              {a.data ? (a.dataOsservazione ? "Consultato il " : "") + giorno(a.data) : "Riferimento"}
+              {a.data
+                ? (a.dataOsservazione ? "Consultato il " : "") + giorno(a.data)
+                : "Riferimento"}
             </small>
             {url(a.url) ? (
               <a href={url(a.url)} target="_blank" rel="noopener noreferrer">
@@ -135,7 +145,12 @@ function Passaggio({ f, v, aperto }: { f: Fascicolo; v: Verifica; aperto: boolea
         <p>{v.metodo}</p>
       </details>
       <Link className="mc-more" href={v.link}>
-        {v.esito === "segnale" ? "Vedi nei contratti" : "Apri la verifica nei Presìdi"} ↗
+        {v.codice === "cronologie"
+          ? "Tutte le cronologie"
+          : v.esito === "segnale"
+            ? "Vedi nei contratti"
+            : "Apri la verifica nei Presìdi"}{" "}
+        ↗
       </Link>
       {traccia && (
         <div className="mc-draft">
@@ -192,16 +207,30 @@ export function Dettaglio({
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
-  const elenco = preferita ? [preferita, ...f.verifiche.filter((v) => v !== preferita)] : f.verifiche;
+  const elenco = preferita
+    ? [preferita, ...f.verifiche.filter((v) => v !== preferita)]
+    : f.verifiche;
   return (
     <article className="mc-detail" aria-label={f.titolo}>
       <h3>{f.titolo}</h3>
       {f.contesto && <p className="mc-context">{f.contesto}</p>}
       <div className="mc-tools">
-        <button type="button" aria-pressed={!!fase} onClick={() => salva(fase ? undefined : fasi[0])}>
+        <button
+          type="button"
+          aria-pressed={!!fase}
+          onClick={() => salva(fase ? undefined : fasi[0])}
+        >
           <Icon size={16} aria-hidden />
           {fase ? "Seguito" : "Segui"}
         </button>
+        {/^(?:cup:[A-Z]\d{2}[A-Z]\d{11}|cig:[A-Z0-9]{10})$/.test(f.id) && (
+          <Link
+            className="mc-more"
+            href={"/monitoraggio?incrocio=" + encodeURIComponent(f.id.slice(4))}
+          >
+            Cerca atti collegati
+          </Link>
+        )}
         <Copia link testo={() => assoluto("/monitoraggio?fascicolo=" + encodeURIComponent(f.id))} />
         <button type="button" onClick={scarica}>
           <ArrowDownToLine size={16} aria-hidden />
