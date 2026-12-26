@@ -264,6 +264,29 @@ export const places = {
     approximate: true,
     atlas: "loc:07916026652",
   },
+  // Midpoints of ISTAT 2021 locality bounds in geo-data.generated.ts.
+  // Show the modern locality only, never a findspot or a field boundary.
+  "san-pietro-lametino": {
+    name: "San Pietro Lametino",
+    area: "eufemia",
+    at: [38.86948, 16.27742],
+    approximate: true,
+    atlas: "loc:07916010010",
+  },
+  "sant-ermia": {
+    name: "Sant’Ermia",
+    area: "eufemia",
+    at: [38.96292, 16.22891],
+    approximate: true,
+    atlas: "loc:07916020044",
+  },
+  trigna: {
+    name: "Trigna",
+    area: "eufemia",
+    at: [38.89539, 16.23712],
+    approximate: true,
+    atlas: "loc:07916030017",
+  },
   carra: {
     name: "Carrà",
     area: "eufemia",
