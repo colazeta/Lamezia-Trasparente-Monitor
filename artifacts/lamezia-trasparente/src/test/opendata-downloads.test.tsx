@@ -130,6 +130,19 @@ describe("Open Data catalogue and files", () => {
     ).toHaveLength(11);
   });
 
+  it("keeps the geocoding caveat beside the preview on a direct link to the census", async () => {
+    window.history.replaceState({}, "", "/opendata?dataset=istat-census-sections-lamezia-2023");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
+    render(<Opendata />);
+    const preview = await screen.findByRole("button", { name: /Anteprima e filtri · Residenti, famiglie/ }, { timeout: 5000 });
+    const limit = screen.getByText(/La geocodifica è cambiata/);
+    expect(limit).toBeVisible();
+    expect(preview).toHaveAccessibleDescription(/Confronta solo le 242 sezioni con dati in entrambi gli anni/);
+    fireEvent.click(preview);
+    expect(preview).toHaveAttribute("aria-expanded", "true");
+    expect(limit).toBeVisible();
+  });
+
   it("uses the deployment base path for repository files without rewriting remote URLs", () => {
     vi.stubEnv("BASE_URL", "/monitor/");
     expect(resolveOpenDataDistributionUrl("/data/file.geojson")).toBe(

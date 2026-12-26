@@ -304,7 +304,7 @@ describe("MonitoraggioNuovo", () => {
   it("prompts the user to pick a project when none is selected", () => {
     renderWithProviders(<MonitoraggioNuovo />);
     expect(
-      screen.getByText("Scegli prima un progetto da monitorare"),
+      screen.getByRole("heading", { level: 1, name: "Scegli prima un progetto da monitorare" }),
     ).toBeInTheDocument();
   });
 

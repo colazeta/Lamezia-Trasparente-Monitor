@@ -46,7 +46,6 @@ import {
   Empty,
   EmptyHeader,
   EmptyMedia,
-  EmptyTitle,
   EmptyDescription,
 } from "@/components/ui/empty";
 import { apiUrl } from "@/lib/apiBaseUrl";
@@ -192,7 +191,7 @@ function MonitoraggioNuovoConnesso() {
             <EmptyMedia variant="icon">
               <Telescope className="h-6 w-6" />
             </EmptyMedia>
-            <EmptyTitle>Scegli prima un progetto da monitorare</EmptyTitle>
+            <h1 className="text-lg font-medium tracking-tight">Scegli prima un progetto da monitorare</h1>
             <EmptyDescription>
               Avvia un report dalla scheda di un appalto o dalla pagina dei
               progetti PNRR.
@@ -241,7 +240,7 @@ function MonitoraggioNuovoConnesso() {
             <EmptyMedia variant="icon">
               <Telescope className="h-6 w-6" />
             </EmptyMedia>
-            <EmptyTitle>Progetto non trovato</EmptyTitle>
+            <h1 className="text-lg font-medium tracking-tight">Progetto non trovato</h1>
             <EmptyDescription>
               Il progetto da monitorare non esiste o non è più disponibile.
             </EmptyDescription>

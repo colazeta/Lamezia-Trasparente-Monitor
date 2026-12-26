@@ -49,7 +49,13 @@ export function ResearchPreview({ id }: { id: string }) {
   if (!item) return null;
   return (
     <div className="min-w-0">
+      {item.kind === "section" && (
+        <p id="census-comparison-limit" className="mt-1 text-sm text-muted-foreground">
+          La geocodifica è cambiata. Confronta solo le {census.counts.matchedBoth} sezioni con dati in entrambi gli anni.
+        </p>
+      )}
       <button type="button" className="od-inline-link font-medium" aria-expanded={open}
+        aria-describedby={item.kind === "section" ? "census-comparison-limit" : undefined}
         aria-controls={`preview-${id}`} onClick={() => setOpen(!open)}>
         {open ? "Chiudi anteprima" : "Anteprima e filtri"}
         <span className="sr-only"> · {item.title}</span>
@@ -113,10 +119,7 @@ export function ResearchDownloads() {
                 </Link>
               </>
             ) : id === sections ? (
-              <>
-                <p className="text-sm">Dati per {census.counts.matched2021} sezioni nel 2021 e {census.counts.matchedVariables} nel 2023. Confini del 2021.</p>
-                <p className="mt-1 text-sm text-muted-foreground">Solo {census.counts.matchedBoth} sezioni hanno dati in entrambi gli anni. La geocodifica è cambiata.</p>
-              </>
+              <p className="text-sm">Dati per {census.counts.matched2021} sezioni nel 2021 e {census.counts.matchedVariables} nel 2023. Confini del 2021.</p>
             ) : (
               <p className="text-sm">{number.format(families.totalHouseholds)} famiglie al 31 dicembre {families.referenceYear}. La classe 6+ comprende sei o più componenti.</p>
             )}
