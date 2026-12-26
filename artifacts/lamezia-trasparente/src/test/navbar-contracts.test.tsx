@@ -29,28 +29,19 @@ const bar = () =>
 afterEach(() => window.history.replaceState({}, "", "/"));
 
 describe("public navigation", () => {
-  it("offers the same five destinations on a wide screen and on a phone", () => {
+  it("keeps the desktop destinations and three mobile controls", () => {
     visit("/");
-    for (const nav of [header(), bar()]) {
-      expect(
-        nav.getAllByRole("link").map((link) => [
-          link.textContent,
-          link.getAttribute("href"),
-        ]),
-      ).toEqual([
-        ["Oggi", "/"],
-        ["Atlante", "/esplora/mappe"],
-        ["Archivio", "/esplora"],
-        ["Osservatorio", "/esplora/osservatorio"],
-        ["Dati", "/opendata"],
-      ]);
-    }
-    expect(screen.getByRole("button", { name: "Partecipa" })).toBeVisible();
+    expect(header().getAllByRole("link").map((link) => link.textContent))
+      .toEqual(["Oggi", "Atlante", "Archivio", "Osservatorio", "Dati"]);
+    expect(bar().getAllByRole("link")).toEqual([bar().getByRole("link", { name: "Oggi" })]);
+    expect(bar().getByRole("link", { name: "Oggi" })).toHaveAttribute("href", "/");
+    expect(bar().getAllByRole("button")).toEqual([
+      bar().getByRole("button", { name: "Partecipa" }),
+      bar().getByRole("button", { name: "Esplora" }),
+    ]);
     expect(screen.getByRole("button", { name: "Cerca nel sito" })).toHaveAttribute(
-      "aria-haspopup",
-      "dialog",
+      "aria-haspopup", "dialog",
     );
-    expect(screen.queryByRole("button", { name: "Apri menu" })).toBeNull();
   });
 
   it.each([
@@ -60,14 +51,23 @@ describe("public navigation", () => {
     ["/atlante-mobilita", "Atlante"],
     ["/piao", "Osservatorio"],
     ["/opendata", "Dati"],
-  ])("marks one entry at %s", (path, name) => {
+  ])("marks the current section at %s", (path, name) => {
     visit(path);
-    for (const nav of [header(), bar()])
-      expect(
-        nav
-          .getAllByRole("link", { current: "page" })
-          .map((link) => link.textContent),
-      ).toEqual([name]);
+    expect(header().getByRole("link", { current: "page" })).toHaveTextContent(name);
+    if (name === "Oggi")
+      expect(bar().getByRole("link", { current: "page" })).toHaveTextContent(name);
+    else
+      expect(bar().getByRole("button", { name: "Esplora" })).toHaveAttribute("data-current", "true");
+  });
+
+  it("filters sections and closes after navigation", async () => {
+    visit("/");
+    fireEvent.click(bar().getByRole("button", { name: "Esplora" }));
+    const menu = within(await screen.findByRole("dialog", { name: "Esplora" }));
+    fireEvent.change(menu.getByRole("searchbox"), { target: { value: "catalogo" } });
+    fireEvent.click(menu.getByRole("link", { name: "Catalogo" }));
+    expect(window.location.pathname).toBe("/opendata");
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("finds the observatory without hiding the environmental atlas", () => {
@@ -92,9 +92,9 @@ describe("public navigation", () => {
       ]));
   });
 
-  it("opens the three actions from the header button and closes on a choice", async () => {
+  it("opens the three actions from the central button and closes on a choice", async () => {
     visit("/accesso-civico");
-    const plus = screen.getByRole("button", { name: "Partecipa" });
+    const plus = bar().getByRole("button", { name: "Partecipa" });
     expect(plus).toHaveAttribute("data-current", "true");
     fireEvent.click(plus);
     const sheet = within(await screen.findByRole("dialog", { name: "Partecipa" }));

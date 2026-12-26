@@ -3,6 +3,7 @@ import ts from "typescript";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { matchRoute, Router, useRouter } from "wouter";
 import routerSource from "../Router.tsx?raw";
+import { BottomBar } from "../components/layout/BottomBar";
 import { BranchStrip } from "../components/layout/BranchStrip";
 import {
   ARCHIVE,
@@ -105,6 +106,27 @@ afterEach(() => {
 });
 
 describe("public navigation audit", () => {
+  it("exposes all public sections from the mobile explorer", async () => {
+    const view = render(<Router><BottomBar /></Router>);
+    fireEvent.click(view.getByRole("button", { name: "Esplora" }));
+    const menu = await view.findByRole("dialog", { name: "Esplora" });
+    const direct = new Set(links(menu));
+    for (const branch of BRANCHES) {
+      expect(direct.has(branch.href), branch.href).toBe(true);
+      for (const { href } of branch.items) expect(direct.has(href), href).toBe(true);
+    }
+    const input = view.getByRole("searchbox");
+    for (const href of Object.keys(OFF_MENU)) {
+      const entry = searchSections.find((item) => item.href === href)!;
+      fireEvent.change(input, { target: { value: entry.label } });
+      expect(links(menu), href).toContain(href);
+      direct.add(href);
+    }
+    const reached = new Set([...direct].map(normalizePath));
+    for (const { path, parent } of contextual) if (reached.has(parent)) reached.add(path);
+    expect(pages.filter((path) => !reached.has(path))).toEqual([]);
+  });
+
   it("accounts for every public page, including contextual pages and the demo fixture", () => {
     const paths = [...PUBLIC_INDEXABLE_PATHS, ...PERSONAL_PATHS]
       .filter((path) => path !== COUNCIL_SESSION_V0_DEMO_PATH)

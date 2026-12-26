@@ -174,7 +174,7 @@ try {
   `, [taxSource]), true, "The dossier must distinguish a proposed date from effective taxation");
   console.log("Mobile Chrome 390px: visitor-tax proposed date, publication condition and reachable M208 source.");
 
-  const bar = 'nav[aria-label="Navigazione principale"] a[href="/esplora"]';
+  const bar = 'nav[aria-label="Navigazione principale"] .civic-explore-trigger';
   const trigger = 'header button[aria-label="Cerca nel sito"]';
   const input = '[role="dialog"] input[role="combobox"]';
   const archive = '[role="option"][data-value="consulta archivio proposte civiche"]';
@@ -242,7 +242,21 @@ try {
   await request(`${session}/url`, "POST", { url: app + "/" });
   await until("Bottom bar on the home", () => has(bar));
   await checkLayout(bar);
+  assert.equal(await run(`
+    const nav = document.querySelector(arguments[0]).closest("nav");
+    const plus = nav.querySelector('button[aria-label="Partecipa"]').getBoundingClientRect();
+    return nav.children.length === 3 && nav.firstElementChild.textContent.trim() === "Oggi" &&
+      nav.lastElementChild.textContent.trim() === "Esplora" &&
+      plus.width >= 44 && plus.height >= 44 && Math.abs(plus.left + plus.width / 2 - innerWidth / 2) <= 1;
+  `, [bar]), true, "Oggi, centred participation action and Esplora at 390px");
   await tap(bar);
+  const mobileArchive = '.civic-explore a[href="/esplora"]';
+  await until("Esplora shows Archivio and its sheet has finished opening", () => run(`
+    const link = document.querySelector(arguments[0]);
+    return !!link && !link.closest(".civic-explore").getAnimations().length;
+  `, [mobileArchive]));
+  await checkLayout(mobileArchive);
+  await tap(mobileArchive);
   await until("Explore opens on the decisions of the Comune", () => has(collectionAlbo));
   await checkLayout(collectionAlbo);
   await tap(collectionAlbo);

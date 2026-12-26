@@ -16,7 +16,7 @@ import { PARTICIPATION } from "./branches";
 
 const ACTIONS = PARTICIPATION.items.slice(0, 3);
 
-/** The participation button in the header, with the three things a citizen can start. */
+/** The participation button in the desktop header or mobile bar, with the three things a citizen can start. */
 export function Participation({ current }: { current: boolean }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
