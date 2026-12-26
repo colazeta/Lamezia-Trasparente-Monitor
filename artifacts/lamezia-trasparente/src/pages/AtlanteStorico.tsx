@@ -1,10 +1,15 @@
 import { buildHistoryGraph } from "@/lib/historyGraph";
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { CircleMarker, MapContainer, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { BaseMap } from "@/components/territory/BaseMap";
-import { periods, traceHref } from "@/data/tracce";
+import {
+  periods,
+  plainThemes,
+  traceHref,
+  type PlainTheme,
+} from "@/data/tracce";
 import {
   places,
   placeIds,
@@ -14,11 +19,25 @@ import {
 
 import {
   historyCsv,
+  historyGeoJson,
   selectHistory,
   type HistoryRow,
 } from "@/lib/historyInventory";
 
-const phases = [...periods].reverse();
+const chronology = [...periods].reverse();
+const ancient = chronology.filter((p) => p.sights.some((s) => s.plain));
+const leads: Record<PlainTheme | "Tutti", string> = {
+  Tutti:
+    "Dalle case di Terina alle ville romane. Scegli un tema e confronta le epoche.",
+  Città:
+    "A Iardini di Renda, segui la pioggia dai tetti alle canalette. Poi cerca il nome di un cittadino.",
+  "Sepolture e scambi":
+    "La pietra di Lipari, un vaso campano e le monete di cinque città raccontano scambi diversi.",
+  "Vie e approdi":
+    "Dove si fermavano i viaggiatori? Strade, stazioni e approdi ipotetici restano fuori dalla mappa.",
+  Campagne:
+    "Cerca Palazzo o Zuppello per confrontare le fattorie ellenistiche con le tracce di età romana.",
+};
 const focus: Record<string, string> = {
   origini: "san-pietro-neolitico",
   greci: "terina-greca",
@@ -42,10 +61,10 @@ function save(name: string, mediaType: string, body: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-function Trace({ row }: { row: HistoryRow }) {
+function Trace({ row, inline }: { row: HistoryRow; inline: boolean }) {
   const { sight, period, href } = row;
-  return (
-    <Link href={href} className="block py-3 hover:underline">
+  const heading = (
+    <>
       <span className="block text-sm text-muted-foreground">
         {sight.site
           ? [sight.site.dating, sight.site.kind, sight.site.confidence].join(
@@ -54,17 +73,51 @@ function Trace({ row }: { row: HistoryRow }) {
           : period.name}
       </span>
       <span className="underline underline-offset-4">{sight.title}</span>
-    </Link>
+    </>
+  );
+  if (!inline)
+    return (
+      <Link href={href} className="block py-3 hover:underline">
+        {heading}
+      </Link>
+    );
+  return (
+    <details className="ml-3 border-l pl-3">
+      <summary className="cursor-pointer py-3">{heading}</summary>
+      <p className="max-w-prose leading-7">{sight.text}</p>
+      <div className="flex flex-wrap gap-x-4 text-sm">
+        {sight.sources.map((source) => (
+          <a key={source.url} className="py-3 underline" href={source.url}>
+            {source.label} ↗
+          </a>
+        ))}
+        <Link href={href} className="py-3 underline">
+          Scheda completa →
+        </Link>
+      </div>
+    </details>
   );
 }
 
 export function AtlanteStorico() {
+  const plain = new URLSearchParams(useSearch()).get("percorso") === "piana";
+  return <Inventory key={String(plain)} plain={plain} />;
+}
+
+function Inventory({ plain }: { plain: boolean }) {
+  const [theme, setTheme] = useState<PlainTheme | "Tutti">("Tutti");
+  const phases = plain ? ancient : chronology;
   const [index, setIndex] = useState(0);
   const [only, setOnly] = useState(false);
   const [query, setQuery] = useState("");
   const [error, setError] = useState(false);
   const phase = phases[index - 1];
-  const selected = selectHistory(phase?.id ?? "", only, query);
+  const selected = selectHistory(
+    phase?.id ?? "",
+    only,
+    query,
+    plain ? theme : undefined,
+  );
   const featured =
     phase && selected.find((r) => r.sight.id === focus[phase.id]);
   const rows = placeIds.flatMap((id) => {
@@ -76,7 +129,7 @@ export function AtlanteStorico() {
       : [];
   });
   const unplaced = selected.filter((row) => !row.place);
-  const selection = [index, only, query].join("-");
+  const selection = [theme, index, only, query].join("-");
   function downloadGraph() {
     const result = buildHistoryGraph();
     setError(!result.ok);
@@ -89,6 +142,43 @@ export function AtlanteStorico() {
   }
   return (
     <section aria-label="Atlante storico" className="my-6">
+      {plain ? (
+        <div className="mb-5">
+          <Link
+            className="inline-block py-3 text-sm underline"
+            href="/tracce/?vista=tempo"
+          >
+            ← Tutto l’atlante
+          </Link>
+          <h2 className="font-serif text-3xl">La piana greca e romana</h2>
+          <div
+            role="group"
+            aria-label="Temi della piana"
+            className="my-3 flex flex-wrap gap-2"
+          >
+            {(["Tutti", ...plainThemes] as const).map((item) => (
+              <button
+                type="button"
+                key={item}
+                aria-pressed={theme === item}
+                className="min-h-11 rounded-full border px-3 text-sm aria-pressed:bg-foreground aria-pressed:text-background"
+                onClick={() => setTheme(item)}
+              >
+                {item} ·{" "}
+                {selectHistory(phase?.id ?? "", only, query, item).length}
+              </button>
+            ))}
+          </div>
+          <p className="max-w-prose text-sm">{leads[theme]}</p>
+        </div>
+      ) : (
+        <Link
+          className="mb-4 flex min-h-11 items-center justify-between gap-2 rounded-lg border p-3 font-semibold hover:underline"
+          href="/tracce/?vista=tempo&percorso=piana"
+        >
+          La piana greca e romana <span aria-hidden="true">→</span>
+        </Link>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <select
           aria-label="Epoca"
@@ -152,16 +242,21 @@ export function AtlanteStorico() {
         <input
           type="search"
           aria-label="Cerca luoghi, titoli o tipi"
-          placeholder="Luogo, titolo o tipo di traccia"
+          placeholder={
+            plain
+              ? "Cerca nelle schede della piana"
+              : "Luogo, titolo o tipo di traccia"
+          }
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="min-w-0 flex-1 rounded-lg border bg-background p-3"
         />
-        {(index > 0 || query || only) && (
+        {(index > 0 || query || only || theme !== "Tutti") && (
           <button
             className="min-h-11 underline"
             onClick={() => {
               setIndex(0);
+              setTheme("Tutti");
               setOnly(false);
               setQuery("");
             }}
@@ -176,6 +271,12 @@ export function AtlanteStorico() {
         {rows.length} {rows.length === 1 ? "luogo" : "luoghi"} in mappa ·{" "}
         {unplaced.length} senza punto
       </p>
+      {plain && !selected.length && (
+        <p className="my-3">
+          Nessuna scheda per questi filtri. Prova un’altra epoca o azzera la
+          selezione.
+        </p>
+      )}
       {rows.length > 0 && (
         <>
           <MapContainer
@@ -229,6 +330,7 @@ export function AtlanteStorico() {
               <details
                 key={id}
                 className="border-t"
+                open={plain && (rows.length === 1 || !!query)}
                 data-atlas-id={place.atlas}
               >
                 <summary id={"tempo-" + id} className="cursor-pointer py-3">
@@ -236,7 +338,7 @@ export function AtlanteStorico() {
                   {place.approximate && "· zona indicativa"}
                 </summary>
                 {evidence.map((e) => (
-                  <Trace key={e.sight.id} row={e} />
+                  <Trace key={e.sight.id} row={e} inline={plain} />
                 ))}
                 <Link className="block py-3 font-semibold" href={placeHref(id)}>
                   Tutte le epoche del luogo →
@@ -249,14 +351,14 @@ export function AtlanteStorico() {
       {unplaced.length > 0 && (
         <details
           key={"unplaced-" + selection}
-          open={!rows.length || !!query || only}
+          open={plain || !rows.length || !!query || only}
           className="border-t"
         >
           <summary className="cursor-pointer py-3">
             Testimonianze senza punto in mappa ({unplaced.length})
           </summary>
           {unplaced.map((e) => (
-            <Trace key={e.sight.id} row={e} />
+            <Trace key={e.sight.id} row={e} inline={plain} />
           ))}
         </details>
       )}
@@ -278,6 +380,20 @@ export function AtlanteStorico() {
           }
         >
           Scarica la selezione (CSV)
+        </button>
+        <button
+          type="button"
+          className="min-h-11 underline disabled:opacity-50"
+          disabled={!selected.length}
+          onClick={() =>
+            save(
+              "tracce-selezione.geojson",
+              "application/geo+json",
+              JSON.stringify(historyGeoJson(selected)),
+            )
+          }
+        >
+          Scarica la selezione (GeoJSON)
         </button>
         <button
           type="button"
