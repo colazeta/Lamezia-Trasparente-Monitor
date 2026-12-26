@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Eseguire dal checkout pulito di main dopo la validazione degli estratti.
+set -euo pipefail
+: "${GH_TOKEN:?}" "${GITHUB_REPOSITORY:?}" "${GITHUB_RUN_ID:?}"
+[[ "$GITHUB_REF" == "refs/heads/main" ]]
+git diff --cached --quiet || { echo "Indice non pulito" >&2; exit 1; }
+dir=artifacts/lamezia-trasparente/src/components/atlas/changes
+git add -- "$dir"/{rifiuti,scuole,barriere,archeologia}.json
+if git diff --cached --quiet; then
+  echo "Estratti invariati"
+  exit 0
+fi
+# Non eliminare dati, cambiare modalità dei file o aggiungere percorsi imprevisti.
+while read -r status path; do
+  [[ "$status" == M && "$path" =~ ^${dir}/(rifiuti|scuole|barriere|archeologia)\.json$ ]]
+  [[ "$(git ls-files -s -- "$path" | cut -d' ' -f1)" == 100644 ]]
+done < <(git diff --cached --name-status)
+prefix=data/refresh-atlante-
+pending=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 --json headRefName --jq '[.[] | select(.headRefName | startswith("data/refresh-atlante-"))] | length')
+[[ "$pending" =~ ^[0-9]+$ ]]
+if [[ "$pending" != 0 ]]; then
+  echo "Proposta già aperta, nessuna sovrascrittura"
+  exit 0
+fi
+# Recupero di una proposta identica anche se la creazione della PR è stata interrotta.
+base=$(git rev-parse HEAD)
+tree=$(git write-tree)
+branch="$prefix${base:0:12}-${tree:0:12}"
+remote=$(git ls-remote --heads origin "refs/heads/$branch")
+if [[ -n "$remote" ]]; then
+  git fetch --no-tags origin "refs/heads/$branch"
+  [[ "$(git show -s --format=%P FETCH_HEAD)" == "$base" && "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$tree" ]]
+  head=$(git rev-parse FETCH_HEAD)
+  count=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state all --json number --jq 'length')
+  if [[ "$count" != 0 ]]; then
+    echo "Proposta già esaminata"
+    exit 0
+  fi
+else
+  head=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$base" -m 'Atlante · aggiorna gli estratti territoriali (#2507)')
+  git push origin "$head:refs/heads/$branch"
+fi
+url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+  --title 'Atlante · aggiorna gli estratti territoriali (#2507)' \
+  --body "Refs #2507. Aggiornamento dei soli dati aggregati verificati. Interfaccia e metodo invariati. Verifiche Python nel ciclo https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Le fonti respinte conservano gli estratti precedenti.")
+number=${url##*/}
+[[ "$number" =~ ^[0-9]+$ ]]
+# Le PR create dal token di Actions richiedono l'avvio esplicito dei controlli.
+gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
+gh workflow run hook-guard.yml --repo "$GITHUB_REPOSITORY" --ref "$branch" -f "pr_number=$number"
+gh workflow run v0-static-fallback-smoke.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
+gh pr merge "$number" --repo "$GITHUB_REPOSITORY" --match-head-commit "$head" --auto --squash
+echo "$url"
